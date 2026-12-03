@@ -96,13 +96,17 @@ export default function ShipLightsViewer({
 		return <LightsQuiz />;
 	}
 
-	const groups: VesselGroup[] =
+	const focusGroups: VesselGroup[] =
 		focus && focus !== "sectors"
 			? [focus]
 			: ["power-driven", "sailing", "special"];
 	const listed = VESSEL_IDS.filter(
-		(id) => groups.includes(VESSELS[id].group) || id === vessel,
+		(id) => focusGroups.includes(VESSELS[id].group) || id === vessel,
 	);
+	// A starting vessel from outside the focus gets its own group, or the select would have no option for its value.
+	const groups = [
+		...new Set([...focusGroups, ...listed.map((id) => VESSELS[id].group)]),
+	];
 	const info = VESSELS[vesselId];
 
 	return (

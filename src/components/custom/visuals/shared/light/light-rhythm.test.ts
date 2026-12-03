@@ -170,3 +170,14 @@ describe("flash rate", () => {
 		expect((on?.duration ?? 0) + (off?.duration ?? 0)).toBeGreaterThan(1 / 3);
 	});
 });
+
+describe("buildLightSequence period", () => {
+	it("never flashes faster than a 1 s period or draws an empty cycle", () => {
+		const fast = buildLightSequence(parseLightCode("Iso 0.2s"));
+		const zero = buildLightSequence(parseLightCode("Iso 0s"));
+
+		expect(total(fast)).toBe(1);
+		expect(fast.every((segment) => segment.duration >= 0.5)).toBe(true);
+		expect(total(zero)).toBe(1);
+	});
+});
