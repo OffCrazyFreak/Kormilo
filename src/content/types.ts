@@ -24,6 +24,9 @@ export type AreaSlug =
 
 export type ContentSource = "original" | "qa-doc";
 
+/** Study cards come from the owner's Q&A doc: "qa-doc" has its question and answer, "qa-doc-question" has its question and our answer. */
+export type StudyCardSource = "qa-doc" | "qa-doc-question";
+
 /** Interactive visuals rendered by the learn feature; props are visual-specific and validated there. */
 export type VisualId =
 	| "iala-buoy-explorer"
@@ -105,7 +108,7 @@ export interface IQuestion {
 	source: ContentSource;
 }
 
-/** Imported verbatim from the owner's Q&A document: open questions with a model answer, used as flashcards ("usmeni ispit" practice). */
+/** Open questions from the owner's Q&A document, used as flashcards ("usmeni ispit" practice). The doc's own answers are verbatim, the rest are answered from our lessons. */
 export interface IStudyCard {
 	id: string;
 	area: AreaSlug;
@@ -115,5 +118,5 @@ export interface IStudyCard {
 	/** Present when the old wording conflicts with current rules. */
 	correction?: string;
 	ref: string;
-	source: "qa-doc";
+	source: StudyCardSource;
 }

@@ -85,7 +85,9 @@ export default function FlashCard({
 			)}
 
 			<p className="mt-5 font-mono text-[0.72rem] text-muted-foreground">
-				Pitanje {card.ref} iz pripremnog materijala
+				{card.source === "qa-doc"
+					? `Pitanje ${card.ref} iz pripremnog materijala`
+					: `Pripremni materijal, ${card.ref}. Odgovor smo napisali mi iz naših lekcija.`}
 			</p>
 		</article>
 	);

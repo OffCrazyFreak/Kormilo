@@ -147,6 +147,7 @@ export default function ExamReview({ session, filter }: IExamReviewProps) {
 											onSelectedChange={ignoreChange}
 											revealed
 											readOnly
+											showSource
 										/>
 									</li>
 								))}

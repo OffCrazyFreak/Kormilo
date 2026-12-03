@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import ContentSourceBadge from "@/components/custom/content/content-source-badge";
 import AnswerOption from "@/components/custom/question/answer-option";
 import {
 	isCorrectSelection,
@@ -17,6 +18,8 @@ interface IQuestionViewProps {
 	revealed: boolean;
 	/** Off inside the lesson the question belongs to. */
 	showLessonLink?: boolean;
+	/** Shows who wrote the question: us or the Q&A document. Off in the running exam. */
+	showSource?: boolean;
 	/** A finished answer shown for review: options are a plain list, so screen readers do not offer them as changeable. */
 	readOnly?: boolean;
 	className?: string;
@@ -31,6 +34,7 @@ export default function QuestionView({
 	onSelectedChange,
 	revealed,
 	showLessonLink = true,
+	showSource = false,
 	readOnly = false,
 	className,
 }: IQuestionViewProps) {
@@ -68,6 +72,8 @@ export default function QuestionView({
 
 	return (
 		<div className={cn("space-y-4", className)}>
+			{showSource && <ContentSourceBadge source={question.source} />}
+
 			<p id={promptId} className="text-[1.08rem] leading-snug font-semibold">
 				{question.prompt}
 			</p>
