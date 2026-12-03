@@ -106,7 +106,12 @@ export function setLessonPercent(
 ): IProgressState {
 	const last = progress.lastLesson;
 
-	if (!last || last.slug !== slug || percent <= last.percent) {
+	if (
+		!last ||
+		last.slug !== slug ||
+		!Number.isFinite(percent) ||
+		percent <= last.percent
+	) {
 		return progress;
 	}
 

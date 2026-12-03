@@ -67,7 +67,7 @@ export default function TodayCard({ today, streak }: ITodayCardProps) {
 					</h2>
 					<p className="mt-1 text-[1.05rem] font-semibold">{goalText(today)}</p>
 					<p className="text-[0.85rem] text-muted-foreground">
-						Dan se broji s 5 pitanja ili jednom lekcijom.
+						Dan se broji s {DAILY_QUESTION_GOAL} pitanja ili jednom lekcijom.
 					</p>
 				</div>
 			</div>

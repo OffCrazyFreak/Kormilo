@@ -12,8 +12,10 @@ export interface IDeckStats {
 	total: number;
 	/** Cards last graded "Nisam znao" (Leitner box 1). */
 	unknown: number;
-	/** New cards and cards whose Leitner wait is over. */
+	/** Studied cards whose Leitner wait is over. */
 	due: number;
+	/** Cards never graded. */
+	fresh: number;
 }
 
 export function deckCards(
@@ -40,7 +42,12 @@ export function deckStats(
 	return {
 		total: cards.length,
 		unknown: cards.filter((card) => boxes[card.id]?.box === 1).length,
-		due: cards.filter((card) => !isWaiting(boxes[card.id], today)).length,
+		due: cards.filter((card) => {
+			const entry = boxes[card.id];
+
+			return entry !== undefined && isDue(entry, today);
+		}).length,
+		fresh: cards.filter((card) => boxes[card.id] === undefined).length,
 	};
 }
 

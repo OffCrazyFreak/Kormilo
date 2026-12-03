@@ -55,8 +55,8 @@ export default function StudyDaysCard({
 						className="mt-0.5 size-5 shrink-0 text-[#a35f00] dark:text-[#ffd48a]"
 						aria-hidden="true"
 					/>
-					Čestitamo! Označio si {formatDay(passedAt)} da si položio. Dane učenja
-					više ne brojimo, a lekcije i vježba ostaju ti za ponavljanje.
+					Čestitamo! Ispit je označen kao položen {formatDay(passedAt)}. Dane
+					učenja više ne brojimo, a lekcije i vježba ostaju ti za ponavljanje.
 				</p>
 			)}
 

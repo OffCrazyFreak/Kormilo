@@ -61,4 +61,38 @@ describe("PracticeHub", () => {
 			areaGroups(course, "A").length,
 		);
 	});
+
+	it("hides the question count until an area is picked", async () => {
+		await renderWithProgress(() => <PracticeHub />, { targetLevel: "A" });
+
+		fireEvent.click(screen.getByRole("button", { name: /Po područjima/ }));
+
+		expect(screen.getByRole("radio", { name: "Sva" })).toBeTruthy();
+		expect(screen.getByText("Odaberi područje")).toBeTruthy();
+	});
+
+	it("drops a picked area that has no questions for the new level", async () => {
+		const onlyB = areaGroups(course, "B").find(
+			(group) => !areaGroups(course, "A").some((a) => a.id === group.id),
+		);
+
+		expect(onlyB).toBeDefined();
+
+		await renderWithProgress(() => <PracticeHub />, { targetLevel: "B" });
+
+		fireEvent.click(screen.getByRole("button", { name: /Po područjima/ }));
+
+		const areas = within(screen.getByRole("group", { name: "Područje" }));
+		const title = course.areas.find((area) => area.slug === onlyB?.id)?.title;
+
+		fireEvent.click(
+			areas.getByRole("radio", { name: new RegExp(title ?? "") }),
+		);
+		expect(screen.getByRole("link", { name: /Kreni/ })).toBeTruthy();
+
+		fireEvent.click(screen.getByRole("radio", { name: "Samo A" }));
+
+		expect(screen.queryByRole("link", { name: /Kreni/ })).toBeNull();
+		expect(screen.getByText("Odaberi područje")).toBeTruthy();
+	});
 });
