@@ -181,7 +181,7 @@ const lessons: ILesson[] = [
 		summary:
 			"Pašnjak, muški, zastavni, vrzni, sidreni uzao i osmica: kako se vežu i čemu služe.",
 		level: "common",
-		minutes: 8,
+		minutes: 9,
 		blocks: [
 			{
 				type: "text",
@@ -222,7 +222,10 @@ const lessons: ILesson[] = [
 						"Vrzni uzao",
 						"brzi vez za stup, ogradu ili bitvu; vješanje bokobrana",
 					],
-					["Sidreni uzao", "vezanje konopa za kolut (oko) sidra"],
+					[
+						"Sidreni uzao",
+						"vezanje konopa za kolut (oko) sidra ili za škopac sidrenog lanca",
+					],
 					[
 						"Osmica",
 						"zadebljanje na kraju da konop ne isklizne kroz koloturnik ili rupu",
@@ -241,6 +244,26 @@ const lessons: ILesson[] = [
 				level: "common",
 				markdown:
 					'Muški uzao vežeš ovako: desni kraj preko lijevog, pa lijevi preko desnog. Ako oba puta prebaciš isti kraj na istu stranu, dobiješ "ženski" uzao koji lako popusti. Vrzni uzao može skliznuti kad se opterećenje stalno mijenja, pa ga za duži vez osiguraj još jednim polu-uzlom.',
+			},
+			{
+				type: "visual",
+				level: "common",
+				visual: "knot-steps",
+				caption: "Sidreni uzao korak po korak",
+				props: { knot: "sidreni" },
+			},
+			{
+				type: "example",
+				level: "common",
+				title: "Sidreni uzao u četiri koraka",
+				markdown:
+					"1. Slobodni kraj provuci **dvaput** kroz kolut sidra ili škopac lanca. Drugi zavoj ostavi malo labav.\n2. Kraj prebaci preko stojećeg dijela i provuci ga **ispod oba zavoja**. To je prvi polu-uzao.\n3. Kraj još jednom obiđi oko stojećeg dijela i provuci ga kroz petlju koju si upravo napravio. To je drugi polu-uzao.\n4. Zategni, a kraj podveži tankim konopom uz stojeći dio, jer sidro ne odvezuješ svaki dan.\n\nUzao vježbaj uz voditelja tečaja, koji ti ga pokaže uživo.",
+			},
+			{
+				type: "source-note",
+				level: "common",
+				markdown:
+					"Stara skripta za ispit navodi osmicu, muški, zastavni, vrzni uzao, pašnjak, plutačni (za prsten plutače), sidreni i štipni uzao. Novija skripta (2025.) najviše ističe muški, pašnjak, vrzni i zastavni uzao.",
 			},
 			{
 				type: "remember",
@@ -268,7 +291,8 @@ const lessons: ILesson[] = [
 			"Muški uzao: dva konopa iste debljine.",
 			"Zastavni uzao: dva konopa različite debljine.",
 			"Vrzni uzao: brzi vez na stup ili bokobran.",
-			"Sidreni uzao: konop za sidro; osmica: kraj ne isklizne.",
+			"Sidreni uzao: dva zavoja kroz kolut sidra, dva polu-uzla, kraj podvezan.",
+			"Osmica: kraj ne isklizne.",
 		],
 		source: "original",
 	},
@@ -397,9 +421,9 @@ const lessons: ILesson[] = [
 		order: 7,
 		title: "Sidrenje",
 		summary:
-			"Gdje se sidriti, koliko lanca dati i kako provjeriti drži li sidro.",
+			"Gdje se sidriti, koliko teško sidro trebaš, koliko lanca dati i kako provjeriti drži li sidro.",
 		level: "B",
-		minutes: 6,
+		minutes: 7,
 		blocks: [
 			{
 				type: "text",
@@ -411,7 +435,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Koliko lanca ili konopa?** Po lijepom vremenu daj **3 do 4 puta** više od dubine. Kad puše ili očekuješ vjetar, daj još više.\n\nPrimjer: dubina 5 m znači 15 do 20 m lanca.\n\nMisli i na **krug zaokreta**: brodica se oko sidra okreće u krugu čiji je polumjer od sidra do krme. U tom krugu ne smije biti drugih plovila ni plićina.",
+					"**Koliko lanca ili konopa?** Po lijepom vremenu daj **3 do 4 puta** više od dubine. Kad puše, kad očekuješ vjetar ili ostaješ preko noći, daj još više.\n\nPrimjer: dubina 5 m znači 15 do 20 m lanca.\n\nMisli i na **krug zaokreta**: brodica se oko sidra okreće u krugu čiji je polumjer od sidra do krme. U tom krugu ne smije biti drugih plovila ni plićina.",
 			},
 			{
 				type: "example",
@@ -433,10 +457,31 @@ const lessons: ILesson[] = [
 					"Poznati tipovi sidara su **Danforth** (plosnato, s dva široka kraka, dobro u pijesku i mulju), **Hall** (pomični kraci, za veće brodove) i **mačak** (četiri kraka, za male brodice).",
 			},
 			{
+				type: "table",
+				level: "B",
+				caption:
+					"Najmanja masa sidra po duljini trupa (Pravilnik NN 13/20, Tablica 4.1.1-1)",
+				columns: ["Duljina trupa", "Glavno sidro", "Pomoćno sidro"],
+				rows: [
+					["3 m", "5 kg", "3 kg"],
+					["5 m", "7 kg", "4 kg"],
+					["6 m", "8 kg", "4 kg"],
+					["7 m", "9 kg", "4 kg"],
+					["8 m", "10 kg", "5 kg"],
+					["10 m", "13 kg", "6 kg"],
+				],
+			},
+			{
+				type: "text",
+				level: "B",
+				markdown:
+					"Tablica vrijedi za moderna sidra povećane sile držanja. Za **tradicionalno sidro** (na primjer s prečkom) masa mora biti **25% veća**. Propis računa na privremeno držanje brodice na sidru **u luci ili zaštićenom sidrištu**, a ne na nevrijeme daleko od obale.",
+			},
+			{
 				type: "source-note",
 				level: "B",
 				markdown:
-					'Stare skripte navode različito: "3 puta dubina", "3 do 4 puta", "oko 4 puta" ili "3 dubine plus duljina brodice". Za ispit reci **3 do 4 puta dubina po lijepom vremenu, više kad puše**.',
+					'Stare skripte navode različito: "3 puta dubina", "3 do 4 puta", "oko 4 puta", "najmanje 4 puta" ili "3 dubine plus duljina brodice". Za ispit reci **3 do 4 puta dubina po lijepom vremenu, više kad puše**. Strani priručnici traže 5 do 7 puta, ali to nije ispitni broj.\n\nStara skripta daje i neslužbeno pravilo "kilogram sidra po metru duljine do 7 m, za dulje još najmanje 30%". To je lakše od tablice u Pravilniku (za 7 m: 7 kg prema 9 kg), pa se drži tablice.\n\nBilješke s tečaja kažu da pijesak drži dobro samo po stabilnom, mirnom vremenu.',
 			},
 			{
 				type: "remember",
@@ -445,6 +490,7 @@ const lessons: ILesson[] = [
 				items: [
 					"Najbolje dno: mulj i pijesak. Najgore: kamen.",
 					"Lanac: 3 do 4 puta dubina, više po vjetru.",
+					"Masa sidra po Pravilniku: za 7 m glavno 9 kg, pomoćno 4 kg.",
 					"Prilaz uz vjetar ili struju, sidro se spušta, zatim krmom.",
 					"Nikad iznad kabela i cjevovoda.",
 				],
@@ -455,6 +501,7 @@ const lessons: ILesson[] = [
 		cheatSheet: [
 			"Dno: mulj i pijesak najbolji, kamen najgori.",
 			"Lanac 3 do 4 puta dubina, više kad puše.",
+			"Masa sidra: tablica u Pravilniku NN 13/20 (7 m: 9 kg), tradicionalno sidro +25%.",
 			"Krug zaokreta: polumjer od sidra do krme.",
 			"Prilaz pramcem u vjetar ili struju, sidro spustiti.",
 			"Zabranjeno iznad kabela i cjevovoda.",
@@ -467,9 +514,9 @@ const lessons: ILesson[] = [
 		order: 8,
 		title: "Plovidba po valovima i nevremenu",
 		summary:
-			"Kako postaviti brodicu prema valu i što napraviti prije nego te uhvati nevrijeme.",
+			"Kako postaviti brodicu prema valu, kako ući u luku s bočnim valom i što napraviti prije nego te uhvati nevrijeme.",
 		level: "B",
-		minutes: 4,
+		minutes: 5,
 		blocks: [
 			{
 				type: "text",
@@ -482,6 +529,25 @@ const lessons: ILesson[] = [
 				level: "B",
 				markdown:
 					"**Kako prema valu?** Primaj val i vjetar **u pramac, pod malim kutom** (otprilike do 30 stupnjeva lijevo ili desno od pramca). Uz to podesi brzinu tako da pramac ne udara silovito u svaki val.\n\n**Izbjegavaj val u bok.** Bočni val najlakše nagne i prevrne malu brodicu. Kad val dolazi u krmu, pazi da te ne zakrene bočno na val.",
+			},
+			{
+				type: "text",
+				level: "B",
+				markdown:
+					'**Ulaz u luku ili marinu s bočnim valom.** Ni tada ne dopuštaj da vjetar i val udaraju u bok. Ako je ulaz bočno na val, ne idi ravno, nego **cik-cak** ("bordižanjem"), tako da val stalno primaš koso.\n\nU luku ulaziš i iz nje izlaziš **najmanjom sigurnom brzinom** i paziš na konope koji plutaju oko drugih plovila i plutača, jer se mogu namotati na vijak.\n\nAko ostaneš bez motora, **zavlačno sidro** (platneni "padobran" bačen s pramca) drži pramac prema valu i usporava zanošenje.',
+			},
+			{
+				type: "example",
+				level: "B",
+				title: "Praktični savjet (nije ispitno gradivo)",
+				markdown:
+					"Iskusni nautičari savjetuju: bokobrane i konope pripremi **prije** ulaza, a ne u njemu. Pričekaj zatišje između nizova većih valova i tada uđi. Drži dovoljnu brzinu da brodica sluša kormilo.",
+			},
+			{
+				type: "source-note",
+				level: "B",
+				markdown:
+					"Skripte daju različit kut prema valu: jedna kaže do 30 stupnjeva od pramca, a starija 30 do 60 stupnjeva, nikako okomito na val. Obje se slažu da val ne smije udarati u bok. Za ispit je dovoljno: val koso u pramac, nikad u bok.",
 			},
 			{
 				type: "warning",
@@ -505,6 +571,7 @@ const lessons: ILesson[] = [
 			"Prije isplovljenja: prognoza.",
 			"Val u pramac pod malim kutom, uz smanjenu brzinu.",
 			"Izbjegavaj val u bok.",
+			"Ulaz u luku s bočnim valom: cik-cak, najmanja sigurna brzina.",
 			"Na znakove bure odmah u zaklon.",
 		],
 		source: "original",
