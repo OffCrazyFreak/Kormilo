@@ -84,7 +84,7 @@ export const FIELD_LABELS: Record<keyof ICallFields, string> = {
 export const CALL_SCRIPTS: Record<CallId, ICallScript> = {
 	mayday: {
 		name: "MAYDAY",
-		when: "Pogibelj: ljudi i plovilo su u neposrednoj životnoj opasnosti. Kanal 16, puna snaga.",
+		when: "Pogibelj: ljudima ili plovilu prijeti neposredna životna opasnost. Kanal 16, puna snaga.",
 		fields: ["vessel", "callSign", "position", "problem", "help", "people"],
 		steps: (f) => [
 			{

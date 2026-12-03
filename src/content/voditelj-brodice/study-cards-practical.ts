@@ -40,7 +40,7 @@ const studyCards: IStudyCard[] = [
 		prompt:
 			"Izbjegavanja sudara (jedrilica i tegljač - izbjegava jedrilica, zavjetrina i privjetrine, desni bok)",
 		answer:
-			"Tegljač koji je ograničen manevriranjem (svjetla crveno, bijelo, crveno) ima prednost pred jedrilicom, pa se jedrilica uklanja.\nDvije jedrilice: ako primaju vjetar u različite bokove, uklanja se ona kojoj vjetar puše slijeva. Ako primaju vjetar u isti bok, uklanja se ona u privjetrini (bliže vjetru). Stranu vjetra određuješ prema glavnom jedru: vjetar dolazi sa strane suprotne od one na kojoj je glavno jedro.\nKrižanje: uklanja se plovilo koje drugo ima s desne strane.",
+			"Tegljač koji je ograničen manevriranjem (svjetla crveno, bijelo, crveno) ima prednost pred jedrilicom, pa se jedrilica uklanja.\nDvije jedrilice: ako primaju vjetar u različite bokove, uklanja se ona kojoj vjetar puše slijeva. Ako primaju vjetar u isti bok, uklanja se ona u privjetrini (bliže vjetru). Stranu vjetra određuješ prema glavnom jedru: vjetar dolazi sa strane suprotne od one na kojoj je glavno jedro.\nKrižanje dvaju motornih plovila: uklanja se plovilo koje drugo ima s desne strane.",
 		ref: "Vježba 4",
 		source: "qa-doc-question",
 	},

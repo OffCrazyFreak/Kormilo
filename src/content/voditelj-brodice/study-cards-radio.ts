@@ -18,7 +18,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "MAYDAY poruka",
 		answer:
-			"MAYDAY šalješ samo kad su ljudi i plovilo u neposrednoj životnoj opasnosti. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.",
+			"MAYDAY šalješ samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti, na primjer i kad čovjek padne u more. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.",
 		ref: "Radio 2",
 		source: "qa-doc-question",
 	},
@@ -68,7 +68,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "GMDSS",
 		answer:
-			"GMDSS je svjetski pomorski sustav za pogibelj i sigurnost, u punoj primjeni od 01.02.1999. Povezuje satelitske i zemaljske veze.\nPodručja: A1 je domet VHF obalne postaje s DSC-om, A2 domet MF obalne postaje, A3 pokrivenost satelita Inmarsat, A4 sve ostalo (polarna područja). Hrvatsko more je područje A1.\nUz DSC na kanalu 70 tu su EPIRB i SART.",
+			"GMDSS je svjetski pomorski sustav za pogibelj i sigurnost, u punoj primjeni od 01.02.1999. Povezuje satelitske i zemaljske veze.\nPodručja: A1 je domet VHF obalne postaje s DSC-om, A2 domet MF obalne postaje, A3 je područje izvan A1 i A2 u dometu priznate satelitske službe koju brod ima na stanici (nekad samo Inmarsat, a od 01.01.2024. i druge priznate službe, na primjer Iridium), A4 je sve izvan A1, A2 i A3. Hrvatsko more je područje A1.\nUz DSC na kanalu 70 tu su EPIRB i SART.",
 		ref: "Radio 7",
 		source: "qa-doc-question",
 	},
