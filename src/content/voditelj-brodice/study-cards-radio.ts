@@ -8,7 +8,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Rad s VHF uređajem",
 		answer:
-			"Uključi uređaj tipkom Volume, nakon paljenja je na kanalu 16. Squelch okreni samo toliko da šum nestane, nikad do kraja jer gubiš slabe i daleke pozive.\nDok govoriš drži tipku PTT na mikrofonu, kad je pustiš slušaš. Prije poziva poslušaj je li kanal slobodan, govori polako, jasno i kratko.\nZa bliske razgovore koristi 1 W, a za pogibelj, žurnost i sigurnost punu snagu (25 W). U plovidbi drži VHF uključen na kanalu 16.",
+			"Uključi uređaj tipkom Volume, nakon paljenja je na kanalu 16. Squelch okreni samo toliko da šum nestane, nikad do kraja jer gubiš slabe i daleke pozive.\nDok govoriš drži tipku PTT na mikrofonu, kad je pustiš slušaš. Prije poziva poslušaj je li kanal slobodan, govori polako, jasno i kratko.\nZa bliske razgovore koristi 1 W, a za pogibelj, žurnost i sigurnost punu snagu (25 W). U plovidbi drži VHF uključen i slušaj kanal 16 (156,8 MHz). U luci VHF smiješ koristiti samo za lučke operacije, manevar i za pogibelj, žurnost i sigurnost.",
 		ref: "Radio 1",
 		source: "qa-doc-question",
 	},
@@ -18,7 +18,9 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "MAYDAY poruka",
 		answer:
-			"MAYDAY šalješ samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti, na primjer i kad čovjek padne u more. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.",
+			"MAYDAY šalješ samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti, na primjer i kad čovjek padne u more. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.\nMAYDAY RELAY šalješ kad si vidio ili čuo tuđu pogibelj, a plovilo u nevolji se samo ne može javiti. Dok traje akcija, postaja koja je vodi traži tišinu s SEELONCE MAYDAY, a ukida je s SEELONCE FEENEE.",
+		correction:
+			"Starije skripte i bilješke stavljaju čovjeka u moru pod PAN PAN. Skripta iz 2025. i ova aplikacija uče MAYDAY kad je osoba u neposrednoj opasnosti.",
 		ref: "Radio 2",
 		source: "qa-doc-question",
 	},
@@ -28,7 +30,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "PAN PAN poruka",
 		answer:
-			"PAN PAN je žurnost: ozbiljan problem, ali bez neposredne opasnosti za život, na primjer kvar motora, gubitak vijka ili kormila, manji požar, teška ozljeda ili bolest.\nIde na kanalu 16 istim redom kao MAYDAY: PAN PAN triput, svim postajama triput, ovdje i triput ime brodice, pozivni znak, pozicija, problem i pomoć koju trebaš. Kad se netko javi, prelazite na radni kanal.\nAko trebaš liječnički savjet, dodaj MEDICO i opiši osobu i stanje.",
+			"PAN PAN je žurnost: ozbiljan problem, ali bez neposredne opasnosti za život, na primjer kvar motora, gubitak vijka ili kormila, manji požar, teška ozljeda ili bolest.\nIde na kanalu 16 istim redom kao MAYDAY: PAN PAN triput, svim postajama triput, ovdje i triput ime brodice, pozivni znak, pozicija, problem i pomoć koju trebaš. Kad se netko javi, prelazi se na radni kanal.\nAko trebaš liječnički savjet, dodaj MEDICO i opiši osobu i stanje.",
 		ref: "Radio 3",
 		source: "qa-doc-question",
 	},
@@ -48,7 +50,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Rutinska komunikacija - pozivanje drugog broda",
 		answer:
-			"Prvo poslušaj je li kanal slobodan. Ime pozvane postaje reci do tri puta, pa ovdje i svoje ime, pa Prijem.\nPoziv na kanalu 16 smije trajati najviše jednu minutu, razgovor ide na dogovorenom radnom kanalu. Za marinu koristi kanal 17.\nPrijem (OVER) predaje riječ drugoj strani, a Gotovo (OUT) završava razgovor. Za bliske postaje koristi malu snagu (1 W).\nPrimjer: Luna, Luna, Luna, ovdje Galeb, Galeb. Prijem. Luna odgovara: Galeb, ovdje Luna. Prijeđi na kanal 72. Prijem.",
+			"Prvo poslušaj je li kanal slobodan. Ime pozvane postaje reci do tri puta, pa ovdje i svoje ime, pa Prijem.\nPoziv na kanalu 16 smije trajati najviše jednu minutu, razgovor ide na dogovorenom radnom kanalu. Dulje pozivanje je pomorski prekršaj: novčana kazna, a može ti se i oduzeti uvjerenje. Za marinu koristi kanal 17.\nPrijem (OVER) predaje riječ drugoj strani, a Gotovo (OUT) završava razgovor. Za bliske postaje koristi malu snagu (1 W).\nPrimjer: Luna, Luna, Luna, ovdje Galeb, Galeb. Prijem. Luna odgovara: Galeb, ovdje Luna. Prijeđi na kanal 72. Prijem.",
 		ref: "Radio 5",
 		source: "qa-doc-question",
 	},
@@ -68,7 +70,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "GMDSS",
 		answer:
-			"GMDSS je svjetski pomorski sustav za pogibelj i sigurnost, u punoj primjeni od 01.02.1999. Povezuje satelitske i zemaljske veze.\nPodručja: A1 je domet VHF obalne postaje s DSC-om, A2 domet MF obalne postaje, A3 je područje izvan A1 i A2 u dometu priznate satelitske službe koju brod ima na stanici (nekad samo Inmarsat, a od 01.01.2024. i druge priznate službe, na primjer Iridium), A4 je sve izvan A1, A2 i A3. Hrvatsko more je područje A1.\nUz DSC na kanalu 70 tu su EPIRB i SART.",
+			"GMDSS je svjetski pomorski sustav za pogibelj i sigurnost, u punoj primjeni od 01.02.1999. Povezuje satelitske i zemaljske veze.\nPodručja: A1 je domet VHF obalne postaje s kojom je moguće stalno DSC uzbunjivanje, A2 domet MF obalne postaje, A3 je područje izvan A1 i A2 u dometu priznate satelitske službe koju brod ima (Inmarsat otprilike od 70° sjeverno do 70° južno), A4 je sve izvan A1, A2 i A3 (polarna područja iznad 70° sjeverno i južno). Hrvatsko more je područje A1.\nUz DSC na kanalu 70 tu su EPIRB i SART.",
 		ref: "Radio 7",
 		source: "qa-doc-question",
 	},

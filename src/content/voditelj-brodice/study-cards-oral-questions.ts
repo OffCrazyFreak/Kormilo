@@ -8,7 +8,7 @@ const studyCards: IStudyCard[] = [
 		level: "common",
 		prompt: "Svjetla na brodu (po noći, naravno)",
 		answer:
-			"Jarbolno svjetlo je bijelo i svijetli 225°, krmeno je bijelo 135°, a bočna svijetle po 112,5°: desno zeleno, lijevo crveno.\nSprijeda vidiš jarbolno, crveno i zeleno. S desnog boka jarbolno i zeleno, s lijevog jarbolno i crveno, straga samo krmeno.\nVidiš oba bočna svjetla zajedno: plovilo ide ravno prema tebi. Vidiš samo bijelo krmeno: gledaš ga straga.\nMotorno plovilo kraće od 12 m nosi bočna i bijelo kružno, 12 do 50 m jarbolno, bočna i krmeno, a od 50 m i više dva jarbolna (stražnje više).\nJedrilica na jedra nosi bočna i krmeno, bez jarbolnog. Ispod 20 m smije trobojnu svjetiljku na vrhu jarbola.\nŽuto svjetlo iznad krmenog znači da plovilo nešto tegli.\nKružna svjetla jedno iznad drugog, odozgo prema dolje: dva crvena nesposoban za manevar, crveno-bijelo-crveno ograničen manevriranjem, tri crvena ograničen gazom, zeleno-bijelo koćar, crveno-bijelo ribar, bijelo-crveno peljar. Usidreno plovilo ima bijelo kružno svjetlo naprijed, a od 50 m još jedno straga, niže.\nTegljač nosi dva jarbolna svjetla u okomici (tri ako je teglj dulji od 200 m), bočna, krmeno i žuto svjetlo iznad krmenog.",
+			"Jarbolno svjetlo je bijelo i svijetli 225°, krmeno je bijelo 135°, a bočna svijetle po 112,5°: desno zeleno, lijevo crveno.\nSprijeda vidiš jarbolno, crveno i zeleno. S desnog boka jarbolno i zeleno, s lijevog jarbolno i crveno, straga samo krmeno.\nVidiš oba bočna svjetla zajedno: plovilo ide ravno prema tebi. Vidiš samo bijelo krmeno: gledaš ga straga.\nMotorna brodica kraća od 7 m i ne brža od 7 čvorova smije nositi samo bijelo kružno (bočna ako može). Motorno plovilo kraće od 12 m nosi bočna i bijelo kružno, 12 do 50 m jarbolno, bočna i krmeno, a od 50 m i više dva jarbolna (stražnje više).\nJedrilica na jedra nosi bočna i krmeno, bez jarbolnog. Ispod 20 m smije trobojnu svjetiljku na vrhu jarbola.\nŽuto svjetlo iznad krmenog znači da plovilo nešto tegli.\nKružna svjetla jedno iznad drugog, odozgo prema dolje: dva crvena nesposoban za manevar, crveno-bijelo-crveno ograničen manevriranjem, tri crvena ograničen gazom, zeleno-bijelo koćar, crveno-bijelo ribar, bijelo-crveno peljar. Usidreno plovilo ima bijelo kružno svjetlo naprijed, a od 50 m još jedno straga, niže. Nasukano nosi svjetla sidrenja i dva crvena kružna u okomici.\nTegljač nosi dva jarbolna svjetla u okomici (tri ako je teglj dulji od 200 m), bočna, krmeno i žuto svjetlo iznad krmenog.",
 		ref: "Usmeni 1",
 		source: "qa-doc-question",
 	},
@@ -19,7 +19,7 @@ const studyCards: IStudyCard[] = [
 		prompt:
 			"Izbjegavanje sudara na moru. Pravo prvenstva, jedrilica, brod, tegljač, ...",
 		answer:
-			"Redoslijed prednosti: nesposoban za manevar i ograničen manevriranjem, ribar koji lovi, jedrilica pod jedrima, motorno plovilo. Motorno plovilo se uklanja svima iznad sebe.\nTegljač nosi dva jarbolna svjetla u okomici i žuto iznad krmenog. Kad zbog tegla ne može manevrirati, pokazuje crveno, bijelo, crveno (ograničen manevriranjem) i tada mu se uklanjaju ribar, jedrilica i motorno plovilo.\nMotorno plovilo se uklanja jedrilici pod jedrima, osim kad jedrilica pretječe.\nPlovilo ograničeno gazom (tri crvena svjetla ili valjak) ne smiješ ometati.\nKrižanje dvaju motornih plovila: uklanja se plovilo koje drugo ima s desne strane. Protukurs: oba udesno. Pretjecanje: uklanja se plovilo koje pretječe.",
+			"Redoslijed prednosti: nesposoban za manevar i ograničen manevriranjem, ribar koji lovi, jedrilica pod jedrima, motorno plovilo. Motorno plovilo se uklanja svima iznad sebe.\nTegljač nosi dva jarbolna svjetla u okomici i žuto iznad krmenog. Kad zbog tegla ne može manevrirati, pokazuje crveno, bijelo, crveno (ograničen manevriranjem) i tada mu se uklanjaju ribar, jedrilica i motorno plovilo.\nMotorno plovilo se uklanja jedrilici pod jedrima, osim kad jedrilica pretječe.\nPlovilo ograničeno gazom (tri crvena svjetla ili valjak) ne smiješ ometati.\nKrižanje dvaju motornih plovila: uklanja se plovilo koje drugo ima s desne strane. Protukurs: oba udesno. Pretjecanje: uklanja se plovilo koje pretječe.\nDvije jedrilice: ako primaju vjetar u različite bokove, uklanja se ona kojoj vjetar puše slijeva. Ako u isti bok, uklanja se ona u privjetrini.\nPlovilo koje izlazi iz luke ima prednost pred onim koje ulazi.",
 		ref: "Usmeni 2",
 		source: "qa-doc-question",
 	},
@@ -30,6 +30,8 @@ const studyCards: IStudyCard[] = [
 		prompt: "Koliko blizu se smiješ približiti obali?",
 		answer:
 			"Ovisi o duljini plovila: kraće od 15 m ne bliže od 50 m, od 15 do 30 m ne bliže od 150 m, 30 m i dulje ne bliže od 300 m.\nGlisiranje samo dalje od 300 m. Uz ogradu uređenog kupališta plovilo kraće od 15 m drži 50 m, a sidriti se ne smije bliže od 150 m od prirodnog kupališta.\nBliže smiješ samo pri uplovljavanju u luku, ulasku na sidrište ili pristajanju, uz usporavanje. Do 300 m od obale najviše 8 čvorova.",
+		correction:
+			"Starije skripte daju udaljenost po vrsti plovila (brodovi 300 m, jahte 150 m, brodice 50 m) i do 150 m od obale najviše 5 čvorova. To je pravilnik iz 2013. Danas vrijedi NN 52/25: udaljenost po duljini plovila i do 300 m najviše 8 čvorova.",
 		ref: "Usmeni 3",
 		source: "qa-doc-question",
 	},
@@ -50,7 +52,7 @@ const studyCards: IStudyCard[] = [
 		prompt:
 			"Što signalizira plutača u moru žute ili narančaste boje (ronioca tj. podvodnog ribolovca).",
 		answer:
-			"Ispod nje je ronilac. Ronilac na površini vuče žuti ili narančasti balon promjera najmanje 30 cm.\nUspori i zaobiđi ga u širokom luku: ronilac je negdje ispod, a ne nužno točno ispod balona.",
+			"Ispod nje je ronilac. Na ispitu odgovori: žuti ili narančasti balon od najmanje 30 cm (skripte). Pravila o ronjenju traže da ronilac rekreativac mjesto ronjenja označi plutačom narančaste ili crvene boje, najmanje 30 cm, ili ronilačkom zastavicom (narančasti pravokutnik s bijelom dijagonalom ili zastava A), pa je narančasta sigurna po oba izvora. Noću plutača ima bljeskalicu vidljivu najmanje 300 m.\nUspori i drži najmanje 50 m od oznake: ronilac je negdje ispod, a ne nužno točno ispod balona.",
 		ref: "Usmeni 5",
 		source: "qa-doc-question",
 	},
@@ -61,7 +63,7 @@ const studyCards: IStudyCard[] = [
 		prompt:
 			"Dat će ti oznaku za svjetionik i trebaš mu je tumačiti (koja je boja svjetla, koliko daleko se vidi, te na kojoj je nadmorskoj visini). Tu trebaš objasniti oznake za svjetionike.",
 		answer:
-			"Redoslijed zapisa je boja, ritam, period (s), visina (m) i domet (M). Boje: B bijelo, C crveno, Z zeleno, Ž žuto.\nRitmovi: F stalno, Fl (Bl) bljesak, Oc (Pk) prekidno, Iso (Izo) svjetlo i tama jednako, LFl (DBl) dugi bljesak od najmanje 2 s, Q (K) brzi i VQ (VK) vrlo brzi bljeskovi.\nPrimjer: B C Bl(4) 10s 21m 15-10M. Svjetlo je bijelo i crveno (u različitim sektorima), bljeska u grupama od četiri, grupa se ponavlja svakih 10 s, svjetlo je 21 m iznad mora, a bijelo se vidi 15 milja, crveno 10 milja.\nPlovi u bijelom sektoru. Ako svjetlo promijeni boju, promijeni kurs i vrati se u bijelo.",
+			"Redoslijed zapisa je boja, ritam, period (s), visina (m) i domet (M). Boje: B bijelo, C crveno, Z zeleno, Ž žuto.\nRitmovi: F stalno, Fl (Bl) bljesak, Oc (Pk) prekidno, Iso (Izo) svjetlo i tama jednako, LFl (DBl) dugi bljesak od najmanje 2 s (bilješke za ispit kažu 3 s), Q (K) brzi i VQ (VK) vrlo brzi bljeskovi.\nPrimjer: B C Bl(4) 10s 21m 15-10M. Svjetlo je bijelo i crveno (u različitim sektorima), bljeska u grupama od četiri, grupa se ponavlja svakih 10 s, svjetlo je 21 m iznad mora, a bijelo se vidi 15 milja, crveno 10 milja.\nDrugi primjer: B Izo 4s 12m 6M je bijelo svjetlo, jednako svjetla i tame, period 4 s, 12 m iznad mora, domet 6 milja.\nPlovi u bijelom sektoru. Ako svjetlo promijeni boju, promijeni kurs i vrati se u bijelo. Pot je sektor zatamnjenja, u kojem se svjetlo ne vidi.",
 		ref: "Usmeni 6",
 		source: "qa-doc-question",
 	},
@@ -82,7 +84,7 @@ const studyCards: IStudyCard[] = [
 		prompt:
 			"Bilo je pitanja koja vrsta morskog dna je najpogodnija za sidrenje te koje sidro bi upotrijebili za to?",
 		answer:
-			"Mulj i pijesak su najbolje dno, jer se sidro lijepo ukopa. Šljunak drži slabije, dobro samo po mirnom vremenu. Kamen je najgore: sidro ne drži ili se zaglavi. Vrstu dna vidiš na karti po slovima M, P, Š, K.\nDanforth je plosnato sidro s dva široka kraka, dobro u pijesku i mulju. Hall ima pomične krake i ide na veće brodove. Mačak ima četiri kraka i ide na male brodice.",
+			"Mulj i pijesak su najbolje dno, jer se sidro lijepo ukopa (bilješke kažu da pijesak dobro drži samo po mirnom vremenu). Šljunak drži slabije, dobro samo po mirnom vremenu. Kamen je najgore: sidro ne drži ili se zaglavi. Vrstu dna vidiš na karti po slovima M, P, Š, K.\nDanforth je plosnato sidro s dva široka kraka, dobro u pijesku i mulju. Hall ima pomične krake i ide na veće brodove. Mačak ima četiri kraka i ide na male brodice.\nLanca ili konopa daj 3 do 4 puta dubinu po lijepom vremenu, više kad puše.",
 		ref: "Usmeni 8",
 		source: "qa-doc-question",
 	},
@@ -92,7 +94,9 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Koliko konopa moras imati na brodu?",
 		answer:
-			"Na svim područjima plovidbe najmanje 3 užeta za vez (svako najmanje 5 m) i uže za tegalj, uz sidro sa sidrenim užetom ili lancem.\nZa vez bokom koriste se pramčani, krmeni i špring.",
+			"Na svim područjima plovidbe najmanje 3 užeta za vez (svako najmanje 5 m) i uže za tegalj dugo 4 duljine brodice, uz sidro sa sidrenim užetom ili lancem.\nZa vez bokom koriste se pramčani, krmeni i špring.",
+		correction:
+			"Stara skripta (pravilnik iz 2001.) traži užad za vez od najmanje 10 m. Danas vrijedi najmanje 5 m.",
 		ref: "Usmeni 9",
 		source: "qa-doc-question",
 	},
@@ -102,7 +106,9 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Što je nužna oprema na brodu, a što je poželjno još imati?",
 		answer:
-			"Svugdje: sidro sa sidrenim užetom ili lancem, 3 užeta za vez i uže za tegalj, vodootporna svjetiljka, šibice ili upaljač, posuda za smeće.\nPrsluk za svaku osobu (IV do III). Kutija prve pomoći od IIIc, zvučno sredstvo od IIIb, kolut za spašavanje, GNSS, kompas, dalekozor i ažurirane karte od III. Rakete s padobranom, ručne buktinje i dimni signal u II i I.\nBrodica s ugrađenim motorom ima i posudu za otpadno ulje i upijač. Skuter ima sigurnosnu narukvicu.\nŠto je poželjno povrh obaveznog, naše lekcije ne navode. Točan popis za svoju brodicu provjeri u Pravilniku.",
+			"Obavezno svugdje: sidro sa sidrenim užetom ili lancem i rezervno uže ili lanac, bitva na pramcu (preko 6 m i na krmi), 3 užeta za vez od najmanje 5 m, uže za tegalj od 4 duljine brodice, vodootporna svjetiljka, 2 kutije šibica ili upaljač, kablić s ispolcem, posuda za smeće i navigacijska svjetla noću. Uz ugrađeni motor posuda za otpadno ulje i upijač, a u IV bez motora 2 vesla. Prsluk za svaku osobu.\nKutija prve pomoći od IIIc do III. Radarski reflektor od IIIc, ako si brži od 20 čvorova ili ploviš noću ili u smanjenoj vidljivosti. Od IIIb rezervno sidro i zvučno sredstvo. Od IIIa kormilarenje u nuždi (jedrilica ili jedan ugrađeni motor). Od III kolut za spašavanje, GNSS, osvijetljeni kompas, dalekozor, ažurirane karte, pribor za rad na karti, Peljar za male brodove i popis svjetala i signala za maglu.\nTek u II i I: splav, VHF DSC, prsluk sa zviždaljkom i svjetlom, 3 rakete s padobranom, 3 ručne buktinje i dimni signal. Samo u I: EPIRB.\nDetektor CO treba brodica s potpalubnim prostorom za boravak ili zatvorenom kuhinjom. Skuter: sigurnosna narukvica, a svi na njemu nose prsluk i kacigu. Otvorene brodice i gumenjaci brži od 20 čvorova također trebaju narukvicu.\nPoželjno povrh obaveznog (savjet s tečaja, ne propis): rezervno sidro i u IV i IIIc, 2 vesla ili pomoćni motor, čaklja (mezomarinero), kanta s rezervnim gorivom, dovoljno pitke vode, kaciga i zviždaljka.",
+		correction:
+			"Starije skripte navode opremu po duljini brodice, prema starom pravilniku (NN 77/01). Danas oprema ovisi o području plovidbe (NN 13/20 i NN 52/20).",
 		ref: "Usmeni 10",
 		source: "qa-doc-question",
 	},
@@ -122,7 +128,9 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Simuliraj mi pravilno javljanje u slučaju opasnosti...",
 		answer:
-			"MAYDAY šalješ samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti, na primjer i kad čovjek padne u more. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.\nPrimjer: MAYDAY, MAYDAY, MAYDAY. Ovdje brodica Galeb, Galeb, Galeb, pozivni znak Nove Najn Alfa Biso Tu Okto Eit Una Uan Sete Seven. MAYDAY, brodica Galeb, 9A2817. Pozicija 43 stupnja 20 minuta sjever, 016 stupnjeva 18 minuta istok. Požar u prostoru motora, ne možemo ga ugasiti. Trebamo hitnu pomoć. Na brodici su četiri osobe. Prijem.",
+			"MAYDAY šalješ samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti, na primjer i kad čovjek padne u more. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.\nMAYDAY RELAY šalješ kad si vidio ili čuo tuđu pogibelj, a plovilo u nevolji se samo ne može javiti. Dok traje akcija, postaja koja je vodi traži tišinu s SEELONCE MAYDAY, a ukida je s SEELONCE FEENEE.\nPrimjer: MAYDAY, MAYDAY, MAYDAY. Ovdje brodica Galeb, Galeb, Galeb, pozivni znak Nove Najn Alfa Biso Tu Okto Eit Una Uan Sete Seven. MAYDAY, brodica Galeb, 9A2817. Pozicija 43 stupnja 20 minuta sjever, 016 stupnjeva 18 minuta istok. Požar u prostoru motora, ne možemo ga ugasiti. Trebamo hitnu pomoć. Na brodici su četiri osobe. Prijem.",
+		correction:
+			"Starije skripte i bilješke stavljaju čovjeka u moru pod PAN PAN. Skripta iz 2025. i ova aplikacija uče MAYDAY kad je osoba u neposrednoj opasnosti.",
 		ref: "Usmeni 12",
 		source: "qa-doc-question",
 	},
@@ -152,7 +160,7 @@ const studyCards: IStudyCard[] = [
 		level: "common",
 		prompt: "Konop za vježbanje čvorova nisam čuo da pitaju. Ikad.",
 		answer:
-			"To je iskustvo jednog kandidata. Ispitivači ipak mogu tražiti uzao, pa na ispitu ćeš vjerojatno vezati jedan ili dva, najčešće pašnjak.\nPašnjak je čvrsta omča na kraju konopa koja se ne steže, za vez na bitvu i za spašavanje osobe.\nVežeš ga ovako: na stojećem dijelu napravi malu petlju, slobodni kraj provuci kroz petlju odozdo, obiđi njime stojeći dio sa stražnje strane i vrati ga natrag kroz istu petlju pa zategni. Pomoć za pamćenje: zec izađe iz rupe, obiđe drvo i vrati se u rupu.",
+			"To je iskustvo jednog kandidata. Ispitivači ipak mogu tražiti uzao, pa na ispitu ćeš vjerojatno vezati jedan ili dva, najčešće pašnjak. Skripte za ispit navode muški, zastavni, vrzni, pašnjak, osmicu i sidreni uzao.\nPašnjak je čvrsta omča na kraju konopa koja se ne steže, za vez na bitvu i za spašavanje osobe.\nVežeš ga ovako: na stojećem dijelu napravi malu petlju, slobodni kraj provuci kroz petlju odozdo, obiđi njime stojeći dio sa stražnje strane i vrati ga natrag kroz istu petlju pa zategni. Pomoć za pamćenje: zec izađe iz rupe, obiđe drvo i vrati se u rupu.",
 		ref: "Usmeni 15",
 		source: "qa-doc-question",
 	},
@@ -172,7 +180,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Određivanje azimuta (dovoljno je bilo pokazati princip)",
 		answer:
-			"Azimut je kut od sjevera do objekta. Na karti ga čitaš istim postupkom kao kurs: dva trokuta prenesi crtu do središta najbliže ruže i očitaj kut na rubu ruže.\nKompasni azimut prvo ispravi za devijaciju i varijaciju, pa tek onda crtaj, i to kao crtu od objekta. Dva istovremena azimuta na dva objekta daju poziciju u sjecištu crta, a najbolje je kad se crte sijeku blizu pravog kuta.",
+			"Azimut je kut od sjevera do objekta. Na karti ga čitaš istim postupkom kao kurs: dva trokuta prenesi crtu do središta najbliže ruže i očitaj kut na rubu ruže.\nKompasni azimut prvo ispravi za devijaciju i varijaciju, pa tek onda crtaj, i to kao crtu od objekta. Dva istovremena azimuta na dva objekta daju poziciju u sjecištu crta, a najbolje je kad se crte sijeku blizu pravog kuta.\nDrugi način je pramčani kut: objekt izmjeriš pod 45° od pramca, pa kad je po boku (90°). Put prijeđen između ta dva mjerenja jednak je udaljenosti od objekta po boku.",
 		ref: "Usmeni 17",
 		source: "qa-doc-question",
 	},
@@ -194,7 +202,7 @@ const studyCards: IStudyCard[] = [
 		prompt:
 			"Situacija je sljedeća: Motor se pokvari i ugasi. Što ćeš napraviti?",
 		answer:
-			"Prvo pazi da te vjetar ili struja ne nose na obalu ili hrid, i ako je dovoljno plitko, usidri se. Zatim mirno traži kvar: provjeri redom gorivo, dovod goriva, ulje, hlađenje, akumulator i je li vijak slobodan.\nAko ne možeš pokrenuti motor, a nema neposredne opasnosti za ljude, javi PAN PAN na kanalu 16: pozicija, kvar i traženu pomoć (na primjer tegalj), broj osoba.",
+			"Prvo pazi da te vjetar ili struja ne nose na obalu ili hrid, i ako je dovoljno plitko, usidri se. Zatim mirno traži kvar: provjeri redom gorivo, dovod goriva, ulje, hlađenje, akumulator i je li vijak slobodan.\nAko ne možeš pokrenuti motor, a nema neposredne opasnosti za ljude, javi PAN PAN na kanalu 16: pozicija, kvar i traženu pomoć (na primjer tegalj), broj osoba.\nAko je preduboko za sidro, a nosi te val, zavlačno sidro drži pramac prema valu i usporava zanošenje.",
 		ref: "Usmeni 19",
 		source: "qa-doc-question",
 	},
@@ -235,7 +243,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: 'Što sve mora imati "brodski cockpit"? Nabrojati sve oko kormila.',
 		answer:
-			"Dokument ne daje popis, pa ovo je sastavljeno iz lekcija.\nOko kormila: kormilo, ručica mjenjača (prije paljenja u leru), sigurnosna vrpca na vanbrodskom motoru, instrumenti motora i VHF postaja nadohvat ruke s mjesta upravljanja.\nInstrumenti: manometar (tlak ulja), termometar, brojač okretaja, voltmetar, ampermetar i nivokaz goriva.\nUz to magnetski kompas s nemagnetskim kotlom, kardanskim ovjesom, pramčanicom i rasvjetom. Mobitel i željezo drži dalje od kompasa.",
+			"Dokument ne daje popis, pa ovo je sastavljeno iz lekcija.\nOko kormila: kormilo, ručica mjenjača (prije paljenja u leru), sigurnosna vrpca (uređaj za automatsko zaustavljanje) na vanbrodskom motoru, instrumenti motora i VHF postaja nadohvat ruke s mjesta upravljanja.\nInstrumenti: manometar (tlak ulja), termometar, brojač okretaja, voltmetar, ampermetar i nivokaz goriva. Neki sažeci navode normalno oko 3 bara tlaka ulja i 60 do 80 °C, a točne vrijednosti piše u uputi motora.\nOd područja IIIa jedrilica ili brodica s jednim ugrađenim motorom mora imati i uređaj za kormilarenje u nuždi.\nUz to magnetski kompas s nemagnetskim kotlom, kardanskim ovjesom, pramčanicom i rasvjetom. Mobitel i željezo drži dalje od kompasa.",
 		ref: "Usmeni 23",
 		source: "qa-doc-question",
 	},
