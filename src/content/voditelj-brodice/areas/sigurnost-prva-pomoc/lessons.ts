@@ -9,7 +9,7 @@ const lessons: ILesson[] = [
 		summary:
 			"Što brodica za osobne potrebe mora imati i kako se popis mijenja s udaljenošću od obale.",
 		level: "B",
-		minutes: 6,
+		minutes: 8,
 		blocks: [
 			{
 				type: "text",
@@ -23,22 +23,66 @@ const lessons: ILesson[] = [
 				caption: "Izbor iz popisa za brodicu za osobne potrebe",
 				columns: ["Oprema", "Gdje se traži"],
 				rows: [
-					["Sidro sa sidrenim užetom ili lancem", "sva područja"],
-					["3 užeta za vez (najmanje 5 m) i uže za tegalj", "sva područja"],
-					["Vodootporna svjetiljka, šibice ili upaljač", "sva područja"],
+					[
+						"Sidro sa sidrenim užetom ili lancem, rezervno uže ili lanac",
+						"sva područja",
+					],
+					["Bitva na pramcu, a preko 6 m i bitva na krmi", "sva područja"],
+					[
+						"3 užeta za vez (duljine kao brodica, a ne manje od 5 m) i uže za tegalj (4 duljine brodice)",
+						"sva područja",
+					],
+					[
+						"Vodootporna svjetiljka, 2 kutije šibica ili upaljač",
+						"sva područja",
+					],
+					["Kablić s ispolcem, posuda za smeće", "sva područja"],
+					[
+						"Navigacijska svjetla",
+						"sva područja, noću i u smanjenoj vidljivosti",
+					],
+					["2 vesla", "IV, za brodicu bez motora"],
 					["Prsluk za svaku osobu", "IV do III"],
 					["Kutija prve pomoći", "IIIc do III"],
-					["Sredstvo za zvučno oglašavanje", "od IIIb dalje"],
+					[
+						"Radarski reflektor",
+						"od IIIc dalje, ako je brža od 20 čvorova ili plovi noću ili u smanjenoj vidljivosti",
+					],
+					["Rezervno sidro, sredstvo za zvučno oglašavanje", "od IIIb dalje"],
+					[
+						"Kormilarenje u nuždi (jedrilica ili jedan ugrađeni motor)",
+						"od IIIa dalje",
+					],
 					["Kolut za spašavanje", "od III dalje"],
-					["GNSS, kompas, dalekozor, ažurirane karte", "od III dalje"],
-					["Rakete s padobranom, ručne buktinje, dimni signal", "II i I"],
+					[
+						"GNSS, osvijetljeni kompas, dalekozor, ažurirane karte, pribor za rad na karti",
+						"od III dalje",
+					],
+					[
+						"Peljar za male brodove, popis svjetala i signala za maglu",
+						"od III dalje",
+					],
+					[
+						"Splav za spašavanje ili pomoćna brodica",
+						"II i I (brodica za gospodarske namjene: III, II i I)",
+					],
+					[
+						"VHF DSC postaja (brodica građena prije 1. srpnja 2006. smije imati običan VHF dok ne ugrađuje novu postaju)",
+						"II i I",
+					],
+					["Prsluk sa zviždaljkom i svjetlom", "II i I"],
+					[
+						"3 rakete s padobranom, 3 ručne buktinje, dimni signal (1 u II, 2 u I)",
+						"II i I",
+					],
+					["Satelitska EPIRB plutača", "samo I"],
 				],
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"Brodica s ugrađenim motorom mora imati i **posudu za otpadno ulje** i sredstvo za upijanje ulja. Svaka brodica treba **posudu za smeće**.\n\n**Skuter:** sigurnosna narukvica (prekidač motora na užetu oko ruke), a svi na njemu nose **prsluk i kacigu**. Otvorene brodice i gumenjaci brži od **20 čvorova** također moraju imati sigurnosnu narukvicu, i voditelj je mora nositi pričvršćenu na sebe.",
+					'Brodica s ugrađenim motorom mora imati i **posudu za otpadno ulje** i sredstvo za upijanje ulja. Svaka brodica treba **posudu za smeće**. **Detektor ugljičnog monoksida (CO)** tablica traži uz napomenu "vidjeti točke 4.1.23 do 4.1.30". Te točke pišu za brodice za gospodarske namjene: drvenu brodicu s potpalubnim prostorom za putnike ili posadu, brodicu od drugog materijala s benzinskim motorom ispod palube i svaku brodicu s potpalubnom kuhinjom s plinskom instalacijom. Detektor ide u kabine za spavanje, kuhinju sa sudoperom i zatvoreni zahod. Za brodicu za osobne potrebe tablica upućuje na iste točke.\n\n**Aparat za gašenje:** brodica s nastambom treba prijenosni aparat od najmanje 1 kg praha, 3 kg CO2 ili 1,8 l pjene. Otvorena brodica s izvanbrodskim benzinskim motorom jačim od 25 kW na krmenom zrcalu i prijenosnim spremnikom goriva na otvorenom treba aparat od najmanje 2 kg praha, 5 kg CO2 ili 1,8 l pjene, u svim područjima.\n\n**Skuter:** sigurnosna narukvica (prekidač motora na užetu oko ruke), a svi na njemu nose **prsluk i kacigu**. Otvorene brodice i gumenjaci brži od **20 čvorova** također moraju imati sigurnosnu narukvicu, i voditelj je mora nositi pričvršćenu na sebe.',
 			},
 			{
 				type: "warning",
@@ -50,7 +94,20 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Stara skripta s pitanjima i odgovorima kaže da kutija prve pomoći ne treba u IV i IIIc i da zvučno sredstvo treba u IIIa i IIIb. Tablica u Pravilniku (NN 13/20) traži kutiju prve pomoći od IIIc do III, a zvučno sredstvo od IIIb dalje.",
+					"Stara skripta s pitanjima i odgovorima kaže da kutija prve pomoći ne treba u IV i IIIc i da zvučno sredstvo treba u IIIa i IIIb. Tablica u Pravilniku (NN 13/20) traži kutiju prve pomoći od IIIc do III, a zvučno sredstvo od IIIb dalje.\n\nStarije skripte dijele opremu po **duljini brodice**, prema starom Pravilniku (NN 77/01): od 5 do 7 m dodaju vatrogasni aparat, kutiju prve pomoći, sjekiru, kartu i 3 crvene ručne buktinje, a preko 7 m još 2 navigacijska trokuta, šestar, Peljar Jadranskog mora, Popis svjetionika, zvučno sredstvo i 6 ručnih buktinja. Danas popis ovisi o **području plovidbe**, kako piše u tablici gore.",
+			},
+			{
+				type: "remember",
+				level: "B",
+				title: "Poželjno povrh obaveznog (savjet s tečaja, ne propis)",
+				items: [
+					"Rezervno sidro i u IV i IIIc, gdje ga propis ne traži.",
+					"2 vesla ili pomoćni motor i kad imaš motor.",
+					"Čaklja (mezomarinero).",
+					"Kanta s rezervnim gorivom.",
+					"Dovoljno pitke vode.",
+					"Kaciga i zviždaljka.",
+				],
 			},
 			{
 				type: "remember",
@@ -68,7 +125,8 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Oprema ovisi o namjeni i području plovidbe.",
-			"Svugdje: sidro, 3 užeta za vez, uže za tegalj, svjetiljka, šibice.",
+			"Svugdje: sidro, 3 užeta za vez, uže za tegalj, svjetiljka, šibice, kablić, posuda za smeće.",
+			"Rezervno sidro i zvučno sredstvo od IIIb; splav i VHF DSC u II i I (stare brodice prije 1. srpnja 2006. i obični VHF); EPIRB samo u I.",
 			"Prsluk za svaku osobu; kutija prve pomoći od IIIc.",
 			"Od III: kolut, GNSS, kompas, dalekozor, karte.",
 			"Skuter: narukvica, prsluk i kaciga.",

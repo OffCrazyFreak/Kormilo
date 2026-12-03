@@ -10,6 +10,10 @@ Course content is typed data in `src/content/`, so adding a topic needs no new U
 
 Every lesson, block and question has a `level` (`A`, `B` or `common`) and a `source` (`original` or `qa-doc`), so imported material can be found and removed later. A study card has a `source` of `qa-doc` (question and answer from the document) or `qa-doc-question` (question from the document, answer ours). The learner sees the source as a badge: "Naše pitanje", "Iz dokumenta" or "Pitanje iz dokumenta, odgovor naš" (`components/custom/content/content-source-badge.tsx`). Questions show it in practice, in the review of mistakes, in the exam review and in lesson checks, and never in a running exam. Cards show it on both sides.
 
+## Where the facts come from
+
+Current law beats the scripts, and the newest script (Diverso Impex 2025) beats the older ones (Motobajs, Nika Nautika). The law the content follows: Pravilnik o sigurnosti pomorske plovidbe (NN 52/25, amended by NN 40/26), Pravilnik o brodicama, čamcima i jahtama (NN 13/20, 52/20) and the Pomorski zakonik. When a script still teaches the old rule, the lesson says so in a `source-note` block and the card in its `correction`. In December 2026 all 116 cards were compared with the three scripts, the owner's notes and the lessons, and the gaps found were filled (flags, anchor weight, anchor knot, harbour entry in a beam sea, equipment by navigation area, sea zones, simplex and duplex, chart symbols, the 70 m mooring distance). Re-check the two Pravilnici on Narodne novine before every release, because a rule change turns a lesson wrong without any code change.
+
 ## Mock exam format
 
 The real exam is oral and has no official question count, so the app runs its own simulation, set in `examFormats` of the course:

@@ -178,21 +178,23 @@ export const KNOTS: Record<KnotId, IKnot> = {
 		steps: [
 			{
 				caption:
-					"Provuci kraj kroz kolut sidra dvaput, da napraviš dva zavoja.",
+					"Provuci kraj kroz kolut sidra dvaput, a drugi zavoj ostavi malo labav.",
 				ropes: [
 					r("M120 190 V90 C120 60 150 50 150 30 C150 14 124 14 120 30"),
 					r("M128 190 V96 C128 66 160 52 158 30", "active"),
 				],
 			},
 			{
-				caption: "Kraj obiđi oko stojećeg dijela i provuci ga kroz oba zavoja.",
+				caption:
+					"Kraj prebaci preko stojećeg dijela i provuci ga ispod oba zavoja: prvi polu-uzao.",
 				ropes: [
 					r("M120 190 V90 C120 60 150 50 150 30 C150 14 124 14 120 30"),
 					r("M158 30 C160 70 90 80 100 110 C106 126 140 120 136 96", "active"),
 				],
 			},
 			{
-				caption: "Dodaj jedan polu-uzao oko stojećeg dijela i zategni.",
+				caption:
+					"Obiđi stojeći dio i provuci kraj kroz petlju: drugi polu-uzao. Zategni i podveži kraj.",
 				ropes: [
 					r("M120 190 V90 C120 60 150 50 150 30 C150 14 124 14 120 30"),
 					r("M158 30 C160 70 90 80 100 110 C106 126 140 120 136 96"),
