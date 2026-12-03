@@ -31,6 +31,7 @@ describe("OralRounds", () => {
 			throw new Error("The course needs a radio card");
 		}
 
+		const deck = deckCards(course, "B", "radiotelefonija");
 		const { store } = await renderWithProgress(
 			() => <OralRounds deck="radiotelefonija" />,
 			{ targetLevel: "B" },
@@ -47,6 +48,14 @@ describe("OralRounds", () => {
 		fireEvent.click(screen.getByRole("button", { name: "Nisam znao" }));
 
 		expect(store.getSnapshot().cardBoxes[card.id]?.box).toBe(1);
+
+		// The rest of the deck is known, so only the missed card comes round again.
+		for (let index = 1; index < deck.length; index++) {
+			fireEvent.click(screen.getByRole("button", { name: "Prikaži odgovor" }));
+			later();
+			fireEvent.click(screen.getByRole("button", { name: "Znao sam" }));
+		}
+
 		expect(screen.getByText("Još 1 kartica za ponoviti")).toBeTruthy();
 
 		fireEvent.click(screen.getByRole("button", { name: "Ponovi 1 karticu" }));

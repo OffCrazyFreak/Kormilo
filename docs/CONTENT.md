@@ -4,11 +4,11 @@ Course content is typed data in `src/content/`, so adding a topic needs no new U
 
 ## Files
 
-- `types.ts`: the content schema (`IArea`, `ILesson` with its blocks, `IQuestion`, `IStudyCard`, `Level`, `VisualId`). Biome formatting is switched off for this file in `biome.json`, because it is kept byte-identical to the shared schema it was copied from.
+- `types.ts`: the content schema (`IArea`, `ILesson` with its blocks, `IQuestion`, `IStudyCard`, `Level`, `VisualId`). Biome formatting is switched off for this file in `biome.json`, because it started as a copy of the shared schema; it has since gained `StudyCardSource`.
 - `course-types.ts`: `ICourse` (with `introLessonSlug`, the lesson shown on its own), the two mock exam formats and `ExamLevel` (`A` or `B`).
-- `voditelj-brodice/`: the first course. `index.ts` exports one `ICourse` built from `areas/<slug>/{area,lessons,questions}.ts`, `lecture-0.ts` (lesson `kako-do-dozvole`, always first) and `study-cards.ts` (the owner's question and answer document, imported as written, with `correction` where the old wording is wrong).
+- `voditelj-brodice/`: the first course. `index.ts` exports one `ICourse` built from `areas/<slug>/{area,lessons,questions}.ts`, `lecture-0.ts` (lesson `kako-do-dozvole`, always first) and the study cards from the owner's question and answer document. `study-cards.ts` holds pages 1 to 5 (question and answer as written, with `correction` where the old wording is wrong). `study-cards-topics.ts`, `study-cards-oral-questions.ts`, `study-cards-practical.ts` and `study-cards-radio.ts` hold the lists on pages 6 to 8: the questions are the document's words, the answers are ours, written from our lessons, with `correction` where the document is out of date. The closing tip of the document is quoted at the end of Lekcija 0.
 
-Every lesson, block and question has a `level` (`A`, `B` or `common`) and a `source` (`original` or `qa-doc`), so imported material can be found and removed later.
+Every lesson, block and question has a `level` (`A`, `B` or `common`) and a `source` (`original` or `qa-doc`), so imported material can be found and removed later. A study card has a `source` of `qa-doc` (question and answer from the document) or `qa-doc-question` (question from the document, answer ours). The learner sees the source as a badge: "Naše pitanje", "Iz dokumenta" or "Pitanje iz dokumenta, odgovor naš" (`components/custom/content/content-source-badge.tsx`). Questions show it in practice, in the review of mistakes, in the exam review and in lesson checks, and never in a running exam. Cards show it on both sides.
 
 ## Mock exam format
 
