@@ -9,71 +9,413 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/_app'
+import { Route as SiteRouteImport } from './routes/_site'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AppAuthedRouteImport } from './routes/_app/_authed'
+import { Route as AppNapredakRouteImport } from './routes/_app/napredak'
+import { Route as AppPocetnaRouteImport } from './routes/_app/pocetna'
+import { Route as SiteIndexRouteImport } from './routes/_site/index'
+import { Route as SitePrivatnostRouteImport } from './routes/_site/privatnost'
+import { Route as SiteUvjetiRouteImport } from './routes/_site/uvjeti'
+import { Route as SiteVizualiRouteImport } from './routes/_site/vizuali'
+import { Route as AppAuthedRacunRouteImport } from './routes/_app/_authed/racun'
+import { Route as AppIspitIndexRouteImport } from './routes/_app/ispit/index'
+import { Route as AppIspitSessionIdRouteImport } from './routes/_app/ispit/$sessionId'
+import { Route as AppIspitPovijestRouteImport } from './routes/_app/ispit/povijest'
+import { Route as AppUcenjeIndexRouteImport } from './routes/_app/ucenje/index'
+import { Route as AppVjezbaIndexRouteImport } from './routes/_app/vjezba/index'
+import { Route as AppVjezbaSerijaRouteImport } from './routes/_app/vjezba/serija'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as AppIspitRezultatSessionIdRouteImport } from './routes/_app/ispit/rezultat/$sessionId'
+import { Route as AppUcenjeAreaIndexRouteImport } from './routes/_app/ucenje/$area/index'
+import { Route as AppUcenjeAreaLessonRouteImport } from './routes/_app/ucenje/$area/$lesson'
+import { Route as AppVjezbaUsmenoIndexRouteImport } from './routes/_app/vjezba/usmeno/index'
+import { Route as AppVjezbaUsmenoDeckRouteImport } from './routes/_app/vjezba/usmeno/$deck'
 
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+const AppRoute = AppRouteImport.update({
+  id: '/_app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
+const SiteRoute = SiteRouteImport.update({
+  id: '/_site',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppAuthedRoute = AppAuthedRouteImport.update({
+  id: '/_authed',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNapredakRoute = AppNapredakRouteImport.update({
+  id: '/napredak',
+  path: '/napredak',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPocetnaRoute = AppPocetnaRouteImport.update({
+  id: '/pocetna',
+  path: '/pocetna',
+  getParentRoute: () => AppRoute,
+} as any)
+const SiteIndexRoute = SiteIndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => SiteRoute,
+} as any)
+const SitePrivatnostRoute = SitePrivatnostRouteImport.update({
+  id: '/privatnost',
+  path: '/privatnost',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteUvjetiRoute = SiteUvjetiRouteImport.update({
+  id: '/uvjeti',
+  path: '/uvjeti',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SiteVizualiRoute = SiteVizualiRouteImport.update({
+  id: '/vizuali',
+  path: '/vizuali',
+  getParentRoute: () => SiteRoute,
+} as any)
+const AppAuthedRacunRoute = AppAuthedRacunRouteImport.update({
+  id: '/racun',
+  path: '/racun',
+  getParentRoute: () => AppAuthedRoute,
+} as any)
+const AppIspitIndexRoute = AppIspitIndexRouteImport.update({
+  id: '/ispit/',
+  path: '/ispit/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppIspitSessionIdRoute = AppIspitSessionIdRouteImport.update({
+  id: '/ispit/$sessionId',
+  path: '/ispit/$sessionId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppIspitPovijestRoute = AppIspitPovijestRouteImport.update({
+  id: '/ispit/povijest',
+  path: '/ispit/povijest',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppUcenjeIndexRoute = AppUcenjeIndexRouteImport.update({
+  id: '/ucenje/',
+  path: '/ucenje/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppVjezbaIndexRoute = AppVjezbaIndexRouteImport.update({
+  id: '/vjezba/',
+  path: '/vjezba/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppVjezbaSerijaRoute = AppVjezbaSerijaRouteImport.update({
+  id: '/vjezba/serija',
+  path: '/vjezba/serija',
+  getParentRoute: () => AppRoute,
 } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppIspitRezultatSessionIdRoute =
+  AppIspitRezultatSessionIdRouteImport.update({
+    id: '/ispit/rezultat/$sessionId',
+    path: '/ispit/rezultat/$sessionId',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppUcenjeAreaIndexRoute = AppUcenjeAreaIndexRouteImport.update({
+  id: '/ucenje/$area/',
+  path: '/ucenje/$area/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppUcenjeAreaLessonRoute = AppUcenjeAreaLessonRouteImport.update({
+  id: '/ucenje/$area/$lesson',
+  path: '/ucenje/$area/$lesson',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppVjezbaUsmenoIndexRoute = AppVjezbaUsmenoIndexRouteImport.update({
+  id: '/vjezba/usmeno/',
+  path: '/vjezba/usmeno/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppVjezbaUsmenoDeckRoute = AppVjezbaUsmenoDeckRouteImport.update({
+  id: '/vjezba/usmeno/$deck',
+  path: '/vjezba/usmeno/$deck',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/': typeof SiteIndexRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/napredak': typeof AppNapredakRoute
+  '/pocetna': typeof AppPocetnaRoute
+  '/privatnost': typeof SitePrivatnostRoute
+  '/uvjeti': typeof SiteUvjetiRoute
+  '/vizuali': typeof SiteVizualiRoute
+  '/racun': typeof AppAuthedRacunRoute
+  '/ispit/$sessionId': typeof AppIspitSessionIdRoute
+  '/ispit/povijest': typeof AppIspitPovijestRoute
+  '/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/ispit/': typeof AppIspitIndexRoute
+  '/ucenje/': typeof AppUcenjeIndexRoute
+  '/vjezba/': typeof AppVjezbaIndexRoute
+  '/ispit/rezultat/$sessionId': typeof AppIspitRezultatSessionIdRoute
+  '/ucenje/$area/$lesson': typeof AppUcenjeAreaLessonRoute
+  '/vjezba/usmeno/$deck': typeof AppVjezbaUsmenoDeckRoute
+  '/ucenje/$area/': typeof AppUcenjeAreaIndexRoute
+  '/vjezba/usmeno/': typeof AppVjezbaUsmenoIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/': typeof SiteIndexRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/napredak': typeof AppNapredakRoute
+  '/pocetna': typeof AppPocetnaRoute
+  '/privatnost': typeof SitePrivatnostRoute
+  '/uvjeti': typeof SiteUvjetiRoute
+  '/vizuali': typeof SiteVizualiRoute
+  '/racun': typeof AppAuthedRacunRoute
+  '/ispit/$sessionId': typeof AppIspitSessionIdRoute
+  '/ispit/povijest': typeof AppIspitPovijestRoute
+  '/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/ispit': typeof AppIspitIndexRoute
+  '/ucenje': typeof AppUcenjeIndexRoute
+  '/vjezba': typeof AppVjezbaIndexRoute
+  '/ispit/rezultat/$sessionId': typeof AppIspitRezultatSessionIdRoute
+  '/ucenje/$area/$lesson': typeof AppUcenjeAreaLessonRoute
+  '/vjezba/usmeno/$deck': typeof AppVjezbaUsmenoDeckRoute
+  '/ucenje/$area': typeof AppUcenjeAreaIndexRoute
+  '/vjezba/usmeno': typeof AppVjezbaUsmenoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/_app': typeof AppRouteWithChildren
+  '/_site': typeof SiteRouteWithChildren
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/_app/_authed': typeof AppAuthedRouteWithChildren
+  '/_app/napredak': typeof AppNapredakRoute
+  '/_app/pocetna': typeof AppPocetnaRoute
+  '/_site/privatnost': typeof SitePrivatnostRoute
+  '/_site/uvjeti': typeof SiteUvjetiRoute
+  '/_site/vizuali': typeof SiteVizualiRoute
+  '/_site/': typeof SiteIndexRoute
+  '/_app/_authed/racun': typeof AppAuthedRacunRoute
+  '/_app/ispit/$sessionId': typeof AppIspitSessionIdRoute
+  '/_app/ispit/povijest': typeof AppIspitPovijestRoute
+  '/_app/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/_app/ispit/': typeof AppIspitIndexRoute
+  '/_app/ucenje/': typeof AppUcenjeIndexRoute
+  '/_app/vjezba/': typeof AppVjezbaIndexRoute
+  '/_app/ispit/rezultat/$sessionId': typeof AppIspitRezultatSessionIdRoute
+  '/_app/ucenje/$area/$lesson': typeof AppUcenjeAreaLessonRoute
+  '/_app/vjezba/usmeno/$deck': typeof AppVjezbaUsmenoDeckRoute
+  '/_app/ucenje/$area/': typeof AppUcenjeAreaIndexRoute
+  '/_app/vjezba/usmeno/': typeof AppVjezbaUsmenoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/sitemap.xml'
+    | '/napredak'
+    | '/pocetna'
+    | '/privatnost'
+    | '/uvjeti'
+    | '/vizuali'
+    | '/racun'
+    | '/ispit/$sessionId'
+    | '/ispit/povijest'
+    | '/vjezba/serija'
+    | '/api/auth/$'
+    | '/ispit/'
+    | '/ucenje/'
+    | '/vjezba/'
+    | '/ispit/rezultat/$sessionId'
+    | '/ucenje/$area/$lesson'
+    | '/vjezba/usmeno/$deck'
+    | '/ucenje/$area/'
+    | '/vjezba/usmeno/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/api/auth/$'
-  id: '__root__' | '/' | '/about' | '/api/auth/$'
+  to:
+    | '/'
+    | '/sitemap.xml'
+    | '/napredak'
+    | '/pocetna'
+    | '/privatnost'
+    | '/uvjeti'
+    | '/vizuali'
+    | '/racun'
+    | '/ispit/$sessionId'
+    | '/ispit/povijest'
+    | '/vjezba/serija'
+    | '/api/auth/$'
+    | '/ispit'
+    | '/ucenje'
+    | '/vjezba'
+    | '/ispit/rezultat/$sessionId'
+    | '/ucenje/$area/$lesson'
+    | '/vjezba/usmeno/$deck'
+    | '/ucenje/$area'
+    | '/vjezba/usmeno'
+  id:
+    | '__root__'
+    | '/_app'
+    | '/_site'
+    | '/sitemap.xml'
+    | '/_app/_authed'
+    | '/_app/napredak'
+    | '/_app/pocetna'
+    | '/_site/privatnost'
+    | '/_site/uvjeti'
+    | '/_site/vizuali'
+    | '/_site/'
+    | '/_app/_authed/racun'
+    | '/_app/ispit/$sessionId'
+    | '/_app/ispit/povijest'
+    | '/_app/vjezba/serija'
+    | '/api/auth/$'
+    | '/_app/ispit/'
+    | '/_app/ucenje/'
+    | '/_app/vjezba/'
+    | '/_app/ispit/rezultat/$sessionId'
+    | '/_app/ucenje/$area/$lesson'
+    | '/_app/vjezba/usmeno/$deck'
+    | '/_app/ucenje/$area/'
+    | '/_app/vjezba/usmeno/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
+  AppRoute: typeof AppRouteWithChildren
+  SiteRoute: typeof SiteRouteWithChildren
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
+    '/_app': {
+      id: '/_app'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
+    '/_site': {
+      id: '/_site'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof SiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_app/_authed': {
+      id: '/_app/_authed'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AppAuthedRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/napredak': {
+      id: '/_app/napredak'
+      path: '/napredak'
+      fullPath: '/napredak'
+      preLoaderRoute: typeof AppNapredakRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pocetna': {
+      id: '/_app/pocetna'
+      path: '/pocetna'
+      fullPath: '/pocetna'
+      preLoaderRoute: typeof AppPocetnaRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_site/': {
+      id: '/_site/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof SiteIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/privatnost': {
+      id: '/_site/privatnost'
+      path: '/privatnost'
+      fullPath: '/privatnost'
+      preLoaderRoute: typeof SitePrivatnostRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/uvjeti': {
+      id: '/_site/uvjeti'
+      path: '/uvjeti'
+      fullPath: '/uvjeti'
+      preLoaderRoute: typeof SiteUvjetiRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/vizuali': {
+      id: '/_site/vizuali'
+      path: '/vizuali'
+      fullPath: '/vizuali'
+      preLoaderRoute: typeof SiteVizualiRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_app/_authed/racun': {
+      id: '/_app/_authed/racun'
+      path: '/racun'
+      fullPath: '/racun'
+      preLoaderRoute: typeof AppAuthedRacunRouteImport
+      parentRoute: typeof AppAuthedRoute
+    }
+    '/_app/ispit/': {
+      id: '/_app/ispit/'
+      path: '/ispit'
+      fullPath: '/ispit/'
+      preLoaderRoute: typeof AppIspitIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/ispit/$sessionId': {
+      id: '/_app/ispit/$sessionId'
+      path: '/ispit/$sessionId'
+      fullPath: '/ispit/$sessionId'
+      preLoaderRoute: typeof AppIspitSessionIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/ispit/povijest': {
+      id: '/_app/ispit/povijest'
+      path: '/ispit/povijest'
+      fullPath: '/ispit/povijest'
+      preLoaderRoute: typeof AppIspitPovijestRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/ucenje/': {
+      id: '/_app/ucenje/'
+      path: '/ucenje'
+      fullPath: '/ucenje/'
+      preLoaderRoute: typeof AppUcenjeIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/vjezba/': {
+      id: '/_app/vjezba/'
+      path: '/vjezba'
+      fullPath: '/vjezba/'
+      preLoaderRoute: typeof AppVjezbaIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/vjezba/serija': {
+      id: '/_app/vjezba/serija'
+      path: '/vjezba/serija'
+      fullPath: '/vjezba/serija'
+      preLoaderRoute: typeof AppVjezbaSerijaRouteImport
+      parentRoute: typeof AppRoute
     }
     '/api/auth/$': {
       id: '/api/auth/$'
@@ -82,12 +424,112 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_app/ispit/rezultat/$sessionId': {
+      id: '/_app/ispit/rezultat/$sessionId'
+      path: '/ispit/rezultat/$sessionId'
+      fullPath: '/ispit/rezultat/$sessionId'
+      preLoaderRoute: typeof AppIspitRezultatSessionIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/ucenje/$area/': {
+      id: '/_app/ucenje/$area/'
+      path: '/ucenje/$area'
+      fullPath: '/ucenje/$area/'
+      preLoaderRoute: typeof AppUcenjeAreaIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/ucenje/$area/$lesson': {
+      id: '/_app/ucenje/$area/$lesson'
+      path: '/ucenje/$area/$lesson'
+      fullPath: '/ucenje/$area/$lesson'
+      preLoaderRoute: typeof AppUcenjeAreaLessonRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/vjezba/usmeno/': {
+      id: '/_app/vjezba/usmeno/'
+      path: '/vjezba/usmeno'
+      fullPath: '/vjezba/usmeno/'
+      preLoaderRoute: typeof AppVjezbaUsmenoIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/vjezba/usmeno/$deck': {
+      id: '/_app/vjezba/usmeno/$deck'
+      path: '/vjezba/usmeno/$deck'
+      fullPath: '/vjezba/usmeno/$deck'
+      preLoaderRoute: typeof AppVjezbaUsmenoDeckRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppAuthedRouteChildren {
+  AppAuthedRacunRoute: typeof AppAuthedRacunRoute
+}
+
+const AppAuthedRouteChildren: AppAuthedRouteChildren = {
+  AppAuthedRacunRoute: AppAuthedRacunRoute,
+}
+
+const AppAuthedRouteWithChildren = AppAuthedRoute._addFileChildren(
+  AppAuthedRouteChildren,
+)
+
+interface AppRouteChildren {
+  AppAuthedRoute: typeof AppAuthedRouteWithChildren
+  AppNapredakRoute: typeof AppNapredakRoute
+  AppPocetnaRoute: typeof AppPocetnaRoute
+  AppIspitSessionIdRoute: typeof AppIspitSessionIdRoute
+  AppIspitPovijestRoute: typeof AppIspitPovijestRoute
+  AppVjezbaSerijaRoute: typeof AppVjezbaSerijaRoute
+  AppIspitIndexRoute: typeof AppIspitIndexRoute
+  AppUcenjeIndexRoute: typeof AppUcenjeIndexRoute
+  AppVjezbaIndexRoute: typeof AppVjezbaIndexRoute
+  AppIspitRezultatSessionIdRoute: typeof AppIspitRezultatSessionIdRoute
+  AppUcenjeAreaLessonRoute: typeof AppUcenjeAreaLessonRoute
+  AppVjezbaUsmenoDeckRoute: typeof AppVjezbaUsmenoDeckRoute
+  AppUcenjeAreaIndexRoute: typeof AppUcenjeAreaIndexRoute
+  AppVjezbaUsmenoIndexRoute: typeof AppVjezbaUsmenoIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAuthedRoute: AppAuthedRouteWithChildren,
+  AppNapredakRoute: AppNapredakRoute,
+  AppPocetnaRoute: AppPocetnaRoute,
+  AppIspitSessionIdRoute: AppIspitSessionIdRoute,
+  AppIspitPovijestRoute: AppIspitPovijestRoute,
+  AppVjezbaSerijaRoute: AppVjezbaSerijaRoute,
+  AppIspitIndexRoute: AppIspitIndexRoute,
+  AppUcenjeIndexRoute: AppUcenjeIndexRoute,
+  AppVjezbaIndexRoute: AppVjezbaIndexRoute,
+  AppIspitRezultatSessionIdRoute: AppIspitRezultatSessionIdRoute,
+  AppUcenjeAreaLessonRoute: AppUcenjeAreaLessonRoute,
+  AppVjezbaUsmenoDeckRoute: AppVjezbaUsmenoDeckRoute,
+  AppUcenjeAreaIndexRoute: AppUcenjeAreaIndexRoute,
+  AppVjezbaUsmenoIndexRoute: AppVjezbaUsmenoIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
+interface SiteRouteChildren {
+  SitePrivatnostRoute: typeof SitePrivatnostRoute
+  SiteUvjetiRoute: typeof SiteUvjetiRoute
+  SiteVizualiRoute: typeof SiteVizualiRoute
+  SiteIndexRoute: typeof SiteIndexRoute
+}
+
+const SiteRouteChildren: SiteRouteChildren = {
+  SitePrivatnostRoute: SitePrivatnostRoute,
+  SiteUvjetiRoute: SiteUvjetiRoute,
+  SiteVizualiRoute: SiteVizualiRoute,
+  SiteIndexRoute: SiteIndexRoute,
+}
+
+const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
+  AppRoute: AppRouteWithChildren,
+  SiteRoute: SiteRouteWithChildren,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
 export const routeTree = rootRouteImport

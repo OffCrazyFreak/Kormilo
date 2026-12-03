@@ -1,11 +1,14 @@
 import { createClient } from "@libsql/client";
 import { drizzle } from "drizzle-orm/libsql";
+import { resolveDbConfig } from "@/db/config";
 import * as schema from "@/db/schema";
+import type { AppDatabase } from "@/db/types";
 
-// Lokalni razvoj koristi file:local.db ako Turso varijable nisu postavljene.
-const client = createClient({
-	url: process.env.TURSO_DATABASE_URL || "file:local.db",
-	authToken: process.env.TURSO_AUTH_TOKEN || undefined,
-});
+let database: AppDatabase | undefined;
 
-export const db = drizzle({ client, schema });
+// Opened on first use, never at import, so a server without database settings still serves the anonymous pages.
+export function getDb(): AppDatabase {
+	database ??= drizzle({ client: createClient(resolveDbConfig()), schema });
+
+	return database;
+}
