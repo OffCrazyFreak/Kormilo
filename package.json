@@ -7,11 +7,11 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "dev": "vite dev --port 3000",
+    "dev": "vite dev --port 3000 --strictPort",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "format": "biome format",
+    "format": "biome format --write",
     "lint": "biome lint",
     "check": "biome check . && tsc --noEmit && vitest run",
     "db:push": "drizzle-kit push",

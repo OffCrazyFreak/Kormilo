@@ -6,7 +6,7 @@ import { CONTACT_URL } from "@/features/legal/constants/legal";
 const SUMMARY = [
 	"Bez prijave napredak ostaje u tvom pregledniku i ne šaljemo ga nikamo. Hosting, kao kod svake web stranice, pri posjetu vidi tvoju IP adresu.",
 	"S Google prijavom spremamo tvoje ime, e-mail, sliku profila, Googleov ID računa, ključeve za prijavu i napredak, da ih vidiš na svakom uređaju.",
-	"Račun brišeš sam na stranici Račun. Brisanje uklanja Googleov ID, ključeve za prijavu i sve sesije, a ime, e-mail i sliku zamjenjuje anonimnim podacima.",
+	"Kad se prijaviš, račun brišeš na stranici Račun. Brisanje uklanja Googleov ID, ključeve za prijavu i sve sesije, a ime, e-mail i sliku zamjenjuje anonimnim podacima.",
 	"Nemamo oglase ni kolačiće za praćenje.",
 ];
 
@@ -38,7 +38,6 @@ export default function PrivacyPage() {
 						probni ispiti, značke, dani učenja, oznaka da si položio i
 						obavijesti koje si zatvorio
 					</li>
-					<li>svijetla ili tamna tema</li>
 				</ul>
 				<p>
 					U sessionStorage bilježimo samo je li ti se ponuda za prijavu već
@@ -118,8 +117,8 @@ export default function PrivacyPage() {
 
 			<LegalSection title="Brisanje računa">
 				<p>
-					Račun brišeš na stranici <Link to="/racun">Račun</Link> gumbom "Obriši
-					račun". Brisanje odmah:
+					Kad se prijaviš, račun brišeš na stranici{" "}
+					<Link to="/racun">Račun</Link> gumbom "Obriši račun". Brisanje odmah:
 				</p>
 				<ul>
 					<li>

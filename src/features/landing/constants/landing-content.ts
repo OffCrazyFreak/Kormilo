@@ -175,7 +175,7 @@ export const readiness = {
 	sampleValue: 78,
 	badges: [
 		{ name: "Lekcija 0", detail: "Prva svladana lekcija." },
-		{ name: "Prvi probni ispit", detail: "Prošao si prvu simulaciju." },
+		{ name: "Prvi probni ispit", detail: "Prva simulacija je predana." },
 		{ name: "Sva područja", detail: "Dotaknuo si sva područja gradiva." },
 	] satisfies Badge[],
 };
