@@ -389,7 +389,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Crveno iznad bijelog kružnog svjetla", correct: false },
 		],
 		explanation:
-			"Jedrilica pod jedrima nema bijelo jarbolno svjetlo. Do 20 m duljine bočna i krmeno smije spojiti u jednu trobojnu svjetiljku na vrhu jarbola.",
+			"Jedrilica pod jedrima nema bijelo jarbolno svjetlo. Jedrilica kraća od 20 m bočna i krmeno svjetlo smije spojiti u jednu trobojnu svjetiljku na vrhu jarbola.",
 		ruleRef: "COLREG, pravilo 25",
 		difficulty: 1,
 		source: "original",
@@ -401,12 +401,12 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Do koje duljine jedrilica smije koristiti trobojnu svjetiljku na vrhu jarbola?",
+			"Koja jedrilica smije koristiti trobojnu svjetiljku na vrhu jarbola?",
 		options: [
-			{ id: "a", text: "Do 7 m", correct: false },
-			{ id: "b", text: "Do 12 m", correct: false },
-			{ id: "c", text: "Do 20 m", correct: true },
-			{ id: "d", text: "Do 50 m", correct: false },
+			{ id: "a", text: "Kraća od 7 m", correct: false },
+			{ id: "b", text: "Kraća od 12 m", correct: false },
+			{ id: "c", text: "Kraća od 20 m", correct: true },
+			{ id: "d", text: "Kraća od 50 m", correct: false },
 		],
 		explanation:
 			"Trobojna svjetiljka dopuštena je jedrilicama kraćim od 20 m. Dok gori, jedrilica ne smije paliti druga bočna ni krmeno svjetlo.",

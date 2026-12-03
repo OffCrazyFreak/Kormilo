@@ -192,8 +192,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 			{ knot: "muski", compare: ["muski", "zastavni", "vrzni"] },
 			{ knot: "sidreni" },
 			{ knot: "osmica" },
-			{ knot: "pasnjak", hideName: true },
-			{ knot: "vrzni", hideName: true },
 		],
 	},
 ];

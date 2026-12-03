@@ -17,11 +17,21 @@ import useProgress from "@/lib/progress/use-progress";
 function statsLine(stats: IDeckStats, ready: boolean): string {
 	const total = `${stats.total} ${pluralHr(stats.total, "kartica", "kartice", "kartica")}`;
 
-	if (!ready || stats.due === stats.total) {
+	if (!ready || stats.fresh === stats.total) {
 		return total;
 	}
 
-	const parts = [total, `${stats.due} za ponoviti`];
+	const parts = [total];
+
+	if (stats.due > 0) {
+		parts.push(`${stats.due} za ponoviti`);
+	}
+
+	if (stats.fresh > 0) {
+		parts.push(
+			`${stats.fresh} ${pluralHr(stats.fresh, "nova", "nove", "novih")}`,
+		);
+	}
 
 	if (stats.unknown > 0) {
 		parts.push(

@@ -62,7 +62,7 @@ export default function ExamRunnerPage({
 		return (
 			<MissingExam
 				title="Ovaj ispit ne postoji"
-				description="Ispiti se spremaju samo u ovom pregledniku. Možda je započet na drugom uređaju ili je zamijenjen novim ispitom."
+				description="Ispit koji još traje sprema se samo u ovom pregledniku. Možda je započet na drugom uređaju ili je zamijenjen novim ispitom."
 			/>
 		);
 	}

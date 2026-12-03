@@ -57,8 +57,8 @@ export default function OralSummary({
 
 				<p className="mt-5 text-[0.95rem] leading-relaxed text-muted-foreground">
 					{allKnown
-						? "Kartice koje znaš vraćaju se za 2, pa za 6 dana, da ih ne zaboraviš do ispita."
-						: "Nepoznate kartice ponovi odmah, dok je odgovor svjež. Vraćaju se i sutra."}
+						? "Kartica koju znaš vraća se za 2 dana, a kad je opet znaš, za 6 dana. Ponavljanje prije roka ne mijenja razmak."
+						: "Nepoznate kartice ponovi odmah, dok je odgovor svjež. Vraćaju se svaki put kad otvoriš kartice, dok ih ne znaš."}
 				</p>
 			</main>
 

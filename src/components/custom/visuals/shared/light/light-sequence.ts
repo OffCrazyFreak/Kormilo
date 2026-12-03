@@ -27,13 +27,15 @@ const TIMING = {
 	alternatingOn: 1,
 	alternatingOff: 0.5,
 	minimumTail: 2,
+	minimumPeriod: 1,
 } as const;
 
 /** One full period of the light as on/off segments, in the given colour (sector lights show one colour at a time). */
 export function buildLightSequence(
-	light: ILightCharacteristic,
-	color: LightColor = light.colors[0] ?? "white",
+	code: ILightCharacteristic,
+	color: LightColor = code.colors[0] ?? "white",
 ): ILightSegment[] {
+	const light = { ...code, period: shownPeriod(code.period) };
 	const active = activeSegments(light, color);
 
 	if (light.rhythm === "fixed") {
@@ -62,6 +64,17 @@ export function buildLightSequence(
 	);
 
 	return [...flashes, dark(tail, color)];
+}
+
+// A typed code such as "Iso 0.2s" would flash faster than 3 times a second (the WCAG limit), and "0s" would leave nothing to draw.
+function shownPeriod(period: number | null): number | null {
+	if (period === null) {
+		return null;
+	}
+
+	return Number.isFinite(period)
+		? Math.max(TIMING.minimumPeriod, period)
+		: null;
 }
 
 export function total(segments: readonly ILightSegment[]): number {

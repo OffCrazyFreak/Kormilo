@@ -261,6 +261,37 @@ describe("profile merge", () => {
 		});
 	});
 
+	it("writes only the fields a device changed, so two devices keep each other's edits", async () => {
+		await syncProgressForUser(
+			db,
+			"u1",
+			request({ profile: { mode: "set", values: { targetLevel: "B" } } }),
+		);
+
+		await Promise.all([
+			syncProgressForUser(
+				db,
+				"u1",
+				request({ profile: { mode: "set", values: { targetLevel: "A" } } }),
+			),
+			syncProgressForUser(
+				db,
+				"u1",
+				request({
+					profile: { mode: "set", values: { examDate: "2027-05-01" } },
+				}),
+			),
+		]);
+
+		const result = await syncProgressForUser(db, "u1", request());
+
+		expect(result.profile).toEqual({
+			targetLevel: "A",
+			examDate: "2027-05-01",
+			passedAt: null,
+		});
+	});
+
 	it("applies a later change the learner made, clearing included", () => {
 		expect(
 			mergeProfileValues(

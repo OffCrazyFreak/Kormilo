@@ -48,11 +48,12 @@ describe("deckStats and reviewOrder", () => {
 		[second.id]: { box: 1, reviewedOn: "2026-11-19" },
 	} as const;
 
-	it("counts unknown and due cards, new ones included", () => {
+	it("counts unknown, due and new cards apart", () => {
 		expect(deckStats([first, second, third], boxes, today)).toEqual({
 			total: 3,
 			unknown: 1,
-			due: 2,
+			due: 1,
+			fresh: 1,
 		});
 	});
 

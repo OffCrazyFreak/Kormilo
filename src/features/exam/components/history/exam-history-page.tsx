@@ -35,8 +35,8 @@ export default function ExamHistoryPage() {
 			) : sessions.length === 0 ? (
 				<div className="mt-5 max-w-xl rounded-[1.4rem] border border-border bg-card p-5">
 					<p className="text-[1rem] leading-relaxed">
-						Još nisi riješio nijedan probni ispit. Kad ga predaš, ovdje vidiš
-						datum, rezultat po predmetima i kako napreduješ.
+						Još nema predanog probnog ispita. Kad ga predaš, ovdje vidiš datum,
+						rezultat po predmetima i kako napreduješ.
 					</p>
 					<Button
 						asChild

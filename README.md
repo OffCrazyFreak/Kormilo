@@ -32,7 +32,7 @@ Exact versions are in `package.json`.
 
 ### Prerequisites
 
-- Node.js 22 LTS+ and pnpm
+- Node.js 22.18+ and pnpm
 
 ### Setup
 

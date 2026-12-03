@@ -18,6 +18,7 @@ export interface IKnotStepsProps {
 	knot?: KnotId;
 	/** Knots to show side by side as finished knots; picking one steps through it. */
 	compare?: KnotId[];
+	/** Set by the frame before the learner answers; the name and captions show again after. */
 	hideName?: boolean;
 }
 
@@ -27,8 +28,7 @@ export function fromVisualProps(
 	return {
 		knot: readOption(props, "knot", KNOT_IDS),
 		compare: readOptionList(props, "compare", KNOT_IDS),
-		hideName:
-			readBoolean(props, "hideName") || readBoolean(props, "hideAnswer"),
+		hideName: readBoolean(props, "hideAnswer"),
 	};
 }
 

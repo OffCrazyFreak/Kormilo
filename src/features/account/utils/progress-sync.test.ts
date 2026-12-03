@@ -319,6 +319,31 @@ describe("progress sync timing", () => {
 		expect(onPersistentFailure).toHaveBeenCalledTimes(1);
 	});
 
+	it("waits in flush for the sync queued behind the running one", async () => {
+		const device = browser();
+		const respond = fakeServer();
+		let release = () => {};
+		const send = vi.fn((request: ISyncRequest) =>
+			send.mock.calls.length === 1
+				? new Promise<ISyncResponse>((resolve) => {
+						release = () => resolve(respond(request));
+					})
+				: respond(request),
+		);
+		const sync = syncFor(device, send);
+
+		sync.start();
+		answer(device, "a1");
+
+		const flushed = sync.flush();
+		release();
+		await flushed;
+		sync.stop();
+
+		expect(send).toHaveBeenCalledTimes(2);
+		expect(send.mock.calls[1]?.[0].attempts.map((a) => a.id)).toEqual(["a1"]);
+	});
+
 	it("keeps an answer given while a sync was on its way", async () => {
 		const device = browser();
 		let release = () => {};

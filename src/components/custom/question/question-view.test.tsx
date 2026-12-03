@@ -205,4 +205,37 @@ describe("QuestionView", () => {
 		expect(screen.getByText("Tvoj odgovor, netočno")).toBeTruthy();
 		expect(screen.getByText("Točan odgovor")).toBeTruthy();
 	});
+
+	it("shows the stored grade over grading the selection again", async () => {
+		await renderWithRouter(() => (
+			<QuestionView
+				question={single}
+				selected={["b"]}
+				onSelectedChange={() => {}}
+				revealed
+				readOnly
+				correct
+			/>
+		));
+
+		expect(screen.getByText("Točno")).toBeTruthy();
+		expect(screen.queryByText("Netočno")).toBeNull();
+	});
+
+	it("shows the explanation with no verdict for an unanswered question", async () => {
+		await renderWithRouter(() => (
+			<QuestionView
+				question={single}
+				selected={[]}
+				onSelectedChange={() => {}}
+				revealed
+				readOnly
+				correct={null}
+			/>
+		));
+
+		expect(screen.getByText(single.explanation)).toBeTruthy();
+		expect(screen.queryByText("Netočno")).toBeNull();
+		expect(screen.queryByText("Točno")).toBeNull();
+	});
 });

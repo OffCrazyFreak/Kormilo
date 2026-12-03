@@ -85,6 +85,15 @@ describe("lessons", () => {
 		expect(openLesson(halfway, "uvod", NOON + 5).lastLesson?.percent).toBe(0.5);
 		expect(openLesson(halfway, "drugo", NOON + 5).lastLesson?.percent).toBe(0);
 	});
+
+	it("ignores a percent that is not a finite number", () => {
+		const opened = openLesson(EMPTY_PROGRESS, "uvod", NOON);
+
+		expect(setLessonPercent(opened, "uvod", Number.NaN)).toBe(opened);
+		expect(setLessonPercent(opened, "uvod", Number.POSITIVE_INFINITY)).toBe(
+			opened,
+		);
+	});
 });
 
 describe("toggleFlag", () => {

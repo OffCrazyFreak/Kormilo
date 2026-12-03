@@ -226,7 +226,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					'Lučke kapetanije neprekidno emitiraju vremensku prognozu na posebnim VHF kanalima (na primjer, za srednji Jadran kanal 67). Kanale i termine za svoje područje provjeri u priručniku "Radio služba" ili na stranicama Plovputa.',
+					'Obalne radiopostaje (Rijeka radio, Split radio, Dubrovnik radio) emitiraju prognozu na svojim kanalima u objavljenim terminima, tri puta dnevno. Prema skripti iz 2025. Split radio to radi na kanalima 07 i 21 u 06:45, 13:45 i 20:45 po zimskom vremenu (ljeti sat kasnije). Uz to, prema skripti iz 2025. vremensko izvješće Pomorskog meteorološkog centra za srednji Jadran emitira se svakih desetak minuta na VHF kanalu **67** (preko repetitora na Visu, pod nadzorom Lučke kapetanije Split), na hrvatskom, engleskom, njemačkom i talijanskom. Kanale i termine za svoje područje provjeri u priručniku "Radio služba" ili na stranicama Plovputa.',
 			},
 			{
 				type: "source-note",
@@ -403,7 +403,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				visual: "vhf-radio-call",
 				caption: "Složi MAYDAY poziv pravim redom.",
-				props: { call: "mayday" },
+				props: { call: "mayday", mode: "order" },
 			},
 			{
 				type: "example",
@@ -501,7 +501,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				visual: "vhf-radio-call",
 				caption: "Složi PAN PAN poziv.",
-				props: { call: "pan-pan" },
+				props: { call: "pan-pan", mode: "order" },
 			},
 			{
 				type: "example",
@@ -522,7 +522,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				visual: "vhf-radio-call",
 				caption: "Složi SECURITE poziv.",
-				props: { call: "securite" },
+				props: { call: "securite", mode: "order" },
 			},
 			{
 				type: "example",
@@ -566,7 +566,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Prije nego što pritisneš tipku, **poslušaj** je li kanal slobodan. Govori polako, jasno, kratko. Na jednom kanalu (simpleks) ne možete govoriti u isto vrijeme, zato riječju **Prijem (OVER)** predaješ riječ drugoj strani, a s **Gotovo (OUT)** završavaš razgovor.",
+					"Prije nego što pritisneš tipku, **poslušaj** je li kanal slobodan. Govori polako, jasno, kratko. Na jednom kanalu (simpleks) dvije strane ne mogu govoriti u isto vrijeme, zato riječju **Prijem (OVER)** predaješ riječ drugoj strani, a s **Gotovo (OUT)** završavaš razgovor.",
 			},
 			{
 				type: "visual",

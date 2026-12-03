@@ -33,16 +33,12 @@ export default function ModeSheetBody({
 }: IModeSheetBodyProps) {
 	const info = PRACTICE_MODE_INFO[mode];
 	const switchId = useId();
-	const [area, setArea] = useState<AreaSlug | undefined>(undefined);
+	const [pickedArea, setArea] = useState<AreaSlug | undefined>(undefined);
 	const [length, setLength] = useState<SessionLength>(10);
 	const [level, setLevel] = useState<ExamLevel>(learnerLevel);
 	const [endFeedback, setEndFeedback] = useState(false);
 
 	const needsArea = mode === "podrucje";
-	const available = modeQuestionIds(course, { mode, level, area }, context);
-	const count =
-		length === "sve" ? available.length : Math.min(length, available.length);
-
 	const areaChoices = needsArea
 		? course.areas
 				.map((candidate) => ({
@@ -56,7 +52,16 @@ export default function ModeSheetBody({
 				.filter((choice) => choice.count > 0)
 		: [];
 
-	const canStart = count > 0 && (!needsArea || area !== undefined);
+	// A level switch can leave the picked area with no questions, so it no longer counts as picked.
+	const area = areaChoices.some((choice) => choice.area.slug === pickedArea)
+		? pickedArea
+		: undefined;
+	const available = modeQuestionIds(course, { mode, level, area }, context);
+	const count =
+		length === "sve" ? available.length : Math.min(length, available.length);
+	const waitsForArea = needsArea && area === undefined;
+
+	const canStart = count > 0 && !waitsForArea;
 
 	return (
 		<>
@@ -80,7 +85,10 @@ export default function ModeSheetBody({
 					choices={[
 						{ value: 10, label: "10" },
 						{ value: 20, label: "20" },
-						{ value: "sve", label: `Sva (${available.length})` },
+						{
+							value: "sve",
+							label: waitsForArea ? "Sva" : `Sva (${available.length})`,
+						},
 					]}
 				/>
 
@@ -140,9 +148,7 @@ export default function ModeSheetBody({
 							<ArrowRight className="size-4" aria-hidden="true" />
 						</Link>
 					) : (
-						<span>
-							{needsArea && !area ? "Odaberi područje" : "Nema pitanja"}
-						</span>
+						<span>{waitsForArea ? "Odaberi područje" : "Nema pitanja"}</span>
 					)}
 				</Button>
 			</div>

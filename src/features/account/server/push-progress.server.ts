@@ -4,36 +4,30 @@ import {
 	flaggedQuestion,
 	lessonProgress,
 	questionAttempt,
-	studyDay,
-	userBadge,
 } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import {
 	KNOWN_LESSON_SLUGS,
 	KNOWN_QUESTION_IDS,
 } from "@/features/account/server/known-content.server";
+import {
+	inChunks,
+	roomLeft,
+	withoutStored,
+} from "@/features/account/server/push-rows.server";
+import {
+	insertBadges,
+	insertStudyDays,
+} from "@/features/account/server/push-study-days.server";
 import type {
 	ISyncAttempt,
 	ISyncExamSession,
 	ISyncRequest,
 } from "@/features/account/utils/sync-schema";
 
-// A free account cannot grow without bound: past these counts new attempts and exams are ignored, far above anything a real learner produces.
+// A free account cannot grow without bound: past these counts new rows are ignored, far above anything a real learner produces.
 export const MAX_ATTEMPT_ROWS_PER_USER = 20_000;
 export const MAX_EXAM_ROWS_PER_USER = 500;
-
-// About 1000 bound values per statement at most, far below SQLite's limit.
-const ROWS_PER_INSERT = 100;
-
-function inChunks<T>(items: readonly T[]): T[][] {
-	const chunks: T[][] = [];
-
-	for (let start = 0; start < items.length; start += ROWS_PER_INSERT) {
-		chunks.push(items.slice(start, start + ROWS_PER_INSERT));
-	}
-
-	return chunks;
-}
 
 async function insertExamSessions(
 	db: AppDatabase,
@@ -45,9 +39,23 @@ async function insertExamSessions(
 		.from(examSession)
 		.where(eq(examSession.userId, userId));
 
-	const room = Math.max(0, MAX_EXAM_ROWS_PER_USER - (stored?.total ?? 0));
+	const fresh = await withoutStored(
+		sessions,
+		(session) => session.id,
+		async (ids) =>
+			(
+				await db
+					.select({ id: examSession.id })
+					.from(examSession)
+					.where(
+						and(eq(examSession.userId, userId), inArray(examSession.id, ids)),
+					)
+			).map((row) => row.id),
+	);
 
-	for (const chunk of inChunks(sessions.slice(0, room))) {
+	const room = roomLeft(MAX_EXAM_ROWS_PER_USER, stored);
+
+	for (const chunk of inChunks(fresh.slice(0, room))) {
 		await db
 			.insert(examSession)
 			.values(
@@ -105,12 +113,25 @@ async function insertAttempts(
 		.from(questionAttempt)
 		.where(eq(questionAttempt.userId, userId));
 
-	const room = Math.max(0, MAX_ATTEMPT_ROWS_PER_USER - (stored?.total ?? 0));
-
 	// Answers to questions that are not in the course carry nothing a learner could have produced.
-	const attempts = sent
-		.filter((attempt) => KNOWN_QUESTION_IDS.has(attempt.questionId))
-		.slice(0, room);
+	const fresh = await withoutStored(
+		sent.filter((attempt) => KNOWN_QUESTION_IDS.has(attempt.questionId)),
+		(attempt) => attempt.id,
+		async (ids) =>
+			(
+				await db
+					.select({ id: questionAttempt.id })
+					.from(questionAttempt)
+					.where(
+						and(
+							eq(questionAttempt.userId, userId),
+							inArray(questionAttempt.id, ids),
+						),
+					)
+			).map((row) => row.id),
+	);
+
+	const attempts = fresh.slice(0, roomLeft(MAX_ATTEMPT_ROWS_PER_USER, stored));
 
 	const examIds = await ownedExamIds(db, userId, attempts);
 	let inserted = 0;
@@ -224,32 +245,6 @@ async function applyFlags(
 	}
 }
 
-async function insertStudyDaysAndBadges(
-	db: AppDatabase,
-	userId: string,
-	{ studyDays, badges }: ISyncRequest,
-) {
-	for (const chunk of inChunks([...new Set(studyDays)])) {
-		await db
-			.insert(studyDay)
-			.values(chunk.map((day) => ({ userId, day })))
-			.onConflictDoNothing();
-	}
-
-	for (const chunk of inChunks(Object.entries(badges))) {
-		await db
-			.insert(userBadge)
-			.values(
-				chunk.map(([badgeId, earnedAt]) => ({
-					userId,
-					badgeId,
-					earnedAt: new Date(earnedAt),
-				})),
-			)
-			.onConflictDoNothing();
-	}
-}
-
 /** Writes the device's changes; every step is idempotent, so a retry or a second tab sending the same rows changes nothing. Returns the attempts that were new. */
 export async function pushProgress(
 	db: AppDatabase,
@@ -262,7 +257,8 @@ export async function pushProgress(
 
 	await applyLessons(db, userId, request);
 	await applyFlags(db, userId, request);
-	await insertStudyDaysAndBadges(db, userId, request);
+	await insertStudyDays(db, userId, request.studyDays);
+	await insertBadges(db, userId, request.badges);
 
 	return insertedAttempts;
 }

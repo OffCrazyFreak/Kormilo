@@ -51,7 +51,7 @@ export default function SubmitDialog({
 						Predati ispit?
 					</AlertDialogTitle>
 					<AlertDialogDescription className="text-[0.95rem] leading-relaxed">
-						Odgovorio si na {answered} od {total}.{" "}
+						Odgovoreno je {answered} od {total}.{" "}
 						{openItems(total - answered, flagged)}
 					</AlertDialogDescription>
 				</AlertDialogHeader>

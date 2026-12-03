@@ -148,6 +148,11 @@ export default function ExamReview({ session, filter }: IExamReviewProps) {
 											revealed
 											readOnly
 											showSource
+											correct={
+												item.status === "empty"
+													? null
+													: item.status === "correct"
+											}
 										/>
 									</li>
 								))}

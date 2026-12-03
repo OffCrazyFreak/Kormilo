@@ -16,17 +16,18 @@ All four are `noindex`.
 ## Running an exam
 
 - Questions come from `questionsForExam(course, level, seed)` with a random 32-bit seed. The session stores the seed and the question ids in order, so a finished exam can be shown again exactly; `examBlocks` (`src/features/exam/utils/exam-blocks.ts`) groups the ids into one block per subject and skips ids no longer in the content.
-- The question view is the shared one with `revealed={false}`, so nothing shows right or wrong until the result. The review passes `readOnly`, which renders the options as a plain list without inputs, so screen readers do not offer them as changeable.
+- The question view is the shared one with `revealed={false}`, so nothing shows right or wrong until the result. The review passes `readOnly`, which renders the options as a plain list without inputs, so screen readers do not offer them as changeable. It also passes the grade stored at hand-in as `correct`, so the Točno or Netočno panel matches the score; an unanswered question passes `null` and shows the explanation with no verdict next to its "Bez odgovora" tag.
 - A session whose stored ids no longer build a full exam (no questions left, or a B exam without all five subjects) shows "Ovaj ispit se više ne može nastaviti" with "Na probni ispit" and "Odustani", which discards it.
 - Navigation is free: "Prethodno", "Sljedeće", and the "Pregled" sheet with numbered cells per subject (filled answered, dashed unanswered, a flag for flagged, a ring on the open one). Flags belong to the exam session, not to the practice "Označena" list.
-- Handing in always goes through an in-page alert dialog that counts unanswered and flagged questions; native `confirm()` is never used.
+- Handing in always goes through an in-page alert dialog that counts unanswered and flagged questions of this exam; native `confirm()` is never used.
 
 ## Timer
 
 - The session stores `endsAt`, an absolute end time (`null` without a limit). `useExamClock` reads the wall clock every second and on `visibilitychange`, so a reload, a background tab or a locked phone never stretches the time.
-- At zero it hands the exam in once, with `finishedAt` set to the end time; an exam opened after its end is handed in at once, and its attempts and study day carry the time it was reopened. Starting a new exam hands in an expired one the same way (`submitIfExpired` in `src/features/exam/utils/submit-exam.ts`) instead of dropping it; an unfinished exam with time left is dropped. The result then says "Vrijeme je isteklo, ispit se predao sam."
+- At zero it hands the exam in once, with `finishedAt` set to the end time; an exam opened after its end is handed in at once, and its attempts and study day carry the time it was reopened. Starting a new exam hands in an expired one the same way (`submitIfExpired` in `src/features/exam/utils/submit-exam.ts`) instead of dropping it; an unfinished exam with time left is dropped. The result then says "Vrijeme je isteklo."
 - The clock trusts the device clock, so a learner who moves the device time can stretch or cut the exam; that is acceptable for a practice exam with no stakes.
 - The clock is a `role="timer"` with no per-second announcements; a polite live region says "Još 10 minuta", 5 and 1. Under five minutes it turns sun coloured.
+- A hand-in by the button after `endsAt` but before the clock's next tick is stamped at `endsAt`, like the clock's own hand-in. The verdict shows the duration only when it is no longer than the extended timer, so an untimed exam left open for days shows no duration.
 - The 45 and 20 minutes are not official, so per WCAG 2.2.1 the learner can switch the limit off or double it before starting.
 
 ## Scoring

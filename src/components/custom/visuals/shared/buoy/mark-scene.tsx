@@ -8,7 +8,7 @@ import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
 
 interface IMarkSceneProps {
 	mark: IMark;
-	/** Keeps the name out of the screen reader label when the mark is a quiz question. */
+	/** Keeps the name and the light code out of the screen reader labels when the mark is a quiz question. */
 	hideName?: boolean;
 }
 
@@ -56,7 +56,9 @@ export default function MarkScene({ mark, hideName = false }: IMarkSceneProps) {
 					progress={progress}
 					playing={playing}
 					onTogglePlaying={() => setPlaying(!playing)}
-					label={`Ritam svjetla ${mark.light}`}
+					label={
+						hideName ? "Ritam svjetla oznake" : `Ritam svjetla ${mark.light}`
+					}
 				/>
 			</div>
 		</div>

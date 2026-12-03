@@ -150,6 +150,27 @@ describe("deleteAccountData", () => {
 		).toHaveLength(1);
 	});
 
+	it("does not let a sync admitted just before the deletion bring the profile back", async () => {
+		await deleteAccountData(db, "u1");
+
+		await syncProgressForUser(db, "u1", {
+			full: false,
+			attempts: [],
+			examSessions: [],
+			lessonsAdded: {},
+			lessonsRemoved: [],
+			flaggedAdded: {},
+			flaggedRemoved: [],
+			studyDays: [],
+			badges: {},
+			profile: { mode: "set", values: { examDate: "2027-05-01" } },
+		});
+
+		expect(
+			await db.select().from(userProfile).where(eq(userProfile.userId, "u1")),
+		).toEqual([]);
+	});
+
 	it("gives each deleted account its own placeholder email", async () => {
 		await deleteAccountData(db, "u1");
 		await deleteAccountData(db, "u2");

@@ -6,6 +6,7 @@ import {
 	type ISyncExamSession,
 	type ISyncProfile,
 	type ISyncRequest,
+	SYNC_LIMITS,
 	syncAttemptSchema,
 	syncExamSessionSchema,
 } from "@/features/account/utils/sync-schema";
@@ -73,6 +74,11 @@ function changedProfile(
 	);
 }
 
+// The store keeps every study day, so a long history goes up over several syncs, newest first, instead of failing the size limit.
+function newestStudyDays(days: readonly string[]): string[] {
+	return [...days].sort().slice(-SYNC_LIMITS.studyDays);
+}
+
 // The server rejects a whole request for one bad item, so a damaged local entry is left behind instead of blocking every sync.
 function isSyncable<T>(
 	schema: { safeParse: (value: unknown) => { success: boolean } },
@@ -90,19 +96,18 @@ export function buildSyncRequest(
 ): ISyncRequest {
 	const known = stored?.userId === userId ? stored : null;
 	const base = known ?? emptyBaseline(userId);
+	const syncedAttempts = new Set(base.attemptIds);
 	const syncedExams = new Set(base.examSessionIds);
 	const syncedDays = new Set(base.studyDays);
 	const syncedBadges = new Set(base.badges);
 
 	return {
 		full,
-		// Strictly newer: answers saved together, such as a handed-in exam, share one time and are always sent together.
-		attempts: (known
-			? progress.attempts.filter(
-					(attempt) => attempt.answeredAt > base.attemptsThrough,
-				)
-			: progress.attempts
-		).filter((attempt) => isSyncable(syncAttemptSchema, attempt)),
+		attempts: progress.attempts.filter(
+			(attempt) =>
+				!syncedAttempts.has(attempt.id) &&
+				isSyncable(syncAttemptSchema, attempt),
+		),
 		examSessions: progress.examSessions
 			.filter((session) => !syncedExams.has(session.id))
 			.flatMap((session) => toSyncExamSession(session) ?? [])
@@ -111,7 +116,9 @@ export function buildSyncRequest(
 		lessonsRemoved: removedKeys(progress.lessonsDone, base.lessons),
 		flaggedAdded: addedEntries(progress.flagged, new Set(base.flagged)),
 		flaggedRemoved: removedKeys(progress.flagged, base.flagged),
-		studyDays: progress.studyDays.filter((day) => !syncedDays.has(day)),
+		studyDays: newestStudyDays(
+			progress.studyDays.filter((day) => !syncedDays.has(day)),
+		),
 		badges: addedEntries(progress.badges, syncedBadges),
 		profile: known
 			? {

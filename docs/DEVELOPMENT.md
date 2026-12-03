@@ -24,11 +24,11 @@ Turso credentials in `.env.local` do nothing on their own, so `pnpm dev` and `pn
 
 | Command | What it does |
 | --- | --- |
-| `pnpm dev` | Vite dev server on port 3000 |
+| `pnpm dev` | Vite dev server on port 3000; it stops instead of moving to another port when 3000 is taken, because local sign-in expects that URL |
 | `pnpm build` / `pnpm preview` | Production build into `dist/` and a local preview of it |
 | `pnpm check` | Biome, `tsc --noEmit` and Vitest; the gate before every PR and in CI |
 | `pnpm test` | Vitest only |
-| `pnpm lint` / `pnpm format` | Biome lint or format alone |
+| `pnpm lint` / `pnpm format` | Biome lint alone, or Biome format that writes its fixes |
 | `pnpm db:seed` | Apply the migrations in `drizzle/` to `local.db`; `--demo` adds a demo learner. Refuses any database but a local file |
 | `pnpm db:push` | Apply `src/db/schema/` to the selected database without a migration, for quick local experiments |
 | `pnpm db:generate` / `pnpm db:migrate` | SQL migrations, for Turso once it is live |

@@ -6,7 +6,8 @@ import { cn } from "@/lib/utils";
 
 interface IQuestionFeedbackProps {
 	question: IQuestion;
-	correct: boolean;
+	/** Null for an unanswered question: the explanation shows with no verdict. */
+	correct: boolean | null;
 	showLessonLink: boolean;
 	/** False when the question was already answered on first render, so opening a page never jumps focus. */
 	takeFocus: boolean;
@@ -27,32 +28,38 @@ export default function QuestionFeedback({
 		}
 	}, [takeFocus]);
 
-	const Icon = correct ? CircleCheck : CircleX;
-
 	return (
 		<div
 			ref={panelRef}
 			tabIndex={-1}
 			className={cn(
 				"rounded-2xl border-l-4 bg-card p-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60",
-				correct ? "border-emerald-600" : "border-rose-600",
+				correct === null
+					? "border-border"
+					: correct
+						? "border-emerald-600"
+						: "border-rose-600",
 			)}
 		>
-			<p
-				className={cn(
-					"flex items-center gap-2 text-[1.05rem] font-semibold",
-					correct
-						? "text-emerald-700 dark:text-emerald-400"
-						: "text-rose-700 dark:text-rose-400",
-				)}
-			>
-				<Icon className="size-5" aria-hidden="true" />
-				{correct ? "Točno" : "Netočno"}
-			</p>
+			{correct !== null && (
+				<p
+					className={cn(
+						"mb-2 flex items-center gap-2 text-[1.05rem] font-semibold",
+						correct
+							? "text-emerald-700 dark:text-emerald-400"
+							: "text-rose-700 dark:text-rose-400",
+					)}
+				>
+					{correct ? (
+						<CircleCheck className="size-5" aria-hidden="true" />
+					) : (
+						<CircleX className="size-5" aria-hidden="true" />
+					)}
+					{correct ? "Točno" : "Netočno"}
+				</p>
+			)}
 
-			<p className="mt-2 text-[0.98rem] leading-relaxed">
-				{question.explanation}
-			</p>
+			<p className="text-[0.98rem] leading-relaxed">{question.explanation}</p>
 
 			{question.ruleRef && (
 				<p className="mt-3 font-mono text-[0.78rem] text-muted-foreground">

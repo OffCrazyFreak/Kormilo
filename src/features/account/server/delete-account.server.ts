@@ -5,9 +5,31 @@ import randomId from "@/lib/random-id";
 
 export const DELETED_USER_NAME = "Obrisani korisnik";
 
+const DELETED_EMAIL_DOMAIN = "@deleted.invalid";
+
 // RFC 2606 reserves .invalid, so the placeholder can never receive mail; the random part keeps the unique email index happy.
 export function deletedEmailPlaceholder(): string {
-	return `obrisan-${randomId()}@deleted.invalid`;
+	return `obrisan-${randomId()}${DELETED_EMAIL_DOMAIN}`;
+}
+
+/** A sync let in just before the deletion can still write the profile after it; this runs after that write and removes it again. */
+export async function dropProfileIfDeleted(
+	db: AppDatabase,
+	userId: string,
+): Promise<boolean> {
+	const [row] = await db
+		.select({ email: user.email })
+		.from(user)
+		.where(eq(user.id, userId))
+		.limit(1);
+
+	if (row && !row.email.endsWith(DELETED_EMAIL_DOMAIN)) {
+		return false;
+	}
+
+	await db.delete(userProfile).where(eq(userProfile.userId, userId));
+
+	return true;
 }
 
 /**

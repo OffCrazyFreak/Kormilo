@@ -106,9 +106,7 @@ export default function PracticeHub() {
 			<div className="mt-3">
 				<OralExamCard
 					total={cards.length}
-					dueCount={
-						ready && cardStats.due < cards.length ? cardStats.due : null
-					}
+					dueCount={ready ? cardStats.due : null}
 				/>
 			</div>
 

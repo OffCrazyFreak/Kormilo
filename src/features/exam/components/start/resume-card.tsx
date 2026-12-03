@@ -27,7 +27,7 @@ export default function ResumeCard({ session }: IResumeCardProps) {
 			</p>
 
 			<h2 id="resume-title" className="mt-2 font-serif text-2xl text-white">
-				{timeUp ? "Vrijeme je isteklo" : "Nastavi gdje si stao"}
+				{timeUp ? "Vrijeme je isteklo" : "Ispit te čeka"}
 			</h2>
 
 			<p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.95rem]">
