@@ -61,12 +61,13 @@ export default function ExamRunner({
 	const question = questions[index];
 	const block = blockOfIndex(blocks, index);
 
-	const remaining = useExamClock(session.endsAt ?? null, () =>
-		finish(Math.min(Date.now(), session.endsAt ?? Date.now())),
-	);
+	const remaining = useExamClock(session.endsAt ?? null, handIn);
 
 	const answered = questions.filter((item) =>
 		isAnswered(session, item.id),
+	).length;
+	const flagged = questions.filter((item) =>
+		isFlagged(session, item.id),
 	).length;
 
 	useEffect(() => {
@@ -94,6 +95,11 @@ export default function ExamRunner({
 				makeId: randomId,
 			}),
 		);
+	}
+
+	// A hand-in that races the clock's next tick is stamped at the deadline, the same as the clock would.
+	function handIn() {
+		finish(Math.min(Date.now(), session.endsAt ?? Date.now()));
 	}
 
 	function openSubmit() {
@@ -178,8 +184,8 @@ export default function ExamRunner({
 				onOpenChange={setConfirmOpen}
 				answered={answered}
 				total={questions.length}
-				flagged={session.flaggedIds?.length ?? 0}
-				onConfirm={() => finish(Date.now())}
+				flagged={flagged}
+				onConfirm={handIn}
 			/>
 		</>
 	);

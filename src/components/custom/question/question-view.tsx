@@ -22,6 +22,8 @@ interface IQuestionViewProps {
 	showSource?: boolean;
 	/** A finished answer shown for review: options are a plain list, so screen readers do not offer them as changeable. */
 	readOnly?: boolean;
+	/** The grade to show instead of grading the selection again; null shows the explanation with no verdict. */
+	correct?: boolean | null;
 	className?: string;
 }
 
@@ -36,6 +38,7 @@ export default function QuestionView({
 	showLessonLink = true,
 	showSource = false,
 	readOnly = false,
+	correct,
 	className,
 }: IQuestionViewProps) {
 	const baseId = useId();
@@ -121,7 +124,11 @@ export default function QuestionView({
 				{revealed && (
 					<QuestionFeedback
 						question={question}
-						correct={isCorrectSelection(question, selected)}
+						correct={
+							correct === undefined
+								? isCorrectSelection(question, selected)
+								: correct
+						}
 						showLessonLink={showLessonLink}
 						takeFocus={!revealedAtMount}
 					/>

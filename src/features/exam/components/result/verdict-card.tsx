@@ -4,6 +4,7 @@ import {
 	durationMinutes,
 	formatExamTime,
 } from "@/features/exam/utils/exam-dates";
+import { timerMinutes } from "@/features/exam/utils/exam-timer";
 import { formatDay } from "@/lib/dates/format-day";
 import { endedByClock } from "@/lib/progress/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
@@ -19,6 +20,10 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 	const passed = session.passed === true;
 	const finishedAt = session.finishedAt ?? session.startedAt;
 	const Icon = passed ? CircleCheck : CircleX;
+	const minutes = durationMinutes(session.startedAt, finishedAt);
+	// An untimed exam left open for days would read as thousands of minutes; no timer allows longer than the extended one.
+	const showDuration =
+		minutes <= (timerMinutes(course, session.level, "extended") ?? 0);
 
 	return (
 		<section
@@ -29,8 +34,8 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 				ZAPISNIK PROBNOG ISPITA · KATEGORIJA {session.level}
 			</p>
 			<p className="mt-1 text-[0.9rem] text-[#eaf3ff]/80">
-				{formatDay(finishedAt)} u {formatExamTime(finishedAt)}, trajalo{" "}
-				{durationMinutes(session.startedAt, finishedAt)} min
+				{formatDay(finishedAt)} u {formatExamTime(finishedAt)}
+				{showDuration && `, trajalo ${minutes} min`}
 			</p>
 
 			<div className="mt-5 flex flex-col items-start gap-5">
@@ -60,7 +65,7 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 
 			<p className="mt-5 text-[0.98rem] leading-relaxed">
 				{passed
-					? "Prošao si svaki predmet. Ponovi simulaciju još koji put prije pravog ispita."
+					? "Svi predmeti su položeni. Ponovi simulaciju još koji put prije pravog ispita."
 					: session.level === "B"
 						? "Za prolaz treba proći svaki predmet. Pogledaj koji su te zadržali."
 						: `Za prolaz treba ${course.examFormats.A.passPercent} % točnih. Pogledaj pogreške i vježbaj.`}
@@ -69,7 +74,7 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 			{endedByClock(session) && (
 				<p className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[0.85rem]">
 					<TimerOff className="size-4" aria-hidden="true" />
-					Vrijeme je isteklo, ispit se predao sam.
+					Vrijeme je isteklo.
 				</p>
 			)}
 		</section>

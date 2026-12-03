@@ -53,12 +53,19 @@ export default function ExamStartPage() {
 	const { progress, ready, level: learnerLevel, update } = useProgress();
 	const [pickedLevel, setPickedLevel] = useState<ExamLevel | null>(null);
 	const [timer, setTimer] = useState<TimerChoice>("standard");
+	const [starting, setStarting] = useState(false);
 
 	const level = pickedLevel ?? learnerLevel;
 	const running = activeExamSession(progress);
 	const hasHistory = finishedExamSessions(progress).length > 0;
 
 	function handleStart() {
+		if (starting) {
+			return;
+		}
+
+		setStarting(true);
+
 		const id = randomId();
 		const seed = randomSeed();
 		const startedAt = Date.now();
@@ -168,6 +175,7 @@ export default function ExamStartPage() {
 						<Button
 							type="button"
 							onClick={handleStart}
+							disabled={starting}
 							className="h-14 w-full rounded-full text-[1.05rem] font-semibold"
 						>
 							<Play className="size-5" aria-hidden="true" />
