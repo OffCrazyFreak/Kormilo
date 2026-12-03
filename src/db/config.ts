@@ -22,8 +22,26 @@ export interface IDbConfig {
 
 type DbEnv = Record<string, string | undefined>;
 
+const TURSO_KEYS = ["TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN"] as const;
+
+/** Names of the variables resolveDbConfig would reject, so a caller can switch features off instead of throwing. */
+export function findMissingDbEnv(
+	env: DbEnv = process.env,
+	isProduction: boolean = isProductionRuntime(),
+): string[] {
+	if (!env.DB_MODE) {
+		return isProduction ? ["DB_MODE"] : [];
+	}
+
+	if (!dbModeSchema.safeParse(env.DB_MODE).success) {
+		return ["DB_MODE"];
+	}
+
+	return env.DB_MODE === "turso" ? TURSO_KEYS.filter((key) => !env[key]) : [];
+}
+
 // Turso only on an explicit DB_MODE=turso, so a .env.local that holds Turso credentials never points dev at production.
-// A production build must name its database, so a missing DB_MODE on the host cannot silently serve an empty local file.
+// Production must name its database, so a missing DB_MODE on the host never opens an empty local file.
 export function resolveDbConfig(
 	env: DbEnv = process.env,
 	isProduction: boolean = isProductionRuntime(),

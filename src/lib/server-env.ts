@@ -25,7 +25,23 @@ const REQUIRED_IN_PRODUCTION = [
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
 
-// Local dev may run without Google sign-in so the anonymous app works from a fresh clone; a deployed build may not.
+/** Names of the variables that are invalid, or missing where production needs them; never their values. */
+export function findMissingServerEnv(
+	env: Record<string, string | undefined> = process.env,
+	isProduction: boolean = isProductionRuntime(),
+): string[] {
+	const parsed = serverEnvSchema.safeParse(env);
+
+	if (!parsed.success) {
+		return parsed.error.issues.map((issue) => String(issue.path[0]));
+	}
+
+	return isProduction
+		? REQUIRED_IN_PRODUCTION.filter((key) => !parsed.data[key])
+		: [];
+}
+
+// Local dev may run without Google sign-in so the anonymous app works from a fresh clone; a deployed build turns sign-in off instead.
 export function parseServerEnv(
 	env: Record<string, string | undefined> = process.env,
 	isProduction: boolean = isProductionRuntime(),

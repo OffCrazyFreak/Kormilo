@@ -1,21 +1,15 @@
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
-import { parseServerEnv } from "@/lib/server-env";
+import { isGoogleSignInAvailable } from "@/lib/auth/sign-in-settings";
 
 export interface IAuthConfig {
-	/** False in local development without Google credentials, where sign-in is off. */
+	/** False without Google credentials (local dev) or without the sign-in and database settings (any server). */
 	googleSignIn: boolean;
 }
 
 // Reads only the server environment, never the session, so anonymous pages stay free of session lookups.
 export const getAuthConfig = createServerFn({ method: "GET" }).handler(
-	(): IAuthConfig => {
-		const env = parseServerEnv();
-
-		return {
-			googleSignIn: Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
-		};
-	},
+	(): IAuthConfig => ({ googleSignIn: isGoogleSignInAvailable() }),
 );
 
 export function authConfigQueryOptions() {

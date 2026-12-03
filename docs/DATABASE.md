@@ -2,7 +2,7 @@
 
 The database holds only user state. Course content (areas, lessons, questions, study cards) lives in code under `src/content/` and is bundled with the app, so changing a lesson or a question never needs a migration. See [CONTENT.md](./CONTENT.md).
 
-Which database is used is decided by `DB_MODE`; see "Database switch" in [DEVELOPMENT.md](./DEVELOPMENT.md). Locally it is the file `local.db` in the repository root.
+Which database is used is decided by `DB_MODE`; see "Database switch" in [DEVELOPMENT.md](./DEVELOPMENT.md). Locally it is the file `local.db` in the repository root. The app opens it on first use through `getDb()` (`src/db/index.ts`), never at import, so a production server without database settings still serves the anonymous pages with sign-in and sync off; services take the database as a parameter, so tests pass a temporary one.
 
 ## Tables
 

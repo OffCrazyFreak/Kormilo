@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveDbConfig } from "@/db/config";
+import { findMissingDbEnv, resolveDbConfig } from "@/db/config";
 
 const TURSO_ENV = {
 	TURSO_DATABASE_URL: "libsql://example.turso.io",
@@ -53,5 +53,27 @@ describe("resolveDbConfig in production", () => {
 		expect(resolveDbConfig({ DB_MODE: "local" }, true)).toEqual({
 			url: "file:local.db",
 		});
+	});
+});
+
+describe("findMissingDbEnv", () => {
+	it("names DB_MODE in production, so the server stays off the local file", () => {
+		expect(findMissingDbEnv(TURSO_ENV, true)).toEqual(["DB_MODE"]);
+	});
+
+	it("names the Turso variables DB_MODE=turso still needs", () => {
+		expect(
+			findMissingDbEnv({ DB_MODE: "turso", TURSO_AUTH_TOKEN: "token" }, true),
+		).toEqual(["TURSO_DATABASE_URL"]);
+	});
+
+	it("names an unknown DB_MODE", () => {
+		expect(findMissingDbEnv({ DB_MODE: "production" }, false)).toEqual([
+			"DB_MODE",
+		]);
+	});
+
+	it("needs nothing in development, where the local file is the default", () => {
+		expect(findMissingDbEnv({}, false)).toEqual([]);
 	});
 });

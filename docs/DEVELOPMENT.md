@@ -12,13 +12,13 @@
 `resolveDbConfig()` in `src/db/config.ts` picks the database for the app, `drizzle.config.ts` and scripts:
 
 - `DB_MODE` unset, empty or `local`: the file `local.db` in the repository root (gitignored).
-- `DB_MODE=turso`: `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`, and it throws as soon as the database client loads when either is missing.
+- `DB_MODE=turso`: `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`; with either missing, the app server turns sign-in and sync off and scripts throw.
 
-In a production build (`pnpm build`, then Netlify or `pnpm preview`) an unset `DB_MODE` is an error, so a missing variable on the host cannot silently serve an empty local file. Netlify sets `DB_MODE=turso`; for `pnpm preview` against the local file, set `DB_MODE=local` on purpose.
+In a production build (`pnpm build`, then Netlify or `pnpm preview`) an unset `DB_MODE` never falls back to the local file: the database stays unopened and sign-in and sync are off. Netlify sets `DB_MODE=turso`; for `pnpm preview` against the local file, set `DB_MODE=local` on purpose.
 
 Turso credentials in `.env.local` do nothing on their own, so `pnpm dev` and `pnpm db:push` stay local. Set `DB_MODE=turso` only in Netlify, or for a deliberate one-off command such as `DB_MODE=turso pnpm db:migrate`. A shell variable beats `.env.local`.
 
-`src/lib/server-env.ts` validates the auth variables with zod. The check runs when the server starts and first loads the auth module, not during `pnpm build`: a production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID` or `GOOGLE_CLIENT_SECRET` fails at start, while the build itself still succeeds.
+`src/lib/server-env.ts` validates the auth variables with zod, and `src/lib/auth/sign-in-settings.ts` combines them with the database check on the first request that needs them, never during `pnpm build` or at import. A production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` or a complete database setting still serves every anonymous page with sign-in and sync off, and logs one line naming the missing variables (names only, never values), for example in the Netlify function log.
 
 ## Scripts
 
