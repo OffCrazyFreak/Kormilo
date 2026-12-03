@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseServerEnv } from "@/lib/server-env";
+import { findMissingServerEnv, parseServerEnv } from "@/lib/server-env";
 
 const COMPLETE_ENV = {
 	BETTER_AUTH_URL: "https://example.com",
@@ -38,5 +38,23 @@ describe("parseServerEnv", () => {
 		expect(() =>
 			parseServerEnv({ BETTER_AUTH_URL: "localhost" }, false),
 		).toThrow();
+	});
+});
+
+describe("findMissingServerEnv", () => {
+	it("names the production variables that are missing", () => {
+		expect(
+			findMissingServerEnv({ ...COMPLETE_ENV, GOOGLE_CLIENT_ID: "" }, true),
+		).toEqual(["GOOGLE_CLIENT_ID"]);
+	});
+
+	it("names an invalid BETTER_AUTH_URL instead of throwing", () => {
+		expect(
+			findMissingServerEnv({ BETTER_AUTH_URL: "localhost" }, false),
+		).toEqual(["BETTER_AUTH_URL"]);
+	});
+
+	it("needs nothing in development", () => {
+		expect(findMissingServerEnv({}, false)).toEqual([]);
 	});
 });

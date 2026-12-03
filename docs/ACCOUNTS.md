@@ -4,14 +4,14 @@ Everything works without an account. Google sign-in only adds progress kept on t
 
 ## Sign-in
 
-- `src/lib/auth/auth.ts` is the better-auth server with the Google provider and `tanstackStartCookies()` as the last plugin; `src/routes/api/auth/$.ts` serves its routes.
+- `src/lib/auth/auth.ts` builds the better-auth server (Google provider, `tanstackStartCookies()` as the last plugin) on first use through `getAuth()`, which returns null while sign-in is off. `src/routes/api/auth/$.ts` serves its routes through `handleAuthRequest()` (`auth-handler.ts`), which answers 503 with `{ code: "SIGN_IN_UNAVAILABLE" }` while sign-in is off.
 - `signInWithGoogle(returnTo?)` (`src/lib/auth/sign-in-with-google.ts`) starts the flow and comes back to `returnTo`, by default the page the learner is on. When better-auth cannot start it, a toast says "Prijava nije uspjela. Pokušaj ponovno." `safeRedirect()` keeps only same-site paths (no `//host`, backslashes or control characters); anything else returns to `/`.
-- `getAuthConfig` (`src/lib/auth/auth-config.functions.ts`) tells the client whether `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set. It reads only the environment, never a session. The root route loads it once per visit through TanStack Query.
-- `AuthStatusProvider` (mounted in `__root.tsx`) puts `{ googleSignIn, viewer }` in `AuthStatusContext`; read it with `useAuthStatus()`. The viewer comes from `authClient.useSession()` and is `loading`, `anonymous` or `signed-in` with id, name, email and image. Without a provider the context is anonymous with sign-in off, which is what component tests get; a test that needs a signed-in viewer wraps the component in `<AuthStatusContext value={...}>`. Nothing in production code can fake a viewer.
+- `getAuthConfig` (`src/lib/auth/auth-config.functions.ts`) tells the client whether Google sign-in is on: `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are set and `getSignInSettings()` (`sign-in-settings.ts`) finds every sign-in and database setting the runtime needs. It reads only the environment, never a session. The root route loads it once per visit through TanStack Query.
+- `AuthStatusProvider` (mounted in `__root.tsx`) puts `{ googleSignIn, viewer }` in `AuthStatusContext`; read it with `useAuthStatus()`. While Google sign-in is off the viewer is always `anonymous` and nothing calls `/api/auth`; otherwise `SessionStatusProvider` reads it from `authClient.useSession()`, and it is `loading`, `anonymous` or `signed-in` with id, name, email and image. Without a provider the context is anonymous with sign-in off, which is what component tests get; a test that needs a signed-in viewer wraps the component in `<AuthStatusContext value={...}>`. Nothing in production code can fake a viewer.
 
 ## Without Google credentials
 
-Local development runs without `.env.local` ([DEVELOPMENT.md](./DEVELOPMENT.md)). Then `googleSignIn` is false and:
+Local development runs without `.env.local` ([DEVELOPMENT.md](./DEVELOPMENT.md)). A production server without the sign-in or database settings still serves every anonymous page and logs once which variable names are missing. In both cases `googleSignIn` is false and:
 
 - the top bar shows no account button, and the site header and landing hide "Prijava";
 - the login nudge never opens;
@@ -53,6 +53,6 @@ The privacy page (`/privatnost`) describes exactly this; change both together.
 
 ## Server functions and guards
 
-Account server functions live in `src/features/account/server/` as `*.functions.ts` (thin `createServerFn` handlers with a zod `.validator()`; the installed TanStack Start marks `.inputValidator()` deprecated) calling `*.server.ts` services that take the database and a user id, so tests run them against a temporary database. `requireUser(lookup)` takes the session lookup as a parameter; production passes `lookupRequestSession` (better-auth `getSession` with the request headers). `require-user.test.ts` reads every `*.functions.ts` file and fails when a function other than `getSession` does not call `requireUser(lookupRequestSession)`.
+Account server functions live in `src/features/account/server/` as `*.functions.ts` (thin `createServerFn` handlers with a zod `.validator()`; the installed TanStack Start marks `.inputValidator()` deprecated) calling `*.server.ts` services that take the database and a user id, so tests run them against a temporary database. `requireUser(lookup)` takes the session lookup as a parameter; production passes `lookupRequestSession` (better-auth `getSession` with the request headers, or null without touching the database while sign-in is off, so every account and sync function answers with `UnauthorizedError`). The functions open the database through `getDb()` only after `requireUser` passes. `require-user.test.ts` reads every `*.functions.ts` file and fails when a function other than `getSession` does not call `requireUser(lookupRequestSession)`.
 
 The client never sends a user id; the server takes it from the session.
