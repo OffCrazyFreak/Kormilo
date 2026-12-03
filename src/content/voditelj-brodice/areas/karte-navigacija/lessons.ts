@@ -133,6 +133,12 @@ const lessons: ILesson[] = [
 					"I na obali postoji znak. Na svakom kraju podmorske instalacije stoji **bijela ploča s crnim sidrom okrenutim naopako**. Vidi se s mora i znači: ovdje ne sidri.",
 			},
 			{
+				type: "text",
+				level: "common",
+				markdown:
+					'**Ostale oznake** iz legendi u skriptama: **marina** (jedrilica u krugu), **pilotska ili peljarska stanica** (krug s okomitom crtom), sidrište za velike i za male brodove, plutača za vez, lučka kapetanija, carinarnica, crpka za gorivo, odvojene rute prometa i granica ribolova ili zabranjenog područja.\n\nTočan crtež svakog znaka pogledaj u **legendi karte**. Službeno ih daje HHI u knjižici "Znakovi i kratice na hrvatskim pomorskim kartama" (međunarodni INT 1: marina F 11.1, mjesto ukrcaja peljara T 1.1, sidrište N 12.1, zabranjeno sidrenje N 20).\n\nStarija skripta kaže da iznad kabela i cjevovoda smiješ sidriti samo u nuždi.',
+			},
+			{
 				type: "example",
 				level: "common",
 				title: "Situacija u uvali",
@@ -155,6 +161,7 @@ const lessons: ILesson[] = [
 			"Iznad instalacija: zabrana sidrenja i koćarenja.",
 			"Bijela ploča s naopakim crnim sidrom na obali: ne sidri.",
 			"Crno sidro sidrište, crveno prekriženo zabrana, crveno u okviru opasni teret.",
+			"Marina: jedrilica u krugu. Pilotska stanica: krug s okomitom crtom. Ostalo u legendi karte.",
 		],
 		source: "original",
 	},

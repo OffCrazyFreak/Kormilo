@@ -180,6 +180,12 @@ const lessons: ILesson[] = [
 					"Pomorski VHF radi u području od **156 do 174 MHz**. Kanali su označeni brojevima od **1 do 28** i od **60 do 88**. Kanal **70** nije za govor, on služi za digitalno pozivanje (DSC).\n\n**Kanal 16 (156,8 MHz)** je međunarodni kanal za **pogibelj, sigurnost i pozivanje**. Obalne postaje ga slušaju neprekidno.",
 			},
 			{
+				type: "text",
+				level: "B",
+				markdown:
+					'**Simpleks i dupleks:**\n\n- **Simpleks**: slanje i prijem na istoj frekvenciji. Govori jedan pa drugi, a riječ predaješ s "Prijem" (OVER). Veza brod-brod je uvijek simpleks.\n- **Dupleks**: dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, npr. kanal 23 Split radio (157,150 / 161,750 MHz).\n\nPo ITU Dodatku 18 dupleks su kanali 1 do 5, 7, 18 do 28, 60 do 66 i 78 do 86; kanali 6, 8 do 17, 67 do 77, 87 i 88 su simpleks.',
+			},
+			{
 				type: "table",
 				level: "B",
 				caption: "Tko sluša koji kanal",
@@ -197,7 +203,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Pravilo jedne minute:** pozivanje na kanalu 16 smije trajati najviše **jednu minutu**. Čim uspostaviš vezu, prelazite na radni kanal. Ako znaš radni kanal druge strane, zovi je izravno na njemu. Kršenje je pomorski prekršaj: slijedi novčana kazna, a može ti se i oduzeti uvjerenje.",
+					"**Pravilo jedne minute:** pozivanje na kanalu 16 smije trajati najviše **jednu minutu**. Čim uspostaviš vezu, prelazi se na radni kanal. Ako znaš radni kanal druge strane, zovi je izravno na njemu. Kršenje je pomorski prekršaj: slijedi novčana kazna, a može ti se i oduzeti uvjerenje.",
 			},
 			{
 				type: "text",
@@ -236,6 +242,7 @@ const lessons: ILesson[] = [
 			"Kapetanija 10, marine 17, lučke uprave 09, peljari 12.",
 			"Poziv na 16 najviše jednu minutu, zatim radni kanal.",
 			"Kanal 70 je DSC, nije za govor.",
+			"Simpleks: jedna frekvencija, govori se naizmjence (brod-brod). Dupleks: dvije, kao telefon (brod-obala).",
 			"Prvenstvo: MAYDAY, PAN PAN, SECURITE, ostalo.",
 		],
 		source: "original",
@@ -431,6 +438,12 @@ const lessons: ILesson[] = [
 				markdown:
 					"Pogibelj možeš javiti i telefonom: **MRCC Rijeka na 195** ili na **112**. Stara verzija pitanja i odgovora navodi broj 9155. Taj broj više ne vrijedi, danas je 195.",
 			},
+			{
+				type: "source-note",
+				level: "B",
+				markdown:
+					'Starija skripta i bilješke s tečaja stavljaju "čovjek u moru" pod PAN PAN. Diverso (2025.) kaže da se MAYDAY šalje kad prijeti životna opasnost, u pravilu prije napuštanja plovila ili pada osoba u more. Ovdje učiš: MAYDAY kad je osoba ili plovilo u neposrednoj opasnosti, a čovjek u moru jest u njoj.',
+			},
 			{ type: "check", level: "B", questionId: "vhf-radio-019" },
 			{ type: "check", level: "B", questionId: "vhf-radio-022" },
 		],
@@ -481,7 +494,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**PAN PAN** (izgovor: pan pan) šalješ na kanalu 16, svim postajama ili samo jednoj. Redoslijed je kao kod MAYDAY poziva: tri puta signal, ovdje, tri puta ime, pozicija, problem i pomoć koju trebaš. Kad se netko javi, prelazite na radni kanal.",
+					"**PAN PAN** (izgovor: pan pan) šalješ na kanalu 16, svim postajama ili samo jednoj. Redoslijed je kao kod MAYDAY poziva: tri puta signal, ovdje, tri puta ime, pozicija, problem i pomoć koju trebaš. Kad se netko javi, prelazi se na radni kanal.",
 			},
 			{
 				type: "visual",
@@ -626,13 +639,19 @@ const lessons: ILesson[] = [
 				caption: "GMDSS područja",
 				columns: ["Područje", "Pokrivenost"],
 				rows: [
-					["A1", "Domet VHF obalne postaje s DSC-om"],
+					[
+						"A1",
+						"Domet VHF obalne postaje koja neprekidno bdije na DSC-u (kanal 70)",
+					],
 					["A2", "Domet MF obalne postaje (izvan A1)"],
 					[
 						"A3",
 						"Izvan A1 i A2, u dometu priznate satelitske službe koju plovilo ima (Inmarsat otprilike od 70° S do 70° J)",
 					],
-					["A4", "Sve izvan A1, A2 i A3 (npr. polarna područja uz Inmarsat)"],
+					[
+						"A4",
+						"Sve izvan A1, A2 i A3: polarna područja, sjeverno od 70° N i južno od 70° S",
+					],
 				],
 			},
 			{
