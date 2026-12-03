@@ -1,12 +1,14 @@
 import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import course from "@/content/voditelj-brodice";
-import { examSession, questionAttempt } from "@/db/schema";
+import { examSession, questionAttempt, studyDay, userBadge } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import {
 	MAX_ATTEMPT_ROWS_PER_USER,
+	MAX_EXAM_ROWS_PER_USER,
 	pushProgress,
 } from "@/features/account/server/push-progress.server";
+import { MAX_BADGE_ROWS_PER_USER } from "@/features/account/server/push-study-days.server";
 import type { ISyncRequest } from "@/features/account/utils/sync-schema";
 import {
 	createTempDatabase,
@@ -111,6 +113,77 @@ describe("pushProgress limits", () => {
 
 		expect(rows).toHaveLength(2);
 	});
+
+	it("stores only real, plausible study days", async () => {
+		const today = new Date().toISOString().slice(0, 10);
+
+		await pushProgress(
+			db,
+			"u1",
+			request({ studyDays: [today, "2026-99-99", "2026-02-30", "2999-01-01"] }),
+		);
+
+		const rows = await db.select().from(studyDay);
+
+		expect(rows.map((row) => row.day)).toEqual([today]);
+	});
+
+	it("stops adding badges once a learner holds the maximum", async () => {
+		const many = Object.fromEntries(
+			Array.from({ length: MAX_BADGE_ROWS_PER_USER + 10 }, (_, i) => [
+				`badge-${i}`,
+				1,
+			]),
+		);
+
+		await pushProgress(db, "u1", request({ badges: many }));
+
+		expect(await db.select().from(userBadge)).toHaveLength(
+			MAX_BADGE_ROWS_PER_USER,
+		);
+	});
+
+	it("does not let a resent exam take the last free slot", async () => {
+		const exam = (id: string) => ({
+			id,
+			level: "B" as const,
+			seed: 1,
+			questionIds: [REAL_QUESTION],
+			startedAt: 1_000,
+			finishedAt: 2_000,
+			endsAt: null,
+			score: 1,
+			passed: false,
+			perSubject: {},
+			answers: {},
+			graded: {},
+		});
+
+		const filler = Array.from({ length: MAX_EXAM_ROWS_PER_USER - 1 }, (_, i) =>
+			exam(`fill-${i}`),
+		);
+
+		for (let start = 0; start < filler.length; start += 100) {
+			await pushProgress(
+				db,
+				"u1",
+				request({ examSessions: filler.slice(start, start + 100) }),
+			);
+		}
+
+		await pushProgress(
+			db,
+			"u1",
+			request({ examSessions: [exam("fill-0"), exam("new")] }),
+		);
+
+		const rows = await db
+			.select({ id: examSession.id })
+			.from(examSession)
+			.where(eq(examSession.id, "new"));
+
+		expect(rows).toHaveLength(1);
+	}, 60_000);
 
 	it("stops adding attempts once a learner holds the maximum", async () => {
 		const filler = Array.from({ length: 200 }, (_, index) => ({

@@ -118,4 +118,23 @@ describe("AccountPage", () => {
 		expect(await screen.findByRole("alert")).toBeTruthy();
 		expect(storedProgress().lessonsDone).toEqual({ "pomorska-karta": 1 });
 	});
+
+	it("keeps this browser's progress when deletion fails, even if it was chosen to clear it", async () => {
+		vi.mocked(deleteAccount).mockRejectedValueOnce(new Error("network"));
+
+		await renderPage();
+
+		openDeleteDialog();
+		fireEvent.click(
+			screen.getByRole("switch", {
+				name: "Obriši i napredak u ovom pregledniku",
+			}),
+		);
+		fireEvent.click(
+			screen.getAllByRole("button", { name: "Obriši račun" }).at(-1) as Element,
+		);
+
+		expect(await screen.findByRole("alert")).toBeTruthy();
+		expect(storedProgress().lessonsDone).toEqual({ "pomorska-karta": 1 });
+	});
 });

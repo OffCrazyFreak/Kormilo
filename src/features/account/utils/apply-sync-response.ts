@@ -41,8 +41,9 @@ function mergeRecord(
 ): Record<string, number> {
 	const result = { ...server };
 
+	// A key added, or removed and added again, while the request was out is a local change the account has not seen.
 	for (const [key, value] of Object.entries(now)) {
-		if (sent[key] === undefined) {
+		if (sent[key] !== value) {
 			result[key] = Math.min(result[key] ?? value, value);
 		}
 	}
@@ -115,8 +116,22 @@ function rebuildMissingBoxes(
 	return { ...boxes, ...rebuilt };
 }
 
-function latestTime(times: number[]): number {
-	return times.reduce((latest, time) => Math.max(latest, time), 0);
+// Only ids still in the store matter, so the list never outgrows the store.
+function syncedAttemptIds(
+	attempts: readonly IAttempt[],
+	previous: ISyncBaseline | null,
+	sent: IProgressState,
+	pulled: readonly ISyncAttempt[] | null,
+): string[] {
+	const synced = new Set([
+		...(previous?.attemptIds ?? []),
+		...sent.attempts.map((attempt) => attempt.id),
+		...(pulled ?? []).map((attempt) => attempt.id),
+	]);
+
+	return attempts
+		.filter((attempt) => synced.has(attempt.id))
+		.map((attempt) => attempt.id);
 }
 
 /** Adopts the account state into the current local state and records what the account now holds. */
@@ -157,15 +172,8 @@ export function applySyncResponse(
 
 	const baseline: ISyncBaseline = {
 		userId,
-		// Every attempt in the sent state is on the account now; pulled times come from other clocks, so they never move this mark.
-		// Capped at the present: one answer stamped by a clock that ran ahead must not hide every later answer from sync.
-		attemptsThrough: Math.min(
-			latestTime([
-				previous?.attemptsThrough ?? 0,
-				...sent.attempts.map((attempt) => attempt.answeredAt),
-			]),
-			Date.now(),
-		),
+		// Tracked by id: an answer given in the same millisecond as a sent one, or after one stamped by a fast clock, still goes up.
+		attemptIds: syncedAttemptIds(attempts, previous, sent, response.attempts),
 		examSessionIds: [
 			...new Set([
 				...(previous?.examSessionIds ?? []),
@@ -175,8 +183,14 @@ export function applySyncResponse(
 		].slice(-MAX_BASELINE_EXAM_IDS),
 		lessons: Object.keys(response.lessonsDone),
 		flagged: Object.keys(response.flagged),
-		studyDays: response.studyDays,
-		badges: Object.keys(response.badges),
+		// Days and badges are never taken back, so what the server ignored (past its limits) is not sent again.
+		studyDays: [...new Set([...response.studyDays, ...request.studyDays])],
+		badges: [
+			...new Set([
+				...Object.keys(response.badges),
+				...Object.keys(request.badges),
+			]),
+		],
 		profile,
 	};
 

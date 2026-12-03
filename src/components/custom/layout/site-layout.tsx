@@ -1,4 +1,5 @@
 import { Outlet, useRouterState } from "@tanstack/react-router";
+import { Toaster } from "sonner";
 import Footer from "@/components/custom/layout/footer";
 import Header from "@/components/custom/layout/header";
 
@@ -13,6 +14,7 @@ export default function SiteLayout() {
 			<Header />
 			<Outlet />
 			<Footer />
+			<Toaster position="top-center" richColors theme="system" />
 		</div>
 	);
 }

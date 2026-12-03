@@ -6,8 +6,8 @@ export const SYNC_BASELINE_STORAGE_KEY = "einstruktor:sync-baseline:v1";
 // What the account held after the last sync from this browser; a difference from it is a change made here.
 const baselineSchema = z.object({
 	userId: z.string(),
-	/** Attempts answered after this time may not be on the account yet. */
-	attemptsThrough: z.number(),
+	/** Ids of the stored attempts the account already holds; any other attempt is sent. */
+	attemptIds: z.array(z.string()),
 	examSessionIds: z.array(z.string()),
 	lessons: z.array(z.string()),
 	flagged: z.array(z.string()),
@@ -27,7 +27,7 @@ export interface IBaselineStorage {
 export function emptyBaseline(userId: string): ISyncBaseline {
 	return {
 		userId,
-		attemptsThrough: 0,
+		attemptIds: [],
 		examSessionIds: [],
 		lessons: [],
 		flagged: [],

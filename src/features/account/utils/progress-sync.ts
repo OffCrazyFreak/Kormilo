@@ -37,6 +37,8 @@ export interface IProgressSync {
 	flush: () => Promise<void>;
 }
 
+const active = new Set<IProgressSync>();
+
 function browserOnline(): boolean {
 	return typeof navigator === "undefined" || navigator.onLine !== false;
 }
@@ -165,25 +167,27 @@ export function createProgressSync({
 			return running;
 		}
 
+		// The queued run starts here, not on a timer, so flush() sees it in `running` and waits for it.
 		running = runOnce().finally(() => {
 			running = null;
 
 			if (queued) {
 				queued = false;
-				schedule(0);
+				void run();
 			}
 		});
 
 		return running;
 	}
 
-	return {
+	const sync: IProgressSync = {
 		start() {
 			if (!stopped) {
 				return;
 			}
 
 			stopped = false;
+			active.add(sync);
 			cleanups.push(store.subscribe(() => schedule(debounceMs)));
 			cleanups.push(onOnline(() => schedule(0)));
 			void run();
@@ -191,6 +195,7 @@ export function createProgressSync({
 
 		stop() {
 			stopped = true;
+			active.delete(sync);
 
 			if (timer !== null) {
 				clearTimeout(timer);
@@ -215,4 +220,13 @@ export function createProgressSync({
 			}
 		},
 	};
+
+	return sync;
+}
+
+/** Stops every running sync and drops the answers still on their way, so clearing the browser cannot be undone by a late response. */
+export function stopAllProgressSyncs() {
+	for (const sync of [...active]) {
+		sync.stop();
+	}
 }

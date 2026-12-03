@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { userProfile } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
+import { dropProfileIfDeleted } from "@/features/account/server/delete-account.server";
 import type {
 	ISyncProfile,
 	ISyncRequest,
@@ -30,6 +31,35 @@ export function mergeProfileValues(
 	return next;
 }
 
+// Only the fields this request decides are written, so two devices changing different fields never put back each other's old values.
+function changedColumns(current: ISyncProfile, next: ISyncProfile) {
+	const changed = PROFILE_FIELDS.filter(
+		(field) => next[field] !== current[field],
+	);
+
+	return {
+		...(changed.includes("targetLevel") && { targetLevel: next.targetLevel }),
+		...(changed.includes("examDate") && { examDate: next.examDate }),
+		...(changed.includes("passedAt") && {
+			passedAt: next.passedAt === null ? null : new Date(next.passedAt),
+		}),
+	};
+}
+
+function toProfile(row: typeof userProfile.$inferSelect): ISyncProfile {
+	return {
+		targetLevel: row.targetLevel ?? null,
+		examDate: row.examDate ?? null,
+		passedAt: row.passedAt?.getTime() ?? null,
+	};
+}
+
+const EMPTY_PROFILE: ISyncProfile = {
+	targetLevel: null,
+	examDate: null,
+	passedAt: null,
+};
+
 export async function mergeProfile(
 	db: AppDatabase,
 	userId: string,
@@ -41,32 +71,25 @@ export async function mergeProfile(
 		.where(eq(userProfile.userId, userId))
 		.limit(1);
 
-	const current: ISyncProfile = {
-		targetLevel: row?.targetLevel ?? null,
-		examDate: row?.examDate ?? null,
-		passedAt: row?.passedAt?.getTime() ?? null,
-	};
+	const current = row ? toProfile(row) : EMPTY_PROFILE;
+	const columns = changedColumns(current, mergeProfileValues(current, request));
 
-	const next = mergeProfileValues(current, request);
-
-	const unchanged =
-		row !== undefined &&
-		PROFILE_FIELDS.every((field) => next[field] === current[field]);
-
-	if (unchanged) {
+	if (row && Object.keys(columns).length === 0) {
 		return current;
 	}
 
-	const values = {
-		targetLevel: next.targetLevel,
-		examDate: next.examDate,
-		passedAt: next.passedAt === null ? null : new Date(next.passedAt),
-	};
-
-	await db
+	const [written] = await db
 		.insert(userProfile)
-		.values({ userId, ...values })
-		.onConflictDoUpdate({ target: userProfile.userId, set: values });
+		.values({ userId, ...columns })
+		.onConflictDoUpdate({
+			target: userProfile.userId,
+			set: { ...columns, updatedAt: new Date() },
+		})
+		.returning();
 
-	return next;
+	if (await dropProfileIfDeleted(db, userId)) {
+		return EMPTY_PROFILE;
+	}
+
+	return written ? toProfile(written) : current;
 }
