@@ -374,7 +374,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**MAYDAY** (izgovor: mejdej) šalješ samo kad su **ljudi i plovilo u neposrednoj životnoj opasnosti**: požar koji ne možeš ugasiti, prodor mora, sudar, nasukavanje s oštećenjem, eksplozija, napuštanje plovila, pad čovjeka u more. Odluku donosi isključivo voditelj. Šalje se na **kanalu 16**, punom snagom (25 W), svim postajama.",
+					"**MAYDAY** (izgovor: mejdej) šalješ samo kad su **ljudi ili plovilo u neposrednoj životnoj opasnosti**: požar koji ne možeš ugasiti, prodor mora, sudar, nasukavanje s oštećenjem, eksplozija, napuštanje plovila, pad čovjeka u more. Odluku donosi isključivo voditelj. Šalje se na **kanalu 16**, punom snagom (25 W), svim postajama.",
 			},
 			{
 				type: "remember",
@@ -435,7 +435,7 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "vhf-radio-022" },
 		],
 		cheatSheet: [
-			"MAYDAY samo kad su ljudi i plovilo u neposrednoj životnoj opasnosti.",
+			"MAYDAY samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti.",
 			"Kanal 16, 25 W: 3x MAYDAY, ovdje, 3x ime, pozivni znak.",
 			"Poruka: ime, pozicija, opasnost, pomoć, broj osoba, prijem.",
 			"MAYDAY RELAY: javljaš pogibelj umjesto drugoga.",
@@ -628,8 +628,11 @@ const lessons: ILesson[] = [
 				rows: [
 					["A1", "Domet VHF obalne postaje s DSC-om"],
 					["A2", "Domet MF obalne postaje (izvan A1)"],
-					["A3", "Pokrivenost satelita Inmarsat, otprilike od 70° S do 70° J"],
-					["A4", "Sve ostalo (polarna područja)"],
+					[
+						"A3",
+						"Izvan A1 i A2, u dometu priznate satelitske službe koju plovilo ima (Inmarsat otprilike od 70° S do 70° J)",
+					],
+					["A4", "Sve izvan A1, A2 i A3 (npr. polarna područja uz Inmarsat)"],
 				],
 			},
 			{

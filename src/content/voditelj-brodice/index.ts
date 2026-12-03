@@ -31,6 +31,10 @@ import vhfRadioLessons from "./areas/vhf-radio/lessons";
 import vhfRadioQuestions from "./areas/vhf-radio/questions";
 import lectureZero from "./lecture-0";
 import studyCards from "./study-cards";
+import oralQuestionCards from "./study-cards-oral-questions";
+import practicalCards from "./study-cards-practical";
+import radioCards from "./study-cards-radio";
+import topicCards from "./study-cards-topics";
 
 const areaModules = [
 	{
@@ -89,7 +93,13 @@ const course: ICourse = {
 	areas: areaModules.map((module) => module.area),
 	lessons: [lectureZero, ...areaModules.flatMap((module) => module.lessons)],
 	questions: areaModules.flatMap((module) => module.questions),
-	studyCards,
+	studyCards: [
+		...studyCards,
+		...topicCards,
+		...oralQuestionCards,
+		...practicalCards,
+		...radioCards,
+	],
 	examFormats: {
 		A: { questions: 20, minutes: 20, passPercent: 70, perSubject: false },
 		B: { questionsPerSubject: 8, minutes: 45, passPerSubject: 6 },

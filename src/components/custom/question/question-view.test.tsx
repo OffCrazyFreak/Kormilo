@@ -54,9 +54,11 @@ const multi: IQuestion = {
 function Harness({
 	question,
 	showLessonLink,
+	showSource,
 }: {
 	question: IQuestion;
 	showLessonLink?: boolean;
+	showSource?: boolean;
 }) {
 	const [selected, setSelected] = useState<string[]>([]);
 	const [revealed, setRevealed] = useState(false);
@@ -69,6 +71,7 @@ function Harness({
 				onSelectedChange={setSelected}
 				revealed={revealed}
 				showLessonLink={showLessonLink}
+				showSource={showSource}
 			/>
 			<button type="button" onClick={() => setRevealed(true)}>
 				Provjeri
@@ -78,6 +81,27 @@ function Harness({
 }
 
 describe("QuestionView", () => {
+	it("says who wrote the question only when asked to", async () => {
+		const { unmount } = await renderWithRouter(() => (
+			<Harness question={single} />
+		));
+
+		expect(screen.queryByText("Naše pitanje")).toBeNull();
+
+		unmount();
+		await renderWithRouter(() => <Harness question={single} showSource />);
+
+		expect(screen.getByText("Naše pitanje")).toBeTruthy();
+	});
+
+	it("marks a question from the document", async () => {
+		await renderWithRouter(() => (
+			<Harness question={{ ...single, source: "qa-doc" }} showSource />
+		));
+
+		expect(screen.getByText("Iz dokumenta")).toBeTruthy();
+	});
+
 	it("offers single answers as a radio group named by the prompt", async () => {
 		await renderWithRouter(() => <Harness question={single} />);
 

@@ -82,6 +82,25 @@ describe("voditelj brodice content", () => {
 		);
 	});
 
+	it("numbers the study cards qa-001 onwards without gaps", () => {
+		const ids = course.studyCards.map((card) => card.id);
+
+		expect(ids).toEqual(
+			ids.map((_, index) => `qa-${String(index + 1).padStart(3, "0")}`),
+		);
+	});
+
+	it("puts every study card in a known area with an answer and a source", () => {
+		const areas = new Set(course.areas.map((area) => area.slug));
+
+		for (const card of course.studyCards) {
+			expect(areas.has(card.area), card.id).toBe(true);
+			expect(card.prompt.trim(), card.id).not.toBe("");
+			expect(card.answer.trim(), card.id).not.toBe("");
+			expect(["qa-doc", "qa-doc-question"], card.id).toContain(card.source);
+		}
+	});
+
 	it("starts with lecture 0", () => {
 		expect(course.lessons[0]?.slug).toBe(course.introLessonSlug);
 	});

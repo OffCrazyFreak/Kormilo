@@ -395,7 +395,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Treba ti vez u marini", correct: false },
 		],
 		explanation:
-			"MAYDAY je samo za neposrednu životnu opasnost za ljude i plovilo. Kvar motora na sigurnom je PAN PAN, balvan je SECURITE, a vez je rutinski poziv.",
+			"MAYDAY je samo za neposrednu životnu opasnost za ljude ili plovilo. Kvar motora na sigurnom je PAN PAN, balvan je SECURITE, a vez je rutinski poziv.",
 		ruleRef: ITU,
 		difficulty: 1,
 		source: "original",
