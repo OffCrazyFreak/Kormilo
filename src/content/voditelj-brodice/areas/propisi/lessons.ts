@@ -40,6 +40,46 @@ const lessons: ILesson[] = [
 					'Stara skripta s pitanjima i odgovorima opisuje samo "Pravilnik o brodicama i jahtama" kao propis koji uređuje sve o brodicama. Od 01.02.2020. tehnički dio zamijenio je Pravilnik o brodicama, čamcima i jahtama (NN 13/20). Stari pravilnik vrijedi još samo za posadu i ispite.',
 			},
 			{
+				type: "table",
+				level: "B",
+				caption: "Morski prostori (Pomorski zakonik)",
+				columns: ["Prostor", "Što je", "Prava RH"],
+				rows: [
+					[
+						"Unutarnje morske vode",
+						"luke, zaljevi i more između crte niske vode i ravne polazne crte (čl. 7)",
+						"suverenitet",
+					],
+					[
+						"Teritorijalno more",
+						"pojas širok 12 NM od polazne crte, ucrtane u HHI karti Jadransko more (čl. 18 i 19)",
+						"suverenitet",
+					],
+					[
+						"Gospodarski pojas",
+						"more od vanjske granice teritorijalnog mora prema pučini (čl. 32)",
+						"suverena prava i jurisdikcija (čl. 6)",
+					],
+					[
+						"Epikontinentalni pojas",
+						"morsko dno i podzemlje izvan teritorijalnog mora (čl. 42)",
+						"suverena prava i jurisdikcija (čl. 6)",
+					],
+				],
+			},
+			{
+				type: "text",
+				level: "B",
+				markdown:
+					"**Neškodljivi prolazak:** strano plovilo smije proći našim teritorijalnim morem najkraćim uobičajenim putem, bez prekida i odgode. Stati i sidriti smije samo zbog redovite plovidbe, više sile, nevolje na moru ili da pomogne drugima (čl. 20 i 21).\n\nPodručja plovidbe brodica (I do IV) su nešto drugo: ona mjere udaljenost od obale, vidi lekciju o područjima plovidbe.",
+			},
+			{
+				type: "source-note",
+				level: "B",
+				markdown:
+					'Na popisu tema s tečaja ovo se zove "pravni režim". Službeni program ispita za kategoriju B (točka 3.1) traži samo isprave, upis, osposobljenost posade i nadležnost kapetanija; morski prostori su u programu za zapovjednika jahte. Stariji tekstovi, i Pravilnik NN 13/20, još pišu ZERP (zaštićeni ekološko-ribolovni pojas) umjesto gospodarskog pojasa.',
+			},
+			{
 				type: "warning",
 				level: "B",
 				markdown:
@@ -52,6 +92,7 @@ const lessons: ILesson[] = [
 			"Posada i ispiti: dio starog Pravilnika o brodicama i jahtama.",
 			"Nadzor: lučke kapetanije i ispostave; jahte pregledava HRB.",
 			"Reforma ispita je najavljena, ali još ne vrijedi.",
+			"Unutarnje vode i teritorijalno more (12 NM): suverenitet RH; gospodarski i epikontinentalni pojas: suverena prava.",
 		],
 		source: "original",
 	},
@@ -263,6 +304,18 @@ const lessons: ILesson[] = [
 					"**NIB** je nacionalni identifikacijski broj brodice. Kod osobnih brodica slova luke upisa stoje ispred broja, kod gospodarskih iza.\n\nBrodica s motorom jačim od **15 kW** mora imati valjanu **policu obveznog osiguranja od odgovornosti**.",
 			},
 			{
+				type: "text",
+				level: "B",
+				markdown:
+					"**Zastava:** hrvatska brodica vije zastavu Republike Hrvatske na **krmenom zastavnom koplju**. Na jedrilici ide na sošnjak ili do visine jedra koja odgovara vrhu sošnjaka. Obavezno je vijati je **danju, od izlaska do zalaska sunca**: u luci i na sidrištu, u unutarnjim morskim vodama i teritorijalnom moru i kad stupaš u vezu s drugim plovilima.\n\n**Strana brodica** u našem teritorijalnom moru i unutarnjim vodama vije zastavu svoje države i hrvatsku zastavu, osim u neškodljivom prolazu (Pomorski zakonik, čl. 66). Skripte uče da svoju vije na krmi, a hrvatsku naprijed, na povišenom mjestu. Isto vrijedi za tebe: u tuđim vodama vijaš njihovu zastavu.\n\nZastavama signalnog kodeksa brodica se **kiti** za svečane prigode.",
+			},
+			{
+				type: "source-note",
+				level: "B",
+				markdown:
+					"Pravilnik o načinu vijanja zastave (NN 126/07, čl. 2 i 4) pisan je za brodove i jahte. Za brodice posebnog članka nema, ali Pomorski zakonik (čl. 1003) kažnjava voditelja hrvatske brodice koji ne vije zastavu, pa se pravila za jahte primjenjuju i na brodicu. Gdje strana brodica vije hrvatsku zastavu propis ne kaže; to je običaj iz skripte.",
+			},
+			{
 				type: "warning",
 				level: "B",
 				markdown:
@@ -282,6 +335,7 @@ const lessons: ILesson[] = [
 					"Na brodici uvijek: upisni list i uvjerenje voditelja.",
 					"ST 123456 je osobna brodica, 123456 ST gospodarska.",
 					"Motor jači od 15 kW: obavezno osiguranje od odgovornosti.",
+					"Zastava RH na krmenom koplju, obavezno danju u luci i u našim vodama.",
 				],
 			},
 			{ type: "check", level: "B", questionId: "propisi-020" },
@@ -292,6 +346,7 @@ const lessons: ILesson[] = [
 			"Upis: brodica dulja od 2,5 m ili jača od 5 kW.",
 			"Osobna: ST 123456; gospodarska: 123456 ST; javna: RH 123456 ST.",
 			"Više od 15 kW: polica obveznog osiguranja.",
+			"Zastava RH na krmenom koplju, od izlaska do zalaska sunca; strana brodica vije svoju i hrvatsku.",
 		],
 		source: "original",
 	},
@@ -447,7 +502,7 @@ const lessons: ILesson[] = [
 					["Glisiranje (gliseri, skuteri)", "samo dalje od 300 m"],
 					[
 						"Ograda uređenog kupališta",
-						"50 m (kraća od 15 m), 100 m (15 do 30 m), 300 m (30 m i dulja, hidroavioni)",
+						"50 m (kraća od 15 m), 100 m (od 15 do 30 m i hidroavioni), 300 m (30 m i dulja)",
 					],
 				],
 			},
@@ -455,13 +510,19 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Bliže smiješ samo kad uplovljavaš u luku, ulaziš na sidrište ili pristaješ, i tada moraš usporiti toliko da možeš brzo skrenuti ili stati. Brodice na vesla, kajaci, kanui, pedaline i daske smiju i bliže od 50 m.\n\n**Brzina:** ako nije drukčije propisano, u pojasu do **300 m** od obale, u uskim kanalima te na prilazima luka i sidrišta plovi se najviše **8 čvorova**, uz posebnu pažnju (NN 52/25, čl. 50. st. 1). Na nekim mjestima (npr. Pelješki kanal, Mali Ždrelac) vrijede posebna ograničenja.\n\n**Sidrenje:** ne sidri bliže od **150 m** od obale prirodnog kupališta ni bliže od **50 m** od ograde uređenog kupališta (NN 52/25, čl. 53. st. 9).",
+					"Bliže smiješ samo kad uplovljavaš u luku, ulaziš na sidrište ili pristaješ, i tada moraš usporiti toliko da možeš brzo skrenuti ili stati. Brodice na vesla, kajaci, kanui, pedaline i daske smiju i bliže od 50 m.\n\n**Brzina:** ako nije drukčije propisano, u pojasu do **300 m** od obale, u uskim kanalima te na prilazima luka i sidrišta plovi se najviše **8 čvorova**, uz posebnu pažnju (NN 52/25, čl. 50. st. 1). Na nekim mjestima (npr. Pelješki kanal, Mali Ždrelac) vrijede posebna ograničenja.\n\n**Sidrenje:** ne sidri bliže od **150 m** od obale prirodnog kupališta ni bliže od **50 m** od ograde uređenog kupališta (NN 52/25, čl. 53. st. 9).\n\n**Privez uz obalu:** nijedan dio plovila, pa ni ispušteni sidreni lanac ili uže, ne smije biti udaljen **70 m ili više** od obale. Mjeri se od krajnje točke pramca ili krme do mjesta na kojem lanac ili uže ulazi u more (čl. 53. st. 7, izmjena NN 40/26 podigla je granicu s 50 m na 70 m). Starije skripte još pišu 50 m.",
 			},
 			{
 				type: "warning",
 				level: "B",
 				markdown:
 					"**Ronilac** na površini vuče **žuti ili narančasti balon** promjera najmanje 30 cm. Kad ga vidiš, uspori i zaobiđi ga u širokom luku: ronilac je negdje ispod, a ne nužno točno ispod balona.",
+			},
+			{
+				type: "text",
+				level: "B",
+				markdown:
+					"**Ronioci i zastave:** ronilac rekreativac označava mjesto ronjenja plutačom **narančaste ili crvene** boje, promjera najmanje 30 cm, ili ronilačkom zastavicom (narančasti pravokutnik s bijelom dijagonalom ili zastava **A** signalnog kodeksa). Noću plutača ima bljeskalicu vidljivu najmanje 300 m. Skripte pišu žuti ili narančasti balon, pa je narančasta sigurna po oba izvora.\n\nOd ronilačke oznake drži najmanje **50 m** (NN 52/25, čl. 49. st. 12). Brod zauzet ronilačkim radovima pokazuje krutu zastavu **A** visoku najmanje 1 m (čl. 30. st. 5).",
 			},
 			{
 				type: "source-note",
@@ -473,7 +534,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					'Starije skripte, i Diverso iz 2025., još prepisuju pravilnik iz 2013. (NN 79/13 i izmjene): "do 150 m od obale 5 čvorova", "jahte 150 m" i "plovila kraća od 24 m". Taj je pravilnik zamijenjen. Danas vrijedi Pravilnik o sigurnosti pomorske plovidbe (NN 52/25): do 300 m od obale najviše 8 čvorova, udaljenost od obale ovisi o duljini plovila, a na ulazu u luku sklanjaju se plovila do 20 m.',
+					'Starije skripte, i Diverso iz 2025., još prepisuju pravilnik iz 2013. (NN 79/13 i izmjene): "do 150 m od obale 5 čvorova", "jahte 150 m" i "plovila kraća od 24 m". Taj je pravilnik zamijenjen. Danas vrijedi Pravilnik o sigurnosti pomorske plovidbe (NN 52/25, izmijenjen u NN 40/26): do 300 m od obale najviše 8 čvorova, udaljenost od obale ovisi o duljini plovila, a na ulazu u luku sklanjaju se plovila do 20 m.',
 			},
 			{
 				type: "remember",
@@ -484,6 +545,7 @@ const lessons: ILesson[] = [
 					"Glisiranje samo dalje od 300 m.",
 					"Do 300 m od obale najviše 8 čvorova.",
 					"Ronilački balon: žuti ili narančasti, najmanje 30 cm.",
+					"Od ronilačke oznake ili zastave A drži najmanje 50 m.",
 				],
 			},
 			{ type: "check", level: "B", questionId: "propisi-028" },
@@ -496,6 +558,7 @@ const lessons: ILesson[] = [
 			"Glisiranje samo dalje od 300 m od obale.",
 			"Brzina: do 300 m od obale najviše 8 čv.",
 			"Ronilac: žuti ili narančasti balon od najmanje 30 cm.",
+			"Ronilačka oznaka ili zastava A: ne bliže od 50 m.",
 		],
 		source: "original",
 	},
