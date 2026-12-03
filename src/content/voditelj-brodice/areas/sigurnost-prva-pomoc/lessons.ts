@@ -29,7 +29,7 @@ const lessons: ILesson[] = [
 					],
 					["Bitva na pramcu, a preko 6 m i bitva na krmi", "sva područja"],
 					[
-						"3 užeta za vez (najmanje 5 m) i uže za tegalj (4 duljine brodice)",
+						"3 užeta za vez (duljine kao brodica, a ne manje od 5 m) i uže za tegalj (4 duljine brodice)",
 						"sva područja",
 					],
 					[
@@ -63,9 +63,14 @@ const lessons: ILesson[] = [
 						"od III dalje",
 					],
 					[
-						"Splav ili pomoćna brodica, VHF DSC postaja, prsluk sa zviždaljkom i svjetlom",
+						"Splav za spašavanje ili pomoćna brodica",
+						"II i I (brodica za gospodarske namjene: III, II i I)",
+					],
+					[
+						"VHF DSC postaja (brodica građena prije 1. srpnja 2006. smije imati običan VHF dok ne ugrađuje novu postaju)",
 						"II i I",
 					],
+					["Prsluk sa zviždaljkom i svjetlom", "II i I"],
 					[
 						"3 rakete s padobranom, 3 ručne buktinje, dimni signal (1 u II, 2 u I)",
 						"II i I",
@@ -77,7 +82,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Brodica s ugrađenim motorom mora imati i **posudu za otpadno ulje** i sredstvo za upijanje ulja. Svaka brodica treba **posudu za smeće**. Brodica s potpalubnim prostorom za boravak ili zatvorenom kuhinjom treba imati i **detektor ugljičnog monoksida (CO)** (tablica ga veže uz takve brodice, uz napomenu u točkama 4.1.23 do 4.1.30).\n\n**Skuter:** sigurnosna narukvica (prekidač motora na užetu oko ruke), a svi na njemu nose **prsluk i kacigu**. Otvorene brodice i gumenjaci brži od **20 čvorova** također moraju imati sigurnosnu narukvicu, i voditelj je mora nositi pričvršćenu na sebe.",
+					'Brodica s ugrađenim motorom mora imati i **posudu za otpadno ulje** i sredstvo za upijanje ulja. Svaka brodica treba **posudu za smeće**. **Detektor ugljičnog monoksida (CO)** tablica traži uz napomenu "vidjeti točke 4.1.23 do 4.1.30". Te točke pišu za brodice za gospodarske namjene: drvenu brodicu s potpalubnim prostorom za putnike ili posadu, brodicu od drugog materijala s benzinskim motorom ispod palube i svaku brodicu s potpalubnom kuhinjom s plinskom instalacijom. Detektor ide u kabine za spavanje, kuhinju sa sudoperom i zatvoreni zahod. Za brodicu za osobne potrebe tablica upućuje na iste točke.\n\n**Aparat za gašenje:** brodica s nastambom treba prijenosni aparat od najmanje 1 kg praha, 3 kg CO2 ili 1,8 l pjene. Otvorena brodica s izvanbrodskim benzinskim motorom jačim od 25 kW na krmenom zrcalu i prijenosnim spremnikom goriva na otvorenom treba aparat od najmanje 2 kg praha, 5 kg CO2 ili 1,8 l pjene, u svim područjima.\n\n**Skuter:** sigurnosna narukvica (prekidač motora na užetu oko ruke), a svi na njemu nose **prsluk i kacigu**. Otvorene brodice i gumenjaci brži od **20 čvorova** također moraju imati sigurnosnu narukvicu, i voditelj je mora nositi pričvršćenu na sebe.',
 			},
 			{
 				type: "warning",
@@ -121,7 +126,7 @@ const lessons: ILesson[] = [
 		cheatSheet: [
 			"Oprema ovisi o namjeni i području plovidbe.",
 			"Svugdje: sidro, 3 užeta za vez, uže za tegalj, svjetiljka, šibice, kablić, posuda za smeće.",
-			"Rezervno sidro i zvučno sredstvo od IIIb; splav i VHF DSC u II i I; EPIRB samo u I.",
+			"Rezervno sidro i zvučno sredstvo od IIIb; splav i VHF DSC u II i I (stare brodice prije 1. srpnja 2006. i obični VHF); EPIRB samo u I.",
 			"Prsluk za svaku osobu; kutija prve pomoći od IIIc.",
 			"Od III: kolut, GNSS, kompas, dalekozor, karte.",
 			"Skuter: narukvica, prsluk i kaciga.",

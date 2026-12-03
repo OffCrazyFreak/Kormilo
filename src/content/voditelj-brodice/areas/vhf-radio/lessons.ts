@@ -183,7 +183,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					'**Simpleks i dupleks:**\n\n- **Simpleks**: slanje i prijem na istoj frekvenciji. Govori jedan pa drugi, a riječ predaješ s "Prijem" (OVER). Veza brod-brod je uvijek simpleks.\n- **Dupleks**: dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, npr. kanal 23 Split radio (157,150 / 161,750 MHz).\n\nPo ITU Dodatku 18 dupleks su kanali 1 do 5, 7, 18 do 28, 60 do 66 i 78 do 86; kanali 6, 8 do 17, 67 do 77, 87 i 88 su simpleks.',
+					'**Simpleks i dupleks:**\n\n- **Simpleks**: slanje i prijem na istoj frekvenciji. Govori jedan pa drugi, a riječ predaješ s "Prijem" (OVER). Veza brod-brod je uvijek simpleks.\n- **Dupleks**: dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, npr. kanal 23 Split radio (157,150 / 161,750 MHz).\n\nPo ITU Dodatku 18 dupleks su kanali 1 do 5, 7, 18 do 28 (kanali 27 i 28 imaju od 2019. i simpleks inačice 1027 i 1028 za govor), 60 do 66 i 78 do 86; kanali 6, 8 do 17, 67 do 77, 87 i 88 su simpleks.',
 			},
 			{
 				type: "table",
@@ -424,7 +424,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "MAYDAY RELAY",
 				markdown:
-					'**MAYDAY RELAY** (mejdej rilej) šalje postaja koja je vidjela ili čula signal pogibelji, a plovilo u nevolji se samo ne može javiti (npr. vidiš crvenu raketu). Poziv ide na kanalu 16, s približnom pozicijom.\n\n"MAYDAY RELAY, MAYDAY RELAY, MAYDAY RELAY.\n\nOvdje brodica Luna, Luna, Luna, pozivni znak 9A5306.\n\nU 14 sati i 20 minuta vidjeli smo crvenu raketu s padobranom, oko dvije milje zapadno od rta Ploča. Plovilo je nepoznato.\n\nLuna ide prema tom mjestu.\n\nPrijem."',
+					'**MAYDAY RELAY** (mejdej rilej) šalje postaja koja je vidjela ili čula signal pogibelji, a plovilo u nevolji se samo ne može javiti (npr. vidiš crvenu raketu). Poziv ide na kanalu 16, s približnom pozicijom. Ako čuješ MAYDAY koji nitko ne potvrdi u oko 5 minuta, prenesi ga porukom MAYDAY RELAY.\n\n"MAYDAY RELAY, MAYDAY RELAY, MAYDAY RELAY.\n\nOvdje brodica Luna, Luna, Luna, pozivni znak 9A5306.\n\nU 14 sati i 20 minuta vidjeli smo crvenu raketu s padobranom, oko dvije milje zapadno od rta Ploča. Plovilo je nepoznato.\n\nLuna ide prema tom mjestu.\n\nPrijem."',
 			},
 			{
 				type: "text",
@@ -650,7 +650,7 @@ const lessons: ILesson[] = [
 					],
 					[
 						"A4",
-						"Sve izvan A1, A2 i A3: polarna područja, sjeverno od 70° N i južno od 70° S",
+						"A4 je sve izvan A1, A2 i A3 (po skriptama polarna područja iznad 70° N i S). Brod s priznatom satelitskom službom koja pokriva polarno područje (npr. Iridium) tamo je u A3.",
 					],
 				],
 			},
@@ -677,7 +677,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Kad primiš DSC poziv, uređaj se oglasi alarmom. Pogledaj na zaslonu o čemu se radi i javi se na kanalu 16. U obalnom moru na DSC pogibelj prve reagiraju obalne postaje.",
+					"Kad primiš DSC poziv, uređaj se oglasi alarmom. Pogledaj na zaslonu o čemu se radi. Na uzbunu pogibelji slušaj kanal 16, a rutinski poziv potvrdi DSC-om i prijeđi na kanal koji poziv predlaže. U obalnom moru na DSC pogibelj prve reagiraju obalne postaje.",
 			},
 			{
 				type: "table",

@@ -18,7 +18,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "MAYDAY poruka",
 		answer:
-			"MAYDAY šalješ samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti, na primjer i kad čovjek padne u more. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.\nMAYDAY RELAY šalješ kad si vidio ili čuo tuđu pogibelj, a plovilo u nevolji se samo ne može javiti. Dok traje akcija, postaja koja je vodi traži tišinu s SEELONCE MAYDAY, a ukida je s SEELONCE FEENEE.",
+			"MAYDAY šalješ samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti, na primjer i kad čovjek padne u more. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.\nMAYDAY RELAY šalješ kad si vidio ili čuo tuđu pogibelj, a plovilo u nevolji se samo ne može javiti. Ako čuješ MAYDAY koji nitko ne potvrdi u oko 5 minuta, prenesi ga porukom MAYDAY RELAY. Dok traje akcija, postaja koja je vodi traži tišinu s SEELONCE MAYDAY, a ukida je s SEELONCE FEENEE.",
 		correction:
 			"Starije skripte i bilješke stavljaju čovjeka u moru pod PAN PAN. Skripta iz 2025. i ova aplikacija uče MAYDAY kad je osoba u neposrednoj opasnosti.",
 		ref: "Radio 2",
@@ -70,7 +70,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "GMDSS",
 		answer:
-			"GMDSS je svjetski pomorski sustav za pogibelj i sigurnost, u punoj primjeni od 01.02.1999. Povezuje satelitske i zemaljske veze.\nPodručja: A1 je domet VHF obalne postaje s kojom je moguće stalno DSC uzbunjivanje, A2 domet MF obalne postaje, A3 je područje izvan A1 i A2 u dometu priznate satelitske službe koju brod ima (Inmarsat otprilike od 70° sjeverno do 70° južno), A4 je sve izvan A1, A2 i A3 (polarna područja iznad 70° sjeverno i južno). Hrvatsko more je područje A1.\nUz DSC na kanalu 70 tu su EPIRB i SART.",
+			"GMDSS je svjetski pomorski sustav za pogibelj i sigurnost, u punoj primjeni od 01.02.1999. Povezuje satelitske i zemaljske veze.\nPodručja: A1 je domet VHF obalne postaje s kojom je moguće stalno DSC uzbunjivanje, A2 domet MF obalne postaje, A3 je područje izvan A1 i A2 u dometu priznate satelitske službe koju brod ima (Inmarsat otprilike od 70° sjeverno do 70° južno), A4 je sve izvan A1, A2 i A3 (po skriptama polarna područja iznad 70° N i S). Brod s priznatom satelitskom službom koja pokriva polarno područje (npr. Iridium) tamo je u A3. Hrvatsko more je područje A1.\nUz DSC na kanalu 70 tu su EPIRB i SART.",
 		ref: "Radio 7",
 		source: "qa-doc-question",
 	},
