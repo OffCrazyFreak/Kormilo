@@ -576,7 +576,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Koliko se najbliže obali smije približiti motorna brodica u normalnoj plovidbi?",
+			"Koliko se najbliže obali smije približiti motorna brodica duljine 8 m u normalnoj plovidbi?",
 		options: [
 			{ id: "a", text: "20 m", correct: false },
 			{ id: "b", text: "50 m", correct: true },
@@ -687,13 +687,13 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "true-false",
 		prompt:
-			"Točenje goriva smije početi tek kad se putnici iskrcaju s brodice.",
+			"Dobra je praksa iskrcati putnike prije točenja goriva i ukrcati ih tek kad je gorivo natočeno.",
 		options: [
 			{ id: "t", text: "Točno", correct: true },
 			{ id: "f", text: "Netočno", correct: false },
 		],
 		explanation:
-			"Opskrba gorivom ne smije početi prije iskrcaja putnika, a putnici se ukrcavaju tek nakon što je gorivo natočeno.",
+			"Benzinske pare lako planu, pa je sigurnije da su na brodici dok točiš samo posada. Propis koji danas vrijedi to izričito ne traži: Pravilnik o redu u lukama (NN 72/21, čl. 38) za opskrbu gorivom upućuje na propise o opasnim tvarima. Skripte to uče kao pravilo.",
 		difficulty: 1,
 		source: "original",
 	},
@@ -735,7 +735,7 @@ const questions: IQuestion[] = [
 		prompt: "Što je zabranjeno u luci? Označi sve točne.",
 		options: [
 			{ id: "a", text: "Vezati brodicu za plovidbenu oznaku", correct: true },
-			{ id: "b", text: "Kupati se bez odobrenja kapetanije", correct: true },
+			{ id: "b", text: "Kupati se ili roniti", correct: true },
 			{ id: "c", text: "Ploviti smanjenom brzinom prema vezu", correct: false },
 			{
 				id: "d",
@@ -744,7 +744,9 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"U luci je zabranjeno vezivanje za plovidbene oznake, kupanje bez odobrenja i rad vijka izvan manevra. Sporo ploviti prema vezu je upravo ono što treba.",
+			"U luci je zabranjeno vezivati se za objekte sigurnosti plovidbe (čl. 45. st. 1. t. 3) i držati vijak u pogonu osim za potreban manevar (t. 11). Kupanje, plivanje i ronjenje u luci zabranjeni su bez iznimke (čl. 49). Sporo ploviti prema vezu je upravo ono što treba.",
+		ruleRef:
+			"Pravilnik o uvjetima i načinu održavanja reda u lukama, čl. 45. i 49. (NN 72/21)",
 		difficulty: 2,
 		source: "original",
 	},
@@ -780,7 +782,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "Netočno", correct: true },
 		],
 		explanation:
-			"Praktična nastava za B samo je najavljena reformom. Na dan 23.11.2026. propis nije donesen, pa za A i B vrijede dob i položen ispit.",
+			"Praktična nastava za B samo je najavljena reformom. Na dan 03.12.2026. propis nije donesen, pa za A i B vrijede dob i položen ispit.",
 		difficulty: 1,
 		source: "original",
 	},

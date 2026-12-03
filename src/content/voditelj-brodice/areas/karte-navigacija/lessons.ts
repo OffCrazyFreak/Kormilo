@@ -492,7 +492,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Radar** je jedini uređaj na brodici koji mjeri udaljenost do objekta. Najviše vrijedi kad je vidljivost slaba, za izbjegavanje sudara.\n\n**Dubinomjer** mjeri vrijeme puta impulsa do dna i natrag, dijeli ga s dva i množi s brzinom zvuka u vodi, oko 1500 m/s.",
+					"**Radar** mjeri udaljenost i smjer do objekata oko brodice (obale, plovila, plutača), i u mraku i u magli. Najviše vrijedi kad je vidljivost slaba, za izbjegavanje sudara.\n\n**Dubinomjer** mjeri vrijeme puta impulsa do dna i natrag, dijeli ga s dva i množi s brzinom zvuka u vodi, oko 1500 m/s.",
 			},
 			{
 				type: "example",
@@ -511,7 +511,7 @@ const lessons: ILesson[] = [
 				type: "remember",
 				level: "B",
 				items: [
-					"Radar: jedini mjeri udaljenost, glavna pomoć u magli.",
+					"Radar: udaljenost i smjer do objekata oko tebe, glavna pomoć u magli.",
 					"Ehosonder: vrijeme jeke / 2 x oko 1500 m/s.",
 					"Brzinomjer: kroz vodu. GPS: preko dna.",
 				],

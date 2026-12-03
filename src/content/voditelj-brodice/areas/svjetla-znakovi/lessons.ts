@@ -406,6 +406,12 @@ const lessons: ILesson[] = [
 				],
 			},
 			{
+				type: "source-note",
+				level: "common",
+				markdown:
+					'Zastavu H na peljarskom brodu ne traži COLREG, nego hrvatski Pravilnik o pomorskom peljarenju (NN 52/25, čl. 17. st. 1): peljarski brod danju vije zastavu "H". U Međunarodnom signalnom kodeksu H znači "Imam peljara na brodu".',
+			},
+			{
 				type: "remember",
 				level: "common",
 				items: [

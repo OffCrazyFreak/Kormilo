@@ -28,7 +28,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Plovilo ima upaljena bočna svjetla", correct: false },
 		],
 		explanation:
-			"Ako plovilo stalno vidiš u istom smjeru, a udaljenost se smanjuje, kursevi vas vode u istu točku. Tada postoji rizik sudara.",
+			"Ako plovilo stalno vidiš u istom smjeru, a udaljenost se smanjuje, kursevi te i njega vode u istu točku. Tada postoji rizik sudara.",
 		ruleRef: "COLREG, pravilo 7",
 		difficulty: 1,
 		source: "original",
@@ -350,7 +350,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Noću s desne strane vidiš crveno bočno svjetlo i jarbolno svjetlo, a smjer prema njima se ne mijenja. Oba ste motorna plovila. Tko se uklanja?",
+			"Noću s desne strane vidiš crveno bočno svjetlo i jarbolno svjetlo, a smjer prema njima se ne mijenja. I tvoje i drugo plovilo su motorna. Tko se uklanja?",
 		media: {
 			visual: "ship-lights-viewer",
 			props: { vessel: "power-12-50m", view: "port" },
@@ -442,7 +442,7 @@ const questions: IQuestion[] = [
 				correct: false,
 			},
 			{ id: "c", text: "Kad mu prilaziš točno s boka", correct: false },
-			{ id: "d", text: "Samo kad ste u uskom kanalu", correct: false },
+			{ id: "d", text: "Samo kad si u uskom kanalu", correct: false },
 		],
 		explanation:
 			"Pretječeš kad dolaziš iz sektora njegovog krmenog svjetla, više od 22,5° iza poprečnice. Noću tada vidiš samo njegovo krmeno svjetlo.",
@@ -841,7 +841,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Na ulazu u luku susreću se plovilo koje izlazi i plovilo koje ulazi. Što se uči za ispit?",
+			"Na ulazu u luku susreću se dvije brodice od 8 m, jedna izlazi, a druga ulazi. Koja ima prednost?",
 		options: [
 			{ id: "a", text: "Prednost ima plovilo koje izlazi", correct: true },
 			{ id: "b", text: "Prednost ima plovilo koje ulazi", correct: false },
@@ -853,9 +853,9 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Ovo pravilo je u Pravilniku o sigurnosti pomorske plovidbe (čl. 46. st. 2), a ne u COLREG-u. Plovilo koje ulazi ne smije ometati ono koje izlazi.",
+			"Ovo pravilo je u Pravilniku o sigurnosti pomorske plovidbe (čl. 46. st. 2), a ne u COLREG-u: plovilo koje ulazi ne smije ometati ono koje izlazi. Kad je jedno plovilo veće od 20 m, a drugo do 20 m, vrijedi st. 1: manje se sklanja većem u luci i do 1 NM od ulaza, bez obzira na to tko izlazi.",
 		ruleRef:
-			"Pravilnik o sigurnosti pomorske plovidbe, čl. 46. st. 2 (NN 52/25)",
+			"Pravilnik o sigurnosti pomorske plovidbe, čl. 46. st. 1 i 2 (NN 52/25)",
 		difficulty: 2,
 		source: "original",
 	},

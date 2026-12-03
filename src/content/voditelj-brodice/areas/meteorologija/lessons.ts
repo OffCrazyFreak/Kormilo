@@ -572,7 +572,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Pomorsku prognozu za Jadran izrađuje **Državni hidrometeorološki zavod (DHMZ), Pomorski meteorološki centar u Splitu**, nekoliko puta dnevno. Prognoza ima i upozorenja na jak vjetar i nevrijeme.\n\nPrije isplovljenja prognozu nađeš na oglasnoj ploči lučke kapetanije ili na internetu (meteo.hr). Na moru je slušaš preko obalnih radiopostaja na VHF-u, na hrvatskom i engleskom.",
+					"Pomorsku prognozu za Jadran izrađuje **Državni hidrometeorološki zavod (DHMZ), Pomorski meteorološki centar u Splitu**, nekoliko puta dnevno. Prognoza ima i upozorenja na jak vjetar i nevrijeme.\n\nPrije isplovljenja prognozu nađeš na oglasnoj ploči lučke kapetanije ili na internetu (meteo.hr). Na moru je slušaš preko obalnih radiopostaja (Rijeka, Split, Dubrovnik) na njihovim VHF kanalima, tri puta dnevno u objavljenim terminima, na hrvatskom i engleskom. Uz to, prema skripti iz 2025. vremensko izvješće Pomorskog meteorološkog centra za srednji Jadran emitira se svakih desetak minuta na VHF kanalu **67** (preko repetitora na Visu, pod nadzorom Lučke kapetanije Split), na hrvatskom, engleskom, njemačkom i talijanskom.",
 			},
 			{
 				type: "table",

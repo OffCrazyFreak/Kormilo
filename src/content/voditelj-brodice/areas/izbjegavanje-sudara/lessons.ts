@@ -142,7 +142,8 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "common",
 				visual: "collision-situations",
-				caption: "Pomakni drugo plovilo i pogledaj tko ustupa put.",
+				caption:
+					"Pogledaj tko ustupa put pri križanju, pa odaberi druge situacije i usporedi.",
 				props: { situation: "crossing" },
 			},
 			{
@@ -287,8 +288,9 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "common",
 				visual: "collision-situations",
-				caption: "Promijeni smjer vjetra i vidi koja jedrilica ustupa.",
-				props: { situation: "sail-opposite-tacks", showWind: true },
+				caption:
+					"Pogledaj koja jedrilica ustupa kad su na različitim bokovima, pa usporedi s jedrilicama na istom boku.",
+				props: { situation: "sail-opposite-tacks" },
 			},
 			{
 				type: "text",
@@ -420,7 +422,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"Na ispitu se uči da **plovilo koje izlazi iz luke ima prednost** pred onim koje ulazi. To pravilo je u Pravilniku o sigurnosti pomorske plovidbe (NN 52/25, čl. 46. st. 2): plovila koja ulaze u luku ne smiju ometati ona koja izlaze. COLREG ga nema. Plovilo s prednošću može upozoriti s najmanje pet kratkih brzih zvukova.",
+					"Na ispitu se uči da **plovilo koje izlazi iz luke ima prednost** pred onim koje ulazi. To pravilo je u Pravilniku o sigurnosti pomorske plovidbe (NN 52/25, čl. 46. st. 2): plovila koja ulaze u luku ne smiju ometati ona koja izlaze. COLREG ga nema. Iznimka je veličina: plovilo duljine do **20 m** u luci i u polukrugu od **1 NM** od ulaza mora se skloniti većem plovilu (čl. 46. st. 1), pa tvoja brodica koja izlazi ipak propušta veliki trajekt koji ulazi. Plovilo s prednošću može upozoriti s najmanje pet kratkih brzih zvukova.",
 			},
 			{
 				type: "remember",
@@ -428,7 +430,7 @@ const lessons: ILesson[] = [
 				items: [
 					"Kanal: desni rub.",
 					"Ispod 20 m: ne ometaj velikog u kanalu.",
-					"Izlazak iz luke ima prednost pred ulaskom.",
+					"Izlazak iz luke ima prednost pred ulaskom, ali plovilo do 20 m blizu ulaza uvijek se sklanja većem.",
 				],
 			},
 			{
@@ -452,7 +454,7 @@ const lessons: ILesson[] = [
 			"U kanalu ploviš uz desni rub.",
 			"Plovila ispod 20 m i jedrilice ne ometaju velike u kanalu.",
 			"Jedan dugi signal pred zavojem.",
-			"Izlaz iz luke ima prednost (NN 52/25, čl. 46).",
+			"Izlaz iz luke ima prednost (NN 52/25, čl. 46. st. 2); do 20 m sklanjaš se većem unutar 1 NM od ulaza (st. 1).",
 		],
 		source: "original",
 	},

@@ -83,7 +83,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"Najavljena je reforma: računalni dio ispita i obavezna praktična nastava za kategoriju B. Na dan 23.11.2026. nije donesena i ne vrijedi. Prije prijave ispita provjeri stanje kod lučke kapetanije ili Ministarstva.",
+					"Najavljena je reforma: računalni dio ispita i obavezna praktična nastava za kategoriju B. Na dan 03.12.2026. nije donesena i ne vrijedi: Ministarstvo nacrt pravilnika još izrađuje, a javno savjetovanje je tek najavljeno. Prije prijave ispita provjeri stanje kod lučke kapetanije ili Ministarstva.",
 			},
 			{ type: "check", level: "B", questionId: "propisi-031" },
 		],
@@ -390,7 +390,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Redovni pregled** za brodice do 20 godina starosti:\n\n- gospodarske i javne brodice: **svake 2 godine**, a na suhom svake 4 godine;\n- brodice za osobne potrebe dulje od **7 m** ili s motorom jačim od **15 kW**: **svakih 5 godina**, ako imaju nešto od ovoga: zahod, zatvorenu kuhinju s plinom, ležajeve za više dana, motor u potpalublju ili ugrađeni spremnik benzina.\n\nKod brodica starijih od 20 godina svaki redovni pregled radi se **na suhom**.",
+					"**Redovni pregled** za brodice do 20 godina starosti:\n\n- gospodarske i javne brodice: **svake 2 godine**, a na suhom svake 4 godine;\n- brodice za osobne potrebe dulje od **7 m** ili s motorom jačim od **15 kW**: **svakih 5 godina**, ako imaju barem jedno od ovoga: zahod, zatvorenu kuhinju s ugrađenim plinskim uređajem, izvedbu za boravak više dana na moru, motor ugrađen u potpalublje ili ugrađeni spremnik benzina (NN 52/20, Dodatak 12, t. 4.2.3).\n\nKod brodica starijih od 20 godina svaki redovni pregled radi se **na suhom**.",
 			},
 			{
 				type: "source-note",
@@ -412,7 +412,7 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Osnovni: prije upisa, nakon obnove ili promjene namjene.",
-			"Redovni: gospodarske i javne svake 2 godine, osobne (veće od 7 m ili 15 kW) svakih 5.",
+			"Redovni: gospodarske i javne svake 2 godine, osobne (veće od 7 m ili 15 kW, s barem jednim od: zahod, zatvorena kuhinja s plinom, izvedba za više dana, motor u potpalublju, ugrađeni spremnik benzina) svakih 5.",
 			"Brodice starije od 20 godina: svaki redovni pregled na suhom.",
 			"Izvanredni: nakon nesreće, preinake ili promjene namjene.",
 			"Jahte pregledava HRB.",
@@ -498,7 +498,7 @@ const lessons: ILesson[] = [
 				rows: [
 					["Plovila 30 m i dulja, hidroavioni (od obale)", "300 m"],
 					["Plovila od 15 m do 30 m (od obale)", "150 m"],
-					["Plovila kraća od 15 m, brodice (od obale)", "50 m"],
+					["Plovila kraća od 15 m (od obale)", "50 m"],
 					["Glisiranje (gliseri, skuteri)", "samo dalje od 300 m"],
 					[
 						"Ograda uređenog kupališta (od ograde)",
@@ -582,13 +582,13 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"U luci je, među ostalim, **zabranjeno**:\n\n- kupati se, plivati i roniti bez odobrenja kapetanije (to vrijedi i za prilaze luci i kanale kojima se plovi);\n- glisirati, jedriti na dasci i vući skijaše;\n- dirati, premještati ili micati tuđe vezove i sidra, osim da spriječiš štetu;\n- vezati se za plovidbene oznake ili naprave koje nisu za vez;\n- ložiti vatru, zavarivati i spaljivati otpad;\n- strugati i bojati trup u moru;\n- držati vijak (propeler) u pogonu kad ne manevriraš.",
+					"U luci je, među ostalim, **zabranjeno** (Pravilnik o redu u lukama, NN 72/21, čl. 45. st. 1):\n\n- premještati, mijenjati ili micati tuđe vezove i sidra, osim da spriječiš štetu ili zbog dolaska i odlaska plovila;\n- vezati se za objekte sigurnosti plovidbe i naprave koje nisu za vez, i hodati po njima;\n- zavarivati i ložiti vatru na obali, na plovilu ili na napravama za vez;\n- čistiti, strugati i bojati trup;\n- držati vijak (propeler) u pogonu, osim za potreban manevar.\n\nNeke od tih radnji (premještanje tuđih vezova, zavarivanje i vatru, struganje i bojanje, veće popravke, rad vijka) tijelo koje upravlja lukom može dopustiti uz suglasnost lučke kapetanije (čl. 45. st. 3).\n\n**Kupanje, plivanje i ronjenje** zabranjeni su u lukama, na prilazima luka te u uskim prolazima i kanalima kojima se plovi (čl. 49), i za to nema odobrenja.\n\n**Glisiranje** nije posebna lučka zabrana, nego ga isključuje opći propis: glisirati smiješ samo dalje od **300 m** od obale, a do 300 m od obale i na prilazima luka plovi se najviše **8 čvorova** (NN 52/25, čl. 50).",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Gorivo:** točenje goriva ne smije početi dok se putnici ne iskrcaju, a putnici se ukrcavaju tek kad je gorivo natočeno.\n\n**Na ulazu u luku:** plovila duljine do **20 m** moraju se u luci i u polukrugu od **1 NM** od ulaza u luku sklanjati s puta većim plovilima. Skripte uče da kanal ili tjesnac prelaziš **najkraćim putem**, okomito na njegov smjer. U propisu to pravilo nismo našli (COLREG ga traži za sustave odijeljenog prometa), pa lokalna pravila provjeri kod lučke kapetanije.",
+					"**Gorivo:** u propisima koji danas vrijede nismo našli pravilo da putnici moraju sići, ali to je dobra praksa: prije točenja iskrcaj putnike i ukrcaj ih tek kad je gorivo natočeno.\n\n**Na ulazu u luku:** plovila duljine do **20 m** moraju se u luci i u polukrugu od **1 NM** od ulaza u luku sklanjati s puta većim plovilima (NN 52/25, čl. 46. st. 1). Plovila koja uplovljavaju ne smiju ometati ona koja isplovljavaju (čl. 46. st. 2). Prednost dakle ima plovilo koje izlazi iz luke, osim što se plovilo do 20 m blizu ulaza uvijek sklanja većem, pa i kad ono uplovljava. Skripte uče da kanal ili tjesnac prelaziš **najkraćim putem**, okomito na njegov smjer. U propisu to pravilo nismo našli (COLREG ga traži za sustave odijeljenog prometa), pa lokalna pravila provjeri kod lučke kapetanije.",
 			},
 			{
 				type: "example",
@@ -602,9 +602,10 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Zapamti",
 				items: [
-					"Gorivo tek kad se putnici iskrcaju, putnici tek kad je gorivo natočeno.",
+					"Dobra praksa: gorivo tek kad se putnici iskrcaju.",
 					"Plovilo do 20 m sklanja se većem unutar 1 NM od ulaza u luku.",
-					"U luci nema kupanja, vatre ni vezivanja za plovidbene oznake.",
+					"Plovilo koje uplovljava ne ometa ono koje isplovljava.",
+					"U luci nema kupanja ni ronjenja, vatre ni vezivanja za plovidbene oznake.",
 				],
 			},
 			{ type: "check", level: "B", questionId: "propisi-033" },
@@ -612,8 +613,9 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Red u luci: upravitelj luke; nadzor: kapetanija.",
-			"U luci zabranjeno kupanje, glisiranje, vatra, vez za plovidbene oznake.",
-			"Gorivo prije ukrcaja putnika, nikad s putnicima na brodici.",
+			"U luci zabranjeno kupanje i ronjenje (bez iznimke), vatra, vez za plovidbene oznake, vijak izvan manevra.",
+			"Glisiranje samo dalje od 300 m; do 300 m od obale i na prilazu luci najviše 8 čv.",
+			"Dobra praksa: gorivo toči bez putnika na brodici.",
 			"Do 20 m: sklanjaj se većima unutar 1 NM od ulaza u luku.",
 			"Kanal prelazi okomito, najkraćim putem (lokalna pravila provjeri kod lučke kapetanije).",
 		],
