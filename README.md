@@ -48,6 +48,7 @@ Exact versions are in `package.json`.
    cp .env.example .env.local
    ```
 
+   - `BETTER_AUTH_URL` - keep `http://localhost:3000` for development; in production it is the site address, for example `https://einstruktor.netlify.app`
    - `BETTER_AUTH_SECRET` - generate with `pnpm dlx @better-auth/cli secret`
    - `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` - from Google Cloud Console. Authorized redirect URI: `http://localhost:3000/api/auth/callback/google`
    - `DB_MODE` - leave it `local` (or unset) for development, which uses `file:local.db`. Turso is used only with `DB_MODE=turso`, even when `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` are filled in.
