@@ -6,7 +6,8 @@ const studyCards: IStudyCard[] = [
 		id: "qa-062",
 		area: "svjetla-znakovi",
 		level: "common",
-		prompt: "Svjetla na brodu (po noći, naravno)",
+		prompt: "Koja svjetla brod nosi po noći?",
+		reworded: true,
 		answer:
 			"Jarbolno svjetlo je bijelo i svijetli 225°, krmeno je bijelo 135°, a bočna svijetle po 112,5°: desno zeleno, lijevo crveno.\nSprijeda vidiš jarbolno, crveno i zeleno. S desnog boka jarbolno i zeleno, s lijevog jarbolno i crveno, straga samo krmeno.\nVidiš oba bočna svjetla zajedno: plovilo ide ravno prema tebi. Vidiš samo bijelo krmeno: gledaš ga straga.\nMotorna brodica kraća od 7 m i ne brža od 7 čvorova smije nositi samo bijelo kružno (bočna ako može). Motorno plovilo kraće od 12 m nosi bočna i bijelo kružno, 12 do 50 m jarbolno, bočna i krmeno, a od 50 m i više dva jarbolna (stražnje više).\nJedrilica na jedra nosi bočna i krmeno, bez jarbolnog. Ispod 20 m smije trobojnu svjetiljku na vrhu jarbola.\nŽuto svjetlo iznad krmenog znači da plovilo nešto tegli.\nKružna svjetla jedno iznad drugog, odozgo prema dolje: dva crvena nesposoban za manevar, crveno-bijelo-crveno ograničen manevriranjem, tri crvena ograničen gazom, zeleno-bijelo koćar, crveno-bijelo ribar, bijelo-crveno peljar. Usidreno plovilo ima bijelo kružno svjetlo naprijed, a od 50 m još jedno straga, niže. Nasukano nosi svjetla sidrenja i dva crvena kružna u okomici.\nTegljač nosi dva jarbolna svjetla u okomici (tri ako je teglj dulji od 200 m), bočna, krmeno i žuto svjetlo iznad krmenog.",
 		ref: "Usmeni 1",
@@ -17,7 +18,8 @@ const studyCards: IStudyCard[] = [
 		area: "izbjegavanje-sudara",
 		level: "common",
 		prompt:
-			"Izbjegavanje sudara na moru. Pravo prvenstva, jedrilica, brod, tegljač, ...",
+			"Kako izbjegavaš sudar na moru i tko ima prvenstvo: jedrilica, brod ili tegljač?",
+		reworded: true,
 		answer:
 			"Redoslijed prednosti: nesposoban za manevar i ograničen manevriranjem, ribar koji lovi, jedrilica pod jedrima, motorno plovilo. Motorno plovilo se uklanja svima iznad sebe.\nTegljač nosi dva jarbolna svjetla u okomici i žuto iznad krmenog. Kad zbog tegla ne može manevrirati, pokazuje crveno, bijelo, crveno (ograničen manevriranjem) i tada mu se uklanjaju ribar, jedrilica i motorno plovilo.\nMotorno plovilo se uklanja jedrilici pod jedrima, osim kad jedrilica pretječe.\nPlovilo ograničeno gazom (tri crvena svjetla ili valjak) ne smiješ ometati.\nKrižanje dvaju motornih plovila: uklanja se plovilo koje drugo ima s desne strane. Protukurs: oba udesno. Pretjecanje: uklanja se plovilo koje pretječe.\nDvije jedrilice: ako primaju vjetar u različite bokove, uklanja se ona kojoj vjetar puše slijeva. Ako u isti bok, uklanja se ona u privjetrini.\nPlovilo koje izlazi iz luke ima prednost pred onim koje ulazi. Unutar 1 NM od ulaza u luku plovila do 20 m ipak se sklanjaju većima.",
 		ref: "Usmeni 2",
@@ -71,7 +73,8 @@ const studyCards: IStudyCard[] = [
 		id: "qa-068",
 		area: "meteorologija",
 		level: "common",
-		prompt: "Ruža vjetrova zna često biti.",
+		prompt: "Koji vjetar puše s kojeg smjera na ruži vjetrova?",
+		reworded: true,
 		answer:
 			"N tramontana, NE bura, E levanat, SE jugo, S oštro, SW lebić, W ponente, NW maestral.\nVjetar se imenuje po smjeru odakle puše.\nBura je hladna i suha s kopna, jugo toplo i vlažno s mora, maestral ljetni vjetar s mora i znak lijepog vremena.\nRuža na karti služi za kurs i azimut: 0° je sjever, 90° istok, 180° jug, 270° zapad, u smjeru kazaljke.",
 		ref: "Usmeni 7",
@@ -138,7 +141,8 @@ const studyCards: IStudyCard[] = [
 		id: "qa-074",
 		area: "karte-navigacija",
 		level: "common",
-		prompt: "Znaju pitati određivanje kursa s trokutima",
+		prompt: "Kako određuješ kurs s karte trokutima?",
+		reworded: true,
 		answer:
 			"Kurs je kut između sjevera i pramca, azimut je kut između sjevera i objekta. Oba se broje od 0° do 360° u smjeru kazaljke na satu.\nKurs s karte: jedan trokut položi na crtu kursa od polazne do dolazne točke, drugim ga klizi bez okretanja dok rub ne prođe središtem najbliže ruže, pa na rubu ruže očitaj kut. Da ne pogriješiš za 180°, zamisli pramac u središtu ruže okrenut kamo ploviš.\nPovratni kurs je kurs plus ili minus 180° (45° daje 225°).",
 		ref: "Usmeni 13",
@@ -148,7 +152,8 @@ const studyCards: IStudyCard[] = [
 		id: "qa-075",
 		area: "karte-navigacija",
 		level: "common",
-		prompt: "Izračun udaljenosti na nautičkoj karti",
+		prompt: "Kako izračunavaš udaljenost na nautičkoj karti?",
+		reworded: true,
 		answer:
 			"Jedan krak šestara stavi na polaznu točku, drugi na dolaznu. Ne mijenjaj razmak i prenesi šestar na skalu širine uz lijevi ili desni rub karte, otprilike u visini rute. Očitaj milje i kabele.\nNikad ne mjeri na skali dužine, jer je minuta dužine kraća od milje.\n1 NM je 1852 m i jednaka je 1 minuti širine, a 1 kabel je desetina milje. Put je brzina puta vrijeme, a čvor je jedna milja na sat.",
 		ref: "Usmeni 14",
@@ -158,7 +163,8 @@ const studyCards: IStudyCard[] = [
 		id: "qa-076",
 		area: "pomorstvo-manevriranje",
 		level: "common",
-		prompt: "Konop za vježbanje čvorova nisam čuo da pitaju. Ikad.",
+		prompt: "Hoće li te na ispitu tražiti da zavežeš čvor i koji?",
+		reworded: true,
 		answer:
 			"To je iskustvo jednog kandidata. Ispitivači ipak mogu tražiti uzao, pa na ispitu ćeš vjerojatno vezati jedan ili dva, najčešće pašnjak. Skripte za ispit navode muški, zastavni, vrzni, pašnjak, osmicu i sidreni uzao.\nPašnjak je čvrsta omča na kraju konopa koja se ne steže, za vez na bitvu i za spašavanje osobe.\nVežeš ga ovako: na stojećem dijelu napravi malu petlju, slobodni kraj provuci kroz petlju odozdo, obiđi njime stojeći dio sa stražnje strane i vrati ga natrag kroz istu petlju pa zategni. Pomoć za pamćenje: zec izađe iz rupe, obiđe drvo i vrati se u rupu.",
 		ref: "Usmeni 15",
@@ -178,7 +184,8 @@ const studyCards: IStudyCard[] = [
 		id: "qa-078",
 		area: "karte-navigacija",
 		level: "B",
-		prompt: "Određivanje azimuta (dovoljno je bilo pokazati princip)",
+		prompt: "Kako određuješ azimut?",
+		reworded: true,
 		answer:
 			"Azimut je kut od sjevera do objekta. Na karti ga čitaš istim postupkom kao kurs: dva trokuta prenesi crtu do središta najbliže ruže i očitaj kut na rubu ruže.\nKompasni azimut prvo ispravi za devijaciju i varijaciju, pa tek onda crtaj, i to kao crtu od objekta. Dva istovremena azimuta na dva objekta daju poziciju u sjecištu crta, a najbolje je kad se crte sijeku blizu pravog kuta.\nDrugi način je pramčani kut: objekt izmjeriš pod 45° od pramca, pa kad je po boku (90°). Put prijeđen između ta dva mjerenja jednak je udaljenosti od objekta po boku.",
 		ref: "Usmeni 17",

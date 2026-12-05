@@ -113,7 +113,10 @@ export interface IStudyCard {
 	id: string;
 	area: AreaSlug;
 	level: Level;
+	/** Always a question. */
 	prompt: string;
+	/** True when the document only had a topic heading or a note and the question was written by us; the cards with the document's own question leave it out. */
+	reworded?: true;
 	answer: string;
 	/** Present when the old wording conflicts with current rules. */
 	correction?: string;
