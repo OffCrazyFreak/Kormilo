@@ -6,10 +6,11 @@ import useProgress from "@/lib/progress/use-progress";
 
 interface IOralSessionProps {
 	deck: DeckId;
+	asAskedOnly: boolean;
 }
 
 /** Waits for the stored card boxes, because the order puts due and new cards first. */
-export default function OralSession({ deck }: IOralSessionProps) {
+export default function OralSession({ deck, asAskedOnly }: IOralSessionProps) {
 	const { ready } = useProgress();
 
 	if (!ready) {
@@ -23,5 +24,5 @@ export default function OralSession({ deck }: IOralSessionProps) {
 		);
 	}
 
-	return <OralRounds deck={deck} />;
+	return <OralRounds deck={deck} asAskedOnly={asAskedOnly} />;
 }

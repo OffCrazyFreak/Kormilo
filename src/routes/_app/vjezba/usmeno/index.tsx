@@ -1,8 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { z } from "zod";
 import OralDecks from "@/features/practice/components/flashcards/oral-decks";
 import pageHead from "@/lib/seo/page-head";
 
 export const Route = createFileRoute("/_app/vjezba/usmeno/")({
+	validateSearch: z.object({
+		/** Only the cards whose question is the material's own wording. */
+		izvorna: z.boolean().default(false).catch(false),
+	}),
 	head: () =>
 		pageHead({
 			path: "/vjezba/usmeno",

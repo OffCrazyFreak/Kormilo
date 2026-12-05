@@ -26,6 +26,14 @@ describe("deckCards", () => {
 		);
 	});
 
+	it("keeps only the material's own questions on request", () => {
+		const asked = deckCards(course, "B", ALL_DECKS, { asAskedOnly: true });
+
+		expect(asked.length).toBeGreaterThan(0);
+		expect(asked.length).toBeLessThan(course.studyCards.length);
+		expect(asked.every((card) => !card.reworded)).toBe(true);
+	});
+
 	it("groups cards by exam subject", () => {
 		const cards = deckCards(course, "B", "motoristika");
 
@@ -33,6 +41,23 @@ describe("deckCards", () => {
 		expect(
 			cards.every((card) => subjectOfArea(course, card.area) === "motoristika"),
 		).toBe(true);
+	});
+});
+
+describe("study card prompts", () => {
+	it("are questions wherever we wrote them", () => {
+		const reworded = course.studyCards.filter((card) => card.reworded);
+
+		expect(reworded.length).toBeGreaterThan(0);
+		expect(reworded.filter((card) => !card.prompt.endsWith("?"))).toEqual([]);
+	});
+
+	it("never promise an answer the app does not give", () => {
+		expect(
+			course.studyCards.filter((card) =>
+				/predavač na tečaju/i.test(card.answer),
+			),
+		).toEqual([]);
 	});
 });
 

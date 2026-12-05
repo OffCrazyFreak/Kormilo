@@ -26,14 +26,18 @@ import useProgress from "@/lib/progress/use-progress";
 
 interface IOralRoundsProps {
 	deck: DeckId;
+	asAskedOnly?: boolean;
 }
 
-export default function OralRounds({ deck }: IOralRoundsProps) {
+export default function OralRounds({
+	deck,
+	asAskedOnly = false,
+}: IOralRoundsProps) {
 	const { progress, level, update } = useProgress();
 
 	const [cards] = useState(() =>
 		reviewOrder(
-			deckCards(course, level, deck),
+			deckCards(course, level, deck, { asAskedOnly }),
 			progress.cardBoxes,
 			toStudyDay(new Date()),
 		),

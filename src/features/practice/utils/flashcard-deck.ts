@@ -22,9 +22,11 @@ export function deckCards(
 	course: ICourse,
 	level: ExamLevel,
 	deck: DeckId,
+	{ asAskedOnly = false }: { asAskedOnly?: boolean } = {},
 ): IStudyCard[] {
 	return course.studyCards
 		.filter((card) => matchesLevel(card.level, level))
+		.filter((card) => !asAskedOnly || !card.reworded)
 		.filter(
 			(card) => deck === ALL_DECKS || subjectOfArea(course, card.area) === deck,
 		);

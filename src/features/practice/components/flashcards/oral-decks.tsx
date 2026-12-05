@@ -1,7 +1,8 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Layers } from "lucide-react";
 import course from "@/content/voditelj-brodice";
 import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
+import SwitchRow from "@/features/practice/components/hub/switch-row";
 import { deckTitle } from "@/features/practice/utils/deck-title";
 import {
 	ALL_DECKS,
@@ -45,10 +46,14 @@ function statsLine(stats: IDeckStats, ready: boolean): string {
 export default function OralDecks() {
 	const { progress, ready, level } = useProgress();
 	const today = toStudyDay(new Date());
+	const { izvorna } = useSearch({ from: "/_app/vjezba/usmeno/" });
+	const navigate = useNavigate({ from: "/vjezba/usmeno/" });
 
 	const decks = ([ALL_DECKS, ...EXAM_SUBJECT_IDS] as DeckId[])
 		.map((deck) => {
-			const cards = deckCards(course, level, deck);
+			const cards = deckCards(course, level, deck, {
+				asAskedOnly: izvorna,
+			});
 
 			return { deck, stats: deckStats(cards, progress.cardBoxes, today) };
 		})
@@ -71,12 +76,24 @@ export default function OralDecks() {
 				odgovori, pa otkrij odgovor i reci jesi li ga znao.
 			</p>
 
+			<div className="mt-5">
+				<SwitchRow
+					title="Samo pitanja iz materijala"
+					description="Skriva pitanja koja smo sastavili mi iz naslova tema i ostavlja ona kako stoje u materijalu."
+					checked={izvorna}
+					onCheckedChange={(checked) =>
+						navigate({ search: { izvorna: checked }, replace: true })
+					}
+				/>
+			</div>
+
 			<ul className="mt-6 space-y-2.5">
 				{decks.map(({ deck, stats }) => (
 					<li key={deck}>
 						<Link
 							to="/vjezba/usmeno/$deck"
 							params={{ deck }}
+							search={{ izvorna }}
 							className="flex min-h-16 items-center gap-3 rounded-[1.2rem] border border-border bg-card p-4 text-foreground outline-none hover:border-ocean/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50"
 						>
 							<span className="grid size-10 shrink-0 place-items-center rounded-xl bg-tint text-ocean dark:bg-accent dark:text-[#4cc2ff]">
@@ -100,9 +117,9 @@ export default function OralDecks() {
 			</ul>
 
 			<p className="mt-6 text-[0.85rem] leading-relaxed text-muted-foreground">
-				Pitanja i odgovori su iz pripremnog materijala za ispit, prepisani kako
-				jesu. Gdje se stari odgovor razlikuje od današnjih pravila, uz njega je
-				napomena.
+				Pitanja i odgovori su iz pripremnog materijala za ispit. Gdje materijal
+				ima samo naslov teme, pitanje smo sastavili mi. Gdje se stari odgovor
+				razlikuje od današnjih pravila, uz njega je napomena.
 			</p>
 		</main>
 	);

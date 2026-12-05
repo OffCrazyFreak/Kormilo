@@ -1,4 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { z } from "zod";
 import AppNotFoundPage from "@/components/custom/app-shell/app-not-found-page";
 import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
 import OralSession from "@/features/practice/components/flashcards/oral-session";
@@ -17,6 +18,9 @@ function isDeckId(value: string): value is DeckId {
 
 export const Route = createFileRoute("/_app/vjezba/usmeno/$deck")({
 	staticData: { immersive: true },
+	validateSearch: z.object({
+		izvorna: z.boolean().default(false).catch(false),
+	}),
 	beforeLoad: ({ params }) => {
 		if (!isDeckId(params.deck)) {
 			throw notFound();
@@ -35,6 +39,9 @@ export const Route = createFileRoute("/_app/vjezba/usmeno/$deck")({
 
 function OralDeckRoute() {
 	const { deck } = Route.useParams();
+	const { izvorna } = Route.useSearch();
 
-	return isDeckId(deck) ? <OralSession key={deck} deck={deck} /> : null;
+	return isDeckId(deck) ? (
+		<OralSession key={`${deck}-${izvorna}`} deck={deck} asAskedOnly={izvorna} />
+	) : null;
 }
