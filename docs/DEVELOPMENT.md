@@ -46,6 +46,10 @@ Database services take the database as a parameter. `createTempDatabase()` (`src
 
 `.githooks/commit-msg` checks the commit template from `AGENTS.md`: a `type(scope): Summary` subject of at most 72 characters, no em or en dashes and no attribution trailers. `.githooks/post-checkout` passes the event on to a global hook if you have one. Never skip the hooks with `--no-verify`.
 
+## Security headers
+
+Netlify applies the `[[headers]]` block of `netlify.toml` to static files only. Pages, server functions and `/api/auth/*` are rendered by a function and get their headers from the global request middleware in `src/start.ts`, which sets the list in `src/lib/security-headers.ts` on every response (a redirect or any response with immutable headers is copied first). Both lists stay equal: `security-headers.test.ts` reads `netlify.toml` and fails when they differ. `src/start.ts` also lists the CSRF check for server functions: Start adds that check by itself only while the file defines no middleware, and `start.test.ts` fails when it is missing. Responses built outside the middleware (the error response of a failed server function) carry only Netlify's `nosniff`. To change a header, edit both files. In `pnpm dev` the Netlify plugin also emulates `netlify.toml`, so to check the middleware alone, change a value in `security-headers.ts` only and see that the response carries it.
+
 ## Netlify dev workaround
 
 `vite.config.ts` passes `dev: { edgeFunctions: { enabled: false } }` to the Netlify plugin. Its local edge function emulator starts Deno with `--allow-scripts`, which current Deno releases reject, and `pnpm dev` crashed with "Could not establish a connection". The app has no edge functions, so nothing is lost. Remove the option once netlify/primitives PR 790 (drop the flag) is released; netlify/framework-adapters issue 67 tracks the bug.
