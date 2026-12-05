@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
+import AccountMenu from "@/components/custom/app-shell/account-menu";
 import GoogleIcon from "@/components/custom/icons/google-icon";
 import BrandMark from "@/components/custom/layout/brand-mark";
 import Wordmark from "@/components/custom/layout/wordmark";
@@ -22,7 +23,9 @@ const NAV = [
 ] as const;
 
 export default function Header() {
-	const showSignIn = canOfferSignIn(useAuthStatus());
+	const authStatus = useAuthStatus();
+	const showSignIn = canOfferSignIn(authStatus);
+	const signedIn = authStatus.viewer.status === "signed-in";
 
 	return (
 		<header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/70 backdrop-blur-md">
@@ -53,6 +56,8 @@ export default function Header() {
 				</nav>
 
 				<div className="flex items-center gap-2">
+					{signedIn && <AccountMenu />}
+
 					{showSignIn && (
 						<Button
 							type="button"
