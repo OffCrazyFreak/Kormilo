@@ -195,6 +195,11 @@ const BASE_GALLERY: IGalleryVisual[] = [
 		],
 	},
 	{
+		id: "chart-dividers",
+		title: "Šestar na karti",
+		variants: [{}],
+	},
+	{
 		id: "chart-reading",
 		title: "Čitanje karte",
 		variants: [{ view: "colours" }, { view: "bottom" }, { view: "symbols" }],

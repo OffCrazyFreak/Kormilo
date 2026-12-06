@@ -240,6 +240,12 @@ const lessons: ILesson[] = [
 					"**Mjerenje udaljenosti:** jedan krak šestara staviš na polaznu točku, drugi na dolaznu. Ne mijenjaš razmak i preneseš šestar na **skalu širine**, otprilike u visini svoje rute. Očitaš milje i kabele.\n\nNa skali dužine nikad ne mjeriš udaljenost: minuta dužine je kraća od milje.",
 			},
 			{
+				type: "visual",
+				level: "common",
+				visual: "chart-dividers",
+				caption: "Šestar: od rute do skale širine",
+			},
+			{
 				type: "example",
 				level: "common",
 				title: "Brzina, put i vrijeme",

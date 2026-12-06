@@ -44,7 +44,8 @@ export type VisualId =
 	| "four-stroke-engine"
 	| "navigation-areas-map"
 	| "knot-steps"
-	| "chart-reading";
+	| "chart-reading"
+	| "chart-dividers";
 
 export interface IArea {
 	slug: AreaSlug;
