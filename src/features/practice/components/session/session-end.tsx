@@ -10,6 +10,7 @@ import SessionActionBar from "@/features/practice/components/session/session-act
 import SessionTopBar from "@/features/practice/components/session/session-top-bar";
 import type { ISessionAnswer } from "@/features/practice/utils/practice-session";
 import { sessionSummary } from "@/features/practice/utils/session-summary";
+import { track } from "@/lib/analytics/track";
 
 interface ISessionEndProps {
 	title: string;
@@ -38,12 +39,16 @@ export default function SessionEnd({
 }: ISessionEndProps) {
 	const [showMistakes, setShowMistakes] = useState(false);
 	const headingRef = useRef<HTMLHeadingElement>(null);
+	const summary = sessionSummary(answers, questions);
 
 	// The last "Dalje" disappears with the set, so focus starts at the score.
 	useEffect(() => {
 		headingRef.current?.focus({ preventScroll: true });
-	}, []);
-	const summary = sessionSummary(answers, questions);
+		track("practice_finished", {
+			total: summary.total,
+			correct: summary.correct,
+		});
+	}, [summary.total, summary.correct]);
 	const share = summary.total === 0 ? 0 : summary.correct / summary.total;
 	const mistakes = summary.wrongIds.length;
 

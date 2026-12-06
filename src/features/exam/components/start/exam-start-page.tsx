@@ -15,6 +15,7 @@ import {
 	timerMinutes,
 } from "@/features/exam/utils/exam-timer";
 import { submitIfExpired } from "@/features/exam/utils/submit-exam";
+import { track } from "@/lib/analytics/track";
 import { questionsForExam } from "@/lib/content/exam-questions";
 import randomSeed from "@/lib/content/random-seed";
 import { startExamSession } from "@/lib/progress/exam-session-actions";
@@ -91,6 +92,7 @@ export default function ExamStartPage() {
 			});
 		});
 
+		track("exam_started", { level });
 		void navigate({ to: "/ispit/$sessionId", params: { sessionId: id } });
 	}
 

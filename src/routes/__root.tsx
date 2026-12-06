@@ -8,6 +8,7 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { type ReactNode, useEffect } from "react";
 import TanStackQueryDevtools from "@/components/custom/devtools/query-devtools-plugin";
+import AnalyticsBridge from "@/lib/analytics/analytics-bridge";
 import { authConfigQueryOptions } from "@/lib/auth/auth-config.functions";
 import AuthStatusProvider from "@/lib/auth/auth-status-provider";
 import appCss from "@/styles.css?url";
@@ -83,7 +84,10 @@ function RootDocument({ children }: IRootDocumentProps) {
 				<HeadContent />
 			</head>
 			<body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(0,174,243,0.22)]">
-				<AuthStatusProvider>{children}</AuthStatusProvider>
+				<AuthStatusProvider>
+					<AnalyticsBridge />
+					{children}
+				</AuthStatusProvider>
 				<TanStackDevtools
 					config={{
 						position: "bottom-right",

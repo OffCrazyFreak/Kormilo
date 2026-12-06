@@ -12,6 +12,7 @@ import LessonEndCard from "@/features/learn/components/reader/lesson-end-card";
 import ReaderTopBar from "@/features/learn/components/reader/reader-top-bar";
 import useReadingPercent from "@/features/learn/hooks/use-reading-percent";
 import { blockSummary } from "@/features/learn/utils/block-summary";
+import { track } from "@/lib/analytics/track";
 import { getArea } from "@/lib/content/course-selectors";
 import { nextLesson } from "@/lib/content/lesson-order";
 import { getVisibleBlocks } from "@/lib/content/visible-blocks";
@@ -73,6 +74,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 
 	function handleFinish() {
 		update((current) => markLessonDone(current, lesson.slug, Date.now()));
+		track("lesson_completed", { lesson_slug: lesson.slug, is_intro: isIntro });
 
 		// The reader moves straight on, so the next lesson's slot offers sign-in as it opens.
 		if (next) {

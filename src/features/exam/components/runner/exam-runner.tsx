@@ -14,6 +14,7 @@ import {
 	examBlocks,
 } from "@/features/exam/utils/exam-blocks";
 import { submitExam } from "@/features/exam/utils/submit-exam";
+import { track } from "@/lib/analytics/track";
 import {
 	setExamAnswer,
 	toggleExamFlag,
@@ -85,6 +86,9 @@ export default function ExamRunner({
 	}
 
 	function finish(finishedAt: number) {
+		track("exam_submitted", {
+			ended_by_clock: session.endsAt != null && finishedAt >= session.endsAt,
+		});
 		setConfirmOpen(false);
 		setGridOpen(false);
 
