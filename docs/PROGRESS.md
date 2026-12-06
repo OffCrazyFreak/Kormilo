@@ -35,6 +35,10 @@ All pure and unit tested next to the code:
 - `daily-goal.ts`: a day counts with 5 answers or one finished lesson; `recordAnswer` and `markLessonDone` add the day to `studyDays` once it counts.
 - `leitner.ts`: a wrong answer goes to box 1; a right one moves up a box only when the item is new or due, so answering it again the same day does not skip ahead. Box 1 is due every day, box 2 after 2 days, box 3 after 6. Exam answers do not move boxes. `dueIds(boxes, today, pool?)` limits the result to a pool of ids when given.
 
+## Last week before the exam
+
+When `examDate` is 0 to 7 days away, Početna shows `ExamPlanCard` (`src/features/home/components/exam-plan-card.tsx`) above the "Nastavi" lesson card: the days left and four links, in order: due review questions (only when some are due), ten questions from the weakest measured subject (or a warm-up set when none is measured yet), one mock exam and the oral cards with their due count. From one day before it says "Bez novih lekcija: ponovi i odmori se." The card states no exam facts, only links into screens that already exist.
+
 ## Badges
 
 `src/features/progress/constants/badges.ts` is the one typed list of the eight badges, each with an id (stored, never rename it), title, description, icon and a pure `earned(context)` rule from `utils/badge-rules.ts`. All are tied to competence (UX research section 7): Uvod gotov (Lekcija 0), Prvo područje (every lesson of one area for the level), Sto odgovora (100 answers), Serija od 20 (20 right first answers in a row, so repeats after an explanation do not count), Učiš redovito (7 study days inside any 14), 80 % u svakom predmetu (recent accuracy of at least 80 percent in every exam subject, each with the 10 answers readiness needs), Prvi položen probni ispit and Sve lekcije (for the level). There are no time-spent or login badges and no leaderboards.

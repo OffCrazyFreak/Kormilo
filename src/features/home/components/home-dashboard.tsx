@@ -1,17 +1,25 @@
 import { Link } from "@tanstack/react-router";
 import type { ExamLevel } from "@/content/course-types";
 import course from "@/content/voditelj-brodice";
+import { isExamSubjectId } from "@/content/voditelj-brodice/subjects";
 import ContinueCard from "@/features/home/components/continue-card";
 import ExamDateChip from "@/features/home/components/exam-date-chip";
+import ExamPlanCard from "@/features/home/components/exam-plan-card";
 import ReadinessCard from "@/features/home/components/readiness-card";
 import TodayCard from "@/features/home/components/today-card";
 import WeakAreasCard, {
 	type IWeakArea,
 } from "@/features/home/components/weak-areas-card";
+import {
+	ALL_DECKS,
+	deckCards,
+	deckStats,
+} from "@/features/practice/utils/flashcard-deck";
+import { modeQuestionIds } from "@/features/practice/utils/practice-pool";
 import { getArea, getLesson } from "@/lib/content/course-selectors";
 import { firstUnreadLesson } from "@/lib/content/lesson-order";
 import { areaGroups, subjectGroups } from "@/lib/content/question-groups";
-import { toStudyDay } from "@/lib/dates/study-day";
+import { daysBetween, toStudyDay } from "@/lib/dates/study-day";
 import { weakGroups } from "@/lib/progress/accuracy";
 import { todayActivity } from "@/lib/progress/daily-goal";
 import type { IProgressState } from "@/lib/progress/progress-schema";
@@ -43,6 +51,14 @@ export default function HomeDashboard({
 }: IHomeDashboardProps) {
 	const today = toStudyDay(new Date());
 	const target = continueTarget(progress, level);
+	const daysLeft = progress.examDate
+		? daysBetween(today, progress.examDate)
+		: null;
+	const inLastWeek = daysLeft !== null && daysLeft >= 0 && daysLeft <= 7;
+	const readinessNow = readiness(
+		subjectGroups(course, level),
+		progress.attempts,
+	);
 
 	const weakAreas = weakGroups(
 		areaGroups(course, level),
@@ -66,6 +82,31 @@ export default function HomeDashboard({
 
 			<div className="mt-5 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start">
 				<div className="space-y-4">
+					{inLastWeek && (
+						<ExamPlanCard
+							daysLeft={daysLeft}
+							dueQuestions={
+								modeQuestionIds(
+									course,
+									{ mode: "ponavljanje", level },
+									{ progress, today },
+								).length
+							}
+							dueCards={
+								deckStats(
+									deckCards(course, level, ALL_DECKS),
+									progress.cardBoxes,
+									today,
+								).due
+							}
+							weakestSubject={
+								readinessNow.weakest && isExamSubjectId(readinessNow.weakest.id)
+									? readinessNow.weakest.id
+									: undefined
+							}
+						/>
+					)}
+
 					{target ? (
 						<ContinueCard
 							lesson={target.lesson}
@@ -96,12 +137,7 @@ export default function HomeDashboard({
 				</div>
 
 				<div className="space-y-4">
-					<ReadinessCard
-						readiness={readiness(
-							subjectGroups(course, level),
-							progress.attempts,
-						)}
-					/>
+					<ReadinessCard readiness={readinessNow} />
 					<WeakAreasCard areas={weakAreas} />
 				</div>
 			</div>
