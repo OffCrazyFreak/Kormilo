@@ -28,7 +28,7 @@ export default function StudyDaysCard({
 	return (
 		<section
 			aria-labelledby="study-days-title"
-			className="rounded-[1.4rem] border border-border bg-card p-4 sm:p-5"
+			className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
 		>
 			<h2 id="study-days-title" className="font-serif text-xl">
 				{passedAt === null ? "Dani učenja" : "Ispit je položen"}

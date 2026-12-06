@@ -45,7 +45,7 @@ export default function SubmitDialog({
 }: ISubmitDialogProps) {
 	return (
 		<AlertDialog open={open} onOpenChange={onOpenChange}>
-			<AlertDialogContent className="rounded-[1.4rem] p-5 sm:p-6">
+			<AlertDialogContent className="rounded-[0.9rem] p-5 sm:p-6">
 				<AlertDialogHeader className="text-left">
 					<AlertDialogTitle className="font-serif text-xl">
 						Predati ispit?

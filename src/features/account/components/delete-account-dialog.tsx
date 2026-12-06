@@ -39,7 +39,7 @@ export default function DeleteAccountDialog({
 				</Button>
 			</AlertDialogTrigger>
 
-			<AlertDialogContent className="rounded-[1.4rem] p-5 sm:p-6">
+			<AlertDialogContent className="rounded-[0.9rem] p-5 sm:p-6">
 				<AlertDialogHeader className="text-left">
 					<AlertDialogTitle className="font-serif text-xl">
 						Obrisati račun?

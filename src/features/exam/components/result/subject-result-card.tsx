@@ -20,7 +20,7 @@ export default function SubjectResultCard({
 	return (
 		<li
 			className={cn(
-				"rounded-[1.2rem] border-2 bg-card p-4",
+				"rounded-[0.8rem] border-2 bg-card p-4",
 				subject.passed
 					? "border-emerald-600/35 dark:border-emerald-500/40"
 					: "border-rose-600/45 dark:border-rose-500/50",

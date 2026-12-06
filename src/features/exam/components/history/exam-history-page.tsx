@@ -33,7 +33,7 @@ export default function ExamHistoryPage() {
 					<ExamSkeleton />
 				</div>
 			) : sessions.length === 0 ? (
-				<div className="mt-5 max-w-xl rounded-[1.4rem] border border-border bg-card p-5">
+				<div className="mt-5 max-w-xl rounded-[0.9rem] border border-border bg-card p-5">
 					<p className="text-[1rem] leading-relaxed">
 						Još nema predanog probnog ispita. Kad ga predaš, ovdje vidiš datum,
 						rezultat po predmetima i kako napreduješ.

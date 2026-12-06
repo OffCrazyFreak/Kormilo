@@ -29,7 +29,7 @@ export default function BadgeCelebration({
 			initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.96 }}
 			animate={{ opacity: 1, y: 0, scale: 1 }}
 			transition={{ type: "spring", stiffness: 260, damping: 22 }}
-			className="relative flex items-center gap-4 overflow-hidden rounded-[1.6rem] bg-[#ffb43c] p-4 pr-14 text-[#002c78] sm:p-5 sm:pr-16"
+			className="relative flex items-center gap-4 overflow-hidden rounded-[1rem] bg-[#ffb43c] p-4 pr-14 text-[#002c78] sm:p-5 sm:pr-16"
 		>
 			<span className="grid size-14 shrink-0 place-items-center rounded-full bg-brand text-[#ffb43c]">
 				<Icon className="size-7" aria-hidden="true" />

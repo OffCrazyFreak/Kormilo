@@ -11,7 +11,7 @@ interface IFlashCardProps {
 }
 
 const CARD_CLASS =
-	"w-full rounded-[1.6rem] border border-border bg-card p-5 text-left shadow-[0_1px_0_rgba(0,44,120,0.06),0_12px_32px_-18px_rgba(0,44,120,0.35)] sm:p-7";
+	"w-full rounded-[1rem] border border-border bg-card p-5 text-left shadow-[0_1px_0_rgba(0,44,120,0.06),0_12px_32px_-18px_rgba(0,44,120,0.35)] sm:p-7";
 
 export default function FlashCard({
 	card,

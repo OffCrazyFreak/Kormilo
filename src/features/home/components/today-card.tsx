@@ -28,7 +28,7 @@ export default function TodayCard({ today, streak }: ITodayCardProps) {
 	return (
 		<section
 			aria-labelledby="today-title"
-			className="rounded-[1.4rem] border border-border bg-card p-4 sm:p-5"
+			className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
 		>
 			<div className="flex items-center gap-4">
 				<svg

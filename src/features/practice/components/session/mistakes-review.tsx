@@ -23,7 +23,7 @@ export default function MistakesReview({
 				return question ? (
 					<li
 						key={answer.questionId}
-						className="rounded-[1.4rem] border border-border bg-card p-4 sm:p-5"
+						className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
 					>
 						<p className="mb-3 font-mono text-[0.74rem] tracking-[0.16em] text-muted-foreground">
 							POGREŠKA {position + 1} OD {wrong.length}

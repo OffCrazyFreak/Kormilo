@@ -20,7 +20,7 @@ export default function ReadinessCard({ readiness }: IReadinessCardProps) {
 	return (
 		<section
 			aria-labelledby="readiness-title"
-			className="rounded-[1.4rem] border border-border bg-card p-4 sm:p-5"
+			className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
 		>
 			<div className="flex items-baseline justify-between gap-3">
 				<h2 id="readiness-title" className="font-serif text-xl">

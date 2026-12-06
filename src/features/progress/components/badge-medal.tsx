@@ -22,7 +22,7 @@ export default function BadgeMedal({
 	return (
 		<li
 			className={cn(
-				"flex gap-3 rounded-[1.2rem] p-3",
+				"flex gap-3 rounded-[0.8rem] p-3",
 				earned ? "bg-card ring-1 ring-border" : "opacity-80",
 			)}
 		>

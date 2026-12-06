@@ -6,7 +6,7 @@ export default function LocalOnlyCard() {
 	return (
 		<section
 			aria-labelledby="local-only-title"
-			className="rounded-[1.4rem] border border-dashed border-ink/25 p-4 sm:p-5 dark:border-white/20"
+			className="rounded-[0.9rem] border border-dashed border-ink/25 p-4 sm:p-5 dark:border-white/20"
 		>
 			<h2
 				id="local-only-title"

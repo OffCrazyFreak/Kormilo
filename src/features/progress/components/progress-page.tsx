@@ -53,7 +53,7 @@ export default function ProgressPage() {
 					)}
 
 					{!hasAnyProgress(progress) && (
-						<p className="mt-5 rounded-[1.4rem] bg-tint p-4 text-[0.95rem] leading-relaxed dark:bg-accent">
+						<p className="mt-5 rounded-[0.9rem] bg-tint p-4 text-[0.95rem] leading-relaxed dark:bg-accent">
 							Ovdje se skuplja sve što riješiš. Kreni od{" "}
 							<Link
 								to="/ucenje/$area/$lesson"

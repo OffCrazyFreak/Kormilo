@@ -129,7 +129,7 @@ export default function OralRounds({
 							ref={cardRef}
 							tabIndex={-1}
 							aria-label={`Kartica ${state.index + 1} od ${state.queue.length}`}
-							className="rounded-[1.6rem] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
+							className="rounded-[1rem] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
 						>
 							<FlashCard
 								key={cardKey}

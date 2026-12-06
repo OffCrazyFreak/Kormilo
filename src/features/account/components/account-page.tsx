@@ -18,7 +18,7 @@ function section(title: string, children: ReactNode) {
 	return (
 		<section
 			aria-labelledby={id}
-			className="rounded-[1.4rem] border border-border bg-card p-4 sm:p-5"
+			className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
 		>
 			<h2 id={id} className="font-serif text-xl">
 				{title}
@@ -40,7 +40,7 @@ export default function AccountPage({ viewer }: IAccountPageProps) {
 				<div className="space-y-4">
 					<section
 						aria-label="Prijavljeni račun"
-						className="rounded-[1.4rem] bg-brand p-5 text-[#eaf3ff] sm:p-6 dark:ring-1 dark:ring-white/15"
+						className="rounded-[0.9rem] bg-brand p-5 text-[#eaf3ff] sm:p-6 dark:ring-1 dark:ring-white/15"
 					>
 						<div className="flex items-center gap-4">
 							<span className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-full bg-white/15 font-serif text-2xl text-white">

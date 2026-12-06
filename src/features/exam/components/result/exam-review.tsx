@@ -105,7 +105,7 @@ export default function ExamReview({ session, filter }: IExamReviewProps) {
 			</nav>
 
 			{filter === "pogreske" && mistakes === 0 && (
-				<p className="mt-6 rounded-[1.2rem] border border-border bg-card p-5 text-[1rem]">
+				<p className="mt-6 rounded-[0.8rem] border border-border bg-card p-5 text-[1rem]">
 					Nema pogrešaka. Svako pitanje je točno.
 				</p>
 			)}
@@ -130,7 +130,7 @@ export default function ExamReview({ session, filter }: IExamReviewProps) {
 								{items.map((item) => (
 									<li
 										key={item.question.id}
-										className="rounded-[1.4rem] border border-border bg-card p-4 sm:p-5"
+										className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
 									>
 										<p className="mb-3 flex items-center justify-between gap-3 font-mono text-[0.78rem] font-semibold tracking-[0.12em] text-muted-foreground">
 											<span>PITANJE {item.number}</span>

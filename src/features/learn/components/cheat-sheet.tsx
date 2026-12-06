@@ -11,7 +11,7 @@ export default function CheatSheet({ lessons }: ICheatSheetProps) {
 		<section
 			id="brzi-pregled"
 			aria-labelledby="brzi-pregled-title"
-			className="scroll-mt-20 rounded-[1.6rem] border border-border bg-card p-5 sm:p-6"
+			className="scroll-mt-20 rounded-[1rem] border border-border bg-card p-5 sm:p-6"
 		>
 			<h2 id="brzi-pregled-title" className="font-serif text-2xl">
 				Brzi pregled

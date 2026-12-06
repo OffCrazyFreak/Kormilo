@@ -48,7 +48,7 @@ export default function RadioFace({
 	}
 
 	return (
-		<div className="rounded-[1.6rem] bg-[#1d2433] p-3 text-[#eaf3ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+		<div className="rounded-[1rem] bg-[#1d2433] p-3 text-[#eaf3ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
 			<div
 				className={cn(
 					"flex items-end justify-between rounded-xl px-3 py-2 font-mono text-[#04142e]",

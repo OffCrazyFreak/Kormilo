@@ -17,7 +17,7 @@ export default function WeakAreasCard({ areas }: IWeakAreasCardProps) {
 	return (
 		<section
 			aria-labelledby="weak-areas-title"
-			className="rounded-[1.4rem] border border-border bg-card p-4 sm:p-5"
+			className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
 		>
 			<h2 id="weak-areas-title" className="font-serif text-xl">
 				Slaba područja
