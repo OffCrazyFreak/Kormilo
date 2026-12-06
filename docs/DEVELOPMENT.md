@@ -34,6 +34,7 @@ Turso credentials in `.env.local` do nothing on their own, so `pnpm dev` and `pn
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Vite dev server on port 3000; it stops instead of moving to another port when 3000 is taken, because local sign-in expects that URL |
+| `pnpm dev:login` | Signs the demo learner in locally without Google and prints a session cookie; refuses any database but a local file |
 | `pnpm local:setup` | First start on a fresh clone: `.env.local`, secret and `local.db` |
 | `pnpm build` / `pnpm preview` | Production build into `dist/` and a local preview of it on port 3000 with `DB_MODE=local` unless set |
 | `pnpm check` | Biome, `tsc --noEmit` and Vitest; the gate before every PR and in CI |

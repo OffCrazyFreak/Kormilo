@@ -11,6 +11,7 @@
     "build": "vite build",
     "preview": "node scripts/preview.mjs",
     "local:setup": "node scripts/local-setup.mjs",
+    "dev:login": "node --env-file-if-exists=.env.local --import ./scripts/alias-loader.mjs scripts/dev-session.ts",
     "test": "vitest run",
     "format": "biome format --write",
     "lint": "biome lint",

@@ -67,6 +67,8 @@ Exact versions are in `package.json`.
 
 Fill `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env.local` (the same Google OAuth client as production works) and add `http://localhost:3000/api/auth/callback/google` to its Authorized redirect URIs in https://console.cloud.google.com/auth/clients. Restart `pnpm dev`. Local sign-in uses `local.db`, never Turso.
 
+To try signed-in screens and sync without Google, run `pnpm local:setup --demo` once and then `pnpm dev:login`. It signs the demo learner in on `local.db` only and prints a cookie to paste in the browser console (or to use with curl). It refuses to run against Turso.
+
 ### Production build on your machine
 
 `pnpm build`, then `pnpm preview` serves the production build on http://localhost:3000 (the port sign-in expects) with the local database unless you set `DB_MODE`. Stop `pnpm dev` first, both use port 3000.
