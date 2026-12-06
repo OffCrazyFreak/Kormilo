@@ -3,6 +3,8 @@ import type { SymbolPart } from "@/components/custom/visuals/chart-reading/chart
 interface IChartSymbolsFigureProps {
 	/** The symbol the learner picked; the others fade so it stands out. */
 	active?: SymbolPart;
+	/** Tapping a symbol in the drawing picks it, the same as its button. */
+	onPick?: (part: SymbolPart) => void;
 }
 
 const LAND = "#f1d98c";
@@ -52,7 +54,15 @@ function Anchor({
 /** A small invented chart with the symbols of cables, pipelines and anchoring, as the lesson describes them. */
 export default function ChartSymbolsFigure({
 	active,
+	onPick,
 }: IChartSymbolsFigureProps) {
+	// The buttons beside the drawing are the keyboard and screen reader path, so the drawing itself only takes taps.
+	function tap(part: SymbolPart) {
+		return onPick
+			? { onClick: () => onPick(part), className: "cursor-pointer" }
+			: {};
+	}
+
 	return (
 		<svg
 			viewBox="0 0 320 190"
@@ -68,7 +78,13 @@ export default function ChartSymbolsFigure({
 				strokeWidth="1.6"
 			/>
 
-			<g opacity={fade("cable", active)}>
+			<g opacity={fade("cable", active)} {...tap("cable")}>
+				<path
+					d="M106 58 q9 -7 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0"
+					fill="none"
+					stroke="transparent"
+					strokeWidth="18"
+				/>
 				<path
 					d="M106 58 q9 -7 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0"
 					fill="none"
@@ -77,7 +93,13 @@ export default function ChartSymbolsFigure({
 				/>
 			</g>
 
-			<g opacity={fade("pipeline", active)}>
+			<g opacity={fade("pipeline", active)} {...tap("pipeline")}>
+				<path
+					d="M104 112 H284"
+					fill="none"
+					stroke="transparent"
+					strokeWidth="18"
+				/>
 				<path
 					d="M104 112 H284"
 					fill="none"
@@ -90,7 +112,7 @@ export default function ChartSymbolsFigure({
 				</text>
 			</g>
 
-			<g opacity={fade("board", active)}>
+			<g opacity={fade("board", active)} {...tap("board")}>
 				<rect
 					x="72"
 					y="76"
@@ -104,11 +126,12 @@ export default function ChartSymbolsFigure({
 				<Anchor x={85} y={89} color={INK} inverted size={0.8} />
 			</g>
 
-			<g opacity={fade("anchorage", active)}>
+			<g opacity={fade("anchorage", active)} {...tap("anchorage")}>
+				<circle cx="166" cy="28" r="18" fill="transparent" />
 				<Anchor x={166} y={28} color={INK} />
 			</g>
 
-			<g opacity={fade("dangerous", active)}>
+			<g opacity={fade("dangerous", active)} {...tap("dangerous")}>
 				<rect
 					x="214"
 					y="12"
@@ -127,7 +150,7 @@ export default function ChartSymbolsFigure({
 				/>
 			</g>
 
-			<g opacity={fade("prohibited", active)}>
+			<g opacity={fade("prohibited", active)} {...tap("prohibited")}>
 				<rect
 					x="170"
 					y="136"

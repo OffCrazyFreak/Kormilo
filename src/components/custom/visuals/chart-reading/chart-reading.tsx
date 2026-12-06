@@ -42,12 +42,23 @@ export default function ChartReading({ view = "colours" }: IChartReadingProps) {
 	return (
 		<div className="grid gap-4 md:grid-cols-2 md:items-start">
 			{symbols ? (
-				<ChartSymbolsFigure active={symbol} />
+				<ChartSymbolsFigure
+					active={symbol}
+					onPick={(next) =>
+						setSymbol((current) => (current === next ? undefined : next))
+					}
+				/>
 			) : (
 				<ChartFigure
 					active={bottom ? "sounding" : part}
 					showSeabed={bottom}
 					activeLetter={letter}
+					onPickPart={(next) =>
+						setPart((current) => (current === next ? undefined : next))
+					}
+					onPickLetter={(next) =>
+						setLetter((current) => (current === next ? undefined : next))
+					}
 				/>
 			)}
 

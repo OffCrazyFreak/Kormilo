@@ -11,6 +11,9 @@ interface IChartFigureProps {
 	showSeabed: boolean;
 	/** The seabed letter the learner picked; the other soundings fade. */
 	activeLetter?: SeabedLetter;
+	/** Tapping a part of the drawing picks it, the same as its button. */
+	onPickPart?: (part: ChartPart) => void;
+	onPickLetter?: (letter: SeabedLetter) => void;
 }
 
 const LAND = "#f1d98c";
@@ -32,7 +35,16 @@ export default function ChartFigure({
 	active,
 	showSeabed,
 	activeLetter,
+	onPickPart,
+	onPickLetter,
 }: IChartFigureProps) {
+	// The buttons beside the drawing are the keyboard and screen reader path, so the drawing itself only takes taps.
+	function tap(part: ChartPart) {
+		return onPickPart
+			? { onClick: () => onPickPart(part), className: "cursor-pointer" }
+			: {};
+	}
+
 	return (
 		<svg
 			viewBox="0 0 320 190"
@@ -40,11 +52,11 @@ export default function ChartFigure({
 			aria-label="Primjer pomorske karte s kopnom, plićinom, dubinama i visinom"
 			className="block h-auto w-full rounded-[0.6rem] border border-ink/15"
 		>
-			<g opacity={fade("deep", active)}>
+			<g opacity={fade("deep", active)} {...tap("deep")}>
 				<rect width="320" height="190" fill={DEEP} />
 			</g>
 
-			<g opacity={fade("shallow", active)}>
+			<g opacity={fade("shallow", active)} {...tap("shallow")}>
 				<path
 					d="M0 0 H190 C182 45 150 75 160 115 C168 150 135 170 118 190 H0 Z"
 					fill={SHALLOW}
@@ -59,7 +71,7 @@ export default function ChartFigure({
 				/>
 			</g>
 
-			<g opacity={fade("land", active)}>
+			<g opacity={fade("land", active)} {...tap("land")}>
 				<path
 					d="M0 0 H130 C120 40 95 70 105 110 C112 140 80 165 60 190 H0 Z"
 					fill={LAND}
@@ -68,14 +80,16 @@ export default function ChartFigure({
 				/>
 			</g>
 
-			<g opacity={fade("height", active)}>
+			<g opacity={fade("height", active)} {...tap("height")}>
+				<rect x="38" y="50" width="38" height="26" fill="transparent" />
 				<circle cx="46" cy="64" r="2.2" fill={INK} />
 				<text x="54" y="68" fontSize="12" fill={INK}>
 					42
 				</text>
 			</g>
 
-			<g opacity={fade("reef", active)}>
+			<g opacity={fade("reef", active)} {...tap("reef")}>
+				<circle cx="124" cy="146" r="18" fill="transparent" />
 				<ellipse
 					cx="124"
 					cy="146"
@@ -95,7 +109,12 @@ export default function ChartFigure({
 				/>
 			</g>
 
-			<g opacity={fade("sounding", active)} fill={INK} fontSize="12">
+			<g
+				opacity={fade("sounding", active)}
+				fill={INK}
+				fontSize="12"
+				{...(showSeabed ? {} : tap("sounding"))}
+			>
 				{SOUNDINGS.map((spot) => {
 					const dimmed =
 						showSeabed &&
@@ -108,7 +127,20 @@ export default function ChartFigure({
 							key={spot.letter}
 							opacity={dimmed ? 0.22 : 1}
 							style={{ transition: "opacity 200ms ease" }}
+							{...(showSeabed && onPickLetter
+								? {
+										onClick: () => onPickLetter(spot.letter),
+										className: "cursor-pointer",
+									}
+								: {})}
 						>
+							<rect
+								x={spot.x - 5}
+								y={spot.y - 16}
+								width={labelWidth(spot) + 10}
+								height="24"
+								fill="transparent"
+							/>
 							{picked && (
 								<circle
 									cx={spot.x + labelWidth(spot) / 2}
