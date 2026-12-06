@@ -42,24 +42,20 @@ Exact versions are in `package.json`.
    pnpm install
    ```
 
-2. Create your local env file and fill in the values:
+2. Create the local env file and the local database in one step:
 
    ```bash
-   cp .env.example .env.local
+   pnpm local:setup
    ```
+
+   It copies `.env.example` to `.env.local`, generates `BETTER_AUTH_SECRET`, applies the migrations to `local.db` (add `--demo` for a demo learner) and never overwrites a value you set. Run it again any time. The app works without anything else; only Google sign-in stays off until you add credentials:
 
    - `BETTER_AUTH_URL` - keep `http://localhost:3000` for development; in production it is the site address, for example `https://einstruktor.netlify.app`
    - `BETTER_AUTH_SECRET` - generate with `pnpm dlx @better-auth/cli secret`
    - `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` - from Google Cloud Console. Authorized redirect URI: `http://localhost:3000/api/auth/callback/google`
    - `DB_MODE` - leave it `local` (or unset) for development, which uses `file:local.db`. Turso is used only with `DB_MODE=turso`, even when `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` are filled in.
 
-3. Create the local database (applies the migrations and prints what the course holds; add `--demo` for a demo learner):
-
-   ```bash
-   pnpm db:seed
-   ```
-
-4. Start the dev server:
+3. Start the dev server:
 
    ```bash
    pnpm dev
@@ -67,9 +63,17 @@ Exact versions are in `package.json`.
 
    App runs on http://localhost:3000
 
+### Local sign-in
+
+Fill `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env.local` (the same Google OAuth client as production works) and add `http://localhost:3000/api/auth/callback/google` to its Authorized redirect URIs in https://console.cloud.google.com/auth/clients. Restart `pnpm dev`. Local sign-in uses `local.db`, never Turso.
+
+### Production build on your machine
+
+`pnpm build`, then `pnpm preview` serves the production build on http://localhost:3000 (the port sign-in expects) with the local database unless you set `DB_MODE`. Stop `pnpm dev` first, both use port 3000.
+
 ### Scripts
 
-- `pnpm dev` / `pnpm build` / `pnpm preview`
+- `pnpm local:setup` (first start) / `pnpm dev` / `pnpm build` / `pnpm preview`
 - `pnpm db:seed` (`--demo` for a demo learner) / `db:push` / `db:generate` / `db:migrate` / `db:studio`
 - `pnpm check` (Biome, TypeScript and tests) / `pnpm lint` / `pnpm format` (Biome)
 - `pnpm test` (Vitest)

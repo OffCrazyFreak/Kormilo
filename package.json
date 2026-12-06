@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "vite dev --port 3000 --strictPort",
     "build": "vite build",
-    "preview": "vite preview",
+    "preview": "node scripts/preview.mjs",
+    "local:setup": "node scripts/local-setup.mjs",
     "test": "vitest run",
     "format": "biome format --write",
     "lint": "biome lint",

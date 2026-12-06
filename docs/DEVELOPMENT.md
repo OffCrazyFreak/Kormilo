@@ -4,8 +4,17 @@
 
 1. Use Node 22.18 or newer (`.nvmrc` says 22; `engines` in `package.json` sets the floor) and pnpm 12.18 (pinned as `packageManager`). Scripts need 22.18 because that is the first Node 22 release that strips TypeScript types by default; the alias loader also needs `module.registerHooks` (22.15).
 2. Run `pnpm install`. Its `prepare` script runs `git config core.hooksPath .githooks`, which turns on the commit message hook.
-3. Run `cp .env.example .env.local` and fill in what you need. Every variable is optional for local work: without Google credentials the app runs and only sign-in is off (every sign-in button is hidden or replaced by a note, see [ACCOUNTS.md](./ACCOUNTS.md)).
-4. Run `pnpm db:seed` to build `local.db` from the migrations (add `--demo` for a demo learner with some progress), then `pnpm dev` (http://localhost:3000).
+3. Run `pnpm local:setup`. It creates `.env.local` from `.env.example` when missing, fills an empty `BETTER_AUTH_SECRET` with a random value, and builds `local.db` from the migrations (add `--demo` for a demo learner with some progress). It never overwrites a value you set, so run it again whenever you like. Every variable is optional for local work: without Google credentials the app runs and only sign-in is off (every sign-in button is hidden or replaced by a note, see [ACCOUNTS.md](./ACCOUNTS.md)).
+4. Run `pnpm dev` (http://localhost:3000). For sign-in, fill the Google values in `.env.local` and add `http://localhost:3000/api/auth/callback/google` to the Google OAuth client.
+
+## Environments
+
+| Where | Command or URL | Database | Sign-in |
+| --- | --- | --- | --- |
+| Local dev | `pnpm dev`, port 3000 | `local.db` | On with Google credentials in `.env.local` |
+| Local production build | `pnpm build`, then `pnpm preview`, port 3000 | `local.db` (`DB_MODE` defaults to `local` in the script) | Same as local dev; all four auth variables are required, as in production |
+| Netlify deploy preview | `deploy-preview-<PR>--einstruktor.netlify.app` | none | Off: Netlify sets the variables for production only, and Google accepts only exact redirect URIs, so a changing preview URL cannot sign in |
+| Production | https://einstruktor.netlify.app | Turso | On |
 
 ## Database switch
 
@@ -14,7 +23,7 @@
 - `DB_MODE` unset, empty or `local`: the file `local.db` in the repository root (gitignored).
 - `DB_MODE=turso`: `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`; with either missing, the app server turns sign-in and sync off and scripts throw.
 
-In a production build (`pnpm build`, then Netlify or `pnpm preview`) an unset `DB_MODE` never falls back to the local file: the database stays unopened and sign-in and sync are off. Netlify sets `DB_MODE=turso`; for `pnpm preview` against the local file, set `DB_MODE=local` on purpose.
+In a production build (`pnpm build`, then Netlify or `pnpm preview`) an unset `DB_MODE` never falls back to the local file: the database stays unopened and sign-in and sync are off. Netlify sets `DB_MODE=turso`; `pnpm preview` sets `DB_MODE=local` itself unless you export another value.
 
 Turso credentials in `.env.local` do nothing on their own, so `pnpm dev` and `pnpm db:push` stay local. Set `DB_MODE=turso` only in Netlify, or for a deliberate one-off command such as `DB_MODE=turso pnpm db:migrate`. A shell variable beats `.env.local`.
 
@@ -25,7 +34,8 @@ Turso credentials in `.env.local` do nothing on their own, so `pnpm dev` and `pn
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Vite dev server on port 3000; it stops instead of moving to another port when 3000 is taken, because local sign-in expects that URL |
-| `pnpm build` / `pnpm preview` | Production build into `dist/` and a local preview of it |
+| `pnpm local:setup` | First start on a fresh clone: `.env.local`, secret and `local.db` |
+| `pnpm build` / `pnpm preview` | Production build into `dist/` and a local preview of it on port 3000 with `DB_MODE=local` unless set |
 | `pnpm check` | Biome, `tsc --noEmit` and Vitest; the gate before every PR and in CI |
 | `pnpm test` | Vitest only |
 | `pnpm lint` / `pnpm format` | Biome lint alone, or Biome format that writes its fixes |
