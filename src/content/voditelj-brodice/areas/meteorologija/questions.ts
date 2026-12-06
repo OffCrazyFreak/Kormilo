@@ -663,7 +663,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Do oko 10 km", correct: false },
 		],
 		explanation:
-			"Niski oblaci su do oko 2 km, srednji od 2 do 6 km, a visoki iznad 6 km.",
+			"Niski oblaci su do oko 2 km, srednji od oko 2 do 7 km, a visoki od oko 5 do 13 km.",
 		difficulty: 3,
 		source: "original",
 	},

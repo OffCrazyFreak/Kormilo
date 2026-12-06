@@ -105,18 +105,18 @@ const questions: IQuestion[] = [
 		lesson: "dimenzije-i-stabilnost",
 		level: "B",
 		type: "single",
-		prompt: "Kako se mjeri duljina preko svega?",
+		prompt: "Kako se mjeri duljina trupa brodice?",
 		options: [
 			{
 				id: "a",
-				text: "Od krajnje točke krme do krajnje točke pramca",
+				text: "Od krajnje pramčane do krajnje krmene točke trupa, bez kormila i kosnika",
 				correct: true,
 			},
 			{ id: "b", text: "Duž vodene linije", correct: false },
 			{ id: "c", text: "Od kobilice do palube", correct: false },
 		],
 		explanation:
-			"Duljina preko svega je razmak između krajnjih točaka pramca i krme, najčešće korištena duljina brodice.",
+			"Duljina trupa je razmak između krajnje pramčane i krajnje krmene točke samog trupa. Kormilo, kosnik i krmene platforme se ne uzimaju u obzir (Pravilnik NN 13/20).",
 		difficulty: 2,
 		source: "original",
 	},

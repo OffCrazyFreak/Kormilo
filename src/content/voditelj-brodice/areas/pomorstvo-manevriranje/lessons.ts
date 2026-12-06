@@ -81,8 +81,8 @@ const lessons: ILesson[] = [
 				columns: ["Dimenzija", "Što mjeri"],
 				rows: [
 					[
-						"Duljina preko svega",
-						"od krajnje točke krme do krajnje točke pramca",
+						"Duljina trupa",
+						"od krajnje pramčane do krajnje krmene točke trupa, bez kormila, kosnika i krmenih platformi",
 					],
 					["Širina", "najveća udaljenost između bokova"],
 					["Visina", "od kobilice do palube ili ruba boka"],

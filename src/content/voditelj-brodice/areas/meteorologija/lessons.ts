@@ -390,8 +390,8 @@ const lessons: ILesson[] = [
 				columns: ["Razina", "Visina"],
 				rows: [
 					["Niski", "do oko 2 km"],
-					["Srednji", "od 2 do 6 km"],
-					["Visoki", "iznad 6 km"],
+					["Srednji", "oko 2 do 7 km"],
+					["Visoki", "oko 5 do 13 km"],
 				],
 			},
 			{
@@ -411,7 +411,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				items: [
 					"Kumulonimbus: grmljavina i nevera.",
-					"Niski oblaci do 2 km, srednji 2 do 6, visoki iznad 6.",
+					"Niski oblaci do 2 km, srednji oko 2 do 7, visoki oko 5 do 13 (granice se preklapaju).",
 					"Magla i oborine: svjetla, manja brzina, signali.",
 				],
 			},
@@ -424,7 +424,7 @@ const lessons: ILesson[] = [
 		cheatSheet: [
 			"Oblici: cirus, stratus, kumulus, kumulonimbus.",
 			"Kumulonimbus donosi grmljavinu i neveru.",
-			"Niski do 2 km, srednji 2 do 6 km, visoki iznad 6 km.",
+			"Niski do 2 km, srednji oko 2 do 7 km, visoki oko 5 do 13 km.",
 		],
 		source: "original",
 	},
@@ -529,7 +529,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Plima** je periodično dizanje, a **oseka** spuštanje razine mora. Uzrok je privlačenje Mjeseca i Sunca, a Mjesec djeluje jače. Na Jadranu su obično dvije plime i dvije oseke dnevno.\n\nRazlika razine kod nas je mala, do otprilike jednog metra, veća na sjeveru. Na nekim oceanima doseže i više od 10 metara.",
+					"**Plima** je periodično dizanje, a **oseka** spuštanje razine mora. Uzrok je privlačenje Mjeseca i Sunca, a Mjesec djeluje jače. Na Jadranu su obično dvije plime i dvije oseke dnevno.\n\nRazlika razine kod nas je mala: oko 30 cm na jugu, a do otprilike jednog metra u sjevernom Jadranu. Na nekim oceanima doseže i više od 10 metara.",
 			},
 			{
 				type: "text",
@@ -555,7 +555,7 @@ const lessons: ILesson[] = [
 		cheatSheet: [
 			"Jadranska struja kruži suprotno od kazaljke na satu.",
 			"Plima i oseka nastaju od privlačenja Mjeseca i Sunca.",
-			"Na Jadranu razlika do otprilike 1 m.",
+			"Na Jadranu razlika od oko 30 cm (jug) do oko 1 m (sjever).",
 		],
 		source: "original",
 	},
