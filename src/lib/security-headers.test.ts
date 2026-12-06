@@ -41,7 +41,9 @@ describe("applySecurityHeaders", () => {
 describe("netlify.toml", () => {
 	it("lists the same security headers as the server middleware", () => {
 		const toml =
-			readFileSync("netlify.toml", "utf8").split("[headers.values]")[1] ?? "";
+			(
+				readFileSync("netlify.toml", "utf8").split("[headers.values]")[1] ?? ""
+			).split("[[headers]]")[0] ?? "";
 		const fromToml = Object.fromEntries(
 			[...toml.matchAll(/^\s+([A-Za-z-]+) = "(.*)"$/gm)].map((match) => [
 				match[1],
@@ -50,5 +52,17 @@ describe("netlify.toml", () => {
 		);
 
 		expect(fromToml).toEqual(SECURITY_HEADERS);
+	});
+});
+
+describe("netlify.toml asset caching", () => {
+	it("keeps hashed files for a year and nothing else", () => {
+		const toml = readFileSync("netlify.toml", "utf8");
+
+		expect(toml).toContain('for = "/assets/*"');
+		expect(toml).toContain(
+			'Cache-Control = "public, max-age=31536000, immutable"',
+		);
+		expect(toml.match(/Cache-Control/g)).toHaveLength(1);
 	});
 });
