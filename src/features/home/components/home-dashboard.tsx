@@ -81,7 +81,7 @@ export default function HomeDashboard({
 			</div>
 
 			<div className="mt-5 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-				<div className="space-y-4">
+				<div className="motion-stagger space-y-4">
 					{inLastWeek && (
 						<ExamPlanCard
 							daysLeft={daysLeft}
@@ -136,7 +136,7 @@ export default function HomeDashboard({
 					/>
 				</div>
 
-				<div className="space-y-4">
+				<div className="motion-stagger space-y-4">
 					<ReadinessCard readiness={readinessNow} />
 					<WeakAreasCard areas={weakAreas} />
 				</div>

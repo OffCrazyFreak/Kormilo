@@ -47,7 +47,7 @@ export default function VisualFrame({
 			>
 				<Suspense
 					fallback={
-						<div className="h-72 animate-pulse rounded-2xl bg-tint">
+						<div className="h-72 skeleton rounded-2xl bg-tint">
 							<span className="sr-only">Učitavam prikaz</span>
 						</div>
 					}

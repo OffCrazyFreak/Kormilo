@@ -47,3 +47,11 @@ Unknown areas and lessons, or a lesson under the wrong area, return a 404 from t
 ## SSR and hydration
 
 Progress lives in localStorage, so the server and the first client render show the empty state (`ready` is false). Početna and Napredak show a skeleton until then; lists show empty meters. The readiness rows (`SubjectRow`) and the "Kako računamo?" fold (`ReadinessExplainer`) are shared from `src/components/custom/readiness/`. See [PROGRESS.md](./PROGRESS.md).
+
+## Motion
+
+All motion comes from tokens and a few classes in `src/styles.css`: `--motion-fast` 160 ms, `--motion-base` 240 ms, `--motion-slow` 400 ms, two easings and a 40 ms stagger. Classes: `motion-fade-in` (content that replaces a skeleton), `motion-rise-in` (feedback panels), `motion-stagger` (card grids and dashboard columns, the first eight children enter one after another), `motion-bar-grow` (progress bars grow from the left), `skeleton` (shimmer) and `motion-route-bar` (the thin loading bar in `RouteProgress`, which starts after 150 ms so quick loads show nothing).
+
+Page changes cross-fade through the View Transitions API (`defaultViewTransition` in `src/router.tsx`). The `types` callback returns false when only the search changed, which keeps the exam from fading between questions. The site header, app top bar, bottom tabs and nav rail have `view-transition-name`s, so they stay still. Browsers without the API change page as before. Native `details` open with a height and opacity ease through `::details-content` (Chromium animates the height, other browsers fade).
+
+Under `prefers-reduced-motion: reduce` movement and shimmer are off and page changes do not animate. Do not branch markup on `useReducedMotion()` (it differs between server and first client render and breaks hydration); use these CSS classes instead. Leave still: the exam clock, answer options while answering, question changes in the exam and practice, and anything that would set `opacity: 0` in the server HTML.

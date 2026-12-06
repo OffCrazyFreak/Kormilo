@@ -54,7 +54,7 @@ export default function SubjectResultCard({
 					className="mt-3 h-2 rounded-full bg-tint dark:bg-accent"
 				>
 					<div
-						className="h-full rounded-full bg-[#0a63b0] dark:bg-[#4cc2ff]"
+						className="motion-bar-grow h-full rounded-full bg-[#0a63b0] dark:bg-[#4cc2ff]"
 						style={{ width: `${(subject.correct / subject.total) * 100}%` }}
 					/>
 				</div>

@@ -77,7 +77,7 @@ export default function PracticeHub() {
 				NAČINI VJEŽBE
 			</h2>
 
-			<ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+			<ul className="motion-stagger mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 				{HUB_MODES.map((mode) => {
 					const alwaysOpen = mode === "podrucje" || mode === "mjesovito";
 					const empty = ready && !alwaysOpen && counts[mode] === 0;

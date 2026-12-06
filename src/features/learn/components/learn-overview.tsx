@@ -37,7 +37,7 @@ export default function LearnOverview() {
 				PODRUČJA
 			</h2>
 
-			<ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+			<ul className="motion-stagger mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 				{areas.map((area) => {
 					const lessons = getLessonsByArea(course, area.slug, level);
 					const done = lessons.filter(

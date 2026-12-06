@@ -55,6 +55,10 @@ export default function TodayCard({ today, streak }: ITodayCardProps) {
 						strokeLinecap="round"
 						strokeDasharray={RING_LENGTH}
 						strokeDashoffset={RING_LENGTH * (1 - share)}
+						style={{
+							transition:
+								"stroke-dashoffset var(--motion-slow) var(--motion-ease-out)",
+						}}
 					/>
 				</svg>
 

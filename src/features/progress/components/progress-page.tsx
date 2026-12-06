@@ -42,7 +42,7 @@ export default function ProgressPage() {
 			{!ready ? (
 				<ProgressSkeleton />
 			) : (
-				<>
+				<div className="motion-fade-in">
 					{awards.fresh.length > 0 && (
 						<div className="mt-5">
 							<BadgeCelebration
@@ -101,7 +101,7 @@ export default function ProgressPage() {
 					<div className="mt-8">
 						<BadgesSection earned={progress.badges} fresh={awards.fresh} />
 					</div>
-				</>
+				</div>
 			)}
 		</main>
 	);

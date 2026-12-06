@@ -51,7 +51,7 @@ export default function FlashCard({
 			ref={backRef}
 			tabIndex={-1}
 			aria-labelledby={`card-${card.id}`}
-			className={`${CARD_CLASS} outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60`}
+			className={`motion-fade-in ${CARD_CLASS} outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60`}
 		>
 			<CardTags card={card} subject={subject} />
 			<h2

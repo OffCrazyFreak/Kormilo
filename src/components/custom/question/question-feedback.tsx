@@ -33,7 +33,7 @@ export default function QuestionFeedback({
 			ref={panelRef}
 			tabIndex={-1}
 			className={cn(
-				"rounded-2xl border-l-4 bg-card p-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60",
+				"motion-rise-in rounded-2xl border-l-4 bg-card p-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60",
 				correct === null
 					? "border-border"
 					: correct

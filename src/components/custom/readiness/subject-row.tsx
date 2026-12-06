@@ -51,7 +51,7 @@ export default function SubjectRow({ subject, weakest }: ISubjectRowProps) {
 			<div className="relative mt-2 h-2 rounded-full bg-tint dark:bg-accent">
 				{measured && (
 					<div
-						className="h-full rounded-full bg-[#0a63b0] dark:bg-[#4cc2ff]"
+						className="motion-bar-grow h-full rounded-full bg-[#0a63b0] dark:bg-[#4cc2ff]"
 						style={{ width: `${(subject.accuracy ?? 0) * 100}%` }}
 					/>
 				)}

@@ -14,10 +14,14 @@ export default function HomePage() {
 		<main className="mx-auto max-w-5xl px-4 pt-6 pb-8 sm:px-6 lg:pt-10">
 			{!ready ? (
 				<HomeSkeleton />
-			) : !hasAnyProgress(progress) && intro ? (
-				<FirstVisit intro={intro} />
 			) : (
-				<HomeDashboard progress={progress} level={level} />
+				<div className="motion-fade-in">
+					{!hasAnyProgress(progress) && intro ? (
+						<FirstVisit intro={intro} />
+					) : (
+						<HomeDashboard progress={progress} level={level} />
+					)}
+				</div>
 			)}
 		</main>
 	);
