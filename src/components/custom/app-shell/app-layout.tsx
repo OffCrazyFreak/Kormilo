@@ -4,6 +4,7 @@ import { Toaster } from "sonner";
 import AppTopBar from "@/components/custom/app-shell/app-top-bar";
 import BottomNav from "@/components/custom/app-shell/bottom-nav";
 import NavRail from "@/components/custom/app-shell/nav-rail";
+import RouteProgress from "@/components/custom/layout/route-progress";
 import ProgressProvider from "@/lib/progress/progress-provider";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +26,7 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 	return (
 		<ProgressProvider>
 			<div className="min-h-svh bg-background text-foreground">
+				<RouteProgress />
 				{!immersive && <AppTopBar />}
 				<NavRail belowTopBar={!immersive} />
 

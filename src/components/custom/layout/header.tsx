@@ -28,7 +28,7 @@ export default function Header() {
 	const signedIn = authStatus.viewer.status === "signed-in";
 
 	return (
-		<header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/70 backdrop-blur-md">
+		<header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/70 backdrop-blur-md [view-transition-name:site-header]">
 			<div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
 				<Link
 					to="/"

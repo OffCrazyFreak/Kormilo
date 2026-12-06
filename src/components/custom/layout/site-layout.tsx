@@ -2,6 +2,7 @@ import { Outlet, useRouterState } from "@tanstack/react-router";
 import { Toaster } from "sonner";
 import Footer from "@/components/custom/layout/footer";
 import Header from "@/components/custom/layout/header";
+import RouteProgress from "@/components/custom/layout/route-progress";
 
 export default function SiteLayout() {
 	const isLanding = useRouterState({
@@ -11,6 +12,7 @@ export default function SiteLayout() {
 	// The landing is a scroll-driven day-to-night scene with its own palette, so it ignores the dark theme.
 	return (
 		<div className={isLanding ? "force-light" : undefined}>
+			<RouteProgress />
 			<Header />
 			<Outlet />
 			<Footer />

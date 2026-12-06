@@ -6,7 +6,7 @@ import {
 	Scripts,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import TanStackQueryDevtools from "@/components/custom/devtools/query-devtools-plugin";
 import { authConfigQueryOptions } from "@/lib/auth/auth-config.functions";
 import AuthStatusProvider from "@/lib/auth/auth-status-provider";
@@ -54,7 +54,25 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 	shellComponent: RootDocument,
 });
 
+// A tap during a running page transition rejects the browser's transition promises with an AbortError that TanStack Router does not catch (TanStack/router#8776); it is harmless, so it is kept out of the console and error reports.
+function ignoreTransitionAborts() {
+	function handle(event: PromiseRejectionEvent) {
+		if (
+			event.reason instanceof DOMException &&
+			event.reason.name === "AbortError"
+		) {
+			event.preventDefault();
+		}
+	}
+
+	window.addEventListener("unhandledrejection", handle);
+
+	return () => window.removeEventListener("unhandledrejection", handle);
+}
+
 function RootDocument({ children }: IRootDocumentProps) {
+	useEffect(ignoreTransitionAborts, []);
+
 	return (
 		<html lang="hr" suppressHydrationWarning>
 			<head>

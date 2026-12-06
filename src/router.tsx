@@ -17,6 +17,13 @@ export function getRouter() {
 		defaultNotFoundComponent: NotFoundPage,
 		defaultErrorComponent: ErrorPage,
 		defaultOnCatch: (error) => console.error("Route error", error),
+		// A page change cross-fades. Search-only changes (the exam moves between questions this way) and the reader, which hides the bars, stay still.
+		defaultViewTransition: {
+			types: ({ pathChanged }) => (pathChanged ? ["page"] : false),
+		},
+		// A load shorter than 200 ms shows nothing; a longer one shows the pending component for at least 300 ms, so it never flashes.
+		defaultPendingMs: 200,
+		defaultPendingMinMs: 300,
 	});
 
 	setupRouterSsrQueryIntegration({ router, queryClient: context.queryClient });

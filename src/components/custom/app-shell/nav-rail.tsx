@@ -12,7 +12,7 @@ export default function NavRail({ belowTopBar }: INavRailProps) {
 		<nav
 			aria-label="Glavna navigacija"
 			className={cn(
-				"fixed bottom-0 left-0 z-30 hidden w-24 border-r border-border bg-card/70 pt-6 lg:block",
+				"fixed bottom-0 left-0 z-30 hidden w-24 border-r border-border bg-card/70 pt-6 [view-transition-name:nav-rail] lg:block",
 				belowTopBar ? "top-16" : "top-0",
 			)}
 		>

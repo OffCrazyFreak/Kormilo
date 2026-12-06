@@ -338,3 +338,147 @@ pre code {
     letter-spacing: var(--tracking-normal);
   }
 }
+
+/* Motion: one set of tokens and a few classes, so screens ease in instead of popping. Reduced motion keeps short fades and drops movement. */
+:root {
+  --motion-instant: 100ms;
+  --motion-fast: 160ms;
+  --motion-base: 240ms;
+  --motion-slow: 400ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --motion-stagger: 40ms;
+  interpolate-size: allow-keywords;
+}
+
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes motion-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes motion-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes motion-route-bar {
+  from {
+    transform: scaleX(0.05);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(0.85);
+    opacity: 1;
+  }
+}
+
+.motion-fade-in {
+  animation: motion-fade-in var(--motion-base) var(--motion-ease-out) both;
+}
+
+.motion-rise-in {
+  animation: motion-rise-in var(--motion-base) var(--motion-ease-out) both;
+}
+
+/* Children enter one after another; the first eight are staggered, the rest arrive with the eighth. */
+.motion-stagger > * {
+  animation: motion-rise-in var(--motion-base) var(--motion-ease-out) both;
+  animation-delay: calc(min(var(--i, 0), 8) * var(--motion-stagger));
+}
+
+.motion-bar-grow {
+  transform-origin: left center;
+  animation: motion-bar-grow var(--motion-slow) var(--motion-ease-out) both;
+}
+
+.skeleton {
+  border-radius: 0.5rem;
+  background-color: color-mix(in oklab, var(--muted) 85%, transparent);
+  background-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in oklab, var(--foreground) 7%, transparent) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: motion-shimmer 1.6s linear infinite;
+}
+
+.motion-route-bar {
+  transform-origin: left center;
+  animation: motion-route-bar 2.4s var(--motion-ease-out) 150ms both;
+}
+
+/* Page changes: a short cross-fade, with the bars that stay on every page held still. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--motion-fast);
+  animation-timing-function: var(--motion-ease-out);
+}
+
+/* Native details open with a fade, and a height ease where the browser can interpolate sizes. */
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      block-size var(--motion-base) var(--motion-ease-out),
+      opacity var(--motion-base) var(--motion-ease-out),
+      content-visibility var(--motion-base) allow-discrete;
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-rise-in,
+  .motion-stagger > * {
+    animation-name: motion-fade-in;
+    animation-delay: 0ms;
+  }
+
+  .motion-bar-grow {
+    animation: none;
+  }
+
+  .skeleton {
+    animation: none;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
