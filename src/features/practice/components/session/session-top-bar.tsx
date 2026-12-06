@@ -43,6 +43,9 @@ export default function SessionTopBar({
 				) : (
 					<Link
 						to={closeTo}
+						search={
+							closeTo === "/vjezba/usmeno" ? (previous) => previous : undefined
+						}
 						aria-label={closeLabel}
 						className={ICON_BUTTON_CLASS}
 					>

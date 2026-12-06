@@ -95,7 +95,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-070",
 		area: "sigurnost-prva-pomoc",
 		level: "B",
-		prompt: "Koliko konopa moras imati na brodu?",
+		prompt: "Koliko konopa moraš imati na brodu?",
 		answer:
 			"Na svim područjima plovidbe najmanje 3 užeta za vez (svako duljine kao brodica, a ne manje od 5 m) i uže za tegalj dugo 4 duljine brodice, uz sidro sa sidrenim užetom ili lancem.\nZa vez bokom koriste se pramčani, krmeni i špring.",
 		correction:
@@ -227,7 +227,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-082",
 		area: "motoristika",
 		level: "B",
-		prompt: "Sto napraviti s otpadnim uljem iz motora? Gdje ga odložiti?",
+		prompt: "Što napraviti s otpadnim uljem iz motora? Gdje ga odložiti?",
 		answer:
 			"Otpadno ulje i filteri idu u posudu za otpadno ulje na brodici, a predaješ ih na obali. Posuda za otpadno ulje je obavezna kod ugrađenog motora.\nZauljenu vodu iz kaljuže ne pumpaj u more: upij ulje i predaj ga u luci.\nAko ulje iscuri u more: zaustavi izvor, ogradi mrlju, pokupi upijačima i odmah javi lučkoj kapetaniji ili na 195.",
 		ref: "Usmeni 21",

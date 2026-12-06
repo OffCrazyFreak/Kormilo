@@ -113,8 +113,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-051",
 		area: "izbjegavanje-sudara",
 		level: "common",
-		prompt:
-			"Kako izbjegavaš sudar kad je jasno da će se dogoditi, u različitim situacijama?",
+		prompt: "Tko se kome uklanja kad se brodovi susreću, križaju ili pretječu?",
 		reworded: true,
 		answer:
 			"Protukurs: oba motorna plovila skreću udesno.\nKrižanje kurseva dvaju motornih plovila: uklanja se plovilo koje drugo ima s desne strane. Skreće udesno i prolazi iza krme drugog. Plovilo s prednošću zadržava kurs i brzinu.\nPretjecanje: pretječeš kad prilaziš više od 22,5° iza poprečnice, i tada se uvijek ti uklanjaš. Smiješ proći s bilo koje strane, ali mu ne presijecaj kurs ispred pramca.\nPlovilo koje izlazi iz luke ima prednost pred onim koje ulazi. Unutar 1 NM od ulaza u luku plovila do 20 m ipak se sklanjaju većima.\nRedoslijed prednosti: nesposoban i ograničen manevriranjem, ribar, jedrilica pod jedrima, motorno plovilo. Motorno se uklanja svima iznad sebe.\nJedrilice: ako primaju vjetar u različite bokove, uklanja se ona kojoj vjetar puše slijeva. Ako u isti bok, uklanja se ona u privjetrini.\nAko se plovilo koje se mora ukloniti ne uklanja, plovilo s prednošću daje pet kratkih signala. Ako i tada ništa, smije manevrirati samo, a kad sudar ne može izbjeći samo ono drugo, mora. Tada ne skreće ulijevo prema plovilu koje mu je s lijeve strane.",
@@ -127,7 +126,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-052",
 		area: "sigurnost-prva-pomoc",
 		level: "common",
-		prompt: "Kako dozvati u pomod, SAR službe",
+		prompt: "Kako dozvati u pomoć, SAR službe?",
 		answer:
 			"Vizualno: crvena raketa s padobranom ili buktinja, narančasti dim, vatra na brodici koja daje gusti dim, polagano dižeš i spuštaš raširene ruke, SOS svjetlom ili zvukom, neprekidno trubljenje, pucnji svake minute.\nRadio: MAYDAY triput na kanalu 16, a s DSC uređajem prvo tipka DISTRESS.\nTelefon: MRCC Rijeka 195, uz to 112 i VHF kanal 16.\nMRCC Rijeka vodi traganje i spašavanje na moru. Pod-središnjice su lučke kapetanije u Puli, Rijeci, Senju, Zadru, Šibeniku, Splitu, Pločama i Dubrovniku. Opasnost i onečišćenje javi s točnom pozicijom i čekaj upute.",
 		correction:

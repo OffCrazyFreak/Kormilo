@@ -109,7 +109,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-094",
 		area: "karte-navigacija",
 		level: "common",
-		prompt: "Ocitaj poziciju broda",
+		prompt: "Očitaj poziciju broda",
 		answer:
 			"Pozicija je dva broja: prvo geografska širina (N), pa dužina (E), na primjer 43° 25,6' N, 16° 38,7' E. Jedan stupanj ima 60 minuta, a minute pišeš s jednom decimalom.\nSkala širine je uz lijevi i desni rub karte, skala dužine uz gornji i donji rub.",
 		ref: "Vježba 10",
@@ -119,7 +119,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-095",
 		area: "karte-navigacija",
 		level: "common",
-		prompt: "Ocitaj kurs broda",
+		prompt: "Očitaj kurs broda",
 		answer:
 			"Kurs je kut između sjevera i pramca, azimut je kut između sjevera i objekta. Oba se broje od 0° do 360° u smjeru kazaljke na satu.\nKurs s karte: jedan trokut položi na crtu kursa od polazne do dolazne točke, drugim ga klizi bez okretanja dok rub ne prođe središtem najbliže ruže, pa na rubu ruže očitaj kut. Da ne pogriješiš za 180°, zamisli pramac u središtu ruže okrenut kamo ploviš.\nPovratni kurs je kurs plus ili minus 180° (45° daje 225°).",
 		ref: "Vježba 11",

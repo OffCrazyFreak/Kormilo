@@ -82,7 +82,11 @@ export default function OralDecks() {
 					description="Skriva pitanja koja smo sastavili mi iz naslova tema i ostavlja ona kako stoje u materijalu."
 					checked={izvorna}
 					onCheckedChange={(checked) =>
-						navigate({ search: { izvorna: checked }, replace: true })
+						navigate({
+							to: "/vjezba/usmeno",
+							search: { izvorna: checked || undefined },
+							replace: true,
+						})
 					}
 				/>
 			</div>
@@ -93,7 +97,7 @@ export default function OralDecks() {
 						<Link
 							to="/vjezba/usmeno/$deck"
 							params={{ deck }}
-							search={{ izvorna }}
+							search={{ izvorna: izvorna || undefined }}
 							className="flex min-h-16 items-center gap-3 rounded-[1.2rem] border border-border bg-card p-4 text-foreground outline-none hover:border-ocean/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50"
 						>
 							<span className="grid size-10 shrink-0 place-items-center rounded-xl bg-tint text-ocean dark:bg-accent dark:text-[#4cc2ff]">

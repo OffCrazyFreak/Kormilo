@@ -68,7 +68,9 @@ export default function OralSummary({
 					variant="outline"
 					className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
 				>
-					<Link to="/vjezba/usmeno">Natrag na kartice</Link>
+					<Link to="/vjezba/usmeno" search={(previous) => previous}>
+						Natrag na kartice
+					</Link>
 				</Button>
 				{allKnown ? null : (
 					<Button

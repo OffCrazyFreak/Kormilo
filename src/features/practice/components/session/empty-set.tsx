@@ -52,7 +52,16 @@ export default function EmptySet({
 						variant="outline"
 						className="h-12 rounded-full px-6 font-semibold"
 					>
-						<Link to={back.to}>{back.label}</Link>
+						<Link
+							to={back.to}
+							search={
+								back.to === "/vjezba/usmeno"
+									? (previous) => previous
+									: undefined
+							}
+						>
+							{back.label}
+						</Link>
 					</Button>
 				</div>
 			</main>

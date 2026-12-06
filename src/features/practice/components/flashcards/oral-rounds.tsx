@@ -72,7 +72,11 @@ export default function OralRounds({
 		return (
 			<EmptySet
 				title={deckTitle(deck)}
-				message="U ovom predmetu nema kartica za tvoju kategoriju. Odaberi drugi predmet na popisu kartica."
+				message={
+					asAskedOnly
+						? "U ovom predmetu nema pitanja koja materijal postavlja ovako. Isključi prekidač na popisu kartica."
+						: "U ovom predmetu nema kartica za tvoju kategoriju. Odaberi drugi predmet na popisu kartica."
+				}
 				back={{ to: "/vjezba/usmeno", label: "Natrag na kartice" }}
 			/>
 		);

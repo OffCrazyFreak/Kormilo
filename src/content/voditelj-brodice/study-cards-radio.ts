@@ -63,7 +63,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-113",
 		area: "vhf-radio",
 		level: "B",
-		prompt: "Kako spelaš slova i brojeve?",
+		prompt: "Kako sričeš slova i brojeve (spelovanje)?",
 		reworded: true,
 		answer:
 			"Spelovanje je sricanje slova i brojeva po međunarodnoj tablici, kad je veza loša ili je riječ teška (ime brodice, otoka, pozivni znak).\nSlova: Alfa, Bravo, Čarli, Delta, Eko, Fokstrot, Golf, Hotel, Indija, Džulijet, Kilo, Lima, Majk, November, Oskar, Papa, Kvibek, Romio, Siera, Tango, Juniform, Viktor, Viski, Iksrej, Jenki, Zulu.\nBrojke: nada, una, biso, tera, karte, panta, soksi, sete, okto, nove. Primjer: 9A2817 je Nove Najn, Alfa, Biso Tu, Okto Eit, Una Uan, Sete Seven.",

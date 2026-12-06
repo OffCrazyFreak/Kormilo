@@ -95,7 +95,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-009",
 		area: "motoristika",
 		level: "B",
-		prompt: "Kako pripremaš motor za pogon te ga upućuješ i zaustavljaš?",
+		prompt: "Kako rade Diesel i Otto motor i kako u njima dolazi do paljenja?",
 		reworded: true,
 		answer:
 			"Diesel motor: Usljed velike brzine klipa koji se kreće unutar cilindra dolazi do tlačenja molekula zraka u njemu, time i do zagrijavanja istih.U trenutku kada se u cilindru postigne dovoljna temperatura, uvodi se u cilindar gorivo preko crpke za ubrizgavanje goriva.Dolazi do eksplozije (ekspanzija)\nOtto motor: Potrebno je stvoriti smjesu zraka i goriva koja se zatim uvodi u cilindar,gdje se na ulasku gorivo pali pomoću svjećice.Nije potreban tlak kao kod Diesela. Dolazi do eksplozije (ekspanzija)\nTaktovi: 1.-usis,2-kompresija (tlačenje);3.ekspanzija (radni takt);4.-ispuh.Kod dvotaktnih: 1.-usis i kompresija; 2.-ekspanzija i ispuh.\nPriprema za pogon: Ako je motor stabilni u zatvorenom kućištu obavezno prije pokretanja motora prozračiti kućište.Provjeriti dovode goriva i spojeve na akumulatorima.Provjeriti razinu ulja i tekućine za hlađenje motora.Provjeriti razinu goriva.Tada pokrenuti motor.Dok ne postigne radni temperaturu ne voziti pod velikim opterećenjem i sa velikim brojem okretaja.",
@@ -165,8 +165,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-015",
 		area: "sigurnost-prva-pomoc",
 		level: "B",
-		prompt:
-			"Koja sredstva za gašenje požara imaš na brodici i kako ih koristiš?",
+		prompt: "Koja sredstva za gašenje požara postoje na brodici?",
 		reworded: true,
 		answer:
 			"Mogu biti tipska i priručna.Tipska su ugrađeni ili prijenosni uređaji za gašenje požara prahom ili pjenom, ovisno o vrsti požara.Za mala plovila najbolji su oni za gašenje prahom.Priručna sredstva su pijesak, ponjava (deka) kojima se prekriva plamen.",
@@ -226,7 +225,7 @@ const studyCards: IStudyCard[] = [
 		area: "propisi",
 		level: "B",
 		prompt:
-			"Koje isprave moraš imati na brodici i što su upis, brisanje i pregled brodice?",
+			"Koje isprave moraš imati na brodici i što sadrži dozvola za plovidbu?",
 		reworded: true,
 		answer:
 			"Dozvola za plovidbu je osnovni dokument svake brodice i mora se u plovidbi nalaziti na brodici. U nju se unosi naziv tijela koje izdaje dozvolu,broj, datum i mjesto izdavanja dozvole, oznaku i ime, ako brodica ima ime, pozivni znak i godinu gradnje, namjenu, tip i materijal gradnje, broj trupa, ako ga ima, duljina brodice, nosivost i visinu teretne vodne linije za brodice za gospodarske namjene, broj i snagu porivnog uređaja, ime, prezime i adresu, odnosno naziv i sjedište vlasnika, najveći dopušteni broj osoba, najmanji broj članova posade potreban za sigurnu plovidbu sa osposobljenjima, najveći dozvoljeni broj putnika, za brodice za prijevoz putnika, područje plovidbe, datum pregleda s rokom valjanosti.Dozvola za plovidbu brodice izdaje se na hrvatskom i engleskom jeziku.\nU očevidnik brodica mora se upisati brodica duljine veće od 2,5 metra ili brodica s ukupnom snagom porivnih strojeva većom od 5 kW, koja je u cjelini u vlasništvu fizičke ili pravne osobe s prebivalištem odnosno sjedištem u Republici Hrvatskoj.\nU očevidnik brodica može se upisati brodica duljine veće od 2,5 metra ili brodica s ukupnom snagom porivnih strojeva većom od 5 kW koja je u cjelini ili dijelom u vlasništvu strane fizičke ili pravne osobe ili osobe bez državljanstva ili državljanina Republike Hrvatske koji nema prebivalište u Republici Hrvatskoj ako brodica pretežno boravi u moru Republike Hrvatske. Zahtjevu za prvi upis brodice u očevidnik brodica mora se priložiti: isprava kojom se dokazuje vlasništvo brodice i porivnog uređaja (kupoprodajni ugovor, ugovor o darovanju, rješenje o nasljeđivanju, račun, Svjedodžba o gradnji, i sl.), isprava kojom se dokazuje bruto tonaža, te nosivost brodice za brodice za gospodarske namjene, dokaz o registraciji za obavljanje gospodarske djelatnosti za brodice za gospodarske namjene, presliku Police o osiguranju obvezne odgovornosti za nematerijalne štete vlasnika brodice ukoliko snaga porivnog uređaja brodice prelazi 15 kW, isprava kojom se dokazuje da je brodica brisana iz stranog upisnika brodica, ukoliko je brodica bila upisana u strani upisnik brodica, dokaz o podmirenim carinskim i poreznim obvezama, dokaz o uplaćenoj naknadi za upis u hrvatski očevidnik brodica, svjedodžba o gradnji izdana od nadležnog tijela ili Deklaracija o sukladnosti izdana sukladno Direktivi EU 94/25 EC. Ako vlasnik brodice upisane u očevidnik brodica za osobne potrebe namjerava brodicu dati u najam fizičkoj ili pravnoj osobi registriranoj za obavljanje djelatnosti, dužan je podnijeti zahtjev za upis brodice u očevidnik brodica za gospodarske namjene, te uz zahtjev za upis, pored dokumenata iz stavka 1. ovog članka priložiti i ovjereni ugovor o najmu, dokaz o registraciji za obavljanje gospodarske djelatnosti tvrtke s kojom je zaključio ugovor o najmu, dokaz o prijavi predmetnog ugovora nadležnoj poreznoj upravi.\nPregledi mogu biti osnovni(kod prvog upisa), redovni (brodice za gospodarske namjene - prijevoz putnika svake godine, za gospodarske namjene prijevoz robe, ribarenje...-svake druge godine, brodice za rekreaciju - svake pete godibe) i izvanredni (nakon konstrukcijskih zahvat na brodici ili nakon havarije).",
@@ -277,7 +276,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-024",
 		area: "pomorstvo-manevriranje",
 		level: "B",
-		prompt: "Koje vrste i tipove brodica i jahti razlikujemo?",
+		prompt: "Koje vrste i tipove brodica i jahti razlikuješ?",
 		reworded: true,
 		answer:
 			"Brodice se dijele prema namjeni (gospodarske, rekreacijske, javne), vrsti poriva (vesla, jedra, motor), materijalu gradnje trupa (guma, drvo, čelik, plastika...), području plovidbe (more i rijeke i jezera), obliku trupa (deplasmanske, gliserske, katamaranske, hidrokrilne) i tipu (leut, pasara,gajeta, batana).",
@@ -289,7 +288,7 @@ const studyCards: IStudyCard[] = [
 		area: "pomorstvo-manevriranje",
 		level: "B",
 		prompt:
-			"Koji su elementi konstrukcije brodice i po čemu se razlikuju njezini tipovi?",
+			"Po čemu se razlikuju tradicijske brodice kao što su gajeta i leut?",
 		reworded: true,
 		answer:
 			"Gajeta je drvena brodica zaobljena trupa manja 6- 9 m, gdje je prednja trećina opalubljena i veća, 9 -12 m,koja je opalubljena potpuno, sa grotlima (u sredini veće sa poklopcima).Služi za ribolov mrežama potegačama, stajačicama, kao svjećarica.Može imati jedro i motor.Leut ima trup oštra oblika, na pramcu izvedeno rilo (skakalo), duljine od 8 - 12 m.Pramčana polovica i krmena četvrtina su mu opalubljene.Može i mati jedro, a veći i motor.Batana je drvena brodica plosnata dna, ravnih i koso nagnutih bokova, oštra pramca i zrcalne krme.Dužina od 3 - 4,5 m, širina ok 1,5 m.vesla se na 2 ili 4 parića.Služi za ribolov blizu obale.Pasara je drvena ili plastična brodica zašiljena pramca i zrcalne krme dužine 3 - 6 m često opalubljena pramca.Služi sportu i razonodi.",
@@ -324,7 +323,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-028",
 		area: "pomorstvo-manevriranje",
 		level: "common",
-		prompt: "Što moraš znati o konopima, sidrima i uzlovima?",
+		prompt: "Što moraš znati o konopima, sidrima i uzlovima, i što je uzao?",
 		reworded: true,
 		answer:
 			"Danas se koriste PVC konopi,Ne tonu, ne smrzavaju se, jeftini su i čvrsti.Sidro je čelični odljevak ili otkivak koji svojom masom i oblikom, ukopan u morski dno, preko sidrenog lanca(sidrenjaka) drži brod na točki sidrenja.Najpoznatija sidra su kišobranasto, mačak, Hall i Danforth.Uzao je način vezanja krajeva istog konopa, krajeva dvaju konopa ili živog kraja konopa za neki predmet po određenim pravilima.Postoje uzlovi muški, ženski, plutaćin, gaša, sidreni, zastavni... UČE SE NA TEČAJU.",
@@ -461,7 +460,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-039",
 		area: "sigurnost-prva-pomoc",
 		level: "B",
-		prompt: "Kako koristiš sredstva za spašavanje?",
+		prompt: "Koja sredstva za spašavanje moraju postojati na brodici?",
 		reworded: true,
 		answer:
 			"Sredstva za spašavanje su prsluci (prsluk odobrenog tipa mora biti opremljen fučkaljkom (zviždaljkom) i baterijskom svjetiljkom), kolutovi za spašavanje, splavi, brodice.Svi moraju biti propisanog i odobrenog tipa.",
@@ -474,7 +473,7 @@ const studyCards: IStudyCard[] = [
 		id: "qa-040",
 		area: "sigurnost-prva-pomoc",
 		level: "B",
-		prompt: "Kako pružaš prvu pomoć?",
+		prompt: "Koji su izvori ozljeda na brodici i što koristiš za prvu pomoć?",
 		reworded: true,
 		answer:
 			"Uvažava se vozačka dozvola. Na brodici postoje termički (ispušna grana motora, požar), mehanički (padovi, udarci u dijelove opreme) i kemijski (kiselina iz akumulatora, produkti izgaranja) izvori ozljeda.Za pružanje prve pomoći koristi se kutija ili ormarić prve pomoći koji se obavezno moraju nalaziti na brodici.",
