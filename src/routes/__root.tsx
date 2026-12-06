@@ -22,6 +22,9 @@ interface IRootDocumentProps {
 
 const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem('theme');var mode=(stored==='light'||stored==='dark'||stored==='auto')?stored:'auto';var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=mode==='auto'?(prefersDark?'dark':'light'):mode;var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(resolved);if(mode==='auto'){root.removeAttribute('data-theme')}else{root.setAttribute('data-theme',mode)}root.style.colorScheme=resolved;}catch(e){}})();`;
 
+// Netlify's live-site HTML processing inserts a comment and a line break at the start of <head>. React finds that stray text in <head>, throws error #418 and renders the whole page again in the browser, so the nodes are removed before hydration. Only whitespace and Netlify comments go, nothing React rendered.
+const HEAD_CLEANUP_SCRIPT = `(function(){var head=document.head;for(var node=head.firstChild,next;node;node=next){next=node.nextSibling;var isNetlifyComment=node.nodeType===8&&/netlify/i.test(node.nodeValue||'');var isBlankText=node.nodeType===3&&!(node.nodeValue||'').trim();if(isNetlifyComment||isBlankText){head.removeChild(node)}}})();`;
+
 export const Route = createRootRouteWithContext<IRouterContext>()({
 	head: () => ({
 		meta: [
@@ -55,6 +58,8 @@ function RootDocument({ children }: IRootDocumentProps) {
 	return (
 		<html lang="hr" suppressHydrationWarning>
 			<head>
+				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: runs before hydration, see HEAD_CLEANUP_SCRIPT */}
+				<script dangerouslySetInnerHTML={{ __html: HEAD_CLEANUP_SCRIPT }} />
 				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: inline theme script must run before hydration to prevent a flash of the wrong theme */}
 				<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
 				<HeadContent />
