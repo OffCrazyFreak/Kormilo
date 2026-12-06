@@ -34,11 +34,6 @@ async function insertExamSessions(
 	userId: string,
 	sessions: readonly ISyncExamSession[],
 ) {
-	const [stored] = await db
-		.select({ total: count() })
-		.from(examSession)
-		.where(eq(examSession.userId, userId));
-
 	const fresh = await withoutStored(
 		sessions,
 		(session) => session.id,
@@ -52,6 +47,15 @@ async function insertExamSessions(
 					)
 			).map((row) => row.id),
 	);
+
+	// The count scans every row of the account, so it runs only when something new could be stored.
+	const [stored] =
+		fresh.length === 0
+			? []
+			: await db
+					.select({ total: count() })
+					.from(examSession)
+					.where(eq(examSession.userId, userId));
 
 	const room = roomLeft(MAX_EXAM_ROWS_PER_USER, stored);
 
@@ -108,11 +112,6 @@ async function insertAttempts(
 	userId: string,
 	sent: readonly ISyncAttempt[],
 ): Promise<number> {
-	const [stored] = await db
-		.select({ total: count() })
-		.from(questionAttempt)
-		.where(eq(questionAttempt.userId, userId));
-
 	// Answers to questions that are not in the course carry nothing a learner could have produced.
 	const fresh = await withoutStored(
 		sent.filter((attempt) => KNOWN_QUESTION_IDS.has(attempt.questionId)),
@@ -130,6 +129,14 @@ async function insertAttempts(
 					)
 			).map((row) => row.id),
 	);
+
+	const [stored] =
+		fresh.length === 0
+			? []
+			: await db
+					.select({ total: count() })
+					.from(questionAttempt)
+					.where(eq(questionAttempt.userId, userId));
 
 	const attempts = fresh.slice(0, roomLeft(MAX_ATTEMPT_ROWS_PER_USER, stored));
 

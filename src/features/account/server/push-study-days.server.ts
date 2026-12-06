@@ -17,11 +17,6 @@ export async function insertStudyDays(
 	userId: string,
 	sent: readonly string[],
 ) {
-	const [stored] = await db
-		.select({ total: count() })
-		.from(studyDay)
-		.where(eq(studyDay.userId, userId));
-
 	const fresh = await withoutStored(
 		sent.filter((day) => isPlausibleStudyDay(day)),
 		(day) => day,
@@ -33,6 +28,15 @@ export async function insertStudyDays(
 					.where(and(eq(studyDay.userId, userId), inArray(studyDay.day, days)))
 			).map((row) => row.day),
 	);
+
+	// The count scans every row of the account, so it runs only when something new could be stored.
+	const [stored] =
+		fresh.length === 0
+			? []
+			: await db
+					.select({ total: count() })
+					.from(studyDay)
+					.where(eq(studyDay.userId, userId));
 
 	// The newest days count for the streak, so they get the room first.
 	const days = fresh
@@ -53,11 +57,6 @@ export async function insertBadges(
 	userId: string,
 	sent: Record<string, number>,
 ) {
-	const [stored] = await db
-		.select({ total: count() })
-		.from(userBadge)
-		.where(eq(userBadge.userId, userId));
-
 	const fresh = await withoutStored(
 		Object.entries(sent),
 		([badgeId]) => badgeId,
@@ -71,6 +70,14 @@ export async function insertBadges(
 					)
 			).map((row) => row.id),
 	);
+
+	const [stored] =
+		fresh.length === 0
+			? []
+			: await db
+					.select({ total: count() })
+					.from(userBadge)
+					.where(eq(userBadge.userId, userId));
 
 	const badges = fresh.slice(0, roomLeft(MAX_BADGE_ROWS_PER_USER, stored));
 
