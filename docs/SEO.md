@@ -2,7 +2,7 @@
 
 ## Page head
 
-- Every route sets its head with `pageHead()` from `src/lib/seo/page-head.ts`: title with the site name, description, Open Graph tags (`og:type`, `og:site_name`, `og:locale` hr_HR, `og:title`, `og:description`, `og:url`) and a canonical link.
+- Every route sets its head with `pageHead()` from `src/lib/seo/page-head.ts`: title with the site name, description, Open Graph tags (`og:type`, `og:site_name`, `og:locale` hr_HR, `og:title`, `og:description`, `og:url`), the share image `public/og-image.png` (1200 by 630, `og:image` plus the Twitter large-image card tags) and a canonical link. To change the image, replace the file and keep the size.
 - Pass `noindex: true` for app screens that should stay out of search (`/pocetna`, `/vjezba` and its sets, `/ispit` and its routes, `/napredak`, `/racun`, `/vizuali`); `/ucenje`, the area pages and every lesson, Lekcija 0 included, stay indexed.
 - Canonical and sitemap URLs use the fixed `SITE_ORIGIN` in `src/lib/seo/site.ts`, never the request host, so preview deploys never claim to be the real site. When the production domain is set, change it there and in the `Sitemap:` line of `public/robots.txt`, which holds the full sitemap URL.
 

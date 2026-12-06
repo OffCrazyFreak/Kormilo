@@ -22,6 +22,23 @@ describe("pageHead", () => {
 		});
 	});
 
+	it("adds the share image and the large Twitter card on every page", () => {
+		const { meta } = pageHead({ path: "/", title: "A", description: "B" });
+
+		expect(meta).toContainEqual({
+			property: "og:image",
+			content: `${SITE_ORIGIN}/og-image.png`,
+		});
+		expect(meta).toContainEqual({
+			name: "twitter:card",
+			content: "summary_large_image",
+		});
+		expect(meta).toContainEqual({
+			name: "twitter:image",
+			content: `${SITE_ORIGIN}/og-image.png`,
+		});
+	});
+
 	it("adds robots noindex only when asked", () => {
 		const robots = { name: "robots", content: "noindex" };
 

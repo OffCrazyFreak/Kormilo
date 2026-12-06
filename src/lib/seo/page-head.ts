@@ -1,4 +1,4 @@
-import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
+import { absoluteUrl, SHARE_IMAGE, SITE_NAME } from "@/lib/seo/site";
 
 interface IPageHeadInput {
 	path: string;
@@ -14,6 +14,7 @@ export default function pageHead({
 	noindex = false,
 }: IPageHeadInput) {
 	const url = absoluteUrl(path);
+	const image = absoluteUrl(SHARE_IMAGE.path);
 
 	return {
 		meta: [
@@ -26,6 +27,15 @@ export default function pageHead({
 			{ property: "og:title", content: title },
 			{ property: "og:description", content: description },
 			{ property: "og:url", content: url },
+			{ property: "og:image", content: image },
+			{ property: "og:image:width", content: String(SHARE_IMAGE.width) },
+			{ property: "og:image:height", content: String(SHARE_IMAGE.height) },
+			{ property: "og:image:alt", content: SHARE_IMAGE.alt },
+
+			{ name: "twitter:card", content: "summary_large_image" },
+			{ name: "twitter:title", content: title },
+			{ name: "twitter:description", content: description },
+			{ name: "twitter:image", content: image },
 
 			...(noindex ? [{ name: "robots", content: "noindex" }] : []),
 		],
