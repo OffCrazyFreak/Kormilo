@@ -197,7 +197,7 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	{
 		id: "chart-reading",
 		title: "Čitanje karte",
-		variants: [{ view: "colours" }, { view: "bottom" }],
+		variants: [{ view: "colours" }, { view: "bottom" }, { view: "symbols" }],
 	},
 ];
 

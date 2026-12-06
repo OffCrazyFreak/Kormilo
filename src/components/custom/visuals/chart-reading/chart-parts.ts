@@ -70,3 +70,49 @@ export const SOUNDINGS = [
 	x: number;
 	y: number;
 }[];
+
+export const SYMBOL_PARTS = [
+	"cable",
+	"pipeline",
+	"prohibited",
+	"anchorage",
+	"dangerous",
+	"board",
+] as const;
+
+export type SymbolPart = (typeof SYMBOL_PARTS)[number];
+
+export const SYMBOL_INFO: Record<
+	SymbolPart,
+	{ label: string; meaning: string }
+> = {
+	cable: {
+		label: "Vijugava crta",
+		meaning:
+			"Vijugava ljubičastocrvena (magenta) crta je podmorski kabel za struju ili telefon. Iznad njega se ne sidri.",
+	},
+	pipeline: {
+		label: "Isprekidana crta s natpisom",
+		meaning:
+			"Isprekidana magenta crta s natpisom, na primjer Oil ili Gas, je podmorski cjevovod. Iznad njega se ne sidri.",
+	},
+	prohibited: {
+		label: "Prekriženo sidro",
+		meaning:
+			"Prekriženo sidro u isprekidanom području znači da je sidrenje zabranjeno.",
+	},
+	anchorage: {
+		label: "Crno sidro",
+		meaning: "Crno uspravno sidro je sidrište, mjesto gdje se smije sidriti.",
+	},
+	dangerous: {
+		label: "Sidro u okviru",
+		meaning:
+			"Sidro u isprekidanom okviru je sidrište za brodove koji prevoze opasne terete.",
+	},
+	board: {
+		label: "Ploča na obali",
+		meaning:
+			"Bijela ploča s crnim sidrom okrenutim naopako stoji na obali na svakom kraju podmorskog kabela ili cjevovoda. Znači: ovdje ne sidri.",
+	},
+};
