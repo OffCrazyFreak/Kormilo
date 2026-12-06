@@ -20,6 +20,7 @@ const VISUAL_ID_RECORD: Record<VisualId, true> = {
 	"four-stroke-engine": true,
 	"navigation-areas-map": true,
 	"knot-steps": true,
+	"chart-reading": true,
 };
 
 const VISUAL_IDS = new Set<string>(Object.keys(VISUAL_ID_RECORD));

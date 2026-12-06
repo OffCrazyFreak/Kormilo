@@ -1,0 +1,82 @@
+import { useState } from "react";
+import ChartFigure from "@/components/custom/visuals/chart-reading/chart-figure";
+import {
+	CHART_PARTS,
+	type ChartPart,
+	PART_INFO,
+	SEABED,
+	type SeabedLetter,
+} from "@/components/custom/visuals/chart-reading/chart-parts";
+import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import {
+	readOption,
+	type VisualProps,
+} from "@/components/custom/visuals/shared/visual-props";
+
+const VIEWS = ["colours", "bottom"] as const;
+
+export interface IChartReadingProps {
+	/** "colours" explains the colours and numbers; "bottom" explains the seabed letters. */
+	view?: (typeof VIEWS)[number];
+}
+
+export function fromVisualProps(
+	props: VisualProps | undefined,
+): IChartReadingProps {
+	return { view: readOption(props, "view", VIEWS) };
+}
+
+export default function ChartReading({ view = "colours" }: IChartReadingProps) {
+	const [part, setPart] = useState<ChartPart | undefined>(undefined);
+	const [letter, setLetter] = useState<SeabedLetter | undefined>(undefined);
+	const bottom = view === "bottom";
+	const picked = SEABED.find((entry) => entry.letter === letter);
+
+	return (
+		<div className="grid gap-4 md:grid-cols-2 md:items-start">
+			<ChartFigure active={bottom ? "sounding" : part} showSeabed={bottom} />
+
+			<div className="space-y-3">
+				{bottom ? (
+					<>
+						<OptionButtons
+							label="Slovo vrste dna"
+							options={SEABED.map((entry) => ({
+								value: entry.letter,
+								label: entry.letter,
+							}))}
+							value={letter}
+							onChange={setLetter}
+						/>
+						<p className="min-h-12 text-[0.95rem] leading-snug text-ink">
+							{picked ? (
+								<>
+									<strong>{picked.letter}</strong> je {picked.name}.
+								</>
+							) : (
+								"Slovo uz dubinu kaže od čega je dno. Dodirni slovo i vidiš što znači."
+							)}
+						</p>
+					</>
+				) : (
+					<>
+						<OptionButtons
+							label="Dio karte"
+							options={CHART_PARTS.map((entry) => ({
+								value: entry,
+								label: PART_INFO[entry].label,
+							}))}
+							value={part}
+							onChange={setPart}
+						/>
+						<p className="min-h-12 text-[0.95rem] leading-snug text-ink">
+							{part
+								? PART_INFO[part].meaning
+								: "Dodirni dio karte i vidiš što znači na slici."}
+						</p>
+					</>
+				)}
+			</div>
+		</div>
+	);
+}

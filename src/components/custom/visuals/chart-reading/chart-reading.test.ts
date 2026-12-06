@@ -1,0 +1,32 @@
+import { describe, expect, it } from "vitest";
+import {
+	CHART_PARTS,
+	PART_INFO,
+	SEABED,
+} from "@/components/custom/visuals/chart-reading/chart-parts";
+import { fromVisualProps } from "@/components/custom/visuals/chart-reading/chart-reading";
+
+describe("chart-reading", () => {
+	it("reads the view and ignores unknown values", () => {
+		expect(fromVisualProps({ view: "bottom" }).view).toBe("bottom");
+		expect(fromVisualProps({ view: "nonsense" }).view).toBeUndefined();
+		expect(fromVisualProps(undefined).view).toBeUndefined();
+	});
+
+	it("explains every part of the chart", () => {
+		expect(CHART_PARTS.filter((part) => !PART_INFO[part].meaning)).toEqual([]);
+	});
+
+	it("names the same eight seabed letters as the lesson table", () => {
+		expect(SEABED.map((entry) => entry.letter)).toEqual([
+			"M",
+			"P",
+			"Š",
+			"K",
+			"Šk",
+			"Kor",
+			"T",
+			"Hr",
+		]);
+	});
+});

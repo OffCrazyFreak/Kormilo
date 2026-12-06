@@ -31,6 +31,9 @@ export const VISUALS: Record<VisualId, VisualComponent> = {
 				"@/components/custom/visuals/iala-buoy-explorer/iala-buoy-explorer"
 			),
 	),
+	"chart-reading": lazyVisual(
+		() => import("@/components/custom/visuals/chart-reading/chart-reading"),
+	),
 	"cardinal-quadrant": lazyVisual(
 		() =>
 			import("@/components/custom/visuals/cardinal-quadrant/cardinal-quadrant"),

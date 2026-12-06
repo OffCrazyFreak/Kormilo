@@ -194,6 +194,11 @@ const BASE_GALLERY: IGalleryVisual[] = [
 			{ knot: "osmica" },
 		],
 	},
+	{
+		id: "chart-reading",
+		title: "Čitanje karte",
+		variants: [{ view: "colours" }, { view: "bottom" }],
+	},
 ];
 
 /** Every question's media as the learner sees it before answering, so the gallery can check nothing gives the answer away. */

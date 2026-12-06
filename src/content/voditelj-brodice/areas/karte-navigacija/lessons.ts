@@ -31,6 +31,13 @@ const lessons: ILesson[] = [
 					'Za prijelaz kanala dovoljna je obalna karta, npr. 1:100 000. Za ulaz u nepoznatu luku uzmi plan, npr. 1:10 000, jer na njemu vidiš svaki gat i plićinu.\n\nKratica **V pl** znači "vidi plan": za to mjesto postoji detaljniji prikaz.',
 			},
 			{
+				type: "visual",
+				level: "common",
+				visual: "chart-reading",
+				caption: "Primjer karte: dodirni dio i vidi što znači",
+				props: { view: "colours" },
+			},
+			{
 				type: "table",
 				level: "common",
 				caption: "Boje i brojevi na karti",
@@ -43,6 +50,13 @@ const lessons: ILesson[] = [
 					["Broj u moru", "Dubina u metrima"],
 					["Broj na kopnu", "Visina iznad mora u metrima"],
 				],
+			},
+			{
+				type: "visual",
+				level: "common",
+				visual: "chart-reading",
+				caption: "Slova uz dubine: vrsta dna",
+				props: { view: "bottom" },
 			},
 			{
 				type: "table",

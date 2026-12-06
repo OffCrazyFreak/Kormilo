@@ -43,7 +43,8 @@ export type VisualId =
 	| "beaufort-scale"
 	| "four-stroke-engine"
 	| "navigation-areas-map"
-	| "knot-steps";
+	| "knot-steps"
+	| "chart-reading";
 
 export interface IArea {
 	slug: AreaSlug;
