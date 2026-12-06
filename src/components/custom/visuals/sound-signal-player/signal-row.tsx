@@ -8,6 +8,8 @@ import {
 
 interface ISignalRowProps {
 	id: PatternId;
+	/** Tells the speaker buttons of a list apart for screen readers, such as the signal's meaning; leave out while the learner guesses. */
+	label?: string;
 	playing: boolean;
 	elapsed: number;
 	onPlay: () => void;
@@ -18,6 +20,7 @@ interface ISignalRowProps {
 
 export default function SignalRow({
 	id,
+	label,
 	playing,
 	elapsed,
 	onPlay,
@@ -29,7 +32,7 @@ export default function SignalRow({
 			<button
 				type="button"
 				onClick={playing ? onStop : onPlay}
-				aria-label={playing ? "Zaustavi signal" : "Poslušaj signal"}
+				aria-label={`${playing ? "Zaustavi" : "Poslušaj"} signal${label ? `: ${label}` : ""}`}
 				className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 			>
 				{playing ? (

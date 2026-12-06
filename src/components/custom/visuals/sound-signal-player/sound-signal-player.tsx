@@ -85,6 +85,7 @@ export default function SoundSignalPlayer({
 					<SignalRow
 						key={id}
 						id={id}
+						label={hideAnswer ? undefined : PATTERNS[id].meaning}
 						playing={player.playingId === id}
 						elapsed={player.elapsed}
 						onPlay={() => player.play(id)}

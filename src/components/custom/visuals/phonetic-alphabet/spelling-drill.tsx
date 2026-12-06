@@ -118,15 +118,13 @@ export default function SpellingDrill({ words }: ISpellingDrillProps) {
 				{finished && (
 					<div className="space-y-2">
 						<p className="font-semibold">Točno: {done.join(", ")}.</p>
-						{words.length > 1 && (
-							<button
-								type="button"
-								onClick={nextWord}
-								className="inline-flex min-h-10 items-center rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
-							>
-								Sljedeći otok
-							</button>
-						)}
+						<button
+							type="button"
+							onClick={nextWord}
+							className="inline-flex min-h-10 items-center rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+						>
+							{words.length > 1 ? "Sljedeći otok" : "Ponovi"}
+						</button>
 					</div>
 				)}
 			</div>

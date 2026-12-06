@@ -25,7 +25,7 @@ export default function PlayToggle({
 			aria-label={label}
 			title={label}
 			className={cn(
-				"inline-flex size-10 shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+				"inline-flex size-11 shrink-0 items-center justify-center rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 				tone === "day"
 					? "bg-brand text-white hover:bg-[#0a63b0]"
 					: "bg-[#ffb43c] text-[#04142e] hover:bg-[#ffe89a]",

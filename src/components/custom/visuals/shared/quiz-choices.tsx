@@ -44,14 +44,18 @@ export default function QuizChoices({
 						<button
 							key={choice.value}
 							type="button"
-							disabled={answered}
+							aria-disabled={answered}
 							aria-pressed={isPicked}
-							onClick={() => setPicked(choice.value)}
+							onClick={() => {
+								if (!answered) {
+									setPicked(choice.value);
+								}
+							}}
 							className={cn(
-								"flex min-h-11 items-center justify-between gap-2 rounded-2xl border px-4 py-2 text-left text-[0.9rem] font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:cursor-default",
+								"flex min-h-11 items-center justify-between gap-2 rounded-2xl border px-4 py-2 text-left text-[0.9rem] font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 aria-disabled:cursor-default",
 								tone === "day"
-									? "border-ink/15 bg-paper text-ink enabled:hover:border-[#00aef3]"
-									: "border-white/20 bg-white/5 text-[#eaf3ff] enabled:hover:border-[#ffb43c]",
+									? "border-ink/15 bg-paper text-ink aria-[disabled=false]:hover:border-[#00aef3]"
+									: "border-white/20 bg-white/5 text-[#eaf3ff] aria-[disabled=false]:hover:border-[#ffb43c]",
 								answered && isAnswer && "border-[#14a05a] bg-[#14a05a]/12",
 								answered &&
 									isPicked &&

@@ -100,7 +100,7 @@ export default function EngineAnimation({
 
 				<div
 					className="min-h-16 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed"
-					aria-live="polite"
+					aria-live={playing ? "off" : "polite"}
 				>
 					{revealed && stroke ? (
 						stroke.text
