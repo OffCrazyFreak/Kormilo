@@ -10,6 +10,8 @@ interface IOptionButtonsProps<T extends string> {
 	options: readonly IOption<T>[];
 	value: T | undefined;
 	onChange: (value: T) => void;
+	/** When given, pressing the selected option again clears the choice, so the learner can go back to the overview. */
+	onDeselect?: () => void;
 	tone?: "day" | "night";
 	className?: string;
 }
@@ -20,6 +22,7 @@ export default function OptionButtons<T extends string>({
 	options,
 	value,
 	onChange,
+	onDeselect,
 	tone = "day",
 	className,
 }: IOptionButtonsProps<T>) {
@@ -36,7 +39,9 @@ export default function OptionButtons<T extends string>({
 							key={option.value}
 							type="button"
 							aria-pressed={selected}
-							onClick={() => onChange(option.value)}
+							onClick={() =>
+								selected && onDeselect ? onDeselect() : onChange(option.value)
+							}
 							className={cn(
 								"min-h-9 rounded-full border px-3 py-1 text-[0.82rem] font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 								tone === "day" &&

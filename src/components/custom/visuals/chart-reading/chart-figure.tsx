@@ -1,10 +1,16 @@
-import type { ChartPart } from "@/components/custom/visuals/chart-reading/chart-parts";
+import {
+	type ChartPart,
+	type SeabedLetter,
+	SOUNDINGS,
+} from "@/components/custom/visuals/chart-reading/chart-parts";
 
 interface IChartFigureProps {
 	/** The part the learner picked; the other parts fade so it stands out. */
 	active?: ChartPart;
 	/** Letters of the seabed shown next to the soundings. */
 	showSeabed: boolean;
+	/** The seabed letter the learner picked; the other soundings fade. */
+	activeLetter?: SeabedLetter;
 }
 
 const LAND = "#f1d98c";
@@ -12,12 +18,21 @@ const SHALLOW = "#a9d8f2";
 const DEEP = "#fbfdff";
 const INK = "#0b2a5b";
 
+/** Rough width of a sounding label at 12 px, so the highlight ring fits around it. */
+function labelWidth(spot: (typeof SOUNDINGS)[number]): number {
+	return (String(spot.depth).length + spot.letter.length + 1) * 6.4;
+}
+
 function fade(part: ChartPart, active: ChartPart | undefined): number {
 	return active === undefined || active === part ? 1 : 0.28;
 }
 
 /** A small invented chart: land, shallow water, deep water, a shoal under 2 m, soundings and a spot height. */
-export default function ChartFigure({ active, showSeabed }: IChartFigureProps) {
+export default function ChartFigure({
+	active,
+	showSeabed,
+	activeLetter,
+}: IChartFigureProps) {
 	return (
 		<svg
 			viewBox="0 0 320 190"
@@ -81,18 +96,41 @@ export default function ChartFigure({ active, showSeabed }: IChartFigureProps) {
 			</g>
 
 			<g opacity={fade("sounding", active)} fill={INK} fontSize="12">
-				<text x="150" y="40" fontStyle="italic">
-					8
-				</text>
-				<text x="212" y="62" fontStyle="italic">
-					18{showSeabed ? " P" : ""}
-				</text>
-				<text x="262" y="112" fontStyle="italic">
-					27{showSeabed ? " M" : ""}
-				</text>
-				<text x="204" y="156" fontStyle="italic">
-					35{showSeabed ? " Š" : ""}
-				</text>
+				{SOUNDINGS.map((spot) => {
+					const dimmed =
+						showSeabed &&
+						activeLetter !== undefined &&
+						activeLetter !== spot.letter;
+					const picked = showSeabed && activeLetter === spot.letter;
+
+					return (
+						<g
+							key={spot.letter}
+							opacity={dimmed ? 0.22 : 1}
+							style={{ transition: "opacity 200ms ease" }}
+						>
+							{picked && (
+								<circle
+									cx={spot.x + labelWidth(spot) / 2}
+									cy={spot.y - 4}
+									r={labelWidth(spot) / 2 + 7}
+									fill="#ffffff"
+									stroke="#d9304f"
+									strokeWidth="2"
+								/>
+							)}
+							<text
+								x={spot.x}
+								y={spot.y}
+								fontStyle="italic"
+								fontWeight={picked ? 700 : 400}
+							>
+								{spot.depth}
+								{showSeabed ? ` ${spot.letter}` : ""}
+							</text>
+						</g>
+					);
+				})}
 			</g>
 		</svg>
 	);

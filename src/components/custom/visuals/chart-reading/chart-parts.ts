@@ -37,14 +37,35 @@ export const PART_INFO: Record<ChartPart, { label: string; meaning: string }> =
 	};
 
 export const SEABED = [
-	{ letter: "M", name: "mulj" },
-	{ letter: "P", name: "pijesak" },
-	{ letter: "Š", name: "šljunak" },
-	{ letter: "K", name: "kamen" },
-	{ letter: "Šk", name: "školjke" },
-	{ letter: "Kor", name: "koralji" },
-	{ letter: "T", name: "trava" },
-	{ letter: "Hr", name: "hrid" },
+	{
+		letter: "M",
+		name: "mulj",
+		look: "Sitne meke čestice, dno je glatko i tamno.",
+	},
+	{ letter: "P", name: "pijesak", look: "Sitna zrnca, dno je svijetlo." },
+	{ letter: "Š", name: "šljunak", look: "Sitno zaobljeno kamenje." },
+	{ letter: "K", name: "kamen", look: "Veće stijene s oštrim bridovima." },
+	{ letter: "Šk", name: "školjke", look: "Ljušture školjaka razasute po dnu." },
+	{ letter: "Kor", name: "koralji", look: "Koralji rastu u granama iz dna." },
+	{ letter: "T", name: "trava", look: "Morska trava raste uspravno s dna." },
+	{ letter: "Hr", name: "hrid", look: "Stijena koja strši iz dna." },
 ] as const;
 
 export type SeabedLetter = (typeof SEABED)[number]["letter"];
+
+/** The soundings on the sample chart; in the seabed view each carries the letter of the bottom. */
+export const SOUNDINGS = [
+	{ depth: 6, letter: "T", x: 140, y: 46 },
+	{ depth: 3, letter: "Hr", x: 128, y: 112 },
+	{ depth: 11, letter: "K", x: 136, y: 84 },
+	{ depth: 9, letter: "Šk", x: 98, y: 172 },
+	{ depth: 18, letter: "P", x: 216, y: 66 },
+	{ depth: 27, letter: "M", x: 262, y: 114 },
+	{ depth: 35, letter: "Š", x: 204, y: 156 },
+	{ depth: 24, letter: "Kor", x: 258, y: 40 },
+] as const satisfies readonly {
+	depth: number;
+	letter: SeabedLetter;
+	x: number;
+	y: number;
+}[];

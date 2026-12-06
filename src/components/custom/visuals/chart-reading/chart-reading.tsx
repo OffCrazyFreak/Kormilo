@@ -7,6 +7,7 @@ import {
 	SEABED,
 	type SeabedLetter,
 } from "@/components/custom/visuals/chart-reading/chart-parts";
+import SeabedSwatch from "@/components/custom/visuals/chart-reading/seabed-swatch";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import {
 	readOption,
@@ -34,7 +35,11 @@ export default function ChartReading({ view = "colours" }: IChartReadingProps) {
 
 	return (
 		<div className="grid gap-4 md:grid-cols-2 md:items-start">
-			<ChartFigure active={bottom ? "sounding" : part} showSeabed={bottom} />
+			<ChartFigure
+				active={bottom ? "sounding" : part}
+				showSeabed={bottom}
+				activeLetter={letter}
+			/>
 
 			<div className="space-y-3">
 				{bottom ? (
@@ -47,16 +52,24 @@ export default function ChartReading({ view = "colours" }: IChartReadingProps) {
 							}))}
 							value={letter}
 							onChange={setLetter}
+							onDeselect={() => setLetter(undefined)}
 						/>
-						<p className="min-h-12 text-[0.95rem] leading-snug text-ink">
+						<div className="flex min-h-[4.5rem] items-center gap-3 text-[0.95rem] leading-snug text-ink">
 							{picked ? (
 								<>
-									<strong>{picked.letter}</strong> je {picked.name}.
+									<SeabedSwatch letter={picked.letter} />
+									<p className="m-0">
+										<strong>{picked.letter}</strong> je {picked.name}.{" "}
+										{picked.look}
+									</p>
 								</>
 							) : (
-								"Slovo uz dubinu kaže od čega je dno. Dodirni slovo i vidiš što znači."
+								<p className="m-0">
+									Slovo uz dubinu kaže od čega je dno. Dodirni slovo i vidiš što
+									znači, a na karti se istakne taj broj.
+								</p>
 							)}
-						</p>
+						</div>
 					</>
 				) : (
 					<>
@@ -68,6 +81,7 @@ export default function ChartReading({ view = "colours" }: IChartReadingProps) {
 							}))}
 							value={part}
 							onChange={setPart}
+							onDeselect={() => setPart(undefined)}
 						/>
 						<p className="min-h-12 text-[0.95rem] leading-snug text-ink">
 							{part

@@ -30,3 +30,15 @@ describe("chart-reading", () => {
 		]);
 	});
 });
+
+describe("chart-reading seabed spots", () => {
+	it("has one sounding for every seabed letter", async () => {
+		const { SOUNDINGS } = await import(
+			"@/components/custom/visuals/chart-reading/chart-parts"
+		);
+
+		expect(SOUNDINGS.map((spot) => spot.letter).sort()).toEqual(
+			SEABED.map((entry) => entry.letter).sort(),
+		);
+	});
+});
