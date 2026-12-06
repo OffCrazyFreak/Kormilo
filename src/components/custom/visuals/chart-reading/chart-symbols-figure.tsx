@@ -120,7 +120,11 @@ export default function ChartSymbolsFigure({
 					strokeWidth="1.6"
 					strokeDasharray="5 3"
 				/>
-				<Anchor x={252} y={29} color={MAGENTA} />
+				<Anchor x={240} y={29} color={MAGENTA} />
+				<path
+					d="M268 40 C258 34 262 26 266 20 C268 25 272 25 270 17 C278 24 280 34 268 40 Z"
+					fill={MAGENTA}
+				/>
 			</g>
 
 			<g opacity={fade("prohibited", active)}>

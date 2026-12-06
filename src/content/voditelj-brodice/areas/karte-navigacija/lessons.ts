@@ -81,7 +81,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "common",
 				markdown:
-					"Na obalnim kartama plavo je unutar izobate 10 m, a na kursnim kartama 20 m. Za ispit je dovoljno: plavo je plitko, bijelo je dublje.\n\nNa hrvatskim kartama Š je šljunak, a Šk su školjke.",
+					"Plavo je plitko more, bijelo je dublje. Gdje točno staje plava boja, ovisi o karti: najčešće je to izobata od 10 m, na nekim kartama 20 m. Zato uvijek čitaj brojeve dubina, ne samo boju.\n\nSlova vrste dna su hrvatska: na hrvatskim kartama Š je šljunak, Šk su školjke, a p je pijesak. Na međunarodnim kartama P znači valutice, a pijesak je S. Hr je hrid, stijena koja strši, a ne vrsta dna.",
 			},
 			{
 				type: "warning",
@@ -105,7 +105,7 @@ const lessons: ILesson[] = [
 		cheatSheet: [
 			"Karte izdaje HHI Split, Merkatorova projekcija.",
 			"1:200 000 znači 1 mm na karti = 200 m u prirodi.",
-			"Plavo plitko, bijelo dublje, točkasti krug s križićem ispod 2 m.",
+			"Plavo plitko, bijelo dublje, točkasti krug s križićem opasna podvodna stijena.",
 			"M mulj, P pijesak, Š šljunak, K kamen, Šk školjke, Hr hrid.",
 			"Neispravljena karta nije za plovidbu (ispravci iz OZP).",
 		],
@@ -148,16 +148,17 @@ const lessons: ILesson[] = [
 					["Prekriženo sidro u isprekidanom području", "Zabranjeno sidrenje"],
 					["Crno uspravno sidro", "Sidrište"],
 					[
-						"Sidro u isprekidanom okviru, magenta",
+						"Sidro i znak plamena u isprekidanom okviru, magenta",
 						"Sidrište za brodove s opasnim teretom",
 					],
+					["Sidro u isprekidanom okviru, bez plamena", "Sidrište (područje)"],
 				],
 			},
 			{
 				type: "text",
 				level: "common",
 				markdown:
-					"I na obali postoji znak. Na svakom kraju podmorske instalacije stoji **bijela ploča s crnim sidrom okrenutim naopako**. Vidi se s mora i znači: ovdje ne sidri.",
+					"I na obali postoji znak. Na mjestu gdje podmorski kabel, cjevovod ili ispust ulazi u more stoji **bijela ploča s crnim sidrom okrenutim naopako**. Vidi se s mora i znači: ovdje ne sidri i ne vezuj se uz obalu.",
 			},
 			{
 				type: "text",

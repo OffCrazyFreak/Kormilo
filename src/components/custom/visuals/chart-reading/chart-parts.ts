@@ -106,13 +106,13 @@ export const SYMBOL_INFO: Record<
 		meaning: "Crno uspravno sidro je sidrište, mjesto gdje se smije sidriti.",
 	},
 	dangerous: {
-		label: "Sidro u okviru",
+		label: "Sidro i plamen",
 		meaning:
-			"Sidro u isprekidanom okviru je sidrište za brodove koji prevoze opasne terete.",
+			"Sidro i znak plamena u isprekidanom okviru je sidrište za brodove koji prevoze opasne terete.",
 	},
 	board: {
 		label: "Ploča na obali",
 		meaning:
-			"Bijela ploča s crnim sidrom okrenutim naopako stoji na obali na svakom kraju podmorskog kabela ili cjevovoda. Znači: ovdje ne sidri.",
+			"Bijela ploča s crnim sidrom okrenutim naopako stoji na obali na mjestu gdje podmorski kabel, cjevovod ili ispust ulazi u more. Znači: ovdje ne sidri.",
 	},
 };

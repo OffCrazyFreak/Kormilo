@@ -229,7 +229,8 @@ const questions: IQuestion[] = [
 		lesson: "znakovi-na-karti",
 		level: "common",
 		type: "single",
-		prompt: "Što na karti znači sidro unutar isprekidanog okvira?",
+		prompt:
+			"Što na karti znači sidro uz znak plamena unutar isprekidanog okvira?",
 		options: [
 			{
 				id: "a",
@@ -241,7 +242,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Sidrište za vrijeme bure", correct: false },
 		],
 		explanation:
-			"Sidro u isprekidanom okviru je sidrište za brodove s opasnim teretom. Crno uspravno sidro je sidrište, a prekriženo sidro je zabrana sidrenja.",
+			"Sidro i znak plamena u isprekidanom okviru je sidrište za brodove s opasnim teretom. Samo sidro u okviru je sidrište općenito, crno uspravno sidro je sidrište, a prekriženo sidro je zabrana sidrenja.",
 		difficulty: 3,
 		source: "original",
 	},

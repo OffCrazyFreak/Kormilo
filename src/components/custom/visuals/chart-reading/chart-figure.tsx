@@ -70,7 +70,7 @@ export default function ChartFigure({
 
 			<g opacity={fade("height", active)}>
 				<circle cx="46" cy="64" r="2.2" fill={INK} />
-				<text x="54" y="68" fontSize="12" fill={INK} fontStyle="italic">
+				<text x="54" y="68" fontSize="12" fill={INK}>
 					42
 				</text>
 			</g>

@@ -10,7 +10,7 @@ const WIDTH = 290;
 const HEIGHT = 200;
 /** One minute of latitude is one nautical mile. */
 const PX_PER_MINUTE = 20;
-/** A minute of longitude is shorter by the cosine of the latitude, about 0.725 at 43.4 degrees north. */
+/** A minute of longitude is shorter by the cosine of the latitude, about 0.727 at 43.4 degrees north, 14.5 px matches 43.5 degrees. */
 const PX_PER_LON_MINUTE = 14.5;
 
 const A = { x: X0 + 50, y: Y0 + 160 };
