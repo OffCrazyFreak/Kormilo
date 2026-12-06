@@ -47,6 +47,10 @@ The end screen shows the score, the split by area (`utils/session-summary.ts`), 
 
 "Još 10" opens the same mode with 10 questions. `againExclusions` leaves out the questions just asked while at least 10 others remain, and falls back to the whole pool otherwise; in Pogrešni it always drops the mistakes just answered right, because they need a right answer in a second session before they leave the list.
 
+## Answer order
+
+`QuestionView` shows the options through `displayOptions()` (`src/lib/content/option-order.ts`): a fixed shuffle per question, seeded by the question id, so a question always looks the same in practice, the exam, the lesson check and the review. The content lists the right answer first in most single-choice questions (230 of 299 four-option ones when this was added), so showing the options as written taught "pick the first one" and inflated accuracy and readiness. True/false keeps "Točno" before "Netočno". A test keeps the first position from holding most right answers.
+
 ## Oral cards
 
 The 116 study cards (41 from pages 1 to 5 of the owner's document and 75 from the lists on pages 6 to 8) are grouped by the exam subject of their area; an A learner sees only common and A cards. A deck puts new and due cards first. The front shows the question, the subject, the level and the source badge; "Prikaži odgovor" (or a tap on the card) shows the model answer, exactly as imported for the first 41 cards and written by us for the other 75, with the `correction` note under it when there is one. Each card carries a source badge, and a card whose answer we wrote says so under the answer. "Znao sam" and "Nisam znao" call `gradeCard`, which moves the card through the three Leitner boxes in `cardBoxes`. The missed cards repeat round after round until none are left ("Sve znaš za sada"). Grades ignore taps for 400 ms after the answer shows, and focus moves to the next card after a grade. A deck with no cards for the learner's level, such as Motoristika for category A, shows the empty state with a link back to the decks. `utils/flashcard-session.ts` is the reducer. Card grades do not count towards the study day.

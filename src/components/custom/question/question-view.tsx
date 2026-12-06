@@ -8,6 +8,7 @@ import {
 import QuestionFeedback from "@/components/custom/question/question-feedback";
 import VisualFrame from "@/components/custom/visuals/visual-frame";
 import type { IQuestion } from "@/content/types";
+import { displayOptions } from "@/lib/content/option-order";
 import { cn } from "@/lib/utils";
 
 interface IQuestionViewProps {
@@ -59,7 +60,7 @@ export default function QuestionView({
 		);
 	}
 
-	const options = question.options.map((option, index) => (
+	const options = displayOptions(question).map((option, index) => (
 		<AnswerOption
 			key={option.id}
 			option={option}
