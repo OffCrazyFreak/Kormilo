@@ -448,7 +448,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"Ne sidri se iznad **podmorskih kabela i cjevovoda** (na karti crvena vijugava ili isprekidana crta, na obali bijela ploča s obrnutim crnim sidrom), u plovnim putovima ni na mjestima gdje je sidrenje zabranjeno. Brodica se u pravilu sidri jednim sidrom, da se lanci ne zapetljaju.",
+					"Ne sidri se iznad **podmorskih kabela i cjevovoda** (na karti vijugava ili isprekidana magenta crta, na obali bijela ploča s obrnutim crnim sidrom), u plovnim putovima ni na mjestima gdje je sidrenje zabranjeno. Brodica se u pravilu sidri jednim sidrom, da se lanci ne zapetljaju.",
 			},
 			{
 				type: "text",

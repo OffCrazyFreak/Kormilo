@@ -65,11 +65,14 @@ const questions: IQuestion[] = [
 		lesson: "pomorska-karta",
 		level: "common",
 		type: "single",
-		prompt:
-			"Što na karti znači plavo područje omeđeno točkastom crtom s križićem u sredini?",
+		prompt: "Što na karti znači točkasti krug s križićem u sredini?",
 		options: [
-			{ id: "a", text: "Dubina manja od 2 m", correct: true },
-			{ id: "b", text: "Preporučeno sidrište", correct: false },
+			{
+				id: "a",
+				text: "Podvodna stijena nepoznate dubine, opasna za plovidbu",
+				correct: true,
+			},
+			{ id: "b", text: "Sidrište", correct: false },
 			{ id: "c", text: "Zona zabrane ribolova", correct: false },
 			{
 				id: "d",
@@ -78,7 +81,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Taj znak označava vrlo plitko mjesto, dubinu manju od 2 m. Brodicom ga zaobiđi.",
+			"Točkasti krug s križićem je podvodna stijena nepoznate dubine, opasna za plovidbu. Brodicom je zaobiđi u širokom luku.",
 		difficulty: 2,
 		source: "original",
 	},
@@ -165,7 +168,8 @@ const questions: IQuestion[] = [
 		lesson: "znakovi-na-karti",
 		level: "common",
 		type: "single",
-		prompt: "Što na pomorskoj karti označava crvena vijugava crta u moru?",
+		prompt:
+			"Što na pomorskoj karti označava vijugava ljubičastocrvena (magenta) crta u moru?",
 		options: [
 			{ id: "a", text: "Trajektnu liniju", correct: false },
 			{ id: "b", text: "Podmorski kabel", correct: true },
@@ -173,7 +177,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Preporučeni put za male brodice", correct: false },
 		],
 		explanation:
-			"Vijugava crvena crta je podmorski kabel (struja, telefon). Podmorski cjevovod crta se crveno-crnom isprekidanom crtom.",
+			"Vijugava magenta crta je podmorski kabel (struja, telefon). Podmorski cjevovod crta se isprekidanom magenta crtom s natpisom, na primjer Oil ili Gas.",
 		difficulty: 1,
 		source: "original",
 	},
@@ -205,7 +209,7 @@ const questions: IQuestion[] = [
 		prompt:
 			"Na obali vidiš bijelu ploču s nacrtanim crnim sidrom okrenutim naopako. Što ona znači?",
 		options: [
-			{ id: "a", text: "Ovdje je preporučeno sidrište", correct: false },
+			{ id: "a", text: "Ovdje je sidrište", correct: false },
 			{
 				id: "b",
 				text: "Zabranjeno sidrenje, ovdje kreće podmorska instalacija",
@@ -225,8 +229,7 @@ const questions: IQuestion[] = [
 		lesson: "znakovi-na-karti",
 		level: "common",
 		type: "single",
-		prompt:
-			"Što na karti znači crveno uspravno sidro unutar uokvirenog područja?",
+		prompt: "Što na karti znači sidro unutar isprekidanog okvira?",
 		options: [
 			{
 				id: "a",
@@ -238,7 +241,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Sidrište za vrijeme bure", correct: false },
 		],
 		explanation:
-			"Crveno uspravno sidro u okviru je sidrište za brodove s opasnim teretom. Crno uspravno sidro je preporučeno sidrište za ostale, a crveno prekriženo sidro je zabrana.",
+			"Sidro u isprekidanom okviru je sidrište za brodove s opasnim teretom. Crno uspravno sidro je sidrište, a prekriženo sidro je zabrana sidrenja.",
 		difficulty: 3,
 		source: "original",
 	},
@@ -254,7 +257,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "Netočno", correct: true },
 		],
 		explanation:
-			"Crno uspravno sidro je preporučeno sidrište. Zabranu sidrenja na karti označava crveno prekriženo sidro.",
+			"Crno uspravno sidro je sidrište, mjesto gdje se smije sidriti. Zabranu sidrenja na karti označava prekriženo sidro.",
 		difficulty: 2,
 		source: "original",
 	},

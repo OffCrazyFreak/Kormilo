@@ -43,7 +43,7 @@ const studyCards: IStudyCard[] = [
 		level: "common",
 		prompt: "Što znači oznaka sidra kada je sidro nacrtano naopako?",
 		answer:
-			"Na obali bijela ploča s crnim sidrom okrenutim naopako stoji na svakom kraju podmorske instalacije (kabela ili cjevovoda). Znači: ne sidri se.\nNa karti istu stvar kažu crvena vijugava crta (kabel) i crveno-crna isprekidana crta (cjevovod): iznad njih su zabranjeni sidrenje i koćarenje.\nOstali znakovi sidra na karti: crno uspravno sidro je preporučeno sidrište, crveno prekriženo sidro zabrana sidrenja, crveno sidro u okviru sidrište za brodove s opasnim teretom.",
+			"Na obali bijela ploča s crnim sidrom okrenutim naopako stoji na svakom kraju podmorske instalacije (kabela ili cjevovoda). Znači: ne sidri se.\nNa karti istu stvar kažu vijugava magenta crta (kabel) i isprekidana magenta crta s natpisom (cjevovod): iznad njih su zabranjeni sidrenje i koćarenje.\nOstali znakovi sidra na karti: crno uspravno sidro je sidrište, prekriženo sidro zabrana sidrenja, sidro u isprekidanom okviru sidrište za brodove s opasnim teretom.",
 		ref: "Usmeni 4",
 		source: "qa-doc-question",
 	},

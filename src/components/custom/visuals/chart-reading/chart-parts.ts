@@ -22,8 +22,9 @@ export const PART_INFO: Record<ChartPart, { label: string; meaning: string }> =
 			meaning: "Dublja voda, sigurna za plovidbu.",
 		},
 		reef: {
-			label: "Plavo s točkastim rubom i križićem",
-			meaning: "Dubina manja od 2 m: oprez, ovdje se brodica može nasukati.",
+			label: "Točkasti krug s križićem",
+			meaning:
+				"Podvodna stijena nepoznate dubine, opasna za plovidbu. Zaobiđi je u širokom luku.",
 		},
 		sounding: {
 			label: "Broj u moru",

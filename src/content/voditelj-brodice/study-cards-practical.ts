@@ -153,7 +153,7 @@ const studyCards: IStudyCard[] = [
 			"Gdje smiju sidriti brodovi s opasnim teretom i kako je to označeno?",
 		reworded: true,
 		answer:
-			"Na karti sidrište za brodove s opasnim teretom označava crveno uspravno sidro u okviru. Crno uspravno sidro je preporučeno sidrište za sve ostale brodove, a crveno prekriženo sidro zabrana sidrenja.\nNa obali, na svakom kraju podmorskog kabela ili cjevovoda, stoji bijela ploča s crnim sidrom okrenutim naopako: ne sidri. Iznad kabela i cjevovoda sidrenje je zabranjeno (starija skripta kaže: samo u nuždi), a ne sidri ni u plovnim putovima.\nSidrišta za brodove s opasnim teretom navodi i Peljar. Posebna pravila za brodicu kraj takvog sidrišta propis ne daje, pa sidriš kao inače: lanca 3 do 4 puta dubina po lijepom vremenu.",
+			"Na karti sidrište za brodove s opasnim teretom označava sidro u isprekidanom okviru. Crno uspravno sidro je sidrište za sve ostale brodove, a prekriženo sidro zabrana sidrenja.\nNa obali, na svakom kraju podmorskog kabela ili cjevovoda, stoji bijela ploča s crnim sidrom okrenutim naopako: ne sidri. Iznad kabela i cjevovoda sidrenje je zabranjeno (starija skripta kaže: samo u nuždi), a ne sidri ni u plovnim putovima.\nSidrišta za brodove s opasnim teretom navodi i Peljar. Posebna pravila za brodicu kraj takvog sidrišta propis ne daje, pa sidriš kao inače: lanca 3 do 4 puta dubina po lijepom vremenu.",
 		ref: "Vježba 14",
 		source: "qa-doc-question",
 	},

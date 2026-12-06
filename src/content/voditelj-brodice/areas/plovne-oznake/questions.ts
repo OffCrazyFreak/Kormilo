@@ -881,7 +881,7 @@ const questions: IQuestion[] = [
 				correct: true,
 			},
 			{ id: "b", text: "U tom sektoru svjetlo je najjače", correct: false },
-			{ id: "c", text: "Tu je preporučeno sidrište", correct: false },
+			{ id: "c", text: "Tu je sidrište", correct: false },
 			{ id: "d", text: "Tu je podmorski kabel", correct: false },
 		],
 		explanation:
