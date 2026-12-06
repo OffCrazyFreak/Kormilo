@@ -335,8 +335,7 @@ const lessons: ILesson[] = [
 			{
 				type: "source-note",
 				level: "common",
-				markdown:
-					"Starija skripta za brod koji čisti mine kaže 1000 m po krmi i 500 m po boku. Važeća pravila kažu jednostavno: ne prilazi mu bliže od **1000 m**.",
+				markdown: "Brodu koji čisti mine ne prilazi bliže od **1000 m**.",
 			},
 			{
 				type: "text",
@@ -552,7 +551,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "common",
 				markdown:
-					"Neke bilješke kažu da dugi signal u magli traje 5 do 7 sekundi. Pravila kažu **4 do 6 sekundi**, isto kao i u manevru.",
+					"Dugi signal u magli traje **4 do 6 sekundi**, isto kao i u manevru.",
 			},
 			{
 				type: "remember",

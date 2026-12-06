@@ -272,7 +272,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Jedan stari materijal kaže da vlaga pada kad pada temperatura. Za relativnu vlagu vrijedi obrnuto: kad se zrak hladi, a pare je isto, **relativna vlaga raste**. Zato se noću stvaraju rosa i magla.",
+					"Kad se zrak hladi, a pare u njemu ima isto, **relativna vlaga raste**. Zato se noću stvaraju rosa i magla.",
 			},
 			{
 				type: "remember",
@@ -572,13 +572,12 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Pomorsku prognozu za Jadran izrađuje **Državni hidrometeorološki zavod (DHMZ), Pomorski meteorološki centar u Splitu**, nekoliko puta dnevno. Prognoza ima i upozorenja na jak vjetar i nevrijeme.\n\nPrije isplovljenja prognozu nađeš na oglasnoj ploči lučke kapetanije ili na internetu (meteo.hr). Na moru je slušaš preko obalnih radiopostaja (Rijeka, Split, Dubrovnik) na njihovim VHF kanalima, tri puta dnevno u objavljenim terminima, na hrvatskom i engleskom. Uz to, prema skripti iz 2025. vremensko izvješće Pomorskog meteorološkog centra za srednji Jadran emitira se svakih desetak minuta na VHF kanalu **67** (preko repetitora na Visu, pod nadzorom Lučke kapetanije Split), na hrvatskom, engleskom, njemačkom i talijanskom.",
+					"Pomorsku prognozu za Jadran izrađuje **Državni hidrometeorološki zavod (DHMZ), Pomorski meteorološki centar u Splitu**, nekoliko puta dnevno. Prognoza ima i upozorenja na jak vjetar i nevrijeme.\n\nPrije isplovljenja prognozu nađeš na oglasnoj ploči lučke kapetanije ili na internetu (meteo.hr). Na moru je slušaš preko obalnih radiopostaja (Rijeka, Split, Dubrovnik) na njihovim VHF kanalima, tri puta dnevno u objavljenim terminima, na hrvatskom i engleskom. Uz to se vremensko izvješće Pomorskog meteorološkog centra za srednji Jadran emitira se svakih desetak minuta na VHF kanalu **67** (preko repetitora na Visu, pod nadzorom Lučke kapetanije Split), na hrvatskom, engleskom, njemačkom i talijanskom.",
 			},
 			{
 				type: "table",
 				level: "B",
-				caption:
-					"Redovite objave obalnih radiopostaja (vrijeme UTC, prema plovput.hr)",
+				caption: "Redovite objave obalnih radiopostaja (vrijeme UTC)",
 				columns: ["Postaja", "VHF kanali", "Termini (UTC)"],
 				rows: [
 					[
@@ -598,13 +597,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Vrijeme je u **UTC**. Ljeti je naše vrijeme UTC plus 2 sata, a zimi UTC plus 1 sat. Kanali i termini mogu se promijeniti, pa ih provjeri na plovput.hr ili u publikaciji o radio-službi prije plovidbe.",
-			},
-			{
-				type: "source-note",
-				level: "B",
-				markdown:
-					"Stariji materijali navode druge termine (na primjer Rijeka u 05:35 i 14:35, Dubrovnik u 06:25). Ovdje su termini s Plovputove stranice, izraženi u UTC.",
+					"Vrijeme je u **UTC**. Ljeti je naše vrijeme UTC plus 2 sata, a zimi UTC plus 1 sat. Kanali i termini mogu se promijeniti.",
 			},
 			{
 				type: "remember",
@@ -612,7 +605,7 @@ const lessons: ILesson[] = [
 				items: [
 					"Prognozu izrađuje DHMZ, Pomorski meteorološki centar Split.",
 					"Na moru: obalne radiopostaje na VHF-u, hrvatski i engleski.",
-					"Termini su u UTC; provjeri ih prije plovidbe.",
+					"Termini su u UTC.",
 				],
 			},
 			{

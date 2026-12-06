@@ -5,7 +5,7 @@ import pageHead from "@/lib/seo/page-head";
 
 export const Route = createFileRoute("/_app/vjezba/usmeno/")({
 	validateSearch: z.object({
-		/** Only the cards whose question is the material's own wording. */
+		/** Only the cards that were already questions, not reworded from a topic heading. */
 		izvorna: z.boolean().default(false).catch(false),
 	}),
 	head: () =>

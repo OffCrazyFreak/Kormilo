@@ -27,7 +27,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "common",
 				markdown:
-					'U starom dokumentu s pitanjima piše "lateralni sustav A (crveno lijevo) i kardinalni sustav B". To nije točno. A i B su regije svijeta, a lateralne i kardinalne su vrste oznaka koje postoje u obje regije.',
+					"A i B su regije svijeta (u regiji A, pa i na Jadranu, crveno je lijevo), a lateralne i kardinalne su vrste oznaka koje postoje u obje regije.",
 			},
 			{
 				type: "table",
@@ -363,7 +363,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Svako pomorsko svjetlo ima svoj **ritam** po kojem ga prepoznaš noću. Ako zamijeniš dva svjetionika, misliš da si negdje gdje nisi. Zato zapis s karte moraš znati pročitati.\n\nNa hrvatskim kartama i u skriptama boje se pišu hrvatskim slovima, a ritam često međunarodnom kraticom.",
+					"Svako pomorsko svjetlo ima svoj **ritam** po kojem ga prepoznaš noću. Ako zamijeniš dva svjetionika, misliš da si negdje gdje nisi. Zato zapis s karte moraš znati pročitati.\n\nNa hrvatskim kartama boje se pišu hrvatskim slovima, a ritam često međunarodnom kraticom.",
 			},
 			{
 				type: "table",
@@ -406,12 +406,6 @@ const lessons: ILesson[] = [
 				level: "B",
 				markdown:
 					'**Sektori:** mnoga svjetla nemaju istu boju u svim smjerovima. Obojeni sektori, najčešće crveni, pokrivaju plićine i hridi. Sektor u kojem se svjetlo ne vidi označen je s "Pot" (zatamnjenje).\n\nPlovi u **bijelom sektoru**. Ako svjetlo promijeni boju, promijeni kurs i vrati se u bijelo.',
-			},
-			{
-				type: "source-note",
-				level: "B",
-				markdown:
-					"Bilješke za ispit B kažu da kratki bljesak traje manje od 1 s, a dugi 3 s. Po IALA pravilima dugi bljesak traje najmanje 2 s, pa je 3 s samo jedan mogući primjer.",
 			},
 			{
 				type: "remember",

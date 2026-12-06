@@ -74,9 +74,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "Što su plovni putovi i balisaža, i kako radi IALA sustav?",
 		reworded: true,
 		answer:
-			"Plovni put je morski pojas dovoljno dubok i širok, a po potrebi i obilježen, koji služi za odvijanje plovidbe.\nBalisaža je sistem označavanja pomorskog plovnog puta, opasnosti i točaka važnih za orjentaciju.Postoje dva sustava obilježavanja plovnih puteva: Lateralni sustav - A (crveno na lijevoj strani) i Kardinalni - B (crveno na desnoj strani).\nIALA je međunarodno udruženje svjetioničarskih službi koje je propisalo navedene sustave.",
+			"Plovni put je morski pojas dovoljno dubok i širok, a po potrebi i obilježen, koji služi za odvijanje plovidbe.\nBalisaža je sistem označavanja pomorskog plovnog puta, opasnosti i točaka važnih za orjentaciju.Oznake su lateralne (označavaju lijevu i desnu stranu plovnog puta), kardinalne (kažu s koje strane opasnosti je siguran plovni put) te oznake usamljene opasnosti, sigurnih voda i posebne oznake. Svijet ima dvije regije, IALA A i IALA B, koje se razlikuju po boji lateralnih oznaka.\nIALA je međunarodno udruženje svjetioničarskih službi koje je propisalo navedene sustave.",
 		correction:
-			"IALA A i B su regije, a ne sustavi. Lateralne i kardinalne oznake su vrste oznaka, a cijeli Jadran je u regiji A (crveno lijevo, zeleno desno pri uplovljavanju).",
+			"Hrvatska je u regiji IALA A: pri uplovljavanju u luku crvena oznaka je s lijeve, a zelena s desne strane.",
 		ref: "I.7",
 		source: "qa-doc",
 	},
@@ -146,7 +146,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Još uvijek su u širokoj primjeni olovni akumulatori u kojima se nalazi kiselina (elektrolit) u koju se uranjaju olovne čelije.treba ih izbjegavati jer su isparenja tog akumulatora eksplozivna, elektrolit hlapi, ako se razlije nagriza kožu, odjeću i plovilo. Treba nabaviti suhe akumulatore, nikal-kadmijske ili litij-ionske koji su skuplji, ali bolji jer ne zahtjevaju održavanje.Gorivo koje koristimo za pogon plovila je Diesel, motorni benzin, mazut, a rijeđe plin, kerozin i alkohol.Kod krcanja goriva na plovilu ne smije biti putnika.Plovilo mora biti čvrsto izvezano da se ne pomiće, moraju se pripremiti sredstva za gašenje požara, a sa plovila se mora odvesti statički elektricitet.Tada se pristupa krcanju goriva.Ako se gorivo razlije, ne smije se prati vodom, mora se obrisati suhom krpom ili posuti piljevinom koji se zatim odlažu na posebno označena mjesta na obali.",
 		correction:
-			"Pravilo da na plovilu ne smije biti putnika nismo našli u propisima koji danas vrijede. Iskrcaj putnika prije točenja ostaje dobra praksa.",
+			"Iskrcaj putnike prije točenja: to je dobra praksa, a ne propis.",
 		ref: "II.6",
 		source: "qa-doc",
 	},
@@ -203,7 +203,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Glisiranje 300m od obale, plovidba za ostale 200 m od obale. Ne prilaziti bliže od 50 m od plutaća na kupalištu.Skuteri do 300 m moraju kroz poseban koridor od plutaća.Uluci je zabranjno plivati, kupati se, glisirati, dirati napreve za privez drugih plovila, ložiti vatru na plovilu ili kopnu, radio promet.",
 		correction:
-			"Propis ne poznaje granicu od 200 m. Plovila kraća od 15 m plove najmanje 50 m od obale, od 15 do 30 m 150 m, duža od 30 m 300 m, a glisirati se smije samo dalje od 300 m. Zabrane u luci danas propisuje NN 72/21 (čl. 45. i 49): kupanje, plivanje i ronjenje, vatra, diranje tuđih vezova, a glisiranje i radio promet nisu na tom popisu.",
+			"Plovila kraća od 15 m plove najmanje 50 m od obale, od 15 do 30 m 150 m, duža od 30 m 300 m, a glisirati se smije samo dalje od 300 m. Zabrane u luci danas propisuje NN 72/21 (čl. 45. i 49): kupanje, plivanje i ronjenje, vatra, diranje tuđih vezova, a glisiranje i radio promet nisu na tom popisu.",
 		ref: "III.1",
 		source: "qa-doc",
 	},
@@ -230,7 +230,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Dozvola za plovidbu je osnovni dokument svake brodice i mora se u plovidbi nalaziti na brodici. U nju se unosi naziv tijela koje izdaje dozvolu,broj, datum i mjesto izdavanja dozvole, oznaku i ime, ako brodica ima ime, pozivni znak i godinu gradnje, namjenu, tip i materijal gradnje, broj trupa, ako ga ima, duljina brodice, nosivost i visinu teretne vodne linije za brodice za gospodarske namjene, broj i snagu porivnog uređaja, ime, prezime i adresu, odnosno naziv i sjedište vlasnika, najveći dopušteni broj osoba, najmanji broj članova posade potreban za sigurnu plovidbu sa osposobljenjima, najveći dozvoljeni broj putnika, za brodice za prijevoz putnika, područje plovidbe, datum pregleda s rokom valjanosti.Dozvola za plovidbu brodice izdaje se na hrvatskom i engleskom jeziku.\nU očevidnik brodica mora se upisati brodica duljine veće od 2,5 metra ili brodica s ukupnom snagom porivnih strojeva većom od 5 kW, koja je u cjelini u vlasništvu fizičke ili pravne osobe s prebivalištem odnosno sjedištem u Republici Hrvatskoj.\nU očevidnik brodica može se upisati brodica duljine veće od 2,5 metra ili brodica s ukupnom snagom porivnih strojeva većom od 5 kW koja je u cjelini ili dijelom u vlasništvu strane fizičke ili pravne osobe ili osobe bez državljanstva ili državljanina Republike Hrvatske koji nema prebivalište u Republici Hrvatskoj ako brodica pretežno boravi u moru Republike Hrvatske. Zahtjevu za prvi upis brodice u očevidnik brodica mora se priložiti: isprava kojom se dokazuje vlasništvo brodice i porivnog uređaja (kupoprodajni ugovor, ugovor o darovanju, rješenje o nasljeđivanju, račun, Svjedodžba o gradnji, i sl.), isprava kojom se dokazuje bruto tonaža, te nosivost brodice za brodice za gospodarske namjene, dokaz o registraciji za obavljanje gospodarske djelatnosti za brodice za gospodarske namjene, presliku Police o osiguranju obvezne odgovornosti za nematerijalne štete vlasnika brodice ukoliko snaga porivnog uređaja brodice prelazi 15 kW, isprava kojom se dokazuje da je brodica brisana iz stranog upisnika brodica, ukoliko je brodica bila upisana u strani upisnik brodica, dokaz o podmirenim carinskim i poreznim obvezama, dokaz o uplaćenoj naknadi za upis u hrvatski očevidnik brodica, svjedodžba o gradnji izdana od nadležnog tijela ili Deklaracija o sukladnosti izdana sukladno Direktivi EU 94/25 EC. Ako vlasnik brodice upisane u očevidnik brodica za osobne potrebe namjerava brodicu dati u najam fizičkoj ili pravnoj osobi registriranoj za obavljanje djelatnosti, dužan je podnijeti zahtjev za upis brodice u očevidnik brodica za gospodarske namjene, te uz zahtjev za upis, pored dokumenata iz stavka 1. ovog članka priložiti i ovjereni ugovor o najmu, dokaz o registraciji za obavljanje gospodarske djelatnosti tvrtke s kojom je zaključio ugovor o najmu, dokaz o prijavi predmetnog ugovora nadležnoj poreznoj upravi.\nPregledi mogu biti osnovni(kod prvog upisa), redovni (brodice za gospodarske namjene - prijevoz putnika svake godine, za gospodarske namjene prijevoz robe, ribarenje...-svake druge godine, brodice za rekreaciju - svake pete godibe) i izvanredni (nakon konstrukcijskih zahvat na brodici ili nakon havarije).",
 		correction:
-			"Dokument se danas zove upisni list brodice, a ne dozvola za plovidbu. Redovni pregled je svake 2 godine za gospodarske i javne brodice, a svakih 5 godina za osobne brodice dulje od 7 m ili jače od 15 kW, ako imaju barem jedno od ovoga: zahod, zatvorenu kuhinju s ugrađenim plinskim uređajem, izvedbu za boravak više dana na moru, motor ugrađen u potpalublje ili ugrađeni spremnik benzina.",
+			"Isprava se danas zove upisni list brodice, a ne dozvola za plovidbu. Redovni pregled je svake 2 godine za gospodarske i javne brodice, a svakih 5 godina za osobne brodice dulje od 7 m ili jače od 15 kW, ako imaju barem jedno od ovoga: zahod, zatvorenu kuhinju s ugrađenim plinskim uređajem, izvedbu za boravak više dana na moru, motor ugrađen u potpalublje ili ugrađeni spremnik benzina.",
 		ref: "III.1.2",
 		source: "qa-doc",
 	},
@@ -304,7 +304,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Dijeli se na opremu trupa, opremu strojnog uređaja, opremu za gašenje požara, radioopremu, sredstva za spašavanje, sredstva za signalizaciju i pomagala za navigaciju i opremu za spriječavanje zagađenja.Oprema je navedena u pravilima za statutarnu certifikaciju brodica i jahti.Brodica mora imati sidro s konopom ili lancem 25 - 100 m,bitve, 3 užeta za privez, 2 vesla, 4 palca ili pričuvni motor i čaklja, rezervno rudo kormila, alat za održavanje motora i rezervne dijelove za motor, vatrogasnu sjekiru, kutiju prve pomoći (ne mora IV i IIIc), prijenosni protupožarni aparat, prsluk za spašavanje za osobe na brodici, dvije kutije šibica ili upaljač (nepromočivo), posudu za prikupljanje krutih tvari, kolut za spašavanje, siguronosno uže (za jedrilice), propisana svjetla, sredstvo za zvučno oglašavanje (III a i IIIb), vodootpornu baterijsku svjetiljku, informativna karta (karta 101 -INFO), a područje III i pomorske karte prema području plovidbe, GNSS prijemnik, kompas i dalekozor, opremu za rad na karti,peljar za male brodove, popis svjetala i signala za maglu, radar reflektor, a za plovila koja imaju ugrađeni porivni stroj i posudu za otpadno ulje i sredstvo za upijanje i odvajanje zauljenih ostataka.",
 		correction:
-			"Prema tablici opreme u Pravilniku (NN 13/20) kutija prve pomoći treba od područja IIIc do III, a sredstvo za zvučno oglašavanje od IIIb dalje. Točan popis ovisi o brodici, pa ga provjeri u Pravilniku.",
+			"Prema tablici opreme u Pravilniku (NN 13/20) kutija prve pomoći treba od područja IIIc do III, a sredstvo za zvučno oglašavanje od IIIb dalje.",
 		ref: "III.2.2",
 		source: "qa-doc",
 	},
@@ -326,7 +326,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Što moraš znati o konopima, sidrima i uzlovima, i što je uzao?",
 		reworded: true,
 		answer:
-			"Danas se koriste PVC konopi,Ne tonu, ne smrzavaju se, jeftini su i čvrsti.Sidro je čelični odljevak ili otkivak koji svojom masom i oblikom, ukopan u morski dno, preko sidrenog lanca(sidrenjaka) drži brod na točki sidrenja.Najpoznatija sidra su kišobranasto, mačak, Hall i Danforth.Uzao je način vezanja krajeva istog konopa, krajeva dvaju konopa ili živog kraja konopa za neki predmet po određenim pravilima.Postoje uzlovi muški, ženski, plutaćin, gaša, sidreni, zastavni... UČE SE NA TEČAJU.",
+			"Danas se koriste PVC konopi,Ne tonu, ne smrzavaju se, jeftini su i čvrsti.Sidro je čelični odljevak ili otkivak koji svojom masom i oblikom, ukopan u morski dno, preko sidrenog lanca(sidrenjaka) drži brod na točki sidrenja.Najpoznatija sidra su kišobranasto, mačak, Hall i Danforth.Uzao je način vezanja krajeva istog konopa, krajeva dvaju konopa ili živog kraja konopa za neki predmet po određenim pravilima.Najvažniji uzlovi: pašnjak je čvrsta omča na kraju konopa koja se ne steže, muški uzao spaja dva konopa iste debljine, zastavni dva konopa različite debljine, vrzni je brzi vez za stup ili bokobran, sidreni veže konop za kolut sidra, a osmica je zadebljanje da konop ne isklizne kroz rupu.",
 		ref: "III.4",
 		source: "qa-doc",
 	},
@@ -374,7 +374,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Obalne radio postaje Rijeka radio (kanal 24, 04, 20 u 05.35,14:35 i 19:35), Split radio (kanal 07, 21,81,23 u 05:45, 12:45, 19:45) i Dubrovnik radio (kanal 04, 07 u 06:25, 13:20, 21:20) odašilju meteorološka i navigacijska izvješća i upozorenja, a te informacije mogu se dobiti i u lučkim kapetanijama u svako doba.",
 		correction:
-			"Vremena su zastarjela. Plovput objavljuje raspored emitiranja (u UTC), npr. Rijeka radio 05:30, 12:30 i 19:30, Split radio 05:45, 12:45 i 19:45, Dubrovnik radio 06:20, 13:20 i 20:20. Prije plovidbe provjeri aktualni raspored.",
+			"Danas obalne postaje emitiraju prognozu (u UTC): Rijeka radio 05:30, 12:30 i 19:30, Split radio 05:45, 12:45 i 19:45, Dubrovnik radio 06:20, 13:20 i 20:20.",
 		ref: "III.5.4",
 		source: "qa-doc",
 	},
@@ -387,7 +387,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Pravila se odnose na pravila kod pretjecanja - svaki brod koji pretjeće drugi brod mora se ukloniti s puta tom brodu, križanja kurseva - brod kojem drugi brod dolazi po desnom boku mora dati prednost tom brodu i plovide u protukursu - svaki brod skreće u svoju desnu stranu za ne manje od 10 stupnjeva.",
 		correction:
-			"Pravila ne propisuju najmanje 10 stupnjeva. Promjena kursa mora biti dovoljno velika i na vrijeme, da je drugo plovilo jasno primijeti.",
+			"Danas vrijedi: nema propisanog najmanjeg broja stupnjeva. Promjena kursa mora biti dovoljno velika i na vrijeme, da je drugo plovilo jasno primijeti.",
 		ref: "IV.1",
 		source: "qa-doc",
 	},
@@ -412,7 +412,7 @@ const studyCards: IStudyCard[] = [
 			"Kako manevriraš brodicom pri plovidbi, pristajanju, sidrenju i vezivanju?",
 		reworded: true,
 		answer:
-			"Ploviti tako da vjetar i valovi udaraju u pramac do 30 stupnjeva lijevo ili desno, ne dozvoliti dolazak vjetra i valova po boku.Pristajati pramcem u vjetar, a ako to nije moguće okrenuti brodicu na sidru, pa pristati krmom. Kod sidrenja zaustaviti brodicu i na sidru dati konopa 3 puta dubina na kojoj sidrimo, pazeći da ne sidrimo na za to zabranjenim mjestima, iznad cjevovoda, kabela itd.Brodicu treba vezati sa tri konopa: Pramčani, krmeni i krmeni ili pramčani špring (uzda). Obrađuje se detaljnije na tečaju.",
+			"Ploviti tako da vjetar i valovi udaraju u pramac do 30 stupnjeva lijevo ili desno, ne dozvoliti dolazak vjetra i valova po boku.Pristajati pramcem u vjetar, a ako to nije moguće okrenuti brodicu na sidru, pa pristati krmom. Kod sidrenja zaustaviti brodicu i na sidru dati konopa 3 puta dubina na kojoj sidrimo, pazeći da ne sidrimo na za to zabranjenim mjestima, iznad cjevovoda, kabela itd.Brodicu treba vezati sa tri konopa: Pramčani, krmeni i krmeni ili pramčani špring (uzda). Prije pristajanja pripremi bokobrane i konope i prilazi polako, po mogućnosti pramcem u vjetar ili struju. Pramčani konop drži pramac uz obalu, krmeni krmu, a špring sprječava da brodica klizi naprijed ili natrag uz obalu. U četverovezu je krma vezana za obalu, a pramac na sidru ili plutači.",
 		correction:
 			"Za sidrenje po lijepom vremenu uzmi 3 do 4 puta dubinu, a kad puše, daj i više.",
 		ref: "IV.3",
@@ -427,8 +427,7 @@ const studyCards: IStudyCard[] = [
 		reworded: true,
 		answer:
 			"Maritime Rescue and Coordination Centre - MRCC). U Republici Hrvatskoj MRCC je smješten u Rijeci. TO je nacionalnea središnjice za usklađivanje traganja i spašavanja na moru sa sledećim zadaćama:\n- usklađivati operacije traganja i spašavanja u području nadležnosti službe traganja i spašavanja Republike Hrvatske izvan unutarnjih morskih voda i teritorijalnog mora Republike Hrvatske\n- izravno usklađivati operacije traganja i spašavanja s nacionalnim središnjicama za usklađivanje traganja i spašavanja drugih država\n- pozivati u pomoć spasilačke jedinice drugih država\n- dopustiti ulazak spasilačkih jedinica drugih država u teritorijalno more i unutarnje morske vode Republike Hrvatske za potrebe spašavanja nakon pribavljenog odobrenja takvog postupka od odgovorne osobe Ministarstva unutarnjih poslova Republike Hrvatske\n- odobriti (na temelju zahtjeva nacionalne središnjice za usklađivanje traganja i spašavanja druge države i nakon pribavljenog odobrenja takvog postupka od odgovorne osobe Ministarstva unutarnjih poslova Republike Hrvatske) odlazak spasilačkih jedinica službe traganja i spašavanja Republike Hrvatske u pomoć jedinicama druge države\n- izvješćivati druga ministarstva i državne službe i zatražiti pomoć spasilačkih jedinica i drugih službi u nadležnosti tih ministarstava i državnih službi\n- pozivati u pomoć jedinice u privatnom vlasništvu s čijim vlasnicima su sklopljeni odgovarajući ugovori\n- surađivati i pomagati zrakoplovnoj središnjici za usklađivanje traganja i spašavanja i drugim državnim službama\n- pripremati i provoditi izobrazbu i uvježbavanje traganja i spašavanja, samostalno, u suradnji s pod-središnjicama te u suradnji s nacionalnim središnjicama za usklađivanje traganja i spašavanja drugih država\n- voditi službu izvješćivanja s brodova (Ship Reporting System).\n- upućivati izvješća i upozorenja brodovima u plovidbi sukladno međunarodno prihvaćenim načelima i uputama\n- izvješćivati javnost o pojedinostima vezanim za pojedine operacije, osim ako tu dužnost ne preuzme stožer službe traganja i spašavanja\n- pružiti stručnu pomoć drugim službama i djelatnostima čiji rad izravno utječe na stupanj sigurnosti plovidbe te ako to ni na koji način ne ometa ostale zadaće nacionalne središnjice za usklađivanje traganja i spašavanja\n- Svi učesnici u plovidbi na tel 9155 i na 16.VHF.sve uočene opasnosti i onečišćenja sa točnom pozicijom u najkračem mogućem roku trebaju dojaviti službi i čekati upute za daljnje postupanje.",
-		correction:
-			"Broj 9155 je stari. MRCC Rijeka danas zoveš na 195, uz 112 i VHF kanal 16.",
+		correction: "Danas MRCC Rijeku zoveš na 195, uz 112 i VHF kanal 16.",
 		ref: "IV.4",
 		source: "qa-doc",
 	},
@@ -489,7 +488,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Osnovna je zamisao Svjetskog pomorskog sustava pogibli i sigurnosti (Global Maritime Distress and Safety System - GMDSS) omogućiti službi potrage i spašavanja (Search and Rescue - SAR) hitno obavješćivanje o brodovima koji se nalaze u pogibli i uzbunjivanje brodova u neposrednoj blizini broda u pogibli, tako da mogu sudjelovati u koordiniranim akcijama potrage i spašavanja. Svim operacijama SAR-a rukovodi Pomorski centar za koordinaciju spašavanja (Maritime Rescue and Coordination Centre - MRCC). U Republici Hrvatskoj MRCC je smješten u Rijeci.\nSustav omogućuje hitno objavljivanje obavijesti iz područja pomorske sigurnosti (Maritime Safety Information - MSI) koje obuhvaćaju navigacijska i meteorološka upozorenja. GMDSS se temelji na satelitskim i zemaljskim komunikacijskim vezama i službama.\nU GMDSS-u se uočavaju 4 područja plovidbe označena sa A1, A2, A3 i A4:\nA1 područje unutar dosega VHF obalne postaje s kojom je moguće stalno DSC uzbunjivanje\nA2 područje koje isključuje područje A1, a unutar je dosega MF obalne postaje s kojom je moguće stalno DSC uzbunjivanje\nA3 područje koje isključuje A1 i A2 područja, a unutar je obuhvata INMARSAT sustava s kojim je moguće stalno uzbunjivanje\nA4 ostala područja izvan područja A1, A2 i A3\nU svim područjima se zahtijeva mogućnost stalnog uzbunjivanja. Ovisno o području kojim plovi, brod mora imati propisanu radioopremu definiranu SOLAS konvencijom (Poglavlje IV). Republika Hrvatska pripada u područje plovidbe A1.",
 		correction:
-			"Dokument opisuje A3 samo kao područje Inmarsata. Današnja pravila A3 opisuju kao područje izvan A1 i A2 u dometu priznate satelitske službe koju brod ima (Inmarsat otprilike od 70° sjeverno do 70° južno), a A4 je sve izvan A1, A2 i A3 (po skriptama polarna područja iznad 70° N i S). Brod s priznatom satelitskom službom koja pokriva polarno područje (npr. Iridium) tamo je u A3.",
+			"Danas vrijedi: A3 je područje izvan A1 i A2 u dometu priznate satelitske službe koju brod ima (Inmarsat otprilike od 70° sjeverno do 70° južno), a A4 je sve izvan A1, A2 i A3 (polarna područja iznad 70° N i S). Brod s priznatom satelitskom službom koja pokriva polarno područje (npr. Iridium) tamo je u A3.",
 		ref: "D.1",
 		source: "qa-doc",
 	},

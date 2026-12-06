@@ -218,7 +218,7 @@ export const MARKS: Record<MarkId, IMark> = {
 		light: "Fl Y 5s",
 		meaning:
 			"Područje posebne namjene: kabel, uzgajalište, vojna zona, granica kupališta.",
-		pass: "Nije za vođenje plovidbe. Na karti provjeri što označava.",
+		pass: "Nije za vođenje plovidbe. Označava područje posebne namjene.",
 	},
 	"new-danger": {
 		id: "new-danger",

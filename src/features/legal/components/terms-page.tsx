@@ -47,10 +47,9 @@ export default function TermsPage() {
 						čamcima i jahtama (NN 13/20, 52/20).
 					</li>
 					<li>
-						Kartice za usmeni ispit preuzete su doslovno iz bilješki s pitanjima
-						i odgovorima koje je autor projekta skupio za vlastitu pripremu i
-						označene su tim izvorom. Gdje se stari tekst razlikuje od današnjih
-						propisa, uz karticu piše što danas vrijedi.
+						Pitanja i odgovore na karticama za usmeni ispit napisali smo sami
+						prema propisima koji danas vrijede (Pravilnik o sigurnosti pomorske
+						plovidbe, NN 52/25).
 					</li>
 					<li>
 						Pristojbe, postupak prijave i propisi mogu se promijeniti. Uz

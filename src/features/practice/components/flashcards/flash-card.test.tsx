@@ -32,28 +32,7 @@ function renderRevealed(card: IStudyCard) {
 }
 
 describe("FlashCard", () => {
-	it("marks a card whose question and answer come from the document", () => {
-		renderRevealed(docCard);
-
-		expect(screen.getByText("Iz dokumenta")).toBeTruthy();
-		expect(
-			screen.getByText("Pitanje I.5 iz pripremnog materijala"),
-		).toBeTruthy();
-		expect(screen.queryByText(/Odgovor smo napisali mi/)).toBeNull();
-	});
-
-	it("says we wrote the answer when only the question is from the document", () => {
-		renderRevealed(ourAnswer);
-
-		expect(screen.getByText("Pitanje iz dokumenta, odgovor naš")).toBeTruthy();
-		expect(
-			screen.getByText(
-				"Pripremni materijal, Teme 1. Odgovor smo napisali mi iz naših lekcija.",
-			),
-		).toBeTruthy();
-	});
-
-	it("shows the badge on the front too and reveals on tap", () => {
+	it("shows the question, the tags and no source line on the front, and reveals on tap", () => {
 		let revealed = false;
 
 		render(
@@ -67,10 +46,27 @@ describe("FlashCard", () => {
 			/>,
 		);
 
-		expect(screen.getByText("Pitanje iz dokumenta, odgovor naš")).toBeTruthy();
+		expect(screen.getByText("Pomorska plovidba")).toBeTruthy();
+		expect(screen.queryByText(/dokument|materijal/i)).toBeNull();
 
 		fireEvent.click(screen.getByRole("button"));
 
 		expect(revealed).toBe(true);
+	});
+
+	it("shows the answer without any source line", () => {
+		renderRevealed(docCard);
+
+		expect(screen.getByText(docCard.answer)).toBeTruthy();
+		expect(
+			screen.queryByText(/dokument|materijal|Odgovor smo napisali/i),
+		).toBeNull();
+	});
+
+	it("shows the correction under the answer when the card has one", () => {
+		renderRevealed({ ...docCard, correction: "Danas vrijedi drugo." });
+
+		expect(screen.getByRole("note", { name: "Ispravak" })).toBeTruthy();
+		expect(screen.getByText("Danas vrijedi drugo.")).toBeTruthy();
 	});
 });

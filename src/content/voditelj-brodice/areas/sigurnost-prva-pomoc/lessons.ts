@@ -88,18 +88,18 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"Ovo je izbor najvažnijeg. Točan popis za tvoju brodicu ovisi o njenoj vrsti, motoru i području, pa ga provjeri u Pravilniku ili kod lučke kapetanije. Vatrogasni aparat obrađujemo u lekciji o požaru.",
+					"Ovo je izbor najvažnijeg. Točan popis za tvoju brodicu ovisi o njenoj vrsti, motoru i području plovidbe, kako piše u tablici gore. Vatrogasni aparat obrađujemo u lekciji o požaru.",
 			},
 			{
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Stara skripta s pitanjima i odgovorima kaže da kutija prve pomoći ne treba u IV i IIIc i da zvučno sredstvo treba u IIIa i IIIb. Tablica u Pravilniku (NN 13/20) traži kutiju prve pomoći od IIIc do III, a zvučno sredstvo od IIIb dalje.\n\nStarije skripte dijele opremu po **duljini brodice**, prema starom Pravilniku (NN 77/01): od 5 do 7 m dodaju vatrogasni aparat, kutiju prve pomoći, sjekiru, kartu i 3 crvene ručne buktinje, a preko 7 m još 2 navigacijska trokuta, šestar, Peljar Jadranskog mora, Popis svjetionika, zvučno sredstvo i 6 ručnih buktinja. Danas popis ovisi o **području plovidbe**, kako piše u tablici gore.",
+					"Tablica u Pravilniku (NN 13/20) traži kutiju prve pomoći od IIIc do III, a zvučno sredstvo od IIIb dalje. Oprema ne ovisi o duljini brodice, nego o **području plovidbe**, kako piše u tablici gore.",
 			},
 			{
 				type: "remember",
 				level: "B",
-				title: "Poželjno povrh obaveznog (savjet s tečaja, ne propis)",
+				title: "Poželjno povrh obaveznog (dobra praksa, nije propis)",
 				items: [
 					"Rezervno sidro i u IV i IIIc, gdje ga propis ne traži.",
 					"2 vesla ili pomoćni motor i kad imaš motor.",
@@ -249,7 +249,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "common",
 				markdown:
-					'Stara skripta s pitanjima i odgovorima među signale pogibelji ubraja i "prekrižena vesla". Toga nema na međunarodnom popisu signala pogibelji (COLREG, Dodatak IV), pa ga na ispitu ne navodi kao službeni signal.',
+					"Prekrižena vesla nisu na međunarodnom popisu signala pogibelji (COLREG, Dodatak IV), pa nisu službeni signal pogibelji.",
 			},
 			{
 				type: "remember",
@@ -317,7 +317,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Stara skripta s pitanjima i odgovorima navodi broj **9155**. To je stari broj. Danas MRCC Rijeka zoveš na **195**, a uz to rade 112 i VHF kanal 16.",
+					"MRCC Rijeka zoveš na **195**, a uz to rade 112 i VHF kanal 16.",
 			},
 			{ type: "check", level: "B", questionId: "sigurnost-prva-pomoc-018" },
 			{ type: "check", level: "B", questionId: "sigurnost-prva-pomoc-020" },
@@ -590,7 +590,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"Pothlađenoj osobi ne daj alkohol i ne trljaj joj ruke i noge. Ovo je sažetak za ispit, ne zamjena za tečaj prve pomoći. Smjernice se mijenjaju, pa prati one Crvenog križa.",
+					"Pothlađenoj osobi ne daj alkohol i ne trljaj joj ruke i noge. Ovo je sažetak onoga što ti treba za ispit.",
 			},
 			{
 				type: "remember",

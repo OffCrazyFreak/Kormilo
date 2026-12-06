@@ -226,13 +226,13 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					'Obalne radiopostaje (Rijeka radio, Split radio, Dubrovnik radio) emitiraju prognozu na svojim kanalima u objavljenim terminima, tri puta dnevno. Prema skripti iz 2025. Split radio to radi na kanalima 07 i 21 u 06:45, 13:45 i 20:45 po zimskom vremenu (ljeti sat kasnije). Uz to, prema skripti iz 2025. vremensko izvješće Pomorskog meteorološkog centra za srednji Jadran emitira se svakih desetak minuta na VHF kanalu **67** (preko repetitora na Visu, pod nadzorom Lučke kapetanije Split), na hrvatskom, engleskom, njemačkom i talijanskom. Kanale i termine za svoje područje provjeri u priručniku "Radio služba" ili na stranicama Plovputa.',
+					"Obalne radiopostaje (Rijeka radio, Split radio, Dubrovnik radio) emitiraju prognozu na svojim kanalima u objavljenim terminima, tri puta dnevno. Split radio to radi na kanalima 07 i 21 u 06:45, 13:45 i 20:45 po zimskom vremenu (ljeti sat kasnije). Uz to se vremensko izvješće Pomorskog meteorološkog centra za srednji Jadran emitira se svakih desetak minuta na VHF kanalu **67** (preko repetitora na Visu, pod nadzorom Lučke kapetanije Split), na hrvatskom, engleskom, njemačkom i talijanskom.",
 			},
 			{
 				type: "source-note",
 				level: "B",
 				markdown:
-					'ITU Dodatak 18 ima 57 brojeva kanala (1 do 28 i 60 do 88). Bez kanala 70 (samo DSC) je 56 govornih kanala, a bez zaštitnih kanala 75 i 76 ostaje 55. Zato skripte broje različito. Za ispit je važno znati raspone 1 do 28 i 60 do 88 i da kanal 70 nije za govor. Ponegdje piše i da Rijeka kapetanija ima poseban kanal za SECURITE obavijesti: to provjeri u aktualnom izdanju priručnika "Radio služba".',
+					"ITU Dodatak 18 ima 57 brojeva kanala (1 do 28 i 60 do 88). Bez kanala 70 (samo DSC) je 56 govornih kanala, a bez zaštitnih kanala 75 i 76 ostaje 55. Zato se ukupan broj kanala može brojati kao 57, 56 ili 55. Za ispit je važno znati raspone 1 do 28 i 60 do 88 i da kanal 70 nije za govor.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-010" },
 			{ type: "check", level: "B", questionId: "vhf-radio-012" },
@@ -253,7 +253,7 @@ const lessons: ILesson[] = [
 		order: 4,
 		title: "Sricanje slova i brojeva",
 		summary:
-			"Međunarodna tablica sricanja: slova i brojke kako ih pišu ITU i naše skripte i kako se izgovaraju.",
+			"Međunarodna tablica sricanja: slova i brojke kako ih piše ITU i kako se izgovaraju.",
 		level: "B",
 		minutes: 8,
 		blocks: [
@@ -308,8 +308,8 @@ const lessons: ILesson[] = [
 				type: "table",
 				level: "B",
 				caption:
-					"Brojke: ITU kodna riječ, izgovor iz skripte i engleski izgovor",
-				columns: ["Brojka", "ITU zapis", "Izgovor (skripta)", "Engleski"],
+					"Brojke: ITU kodna riječ, izgovor na hrvatskom i engleski izgovor",
+				columns: ["Brojka", "ITU zapis", "Izgovor (hrvatski)", "Engleski"],
 				rows: [
 					["0", "Nadazero", "Nada", "Ziro"],
 					["1", "Unaone", "Una", "Uan"],
@@ -354,7 +354,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Naše skripte pišu slova onako kako se izgovaraju (Čarli, Džulijet, Kvibek), a službena ITU tablica ih piše engleski (Charlie, Juliett, Quebec). Riječ je ista, samo zapis drukčiji. Uči izgovor, a prepoznaj i engleski zapis.",
+					"U ovoj tablici slova su zapisana onako kako se izgovaraju (Čarli, Džulijet, Kvibek), a službena ITU tablica ih piše engleski (Charlie, Juliett, Quebec). Riječ je ista, samo zapis drukčiji. Uči izgovor, a prepoznaj i engleski zapis.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-015" },
 			{ type: "check", level: "B", questionId: "vhf-radio-017" },
@@ -436,13 +436,13 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Pogibelj možeš javiti i telefonom: **MRCC Rijeka na 195** ili na **112**. Stara verzija pitanja i odgovora navodi broj 9155. Taj broj više ne vrijedi, danas je 195.",
+					"Pogibelj možeš javiti i telefonom: **MRCC Rijeka na 195** ili na **112**.",
 			},
 			{
 				type: "source-note",
 				level: "B",
 				markdown:
-					'Starija skripta i bilješke s tečaja stavljaju "čovjek u moru" pod PAN PAN. Diverso (2025.) kaže da se MAYDAY šalje kad prijeti životna opasnost, u pravilu prije napuštanja plovila ili pada osoba u more. Ovdje učiš: MAYDAY kad je osoba ili plovilo u neposrednoj opasnosti, a čovjek u moru jest u njoj.',
+					"MAYDAY šalješ kad prijeti životna opasnost, u pravilu prije napuštanja plovila ili pada osobe u more: kad su osoba ili plovilo u neposrednoj opasnosti, a čovjek u moru jest u njoj.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-019" },
 			{ type: "check", level: "B", questionId: "vhf-radio-022" },
@@ -604,7 +604,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					'Skripte završetak razgovora pišu kao "gotovo i prekid rada" ili "over and out". U službenom postupku se na kraju kaže samo OUT (gotovo), jer OVER znači da očekuješ odgovor. Na ispitu prihvaćaju oba oblika, ali razumij razliku.',
+					"U službenom postupku se na kraju kaže samo OUT (gotovo), jer OVER znači da očekuješ odgovor. Razumij razliku između OVER i OUT.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-029" },
 			{ type: "check", level: "B", questionId: "vhf-radio-030" },
@@ -650,7 +650,7 @@ const lessons: ILesson[] = [
 					],
 					[
 						"A4",
-						"A4 je sve izvan A1, A2 i A3 (po skriptama polarna područja iznad 70° N i S). Brod s priznatom satelitskom službom koja pokriva polarno područje (npr. Iridium) tamo je u A3.",
+						"A4 je sve izvan A1, A2 i A3 (polarna područja iznad 70° N i S). Brod s priznatom satelitskom službom koja pokriva polarno područje (npr. Iridium) tamo je u A3.",
 					],
 				],
 			},
@@ -665,7 +665,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "DSC poziv u pogibelji",
 				markdown:
-					"1. Podigni poklopac crvene tipke **DISTRESS**.\n2. Ako stigneš, izaberi vrstu opasnosti (požar, prodor mora...).\n3. Drži tipku pritisnutu nekoliko sekundi, koliko piše u uputi uređaja.\n4. Uređaj šalje tvoj MMSI i poziciju (ako je spojen GPS).\n5. Odmah zatim na **kanalu 16** izgovori MAYDAY poziv glasom.",
+					"1. Podigni poklopac crvene tipke **DISTRESS**.\n2. Ako stigneš, izaberi vrstu opasnosti (požar, prodor mora...).\n3. Drži tipku pritisnutu nekoliko sekundi, koliko traje kod tvog uređaja.\n4. Uređaj šalje tvoj MMSI i poziciju (ako je spojen GPS).\n5. Odmah zatim na **kanalu 16** izgovori MAYDAY poziv glasom.",
 			},
 			{
 				type: "warning",

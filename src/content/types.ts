@@ -64,7 +64,7 @@ export type LessonBlock =
 	| { type: "example"; level: Level; title?: string; markdown: string }
 	| { type: "visual"; level: Level; visual: VisualId; caption?: string; props?: Record<string, string | number | boolean | string[]> }
 	| { type: "table"; level: Level; caption?: string; columns: string[]; rows: string[][] }
-	/** "Stara skripta kaže X, danas vrijedi Y" notes for known source conflicts. */
+	/** A short note where an older rule differs from the one in force today. */
 	| { type: "source-note"; level: Level; markdown: string }
 	| { type: "check"; level: Level; questionId: string };
 

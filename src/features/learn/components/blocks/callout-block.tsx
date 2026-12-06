@@ -39,7 +39,7 @@ const CALLOUTS: Record<
 		iconClassName: "text-ocean dark:text-[#4cc2ff]",
 	},
 	"source-note": {
-		label: "Napomena o izvoru",
+		label: "Napomena",
 		icon: History,
 		className: "border-border bg-muted",
 		iconClassName: "text-muted-foreground",

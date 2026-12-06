@@ -161,7 +161,6 @@ export default function PracticeSet({
 							dispatch({ type: "select", selected })
 						}
 						revealed={checked}
-						showSource
 					/>
 				</section>
 

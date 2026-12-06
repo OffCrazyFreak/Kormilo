@@ -257,13 +257,13 @@ const lessons: ILesson[] = [
 				level: "common",
 				title: "Sidreni uzao u četiri koraka",
 				markdown:
-					"1. Slobodni kraj provuci **dvaput** kroz kolut sidra ili škopac lanca. Drugi zavoj ostavi malo labav.\n2. Kraj prebaci preko stojećeg dijela i provuci ga **ispod oba zavoja**. To je prvi polu-uzao.\n3. Kraj još jednom obiđi oko stojećeg dijela i provuci ga kroz petlju koju si upravo napravio. To je drugi polu-uzao.\n4. Zategni, a kraj podveži tankim konopom uz stojeći dio, jer sidro ne odvezuješ svaki dan.\n\nUzao vježbaj uz voditelja tečaja, koji ti ga pokaže uživo.",
+					"1. Slobodni kraj provuci **dvaput** kroz kolut sidra ili škopac lanca. Drugi zavoj ostavi malo labav.\n2. Kraj prebaci preko stojećeg dijela i provuci ga **ispod oba zavoja**. To je prvi polu-uzao.\n3. Kraj još jednom obiđi oko stojećeg dijela i provuci ga kroz petlju koju si upravo napravio. To je drugi polu-uzao.\n4. Zategni, a kraj podveži tankim konopom uz stojeći dio, jer sidro ne odvezuješ svaki dan.\n\nUzao vježbaj na pravom konopu dok ti pokreti ne uđu u ruke.",
 			},
 			{
 				type: "source-note",
 				level: "common",
 				markdown:
-					"Stara skripta za ispit navodi osmicu, muški, zastavni, vrzni uzao, pašnjak, plutačni (za prsten plutače), sidreni i štipni uzao. Novija skripta (2025.) najviše ističe muški, pašnjak, vrzni i zastavni uzao.",
+					"Najčešće se traže muški, pašnjak, vrzni i zastavni uzao. Uz njih vježbaj osmicu, plutačni (za prsten plutače), sidreni i štipni uzao.",
 			},
 			{
 				type: "remember",
@@ -481,7 +481,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					'Stare skripte navode različito: "3 puta dubina", "3 do 4 puta", "oko 4 puta", "najmanje 4 puta" ili "3 dubine plus duljina brodice". Za ispit reci **3 do 4 puta dubina po lijepom vremenu, više kad puše**. Strani priručnici traže 5 do 7 puta, ali to nije ispitni broj.\n\nStara skripta daje i neslužbeno pravilo "kilogram sidra po metru duljine do 7 m, za dulje još najmanje 30%". To je lakše od tablice u Pravilniku (za 7 m: 7 kg prema 9 kg), pa se drži tablice.\n\nBilješke s tečaja kažu da pijesak drži dobro samo po stabilnom, mirnom vremenu.',
+					'Za ispit reci **3 do 4 puta dubina po lijepom vremenu, više kad puše**. Veći omjeri od 5 do 7 puta nisu ispitni broj.\n\nMasa sidra ne ide po pravilu "kilogram po metru duljine": tablica u Pravilniku (NN 13/20) za brodicu od 7 m traži glavno sidro od 9 kg.\n\nPijesak drži dobro samo po stabilnom, mirnom vremenu.',
 			},
 			{
 				type: "remember",
@@ -542,12 +542,6 @@ const lessons: ILesson[] = [
 				title: "Praktični savjet (nije ispitno gradivo)",
 				markdown:
 					"Iskusni nautičari savjetuju: bokobrane i konope pripremi **prije** ulaza, a ne u njemu. Pričekaj zatišje između nizova većih valova i tada uđi. Drži dovoljnu brzinu da brodica sluša kormilo.",
-			},
-			{
-				type: "source-note",
-				level: "B",
-				markdown:
-					"Skripte daju različit kut prema valu: jedna kaže do 30 stupnjeva od pramca, a starija 30 do 60 stupnjeva, nikako okomito na val. Obje se slažu da val ne smije udarati u bok. Za ispit je dovoljno: val koso u pramac, nikad u bok.",
 			},
 			{
 				type: "warning",

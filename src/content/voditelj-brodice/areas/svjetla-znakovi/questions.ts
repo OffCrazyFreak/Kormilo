@@ -711,7 +711,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Tri zelena svjetla nosi brod koji čisti mine. Važeća pravila kažu da je opasno prići mu bliže od 1000 m.",
+			"Tri zelena svjetla nosi brod koji čisti mine. Opasno je prići mu bliže od 1000 m.",
 		ruleRef: "COLREG, pravilo 27",
 		difficulty: 3,
 		source: "original",

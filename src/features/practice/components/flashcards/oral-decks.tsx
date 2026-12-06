@@ -78,8 +78,8 @@ export default function OralDecks() {
 
 			<div className="mt-5">
 				<SwitchRow
-					title="Samo pitanja iz materijala"
-					description="Skriva pitanja koja smo sastavili mi iz naslova tema i ostavlja ona kako stoje u materijalu."
+					title="Samo izvorna pitanja"
+					description="Skriva pitanja koja smo preformulirali iz naslova tema i ostavlja ona koja su već pitanja."
 					checked={izvorna}
 					onCheckedChange={(checked) =>
 						navigate({
@@ -119,12 +119,6 @@ export default function OralDecks() {
 					</li>
 				))}
 			</ul>
-
-			<p className="mt-6 text-[0.85rem] leading-relaxed text-muted-foreground">
-				Pitanja i odgovori su iz pripremnog materijala za ispit. Gdje materijal
-				ima samo naslov teme, pitanje smo sastavili mi. Gdje se stari odgovor
-				razlikuje od današnjih pravila, uz njega je napomena.
-			</p>
 		</main>
 	);
 }

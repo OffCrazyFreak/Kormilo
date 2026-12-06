@@ -44,13 +44,13 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"Kategorija C (gospodarske brodice i plovidba dalje od 12 NM, uz obaveznu izobrazbu u pomorskom učilištu) postoji, kategorija D za voditelja brodice ne postoji, a ako si ovdje, vjerojatno nisi došao ni po jednu ni po drugu.\n\n**Treba li tečaj?** Za A i B ne treba: uvjet su samo dob i položen ispit. Možeš učiti sam i prijaviti se ravno na ispit. Tečaj pomaže ako nikad nisi bio na moru ili ti je lakše učiti uz instruktora.\n\nNajavljena je reforma (računalni dio ispita i obavezna praktična nastava za B, očekivano 2027.), ali dok se ne donese, vrijedi ovo što čitaš.",
+				"Kategorija C (gospodarske brodice i plovidba dalje od 12 NM, uz obaveznu izobrazbu u pomorskom učilištu) postoji, kategorija D za voditelja brodice ne postoji, a ako si ovdje, vjerojatno nisi došao ni po jednu ni po drugu.\n\n**Treba li tečaj?** Za A i B ne treba: uvjet su samo dob i položen ispit. Možeš učiti sam i prijaviti se ravno na ispit.\n\nNajavljena je reforma (računalni dio ispita i obavezna praktična nastava za B, očekivano 2027.), ali dok se ne donese, vrijedi ovo što čitaš.",
 		},
 		{
 			type: "warning",
 			level: "common",
 			markdown:
-				"**Cijene su okvirne:** ispit A cca 23 EUR, ispit B cca 58 EUR, pripremni tečaj (ako ga želiš) cca 150 do 350 EUR. Iznosi se mogu promijeniti, posebno tijekom 2027. kad se očekuju nova pravila.\n\nNe uplaćuj napamet: **poziv na broj razlikuje se od ureda do ureda**, pa iznos i podatke za uplatu uvijek prepiši s obrasca ureda u kojem polažeš.",
+				"**Cijene su okvirne:** ispit A cca 23 EUR, ispit B cca 58 EUR, pripremni tečaj (ako ga želiš) cca 150 do 350 EUR. Iznosi se mogu promijeniti, posebno tijekom 2027. kad se očekuju nova pravila.\n\nNe uplaćuj napamet: **poziv na broj razlikuje se od ureda do ureda**, a iznos i podatke za uplatu ti ured javi uz termin.",
 		},
 		{
 			type: "text",
@@ -70,9 +70,9 @@ const lesson: ILesson = {
 			level: "common",
 			title: "Dokumenti koje obično traže",
 			items: [
-				"Ispunjena molba za polaganje ispita (obrazac ureda u kojem polažeš)",
+				"Ispunjena molba za polaganje ispita (ured ti pošalje obrazac)",
 				"Preslika osobne iskaznice",
-				"Preslika vozačke dozvole, kao dokaz o položenoj prvoj pomoći (ako je nemaš, pitaj ured što prihvaća)",
+				"Preslika vozačke dozvole, kao dokaz o položenoj prvoj pomoći (ako je nemaš, ured ti kaže što još prihvaća)",
 				"Dvije fotografije 3 x 3,5 cm",
 				"Potvrda o uplati pristojbe",
 			],

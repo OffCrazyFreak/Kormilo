@@ -81,7 +81,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "common",
 				markdown:
-					'Skripte se ne slažu gdje prestaje plavo: jedna kaže 10 m, bilješke za ispit B kažu 20 m. Prema Pomorskom leksikonu plavo je unutar izobate 10 m na obalnim kartama, a 20 m na kursnim kartama. Granica ovisi o samoj karti, pa pogledaj legendu karte koju koristiš. Za ispit je dovoljno: plavo je plitko, bijelo je dublje.\n\nNeke bilješke čitaju "ŠK" kao šljunkovito dno. Na hrvatskim kartama Š je šljunak, a Šk su školjke.',
+					"Na obalnim kartama plavo je unutar izobate 10 m, a na kursnim kartama 20 m. Za ispit je dovoljno: plavo je plitko, bijelo je dublje.\n\nNa hrvatskim kartama Š je šljunak, a Šk su školjke.",
 			},
 			{
 				type: "warning",
@@ -128,6 +128,13 @@ const lessons: ILesson[] = [
 					"Na dnu mora leže kabeli (struja, telefon) i cjevovodi (voda, plin, kanalizacija). Sidro ih može zakačiti i prekinuti, a ti možeš izgubiti sidro.\n\nZato karta pokazuje gdje leže i gdje smiješ, a gdje ne smiješ sidriti.",
 			},
 			{
+				type: "visual",
+				level: "common",
+				visual: "chart-reading",
+				caption: "Primjer karte: dodirni znak i vidi što znači",
+				props: { view: "symbols" },
+			},
+			{
 				type: "table",
 				level: "common",
 				caption: "Znakovi koje moraš prepoznati",
@@ -156,7 +163,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					'**Ostale oznake** iz legendi u skriptama: **marina** (jedrilica u krugu), **pilotska ili peljarska stanica** (krug s okomitom crtom), sidrište za velike i za male brodove, plutača za vez, lučka kapetanija, carinarnica, crpka za gorivo, odvojene rute prometa i granica ribolova ili zabranjenog područja.\n\nTočan crtež svakog znaka pogledaj u **legendi karte**. Službeno ih daje HHI u knjižici "Znakovi i kratice na hrvatskim pomorskim kartama" (međunarodni INT 1: marina F 11.1, mjesto ukrcaja peljara T 1.1, sidrište N 12.1, zabranjeno sidrenje N 20).\n\nStarija skripta kaže da iznad kabela i cjevovoda smiješ sidriti samo u nuždi.',
+					"**Ostale oznake** na karti: **marina** (jedrilica u krugu), **pilotska ili peljarska stanica** (krug s okomitom crtom), sidrište za velike i za male brodove, plutača za vez, lučka kapetanija, carinarnica, crpka za gorivo, odvojene rute prometa i granica ribolova ili zabranjenog područja.\n\nMeđunarodne oznake (INT 1): marina F 11.1, mjesto ukrcaja peljara T 1.1, sidrište N 12.1, zabranjeno sidrenje N 20.\n\nIznad kabela i cjevovoda sidrenje je zabranjeno.",
 			},
 			{
 				type: "example",
@@ -181,7 +188,7 @@ const lessons: ILesson[] = [
 			"Iznad instalacija: zabrana sidrenja i koćarenja.",
 			"Bijela ploča s naopakim crnim sidrom na obali: ne sidri.",
 			"Crno sidro sidrište, prekriženo zabrana, sidro u okviru opasni teret.",
-			"Marina: jedrilica u krugu. Pilotska stanica: krug s okomitom crtom. Ostalo u legendi karte.",
+			"Marina: jedrilica u krugu. Pilotska stanica: krug s okomitom crtom.",
 		],
 		source: "original",
 	},

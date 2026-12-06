@@ -33,7 +33,6 @@ export default function MistakesReview({
 							selected={answer.selected}
 							onSelectedChange={ignoreChange}
 							revealed
-							showSource
 						/>
 					</li>
 				) : null;

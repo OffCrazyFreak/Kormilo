@@ -66,7 +66,6 @@ export default function CheckBlock({
 				onSelectedChange={setSelected}
 				revealed={revealed}
 				showLessonLink={question.lesson !== lessonSlug}
-				showSource
 			/>
 
 			{!revealed && (

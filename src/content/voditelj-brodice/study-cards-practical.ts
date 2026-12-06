@@ -66,8 +66,6 @@ const studyCards: IStudyCard[] = [
 		reworded: true,
 		answer:
 			"Današnji Pravilnik (NN 13/20 i NN 52/20) ne dijeli opremu po duljini, nego po području plovidbe. Brodica od 7 m nosi isto što i kraća u istom području. Duljina mijenja masu sidra (za 7 m glavno 9 kg, pomoćno 4 kg), uže za tegalj (4 duljine brodice) i bitvu (preko 6 m i na krmi).\nSvugdje: sidro s užetom ili lancem, 3 užeta za vez duljine kao brodica, a ne manje od 5 m, uže za tegalj, vodootporna svjetiljka, šibice ili upaljač, kablić s ispolcem, posuda za smeće, navigacijska svjetla noću, prsluk za svaku osobu, a uz ugrađeni motor posuda za otpadno ulje i upijač. Brodica s nastambom treba aparat za gašenje od najmanje 1 kg praha, 3 kg CO2 ili 1,8 l pjene, a otvorena brodica s izvanbrodskim benzinskim motorom jačim od 25 kW na krmenom zrcalu i prijenosnim spremnikom na otvorenom aparat od najmanje 2 kg praha, 5 kg CO2 ili 1,8 l pjene, u svim područjima.\nZa područje III (do 12 NM, tvoja kategorija B) još: kutija prve pomoći, radarski reflektor (brže od 20 čvorova, noću ili u smanjenoj vidljivosti), rezervno sidro, zvučno sredstvo, kormilarenje u nuždi (jedrilica ili jedan ugrađeni motor), kolut za spašavanje, GNSS, osvijetljeni kompas, dalekozor, ažurirane karte, pribor za rad na karti, Peljar za male brodove i popis svjetala i signala za maglu.\nŠto se još mijenja oko 7 m: kategorija A smije voziti samo brodicu do 7 m i 15 kW, a osobna brodica dulja od 7 m ili jača od 15 kW ima redovni pregled svakih 5 godina ako ima barem jedno od ovoga: zahod, zatvorenu kuhinju s ugrađenim plinskim uređajem, izvedbu za boravak više dana na moru, motor ugrađen u potpalublje ili ugrađeni spremnik benzina.",
-		correction:
-			"Starije skripte imaju popis po duljini, prema starom Pravilniku (NN 77/01): od 5 do 7 m još vatrogasni aparat, kutija prve pomoći, sjekira, karta i 3 crvene ručne buktinje, a preko 7 m još 2 navigacijska trokuta, šestar, Peljar Jadranskog mora, Popis svjetionika, zvučno sredstvo i 6 ručnih buktinja. Taj popis više ne vrijedi.",
 		ref: "Vježba 6",
 		source: "qa-doc-question",
 	},
@@ -78,7 +76,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Koje instrumente imaš na instrument tabli i što pokazuju?",
 		reworded: true,
 		answer:
-			"Manometar pokazuje tlak ulja. Termometar temperaturu rashladne tekućine (i ulja). Brojač okretaja broj okretaja u minuti. Voltmetar napon akumulatora i punjenja. Ampermetar jakost struje punjenja ili potrošnje. Nivokaz goriva koliko goriva ima.\nMotor pratiš i sluhom (promjena zvuka), vidom (dim, kontrolni mlaz) i opipom izlazne vode.\nNeki sažeci navode da je normalno oko 60 do 80 °C i tlak ulja oko 3 bara. To ovisi o motoru, a točne vrijednosti piše u uputi proizvođača.",
+			"Manometar pokazuje tlak ulja. Termometar temperaturu rashladne tekućine (i ulja). Brojač okretaja broj okretaja u minuti. Voltmetar napon akumulatora i punjenja. Ampermetar jakost struje punjenja ili potrošnje. Nivokaz goriva koliko goriva ima.\nMotor pratiš i sluhom (promjena zvuka), vidom (dim, kontrolni mlaz) i opipom izlazne vode.\nNormalno je oko 60 do 80 °C i tlak ulja oko 3 bara, ovisno o motoru.",
 		ref: "Vježba 7",
 		source: "qa-doc-question",
 	},
@@ -86,10 +84,9 @@ const studyCards: IStudyCard[] = [
 		id: "qa-092",
 		area: "motoristika",
 		level: "B",
-		prompt:
-			"Što napraviti kad se motor pregrijava (smanjiti gas, ne ugasiti motor da ne prestane hlađenje)",
+		prompt: "Što napraviš kad se motor pregrijava?",
 		answer:
-			"Smanji gas na prazni hod, prati temperaturu i provjeri usis morske vode: je li ventil morske vode otvoren, a kod vanbrodskog ima li kontrolnog mlaza sa strane kućišta.\nAko voda ne izlazi (nema mlaza) ili temperatura i dalje raste, ugasi motor i potraži uzrok. Često je to istrošen impeler ili začepljen usis morske vode (vrećica, alge).\nSavjet iz pitanja da motor ne gasiš vrijedi samo dok mlaz vode izlazi. Ako tlak ulja naglo padne, odmah ugasi motor.",
+			"Smanji gas na prazni hod, prati temperaturu i provjeri usis morske vode: je li ventil morske vode otvoren, a kod vanbrodskog ima li kontrolnog mlaza sa strane kućišta.\nAko voda ne izlazi (nema mlaza) ili temperatura i dalje raste, ugasi motor i potraži uzrok. Često je to istrošen impeler ili začepljen usis morske vode (vrećica, alge).\nMotor ne gasi dok mlaz vode izlazi, jer hlađenje još radi. Ako tlak ulja naglo padne, odmah ugasi motor.",
 		ref: "Vježba 8",
 		source: "qa-doc-question",
 	},
@@ -141,7 +138,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Pročitaj oznaku svjetla",
 		answer:
-			"Redoslijed zapisa je boja, ritam, period (s), visina (m) i domet (M). Boje: B bijelo, C crveno, Z zeleno, Ž žuto.\nFl (Bl) bljesak, Oc (Pk) prekidno, Iso (Izo) svjetlo i tama jednako, LFl (DBl) dugi bljesak od najmanje 2 s (bilješke za ispit kažu 3 s), Q (K) brzi i VQ (VK) vrlo brzi bljeskovi.\nPrimjer: B C Bl(4) 10s 21m 15-10M znači bijelo i crveno svjetlo, grupe od četiri bljeska svakih 10 s, 21 m iznad mora, bijelo se vidi 15 milja i crveno 10 milja.\nSektori: plovi u bijelom. Crveni sektor pokriva plićine i hridi, pa iz njega skreni dok opet ne vidiš bijelo. Pot je sektor zatamnjenja, u kojem se svjetlo ne vidi.",
+			"Redoslijed zapisa je boja, ritam, period (s), visina (m) i domet (M). Boje: B bijelo, C crveno, Z zeleno, Ž žuto.\nFl (Bl) bljesak, Oc (Pk) prekidno, Iso (Izo) svjetlo i tama jednako, LFl (DBl) dugi bljesak od najmanje 2 s, Q (K) brzi i VQ (VK) vrlo brzi bljeskovi.\nPrimjer: B C Bl(4) 10s 21m 15-10M znači bijelo i crveno svjetlo, grupe od četiri bljeska svakih 10 s, 21 m iznad mora, bijelo se vidi 15 milja i crveno 10 milja.\nSektori: plovi u bijelom. Crveni sektor pokriva plićine i hridi, pa iz njega skreni dok opet ne vidiš bijelo. Pot je sektor zatamnjenja, u kojem se svjetlo ne vidi.",
 		ref: "Vježba 13",
 		source: "qa-doc-question",
 	},
@@ -153,7 +150,7 @@ const studyCards: IStudyCard[] = [
 			"Gdje smiju sidriti brodovi s opasnim teretom i kako je to označeno?",
 		reworded: true,
 		answer:
-			"Na karti sidrište za brodove s opasnim teretom označava sidro u isprekidanom okviru. Crno uspravno sidro je sidrište za sve ostale brodove, a prekriženo sidro zabrana sidrenja.\nNa obali, na svakom kraju podmorskog kabela ili cjevovoda, stoji bijela ploča s crnim sidrom okrenutim naopako: ne sidri. Iznad kabela i cjevovoda sidrenje je zabranjeno (starija skripta kaže: samo u nuždi), a ne sidri ni u plovnim putovima.\nSidrišta za brodove s opasnim teretom navodi i Peljar. Posebna pravila za brodicu kraj takvog sidrišta propis ne daje, pa sidriš kao inače: lanca 3 do 4 puta dubina po lijepom vremenu.",
+			"Na karti sidrište za brodove s opasnim teretom označava sidro u isprekidanom okviru. Crno uspravno sidro je sidrište za sve ostale brodove, a prekriženo sidro zabrana sidrenja.\nNa obali, na svakom kraju podmorskog kabela ili cjevovoda, stoji bijela ploča s crnim sidrom okrenutim naopako: ne sidri. Iznad kabela i cjevovoda sidrenje je zabranjeno, a ne sidri ni u plovnim putovima.\nSidrišta za brodove s opasnim teretom navodi i Peljar. Posebna pravila za brodicu kraj takvog sidrišta propis ne daje, pa sidriš kao inače: lanca 3 do 4 puta dubina po lijepom vremenu.",
 		ref: "Vježba 14",
 		source: "qa-doc-question",
 	},
@@ -186,7 +183,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Kako svladavaš bočne valove pri ulasku u luku ili marinu?",
 		reworded: true,
 		answer:
-			"Ni pri ulazu u luku ne dopuštaj da vjetar i val udaraju u bok, jer bočni val najlakše nagne i prevrne malu brodicu. Primaj ih koso u pramac (skripte kažu do 30° ili 30° do 60°, nikad okomito).\nAko je ulaz bočno na val, ne idi ravno, nego cik-cak (bordižanjem), tako da val stalno primaš koso.\nU luku ulaziš i iz nje izlaziš najmanjom sigurnom brzinom i paziš na konope koji plutaju, jer se mogu namotati na vijak. Ako ostaneš bez motora, zavlačno sidro drži pramac prema valu.\nSavjet iskusnih nautičara, ne ispitno gradivo: bokobrane i konope pripremi prije ulaza, pričekaj zatišje između nizova većih valova i drži dovoljnu brzinu da brodica sluša kormilo.",
+			"Ni pri ulazu u luku ne dopuštaj da vjetar i val udaraju u bok, jer bočni val najlakše nagne i prevrne malu brodicu. Primaj ih koso u pramac (nikad okomito).\nAko je ulaz bočno na val, ne idi ravno, nego cik-cak (bordižanjem), tako da val stalno primaš koso.\nU luku ulaziš i iz nje izlaziš najmanjom sigurnom brzinom i paziš na konope koji plutaju, jer se mogu namotati na vijak. Ako ostaneš bez motora, zavlačno sidro drži pramac prema valu.\nSavjet za praksu, ne ispitno gradivo: bokobrane i konope pripremi prije ulaza, pričekaj zatišje između nizova većih valova i drži dovoljnu brzinu da brodica sluša kormilo.",
 		ref: "Vježba 17",
 		source: "qa-doc-question",
 	},
@@ -196,7 +193,7 @@ const studyCards: IStudyCard[] = [
 		level: "common",
 		prompt: "Zavezati pašnjak i sidreni",
 		answer:
-			"Pašnjak je čvrsta omča na kraju konopa koja se ne steže, za vez na bitvu i za spašavanje osobe.\nVežeš ga ovako: na stojećem dijelu napravi malu petlju, slobodni kraj provuci kroz petlju odozdo, obiđi njime stojeći dio sa stražnje strane i vrati ga natrag kroz istu petlju pa zategni. Pomoć za pamćenje: zec izađe iz rupe, obiđe drvo i vrati se u rupu.\nSidreni uzao veže konop na kolut sidra ili škopac sidrenog lanca:\n1. Slobodni kraj provuci dvaput kroz kolut sidra ili škopac lanca. Drugi zavoj ostavi malo labav.\n2. Kraj prebaci preko stojećeg dijela i provuci ga ispod oba zavoja. To je prvi polu-uzao.\n3. Kraj još jednom obiđi oko stojećeg dijela i provuci ga kroz petlju koju si upravo napravio. To je drugi polu-uzao.\n4. Zategni, a kraj podveži tankim konopom uz stojeći dio, jer sidro ne odvezuješ svaki dan.\nOba uzla vježbaj uz voditelja tečaja.",
+			"Pašnjak je čvrsta omča na kraju konopa koja se ne steže, za vez na bitvu i za spašavanje osobe.\nVežeš ga ovako: na stojećem dijelu napravi malu petlju, slobodni kraj provuci kroz petlju odozdo, obiđi njime stojeći dio sa stražnje strane i vrati ga natrag kroz istu petlju pa zategni. Pomoć za pamćenje: zec izađe iz rupe, obiđe drvo i vrati se u rupu.\nSidreni uzao veže konop na kolut sidra ili škopac sidrenog lanca:\n1. Slobodni kraj provuci dvaput kroz kolut sidra ili škopac lanca. Drugi zavoj ostavi malo labav.\n2. Kraj prebaci preko stojećeg dijela i provuci ga ispod oba zavoja. To je prvi polu-uzao.\n3. Kraj još jednom obiđi oko stojećeg dijela i provuci ga kroz petlju koju si upravo napravio. To je drugi polu-uzao.\n4. Zategni, a kraj podveži tankim konopom uz stojeći dio, jer sidro ne odvezuješ svaki dan.\nOba uzla vježbaj na pravom konopu dok ti pokreti ne uđu u ruke.",
 		ref: "Vježba 18",
 		source: "qa-doc-question",
 	},
@@ -239,7 +236,7 @@ const studyCards: IStudyCard[] = [
 			"Koje kanale koriste ORM, marine i lučke kapetanije i kad dežuraju?",
 		reworded: true,
 		answer:
-			"Obalne radijske postaje (Rijeka radio, Split radio, Dubrovnik radio) slušaju kanal 16 neprekidno. Prema skripti iz 2025. Split radio objavljuje radio oglase i prognozu na kanalima 07 i 21 tri puta dnevno, u 06:45, 13:45 i 20:45 po lokalnom zimskom vremenu (ljeti sat kasnije), a radni kanal mu je 23. Starija skripta (Nika Nautika, tablica izvan ispitnog programa) navodi radne kanale: Rijeka radio 04, 16, 20, 24; Split radio 07, 16, 21, 23, 28; Dubrovnik radio 04, 07, 11. Pouzdane termine za Rijeka radio i Dubrovnik radio nijedna skripta ne daje. Prema istoj skripti izvješće za srednji Jadran emitira se svakih desetak minuta na kanalu 67 (repetitor na Visu, nadzire ga Lučka kapetanija Split), na hrvatskom, engleskom, njemačkom i talijanskom.\nLučka kapetanija: kanal 10, neprekidno (24 h). Ispostava kapetanije: kanal 10, u radno vrijeme.\nMarine i lučice: kanal 17, neprekidno, snaga do 1 W.\nLučke uprave (lučki operativni centar): kanal 09, neprekidno. Peljari: kanal 12, dežurstvo.\nTočne kanale i termine za svoje područje provjeri u priručniku Radio služba ili na stranicama Plovputa.",
+			"Obalne radijske postaje (Rijeka radio, Split radio, Dubrovnik radio) slušaju kanal 16 neprekidno. Split radio objavljuje radio oglase i prognozu na kanalima 07 i 21 tri puta dnevno, u 06:45, 13:45 i 20:45 po lokalnom zimskom vremenu (ljeti sat kasnije), a radni kanal mu je 23. Izvješće za srednji Jadran emitira se svakih desetak minuta na kanalu 67 (repetitor na Visu, nadzire ga Lučka kapetanija Split), na hrvatskom, engleskom, njemačkom i talijanskom.\nLučka kapetanija: kanal 10, neprekidno (24 h). Ispostava kapetanije: kanal 10, u radno vrijeme.\nMarine i lučice: kanal 17, neprekidno, snaga do 1 W.\nLučke uprave (lučki operativni centar): kanal 09, neprekidno. Peljari: kanal 12, dežurstvo.",
 		ref: "Vježba 22",
 		source: "qa-doc-question",
 	},

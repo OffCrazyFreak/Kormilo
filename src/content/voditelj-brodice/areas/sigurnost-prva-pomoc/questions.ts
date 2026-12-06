@@ -376,8 +376,7 @@ const questions: IQuestion[] = [
 			{ id: "c", text: "192", correct: false },
 			{ id: "d", text: "1987", correct: false },
 		],
-		explanation:
-			"MRCC Rijeka dobiva se na broju 195. Broj 9155 iz starih skripti više ne vrijedi.",
+		explanation: "MRCC Rijeka dobiva se na broju 195.",
 		difficulty: 1,
 		source: "original",
 	},

@@ -780,7 +780,7 @@ const questions: IQuestion[] = [
 		lesson: "karakteristike-svjetla",
 		level: "B",
 		type: "single",
-		prompt: "Što znači izofazno svjetlo (Iso, u skriptama Izo)?",
+		prompt: "Što znači izofazno svjetlo (Iso, na hrvatskim kartama Izo)?",
 		options: [
 			{ id: "a", text: "Svjetlo i tama traju jednako dugo", correct: true },
 			{ id: "b", text: "Svjetlo stalno gori bez prekida", correct: false },
@@ -860,8 +860,7 @@ const questions: IQuestion[] = [
 			{ id: "t", text: "Točno", correct: true },
 			{ id: "f", text: "Netočno", correct: false },
 		],
-		explanation:
-			"Po IALA definiciji dugi bljesak traje najmanje 2 sekunde. Neke bilješke navode 3 s, ali to je samo primjer duljine.",
+		explanation: "Po IALA definiciji dugi bljesak traje najmanje 2 sekunde.",
 		ruleRef: "IALA sustav pomorskih oznaka",
 		difficulty: 2,
 		source: "original",

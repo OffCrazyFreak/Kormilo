@@ -200,8 +200,7 @@ const questions: IQuestion[] = [
 			{ id: "c", text: "12 NM od obale kopna", correct: false },
 			{ id: "d", text: "Unutarnje morske vode RH", correct: false },
 		],
-		explanation:
-			'Danas je područje II plovidba do 20 NM od najbliže obale. Stari opis "Jadransko more" više ne vrijedi.',
+		explanation: "Danas je područje II plovidba do 20 NM od najbliže obale.",
 		ruleRef: "Pravilnik o brodicama, čamcima i jahtama (NN 13/20), čl. 37",
 		difficulty: 1,
 		source: "original",
@@ -346,7 +345,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Ne smije zapovijedati jahtom", correct: false },
 		],
 		explanation:
-			'Uvjerenje B dopušta zapovijedanje jahtom do 18 m za osobne potrebe ili iznajmljenom bez posade. Stara granica "30 BT" zamijenjena je s 18 m.',
+			"Uvjerenje B dopušta zapovijedanje jahtom do 18 m za osobne potrebe ili iznajmljenom bez posade. Za jahte granica je 18 m duljine.",
 		ruleRef:
 			"Pravilnik o brodicama i jahtama (NN 27/05 i izmjene), čl. 81 u vezi s NN 13/20, čl. 48",
 		difficulty: 2,
@@ -693,7 +692,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "Netočno", correct: false },
 		],
 		explanation:
-			"Benzinske pare lako planu, pa je sigurnije da su na brodici dok točiš samo posada. Propis koji danas vrijedi to izričito ne traži: Pravilnik o redu u lukama (NN 72/21, čl. 38) za opskrbu gorivom upućuje na propise o opasnim tvarima. Skripte to uče kao pravilo.",
+			"Benzinske pare lako planu, pa je sigurnije da su na brodici dok točiš samo posada. Propis koji danas vrijedi to izričito ne traži: Pravilnik o redu u lukama (NN 72/21, čl. 38) za opskrbu gorivom upućuje na propise o opasnim tvarima.",
 		difficulty: 1,
 		source: "original",
 	},

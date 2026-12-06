@@ -78,7 +78,7 @@ export const procedure: ProcedureStep[] = [
 	{
 		n: 6,
 		title: "Uplati pristojbu",
-		detail: "Podatke za uplatu prepiši s obrasca ureda u kojem polažeš.",
+		detail: "Podaci za uplatu ovise o uredu u kojem polažeš.",
 	},
 	{
 		n: 7,

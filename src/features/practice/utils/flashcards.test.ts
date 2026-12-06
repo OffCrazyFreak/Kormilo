@@ -26,7 +26,7 @@ describe("deckCards", () => {
 		);
 	});
 
-	it("keeps only the material's own questions on request", () => {
+	it("keeps only the cards that were already questions on request", () => {
 		const asked = deckCards(course, "B", ALL_DECKS, { asAskedOnly: true });
 
 		expect(asked.length).toBeGreaterThan(0);

@@ -49,7 +49,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Kod dizela klip sabije čisti zrak toliko da se zagrije na nekoliko stotina stupnjeva (skripte navode oko 700 °C). Pumpa tada kroz rasprskač ubrizga gorivo u obliku sitne magle i ono se samo zapali. Zato dizel ne treba svjećicu.",
+					"Kod dizela klip sabije čisti zrak toliko da se zagrije na nekoliko stotina stupnjeva (oko 700 °C). Pumpa tada kroz rasprskač ubrizga gorivo u obliku sitne magle i ono se samo zapali. Zato dizel ne treba svjećicu.",
 			},
 			{
 				type: "visual",
@@ -112,7 +112,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Ulje smanjuje trenje među dijelovima koji se gibaju i odvodi dio topline. Bez ulja motor se brzo zariba.\n\n- **Dvotaktni benzinski**: ulje ide zajedno s gorivom kao **mješavina**. Omjer piše u uputi proizvođača. Noviji motori imaju poseban spremnik ulja i sami ga doziraju.\n- **Četverotaktni**: ulje stoji u **karteru** na dnu motora, a uljna pumpa ga tjera kroz kanale. Razinu provjeravaš **mjernom šipkom**.\n\nUlje se mijenja nakon broja radnih sati koji propisuje proizvođač.",
+					"Ulje smanjuje trenje među dijelovima koji se gibaju i odvodi dio topline. Bez ulja motor se brzo zariba.\n\n- **Dvotaktni benzinski**: ulje ide zajedno s gorivom kao **mješavina**. Omjer ovisi o motoru. Noviji motori imaju poseban spremnik ulja i sami ga doziraju.\n- **Četverotaktni**: ulje stoji u **karteru** na dnu motora, a uljna pumpa ga tjera kroz kanale. Razinu provjeravaš **mjernom šipkom**.\n\nUlje se mijenja nakon broja radnih sati koji propisuje proizvođač.",
 			},
 			{
 				type: "warning",
@@ -242,7 +242,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Neki sažeci navode da je normalno oko 60 do 80 °C i tlak ulja oko 3 bara. To ovisi o motoru. Točne vrijednosti za tvoj motor piše u uputi proizvođača, a na ispitu je dovoljno znati što koji instrument pokazuje i što znači nagla promjena.",
+					"Normalno je oko 60 do 80 °C i tlak ulja oko 3 bara, ovisno o motoru. Na ispitu je dovoljno znati što koji instrument pokazuje i što znači nagla promjena.",
 			},
 			{ type: "check", level: "B", questionId: "motoristika-013" },
 			{ type: "check", level: "B", questionId: "motoristika-016" },
@@ -555,7 +555,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					'Za brodice vrijedi strože od "12 Nm": Pravilnik o brodicama (NN 13/20, 4.1.15 do 4.1.18) zabranjuje ispuštanje ulja, sanitarnih otpadnih voda i smeća u more na bilo kojoj udaljenosti. MARPOL Prilog V (Sredozemno more je posebno područje) dopušta samo usitnjeni otpad od hrane na 12 NM ili dalje.',
+					"Za brodice vrijedi: Pravilnik o brodicama (NN 13/20, 4.1.15 do 4.1.18) zabranjuje ispuštanje ulja, sanitarnih otpadnih voda i smeća u more na bilo kojoj udaljenosti. MARPOL Prilog V (Sredozemno more je posebno područje) dopušta samo usitnjeni otpad od hrane na 12 NM ili dalje.",
 			},
 			{ type: "check", level: "B", questionId: "motoristika-033" },
 			{ type: "check", level: "B", questionId: "motoristika-035" },
