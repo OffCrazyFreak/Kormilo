@@ -33,7 +33,7 @@ const PRESETS = [
 	"Al.Bu.Y",
 ];
 
-export interface ILightCharacteristicReaderProps {
+interface ILightCharacteristicReaderProps {
 	code?: string;
 	/** Overrides the colour, for codes written without one, e.g. "VQ(3) 5s" with color "W". */
 	color?: string;

@@ -9,7 +9,7 @@ import type {
 // About 3 KB each; enough history for the trend while localStorage stays small.
 export const MAX_STORED_EXAM_SESSIONS = 100;
 
-export interface IExamStart {
+interface IExamStart {
 	id: string;
 	level: ExamLevel;
 	seed: number;

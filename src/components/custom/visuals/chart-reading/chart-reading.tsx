@@ -20,7 +20,7 @@ import {
 
 const VIEWS = ["colours", "bottom", "symbols"] as const;
 
-export interface IChartReadingProps {
+interface IChartReadingProps {
 	/** "colours" explains the colours and numbers; "bottom" explains the seabed letters; "symbols" explains cable, pipeline and anchoring symbols. */
 	view?: (typeof VIEWS)[number];
 }

@@ -10,7 +10,7 @@ import type {
 export type ExamLevel = Exclude<Level, "common">;
 
 /** One pool of questions scored as a whole (category A). */
-export interface IOverallExamFormat {
+interface IOverallExamFormat {
 	questions: number;
 	minutes: number;
 	passPercent: number;
@@ -18,7 +18,7 @@ export interface IOverallExamFormat {
 }
 
 /** A fixed number of questions per exam subject, each subject passed on its own (category B). */
-export interface IPerSubjectExamFormat {
+interface IPerSubjectExamFormat {
 	questionsPerSubject: number;
 	minutes: number;
 	passPerSubject: number;
@@ -36,7 +36,7 @@ export interface IRecurringTopic {
 }
 
 /** One candidate report about an exam office, kept short and traceable to where it was posted. */
-export interface IExamOfficeNote {
+interface IExamOfficeNote {
 	/** When the report is from, as the learner reads it, e.g. "studeni 2026.". */
 	when: string;
 	text: string;

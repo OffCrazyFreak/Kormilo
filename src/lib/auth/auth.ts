@@ -30,7 +30,7 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 	});
 }
 
-export type AppAuth = ReturnType<typeof createAuth>;
+type AppAuth = ReturnType<typeof createAuth>;
 
 let instance: AppAuth | undefined;
 let failedToStart = false;

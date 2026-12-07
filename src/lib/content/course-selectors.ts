@@ -8,7 +8,7 @@ import type {
 	Level,
 } from "@/content/types";
 
-export interface IQuestionFilter {
+interface IQuestionFilter {
 	area?: AreaSlug;
 	lesson?: string;
 	level?: ExamLevel;

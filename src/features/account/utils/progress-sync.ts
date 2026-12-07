@@ -10,11 +10,11 @@ import type {
 } from "@/features/account/utils/sync-schema";
 import type { IProgressStore } from "@/lib/progress/progress-store";
 
-export const SYNC_DEBOUNCE_MS = 3000;
+const SYNC_DEBOUNCE_MS = 3000;
 
-export const SYNC_RETRY_DELAYS_MS = [5_000, 30_000, 120_000] as const;
+const SYNC_RETRY_DELAYS_MS = [5_000, 30_000, 120_000] as const;
 
-export interface IProgressSyncOptions {
+interface IProgressSyncOptions {
 	store: IProgressStore;
 	userId: string;
 	send: (request: ISyncRequest) => Promise<ISyncResponse>;
@@ -30,7 +30,7 @@ export interface IProgressSyncOptions {
 	retryDelaysMs?: readonly number[];
 }
 
-export interface IProgressSync {
+interface IProgressSync {
 	start: () => void;
 	stop: () => void;
 	/** Runs a sync now; resolves when it and any queued one are done. Tests use it. */

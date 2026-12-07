@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export interface IChoice<T extends string | number> {
+interface IChoice<T extends string | number> {
 	value: T;
 	label: string;
 }

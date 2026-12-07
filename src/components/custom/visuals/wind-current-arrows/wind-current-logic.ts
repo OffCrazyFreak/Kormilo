@@ -55,10 +55,10 @@ function directionAt(angle: number): Direction {
 	return DIRECTIONS.find((d) => DIRECTION_ANGLE[d] === angle) ?? "N";
 }
 
-export type StreamEffect = "bow" | "stern" | "side";
+type StreamEffect = "bow" | "stern" | "side";
 
 /** Wind or current pushing against the bow slows the boat, from astern speeds it up, from the side sets it off course. */
-export function streamEffect(kind: StreamKind, named: Direction): StreamEffect {
+function streamEffect(kind: StreamKind, named: Direction): StreamEffect {
 	const relative = (movingAngle(kind, named) - BOAT_HEADING + 360) % 360;
 
 	if (relative === 0) {

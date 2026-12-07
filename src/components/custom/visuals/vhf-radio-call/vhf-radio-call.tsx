@@ -13,7 +13,7 @@ import ControlsTour from "@/components/custom/visuals/vhf-radio-call/controls-to
 
 const MODES = ["script", "order", "controls"] as const;
 
-export interface IVhfRadioCallProps {
+interface IVhfRadioCallProps {
 	/** Which call to practise. */
 	call?: CallId;
 	/** "controls" tours the radio's controls; "order" asks for the parts of the call in order. */

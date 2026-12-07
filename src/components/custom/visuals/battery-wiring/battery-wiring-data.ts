@@ -4,7 +4,7 @@ export type Wiring = (typeof WIRINGS)[number];
 export const BATTERY_VOLTS = 12;
 export const BATTERY_AH = 100;
 
-export interface IWiringInfo {
+interface IWiringInfo {
 	label: string;
 	rule: string;
 	volts: number;

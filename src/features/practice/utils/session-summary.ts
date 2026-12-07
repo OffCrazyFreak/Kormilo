@@ -7,7 +7,7 @@ export interface IAreaScore {
 	total: number;
 }
 
-export interface ISessionSummary {
+interface ISessionSummary {
 	correct: number;
 	total: number;
 	/** In the order the areas first came up in the set. */

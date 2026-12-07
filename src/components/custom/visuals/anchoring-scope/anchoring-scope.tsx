@@ -24,7 +24,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IAnchoringScopeProps {
+interface IAnchoringScopeProps {
 	depth?: number;
 	weather?: Weather;
 	/** Question media: the drawing with the depth, but no chain length, swing circle or steps. */

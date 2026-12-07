@@ -16,7 +16,7 @@ import {
 
 const MODES = [...ENGINE_MODES, "instruments"] as const;
 
-export interface IFourStrokeEngineProps {
+interface IFourStrokeEngineProps {
 	/** Engine type to animate, or "instruments" for the gauge panel. */
 	mode?: (typeof MODES)[number];
 	stroke?: StrokeId;

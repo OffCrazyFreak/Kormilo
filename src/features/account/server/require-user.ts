@@ -1,4 +1,4 @@
-export interface ISessionUser {
+interface ISessionUser {
 	id: string;
 	name: string;
 	email: string;
@@ -8,7 +8,7 @@ export interface ISessionUser {
 /** Reads the signed-in user for the current request; the real one asks better-auth, tests pass their own. */
 export type SessionLookup = () => Promise<{ user: ISessionUser } | null>;
 
-export class UnauthorizedError extends Error {
+class UnauthorizedError extends Error {
 	constructor() {
 		super("Prijava je potrebna");
 		this.name = "UnauthorizedError";

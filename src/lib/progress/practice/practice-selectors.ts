@@ -1,7 +1,7 @@
 import type { IAttempt } from "@/lib/progress/progress-schema";
 
 /** A mistake stays in "Pogrešni odgovori" until the question is answered right in this many later sessions. */
-export const WRONG_EXIT_SESSIONS = 2;
+const WRONG_EXIT_SESSIONS = 2;
 
 interface IOpenMistake {
 	session: string;

@@ -50,7 +50,7 @@ export const DEFAULT_FIELDS: Record<CallId, ICallFields> = {
 	},
 };
 
-export interface ICallStep {
+interface ICallStep {
 	title: string;
 	line: string;
 	channel: number;

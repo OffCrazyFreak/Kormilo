@@ -7,18 +7,18 @@ export const DEPTH_RANGE = { min: 2, max: 12, step: 1 } as const;
 export const DEFAULT_DEPTH = 5;
 
 /** Lesson "Koliko lanca ili konopa?": 3 to 4 times the depth in good weather. */
-export const SCOPE_MIN = 3;
-export const SCOPE_MAX = 4;
+const SCOPE_MIN = 3;
+const SCOPE_MAX = 4;
 
 /** Scope the drawing uses; the wind value is only a picture of "more", the lesson gives no number for it. */
 const DRAWN_SCOPE: Record<Weather, number> = { calm: 3.5, wind: 5.5 };
 
-export interface IChainRange {
+interface IChainRange {
 	min: number;
 	max: number;
 }
 
-export function chainRange(depth: number): IChainRange {
+function chainRange(depth: number): IChainRange {
 	return { min: depth * SCOPE_MIN, max: depth * SCOPE_MAX };
 }
 

@@ -9,9 +9,9 @@ import {
 import type { ProgressUpdate } from "@/lib/progress/progress-store";
 
 /** B covers A and is the usual choice, so screens show B until the learner picks a level. */
-export const DEFAULT_LEVEL: ExamLevel = "B";
+const DEFAULT_LEVEL: ExamLevel = "B";
 
-export interface IUseProgress {
+interface IUseProgress {
 	progress: IProgressState;
 	/** False on the server and during hydration, while `progress` is still the empty state. */
 	ready: boolean;

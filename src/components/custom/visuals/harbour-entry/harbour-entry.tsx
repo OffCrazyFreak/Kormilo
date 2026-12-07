@@ -18,7 +18,7 @@ import {
 
 const DURATION_SECONDS = 5;
 
-export interface IHarbourEntryProps {
+interface IHarbourEntryProps {
 	/** Which of the two cases is open first. */
 	scenario?: ScenarioId;
 	/** Question media: the harbour mouth and the boats only, with no names, rules or buttons. */

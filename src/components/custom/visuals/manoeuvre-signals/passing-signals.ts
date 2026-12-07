@@ -5,7 +5,7 @@ export type AheadAnswer = "agree" | "refuse";
 export const PASS_SIDES = ["starboard", "port"] as const;
 export const AHEAD_ANSWERS = ["agree", "refuse"] as const;
 
-export interface IAskSignal {
+interface IAskSignal {
 	buttonLabel: string;
 	marks: readonly SignalMark[];
 	meaning: string;
@@ -25,7 +25,7 @@ export const ASK_SIGNALS: Record<PassSide, IAskSignal> = {
 	},
 };
 
-export interface IAheadAnswer {
+interface IAheadAnswer {
 	buttonLabel: string;
 	marks: readonly SignalMark[];
 	meaning: string;

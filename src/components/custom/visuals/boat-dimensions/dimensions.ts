@@ -2,7 +2,7 @@ export const DIMENSION_IDS = ["duljina", "sirina", "visina", "gaz"] as const;
 
 export type DimensionId = (typeof DIMENSION_IDS)[number];
 
-export interface IDimension {
+interface IDimension {
 	name: string;
 	/** What it measures, as in the lesson. */
 	meaning: string;

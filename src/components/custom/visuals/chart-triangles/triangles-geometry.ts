@@ -28,7 +28,7 @@ export function toPoints(points: IPoint[]): string {
 	return points.map((point) => `${point.x},${point.y}`).join(" ");
 }
 
-export interface ILayout {
+interface ILayout {
 	/** Points from the rose centre towards the course line. */
 	away: IPoint;
 	start: IPoint;

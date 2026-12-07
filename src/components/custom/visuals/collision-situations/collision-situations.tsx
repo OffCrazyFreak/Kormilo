@@ -21,7 +21,7 @@ const OWN_ROLES = ["give-way", "stand-on"] as const;
 
 type SituationId = (typeof SITUATIONS)[number];
 
-export interface ICollisionSituationsProps {
+interface ICollisionSituationsProps {
 	situation?: SituationId;
 	/** "constant-bearing" shows the risk-of-collision picture instead of the rule scenarios. */
 	focus?: (typeof FOCUSES)[number];

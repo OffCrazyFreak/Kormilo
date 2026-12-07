@@ -11,7 +11,7 @@ interface IKeyframe {
 	heading: number;
 }
 
-export interface IHarbourVessel {
+interface IHarbourVessel {
 	name: string;
 	large: boolean;
 	givesWay: boolean;

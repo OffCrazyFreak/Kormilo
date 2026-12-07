@@ -1,13 +1,13 @@
 import type { IAttempt } from "@/lib/progress/progress-schema";
 
-export const RECENT_ANSWER_COUNT = 20;
+const RECENT_ANSWER_COUNT = 20;
 
 export interface IQuestionGroup {
 	id: string;
 	questionIds: readonly string[];
 }
 
-export interface IGroupAccuracy {
+interface IGroupAccuracy {
 	/** First attempts in this group, all time. */
 	answered: number;
 	/** Share correct over the most recent first attempts, or null with none yet. */
@@ -67,7 +67,7 @@ export function recentAccuracy(
 	return { answered: relevant.length, accuracy: correct / recent.length };
 }
 
-export interface IWeakGroup extends IGroupAccuracy {
+interface IWeakGroup extends IGroupAccuracy {
 	id: string;
 	accuracy: number;
 }

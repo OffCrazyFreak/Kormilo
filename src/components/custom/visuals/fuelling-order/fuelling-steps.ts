@@ -1,4 +1,4 @@
-export interface IFuellingStep {
+interface IFuellingStep {
 	/** The lesson's wording, word for word, without the bold markers. */
 	text: string;
 	/** Shown when the learner taps another step first; taken from the lesson and from Q031's explanation. */
@@ -52,7 +52,7 @@ export const FUELLING_STEPS: readonly IFuellingStep[] = [
 /** A fixed shuffle (indexes into FUELLING_STEPS), so server and browser render the same order. */
 export const SHUFFLED_ORDER: readonly number[] = [6, 2, 9, 0, 4, 8, 1, 5, 3, 7];
 
-export interface IBoardState {
+interface IBoardState {
 	motor: string;
 	passengers: string;
 }

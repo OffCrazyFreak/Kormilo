@@ -1,4 +1,4 @@
-export interface IBilgeStep {
+interface IBilgeStep {
 	label: string;
 	text: string;
 	blowerOn: boolean;

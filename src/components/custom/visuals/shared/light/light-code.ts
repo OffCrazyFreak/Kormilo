@@ -1,6 +1,6 @@
 export type LightColor = "white" | "red" | "green" | "yellow" | "blue";
 
-export type RhythmKind =
+type RhythmKind =
 	| "fixed"
 	| "flash"
 	| "long-flash"

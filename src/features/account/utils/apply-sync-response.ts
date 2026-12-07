@@ -16,7 +16,7 @@ import type {
 	IProgressState,
 } from "@/lib/progress/progress-schema";
 
-export interface ISyncExchange {
+interface ISyncExchange {
 	/** The local state the request was built from. */
 	sent: IProgressState;
 	request: ISyncRequest;
@@ -26,7 +26,7 @@ export interface ISyncExchange {
 	previous: ISyncBaseline | null;
 }
 
-export interface ISyncResult {
+interface ISyncResult {
 	progress: IProgressState;
 	baseline: ISyncBaseline;
 }

@@ -28,7 +28,7 @@ export function isRecurring(course: ICourse, id: string): boolean {
 const recurringLessonSlugs = new WeakMap<ICourse, Set<string>>();
 
 /** Slugs of the lessons that hold at least one question the examiners ask at (nearly) every exam. */
-export function getRecurringLessonSlugs(course: ICourse): Set<string> {
+function getRecurringLessonSlugs(course: ICourse): Set<string> {
 	let slugs = recurringLessonSlugs.get(course);
 
 	if (!slugs) {

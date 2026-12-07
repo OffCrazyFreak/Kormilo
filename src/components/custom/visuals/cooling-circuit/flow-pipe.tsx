@@ -5,7 +5,7 @@ import {
 	SIGNAL,
 } from "@/components/custom/visuals/shared/visual-palette";
 
-export type Water = "sea" | "fresh";
+type Water = "sea" | "fresh";
 
 const WATER_COLORS: Record<Water, { fill: string; dots: string }> = {
 	sea: { fill: "#bfe0fa", dots: PALETTE.ocean },

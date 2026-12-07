@@ -10,7 +10,7 @@ import {
 } from "@/features/account/utils/sync-schema";
 
 /** "fill": the account keeps what it has and local values fill its blanks; "set": the sent fields are the learner's new choice. */
-export function mergeProfileValues(
+function mergeProfileValues(
 	current: ISyncProfile,
 	{ mode, values }: ISyncRequest["profile"],
 ): ISyncProfile {

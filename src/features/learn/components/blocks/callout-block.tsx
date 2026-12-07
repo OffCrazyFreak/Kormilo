@@ -8,7 +8,7 @@ import {
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export type CalloutKind = "remember" | "warning" | "example" | "source-note";
+type CalloutKind = "remember" | "warning" | "example" | "source-note";
 
 interface ICalloutBlockProps {
 	kind: CalloutKind;

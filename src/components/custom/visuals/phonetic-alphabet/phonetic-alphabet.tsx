@@ -11,7 +11,7 @@ import {
 const MODES = ["letters", "drill"] as const;
 const DEFAULT_WORDS = ["Vis", "Hvar", "Krk", "Mljet", "Lastovo"];
 
-export interface IPhoneticAlphabetProps {
+interface IPhoneticAlphabetProps {
 	mode?: (typeof MODES)[number];
 	/** Words for the drill, usually island names. */
 	words?: string[];

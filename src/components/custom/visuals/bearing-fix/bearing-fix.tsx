@@ -15,7 +15,7 @@ import {
 
 const MODES = ["rule", "fix"] as const;
 
-export interface IBearingFixProps {
+interface IBearingFixProps {
 	/** "rule": the 45 and 90 degree rule on one lighthouse; "fix": two simultaneous bearings. */
 	mode?: (typeof MODES)[number];
 	/** Which worked example the rule uses: the lesson's (9 kn, 20 min) or question 033's (8 kn, 30 min). */

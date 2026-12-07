@@ -14,7 +14,7 @@ import {
 
 const KINDS = ["wind", "current"] as const;
 
-export interface IWindCurrentArrowsProps {
+interface IWindCurrentArrowsProps {
 	/** Direction the wind is named by, so the starting picture can match a question. */
 	wind?: Direction;
 	current?: Direction;

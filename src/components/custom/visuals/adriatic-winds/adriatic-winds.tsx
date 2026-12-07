@@ -21,7 +21,7 @@ import {
 const MODES = ["explore", "quiz"] as const;
 const SHOWS = ["signs", "day-cycle"] as const;
 
-export interface IAdriaticWindsProps {
+interface IAdriaticWindsProps {
 	mode?: (typeof MODES)[number];
 	highlight?: WindId;
 	/** Two winds side by side, e.g. bura and jugo. */

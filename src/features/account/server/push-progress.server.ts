@@ -26,8 +26,8 @@ import type {
 } from "@/features/account/utils/sync-schema";
 
 // A free account cannot grow without bound: past these counts new rows are ignored, far above anything a real learner produces.
-export const MAX_ATTEMPT_ROWS_PER_USER = 20_000;
-export const MAX_EXAM_ROWS_PER_USER = 500;
+const MAX_ATTEMPT_ROWS_PER_USER = 20_000;
+const MAX_EXAM_ROWS_PER_USER = 500;
 
 async function insertExamSessions(
 	db: AppDatabase,

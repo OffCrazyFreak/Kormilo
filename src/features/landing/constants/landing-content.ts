@@ -4,7 +4,7 @@
  * and points people to official sources.
  */
 
-export type Category = {
+type Category = {
 	code: "A" | "B";
 	minAge: number;
 	title: string;
@@ -34,7 +34,7 @@ export const categories: Category[] = [
 	},
 ];
 
-export type ProcedureStep = {
+type ProcedureStep = {
 	n: number;
 	title: string;
 	detail: string;
@@ -93,7 +93,7 @@ export const procedure: ProcedureStep[] = [
 	},
 ];
 
-export type Harbour = {
+type Harbour = {
 	name: string;
 	kind: "ministarstvo" | "kapetanija";
 };
@@ -111,7 +111,7 @@ export const harbours: Harbour[] = [
 	{ name: "Dubrovnik", kind: "kapetanija" },
 ];
 
-export type CostItem = {
+type CostItem = {
 	label: string;
 	range: string;
 	note: string;
@@ -131,7 +131,7 @@ export const costs: CostItem[] = [
 /** The day the facts on this page were last compared with official sources. */
 export const factsCheckedOn = "23.11.2026.";
 
-export type Pillar = {
+type Pillar = {
 	id: "ucenje" | "vjezbanje" | "ispit";
 	step: string;
 	name: string;
@@ -166,7 +166,7 @@ export const pillars: Pillar[] = [
 	},
 ];
 
-export type Badge = {
+type Badge = {
 	name: string;
 	detail: string;
 };
@@ -183,7 +183,7 @@ export const readiness = {
 	] satisfies Badge[],
 };
 
-export type Faq = {
+type Faq = {
 	q: string;
 	a: string;
 };

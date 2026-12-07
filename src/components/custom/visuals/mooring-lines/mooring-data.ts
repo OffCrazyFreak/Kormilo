@@ -20,7 +20,7 @@ export const LINE_COLORS = {
 	mooring: PALETTE.navy,
 } as const;
 
-export interface IMooringLegendItem {
+interface IMooringLegendItem {
 	name: string;
 	color: string;
 	text: string;

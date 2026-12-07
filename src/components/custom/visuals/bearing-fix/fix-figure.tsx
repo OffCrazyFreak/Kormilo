@@ -15,7 +15,7 @@ interface IFixFigureProps {
 const POSITION = { x: 190, y: 178 };
 
 /** True bearings from the boat to each object; 040 and 310 cross at 90 degrees, the best case. */
-export const FIX_OBJECTS = [
+const FIX_OBJECTS = [
 	{ name: "svjetionik", bearing: 40, distance: 150 },
 	{ name: "zvonik", bearing: 310, distance: 140 },
 ] as const;

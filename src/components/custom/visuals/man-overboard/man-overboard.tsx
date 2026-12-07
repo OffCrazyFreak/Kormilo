@@ -15,7 +15,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IManOverboardProps {
+interface IManOverboardProps {
 	side?: FallSide;
 	/** For questions: only the track and the positions, no step text. */
 	hideAnswer?: boolean;

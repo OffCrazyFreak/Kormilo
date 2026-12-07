@@ -4,7 +4,7 @@ export type PressureSystem = (typeof SYSTEMS)[number];
 export const TRENDS = ["raste", "pada", "nagli"] as const;
 export type PressureTrend = (typeof TRENDS)[number];
 
-export interface ISystemInfo {
+interface ISystemInfo {
 	name: string;
 	letter: "H" | "L";
 	pressure: string;
@@ -33,7 +33,7 @@ export const SYSTEM_INFO: Record<PressureSystem, ISystemInfo> = {
 	},
 };
 
-export interface IPoint {
+interface IPoint {
 	x: number;
 	y: number;
 }
@@ -50,7 +50,7 @@ function polar(angleDeg: number, radius: number): IPoint {
 	};
 }
 
-export interface ISpiralArrow {
+interface ISpiralArrow {
 	line: string;
 	head: string;
 }
