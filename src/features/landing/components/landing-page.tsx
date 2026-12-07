@@ -8,6 +8,7 @@ import HeroSection from "@/features/landing/components/sections/hero-section";
 import IntroSection from "@/features/landing/components/sections/intro-section";
 import PillarsSection from "@/features/landing/components/sections/pillars-section";
 import ProcedureSection from "@/features/landing/components/sections/procedure-section";
+import PwaSection from "@/features/landing/components/sections/pwa-section";
 import QuoteSection from "@/features/landing/components/sections/quote-section";
 import ReadinessSection from "@/features/landing/components/sections/readiness-section";
 import Moon from "@/features/landing/components/sky/moon";
@@ -44,6 +45,7 @@ export default function LandingPage() {
 			<PillarsSection reduce={reduce} />
 			<ReadinessSection reduce={reduce} />
 			<FreeSection reduce={reduce} />
+			<PwaSection reduce={reduce} />
 			{/* Without the scroll-driven sky these sections need their own night background for their light text. */}
 			<div style={reduce ? { background: NIGHT } : undefined}>
 				<QuoteSection />

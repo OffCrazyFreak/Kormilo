@@ -4,7 +4,165 @@ import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+import { VitePWA } from "vite-plugin-pwa";
+
+// The plugin finds the output folder from the last config it saw, which is the server build here, and so skips the worker; this builds it after the client build instead.
+const pwaPlugins = VitePWA({
+	strategies: "injectManifest",
+	srcDir: "src/sw",
+	filename: "sw.ts",
+	outDir: "dist/client",
+	// A deploy waits for the reload the app offers; the app registers the worker itself.
+	registerType: "prompt",
+	injectRegister: false,
+	// The app is rendered on the server, so there is no index.html to precache; the offline page is fetched when the worker installs.
+	injectManifest: {
+		globPatterns: ["assets/**/*.{js,css,woff2}", "favicon.*"],
+		additionalManifestEntries: [
+			{ url: "/offline", revision: Date.now().toString() },
+		],
+	},
+	manifest: {
+		name: "eInstruktor: priprema za ispit za voditelja brodice",
+		short_name: "eInstruktor",
+		description:
+			"Besplatna priprema za ispit za voditelja brodice A i B kategorije: lekcije, vježba, probni ispit i usmeni ispit.",
+		id: "/",
+		start_url: "/pocetna",
+		scope: "/",
+		display: "standalone",
+		lang: "hr",
+		dir: "ltr",
+		// Navy matches the iOS launch screens and Chrome's own splash; the theme colour is the app background, so the title bar blends in.
+		background_color: "#002c78",
+		theme_color: "#f6fafe",
+		categories: ["education"],
+		icons: [
+			{
+				src: "/brand/icons/icon-192.png",
+				sizes: "192x192",
+				type: "image/png",
+				purpose: "any",
+			},
+			{
+				src: "/brand/icons/icon-512.png",
+				sizes: "512x512",
+				type: "image/png",
+				purpose: "any",
+			},
+			{
+				src: "/brand/icons/icon-maskable-192.png",
+				sizes: "192x192",
+				type: "image/png",
+				purpose: "maskable",
+			},
+			{
+				src: "/brand/icons/icon-maskable-512.png",
+				sizes: "512x512",
+				type: "image/png",
+				purpose: "maskable",
+			},
+		],
+		screenshots: [
+			{
+				src: "/screenshots/screenshot-narrow.png",
+				sizes: "390x844",
+				type: "image/png",
+				form_factor: "narrow",
+				label: "Lekcije na mobitelu",
+			},
+			{
+				src: "/screenshots/screenshot-wide.png",
+				sizes: "1920x1080",
+				type: "image/png",
+				form_factor: "wide",
+				label: "Lekcije na računalu",
+			},
+		],
+		shortcuts: [
+			{
+				name: "Učenje",
+				short_name: "Učenje",
+				description: "Lekcije po područjima",
+				url: "/ucenje",
+				icons: [
+					{
+						src: "/brand/shortcuts/ucenje.png",
+						sizes: "192x192",
+						type: "image/png",
+						purpose: "maskable",
+					},
+					{
+						src: "/brand/shortcuts/ucenje-any.png",
+						sizes: "192x192",
+						type: "image/png",
+						purpose: "any",
+					},
+				],
+			},
+			{
+				name: "Vježba",
+				short_name: "Vježba",
+				description: "Pitanja i usmeni ispit",
+				url: "/vjezba",
+				icons: [
+					{
+						src: "/brand/shortcuts/vjezba.png",
+						sizes: "192x192",
+						type: "image/png",
+						purpose: "maskable",
+					},
+					{
+						src: "/brand/shortcuts/vjezba-any.png",
+						sizes: "192x192",
+						type: "image/png",
+						purpose: "any",
+					},
+				],
+			},
+			{
+				name: "Ispit",
+				short_name: "Ispit",
+				description: "Probni ispit",
+				url: "/ispit",
+				icons: [
+					{
+						src: "/brand/shortcuts/ispit.png",
+						sizes: "192x192",
+						type: "image/png",
+						purpose: "maskable",
+					},
+					{
+						src: "/brand/shortcuts/ispit-any.png",
+						sizes: "192x192",
+						type: "image/png",
+						purpose: "any",
+					},
+				],
+			},
+		],
+		// Keeps the shortcut's url in an open window instead of opening a second one.
+		launch_handler: { client_mode: "navigate-existing" },
+	},
+	devOptions: { enabled: false },
+});
+const pwaApi = pwaPlugins.find((plugin) => plugin.api)?.api;
+
+function buildServiceWorker(): Plugin {
+	return {
+		name: "build-service-worker",
+		apply: "build",
+		applyToEnvironment: (environment) => environment.name === "client",
+		closeBundle: {
+			sequential: true,
+			order: "post",
+			async handler() {
+				await pwaApi?.generateSW();
+			},
+		},
+	};
+}
 
 const config = defineConfig({
 	resolve: { tsconfigPaths: true },
@@ -16,6 +174,8 @@ const config = defineConfig({
 		tanstackStart(),
 		viteReact(),
 		babel({ presets: [reactCompilerPreset()] }),
+		...pwaPlugins,
+		buildServiceWorker(),
 	],
 });
 

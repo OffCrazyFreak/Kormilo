@@ -37,7 +37,7 @@ Turso credentials in `.env.local` do nothing on their own, so `pnpm dev` and `pn
 | `pnpm dev:login` | Signs the demo learner in locally without Google and prints a session cookie; refuses any database but a local file |
 | `pnpm local:setup` | First start on a fresh clone: `.env.local`, secret and `local.db` |
 | `pnpm build` / `pnpm preview` | Production build into `dist/` and a local preview of it on port 3000 with `DB_MODE=local` unless set |
-| `pnpm check` | Biome and `tsc --noEmit`; the gate before every PR and in CI |
+| `pnpm check` | Biome, `tsc --noEmit` and `tsc -p src/sw` (the service worker); the gate before every PR and in CI |
 | `pnpm lint` / `pnpm format` | Biome lint alone, or Biome format that writes its fixes |
 | `pnpm db:seed` | Apply the migrations in `drizzle/` to `local.db`; `--demo` adds a demo learner. Refuses any database but a local file |
 | `pnpm db:push` | Apply `src/db/schema/` to the selected database without a migration, for quick local experiments |

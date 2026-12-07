@@ -9,9 +9,12 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { type ReactNode, useEffect } from "react";
 import TanStackQueryDevtools from "@/components/custom/devtools/query-devtools-plugin";
 import BackToTopButton from "@/components/custom/layout/back-to-top-button";
+import RequestPersistentStorage from "@/components/custom/pwa/request-persistent-storage";
+import ServiceWorkerRegistration from "@/components/custom/pwa/service-worker-registration";
 import AnalyticsBridge from "@/lib/analytics/analytics-bridge";
 import { authConfigQueryOptions } from "@/lib/auth/auth-config.functions";
 import AuthStatusProvider from "@/lib/auth/auth-status-provider";
+import { iosStartupImages } from "@/lib/pwa/ios-startup-images";
 import appCss from "@/styles.css?url";
 
 interface IRouterContext {
@@ -24,6 +27,9 @@ interface IRootDocumentProps {
 
 const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem('theme');var mode=(stored==='light'||stored==='dark'||stored==='auto')?stored:'auto';var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=mode==='auto'?(prefersDark?'dark':'light'):mode;var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(resolved);if(mode==='auto'){root.removeAttribute('data-theme')}else{root.setAttribute('data-theme',mode)}root.style.colorScheme=resolved;}catch(e){}})();`;
 
+// Chrome fires beforeinstallprompt before hydration and never again, so the event is kept on window for the install store to adopt.
+const INSTALL_CAPTURE_SCRIPT = `window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installPrompt=e;});`;
+
 // Netlify's live-site HTML processing inserts a comment and a line break at the start of <head>. React finds that stray text in <head>, throws error #418 and renders the whole page again in the browser, so the nodes are removed before hydration. Only whitespace and Netlify comments go, nothing React rendered.
 const HEAD_CLEANUP_SCRIPT = `(function(){var head=document.head;for(var node=head.firstChild,next;node;node=next){next=node.nextSibling;var isNetlifyComment=node.nodeType===8&&/netlify/i.test(node.nodeValue||'');var isBlankText=node.nodeType===3&&!(node.nodeValue||'').trim();if(isNetlifyComment||isBlankText){head.removeChild(node)}}})();`;
 
@@ -35,7 +41,25 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 			},
 			{
 				name: "viewport",
-				content: "width=device-width, initial-scale=1",
+				// viewport-fit=cover makes env(safe-area-inset-*) work; the keyboard resizes the page, so fixed bars move up instead of hiding behind it (iOS Safari ignores that).
+				content:
+					"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content",
+			},
+			{
+				name: "theme-color",
+				content: "#f6fafe",
+				media: "(prefers-color-scheme: light)",
+			},
+			{
+				name: "theme-color",
+				content: "#04122a",
+				media: "(prefers-color-scheme: dark)",
+			},
+			{ name: "apple-mobile-web-app-capable", content: "yes" },
+			{ name: "apple-mobile-web-app-title", content: "eInstruktor" },
+			{
+				name: "apple-mobile-web-app-status-bar-style",
+				content: "default",
 			},
 			{
 				title: "eInstruktor",
@@ -48,6 +72,17 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 			},
 			{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
 			{ rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+			{
+				rel: "apple-touch-icon",
+				href: "/brand/icons/apple-touch-icon-180.png",
+				sizes: "180x180",
+			},
+			{ rel: "manifest", href: "/manifest.webmanifest" },
+			...iosStartupImages.map((image) => ({
+				rel: "apple-touch-startup-image",
+				href: image.url,
+				media: image.media,
+			})),
 		],
 	}),
 	// Cached for the whole visit, so client navigations never call the server for it again.
@@ -80,6 +115,8 @@ function RootDocument({ children }: IRootDocumentProps) {
 			<head>
 				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: runs before hydration, see HEAD_CLEANUP_SCRIPT */}
 				<script dangerouslySetInnerHTML={{ __html: HEAD_CLEANUP_SCRIPT }} />
+				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: must run before hydration, see INSTALL_CAPTURE_SCRIPT */}
+				<script dangerouslySetInnerHTML={{ __html: INSTALL_CAPTURE_SCRIPT }} />
 				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: inline theme script must run before hydration to prevent a flash of the wrong theme */}
 				<script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
 				<HeadContent />
@@ -89,6 +126,8 @@ function RootDocument({ children }: IRootDocumentProps) {
 					<AnalyticsBridge />
 					{children}
 					<BackToTopButton />
+					<ServiceWorkerRegistration />
+					<RequestPersistentStorage />
 				</AuthStatusProvider>
 				<TanStackDevtools
 					config={{

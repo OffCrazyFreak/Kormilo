@@ -1,0 +1,100 @@
+import { CacheableResponsePlugin } from "workbox-cacheable-response";
+import { clientsClaim } from "workbox-core";
+import { ExpirationPlugin } from "workbox-expiration";
+import {
+	cleanupOutdatedCaches,
+	matchPrecache,
+	precacheAndRoute,
+} from "workbox-precaching";
+import { registerRoute, setCatchHandler } from "workbox-routing";
+import {
+	NetworkFirst,
+	NetworkOnly,
+	StaleWhileRevalidate,
+} from "workbox-strategies";
+
+declare const self: ServiceWorkerGlobalScope & {
+	__WB_MANIFEST: { url: string; revision: string | null }[];
+};
+
+const OFFLINE_PAGE_PATH = "/offline";
+const DAY_SECONDS = 24 * 60 * 60;
+const PAGES_CACHE = "pages";
+
+// Signed-in pages carry the viewer's name and email in their HTML, so they are never kept.
+const PRIVATE_PATHS = ["/racun"];
+
+// Off, so a deploy waits for the reload the app offers and the old worker keeps serving the chunks open tabs ask for.
+self.addEventListener("message", (event) => {
+	if (event.data?.type === "SKIP_WAITING") {
+		void self.skipWaiting();
+	}
+});
+
+// Cached pages point at the previous build's chunks, which the new precache drops, so they go when a new worker takes over.
+self.addEventListener("activate", (event) => {
+	event.waitUntil(caches.delete(PAGES_CACHE));
+});
+
+clientsClaim();
+cleanupOutdatedCaches();
+precacheAndRoute(self.__WB_MANIFEST);
+
+// Account sync and server functions never touch Cache Storage: private data stays out of it.
+registerRoute(
+	({ url, sameOrigin }) =>
+		sameOrigin &&
+		(url.pathname.startsWith("/_serverFn/") ||
+			url.pathname.startsWith("/api/")),
+	new NetworkOnly(),
+);
+
+// Pages the learner has opened stay readable offline; online they are always fetched fresh.
+registerRoute(
+	({ request, sameOrigin }) => sameOrigin && request.mode === "navigate",
+	new NetworkFirst({
+		cacheName: PAGES_CACHE,
+		networkTimeoutSeconds: 4,
+		plugins: [
+			{
+				cacheWillUpdate: async ({ request, response }) =>
+					PRIVATE_PATHS.some((path) =>
+						new URL(request.url).pathname.startsWith(path),
+					)
+						? null
+						: response,
+			},
+			new CacheableResponsePlugin({ statuses: [200] }),
+			new ExpirationPlugin({ maxEntries: 40, maxAgeSeconds: 7 * DAY_SECONDS }),
+		],
+	}),
+);
+
+registerRoute(
+	({ request, sameOrigin }) =>
+		sameOrigin &&
+		(request.destination === "image" || request.destination === "font"),
+	new StaleWhileRevalidate({
+		cacheName: "static",
+		plugins: [
+			new CacheableResponsePlugin({ statuses: [200] }),
+			new ExpirationPlugin({
+				maxEntries: 80,
+				maxAgeSeconds: 30 * DAY_SECONDS,
+			}),
+		],
+	}),
+);
+
+// A page that is neither online nor opened before gets the offline page.
+setCatchHandler(async ({ request }) => {
+	if (request.destination === "document") {
+		const offline = await matchPrecache(OFFLINE_PAGE_PATH);
+
+		if (offline) {
+			return offline;
+		}
+	}
+
+	return Response.error();
+});

@@ -9,11 +9,19 @@ const THRESHOLD_PX = 600;
 
 const LABEL = "Natrag na vrh";
 
-/** A fixed bar along the bottom (the tab bar, a question action bar) is marked with data-bottom-bar; the button sits above it. */
+/** A fixed bar along the bottom (the tab bar, a question action bar, the install banner) is marked with data-bottom-bar; the button sits above the highest one. */
 function bottomBarHeight(): number {
-	const bar = document.querySelector("[data-bottom-bar]");
+	let height = 0;
 
-	return bar ? Math.round(bar.getBoundingClientRect().height) : 0;
+	for (const bar of document.querySelectorAll("[data-bottom-bar]")) {
+		const rect = bar.getBoundingClientRect();
+
+		if (rect.height > 0) {
+			height = Math.max(height, Math.round(window.innerHeight - rect.top));
+		}
+	}
+
+	return height;
 }
 
 /** Mounted once in the root, so every page has it; it only shows after a long scroll. */
@@ -38,7 +46,12 @@ export default function BackToTopButton() {
 		window.addEventListener("scroll", onScroll, { passive: true });
 		window.addEventListener("resize", onScroll);
 
+		// A bottom bar such as the install banner can appear or go while the page is idle.
+		const observer = new MutationObserver(onScroll);
+		observer.observe(document.body, { childList: true, subtree: true });
+
 		return () => {
+			observer.disconnect();
 			cancelAnimationFrame(frame);
 			window.removeEventListener("scroll", onScroll);
 			window.removeEventListener("resize", onScroll);
