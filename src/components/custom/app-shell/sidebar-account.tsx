@@ -1,0 +1,82 @@
+import { ChevronsUpDown, UserRound } from "lucide-react";
+import AccountAvatar from "@/components/custom/app-shell/account-avatar";
+import AccountMenuContent from "@/components/custom/app-shell/account-menu-content";
+import {
+	DropdownMenu,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
+import { Skeleton } from "@/components/ui/skeleton";
+import signInWithGoogle from "@/lib/auth/sign-in-with-google";
+import useAuthStatus from "@/lib/auth/use-auth-status";
+
+const AVATAR =
+	"grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-sidebar-accent text-sidebar-accent-foreground";
+
+/** Sign-in for an anonymous learner, the account menu once signed in; nothing while sign-in is off. */
+export default function SidebarAccount() {
+	const { googleSignIn, viewer } = useAuthStatus();
+
+	if (viewer.status === "loading") {
+		return (
+			<SidebarMenuItem>
+				<Skeleton className="h-12 w-full rounded-md" />
+			</SidebarMenuItem>
+		);
+	}
+
+	if (viewer.status === "anonymous") {
+		if (!googleSignIn) {
+			return null;
+		}
+
+		return (
+			<SidebarMenuItem>
+				<SidebarMenuButton
+					size="lg"
+					tooltip="Prijava Googleom"
+					onClick={() => signInWithGoogle()}
+				>
+					<span className={AVATAR}>
+						<UserRound className="size-4" aria-hidden="true" />
+					</span>
+					<span className="grid flex-1 text-left leading-tight">
+						<span className="truncate font-semibold">Prijava Googleom</span>
+						<span className="truncate text-xs text-sidebar-foreground/70">
+							Spremi napredak na račun
+						</span>
+					</span>
+				</SidebarMenuButton>
+			</SidebarMenuItem>
+		);
+	}
+
+	const { user } = viewer;
+
+	return (
+		<SidebarMenuItem>
+			<DropdownMenu>
+				<DropdownMenuTrigger asChild>
+					<SidebarMenuButton
+						size="lg"
+						tooltip={`Račun: ${user.name}`}
+						aria-label={`Račun: ${user.name}`}
+					>
+						<span className={AVATAR}>
+							<AccountAvatar user={user} />
+						</span>
+						<span className="grid flex-1 text-left leading-tight">
+							<span className="truncate font-semibold">{user.name}</span>
+							<span className="truncate text-xs text-sidebar-foreground/70">
+								{user.email}
+							</span>
+						</span>
+						<ChevronsUpDown aria-hidden="true" className="ml-auto" />
+					</SidebarMenuButton>
+				</DropdownMenuTrigger>
+
+				<AccountMenuContent user={user} side="right" />
+			</DropdownMenu>
+		</SidebarMenuItem>
+	);
+}

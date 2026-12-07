@@ -61,7 +61,7 @@ export default function InstallBanner({
 					"fixed inset-x-0 z-[45] p-4 md:inset-x-auto md:right-4 md:max-w-sm",
 					// The tab bar shows below lg, so the banner stays above it until then.
 					aboveTabBar
-						? "bottom-[calc(3.5rem+1px+env(safe-area-inset-bottom))] lg:bottom-0"
+						? "bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] lg:bottom-0"
 						: "bottom-[env(safe-area-inset-bottom)] md:bottom-0",
 				)}
 			>

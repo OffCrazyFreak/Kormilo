@@ -1,3 +1,6 @@
+import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar-offset";
+import { cn } from "@/lib/utils";
+
 interface IReadingProgressProps {
 	/** How far the lesson is read, 0 to 1. */
 	percent: number;
@@ -12,7 +15,10 @@ export default function ReadingProgress({ percent }: IReadingProgressProps) {
 			aria-valuemin={0}
 			aria-valuemax={100}
 			aria-valuenow={Math.round(percent * 100)}
-			className="fixed inset-x-0 top-0 z-40 h-1 bg-tint pt-[env(safe-area-inset-top)] lg:left-24 dark:bg-accent"
+			className={cn(
+				"fixed inset-x-0 top-0 z-40 h-1 bg-tint pt-[env(safe-area-inset-top)] dark:bg-accent",
+				SIDEBAR_OFFSET_CLASS,
+			)}
 		>
 			<div
 				className="h-full origin-left bg-[#00aef3]"

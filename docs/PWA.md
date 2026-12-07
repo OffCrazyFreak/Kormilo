@@ -8,7 +8,7 @@ eInstruktor installs to the home screen or desktop and keeps working without sig
 | --- | --- |
 | Manifest | built by vite-plugin-pwa from `vite.config.ts`, served at `/manifest.webmanifest` |
 | Start page | `/pocetna`, scope `/`, `display: standalone`, `lang: hr`, no orientation lock |
-| Colours | `background_color` navy `#002c78` (matches the iOS launch screens), `theme_color` `#04122a` (the dark app background, because an installed app takes the system bar colour from the manifest alone and cannot follow the theme; the page head still has a light and a dark `theme-color`) |
+| Colours | `background_color` navy `#002c78` (matches the iOS launch screens), `theme_color` `#04122a` (the dark app background, because an installed app takes the system bar colour from the manifest alone and cannot follow the theme; the page head still has a light and a dark `theme-color`). The bars along the screen edge (bottom tabs, exam and practice action bars) use the page background, so the system bar next to them has the same colour as the bar |
 | Worker source | `src/sw/sw.ts`, type-checked on its own with `tsc -p src/sw` (the DOM and WebWorker types clash, so the root `tsconfig.json` excludes it) |
 | Worker active in | production builds only; `registerType: "prompt"`, so a deploy waits for the learner's "Osvježi" |
 | Page head | `viewport-fit=cover` and `interactive-widget=resizes-content` (as the owner's other app), so `env(safe-area-inset-*)` works; `body` pads the left and right insets for landscape phones |
@@ -40,7 +40,7 @@ The worker precaches the hashed files in `assets/` and the favicons (about 2.8 M
 | `canPromoteInstall` | an install is possible at all, prompt or browser menu | the landing section |
 | `showUnsupportedNotice` | no install route (Firefox on a computer, in-app browsers) | the landing card, which then names another browser |
 
-- `install-banner.tsx`: a dismissible floating banner. It is a card at the bottom right from `md` (full width below). In the app layout it stays above the tab bar until `lg`, where the tab bar goes; on the site layout it sits at the bottom edge. It is not mounted on full-screen routes (lesson, practice, exam). Closing it snoozes it for 7 days (`src/lib/pwa/install-banner-snooze.ts`, localStorage key `einstruktor:install-banner-dismissed-at`). It carries `data-bottom-bar`, so the back to top button sits above it.
+- `install-banner.tsx`: a dismissible floating banner. It is a card at the bottom right from `md` (full width below). In the app layout it stays above the bottom bar until `lg`, where the bottom bar goes; on the site layout it sits at the bottom edge. It is not mounted on full-screen routes (lesson, practice, exam). Closing it snoozes it for 7 days (`src/lib/pwa/install-banner-snooze.ts`, localStorage key `einstruktor:install-banner-dismissed-at`). It carries `data-bottom-bar`, so the back to top button sits above it.
 - `install-card.tsx` with `permanent`: the landing card; `install-perk.tsx`: the landing row "Instaliraj kao aplikaciju". Both live in `src/features/landing/components/sections/pwa-section.tsx`.
 - `install-instructions-sheet.tsx`: manual steps in a bottom sheet, one list each for iOS, macOS Safari, Android and desktop.
 - `install-copy.ts`: all install wording in one place, so the banner, card and sheet cannot contradict each other.

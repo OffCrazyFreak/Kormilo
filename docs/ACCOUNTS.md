@@ -19,7 +19,7 @@ Local development runs without `.env.local` ([DEVELOPMENT.md](./DEVELOPMENT.md))
 
 ## Top bar account menu
 
-`AccountMenu` (`src/components/custom/app-shell/`) shows a round "Prijava Googleom" button when signed out, a placeholder of the same size while the session loads, and for a signed-in learner the Google picture (or the first letter) opening a menu with the name and email, Napredak, Račun and Odjava. `useSignOut()` signs out, leaves `/racun` for `/napredak` and invalidates the router. Local progress stays in the browser after sign-out. The landing and legal pages use the site `Header`, which shows a "Prijava" button to a signed-out learner and the same `AccountMenu` to a signed-in one.
+`AccountMenu` (`src/components/custom/app-shell/`) shows a round "Prijava Googleom" button when signed out, a placeholder of the same size while the session loads, and for a signed-in learner the Google picture (or the first letter) opening a menu with the name and email, Račun and Odjava (the menu body is `AccountMenuContent`, shared with the sidebar footer). `useSignOut()` signs out, leaves `/racun` for `/napredak` and invalidates the router. Local progress stays in the browser after sign-out. The landing and legal pages use the site `Header`, which shows a "Prijava" button to a signed-out learner and the same `AccountMenu` to a signed-in one.
 
 ## Login nudge
 

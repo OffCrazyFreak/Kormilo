@@ -1,5 +1,7 @@
 import { ChevronLeft, ChevronRight, LayoutGrid, Send } from "lucide-react";
+import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar-offset";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface IExamActionBarProps {
 	isFirst: boolean;
@@ -21,7 +23,10 @@ export default function ExamActionBar({
 	return (
 		<div
 			data-bottom-bar
-			className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:left-24"
+			className={cn(
+				"fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)]",
+				SIDEBAR_OFFSET_CLASS,
+			)}
 		>
 			<div className="mx-auto flex max-w-4xl items-center gap-2 px-4 py-3">
 				<Button

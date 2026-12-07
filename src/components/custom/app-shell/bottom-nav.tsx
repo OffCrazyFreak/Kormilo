@@ -1,25 +1,40 @@
 import { Link } from "@tanstack/react-router";
-import { APP_NAV_ITEMS } from "@/components/custom/app-shell/app-nav-items";
+import { BOTTOM_NAV_ITEMS } from "@/components/custom/app-shell/app-nav-items";
 
+const CENTER = "/pocetna";
+
+/** Phones: five tabs on the page background, the colour the theme colour and the system bar below it use, with with Početna in the middle, inside a ring, so the way back to the start is the easiest to hit. */
 export default function BottomNav() {
 	return (
 		<nav
 			aria-label="Glavna navigacija"
 			data-bottom-bar
-			className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md [view-transition-name:bottom-nav] lg:hidden"
+			className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] [view-transition-name:bottom-nav] lg:hidden"
 		>
 			<ul className="mx-auto grid max-w-xl grid-cols-5 gap-1 px-1">
-				{APP_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+				{BOTTOM_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
 					<li key={to}>
 						<Link
 							to={to}
-							className="group relative flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[0.72rem] font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 data-[status=active]:text-primary"
+							className="group relative flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl text-[0.72rem] font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 data-[status=active]:font-semibold data-[status=active]:text-foreground"
 						>
-							<span
-								aria-hidden="true"
-								className="absolute top-0 h-0.5 w-8 rounded-full bg-transparent group-data-[status=active]:bg-[#00aef3]"
-							/>
-							<Icon className="size-5" aria-hidden="true" />
+							{to !== CENTER && (
+								<span
+									aria-hidden="true"
+									className="absolute top-0 h-[3px] w-7 rounded-b-full bg-transparent group-data-[status=active]:bg-[#00aef3]"
+								/>
+							)}
+
+							{to === CENTER ? (
+								<span className="grid size-10 place-items-center rounded-full border-2 border-border transition-colors group-data-[status=active]:border-[#00aef3] group-data-[status=active]:bg-tint group-data-[status=active]:text-[#00aef3] dark:group-data-[status=active]:bg-accent">
+									<Icon className="size-5" aria-hidden="true" />
+								</span>
+							) : (
+								<Icon
+									className="size-5 group-data-[status=active]:text-[#00aef3]"
+									aria-hidden="true"
+								/>
+							)}
 							{label}
 						</Link>
 					</li>
