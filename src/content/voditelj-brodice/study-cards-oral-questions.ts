@@ -129,9 +129,9 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Kako pravilno javljaš opasnost radiom?",
 		answer:
-			"MAYDAY šalješ samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti, na primjer i kad čovjek padne u more. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.\nMAYDAY RELAY šalješ kad primijetiš tuđu pogibelj, a plovilo u nevolji se samo ne može javiti. Dok traje akcija, postaja koja je vodi traži tišinu s SEELONCE MAYDAY, a ukida je s SEELONCE FEENEE.\nPrimjer: MAYDAY, MAYDAY, MAYDAY. Ovdje brodica Galeb, Galeb, Galeb, pozivni znak Nove Najn Alfa Biso Tu Okto Eit Una Uan Sete Seven. MAYDAY, brodica Galeb, 9A2817. Pozicija 43 stupnja 20 minuta sjever, 016 stupnjeva 18 minuta istok. Požar u prostoru motora, ne možemo ga ugasiti. Trebamo hitnu pomoć. Na brodici su četiri osobe. Prijem.",
+			"MAYDAY šalješ samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti, na primjer kad čovjek padne u more i ne možeš ga odmah izvući. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.\nMAYDAY RELAY šalješ kad primijetiš tuđu pogibelj, a plovilo u nevolji se samo ne može javiti. Dok traje akcija, postaja koja je vodi traži tišinu s SEELONCE MAYDAY, a ukida je s SEELONCE FEENEE.\nPrimjer: MAYDAY, MAYDAY, MAYDAY. Ovdje brodica Galeb, Galeb, Galeb, pozivni znak Nove Najn Alfa Biso Tu Okto Eit Una Uan Sete Seven. MAYDAY, brodica Galeb, 9A2817. Pozicija 43 stupnja 20 minuta sjever, 016 stupnjeva 18 minuta istok. Požar u prostoru motora, ne možemo ga ugasiti. Trebamo hitnu pomoć. Na brodici su četiri osobe. Prijem.",
 		correction:
-			"Čovjek u moru je u neposrednoj opasnosti, pa se javlja MAYDAY, a ne PAN PAN.",
+			"Čovjek u moru: ako ga ne možeš odmah izvući ili mu prijeti opasnost po život, javi MAYDAY. PAN PAN je kad je osoba spašena ili je stanje pod kontrolom. Ako se pogorša, prijeđi na MAYDAY.",
 		ref: "Usmeni 12",
 		source: "qa-doc-question",
 	},
@@ -216,7 +216,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Pročitaj ime otoka, ali pomoću međunarodne tablice sricanja slova",
 		answer:
-			"Sričeš po međunarodnoj tablici: A Alfa, B Bravo, C Čarli, D Delta, E Eko, F Fokstrot, G Golf, H Hotel, I Indija, J Džulijet, K Kilo, L Lima, M Majk, N November, O Oskar, P Papa, Q Kebek, R Romio, S Siera, T Tango, U Juniform, V Viktor, W Viski, X Iksrej, Y Jenki, Z Zulu.\nOtok Vis: Viktor, Indija, Siera.\nČ, Ć, Đ, Š i Ž nema u tablici: sriči osnovno slovo i po potrebi reci da ima kvačicu.",
+			"Sričeš po međunarodnoj tablici: A Alfa, B Bravo, C Charlie, D Delta, E Echo, F Foxtrot, G Golf, H Hotel, I India, J Juliett, K Kilo, L Lima, M Mike, N November, O Oscar, P Papa, Q Quebec, R Romeo, S Sierra, T Tango, U Uniform, V Victor, W Whiskey, X X-ray, Y Yankee, Z Zulu.\nOtok Vis: Victor, India, Sierra.\nČ, Ć, Đ, Š i Ž nema u tablici: sriči osnovno slovo i po potrebi reci da ima kvačicu.",
 		ref: "Usmeni 20",
 		source: "qa-doc-question",
 	},
