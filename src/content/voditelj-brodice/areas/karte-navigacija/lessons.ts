@@ -316,10 +316,25 @@ const lessons: ILesson[] = [
 					"**Kurs s karte očitaš s dva trokuta.** Jednim pokriješ crtu kursa od polazne do dolazne točke. Drugim ga kliziš, bez okretanja, dok rub ne prođe kroz središte najbliže ruže. Na rubu ruže očitaš kut.\n\nDa ne pogriješiš za 180°, zamisli pramac u središtu ruže okrenut kamo ploviš.",
 			},
 			{
+				type: "visual",
+				level: "common",
+				visual: "chart-triangles",
+				caption: "Klizi prvi trokut uz drugi, bez okretanja, do središta ruže.",
+				props: { course: 70 },
+			},
+			{
 				type: "text",
 				level: "common",
 				markdown:
 					"**Vjetar** se imenuje po smjeru **odakle puše**, a **struja** po smjeru **kamo teče**. Sjeverni vjetar dolazi sa sjevera, a sjeverna struja ide prema sjeveru.\n\nVjetar ili struja u pramac usporavaju te, u krmu ubrzavaju, a s boka te zanose u stranu.",
+			},
+			{
+				type: "visual",
+				level: "common",
+				visual: "wind-current-arrows",
+				caption:
+					"Isprobaj smjerove: vjetar se imenuje odakle puše, a struja kamo teče.",
+				props: { wind: "N", current: "N" },
 			},
 			{
 				type: "example",
@@ -446,6 +461,13 @@ const lessons: ILesson[] = [
 					"Uz obalu poziciju dobiješ iz objekata koje vidiš i koji su ucrtani na karti: svjetionik, rt, zvonik.\n\n**Istovremeno opažanje:** izmjeriš azimute na dva ili više objekata u isto vrijeme. Svaki azimut ucrtaš kao crtu od objekta. Tamo gdje se crte sijeku, tu si.",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "bearing-fix",
+				caption: "Dva azimuta, jedno sjecište.",
+				props: { mode: "fix" },
+			},
+			{
 				type: "remember",
 				level: "B",
 				title: "Da pozicija bude dobra",
@@ -467,6 +489,13 @@ const lessons: ILesson[] = [
 				title: "Pravilo 45° i 90°",
 				markdown:
 					"Svjetionik je u 14:00 pod pramčanim kutom 45°. U 14:20 je točno po boku (90°). Ploviš 9 čvorova.\n\nZa 20 minuta, trećinu sata, prešao si 9 x 1/3 = 3 NM. Toliko si udaljen od svjetionika kad je po boku: **3 NM**.",
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "bearing-fix",
+				caption: "Pomakni brodicu od 45° do 90°.",
+				props: { mode: "rule" },
 			},
 			{
 				type: "text",

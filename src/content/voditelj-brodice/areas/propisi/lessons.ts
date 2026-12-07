@@ -573,6 +573,13 @@ const lessons: ILesson[] = [
 					"**Gorivo:** propis koji danas vrijedi ne traži da putnici siđu, ali to je dobra praksa: prije točenja iskrcaj putnike i ukrcaj ih tek kad je gorivo natočeno.\n\n**Na ulazu u luku:** plovila duljine do **20 m** moraju se u luci i u polukrugu od **1 NM** od ulaza u luku sklanjati s puta većim plovilima (NN 52/25, čl. 46. st. 1). Plovila koja uplovljavaju ne smiju ometati ona koja isplovljavaju (čl. 46. st. 2). Prednost dakle ima plovilo koje izlazi iz luke, osim što se plovilo do 20 m blizu ulaza uvijek sklanja većem, pa i kad ono uplovljava. Kanal ili tjesnac prelazi se **najkraćim putem**, okomito na njegov smjer. U propisu to pravilo nema (COLREG ga traži za sustave odijeljenog prometa), pa ga drži kao dobru praksu.",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "harbour-entry",
+				caption: "Do 20 m sklanjaš se većem unutar 1 NM od ulaza.",
+				props: { scenario: "both-small" },
+			},
+			{
 				type: "example",
 				level: "B",
 				title: "Situacija",

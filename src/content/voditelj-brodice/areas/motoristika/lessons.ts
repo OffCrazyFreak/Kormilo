@@ -144,6 +144,14 @@ const lessons: ILesson[] = [
 				],
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "cooling-circuit",
+				caption:
+					"Prebaci između izravnog i neizravnog hlađenja i prati kuda ide koja voda.",
+				props: { mode: "direct" },
+			},
+			{
 				type: "text",
 				level: "B",
 				markdown:
@@ -198,6 +206,12 @@ const lessons: ILesson[] = [
 				level: "B",
 				markdown:
 					"Benzinski motor u zatvorenom prostoru smiješ upaliti tek kad prostor **provjetriš ventilatorom** (puhalom). Benzinske pare su teže od zraka, skupljaju se na dnu i iskra ih može zapaliti. Ugradnja mora biti takva da se motor ne može pokrenuti prije provjetravanja.",
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "bilge-ventilation",
+				caption: "Prođi korake prije paljenja i vidi kamo odlaze pare.",
 			},
 			{
 				type: "text",

@@ -1,0 +1,78 @@
+import { SLIDE } from "@/components/custom/visuals/chart-triangles/triangles-geometry";
+import type { ITrianglesStep } from "@/components/custom/visuals/chart-triangles/triangles-steps";
+import CourseSlider from "@/components/custom/visuals/compass-course-calculator/course-slider";
+
+interface ITrianglesStepperProps {
+	steps: ITrianglesStep[];
+	step: number;
+	onStepChange: (step: number) => void;
+	offset: number;
+	onOffsetChange: (offset: number) => void;
+}
+
+const BUTTON =
+	"min-h-11 rounded-full px-5 text-[0.9rem] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60";
+
+export default function TrianglesStepper({
+	steps,
+	step,
+	onStepChange,
+	offset,
+	onOffsetChange,
+}: ITrianglesStepperProps) {
+	const last = steps.length - 1;
+	const info = steps[step];
+	const share = Math.round((offset / SLIDE) * 100);
+
+	return (
+		<div className="space-y-3">
+			<p className="m-0 font-mono text-[0.72rem] tracking-[0.18em] text-ocean">
+				KORAK {step + 1} OD {steps.length}
+			</p>
+			<div aria-live="polite">
+				<h4 className="m-0 font-serif text-[1.15rem] leading-snug">
+					{info?.title}
+				</h4>
+				<p className="m-0 mt-1 min-h-[5.5rem] text-[0.95rem] leading-snug text-ink">
+					{info?.text}
+				</p>
+			</div>
+
+			{step === 3 && (
+				<CourseSlider
+					label="Klizi prvi trokut prema ruži"
+					value={share}
+					min={0}
+					max={100}
+					display={share === 100 ? "kroz središte" : `${share} %`}
+					onChange={(value) => onOffsetChange((value / 100) * SLIDE)}
+				/>
+			)}
+
+			<div className="flex flex-wrap gap-2">
+				<button
+					type="button"
+					onClick={() => onStepChange(step - 1)}
+					disabled={step === 0}
+					className={`${BUTTON} border border-ink/15 bg-paper text-ink enabled:hover:border-[#00aef3] disabled:opacity-40`}
+				>
+					Natrag
+				</button>
+				<button
+					type="button"
+					onClick={() => onStepChange(step < last ? step + 1 : 0)}
+					className={`${BUTTON} bg-brand text-white hover:bg-[#0a63b0]`}
+				>
+					{step < last ? "Dalje" : "Ponovi"}
+				</button>
+			</div>
+
+			{step === last && (
+				<p className="m-0 rounded-xl bg-tint p-3 text-[0.85rem] leading-snug text-ink">
+					Ruža na karti ima dva kruga: vanjski je pravi, unutarnji magnetski.
+					Pravi kurs (Kp) čitaš na vanjskom.
+				</p>
+			)}
+		</div>
+	);
+}

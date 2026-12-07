@@ -1,0 +1,140 @@
+import { useId } from "react";
+import {
+	type IHarbourScenario,
+	poseAt,
+	ROLES_SHOWN_AT,
+	trackPath,
+} from "@/components/custom/visuals/harbour-entry/harbour-scenarios";
+import HarbourVessel from "@/components/custom/visuals/harbour-entry/harbour-vessel";
+import RouteArrowMarker from "@/components/custom/visuals/shared/sea/route-arrow-marker";
+import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+
+interface IHarbourSceneProps {
+	scenario: IHarbourScenario;
+	/** Share of the animation, 0 to 1. */
+	t: number;
+	/** Question media: boats and zone only, with no names, tracks or give-way marks. */
+	hideAnswer?: boolean;
+}
+
+const ENTRANCE = { x: 150, y: 120 };
+const RADIUS = 120;
+
+/** Top-down harbour mouth: the 1 NM half circle in front of the entrance and the two vessels. */
+export default function HarbourScene({
+	scenario,
+	t,
+	hideAnswer = false,
+}: IHarbourSceneProps) {
+	const arrowId = useId();
+	const rolesShown = !hideAnswer && t >= ROLES_SHOWN_AT;
+
+	return (
+		<svg
+			viewBox="0 0 300 350"
+			className="mx-auto block w-full max-w-md"
+			role="img"
+			aria-label={
+				hideAnswer
+					? "Ulaz u luku s polukrugom od 1 NM i dva plovila u blizini ulaza."
+					: `Ulaz u luku s polukrugom od 1 NM. ${scenario.title}. ${scenario.explanation} Pravilo je iz hrvatskog propisa, ne iz COLREG-a.`
+			}
+		>
+			<defs>
+				<RouteArrowMarker id={arrowId} />
+			</defs>
+			<rect width="300" height="350" rx="16" fill={PALETTE.sea} />
+
+			<path
+				d={`M${ENTRANCE.x - RADIUS} ${ENTRANCE.y} A${RADIUS} ${RADIUS} 0 0 0 ${ENTRANCE.x + RADIUS} ${ENTRANCE.y} z`}
+				fill="white"
+				fillOpacity="0.4"
+				stroke={PALETTE.navy}
+				strokeWidth="1.5"
+				strokeDasharray="5 4"
+			/>
+			<path
+				d="M0 0 H300 V120 H0 z"
+				fill={PALETTE.land}
+				stroke={PALETTE.landEdge}
+			/>
+			<rect
+				x="60"
+				y="30"
+				width="180"
+				height="66"
+				rx="14"
+				fill={PALETTE.sea}
+				stroke={PALETTE.landEdge}
+			/>
+			<rect x="132" y="90" width="36" height="31" fill={PALETTE.sea} />
+			<path
+				d="M132 90 V120 M168 90 V120"
+				stroke={PALETTE.landEdge}
+				strokeWidth="2"
+			/>
+
+			<g fontSize="10" fill={PALETTE.navy}>
+				{!hideAnswer && (
+					<text x="150" y="16" textAnchor="middle" fontWeight="700">
+						Hrvatski propis (NN 52/25, čl. 46.), ne COLREG
+					</text>
+				)}
+				<text x="68" y="44">
+					luka
+				</text>
+				<text x="126" y="104" textAnchor="end">
+					ulaz
+				</text>
+				<line
+					x1={ENTRANCE.x}
+					y1={ENTRANCE.y}
+					x2="266"
+					y2="151"
+					stroke={PALETTE.navy}
+					strokeWidth="1.2"
+				/>
+				<rect x="193" y="136" width="30" height="14" rx="4" fill="white" />
+				<text x="208" y="147" textAnchor="middle" fontWeight="700">
+					1 NM
+				</text>
+			</g>
+
+			{!hideAnswer &&
+				scenario.vessels.map((vessel) => (
+					<path
+						key={vessel.name}
+						d={trackPath(vessel.keys)}
+						fill="none"
+						stroke={vessel.large ? PALETTE.ocean : PALETTE.navy}
+						strokeOpacity="0.4"
+						strokeWidth="2"
+						strokeDasharray="3 5"
+						markerEnd={`url(#${arrowId})`}
+					/>
+				))}
+
+			{(["hull", "tag"] as const).map((layer) =>
+				scenario.vessels.map((vessel) => {
+					const pose = poseAt(vessel.keys, t);
+
+					return (
+						<HarbourVessel
+							key={`${layer}-${vessel.name}`}
+							x={pose.x}
+							y={pose.y}
+							heading={pose.heading}
+							large={vessel.large}
+							name={vessel.name}
+							role={
+								rolesShown ? (vessel.givesWay ? "give-way" : "stand-on") : null
+							}
+							named={!hideAnswer}
+							layer={layer}
+						/>
+					);
+				}),
+			)}
+		</svg>
+	);
+}

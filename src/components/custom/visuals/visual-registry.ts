@@ -99,6 +99,45 @@ export const VISUALS: Record<VisualId, VisualComponent> = {
 				"@/components/custom/visuals/navigation-areas-map/navigation-areas-map"
 			),
 	),
+	"chart-triangles": lazyVisual(
+		() => import("@/components/custom/visuals/chart-triangles/chart-triangles"),
+	),
+	"bearing-fix": lazyVisual(
+		() => import("@/components/custom/visuals/bearing-fix/bearing-fix"),
+	),
+	"wind-current-arrows": lazyVisual(
+		() =>
+			import(
+				"@/components/custom/visuals/wind-current-arrows/wind-current-arrows"
+			),
+	),
+	"propeller-walk": lazyVisual(
+		() => import("@/components/custom/visuals/propeller-walk/propeller-walk"),
+	),
+	"man-overboard": lazyVisual(
+		() => import("@/components/custom/visuals/man-overboard/man-overboard"),
+	),
+	"bilge-ventilation": lazyVisual(
+		() =>
+			import("@/components/custom/visuals/bilge-ventilation/bilge-ventilation"),
+	),
+	"cooling-circuit": lazyVisual(
+		() => import("@/components/custom/visuals/cooling-circuit/cooling-circuit"),
+	),
+	"adriatic-current": lazyVisual(
+		() =>
+			import("@/components/custom/visuals/adriatic-current/adriatic-current"),
+	),
+	"harbour-entry": lazyVisual(
+		() => import("@/components/custom/visuals/harbour-entry/harbour-entry"),
+	),
+	"first-aid-flow": lazyVisual(
+		() => import("@/components/custom/visuals/first-aid-flow/first-aid-flow"),
+	),
+	"pan-pan-scenarios": lazyVisual(
+		() =>
+			import("@/components/custom/visuals/pan-pan-scenarios/pan-pan-scenarios"),
+	),
 	"boat-types": lazyVisual(
 		() => import("@/components/custom/visuals/boat-types/boat-types"),
 	),

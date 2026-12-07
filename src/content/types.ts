@@ -46,6 +46,17 @@ export type VisualId =
 	| "knot-steps"
 	| "boat-types"
 	| "boat-dimensions"
+	| "chart-triangles"
+	| "bearing-fix"
+	| "wind-current-arrows"
+	| "propeller-walk"
+	| "man-overboard"
+	| "bilge-ventilation"
+	| "cooling-circuit"
+	| "adriatic-current"
+	| "harbour-entry"
+	| "first-aid-flow"
+	| "pan-pan-scenarios"
 	| "chart-reading"
 	| "chart-dividers";
 

@@ -1,0 +1,110 @@
+import { RotateCcw } from "lucide-react";
+import { useState } from "react";
+import ScenarioCard from "@/components/custom/visuals/pan-pan-scenarios/scenario-card";
+import {
+	SCENARIO_IDS,
+	SCENARIOS,
+	type ScenarioId,
+} from "@/components/custom/visuals/pan-pan-scenarios/scenario-data";
+import { nextSeen } from "@/components/custom/visuals/pan-pan-scenarios/scenario-deck";
+import ScenarioFeedback from "@/components/custom/visuals/pan-pan-scenarios/scenario-feedback";
+import SignalLadder from "@/components/custom/visuals/pan-pan-scenarios/signal-ladder";
+import {
+	SIGNAL_IDS,
+	SIGNAL_LEVELS,
+	type SignalId,
+} from "@/components/custom/visuals/pan-pan-scenarios/signal-levels";
+import {
+	readBoolean,
+	readOption,
+	type VisualProps,
+} from "@/components/custom/visuals/shared/visual-props";
+
+export interface IPanPanScenariosProps {
+	/** Question media: the situation and the three signals, with no feedback. */
+	hideAnswer?: boolean;
+	/** First scenario; the next ones come in random order. */
+	scenario?: ScenarioId;
+}
+
+export function fromVisualProps(
+	props: VisualProps | undefined,
+): IPanPanScenariosProps {
+	return {
+		hideAnswer: readBoolean(props, "hideAnswer"),
+		scenario: readOption(props, "scenario", SCENARIO_IDS),
+	};
+}
+
+export default function PanPanScenarios({
+	hideAnswer = false,
+	scenario = "fire",
+}: IPanPanScenariosProps) {
+	const [seen, setSeen] = useState<ScenarioId[]>([scenario]);
+	const [picked, setPicked] = useState<SignalId | null>(null);
+	const [score, setScore] = useState({ right: 0, total: 0 });
+	const currentId = seen.at(-1) ?? scenario;
+	const current = SCENARIOS[currentId];
+
+	if (hideAnswer) {
+		return (
+			<div className="space-y-3">
+				<ScenarioCard scenario={current} />
+				<p className="m-0 font-serif text-[1.02rem]">Koji signal šalješ?</p>
+				<ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+					{SIGNAL_IDS.map((id) => (
+						<li
+							key={id}
+							className="rounded-2xl border border-ink/15 bg-paper px-3 py-2 text-[0.88rem] font-bold"
+						>
+							{SIGNAL_LEVELS[id].name}
+						</li>
+					))}
+				</ul>
+			</div>
+		);
+	}
+
+	function pick(signal: SignalId) {
+		setPicked(signal);
+		setScore({
+			right: score.right + (signal === current.answer ? 1 : 0),
+			total: score.total + 1,
+		});
+	}
+
+	function next() {
+		setSeen(nextSeen(seen, SCENARIO_IDS));
+		setPicked(null);
+	}
+
+	return (
+		<div className="flex flex-col gap-4">
+			<div className="flex flex-wrap items-center justify-between gap-x-3 text-[0.8rem] opacity-70">
+				<span>
+					Scenarij {seen.length} od {SCENARIO_IDS.length}
+				</span>
+				{score.total > 0 && (
+					<span>
+						Točno: {score.right} od {score.total}
+					</span>
+				)}
+			</div>
+
+			<ScenarioCard scenario={current} />
+			<SignalLadder answer={current.answer} picked={picked} onPick={pick} />
+			<ScenarioFeedback scenario={current} picked={picked} />
+
+			{picked !== null && (
+				<button
+					type="button"
+					onClick={next}
+					className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+				>
+					<RotateCcw className="size-4" aria-hidden />
+					Sljedeći scenarij
+				</button>
+			)}
+		</div>
+	);
+}

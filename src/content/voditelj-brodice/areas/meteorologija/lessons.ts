@@ -526,6 +526,13 @@ const lessons: ILesson[] = [
 					"**Jadranska struja** dio je sredozemne. Ulazi kroz Otrantska vrata, ide uz istočnu obalu (Albanija, Crna Gora, Hrvatska) prema sjeverozapadu, a vraća se uz talijansku obalu. Kruži **suprotno od kazaljke na satu**. Obično je slaba, a jača u kanalima i tjesnacima.",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "adriatic-current",
+				caption:
+					"Prati struju korak po korak: ulaz, istočna obala, talijanska obala.",
+			},
+			{
 				type: "text",
 				level: "B",
 				markdown:

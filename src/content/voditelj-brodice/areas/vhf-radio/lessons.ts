@@ -532,6 +532,12 @@ const lessons: ILesson[] = [
 					'**SECURITE** (izgovor: sekurite) najaviš na kanalu 16 i odmah kažeš na kojem radnom kanalu daješ obavijest. Samu obavijest daješ na tom kanalu: što si vidio, gdje i kada.\n\n*Kanal 16, najava:*\n\n"SECURITE, SECURITE, SECURITE.\n\nSvim postajama, svim postajama, svim postajama.\n\nOvdje brodica Galeb, Galeb, Galeb.\n\nSlušajte navigacijsko upozorenje na kanalu 72.\n\nGotovo."\n\n*Kanal 72, obavijest:*\n\n"SECURITE, SECURITE, SECURITE.\n\nSvim postajama, ovdje brodica Galeb.\n\nU 10 sati i 15 minuta uočen plutajući balvan, dug oko 5 metara, na poziciji 43 stupnja 25 minuta sjever, 016 stupnjeva 20 minuta istok, na sredini Splitskog kanala. Opasnost za plovidbu.\n\nGotovo."',
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "pan-pan-scenarios",
+				caption: "Koji signal šalješ? Razvrstaj situacije.",
+			},
+			{
 				type: "remember",
 				level: "B",
 				items: [

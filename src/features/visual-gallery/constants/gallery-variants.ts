@@ -185,6 +185,106 @@ const BASE_GALLERY: IGalleryVisual[] = [
 		],
 	},
 	{
+		id: "chart-triangles",
+		title: "Dva trokuta na karti",
+		variants: [
+			{},
+			{ course: 135 },
+			{ course: 220 },
+			{ course: 300 },
+			{ course: 70, reverse: true },
+			{ hideAnswer: true },
+		],
+	},
+	{
+		id: "bearing-fix",
+		title: "Pozicija iz dva azimuta",
+		variants: [
+			{},
+			{ mode: "rule", example: "question" },
+			{ mode: "rule", example: "question", hideAnswer: true },
+			{ mode: "fix" },
+			{ mode: "fix", hideAnswer: true },
+		],
+	},
+	{
+		id: "wind-current-arrows",
+		title: "Vjetar i struja",
+		variants: [
+			{},
+			{ wind: "N", current: "E", only: "wind" },
+			{ wind: "E", current: "W" },
+			{ wind: "N", only: "wind", hideAnswer: true },
+			{ wind: "S", current: "N", hideAnswer: true },
+		],
+	},
+	{
+		id: "propeller-walk",
+		title: "Propeler i krma",
+		variants: [
+			{},
+			{ propeller: "lijevokretni", gear: "krmom" },
+			{ propeller: "desnokretni", gear: "naprijed" },
+			{ mode: "kormilo", gear: "naprijed", rudder: "desno" },
+			{ mode: "kormilo", gear: "krmom" },
+			{ propeller: "desnokretni", gear: "krmom", hideAnswer: true },
+		],
+	},
+	{
+		id: "man-overboard",
+		title: "Čovjek u moru",
+		variants: [
+			{ side: "desno" },
+			{ side: "lijevo" },
+			{ side: "desno", hideAnswer: true },
+		],
+	},
+	{
+		id: "bilge-ventilation",
+		title: "Ventilacija prije pokretanja",
+		variants: [{}, { hideAnswer: true }],
+	},
+	{
+		id: "cooling-circuit",
+		title: "Hlađenje motora",
+		variants: [
+			{},
+			{ mode: "indirect" },
+			{ mode: "direct", hideAnswer: true },
+			{ mode: "indirect", hideAnswer: true },
+		],
+	},
+	{
+		id: "adriatic-current",
+		title: "Struja na Jadranu",
+		variants: [{}, { hideAnswer: true }],
+	},
+	{
+		id: "harbour-entry",
+		title: "Ulaz u luku",
+		variants: [
+			{},
+			{ scenario: "both-small" },
+			{ hideAnswer: true },
+			{ scenario: "both-small", hideAnswer: true },
+		],
+	},
+	{
+		id: "first-aid-flow",
+		title: "Prva pomoć korak po korak",
+		variants: [{}, { hideAnswer: true }],
+	},
+	{
+		id: "pan-pan-scenarios",
+		title: "Mayday, Pan-pan ili Securite",
+		variants: [
+			{},
+			{ scenario: "rudder" },
+			{ scenario: "medico" },
+			{ scenario: "log", hideAnswer: true },
+		],
+	},
+	{
 		id: "boat-types",
 		title: "Tipovi brodica",
 		variants: [

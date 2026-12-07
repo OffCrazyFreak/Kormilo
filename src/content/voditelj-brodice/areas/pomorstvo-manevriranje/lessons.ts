@@ -384,6 +384,13 @@ const lessons: ILesson[] = [
 					"**Izboj krme.** Vijak koji se pri vožnji naprijed vrti udesno zove se **desnokretni**. Kad s njim voziš krmom, krma se zanosi **ulijevo**. Lijevokretni vijak krmu zanosi udesno.\n\nZato je s desnokretnim vijkom lakše pristati **lijevim bokom**: kratka vožnja krmom na kraju zaustavi brodicu i privuče krmu obali.",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "propeller-walk",
+				caption: "Promijeni vijak i vožnju i gledaj kamo ide krma.",
+				props: { propeller: "desnokretni", gear: "krmom" },
+			},
+			{
 				type: "example",
 				level: "B",
 				title: "Dva motora",
@@ -650,7 +657,15 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Redoslijed",
 				markdown:
-					'1. Kormilo na stranu pada i viči "Čovjek u moru!".\n2. **Baci kolut** ili bilo što što pluta.\n3. Jedna osoba samo **gleda i pokazuje rukom** gdje je unesrećeni i ne skida pogled s njega.\n4. Označi poziciju (tipka MOB na GPS-u, ako je imaš).\n5. Smanji brzinu i **vrati se u krugu** na mjesto pada. To je obični okret.\n6. Priđi polako, po mogućnosti pramcem u vjetar i val, tako da je osoba uz bok kraj tebe.\n7. Prije nego je dohvatiš, **ugasi motor ili ga stavi u ler**, da je vijak ne ozlijedi.',
+					'1. Kormilo na stranu pada i viči "Čovjek u moru!".\n2. **Baci kolut** ili bilo što što pluta.\n3. Jedna osoba samo **gleda i pokazuje rukom** gdje je osoba u moru i ne skida pogled s nje.\n4. Označi poziciju (tipka MOB na GPS-u, ako je imaš).\n5. Smanji brzinu i **vrati se u krugu** na mjesto pada. To je obični okret.\n6. Priđi polako, po mogućnosti pramcem u vjetar i val, tako da je osoba uz bok kraj tebe.\n7. Prije nego je dohvatiš, **ugasi motor ili ga stavi u ler**, da je vijak ne ozlijedi.',
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "man-overboard",
+				caption:
+					"Prođi korake i pogledaj kako se brodica vraća u krugu do osobe u moru.",
+				props: { side: "desno" },
 			},
 			{
 				type: "text",

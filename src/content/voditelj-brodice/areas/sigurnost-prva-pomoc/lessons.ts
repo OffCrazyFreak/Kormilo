@@ -568,6 +568,12 @@ const lessons: ILesson[] = [
 					"**Osoba ne reagira.** Provjeri je li mjesto sigurno, glasno je pozovi i lagano protresi za ramena. Ako ne reagira, odmah zovi **112** (ili 195 na moru) ili neka to učini netko drugi. Zatim joj zabaci glavu i podigni bradu, pa najviše 10 sekundi gledaj, slušaj i osjećaj diše li normalno.\n\n- **Diše normalno**: okreni je u **bočni (stabilni) položaj** i stalno je prati.\n- **Ne diše normalno**: odmah počni **oživljavanje**.",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "first-aid-flow",
+				caption: "Dodirni Da ili Ne i prođi postupak.",
+			},
+			{
 				type: "example",
 				level: "B",
 				title: "Oživljavanje odrasle osobe",

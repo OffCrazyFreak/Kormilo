@@ -1,0 +1,64 @@
+import { useState } from "react";
+import { CURRENT_STEPS } from "@/components/custom/visuals/adriatic-current/current-legs";
+import CurrentMap from "@/components/custom/visuals/adriatic-current/current-map";
+import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import {
+	readBoolean,
+	type VisualProps,
+} from "@/components/custom/visuals/shared/visual-props";
+
+export interface IAdriaticCurrentProps {
+	/** Set by the frame before the learner answers: outline and arrows only, with no labels, steps or text. */
+	hideAnswer?: boolean;
+}
+
+export function fromVisualProps(
+	props: VisualProps | undefined,
+): IAdriaticCurrentProps {
+	return { hideAnswer: readBoolean(props, "hideAnswer") };
+}
+
+const STEP_OPTIONS = CURRENT_STEPS.map((step, index) => ({
+	value: String(index),
+	label: `${index + 1}. ${step.label}`,
+}));
+
+export default function AdriaticCurrent({
+	hideAnswer = false,
+}: IAdriaticCurrentProps) {
+	const [index, setIndex] = useState(0);
+	const step = CURRENT_STEPS[index] ?? CURRENT_STEPS[0];
+
+	if (hideAnswer || !step) {
+		return (
+			<CurrentMap
+				label="Obris Jadrana sa strelicama morske struje."
+				showNames={false}
+			/>
+		);
+	}
+
+	return (
+		<div className="mx-auto max-w-md space-y-3">
+			<CurrentMap
+				label={`Jadran sa strujom, korak ${index + 1} od ${CURRENT_STEPS.length}: ${step.text}`}
+				active={step.leg}
+				showNames
+			/>
+
+			<div className="min-h-24 rounded-2xl bg-tint p-3" aria-live="polite">
+				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
+					Korak {index + 1} od {CURRENT_STEPS.length}
+				</p>
+				<p className="mt-1 text-[0.92rem] leading-relaxed">{step.text}</p>
+			</div>
+
+			<OptionButtons
+				label="Dionice struje"
+				options={STEP_OPTIONS}
+				value={String(index)}
+				onChange={(value) => setIndex(Number(value))}
+			/>
+		</div>
+	);
+}
