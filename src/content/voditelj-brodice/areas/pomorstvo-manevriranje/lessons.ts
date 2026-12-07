@@ -522,11 +522,18 @@ const lessons: ILesson[] = [
 				columns: ["Duljina trupa", "Glavno sidro", "Pomoćno sidro"],
 				rows: [
 					["3 m", "5 kg", "3 kg"],
+					["4 m", "6 kg", "3 kg"],
 					["5 m", "7 kg", "4 kg"],
 					["6 m", "8 kg", "4 kg"],
 					["7 m", "9 kg", "4 kg"],
 					["8 m", "10 kg", "5 kg"],
+					["9 m", "11 kg", "5 kg"],
 					["10 m", "13 kg", "6 kg"],
+					["11 m", "15 kg", "7 kg"],
+					["12 m", "18 kg", "9 kg"],
+					["13 m", "21 kg", "10 kg"],
+					["14 m", "24 kg", "12 kg"],
+					["15 m", "27 kg", "13 kg"],
 				],
 			},
 			{

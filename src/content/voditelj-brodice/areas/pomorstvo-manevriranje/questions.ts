@@ -594,7 +594,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Smanjiš brzinu i vratiš se u krugu", correct: true },
 		],
 		explanation:
-			"Kolut mu pomaže da pluta, pokazivač ne da da ga izgubiš iz vida, a krugom se vraćaš na mjesto pada. Skakati za njim znači da u moru imaš dvije osobe umjesto jedne.",
+			"Kolut pomaže osobi da pluta, pokazivač ne da da je izgubiš iz vida, a krugom se vraćaš na mjesto pada. Skakati za osobom znači da u moru imaš dvije osobe umjesto jedne.",
 		difficulty: 2,
 		source: "original",
 	},
