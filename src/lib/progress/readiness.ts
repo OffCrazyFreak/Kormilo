@@ -8,14 +8,14 @@ import type { IAttempt } from "@/lib/progress/progress-schema";
 // Owner-approved thresholds (UX research section 7): a margin above the 75 percent mock pass rule, tuned once real data exists.
 export const READY_ACCURACY = 0.85;
 
-export const READY_COVERAGE = 0.8;
+const READY_COVERAGE = 0.8;
 
-export const ON_TRACK_ACCURACY = 0.7;
+const ON_TRACK_ACCURACY = 0.7;
 
 export const MIN_ANSWERS = 10;
 
 /** Ordered from weakest to strongest. */
-export const READINESS_LABELS = [
+const READINESS_LABELS = [
 	"premalo-podataka",
 	"za-pocetak",
 	"na-dobrom-putu",

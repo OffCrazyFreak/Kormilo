@@ -9,8 +9,8 @@ import {
 } from "@/features/account/server/push-rows.server";
 
 // Past these counts new rows are ignored: ten years of daily study, and far more badges than the course has.
-export const MAX_STUDY_DAY_ROWS_PER_USER = 3660;
-export const MAX_BADGE_ROWS_PER_USER = 50;
+const MAX_STUDY_DAY_ROWS_PER_USER = 3660;
+const MAX_BADGE_ROWS_PER_USER = 50;
 
 export async function insertStudyDays(
 	db: AppDatabase,

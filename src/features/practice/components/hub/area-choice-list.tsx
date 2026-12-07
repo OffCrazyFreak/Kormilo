@@ -2,7 +2,7 @@ import AreaIcon from "@/components/custom/content/area-icon";
 import type { AreaSlug, IArea } from "@/content/types";
 import { cn } from "@/lib/utils";
 
-export interface IAreaChoice {
+interface IAreaChoice {
 	area: IArea;
 	count: number;
 }

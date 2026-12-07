@@ -3,7 +3,7 @@ export interface ICurrentLeg {
 	d: string;
 }
 
-export interface ICurrentStep {
+interface ICurrentStep {
 	label: string;
 	text: string;
 	/** Leg to highlight; no leg means the whole loop. */

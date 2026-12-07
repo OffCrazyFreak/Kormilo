@@ -6,9 +6,9 @@ import { canTrack, type ViewerStatus } from "@/lib/analytics/gate";
 import { isProductionRuntime } from "@/lib/is-production-runtime";
 import { SITE_ORIGIN } from "@/lib/seo/site";
 
-export const ANALYTICS_OPT_OUT_KEY = "einstruktor:analytics-off";
+const ANALYTICS_OPT_OUT_KEY = "einstruktor:analytics-off";
 
-export type Sender = (name: string, props: object) => void;
+type Sender = (name: string, props: object) => void;
 
 interface IQueued {
 	name: AnalyticsEventName;
@@ -18,7 +18,7 @@ interface IQueued {
 /** Events that fire while the session is still loading wait here, so a signed-in visitor is never measured. */
 const MAX_QUEUED = 20;
 
-export function createTracker(isAllowed: (viewer: ViewerStatus) => boolean) {
+function createTracker(isAllowed: (viewer: ViewerStatus) => boolean) {
 	let sender: Sender | null = null;
 	let viewerStatus: ViewerStatus = "loading";
 	let queue: IQueued[] = [];
@@ -101,4 +101,4 @@ const tracker = createTracker((viewerStatus) =>
 	}),
 );
 
-export const { registerSender, setViewerStatus, track } = tracker;
+export const { setViewerStatus, track } = tracker;

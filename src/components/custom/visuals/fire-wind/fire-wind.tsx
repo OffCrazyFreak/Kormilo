@@ -23,7 +23,7 @@ type FireView = (typeof VIEWS)[number];
 
 const HEADING_RANGE = { min: 0, max: 345, step: 15 };
 
-export interface IFireWindProps {
+interface IFireWindProps {
 	view?: FireView;
 	/** Degrees clockwise from up that the bow points; the wind blows down the picture. */
 	heading?: number;

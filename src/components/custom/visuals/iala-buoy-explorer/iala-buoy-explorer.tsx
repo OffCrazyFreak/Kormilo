@@ -22,7 +22,7 @@ const DIRECTIONS = ["inbound", "outbound"] as const;
 
 type Focus = (typeof FOCUSES)[number];
 
-export interface IIalaBuoyExplorerProps {
+interface IIalaBuoyExplorerProps {
 	/** "lateral" shows only lateral marks, "other" the marks besides lateral and cardinal. */
 	focus?: Focus;
 	mark?: MarkId;

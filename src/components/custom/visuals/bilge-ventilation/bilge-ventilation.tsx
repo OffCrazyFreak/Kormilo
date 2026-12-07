@@ -11,7 +11,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IBilgeVentilationProps {
+interface IBilgeVentilationProps {
 	/** Set by the frame before the learner answers: only the section drawing, with no ventilator, names or steps. */
 	hideAnswer?: boolean;
 }

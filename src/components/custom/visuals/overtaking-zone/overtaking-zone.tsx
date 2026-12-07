@@ -21,7 +21,7 @@ const MODES = ["position", "pass"] as const;
 
 type ModeId = (typeof MODES)[number];
 
-export interface IOvertakingZoneProps {
+interface IOvertakingZoneProps {
 	/** Where your boat starts around the other vessel. */
 	position?: PositionId;
 	/** Whether you are a power-driven boat or a sailing boat; the overtaking rule is the same. */

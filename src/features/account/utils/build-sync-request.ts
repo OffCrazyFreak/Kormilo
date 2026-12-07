@@ -16,7 +16,7 @@ import type {
 	IProgressState,
 } from "@/lib/progress/progress-schema";
 
-export function localProfile(progress: IProgressState): ISyncProfile {
+function localProfile(progress: IProgressState): ISyncProfile {
 	return {
 		targetLevel: progress.targetLevel,
 		examDate: progress.examDate,

@@ -19,7 +19,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IChartScaleProps {
+interface IChartScaleProps {
 	/** Scale to start on. */
 	scale?: ScaleId;
 	/** Question media: the sheet with the square drawn to scale, with no scale, numbers or buttons. */

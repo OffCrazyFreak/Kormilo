@@ -1,6 +1,6 @@
 import type { FlowStep } from "@/components/custom/visuals/first-aid-flow/first-aid-steps";
 
-export type NodeKind = "action" | "question" | "end";
+type NodeKind = "action" | "question" | "end";
 
 export interface IFlowNode {
 	id: string;
@@ -14,7 +14,7 @@ export interface IFlowNode {
 	reachedIn: readonly FlowStep[];
 }
 
-export interface IFlowEdge {
+interface IFlowEdge {
 	id: string;
 	d: string;
 	label?: { text: string; x: number; y: number };

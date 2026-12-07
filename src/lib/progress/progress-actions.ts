@@ -10,7 +10,7 @@ import type {
 // About 600 KB of JSON, well under the browser's localStorage limit; older answers matter little for recent accuracy.
 export const MAX_STORED_ATTEMPTS = 4000;
 
-export interface IAnswerInput {
+interface IAnswerInput {
 	id: string;
 	questionId: string;
 	correct: boolean;

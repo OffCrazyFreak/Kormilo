@@ -1,6 +1,6 @@
-export type FlashcardPhase = "front" | "back" | "summary";
+type FlashcardPhase = "front" | "back" | "summary";
 
-export interface IFlashcardSessionState {
+interface IFlashcardSessionState {
 	/** Cards in the current round. */
 	queue: string[];
 	index: number;
@@ -11,7 +11,7 @@ export interface IFlashcardSessionState {
 	missed: string[];
 }
 
-export type FlashcardAction =
+type FlashcardAction =
 	| { type: "reveal" }
 	| { type: "grade"; known: boolean }
 	| { type: "repeatMissed" };

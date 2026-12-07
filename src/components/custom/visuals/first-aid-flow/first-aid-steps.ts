@@ -29,7 +29,7 @@ export const QUESTIONS: Partial<Record<FlowStep, string>> = {
 	"check-breathing": "Diše li normalno?",
 };
 
-export interface IStepCard {
+interface IStepCard {
 	title: string;
 	lines: readonly string[];
 	/** Numbered when the order matters. */

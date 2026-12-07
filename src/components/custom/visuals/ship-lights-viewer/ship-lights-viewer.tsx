@@ -33,7 +33,7 @@ const MODES = ["explore", "quiz"] as const;
 
 type View = (typeof VIEWS)[number];
 
-export interface IShipLightsViewerProps {
+interface IShipLightsViewerProps {
 	/** Limits the vessel list to one group; "sectors" keeps every vessel and opens on the arcs. */
 	focus?: (typeof FOCUSES)[number];
 	vessel?: VesselId;

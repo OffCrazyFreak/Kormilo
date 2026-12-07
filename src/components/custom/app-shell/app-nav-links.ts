@@ -3,7 +3,7 @@ import type { AppNavPath } from "@/components/custom/app-shell/app-nav-items";
 import areasIndex from "@/content/voditelj-brodice/areas-index";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";
 
-export interface IAppNavLink {
+interface IAppNavLink {
 	label: string;
 	link: LinkProps;
 	/** Compared with the current path (and `?mode=` on practice sets) to mark the link active; the longest match wins. */

@@ -14,7 +14,7 @@ import {
 } from "@/components/custom/visuals/shared/visual-props";
 import { cn } from "@/lib/utils";
 
-export interface IKnotStepsProps {
+interface IKnotStepsProps {
 	knot?: KnotId;
 	/** Knots to show side by side as finished knots; picking one steps through it. */
 	compare?: KnotId[];

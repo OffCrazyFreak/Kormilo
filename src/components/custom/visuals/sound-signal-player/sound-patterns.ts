@@ -1,4 +1,4 @@
-export type SignalElement = "short" | "long" | "bell" | "stroke";
+type SignalElement = "short" | "long" | "bell" | "stroke";
 
 export type SignalSet = "manoeuvre" | "fog" | "distress";
 

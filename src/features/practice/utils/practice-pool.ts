@@ -16,7 +16,7 @@ import {
 } from "@/lib/progress/practice/practice-selectors";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 
-export interface IPoolFilter {
+interface IPoolFilter {
 	area?: AreaSlug;
 	lesson?: string;
 	subject?: ExamSubjectId;
@@ -28,7 +28,7 @@ export interface IPracticeContext {
 	today: string;
 }
 
-export interface IPracticeRequest extends IPoolFilter {
+interface IPracticeRequest extends IPoolFilter {
 	mode: PracticeMode;
 	level: ExamLevel;
 	length: SessionLength;

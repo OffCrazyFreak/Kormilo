@@ -1,6 +1,6 @@
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
-export const HALO = {
+const HALO = {
 	paintOrder: "stroke",
 	stroke: "white",
 	strokeWidth: 3,

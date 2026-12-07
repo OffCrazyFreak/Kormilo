@@ -7,7 +7,7 @@ export interface IPoint {
 	y: number;
 }
 
-export interface IPose extends IPoint {
+interface IPose extends IPoint {
 	/** Degrees clockwise from up; the wind blows from the top of the drawing. */
 	heading: number;
 }
@@ -30,7 +30,7 @@ export const SCENE_TOP = 110;
 export const SCENE_HEIGHT = 190;
 
 /** Spot where the person went in, drawn for a fall on the right (desno) side. */
-export const FALL_POINT: IPoint = { x: 166, y: 214 };
+const FALL_POINT: IPoint = { x: 166, y: 214 };
 
 /** A rough loop, on purpose: the lesson says "u krugu", not a measured circle. */
 const TRACK: IPoint[] = [

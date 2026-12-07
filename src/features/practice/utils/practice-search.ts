@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { AreaSlug } from "@/content/types";
 import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
 
-export const PRACTICE_MODES = [
+const PRACTICE_MODES = [
 	"podrucje",
 	"mjesovito",
 	"pogresni",
@@ -14,7 +14,7 @@ export const PRACTICE_MODES = [
 export type PracticeMode = (typeof PRACTICE_MODES)[number];
 
 // Listed here instead of read from the course, so route validation does not pull every question into the main bundle; a test keeps them in step.
-export const AREA_SLUGS = [
+const AREA_SLUGS = [
 	"karte-navigacija",
 	"plovne-oznake",
 	"svjetla-znakovi",
@@ -27,7 +27,7 @@ export const AREA_SLUGS = [
 	"vhf-radio",
 ] as const satisfies readonly AreaSlug[];
 
-export const SESSION_LENGTHS = [10, 20, "sve"] as const;
+const SESSION_LENGTHS = [10, 20, "sve"] as const;
 
 export type SessionLength = (typeof SESSION_LENGTHS)[number];
 

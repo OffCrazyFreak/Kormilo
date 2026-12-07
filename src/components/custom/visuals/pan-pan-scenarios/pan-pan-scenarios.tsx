@@ -20,7 +20,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IPanPanScenariosProps {
+interface IPanPanScenariosProps {
 	/** Question media: the situation and the three signals, with no feedback. */
 	hideAnswer?: boolean;
 	/** First scenario; the next ones come in random order. */

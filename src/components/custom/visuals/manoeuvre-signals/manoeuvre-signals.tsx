@@ -16,7 +16,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IManoeuvreSignalsProps {
+interface IManoeuvreSignalsProps {
 	side?: PassSide;
 	answer?: AheadAnswer;
 	/** Question media: only the channel and the two vessels, with no track, side or signal meaning. */

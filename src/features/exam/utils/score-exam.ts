@@ -12,13 +12,13 @@ export interface ISubjectScore {
 	passed: boolean;
 }
 
-export interface IExamScore extends IExamOutcome {
+interface IExamScore extends IExamOutcome {
 	total: number;
 	subjects: ISubjectScore[];
 }
 
 // A is one pool passed at a share of correct answers, B passes each subject at a count; integer maths keeps 14 of 20 exactly at 70 percent.
-export function subjectPassed(
+function subjectPassed(
 	course: ICourse,
 	level: ExamLevel,
 	correct: number,

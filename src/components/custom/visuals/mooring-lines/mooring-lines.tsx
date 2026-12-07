@@ -14,7 +14,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IMooringLinesProps {
+interface IMooringLinesProps {
 	mode?: MooringMode;
 	/** Question media: only the drawing, with no names of the lines. */
 	hideAnswer?: boolean;

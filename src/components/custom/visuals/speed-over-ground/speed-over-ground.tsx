@@ -21,7 +21,7 @@ import {
 	summaryLine,
 } from "@/components/custom/visuals/speed-over-ground/sog-summary";
 
-export interface ISpeedOverGroundProps {
+interface ISpeedOverGroundProps {
 	current?: CurrentSide;
 	/** Speed through water the log shows, in knots. */
 	speed?: number;

@@ -13,7 +13,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IChartTrianglesProps {
+interface IChartTrianglesProps {
 	/** Course from A to B in degrees; the lesson's example is 070°. */
 	course?: number;
 	/** Shows the back course from B to A, as in the lesson example "Povratni kurs". */

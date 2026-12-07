@@ -22,7 +22,7 @@ const MODES = ["course", "variation-deviation"] as const;
 const COURSE_RANGE = { min: 0, max: 359 };
 const CORRECTION_RANGE = { min: -10, max: 10 };
 
-export interface ICompassCourseCalculatorProps {
+interface ICompassCourseCalculatorProps {
 	/** "course" reads a heading; "variation-deviation" converts true course to compass course. */
 	mode?: (typeof MODES)[number];
 	trueCourse?: number;

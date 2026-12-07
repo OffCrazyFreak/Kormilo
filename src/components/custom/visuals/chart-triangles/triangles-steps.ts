@@ -6,7 +6,7 @@ export interface ITrianglesStep {
 	text: string;
 }
 
-export interface IRoute {
+interface IRoute {
 	/** The course drawn from A to B, as the lesson's example 070°. */
 	course: number;
 	/** Sailing back from B to A: the reading is the back course. */

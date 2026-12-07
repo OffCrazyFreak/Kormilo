@@ -17,7 +17,7 @@ import { useSignalPlayer } from "@/components/custom/visuals/sound-signal-player
 const SETS = ["manoeuvre", "fog", "distress"] as const;
 const MODES = ["list", "quiz"] as const;
 
-export interface ISoundSignalPlayerProps {
+interface ISoundSignalPlayerProps {
 	/** One signal on its own; its meaning stays hidden until the learner reveals it. */
 	pattern?: PatternId;
 	set?: SignalSet;

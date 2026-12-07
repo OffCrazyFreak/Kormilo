@@ -1,6 +1,6 @@
 export type ViewerStatus = "loading" | "anonymous" | "signed-in";
 
-export interface IGateInput {
+interface IGateInput {
 	isBrowser: boolean;
 	isProduction: boolean;
 	/** The host the page runs on, and the host of the real site: previews and localhost never measure. */

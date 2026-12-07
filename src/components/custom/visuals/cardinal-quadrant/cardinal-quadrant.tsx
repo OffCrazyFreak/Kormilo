@@ -17,7 +17,7 @@ import {
 
 const MODES = ["explore", "identify", "pass", "quiz"] as const;
 
-export interface ICardinalQuadrantProps {
+interface ICardinalQuadrantProps {
 	/** "identify" and "quiz" ask which mark is shown, "pass" asks which side to pass it on. */
 	mode?: (typeof MODES)[number];
 	mark?: Quadrant;

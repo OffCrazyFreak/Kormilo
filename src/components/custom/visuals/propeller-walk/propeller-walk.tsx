@@ -23,7 +23,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IPropellerWalkProps {
+interface IPropellerWalkProps {
 	mode?: Mode;
 	propeller?: Propeller;
 	gear?: Gear;

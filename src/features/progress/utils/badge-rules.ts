@@ -14,15 +14,15 @@ export interface IBadgeContext {
 	level: ExamLevel;
 }
 
-export const SUBJECT_ACCURACY_GOAL = 0.8;
+const SUBJECT_ACCURACY_GOAL = 0.8;
 
-export const CORRECT_RUN_GOAL = 20;
+const CORRECT_RUN_GOAL = 20;
 
-export const STUDY_WINDOW_DAYS = 14;
+const STUDY_WINDOW_DAYS = 14;
 
-export const STUDY_WINDOW_GOAL = 7;
+const STUDY_WINDOW_GOAL = 7;
 
-export const ANSWER_GOAL = 100;
+const ANSWER_GOAL = 100;
 
 export function introDone({ progress, course }: IBadgeContext): boolean {
 	return progress.lessonsDone[course.introLessonSlug] !== undefined;
@@ -72,7 +72,7 @@ export function passedMockExam({ progress }: IBadgeContext): boolean {
 }
 
 // Only first answers count, so answering a question again right after its explanation cannot build the run.
-export function longestCorrectRun(progress: IProgressState): number {
+function longestCorrectRun(progress: IProgressState): number {
 	const ordered = firstAttempts(progress.attempts).sort(
 		(first, second) => first.answeredAt - second.answeredAt,
 	);
@@ -92,7 +92,7 @@ export function correctRunReached({ progress }: IBadgeContext): boolean {
 	return longestCorrectRun(progress) >= CORRECT_RUN_GOAL;
 }
 
-export function mostStudyDaysInWindow(studyDays: readonly string[]): number {
+function mostStudyDaysInWindow(studyDays: readonly string[]): number {
 	const days = [...new Set(studyDays)].sort();
 
 	return days.reduce((best, start, index) => {
