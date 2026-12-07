@@ -127,6 +127,34 @@ const recurringTopics: IRecurringTopic[] = [
 		],
 		cardIds: ["qa-030", "qa-055", "qa-068", "qa-100"],
 	},
+	{
+		id: "radio-pogibelj",
+		title: "Radio: MAYDAY, PAN PAN, SECURITE i sricanje",
+		perExam: 1,
+		questionIds: [
+			"vhf-radio-010",
+			"vhf-radio-015",
+			"vhf-radio-016",
+			"vhf-radio-017",
+			"vhf-radio-019",
+			"vhf-radio-020",
+			"vhf-radio-021",
+			"vhf-radio-022",
+			"vhf-radio-025",
+			"vhf-radio-027",
+			"vhf-radio-028",
+		],
+		cardIds: [
+			"qa-073",
+			"qa-081",
+			"qa-103",
+			"qa-104",
+			"qa-109",
+			"qa-110",
+			"qa-111",
+			"qa-113",
+		],
+	},
 ];
 
 export default recurringTopics;

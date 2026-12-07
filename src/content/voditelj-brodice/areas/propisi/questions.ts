@@ -781,7 +781,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "Netočno", correct: true },
 		],
 		explanation:
-			"Praktična nastava za B samo je najavljena reformom. Na dan 03.12.2026. propis nije donesen, pa za A i B vrijede dob i položen ispit.",
+			"Praktična nastava za B samo je najavljena reformom. Propis još nije donesen, pa za A i B vrijede dob i položen ispit.",
 		difficulty: 1,
 		source: "original",
 	},

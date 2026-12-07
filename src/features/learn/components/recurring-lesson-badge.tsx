@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 
 interface IRecurringLessonBadgeProps {
 	lessonSlug: string;
-	/** "small" fits the meta line of a lesson row, "normal" the chips under a lesson title. */
-	size?: "small" | "normal";
+	/** "small" fits the meta line of a lesson row, "normal" the chips under a lesson title, "tiny" the quick review headings. */
+	size?: "tiny" | "small" | "normal";
 }
 
 /** Marks a lesson whose questions the examiners ask at (nearly) every exam; shows nothing for other lessons. */
@@ -22,16 +22,16 @@ export default function RecurringLessonBadge({
 		<span
 			className={cn(
 				"inline-flex w-fit items-center gap-1 rounded-full bg-amber-100 font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-200",
-				size === "small"
-					? "px-2 py-px text-[0.72rem]"
-					: "gap-1.5 px-3 py-1 text-[0.85rem]",
+				size === "normal"
+					? "gap-1.5 px-3 py-1 text-[0.85rem]"
+					: "px-2 py-px text-[0.72rem]",
 			)}
 		>
 			<Repeat
-				className={size === "small" ? "size-3" : "size-3.5"}
+				className={size === "normal" ? "size-3.5" : "size-3"}
 				aria-hidden="true"
 			/>
-			Redovito na ispitu
+			{size === "tiny" ? "Redovito" : "Redovito na ispitu"}
 		</span>
 	);
 }
