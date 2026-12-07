@@ -169,7 +169,11 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt: "Koliko se daleko od najbliže obale proteže područje plovidbe III?",
-		media: { visual: "navigation-areas-map", props: { highlight: "III" } },
+		media: {
+			visual: "navigation-areas-map",
+			props: { highlight: "III" },
+			revealOnly: true,
+		},
 		options: [
 			{ id: "a", text: "6 NM", correct: false },
 			{ id: "b", text: "12 NM", correct: true },
@@ -189,7 +193,11 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt: "Koja je granica područja plovidbe II?",
-		media: { visual: "navigation-areas-map", props: { highlight: "II" } },
+		media: {
+			visual: "navigation-areas-map",
+			props: { highlight: "II" },
+			revealOnly: true,
+		},
 		options: [
 			{ id: "a", text: "Cijelo Jadransko more", correct: false },
 			{
@@ -212,7 +220,11 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt: "Do koje udaljenosti od obale seže područje IIIb?",
-		media: { visual: "navigation-areas-map", props: { highlight: "IIIb" } },
+		media: {
+			visual: "navigation-areas-map",
+			props: { highlight: "IIIb" },
+			revealOnly: true,
+		},
 		options: [
 			{ id: "a", text: "1 NM", correct: false },
 			{ id: "b", text: "3 NM", correct: true },
@@ -279,7 +291,11 @@ const questions: IQuestion[] = [
 		type: "multi",
 		prompt:
 			"U kojim područjima smije ploviti voditelj brodice kategorije A? Označi sve točne.",
-		media: { visual: "navigation-areas-map", props: { certificate: "A" } },
+		media: {
+			visual: "navigation-areas-map",
+			props: { certificate: "A" },
+			revealOnly: true,
+		},
 		options: [
 			{ id: "a", text: "IIIa", correct: true },
 			{ id: "b", text: "IIIc", correct: true },

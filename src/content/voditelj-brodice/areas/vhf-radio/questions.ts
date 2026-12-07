@@ -291,10 +291,6 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt: "Kako se sriče ime otoka HVAR?",
-		media: {
-			visual: "phonetic-alphabet",
-			props: { mode: "drill", words: ["Hvar"] },
-		},
 		options: [
 			{ id: "a", text: "Hotel, Viktor, Alfa, Romio", correct: true },
 			{ id: "b", text: "Hotel, Viski, Alfa, Romio", correct: false },
@@ -406,10 +402,6 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt: "Kojim redom počinje MAYDAY poziv?",
-		media: {
-			visual: "vhf-radio-call",
-			props: { call: "mayday", mode: "order" },
-		},
 		options: [
 			{
 				id: "a",

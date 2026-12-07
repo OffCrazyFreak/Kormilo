@@ -654,6 +654,7 @@ const questions: IQuestion[] = [
 				variation: 3,
 				deviation: -2,
 			},
+			revealOnly: true,
 		},
 		options: [
 			{ id: "a", text: "085°", correct: false },

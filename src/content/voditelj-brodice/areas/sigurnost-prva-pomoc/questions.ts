@@ -224,7 +224,11 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt: "Kako izgleda signal SOS dan svjetlom ili zvukom?",
-		media: { visual: "sound-signal-player", props: { pattern: "sos" } },
+		media: {
+			visual: "sound-signal-player",
+			props: { pattern: "sos" },
+			revealOnly: true,
+		},
 		options: [
 			{ id: "a", text: "Tri kratka, tri duga, tri kratka", correct: true },
 			{ id: "b", text: "Tri duga, tri kratka, tri duga", correct: false },

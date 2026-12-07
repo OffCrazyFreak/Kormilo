@@ -30,7 +30,7 @@ export interface IAdriaticWindsProps {
 	show?: (typeof SHOWS)[number];
 	/** Quiz: the direction whose wind the learner must name. */
 	direction?: Direction;
-	/** Question media: an unlabelled map; in quiz mode the asked direction is drawn, otherwise no wind is. */
+	/** Question media: an unlabelled map with the wind from `direction` drawn, or no wind when none is given (quiz mode falls back to SW). */
 	hideAnswer?: boolean;
 }
 
@@ -52,18 +52,22 @@ export default function AdriaticWinds({
 	highlight,
 	compare = [],
 	show,
-	direction = "SW",
+	direction,
 	hideAnswer = false,
 }: IAdriaticWindsProps) {
 	const [selected, setSelected] = useState<WindId>(
 		highlight ?? compare[0] ?? "bura",
 	);
-	const [quizDirection, setQuizDirection] = useState<Direction>(direction);
+	const [quizDirection, setQuizDirection] = useState<Direction>(
+		direction ?? "SW",
+	);
 	const [round, setRound] = useState(0);
 
 	if (hideAnswer) {
 		const asked = WIND_IDS.filter(
-			(id) => mode === "quiz" && WINDS[id].direction === direction,
+			(id) =>
+				WINDS[id].direction ===
+				(direction ?? (mode === "quiz" ? "SW" : undefined)),
 		);
 
 		return (

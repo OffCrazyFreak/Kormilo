@@ -79,7 +79,7 @@ export default function QuestionView({
 				{question.prompt}
 			</p>
 
-			{question.media && (
+			{question.media && (revealed || !question.media.revealOnly) && (
 				<VisualFrame
 					key={question.id}
 					visual={question.media.visual}

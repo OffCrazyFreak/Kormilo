@@ -8,7 +8,11 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt: "Iz kojeg smjera puše bura?",
-		media: { visual: "adriatic-winds", props: { highlight: "bura" } },
+		media: {
+			visual: "adriatic-winds",
+			props: { highlight: "bura" },
+			revealOnly: true,
+		},
 		options: [
 			{ id: "a", text: "Sa sjeveroistoka (NE)", correct: true },
 			{ id: "b", text: "S jugoistoka (SE)", correct: false },
@@ -26,7 +30,11 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt: "Iz kojeg smjera puše jugo?",
-		media: { visual: "adriatic-winds", props: { highlight: "jugo" } },
+		media: {
+			visual: "adriatic-winds",
+			props: { highlight: "jugo" },
+			revealOnly: true,
+		},
 		options: [
 			{ id: "a", text: "S jugoistoka (SE)", correct: true },
 			{ id: "b", text: "S juga (S)", correct: false },
@@ -65,7 +73,7 @@ const questions: IQuestion[] = [
 		prompt: "Koji vjetar puše s jugozapada (SW)?",
 		media: {
 			visual: "adriatic-winds",
-			props: { mode: "quiz", direction: "SW" },
+			props: { highlight: "lebic", direction: "SW" },
 		},
 		options: [
 			{ id: "a", text: "Lebić", correct: true },
@@ -176,6 +184,7 @@ const questions: IQuestion[] = [
 		media: {
 			visual: "adriatic-winds",
 			props: { highlight: "bura", show: "signs" },
+			revealOnly: true,
 		},
 		options: [
 			{
@@ -225,7 +234,11 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt: "Kakvo je jugo?",
-		media: { visual: "adriatic-winds", props: { highlight: "jugo" } },
+		media: {
+			visual: "adriatic-winds",
+			props: { highlight: "jugo" },
+			revealOnly: true,
+		},
 		options: [
 			{
 				id: "a",
@@ -255,6 +268,7 @@ const questions: IQuestion[] = [
 		media: {
 			visual: "adriatic-winds",
 			props: { highlight: "jugo", show: "signs" },
+			revealOnly: true,
 		},
 		options: [
 			{
@@ -387,6 +401,7 @@ const questions: IQuestion[] = [
 		media: {
 			visual: "adriatic-winds",
 			props: { highlight: "maestral", show: "day-cycle" },
+			revealOnly: true,
 		},
 		options: [
 			{
@@ -674,7 +689,11 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt: "Koliko stupnjeva ima Beaufortova ljestvica?",
-		media: { visual: "beaufort-scale", props: { mode: "explore" } },
+		media: {
+			visual: "beaufort-scale",
+			props: { mode: "explore" },
+			revealOnly: true,
+		},
 		options: [
 			{ id: "a", text: "Od 0 do 12", correct: true },
 			{ id: "b", text: "Od 1 do 10", correct: false },

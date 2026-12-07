@@ -125,8 +125,12 @@ export interface IQuestion {
 	level: Level;
 	type: QuestionType;
 	prompt: string;
-	/** Optional visual shown with the question. */
-	media?: { visual: VisualId; props?: Record<string, string | number | boolean | string[]> };
+	/** Optional visual shown with the question. `revealOnly` holds it back until the learner answers, for visuals that show the answer itself. */
+	media?: {
+		visual: VisualId;
+		props?: Record<string, string | number | boolean | string[]>;
+		revealOnly?: boolean;
+	};
 	options: IAnswerOption[];
 	/** Why the right answer is right, 1 to 3 sentences, shown after answering. */
 	explanation: string;

@@ -8,7 +8,7 @@ import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
 
 interface IMarkSceneProps {
 	mark: IMark;
-	/** Keeps the name and the light code out of the screen reader labels when the mark is a quiz question. */
+	/** Question media: no name, and a steady lamp with no rhythm timer, since the flash count names a cardinal mark. */
 	hideName?: boolean;
 }
 
@@ -17,8 +17,11 @@ export default function MarkScene({ mark, hideName = false }: IMarkSceneProps) {
 	const [playing, setPlaying] = useAutoplay();
 	const light = parseLightCode(mark.light);
 	const segments = buildLightSequence(light);
-	const { segment, progress } = useLightPlayback(segments, playing);
-	const lit = segment?.on ?? true;
+	const { segment, progress } = useLightPlayback(
+		segments,
+		playing && !hideName,
+	);
+	const lit = hideName ? true : (segment?.on ?? true);
 
 	return (
 		<div className="flex flex-col gap-3 self-start rounded-2xl bg-[linear-gradient(180deg,#0c2550_0%,#3a4f86_46%,#ffb43c_78%,#ffe89a_100%)] p-3">
@@ -50,17 +53,17 @@ export default function MarkScene({ mark, hideName = false }: IMarkSceneProps) {
 				/>
 			</svg>
 
-			<div className="rounded-xl bg-[#04142e]/80 p-2.5">
-				<LightTimeline
-					segments={segments}
-					progress={progress}
-					playing={playing}
-					onTogglePlaying={() => setPlaying(!playing)}
-					label={
-						hideName ? "Ritam svjetla oznake" : `Ritam svjetla ${mark.light}`
-					}
-				/>
-			</div>
+			{!hideName && (
+				<div className="rounded-xl bg-[#04142e]/80 p-2.5">
+					<LightTimeline
+						segments={segments}
+						progress={progress}
+						playing={playing}
+						onTogglePlaying={() => setPlaying(!playing)}
+						label={`Ritam svjetla ${mark.light}`}
+					/>
+				</div>
+			)}
 		</div>
 	);
 }

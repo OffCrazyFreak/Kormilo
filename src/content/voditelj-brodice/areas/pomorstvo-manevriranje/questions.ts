@@ -197,7 +197,11 @@ const questions: IQuestion[] = [
 		type: "single",
 		prompt:
 			"Koji uzao napravi omču na kraju konopa koja se pod opterećenjem ne steže?",
-		media: { visual: "knot-steps", props: { knot: "pasnjak" } },
+		media: {
+			visual: "knot-steps",
+			props: { knot: "pasnjak" },
+			revealOnly: true,
+		},
 		options: [
 			{ id: "a", text: "Pašnjak", correct: true },
 			{ id: "b", text: "Muški uzao", correct: false },
@@ -216,7 +220,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt: "Kojim uzlom spajaš dva konopa iste debljine?",
-		media: { visual: "knot-steps", props: { knot: "muski" } },
+		media: { visual: "knot-steps", props: { knot: "muski" }, revealOnly: true },
 		options: [
 			{ id: "a", text: "Muškim uzlom", correct: true },
 			{ id: "b", text: "Vrznim uzlom", correct: false },
@@ -253,7 +257,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt: "Kojim uzlom brzo vješaš bokobran na ogradu?",
-		media: { visual: "knot-steps", props: { knot: "vrzni" } },
+		media: { visual: "knot-steps", props: { knot: "vrzni" }, revealOnly: true },
 		options: [
 			{ id: "a", text: "Vrznim uzlom", correct: true },
 			{ id: "b", text: "Zastavnim uzlom", correct: false },

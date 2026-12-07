@@ -327,7 +327,7 @@ const questions: IQuestion[] = [
 			"Vršni znak su dva crna stošca, oba vrhom prema gore. Koja je to oznaka?",
 		media: {
 			visual: "cardinal-quadrant",
-			props: { mode: "identify", mark: "N" },
+			props: { mark: "N" },
 		},
 		options: [
 			{ id: "a", text: "Sjeverna kardinalna", correct: true },
@@ -370,7 +370,7 @@ const questions: IQuestion[] = [
 			"Oznaka je crna sa širokim žutim pojasom u sredini, a stošci na vrhu su okrenuti bazama jedan prema drugome. Koja je to oznaka?",
 		media: {
 			visual: "cardinal-quadrant",
-			props: { mode: "identify", mark: "E" },
+			props: { mark: "E" },
 		},
 		options: [
 			{ id: "a", text: "Zapadna kardinalna", correct: false },
@@ -431,7 +431,7 @@ const questions: IQuestion[] = [
 		type: "single",
 		prompt:
 			"Ravno ispred pramca vidiš južnu (S) kardinalnu oznaku. Kako ćeš je sigurno proći?",
-		media: { visual: "cardinal-quadrant", props: { mark: "S", mode: "pass" } },
+		media: { visual: "cardinal-quadrant", props: { mark: "S" } },
 		options: [
 			{ id: "a", text: "Proći ću južno od oznake", correct: true },
 			{ id: "b", text: "Proći ću sjeverno od oznake", correct: false },
@@ -710,6 +710,7 @@ const questions: IQuestion[] = [
 		media: {
 			visual: "light-characteristic-reader",
 			props: { code: "B C Bl(4) 10s 21m 15-10M" },
+			revealOnly: true,
 		},
 		options: [
 			{
@@ -829,6 +830,7 @@ const questions: IQuestion[] = [
 		media: {
 			visual: "light-characteristic-reader",
 			props: { code: "B C Bl(4) 10s 21m 15-10M", showSectors: true },
+			revealOnly: true,
 		},
 		options: [
 			{

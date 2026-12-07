@@ -12,6 +12,7 @@ const questions: IQuestion[] = [
 		media: {
 			visual: "collision-situations",
 			props: { focus: "constant-bearing" },
+			revealOnly: true,
 		},
 		options: [
 			{

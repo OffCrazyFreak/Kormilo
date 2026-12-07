@@ -291,6 +291,7 @@ const questions: IQuestion[] = [
 		media: {
 			visual: "ship-lights-viewer",
 			props: { vessel: "power-12-50m", view: "stern" },
+			revealOnly: true,
 		},
 		options: [
 			{ id: "a", text: "Samo bijelo krmeno svjetlo", correct: true },
@@ -333,6 +334,7 @@ const questions: IQuestion[] = [
 		media: {
 			visual: "ship-lights-viewer",
 			props: { vessel: "power-over-50m", view: "bow" },
+			revealOnly: true,
 		},
 		options: [
 			{
@@ -563,6 +565,7 @@ const questions: IQuestion[] = [
 		media: {
 			visual: "ship-lights-viewer",
 			props: { vessel: "trawler", view: "beam" },
+			revealOnly: true,
 		},
 		options: [
 			{
@@ -764,7 +767,11 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt: "Koji dnevni znak nosi jedrilica koja plovi i na jedra i na motor?",
-		media: { visual: "day-shapes", props: { state: "motor-sailing" } },
+		media: {
+			visual: "day-shapes",
+			props: { state: "motor-sailing" },
+			revealOnly: true,
+		},
 		options: [
 			{ id: "a", text: "Crni stožac vrhom prema dolje", correct: true },
 			{ id: "b", text: "Crni stožac vrhom prema gore", correct: false },
@@ -969,6 +976,7 @@ const questions: IQuestion[] = [
 		media: {
 			visual: "sound-signal-player",
 			props: { pattern: "long-short-long-short" },
+			revealOnly: true,
 		},
 		options: [
 			{ id: "a", text: "Dugi, kratki, dugi, kratki", correct: true },
@@ -1008,7 +1016,11 @@ const questions: IQuestion[] = [
 		type: "single",
 		prompt:
 			"Prilaziš zavoju kanala ili rtu iza kojeg ne vidiš. Koji signal daješ?",
-		media: { visual: "sound-signal-player", props: { pattern: "long" } },
+		media: {
+			visual: "sound-signal-player",
+			props: { pattern: "long" },
+			revealOnly: true,
+		},
 		options: [
 			{
 				id: "a",
@@ -1039,6 +1051,7 @@ const questions: IQuestion[] = [
 		media: {
 			visual: "sound-signal-player",
 			props: { pattern: "fog-power-making-way" },
+			revealOnly: true,
 		},
 		options: [
 			{ id: "a", text: "Jedan dugi, najviše svake 2 minute", correct: true },
