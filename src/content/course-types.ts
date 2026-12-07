@@ -35,6 +35,21 @@ export interface IRecurringTopic {
 	cardIds: string[];
 }
 
+/** One candidate report about an exam office, kept short and traceable to where it was posted. */
+export interface IExamOfficeNote {
+	/** When the report is from, as the learner reads it, e.g. "studeni 2026.". */
+	when: string;
+	text: string;
+	source: string;
+}
+
+/** A place where the exam is held; the learner picks one to read what candidates report from it. */
+export interface IExamOffice {
+	id: string;
+	name: string;
+	notes: IExamOfficeNote[];
+}
+
 export interface ICourse {
 	slug: string;
 	title: string;
@@ -46,6 +61,10 @@ export interface ICourse {
 	questions: IQuestion[];
 	studyCards: IStudyCard[];
 	recurringTopics: IRecurringTopic[];
+	/** Lessons a learner with a driving licence is exempt from at the B exam, so mock exams and readiness leave their questions out. */
+	firstAidLessonSlugs: string[];
+	/** Reports are unofficial and change with the examiner; nothing else in the course depends on the chosen office. */
+	examOffices: IExamOffice[];
 	examFormats: {
 		A: IOverallExamFormat;
 		B: IPerSubjectExamFormat;

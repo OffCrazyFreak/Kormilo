@@ -37,7 +37,7 @@ The sheet promises only what is built: "Besplatno je i ostaje. Prijava Googleom 
 
 `/racun` lives under the pathless layout `src/routes/_app/_authed.tsx`. Its `beforeLoad` calls the `getSession` server function through `requireViewer()`; a visitor without a session goes to `/napredak`. This is the only place that looks up the session on the server during navigation, so anonymous pages stay free of it. The guard is only UX: every account server function checks the session itself.
 
-The page (`src/features/account/components/account-page.tsx`) shows the Google name, email and picture, the level and exam date (`LevelForm`, shared with the level sheet, saved to the progress store and synced), "Odjavi se" and "Obriši račun".
+The page (`src/features/account/components/account-page.tsx`) shows the Google name, email and picture, the level, exam date, driving licence and exam office (`LevelForm`, shared with the level sheet, saved to the progress store and synced), "Odjavi se" and "Obriši račun".
 
 ## Deleting an account
 

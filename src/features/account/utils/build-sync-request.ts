@@ -7,6 +7,7 @@ import {
 	type ISyncProfile,
 	type ISyncRequest,
 	SYNC_LIMITS,
+	SYNC_PROFILE_FIELDS,
 	syncAttemptSchema,
 	syncExamSessionSchema,
 } from "@/features/account/utils/sync-schema";
@@ -15,13 +16,13 @@ import type {
 	IProgressState,
 } from "@/lib/progress/progress-schema";
 
-const PROFILE_FIELDS = ["targetLevel", "examDate", "passedAt"] as const;
-
 export function localProfile(progress: IProgressState): ISyncProfile {
 	return {
 		targetLevel: progress.targetLevel,
 		examDate: progress.examDate,
 		passedAt: progress.passedAt,
+		hasDrivingLicence: progress.hasDrivingLicence,
+		examOffice: progress.examOffice,
 	};
 }
 
@@ -68,7 +69,7 @@ function changedProfile(
 	synced: ISyncProfile,
 ): Partial<ISyncProfile> {
 	return Object.fromEntries(
-		PROFILE_FIELDS.filter((field) => current[field] !== synced[field]).map(
+		SYNC_PROFILE_FIELDS.filter((field) => current[field] !== synced[field]).map(
 			(field) => [field, current[field]],
 		),
 	);

@@ -92,6 +92,10 @@ function recordOf<T extends z.ZodType>(value: T) {
 export const progressSchema = z.object({
 	targetLevel: examLevelSchema.nullable().catch(null),
 	examDate: studyDaySchema.nullable().catch(null),
+	/** Null until the learner answers; a driving licence exempts a B candidate from the first-aid part. */
+	hasDrivingLicence: z.boolean().nullable().catch(null),
+	/** Id of the course exam office the learner sits the exam at; null is "Ne znam još". */
+	examOffice: z.string().max(60).nullable().catch(null),
 	attempts: listOf(attemptSchema),
 	lessonsDone: recordOf(z.number()),
 	lastLesson: lastLessonSchema.nullable().catch(null),

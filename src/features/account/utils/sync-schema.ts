@@ -68,6 +68,24 @@ export const syncProfileSchema = z.object({
 	targetLevel: levelSchema.nullable(),
 	examDate: daySchema.nullable(),
 	passedAt: timeSchema.nullable(),
+	hasDrivingLicence: z.boolean().nullable(),
+	examOffice: z.string().min(1).max(60).nullable(),
+});
+
+export const SYNC_PROFILE_FIELDS = [
+	"targetLevel",
+	"examDate",
+	"passedAt",
+	"hasDrivingLicence",
+	"examOffice",
+] as const;
+
+export const EMPTY_SYNC_PROFILE: ISyncProfile = Object.freeze({
+	targetLevel: null,
+	examDate: null,
+	passedAt: null,
+	hasDrivingLicence: null,
+	examOffice: null,
 });
 
 export const syncRequestSchema = z.object({

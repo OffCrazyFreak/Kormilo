@@ -2,12 +2,12 @@ import { eq } from "drizzle-orm";
 import { userProfile } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import { dropProfileIfDeleted } from "@/features/account/server/delete-account.server";
-import type {
-	ISyncProfile,
-	ISyncRequest,
+import {
+	EMPTY_SYNC_PROFILE,
+	type ISyncProfile,
+	type ISyncRequest,
+	SYNC_PROFILE_FIELDS,
 } from "@/features/account/utils/sync-schema";
-
-const PROFILE_FIELDS = ["targetLevel", "examDate", "passedAt"] as const;
 
 /** "fill": the account keeps what it has and local values fill its blanks; "set": the sent fields are the learner's new choice. */
 export function mergeProfileValues(
@@ -16,7 +16,7 @@ export function mergeProfileValues(
 ): ISyncProfile {
 	const next = { ...current };
 
-	for (const field of PROFILE_FIELDS) {
+	for (const field of SYNC_PROFILE_FIELDS) {
 		const incoming = values[field];
 
 		if (incoming === undefined) {
@@ -33,7 +33,7 @@ export function mergeProfileValues(
 
 // Only the fields this request decides are written, so two devices changing different fields never put back each other's old values.
 function changedColumns(current: ISyncProfile, next: ISyncProfile) {
-	const changed = PROFILE_FIELDS.filter(
+	const changed = SYNC_PROFILE_FIELDS.filter(
 		(field) => next[field] !== current[field],
 	);
 
@@ -43,6 +43,10 @@ function changedColumns(current: ISyncProfile, next: ISyncProfile) {
 		...(changed.includes("passedAt") && {
 			passedAt: next.passedAt === null ? null : new Date(next.passedAt),
 		}),
+		...(changed.includes("hasDrivingLicence") && {
+			hasDrivingLicence: next.hasDrivingLicence,
+		}),
+		...(changed.includes("examOffice") && { examOffice: next.examOffice }),
 	};
 }
 
@@ -51,14 +55,10 @@ function toProfile(row: typeof userProfile.$inferSelect): ISyncProfile {
 		targetLevel: row.targetLevel ?? null,
 		examDate: row.examDate ?? null,
 		passedAt: row.passedAt?.getTime() ?? null,
+		hasDrivingLicence: row.hasDrivingLicence ?? null,
+		examOffice: row.examOffice ?? null,
 	};
 }
-
-const EMPTY_PROFILE: ISyncProfile = {
-	targetLevel: null,
-	examDate: null,
-	passedAt: null,
-};
 
 export async function mergeProfile(
 	db: AppDatabase,
@@ -71,7 +71,7 @@ export async function mergeProfile(
 		.where(eq(userProfile.userId, userId))
 		.limit(1);
 
-	const current = row ? toProfile(row) : EMPTY_PROFILE;
+	const current = row ? toProfile(row) : EMPTY_SYNC_PROFILE;
 	const columns = changedColumns(current, mergeProfileValues(current, request));
 
 	if (row && Object.keys(columns).length === 0) {
@@ -88,7 +88,7 @@ export async function mergeProfile(
 		.returning();
 
 	if (await dropProfileIfDeleted(db, userId)) {
-		return EMPTY_PROFILE;
+		return EMPTY_SYNC_PROFILE;
 	}
 
 	return written ? toProfile(written) : current;

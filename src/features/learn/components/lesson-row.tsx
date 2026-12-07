@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, CircleCheck } from "lucide-react";
 import type { ILesson } from "@/content/types";
+import ExemptLessonBadge from "@/features/learn/components/exempt-lesson-badge";
 import RecurringLessonBadge from "@/features/learn/components/recurring-lesson-badge";
 import { cn } from "@/lib/utils";
 
@@ -48,6 +49,7 @@ export default function LessonRow({
 						</span>
 					)}
 					<RecurringLessonBadge lessonSlug={lesson.slug} size="small" />
+					<ExemptLessonBadge lessonSlug={lesson.slug} size="small" />
 					{inProgress && !done && (
 						<span className="font-semibold text-[#a35f00] dark:text-[#ffd48a]">
 							U tijeku

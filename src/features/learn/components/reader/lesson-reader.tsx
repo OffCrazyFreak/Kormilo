@@ -7,6 +7,7 @@ import type { ILesson } from "@/content/types";
 import course from "@/content/voditelj-brodice";
 import BOnlyBlock from "@/features/learn/components/blocks/b-only-block";
 import LessonBlock from "@/features/learn/components/blocks/lesson-block";
+import ExemptLessonBadge from "@/features/learn/components/exempt-lesson-badge";
 import LessonEndCard from "@/features/learn/components/reader/lesson-end-card";
 import ReadingProgress from "@/features/learn/components/reader/reading-progress";
 import RecurringLessonBadge from "@/features/learn/components/recurring-lesson-badge";
@@ -111,6 +112,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 					)}
 
 					<RecurringLessonBadge lessonSlug={lesson.slug} />
+					<ExemptLessonBadge lessonSlug={lesson.slug} />
 
 					{done && (
 						<span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">

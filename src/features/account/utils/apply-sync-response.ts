@@ -153,6 +153,12 @@ export function applySyncResponse(
 				: now.targetLevel,
 		examDate: now.examDate === sent.examDate ? profile.examDate : now.examDate,
 		passedAt: now.passedAt === sent.passedAt ? profile.passedAt : now.passedAt,
+		hasDrivingLicence:
+			now.hasDrivingLicence === sent.hasDrivingLicence
+				? profile.hasDrivingLicence
+				: now.hasDrivingLicence,
+		examOffice:
+			now.examOffice === sent.examOffice ? profile.examOffice : now.examOffice,
 		lessonsDone: mergeRecord(
 			response.lessonsDone,
 			sent.lessonsDone,

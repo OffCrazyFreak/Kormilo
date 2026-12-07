@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { syncProfileSchema } from "@/features/account/utils/sync-schema";
+import {
+	EMPTY_SYNC_PROFILE,
+	syncProfileSchema,
+} from "@/features/account/utils/sync-schema";
 
 export const SYNC_BASELINE_STORAGE_KEY = "einstruktor:sync-baseline:v1";
 
@@ -13,7 +16,11 @@ const baselineSchema = z.object({
 	flagged: z.array(z.string()),
 	studyDays: z.array(z.string()),
 	badges: z.array(z.string()),
-	profile: syncProfileSchema,
+	// A baseline saved before these fields existed still parses: the account had no value for them then.
+	profile: syncProfileSchema.extend({
+		hasDrivingLicence: syncProfileSchema.shape.hasDrivingLicence.catch(null),
+		examOffice: syncProfileSchema.shape.examOffice.catch(null),
+	}),
 });
 
 export type ISyncBaseline = z.infer<typeof baselineSchema>;
@@ -33,7 +40,7 @@ export function emptyBaseline(userId: string): ISyncBaseline {
 		flagged: [],
 		studyDays: [],
 		badges: [],
-		profile: { targetLevel: null, examDate: null, passedAt: null },
+		profile: EMPTY_SYNC_PROFILE,
 	};
 }
 

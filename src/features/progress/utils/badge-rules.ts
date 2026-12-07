@@ -4,6 +4,7 @@ import { courseLessonOrder } from "@/lib/content/lesson-order";
 import { subjectGroups } from "@/lib/content/question-groups";
 import { addDays } from "@/lib/dates/study-day";
 import { firstAttempts, recentAccuracy } from "@/lib/progress/accuracy";
+import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 import { MIN_ANSWERS } from "@/lib/progress/readiness";
 
@@ -46,7 +47,11 @@ export function allLessonsDone({ progress, course, level }: IBadgeContext) {
 
 // Each subject needs enough answers to be measured, the same floor readiness uses.
 export function everySubjectAt80({ progress, course, level }: IBadgeContext) {
-	return subjectGroups(course, level).every((group) => {
+	const groups = subjectGroups(course, level, {
+		firstAidExempt: isFirstAidExempt(progress, level),
+	});
+
+	return groups.every((group) => {
 		const { answered, accuracy } = recentAccuracy(
 			progress.attempts,
 			group.questionIds,

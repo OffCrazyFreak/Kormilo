@@ -16,7 +16,7 @@ import { subjectGroups } from "@/lib/content/question-groups";
 import { toStudyDay } from "@/lib/dates/study-day";
 import { coverage, recentAccuracy } from "@/lib/progress/accuracy";
 import { finishedExamSessions } from "@/lib/progress/exam-session-selectors";
-import { setPassed } from "@/lib/progress/progress-actions";
+import { isFirstAidExempt, setPassed } from "@/lib/progress/progress-actions";
 import { hasAnyProgress } from "@/lib/progress/progress-schema";
 import { readiness } from "@/lib/progress/readiness";
 import { streak } from "@/lib/progress/streak";
@@ -27,7 +27,9 @@ export default function ProgressPage() {
 	const { viewer } = useAuthStatus();
 	const awards = useBadgeAwards();
 
-	const groups = subjectGroups(course, level);
+	const groups = subjectGroups(course, level, {
+		firstAidExempt: isFirstAidExempt(progress, level),
+	});
 	const pool = groups.flatMap((group) => group.questionIds);
 	const lessons = courseLessonOrder(course, level);
 	const today = toStudyDay(new Date());

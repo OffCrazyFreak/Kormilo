@@ -34,6 +34,28 @@ export function setExamDate(
 	return { ...progress, examDate };
 }
 
+export function setDrivingLicence(
+	progress: IProgressState,
+	hasDrivingLicence: boolean,
+): IProgressState {
+	return { ...progress, hasDrivingLicence };
+}
+
+export function setExamOffice(
+	progress: IProgressState,
+	examOffice: string | null,
+): IProgressState {
+	return { ...progress, examOffice };
+}
+
+/** Only a B candidate is examined on first aid, and a driving licence exempts them from it. */
+export function isFirstAidExempt(
+	progress: IProgressState,
+	level: ExamLevel,
+): boolean {
+	return level === "B" && progress.hasDrivingLicence === true;
+}
+
 // Exam answers wait for the result screen, so only practice and lesson checks move a question between boxes.
 export function recordAnswer(
 	progress: IProgressState,

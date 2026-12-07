@@ -1,5 +1,7 @@
 import { Check } from "lucide-react";
 import type { ChangeEvent } from "react";
+import DrivingLicenceField from "@/components/custom/exam-settings/driving-licence-field";
+import ExamOfficeField from "@/components/custom/exam-settings/exam-office-field";
 import type { ExamLevel } from "@/content/course-types";
 import { setExamDate, setTargetLevel } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
@@ -23,7 +25,7 @@ const LEVEL_CHOICES: { level: ExamLevel; title: string; detail: string }[] = [
 	},
 ];
 
-/** The A or B choice and the optional exam date, saved to the progress store as they change. */
+/** The A or B choice and the optional exam settings, saved to the progress store as they change. */
 export default function LevelForm({ className }: ILevelFormProps) {
 	const { progress, update } = useProgress();
 
@@ -104,6 +106,10 @@ export default function LevelForm({ className }: ILevelFormProps) {
 					className="mt-2 h-12 w-full rounded-xl border-2 border-border bg-card px-3 text-[1rem] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
 				/>
 			</label>
+
+			<DrivingLicenceField className="mt-5" />
+
+			<ExamOfficeField className="mt-5" />
 		</div>
 	);
 }

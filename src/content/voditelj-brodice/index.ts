@@ -29,6 +29,7 @@ import svjetlaZnakoviQuestions from "./areas/svjetla-znakovi/questions";
 import vhfRadioArea from "./areas/vhf-radio/area";
 import vhfRadioLessons from "./areas/vhf-radio/lessons";
 import vhfRadioQuestions from "./areas/vhf-radio/questions";
+import examOffices from "./exam-offices";
 import lectureZero from "./lecture-0";
 import recurringTopics from "./recurring-topics";
 import studyCards from "./study-cards";
@@ -102,6 +103,9 @@ const course: ICourse = {
 		...radioCards,
 	],
 	recurringTopics,
+	// The harbour master's exam record cites Pravilnik o brodicama i jahtama (NN 27/2005), članak 63: a driving licence exempts item 8 (first aid) of subject IV.
+	firstAidLessonSlugs: ["prva-pomoc-osnove", "prva-pomoc-postupci"],
+	examOffices,
 	examFormats: {
 		A: { questions: 20, minutes: 20, passPercent: 70, perSubject: false },
 		B: { questionsPerSubject: 8, minutes: 45, passPerSubject: 6 },

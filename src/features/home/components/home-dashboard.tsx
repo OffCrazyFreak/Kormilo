@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import OfficeNotesCard from "@/components/custom/exam-settings/office-notes-card";
 import type { ExamLevel } from "@/content/course-types";
 import course from "@/content/voditelj-brodice";
 import { isExamSubjectId } from "@/content/voditelj-brodice/subjects";
@@ -16,12 +17,17 @@ import {
 	deckStats,
 } from "@/features/practice/utils/flashcard-deck";
 import { modeQuestionIds } from "@/features/practice/utils/practice-pool";
-import { getArea, getLesson } from "@/lib/content/course-selectors";
+import {
+	getArea,
+	getExamOffice,
+	getLesson,
+} from "@/lib/content/course-selectors";
 import { firstUnreadLesson } from "@/lib/content/lesson-order";
 import { areaGroups, subjectGroups } from "@/lib/content/question-groups";
 import { daysBetween, toStudyDay } from "@/lib/dates/study-day";
 import { weakGroups } from "@/lib/progress/accuracy";
 import { todayActivity } from "@/lib/progress/daily-goal";
+import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 import { readiness } from "@/lib/progress/readiness";
 import { streak } from "@/lib/progress/streak";
@@ -54,9 +60,12 @@ export default function HomeDashboard({
 	const daysLeft = progress.examDate
 		? daysBetween(today, progress.examDate)
 		: null;
+	const office = getExamOffice(course, progress.examOffice);
 	const inLastWeek = daysLeft !== null && daysLeft >= 0 && daysLeft <= 7;
 	const readinessNow = readiness(
-		subjectGroups(course, level),
+		subjectGroups(course, level, {
+			firstAidExempt: isFirstAidExempt(progress, level),
+		}),
 		progress.attempts,
 	);
 
@@ -79,6 +88,8 @@ export default function HomeDashboard({
 					<ExamDateChip examDate={progress.examDate} today={today} />
 				)}
 			</div>
+
+			{office && <OfficeNotesCard office={office} className="mt-4" />}
 
 			<div className="mt-5 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start">
 				<div className="motion-stagger space-y-4">

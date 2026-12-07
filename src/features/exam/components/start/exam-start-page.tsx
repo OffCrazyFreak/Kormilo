@@ -23,6 +23,7 @@ import {
 	activeExamSession,
 	finishedExamSessions,
 } from "@/lib/progress/exam-session-selectors";
+import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 import randomId from "@/lib/random-id";
 
@@ -84,9 +85,9 @@ export default function ExamStartPage() {
 				id,
 				level,
 				seed,
-				questionIds: questionsForExam(course, level, seed).map(
-					(question) => question.id,
-				),
+				questionIds: questionsForExam(course, level, seed, {
+					firstAidExempt: isFirstAidExempt(settled, level),
+				}).map((question) => question.id),
 				startedAt,
 				endsAt: examEndsAt(startedAt, timerMinutes(course, level, timer)),
 			});

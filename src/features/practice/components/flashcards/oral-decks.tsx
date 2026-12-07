@@ -1,8 +1,8 @@
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Layers } from "lucide-react";
+import SwitchRow from "@/components/custom/form/switch-row";
 import course from "@/content/voditelj-brodice";
 import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
-import SwitchRow from "@/features/practice/components/hub/switch-row";
 import { deckTitle } from "@/features/practice/utils/deck-title";
 import {
 	ALL_DECKS,

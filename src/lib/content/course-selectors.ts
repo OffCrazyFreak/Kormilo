@@ -1,4 +1,4 @@
-import type { ExamLevel, ICourse } from "@/content/course-types";
+import type { ExamLevel, ICourse, IExamOffice } from "@/content/course-types";
 import type {
 	AreaSlug,
 	ExamSubjectId,
@@ -37,6 +37,13 @@ export function matchesLevel(itemLevel: Level, level?: ExamLevel): boolean {
 
 export function getArea(course: ICourse, slug: AreaSlug): IArea | undefined {
 	return course.areas.find((area) => area.slug === slug);
+}
+
+export function getExamOffice(
+	course: ICourse,
+	id: string | null,
+): IExamOffice | undefined {
+	return course.examOffices.find((office) => office.id === id);
 }
 
 export function subjectOfArea(

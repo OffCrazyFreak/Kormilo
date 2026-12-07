@@ -7,10 +7,23 @@ import type { ExamSubjectId, IQuestion } from "@/content/types";
 import { getQuestions, subjectOfArea } from "@/lib/content/course-selectors";
 import { seededShuffle } from "@/lib/content/seeded-shuffle";
 
+export interface IExamPoolOptions {
+	/** A B candidate with a driving licence is not examined on first aid. */
+	firstAidExempt?: boolean;
+}
+
 // Lecture 0 questions are about getting the licence, which the exam does not ask.
-export function examPool(course: ICourse, level: ExamLevel): IQuestion[] {
+export function examPool(
+	course: ICourse,
+	level: ExamLevel,
+	{ firstAidExempt = false }: IExamPoolOptions = {},
+): IQuestion[] {
+	const exempt = new Set(firstAidExempt ? course.firstAidLessonSlugs : []);
+
 	return getQuestions(course, { level }).filter(
-		(question) => question.lesson !== course.introLessonSlug,
+		(question) =>
+			question.lesson !== course.introLessonSlug &&
+			!exempt.has(question.lesson ?? ""),
 	);
 }
 
@@ -44,8 +57,9 @@ function questionsForSubject(
 	course: ICourse,
 	subject: ExamSubjectId,
 	seed: number,
+	options: IExamPoolOptions,
 ): IQuestion[] {
-	const pool = examPool(course, "B").filter(
+	const pool = examPool(course, "B", options).filter(
 		(question) => subjectOfArea(course, question.area) === subject,
 	);
 
@@ -62,10 +76,11 @@ export function questionsForExam(
 	course: ICourse,
 	level: ExamLevel,
 	seed: number,
+	options: IExamPoolOptions = {},
 ): IQuestion[] {
 	if (level === "A") {
 		return drawWithRecurring(
-			examPool(course, "A"),
+			examPool(course, "A", options),
 			course.examFormats.A.questions,
 			seed,
 			course.recurringTopics,
@@ -75,6 +90,6 @@ export function questionsForExam(
 	const subjects = [...new Set(course.areas.map((area) => area.subject))];
 
 	return subjects.flatMap((subject, index) =>
-		questionsForSubject(course, subject, seed + index),
+		questionsForSubject(course, subject, seed + index, options),
 	);
 }

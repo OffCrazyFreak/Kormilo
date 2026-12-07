@@ -2,19 +2,20 @@ import type { ExamLevel, ICourse } from "@/content/course-types";
 import type { AreaSlug } from "@/content/types";
 import { A_SUBJECT_ID } from "@/content/voditelj-brodice/subjects";
 import { subjectOfArea } from "@/lib/content/course-selectors";
-import { examPool } from "@/lib/content/exam-questions";
+import { examPool, type IExamPoolOptions } from "@/lib/content/exam-questions";
 
 export interface ICourseQuestionGroup<Id extends string = string> {
 	id: Id;
 	questionIds: string[];
 }
 
-// Readiness follows the exam: one pool for A, the five subjects for B, both without the Lekcija 0 questions.
+// Readiness follows the exam: one pool for A, the five subjects for B, both without the Lekcija 0 questions and the exempt ones.
 export function subjectGroups(
 	course: ICourse,
 	level: ExamLevel,
+	options: IExamPoolOptions = {},
 ): ICourseQuestionGroup[] {
-	const pool = examPool(course, level);
+	const pool = examPool(course, level, options);
 
 	if (level === "A") {
 		return [{ id: A_SUBJECT_ID, questionIds: pool.map((q) => q.id) }];

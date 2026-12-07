@@ -32,7 +32,10 @@ export default function PrivacyPage() {
 					uređaju:
 				</p>
 				<ul>
-					<li>odabrana kategorija (A ili B) i datum ispita, ako ga upišeš</li>
+					<li>
+						odabrana kategorija (A ili B), datum ispita, ured gdje polažeš i
+						imaš li vozačku dozvolu, ako to upišeš
+					</li>
 					<li>odgovori na pitanja, završene lekcije i označena pitanja</li>
 					<li>
 						probni ispiti, značke, dani učenja, oznaka da si položio i
@@ -61,7 +64,8 @@ export default function PrivacyPage() {
 					<li>ime, e-mail adresu i sliku profila koje nam pošalje Google</li>
 					<li>
 						napredak: odgovore, lekcije, probne ispite, oznake, značke, dane
-						učenja, kategoriju, datum ispita i dan kad si označio da si položio
+						učenja, kategoriju, datum ispita, ured gdje polažeš, imaš li vozačku
+						dozvolu i dan kad si označio da si položio
 					</li>
 					<li>
 						Googleov ID tvog računa i ključeve za prijavu koje Google izdaje
@@ -129,7 +133,10 @@ export default function PrivacyPage() {
 						briše sve sesije, pa si odjavljen na svim uređajima, i zahtjeve za
 						potvrdu koji još čekaju
 					</li>
-					<li>briše kategoriju, datum ispita i oznaku da si položio</li>
+					<li>
+						briše kategoriju, datum ispita, ured, podatak o vozačkoj dozvoli i
+						oznaku da si položio
+					</li>
 					<li>
 						ime, e-mail i sliku trajno zamjenjuje anonimnim podacima, pa se više
 						ne mogu vratiti
