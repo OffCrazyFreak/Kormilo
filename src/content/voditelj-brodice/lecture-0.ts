@@ -14,26 +14,14 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"Da bi u Hrvatskoj smio upravljati brodicom, trebaš **uvjerenje o osposobljenosti za voditelja brodice**. Većina ljudi polaže kategoriju **A** ili **B**.\n\nA je osnovna dozvola za malu brodicu blizu obale. B je šira i za većinu ljudi bolji izbor: pokriva sve što i A, smiješ dalje od obale i smiješ voziti i manju jahtu. Gradiva ima više, ali uz dobru pripremu nije puno teže.",
+				"Da bi u Hrvatskoj smio upravljati brodicom, trebaš **uvjerenje o osposobljenosti za voditelja brodice**. Većina ljudi polaže kategoriju **A** ili **B**.\n\nA je osnovna dozvola za malu brodicu blizu obale. B je šira i za većinu ljudi bolji izbor: pokriva sve što i A i više. Što točno smiješ (dob, duljina, snaga, udaljenost od obale) uči se u lekciji Područja plovidbe i ovlasti A, B i C. Gradiva ima više, ali uz dobru pripremu nije puno teže.",
 		},
 		{
 			type: "table",
 			level: "common",
-			caption: "A ili B na jedan pogled",
+			caption: "A ili B: ispit, pristojba, tečaj i rok valjanosti",
 			columns: ["", "Kategorija A", "Kategorija B"],
 			rows: [
-				["Najmanja dob", "15 godina", "16 godina"],
-				[
-					"Što smiješ voziti",
-					"brodicu za osobne potrebe do 7 m i do 15 kW",
-					"brodice za osobne potrebe i jahte do 18 m za osobne potrebe",
-				],
-				[
-					"Koliko daleko",
-					"do 6 NM od obale (IIIa, IIIb, IIIc, IV)",
-					"do 12 NM od obale (III i IV)",
-				],
-				["Jači motor", "ne", "preko 15 kW tek s navršenih 18 godina"],
 				["Ispit", "1 predmet: osnove plovidbe", "5 predmeta"],
 				["Pristojba za ispit", "cca 23 EUR", "cca 58 EUR"],
 				["Tečaj", "nije obavezan", "nije obavezan"],
@@ -44,7 +32,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"Kategorija C (gospodarske brodice i plovidba dalje od 12 NM, uz obaveznu izobrazbu u pomorskom učilištu) postoji, kategorija D za voditelja brodice ne postoji, a ako si ovdje, vjerojatno nisi došao ni po jednu ni po drugu.\n\n**Treba li tečaj?** Za A i B ne treba: uvjet su samo dob i položen ispit. Možeš učiti sam i prijaviti se ravno na ispit.\n\nNajavljena je reforma (računalni dio ispita i obavezna praktična nastava za B, očekivano 2027.), ali dok se ne donese, vrijedi ovo što čitaš.",
+				"Kategorija C postoji, ali traži obaveznu izobrazbu u pomorskom učilištu (više u lekciji Područja plovidbe i ovlasti A, B i C), kategorija D za voditelja brodice ne postoji, a ako si ovdje, vjerojatno nisi došao ni po jednu ni po drugu.\n\n**Treba li tečaj?** Za A i B ne treba: uvjet su samo dob i položen ispit. Možeš učiti sam i prijaviti se ravno na ispit.\n\nNajavljena je reforma (računalni dio ispita i obavezna praktična nastava za B, očekivano 2027.), ali dok se ne donese, vrijedi ovo što čitaš.",
 		},
 		{
 			type: "warning",
@@ -87,7 +75,7 @@ const lesson: ILesson = {
 		{ type: "check", level: "common", questionId: "propisi-039" },
 	],
 	cheatSheet: [
-		"Za većinu ljudi najbolji izbor je kategorija B (od 16 godina, do 12 NM, jahte do 18 m).",
+		"Za većinu ljudi najbolji izbor je kategorija B; ovlasti A, B i C su u lekciji Područja plovidbe i ovlasti.",
 		"Tečaj za A i B nije obavezan.",
 		"Prijava: Ministarstvo u Zagrebu ili lučka kapetanija.",
 		"Dokumenti: molba, preslika osobne i vozačke, dvije fotografije, uplata.",

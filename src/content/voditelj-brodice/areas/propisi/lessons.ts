@@ -21,7 +21,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Tko provodi pravila?**\n\n- **Ministarstvo mora, prometa i infrastrukture** donosi propise i organizira ispite.\n- **Lučke kapetanije** (Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče i Dubrovnik) i njihove **ispostave** upisuju i pregledavaju brodice, provode nadzor i primaju prijave nezgoda.\n- **Inspektori sigurnosti plovidbe** kapetanije smiju na moru provjeriti brodicu, opremu, isprave i posadu.\n- **Hrvatski registar brodova (HRB)** u Splitu pregledava jahte.\n\nSvaka kapetanija je nadležna za svoje područje obale.",
+					"**Tko provodi pravila?**\n\n- **Ministarstvo mora, prometa i infrastrukture** donosi propise i organizira ispite.\n- **Lučke kapetanije** (Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče i Dubrovnik) i njihove **ispostave** upisuju i pregledavaju brodice, provode nadzor i primaju prijave nezgoda.\n- **Inspektori sigurnosti plovidbe** kapetanije provode nadzor na moru (vidi lekciju Nezgode, prijava i nadzor).\n- **Hrvatski registar brodova (HRB)** u Splitu pregledava jahte.\n\nSvaka kapetanija je nadležna za svoje područje obale.",
 			},
 			{
 				type: "remember",
@@ -77,7 +77,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"Najavljena je reforma: računalni dio ispita i obavezna praktična nastava za kategoriju B. Na dan 03.12.2026. nije donesena i ne vrijedi: Ministarstvo nacrt pravilnika još izrađuje, a javno savjetovanje je tek najavljeno. Dok se pravilnik ne donese, vrijedi sadašnji oblik ispita opisan u ovoj lekciji.",
+					"Najavljena reforma ispita (računalni dio ispita i obavezna praktična nastava za B) na dan 03.12.2026. nije donesena i ne vrijedi: dok se pravilnik ne donese, vrijedi sadašnji oblik ispita. Više u Lekciji 0: Kako do dozvole.",
 			},
 			{ type: "check", level: "B", questionId: "propisi-031" },
 		],
@@ -307,7 +307,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Pravilnik o načinu vijanja zastave (NN 126/07, čl. 2 i 4) pisan je za brodove i jahte. Za brodice posebnog članka nema. Pomorski zakonik čl. 1003(2) kažnjava voditelja brodice hrvatske državne pripadnosti koji ne vije zastavu na propisani način (čl. 180(2)), pa se način vijanja za jahte primjenjuje i na brodicu. Vijanje samo danju propisuje čl. 4 Pravilnika za brodove i jahte; za brodicu Zakonik taj doseg ne navodi, pa vijaj zastavu danju. Gdje strana brodica vije hrvatsku zastavu propis ne kaže; običaj je naprijed, na povišenom mjestu.",
+					"Pravilnik o načinu vijanja zastave (NN 126/07, čl. 2 i 4) pisan je za brodove i jahte. Za brodice posebnog članka nema. Pomorski zakonik čl. 1003(2) kažnjava voditelja brodice hrvatske državne pripadnosti koji ne vije zastavu na propisani način (čl. 180(2)), pa se način vijanja za jahte primjenjuje i na brodicu. Doseg čl. 4 Pravilnika (vijanje danju) Zakonik za brodicu ne navodi.",
 			},
 			{
 				type: "warning",
@@ -495,6 +495,13 @@ const lessons: ILesson[] = [
 					"Bliže smiješ samo kad uplovljavaš u luku, ulaziš na sidrište ili pristaješ, i tada moraš usporiti toliko da možeš brzo skrenuti ili stati. Brodice na vesla, kajaci, kanui, pedaline i daske smiju i bliže od 50 m.\n\n**Brzina:** ako nije drukčije propisano, u pojasu do **300 m** od obale, u uskim kanalima te na prilazima luka i sidrišta plovi se najviše **8 čvorova**, uz posebnu pažnju (NN 52/25, čl. 50. st. 1). Na nekim mjestima (npr. Pelješki kanal, Mali Ždrelac) vrijede posebna ograničenja.\n\n**Sidrenje:** ne sidri bliže od **150 m** od obale prirodnog kupališta ni bliže od **50 m** od ograde uređenog kupališta (NN 52/25, čl. 53. st. 9).\n\n**Privez uz obalu:** nijedan dio plovila, pa ni ispušteni sidreni lanac ili uže, ne smije biti udaljen **70 m ili više** od obale. Mjeri se od krajnje točke pramca ili krme do mjesta na kojem lanac ili uže ulazi u more (čl. 53. st. 7, izmjena NN 40/26 podigla je granicu s 50 m na 70 m).",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "coast-distance",
+				caption: "Povuci klizač i vidi koliko smiješ blizu obale.",
+				props: { length: 12 },
+			},
+			{
 				type: "warning",
 				level: "B",
 				markdown:
@@ -510,13 +517,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Najmanja udaljenost od obale ovisi o duljini plovila: plovila kraća od 15 m drže najmanje 50 m, od 15 do 30 m 150 m, a 30 m i dulja 300 m.",
-			},
-			{
-				type: "source-note",
-				level: "B",
-				markdown:
-					"Vrijedi Pravilnik o sigurnosti pomorske plovidbe (NN 52/25, izmijenjen u NN 40/26): do 300 m od obale najviše 8 čvorova, udaljenost od obale ovisi o duljini plovila, a na ulazu u luku sklanjaju se plovila do 20 m.",
+					"Vrijedi Pravilnik o sigurnosti pomorske plovidbe (NN 52/25, izmijenjen u NN 40/26).",
 			},
 			{
 				type: "remember",
@@ -564,27 +565,13 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"U luci je, među ostalim, **zabranjeno** (Pravilnik o redu u lukama, NN 72/21, čl. 45. st. 1):\n\n- premještati, mijenjati ili micati tuđe vezove i sidra, osim da spriječiš štetu ili zbog dolaska i odlaska plovila;\n- vezati se za objekte sigurnosti plovidbe i naprave koje nisu za vez, i hodati po njima;\n- zavarivati i ložiti vatru na obali, na plovilu ili na napravama za vez;\n- čistiti, strugati i bojati trup;\n- držati vijak (propeler) u pogonu, osim za potreban manevar.\n\nNeke od tih radnji (premještanje tuđih vezova, zavarivanje i vatru, struganje i bojanje, veće popravke, rad vijka) tijelo koje upravlja lukom može dopustiti uz suglasnost lučke kapetanije (čl. 45. st. 3).\n\n**Kupanje, plivanje i ronjenje** zabranjeni su u lukama, na prilazima luka te u uskim prolazima i kanalima kojima se plovi (čl. 49), i za to nema odobrenja.\n\n**Glisiranje** nije posebna lučka zabrana, nego ga isključuje opći propis: glisirati smiješ samo dalje od **300 m** od obale, a do 300 m od obale i na prilazima luka plovi se najviše **8 čvorova** (NN 52/25, čl. 50).",
+					"U luci je, među ostalim, **zabranjeno** (Pravilnik o redu u lukama, NN 72/21, čl. 45. st. 1):\n\n- premještati, mijenjati ili micati tuđe vezove i sidra, osim da spriječiš štetu ili zbog dolaska i odlaska plovila;\n- vezati se za objekte sigurnosti plovidbe i naprave koje nisu za vez, i hodati po njima;\n- zavarivati i ložiti vatru na obali, na plovilu ili na napravama za vez;\n- čistiti, strugati i bojati trup;\n- držati vijak (propeler) u pogonu, osim za potreban manevar.\n\nNeke od tih radnji (premještanje tuđih vezova, zavarivanje i vatru, struganje i bojanje, veće popravke, rad vijka) tijelo koje upravlja lukom može dopustiti uz suglasnost lučke kapetanije (čl. 45. st. 3).\n\n**Kupanje, plivanje i ronjenje** zabranjeni su u lukama, na prilazima luka te u uskim prolazima i kanalima kojima se plovi (čl. 49), i za to nema odobrenja.\n\n**Glisiranje** i brzinu na prilazu luci uređuje opći propis, vidi lekciju Plovidba uz obalu i kupališta.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Gorivo:** propis koji danas vrijedi ne traži da putnici siđu, ali to je dobra praksa: prije točenja iskrcaj putnike i ukrcaj ih tek kad je gorivo natočeno.\n\n**Na ulazu u luku:** plovila duljine do **20 m** moraju se u luci i u polukrugu od **1 NM** od ulaza u luku sklanjati s puta većim plovilima (NN 52/25, čl. 46. st. 1). Plovila koja uplovljavaju ne smiju ometati ona koja isplovljavaju (čl. 46. st. 2). Prednost dakle ima plovilo koje izlazi iz luke, osim što se plovilo do 20 m blizu ulaza uvijek sklanja većem, pa i kad ono uplovljava. Kanal ili tjesnac prelazi se **najkraćim putem**, okomito na njegov smjer. U propisu to pravilo nema (COLREG ga traži za sustave odijeljenog prometa), pa ga drži kao dobru praksu.",
-			},
-			{
-				type: "visual",
-				level: "B",
-				visual: "harbour-entry",
-				caption: "Do 20 m sklanjaš se većem unutar 1 NM od ulaza.",
-				props: { scenario: "both-small" },
-			},
-			{
-				type: "example",
-				level: "B",
-				title: "Situacija",
-				markdown:
-					"Vraćaš se brodicom od 8 m u Split i pola milje od ulaza vidiš trajekt koji isplovljava. Ti se sklanjaš njemu, iako bi ti po pravilima o križanju možda imao prednost. Unutar 1 NM od ulaza manji ustupa većem.",
+					"**Gorivo:** propis koji danas vrijedi ne traži da putnici siđu, ali to je dobra praksa: prije točenja iskrcaj putnike i ukrcaj ih tek kad je gorivo natočeno.\n\n**Na ulazu u luku:** tko komu ustupa prolaz uči se u lekciji Uski kanali i ulazi u luke. Kanal ili tjesnac prelazi se **najkraćim putem**, okomito na njegov smjer. U propisu to pravilo nema (COLREG ga traži za sustave odijeljenog prometa), pa ga drži kao dobru praksu.",
 			},
 			{
 				type: "remember",
