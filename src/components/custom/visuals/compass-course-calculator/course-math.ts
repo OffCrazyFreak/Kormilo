@@ -53,14 +53,6 @@ export function compassFromMagnetic(
 	return normalizeDegrees(magneticCourse - deviation);
 }
 
-export function trueFromCompass(
-	compassCourse: number,
-	deviation: number,
-	variation: number,
-): number {
-	return normalizeDegrees(compassCourse + deviation + variation);
-}
-
 export function formatCourse(course: number): string {
 	const rounded = Math.round(normalizeDegrees(course) * 10) / 10;
 	const [whole, fraction] = String(rounded).split(".");
