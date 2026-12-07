@@ -224,6 +224,14 @@ const lessons: ILesson[] = [
 					"Na otvorenom moru smiješ proći s bilo koje strane, ali drži razmak i **ne presijecaj mu kurs ispred pramca** dok ga potpuno ne prestigneš. Ostaješ plovilo koje pretječe sve dok ne prođeš i ne udaljiš se, čak i ako se kut u međuvremenu promijeni.\n\nU uskom kanalu pretjecanje se dogovara zvučnim signalima.",
 			},
 			{
+				type: "visual",
+				level: "common",
+				visual: "overtaking-zone",
+				caption:
+					"Pomakni svoju brodicu oko drugog plovila, pa pokreni pretjecanje do kraja.",
+				props: { mode: "pass" },
+			},
+			{
 				type: "remember",
 				level: "common",
 				items: [
@@ -291,6 +299,13 @@ const lessons: ILesson[] = [
 				caption:
 					"Pogledaj koja jedrilica ustupa kad su na različitim bokovima, pa usporedi s jedrilicama na istom boku.",
 				props: { situation: "sail-opposite-tacks" },
+			},
+			{
+				type: "visual",
+				level: "common",
+				visual: "collision-situations",
+				caption: "Isti bok: ustupa jedrilica bliža vjetru.",
+				props: { situation: "sail-same-tack" },
 			},
 			{
 				type: "text",
