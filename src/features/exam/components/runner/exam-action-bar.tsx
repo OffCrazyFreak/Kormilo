@@ -20,7 +20,7 @@ export default function ExamActionBar({
 }: IExamActionBarProps) {
 	return (
 		<div className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:left-24">
-			<div className="mx-auto flex max-w-3xl items-center gap-2 px-4 py-3">
+			<div className="mx-auto flex max-w-4xl items-center gap-2 px-4 py-3">
 				<Button
 					type="button"
 					variant="outline"

@@ -55,3 +55,7 @@ All motion comes from tokens and a few classes in `src/styles.css`: `--motion-fa
 Page changes cross-fade through the View Transitions API (`defaultViewTransition` in `src/router.tsx`). The `types` callback returns false when only the search changed, which keeps the exam from fading between questions. The site header, app top bar, bottom tabs and nav rail have `view-transition-name`s, so they stay still. Browsers without the API change page as before. Native `details` open with a height and opacity ease through `::details-content` (Chromium animates the height, other browsers fade).
 
 Under `prefers-reduced-motion: reduce` movement and shimmer are off and page changes do not animate. Do not branch markup on `useReducedMotion()` (it differs between server and first client render and breaks hydration); use these CSS classes instead. Leave still: the exam clock, answer options while answering, question changes in the exam and practice, and anything that would set `opacity: 0` in the server HTML.
+
+## Content width and back to top
+
+Reading and session pages use a `max-w-4xl` column (896 px), with top and action bars of the same width; overview pages keep `max-w-5xl`. `BackToTopButton` (`src/components/custom/layout/back-to-top-button.tsx`) is mounted once in `__root.tsx`, so every page has it. It shows after 600 px of scroll, sits bottom right (above the bottom navigation on phones), is `inert` while hidden and scrolls smoothly unless the learner prefers reduced motion (`src/lib/scroll-to-top.ts`).

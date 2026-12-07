@@ -52,7 +52,7 @@ export default function ExamRunnerPage({
 
 	if (!ready) {
 		return (
-			<main className="mx-auto max-w-3xl px-4 pt-6">
+			<main className="mx-auto max-w-4xl px-4 pt-6">
 				<ExamSkeleton />
 			</main>
 		);

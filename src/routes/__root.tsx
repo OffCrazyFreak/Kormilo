@@ -8,6 +8,7 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { type ReactNode, useEffect } from "react";
 import TanStackQueryDevtools from "@/components/custom/devtools/query-devtools-plugin";
+import BackToTopButton from "@/components/custom/layout/back-to-top-button";
 import AnalyticsBridge from "@/lib/analytics/analytics-bridge";
 import { authConfigQueryOptions } from "@/lib/auth/auth-config.functions";
 import AuthStatusProvider from "@/lib/auth/auth-status-provider";
@@ -87,6 +88,7 @@ function RootDocument({ children }: IRootDocumentProps) {
 				<AuthStatusProvider>
 					<AnalyticsBridge />
 					{children}
+					<BackToTopButton />
 				</AuthStatusProvider>
 				<TanStackDevtools
 					config={{

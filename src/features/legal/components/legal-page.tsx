@@ -19,7 +19,7 @@ export default function LegalPage({
 }: ILegalPageProps) {
 	return (
 		<main className="min-h-svh bg-background px-5 pt-28 pb-20 text-ink md:px-8 md:pt-32">
-			<article className="mx-auto max-w-2xl">
+			<article className="mx-auto max-w-4xl">
 				<p className="font-mono text-[0.74rem] tracking-[0.22em] text-ocean">
 					{eyebrow}
 				</p>

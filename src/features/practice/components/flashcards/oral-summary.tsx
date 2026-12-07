@@ -32,7 +32,7 @@ export default function OralSummary({
 
 	return (
 		<>
-			<main className="mx-auto max-w-2xl px-4 pt-8 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6">
+			<main className="mx-auto max-w-4xl px-4 pt-8 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6">
 				<p className="font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
 					{round === 1 ? "KRAJ KRUGA" : `KRAJ ${round}. KRUGA`}
 				</p>

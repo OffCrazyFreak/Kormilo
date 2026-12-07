@@ -42,7 +42,7 @@ export default function AreaPage({ area }: IAreaPageProps) {
 	}
 
 	return (
-		<main className="mx-auto max-w-2xl px-4 pt-5 pb-8 sm:px-6 lg:pt-8">
+		<main className="mx-auto max-w-4xl px-4 pt-5 pb-8 sm:px-6 lg:pt-8">
 			<Link
 				to="/ucenje"
 				className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[0.9rem] font-medium text-ocean hover:text-primary dark:text-[#4cc2ff]"

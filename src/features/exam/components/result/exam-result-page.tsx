@@ -75,7 +75,7 @@ export default function ExamResultPage({
 
 	if (review) {
 		return (
-			<main className="mx-auto max-w-3xl px-4 pt-6 pb-8 sm:px-6 lg:pt-10">
+			<main className="mx-auto max-w-4xl px-4 pt-6 pb-8 sm:px-6 lg:pt-10">
 				<ExamReview session={session} filter={review} />
 			</main>
 		);

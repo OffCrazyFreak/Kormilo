@@ -29,7 +29,7 @@ export default function SessionTopBar({
 }: ISessionTopBarProps) {
 	return (
 		<header className="sticky top-0 z-40 border-b border-border bg-background/92 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-			<div className="mx-auto flex h-14 max-w-3xl items-center gap-2 px-2 sm:px-4">
+			<div className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-2 sm:px-4">
 				{onClose ? (
 					<button
 						type="button"

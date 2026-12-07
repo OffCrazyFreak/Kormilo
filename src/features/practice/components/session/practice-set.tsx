@@ -146,7 +146,7 @@ export default function PracticeSet({
 				onOpenChange={setLeaving}
 			/>
 
-			<main className="mx-auto max-w-2xl px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-6">
+			<main className="mx-auto max-w-4xl px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-6">
 				<section
 					ref={questionRef}
 					tabIndex={-1}

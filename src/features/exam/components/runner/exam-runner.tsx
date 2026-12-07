@@ -136,7 +136,7 @@ export default function ExamRunner({
 				)}
 			/>
 
-			<main className="mx-auto max-w-3xl px-4 pt-5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-6">
+			<main className="mx-auto max-w-4xl px-4 pt-5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-6">
 				<div ref={questionRef} tabIndex={-1} className="outline-none">
 					<SubjectHeader
 						block={block}

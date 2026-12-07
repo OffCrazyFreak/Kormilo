@@ -28,7 +28,7 @@ export default function ReaderTopBar({
 			className="sticky top-0 z-40 border-b border-border bg-background/92 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-[top] duration-200 ease-out data-[hidden=true]:-top-14 data-[hidden=true]:focus-within:top-0"
 		>
 			<div
-				className={`mx-auto flex h-14 max-w-3xl items-center gap-2 px-2 transition-opacity duration-200 sm:px-4 ${hidden ? "opacity-0 focus-within:opacity-100" : ""}`}
+				className={`mx-auto flex h-14 max-w-4xl items-center gap-2 px-2 transition-opacity duration-200 sm:px-4 ${hidden ? "opacity-0 focus-within:opacity-100" : ""}`}
 			>
 				{backTo ? (
 					<Link

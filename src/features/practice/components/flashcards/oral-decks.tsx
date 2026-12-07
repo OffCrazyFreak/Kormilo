@@ -61,7 +61,7 @@ export default function OralDecks() {
 		.filter(({ stats }) => stats.total > 0);
 
 	return (
-		<main className="mx-auto max-w-3xl px-4 pt-7 pb-8 sm:px-6 lg:pt-10">
+		<main className="mx-auto max-w-4xl px-4 pt-7 pb-8 sm:px-6 lg:pt-10">
 			<Link
 				to="/vjezba"
 				className="-ml-1 inline-flex min-h-11 items-center gap-1 text-[0.92rem] font-semibold text-ocean dark:text-[#4cc2ff]"
