@@ -82,19 +82,19 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					'Brodica s ugrađenim motorom mora imati i **posudu za otpadno ulje** i sredstvo za upijanje ulja. Svaka brodica treba **posudu za smeće**. **Detektor ugljičnog monoksida (CO)** tablica traži uz napomenu "vidjeti točke 4.1.23 do 4.1.30". Te točke pišu za brodice za gospodarske namjene: drvenu brodicu s potpalubnim prostorom za putnike ili posadu, brodicu od drugog materijala s benzinskim motorom ispod palube i svaku brodicu s potpalubnom kuhinjom s plinskom instalacijom. Detektor ide u kabine za spavanje, kuhinju sa sudoperom i zatvoreni zahod. Za brodicu za osobne potrebe tablica upućuje na iste točke.\n\n**Aparat za gašenje:** brodica s nastambom treba prijenosni aparat od najmanje 1 kg praha, 3 kg CO2 ili 1,8 l pjene. Otvorena brodica s izvanbrodskim benzinskim motorom jačim od 25 kW na krmenom zrcalu i prijenosnim spremnikom goriva na otvorenom treba aparat od najmanje 2 kg praha, 5 kg CO2 ili 1,8 l pjene, u svim područjima.\n\n**Skuter:** sigurnosna narukvica (prekidač motora na užetu oko ruke), a svi na njemu nose **prsluk i kacigu**. Otvorene brodice i gumenjaci brži od **20 čvorova** također moraju imati sigurnosnu narukvicu, i voditelj je mora nositi pričvršćenu na sebe.',
+					'Brodica s ugrađenim motorom mora imati i **posudu za otpadno ulje** i sredstvo za upijanje ulja. **Detektor ugljičnog monoksida (CO)** tablica traži uz napomenu "vidjeti točke 4.1.23 do 4.1.30". Te točke pišu za brodice za gospodarske namjene: drvenu brodicu s potpalubnim prostorom za putnike ili posadu, brodicu od drugog materijala s benzinskim motorom ispod palube i svaku brodicu s potpalubnom kuhinjom s plinskom instalacijom. Detektor ide u kabine za spavanje, kuhinju sa sudoperom i zatvoreni zahod. Za brodicu za osobne potrebe tablica upućuje na iste točke.\n\n**Aparat za gašenje:** brodica s nastambom treba prijenosni aparat od najmanje 1 kg praha, 3 kg CO2 ili 1,8 l pjene. Otvorena brodica s izvanbrodskim benzinskim motorom jačim od 25 kW na krmenom zrcalu i prijenosnim spremnikom goriva na otvorenom treba aparat od najmanje 2 kg praha, 5 kg CO2 ili 1,8 l pjene, u svim područjima.\n\n**Skuter:** sigurnosna narukvica (prekidač motora na užetu oko ruke), a svi na njemu nose **prsluk i kacigu**. Otvorene brodice i gumenjaci brži od **20 čvorova** također moraju imati sigurnosnu narukvicu, i voditelj je mora nositi pričvršćenu na sebe.',
 			},
 			{
 				type: "warning",
 				level: "B",
 				markdown:
-					"Ovo je izbor najvažnijeg. Točan popis za tvoju brodicu ovisi o njenoj vrsti, motoru i području plovidbe, kako piše u tablici gore. Vatrogasni aparat obrađujemo u lekciji o požaru.",
+					"Ovo je izbor najvažnijeg. Točan popis za tvoju brodicu ovisi o području plovidbe te o vrsti brodice i motoru. Vatrogasni aparat obrađujemo u lekciji o požaru.",
 			},
 			{
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Tablica u Pravilniku (NN 13/20) traži kutiju prve pomoći od IIIc do III, a zvučno sredstvo od IIIb dalje. Oprema ne ovisi o duljini brodice, nego o **području plovidbe**, kako piše u tablici gore.",
+					"Prema tablici u Pravilniku (NN 13/20) oprema ne ovisi o duljini brodice, nego o **području plovidbe**.",
 			},
 			{
 				type: "remember",
@@ -243,7 +243,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Na brodici s VHF postajom koja ima **DSC** pogibelj javljaš i crvenom tipkom **DISTRESS**: uređaj automatski šalje poziv na kanalu 70, s tvojom pozicijom. Zatim govorom daješ MAYDAY na kanalu 16. Više o tome u lekcijama o VHF-u.",
+					"Na brodici s VHF postajom koja ima **DSC** pogibelj javljaš i crvenom tipkom **DISTRESS**, a zatim MAYDAY glasom na kanalu 16. Postupak je u lekciji DSC i GMDSS.",
 			},
 			{
 				type: "source-note",
@@ -358,6 +358,13 @@ const lessons: ILesson[] = [
 				title: "Kako gasiti",
 				markdown:
 					"1. Ugasi motor i zatvori dovod goriva i plina.\n2. Okreni brodicu tako da vjetar odnosi plamen i dim od ljudi.\n3. Mlaz aparata usmjeri u **podnožje plamena**, ne u vrh.\n4. Ako gori strojarnica, ne otvaraj širom poklopac, jer dovodiš zrak. Gasi kroz otvor za gašenje ako ga brodica ima.\n5. Ako ne uspiješ: prsluci na sebe, signal pogibelji i napuštanje brodice po naredbi voditelja.",
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "fire-wind",
+				caption:
+					"Okreni brodicu tako da vjetar odnosi dim od ljudi i pogledaj kamo ide mlaz.",
 			},
 			{
 				type: "warning",
@@ -508,7 +515,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Dobra vijest prvo: ako imaš **vozačku dozvolu** (ili drugi dokaz da si položio prvu pomoć), prvu pomoć na ispitu za B **ne polažeš**. Uz prijavu priložiš presliku vozačke dozvole.\n\nNa brodici ti znanje ipak treba, jer je pomoć daleko.",
+					"Dobra vijest prvo: ako imaš **vozačku dozvolu** (ili drugi dokaz da si položio prvu pomoć), prvu pomoć na ispitu za B **ne polažeš** (vidi Lekciju 0: Kako do dozvole).\n\nNa brodici ti znanje ipak treba, jer je pomoć daleko.",
 			},
 			{
 				type: "table",
@@ -528,7 +535,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Kutija prve pomoći** mora biti na brodici u područjima IIIc do III (u I i II je ormarić prve pomoći). Drži je na suhom i na mjestu koje svi znaju. Provjeri rokove i nadopuni ono što potrošiš.\n\nU hitnom slučaju zovi **112** ili, na moru, **MRCC na 195** i VHF kanal 16. Za liječnički savjet preko radija postoji poziv PAN PAN MEDICO.",
+					"**Kutija prve pomoći** mora biti na brodici u područjima plovidbe koja navodi lekcija Obavezna oprema brodice; u I i II je ormarić prve pomoći. Drži je na suhom i na mjestu koje svi znaju. Provjeri rokove i nadopuni ono što potrošiš.\n\nU hitnom slučaju zovi **112** ili, na moru, **MRCC na 195** i VHF kanal 16. Za liječnički savjet preko radija postoji poziv PAN PAN MEDICO.",
 			},
 			{
 				type: "remember",
