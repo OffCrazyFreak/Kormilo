@@ -1,13 +1,20 @@
+import ContinueCard from "@/components/custom/content/continue-card";
 import course from "@/content/voditelj-brodice";
 import AreaCard from "@/features/learn/components/area-card";
 import IntroLessonCard from "@/features/learn/components/intro-lesson-card";
-import { getLesson, getLessonsByArea } from "@/lib/content/course-selectors";
+import {
+	getArea,
+	getLesson,
+	getLessonsByArea,
+} from "@/lib/content/course-selectors";
 import { pluralHr } from "@/lib/plural";
+import { continueTarget } from "@/lib/progress/continue-target";
 import useProgress from "@/lib/progress/use-progress";
 
 export default function LearnOverview() {
 	const { progress, ready, level } = useProgress();
 	const intro = getLesson(course, course.introLessonSlug);
+	const target = continueTarget(course, progress, level);
 	const areas = [...course.areas].sort(
 		(first, second) => first.order - second.order,
 	);
@@ -32,20 +39,29 @@ export default function LearnOverview() {
 				za kategoriju {level}. Kreni redom ili otvori temu koja te zanima.
 			</p>
 
-			{intro && (
+			{ready && target && (
 				<div className="mt-6">
-					<IntroLessonCard
-						lesson={intro}
-						done={ready && progress.lessonsDone[intro.slug] !== undefined}
+					<ContinueCard
+						lesson={target.lesson}
+						area={getArea(course, target.lesson.area)}
+						percent={target.percent}
 					/>
 				</div>
 			)}
 
 			<h2 className="mt-10 font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
-				PODRUČJA
+				POGLAVLJA
 			</h2>
 
 			<ul className="motion-stagger mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				{intro && (
+					<li>
+						<IntroLessonCard
+							lesson={intro}
+							done={ready && progress.lessonsDone[intro.slug] !== undefined}
+						/>
+					</li>
+				)}
 				{areas.map((area) => {
 					const lessons = getLessonsByArea(course, area.slug, level);
 					const done = lessons.filter(

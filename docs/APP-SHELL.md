@@ -17,7 +17,7 @@ The app screens live under the pathless `_app` layout route; the landing, the le
 | Path | Screen | Search |
 | --- | --- | --- |
 | `/pocetna` | Home: "Nastavi" card, today's goal and the last seven days, readiness per subject, weak areas, exam-date chip, and under the heading the folded office notes card when an office is chosen; a first visit shows "Kreni od Lekcije 0" instead | noindex |
-| `/ucenje` | Lekcija 0 first, then every area with its lesson progress | indexed |
+| `/ucenje` | A "Nastavi" banner (the lesson last opened and unfinished, else the first unread one; hidden when every lesson is done), then the chapter grid with Lekcija 0 as its first card and every area after it with its lesson progress | indexed |
 | `/ucenje/$area` | The area's lessons with done and in-progress marks, and "Brzi pregled" (every lesson's cheat sheet) | indexed |
 | `/ucenje/$area/$lesson` | The lesson reader; Lekcija 0 is `/ucenje/propisi/kako-do-dozvole` | indexed |
 | `/vjezba` and below | Practice and oral cards, see [PRACTICE.md](./PRACTICE.md) | noindex |
