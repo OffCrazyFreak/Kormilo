@@ -206,6 +206,8 @@ const BASE_GALLERY: IGalleryVisual[] = [
 		variants: [
 			{ knot: "pasnjak" },
 			{ knot: "muski", compare: ["muski", "zastavni", "vrzni"] },
+			{ knot: "zastavni" },
+			{ knot: "vrzni" },
 			{ knot: "sidreni" },
 			{ knot: "osmica" },
 		],

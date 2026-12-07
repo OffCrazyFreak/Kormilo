@@ -213,9 +213,9 @@ const lessons: ILesson[] = [
 			{
 				type: "example",
 				level: "common",
-				title: "Pašnjak u tri koraka",
+				title: "Pašnjak u četiri koraka",
 				markdown:
-					'1. Na stojećem dijelu napravi malu petlju ("rupu").\n2. Slobodni kraj provuci kroz petlju odozdo, obiđi njime stojeći dio sa stražnje strane.\n3. Vrati kraj natrag kroz istu petlju i zategni.\n\nPomoć za pamćenje: zec izađe iz rupe, obiđe drvo i vrati se u rupu.',
+					'1. Na stojećem dijelu napravi malu petlju ("rupu"). Dio prema slobodnom kraju leži preko stojećeg dijela.\n2. Slobodni kraj provuci kroz rupu odozdo prema gore.\n3. Kraj provuci iza stojećeg dijela.\n4. Vrati kraj kroz istu rupu prema dolje i zategni.\n\nPomoć za pamćenje: zec izađe iz rupe, obiđe drvo i vrati se u rupu.',
 			},
 			{
 				type: "table",
@@ -258,6 +258,51 @@ const lessons: ILesson[] = [
 				level: "common",
 				markdown:
 					'Muški uzao vežeš ovako: desni kraj preko lijevog, pa lijevi preko desnog. Ako oba puta prebaciš isti kraj na istu stranu, dobiješ "ženski" uzao koji lako popusti. Vrzni uzao može skliznuti kad se opterećenje stalno mijenja, pa ga za duži vez osiguraj još jednim polu-uzlom.',
+			},
+			{
+				type: "text",
+				level: "common",
+				markdown:
+					"**Zastavni uzao** spaja dva konopa različite debljine. Zavoj radiš na debljem konopu, a tanji obavija oko njega.",
+			},
+			{
+				type: "visual",
+				level: "common",
+				visual: "knot-steps",
+				caption: "Zastavni uzao korak po korak",
+				props: { knot: "zastavni" },
+			},
+			{
+				type: "text",
+				level: "common",
+				markdown:
+					"**Vrzni uzao** brzo vežeš oko stupa, ograde ili bitve, a na ispitu ga pitaju najčešće uz vješanje bokobrana.",
+			},
+			{
+				type: "visual",
+				level: "common",
+				visual: "knot-steps",
+				caption: "Vrzni uzao korak po korak",
+				props: { knot: "vrzni" },
+			},
+			{
+				type: "text",
+				level: "common",
+				markdown:
+					"**Osmica** je zadebljanje na kraju konopa. Ne da konopu da isklizne kroz koloturnik ili rupu.",
+			},
+			{
+				type: "visual",
+				level: "common",
+				visual: "knot-steps",
+				caption: "Osmica korak po korak",
+				props: { knot: "osmica" },
+			},
+			{
+				type: "text",
+				level: "common",
+				markdown:
+					"**Sidreni uzao** veže konop za kolut sidra. Drži i kad konop stalno vuče i popušta.",
 			},
 			{
 				type: "visual",

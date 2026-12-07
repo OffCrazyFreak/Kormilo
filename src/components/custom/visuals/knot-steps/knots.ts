@@ -26,7 +26,7 @@ interface IKnot {
 	name: string;
 	use: string;
 	/** Something the rope is tied to, drawn under the rope. */
-	prop?: "post" | "ring";
+	prop?: "rail" | "ring";
 	mnemonic?: string;
 	steps: IKnotStep[];
 }
@@ -34,6 +34,78 @@ interface IKnot {
 function r(d: string, tone: RopeTone = "rope"): IRope {
 	return { d, tone };
 }
+
+// Each knot is split into stretches so that every crossing shows the right strand on top.
+const PASNJAK = {
+	standingAndHole:
+		"M134 6 C134 36 136 54 138 66 C140 82 130 98 112 98 C96 98 86 88 88 76 C90 66 98 58 112 58",
+	holeTopAndEye:
+		"M112 58 C128 58 138 70 146 86 C156 106 174 120 174 146 C174 174 150 192 120 192 C90 192 70 174 70 150",
+	endStub: "M70 150 C70 140 72 132 76 126",
+	endUp: "M70 150 C72 126 98 120 106 108 C110 100 110 92 108 84",
+	endOut: "M108 84 C106 70 104 58 100 46 C96 30 110 20 124 22",
+	collar: "M124 22 C136 22 146 24 152 30",
+	collarStub: "M152 30 C160 38 160 46 156 52",
+	endBack: "M152 30 C162 40 156 56 140 62 C128 66 118 72 116 84",
+	endDown: "M116 84 C118 96 120 108 120 126",
+};
+
+const MUSKI = {
+	leftIn: "M10 132 H92 C104 132 110 138 118 146",
+	leftUp: "M118 146 C128 152 136 136 142 116 C148 96 156 70 170 46",
+	rightIn: "M230 132 H148 C136 132 130 138 122 146",
+	rightUp: "M122 146 C112 152 104 136 98 116 C92 96 84 70 70 46",
+	leftArc: "M150 76 C182 76 182 124 150 124",
+	leftLegs: "M10 124 H150 M150 76 H60",
+	rightArc:
+		"M110 90 C96 90 92 62 76 62 C56 62 56 138 76 138 C92 138 96 110 110 110",
+	rightLegs: "M230 110 H110 M110 90 H180",
+};
+
+// The same shape as the bowline: the thin rope's loop takes the place of the bowline's small loop.
+const ZASTAVNI = {
+	bight:
+		"M92 190 C94 160 104 140 104 120 C104 108 104 96 104 84 C104 70 104 58 106 46 C108 30 120 22 134 22 C150 22 162 24 168 34 C176 48 168 64 150 68 C138 72 130 78 128 90 C128 110 130 140 132 190",
+	leftLegLow: "M92 190 C94 160 104 140 104 120 C104 108 104 96 104 84",
+	leftLegHigh: "M104 84 C104 70 104 58 106 46 C108 30 120 22 134 22",
+	top: "M134 22 C150 22 162 24 168 34",
+	rightLegHigh: "M168 34 C176 48 168 64 150 68 C138 72 130 78 128 90",
+	rightLegLow: "M128 90 C128 110 130 140 132 190",
+	thinStanding:
+		"M150 6 C150 40 152 60 154 74 C156 96 140 112 116 112 C94 112 80 100 82 84 C84 70 96 62 112 62",
+	thinEnd: "M112 62 C132 62 148 70 160 90 C166 100 174 108 184 112",
+};
+
+const VRZNI = {
+	standing: "M228 188 H124 C112 188 110 178 110 166 V80",
+	firstFront: "M110 78 L118 50",
+	firstHanging: "M134 78 C134 100 150 112 170 112",
+	firstUnder: "M134 78 C134 96 126 96 126 80",
+	secondFront: "M126 78 L90 50",
+	endHanging: "M78 78 C76 100 64 112 48 116",
+	endUnder: "M78 78 C78 96 94 96 94 80",
+	endUp: "M94 80 L98 50 V34",
+};
+
+const SIDRENI = {
+	standing: "M104 196 V110",
+	firstTurn: "M104 110 C104 90 106 78 106 54 C106 46 114 44 114 52",
+	secondTurn: "M114 72 C114 86 122 88 122 74 V54 C122 46 130 44 130 52",
+	end: "M130 72 C130 84 136 92 146 96",
+	firstHitchOver: "M146 96 C150 120 120 132 100 130 C88 129 82 118 84 108",
+	firstHitchUnder: "M84 108 C86 96 110 86 140 82",
+	secondHitchOver: "M140 82 C168 92 170 150 140 160 C124 166 104 160 92 166",
+	secondHitchUnder: "M92 166 C80 172 88 186 104 184 C120 182 126 166 134 156",
+};
+
+const OSMICA = {
+	standing: "M14 130 H100",
+	loop: "M100 130 C140 130 160 105 150 80 C142 58 108 58 100 78",
+	crossOver: "M100 78 C94 96 110 118 120 140",
+	aroundBack: "M120 140 C126 160 100 172 84 160 C70 150 72 128 80 118",
+	intoLoop: "M80 118 C88 106 100 100 116 100",
+	outOfLoop: "M116 100 C134 100 144 122 150 160 C152 172 160 184 176 186",
+};
 
 export const KNOTS: Record<KnotId, IKnot> = {
 	pasnjak: {
@@ -43,35 +115,44 @@ export const KNOTS: Record<KnotId, IKnot> = {
 		steps: [
 			{
 				caption:
-					"Na stojećem dijelu napravi malu petlju (rupu). Slobodni kraj ostavi dovoljno dug za omču.",
+					"Na stojećem dijelu napravi malu petlju (rupu), tako da dio prema slobodnom kraju leži preko stojećeg dijela.",
 				ropes: [
-					r("M120 8 V66"),
-					r("M120 66 C152 66 152 104 120 104 C96 104 92 84 106 74"),
-					r("M106 74 C82 92 66 150 96 176 C120 196 168 178 160 140", "active"),
+					r(PASNJAK.standingAndHole),
+					r(PASNJAK.holeTopAndEye),
+					r(PASNJAK.endStub, "active"),
+				],
+			},
+			{
+				caption: "Slobodni kraj provuci kroz rupu odozdo prema gore.",
+				ropes: [
+					r(PASNJAK.endUp, "active"),
+					r(PASNJAK.standingAndHole),
+					r(PASNJAK.holeTopAndEye),
+					r(PASNJAK.endOut, "active"),
+				],
+			},
+			{
+				caption: "Kraj provuci iza stojećeg dijela.",
+				ropes: [
+					r(PASNJAK.collar, "active"),
+					r(PASNJAK.endUp),
+					r(PASNJAK.standingAndHole),
+					r(PASNJAK.holeTopAndEye),
+					r(PASNJAK.endOut),
+					r(PASNJAK.collarStub, "active"),
 				],
 			},
 			{
 				caption:
-					"Slobodni kraj provuci kroz petlju odozdo i obiđi njime stojeći dio sa stražnje strane.",
+					"Vrati kraj kroz istu rupu prema dolje, uz dio s kojim je izašao, i zategni.",
 				ropes: [
-					r("M120 66 C152 66 152 104 120 104 C96 104 92 84 106 74"),
-					r(
-						"M106 74 C82 92 66 150 96 176 C120 196 168 178 150 126 C144 110 134 98 130 84",
-					),
-					r("M130 84 C128 64 132 44 118 42 C104 40 102 54 108 60", "active"),
-					r("M120 8 V66"),
-				],
-			},
-			{
-				caption: "Vrati kraj natrag kroz istu petlju i zategni.",
-				ropes: [
-					r("M108 60 C114 70 118 88 114 116", "active"),
-					r("M120 66 C152 66 152 104 120 104 C96 104 92 84 106 74"),
-					r(
-						"M106 74 C82 92 66 150 96 176 C120 196 168 178 150 126 C144 110 134 98 130 84",
-					),
-					r("M130 84 C128 64 132 44 118 42 C104 40 102 54 108 60"),
-					r("M120 8 V66"),
+					r(PASNJAK.collar),
+					r(PASNJAK.endDown, "active"),
+					r(PASNJAK.endUp),
+					r(PASNJAK.standingAndHole),
+					r(PASNJAK.holeTopAndEye),
+					r(PASNJAK.endOut),
+					r(PASNJAK.endBack, "active"),
 				],
 			},
 		],
@@ -79,31 +160,39 @@ export const KNOTS: Record<KnotId, IKnot> = {
 	muski: {
 		name: "Muški uzao",
 		use: "Spaja dva konopa iste debljine.",
+		mnemonic: "Lijevi preko desnog, pa desni preko lijevog.",
 		steps: [
 			{
-				caption: "Desni kraj stavi preko lijevog i provuci ga ispod.",
+				caption:
+					"Lijevi kraj stavi preko desnog, omotaj ga oko njega i izvuci gore. To je prvi polu-uzao.",
 				ropes: [
-					r("M10 120 C70 120 100 70 140 70 C170 70 170 100 150 104"),
-					r("M230 120 C170 120 140 80 100 84 C76 86 76 110 98 112", "second"),
-				],
-			},
-			{
-				caption: "Sada lijevi kraj stavi preko desnog i provuci ga ispod.",
-				ropes: [
-					r("M120 72 C150 72 150 128 120 128", "second"),
-					r("M120 72 C90 72 90 128 120 128"),
-					r("M10 72 H120 M10 128 H120"),
-					r("M230 72 H120 M230 128 H120", "second"),
+					r(MUSKI.rightIn, "second"),
+					r(MUSKI.leftIn),
+					r(MUSKI.rightUp, "second"),
+					r(MUSKI.leftUp),
 				],
 			},
 			{
 				caption:
-					"Zategni. Oba kraja istog konopa izlaze na istu stranu; ako ne, dobio si ženski uzao koji popušta.",
+					"Sada desni kraj stavi preko lijevog i opet ga omotaj. Dobiješ dvije petlje koje se drže jedna za drugu.",
 				ropes: [
-					r("M126 84 C146 84 146 116 126 116", "second"),
-					r("M114 84 C94 84 94 116 114 116"),
-					r("M10 84 H126 M10 116 H126"),
-					r("M230 84 H114 M230 116 H114", "second"),
+					r(MUSKI.leftArc),
+					r(MUSKI.rightArc, "second"),
+					r(MUSKI.rightLegs, "second"),
+					r(MUSKI.leftLegs),
+				],
+			},
+			{
+				caption:
+					"Zategni. Kraj i stojeći dio svakog konopa izlaze zajedno, s iste strane. Ako ne izlaze, dobio si ženski uzao koji popušta.",
+				ropes: [
+					r("M144 82 C164 82 164 118 144 118"),
+					r(
+						"M112 92 C104 92 100 74 90 74 C78 74 78 126 90 126 C100 126 104 108 112 108",
+						"second",
+					),
+					r("M230 108 H112 M112 92 H170", "second"),
+					r("M10 118 H144 M144 82 H70"),
 				],
 			},
 		],
@@ -114,27 +203,31 @@ export const KNOTS: Record<KnotId, IKnot> = {
 		steps: [
 			{
 				caption: "Na debljem konopu napravi zavoj u obliku slova U.",
-				ropes: [r("M230 70 H120 C88 70 88 130 120 130 H230", "second")],
+				ropes: [r(ZASTAVNI.bight, "second")],
 			},
 			{
 				caption:
-					"Tanji konop provuci kroz zavoj odozdo i obiđi njime oko oba kraja debljeg konopa.",
+					"Tanji konop provuci kroz zavoj, pa ga vodi iza oba kraka zavoja.",
 				ropes: [
-					r(
-						"M20 170 C70 170 104 150 108 110 C110 80 120 46 150 50 C176 54 176 140 150 148",
-						"active",
-					),
-					r("M230 70 H120 C88 70 88 130 120 130 H230", "second"),
+					r(ZASTAVNI.leftLegHigh, "second"),
+					r(ZASTAVNI.rightLegHigh, "second"),
+					r(ZASTAVNI.thinStanding, "active"),
+					r(ZASTAVNI.leftLegLow, "second"),
+					r(ZASTAVNI.rightLegLow, "second"),
+					r(ZASTAVNI.top, "second"),
 				],
 			},
 			{
-				caption: "Provuci ga ispod samog sebe i zategni.",
+				caption:
+					"Kraj provuci preko oba kraka, a ispod samog sebe, i zategni. Oba kratka kraja ostaju s iste strane.",
 				ropes: [
-					r("M230 70 H120 C88 70 88 130 120 130 H230", "second"),
-					r("M150 148 C126 152 118 104 100 104 C80 104 70 100 60 96", "active"),
-					r(
-						"M20 170 C70 170 104 150 108 110 C110 80 120 46 150 50 C176 54 176 140 150 148",
-					),
+					r(ZASTAVNI.leftLegHigh, "second"),
+					r(ZASTAVNI.rightLegHigh, "second"),
+					r(ZASTAVNI.thinEnd, "active"),
+					r(ZASTAVNI.thinStanding),
+					r(ZASTAVNI.leftLegLow, "second"),
+					r(ZASTAVNI.rightLegLow, "second"),
+					r(ZASTAVNI.top, "second"),
 				],
 			},
 		],
@@ -142,31 +235,37 @@ export const KNOTS: Record<KnotId, IKnot> = {
 	vrzni: {
 		name: "Vrzni uzao",
 		use: "Brzi vez za stup, ogradu ili bitvu; vješanje bokobrana.",
-		prop: "post",
+		prop: "rail",
 		steps: [
 			{
-				caption: "Obavij konop jednom oko stupa.",
+				caption: "Konop prebaci preko šipke i obavij je jednom.",
 				ropes: [
-					r("M20 150 C60 150 90 130 135 100"),
-					r("M135 100 C150 96 150 80 135 80", "active"),
+					r(VRZNI.standing),
+					r(VRZNI.firstFront),
+					r(VRZNI.firstHanging, "active"),
 				],
 			},
 			{
 				caption:
-					"Napravi drugi zavoj preko prvog, tako da se na prednjoj strani ukrste.",
+					"Kraj prebaci koso preko prvog zavoja i obavij šipku još jednom, malo dalje.",
 				ropes: [
-					r("M20 150 C60 150 90 130 135 100"),
-					r("M135 70 C100 82 105 120 105 120", "active"),
-					r("M105 120 C90 124 90 140 105 142", "active"),
+					r(VRZNI.standing),
+					r(VRZNI.firstFront),
+					r(VRZNI.firstUnder, "active"),
+					r(VRZNI.endHanging, "active"),
+					r(VRZNI.secondFront, "active"),
 				],
 			},
 			{
 				caption:
-					"Kraj provuci ispod drugog zavoja i zategni. Za duži vez osiguraj ga još jednim polu-uzlom.",
+					"Kraj provuci ispod kosog zavoja i zategni. Krajevi izlaze na suprotne strane. Za duži vez dodaj još jedan polu-uzao.",
 				ropes: [
-					r("M220 110 C190 112 160 108 135 112", "active"),
-					r("M20 150 C60 150 90 130 135 100"),
-					r("M135 70 L105 120"),
+					r(VRZNI.standing),
+					r(VRZNI.firstFront),
+					r(VRZNI.firstUnder),
+					r(VRZNI.endUnder, "active"),
+					r(VRZNI.endUp, "active"),
+					r(VRZNI.secondFront),
 				],
 			},
 		],
@@ -178,30 +277,38 @@ export const KNOTS: Record<KnotId, IKnot> = {
 		steps: [
 			{
 				caption:
-					"Provuci kraj kroz kolut sidra dvaput, a drugi zavoj ostavi malo labav.",
+					"Provuci kraj dvaput kroz kolut sidra, tako da oko koluta budu dva zavoja. Drugi zavoj ostavi malo labav.",
 				ropes: [
-					r("M120 190 V90 C120 60 150 50 150 30 C150 14 124 14 120 30"),
-					r("M128 190 V96 C128 66 160 52 158 30", "active"),
+					r(SIDRENI.standing),
+					r(SIDRENI.firstTurn, "active"),
+					r(SIDRENI.secondTurn, "active"),
+					r(SIDRENI.end, "active"),
 				],
 			},
 			{
 				caption:
-					"Kraj prebaci preko stojećeg dijela i provuci ga ispod oba zavoja: prvi polu-uzao.",
+					"Kraj prebaci preko stojećeg dijela i provuci ga ispod oba zavoja. To je prvi polu-uzao.",
 				ropes: [
-					r("M120 190 V90 C120 60 150 50 150 30 C150 14 124 14 120 30"),
-					r("M158 30 C160 70 90 80 100 110 C106 126 140 120 136 96", "active"),
+					r(SIDRENI.firstHitchUnder, "active"),
+					r(SIDRENI.standing),
+					r(SIDRENI.firstTurn),
+					r(SIDRENI.secondTurn),
+					r(SIDRENI.end),
+					r(SIDRENI.firstHitchOver, "active"),
 				],
 			},
 			{
 				caption:
-					"Obiđi stojeći dio i provuci kraj kroz petlju: drugi polu-uzao. Zategni i podveži kraj.",
+					"Kraj još jednom obiđi oko stojećeg dijela i provuci ga kroz petlju: drugi polu-uzao. Zategni i kraj podveži uz stojeći dio.",
 				ropes: [
-					r("M120 190 V90 C120 60 150 50 150 30 C150 14 124 14 120 30"),
-					r("M158 30 C160 70 90 80 100 110 C106 126 140 120 136 96"),
-					r(
-						"M136 96 C150 120 100 150 104 140 C108 130 140 140 150 160",
-						"active",
-					),
+					r(SIDRENI.secondHitchUnder, "active"),
+					r(SIDRENI.firstHitchUnder),
+					r(SIDRENI.standing),
+					r(SIDRENI.firstTurn),
+					r(SIDRENI.secondTurn),
+					r(SIDRENI.end),
+					r(SIDRENI.firstHitchOver),
+					r(SIDRENI.secondHitchOver, "active"),
 				],
 			},
 		],
@@ -211,31 +318,33 @@ export const KNOTS: Record<KnotId, IKnot> = {
 		use: "Zadebljanje na kraju da konop ne isklizne kroz koloturnik ili rupu.",
 		steps: [
 			{
-				caption: "Napravi petlju na kraju konopa.",
+				caption:
+					"Na kraju konopa napravi petlju: slobodni kraj prebaci preko stojećeg dijela.",
 				ropes: [
-					r(
-						"M20 100 H90 C130 100 130 50 100 50 C80 50 80 90 110 100",
-						"active",
-					),
+					r(OSMICA.standing),
+					r(OSMICA.loop),
+					r(OSMICA.crossOver, "active"),
 				],
 			},
 			{
-				caption: "Kraj obiđi oko stojećeg dijela.",
+				caption: "Kraj provuci ispod stojećeg dijela i vrati ga gore.",
 				ropes: [
-					r("M20 100 H90 C130 100 130 50 100 50 C80 50 80 90 110 100"),
-					r(
-						"M110 100 C140 110 140 150 110 150 C86 150 84 120 100 110",
-						"active",
-					),
+					r(OSMICA.aroundBack, "active"),
+					r(OSMICA.standing),
+					r(OSMICA.loop),
+					r(OSMICA.crossOver),
 				],
 			},
 			{
 				caption:
-					"Provuci kraj kroz petlju odozgo i zategni: uzao izgleda kao broj 8.",
+					"Kraj provuci kroz petlju odozgo i zategni. Uzao izgleda kao broj 8.",
 				ropes: [
-					r("M110 100 C140 110 140 150 110 150 C86 150 84 120 100 110"),
-					r("M20 100 H90 C130 100 130 50 100 50 C80 50 80 90 110 100"),
-					r("M100 110 C104 90 120 80 220 80", "active"),
+					r(OSMICA.aroundBack),
+					r(OSMICA.outOfLoop, "active"),
+					r(OSMICA.standing),
+					r(OSMICA.loop),
+					r(OSMICA.crossOver),
+					r(OSMICA.intoLoop, "active"),
 				],
 			},
 		],

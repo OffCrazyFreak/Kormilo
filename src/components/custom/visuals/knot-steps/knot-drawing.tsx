@@ -24,13 +24,13 @@ export default function KnotDrawing({ knot, step, label }: IKnotDrawingProps) {
 			aria-label={label}
 		>
 			<rect width="240" height="200" rx="16" fill={PALETTE.light} />
-			{prop === "post" && (
-				<rect x="105" y="20" width="30" height="170" rx="6" fill="#8a94a6" />
+			{prop === "rail" && (
+				<rect x="0" y="52" width="240" height="26" fill="#8a94a6" />
 			)}
 			{prop === "ring" && (
 				<circle
-					cx="137"
-					cy="36"
+					cx="120"
+					cy="40"
 					r="22"
 					fill="none"
 					stroke="#5b6475"
