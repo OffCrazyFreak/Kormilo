@@ -312,6 +312,12 @@ const lessons: ILesson[] = [
 					"**Vjetar** je strujanje zraka iz područja višeg prema području nižeg tlaka. Razlike u tlaku nastaju jer se kopno brzo grije i brzo hladi, a more sporo. Bez razlike u tlaku nema ni vjetra.",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "pressure-systems",
+				caption: "Tlak, vjetar i barometar.",
+			},
+			{
 				type: "table",
 				level: "B",
 				caption: "Dva sustava tlaka",
