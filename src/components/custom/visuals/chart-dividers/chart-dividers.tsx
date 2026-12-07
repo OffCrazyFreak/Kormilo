@@ -4,6 +4,7 @@ import {
 	DIVIDERS_STEPS,
 	type DividersStep,
 } from "@/components/custom/visuals/chart-dividers/dividers-steps";
+import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import type { VisualProps } from "@/components/custom/visuals/shared/visual-props";
 
 // The route and the numbers are fixed, so there is nothing to read from props.
@@ -58,6 +59,7 @@ export default function ChartDividers() {
 							Ponovi
 						</button>
 					)}
+					<ResetButton onReset={() => setStep(0)} disabled={step === 0} />
 				</div>
 
 				<p className="m-0 rounded-xl bg-tint p-3 text-[0.85rem] leading-snug text-ink">

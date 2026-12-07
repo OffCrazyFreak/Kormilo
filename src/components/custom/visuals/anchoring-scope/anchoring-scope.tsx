@@ -16,6 +16,7 @@ import {
 } from "@/components/custom/visuals/anchoring-scope/steps";
 import SwingCircle from "@/components/custom/visuals/anchoring-scope/swing-circle";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import {
 	readBoolean,
 	readNumber,
@@ -85,16 +86,23 @@ export default function AnchoringScope({
 					<ScopeNote depth={depth} weather={weather} />
 					<div className="space-y-2">
 						<p className="text-[0.85rem] font-medium">Postupak sidrenja</p>
-						<OptionButtons
-							label="Korak sidrenja"
-							options={STEP_IDS.map((id) => ({
-								value: id,
-								label: STEPS[id].label,
-							}))}
-							value={step}
-							onChange={setStep}
-							onDeselect={() => setStep(undefined)}
-						/>
+						<div className="flex items-start gap-1.5">
+							<OptionButtons
+								className="flex-1"
+								label="Korak sidrenja"
+								options={STEP_IDS.map((id) => ({
+									value: id,
+									label: STEPS[id].label,
+								}))}
+								value={step}
+								onChange={setStep}
+								onDeselect={() => setStep(undefined)}
+							/>
+							<ResetButton
+								onReset={() => setStep(undefined)}
+								disabled={step === undefined}
+							/>
+						</div>
 						<p
 							className="min-h-12 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed"
 							aria-live="polite"

@@ -6,6 +6,7 @@ import {
 	FUELLING_STEPS,
 	SHUFFLED_ORDER,
 } from "@/components/custom/visuals/fuelling-order/fuelling-steps";
+import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import {
 	readBoolean,
 	type VisualProps,
@@ -112,15 +113,11 @@ export default function FuellingOrder({
 				</div>
 			)}
 
-			{(placed > 0 || mistakes > 0) && (
-				<button
-					type="button"
-					onClick={restart}
-					className="min-h-11 rounded-full border border-ink/20 px-4 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
-				>
-					Ispočetka
-				</button>
-			)}
+			<ResetButton
+				label="Ispočetka"
+				onReset={restart}
+				disabled={placed === 0 && mistakes === 0}
+			/>
 		</div>
 	);
 }

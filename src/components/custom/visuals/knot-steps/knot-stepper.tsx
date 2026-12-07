@@ -5,6 +5,7 @@ import {
 	KNOTS,
 	type KnotId,
 } from "@/components/custom/visuals/knot-steps/knots";
+import ResetButton from "@/components/custom/visuals/shared/reset-button";
 
 interface IKnotStepperProps {
 	knot: KnotId;
@@ -13,7 +14,8 @@ interface IKnotStepperProps {
 }
 
 export default function KnotStepper({ knot, hideName }: IKnotStepperProps) {
-	const [step, setStep] = useState(hideName ? KNOTS[knot].steps.length - 1 : 0);
+	const startStep = hideName ? KNOTS[knot].steps.length - 1 : 0;
+	const [step, setStep] = useState(startStep);
 	const info = KNOTS[knot];
 	const total = info.steps.length;
 	const current = info.steps[step];
@@ -70,6 +72,10 @@ export default function KnotStepper({ knot, hideName }: IKnotStepperProps) {
 					>
 						Sljedeći korak <ChevronRight className="size-4" aria-hidden />
 					</button>
+					<ResetButton
+						onReset={() => setStep(startStep)}
+						disabled={step === startStep}
+					/>
 				</div>
 			</div>
 		</div>

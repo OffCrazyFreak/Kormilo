@@ -1,5 +1,6 @@
 import { useState } from "react";
 import FixFigure from "@/components/custom/visuals/bearing-fix/fix-figure";
+import ResetButton from "@/components/custom/visuals/shared/reset-button";
 
 const STEPS = [
 	"Na karti su svjetionik i zvonik, a s brodice vidiš oba.",
@@ -52,6 +53,7 @@ export default function FixMode() {
 					>
 						{step < LAST_STEP ? "Dalje" : "Ponovi"}
 					</button>
+					<ResetButton onReset={() => setStep(0)} disabled={step === 0} />
 				</div>
 
 				<p className="m-0 rounded-xl bg-tint p-3 text-[0.85rem] leading-snug">

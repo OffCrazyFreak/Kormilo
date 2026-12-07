@@ -8,6 +8,7 @@ import {
 	stepAt,
 } from "@/components/custom/visuals/man-overboard/mob-steps";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import {
 	readBoolean,
 	readOption,
@@ -105,6 +106,7 @@ export default function ManOverboard({
 					>
 						Sljedeći korak <ChevronRight className="size-4" aria-hidden />
 					</button>
+					<ResetButton onReset={() => setIndex(0)} disabled={index === 0} />
 				</div>
 			</div>
 		</div>

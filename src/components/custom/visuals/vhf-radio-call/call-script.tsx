@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import {
 	CALL_SCRIPTS,
 	type CallId,
@@ -106,13 +107,11 @@ export default function CallScript({ call }: ICallScriptProps) {
 				) : (
 					<p className="text-[0.9rem] font-semibold">Poziv je gotov.</p>
 				)}
-				<button
-					type="button"
-					onClick={() => setShown(1)}
-					className="min-h-10 rounded-full border border-ink/20 px-4 text-[0.88rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
-				>
-					Ispočetka
-				</button>
+				<ResetButton
+					label="Ispočetka"
+					onReset={() => setShown(1)}
+					disabled={shown === 1}
+				/>
 			</div>
 		</div>
 	);

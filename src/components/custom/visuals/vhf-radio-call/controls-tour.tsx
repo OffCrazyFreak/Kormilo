@@ -1,4 +1,5 @@
 import { useState } from "react";
+import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import {
 	CONTROL_IDS,
 	CONTROLS,
@@ -71,6 +72,14 @@ export default function ControlsTour() {
 					>
 						Sljedeća kontrola
 					</button>
+					<ResetButton
+						label="Ispočetka"
+						onReset={() => {
+							setControl("volume");
+							setRadio(INITIAL);
+						}}
+						disabled={control === "volume" && radio === INITIAL}
+					/>
 				</div>
 			</div>
 		</div>

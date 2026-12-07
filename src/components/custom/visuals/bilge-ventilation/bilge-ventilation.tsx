@@ -5,6 +5,7 @@ import {
 	BILGE_STEPS,
 } from "@/components/custom/visuals/bilge-ventilation/bilge-steps";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import {
 	readBoolean,
 	type VisualProps,
@@ -63,12 +64,16 @@ export default function BilgeVentilation({
 				<p className="mt-1 text-[0.92rem] leading-relaxed">{step.text}</p>
 			</div>
 
-			<OptionButtons
-				label="Koraci prije paljenja motora"
-				options={STEP_OPTIONS}
-				value={String(index)}
-				onChange={(value) => setIndex(Number(value))}
-			/>
+			<div className="flex items-start gap-1.5">
+				<OptionButtons
+					className="flex-1"
+					label="Koraci prije paljenja motora"
+					options={STEP_OPTIONS}
+					value={String(index)}
+					onChange={(value) => setIndex(Number(value))}
+				/>
+				<ResetButton onReset={() => setIndex(0)} disabled={index === 0} />
+			</div>
 
 			<p className="text-[0.82rem] text-ink/70">{BILGE_NOTE}</p>
 		</div>

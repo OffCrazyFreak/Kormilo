@@ -6,6 +6,7 @@ import {
 	QUESTIONS,
 	stepFor,
 } from "@/components/custom/visuals/first-aid-flow/first-aid-steps";
+import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import {
 	readBoolean,
 	type VisualProps,
@@ -80,14 +81,11 @@ export default function FirstAidFlow({
 					>
 						Natrag
 					</button>
-					<button
-						type="button"
+					<ResetButton
+						label="Ispočetka"
+						onReset={() => setAnswers([])}
 						disabled={answers.length === 0}
-						onClick={() => setAnswers([])}
-						className={SECONDARY_BUTTON}
-					>
-						Ispočetka
-					</button>
+					/>
 				</div>
 			</div>
 		</div>

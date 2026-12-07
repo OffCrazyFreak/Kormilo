@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CURRENT_STEPS } from "@/components/custom/visuals/adriatic-current/current-legs";
 import CurrentMap from "@/components/custom/visuals/adriatic-current/current-map";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import {
 	readBoolean,
 	type VisualProps,
@@ -53,12 +54,16 @@ export default function AdriaticCurrent({
 				<p className="mt-1 text-[0.92rem] leading-relaxed">{step.text}</p>
 			</div>
 
-			<OptionButtons
-				label="Dionice struje"
-				options={STEP_OPTIONS}
-				value={String(index)}
-				onChange={(value) => setIndex(Number(value))}
-			/>
+			<div className="flex items-start gap-1.5">
+				<OptionButtons
+					className="flex-1"
+					label="Dionice struje"
+					options={STEP_OPTIONS}
+					value={String(index)}
+					onChange={(value) => setIndex(Number(value))}
+				/>
+				<ResetButton onReset={() => setIndex(0)} disabled={index === 0} />
+			</div>
 		</div>
 	);
 }

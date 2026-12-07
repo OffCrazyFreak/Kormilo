@@ -1,6 +1,7 @@
 import { SLIDE } from "@/components/custom/visuals/chart-triangles/triangles-geometry";
 import type { ITrianglesStep } from "@/components/custom/visuals/chart-triangles/triangles-steps";
 import CourseSlider from "@/components/custom/visuals/compass-course-calculator/course-slider";
+import ResetButton from "@/components/custom/visuals/shared/reset-button";
 
 interface ITrianglesStepperProps {
 	steps: ITrianglesStep[];
@@ -65,6 +66,7 @@ export default function TrianglesStepper({
 				>
 					{step < last ? "Dalje" : "Ponovi"}
 				</button>
+				<ResetButton onReset={() => onStepChange(0)} disabled={step === 0} />
 			</div>
 
 			{step === last && (
