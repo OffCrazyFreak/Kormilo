@@ -3,6 +3,7 @@ import {
 	DIGITS,
 	type ICodeWord,
 	LETTERS,
+	say,
 } from "@/components/custom/visuals/phonetic-alphabet/phonetic-data";
 import { cn } from "@/lib/utils";
 
@@ -19,11 +20,11 @@ export default function LetterGrid() {
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
 					{/\d/.test(selected.symbol) ? "Znamenka" : "Slovo"} {selected.symbol}
 				</p>
-				<p className="font-serif text-3xl">
-					{[selected.spoken, selected.english].filter(Boolean).join(" ")}
-				</p>
+				<p className="font-serif text-3xl">{say(selected)}</p>
 				<p className="font-mono text-[0.8rem] text-ink/65">
-					ITU: {selected.itu}
+					{selected.english
+						? `ITU: ${selected.itu}`
+						: `Izgovor: ${selected.spoken}`}
 				</p>
 			</div>
 
@@ -63,7 +64,7 @@ function SymbolButtons({
 					<button
 						type="button"
 						aria-pressed={word.symbol === selected.symbol}
-						aria-label={`${word.symbol}: ${word.spoken}`}
+						aria-label={`${word.symbol}: ${say(word)}`}
 						onClick={() => onSelect(word)}
 						className={cn(
 							"min-h-11 w-full rounded-xl border px-2 py-1 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
@@ -74,7 +75,7 @@ function SymbolButtons({
 					>
 						<span className="font-serif text-xl font-bold">{word.symbol}</span>
 						<span className="block truncate text-[0.78rem] leading-tight opacity-75">
-							{word.spoken}
+							{say(word)}
 						</span>
 					</button>
 				</li>

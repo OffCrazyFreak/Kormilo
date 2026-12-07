@@ -3,6 +3,7 @@ import {
 	DIGITS,
 	type ICodeWord,
 	LETTERS,
+	say,
 	spell,
 } from "@/components/custom/visuals/phonetic-alphabet/phonetic-data";
 import { cn } from "@/lib/utils";
@@ -25,7 +26,7 @@ function choicesFor(symbol: string, position: number): string[] {
 }
 
 function sayWord(word: ICodeWord | null | undefined): string {
-	return word ? [word.spoken, word.english].filter(Boolean).join(" ") : "";
+	return word ? say(word) : "";
 }
 
 export default function SpellingDrill({ words }: ISpellingDrillProps) {

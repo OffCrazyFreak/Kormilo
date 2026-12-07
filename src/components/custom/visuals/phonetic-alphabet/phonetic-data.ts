@@ -58,6 +58,11 @@ export const DIGITS: ICodeWord[] = DIGIT_ROWS.map(
 	([symbol, itu, spoken, english]) => ({ symbol, itu, spoken, english }),
 );
 
+/** Letters are shown with the official ITU spelling (Charlie, not Čarli); digits keep the spoken form the lessons teach. */
+export function say(word: ICodeWord): string {
+	return word.english ? [word.spoken, word.english].join(" ") : word.itu;
+}
+
 const BY_SYMBOL = new Map(
 	[...LETTERS, ...DIGITS].map((word) => [word.symbol, word]),
 );
@@ -94,8 +99,6 @@ export function spell(text: string): ISpelledSymbol[] {
 /** "9A2817" becomes "Nove Najn, Alfa, Biso Tu, Okto Eit, Una Uan, Sete Seven", as in the lessons. */
 export function spellAloud(text: string): string {
 	return spell(text)
-		.map(({ symbol, word }) =>
-			word ? [word.spoken, word.english].filter(Boolean).join(" ") : symbol,
-		)
+		.map(({ symbol, word }) => (word ? say(word) : symbol))
 		.join(", ");
 }

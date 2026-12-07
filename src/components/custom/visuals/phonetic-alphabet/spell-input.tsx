@@ -1,5 +1,8 @@
 import { useId, useState } from "react";
-import { spell } from "@/components/custom/visuals/phonetic-alphabet/phonetic-data";
+import {
+	say,
+	spell,
+} from "@/components/custom/visuals/phonetic-alphabet/phonetic-data";
 
 /** Type any word and see it spelled with code words. */
 export default function SpellInput() {
@@ -34,7 +37,7 @@ export default function SpellInput() {
 							className="rounded-xl bg-paper px-2.5 py-1 text-[0.88rem]"
 						>
 							<span className="font-mono font-bold">{item.symbol}</span>{" "}
-							{item.word ? item.word.spoken : "?"}
+							{item.word ? say(item.word) : "?"}
 							{item.hasMark && (
 								<span className="text-ink/60"> (s kvačicom)</span>
 							)}
