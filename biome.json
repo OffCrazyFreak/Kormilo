@@ -12,8 +12,6 @@
 			"**/.vscode/**/*",
 			"**/index.html",
 			"**/vite.config.ts",
-			"**/vitest.config.ts",
-			"**/vitest.setup.ts",
 			"**/drizzle.config.ts",
 			"**/scripts/**/*",
 			"!**/src/routeTree.gen.ts",

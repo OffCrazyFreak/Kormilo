@@ -37,8 +37,7 @@ Turso credentials in `.env.local` do nothing on their own, so `pnpm dev` and `pn
 | `pnpm dev:login` | Signs the demo learner in locally without Google and prints a session cookie; refuses any database but a local file |
 | `pnpm local:setup` | First start on a fresh clone: `.env.local`, secret and `local.db` |
 | `pnpm build` / `pnpm preview` | Production build into `dist/` and a local preview of it on port 3000 with `DB_MODE=local` unless set |
-| `pnpm check` | Biome, `tsc --noEmit` and Vitest; the gate before every PR and in CI |
-| `pnpm test` | Vitest only |
+| `pnpm check` | Biome and `tsc --noEmit`; the gate before every PR and in CI |
 | `pnpm lint` / `pnpm format` | Biome lint alone, or Biome format that writes its fixes |
 | `pnpm db:seed` | Apply the migrations in `drizzle/` to `local.db`; `--demo` adds a demo learner. Refuses any database but a local file |
 | `pnpm db:push` | Apply `src/db/schema/` to the selected database without a migration, for quick local experiments |
@@ -49,9 +48,7 @@ TypeScript scripts in `scripts/` run with plain Node through `scripts/alias-load
 
 ## Tests
 
-`vitest.config.ts` is separate from `vite.config.ts` so tests skip the Netlify and Start plugins. It has two projects: `unit` runs `*.test.ts` in Node, `dom` runs `*.test.tsx` in jsdom with Testing Library. Put a test next to the file it covers.
-
-Database services take the database as a parameter. `createTempDatabase()` (`src/lib/testing/temp-database.ts`) migrates a fresh libSQL file in the system temp folder and deletes it in `cleanup()`; it is a file because libSQL runs a batch on a new connection, where an in-memory database would be empty. Components that need a signed-in viewer get one through `<AuthStatusContext value={...}>`, and tests mock server functions with `vi.mock`.
+The repository has no automatic tests: the owner had them removed on 2026-12-07. `pnpm check` is Biome and `tsc --noEmit` only, so check a change by running the app. Rules the old content test enforced (unique ids and slugs, one correct option per single or true-false question, a visible question behind every `check` block, no long dashes in copy) are now kept by hand, see [CONTENT.md](./CONTENT.md).
 
 ## Git hooks
 

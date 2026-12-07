@@ -1,4 +1,4 @@
-// netlify.toml sets the same headers for static files; security-headers.test.ts keeps the two lists equal.
+// netlify.toml sets the same headers for static files; keep the two lists equal by hand.
 export const SECURITY_HEADERS = {
 	"Content-Security-Policy": "frame-ancestors 'none'",
 	"X-Frame-Options": "DENY",

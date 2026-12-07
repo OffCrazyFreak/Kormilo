@@ -23,7 +23,7 @@ _(uskoro)_
 - **Database:** libSQL + Drizzle ORM / Drizzle Kit; a local SQLite file in development, Turso in production
 - **UI:** Tailwind CSS v4, shadcn/ui (Radix), Motion, lucide-react
 - **Validation:** Zod
-- **Tooling:** Biome (lint/format), React Compiler, Vitest
+- **Tooling:** Biome (lint/format), React Compiler
 - **Deploy:** Netlify
 
 Exact versions are in `package.json`.
@@ -77,10 +77,9 @@ To try signed-in screens and sync without Google, run `pnpm local:setup --demo` 
 
 - `pnpm local:setup` (first start) / `pnpm dev` / `pnpm build` / `pnpm preview`
 - `pnpm db:seed` (`--demo` for a demo learner) / `db:push` / `db:generate` / `db:migrate` / `db:studio`
-- `pnpm check` (Biome, TypeScript and tests) / `pnpm lint` / `pnpm format` (Biome)
-- `pnpm test` (Vitest)
+- `pnpm check` (Biome and TypeScript) / `pnpm lint` / `pnpm format` (Biome)
 
-More detail (database switch, hooks, tests, the Netlify dev workaround) is in [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md).
+More detail (database switch, hooks, the Netlify dev workaround) is in [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md).
 
 ## Database (Drizzle + Turso)
 
