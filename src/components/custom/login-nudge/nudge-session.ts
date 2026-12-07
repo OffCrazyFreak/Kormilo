@@ -42,15 +42,3 @@ export function markNudgeDue(trigger: LoginNudgeTrigger): void {
 export function takeNudgeDue(trigger: LoginNudgeTrigger): boolean {
 	return dueTriggers.delete(trigger);
 }
-
-/** Tests start every case from a fresh session. */
-export function resetNudgeSession(): void {
-	shownInMemory = false;
-	dueTriggers.clear();
-
-	try {
-		sessionStore()?.removeItem(SHOWN_KEY);
-	} catch {
-		// Nothing stored.
-	}
-}
