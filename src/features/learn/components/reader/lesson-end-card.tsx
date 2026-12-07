@@ -1,41 +1,54 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ListChecks, NotebookText } from "lucide-react";
+import {
+	ArrowRight,
+	CircleCheck,
+	ListChecks,
+	NotebookText,
+	RotateCcw,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { AreaSlug, ILesson } from "@/content/types";
 
 interface ILessonEndCardProps {
 	lesson: ILesson;
 	next: ILesson | undefined;
-	/** Runs when the learner follows the link to the next lesson. */
-	onNext?: () => void;
+	/** The learner's area title, shown when the area is finished. */
+	areaTitle: string | undefined;
+	done: boolean;
+	/** Runs when the learner follows the one forward link: it marks the lesson done. */
+	onFinish: () => void;
+	onUnread: () => void;
 	/** Null for Lekcija 0, which has no area cheat sheet. */
 	cheatSheetArea: AreaSlug | null;
 }
 
+const FORWARD_LINK_CLASS =
+	"mt-5 flex items-center gap-3 rounded-2xl bg-white/10 p-4 text-white outline-none hover:bg-white/15 hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#00aef3]";
+
 export default function LessonEndCard({
 	lesson,
 	next,
-	onNext,
+	areaTitle,
+	done,
+	onFinish,
+	onUnread,
 	cheatSheetArea,
 }: ILessonEndCardProps) {
 	return (
 		<section
-			aria-labelledby="lesson-end-title"
+			aria-label="Kraj lekcije"
 			className="rounded-[1rem] bg-brand dark:ring-1 dark:ring-white/15 p-5 text-[#eaf3ff] sm:p-7"
 		>
 			<p className="font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
 				KRAJ LEKCIJE
 			</p>
-			<h2 id="lesson-end-title" className="mt-2 font-serif text-2xl text-white">
-				Što dalje?
-			</h2>
 
-			{next && (
+			{next ? (
 				<Link
 					to="/ucenje/$area/$lesson"
 					params={{ area: next.area, lesson: next.slug }}
-					onClick={onNext}
-					className="mt-5 flex items-center gap-3 rounded-2xl bg-white/10 p-4 text-white outline-none hover:bg-white/15 hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#00aef3]"
+					onClick={onFinish}
+					className={FORWARD_LINK_CLASS}
 				>
 					<span className="min-w-0 flex-1">
 						<span className="block text-[0.8rem] text-[#eaf3ff]/75">
@@ -44,6 +57,16 @@ export default function LessonEndCard({
 						<span className="mt-0.5 block font-semibold">{next.title}</span>
 					</span>
 					<ArrowRight className="size-5 shrink-0" aria-hidden="true" />
+				</Link>
+			) : (
+				<Link to="/ucenje" onClick={onFinish} className={FORWARD_LINK_CLASS}>
+					<span className="min-w-0 flex-1">
+						<span className="block text-[0.8rem] text-[#eaf3ff]/75">
+							{areaTitle ? `Područje gotovo: ${areaTitle}` : "Područje gotovo"}
+						</span>
+						<span className="mt-0.5 block font-semibold">Natrag na učenje</span>
+					</span>
+					<CircleCheck className="size-5 shrink-0" aria-hidden="true" />
 				</Link>
 			)}
 
@@ -81,6 +104,18 @@ export default function LessonEndCard({
 							<NotebookText className="size-4" aria-hidden="true" />
 							Brzi pregled područja
 						</Link>
+					</Button>
+				)}
+
+				{done && (
+					<Button
+						type="button"
+						variant="ghost"
+						onClick={onUnread}
+						className="h-12 rounded-full text-[0.95rem] font-semibold text-[#eaf3ff] hover:bg-white/10 hover:text-white"
+					>
+						<RotateCcw className="size-4" aria-hidden="true" />
+						Vrati u nepročitano
 					</Button>
 				)}
 			</div>

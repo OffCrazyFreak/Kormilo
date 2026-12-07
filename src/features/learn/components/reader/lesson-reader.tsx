@@ -1,4 +1,3 @@
-import { useNavigate } from "@tanstack/react-router";
 import { CircleCheck, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
@@ -7,7 +6,6 @@ import type { ILesson } from "@/content/types";
 import course from "@/content/voditelj-brodice";
 import BOnlyBlock from "@/features/learn/components/blocks/b-only-block";
 import LessonBlock from "@/features/learn/components/blocks/lesson-block";
-import LessonActionBar from "@/features/learn/components/reader/lesson-action-bar";
 import LessonEndCard from "@/features/learn/components/reader/lesson-end-card";
 import ReaderTopBar from "@/features/learn/components/reader/reader-top-bar";
 import useReadingPercent from "@/features/learn/hooks/use-reading-percent";
@@ -33,7 +31,6 @@ interface ILessonReaderProps {
 const PERCENT_STEP = 0.05;
 
 export default function LessonReader({ lesson }: ILessonReaderProps) {
-	const navigate = useNavigate();
 	const { progress, ready, level, update } = useProgress();
 	const [sessionId] = useState(() => randomId());
 	const percent = useReadingPercent();
@@ -41,7 +38,9 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 	const isIntro = lesson.slug === course.introLessonSlug;
 	const isBLesson = lesson.level === "B";
 	const area = getArea(course, lesson.area);
-	const next = nextLesson(course, lesson.slug, level);
+	const upcoming = nextLesson(course, lesson.slug, level);
+	// Lekcija 0 sits in "propisi" but leads on to the first lesson of the course; after the last lesson of any other area the learner goes back to the learn screen.
+	const next = isIntro || upcoming?.area === lesson.area ? upcoming : undefined;
 	const done = ready && progress.lessonsDone[lesson.slug] !== undefined;
 	const savedPercent = Math.floor(percent / PERCENT_STEP) * PERCENT_STEP;
 
@@ -61,18 +60,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 		update((current) => setLessonPercent(current, lesson.slug, savedPercent));
 	}, [lesson.slug, savedPercent, update]);
 
-	function goNext() {
-		if (next) {
-			void navigate({
-				to: "/ucenje/$area/$lesson",
-				params: { area: next.area, lesson: next.slug },
-			});
-		} else {
-			void navigate({ to: "/ucenje" });
-		}
-	}
-
-	// Moving on from a lesson counts as finishing it, whichever button or link does the moving.
+	// The forward link on the end card is the only way on, so following it marks the lesson done.
 	function finishLesson() {
 		if (!done) {
 			update((current) => markLessonDone(current, lesson.slug, Date.now()));
@@ -82,15 +70,10 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 			});
 		}
 
-		// The reader moves straight on, so the next lesson's slot offers sign-in as it opens.
+		// The reader moves straight on to a lesson, so its slot offers sign-in as it opens.
 		if (next) {
 			markNudgeDue("lesson");
 		}
-	}
-
-	function handleFinish() {
-		finishLesson();
-		goNext();
 	}
 
 	return (
@@ -101,7 +84,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 				percent={percent}
 			/>
 
-			<main className="mx-auto max-w-2xl px-4 pt-7 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-6">
+			<main className="mx-auto max-w-2xl px-4 pt-7 pb-[calc(3rem+env(safe-area-inset-bottom))] sm:px-6">
 				<p className="font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
 					{isIntro ? "PRIJE SVEGA" : area?.title.toUpperCase()}
 				</p>
@@ -169,26 +152,18 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 					<LessonEndCard
 						lesson={lesson}
 						next={next}
-						onNext={finishLesson}
+						areaTitle={area?.title}
+						done={done}
+						onFinish={finishLesson}
+						onUnread={() =>
+							update((current) => markLessonUnread(current, lesson.slug))
+						}
 						cheatSheetArea={isIntro ? null : lesson.area}
 					/>
 				</div>
 			</main>
 
 			<LoginNudgeSlot trigger="lesson" />
-
-			<LessonActionBar
-				done={done}
-				nextLabel={next ? "Sljedeća lekcija" : "Natrag na učenje"}
-				finishLabel={
-					next ? "Gotovo, sljedeća lekcija" : "Gotovo, natrag na učenje"
-				}
-				onFinish={handleFinish}
-				onUnread={() =>
-					update((current) => markLessonUnread(current, lesson.slug))
-				}
-				onNext={goNext}
-			/>
 		</>
 	);
 }
