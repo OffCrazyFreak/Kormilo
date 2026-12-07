@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import AreaIcon from "@/components/custom/content/area-icon";
 import type { IArea } from "@/content/types";
 import ProgressMeter from "@/features/learn/components/progress-meter";
+import RecurringAreaBadge from "@/features/learn/components/recurring-area-badge";
 
 interface IAreaCardProps {
 	area: IArea;
@@ -30,7 +31,8 @@ export default function AreaCard({ area, done, total, ready }: IAreaCardProps) {
 				</span>
 			</span>
 
-			<span className="mt-auto block pt-4">
+			<span className="mt-auto block space-y-2.5 pt-4">
+				<RecurringAreaBadge area={area.slug} />
 				<ProgressMeter done={done} total={total} ready={ready} />
 			</span>
 		</Link>

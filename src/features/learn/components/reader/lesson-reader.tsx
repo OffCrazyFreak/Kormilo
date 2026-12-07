@@ -9,6 +9,7 @@ import BOnlyBlock from "@/features/learn/components/blocks/b-only-block";
 import LessonBlock from "@/features/learn/components/blocks/lesson-block";
 import LessonEndCard from "@/features/learn/components/reader/lesson-end-card";
 import ReadingProgress from "@/features/learn/components/reader/reading-progress";
+import RecurringLessonBadge from "@/features/learn/components/recurring-lesson-badge";
 import useReadingPercent from "@/features/learn/hooks/use-reading-percent";
 import { blockSummary } from "@/features/learn/utils/block-summary";
 import { track } from "@/lib/analytics/track";
@@ -108,6 +109,8 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 							Kategorija B
 						</span>
 					)}
+
+					<RecurringLessonBadge lessonSlug={lesson.slug} />
 
 					{done && (
 						<span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">

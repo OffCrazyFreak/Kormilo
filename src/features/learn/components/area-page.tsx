@@ -7,6 +7,7 @@ import { SUBJECT_LABELS } from "@/content/voditelj-brodice/subjects";
 import CheatSheet from "@/features/learn/components/cheat-sheet";
 import LessonRow from "@/features/learn/components/lesson-row";
 import ProgressMeter from "@/features/learn/components/progress-meter";
+import RecurringAreaBadge from "@/features/learn/components/recurring-area-badge";
 import { getLessonsByArea } from "@/lib/content/course-selectors";
 import { pluralHr } from "@/lib/plural";
 import useProgress from "@/lib/progress/use-progress";
@@ -70,7 +71,8 @@ export default function AreaPage({ area }: IAreaPageProps) {
 				{area.summary}
 			</p>
 
-			<div className="mt-4">
+			<div className="mt-4 space-y-2.5">
+				<RecurringAreaBadge area={area.slug} />
 				<ProgressMeter done={done} total={lessons.length} ready={ready} />
 			</div>
 
