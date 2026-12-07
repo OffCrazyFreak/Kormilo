@@ -1,4 +1,5 @@
-import { CircleCheck, Clock } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ChevronLeft, CircleCheck, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { markNudgeDue } from "@/components/custom/login-nudge/nudge-session";
@@ -7,7 +8,7 @@ import course from "@/content/voditelj-brodice";
 import BOnlyBlock from "@/features/learn/components/blocks/b-only-block";
 import LessonBlock from "@/features/learn/components/blocks/lesson-block";
 import LessonEndCard from "@/features/learn/components/reader/lesson-end-card";
-import ReaderTopBar from "@/features/learn/components/reader/reader-top-bar";
+import ReadingProgress from "@/features/learn/components/reader/reading-progress";
 import useReadingPercent from "@/features/learn/hooks/use-reading-percent";
 import { blockSummary } from "@/features/learn/utils/block-summary";
 import { track } from "@/lib/analytics/track";
@@ -78,17 +79,18 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 
 	return (
 		<>
-			<ReaderTopBar
-				title={lesson.title}
-				backTo={isIntro ? null : { area: lesson.area }}
-				percent={percent}
-			/>
+			<ReadingProgress percent={percent} />
 
-			<main className="mx-auto max-w-4xl px-4 pt-7 pb-[calc(3rem+env(safe-area-inset-bottom))] sm:px-6">
-				<p className="font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
-					{isIntro ? "PRIJE SVEGA" : area?.title.toUpperCase()}
-				</p>
-				<h1 className="mt-2 font-serif text-[1.85rem] leading-tight sm:text-4xl">
+			<main className="mx-auto max-w-4xl px-4 pt-5 pb-[calc(3rem+env(safe-area-inset-bottom))] sm:px-6">
+				<Link
+					to={isIntro ? "/ucenje" : "/ucenje/$area"}
+					params={isIntro ? undefined : { area: lesson.area }}
+					className="-ml-1 inline-flex min-h-11 items-center gap-1 text-[0.92rem] font-semibold text-ocean dark:text-[#4cc2ff]"
+				>
+					<ChevronLeft className="size-4" aria-hidden="true" />
+					{isIntro ? "Učenje" : area?.title}
+				</Link>
+				<h1 className="font-serif text-[1.85rem] leading-tight sm:text-4xl">
 					{lesson.title}
 				</h1>
 				<p className="mt-3 text-[1.02rem] leading-relaxed text-muted-foreground">

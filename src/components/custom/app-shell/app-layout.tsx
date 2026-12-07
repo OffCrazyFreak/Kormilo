@@ -13,7 +13,7 @@ interface IAppLayoutProps {
 	background?: ReactNode;
 }
 
-/** Top bar and bottom tabs (a left rail from lg); immersive routes such as the lesson reader bring their own bars. */
+/** A top bar and bottom tabs on phones, a left rail with logo, category and account from lg; immersive routes such as the lesson reader bring their own bars. */
 export default function AppLayout({ background }: IAppLayoutProps) {
 	const immersive = useMatches({
 		// A 404 inside a full-screen route keeps the app bars, so the learner can find the way back.
@@ -28,7 +28,7 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 			<div className="min-h-svh bg-background text-foreground">
 				<RouteProgress />
 				{!immersive && <AppTopBar />}
-				<NavRail belowTopBar={!immersive} />
+				<NavRail />
 
 				<div
 					className={cn(

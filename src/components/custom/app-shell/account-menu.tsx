@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Gauge, LogOut, UserRound } from "lucide-react";
+import { LogOut, UserRound } from "lucide-react";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -37,8 +37,13 @@ function avatarContent(user: IViewer) {
 	);
 }
 
-/** "Prijava" for an anonymous learner, a menu with Napredak, Račun and Odjava once signed in; nothing while sign-in is off. */
-export default function AccountMenu() {
+interface IAccountMenuProps {
+	/** Where the menu opens from its button; the sidebar opens it to the right. */
+	side?: "bottom" | "right";
+}
+
+/** "Prijava" for an anonymous learner, a menu with Račun and Odjava once signed in; nothing while sign-in is off. */
+export default function AccountMenu({ side = "bottom" }: IAccountMenuProps) {
 	const { googleSignIn, viewer } = useAuthStatus();
 	const signOut = useSignOut();
 
@@ -75,7 +80,11 @@ export default function AccountMenu() {
 				{avatarContent(user)}
 			</DropdownMenuTrigger>
 
-			<DropdownMenuContent align="end" className="w-64 rounded-2xl p-1.5">
+			<DropdownMenuContent
+				side={side}
+				align="end"
+				className="w-64 rounded-2xl p-1.5"
+			>
 				<DropdownMenuLabel className="px-3 py-2">
 					<span className="block truncate font-semibold">{user.name}</span>
 					<span className="block truncate text-[0.82rem] font-normal text-muted-foreground">
@@ -84,13 +93,6 @@ export default function AccountMenu() {
 				</DropdownMenuLabel>
 
 				<DropdownMenuSeparator />
-
-				<DropdownMenuItem asChild className={MENU_ITEM}>
-					<Link to="/napredak">
-						<Gauge aria-hidden="true" />
-						Napredak
-					</Link>
-				</DropdownMenuItem>
 
 				<DropdownMenuItem asChild className={MENU_ITEM}>
 					<Link to="/racun">
