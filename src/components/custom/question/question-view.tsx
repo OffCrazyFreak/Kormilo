@@ -5,6 +5,7 @@ import {
 	optionFeedback,
 } from "@/components/custom/question/grade-answer";
 import QuestionFeedback from "@/components/custom/question/question-feedback";
+import RecurringBadge from "@/components/custom/question/recurring-badge";
 import VisualFrame from "@/components/custom/visuals/visual-frame";
 import type { IQuestion } from "@/content/types";
 import { displayOptions } from "@/lib/content/option-order";
@@ -72,6 +73,8 @@ export default function QuestionView({
 
 	return (
 		<div className={cn("space-y-4", className)}>
+			<RecurringBadge itemId={question.id} />
+
 			<p id={promptId} className="text-[1.08rem] leading-snug font-semibold">
 				{question.prompt}
 			</p>

@@ -886,6 +886,50 @@ const questions: IQuestion[] = [
 		difficulty: 2,
 		source: "original",
 	},
+	{
+		id: "karte-navigacija-041",
+		area: "karte-navigacija",
+		lesson: "pomorska-karta",
+		level: "common",
+		type: "single",
+		prompt: "Što na pomorskoj karti znače brojevi upisani u moru?",
+		options: [
+			{ id: "a", text: "Dubine mora", correct: true },
+			{ id: "b", text: "Visine valova", correct: false },
+			{ id: "c", text: "Udaljenosti u nautičkim miljama", correct: false },
+			{ id: "d", text: "Jačinu morske struje", correct: false },
+		],
+		explanation:
+			"Brojevi u moru su dubine, a brojevi na kopnu visine. Uz dubine često stoje slova koja kažu kakvo je dno.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "karte-navigacija-042",
+		area: "karte-navigacija",
+		lesson: "pomorska-karta",
+		level: "common",
+		type: "single",
+		prompt: "U kojoj su jedinici dubine na karti i gdje to provjeriš?",
+		options: [
+			{ id: "a", text: "U metrima, što piše u zaglavlju karte", correct: true },
+			{
+				id: "b",
+				text: "U nautičkim miljama, što piše u zaglavlju karte",
+				correct: false,
+			},
+			{ id: "c", text: "U metrima, što piše uz svaki broj", correct: false },
+			{
+				id: "d",
+				text: "U stopama, što piše na skali geografske širine",
+				correct: false,
+			},
+		],
+		explanation:
+			"Dubine su u metrima, a jedinica piše u zaglavlju karte, uz naslov. Prije čitanja dubina uvijek provjeri zaglavlje.",
+		difficulty: 1,
+		source: "original",
+	},
 ];
 
 export default questions;

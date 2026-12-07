@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import course from "@/content/voditelj-brodice";
 import { subjectOfArea } from "@/lib/content/course-selectors";
-import { questionsForExam } from "@/lib/content/exam-questions";
+import { examPool, questionsForExam } from "@/lib/content/exam-questions";
 
 describe("questionsForExam", () => {
 	it("draws the A exam from common and A questions only", () => {
@@ -43,5 +43,44 @@ describe("questionsForExam", () => {
 
 		expect(ids(99)).toEqual(ids(99));
 		expect(ids(99)).not.toEqual(ids(100));
+	});
+
+	it("puts each recurring topic's share into every B exam", () => {
+		for (const seed of [1, 2, 3, 50, 777]) {
+			const ids = new Set(questionsForExam(course, "B", seed).map((q) => q.id));
+
+			for (const topic of course.recurringTopics) {
+				const drawn = topic.questionIds.filter((id) => ids.has(id));
+
+				expect(drawn.length, `${topic.id} seed ${seed}`).toBeGreaterThanOrEqual(
+					topic.perExam,
+				);
+			}
+		}
+	});
+
+	it("puts the recurring topics that exist at level A into every A exam", () => {
+		const pool = new Set(examPool(course, "A").map((q) => q.id));
+
+		for (const seed of [1, 2, 3]) {
+			const ids = new Set(questionsForExam(course, "A", seed).map((q) => q.id));
+
+			for (const topic of course.recurringTopics) {
+				const available = topic.questionIds.filter((id) => pool.has(id));
+				const drawn = topic.questionIds.filter((id) => ids.has(id));
+
+				expect(drawn.length, `${topic.id} seed ${seed}`).toBeGreaterThanOrEqual(
+					Math.min(topic.perExam, available.length),
+				);
+			}
+		}
+	});
+
+	it("does not draw the same question twice", () => {
+		for (const seed of [4, 5, 6]) {
+			const ids = questionsForExam(course, "B", seed).map((q) => q.id);
+
+			expect(new Set(ids).size).toBe(ids.length);
+		}
 	});
 });

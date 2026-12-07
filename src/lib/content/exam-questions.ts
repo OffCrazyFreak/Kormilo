@@ -1,4 +1,8 @@
-import type { ExamLevel, ICourse } from "@/content/course-types";
+import type {
+	ExamLevel,
+	ICourse,
+	IRecurringTopic,
+} from "@/content/course-types";
 import type { ExamSubjectId, IQuestion } from "@/content/types";
 import { getQuestions, subjectOfArea } from "@/lib/content/course-selectors";
 import { seededShuffle } from "@/lib/content/seeded-shuffle";
@@ -10,6 +14,32 @@ export function examPool(course: ICourse, level: ExamLevel): IQuestion[] {
 	);
 }
 
+// Each recurring topic puts its share into the draw first, the rest is filled at random, then the whole draw is mixed.
+function drawWithRecurring(
+	pool: IQuestion[],
+	count: number,
+	seed: number,
+	topics: IRecurringTopic[],
+): IQuestion[] {
+	const recurring = topics
+		.flatMap((topic, index) =>
+			seededShuffle(
+				pool.filter((question) => topic.questionIds.includes(question.id)),
+				seed + 101 * (index + 1),
+			).slice(0, topic.perExam),
+		)
+		.slice(0, count);
+
+	const taken = new Set(recurring.map((question) => question.id));
+
+	const rest = seededShuffle(
+		pool.filter((question) => !taken.has(question.id)),
+		seed,
+	).slice(0, count - recurring.length);
+
+	return seededShuffle([...recurring, ...rest], seed + 7);
+}
+
 function questionsForSubject(
 	course: ICourse,
 	subject: ExamSubjectId,
@@ -19,22 +49,26 @@ function questionsForSubject(
 		(question) => subjectOfArea(course, question.area) === subject,
 	);
 
-	return seededShuffle(pool, seed).slice(
-		0,
+	return drawWithRecurring(
+		pool,
 		course.examFormats.B.questionsPerSubject,
+		seed,
+		course.recurringTopics,
 	);
 }
 
-// A draws one pool for its single subject; B draws a fixed share per subject, in the order the areas list the subjects.
+// A draws one pool for its single subject; B draws a fixed share per subject, in the order the areas list the subjects. Every draw holds each recurring topic's share.
 export function questionsForExam(
 	course: ICourse,
 	level: ExamLevel,
 	seed: number,
 ): IQuestion[] {
 	if (level === "A") {
-		return seededShuffle(examPool(course, "A"), seed).slice(
-			0,
+		return drawWithRecurring(
+			examPool(course, "A"),
 			course.examFormats.A.questions,
+			seed,
+			course.recurringTopics,
 		);
 	}
 

@@ -20,6 +20,7 @@ import {
 	startFlashcards,
 } from "@/features/practice/utils/flashcard-session";
 import { subjectOfArea } from "@/lib/content/course-selectors";
+import { getRecurringIds } from "@/lib/content/recurring";
 import { toStudyDay } from "@/lib/dates/study-day";
 import { gradeCard } from "@/lib/progress/practice/practice-actions";
 import useProgress from "@/lib/progress/use-progress";
@@ -40,6 +41,7 @@ export default function OralRounds({
 			deckCards(course, level, deck, { asAskedOnly }),
 			progress.cardBoxes,
 			toStudyDay(new Date()),
+			getRecurringIds(course),
 		),
 	);
 

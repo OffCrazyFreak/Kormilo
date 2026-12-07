@@ -8,8 +8,8 @@ Practice lives under `/vjezba` in `src/features/practice/`. It reads questions a
 | --- | --- |
 | `/vjezba` | Hub: "Brza serija, 10 pitanja", one card per mode with its live count, and the oral exam card |
 | `/vjezba/serija` | One practice set (immersive); everything about the set is in the search params |
-| `/vjezba/usmeno` | Oral card decks: all cards and one deck per exam subject, with card, due (studied cards whose wait is over), new and unknown counts |
-| `/vjezba/usmeno/$deck` | One deck of cards (immersive); `$deck` is `sve` or an exam subject id, anything else is a 404 |
+| `/vjezba/usmeno` | Oral card decks: all cards, the recurring cards ("Redovito na ispitu") and one deck per exam subject, with card, due (studied cards whose wait is over), new and unknown counts |
+| `/vjezba/usmeno/$deck` | One deck of cards (immersive); `$deck` is `sve`, `redovito` or an exam subject id, anything else is a 404 |
 
 All four are `noindex`.
 

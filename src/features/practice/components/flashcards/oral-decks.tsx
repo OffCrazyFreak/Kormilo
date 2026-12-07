@@ -10,6 +10,7 @@ import {
 	deckCards,
 	deckStats,
 	type IDeckStats,
+	RECURRING_DECK,
 } from "@/features/practice/utils/flashcard-deck";
 import { toStudyDay } from "@/lib/dates/study-day";
 import { pluralHr } from "@/lib/plural";
@@ -49,7 +50,7 @@ export default function OralDecks() {
 	const { izvorna } = useSearch({ from: "/_app/vjezba/usmeno/" });
 	const navigate = useNavigate({ from: "/vjezba/usmeno/" });
 
-	const decks = ([ALL_DECKS, ...EXAM_SUBJECT_IDS] as DeckId[])
+	const decks = ([ALL_DECKS, RECURRING_DECK, ...EXAM_SUBJECT_IDS] as DeckId[])
 		.map((deck) => {
 			const cards = deckCards(course, level, deck, {
 				asAskedOnly: izvorna,

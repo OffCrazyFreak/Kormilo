@@ -24,6 +24,17 @@ export interface IPerSubjectExamFormat {
 	passPerSubject: number;
 }
 
+/** A topic the examiners ask about at (nearly) every exam; its questions and cards get a mark and a mock exam always draws some of them. */
+export interface IRecurringTopic {
+	id: string;
+	title: string;
+	/** How many of the topic's questions every mock exam contains. */
+	perExam: number;
+	/** All of the topic's questions come from one area, so a B exam draws them inside one subject. */
+	questionIds: string[];
+	cardIds: string[];
+}
+
 export interface ICourse {
 	slug: string;
 	title: string;
@@ -34,6 +45,7 @@ export interface ICourse {
 	lessons: ILesson[];
 	questions: IQuestion[];
 	studyCards: IStudyCard[];
+	recurringTopics: IRecurringTopic[];
 	examFormats: {
 		A: IOverallExamFormat;
 		B: IPerSubjectExamFormat;

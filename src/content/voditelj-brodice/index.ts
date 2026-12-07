@@ -30,6 +30,7 @@ import vhfRadioArea from "./areas/vhf-radio/area";
 import vhfRadioLessons from "./areas/vhf-radio/lessons";
 import vhfRadioQuestions from "./areas/vhf-radio/questions";
 import lectureZero from "./lecture-0";
+import recurringTopics from "./recurring-topics";
 import studyCards from "./study-cards";
 import oralQuestionCards from "./study-cards-oral-questions";
 import practicalCards from "./study-cards-practical";
@@ -100,6 +101,7 @@ const course: ICourse = {
 		...practicalCards,
 		...radioCards,
 	],
+	recurringTopics,
 	examFormats: {
 		A: { questions: 20, minutes: 20, passPercent: 70, perSubject: false },
 		B: { questionsPerSubject: 8, minutes: 45, passPerSubject: 6 },

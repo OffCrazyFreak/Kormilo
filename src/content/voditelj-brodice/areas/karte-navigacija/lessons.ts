@@ -94,7 +94,7 @@ const lessons: ILesson[] = [
 				level: "common",
 				items: [
 					"Manji broj iza 1: znači krupniju kartu s više detalja.",
-					"Brojevi u moru su dubine, brojevi na kopnu visine, oboje u metrima.",
+					"Brojevi u moru su dubine, brojevi na kopnu visine, oboje u metrima. Jedinica dubina piše u zaglavlju karte.",
 					"Za sidrenje su najbolji mulj (M) i pijesak (P), najlošiji kamen (K).",
 					"Kartu uvijek drži ispravljenom prema OZP.",
 				],

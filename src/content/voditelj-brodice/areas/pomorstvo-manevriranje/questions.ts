@@ -666,6 +666,41 @@ const questions: IQuestion[] = [
 		difficulty: 3,
 		source: "original",
 	},
+	{
+		id: "pomorstvo-manevriranje-034",
+		area: "pomorstvo-manevriranje",
+		lesson: "uzlovi",
+		level: "common",
+		type: "single",
+		prompt: "Što vrijedi za pašnjak?",
+		media: { visual: "knot-steps", props: { knot: "pasnjak" } },
+		options: [
+			{
+				id: "a",
+				text: "Daje omču koja se ne steže i lako se odveže",
+				correct: true,
+			},
+			{
+				id: "b",
+				text: "Spaja dva konopa iste debljine i steže se pod opterećenjem",
+				correct: false,
+			},
+			{
+				id: "c",
+				text: "Služi samo za zaustavljanje konopa u koloturi",
+				correct: false,
+			},
+			{
+				id: "d",
+				text: "Pod opterećenjem se toliko zategne da se ne može odvezati",
+				correct: false,
+			},
+		],
+		explanation:
+			"Pašnjak je omča koja drži, ne klizi i ne steže se, a kad ga rasteretiš, lako se odveže. Zato ga ispitivači najčešće traže, pa ga vježbaj dok ga ne vežeš bez gledanja.",
+		difficulty: 1,
+		source: "original",
+	},
 ];
 
 export default questions;

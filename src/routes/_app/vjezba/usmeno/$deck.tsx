@@ -7,10 +7,15 @@ import { deckTitle } from "@/features/practice/utils/deck-title";
 import {
 	ALL_DECKS,
 	type DeckId,
+	RECURRING_DECK,
 } from "@/features/practice/utils/flashcard-deck";
 import pageHead from "@/lib/seo/page-head";
 
-const DECK_IDS: readonly string[] = [ALL_DECKS, ...EXAM_SUBJECT_IDS];
+const DECK_IDS: readonly string[] = [
+	ALL_DECKS,
+	RECURRING_DECK,
+	...EXAM_SUBJECT_IDS,
+];
 
 function isDeckId(value: string): value is DeckId {
 	return DECK_IDS.includes(value);

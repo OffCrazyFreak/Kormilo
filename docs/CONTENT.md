@@ -21,6 +21,12 @@ The real exam is oral and has no official question count, so the app runs its ow
 - A: 20 questions from `common` and `A` content, 20 minutes, pass at 70 percent.
 - B: 8 questions from each of the five exam subjects, 45 minutes, a subject passes with 6 of 8.
 
+## Recurring topics
+
+`voditelj-brodice/recurring-topics.ts` lists the topics that candidates report being asked at (nearly) every oral exam: work on the chart (2 questions per mock exam), collision rules, cardinal and other marks, vessel lights at night, the number 195 and MRCC Rijeka, the bowline and other knots, and bura, jugo and maestral (1 each). Each topic has the question ids and study card ids it covers and its `perExam` share. The list comes from candidate reports, not from an official source, so it is a guide to what to practise first and never a promise about the real exam.
+
+The list drives three things: the badge "Redovito na ispitu" on those questions and cards (`recurring-badge.tsx`), the guaranteed share in every mock exam draw ([EXAM.md](./EXAM.md)), and the oral deck "Redovito na ispitu" (`/vjezba/usmeno/redovito`), where recurring cards also come first inside every other deck. A topic keeps its questions in one area so a B exam draws them inside one subject. `recurring-topics.test.ts` checks that every id exists, that the topics share no id and that a subject keeps room for other questions.
+
 ## Invariants
 
 `voditelj-brodice/content.test.ts` runs in `pnpm check` and fails when content breaks a rule: duplicate ids or slugs, a `check` block pointing at a missing question, a single or true-false question without exactly one correct option, a multi question with fewer than two, a true-false question whose options are not exactly `t` and `f`, a question whose `lesson` does not exist, a `check` block whose question is not visible at the block's level (a `common` block needs a `common` question), an unknown visual, a long dash (en, em, minus sign or horizontal bar), an area that teaches a level it has no questions for, or too few questions to build either mock exam.

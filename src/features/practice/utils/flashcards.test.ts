@@ -4,6 +4,7 @@ import {
 	ALL_DECKS,
 	deckCards,
 	deckStats,
+	RECURRING_DECK,
 	reviewOrder,
 } from "@/features/practice/utils/flashcard-deck";
 import {
@@ -34,6 +35,18 @@ describe("deckCards", () => {
 		expect(asked.every((card) => !card.reworded)).toBe(true);
 	});
 
+	it("gives the recurring deck only the recurring cards, across subjects", () => {
+		const cards = deckCards(course, "B", RECURRING_DECK);
+		const ids = new Set(
+			course.recurringTopics.flatMap((topic) => topic.cardIds),
+		);
+
+		expect(cards.map((card) => card.id).sort()).toEqual([...ids].sort());
+		expect(
+			new Set(cards.map((card) => subjectOfArea(course, card.area))).size,
+		).toBeGreaterThan(1);
+	});
+
 	it("groups cards by exam subject", () => {
 		const cards = deckCards(course, "B", "motoristika");
 
@@ -62,6 +75,27 @@ describe("study card prompts", () => {
 });
 
 describe("deckStats and reviewOrder", () => {
+	it("puts recurring cards first inside each part", () => {
+		const [first, second, third] = course.studyCards;
+
+		if (!first || !second || !third) {
+			throw new Error("The test needs three cards.");
+		}
+
+		const order = reviewOrder(
+			[first, second, third],
+			{},
+			today,
+			new Set([third.id]),
+		);
+
+		expect(order.map((card) => card.id)).toEqual([
+			third.id,
+			first.id,
+			second.id,
+		]);
+	});
+
 	const [first, second, third] = deckCards(course, "B", ALL_DECKS);
 
 	if (!first || !second || !third) {
