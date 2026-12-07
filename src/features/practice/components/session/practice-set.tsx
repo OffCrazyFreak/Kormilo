@@ -151,7 +151,7 @@ export default function PracticeSet({
 					ref={questionRef}
 					tabIndex={-1}
 					aria-label={`Pitanje ${state.index + 1} od ${questions.length}`}
-					className="rounded-2xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
+					className="-m-2 rounded-2xl p-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
 				>
 					<QuestionView
 						key={question.id}
