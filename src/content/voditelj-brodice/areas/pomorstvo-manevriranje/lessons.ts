@@ -260,23 +260,12 @@ const lessons: ILesson[] = [
 					'Muški uzao vežeš ovako: desni kraj preko lijevog, pa lijevi preko desnog. Ako oba puta prebaciš isti kraj na istu stranu, dobiješ "ženski" uzao koji lako popusti. Vrzni uzao može skliznuti kad se opterećenje stalno mijenja, pa ga za duži vez osiguraj još jednim polu-uzlom.',
 			},
 			{
-				type: "text",
-				level: "common",
-				markdown:
-					"**Zastavni uzao** spaja dva konopa različite debljine. Zavoj radiš na debljem konopu, a tanji obavija oko njega.",
-			},
-			{
 				type: "visual",
 				level: "common",
 				visual: "knot-steps",
-				caption: "Zastavni uzao korak po korak",
+				caption:
+					"Zastavni uzao korak po korak: zavoj radiš na debljem konopu, a tanji obavija oko njega",
 				props: { knot: "zastavni" },
-			},
-			{
-				type: "text",
-				level: "common",
-				markdown:
-					"**Vrzni uzao** brzo vežeš oko stupa, ograde ili bitve, a na ispitu ga pitaju najčešće uz vješanje bokobrana.",
 			},
 			{
 				type: "visual",
@@ -286,12 +275,6 @@ const lessons: ILesson[] = [
 				props: { knot: "vrzni" },
 			},
 			{
-				type: "text",
-				level: "common",
-				markdown:
-					"**Osmica** je zadebljanje na kraju konopa. Ne da konopu da isklizne kroz koloturnik ili rupu.",
-			},
-			{
 				type: "visual",
 				level: "common",
 				visual: "knot-steps",
@@ -299,16 +282,11 @@ const lessons: ILesson[] = [
 				props: { knot: "osmica" },
 			},
 			{
-				type: "text",
-				level: "common",
-				markdown:
-					"**Sidreni uzao** veže konop za kolut sidra. Drži i kad konop stalno vuče i popušta.",
-			},
-			{
 				type: "visual",
 				level: "common",
 				visual: "knot-steps",
-				caption: "Sidreni uzao korak po korak",
+				caption:
+					"Sidreni uzao korak po korak: drži i kad konop stalno vuče i popušta",
 				props: { knot: "sidreni" },
 			},
 			{
@@ -460,6 +438,12 @@ const lessons: ILesson[] = [
 					"Brodica se može vezati:\n\n- **bokom** uz obalu ili uz drugo plovilo;\n- u **četverovez**: krma vezana za obalu, a pramac na sidru ili na plutači (mooringu). Tako stane više plovila uz istu obalu, i to je najčešći vez u našim lukama i marinama.\n\nPri isplovljavanju koristi motor, kormilo i konope zajedno. Na primjer, uz špring možeš odmaknuti pramac ili krmu od obale.",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "mooring-lines",
+				caption: "Prebaci između veza bokom i četverovezom.",
+			},
+			{
 				type: "remember",
 				level: "B",
 				title: "Zapamti",
@@ -504,17 +488,25 @@ const lessons: ILesson[] = [
 					"**Koliko lanca ili konopa?** Po lijepom vremenu daj **3 do 4 puta** više od dubine. Kad puše, kad očekuješ vjetar ili ostaješ preko noći, daj još više.\n\nPrimjer: dubina 5 m znači 15 do 20 m lanca.\n\nMisli i na **krug zaokreta**: brodica se oko sidra okreće u krugu čiji je polumjer od sidra do krme. U tom krugu ne smije biti drugih plovila ni plićina.",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "anchoring-scope",
+				caption:
+					"Pomakni dubinu i vidi koliko lanca trebaš i kako se brodica okreće oko sidra.",
+				props: { depth: 5 },
+			},
+			{
 				type: "example",
 				level: "B",
 				title: "Postupak sidrenja",
 				markdown:
-					"1. Na karti provjeri dno, dubinu i zabrane (kabeli, cjevovodi).\n2. Polako priđi točki sidrenja **uz vjetar ili struju** (pramcem prema njima).\n3. Zaustavi brodicu i **spusti** sidro, nemoj ga bacati.\n4. Pusti da te vjetar odgura unatrag i popuštaj lanac.\n5. Lagano zavezi krmom da se sidro ukopa.\n6. Zapamti dvije točke na obali i povremeno provjeri da se ne pomičeš.",
+					"1. Na karti provjeri dno, dubinu i zabrane (kabeli, cjevovodi).\n2. Polako priđi točki sidrenja **uz vjetar ili struju** (pramcem prema njima).\n3. Zaustavi brodicu i **spusti** sidro, nemoj ga bacati.\n4. Pusti da te vjetar odgura unatrag i popuštaj lanac.\n5. Lagano zavozi krmom da se sidro ukopa.\n6. Zapamti dvije točke na obali i povremeno provjeri da se ne pomičeš.",
 			},
 			{
 				type: "warning",
 				level: "B",
 				markdown:
-					"Ne sidri se iznad **podmorskih kabela i cjevovoda** (na karti vijugava ili isprekidana magenta crta, na obali bijela ploča s obrnutim crnim sidrom), u plovnim putovima ni na mjestima gdje je sidrenje zabranjeno. Brodica se u pravilu sidri jednim sidrom, da se lanci ne zapetljaju.",
+					"Ne sidri iznad **kabela i cjevovoda** (vidi lekciju Znakovi na karti), u plovnim putovima ni na mjestima gdje je sidrenje zabranjeno. Brodica se u pravilu sidri jednim sidrom, da se lanci ne zapetljaju.",
 			},
 			{
 				type: "text",
@@ -547,7 +539,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					'Za ispit reci **3 do 4 puta dubina po lijepom vremenu, više kad puše**. Veći omjeri od 5 do 7 puta nisu ispitni broj.\n\nMasa sidra ne ide po pravilu "kilogram po metru duljine": tablica u Pravilniku (NN 13/20) za brodicu od 7 m traži glavno sidro od 9 kg.\n\nPijesak drži dobro samo po stabilnom, mirnom vremenu.',
+					'Veći omjeri od 5 do 7 puta nisu ispitni broj. Masa sidra ne ide po pravilu "kilogram po metru duljine", nego po tablici u Pravilniku (NN 13/20).\n\nPijesak drži dobro samo po stabilnom, mirnom vremenu.',
 			},
 			{
 				type: "remember",
@@ -597,6 +589,13 @@ const lessons: ILesson[] = [
 					"**Kako prema valu?** Primaj val i vjetar **u pramac, pod malim kutom** (otprilike do 30 stupnjeva lijevo ili desno od pramca). Uz to podesi brzinu tako da pramac ne udara silovito u svaki val.\n\n**Izbjegavaj val u bok.** Bočni val najlakše nagne i prevrne malu brodicu. Kad val dolazi u krmu, pazi da te ne zakrene bočno na val.",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "wave-heading",
+				caption:
+					"Okreni val prema pramcu, boku i krmi i pogledaj što lekcija kaže za svaki.",
+			},
+			{
 				type: "text",
 				level: "B",
 				markdown:
@@ -613,7 +612,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					'Bura u nekoliko minuta može narasti do olujne snage. Ne pokušavaj je "prejahati" otvorenim morem, nego idi u najbližu zaštićenu uvalu ili luku.',
+					'Buru ne pokušavaj "prejahati" otvorenim morem, nego idi u najbližu zaštićenu uvalu ili luku (vidi lekciju Bura i jugo).',
 			},
 			{
 				type: "remember",
@@ -650,14 +649,14 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Kad netko padne u more, najveća opasnost u prvim sekundama je **vijak**. Zato je prvi potez uvijek isti: **kormilo odmah do kraja na stranu na koju je osoba pala**. Krma se tako odmakne od osobe.",
+					"Kad netko padne u more, najveća opasnost u prvim sekundama je **vijak**. Zato je prvi potez uvijek isti: krmu moraš odmaknuti od osobe, da je vijak ne zahvati. Kako, piše u prvom koraku redoslijeda.",
 			},
 			{
 				type: "example",
 				level: "B",
 				title: "Redoslijed",
 				markdown:
-					'1. Kormilo na stranu pada i viči "Čovjek u moru!".\n2. **Baci kolut** ili bilo što što pluta.\n3. Jedna osoba samo **gleda i pokazuje rukom** gdje je osoba u moru i ne skida pogled s nje.\n4. Označi poziciju (tipka MOB na GPS-u, ako je imaš).\n5. Smanji brzinu i **vrati se u krugu** na mjesto pada. To je obični okret.\n6. Priđi polako, po mogućnosti pramcem u vjetar i val, tako da je osoba uz bok kraj tebe.\n7. Prije nego je dohvatiš, **ugasi motor ili ga stavi u ler**, da je vijak ne ozlijedi.',
+					'1. Kormilo odmah do kraja na stranu pada i viči "Čovjek u moru!".\n2. **Baci kolut** ili bilo što što pluta.\n3. Jedna osoba samo **gleda i pokazuje rukom** gdje je osoba u moru i ne skida pogled s nje.\n4. Označi poziciju (tipka MOB na GPS-u, ako je imaš).\n5. Smanji brzinu i **vrati se u krugu** na mjesto pada. To je obični okret.\n6. Priđi polako, po mogućnosti pramcem u vjetar i val, tako da je osoba uz bok kraj tebe.\n7. Prije nego je dohvatiš, **ugasi motor ili ga stavi u ler**, da je vijak ne ozlijedi.',
 			},
 			{
 				type: "visual",
@@ -677,7 +676,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"Nikad ne vozi krmom prema osobi u moru dok vijak radi. Izvlači je s boka ili preko krmenih stepenica tek kad motor stoji.",
+					"Nikad ne vozi krmom prema osobi u moru. Izvlači je s boka ili preko krmenih stepenica.",
 			},
 			{
 				type: "remember",
