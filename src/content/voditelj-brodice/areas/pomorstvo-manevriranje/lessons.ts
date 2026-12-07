@@ -694,7 +694,7 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Kormilo odmah na stranu pada.",
-			"Baci kolut, jedna osoba stalno pokazuje unesrećenog.",
+			"Baci kolut, jedna osoba stalno pokazuje osobu u moru.",
 			"Obični okret: smanji brzinu, vrati se u krugu.",
 			"Motor u ler ili ugašen prije izvlačenja.",
 			"Izgubljen iz vida: MAYDAY na kanalu 16 ili 195.",

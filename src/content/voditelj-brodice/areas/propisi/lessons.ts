@@ -415,7 +415,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Pomorska nesreća ili nezgoda** je npr. požar, eksplozija, sudar, nasukavanje, oštećenje trupa u nevremenu, kvar motora zbog kojeg trebaš tegljenje, ili onečišćenje mora.\n\n- **Nesreću** (teži događaj) prijavi lučkoj kapetaniji ili ispostavi **odmah**, bez odgađanja.\n- **Nezgodu** prijavi najkasnije **12 sati** od događaja ili od kad si saznao za nju.\n\nObveza vrijedi za voditelja, ali i za svakoga tko sazna za događaj. Prijava ide na obrascu s mrežnih stranica Ministarstva.",
+					"**Pomorska nesreća ili nezgoda** je npr. požar, eksplozija, sudar, nasukavanje, oštećenje trupa u nevremenu, kvar motora zbog kojeg trebaš tegljenje, ili onečišćenje mora.\n\n- **Nesreću** (teži događaj) prijavi lučkoj kapetaniji ili ispostavi **odmah**, bez odgađanja.\n- **Nezgodu** prijavi najkasnije **12 sati** od događaja ili od trenutka kad za nju saznaš.\n\nObveza vrijedi za voditelja, ali i za svakoga tko sazna za događaj. Prijava ide na obrascu s mrežnih stranica Ministarstva.",
 			},
 			{
 				type: "text",
@@ -434,7 +434,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Primjer",
 				markdown:
-					"Navečer si dodirnuo hrid i oštetio vijak, ali si sam doplovio u luku. To je nezgoda: prijavi je kapetaniji najkasnije 12 sati poslije i ne isplovljavaj dok brodica ne prođe izvanredni pregled.",
+					"Navečer ti je vijak udario o hrid i oštetio se, ali brodica je sama doplovila u luku. To je nezgoda: prijavi je kapetaniji najkasnije 12 sati poslije i ne isplovljavaj dok brodica ne prođe izvanredni pregled.",
 			},
 			{
 				type: "remember",

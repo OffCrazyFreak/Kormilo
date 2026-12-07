@@ -27,7 +27,7 @@ const lessons: ILesson[] = [
 				level: "common",
 				visual: "collision-situations",
 				caption:
-					"Prati smjer prema drugom plovilu: ako se ne mijenja, idete u istu točku.",
+					"Prati smjer prema drugom plovilu: ako se ne mijenja, kursevi vode u istu točku.",
 				props: { focus: "constant-bearing" },
 			},
 			{
@@ -100,7 +100,7 @@ const lessons: ILesson[] = [
 				level: "common",
 				items: [
 					"Susret = oba udesno.",
-					"Ako nisi siguran je li susret ili križanje, smatraj da je susret.",
+					"Ako ne znaš je li susret ili križanje, smatraj da je susret.",
 					"Skretanje mora biti jasno vidljivo drugome.",
 				],
 			},
@@ -165,7 +165,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"Imati prednost ne znači imati pravo na sudar. Ako se drugo plovilo ne uklanja, daj **pet kratkih** signala. Ako i dalje ne reagira, smiješ manevrirati sam, a kad sudar ne može izbjeći samo ono, **moraš**. Tada ne skreći ulijevo prema plovilu koje ti je s lijeve strane.",
+					"Imati prednost ne znači imati pravo na sudar. Ako se drugo plovilo ne uklanja, daj **pet kratkih** signala. Ako i dalje ne reagira, smiješ i ti manevrirati, a kad sudar ne može izbjeći samo ono, **moraš**. Tada ne skreći ulijevo prema plovilu koje ti je s lijeve strane.",
 			},
 			{
 				type: "remember",
@@ -191,7 +191,7 @@ const lessons: ILesson[] = [
 			"Uklanja se plovilo koje drugo ima s desne strane.",
 			"Plovilo s prednošću zadržava kurs i brzinu.",
 			"Ustupaš udesno, iza krme drugog.",
-			"Drugo ne reagira: pet kratkih, zatim i sam izbjegavaš.",
+			"Drugo ne reagira: pet kratkih, zatim i ti izbjegavaš.",
 		],
 		source: "original",
 	},
@@ -376,7 +376,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Plovilo **ograničeno gazom** (tri crvena svjetla ili valjak) ne smiješ ometati, osim ako si i sam nesposoban za manevar ili ograničen manevriranjem.\n\nPretjecanje i uski kanali imaju svoja pravila koja vrijede i ovdje: tko pretječe, uklanja se.",
+					"Plovilo **ograničeno gazom** (tri crvena svjetla ili valjak) ne smiješ ometati, osim ako tvoje plovilo nije i samo nesposobno za manevar ili ograničeno manevriranjem.\n\nPretjecanje i uski kanali imaju svoja pravila koja vrijede i ovdje: tko pretječe, uklanja se.",
 			},
 			{
 				type: "remember",

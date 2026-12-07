@@ -263,7 +263,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Čovjek na brodici polako i ponavljano diže i spušta raširene ruke. Što poručuje?",
+			"Osoba na brodici polako i ponavljano diže i spušta raširene ruke. Što poručuje?",
 		options: [
 			{ id: "a", text: "Treba pomoć, to je signal pogibelji", correct: true },
 			{ id: "b", text: "Pozdravlja te", correct: false },
@@ -570,11 +570,11 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Sudario si se s drugom brodicom. Kada smiješ otići s mjesta sudara?",
+			"Došlo je do sudara tvoje brodice s drugom. Kada smiješ otići s mjesta sudara?",
 		options: [
 			{
 				id: "a",
-				text: "Kad utvrdiš da su ljudi na drugoj brodici sigurni i razmijenite podatke",
+				text: "Kad utvrdiš da su ljudi na drugoj brodici sigurni i razmijeniš podatke",
 				correct: true,
 			},
 			{
@@ -590,7 +590,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Kad druga brodica prva ode", correct: false },
 		],
 		explanation:
-			"Ne smiješ otići dok nisi siguran da su ljudi na drugom plovilu sigurni. Pomažeš koliko možeš i obavezno razmijenite podatke.",
+			"Ne smiješ otići dok ne utvrdiš da su ljudi na drugom plovilu sigurni. Pomažeš koliko možeš i obavezno razmijeniš podatke.",
 		difficulty: 1,
 		source: "original",
 	},
@@ -628,7 +628,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Završio si u hladnom moru s prslukom. Kako najbolje čuvaš toplinu?",
+			"Ako se nađeš u hladnom moru s prslukom, kako najbolje čuvaš toplinu?",
 		options: [
 			{
 				id: "a",
@@ -729,7 +729,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Izvukao si osobu iz mora. Nije pri svijesti, ali diše normalno. Što radiš?",
+			"Osoba izvučena iz mora nije pri svijesti, ali diše normalno. Što radiš?",
 		options: [
 			{
 				id: "a",
@@ -775,19 +775,19 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Član posade nakon cijelog dana na suncu ima glavobolju, crven je i zbunjen. Što radiš?",
+			"Osoba iz posade nakon cijelog dana na suncu ima glavobolju, crvena je i zbunjena. Što radiš?",
 		options: [
 			{
 				id: "a",
-				text: "Premjestiš ga u hlad, hladiš mokrim ručnicima i zoveš pomoć",
+				text: "Premjestiš je u hlad, hladiš mokrim ručnicima i zoveš pomoć",
 				correct: true,
 			},
-			{ id: "b", text: "Pokriješ ga dekom da se ugrije", correct: false },
-			{ id: "c", text: "Pustiš ga da se odmori na suncu", correct: false },
-			{ id: "d", text: "Daš mu alkohol za opuštanje", correct: false },
+			{ id: "b", text: "Pokriješ je dekom da se ugrije", correct: false },
+			{ id: "c", text: "Pustiš je da se odmori na suncu", correct: false },
+			{ id: "d", text: "Daš joj alkohol za opuštanje", correct: false },
 		],
 		explanation:
-			"To su znakovi toplinskog udara. Treba ga što prije rashladiti, dati tekućinu ako je pri svijesti, a zbunjenost znači da treba liječnička pomoć.",
+			"To su znakovi toplinskog udara. Treba je što prije rashladiti, dati tekućinu ako je pri svijesti, a zbunjenost znači da treba liječnička pomoć.",
 		difficulty: 2,
 		source: "original",
 	},
@@ -797,18 +797,18 @@ const questions: IQuestion[] = [
 		lesson: "prva-pomoc-postupci",
 		level: "B",
 		type: "single",
-		prompt: "Kako počinješ oživljavanje utopljenika?",
+		prompt: "Kako počinješ oživljavanje osobe koja se utopila?",
 		options: [
 			{
 				id: "a",
 				text: "S 5 upuha, zatim 30 pritisaka i 2 upuha",
 				correct: true,
 			},
-			{ id: "b", text: "Okreneš ga naglavačke da izađe voda", correct: false },
-			{ id: "c", text: "Čekaš da sam iskašlje vodu", correct: false },
+			{ id: "b", text: "Okreneš je naglavačke da izađe voda", correct: false },
+			{ id: "c", text: "Čekaš da sama iskašlje vodu", correct: false },
 		],
 		explanation:
-			"Kod utopljenika je glavni problem nedostatak kisika, pa smjernice preporučuju prvo 5 upuha. Ne gubi vrijeme na izbacivanje vode.",
+			"Kod utapanja je glavni problem nedostatak kisika, pa smjernice preporučuju prvo 5 upuha. Ne gubi vrijeme na izbacivanje vode.",
 		ruleRef: "Smjernice Europskog vijeća za reanimaciju (ERC)",
 		difficulty: 3,
 		source: "original",

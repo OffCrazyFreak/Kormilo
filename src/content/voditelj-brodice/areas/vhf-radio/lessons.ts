@@ -421,7 +421,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Ako primiš MAYDAY",
 				markdown:
-					'Zapiši podatke, pa potvrdi prijem (u priobalju prvo pričekaj kratko da se javi obalna postaja). Kreni u pomoć, javi plovilu u pogibelji da dolaziš i za koliko vremena, i obavijesti kapetaniju izravno ili preko obalne postaje. Ne moraš krenuti samo ako bi time doveo u opasnost svoje plovilo i ljude, a to moraš moći dokazati (radio dnevnik, svjedoci).\n\n**Potvrda prijema:**\n\n"MAYDAY, Galeb, Galeb, Galeb.\n\nOvdje brodica Luna, Luna, Luna.\n\nPrimljen MAYDAY (RECEIVED MAYDAY).\n\nNalazimo se dvije milje sjeverno od vas, krećemo prema vama, stižemo za oko 15 minuta.\n\nPrijem."',
+					'Zapiši podatke, pa potvrdi prijem (u priobalju prvo pričekaj kratko da se javi obalna postaja). Kreni u pomoć, javi plovilu u pogibelji da dolaziš i za koliko vremena, i obavijesti kapetaniju izravno ili preko obalne postaje. Ne moraš krenuti samo ako bi time bilo ugroženo tvoje plovilo i ljudi na njemu, a to moraš moći dokazati (radio dnevnik, svjedoci).\n\n**Potvrda prijema:**\n\n"MAYDAY, Galeb, Galeb, Galeb.\n\nOvdje brodica Luna, Luna, Luna.\n\nPrimljen MAYDAY (RECEIVED MAYDAY).\n\nNalazimo se dvije milje sjeverno od Galeba, krećemo prema Galebu, stižemo za oko 15 minuta.\n\nPrijem."',
 			},
 			{
 				type: "example",
@@ -527,7 +527,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "SECURITE: plutajući balvan",
 				markdown:
-					'**SECURITE** (izgovor: sekurite) najaviš na kanalu 16 i odmah kažeš na kojem radnom kanalu daješ obavijest. Samu obavijest daješ na tom kanalu: što si vidio, gdje i kada.\n\n*Kanal 16, najava:*\n\n"SECURITE, SECURITE, SECURITE.\n\nSvim postajama, svim postajama, svim postajama.\n\nOvdje brodica Galeb, Galeb, Galeb.\n\nSlušajte navigacijsko upozorenje na kanalu 72.\n\nGotovo."\n\n*Kanal 72, obavijest:*\n\n"SECURITE, SECURITE, SECURITE.\n\nSvim postajama, ovdje brodica Galeb.\n\nU 10 sati i 15 minuta uočen plutajući balvan, dug oko 5 metara, na poziciji 43 stupnja 25 minuta sjever, 016 stupnjeva 20 minuta istok, na sredini Splitskog kanala. Opasnost za plovidbu.\n\nGotovo."',
+					'**SECURITE** (izgovor: sekurite) najaviš na kanalu 16 i odmah kažeš na kojem radnom kanalu daješ obavijest. Samu obavijest daješ na tom kanalu: što je uočeno, gdje i kada.\n\n*Kanal 16, najava:*\n\n"SECURITE, SECURITE, SECURITE.\n\nSvim postajama, svim postajama, svim postajama.\n\nOvdje brodica Galeb, Galeb, Galeb.\n\nNavigacijsko upozorenje slijedi na kanalu 72.\n\nGotovo."\n\n*Kanal 72, obavijest:*\n\n"SECURITE, SECURITE, SECURITE.\n\nSvim postajama, ovdje brodica Galeb.\n\nU 10 sati i 15 minuta uočen plutajući balvan, dug oko 5 metara, na poziciji 43 stupnja 25 minuta sjever, 016 stupnjeva 20 minuta istok, na sredini Splitskog kanala. Opasnost za plovidbu.\n\nGotovo."',
 			},
 			{
 				type: "visual",
@@ -584,7 +584,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Poziv marini (kanal 17, mala snaga)",
 				markdown:
-					'**Galeb:** "Marina Kaštela, Marina Kaštela, ovdje brodica Galeb, Galeb. Prijem."\n\n**Marina:** "Galeb, ovdje Marina Kaštela. Prijem."\n\n**Galeb:** "Stižemo za oko 20 minuta. Brodica je duga 8 metara, trebamo vez za jednu noć. Prijem."\n\n**Marina:** "Galeb, primljeno. Vez na gatu B, mornar vas čeka na ulazu. Prijem."\n\n**Galeb:** "Primljeno, gat B. Hvala, gotovo."',
+					'**Galeb:** "Marina Kaštela, Marina Kaštela, ovdje brodica Galeb, Galeb. Prijem."\n\n**Marina:** "Galeb, ovdje Marina Kaštela. Prijem."\n\n**Galeb:** "Stižemo za oko 20 minuta. Brodica je duga 8 metara, trebamo vez za jednu noć. Prijem."\n\n**Marina:** "Galeb, primljeno. Vez na gatu B, mornar čeka na ulazu. Prijem."\n\n**Galeb:** "Primljeno, gat B. Hvala, gotovo."',
 			},
 			{
 				type: "example",
@@ -669,7 +669,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"Ako si DSC pogibelj poslao greškom, nemoj samo ugasiti uređaj. Prekini uzbunu na uređaju i odmah na kanalu 16 javi svim postajama svoje ime, pozivni znak i MMSI i da poništavaš lažnu uzbunu. Tako spasioci ne kreću uzalud.",
+					"Ako je DSC pogibelj poslana greškom, nemoj samo ugasiti uređaj. Prekini uzbunu na uređaju i odmah na kanalu 16 javi svim postajama svoje ime, pozivni znak i MMSI i da poništavaš lažnu uzbunu. Tako spasioci ne kreću uzalud.",
 			},
 			{
 				type: "text",

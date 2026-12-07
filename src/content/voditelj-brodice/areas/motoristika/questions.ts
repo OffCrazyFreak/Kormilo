@@ -352,7 +352,7 @@ const questions: IQuestion[] = [
 		lesson: "priprema-upucivanje-i-nadzor",
 		level: "B",
 		type: "single",
-		prompt: "Upravo si upalio hladan motor. Kako voziš dok se ne zagrije?",
+		prompt: "Hladan motor je tek upaljen. Kako voziš dok se ne zagrije?",
 		options: [
 			{ id: "a", text: "Punim gasom, da se brže zagrije", correct: false },
 			{
@@ -675,7 +675,7 @@ const questions: IQuestion[] = [
 		lesson: "tocenje-goriva",
 		level: "B",
 		type: "single",
-		prompt: "Prolio si malo goriva po palubi. Što radiš?",
+		prompt: "Malo goriva se prolilo po palubi. Što radiš?",
 		options: [
 			{ id: "a", text: "Isperem ga vodom u more", correct: false },
 			{

@@ -286,7 +286,7 @@ const questions: IQuestion[] = [
 		lesson: "koordinate-i-udaljenost",
 		level: "common",
 		type: "single",
-		prompt: "Gdje na karti očitavaš udaljenost koju si uzeo u šestar?",
+		prompt: "Gdje na karti očitavaš udaljenost koju imaš u šestaru?",
 		options: [
 			{
 				id: "a",
@@ -406,7 +406,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Razmak šestara prebacio si na skalu širine i on pokriva od 43° 10,0' do 43° 14,5'. Kolika je udaljenost?",
+			"Razmak šestara na skali širine pokriva od 43° 10,0' do 43° 14,5'. Kolika je udaljenost?",
 		options: [
 			{ id: "a", text: "0,45 nautičke milje", correct: false },
 			{ id: "b", text: "4,5 nautičke milje", correct: true },
@@ -708,7 +708,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Istovremeno si izmjerio azimute na dva poznata objekta i ucrtao ih na kartu. Gdje je tvoja pozicija?",
+			"Imaš istovremeno izmjerene azimute na dva poznata objekta, ucrtane na karti. Gdje je tvoja pozicija?",
 		options: [
 			{ id: "a", text: "U sjecištu dviju crta azimuta", correct: true },
 			{
@@ -731,7 +731,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Svjetionik je u 10:00 pod pramčanim kutom 45°, a u 10:30 točno po boku (90°). Ploviš 8 čvorova. Koliko si udaljen od svjetionika u 10:30?",
+			"Svjetionik je u 10:00 pod pramčanim kutom 45°, a u 10:30 točno po boku (90°). Ploviš 8 čvorova. Koliko si daleko od svjetionika u 10:30?",
 		options: [
 			{ id: "a", text: "2 nautičke milje", correct: false },
 			{ id: "b", text: "4 nautičke milje", correct: true },

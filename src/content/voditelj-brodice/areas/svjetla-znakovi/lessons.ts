@@ -325,7 +325,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"**Tegljač** nosi dva jarbolna svjetla u okomici, a tri ako je teglj dulji od 200 m. Uz to ima bočna, krmeno i žuto svjetlo za tegljenje (vidi lekciju Vrste svjetala i njihovi sektori). Tegljeni objekt nosi bočna i krmeno svjetlo.\n\nUsidreni brod dulji od 100 m mora upaliti i radna svjetla na palubi.",
+					"**Tegljač** nosi dva jarbolna svjetla u okomici, a tri ako je teglj dulji od 200 m. Uz to ima bočna, krmeno i žuto svjetlo za tegljenje (vidi lekciju Vrste svjetala i njihovi sektori). Tegljeni objekt nosi bočna i krmeno svjetlo.\n\nUsidreni brod od 100 m i dulji mora upaliti i radna svjetla na palubi.",
 			},
 			{
 				type: "visual",

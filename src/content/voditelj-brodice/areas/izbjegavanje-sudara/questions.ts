@@ -140,14 +140,14 @@ const questions: IQuestion[] = [
 		lesson: "osmatranje-i-rizik-sudara",
 		level: "common",
 		type: "single",
-		prompt: "Nisi siguran postoji li rizik sudara. Kako postupaš?",
+		prompt: "Ne znaš sigurno postoji li rizik sudara. Kako postupaš?",
 		options: [
 			{
 				id: "a",
 				text: "Smatraš da rizik postoji i ponašaš se prema tome",
 				correct: true,
 			},
-			{ id: "b", text: "Čekaš dok ne budeš siguran", correct: false },
+			{ id: "b", text: "Čekaš dok se ne razjasni", correct: false },
 			{ id: "c", text: "Ubrzaš da što prije prođeš", correct: false },
 			{ id: "d", text: "Prepustiš odluku drugom plovilu", correct: false },
 		],
@@ -307,7 +307,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Ubrzavaš da prođeš ispred njega", correct: false },
 		],
 		explanation:
-			"Ti imaš prednost, pa ostaješ predvidljiv: isti kurs, ista brzina. Pratiš ga i spreman si reagirati ako se on ne ukloni.",
+			"Ti imaš prednost, pa ostaješ predvidljiv: isti kurs, ista brzina. Pratiš ga i možeš reagirati ako se on ne ukloni.",
 		ruleRef: "COLREG, pravilo 17",
 		difficulty: 2,
 		source: "original",
@@ -334,7 +334,11 @@ const questions: IQuestion[] = [
 				text: "Ubrzaš i prođeš ispred njegovog pramca",
 				correct: false,
 			},
-			{ id: "c", text: "Skreneš ulijevo i plovite usporedno", correct: false },
+			{
+				id: "c",
+				text: "Skreneš ulijevo i plovila idu usporedno",
+				correct: false,
+			},
 			{ id: "d", text: "Daš pet kratkih i nastaviš", correct: false },
 		],
 		explanation:
@@ -386,7 +390,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Ne radiš ništa, ti imaš prednost", correct: false },
 		],
 		explanation:
-			"Pet kratkih upozorava da sumnjaš u njegovu namjeru. Ako i dalje ne reagira, smiješ i sam manevrirati, a kad sudar ne može izbjeći samo on, moraš.",
+			"Pet kratkih upozorava da sumnjaš u njegovu namjeru. Ako i dalje ne reagira, smiješ i ti manevrirati, a kad sudar ne može izbjeći samo on, moraš.",
 		ruleRef: "COLREG, pravila 17 i 34",
 		difficulty: 3,
 		source: "original",
@@ -503,7 +507,7 @@ const questions: IQuestion[] = [
 			{ id: "a", text: "Pretječeš ga i ti se uklanjaš", correct: true },
 			{
 				id: "b",
-				text: "Susret u protukursu, oba skrećete udesno",
+				text: "Susret u protukursu, oba skreću udesno",
 				correct: false,
 			},
 			{ id: "c", text: "Križanje u kojem ti imaš prednost", correct: false },
@@ -788,7 +792,7 @@ const questions: IQuestion[] = [
 			{ id: "b", text: "On se mora maknuti tebi jer je veći", correct: false },
 			{
 				id: "c",
-				text: "Oba se zaustavljate na sredini kanala",
+				text: "Oba se zaustavljaju na sredini kanala",
 				correct: false,
 			},
 			{

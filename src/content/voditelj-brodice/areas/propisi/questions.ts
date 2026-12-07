@@ -299,7 +299,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "true-false",
 		prompt:
-			"Šesnaestogodišnjak s uvjerenjem B smije upravljati brodicom s motorom od 20 kW.",
+			"Osoba od 16 godina s uvjerenjem B smije upravljati brodicom s motorom od 20 kW.",
 		options: [
 			{ id: "t", text: "Točno", correct: false },
 			{ id: "f", text: "Netočno", correct: true },
@@ -317,7 +317,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Koliko godina moraš imati da bi stekao uvjerenje za voditelja brodice kategorije B?",
+			"Koliko godina treba imati za uvjerenje voditelja brodice kategorije B?",
 		options: [
 			{ id: "a", text: "Najmanje 15", correct: false },
 			{ id: "b", text: "Najmanje 16", correct: true },
@@ -507,7 +507,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Samo ako je netko ozlijeđen", correct: false },
 		],
 		explanation:
-			"Nezgoda se prijavljuje u roku ne duljem od 12 sati od događaja ili od kad si saznao za nju. Težu nesreću prijavljuješ odmah.",
+			"Nezgoda se prijavljuje u roku ne duljem od 12 sati od događaja ili od trenutka saznanja za nju. Težu nesreću prijavljuješ odmah.",
 		ruleRef: "Pravilnik o brodicama, čamcima i jahtama (NN 13/20), čl. 7",
 		difficulty: 1,
 		source: "original",

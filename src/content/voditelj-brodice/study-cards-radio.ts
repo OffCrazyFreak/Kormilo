@@ -20,7 +20,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Kako šalješ MAYDAY poruku?",
 		reworded: true,
 		answer:
-			"MAYDAY šalješ samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti, na primjer i kad čovjek padne u more. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.\nMAYDAY RELAY šalješ kad si vidio ili čuo tuđu pogibelj, a plovilo u nevolji se samo ne može javiti. Ako čuješ MAYDAY koji nitko ne potvrdi u oko 5 minuta, prenesi ga porukom MAYDAY RELAY. Dok traje akcija, postaja koja je vodi traži tišinu s SEELONCE MAYDAY, a ukida je s SEELONCE FEENEE.",
+			"MAYDAY šalješ samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti, na primjer i kad čovjek padne u more. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.\nMAYDAY RELAY šalješ kad primijetiš tuđu pogibelj, a plovilo u nevolji se samo ne može javiti. Ako čuješ MAYDAY koji nitko ne potvrdi u oko 5 minuta, prenesi ga porukom MAYDAY RELAY. Dok traje akcija, postaja koja je vodi traži tišinu s SEELONCE MAYDAY, a ukida je s SEELONCE FEENEE.",
 		correction:
 			"Čovjek u moru je u neposrednoj opasnosti, pa se javlja MAYDAY, a ne PAN PAN.",
 		ref: "Radio 2",
@@ -44,7 +44,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Kako šalješ SECURITE poruku?",
 		reworded: true,
 		answer:
-			"SECURITE je upozorenje o opasnosti za plovidbu, na primjer plutajući balvan ili ugašeno svjetlo.\nNajava ide na kanalu 16: SECURITE triput, svim postajama triput, ovdje i triput ime brodice, pa kažeš na kojem radnom kanalu daješ obavijest.\nSamu obavijest daješ na tom radnom kanalu: što si vidio, gdje (pozicija) i kada, pa Gotovo.",
+			"SECURITE je upozorenje o opasnosti za plovidbu, na primjer plutajući balvan ili ugašeno svjetlo.\nNajava ide na kanalu 16: SECURITE triput, svim postajama triput, ovdje i triput ime brodice, pa kažeš na kojem radnom kanalu daješ obavijest.\nSamu obavijest daješ na tom radnom kanalu: što je uočeno, gdje (pozicija) i kada, pa Gotovo.",
 		ref: "Radio 4",
 		source: "qa-doc-question",
 	},

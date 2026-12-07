@@ -169,7 +169,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Koliki je najmanji propisani domet jarbolnog svjetla na brodu duljem od 50 m?",
+			"Koliki je najmanji propisani domet jarbolnog svjetla na brodu od 50 m i duljem?",
 		options: [
 			{ id: "a", text: "2 nautičke milje", correct: false },
 			{ id: "b", text: "3 nautičke milje", correct: false },
@@ -177,7 +177,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "12 nautičkih milja", correct: false },
 		],
 		explanation:
-			"Na brodu duljem od 50 m jarbolno svjetlo mora se vidjeti na 6 milja, a bočna, krmeno i kružna na 3 milje. Manja plovila imaju manje domete.",
+			"Na brodu od 50 m i duljem jarbolno svjetlo mora se vidjeti na 6 milja, a bočna, krmeno i kružna na 3 milje. Manja plovila imaju manje domete.",
 		ruleRef: "COLREG, pravilo 22",
 		difficulty: 3,
 		source: "original",
@@ -260,7 +260,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Brod dulji od 50 m nosi dva jarbolna svjetla. Kako su postavljena?",
+			"Brod od 50 m i dulji nosi dva jarbolna svjetla. Kako su postavljena?",
 		options: [
 			{ id: "a", text: "Prednje je niže, stražnje je više", correct: true },
 			{ id: "b", text: "Prednje je više, stražnje je niže", correct: false },
@@ -894,7 +894,7 @@ const questions: IQuestion[] = [
 		options: [
 			{ id: "a", text: "Vozim krmom", correct: true },
 			{ id: "b", text: "Mijenjam kurs ulijevo", correct: false },
-			{ id: "c", text: "Zaustavio sam se i stojim", correct: false },
+			{ id: "c", text: "Stojim na mjestu", correct: false },
 			{ id: "d", text: "Tražim pomoć", correct: false },
 		],
 		explanation:
@@ -918,7 +918,7 @@ const questions: IQuestion[] = [
 				correct: true,
 			},
 			{ id: "b", text: "Pristajem na tvoje pretjecanje", correct: false },
-			{ id: "c", text: "Usidren sam", correct: false },
+			{ id: "c", text: "Stojim na sidru", correct: false },
 			{ id: "d", text: "Mijenjam kurs ulijevo", correct: false },
 		],
 		explanation:
@@ -1113,7 +1113,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Usidreno plovilo zvoni na pramcu oko 5 sekundi, a razmak ne smije biti dulji od 1 minute. Brod dulji od 100 m odmah nakon toga udara i gong na krmi.",
+			"Usidreno plovilo zvoni na pramcu oko 5 sekundi, a razmak ne smije biti dulji od 1 minute. Brod od 100 m i dulji odmah nakon toga udara i gong na krmi.",
 		ruleRef: "COLREG, pravilo 35",
 		difficulty: 2,
 		source: "original",

@@ -271,8 +271,7 @@ const questions: IQuestion[] = [
 		lesson: "kanali-i-bdijenje",
 		level: "B",
 		type: "single",
-		prompt:
-			"Uplovio si u marinu. Na kojem je kanalu marina i koju snagu koristiš?",
+		prompt: "Ulaziš u marinu. Na kojem je kanalu marina i koju snagu koristiš?",
 		options: [
 			{ id: "a", text: "Kanal 17, mala snaga (1 W)", correct: true },
 			{ id: "b", text: "Kanal 16, puna snaga (25 W)", correct: false },
@@ -383,15 +382,15 @@ const questions: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "Požar se širi i spremate se napustiti brodicu",
+				text: "Požar se širi i spremaš se napustiti brodicu",
 				correct: true,
 			},
 			{
 				id: "b",
-				text: "Motor se pokvario, usidren si na sigurnom",
+				text: "Motor se pokvario, a brodica je na sigurnom usidrena",
 				correct: false,
 			},
-			{ id: "c", text: "Vidio si balvan koji pluta u kanalu", correct: false },
+			{ id: "c", text: "Vidiš balvan koji pluta u kanalu", correct: false },
 			{ id: "d", text: "Treba ti vez u marini", correct: false },
 		],
 		explanation:
@@ -499,7 +498,7 @@ const questions: IQuestion[] = [
 		lesson: "mayday",
 		level: "B",
 		type: "single",
-		prompt: "Primio si MAYDAY s plovila blizu tebe. Što je tvoja obveza?",
+		prompt: "S plovila blizu tebe stigao je MAYDAY. Što je tvoja obveza?",
 		options: [
 			{
 				id: "a",
@@ -527,7 +526,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Izgubio si kormilo, ali brodica je stabilna i nitko nije ozlijeđen. Koji signal koristiš?",
+			"Brodica je ostala bez kormila, ali je stabilna i nitko nije ozlijeđen. Koji signal koristiš?",
 		options: [
 			{ id: "a", text: "MAYDAY", correct: false },
 			{ id: "b", text: "PAN PAN", correct: true },
@@ -625,8 +624,7 @@ const questions: IQuestion[] = [
 		lesson: "rutinski-poziv",
 		level: "B",
 		type: "single",
-		prompt:
-			"Pozvao si drugu brodicu na kanalu 16 i ona se javila. Što slijedi?",
+		prompt: "Na kanalu 16 pozivaš drugu brodicu i ona se javi. Što slijedi?",
 		options: [
 			{
 				id: "a",
@@ -692,7 +690,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Pritisnuo si DSC DISTRESS tipku jer brodica tone. Što radiš odmah nakon toga?",
+			"Brodica tone, pa pritišćeš DSC DISTRESS tipku. Što radiš odmah nakon toga?",
 		options: [
 			{ id: "a", text: "Na kanalu 16 izgovoriš MAYDAY poziv", correct: true },
 			{ id: "b", text: "Ugasiš radio da štediš akumulator", correct: false },

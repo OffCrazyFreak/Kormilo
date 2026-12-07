@@ -46,7 +46,7 @@ const lessons: ILesson[] = [
 					["Kutija prve pomoći", "IIIc do III"],
 					[
 						"Radarski reflektor",
-						"od IIIc dalje, ako je brža od 20 čvorova ili plovi noću ili u smanjenoj vidljivosti",
+						"od IIIc dalje ako je brža od 20 čvorova; sporija ga treba u III, II i I",
 					],
 					["Rezervno sidro, sredstvo za zvučno oglašavanje", "od IIIb dalje"],
 					[
@@ -421,7 +421,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Sudar:** ne smiješ otići s mjesta dok ne utvrdiš da su ljudi na drugom plovilu sigurni. Ako je tvoja brodica manje oštećena, pomažeš drugoj. Prvo se spašavaju **ljudi**, zatim imovina. Obavezno **razmijenite podatke**.\n\nZa spašavanje ljudi **ne pripada naknada**. Za spašavanje imovine pripada **pravična naknada**, najviše do vrijednosti spašene imovine.",
+					"**Sudar:** ne smiješ otići s mjesta dok ne utvrdiš da su ljudi na drugom plovilu sigurni. Ako je tvoja brodica manje oštećena, pomažeš drugoj. Prvo se spašavaju **ljudi**, zatim imovina. Obavezno **razmijeni podatke**.\n\nZa spašavanje ljudi **ne pripada naknada**. Za spašavanje imovine pripada **pravična naknada**, najviše do vrijednosti spašene imovine.",
 			},
 			{
 				type: "text",
@@ -471,7 +471,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Što napraviti:\n\n- **odmah obuci prsluk** i napuhaj ga;\n- prvih trenutaka u hladnoj vodi diši polako i ne paničari;\n- **ne skidaj odjeću**, jer i mokra zadržava toplinu; pokrij glavu ako možeš;\n- **ne plivaj bez cilja**: kretanje troši snagu i hladi tijelo;\n- uhvati se za bilo što što pluta; ako brodica pluta, ostani uz nju jer se lakše vidi;\n- zauzmi položaj koji čuva toplinu: koljena privuci prsima, ruke prekriži preko prsa;\n- u skupini se zbijte jedni uz druge.",
+					"Što napraviti:\n\n- **odmah obuci prsluk** i napuhaj ga;\n- prvih trenutaka u hladnoj vodi diši polako i ne paničari;\n- **ne skidaj odjeću**, jer i mokra zadržava toplinu; pokrij glavu ako možeš;\n- **ne plivaj bez cilja**: kretanje troši snagu i hladi tijelo;\n- uhvati se za bilo što što pluta; ako brodica pluta, ostani uz nju jer se lakše vidi;\n- zauzmi položaj koji čuva toplinu: koljena privuci prsima, ruke prekriži preko prsa;\n- u skupini se svi zbiju jedni uz druge.",
 			},
 			{
 				type: "warning",
@@ -486,7 +486,7 @@ const lessons: ILesson[] = [
 				items: [
 					"Prsluk odmah na sebe.",
 					"Odjeća ostaje na tebi, glava pokrivena.",
-					"Što manje se kreći, skupi se ili se zbijte u skupinu.",
+					"Što manje se kreći, skupi se; u skupini se svi zbiju.",
 					"Ostani uz brodicu ako pluta.",
 				],
 			},
@@ -496,7 +496,7 @@ const lessons: ILesson[] = [
 			"Prsluk odmah.",
 			"Ne skidaj odjeću, pokrij glavu.",
 			"Ne plivaj bez cilja, čuvaj toplinu.",
-			"Koljena na prsa ili zbijte se u skupinu.",
+			"Koljena na prsa; u skupini se svi zbiju.",
 			"Ostani uz brodicu koja pluta.",
 		],
 		source: "original",
@@ -515,7 +515,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Dobra vijest prvo: ako imaš **vozačku dozvolu** (ili drugi dokaz da si položio prvu pomoć), prvu pomoć na ispitu za B **ne polažeš** (vidi Lekciju 0: Kako do dozvole).\n\nNa brodici ti znanje ipak treba, jer je pomoć daleko.",
+					"Dobra vijest prvo: ako imaš **vozačku dozvolu** (ili drugi dokaz o položenoj prvoj pomoći), prvu pomoć na ispitu za B **ne polažeš** (vidi Lekciju 0: Kako do dozvole).\n\nNa brodici ti znanje ipak treba, jer je pomoć daleko.",
 			},
 			{
 				type: "table",
@@ -585,7 +585,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Oživljavanje odrasle osobe",
 				markdown:
-					"1. Ruke na sredinu prsa, laktovi ispruženi.\n2. **30 pritisaka** na prsa, brzo i snažno (oko 100 do 120 u minuti, 5 do 6 cm duboko).\n3. **2 upuha** usta na usta.\n4. Ponavljaj 30 : 2 dok ne stigne pomoć ili osoba ne prodiše.\n\nKod utopljenika prvo daj **5 upuha**, pa nastavi 30 : 2. Ako je blizu automatski vanjski defibrilator (AED), uključi ga i slijedi glasovne upute.",
+					"1. Ruke na sredinu prsa, laktovi ispruženi.\n2. **30 pritisaka** na prsa, brzo i snažno (oko 100 do 120 u minuti, 5 do 6 cm duboko).\n3. **2 upuha** usta na usta.\n4. Ponavljaj 30 : 2 dok ne stigne pomoć ili osoba ne prodiše.\n\nKod utapanja prvo daj **5 upuha**, pa nastavi 30 : 2. Ako je blizu automatski vanjski defibrilator (AED), uključi ga i slijedi glasovne upute.",
 			},
 			{
 				type: "text",
@@ -612,7 +612,7 @@ const lessons: ILesson[] = [
 				items: [
 					"Ne reagira, a diše: bočni položaj.",
 					"Ne diše: 112 i oživljavanje 30 pritisaka : 2 upuha.",
-					"Utopljenik: prvo 5 upuha.",
+					"Utapanje: prvo 5 upuha.",
 					"Pothlađenost: suho, toplo, bez alkohola i trljanja.",
 					"Vrućina: hlad, hlađenje, tekućina.",
 				],
@@ -622,7 +622,7 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Ne diše normalno: 112 i 30 pritisaka : 2 upuha.",
-			"Utopljenik: prvo 5 upuha.",
+			"Utapanje: prvo 5 upuha.",
 			"Diše, a bez svijesti: bočni položaj.",
 			"Pothlađenost: skini mokro, umotaj, bez alkohola.",
 			"Toplinski udar: hlad, hlađenje, tekućina.",

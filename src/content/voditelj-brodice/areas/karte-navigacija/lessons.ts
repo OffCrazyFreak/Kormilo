@@ -488,14 +488,14 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Azimut i udaljenost:** ako imaš radar, dovoljan je jedan poznati objekt. Radar daje udaljenost, kompas ili radar azimut. To je najbrži način.\n\n**Opažanje u razmaku vremena:** kad vidiš samo jedan objekt, mjeriš ga dvaput i koristiš put koji si prešao između.",
+					"**Azimut i udaljenost:** ako imaš radar, dovoljan je jedan poznati objekt. Radar daje udaljenost, kompas ili radar azimut. To je najbrži način.\n\n**Opažanje u razmaku vremena:** kad vidiš samo jedan objekt, mjeriš ga dvaput i koristiš put koji prijeđeš između.",
 			},
 			{
 				type: "example",
 				level: "B",
 				title: "Pravilo 45° i 90°",
 				markdown:
-					"Svjetionik je u 14:00 pod pramčanim kutom 45°. U 14:20 je točno po boku (90°). Ploviš 9 čvorova.\n\nZa 20 minuta, trećinu sata, prešao si 9 x 1/3 = 3 NM. Toliko si udaljen od svjetionika kad je po boku: **3 NM**.",
+					"Svjetionik je u 14:00 pod pramčanim kutom 45°. U 14:20 je točno po boku (90°). Ploviš 9 čvorova.\n\nZa 20 minuta, trećinu sata, prijeđeš 9 x 1/3 = 3 NM. Toliko si daleko od svjetionika kad je po boku: **3 NM**.",
 			},
 			{
 				type: "visual",
