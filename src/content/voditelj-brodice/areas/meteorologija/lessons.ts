@@ -542,7 +542,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Plima** je periodično dizanje, a **oseka** spuštanje razine mora. Uzrok je privlačenje Mjeseca i Sunca, a Mjesec djeluje jače. Na Jadranu su obično dvije plime i dvije oseke dnevno.\n\nRazlika razine kod nas je mala: oko 30 cm na jugu, a do otprilike jednog metra u sjevernom Jadranu. Na nekim oceanima doseže i više od 10 metara.",
+					"**Plima** je periodično dizanje, a **oseka** spuštanje razine mora. Uzrok je privlačenje Mjeseca i Sunca, a Mjesec djeluje jače. Na Jadranu su plima i oseka male i mješovite: najčešće dvije plime i dvije oseke dnevno, a katkad samo jedna.\n\nRazlika razine je oko 20 do 30 cm na jugu, a na sjeveru 30 do 50 cm (najviše oko jednog metra). Na nekim oceanima doseže i više od 10 metara.",
 			},
 			{
 				type: "text",

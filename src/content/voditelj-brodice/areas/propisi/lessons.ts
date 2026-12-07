@@ -495,6 +495,12 @@ const lessons: ILesson[] = [
 					"Bliže smiješ samo kad uplovljavaš u luku, ulaziš na sidrište ili pristaješ, i tada moraš usporiti toliko da možeš brzo skrenuti ili stati. Brodice na vesla, kajaci, kanui, pedaline i daske smiju i bliže od 50 m.\n\n**Brzina:** ako nije drukčije propisano, u pojasu do **300 m** od obale, u uskim kanalima te na prilazima luka i sidrišta plovi se najviše **8 čvorova**, uz posebnu pažnju (NN 52/25, čl. 50. st. 1). Na nekim mjestima (npr. Pelješki kanal, Mali Ždrelac) vrijede posebna ograničenja.\n\n**Sidrenje:** ne sidri bliže od **150 m** od obale prirodnog kupališta ni bliže od **50 m** od ograde uređenog kupališta (NN 52/25, čl. 53. st. 9).\n\n**Privez uz obalu:** nijedan dio plovila, pa ni ispušteni sidreni lanac ili uže, ne smije biti udaljen **70 m ili više** od obale. Mjeri se od krajnje točke pramca ili krme do mjesta na kojem lanac ili uže ulazi u more (čl. 53. st. 7, izmjena NN 40/26 podigla je granicu s 50 m na 70 m).",
 			},
 			{
+				type: "text",
+				level: "B",
+				markdown:
+					"**Osobna plovila** (skuteri, jet ski) imaju zasebna pravila, u čl. 49. st. 4. do 7. Pravilnika (NN 52/25).\n\n**Kupači** izvan uređenog kupališta nemaju propisanu udaljenost u metrima. Vrijedi opća dužnost: ne smiješ ugroziti nikoga (čl. 49. st. 8.), pa uz kupače plovi sporo i drži razmak.",
+			},
+			{
 				type: "visual",
 				level: "B",
 				visual: "coast-distance",

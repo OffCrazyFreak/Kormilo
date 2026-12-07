@@ -365,7 +365,7 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Sriči kad je veza loša ili je riječ teška.",
-			"A Alfa, B Bravo, C Čarli, D Delta, E Eko ... Z Zulu.",
+			"A Alfa, B Bravo, C Charlie, D Delta, E Echo ... Z Zulu.",
 			"Brojke: nada, una, biso, tera, karte, panta, soksi, sete, okto, nove.",
 			"Č, Ć, Đ, Š, Ž: sriči osnovno slovo i po potrebi reci da ima kvačicu.",
 		],
