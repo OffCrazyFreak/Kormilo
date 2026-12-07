@@ -70,7 +70,7 @@ export default function SubjectResultCard({
 					)}
 				>
 					<Icon className="size-4" aria-hidden="true" />
-					{subject.passed ? "Zadovoljio" : "Nije zadovoljio"}
+					{subject.passed ? "Zadovoljeno" : "Nije zadovoljeno"}
 				</span>
 				<span className="text-muted-foreground">{requirement}</span>
 			</div>

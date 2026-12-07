@@ -73,8 +73,8 @@ export default function OralDecks() {
 				Usmeni ispit
 			</h1>
 			<p className="mt-2 max-w-xl text-[1rem] leading-relaxed text-muted-foreground">
-				Na ispitu ispitivač pita, a ti odgovaraš naglas. Pročitaj pitanje,
-				odgovori, pa otkrij odgovor i reci jesi li ga znao.
+				Na ispitu ti pitanja postavlja tročlano povjerenstvo, a ti odgovaraš
+				naglas. Pročitaj pitanje, odgovori, pa otkrij odgovor i reci znaš li ga.
 			</p>
 
 			<div className="mt-5">

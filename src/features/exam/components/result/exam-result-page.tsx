@@ -114,7 +114,7 @@ export default function ExamResultPage({
 							{/* Practice modes land with the practice screens; then this opens the weak subjects directly. */}
 							<Link to="/vjezba">
 								<ListChecks className="size-4" aria-hidden="true" />
-								Vježbaj slabe predmete
+								Idi na vježbu
 							</Link>
 						</Button>
 
@@ -167,8 +167,9 @@ export default function ExamResultPage({
 					</ul>
 
 					<p className="mt-4 text-[0.85rem] leading-relaxed text-muted-foreground">
-						Stvarni ispit je usmeni i nema službenog broja pitanja. Ovo je naša
-						simulacija.
+						Stvarni ispit je usmeni, pred tročlanim povjerenstvom, i svaki
+						predmet se ocjenjuje posebno. Službenog popisa ni broja pitanja
+						nema, pa je ovo naša simulacija.
 					</p>
 				</section>
 			</div>

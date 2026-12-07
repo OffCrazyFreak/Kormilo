@@ -256,7 +256,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Normalno je oko 60 do 80 °C i tlak ulja oko 3 bara, ovisno o motoru. Na ispitu je dovoljno znati što koji instrument pokazuje i što znači nagla promjena.",
+					"Normalno je oko 60 do 80 °C i tlak ulja oko 3 bara, ovisno o motoru. Za ispit je korisno znati što koji instrument pokazuje i što znači nagla promjena.",
 			},
 			{ type: "check", level: "B", questionId: "motoristika-013" },
 			{ type: "check", level: "B", questionId: "motoristika-016" },

@@ -74,11 +74,11 @@ export default function TrendRow({ sessions }: ITrendRowProps) {
 			>
 				<span className="inline-flex items-center gap-1.5">
 					<span className="size-2.5 rounded-[0.2rem] bg-[#0a63b0] dark:bg-[#4cc2ff]" />
-					Položio
+					Položeno
 				</span>
 				<span className="inline-flex items-center gap-1.5">
 					<span className="size-2.5 rounded-[0.2rem] bg-[#0a63b0]/35 dark:bg-[#4cc2ff]/35" />
-					Nije položio
+					Nije položeno
 				</span>
 			</div>
 		</section>

@@ -36,7 +36,7 @@ export default function LoginSheet({
 					<div className="mt-2 space-y-2 text-[0.95rem] leading-relaxed">
 						<p>
 							Besplatno je i ostaje. Prijava Googleom sprema tvoj napredak i
-							prenosi ga na drugi uređaj. Što si već riješio, ostaje.
+							prenosi ga na drugi uređaj. Što je već riješeno, ostaje.
 						</p>
 						<p>
 							Bez prijave napredak je samo u ovom pregledniku i nestaje ako

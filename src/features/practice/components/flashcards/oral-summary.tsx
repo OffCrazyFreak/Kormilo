@@ -46,11 +46,11 @@ export default function OralSummary({
 
 				<dl className="mt-6 grid grid-cols-2 gap-3">
 					<div className="rounded-[0.8rem] border border-border bg-card p-4">
-						<dt className="text-[0.85rem] text-muted-foreground">Znao sam</dt>
+						<dt className="text-[0.85rem] text-muted-foreground">Znam</dt>
 						<dd className="mt-1 font-serif text-3xl tabular-nums">{known}</dd>
 					</div>
 					<div className="rounded-[0.8rem] border border-border bg-card p-4">
-						<dt className="text-[0.85rem] text-muted-foreground">Nisam znao</dt>
+						<dt className="text-[0.85rem] text-muted-foreground">Ne znam</dt>
 						<dd className="mt-1 font-serif text-3xl tabular-nums">{missed}</dd>
 					</div>
 				</dl>

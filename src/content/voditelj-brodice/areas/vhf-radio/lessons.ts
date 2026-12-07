@@ -296,7 +296,7 @@ const lessons: ILesson[] = [
 					["N", "November", "November"],
 					["O", "Oscar", "Oskar"],
 					["P", "Papa", "Papa"],
-					["Q", "Quebec", "Kvibek"],
+					["Q", "Quebec", "Kebek"],
 					["R", "Romeo", "Romio"],
 					["S", "Sierra", "Siera"],
 					["T", "Tango", "Tango"],
@@ -358,7 +358,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"U ovoj tablici slova su zapisana onako kako se izgovaraju (Čarli, Džulijet, Kvibek), a službena ITU tablica ih piše engleski (Charlie, Juliett, Quebec). Riječ je ista, samo zapis drukčiji. Uči izgovor, a prepoznaj i engleski zapis.",
+					"U ovoj tablici slova su zapisana onako kako se izgovaraju (Čarli, Džulijet, Kebek), a službena ITU tablica ih piše engleski (Charlie, Juliett, Quebec). Riječ je ista, samo zapis drukčiji. Uči izgovor, a prepoznaj i engleski zapis.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-015" },
 			{ type: "check", level: "B", questionId: "vhf-radio-017" },

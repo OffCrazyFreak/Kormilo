@@ -1,6 +1,6 @@
 # Mock exam
 
-The real exam is oral and has no official question count, so the mock exam is the app's own simulation (formats in [CONTENT.md](./CONTENT.md), reasons in the exam facts research, section 4). Every screen says so: "Stvarni ispit je usmeni i nema službenog broja pitanja. Ovo je naša simulacija."
+The real exam is oral and has no official question count, so the mock exam is the app's own simulation (formats in [CONTENT.md](./CONTENT.md), reasons in the exam facts research, section 4). Every screen says so: "Stvarni ispit je usmeni, pred tročlanim povjerenstvom, i svaki predmet se ocjenjuje posebno. Službenog popisa ni broja pitanja nema, pa je ovo naša simulacija."
 
 ## Routes
 
@@ -8,7 +8,7 @@ The real exam is oral and has no official question count, so the mock exam is th
 | --- | --- |
 | `/ispit` | Start: category (the learner's level is preselected, so A learners get the A format), timer (Standardno, Produlji at double time, Bez vremena), the rules, the simulation note, the hint "Preporučeno kad ti točnost u vježbi prijeđe 80 %" with the current accuracy, and a card to continue a running exam |
 | `/ispit/$sessionId` | The running exam, immersive. `?pitanje=N` keeps the open question across reloads. A finished session redirects to its result |
-| `/ispit/rezultat/$sessionId` | Result: the verdict, one card per subject with n/8 and "Zadovoljio" or "Nije zadovoljio" (icon and text), "Pregledaj pogreške", "Vježbaj slabe predmete" (links to `/vjezba` until practice modes take a search), "Novi ispit", "Povijest ispita", and the `exam-result` login nudge for anonymous learners ([ACCOUNTS.md](./ACCOUNTS.md)). `?pregled=pogreske` or `?pregled=sva` shows every question with the chosen and the right answer and the explanation |
+| `/ispit/rezultat/$sessionId` | Result: the verdict, one card per subject with n/8 and "Zadovoljeno" or "Nije zadovoljeno" (icon and text), "Pregledaj pogreške", "Idi na vježbu" (links to `/vjezba` until practice modes take a search), "Novi ispit", "Povijest ispita", and the `exam-result` login nudge for anonymous learners ([ACCOUNTS.md](./ACCOUNTS.md)). `?pregled=pogreske` or `?pregled=sva` shows every question with the chosen and the right answer and the explanation |
 | `/ispit/povijest` | Finished exams newest first with date, time, level, verdict and per-subject scores, and a bar row of the last ten results |
 
 All four are `noindex`.
@@ -36,7 +36,7 @@ All four are `noindex`.
 
 `scoreExam` (`src/features/exam/utils/score-exam.ts`):
 
-- B: a subject is "Zadovoljio" with at least `passPerSubject` (6) of 8; the exam is "Položio" only when all five pass.
+- B: a subject is "Zadovoljeno" with at least `passPerSubject` (6) of 8; the exam is "Položeno" only when all five pass.
 - A: one subject, passed at `passPercent` (70) percent, computed in integers so 14 of 20 passes and 13 does not.
 - Unanswered questions count as wrong and are not recorded as attempts.
 

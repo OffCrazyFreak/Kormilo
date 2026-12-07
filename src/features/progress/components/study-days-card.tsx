@@ -62,7 +62,7 @@ export default function StudyDaysCard({
 
 			<div className="mt-4 flex min-h-12 items-center justify-between gap-4 border-t border-border pt-3">
 				<label htmlFor={switchId} className="min-w-0">
-					<span className="block font-semibold">Položio sam</span>
+					<span className="block font-semibold">Ispit je položen</span>
 					<span className="block text-[0.85rem] text-muted-foreground">
 						Završava praćenje dana učenja.
 					</span>

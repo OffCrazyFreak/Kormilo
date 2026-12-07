@@ -282,7 +282,7 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "pan-pan-scenarios",
-		title: "Mayday, Pan-pan ili Securite",
+		title: "MAYDAY, PAN PAN ili SECURITE",
 		variants: [
 			{},
 			{ scenario: "rudder" },

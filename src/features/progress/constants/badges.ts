@@ -56,7 +56,7 @@ export const BADGES = [
 	{
 		id: "serija-20",
 		title: "Serija od 20",
-		description: "Imaš 20 točnih odgovora zaredom.",
+		description: "Imaš 20 točnih prvih odgovora zaredom.",
 		icon: Flame,
 		earned: correctRunReached,
 	},

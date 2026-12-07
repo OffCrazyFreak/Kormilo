@@ -68,7 +68,7 @@ export const VESSELS: Record<VesselId, IVessel> = {
 		name: "Tegljač",
 		group: "special",
 		hull: "power",
-		note: "Dva jarbolna svjetla u okomici (tri ako je teglj dulji od 200 m), bočna, krmeno i žuto svjetlo za tegljenje iznad krmenog.",
+		note: "Dva jarbolna svjetla u okomici (tri ako je tegalj dulji od 200 m), bočna, krmeno i žuto svjetlo za tegljenje iznad krmenog.",
 	},
 	pilot: {
 		name: "Peljarski brod u službi",

@@ -13,7 +13,7 @@ Progress is stored in the browser under `PROGRESS_STORAGE_KEY` (`src/lib/progres
 - `questionBoxes` and `cardBoxes`: three-box Leitner state per question and per oral card.
 - `examSessions`: level, seed, ordered question ids, start, finish, score and passed, plus the optional `endsAt`, `answers`, `flaggedIds` and `perSubject` the exam screens write (sessions saved without them still parse).
 - `studyDays` (Zagreb calendar days that counted) and `dismissedNudges` (the login nudge keeps its dismissal times and showing count here, see [ACCOUNTS.md](./ACCOUNTS.md)).
-- `badges` (badge id to the time it was earned) and `passedAt` (when the learner switched on "Položio sam", or null).
+- `badges` (badge id to the time it was earned) and `passedAt` (when the learner switched on "Ispit je položen", or null).
 
 A new field with its own fallback, like `badges` and `passedAt`, parses old saved state and needs no new key. Renaming or reshaping a field needs a new version suffix on the key and a migration.
 
@@ -31,7 +31,7 @@ A new field with its own fallback, like `badges` and `passedAt`, parses old save
 All pure and unit tested next to the code:
 
 - `accuracy.ts`: `firstAttempts` (the first answer per question in each session), `coverage` (share of questions answered at least once), `recentAccuracy` (the last 20 first attempts) and `weakGroups` (under 70 percent with at least 5 answers, weakest first, three at most).
-- `readiness.ts`: per subject "Premalo podataka" under 10 answers, "Spreman" at 85 percent recent accuracy and 80 percent coverage, "Na dobrom putu" from 70 percent, else "Za početak". The overall label and the highlighted weakest subject come from the subjects with enough answers, because the exam is passed per subject; with none it is "Premalo podataka". For a B learner with a driving licence (`isFirstAidExempt`) the first-aid lessons' questions are left out of the subjects (`subjectGroups(course, level, { firstAidExempt })`), so readiness, the progress page and the "80 % u svakom predmetu" badge ignore them. The thresholds are the owner's approved starting values, to be tuned with real data; the UI says "Procjena, ne jamstvo".
+- `readiness.ts`: per subject "Premalo podataka" under 10 answers, "Spremno" at 85 percent recent accuracy and 80 percent coverage, "Na dobrom putu" from 70 percent, else "Za početak". The overall label and the highlighted weakest subject come from the subjects with enough answers, because the exam is passed per subject; with none it is "Premalo podataka". For a B learner with a driving licence (`isFirstAidExempt`) the first-aid lessons' questions are left out of the subjects (`subjectGroups(course, level, { firstAidExempt })`), so readiness, the progress page and the "80 % u svakom predmetu" badge ignore them. The thresholds are the owner's approved starting values, to be tuned with real data; the UI says "Procjena, ne jamstvo".
 - `streak.ts`: study days among the last seven and the current run, where one missed day a week is skipped over and today stays open until the learner studies.
 - `daily-goal.ts`: a day counts with 5 answers or one finished lesson; `recordAnswer` and `markLessonDone` add the day to `studyDays` once it counts.
 - `leitner.ts`: a wrong answer goes to box 1; a right one moves up a box only when the item is new or due, so answering it again the same day does not skip ahead. Box 1 is due every day, box 2 after 2 days, box 3 after 6. Exam answers do not move boxes. `dueIds(boxes, today, pool?)` limits the result to a pool of ids when given.

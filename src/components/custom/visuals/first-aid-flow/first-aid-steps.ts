@@ -56,7 +56,7 @@ export const CARDS: Record<FlowStep, IStepCard> = {
 		numbered: true,
 		lines: [
 			"Odmah zovi 112 (na moru 195) ili neka to učini netko drugi.",
-			"Zabaci joj glavu i podigni bradu.",
+			"Zabaci osobi glavu i podigni joj bradu.",
 			"Najviše 10 sekundi gledaj, slušaj i osjećaj diše li normalno.",
 		],
 	},

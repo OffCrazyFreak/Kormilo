@@ -7,7 +7,7 @@ export interface IFlashcardSessionState {
 	phase: FlashcardPhase;
 	round: number;
 	known: string[];
-	/** Cards graded "Nisam znao" in the current round; the next round repeats them. */
+	/** Cards graded "Ne znam" in the current round; the next round repeats them. */
 	missed: string[];
 }
 

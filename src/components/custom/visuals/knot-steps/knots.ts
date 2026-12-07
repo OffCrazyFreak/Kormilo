@@ -184,7 +184,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 			},
 			{
 				caption:
-					"Zategni. Kraj i stojeći dio svakog konopa izlaze zajedno, s iste strane. Ako ne izlaze, dobio si ženski uzao koji popušta.",
+					"Zategni. Kraj i stojeći dio svakog konopa izlaze zajedno, s iste strane. Ako ne izlaze, ispao je ženski uzao koji popušta.",
 				ropes: [
 					r("M144 82 C164 82 164 118 144 118"),
 					r(

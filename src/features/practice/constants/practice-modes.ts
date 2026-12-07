@@ -29,7 +29,7 @@ export const PRACTICE_MODE_INFO: Record<PracticeMode, IPracticeModeInfo> = {
 	mjesovito: {
 		mode: "mjesovito",
 		title: "Sve mješovito",
-		description: "Pitanja iz svih područja, izmiješana kao na ispitu.",
+		description: "Pitanja iz svih područja, izmiješana.",
 		empty: "Za tvoju kategoriju još nema pitanja.",
 		icon: Shuffle,
 	},
@@ -37,7 +37,7 @@ export const PRACTICE_MODE_INFO: Record<PracticeMode, IPracticeModeInfo> = {
 		mode: "pogresni",
 		title: "Pogrešni odgovori",
 		description:
-			"Pitanja na kojima si pogriješio. Nestaju kad ih točno riješiš u dvije različite serije.",
+			"Pitanja u kojima je bilo pogrešaka. Nestaju kad ih točno riješiš u dvije različite serije.",
 		empty:
 			"Još nema pogrešnih odgovora. Kad negdje pogriješiš, pitanje čeka ovdje.",
 		icon: CircleX,
@@ -52,7 +52,7 @@ export const PRACTICE_MODE_INFO: Record<PracticeMode, IPracticeModeInfo> = {
 	oznaceno: {
 		mode: "oznaceno",
 		title: "Označena pitanja",
-		description: "Pitanja koja si označio zastavicom za kasnije.",
+		description: "Pitanja označena zastavicom za kasnije.",
 		empty:
 			"Nema označenih pitanja. Zastavicom u seriji spremiš pitanje za kasnije.",
 		icon: Flag,

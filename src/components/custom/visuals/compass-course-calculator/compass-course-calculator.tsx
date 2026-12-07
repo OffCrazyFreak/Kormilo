@@ -102,7 +102,7 @@ export default function CompassCourseCalculator({
 				/>
 				{conversion && (
 					<p className="mt-1 text-center text-[0.72rem] text-ink/60">
-						Kutovi pogreški su na crtežu povećani tri puta da se vide.
+						Kutovi pogrešaka su na crtežu povećani tri puta da se vide.
 					</p>
 				)}
 			</div>

@@ -115,7 +115,7 @@ export default function ModeSheetBody({
 							Odgovori na kraju serije
 						</span>
 						<span className="mt-0.5 block text-[0.85rem] leading-snug text-muted-foreground">
-							Točno i netočno vidiš tek na kraju, kao na ispitu.
+							Točno i netočno vidiš tek na kraju, kao na našem probnom ispitu.
 						</span>
 					</label>
 					<Switch

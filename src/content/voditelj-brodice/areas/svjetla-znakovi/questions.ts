@@ -656,7 +656,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Tegljač vuče teglj dulji od 200 m. Koliko jarbolnih svjetala ima u okomici?",
+			"Tegljač vuče tegalj dulji od 200 m. Koliko jarbolnih svjetala ima u okomici?",
 		options: [
 			{ id: "a", text: "Jedno", correct: false },
 			{ id: "b", text: "Dva", correct: false },
@@ -664,7 +664,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Četiri", correct: false },
 		],
 		explanation:
-			"Tegljač ima dva jarbolna svjetla u okomici, a tri kad je teglj dulji od 200 m (od krme tegljača do krme zadnjeg tegljenog objekta). Uz to nosi bočna, krmeno i žuto svjetlo za tegljenje.",
+			"Tegljač ima dva jarbolna svjetla u okomici, a tri kad je tegalj dulji od 200 m (od krme tegljača do krme zadnjeg tegljenog objekta). Uz to nosi bočna, krmeno i žuto svjetlo za tegljenje.",
 		ruleRef: "COLREG, pravilo 24",
 		difficulty: 3,
 		source: "original",
@@ -786,7 +786,7 @@ const questions: IQuestion[] = [
 		prompt: "Dva crna stošca spojena vrhovima, jedan iznad drugog, znače:",
 		options: [
 			{ id: "a", text: "Plovilo je zauzeto ribolovom", correct: true },
-			{ id: "b", text: "Plovilo tegli teglj dulji od 200 m", correct: false },
+			{ id: "b", text: "Plovilo tegli tegalj dulji od 200 m", correct: false },
 			{ id: "c", text: "Plovilo je ograničeno gazom", correct: false },
 			{ id: "d", text: "Plovilo je usidreno", correct: false },
 		],

@@ -14,10 +14,10 @@ export default function ReadinessExplainer({
 				Kako računamo?
 			</summary>
 			<p className="leading-relaxed text-muted-foreground">
-				Za svaki predmet gledamo tvojih zadnjih 20 prvih odgovora i koliko si
-				pitanja već vidio. Spreman si s barem 85 % točnih i 80 % viđenih
-				pitanja, a ispit se polaže po predmetima, pa ukupna procjena prati
-				najslabiji.
+				Za svaki predmet gledamo tvojih zadnjih 20 prvih odgovora i koliko je
+				pitanja već viđeno. Ocjena je Spremno uz barem 85 % točnih i 80 %
+				viđenih pitanja, a ispit se polaže po predmetima, pa ukupna procjena
+				prati najslabiji.
 			</p>
 		</details>
 	);

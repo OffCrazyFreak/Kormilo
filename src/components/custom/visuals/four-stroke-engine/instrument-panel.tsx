@@ -126,8 +126,8 @@ export default function InstrumentPanel() {
 			</p>
 			<p className="text-[0.8rem] leading-relaxed text-ink/70">
 				Zeleno područje je normalno prema uputama proizvođača. Točne vrijednosti
-				ovise o motoru, a na ispitu je dovoljno znati što koji instrument
-				pokazuje i što znači nagla promjena.
+				ovise o motoru, a za ispit je korisno znati što koji instrument pokazuje
+				i što znači nagla promjena.
 			</p>
 		</div>
 	);

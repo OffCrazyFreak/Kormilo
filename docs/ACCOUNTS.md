@@ -31,7 +31,7 @@ Local development runs without `.env.local` ([DEVELOPMENT.md](./DEVELOPMENT.md))
 
 Triggers: `practice-set` on the practice set end screen, `exam-result` on the mock exam result, and `lesson`. Finishing a lesson moves straight on to the next one, so the reader calls `markNudgeDue("lesson")` and the next lesson's slot opens the sheet as it loads; the last lesson of the course never nudges. Dismissals and the showing count are stored in `dismissedNudges` (`login-nudge:<trigger>` and `login-nudge-showings`). The sheet never opens during a question or a running exam, and saying no removes nothing.
 
-The sheet promises only what is built: "Besplatno je i ostaje. Prijava Googleom sprema tvoj napredak i prenosi ga na drugi uređaj. Što si već riješio, ostaje." It also says that progress without an account disappears with the browser data. Rules from UX research section 8.
+The sheet promises only what is built: "Besplatno je i ostaje. Prijava Googleom sprema tvoj napredak i prenosi ga na drugi uređaj. Što je već riješeno, ostaje." It also says that progress without an account disappears with the browser data. Rules from UX research section 8.
 
 ## Account page
 

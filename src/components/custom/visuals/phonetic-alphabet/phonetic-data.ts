@@ -25,7 +25,7 @@ const LETTER_ROWS = [
 	["N", "November", "November"],
 	["O", "Oscar", "Oskar"],
 	["P", "Papa", "Papa"],
-	["Q", "Quebec", "Kvibek"],
+	["Q", "Quebec", "Kebek"],
 	["R", "Romeo", "Romio"],
 	["S", "Sierra", "Siera"],
 	["T", "Tango", "Tango"],

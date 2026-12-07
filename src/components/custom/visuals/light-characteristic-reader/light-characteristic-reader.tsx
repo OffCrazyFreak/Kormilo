@@ -153,7 +153,7 @@ export default function LightCharacteristicReader({
 							/>
 							<p className="text-[0.85rem] leading-relaxed" aria-live="polite">
 								{sector?.color === "red"
-									? "Svjetlo je crveno: ušao si u sektor nad plićinom. Promijeni kurs dok opet ne vidiš bijelo."
+									? "Svjetlo je crveno: u sektoru si nad plićinom. Promijeni kurs dok opet ne vidiš bijelo."
 									: "Svjetlo je bijelo: ploviš u sigurnom sektoru."}
 							</p>
 						</div>

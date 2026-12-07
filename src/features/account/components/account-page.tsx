@@ -70,7 +70,7 @@ export default function AccountPage({ viewer }: IAccountPageProps) {
 								className="mt-0.5 size-5 shrink-0 text-[#00aef3]"
 								aria-hidden="true"
 							/>
-							Prijavljen si Googleom. Napredak se sprema na tvoj račun i vidiš
+							Prijava je preko Googlea. Napredak se sprema na tvoj račun i vidiš
 							ga na svakom uređaju na kojem se prijaviš.
 						</p>
 					</section>
@@ -99,7 +99,8 @@ export default function AccountPage({ viewer }: IAccountPageProps) {
 						"Priprema",
 						<>
 							<p className="mt-1 text-[0.95rem] leading-relaxed text-muted-foreground">
-								Kategorija i datum ispita spremaju se na račun.
+								Kategorija, datum ispita, vozačka dozvola i ured spremaju se na
+								račun.
 							</p>
 							<LevelForm className="mt-4" />
 						</>,

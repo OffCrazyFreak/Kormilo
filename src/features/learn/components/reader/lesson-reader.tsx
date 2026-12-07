@@ -125,7 +125,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 				{ready && isBLesson && level === "A" && (
 					<p className="mt-5 rounded-2xl border border-dashed border-ink/25 p-4 text-[0.95rem] dark:border-white/20">
 						Ova lekcija je za kategoriju B. Za ispit A ti ne treba, ali je
-						slobodno pročitaj.
+						slobodno možeš pročitati.
 					</p>
 				)}
 

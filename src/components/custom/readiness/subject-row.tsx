@@ -19,7 +19,7 @@ export const LABEL_TEXT: Record<ReadinessLabel, string> = {
 	"premalo-podataka": "Premalo podataka",
 	"za-pocetak": "Za početak",
 	"na-dobrom-putu": "Na dobrom putu",
-	spreman: "Spreman",
+	spreman: "Spremno",
 };
 
 function subjectLabel(id: string): string {
@@ -57,7 +57,7 @@ export default function SubjectRow({ subject, weakest }: ISubjectRowProps) {
 				)}
 				<span
 					aria-hidden="true"
-					title="Cilj za Spreman"
+					title="Cilj za Spremno"
 					className="absolute -top-1 h-4 w-0.5 rounded-full bg-brand/50 dark:bg-white/50"
 					style={{ left: `${READY_ACCURACY * 100}%` }}
 				/>

@@ -14,7 +14,7 @@ export interface IAskSignal {
 /** The overtaking signals of the lesson block "Plovilo straga pita, plovilo ispred odgovara". */
 export const ASK_SIGNALS: Record<PassSide, IAskSignal> = {
 	starboard: {
-		buttonLabel: "2 duga i 1 kratki",
+		buttonLabel: "2 duga i 1 kratak",
 		marks: ["long", "long", "short"],
 		meaning: "Želim proći s tvoje desne strane.",
 	},

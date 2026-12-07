@@ -22,7 +22,7 @@ The app screens live under the pathless `_app` layout route; the landing, the le
 | `/ucenje/$area/$lesson` | The lesson reader; Lekcija 0 is `/ucenje/propisi/kako-do-dozvole` | indexed |
 | `/vjezba` and below | Practice and oral cards, see [PRACTICE.md](./PRACTICE.md) | noindex |
 | `/ispit`, `/ispit/$sessionId`, `/ispit/rezultat/$sessionId`, `/ispit/povijest` | The mock exam: start, running exam (immersive), result with review, history; see [EXAM.md](./EXAM.md) | noindex |
-| `/napredak` | Progress: readiness per subject with the weakest highlighted, "Kako računamo?" and "Procjena, ne jamstvo"; coverage and accuracy; study days with the "Položio sam" switch that ends them; mock exam summary linking `/ispit/povijest`; the eight badges; the "Napredak je samo u ovom pregledniku" card while anonymous. Components in `src/features/progress/` | noindex |
+| `/napredak` | Progress: readiness per subject with the weakest highlighted, "Kako računamo?" and "Procjena, ne jamstvo"; coverage and accuracy; study days with the "Ispit je položen" switch that ends them; mock exam summary linking `/ispit/povijest`; the eight badges; the "Napredak je samo u ovom pregledniku" card while anonymous. Components in `src/features/progress/` | noindex |
 | `/racun` | Account: profile, level and exam date, sign out, delete account; guarded by the pathless `_authed` layout, see [ACCOUNTS.md](./ACCOUNTS.md) | noindex |
 
 Unknown areas and lessons, or a lesson under the wrong area, return a 404 from the loader. Under `_app` it renders `AppNotFoundPage` inside the shell (never immersive) with a link to `/ucenje`; under `_site` it renders the site `NotFoundPage`. Loaders return only the title and summary for the head, so the lesson body is not sent twice in the page payload.

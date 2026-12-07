@@ -16,7 +16,7 @@ const examOffices: IExamOffice[] = [
 		notes: [
 			{
 				when: "2020.",
-				text: "Uvijek jedno pitanje iz radiotelefonije i jedno iz pravila prednosti, a većinom kartografija.",
+				text: "Kandidat je dobio jedno pitanje iz radiotelefonije i jedno iz pravila prednosti, a većinom kartografija.",
 				source: REDDIT_PULA_PLOCE,
 			},
 			{

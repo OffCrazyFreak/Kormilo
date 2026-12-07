@@ -76,7 +76,7 @@ export default function NarrowChannel({
 			</svg>
 			{!hideAnswer && (
 				<p className="text-[0.9rem] leading-relaxed">
-					U uskom kanalu drži se njegova desnog ruba. Brodica ne smije ometati
+					U uskom kanalu drži se desnog ruba kanala. Brodica ne smije ometati
 					veliki brod koji može ploviti samo sredinom kanala, a pretjecanje se
 					najavljuje zvučnim signalima i čeka pristanak.
 				</p>

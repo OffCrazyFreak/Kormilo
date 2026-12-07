@@ -41,8 +41,8 @@ export default function ExamSummaryCard({ sessions }: IExamSummaryCardProps) {
 							<CircleX className="size-4" aria-hidden="true" />
 						)}
 						Zadnji {formatDay(latest.finishedAt ?? latest.startedAt)}:{" "}
-						{latest.passed ? "položio" : "nije položio"}, {latest.score ?? 0} od{" "}
-						{latest.questionIds.length}
+						{latest.passed ? "položeno" : "nije položeno"}, {latest.score ?? 0}{" "}
+						od {latest.questionIds.length}
 					</p>
 				</>
 			) : (

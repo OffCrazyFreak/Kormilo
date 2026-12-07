@@ -15,7 +15,7 @@ export default function IntroSection({ reduce }: IIntroSectionProps) {
 					{...reveal(reduce)}
 					className="font-serif text-3xl leading-snug md:text-[2.6rem]"
 				>
-					Dozvola nije papir. To je ljeto u kojem sam
+					Dozvola nije papir. To je ljeto u kojem ti
 					<span style={{ color: OCEAN }}> upravljaš</span> brodom.
 				</motion.h2>
 				<motion.div {...reveal(reduce)}>

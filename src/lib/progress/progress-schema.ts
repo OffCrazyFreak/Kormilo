@@ -107,7 +107,7 @@ export const progressSchema = z.object({
 	dismissedNudges: recordOf(z.number()),
 	/** Badge id to the time it was earned; a badge stays once earned. */
 	badges: recordOf(z.number()),
-	/** When the learner said "Položio sam"; the progress page then ends the streak. */
+	/** When the learner said "Ispit je položen"; the progress page then ends the streak. */
 	passedAt: z.number().nullable().catch(null),
 });
 

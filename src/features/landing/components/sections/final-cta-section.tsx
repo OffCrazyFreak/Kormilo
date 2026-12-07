@@ -18,8 +18,7 @@ export default function FinalCtaSection() {
 						className="mx-auto mt-4 max-w-lg text-[1.05rem]"
 						style={{ color: "rgba(234,243,255,0.85)" }}
 					>
-						Počni večeras, bez registracije. Do kraja tjedna možeš biti spreman
-						za izlazak na more.
+						Počni večeras, bez registracije, i uči svojim tempom.
 					</p>
 					<div className="mt-8 flex justify-center">
 						<LandingCtas onDark />

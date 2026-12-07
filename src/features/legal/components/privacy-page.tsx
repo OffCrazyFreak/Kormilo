@@ -38,15 +38,15 @@ export default function PrivacyPage() {
 					</li>
 					<li>odgovori na pitanja, završene lekcije i označena pitanja</li>
 					<li>
-						probni ispiti, značke, dani učenja, oznaka da si položio i
-						obavijesti koje si zatvorio
+						probni ispiti, značke, dani učenja, oznaka da je ispit položen i
+						zatvorene obavijesti
 					</li>
 				</ul>
 				<p>
 					U sessionStorage bilježimo samo je li ti se ponuda za prijavu već
-					prikazala, da je ne vidiš više puta u istom posjetu. Kad si
-					prijavljen, preglednik pamti i što je već spremljeno na račun, da
-					šalje samo promjene.
+					prikazala, da je ne vidiš više puta u istom posjetu. Dok si u računu,
+					preglednik pamti i što je već spremljeno na račun, da šalje samo
+					promjene.
 				</p>
 				<p>
 					Taj napredak ne šaljemo nikamo. Obrišeš ga tako da u pregledniku
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
 					<li>
 						napredak: odgovore, lekcije, probne ispite, oznake, značke, dane
 						učenja, kategoriju, datum ispita, ured gdje polažeš, imaš li vozačku
-						dozvolu i dan kad si označio da si položio
+						dozvolu i dan kad je ispit označen kao položen
 					</li>
 					<li>
 						Googleov ID tvog računa i ključeve za prijavu koje Google izdaje
@@ -73,12 +73,12 @@ export default function PrivacyPage() {
 					</li>
 					<li>
 						podatke o sesiji: kolačić sesije, IP adresu i vrstu preglednika s
-						kojeg si se prijavio
+						kojeg se prijavljuješ
 					</li>
 				</ul>
 				<p>
 					Kad se prijaviš, napredak koji je već u pregledniku prenosimo na
-					račun, a dok si prijavljen, svaka promjena se nekoliko sekundi kasnije
+					račun, a dok si u računu, svaka promjena se nekoliko sekundi kasnije
 					sprema i na račun. Tako ga vidiš na svakom uređaju na kojem se
 					prijaviš.
 				</p>
@@ -111,7 +111,7 @@ export default function PrivacyPage() {
 				</ul>
 				<p>
 					Hosting pri svakom posjetu vidi tvoju IP adresu i može kratko čuvati
-					tehničke zapise radi sigurnosti i rada servera, i kad nisi prijavljen.
+					tehničke zapise radi sigurnosti i rada servera, i kad nisi u računu.
 				</p>
 				<p>
 					Google i Netlify su tvrtke iz SAD-a, pa se podaci koje obrađuju mogu
@@ -130,12 +130,12 @@ export default function PrivacyPage() {
 						prijavu (access, refresh i ID token)
 					</li>
 					<li>
-						briše sve sesije, pa si odjavljen na svim uređajima, i zahtjeve za
+						briše sve sesije, pa te odjavljuje na svim uređajima, i zahtjeve za
 						potvrdu koji još čekaju
 					</li>
 					<li>
 						briše kategoriju, datum ispita, ured, podatak o vozačkoj dozvoli i
-						oznaku da si položio
+						oznaku da je ispit položen
 					</li>
 					<li>
 						ime, e-mail i sliku trajno zamjenjuje anonimnim podacima, pa se više

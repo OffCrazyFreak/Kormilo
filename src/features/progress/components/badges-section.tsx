@@ -20,7 +20,7 @@ export default function BadgesSection({ earned, fresh }: IBadgesSectionProps) {
 				</span>
 			</div>
 			<p className="mt-1 text-[0.9rem] text-muted-foreground">
-				Svaka značka znači nešto što znaš ili si napravio.
+				Svaka značka znači nešto što znaš ili što ti je uspjelo.
 			</p>
 
 			<ul className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">

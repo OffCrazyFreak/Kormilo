@@ -20,8 +20,8 @@ export default function LocalOnlyCard() {
 			</h2>
 			<p className="mt-2 text-[0.92rem] leading-relaxed text-muted-foreground">
 				Ako očistiš podatke preglednika, nestaje. Prijava Googleom sprema ga na
-				račun i prenosi na drugi uređaj, a što si već riješio, ostaje. Besplatno
-				je i ostaje.
+				račun i prenosi na drugi uređaj, a što je već riješeno, ostaje.
+				Besplatno je i ostaje.
 			</p>
 			<GoogleSignInButton className="mt-4" />
 		</section>

@@ -40,7 +40,7 @@ export function fromVisualProps(
 const MODE_LABELS: Record<EngineMode, string> = {
 	"four-stroke": "Četverotaktni benzinski",
 	"two-stroke": "Dvotaktni",
-	diesel: "Diesel",
+	diesel: "Dizel",
 };
 
 export default function FourStrokeEngine({

@@ -43,7 +43,7 @@ export const CYCLES: Record<EngineMode, IStroke[]> = {
 		{
 			id: "intake",
 			name: "Usis",
-			text: "Klip ide dolje i usisava samo zrak. Diesel nema rasplinjač ni svjećicu.",
+			text: "Klip ide dolje i usisava samo zrak. Dizel nema rasplinjač ni svjećicu.",
 		},
 		{
 			id: "compression",

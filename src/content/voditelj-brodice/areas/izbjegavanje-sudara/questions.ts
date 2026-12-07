@@ -707,7 +707,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Ono koje je brže", correct: false },
 		],
 		explanation:
-			"Plovilo ograničene sposobnosti manevriranja ima prednost i pred jedrilicom. Tegljač je ograničen u manevriranju samo ako teglj bitno ograničava njegovu mogućnost skretanja (pravilo 3(g)(vi)). Inače je motorno plovilo, pa tada jedrilica ima prednost.",
+			"Plovilo ograničene sposobnosti manevriranja ima prednost i pred jedrilicom. Tegljač je ograničen u manevriranju samo ako tegalj bitno ograničava njegovu mogućnost skretanja (pravilo 3(g)(vi)). Inače je motorno plovilo, pa tada jedrilica ima prednost.",
 		ruleRef: "COLREG, pravila 18 i 27",
 		difficulty: 3,
 		source: "original",

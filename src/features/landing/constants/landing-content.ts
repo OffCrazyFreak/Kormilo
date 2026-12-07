@@ -73,7 +73,8 @@ export const procedure: ProcedureStep[] = [
 	{
 		n: 5,
 		title: "Pripremi dokumente",
-		detail: "Molba, preslika osobne i vozačke, dvije fotografije 3 x 3,5 cm.",
+		detail:
+			"Molba, preslika osobne, dvije fotografije 3 x 3,5 cm i preslika vozačke, ako je imaš.",
 	},
 	{
 		n: 6,
@@ -152,14 +153,16 @@ export const pillars: Pillar[] = [
 		step: "02",
 		name: "Vježbanje",
 		tagline: "Pitanja po područjima",
-		detail: "Vježbaš po temama, a fokus ide na tvoje slabe točke.",
+		detail:
+			"Vježbaš po temama i usmenim karticama, a fokus ide na tvoje slabe točke i teme koje se redovito pitaju.",
 	},
 	{
 		id: "ispit",
 		step: "03",
 		name: "Ispit",
-		tagline: "Simulacija pravog ispita",
-		detail: "Bez odmah vidljivih odgovora, uz rezultat i pregled grešaka.",
+		tagline: "Probni ispit po predmetima",
+		detail:
+			"Bez odmah vidljivih odgovora, uz rezultat po predmetima i pregled grešaka.",
 	},
 ];
 
@@ -176,7 +179,7 @@ export const readiness = {
 	badges: [
 		{ name: "Lekcija 0", detail: "Prva svladana lekcija." },
 		{ name: "Prvi probni ispit", detail: "Prva simulacija je predana." },
-		{ name: "Sva područja", detail: "Dotaknuo si sva područja gradiva." },
+		{ name: "Sva područja", detail: "Otvorena su ti sva područja gradiva." },
 	] satisfies Badge[],
 };
 
@@ -196,7 +199,7 @@ export const faqs: Faq[] = [
 	},
 	{
 		q: "Koliko traje priprema?",
-		a: "Od nekoliko dana do dva tjedna, ovisno o tvom tempu.",
+		a: "Ovisi o tvom tempu i predznanju. Gradivo je podijeljeno na kratke lekcije, pa učiš u koracima.",
 	},
 	{
 		q: "Je li stvarno besplatno?",

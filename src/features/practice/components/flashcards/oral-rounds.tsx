@@ -161,7 +161,7 @@ export default function OralRounds({
 									onClick={() => handleGrade(true)}
 									className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
 								>
-									Znao sam
+									Znam
 								</Button>
 								<Button
 									key="missed"
@@ -170,7 +170,7 @@ export default function OralRounds({
 									onClick={() => handleGrade(false)}
 									className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
 								>
-									Nisam znao
+									Ne znam
 								</Button>
 							</>
 						)}

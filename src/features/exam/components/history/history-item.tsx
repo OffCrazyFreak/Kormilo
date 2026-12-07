@@ -45,7 +45,7 @@ export default function HistoryItem({ session }: IHistoryItemProps) {
 						)}
 					>
 						<Icon className="size-4" aria-hidden="true" />
-						{passed ? "Položio" : "Nije položio"}
+						{passed ? "Položeno" : "Nije položeno"}
 						<span className="font-normal text-muted-foreground">
 							{session.score ?? 0}/{totalQuestions(session)}
 						</span>
@@ -68,7 +68,7 @@ export default function HistoryItem({ session }: IHistoryItemProps) {
 							>
 								<span className="sr-only">
 									{subject.label},{" "}
-									{subject.passed ? "zadovoljio" : "nije zadovoljio"}:
+									{subject.passed ? "zadovoljeno" : "nije zadovoljeno"}:
 								</span>
 								{!subject.passed && (
 									<CircleX

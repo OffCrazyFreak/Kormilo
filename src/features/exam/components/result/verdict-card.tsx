@@ -49,7 +49,7 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 					)}
 				>
 					<Icon className="size-7" aria-hidden="true" />
-					{passed ? "POLOŽIO" : "NIJE POLOŽIO"}
+					{passed ? "POLOŽENO" : "NIJE POLOŽENO"}
 				</h1>
 
 				<p>
@@ -65,9 +65,11 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 
 			<p className="mt-5 text-[0.98rem] leading-relaxed">
 				{passed
-					? "Svi predmeti su položeni. Ponovi simulaciju još koji put prije pravog ispita."
+					? session.level === "B"
+						? "Svi predmeti su zadovoljeni. Ponovi simulaciju još koji put prije pravog ispita."
+						: "Probni ispit je položen. Ponovi simulaciju još koji put prije pravog ispita."
 					: session.level === "B"
-						? "Za prolaz treba proći svaki predmet. Pogledaj koji su te zadržali."
+						? "Za prolaz treba zadovoljiti svaki predmet. Pogledaj koji su te zadržali."
 						: `Za prolaz treba ${course.examFormats.A.passPercent} % točnih. Pogledaj pogreške i vježbaj.`}
 			</p>
 

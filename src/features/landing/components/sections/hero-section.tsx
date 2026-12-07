@@ -31,8 +31,8 @@ export default function HeroSection({ reduce }: IHeroSectionProps) {
 					style={{ color: MUTE }}
 				>
 					eInstruktor te vodi kroz cijeli ispit za voditelja brodice, mirno i
-					jasno, od vedrog jutra do zvjezdane noći. Dok sunce prelazi nebo, ti
-					postaješ spreman.
+					jasno, od vedrog jutra do zvjezdane noći. Dok sunce prelazi nebo,
+					gradivo ti postaje sve jasnije.
 				</p>
 				<div className="mt-9">
 					<LandingCtas />

@@ -38,7 +38,7 @@ export default function FreeSection({ reduce }: IFreeSectionProps) {
 										className="font-mono text-[0.76rem]"
 										style={{ color: OCEAN }}
 									>
-										bez oglasa / bez paywalla
+										bez oglasa i bez plaćanja
 									</span>
 								</div>
 							</div>
@@ -62,9 +62,8 @@ export default function FreeSection({ reduce }: IFreeSectionProps) {
 									className="pt-1 text-[0.8rem]"
 									style={{ color: "rgba(0,44,120,0.6)" }}
 								>
-									Iznosi su okvirni i mogu se promijeniti, posebno tijekom 2027.
-									kad se očekuju nova pravila. Zadnje provjereno{" "}
-									{factsCheckedOn}
+									Iznosi su okvirni i mogu se promijeniti, posebno kad stignu
+									najavljena nova pravila. Zadnje provjereno {factsCheckedOn}
 								</li>
 							</ul>
 						</div>
