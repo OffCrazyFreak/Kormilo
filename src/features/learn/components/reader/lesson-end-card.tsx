@@ -6,6 +6,8 @@ import type { AreaSlug, ILesson } from "@/content/types";
 interface ILessonEndCardProps {
 	lesson: ILesson;
 	next: ILesson | undefined;
+	/** Runs when the learner follows the link to the next lesson. */
+	onNext?: () => void;
 	/** Null for Lekcija 0, which has no area cheat sheet. */
 	cheatSheetArea: AreaSlug | null;
 }
@@ -13,6 +15,7 @@ interface ILessonEndCardProps {
 export default function LessonEndCard({
 	lesson,
 	next,
+	onNext,
 	cheatSheetArea,
 }: ILessonEndCardProps) {
 	return (
@@ -31,6 +34,7 @@ export default function LessonEndCard({
 				<Link
 					to="/ucenje/$area/$lesson"
 					params={{ area: next.area, lesson: next.slug }}
+					onClick={onNext}
 					className="mt-5 flex items-center gap-3 rounded-2xl bg-white/10 p-4 text-white outline-none hover:bg-white/15 hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#00aef3]"
 				>
 					<span className="min-w-0 flex-1">

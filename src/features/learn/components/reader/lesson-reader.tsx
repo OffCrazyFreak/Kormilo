@@ -72,15 +72,24 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 		}
 	}
 
-	function handleFinish() {
-		update((current) => markLessonDone(current, lesson.slug, Date.now()));
-		track("lesson_completed", { lesson_slug: lesson.slug, is_intro: isIntro });
+	// Moving on from a lesson counts as finishing it, whichever button or link does the moving.
+	function finishLesson() {
+		if (!done) {
+			update((current) => markLessonDone(current, lesson.slug, Date.now()));
+			track("lesson_completed", {
+				lesson_slug: lesson.slug,
+				is_intro: isIntro,
+			});
+		}
 
 		// The reader moves straight on, so the next lesson's slot offers sign-in as it opens.
 		if (next) {
 			markNudgeDue("lesson");
 		}
+	}
 
+	function handleFinish() {
+		finishLesson();
 		goNext();
 	}
 
@@ -160,6 +169,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 					<LessonEndCard
 						lesson={lesson}
 						next={next}
+						onNext={finishLesson}
 						cheatSheetArea={isIntro ? null : lesson.area}
 					/>
 				</div>
@@ -170,6 +180,9 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 			<LessonActionBar
 				done={done}
 				nextLabel={next ? "Sljedeća lekcija" : "Natrag na učenje"}
+				finishLabel={
+					next ? "Gotovo, sljedeća lekcija" : "Gotovo, natrag na učenje"
+				}
 				onFinish={handleFinish}
 				onUnread={() =>
 					update((current) => markLessonUnread(current, lesson.slug))

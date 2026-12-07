@@ -6,8 +6,21 @@ import { Button } from "@/components/ui/button";
 import course from "@/content/voditelj-brodice";
 import { getQuestions } from "@/lib/content/course-selectors";
 import { recordAnswer } from "@/lib/progress/progress-actions";
+import type { IProgressState } from "@/lib/progress/progress-schema";
 import useProgress from "@/lib/progress/use-progress";
 import randomId from "@/lib/random-id";
+
+function lastCheckAnswer(
+	attempts: IProgressState["attempts"],
+	questionId: string,
+) {
+	return [...attempts]
+		.reverse()
+		.find(
+			(attempt) =>
+				attempt.mode === "check" && attempt.questionId === questionId,
+		);
+}
 
 interface ICheckBlockProps {
 	questionId: string;
@@ -21,10 +34,18 @@ export default function CheckBlock({
 	lessonSlug,
 	sessionId,
 }: ICheckBlockProps) {
-	const { update } = useProgress();
-	const [selected, setSelected] = useState<string[]>([]);
-	const [revealed, setRevealed] = useState(false);
+	const { progress, ready, update } = useProgress();
+	// Set once the learner answers or asks to answer again; until then the saved answer is shown.
+	const [answer, setAnswer] = useState<{
+		selected: string[];
+		revealed: boolean;
+	} | null>(null);
 	const question = getQuestions(course, { ids: [questionId] })[0];
+	const saved = ready
+		? lastCheckAnswer(progress.attempts, questionId)
+		: undefined;
+	const selected = answer?.selected ?? saved?.selected ?? [];
+	const revealed = answer?.revealed ?? saved !== undefined;
 
 	if (!question) {
 		return null;
@@ -35,7 +56,7 @@ export default function CheckBlock({
 			return;
 		}
 
-		setRevealed(true);
+		setAnswer({ selected, revealed: true });
 
 		update((progress) =>
 			recordAnswer(progress, {
@@ -63,12 +84,23 @@ export default function CheckBlock({
 			<QuestionView
 				question={question}
 				selected={selected}
-				onSelectedChange={setSelected}
+				onSelectedChange={(next) =>
+					setAnswer({ selected: next, revealed: false })
+				}
 				revealed={revealed}
 				showLessonLink={question.lesson !== lessonSlug}
 			/>
 
-			{!revealed && (
+			{revealed ? (
+				<Button
+					type="button"
+					variant="outline"
+					onClick={() => setAnswer({ selected: [], revealed: false })}
+					className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold sm:w-auto sm:px-8"
+				>
+					Odgovori ponovno
+				</Button>
+			) : (
 				<Button
 					type="button"
 					onClick={handleCheck}

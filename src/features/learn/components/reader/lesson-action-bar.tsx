@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 interface ILessonActionBarProps {
 	done: boolean;
 	nextLabel: string;
+	/** The one button of an unfinished lesson: it marks the lesson done and moves on. */
+	finishLabel: string;
 	onFinish: () => void;
 	onUnread: () => void;
 	onNext: () => void;
@@ -12,6 +14,7 @@ interface ILessonActionBarProps {
 export default function LessonActionBar({
 	done,
 	nextLabel,
+	finishLabel,
 	onFinish,
 	onUnread,
 	onNext,
@@ -45,7 +48,7 @@ export default function LessonActionBar({
 						className="h-12 w-full rounded-full text-[1rem] font-semibold"
 					>
 						<CircleCheck className="size-5" aria-hidden="true" />
-						Označi kao gotovo i nastavi
+						{finishLabel}
 					</Button>
 				)}
 			</div>
