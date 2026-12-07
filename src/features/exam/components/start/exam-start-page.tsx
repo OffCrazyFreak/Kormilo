@@ -168,7 +168,11 @@ export default function ExamStartPage() {
 					</div>
 
 					<div className="space-y-4">
-						<ExamRules course={course} level={level} />
+						<ExamRules
+							course={course}
+							level={level}
+							firstAidExempt={isFirstAidExempt(progress, level)}
+						/>
 						<PracticeHint
 							course={course}
 							level={level}
