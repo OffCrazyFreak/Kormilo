@@ -1,4 +1,5 @@
 import type { LightColor } from "@/components/custom/visuals/shared/light/light-code";
+import type { TowLength } from "@/components/custom/visuals/ship-lights-viewer/tow-length";
 
 export type LightKind =
 	| "masthead"
@@ -110,6 +111,30 @@ export type VesselId = keyof typeof VESSEL_LIGHTS;
 
 export const VESSEL_IDS = Object.keys(VESSEL_LIGHTS) as VesselId[];
 
+/** COLREG rule 24: a tow longer than 200 m adds a third masthead light to the tug's two. */
+const LONG_TOW_MASTHEADS = [
+	light("masthead", "white", 0.4, 0.95),
+	light("masthead", "white", 0.4, 0.8),
+	light("masthead", "white", 0.4, 0.65),
+];
+
+/** The lights a vessel shows; `tow` matters only for the tug. */
+export function vesselLights(
+	vessel: VesselId,
+	tow: TowLength = "short",
+): readonly IShipLight[] {
+	if (vessel !== "towing" || tow === "short") {
+		return VESSEL_LIGHTS[vessel];
+	}
+
+	return [
+		...LONG_TOW_MASTHEADS,
+		...VESSEL_LIGHTS.towing.filter(
+			(shipLight) => shipLight.kind !== "masthead",
+		),
+	];
+}
+
 /** Whether an observer at `bearing` degrees clockwise from the vessel's bow can see this light. Sector edges count as visible. */
 export function isVisibleFrom(shipLight: IShipLight, bearing: number): boolean {
 	const [start, end] = SECTORS[shipLight.kind];
@@ -139,10 +164,14 @@ export function screenX(shipLight: IShipLight, bearing: number): number {
  * What a learner can tell apart at night: the colours in each vertical column, top to bottom.
  * Two vessels with the same signature from a bearing look identical from there.
  */
-export function lightSignature(vessel: VesselId, bearing: number): string {
+export function lightSignature(
+	vessel: VesselId,
+	bearing: number,
+	tow?: TowLength,
+): string {
 	const columns = new Map<number, IShipLight[]>();
 
-	for (const shipLight of VESSEL_LIGHTS[vessel]) {
+	for (const shipLight of vesselLights(vessel, tow)) {
 		if (!isVisibleFrom(shipLight, bearing)) {
 			continue;
 		}

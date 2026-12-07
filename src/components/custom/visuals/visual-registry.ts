@@ -138,6 +138,48 @@ export const VISUALS: Record<VisualId, VisualComponent> = {
 		() =>
 			import("@/components/custom/visuals/pan-pan-scenarios/pan-pan-scenarios"),
 	),
+	"overtaking-zone": lazyVisual(
+		() => import("@/components/custom/visuals/overtaking-zone/overtaking-zone"),
+	),
+	"coast-distance": lazyVisual(
+		() => import("@/components/custom/visuals/coast-distance/coast-distance"),
+	),
+	"anchoring-scope": lazyVisual(
+		() => import("@/components/custom/visuals/anchoring-scope/anchoring-scope"),
+	),
+	"mooring-lines": lazyVisual(
+		() => import("@/components/custom/visuals/mooring-lines/mooring-lines"),
+	),
+	"wave-heading": lazyVisual(
+		() => import("@/components/custom/visuals/wave-heading/wave-heading"),
+	),
+	"chart-scale": lazyVisual(
+		() => import("@/components/custom/visuals/chart-scale/chart-scale"),
+	),
+	"speed-over-ground": lazyVisual(
+		() =>
+			import("@/components/custom/visuals/speed-over-ground/speed-over-ground"),
+	),
+	"battery-wiring": lazyVisual(
+		() => import("@/components/custom/visuals/battery-wiring/battery-wiring"),
+	),
+	"fuelling-order": lazyVisual(
+		() => import("@/components/custom/visuals/fuelling-order/fuelling-order"),
+	),
+	"fire-wind": lazyVisual(
+		() => import("@/components/custom/visuals/fire-wind/fire-wind"),
+	),
+	"manoeuvre-signals": lazyVisual(
+		() =>
+			import("@/components/custom/visuals/manoeuvre-signals/manoeuvre-signals"),
+	),
+	"vhf-channels": lazyVisual(
+		() => import("@/components/custom/visuals/vhf-channels/vhf-channels"),
+	),
+	"pressure-systems": lazyVisual(
+		() =>
+			import("@/components/custom/visuals/pressure-systems/pressure-systems"),
+	),
 	"boat-types": lazyVisual(
 		() => import("@/components/custom/visuals/boat-types/boat-types"),
 	),

@@ -31,6 +31,10 @@ The list drives three things: the badge "Redovito na ispitu" on those questions 
 
 Nothing checks these automatically since the tests were removed (2026-12-07), so keep them by hand: no duplicate ids or slugs, a `check` block points at an existing question, a single or true-false question has exactly one correct option, a multi question has at least two, a true-false question has exactly the options `t` and `f`, a question's `lesson` exists, a `check` block's question is visible at the block's level (a `common` block needs a `common` question), only known visuals, no long dash (en, em, minus sign or horizontal bar), every area has questions for each level it teaches, and enough questions exist to build both mock exams.
 
+## Writing lessons
+
+A full explanation lives in one place. When a second lesson or chapter needs practically the same text, write a short pointer ("Isto kao u lekciji X.") plus only what is new there. Tables, "Zapamti" boxes, cheat sheets, one-line reminders and application examples may repeat a fact. A chapter summary and a first-lesson introduction only say what comes, they do not teach the rules that later lessons own (Lekcija 0 is an overview too). Copy is informal singular and ungendered.
+
 ## Reading content
 
 `src/lib/content/` has pure functions over an `ICourse`:

@@ -9,8 +9,18 @@ import LightsQuiz from "@/components/custom/visuals/ship-lights-viewer/lights-qu
 import NightView from "@/components/custom/visuals/ship-lights-viewer/night-view";
 import SectorDiagram from "@/components/custom/visuals/ship-lights-viewer/sector-diagram";
 import {
+	TOW_DESCRIPTIONS,
+	TOW_LENGTHS,
+	TOW_OPTIONS,
+	TOW_SPAN_LABELS,
+	type TowLength,
+} from "@/components/custom/visuals/ship-lights-viewer/tow-length";
+import TowLengthDiagram from "@/components/custom/visuals/ship-lights-viewer/tow-length-diagram";
+import {
+	isVisibleFrom,
 	VESSEL_IDS,
 	type VesselId,
+	vesselLights,
 } from "@/components/custom/visuals/ship-lights-viewer/vessel-lights";
 import {
 	VESSELS,
@@ -30,6 +40,8 @@ export interface IShipLightsViewerProps {
 	/** "beam" is the starboard side. */
 	view?: View;
 	mode?: (typeof MODES)[number];
+	/** Length of the tow of the tug: "short" is 200 m or less, "long" is over 200 m. Opens on the tug when no vessel is given. */
+	tow?: TowLength;
 	/** Question media: the lights from the given view only, with no vessel name or arcs. */
 	hideAnswer?: boolean;
 }
@@ -42,6 +54,7 @@ export function fromVisualProps(
 		vessel: readOption(props, "vessel", VESSEL_IDS),
 		view: readOption(props, "view", VIEWS),
 		mode: readOption(props, "mode", MODES),
+		tow: readOption(props, "tow", TOW_LENGTHS),
 		hideAnswer: readBoolean(props, "hideAnswer"),
 	};
 }
@@ -72,11 +85,16 @@ export default function ShipLightsViewer({
 	vessel,
 	view,
 	mode = "explore",
+	tow,
 	hideAnswer = false,
 }: IShipLightsViewerProps) {
 	const selectId = useId();
 	const sliderId = useId();
-	const [vesselId, setVesselId] = useState<VesselId>(vessel ?? "power-12-50m");
+	const startVessel = vessel ?? (tow ? "towing" : undefined);
+	const [vesselId, setVesselId] = useState<VesselId>(
+		startVessel ?? "power-12-50m",
+	);
+	const [towLength, setTowLength] = useState<TowLength>(tow ?? "short");
 	const [bearing, setBearing] = useState(view ? VIEW_BEARINGS[view] : 0);
 
 	if (hideAnswer) {
@@ -85,6 +103,8 @@ export default function ShipLightsViewer({
 				<NightView
 					vessel={vesselId}
 					bearing={bearing}
+					tow={towLength}
+					hideTowSignals
 					lightsOnly
 					label="Svjetla plovila noću"
 				/>
@@ -101,13 +121,19 @@ export default function ShipLightsViewer({
 			? [focus]
 			: ["power-driven", "sailing", "special"];
 	const listed = VESSEL_IDS.filter(
-		(id) => focusGroups.includes(VESSELS[id].group) || id === vessel,
+		(id) => focusGroups.includes(VESSELS[id].group) || id === startVessel,
 	);
 	// A starting vessel from outside the focus gets its own group, or the select would have no option for its value.
 	const groups = [
 		...new Set([...focusGroups, ...listed.map((id) => VESSELS[id].group)]),
 	];
 	const info = VESSELS[vesselId];
+	const towing = vesselId === "towing";
+	const mastheadsVisible = vesselLights(vesselId, towLength).some(
+		(shipLight) =>
+			shipLight.kind === "masthead" && isVisibleFrom(shipLight, bearing),
+	);
+	const viewLabel = `${info.name}${towing ? `, ${TOW_SPAN_LABELS[towLength]}` : ""}, gledano s ${Math.round(bearing)}° od pramca`;
 
 	return (
 		<div className="space-y-4">
@@ -135,6 +161,15 @@ export default function ShipLightsViewer({
 				</select>
 			</div>
 
+			{towing && (
+				<OptionButtons
+					label="Duljina tegla"
+					options={TOW_OPTIONS}
+					value={towLength}
+					onChange={setTowLength}
+				/>
+			)}
+
 			<OptionButtons
 				label="Odakle gledaš"
 				options={VIEW_OPTIONS}
@@ -146,7 +181,8 @@ export default function ShipLightsViewer({
 				<NightView
 					vessel={vesselId}
 					bearing={bearing}
-					label={`${info.name}, gledano s ${Math.round(bearing)}° od pramca`}
+					tow={towLength}
+					label={viewLabel}
 				/>
 				<div className="mx-auto w-full max-w-64">
 					<SectorDiagram bearing={bearing} />
@@ -174,7 +210,28 @@ export default function ShipLightsViewer({
 
 			<div className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
 				<p className="font-serif text-lg">{info.name}</p>
-				<p>{info.note}</p>
+				<p>{towing ? TOW_DESCRIPTIONS[towLength] : info.note}</p>
+				{towing && (
+					<>
+						<p className="mt-1">
+							Uz to tegljač ima bočna svjetla, krmeno i žuto svjetlo za
+							tegljenje iznad krmenog (isti luk od 135° prema natrag). Tegljeni
+							objekt obično nosi samo bočna i krmeno svjetlo.
+						</p>
+						{!mastheadsVisible && (
+							<p className="mt-1 text-ink/75">
+								S ove strane ne vidiš jarbolna svjetla, pa duljinu tegla ne
+								možeš očitati.
+							</p>
+						)}
+						<p className="mt-2 text-ink/75">
+							Teglj se mjeri od krme tegljača do krme zadnjeg tegljenog objekta.
+						</p>
+						<div className="mt-1.5 max-w-96">
+							<TowLengthDiagram tow={towLength} />
+						</div>
+					</>
+				)}
 				{focus === "sectors" && (
 					<p className="mt-1 text-ink/75">
 						Jarbolno svjetlo svijetli 225° prema naprijed, svako bočno 112,5°, a

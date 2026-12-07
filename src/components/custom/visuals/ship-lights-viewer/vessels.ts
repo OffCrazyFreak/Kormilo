@@ -65,10 +65,10 @@ export const VESSELS: Record<VesselId, IVessel> = {
 		note: "Crveno iznad bijelog kružnog. Dok plovi kroz vodu, još bočna i krmeno.",
 	},
 	towing: {
-		name: "Tegljač (tegalj kraći od 200 m)",
+		name: "Tegljač",
 		group: "special",
 		hull: "power",
-		note: "Dva jarbolna svjetla u okomici, bočna, krmeno i žuto svjetlo za tegljenje iznad krmenog.",
+		note: "Dva jarbolna svjetla u okomici (tri ako je teglj dulji od 200 m), bočna, krmeno i žuto svjetlo za tegljenje iznad krmenog.",
 	},
 	pilot: {
 		name: "Peljarski brod u službi",

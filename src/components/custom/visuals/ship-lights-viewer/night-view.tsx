@@ -1,16 +1,22 @@
 import { useId } from "react";
 import Lamp from "@/components/custom/visuals/shared/light/lamp";
+import type { TowLength } from "@/components/custom/visuals/ship-lights-viewer/tow-length";
 import {
 	isVisibleFrom,
+	type LightKind,
 	screenX,
-	VESSEL_LIGHTS,
 	type VesselId,
+	vesselLights,
 } from "@/components/custom/visuals/ship-lights-viewer/vessel-lights";
 import { VESSELS } from "@/components/custom/visuals/ship-lights-viewer/vessels";
 
 interface INightViewProps {
 	vessel: VesselId;
 	bearing: number;
+	/** Length of the tow when the vessel is the tug. */
+	tow?: TowLength;
+	/** Leaves out a tug's masthead and towing lights, which towing questions ask about (count, colour, position). */
+	hideTowSignals?: boolean;
 	/** Hides the hull outline so a quiz shows only what you would see at night. */
 	lightsOnly?: boolean;
 	label: string;
@@ -21,19 +27,24 @@ const HEIGHT = 190;
 const WATERLINE = 150;
 const HALF_LENGTH = 120;
 const MAST_HEIGHT = 120;
+const TOW_SIGNALS = new Set<LightKind>(["masthead", "towing"]);
 
 /** What an observer sees at night from the chosen side: only the lights whose sectors face them. */
 export default function NightView({
 	vessel,
 	bearing,
+	tow,
+	hideTowSignals = false,
 	lightsOnly = false,
 	label,
 }: INightViewProps) {
 	const skyId = useId();
 	const radians = (bearing * Math.PI) / 180;
 	const hullHalf = 30 + Math.abs(Math.sin(radians)) * (HALF_LENGTH - 30);
-	const visible = VESSEL_LIGHTS[vessel].filter((light) =>
-		isVisibleFrom(light, bearing),
+	const visible = vesselLights(vessel, tow).filter(
+		(light) =>
+			isVisibleFrom(light, bearing) &&
+			!(hideTowSignals && vessel === "towing" && TOW_SIGNALS.has(light.kind)),
 	);
 	const mast = VESSELS[vessel].hull === "sail";
 
