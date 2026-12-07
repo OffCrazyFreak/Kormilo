@@ -8,7 +8,7 @@ eInstruktor installs to the home screen or desktop and keeps working without sig
 | --- | --- |
 | Manifest | built by vite-plugin-pwa from `vite.config.ts`, served at `/manifest.webmanifest` |
 | Start page | `/pocetna`, scope `/`, `display: standalone`, `lang: hr`, no orientation lock |
-| Colours | `background_color` navy `#002c78` (matches the iOS launch screens), `theme_color` `#f6fafe` (the app background); the page head has a light and a dark `theme-color` |
+| Colours | `background_color` navy `#002c78` (matches the iOS launch screens), `theme_color` `#04122a` (the dark app background, because an installed app takes the system bar colour from the manifest alone and cannot follow the theme; the page head still has a light and a dark `theme-color`) |
 | Worker source | `src/sw/sw.ts`, type-checked on its own with `tsc -p src/sw` (the DOM and WebWorker types clash, so the root `tsconfig.json` excludes it) |
 | Worker active in | production builds only; `registerType: "prompt"`, so a deploy waits for the learner's "Osvježi" |
 | Page head | `viewport-fit=cover` and `interactive-widget=resizes-content` (as the owner's other app), so `env(safe-area-inset-*)` works; `body` pads the left and right insets for landscape phones |
