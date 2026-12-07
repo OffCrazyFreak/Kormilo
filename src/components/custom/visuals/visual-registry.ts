@@ -99,6 +99,12 @@ export const VISUALS: Record<VisualId, VisualComponent> = {
 				"@/components/custom/visuals/navigation-areas-map/navigation-areas-map"
 			),
 	),
+	"boat-types": lazyVisual(
+		() => import("@/components/custom/visuals/boat-types/boat-types"),
+	),
+	"boat-dimensions": lazyVisual(
+		() => import("@/components/custom/visuals/boat-dimensions/boat-dimensions"),
+	),
 	"knot-steps": lazyVisual(
 		() => import("@/components/custom/visuals/knot-steps/knot-steps"),
 	),

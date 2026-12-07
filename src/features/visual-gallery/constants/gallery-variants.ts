@@ -185,6 +185,22 @@ const BASE_GALLERY: IGalleryVisual[] = [
 		],
 	},
 	{
+		id: "boat-types",
+		title: "Tipovi brodica",
+		variants: [
+			{ type: "pasara" },
+			{ type: "gajeta" },
+			{ type: "guc" },
+			{ type: "leut" },
+			{ type: "batana" },
+		],
+	},
+	{
+		id: "boat-dimensions",
+		title: "Mjere brodice",
+		variants: [{}, { dimension: "duljina" }, { dimension: "gaz" }],
+	},
+	{
 		id: "knot-steps",
 		title: "Uzlovi",
 		variants: [

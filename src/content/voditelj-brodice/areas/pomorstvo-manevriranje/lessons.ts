@@ -37,6 +37,14 @@ const lessons: ILesson[] = [
 				],
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "boat-types",
+				caption:
+					"Tipovi brodica: dodirni tip i usporedi trup sa strane i odozgo",
+				props: { type: "gajeta" },
+			},
+			{
 				type: "text",
 				level: "B",
 				markdown:
@@ -88,6 +96,12 @@ const lessons: ILesson[] = [
 					["Visina", "od kobilice do palube ili ruba boka"],
 					["Gaz", "od kobilice do vodene linije, koliko je brodica uronjena"],
 				],
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "boat-dimensions",
+				caption: "Duljina, širina, visina i gaz na brodici",
 			},
 			{
 				type: "text",

@@ -44,6 +44,8 @@ export type VisualId =
 	| "four-stroke-engine"
 	| "navigation-areas-map"
 	| "knot-steps"
+	| "boat-types"
+	| "boat-dimensions"
 	| "chart-reading"
 	| "chart-dividers";
 
