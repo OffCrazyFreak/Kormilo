@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import CourseLine from "@/components/custom/content/course-line";
 import type { IArea, ILesson } from "@/content/types";
-import CourseLine from "@/features/home/components/course-line";
 
 interface IContinueCardProps {
 	lesson: ILesson;

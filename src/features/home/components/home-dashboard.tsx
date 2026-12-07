@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
+import ContinueCard from "@/components/custom/content/continue-card";
 import OfficeNotesCard from "@/components/custom/exam-settings/office-notes-card";
 import type { ExamLevel } from "@/content/course-types";
 import course from "@/content/voditelj-brodice";
 import { isExamSubjectId } from "@/content/voditelj-brodice/subjects";
-import ContinueCard from "@/features/home/components/continue-card";
 import ExamDateChip from "@/features/home/components/exam-date-chip";
 import ExamPlanCard from "@/features/home/components/exam-plan-card";
 import ReadinessCard from "@/features/home/components/readiness-card";
@@ -17,15 +17,11 @@ import {
 	deckStats,
 } from "@/features/practice/utils/flashcard-deck";
 import { modeQuestionIds } from "@/features/practice/utils/practice-pool";
-import {
-	getArea,
-	getExamOffice,
-	getLesson,
-} from "@/lib/content/course-selectors";
-import { firstUnreadLesson } from "@/lib/content/lesson-order";
+import { getArea, getExamOffice } from "@/lib/content/course-selectors";
 import { areaGroups, subjectGroups } from "@/lib/content/question-groups";
 import { daysBetween, toStudyDay } from "@/lib/dates/study-day";
 import { weakGroups } from "@/lib/progress/accuracy";
+import { continueTarget } from "@/lib/progress/continue-target";
 import { todayActivity } from "@/lib/progress/daily-goal";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import type { IProgressState } from "@/lib/progress/progress-schema";
@@ -37,26 +33,12 @@ interface IHomeDashboardProps {
 	level: ExamLevel;
 }
 
-function continueTarget(progress: IProgressState, level: ExamLevel) {
-	const last = progress.lastLesson
-		? getLesson(course, progress.lastLesson.slug)
-		: undefined;
-
-	if (last && progress.lessonsDone[last.slug] === undefined) {
-		return { lesson: last, percent: progress.lastLesson?.percent ?? 0 };
-	}
-
-	const unread = firstUnreadLesson(course, level, progress.lessonsDone);
-
-	return unread ? { lesson: unread, percent: 0 } : null;
-}
-
 export default function HomeDashboard({
 	progress,
 	level,
 }: IHomeDashboardProps) {
 	const today = toStudyDay(new Date());
-	const target = continueTarget(progress, level);
+	const target = continueTarget(course, progress, level);
 	const daysLeft = progress.examDate
 		? daysBetween(today, progress.examDate)
 		: null;
