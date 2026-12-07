@@ -38,7 +38,7 @@ Turso credentials in `.env.local` do nothing on their own, so `pnpm dev` and `pn
 | `pnpm local:setup` | First start on a fresh clone: `.env.local`, secret and `local.db` |
 | `pnpm build` / `pnpm preview` | Production build into `dist/` and a local preview of it on port 3000 with `DB_MODE=local` unless set |
 | `pnpm check` | Biome, `tsc --noEmit` and `tsc -p src/sw` (the service worker); the gate before every PR and in CI |
-| `pnpm dead-code` / `pnpm code-audit` | Fallow: unused files, exports, types and dependencies, and an audit of what a change adds (complexity, duplication). `.fallowrc.json` skips the shadcn `src/components/ui` folder, the visuals' `fromVisualProps` convention, and adds the manual PWA asset script as an entry point |
+| `pnpm dead-code` / `pnpm code-audit` | Fallow: unused files, exports, types and dependencies, and an audit of what a change adds (complexity, duplication). CI runs `pnpm dead-code` after `pnpm check` and fails the PR on unused code. `.fallowrc.json` skips the shadcn `src/components/ui` folder, the visuals' `fromVisualProps` convention, and adds the manual PWA asset script as an entry point |
 | `pnpm lint` / `pnpm format` | Biome lint alone, or Biome format that writes its fixes |
 | `pnpm db:seed` | Apply the migrations in `drizzle/` to `local.db`; `--demo` adds a demo learner. Refuses any database but a local file |
 | `pnpm db:push` | Apply `src/db/schema/` to the selected database without a migration, for quick local experiments |
