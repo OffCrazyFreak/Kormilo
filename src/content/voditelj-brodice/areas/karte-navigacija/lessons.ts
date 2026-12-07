@@ -251,7 +251,7 @@ const lessons: ILesson[] = [
 				level: "common",
 				title: "Brzina, put i vrijeme",
 				markdown:
-					"Put = brzina x vrijeme.\n\n- 20 NM za 4 sata: brzina je 20 / 4 = **5 čvorova**.\n- 12 NM pri 6 čvorova: vrijeme je 12 / 6 = **2 sata**.\n- 3 sata pri 7 čvorova: put je 3 x 7 = **21 NM**.",
+					"Put = brzina x vrijeme.\n\n- 20 NM za 4 sata: brzina je 20 / 4 = **5 čvorova**.\n- 12 NM pri 4 čvora: vrijeme je 12 / 4 = **3 sata**.\n- 3 sata pri 7 čvorova: put je 3 x 7 = **21 NM**.",
 			},
 			{
 				type: "remember",
@@ -326,7 +326,7 @@ const lessons: ILesson[] = [
 				level: "common",
 				title: "Povratni kurs",
 				markdown:
-					"Do otoka ploviš kursom 045°. Natrag ploviš suprotnim smjerom: 45 + 180 = **225°**. Ako je zbroj veći od 360, oduzmi 360.",
+					"Do otoka ploviš kursom 070°. Natrag ploviš suprotnim smjerom: 70 + 180 = **250°**. Ako je zbroj veći od 360, oduzmi 360.",
 			},
 			{
 				type: "remember",
@@ -387,7 +387,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "S karte na kompas",
 				markdown:
-					"Kp = 090°, varijacija +3° (E), devijacija -2° (W).\n\n1. Km = Kp - varijacija = 90 - 3 = **87°**\n2. Kk = Km - devijacija = 87 - (-2) = **89°**\n\nObrnuto, s kompasa na kartu, zbrajaš: Kp = Kk + devijacija + varijacija.",
+					"Kp = 120°, varijacija +4° (E), devijacija +1° (E).\n\n1. Km = Kp - varijacija = 120 - 4 = **116°**\n2. Kk = Km - devijacija = 116 - 1 = **115°**\n\nObrnuto, s kompasa na kartu, zbrajaš: Kp = Kk + devijacija + varijacija.",
 			},
 			{
 				type: "visual",
@@ -466,7 +466,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Pravilo 45° i 90°",
 				markdown:
-					"Svjetionik je u 10:00 pod pramčanim kutom 45°. U 10:30 je točno po boku (90°). Ploviš 8 čvorova.\n\nZa pola sata prešao si 4 NM. Toliko si udaljen od svjetionika kad je po boku: **4 NM**.",
+					"Svjetionik je u 14:00 pod pramčanim kutom 45°. U 14:20 je točno po boku (90°). Ploviš 9 čvorova.\n\nZa 20 minuta, trećinu sata, prešao si 9 x 1/3 = 3 NM. Toliko si udaljen od svjetionika kad je po boku: **3 NM**.",
 			},
 			{
 				type: "text",
@@ -533,7 +533,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Brzina kroz vodu i preko dna",
 				markdown:
-					"Brzinomjer pokazuje 6 čvorova, a struja ti dolazi u pramac 2 čvora. GPS pokazuje 6 - 2 = **4 čvora** preko dna. Za vrijeme dolaska računaj s brzinom preko dna.",
+					"Brzinomjer pokazuje 7 čvorova, a struja te nosi s krme 2 čvora: GPS pokazuje 7 + 2 = **9 čvorova** preko dna. Kad ti struja dolazi u pramac, oduzimaš je. Za vrijeme dolaska računaj s brzinom preko dna.",
 			},
 			{
 				type: "warning",

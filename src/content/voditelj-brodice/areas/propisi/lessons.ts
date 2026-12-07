@@ -149,7 +149,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Je li ovo brodica?",
 				markdown:
-					"Mali gumenjak dug 2,3 m ima vanbrodski motor od 6 kW. Kraći je od 2,5 m, ali motor ima više od 5 kW, pa je po propisu **brodica**.\n\nPlovilo dugo do 2,5 m smije istovremeno voziti najviše **dvije osobe**.",
+					"Mali gumenjak dug 2 m ima vanbrodski motor od 3 kW. Kraći je od 2,5 m i motor nema više od 5 kW, pa po propisu **nije brodica**.\n\nPlovilo dugo do 2,5 m smije istovremeno voziti najviše **dvije osobe**.",
 			},
 			{
 				type: "remember",

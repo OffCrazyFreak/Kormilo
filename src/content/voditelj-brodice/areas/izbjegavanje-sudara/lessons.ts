@@ -93,7 +93,7 @@ const lessons: ILesson[] = [
 				level: "common",
 				title: "Kako to izgleda noću",
 				markdown:
-					"Vidiš crveno i zeleno bočno svjetlo istovremeno, a iznad njih bijelo jarbolno. Na većem brodu dva jarbolna svjetla su jedno točno iznad drugog. To je susret: skreni udesno.",
+					"Prema tebi dolazi veliki brod: vidiš oba bočna svjetla, crveno i zeleno, i dva bijela jarbolna svjetla jedno točno iznad drugog. Oba bočna svjetla znače da ti brod ide ravno u susret, pa skreni udesno.",
 			},
 			{
 				type: "remember",

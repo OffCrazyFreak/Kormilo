@@ -329,7 +329,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Dva motora",
 				markdown:
-					"Brodica s dva vijka obično ima vijke koji se vrte prema van, pa se izboj poništava. Okret u mjestu udesno: **lijevi motor naprijed, desni krmom**. Ulijevo obrnuto.\n\nNeke brodice imaju i **pramčani potiskivač** (bow thruster), mali vijak u pramcu koji gura pramac lijevo ili desno.",
+					"Brodica s dva vijka obično ima vijke koji se vrte prema van, pa se izboj poništava. Okret u mjestu ulijevo: **desni motor naprijed, lijevi krmom**. Udesno obrnuto.\n\nNeke brodice imaju i **pramčani potiskivač** (bow thruster), mali vijak u pramcu koji gura pramac lijevo ili desno.",
 			},
 			{
 				type: "remember",

@@ -424,7 +424,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "MAYDAY RELAY",
 				markdown:
-					'**MAYDAY RELAY** (mejdej rilej) šalje postaja koja je vidjela ili čula signal pogibelji, a plovilo u nevolji se samo ne može javiti (npr. vidiš crvenu raketu). Poziv ide na kanalu 16, s približnom pozicijom. Ako čuješ MAYDAY koji nitko ne potvrdi u oko 5 minuta, prenesi ga porukom MAYDAY RELAY.\n\n"MAYDAY RELAY, MAYDAY RELAY, MAYDAY RELAY.\n\nOvdje brodica Luna, Luna, Luna, pozivni znak 9A5306.\n\nU 14 sati i 20 minuta vidjeli smo crvenu raketu s padobranom, oko dvije milje zapadno od rta Ploča. Plovilo je nepoznato.\n\nLuna ide prema tom mjestu.\n\nPrijem."',
+					'**MAYDAY RELAY** (mejdej rilej) šalje postaja koja je vidjela ili čula signal pogibelji, a plovilo u nevolji se samo ne može javiti (npr. vidiš plovilo koje tone, a ono nema radio ili ne može poslati poziv). Poziv ide na kanalu 16, s približnom pozicijom. Ako čuješ MAYDAY koji nitko ne potvrdi u oko 5 minuta, prenesi ga porukom MAYDAY RELAY.\n\n"MAYDAY RELAY, MAYDAY RELAY, MAYDAY RELAY.\n\nOvdje brodica Luna, Luna, Luna, pozivni znak 9A5306.\n\nU 14 sati i 20 minuta čuli smo MAYDAY s jedrilice Bura, koja tone oko dvije milje zapadno od rta Ploča. Nitko nije potvrdio poziv.\n\nLuna ide prema tom mjestu.\n\nPrijem."',
 			},
 			{
 				type: "text",

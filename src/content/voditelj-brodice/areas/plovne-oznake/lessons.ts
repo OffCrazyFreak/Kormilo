@@ -390,16 +390,16 @@ const lessons: ILesson[] = [
 			{
 				type: "example",
 				level: "B",
-				title: "Čitamo: B C Bl(4) 10s 21m 15-10M",
+				title: "Čitamo: B C Bl(2) 8s 14m 12-9M",
 				markdown:
-					"- **B C**: svjetlo je bijelo i crveno (u različitim sektorima)\n- **Bl(4)**: bljeska u grupama od četiri\n- **10s**: grupa se ponavlja svakih 10 sekundi\n- **21m**: svjetlo je 21 m iznad mora\n- **15-10M**: bijelo se vidi 15 milja, crveno 10 milja",
+					"- **B C**: svjetlo je bijelo i crveno (u različitim sektorima)\n- **Bl(2)**: bljeska u grupama od dva\n- **8s**: grupa se ponavlja svakih 8 sekundi\n- **14m**: svjetlo je 14 m iznad mora\n- **12-9M**: bijelo se vidi 12 milja, crveno 9 milja",
 			},
 			{
 				type: "visual",
 				level: "B",
 				visual: "light-characteristic-reader",
 				caption: "Upiši ili odaberi zapis svjetla i gledaj kako svijetli.",
-				props: { code: "B C Bl(4) 10s 21m 15-10M", showSectors: true },
+				props: { code: "B C Bl(2) 8s 14m 12-9M", showSectors: true },
 			},
 			{
 				type: "text",
