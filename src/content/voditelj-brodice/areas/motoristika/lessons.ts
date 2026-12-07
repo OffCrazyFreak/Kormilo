@@ -323,7 +323,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Pregrijavanje:** smanji gas i prati temperaturu. Ako voda ne izlazi (nema mlaza) ili temperatura i dalje raste, ugasi motor i potraži uzrok (često je to istrošen impeler ili začepljen usis morske vode).",
+					"**Pregrijavanje:** ako temperatura i dalje raste i nakon što smanjiš gas, ugasi motor i potraži uzrok.",
 			},
 			{
 				type: "warning",
@@ -350,7 +350,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"**Požar u prostoru motora:** ugasi motor, zatvori dovod goriva i otvore (manje zraka, manje vatre), pa gasi aparatom na **CO₂ ili prah**. Gorivo koje gori **nikad ne gasi vodom**, voda ga raznosi i širi vatru.",
+					"**Požar u prostoru motora:** ugasi motor i zatvori dovod goriva, a poklopac ne otvaraj širom. Ostali koraci i sredstva za gašenje su u lekciji Požar na brodici.",
 			},
 			{ type: "check", level: "B", questionId: "motoristika-019" },
 			{ type: "check", level: "B", questionId: "motoristika-022" },
@@ -418,6 +418,12 @@ const lessons: ILesson[] = [
 				],
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "battery-wiring",
+				caption: "Prebaci između serijskog i paralelnog spoja.",
+			},
+			{
 				type: "remember",
 				level: "B",
 				title: "Održavanje",
@@ -472,6 +478,13 @@ const lessons: ILesson[] = [
 				title: "Redoslijed na postaji",
 				markdown:
 					"1. Pristani i **čvrsto veži** brodicu.\n2. **Ugasi motor** i sve uređaje koji mogu iskriti.\n3. **Iskrcaj putnike**, na brodici ostaje samo posada.\n4. **Zabrana pušenja** i otvorenog plamena.\n5. **Aparat za gašenje** stavi u pripravu.\n6. **Zatvori otvore** na palubi da pare ne uđu u unutrašnjost.\n7. Odvedi **statički elektricitet** (kliješta za uzemljenje ili pištolj stalno u dodiru s grlom spremnika).\n8. Toči. Voditelj je cijelo vrijeme **uz mjesto točenja**.\n9. Nakon točenja **provjetri** prostor motora i spremnika ventilatorom.\n10. Tek onda **upali motor** i **ukrcaj putnike**.",
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "fuelling-order",
+				caption:
+					"Slaži redoslijed na postaji: motor i putnici mijenjaju stanje tek na svom koraku.",
 			},
 			{
 				type: "warning",
@@ -563,7 +576,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Balastni tankovi** velikih brodova primaju morsku vodu u jednoj luci i ispuštaju je u drugoj. S tom vodom putuju i strane vrste organizama, zato se balastna voda smije mijenjati i ispuštati samo prema pravilima. Na brodici ti je važnije znati da **otpadni tankovi** imaju svoj ventil i da ga na moru ne otvaraš: sanitarne otpadne vode s brodice ne smiju u more.",
+					"**Balastni tankovi** velikih brodova primaju morsku vodu u jednoj luci i ispuštaju je u drugoj. S tom vodom putuju i strane vrste organizama, zato se balastna voda smije mijenjati i ispuštati samo prema pravilima. Na brodici ti je važnije znati da **otpadni tankovi** imaju svoj ventil koji na moru ne otvaraš.",
 			},
 			{
 				type: "source-note",
