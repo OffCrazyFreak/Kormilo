@@ -26,40 +26,31 @@ const lessons: ILesson[] = [
 			{
 				type: "source-note",
 				level: "common",
-				markdown:
-					"A i B su regije svijeta (u regiji A, pa i na Jadranu, crveno je lijevo), a lateralne i kardinalne su vrste oznaka koje postoje u obje regije.",
+				markdown: "Lateralne i kardinalne su vrste oznaka, a ne regije.",
 			},
 			{
 				type: "table",
 				level: "common",
-				caption: "Vrste oznaka",
-				columns: ["Oznaka", "Boje", "Što kaže"],
+				caption: "Ovdje samo pregled: što ćeš učiti",
+				columns: ["Oznaka", "Gdje ćeš je učiti"],
 				rows: [
-					[
-						"Lateralna",
-						"crvena ili zelena",
-						"lijeva ili desna strana plovnog puta",
-					],
-					[
-						"Kardinalna",
-						"crna i žuta",
-						"na kojoj strani opasnosti je sigurna voda",
-					],
+					["Lateralna", "lekcija Lateralne oznake"],
+					["Kardinalna", "lekcija Kardinalne oznake"],
 					[
 						"Usamljena opasnost",
-						"crna s crvenim pojasom",
-						"mala opasnost, obiđi je na udaljenosti",
+						"lekcija Usamljena opasnost, sigurne vode i posebne oznake",
 					],
 					[
 						"Sigurne vode",
-						"crveno-bijele okomite pruge",
-						"oko oznake je sigurna voda",
+						"lekcija Usamljena opasnost, sigurne vode i posebne oznake",
 					],
-					["Posebna", "žuta", "područje posebne namjene"],
+					[
+						"Posebna",
+						"lekcija Usamljena opasnost, sigurne vode i posebne oznake",
+					],
 					[
 						"Nova opasnost",
-						"plavo-žute okomite pruge",
-						"opasnost koje još nema na kartama",
+						"lekcija Usamljena opasnost, sigurne vode i posebne oznake",
 					],
 				],
 			},
@@ -218,7 +209,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Svjetla** kardinalnih oznaka su uvijek **bijela** i bljeskaju brzo: **Q** (kratki brzi bljeskovi, 50 do 79 u minuti) ili **VQ** (vrlo brzi, 80 do 159 u minuti). Broj bljeskova prati brojčanik sata.",
+					"**Svjetla** kardinalnih oznaka su uvijek **bijela** i bljeskaju brzo (**Q** ili **VQ**, vidi lekciju Svjetionici i karakteristika svjetla). Broj bljeskova prati brojčanik sata.",
 			},
 			{
 				type: "table",
