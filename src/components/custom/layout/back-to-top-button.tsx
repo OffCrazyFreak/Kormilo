@@ -1,5 +1,5 @@
 import { ChevronsUp } from "lucide-react";
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import scrollToTop from "@/lib/scroll-to-top";
 import { cn } from "@/lib/utils";
@@ -9,15 +9,24 @@ const THRESHOLD_PX = 600;
 
 const LABEL = "Natrag na vrh";
 
+/** A fixed bar along the bottom (the tab bar, a question action bar) is marked with data-bottom-bar; the button sits above it. */
+function bottomBarHeight(): number {
+	const bar = document.querySelector("[data-bottom-bar]");
+
+	return bar ? Math.round(bar.getBoundingClientRect().height) : 0;
+}
+
 /** Mounted once in the root, so every page has it; it only shows after a long scroll. */
 export default function BackToTopButton() {
 	const [visible, setVisible] = useState(false);
+	const [barHeight, setBarHeight] = useState(0);
 
 	useEffect(() => {
 		let frame = 0;
 
 		function update() {
 			setVisible(window.scrollY > THRESHOLD_PX);
+			setBarHeight(bottomBarHeight());
 		}
 
 		function onScroll() {
@@ -27,16 +36,26 @@ export default function BackToTopButton() {
 
 		update();
 		window.addEventListener("scroll", onScroll, { passive: true });
+		window.addEventListener("resize", onScroll);
 
 		return () => {
 			cancelAnimationFrame(frame);
 			window.removeEventListener("scroll", onScroll);
+			window.removeEventListener("resize", onScroll);
 		};
 	}, []);
 
 	return (
-		// Click-through, so the hidden button leaves no dead zone in the corner; on phones it sits above the bottom navigation.
-		<div className="pointer-events-none fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-[45] md:right-6 md:bottom-6">
+		// Click-through, so the hidden button leaves no dead zone in the corner. Without a bottom bar it sits near the screen edge.
+		<div
+			style={
+				{
+					"--bar":
+						barHeight > 0 ? `${barHeight}px` : "env(safe-area-inset-bottom)",
+				} as CSSProperties
+			}
+			className="pointer-events-none fixed right-4 bottom-[calc(var(--bar)+1rem)] z-[45] md:right-6 md:bottom-[calc(var(--bar)+1.5rem)]"
+		>
 			<Button
 				type="button"
 				size="icon"
