@@ -33,6 +33,13 @@ const lessons: ILesson[] = [
 			{
 				type: "visual",
 				level: "common",
+				visual: "chart-scale",
+				caption: "Dodirni mjerilo i vidi koliko je 1 cm na karti.",
+				props: { scale: "100000" },
+			},
+			{
+				type: "visual",
+				level: "common",
 				visual: "chart-reading",
 				caption: "Primjer karte: dodirni dio i vidi što znači",
 				props: { view: "colours" },
@@ -81,7 +88,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "common",
 				markdown:
-					"Plavo je plitko more, bijelo je dublje. Gdje točno staje plava boja, ovisi o karti: najčešće je to izobata od 10 m, na nekim kartama 20 m. Zato uvijek čitaj brojeve dubina, ne samo boju.\n\nSlova vrste dna su hrvatska: na hrvatskim kartama Š je šljunak, Šk su školjke, a p je pijesak. Na međunarodnim kartama P znači valutice, a pijesak je S. Hr je hrid, stijena koja strši, a ne vrsta dna.",
+					"Gdje točno staje plava boja, ovisi o karti: najčešće je to izobata od 10 m, na nekim kartama 20 m. Zato uvijek čitaj brojeve dubina, ne samo boju.\n\nSlova vrste dna su hrvatska. Na međunarodnim kartama P znači valutice, a pijesak je S. Hr je hrid, stijena koja strši, a ne vrsta dna.",
 			},
 			{
 				type: "warning",
@@ -555,7 +562,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Radar** mjeri udaljenost i smjer do objekata oko brodice (obale, plovila, plutača), i u mraku i u magli. Najviše vrijedi kad je vidljivost slaba, za izbjegavanje sudara.\n\n**Dubinomjer** mjeri vrijeme puta impulsa do dna i natrag, dijeli ga s dva i množi s brzinom zvuka u vodi, oko 1500 m/s.",
+					"**Radar** najviše vrijedi kad je vidljivost slaba, za izbjegavanje sudara.\n\n**Dubinomjer:** vrijeme puta impulsa podijeli s dva i pomnoži s brzinom zvuka u vodi, oko 1500 m/s.",
 			},
 			{
 				type: "example",
@@ -563,6 +570,13 @@ const lessons: ILesson[] = [
 				title: "Brzina kroz vodu i preko dna",
 				markdown:
 					"Brzinomjer pokazuje 7 čvorova, a struja te nosi s krme 2 čvora: GPS pokazuje 7 + 2 = **9 čvorova** preko dna. Kad ti struja dolazi u pramac, oduzimaš je. Za vrijeme dolaska računaj s brzinom preko dna.",
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "speed-over-ground",
+				caption:
+					"Pomakni struju u pramac, u krmu ili s boka i usporedi log i GPS.",
 			},
 			{
 				type: "warning",
