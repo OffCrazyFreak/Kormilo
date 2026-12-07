@@ -113,10 +113,7 @@ const lessons: ILesson[] = [
 						"Volume",
 						"Pali i gasi uređaj i mijenja glasnoću. Nakon paljenja uređaj je na kanalu 16.",
 					],
-					[
-						"Squelch",
-						"Uklanja šum. Okreni ga samo toliko da šum nestane, nikad do kraja.",
-					],
+					["Squelch", "Uklanja šum. Okreni ga samo toliko da šum nestane."],
 					["Dual watch", "Slušaš kanal 16 i još jedan kanal u isto vrijeme."],
 					["16 (crvena tipka)", "Brzi prelazak na kanal 16."],
 					["1/25 W (L/H)", "Mala ili velika snaga odašiljanja."],
@@ -183,7 +180,14 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					'**Simpleks i dupleks:**\n\n- **Simpleks**: slanje i prijem na istoj frekvenciji. Govori jedan pa drugi, a riječ predaješ s "Prijem" (OVER). Veza brod-brod je uvijek simpleks.\n- **Dupleks**: dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, npr. kanal 23 Split radio (157,150 / 161,750 MHz).\n\nPo ITU Dodatku 18 dupleks su kanali 1 do 5, 7, 18 do 28 (kanali 27 i 28 imaju od 2019. i simpleks inačice 1027 i 1028 za govor), 60 do 66 i 78 do 86; kanali 6, 8 do 17, 67 do 77, 87 i 88 su simpleks.',
+					"**Simpleks i dupleks:**\n\n- **Simpleks**: slanje i prijem na istoj frekvenciji. Govori jedan pa drugi. Veza brod-brod je uvijek simpleks.\n- **Dupleks**: dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, npr. kanal 23 Split radio (157,150 / 161,750 MHz).\n\nPo ITU Dodatku 18 dupleks su kanali 1 do 5, 7, 18 do 28 (kanali 27 i 28 imaju od 2019. i simpleks inačice 1027 i 1028 za govor), 60 do 66 i 78 do 86; kanali 6, 8 do 17, 67 do 77, 87 i 88 su simpleks.",
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-channels",
+				caption:
+					"Traka kanala: raspon, praznina od 29 do 59, kanali 16 i 70, dupleks i simpleks.",
 			},
 			{
 				type: "table",
@@ -226,7 +230,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Obalne radiopostaje (Rijeka radio, Split radio, Dubrovnik radio) emitiraju prognozu na svojim kanalima u objavljenim terminima, tri puta dnevno. Split radio to radi na kanalima 07 i 21 u 06:45, 13:45 i 20:45 po zimskom vremenu (ljeti sat kasnije). Uz to se vremensko izvješće Pomorskog meteorološkog centra za srednji Jadran emitira se svakih desetak minuta na VHF kanalu **67** (preko repetitora na Visu, pod nadzorom Lučke kapetanije Split), na hrvatskom, engleskom, njemačkom i talijanskom.",
+					"Isto kao u poglavlju Meteorologija, lekcija Vremenska prognoza i upozorenja: obalne radiopostaje (Rijeka radio, Split radio, Dubrovnik radio) emitiraju prognozu na svojim kanalima, a za srednji Jadran i na kanalu **67**. Kanale i termine (u UTC) vidi u tablici u toj lekciji.",
 			},
 			{
 				type: "source-note",
@@ -438,12 +442,6 @@ const lessons: ILesson[] = [
 				markdown:
 					"Pogibelj možeš javiti i telefonom: **MRCC Rijeka na 195** ili na **112**.",
 			},
-			{
-				type: "source-note",
-				level: "B",
-				markdown:
-					"MAYDAY šalješ kad prijeti životna opasnost, u pravilu prije napuštanja plovila ili pada osobe u more: kad su osoba ili plovilo u neposrednoj opasnosti, a čovjek u moru jest u njoj.",
-			},
 			{ type: "check", level: "B", questionId: "vhf-radio-019" },
 			{ type: "check", level: "B", questionId: "vhf-radio-022" },
 		],
@@ -494,7 +492,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**PAN PAN** (izgovor: pan pan) šalješ na kanalu 16, svim postajama ili samo jednoj. Redoslijed je kao kod MAYDAY poziva: tri puta signal, ovdje, tri puta ime, pozicija, problem i pomoć koju trebaš. Kad se netko javi, prelazi se na radni kanal.",
+					"**PAN PAN** (izgovor: pan pan) šalješ na kanalu 16, svim postajama ili samo jednoj. Redoslijed je kao kod MAYDAY poziva: tri puta signal, ovdje, tri puta ime, pozicija, problem i pomoć koju trebaš. Kad se netko javi, prelazi se na radni kanal, kao kod pravila jedne minute (lekcija Kanali i služba bdijenja).",
 			},
 			{
 				type: "visual",
@@ -572,7 +570,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Prije nego što pritisneš tipku, **poslušaj** je li kanal slobodan. Govori polako, jasno, kratko. Na jednom kanalu (simpleks) dvije strane ne mogu govoriti u isto vrijeme, zato riječju **Prijem (OVER)** predaješ riječ drugoj strani, a s **Gotovo (OUT)** završavaš razgovor.",
+					"Prije nego što pritisneš tipku, **poslušaj** je li kanal slobodan. Govori polako, jasno, kratko. Riječju **Prijem (OVER)** predaješ riječ drugoj strani i čekaš odgovor (veza je simpleks, vidi lekciju Kanali i služba bdijenja), a razgovor završavaš samo s **Gotovo (OUT)**.",
 			},
 			{
 				type: "visual",
@@ -605,12 +603,6 @@ const lessons: ILesson[] = [
 					"Gotovo (OUT): razgovor je završen.",
 					"Za bliske postaje koristi malu snagu (1 W).",
 				],
-			},
-			{
-				type: "source-note",
-				level: "B",
-				markdown:
-					"U službenom postupku se na kraju kaže samo OUT (gotovo), jer OVER znači da očekuješ odgovor. Razumij razliku između OVER i OUT.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-029" },
 			{ type: "check", level: "B", questionId: "vhf-radio-030" },
@@ -664,7 +656,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Hrvatsko more je područje **A1**, dakle dovoljan je VHF. **DSC** (digitalno selektivno pozivanje) šalje kratku digitalnu poruku na **kanalu 70**. Svaka DSC postaja ima svoj **MMSI** broj (devet znamenki). Vrste DSC poziva:\n\n- **Distress**: pogibelj\n- **Urgency**: žurnost\n- **Safety**: sigurnost\n- **Routine**: obični poziv\n- **Ship's business**: brodski poslovi",
+					"Hrvatsko more je područje **A1**, dakle dovoljan je VHF. **DSC** (digitalno selektivno pozivanje) šalje kratku digitalnu poruku na **kanalu 70**. Svaka DSC postaja ima svoj **MMSI** broj (vidi lekciju Dozvole, pozivni znak i radio dnevnik). Vrste DSC poziva:\n\n- **Distress**: pogibelj\n- **Urgency**: žurnost\n- **Safety**: sigurnost\n- **Routine**: obični poziv\n- **Ship's business**: brodski poslovi",
 			},
 			{
 				type: "example",
