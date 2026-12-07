@@ -78,6 +78,7 @@ To try signed-in screens and sync without Google, run `pnpm local:setup --demo` 
 - `pnpm local:setup` (first start) / `pnpm dev` / `pnpm build` / `pnpm preview`
 - `pnpm db:seed` (`--demo` for a demo learner) / `db:push` / `db:generate` / `db:migrate` / `db:studio`
 - `pnpm check` (Biome and TypeScript) / `pnpm lint` / `pnpm format` (Biome)
+- `pnpm dead-code` / `pnpm code-audit` (Fallow: unused code and what a change adds)
 
 More detail (database switch, hooks, the Netlify dev workaround) is in [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md).
 
