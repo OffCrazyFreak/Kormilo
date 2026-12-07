@@ -62,7 +62,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Jarbolno svjetlo i dva bočna pokrivaju isti luk od 225°. Krmeno pokriva ostatak, 135°. Zajedno daju puni krug, pa iz svakog smjera vidiš barem jedno svjetlo.\n\nGranica je 22,5° iza poprečnice (poprečnica je crta okomita na uzdužnicu plovila, točno na boku). Iza te granice vidiš samo krmeno svjetlo.",
+					"Ta svjetla zajedno daju puni krug, pa iz svakog smjera vidiš barem jedno svjetlo.\n\nGranica je 22,5° iza poprečnice (poprečnica je crta okomita na uzdužnicu plovila, točno na boku). Iza te granice vidiš samo krmeno svjetlo.",
 			},
 			{
 				type: "remember",
@@ -118,7 +118,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Motorno plovilo je svako plovilo koje pokreće motor. To vrijedi i za jedrilicu koja plovi na motor, čak i kad su joj jedra podignuta.\n\nŠto je plovilo dulje, to ima više svjetala.",
+					"Motorno plovilo je svako plovilo koje pokreće motor. Jedrilica na motor je također motorno plovilo, čak i kad su jedra podignuta (vidi lekciju Jedrilice i čamci na vesla).\n\nŠto je plovilo dulje, to ima više svjetala.",
 			},
 			{
 				type: "table",
@@ -207,7 +207,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Jedrilica koja plovi samo na jedra **nema bijelo jarbolno svjetlo**. Nosi bočna svjetla i krmeno.\n\nJedrilica kraća od 20 m smije ta tri svjetla spojiti u jednu **trobojnu svjetiljku** na vrhu jarbola. Tako se bolje vidi preko valova. Dok trobojna gori, druga bočna i krmeno ne smiju gorjeti.",
+					"Jedrilica koja plovi samo na jedra **nema bijelo jarbolno svjetlo**. Njezina svjetla su u tablici ispod.\n\n**Trobojna svjetiljka** na vrhu jarbola spaja bočna svjetla i krmeno u jedno. Tako se bolje vidi preko valova. Dok trobojna gori, druga bočna i krmeno ne smiju gorjeti.",
 			},
 			{
 				type: "table",
@@ -325,7 +325,15 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"**Tegljač** nosi dva jarbolna svjetla u okomici, a tri ako je teglj dulji od 200 m. Uz to ima bočna, krmeno i žuto svjetlo za tegljenje iznad krmenog. Tegljeni objekt nosi bočna i krmeno svjetlo.\n\nUsidreni brod dulji od 100 m mora upaliti i radna svjetla na palubi.",
+					"**Tegljač** nosi dva jarbolna svjetla u okomici, a tri ako je teglj dulji od 200 m. Uz to ima bočna, krmeno i žuto svjetlo za tegljenje (vidi lekciju Vrste svjetala i njihovi sektori). Tegljeni objekt nosi bočna i krmeno svjetlo.\n\nUsidreni brod dulji od 100 m mora upaliti i radna svjetla na palubi.",
+			},
+			{
+				type: "visual",
+				level: "common",
+				visual: "ship-lights-viewer",
+				caption:
+					"Tegljač noću: prebaci duljinu tegla i vidi koliko je jarbolnih svjetala.",
+				props: { vessel: "towing", tow: "long", view: "bow", focus: "special" },
 			},
 			{
 				type: "check",
@@ -480,6 +488,13 @@ const lessons: ILesson[] = [
 				level: "common",
 				markdown:
 					"U uskom kanalu pretjecanje treba dogovoriti. Plovilo straga pita, plovilo ispred odgovara:\n\n- 2 duga i 1 kratki: želim proći s tvoje desne strane.\n- 2 duga i 2 kratka: želim proći s tvoje lijeve strane.\n- dugi, kratki, dugi, kratki: slažem se.\n\nBez pristanka ne pretječeš. Uz sirenu možeš se dogovoriti i preko VHF-a.",
+			},
+			{
+				type: "visual",
+				level: "common",
+				visual: "manoeuvre-signals",
+				caption:
+					"Odaberi što pita plovilo straga i kako odgovara plovilo ispred.",
 			},
 			{
 				type: "remember",
