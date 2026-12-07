@@ -11,9 +11,9 @@ const TIME_FACTOR: Record<Exclude<TimerChoice, "none">, number> = {
 const MINUTE = 60_000;
 
 /** Announced once each, so a screen reader hears the clock without a per-second chatter. */
-export const ANNOUNCED_MINUTES = [10, 5, 1] as const;
+const ANNOUNCED_MINUTES = [10, 5, 1] as const;
 
-export function examMinutes(course: ICourse, level: ExamLevel): number {
+function examMinutes(course: ICourse, level: ExamLevel): number {
 	return course.examFormats[level].minutes;
 }
 

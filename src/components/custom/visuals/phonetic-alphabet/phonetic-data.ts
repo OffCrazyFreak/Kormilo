@@ -76,7 +76,7 @@ const BASE_LETTER: Record<string, string> = {
 	Ž: "Z",
 };
 
-export interface ISpelledSymbol {
+interface ISpelledSymbol {
 	symbol: string;
 	word: ICodeWord | null;
 	hasMark: boolean;

@@ -4,7 +4,7 @@ import {
 	syncProfileSchema,
 } from "@/features/account/utils/sync-schema";
 
-export const SYNC_BASELINE_STORAGE_KEY = "einstruktor:sync-baseline:v1";
+const SYNC_BASELINE_STORAGE_KEY = "einstruktor:sync-baseline:v1";
 
 // What the account held after the last sync from this browser; a difference from it is a change made here.
 const baselineSchema = z.object({
@@ -45,9 +45,7 @@ export function emptyBaseline(userId: string): ISyncBaseline {
 }
 
 // A missing or damaged baseline only means the next sync sends everything again, which the server ignores.
-export function baselineStorage(
-	getStorage: () => Storage | null,
-): IBaselineStorage {
+function baselineStorage(getStorage: () => Storage | null): IBaselineStorage {
 	function storage(): Storage | null {
 		try {
 			return getStorage();

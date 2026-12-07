@@ -2,7 +2,7 @@ export const WAVE_HEADING_IDS = ["bow", "beam", "stern"] as const;
 
 export type WaveHeadingId = (typeof WAVE_HEADING_IDS)[number];
 
-export interface IWaveHeadingCase {
+interface IWaveHeadingCase {
 	name: string;
 	/** Degrees clockwise from the direction the waves come from. */
 	heading: number;

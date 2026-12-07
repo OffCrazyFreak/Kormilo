@@ -28,7 +28,7 @@ interface IProgressStoreOptions {
 	onWriteError?: () => void;
 }
 
-export function createProgressStore(
+function createProgressStore(
 	getStorage: () => Storage | null,
 	{ onWriteError }: IProgressStoreOptions = {},
 ): IProgressStore {

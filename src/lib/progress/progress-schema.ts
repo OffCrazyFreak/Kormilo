@@ -89,7 +89,7 @@ function recordOf<T extends z.ZodType>(value: T) {
 }
 
 // Every field falls back on its own, so one damaged field never wipes the rest of the learner's progress.
-export const progressSchema = z.object({
+const progressSchema = z.object({
 	targetLevel: examLevelSchema.nullable().catch(null),
 	examDate: studyDaySchema.nullable().catch(null),
 	/** Null until the learner answers; a driving licence exempts a B candidate from the first-aid part. */

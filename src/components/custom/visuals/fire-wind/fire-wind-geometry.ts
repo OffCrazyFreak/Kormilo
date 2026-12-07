@@ -4,7 +4,7 @@ export const CENTER = { x: 170, y: 170 };
 const WIND = { x: 0, y: 1 };
 
 export const PLUME_HALF_ANGLE = 32;
-export const PLUME_LENGTH = 115;
+const PLUME_LENGTH = 115;
 
 interface IPoint {
 	x: number;

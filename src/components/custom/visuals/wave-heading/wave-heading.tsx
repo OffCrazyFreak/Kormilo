@@ -15,7 +15,7 @@ import {
 import WaveScene from "@/components/custom/visuals/wave-heading/wave-scene";
 import { cn } from "@/lib/utils";
 
-export interface IWaveHeadingProps {
+interface IWaveHeadingProps {
 	heading?: WaveHeadingId;
 	/** Question media: only boat and waves, with no verdict words. */
 	hideAnswer?: boolean;

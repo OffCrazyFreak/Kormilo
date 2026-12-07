@@ -17,7 +17,7 @@ import {
 
 const MODES = ["explore", "builder", "quiz"] as const;
 
-export interface IDayShapesProps {
+interface IDayShapesProps {
 	/** "builder" asks the learner to hang the shapes; "quiz" shows shapes and asks for the state. */
 	mode?: (typeof MODES)[number];
 	state?: DayState;

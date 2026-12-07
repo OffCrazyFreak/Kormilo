@@ -9,7 +9,7 @@ export type LightKind =
 	| "towing"
 	| "all-round";
 
-export interface IShipLight {
+interface IShipLight {
 	kind: LightKind;
 	color: LightColor;
 	/** -1 at the stern to 1 at the bow. */
@@ -21,7 +21,7 @@ export interface IShipLight {
 }
 
 /** Arc each light shows, clockwise from the bow in degrees (COLREG rule 21): masthead 225, sides 112.5, stern and towing 135. */
-export const SECTORS: Record<LightKind, [number, number]> = {
+const SECTORS: Record<LightKind, [number, number]> = {
 	masthead: [247.5, 112.5],
 	"side-starboard": [0, 112.5],
 	"side-port": [247.5, 360],
@@ -47,7 +47,7 @@ const SIDES = [
 const STERN = light("stern", "white", -0.95, 0.25);
 const UNDERWAY = [...SIDES, STERN];
 
-export const VESSEL_LIGHTS = {
+const VESSEL_LIGHTS = {
 	"power-under-7m": [light("all-round", "white", 0, 0.45)],
 	"power-under-12m": [
 		light("all-round", "white", -0.2, 0.6),

@@ -15,7 +15,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface ICoastDistanceProps {
+interface ICoastDistanceProps {
 	/** Vessel length in metres to start with, 5 to 40. */
 	length?: number;
 	/** Question media: the coast, the zone lines and a boat, with no numbers or slider. */

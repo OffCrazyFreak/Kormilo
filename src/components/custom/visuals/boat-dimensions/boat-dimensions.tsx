@@ -12,7 +12,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IBoatDimensionsProps {
+interface IBoatDimensionsProps {
 	dimension?: DimensionId;
 	/** Question media: only the arrows, with no names or explanation. */
 	hideAnswer?: boolean;

@@ -2,7 +2,7 @@ import { type ComponentType, createElement, lazy } from "react";
 import type { VisualProps } from "@/components/custom/visuals/shared/visual-props";
 import type { VisualId } from "@/content/types";
 
-export type VisualComponent = ComponentType<{ props?: VisualProps }>;
+type VisualComponent = ComponentType<{ props?: VisualProps }>;
 
 interface IVisualModule<P extends object> {
 	default: ComponentType<P>;

@@ -1,25 +1,21 @@
 import type { IProgressState } from "@/lib/progress/progress-schema";
 
-export const LOGIN_NUDGE_TRIGGERS = [
-	"practice-set",
-	"lesson",
-	"exam-result",
-] as const;
+const LOGIN_NUDGE_TRIGGERS = ["practice-set", "lesson", "exam-result"] as const;
 
 export type LoginNudgeTrigger = (typeof LOGIN_NUDGE_TRIGGERS)[number];
 
 /** A dismissed trigger stays quiet this long (UX research section 8). */
-export const QUIET_DAYS = 7;
+const QUIET_DAYS = 7;
 
 /** The sheet opens at most this many times in total, so a learner who keeps saying no is left alone. */
-export const MAX_SHOWINGS = 3;
+const MAX_SHOWINGS = 3;
 
 const DAY_MS = 86_400_000;
 
 // dismissedNudges holds the dismissal time per trigger and, under its own key, how often the sheet was shown.
-export const SHOWINGS_KEY = "login-nudge-showings";
+const SHOWINGS_KEY = "login-nudge-showings";
 
-export function dismissalKey(trigger: LoginNudgeTrigger): string {
+function dismissalKey(trigger: LoginNudgeTrigger): string {
 	return `login-nudge:${trigger}`;
 }
 

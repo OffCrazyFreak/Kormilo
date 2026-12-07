@@ -3,12 +3,12 @@ import { account, session, user, userProfile, verification } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import randomId from "@/lib/random-id";
 
-export const DELETED_USER_NAME = "Obrisani korisnik";
+const DELETED_USER_NAME = "Obrisani korisnik";
 
 const DELETED_EMAIL_DOMAIN = "@deleted.invalid";
 
 // RFC 2606 reserves .invalid, so the placeholder can never receive mail; the random part keeps the unique email index happy.
-export function deletedEmailPlaceholder(): string {
+function deletedEmailPlaceholder(): string {
 	return `obrisan-${randomId()}${DELETED_EMAIL_DOMAIN}`;
 }
 

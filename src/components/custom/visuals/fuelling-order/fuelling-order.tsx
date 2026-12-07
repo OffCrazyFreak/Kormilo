@@ -12,7 +12,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IFuellingOrderProps {
+interface IFuellingOrderProps {
 	/** Set by the frame before the learner answers: the steps show shuffled and unnumbered. */
 	hideAnswer?: boolean;
 }

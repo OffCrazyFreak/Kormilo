@@ -1,7 +1,7 @@
 import type { ExamLevel } from "@/content/course-types";
 import type { ILesson, LessonBlock } from "@/content/types";
 
-export interface IVisibleBlock {
+interface IVisibleBlock {
 	block: LessonBlock;
 	/** True for B-only depth shown to a B learner, so the reader can badge it. */
 	isBOnly: boolean;

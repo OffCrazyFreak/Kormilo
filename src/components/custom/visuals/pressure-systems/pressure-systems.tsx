@@ -18,7 +18,7 @@ import {
 
 const VIEWS = ["map", "trend"] as const;
 
-export interface IPressureSystemsProps {
+interface IPressureSystemsProps {
 	system?: PressureSystem;
 	trend?: PressureTrend;
 	/** Shows only the map or only the barometer curve; both when left out. */

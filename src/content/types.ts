@@ -22,10 +22,10 @@ export type AreaSlug =
 	| "pomorstvo-manevriranje"
 	| "propisi";
 
-export type ContentSource = "original" | "qa-doc";
+type ContentSource = "original" | "qa-doc";
 
 /** Study cards come from the owner's Q&A doc: "qa-doc" has its question and answer, "qa-doc-question" has its question and our answer. */
-export type StudyCardSource = "qa-doc" | "qa-doc-question";
+type StudyCardSource = "qa-doc" | "qa-doc-question";
 
 /** Interactive visuals rendered by the learn feature; props are visual-specific and validated there. */
 export type VisualId =
@@ -109,7 +109,7 @@ export interface ILesson {
 	source: ContentSource;
 }
 
-export type QuestionType = "single" | "multi" | "true-false";
+type QuestionType = "single" | "multi" | "true-false";
 
 export interface IAnswerOption {
 	id: string;

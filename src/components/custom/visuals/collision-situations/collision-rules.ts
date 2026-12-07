@@ -3,7 +3,7 @@ import {
 	normalizeDegrees,
 } from "@/components/custom/visuals/shared/bearing";
 
-export type VesselKind = "power" | "sail";
+type VesselKind = "power" | "sail";
 
 export interface IVesselState {
 	x: number;
@@ -13,7 +13,7 @@ export interface IVesselState {
 	kind: VesselKind;
 }
 
-export type Situation =
+type Situation =
 	| "head-on"
 	| "crossing"
 	| "overtaking"
@@ -21,7 +21,7 @@ export type Situation =
 	| "sail-same-tack"
 	| "power-vs-sail";
 
-export interface IVerdict {
+interface IVerdict {
 	situation: Situation;
 	/** Which vessel keeps clear: the first one passed in, the second, or both. */
 	giveWay: "a" | "b" | "both";
@@ -31,10 +31,7 @@ export interface IVerdict {
 const HEAD_ON_TOLERANCE = 6;
 
 /** Where `target` is as seen from `observer`, in degrees clockwise from the observer's bow. */
-export function relativeBearing(
-	observer: IVesselState,
-	target: IVesselState,
-): number {
+function relativeBearing(observer: IVesselState, target: IVesselState): number {
 	return normalizeDegrees(
 		bearingFrom(target.x - observer.x, target.y - observer.y) -
 			observer.heading,
@@ -47,10 +44,7 @@ function isAbaftTheBeam(relative: number): boolean {
 }
 
 /** Wind on the starboard side means starboard tack (COLREG rule 12). */
-export function tackOf(
-	vessel: IVesselState,
-	windFrom: number,
-): "port" | "starboard" {
+function tackOf(vessel: IVesselState, windFrom: number): "port" | "starboard" {
 	const windSide = normalizeDegrees(windFrom - vessel.heading);
 
 	return windSide > 0 && windSide < 180 ? "starboard" : "port";

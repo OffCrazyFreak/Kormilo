@@ -1,7 +1,7 @@
 import type { IArea, ILesson } from "@/content/types";
 import { absoluteUrl } from "@/lib/seo/site";
 
-export const STATIC_PATHS = ["/", "/ucenje", "/privatnost", "/uvjeti"];
+const STATIC_PATHS = ["/", "/ucenje", "/privatnost", "/uvjeti"];
 
 interface ISitemapContent {
 	areas: Pick<IArea, "slug">[];
@@ -16,7 +16,7 @@ const XML_ENTITIES: Record<string, string> = {
 	"'": "&apos;",
 };
 
-export function escapeXml(value: string): string {
+function escapeXml(value: string): string {
 	return value.replace(
 		/[&<>"']/g,
 		(character) => XML_ENTITIES[character] ?? character,

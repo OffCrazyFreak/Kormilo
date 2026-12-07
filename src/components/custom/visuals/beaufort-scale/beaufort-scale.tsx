@@ -13,7 +13,7 @@ import {
 
 const MODES = ["explore"] as const;
 
-export interface IBeaufortScaleProps {
+interface IBeaufortScaleProps {
 	mode?: (typeof MODES)[number];
 	/** Force to start on, 0 to 12. */
 	value?: number;

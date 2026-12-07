@@ -6,7 +6,7 @@ import {
 	type ServerEnv,
 } from "@/lib/server-env";
 
-export type SignInSettings =
+type SignInSettings =
 	| { available: true; env: ServerEnv }
 	| { available: false; missing: string[] };
 
@@ -15,7 +15,7 @@ type Env = Record<string, string | undefined>;
 let cached: SignInSettings | undefined;
 
 /** Whether sign-in and sync can run; without their settings the anonymous app still serves every page. */
-export function resolveSignInSettings(
+function resolveSignInSettings(
 	env: Env = process.env,
 	isProduction: boolean = isProductionRuntime(),
 ): SignInSettings {

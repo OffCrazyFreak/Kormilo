@@ -18,7 +18,7 @@ import {
 const CERTIFICATES = ["A", "B"] as const;
 const DEFAULT_RINGS = [1, 3, 6, 12, 20];
 
-export interface INavigationAreasMapProps {
+interface INavigationAreasMapProps {
 	highlight?: AreaId;
 	/** Tints every area this certificate covers. */
 	certificate?: (typeof CERTIFICATES)[number];

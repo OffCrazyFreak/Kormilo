@@ -4,9 +4,9 @@ export interface ISessionAnswer {
 	correct: boolean;
 }
 
-export type SessionPhase = "answering" | "checked" | "finished";
+type SessionPhase = "answering" | "checked" | "finished";
 
-export interface IPracticeSessionState {
+interface IPracticeSessionState {
 	questionIds: string[];
 	index: number;
 	/** The options picked for the current question. */
@@ -17,7 +17,7 @@ export interface IPracticeSessionState {
 	deferFeedback: boolean;
 }
 
-export type PracticeSessionAction =
+type PracticeSessionAction =
 	| { type: "select"; selected: string[] }
 	| { type: "check"; correct: boolean }
 	| { type: "next" };
@@ -36,9 +36,7 @@ export function startSession(
 	};
 }
 
-export function currentQuestionId(
-	state: IPracticeSessionState,
-): string | undefined {
+function currentQuestionId(state: IPracticeSessionState): string | undefined {
 	return state.phase === "finished"
 		? undefined
 		: state.questionIds[state.index];

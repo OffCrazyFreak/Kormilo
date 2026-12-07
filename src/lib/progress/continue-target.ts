@@ -4,7 +4,7 @@ import { getLesson } from "@/lib/content/course-selectors";
 import { firstUnreadLesson } from "@/lib/content/lesson-order";
 import type { IProgressState } from "./progress-schema";
 
-export interface IContinueTarget {
+interface IContinueTarget {
 	lesson: ILesson;
 	/** Share of the lesson already read, 0 to 1. */
 	percent: number;

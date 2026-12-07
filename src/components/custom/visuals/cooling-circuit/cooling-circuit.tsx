@@ -17,7 +17,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface ICoolingCircuitProps {
+interface ICoolingCircuitProps {
 	mode?: CoolingMode;
 	/** Question media: the schematic with no labels, names, legend or text. */
 	hideAnswer?: boolean;

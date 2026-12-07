@@ -13,7 +13,7 @@ import {
 } from "@/components/custom/visuals/shared/visual-props";
 import { cn } from "@/lib/utils";
 
-export interface IFirstAidFlowProps {
+interface IFirstAidFlowProps {
 	/** Question media: the flow boxes and questions only, with empty end boxes and no buttons. */
 	hideAnswer?: boolean;
 }

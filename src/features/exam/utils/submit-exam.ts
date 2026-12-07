@@ -32,10 +32,7 @@ export function submitExam(
 }
 
 /** True when the exam has a time limit that has already run out. */
-export function isExpired(
-	session: { endsAt?: number | null },
-	now: number,
-): boolean {
+function isExpired(session: { endsAt?: number | null }, now: number): boolean {
 	return session.endsAt != null && session.endsAt <= now;
 }
 

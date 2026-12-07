@@ -10,7 +10,7 @@ type UnkeyedInline = InlineNode extends infer Node
 		: never
 	: never;
 
-export type BlockNode =
+type BlockNode =
 	| { kind: "paragraph"; key: string; children: InlineNode[] }
 	| {
 			kind: "list";
@@ -34,7 +34,7 @@ const MONTH_PATTERN =
 // Content is ours, but the renderer still refuses script and data URLs so a typo can never become one.
 const SAFE_HREF_PATTERN = /^(?:https?:\/\/|mailto:|\/(?![/\\]|%5c)|#)/i;
 
-export function isSafeHref(href: string): boolean {
+function isSafeHref(href: string): boolean {
 	return SAFE_HREF_PATTERN.test(href);
 }
 
@@ -62,7 +62,7 @@ function readHref(
 	return null;
 }
 
-export function parseInline(text: string, keyPrefix = "i"): InlineNode[] {
+function parseInline(text: string, keyPrefix = "i"): InlineNode[] {
 	const nodes: InlineNode[] = [];
 	let rest = text;
 

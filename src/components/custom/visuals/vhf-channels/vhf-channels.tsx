@@ -8,7 +8,7 @@ import { channelInfo } from "@/components/custom/visuals/vhf-channels/channel-da
 import ChannelLegend from "@/components/custom/visuals/vhf-channels/channel-legend";
 import ChannelStrip from "@/components/custom/visuals/vhf-channels/channel-strip";
 
-export interface IVhfChannelsProps {
+interface IVhfChannelsProps {
 	/** Set by the frame before the learner answers: the strip shows only numbers, with no labels. */
 	hideAnswer?: boolean;
 }

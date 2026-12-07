@@ -12,7 +12,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IBoatTypesProps {
+interface IBoatTypesProps {
 	type?: BoatTypeId;
 	/** Question media: only the hull, with no name or hint. */
 	hideAnswer?: boolean;

@@ -15,7 +15,7 @@ const tursoEnvSchema = z.object({
 		.min(1, { error: "DB_MODE=turso needs TURSO_AUTH_TOKEN" }),
 });
 
-export interface IDbConfig {
+interface IDbConfig {
 	url: string;
 	authToken?: string;
 }

@@ -13,7 +13,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IBatteryWiringProps {
+interface IBatteryWiringProps {
 	wiring?: Wiring;
 	/** Question media: only the wiring of the two batteries, with no toggle and no resulting values. */
 	hideAnswer?: boolean;

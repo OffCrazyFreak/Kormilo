@@ -8,7 +8,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 
-export interface IAdriaticCurrentProps {
+interface IAdriaticCurrentProps {
 	/** Set by the frame before the learner answers: outline and arrows only, with no labels, steps or text. */
 	hideAnswer?: boolean;
 }
