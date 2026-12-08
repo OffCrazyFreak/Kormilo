@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { History, Play } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import type { ExamLevel } from "@/content/course-types";
 import course from "@/content/voditelj-brodice";
@@ -15,7 +15,7 @@ import {
 	type TimerChoice,
 	timerMinutes,
 } from "@/features/exam/utils/exam-timer";
-import { submitIfExpired } from "@/features/exam/utils/submit-exam";
+import { isExpired, submitIfExpired } from "@/features/exam/utils/submit-exam";
 import { track } from "@/lib/analytics/track";
 import { questionsForExam } from "@/lib/content/exam-questions";
 import randomSeed from "@/lib/content/random-seed";
@@ -59,6 +59,7 @@ export default function ExamStartPage() {
 	const [timer, setTimer] = useState<TimerChoice>("standard");
 	const [starting, setStarting] = useState(false);
 	const [confirmingNew, setConfirmingNew] = useState(false);
+	const startButton = useRef<HTMLButtonElement>(null);
 
 	const level = pickedLevel ?? learnerLevel;
 	const running = activeExamSession(progress);
@@ -66,9 +67,7 @@ export default function ExamStartPage() {
 
 	// An exam whose time is up is submitted on start and stays in the history, so only a running one needs a question.
 	function handleStartClick() {
-		const unfinished =
-			running !== undefined &&
-			!(running.endsAt && running.endsAt <= Date.now());
+		const unfinished = running !== undefined && !isExpired(running, Date.now());
 
 		if (unfinished) {
 			setConfirmingNew(true);
@@ -197,6 +196,7 @@ export default function ExamStartPage() {
 						/>
 
 						<Button
+							ref={startButton}
 							type="button"
 							onClick={handleStartClick}
 							disabled={starting}
@@ -216,6 +216,7 @@ export default function ExamStartPage() {
 					answered={answeredCount(running)}
 					total={running.questionIds.length}
 					onConfirm={handleStart}
+					onCloseFocus={() => startButton.current?.focus()}
 				/>
 			)}
 		</main>
