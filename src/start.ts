@@ -17,11 +17,15 @@ const securityHeadersMiddleware = createMiddleware().server(
 // Pages are redirected to the query form the router writes itself; see canonical-search.ts for why.
 const canonicalSearchMiddleware = createMiddleware().server(
 	async ({ next, request }) => {
-		if (
+		const url = new URL(request.url);
+		const isPage =
 			request.method === "GET" &&
-			request.headers.get("accept")?.includes("text/html")
-		) {
-			const canonical = canonicalSearchUrl(new URL(request.url));
+			request.headers.get("accept")?.includes("text/html") &&
+			!url.pathname.startsWith("/api/") &&
+			!url.pathname.startsWith("/_serverFn/");
+
+		if (isPage) {
+			const canonical = canonicalSearchUrl(url);
 
 			if (canonical) {
 				return new Response(null, {
