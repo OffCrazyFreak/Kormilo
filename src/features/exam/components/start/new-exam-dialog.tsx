@@ -31,7 +31,7 @@ export default function NewExamDialog({
 	return (
 		<AlertDialog open={open} onOpenChange={onOpenChange}>
 			<AlertDialogContent
-				className="rounded-[0.9rem] p-5 sm:p-6"
+				className="rounded-[0.9rem] p-4"
 				onCloseAutoFocus={(event) => {
 					event.preventDefault();
 					onCloseFocus();

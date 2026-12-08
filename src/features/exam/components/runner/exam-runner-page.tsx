@@ -29,7 +29,7 @@ function MissingExam({ title, description, action }: IMissingExamProps) {
 				{description}
 			</p>
 
-			<div className="mt-8 flex flex-wrap gap-2.5">
+			<div className="mt-8 flex flex-wrap gap-2">
 				<Button
 					asChild
 					className="h-12 rounded-full px-6 text-[1rem] font-semibold"

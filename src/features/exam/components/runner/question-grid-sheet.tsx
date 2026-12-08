@@ -71,22 +71,22 @@ export default function QuestionGridSheet({
 						Dodirni broj da otvoriš pitanje.
 					</SheetDescription>
 
-					<ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[0.82rem] text-muted-foreground">
-						<li className="inline-flex items-center gap-1.5">
+					<ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[0.82rem] text-muted-foreground">
+						<li className="inline-flex items-center gap-2">
 							<span
 								aria-hidden="true"
 								className="size-4 rounded-[0.3rem] bg-[#0a63b0] dark:bg-[#4cc2ff]"
 							/>
 							Odgovoreno
 						</li>
-						<li className="inline-flex items-center gap-1.5">
+						<li className="inline-flex items-center gap-2">
 							<span
 								aria-hidden="true"
 								className="size-4 rounded-[0.3rem] border-2 border-dashed border-ink/30 dark:border-white/30"
 							/>
 							Bez odgovora
 						</li>
-						<li className="inline-flex items-center gap-1.5">
+						<li className="inline-flex items-center gap-2">
 							<Flag
 								className="size-4 fill-current text-[#c77800] dark:text-[#ffb43c]"
 								aria-hidden="true"
@@ -95,7 +95,7 @@ export default function QuestionGridSheet({
 						</li>
 					</ul>
 
-					<div className="mt-4 space-y-5">
+					<div className="mt-4 space-y-4">
 						{blocks.map((block) => {
 							const answered = block.questions.filter((question) =>
 								isAnswered(question.id),
@@ -157,7 +157,7 @@ export default function QuestionGridSheet({
 					<Button
 						type="button"
 						onClick={onSubmit}
-						className="mt-6 h-12 w-full rounded-full text-[1rem] font-semibold"
+						className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold"
 					>
 						<Send className="size-4" aria-hidden="true" />
 						Predaj ispit

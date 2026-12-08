@@ -148,22 +148,22 @@ export default function ExamStartPage() {
 			</div>
 
 			{!ready ? (
-				<div className="mt-5">
+				<div className="mt-8">
 					<ExamSkeleton />
 				</div>
 			) : (
-				<div className="mt-5 grid gap-4 lg:grid-cols-[1.1fr_1fr] lg:items-start">
+				<div className="mt-8 grid gap-4 lg:grid-cols-[1.1fr_1fr] lg:items-start">
 					<div className="space-y-4">
 						{running && <ResumeCard session={running} />}
 
-						<fieldset className="space-y-2.5">
-							<legend className="mb-2.5 font-serif text-xl">Kategorija</legend>
+						<fieldset className="space-y-3">
+							<legend className="mb-3 font-serif text-xl">Kategorija</legend>
 
 							<RadioGroup
 								aria-label="Kategorija"
 								value={level}
 								onValueChange={handleLevelChange}
-								className="gap-2.5"
+								className="gap-3"
 							>
 								{LEVELS.map((choice) => (
 									<ChoiceCard
@@ -184,14 +184,14 @@ export default function ExamStartPage() {
 							</RadioGroup>
 						</fieldset>
 
-						<fieldset className="space-y-2.5">
-							<legend className="mb-2.5 font-serif text-xl">Vrijeme</legend>
+						<fieldset className="space-y-3">
+							<legend className="mb-3 font-serif text-xl">Vrijeme</legend>
 
 							<RadioGroup
 								aria-label="Vrijeme"
 								value={timer}
 								onValueChange={handleTimerChange}
-								className="gap-2.5"
+								className="gap-3"
 							>
 								{timerChoices.map((choice) => (
 									<ChoiceCard

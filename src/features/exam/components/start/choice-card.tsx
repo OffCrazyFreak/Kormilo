@@ -45,7 +45,7 @@ export default function ChoiceCard({
 
 			<span className="min-w-0">
 				<span className="block font-semibold">{title}</span>
-				<span className="mt-0.5 block text-[0.9rem] leading-snug text-muted-foreground">
+				<span className="mt-1 block text-[0.9rem] leading-snug text-muted-foreground">
 					{detail}
 				</span>
 			</span>
