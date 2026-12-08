@@ -14,6 +14,11 @@ interface IGroupAccuracy {
 	accuracy: number | null;
 }
 
+// Lesson checks come right after the explanation is read, so they are easy and would inflate any score that says how ready the learner is.
+export function measuredAttempts(attempts: readonly IAttempt[]): IAttempt[] {
+	return attempts.filter((attempt) => attempt.mode !== "check");
+}
+
 // A repeat inside the same session comes right after the explanation, so only the first answer per session measures what the learner knows.
 export function firstAttempts(attempts: readonly IAttempt[]): IAttempt[] {
 	const seen = new Set<string>();

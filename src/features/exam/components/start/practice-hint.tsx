@@ -1,7 +1,7 @@
 import { Lightbulb } from "lucide-react";
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import { examPool } from "@/lib/content/exam-questions";
-import { recentAccuracy } from "@/lib/progress/accuracy";
+import { measuredAttempts, recentAccuracy } from "@/lib/progress/accuracy";
 import type { IAttempt } from "@/lib/progress/progress-schema";
 
 interface IPracticeHintProps {
@@ -19,7 +19,7 @@ export default function PracticeHint({
 	attempts,
 }: IPracticeHintProps) {
 	const { accuracy } = recentAccuracy(
-		attempts,
+		measuredAttempts(attempts),
 		examPool(course, level).map((question) => question.id),
 	);
 
