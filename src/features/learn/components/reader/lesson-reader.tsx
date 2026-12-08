@@ -104,7 +104,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 				</p>
 
 				<div className="mt-4 flex flex-wrap items-center gap-2 text-[0.85rem]">
-					<span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1">
+					<span className="inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1">
 						<Clock className="size-3.5" aria-hidden="true" />
 						{lesson.minutes} min
 					</span>
@@ -119,7 +119,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 					<ExemptLessonBadge lessonSlug={lesson.slug} />
 
 					{done && (
-						<span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
+						<span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
 							<CircleCheck className="size-3.5" aria-hidden="true" />
 							Gotovo
 						</span>

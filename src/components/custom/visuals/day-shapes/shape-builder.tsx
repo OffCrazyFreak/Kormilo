@@ -69,14 +69,14 @@ export default function ShapeBuilder() {
 					<button
 						type="button"
 						onClick={() => setStack(stack.slice(0, -1))}
-						className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-ink/20 px-3 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+						className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ink/20 px-3 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
 						<Undo2 className="size-4" aria-hidden /> Makni zadnji
 					</button>
 					<button
 						type="button"
 						onClick={() => setStack([])}
-						className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-ink/20 px-3 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+						className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ink/20 px-3 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
 						<Eraser className="size-4" aria-hidden /> Očisti
 					</button>
