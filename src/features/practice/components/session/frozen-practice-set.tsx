@@ -4,6 +4,7 @@ import course from "@/content/voditelj-brodice";
 import EmptySet from "@/features/practice/components/session/empty-set";
 import PracticeSet from "@/features/practice/components/session/practice-set";
 import { PRACTICE_MODE_INFO } from "@/features/practice/constants/practice-modes";
+import { getQuestions } from "@/lib/content/course-selectors";
 import randomSeed from "@/lib/content/random-seed";
 import { toStudyDay } from "@/lib/dates/study-day";
 import {
@@ -13,6 +14,10 @@ import {
 } from "@/lib/practice/practice-pool";
 import type { IPracticeSearch } from "@/lib/practice/practice-search";
 import type { ISessionAnswer } from "@/lib/practice/practice-session";
+import {
+	practiceSnapshotKey,
+	readPracticeSnapshot,
+} from "@/lib/practice/practice-snapshot";
 import useProgress from "@/lib/progress/use-progress";
 
 interface IFrozenPracticeSetProps {
@@ -32,14 +37,29 @@ export default function FrozenPracticeSet({
 	const { progress, level } = useProgress();
 	const t = useTranslations("practice");
 
-	const [questions] = useState(() =>
-		selectPracticeQuestions(
-			course,
-			{ ...search, level: practiceLevel(level, search.level) },
-			{ progress, today: toStudyDay(new Date()) },
-			randomSeed(),
-			exclusions,
-		),
+	const snapshotKey = practiceSnapshotKey(search);
+
+	// A set left by the back button or a menu link continues with the same questions; it is dropped when a saved question no longer exists.
+	const [resume] = useState(() => {
+		const snapshot = readPracticeSnapshot(snapshotKey);
+		const ids = snapshot?.state.questionIds ?? [];
+		const saved = getQuestions(course, { ids });
+
+		return snapshot && saved.length === ids.length && ids.length > 0
+			? { snapshot, questions: saved }
+			: null;
+	});
+
+	const [questions] = useState(
+		() =>
+			resume?.questions ??
+			selectPracticeQuestions(
+				course,
+				{ ...search, level: practiceLevel(level, search.level) },
+				{ progress, today: toStudyDay(new Date()) },
+				randomSeed(),
+				exclusions,
+			),
 	);
 
 	if (questions.length === 0) {
@@ -56,6 +76,8 @@ export default function FrozenPracticeSet({
 			title={title}
 			questions={questions}
 			deferFeedback={search.feedback === "end"}
+			snapshotKey={snapshotKey}
+			resume={resume?.snapshot ?? null}
 			onAgain={onAgain}
 		/>
 	);

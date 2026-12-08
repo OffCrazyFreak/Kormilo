@@ -24,8 +24,13 @@ import {
 	deckCards,
 	reviewOrder,
 } from "@/lib/practice/flashcard-deck";
+import {
+	flashcardSnapshotKey,
+	readFlashcardSnapshot,
+} from "@/lib/practice/flashcard-snapshot";
 import { gradeCard } from "@/lib/progress/practice/practice-actions";
 import useProgress from "@/lib/progress/use-progress";
+import { clearSnapshot, writeSnapshot } from "@/lib/session/session-snapshot";
 
 interface IOralRoundsProps {
 	deck: DeckId;
@@ -39,18 +44,44 @@ export default function OralRounds({
 	const { progress, level, update } = useProgress();
 	const t = useTranslations("practice");
 
-	const [cards] = useState(() =>
-		reviewOrder(
-			deckCards(course, level, deck, { asAskedOnly }),
-			progress.cardBoxes,
-			toStudyDay(new Date()),
-			getRecurringIds(course),
-		),
+	const snapshotKey = flashcardSnapshotKey(deck, asAskedOnly);
+
+	// Cards left by the back button or a menu link continue in the saved order, minus any card that no longer exists.
+	const [resume] = useState(() => {
+		const snapshot = readFlashcardSnapshot(snapshotKey);
+		const all = deckCards(course, level, deck, { asAskedOnly });
+		const saved = snapshot?.cardIds.flatMap((id) =>
+			all.filter((card) => card.id === id),
+		);
+
+		return snapshot && saved && saved.length === snapshot.cardIds.length
+			? { state: snapshot.state, cards: saved }
+			: null;
+	});
+
+	const [cards] = useState(
+		() =>
+			resume?.cards ??
+			reviewOrder(
+				deckCards(course, level, deck, { asAskedOnly }),
+				progress.cardBoxes,
+				toStudyDay(new Date()),
+				getRecurringIds(course),
+			),
 	);
 
-	const [state, dispatch] = useReducer(flashcardReducer, null, () =>
-		startFlashcards(cards.map((card) => card.id)),
+	const [state, dispatch] = useReducer(
+		flashcardReducer,
+		null,
+		() => resume?.state ?? startFlashcards(cards.map((card) => card.id)),
 	);
+
+	useEffect(() => {
+		writeSnapshot(snapshotKey, {
+			cardIds: cards.map((card) => card.id),
+			state,
+		});
+	}, [snapshotKey, cards, state]);
 
 	const revealedAt = useRef(0);
 	const cardRef = useRef<HTMLElement>(null);
@@ -111,6 +142,7 @@ export default function OralRounds({
 				closeTo="/vjezba/usmeno"
 				closeLabel={t("cards.close")}
 				itemLabel={t("cards.item")}
+				onLeave={() => clearSnapshot(snapshotKey)}
 				position={
 					card ? { current: state.index + 1, total: state.queue.length } : null
 				}
