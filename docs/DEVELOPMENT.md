@@ -31,6 +31,7 @@ A production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLI
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Vite dev server on port 3000; it stops instead of moving to another port when 3000 is taken, because local sign-in expects that URL |
+| `pnpm check` | Biome, the type checks and `scripts/check-spacing.mjs`, which fails on a `gap`, `space-y`, `mt` or `mb` class that is not on the five spacing steps (see Spacing below); `pnpm check:spacing` runs only that one |
 | `pnpm dead-code` / `pnpm code-audit` | Fallow: unused files, exports, types and dependencies, and an audit of what a change adds (complexity, duplication). CI runs `pnpm dead-code` after `pnpm check` and fails the PR on unused code. `.fallowrc.json` skips the shadcn `src/components/ui` folder, the visuals' `fromVisualProps` convention, and adds the manual PWA asset script as an entry point |
 | `pnpm db:push` | Apply `src/db/schema/` to the selected database without a migration, for quick local experiments |
 | `pnpm db:generate` / `pnpm db:migrate` | Write a SQL migration and apply it; Turso gets it only with a deliberate `DB_MODE=turso pnpm db:migrate` |
@@ -53,7 +54,7 @@ Vertical space between things in `gap-*`, `space-y-*`, `mt-*`, `mb-*` and card `
 | 4 | 16 px | selector, drawing and status of a visual, grid columns, card padding (`space-y-4`, `gap-4`, `p-4`) |
 | 8 | 32 px | between page sections, including a page header to its first block (`mt-8`, `space-y-8`, `gap-8`) |
 
-Half steps and the 20 px, 24 px and 40 px values are not used. Layout values that are not a step stay as they are: the page shell (`px-4 sm:px-6 pt-6 lg:pt-10 pb-8`), safe-area calculations, the inside of controls (`px-3 py-1` on a chip) and everything in `src/components/ui/`.
+Half steps and the 20 px, 24 px and 40 px values are not used, and the check script keeps it so for `gap-*`, `space-y-*`, `mt-*` and `mb-*` (padding is not checked). Layout values that are not a step stay as they are: the page shell (`px-4 sm:px-6 pt-6 lg:pt-10 pb-8`), safe-area calculations, the inside of controls (`px-3 py-1` on a chip) and everything in `src/components/ui/`.
 
 ## Tests
 
