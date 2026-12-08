@@ -71,7 +71,7 @@ await (await iconTile(180, { rounded: false, markRatio: 0.62 })).toFile(
 	path.join(icons, "apple-touch-icon-180.png"),
 );
 
-// iOS launch screens: navy, with the mark in the middle, matching background_color.
+// iOS launch screens: brand navy, with the mark in the middle. The manifest background_color is the darker app navy, so these only match it after a rerun with that colour.
 const splash = path.join(ROOT, "public/splash");
 await mkdir(splash, { recursive: true });
 const devices = JSON.parse(
