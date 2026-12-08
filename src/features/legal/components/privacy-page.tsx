@@ -47,7 +47,10 @@ export default function PrivacyPage() {
 					prikazala, da je ne vidiš više puta u istom posjetu. Dok si u računu,
 					preglednik pamti i što je već spremljeno na račun, da šalje samo
 					promjene. Pamti i tvoje ime i adresu Google slike, da se tvoj avatar
-					prikaže odmah pri sljedećem otvaranju; to se briše kad se odjaviš.
+					prikaže odmah pri sljedećem otvaranju; to se briše kad se odjaviš ili
+					obrišeš račun. Ako se sesija završi na drugom uređaju, ostaje do
+					sljedećeg posjeta, pa avatar može nakratko prikazati staro ime i
+					sliku.
 				</p>
 				<p>
 					Taj napredak ne šaljemo nikamo. Obrišeš ga tako da u pregledniku
@@ -84,8 +87,11 @@ export default function PrivacyPage() {
 					prijaviš.
 				</p>
 				<p>
-					Kolačić sesije nužan je da bi prijava radila. Lozinku ne spremamo jer
-					je nema: prijava ide samo preko Googlea.
+					Kolačić sesije nužan je da bi prijava radila. Uz njega stoji drugi
+					kolačić s potpisanom kopijom podataka sesije (ime, e-pošta, adresa
+					slike, IP adresa, vrsta preglednika i oznaka sesije) koja vrijedi
+					najviše 5 minuta, da stranica ne mora svaki put pitati bazu. Lozinku
+					ne spremamo jer je nema: prijava ide samo preko Googlea.
 				</p>
 			</LegalSection>
 

@@ -27,6 +27,15 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 				: {},
 		// A signed copy of the session in a cookie, so the page's "who is signed in" call skips the database; a session revoked elsewhere stays valid here for at most five minutes.
 		session: { cookieCache: { enabled: true, maxAge: 5 * 60 } },
+		// These routes trust the cached cookie and renew it, so a revoked session could keep writing through them; the app only signs in, signs out and reads the session.
+		disabledPaths: [
+			"/update-user",
+			"/update-session",
+			"/link-social",
+			"/unlink-account",
+			"/list-accounts",
+			"/list-sessions",
+		],
 		// tanstackStartCookies MORA biti zadnji plugin.
 		plugins: [tanstackStartCookies()],
 	});
