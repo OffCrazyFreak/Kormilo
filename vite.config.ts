@@ -19,6 +19,8 @@ const pwaPlugins = VitePWA({
 	// The app is rendered on the server, so there is no index.html to precache; the offline page is fetched when the worker installs.
 	injectManifest: {
 		globPatterns: ["assets/**/*.{js,css,woff2}", "favicon.*"],
+		// Croatian is precached; English and German chunks are kept by the worker the first time a visitor loads them.
+		globIgnores: ["assets/messages-en-*", "assets/messages-de-*"],
 		additionalManifestEntries: [
 			{ url: "/offline", revision: Date.now().toString() },
 		],
@@ -166,6 +168,22 @@ function buildServiceWorker(): Plugin {
 
 const config = defineConfig({
 	resolve: { tsconfigPaths: true },
+	build: {
+		rolldownOptions: {
+			output: {
+				// All files of one language become one chunk with a predictable name, which the service worker uses to leave the other languages out of its precache.
+				advancedChunks: {
+					groups: [
+						{
+							test: /src\/messages\//,
+							name: (moduleId) =>
+								`messages-${moduleId.match(/src\/messages\/(\w+)\//)?.[1]}`,
+						},
+					],
+				},
+			},
+		},
+	},
 	plugins: [
 		devtools(),
 		// Netlify's Deno emulator passes a flag newer Deno rejects (netlify/primitives PR 790); we have no edge functions.

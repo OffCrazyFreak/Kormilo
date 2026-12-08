@@ -8,10 +8,12 @@ import {
 } from "workbox-precaching";
 import { registerRoute, setCatchHandler } from "workbox-routing";
 import {
+	CacheFirst,
 	NetworkFirst,
 	NetworkOnly,
 	StaleWhileRevalidate,
 } from "workbox-strategies";
+import { LOCALES, stripLocale } from "../lib/i18n/locales";
 
 declare const self: ServiceWorkerGlobalScope & {
 	__WB_MANIFEST: { url: string; revision: string | null }[];
@@ -21,8 +23,17 @@ const OFFLINE_PAGE_PATH = "/offline";
 const DAY_SECONDS = 24 * 60 * 60;
 const PAGES_CACHE = "pages";
 
-// Signed-in pages carry the viewer's name and email in their HTML, so they are never kept.
+// Signed-in pages carry the viewer's name and email in their HTML, so they are never kept, whatever the language prefix.
 const PRIVATE_PATHS = ["/racun"];
+
+// The chunks of one language each: only Croatian is precached, the others are kept the first time a visitor loads them, so offline works for the languages that were opened.
+const LANGUAGE_CHUNK = /^\/assets\/(messages|content)-/;
+
+function isPrivatePath(pathname: string): boolean {
+	const path = stripLocale(pathname, LOCALES);
+
+	return PRIVATE_PATHS.some((privatePath) => path.startsWith(privatePath));
+}
 
 // Off, so a deploy waits for the reload the app offers and the old worker keeps serving the chunks open tabs ask for.
 self.addEventListener("message", (event) => {
@@ -58,14 +69,21 @@ registerRoute(
 		plugins: [
 			{
 				cacheWillUpdate: async ({ request, response }) =>
-					PRIVATE_PATHS.some((path) =>
-						new URL(request.url).pathname.startsWith(path),
-					)
-						? null
-						: response,
+					isPrivatePath(new URL(request.url).pathname) ? null : response,
 			},
 			new CacheableResponsePlugin({ statuses: [200] }),
 			new ExpirationPlugin({ maxEntries: 40, maxAgeSeconds: 7 * DAY_SECONDS }),
+		],
+	}),
+);
+
+registerRoute(
+	({ url, sameOrigin }) => sameOrigin && LANGUAGE_CHUNK.test(url.pathname),
+	new CacheFirst({
+		cacheName: "language-chunks",
+		plugins: [
+			new CacheableResponsePlugin({ statuses: [200] }),
+			new ExpirationPlugin({ maxEntries: 12, maxAgeSeconds: 30 * DAY_SECONDS }),
 		],
 	}),
 );
