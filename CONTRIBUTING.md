@@ -41,7 +41,8 @@ or code. These guidelines keep the process smooth for everyone.
      in `src/components`, `src/lib` and `src/content`. Reuse existing functions/components before
      writing new ones.
 3. Before opening a PR, verify locally:
-   - `pnpm check` (Biome, types and tests)
+   - `pnpm check` (Biome and types)
+   - `pnpm dead-code` (unused files, exports and dependencies; CI fails on them)
    - `pnpm build` (app builds)
 4. Write concise, descriptive commit messages. The project uses this format:
 
