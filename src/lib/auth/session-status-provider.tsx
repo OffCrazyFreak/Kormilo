@@ -17,7 +17,8 @@ function useViewerState(): ViewerState {
 	const user = session.data?.user;
 	const signedInName = user?.name;
 	const signedInImage = user?.image ?? null;
-	const settled = !session.isPending;
+	// A failed probe says nothing about sign-out, so only a clean answer may clear the remembered viewer.
+	const settled = !session.isPending && !session.error;
 
 	useEffect(() => {
 		if (!settled) {
