@@ -1,6 +1,9 @@
 import { UserRound } from "lucide-react";
 import AccountAvatar from "@/components/custom/app-shell/account-avatar";
 import AccountMenuContent from "@/components/custom/app-shell/account-menu-content";
+import HeaderCircle, {
+	HEADER_CIRCLE_TAP_AREA,
+} from "@/components/custom/app-shell/header-circle";
 import {
 	DropdownMenu,
 	DropdownMenuTrigger,
@@ -8,15 +11,12 @@ import {
 import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 
-const ROUND_BUTTON =
-	"grid size-11 place-items-center overflow-hidden rounded-full border border-ink/20 bg-card text-primary outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:border-white/20";
-
 /** "Prijava" for an anonymous learner, a menu with Račun and Odjava once signed in; nothing while sign-in is off. */
 export default function AccountMenu() {
 	const { googleSignIn, viewer } = useAuthStatus();
 
 	if (viewer.status === "loading") {
-		return <span className="size-11" aria-hidden="true" />;
+		return <span className="size-9" aria-hidden="true" />;
 	}
 
 	if (viewer.status === "anonymous") {
@@ -30,9 +30,11 @@ export default function AccountMenu() {
 				onClick={() => signInWithGoogle()}
 				aria-label="Prijava Googleom"
 				title="Prijava Googleom"
-				className={ROUND_BUTTON}
+				className={HEADER_CIRCLE_TAP_AREA}
 			>
-				<UserRound className="size-5" aria-hidden="true" />
+				<HeaderCircle>
+					<UserRound className="size-3.5" aria-hidden="true" />
+				</HeaderCircle>
 			</button>
 		);
 	}
@@ -43,9 +45,11 @@ export default function AccountMenu() {
 		<DropdownMenu>
 			<DropdownMenuTrigger
 				aria-label={`Račun: ${user.name}`}
-				className={ROUND_BUTTON}
+				className={HEADER_CIRCLE_TAP_AREA}
 			>
-				<AccountAvatar user={user} />
+				<HeaderCircle>
+					<AccountAvatar user={user} />
+				</HeaderCircle>
 			</DropdownMenuTrigger>
 
 			<AccountMenuContent user={user} />
