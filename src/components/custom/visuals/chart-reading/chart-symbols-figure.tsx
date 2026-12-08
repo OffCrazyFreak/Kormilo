@@ -68,7 +68,7 @@ export default function ChartSymbolsFigure({
 			viewBox="0 0 320 190"
 			role="img"
 			aria-label="Primjer karte sa znakovima za kabel, cjevovod i sidrenje"
-			className="block h-auto w-full rounded-[0.6rem] border border-ink/15"
+			className="block h-auto w-full rounded-[0.6rem] border border-ink/15 bg-white"
 		>
 			<rect width="320" height="190" fill={WATER} />
 			<path
