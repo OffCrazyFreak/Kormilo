@@ -203,7 +203,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Slovkati svoje ime",
 		answer:
-			"Kad je veza loša ili je riječ teška, svako slovo zamijeniš riječju iz međunarodne tablice. Nikad izmišljenim riječima.\nA Alfa, B Bravo, C Charlie, D Delta, E Echo, F Foxtrot, G Golf, H Hotel, I India, J Juliett, K Kilo, L Lima, M Mike, N November, O Oscar, P Papa, Q Quebec, R Romeo, S Sierra, T Tango, U Uniform, V Victor, W Whiskey, X X-ray, Y Yankee, Z Zulu.\nSlova Č, Ć, Đ, Š i Ž nema u tablici: sriči osnovno slovo i po potrebi reci da ima kvačicu. Brojke: nada, una, biso, tera, karte, panta, soksi, sete, okto, nove.\nPrimjer: Galeb je Golf, Alfa, Lima, Echo, Bravo. Govori polako i jasno.",
+			"Kad je veza loša ili je riječ teška, svako slovo zamijeniš riječju iz međunarodne tablice. Nikad izmišljenim riječima.\nA Alfa, B Bravo, C Charlie, D Delta, E Echo, F Foxtrot, G Golf, H Hotel, I India, J Juliett, K Kilo, L Lima, M Mike, N November, O Oscar, P Papa, Q Quebec, R Romeo, S Sierra, T Tango, U Uniform, V Victor, W Whiskey, X X-ray, Y Yankee, Z Zulu.\nSlova Č, Ć, Đ, Š i Ž nema u tablici: sriči osnovno slovo i po potrebi reci da ima kvačicu. Brojke: Nadazero, Unaone, Bissotwo, Terrathree, Kartefour, Pantafive, Soxisix, Setteseven, Oktoeight, Novenine (pitanja često pišu samo prvi dio, na primjer nada, una, biso).\nPrimjer: Galeb je Golf, Alfa, Lima, Echo, Bravo. Govori polako i jasno.",
 		ref: "Vježba 19",
 		source: "qa-doc-question",
 	},

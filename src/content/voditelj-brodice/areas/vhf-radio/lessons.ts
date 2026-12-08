@@ -257,7 +257,7 @@ const lessons: ILesson[] = [
 		order: 4,
 		title: "Sricanje slova i brojeva",
 		summary:
-			"Međunarodna tablica sricanja: slova i brojke kako ih piše ITU i kako se izgovaraju.",
+			"Međunarodna tablica sricanja: slova i brojke kako ih piše ITU, uz izgovor slova.",
 		level: "B",
 		minutes: 8,
 		blocks: [
@@ -331,7 +331,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Primjer: brodica Galeb, pozivni znak 9A2817",
 				markdown:
-					"**Galeb:** Golf, Alfa, Lima, Echo, Bravo.\n\n**9A2817:** Novenine, Alfa, Bissotwo, Oktoeight, Unaone, Setteseven.\n\nSvaku brojku izgovori kodnom riječi, cijelu, kako je u tablici. Pitanja na ispitu često pišu samo prvi dio riječi (nove, biso, okto, una, sete). Važno je da govoriš polako i jasno.",
+					"**Galeb:** Golf, Alfa, Lima, Echo, Bravo.\n\n**9A2817:** Novenine, Alfa, Bissotwo, Oktoeight, Unaone, Setteseven.\n\nSvaku brojku izgovori kodnom riječi, cijelu, kako je u tablici. Pitanja na ispitu često pišu samo prvi dio riječi (nada, una, biso, tera, karte, panta, soksi, sete, okto, nove). Važno je da govoriš polako i jasno.",
 			},
 			{
 				type: "remember",
