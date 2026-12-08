@@ -176,8 +176,11 @@ const config = defineConfig({
 					groups: [
 						{
 							test: /src\/messages\//,
-							name: (moduleId) =>
-								`messages-${moduleId.match(/src\/messages\/(\w+)\//)?.[1]}`,
+							name: (moduleId) => {
+								const locale = moduleId.match(/src\/messages\/([\w-]+)\//)?.[1];
+
+								return locale ? `messages-${locale}` : null;
+							},
 						},
 					],
 				},

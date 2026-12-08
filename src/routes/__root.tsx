@@ -17,7 +17,7 @@ import AnalyticsBridge from "@/lib/analytics/analytics-bridge";
 import { authConfigQueryOptions } from "@/lib/auth/auth-config.functions";
 import AuthStatusProvider from "@/lib/auth/auth-status-provider";
 import loadMessages from "@/lib/i18n/load-messages";
-import type { Locale } from "@/lib/i18n/locales";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/locales";
 import { iosStartupImages } from "@/lib/pwa/ios-startup-images";
 import appCss from "@/styles.css?url";
 
@@ -121,7 +121,12 @@ function ignoreTransitionAborts() {
 function RootDocument({ children }: IRootDocumentProps) {
 	useEffect(ignoreTransitionAborts, []);
 
-	const { locale, messages } = Route.useLoaderData();
+	// Undefined when the root loader failed: the shell then still renders, in Croatian, around the error page.
+	const loaderData = Route.useLoaderData() as
+		| { locale: Locale; messages: Record<string, unknown> }
+		| undefined;
+	const locale = loaderData?.locale ?? DEFAULT_LOCALE;
+	const messages = loaderData?.messages ?? {};
 
 	return (
 		<html lang={locale} suppressHydrationWarning>
