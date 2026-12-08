@@ -292,13 +292,13 @@ const questions: IQuestion[] = [
 		type: "single",
 		prompt: "Kako se sriče ime otoka HVAR?",
 		options: [
-			{ id: "a", text: "Hotel, Viktor, Alfa, Romio", correct: true },
-			{ id: "b", text: "Hotel, Viski, Alfa, Romio", correct: false },
-			{ id: "c", text: "Hotel, Viktor, Alfa, Radio", correct: false },
-			{ id: "d", text: "Havana, Viktor, Amerika, Roma", correct: false },
+			{ id: "a", text: "Hotel, Victor, Alfa, Romeo", correct: true },
+			{ id: "b", text: "Hotel, Whiskey, Alfa, Romeo", correct: false },
+			{ id: "c", text: "Hotel, Victor, Alfa, Radio", correct: false },
+			{ id: "d", text: "Havana, Victor, Amerika, Roma", correct: false },
 		],
 		explanation:
-			"H je Hotel, V Viktor, A Alfa, R Romio (Romeo). Viski je slovo W, a Radio i imena gradova nisu u tablici.",
+			"H je Hotel, V Victor, A Alfa, R Romeo. Whiskey je slovo W, a Radio i imena gradova nisu u tablici.",
 		ruleRef: "ITU Radijski propisi, Dodatak 14 (tablica sricanja)",
 		difficulty: 1,
 		source: "original",

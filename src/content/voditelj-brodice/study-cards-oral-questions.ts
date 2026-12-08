@@ -131,7 +131,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"MAYDAY šalješ samo kad su ljudi ili plovilo u neposrednoj životnoj opasnosti, na primjer kad čovjek padne u more i ne možeš ga odmah izvući. Kanal 16, snaga 25 W, odluku donosi voditelj.\nRedom: 1. MAYDAY triput. 2. Ovdje i triput ime brodice, pa pozivni znak. 3. MAYDAY i jednom ime i pozivni znak. 4. Pozicija. 5. Vrsta opasnosti. 6. Vrsta pomoći koju trebaš. 7. Broj osoba i ostale važne informacije. 8. Prijem (OVER).\nMožeš ga javiti i telefonom: MRCC Rijeka 195 ili 112. Ako imaš DSC, prvo pritisni crvenu tipku DISTRESS, pa odmah MAYDAY glasom na kanalu 16.\nMAYDAY RELAY šalješ kad primijetiš tuđu pogibelj, a plovilo u nevolji se samo ne može javiti. Dok traje akcija, postaja koja je vodi traži tišinu s SEELONCE MAYDAY, a ukida je s SEELONCE FEENEE.\nPrimjer: MAYDAY, MAYDAY, MAYDAY. Ovdje brodica Galeb, Galeb, Galeb, pozivni znak Nove Najn Alfa Biso Tu Okto Eit Una Uan Sete Seven. MAYDAY, brodica Galeb, 9A2817. Pozicija 43 stupnja 20 minuta sjever, 016 stupnjeva 18 minuta istok. Požar u prostoru motora, ne možemo ga ugasiti. Trebamo hitnu pomoć. Na brodici su četiri osobe. Prijem.",
 		correction:
-			"Čovjek u moru: ako ga ne možeš odmah izvući ili mu prijeti opasnost po život, javi MAYDAY. PAN PAN je kad je osoba spašena ili je stanje pod kontrolom. Ako se pogorša, prijeđi na MAYDAY.",
+			"Čovjek u moru: ako ga izgubiš iz vida ili ga ne možeš izvući, odmah javi MAYDAY na kanalu 16 ili nazovi 195 (MRCC Rijeka).",
 		ref: "Usmeni 12",
 		source: "qa-doc-question",
 	},
