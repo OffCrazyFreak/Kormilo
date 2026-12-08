@@ -46,7 +46,8 @@ export default function PrivacyPage() {
 					U sessionStorage bilježimo samo je li ti se ponuda za prijavu već
 					prikazala, da je ne vidiš više puta u istom posjetu. Dok si u računu,
 					preglednik pamti i što je već spremljeno na račun, da šalje samo
-					promjene.
+					promjene. Pamti i tvoje ime i adresu Google slike, da se tvoj avatar
+					prikaže odmah pri sljedećem otvaranju; to se briše kad se odjaviš.
 				</p>
 				<p>
 					Taj napredak ne šaljemo nikamo. Obrišeš ga tako da u pregledniku
