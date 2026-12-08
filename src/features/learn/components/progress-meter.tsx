@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Progress } from "@/components/ui/progress";
 
 interface IProgressMeterProps {
 	done: number;
@@ -17,24 +18,20 @@ export default function ProgressMeter({
 }: IProgressMeterProps) {
 	const shown = ready ? done : 0;
 	const share = total === 0 ? 0 : shown / total;
+	const text = `${shown} od ${total} lekcija`;
 
 	return (
 		<div>
-			<div
-				aria-hidden="true"
-				className="h-1.5 overflow-hidden rounded-full bg-tint dark:bg-accent"
-			>
-				<div
-					className="h-full rounded-full bg-[#00aef3] transition-[width] duration-500"
-					style={{ width: `${share * 100}%` }}
-				/>
-			</div>
+			<Progress
+				value={share * 100}
+				aria-label={text}
+				className="h-1.5 bg-tint dark:bg-accent"
+				indicatorClassName="rounded-full bg-[#00aef3] transition-transform duration-500"
+			/>
 
 			<div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-				<p className="text-[0.8rem] text-muted-foreground">
-					<span className={ready ? undefined : "invisible"}>
-						{shown} od {total} lekcija
-					</span>
+				<p aria-hidden="true" className="text-[0.8rem] text-muted-foreground">
+					<span className={ready ? undefined : "invisible"}>{text}</span>
 				</p>
 
 				{badge}
