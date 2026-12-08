@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Flag, X } from "lucide-react";
+import TopBarIconButton from "@/components/custom/layout/top-bar-icon-button";
 import ExamClock from "@/features/exam/components/runner/exam-clock";
 import type { IExamBlock } from "@/features/exam/utils/exam-blocks";
 import { cn } from "@/lib/utils";
@@ -16,9 +17,6 @@ interface IExamTopBarProps {
 	answeredPerBlock: number[];
 }
 
-const ICON_BUTTON_CLASS =
-	"grid size-11 shrink-0 place-items-center rounded-full outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/60";
-
 export default function ExamTopBar({
 	blocks,
 	block,
@@ -32,13 +30,14 @@ export default function ExamTopBar({
 	return (
 		<header className="sticky top-0 z-40 border-b border-border bg-background/92 pt-[env(safe-area-inset-top)] backdrop-blur-md">
 			<div className="mx-auto flex h-14 max-w-4xl items-center gap-1.5 px-2 sm:gap-2 sm:px-4">
-				<Link
-					to="/ispit"
-					aria-label="Izađi iz ispita, odgovori ostaju spremljeni"
-					className={cn(ICON_BUTTON_CLASS, "text-primary")}
-				>
-					<X className="size-6" aria-hidden="true" />
-				</Link>
+				<TopBarIconButton asChild>
+					<Link
+						to="/ispit"
+						aria-label="Izađi iz ispita, odgovori ostaju spremljeni"
+					>
+						<X className="size-6 text-primary" aria-hidden="true" />
+					</Link>
+				</TopBarIconButton>
 
 				<div className="min-w-0 flex-1 leading-tight">
 					<p className="font-mono text-[0.9rem] font-semibold tabular-nums">
@@ -51,23 +50,22 @@ export default function ExamTopBar({
 
 				<ExamClock remaining={remaining} />
 
-				<button
+				<TopBarIconButton
 					type="button"
 					onClick={onToggleFlag}
 					aria-pressed={flagged}
 					aria-label="Označi pitanje za kasnije"
-					className={cn(
-						ICON_BUTTON_CLASS,
-						flagged
-							? "text-[#c77800] dark:text-[#ffb43c]"
-							: "text-muted-foreground",
-					)}
 				>
 					<Flag
-						className={cn("size-5", flagged && "fill-current")}
+						className={cn(
+							"size-5",
+							flagged
+								? "fill-current text-[#c77800] dark:text-[#ffb43c]"
+								: "text-muted-foreground",
+						)}
 						aria-hidden="true"
 					/>
-				</button>
+				</TopBarIconButton>
 			</div>
 
 			<div aria-hidden="true" className="flex h-1 gap-0.5">
