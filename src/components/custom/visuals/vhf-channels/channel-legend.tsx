@@ -1,11 +1,17 @@
 const ITEMS = [
-	{ label: "Dupleks", swatch: "border-[#0a63b0] bg-[#0a63b0]" },
-	{ label: "Simpleks", swatch: "border-ink/35 bg-white" },
+	{
+		label: "Dupleks",
+		swatch: "border-[#0a63b0] bg-[#0a63b0] dark:border-ocean",
+	},
+	{ label: "Simpleks", swatch: "force-light border-ink/35 bg-white" },
 	{
 		label: "16: pogibelj, sigurnost, pozivanje",
 		swatch: "border-[#ffb43c] bg-[#ffb43c]",
 	},
-	{ label: "70: samo DSC", swatch: "border-[#04142e] bg-[#04142e]" },
+	{
+		label: "70: samo DSC",
+		swatch: "border-[#04142e] bg-[#04142e] dark:border-ink/60",
+	},
 ];
 
 export default function ChannelLegend() {

@@ -40,7 +40,7 @@ export default function FirstAidCard({ step }: IFirstAidCardProps) {
 			)}
 
 			{drowned && (
-				<p className="rounded-xl bg-white p-2 font-semibold">
+				<p className="rounded-xl bg-white p-2 font-semibold dark:bg-paper">
 					{DROWNING_FIRST}
 				</p>
 			)}

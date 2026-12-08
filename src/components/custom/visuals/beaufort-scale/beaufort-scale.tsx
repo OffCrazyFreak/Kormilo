@@ -88,7 +88,7 @@ export default function BeaufortScale({
 
 				<p className="text-[0.92rem] leading-relaxed">{level.sea}</p>
 				<p
-					className="rounded-xl bg-[#ffe89a]/60 p-2.5 text-[0.9rem] leading-relaxed"
+					className="rounded-xl bg-[#ffe89a]/60 p-2.5 text-[0.9rem] leading-relaxed dark:bg-amber-400/15 dark:text-amber-200"
 					aria-live="polite"
 				>
 					<span className="font-semibold">Za malu brodicu: </span>

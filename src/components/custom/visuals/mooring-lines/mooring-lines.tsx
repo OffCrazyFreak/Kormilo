@@ -59,7 +59,7 @@ export default function MooringLines({
 						<li key={item.name} className="flex items-start gap-2">
 							<span
 								aria-hidden="true"
-								className="mt-2 h-1.5 w-5 shrink-0 rounded-full"
+								className="mt-2 h-1.5 w-5 shrink-0 rounded-full dark:ring-1 dark:ring-ink/70"
 								style={{ backgroundColor: item.color }}
 							/>
 							<span>

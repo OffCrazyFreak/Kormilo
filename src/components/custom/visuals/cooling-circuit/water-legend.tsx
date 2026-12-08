@@ -12,7 +12,7 @@ function Swatch({ color, label }: { color: string; label: string }) {
 		<span className="inline-flex items-center gap-1.5">
 			<span
 				aria-hidden
-				className="size-3 rounded-full"
+				className="size-3 rounded-full dark:ring-1 dark:ring-ink/70"
 				style={{ backgroundColor: color }}
 			/>
 			{label}
