@@ -48,7 +48,7 @@ export default function WindCard({ wind: id, showSigns }: IWindCardProps) {
 				</div>
 			)}
 			{wind.advice && (
-				<p className="rounded-xl bg-[#ffe89a]/60 p-2 font-medium">
+				<p className="rounded-xl bg-[#ffe89a]/60 p-2 font-medium dark:bg-amber-400/15 dark:text-amber-200">
 					{wind.advice}
 				</p>
 			)}

@@ -5,10 +5,10 @@ import {
 import { cn } from "@/lib/utils";
 
 const KIND_STYLE: Record<ChannelKind, string> = {
-	duplex: "border-[#0a63b0] bg-[#0a63b0] text-white",
-	simplex: "border-ink/35 bg-white text-ink",
+	duplex: "border-[#0a63b0] bg-[#0a63b0] text-white dark:border-ocean",
+	simplex: "force-light border-ink/35 bg-white text-ink",
 	distress: "border-[#ffb43c] bg-[#ffb43c] font-bold text-[#04142e]",
-	dsc: "border-[#04142e] bg-[#04142e] font-bold text-[#ffb43c]",
+	dsc: "border-[#04142e] bg-[#04142e] font-bold text-[#ffb43c] dark:border-ink/60",
 };
 
 interface IChannelChipProps {

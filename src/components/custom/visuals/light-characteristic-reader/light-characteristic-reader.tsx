@@ -183,7 +183,7 @@ export default function LightCharacteristicReader({
 							</li>
 						))}
 					{light.colors.length > 1 && light.rhythm !== "alternating" && (
-						<li className="rounded-xl bg-[#ffe89a]/50 p-2.5 text-[0.88rem] leading-snug">
+						<li className="rounded-xl bg-[#ffe89a]/50 p-2.5 text-[0.88rem] leading-snug dark:bg-amber-400/15 dark:text-amber-200">
 							Više boja znači sektore: iz različitih smjerova vidiš drugu boju.
 							Ritam je isti u svakom sektoru.
 						</li>

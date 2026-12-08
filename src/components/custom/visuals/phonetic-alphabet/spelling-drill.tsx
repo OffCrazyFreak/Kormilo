@@ -74,7 +74,7 @@ export default function SpellingDrill({ words }: ISpellingDrillProps) {
 							position < done.length
 								? "border-[#14a05a] bg-[#14a05a]/10"
 								: position === done.length
-									? "border-[#ffb43c] bg-[#ffe89a]/50"
+									? "border-[#ffb43c] bg-[#ffe89a]/50 dark:bg-amber-400/15 dark:text-amber-200"
 									: "border-ink/10",
 						)}
 					>

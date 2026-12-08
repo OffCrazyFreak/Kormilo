@@ -148,7 +148,7 @@ export default function CompassCourseCalculator({
 								<dt>Kk = Km - dev</dt>
 								<dd className="m-0">
 									{Math.round(magnetic * 10) / 10} - ({deviationValue}) ={" "}
-									<strong className="text-[#b02a22]">
+									<strong className="text-[#b02a22] dark:text-red-300">
 										{formatCourse(compass)}
 									</strong>
 								</dd>

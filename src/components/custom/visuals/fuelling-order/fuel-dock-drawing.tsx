@@ -5,7 +5,7 @@ export default function FuelDockDrawing() {
 			viewBox="0 0 360 200"
 			role="img"
 			aria-label="Brodica vezana uz benzinsku postaju s crpkom za gorivo"
-			className="block h-auto w-full max-w-md"
+			className="block h-auto w-full max-w-md dark:rounded-2xl dark:bg-[#f6fafe]"
 		>
 			<rect x="0" y="120" width="360" height="80" fill="#cfe8fb" />
 			<path
