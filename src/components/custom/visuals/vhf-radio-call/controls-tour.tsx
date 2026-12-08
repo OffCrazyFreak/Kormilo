@@ -43,7 +43,7 @@ export default function ControlsTour() {
 				<p className="font-serif text-lg">{info.name}</p>
 				<p className="text-[0.92rem] leading-relaxed">{info.what}</p>
 				{squelchTooHigh && (
-					<p className="text-[0.9rem] font-semibold text-[#b02a22]">
+					<p className="text-[0.9rem] font-semibold text-[#b02a22] dark:text-red-300">
 						Squelch je skoro do kraja: slabi pozivi u pogibelji se više ne čuju.
 					</p>
 				)}

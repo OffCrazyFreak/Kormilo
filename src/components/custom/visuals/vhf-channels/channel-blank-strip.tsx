@@ -15,7 +15,7 @@ export default function ChannelBlankStrip() {
 								{row.map((channel) => (
 									<span
 										key={channel}
-										className="flex min-h-11 items-center justify-center rounded-lg border border-ink/35 bg-white font-mono text-[0.8rem]"
+										className="flex min-h-11 items-center justify-center rounded-lg border border-ink/35 bg-white font-mono text-[0.8rem] dark:bg-paper"
 									>
 										{channel}
 									</span>

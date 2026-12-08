@@ -96,7 +96,7 @@ export default function FireWind({
 							{...HEADING_RANGE}
 							value={turn}
 							onChange={(event) => setTurn(Number(event.target.value))}
-							className="h-11 w-full accent-[#0a63b0]"
+							className="h-11 w-full accent-ocean"
 						/>
 					</label>
 					<p

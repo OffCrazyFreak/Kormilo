@@ -56,7 +56,7 @@ export default function ShapeBuilder() {
 							onClick={() => add(shape)}
 							disabled={stack.length >= MAX_SHAPES}
 							aria-label={`Dodaj: ${SHAPE_NAMES[shape]}`}
-							className="flex h-14 items-center justify-center rounded-2xl border border-ink/15 bg-paper outline-none hover:border-[#00aef3] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:opacity-40"
+							className="force-light flex h-14 items-center justify-center rounded-2xl border border-ink/15 bg-paper outline-none hover:border-[#00aef3] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:opacity-40"
 						>
 							<svg viewBox="0 0 40 40" className="size-9" aria-hidden="true">
 								<DayShapeIcon shape={shape} x={20} y={20} />

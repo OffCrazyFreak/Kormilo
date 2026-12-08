@@ -53,7 +53,7 @@ export default function MaestralDay() {
 					y1="90"
 					x2="290"
 					y2="90"
-					stroke={PALETTE.navy}
+					className="stroke-ink"
 					strokeOpacity="0.3"
 				/>
 				{[6, 9, 12, 15, 18, 21].map((h) => (
@@ -64,7 +64,7 @@ export default function MaestralDay() {
 						textAnchor="middle"
 						fontSize="9"
 						fontFamily="var(--font-mono)"
-						fill={PALETTE.navy}
+						className="fill-ink"
 					>
 						{h}h
 					</text>
