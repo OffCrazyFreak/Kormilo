@@ -515,7 +515,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Dobra vijest prvo: ako imaš **vozačku dozvolu** (ili drugi dokaz o položenoj prvoj pomoći), prvu pomoć na ispitu za B **ne polažeš** (vidi Lekciju 0: Kako do dozvole).\n\nNa brodici ti znanje ipak treba, jer je pomoć daleko.",
+					"Dobra vijest prvo: ako imaš **vozačku dozvolu** (ili drugi dokaz o položenoj prvoj pomoći), prvu pomoć na ispitu za B **ne polažeš** (vidi lekciju Kako do dozvole).\n\nNa brodici ti znanje ipak treba, jer je pomoć daleko.",
 			},
 			{
 				type: "table",
