@@ -77,7 +77,7 @@ export default function OralDecks() {
 				naglas. Pročitaj pitanje, odgovori, pa otkrij odgovor i reci znaš li ga.
 			</p>
 
-			<div className="mt-5">
+			<div className="mt-8">
 				<SwitchRow
 					title="Samo izvorna pitanja"
 					description="Skriva pitanja koja smo preformulirali iz naslova tema i ostavlja ona koja su već pitanja."
@@ -92,7 +92,7 @@ export default function OralDecks() {
 				/>
 			</div>
 
-			<ul className="mt-6 space-y-2.5">
+			<ul className="mt-4 space-y-3">
 				{decks.map(({ deck, stats }) => (
 					<li key={deck}>
 						<Link

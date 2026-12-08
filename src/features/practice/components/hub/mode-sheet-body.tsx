@@ -68,7 +68,7 @@ export default function ModeSheetBody({
 			<SheetTitle className="pr-10 font-serif text-xl">{info.title}</SheetTitle>
 			<SheetDescription className="mt-1">{info.description}</SheetDescription>
 
-			<div className="mt-5 space-y-5">
+			<div className="mt-4 space-y-4">
 				{needsArea && (
 					<AreaChoiceList
 						choices={areaChoices}
@@ -112,7 +112,7 @@ export default function ModeSheetBody({
 						<span className="block text-[0.95rem] font-semibold">
 							Odgovori na kraju serije
 						</span>
-						<span className="mt-0.5 block text-[0.85rem] leading-snug text-muted-foreground">
+						<span className="mt-1 block text-[0.85rem] leading-snug text-muted-foreground">
 							Točno i netočno vidiš tek na kraju, kao na našem probnom ispitu.
 						</span>
 					</label>
@@ -125,7 +125,7 @@ export default function ModeSheetBody({
 				</div>
 			</div>
 
-			<div className="sticky z-20 -bottom-[calc(1.25rem+env(safe-area-inset-bottom))] -mx-5 mt-6 -mb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-border bg-background px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+			<div className="sticky z-20 -bottom-[calc(1.25rem+env(safe-area-inset-bottom))] -mx-5 mt-4 -mb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-border bg-background px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
 				<Button
 					asChild={canStart}
 					disabled={!canStart}

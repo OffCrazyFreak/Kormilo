@@ -21,7 +21,7 @@ export default function CheatSheetLesson({ lesson }: ICheatSheetLessonProps) {
 				<RecurringLessonBadge lessonSlug={lesson.slug} size="tiny" />
 				<ExemptLessonBadge lessonSlug={lesson.slug} size="small" />
 			</div>
-			<ul className="mt-2 list-disc space-y-1.5 pl-5 text-[0.98rem] leading-relaxed">
+			<ul className="mt-2 list-disc space-y-2 pl-5 text-[0.98rem] leading-relaxed">
 				{lesson.cheatSheet.map((note) => (
 					<li key={note}>{note}</li>
 				))}

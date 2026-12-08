@@ -23,7 +23,7 @@ interface ILessonEndCardProps {
 }
 
 const FORWARD_LINK_CLASS =
-	"mt-5 flex items-center gap-3 rounded-2xl bg-white/10 p-4 text-white outline-none hover:bg-white/15 hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#00aef3]";
+	"mt-4 flex items-center gap-3 rounded-2xl bg-white/10 p-4 text-white outline-none hover:bg-white/15 hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#00aef3]";
 
 export default function LessonEndCard({
 	lesson,
@@ -37,7 +37,7 @@ export default function LessonEndCard({
 	return (
 		<section
 			aria-label="Kraj lekcije"
-			className="rounded-[1rem] bg-brand dark:ring-1 dark:ring-white/15 p-5 text-[#eaf3ff] sm:p-7"
+			className="rounded-[1rem] bg-brand dark:ring-1 dark:ring-white/15 p-4 text-[#eaf3ff]"
 		>
 			<p className="font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
 				KRAJ LEKCIJE
@@ -54,7 +54,7 @@ export default function LessonEndCard({
 						<span className="block text-[0.8rem] text-[#eaf3ff]/75">
 							Sljedeća lekcija, {next.minutes} min
 						</span>
-						<span className="mt-0.5 block font-semibold">{next.title}</span>
+						<span className="mt-1 block font-semibold">{next.title}</span>
 					</span>
 					<ArrowRight className="size-5 shrink-0" aria-hidden="true" />
 				</Link>
@@ -64,7 +64,7 @@ export default function LessonEndCard({
 						<span className="block text-[0.8rem] text-[#eaf3ff]/75">
 							{areaTitle ? `Područje gotovo: ${areaTitle}` : "Područje gotovo"}
 						</span>
-						<span className="mt-0.5 block font-semibold">Natrag na učenje</span>
+						<span className="mt-1 block font-semibold">Natrag na učenje</span>
 					</span>
 					<CircleCheck className="size-5 shrink-0" aria-hidden="true" />
 				</Link>

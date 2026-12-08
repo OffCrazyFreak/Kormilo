@@ -57,7 +57,7 @@ export default function CalloutBlock({
 		<div
 			role="note"
 			aria-label={label}
-			className={cn("rounded-2xl border-2 p-4 sm:p-5", className)}
+			className={cn("rounded-2xl border-2 p-4", className)}
 		>
 			<p
 				className={cn(

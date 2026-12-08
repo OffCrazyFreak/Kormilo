@@ -90,11 +90,11 @@ export default function PracticeHub() {
 				za kategoriju {level}. Svaki odgovor ide u tvoju procjenu spremnosti.
 			</p>
 
-			<div className="mt-6">
+			<div className="mt-8">
 				<QuickStartCard dueCount={ready ? counts.ponavljanje : 0} />
 			</div>
 
-			<h2 className="mt-10 font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
+			<h2 className="mt-8 font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
 				NAČINI VJEŽBE
 			</h2>
 
@@ -119,7 +119,7 @@ export default function PracticeHub() {
 				})}
 			</ul>
 
-			<h2 className="mt-10 font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
+			<h2 className="mt-8 font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
 				USMENI ISPIT
 			</h2>
 
