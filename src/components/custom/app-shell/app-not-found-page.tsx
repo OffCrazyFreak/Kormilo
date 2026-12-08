@@ -9,7 +9,7 @@ export default function AppNotFoundPage() {
 				<Compass className="size-7" aria-hidden="true" />
 			</span>
 
-			<p className="mt-6 font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
+			<p className="mt-4 font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
 				404
 			</p>
 			<h1 className="mt-2 font-serif text-3xl leading-tight">

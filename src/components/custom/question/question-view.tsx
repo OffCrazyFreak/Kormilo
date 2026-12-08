@@ -95,25 +95,18 @@ export default function QuestionView({
 			)}
 
 			{readOnly ? (
-				<ul
-					aria-labelledby={promptId}
-					className="m-0 list-none space-y-2.5 p-0"
-				>
+				<ul aria-labelledby={promptId} className="list-none space-y-3 p-0">
 					{options}
 				</ul>
 			) : multiple ? (
 				<fieldset
 					aria-labelledby={promptId}
-					className="m-0 min-w-0 space-y-2.5 border-0 p-0"
+					className="min-w-0 space-y-3 border-0 p-0"
 				>
 					{options}
 				</fieldset>
 			) : (
-				<div
-					role="radiogroup"
-					aria-labelledby={promptId}
-					className="space-y-2.5"
-				>
+				<div role="radiogroup" aria-labelledby={promptId} className="space-y-3">
 					{options}
 				</div>
 			)}

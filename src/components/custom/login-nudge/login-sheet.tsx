@@ -47,7 +47,7 @@ export default function LoginSheet({
 						</div>
 					</SheetDescription>
 
-					<GoogleSignInButton className="mt-6 w-full" />
+					<GoogleSignInButton className="mt-4 w-full" />
 
 					<SheetClose asChild>
 						<Button

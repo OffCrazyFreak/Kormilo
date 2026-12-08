@@ -34,10 +34,10 @@ export default function LevelSheet({ children }: ILevelSheetProps) {
 						odabereš. Možeš je promijeniti kad god želiš.
 					</SheetDescription>
 
-					<LevelForm className="mt-5" />
+					<LevelForm className="mt-4" />
 
 					<SheetClose asChild>
-						<Button className="mt-6 h-12 w-full rounded-full text-[1rem] font-semibold">
+						<Button className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold">
 							Gotovo
 						</Button>
 					</SheetClose>
