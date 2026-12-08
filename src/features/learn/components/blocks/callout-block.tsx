@@ -77,7 +77,7 @@ export default function CalloutBlock({
 				{label.toUpperCase()}
 			</p>
 
-			{title && <p className="mt-2 font-semibold">{title}</p>}
+			{title && <h2 className="mt-2 font-semibold">{title}</h2>}
 
 			<div className="mt-2 text-[1rem] leading-relaxed">{children}</div>
 		</div>
