@@ -50,7 +50,7 @@ export default function ChartFigure({
 			viewBox="0 0 320 190"
 			role="img"
 			aria-label="Primjer pomorske karte s kopnom, plićinom, dubinama i visinom"
-			className="block h-auto w-full rounded-[0.6rem] border border-ink/15"
+			className="block h-auto w-full rounded-[0.6rem] border border-ink/15 bg-white"
 		>
 			<g opacity={fade("deep", active)} {...tap("deep")}>
 				<rect width="320" height="190" fill={DEEP} />
