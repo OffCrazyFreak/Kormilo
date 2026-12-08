@@ -14,6 +14,7 @@ import {
 	flaggedIds,
 	wrongQuestionIds,
 } from "@/lib/progress/practice/practice-selectors";
+import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 
 export interface IPoolFilter {
@@ -23,7 +24,10 @@ export interface IPoolFilter {
 }
 
 export interface IPracticeContext {
-	progress: Pick<IProgressState, "attempts" | "flagged" | "questionBoxes">;
+	progress: Pick<
+		IProgressState,
+		"attempts" | "flagged" | "questionBoxes" | "hasDrivingLicence"
+	>;
 	/** Zagreb calendar day, for the Leitner due check. */
 	today: string;
 }
@@ -35,12 +39,21 @@ export interface IPracticeRequest extends IPoolFilter {
 }
 
 // Lekcija 0 is about getting the licence, which the exam does not ask, so its questions show up only when that lesson is picked.
+// First aid works the same for a learner with a driving licence: left out unless one of its lessons is picked.
 export function practicePool(
 	course: ICourse,
 	level: ExamLevel,
 	{ area, lesson, subject }: IPoolFilter = {},
+	firstAidExempt = false,
 ): IQuestion[] {
+	const skipped = new Set(
+		firstAidExempt && !course.firstAidLessonSlugs.includes(lesson ?? "")
+			? course.firstAidLessonSlugs
+			: [],
+	);
+
 	return getQuestions(course, { level, area })
+		.filter((question) => !skipped.has(question.lesson ?? ""))
 		.filter(
 			(question) =>
 				lesson === course.introLessonSlug ||
@@ -62,7 +75,12 @@ export function modeQuestionIds(
 	request: Omit<IPracticeRequest, "length">,
 	{ progress, today }: IPracticeContext,
 ): string[] {
-	const pool = practicePool(course, request.level, request);
+	const pool = practicePool(
+		course,
+		request.level,
+		request,
+		isFirstAidExempt(progress, request.level),
+	);
 	const ids = pool.map((question) => question.id);
 	const allowed = new Set(ids);
 
