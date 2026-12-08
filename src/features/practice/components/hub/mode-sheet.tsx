@@ -1,8 +1,8 @@
 import { Sheet, SheetContent } from "@/components/ui/sheet";
 import type { ExamLevel } from "@/content/course-types";
 import ModeSheetBody from "@/features/practice/components/hub/mode-sheet-body";
-import type { IPracticeContext } from "@/features/practice/utils/practice-pool";
-import type { PracticeMode } from "@/features/practice/utils/practice-search";
+import type { IPracticeContext } from "@/lib/practice/practice-pool";
+import type { PracticeMode } from "@/lib/practice/practice-search";
 
 interface IModeSheetProps {
 	/** The mode being set up; null keeps the sheet closed. */

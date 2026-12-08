@@ -10,15 +10,15 @@ import course from "@/content/voditelj-brodice";
 import AreaChoiceList from "@/features/practice/components/hub/area-choice-list";
 import ChoiceChips from "@/features/practice/components/hub/choice-chips";
 import { PRACTICE_MODE_INFO } from "@/features/practice/constants/practice-modes";
+import { pluralHr } from "@/lib/plural";
 import {
 	type IPracticeContext,
 	modeQuestionIds,
-} from "@/features/practice/utils/practice-pool";
+} from "@/lib/practice/practice-pool";
 import type {
 	PracticeMode,
 	SessionLength,
-} from "@/features/practice/utils/practice-search";
-import { pluralHr } from "@/lib/plural";
+} from "@/lib/practice/practice-search";
 
 interface IModeSheetBodyProps {
 	mode: PracticeMode;

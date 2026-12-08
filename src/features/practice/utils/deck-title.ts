@@ -3,7 +3,7 @@ import {
 	ALL_DECKS,
 	type DeckId,
 	RECURRING_DECK,
-} from "@/features/practice/utils/flashcard-deck";
+} from "@/lib/practice/flashcard-deck";
 
 export function deckTitle(deck: DeckId): string {
 	if (deck === RECURRING_DECK) {

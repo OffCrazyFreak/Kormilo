@@ -1,13 +1,13 @@
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import type { AreaSlug, ExamSubjectId, IQuestion } from "@/content/types";
-import type {
-	PracticeMode,
-	SessionLength,
-} from "@/features/practice/utils/practice-search";
-import type { ISessionAnswer } from "@/features/practice/utils/practice-session";
 import { getQuestions, subjectOfArea } from "@/lib/content/course-selectors";
 import { areaGroups } from "@/lib/content/question-groups";
 import { seededShuffle } from "@/lib/content/seeded-shuffle";
+import type {
+	PracticeMode,
+	SessionLength,
+} from "@/lib/practice/practice-search";
+import type { ISessionAnswer } from "@/lib/practice/practice-session";
 import { weakGroups } from "@/lib/progress/accuracy";
 import { dueIds } from "@/lib/progress/leitner";
 import {

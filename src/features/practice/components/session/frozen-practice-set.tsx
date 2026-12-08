@@ -3,15 +3,15 @@ import course from "@/content/voditelj-brodice";
 import EmptySet from "@/features/practice/components/session/empty-set";
 import PracticeSet from "@/features/practice/components/session/practice-set";
 import { PRACTICE_MODE_INFO } from "@/features/practice/constants/practice-modes";
+import randomSeed from "@/lib/content/random-seed";
+import { toStudyDay } from "@/lib/dates/study-day";
 import {
 	type IPracticeExclusions,
 	practiceLevel,
 	selectPracticeQuestions,
-} from "@/features/practice/utils/practice-pool";
-import type { IPracticeSearch } from "@/features/practice/utils/practice-search";
-import type { ISessionAnswer } from "@/features/practice/utils/practice-session";
-import randomSeed from "@/lib/content/random-seed";
-import { toStudyDay } from "@/lib/dates/study-day";
+} from "@/lib/practice/practice-pool";
+import type { IPracticeSearch } from "@/lib/practice/practice-search";
+import type { ISessionAnswer } from "@/lib/practice/practice-session";
 import useProgress from "@/lib/progress/use-progress";
 
 interface IFrozenPracticeSetProps {

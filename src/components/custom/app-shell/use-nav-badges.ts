@@ -3,18 +3,14 @@ import type {
 	NavBadgeKey,
 } from "@/components/custom/app-shell/app-nav-links";
 import course from "@/content/voditelj-brodice";
-import {
-	ALL_DECKS,
-	deckCards,
-	deckStats,
-} from "@/features/practice/utils/flashcard-deck";
-import {
-	type IPracticeContext,
-	modeQuestionIds,
-} from "@/features/practice/utils/practice-pool";
 import { getLessonsByArea } from "@/lib/content/course-selectors";
 import { learnableLessons } from "@/lib/content/learnable-lessons";
 import { toStudyDay } from "@/lib/dates/study-day";
+import { ALL_DECKS, deckCards, deckStats } from "@/lib/practice/flashcard-deck";
+import {
+	type IPracticeContext,
+	modeQuestionIds,
+} from "@/lib/practice/practice-pool";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 

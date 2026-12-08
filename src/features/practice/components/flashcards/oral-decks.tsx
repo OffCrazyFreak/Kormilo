@@ -4,6 +4,8 @@ import SwitchRow from "@/components/custom/form/switch-row";
 import course from "@/content/voditelj-brodice";
 import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
 import { deckTitle } from "@/features/practice/utils/deck-title";
+import { toStudyDay } from "@/lib/dates/study-day";
+import { pluralHr } from "@/lib/plural";
 import {
 	ALL_DECKS,
 	type DeckId,
@@ -11,9 +13,7 @@ import {
 	deckStats,
 	type IDeckStats,
 	RECURRING_DECK,
-} from "@/features/practice/utils/flashcard-deck";
-import { toStudyDay } from "@/lib/dates/study-day";
-import { pluralHr } from "@/lib/plural";
+} from "@/lib/practice/flashcard-deck";
 import useProgress from "@/lib/progress/use-progress";
 
 function statsLine(stats: IDeckStats, ready: boolean): string {

@@ -10,11 +10,6 @@ import SessionTopBar from "@/features/practice/components/session/session-top-ba
 import { DOUBLE_TAP_GUARD_MS } from "@/features/practice/constants/double-tap";
 import { deckTitle } from "@/features/practice/utils/deck-title";
 import {
-	type DeckId,
-	deckCards,
-	reviewOrder,
-} from "@/features/practice/utils/flashcard-deck";
-import {
 	currentCardId,
 	flashcardReducer,
 	startFlashcards,
@@ -22,6 +17,11 @@ import {
 import { subjectOfArea } from "@/lib/content/course-selectors";
 import { getRecurringIds } from "@/lib/content/recurring";
 import { toStudyDay } from "@/lib/dates/study-day";
+import {
+	type DeckId,
+	deckCards,
+	reviewOrder,
+} from "@/lib/practice/flashcard-deck";
 import { gradeCard } from "@/lib/progress/practice/practice-actions";
 import useProgress from "@/lib/progress/use-progress";
 
