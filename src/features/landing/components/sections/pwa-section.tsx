@@ -34,13 +34,13 @@ export default function PwaSection({ reduce }: IPwaSectionProps) {
 			<div className="mx-auto max-w-5xl">
 				<motion.div {...reveal(reduce)}>
 					<GlassPanel>
-						<div className="grid grid-cols-1 items-center gap-10 md:grid-cols-2">
-							<div className="space-y-6">
+						<div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
+							<div className="space-y-4">
 								<h2 className="font-serif text-3xl md:text-4xl">
 									Aplikacija uvijek pri ruci
 								</h2>
 
-								<div className="space-y-5">
+								<div className="space-y-4">
 									<InstallPerk />
 
 									{PERKS.map(({ id, icon: Icon, title, description }) => (

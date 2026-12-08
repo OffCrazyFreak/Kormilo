@@ -33,7 +33,7 @@ export default function FirstVisit({ intro }: IFirstVisitProps) {
 				prijaviti, što ponijeti i kako izgleda usmeni ispit.
 			</p>
 
-			<div className="relative mt-7 flex flex-col gap-2 sm:flex-row">
+			<div className="relative mt-4 flex flex-col gap-2 sm:flex-row">
 				<Button
 					asChild
 					className="h-12 rounded-full bg-white px-6 text-[1rem] font-semibold text-[#002c78] hover:bg-[#eaf3ff]"
@@ -58,7 +58,7 @@ export default function FirstVisit({ intro }: IFirstVisitProps) {
 				</LevelSheet>
 			</div>
 
-			<p className="relative mt-6 text-[0.85rem] text-[#eaf3ff]/70">
+			<p className="relative mt-4 text-[0.85rem] text-[#eaf3ff]/70">
 				Bez registracije. Napredak ostaje u ovom pregledniku.
 			</p>
 		</section>

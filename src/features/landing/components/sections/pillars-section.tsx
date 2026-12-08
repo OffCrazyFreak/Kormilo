@@ -15,7 +15,7 @@ export default function PillarsSection({ reduce }: IPillarsSectionProps) {
 				<h2 className="max-w-2xl font-serif text-3xl md:text-4xl">
 					Kako te eInstruktor vodi
 				</h2>
-				<div className="mt-8 grid gap-5 md:grid-cols-3">
+				<div className="mt-8 grid gap-4 md:grid-cols-3">
 					{pillars.map((p) => (
 						<motion.div
 							key={p.id}
