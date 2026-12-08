@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import AppSidebar from "@/components/custom/app-shell/app-sidebar";
 import AppTopBar from "@/components/custom/app-shell/app-top-bar";
 import BottomNav from "@/components/custom/app-shell/bottom-nav";
+import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar-offset";
 import RouteProgress from "@/components/custom/layout/route-progress";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
@@ -47,7 +48,7 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 				</div>
 
 				{/* Content fades out above the tab bar or the page edge instead of being cut off; it hides at the end of the page. */}
-				<WindowScrollFade />
+				<WindowScrollFade className={SIDEBAR_OFFSET_CLASS} />
 
 				{!immersive && <BottomNav />}
 				{!immersive && <InstallBanner aboveTabBar />}

@@ -23,7 +23,7 @@ export default function ModeSheet({
 		<Sheet open={mode !== null} onOpenChange={(open) => !open && onClose()}>
 			<SheetContent
 				side="bottom"
-				className="mx-auto max-h-[90svh] max-w-xl gap-0 overflow-hidden rounded-t-[1.6rem] px-5 pt-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
+				className="mx-auto max-h-[90svh] max-w-xl gap-0 overflow-hidden rounded-t-[1.6rem] p-0"
 			>
 				<SheetScrollBody>
 					{mode && (

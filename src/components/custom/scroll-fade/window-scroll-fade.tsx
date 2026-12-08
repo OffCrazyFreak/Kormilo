@@ -44,7 +44,7 @@ export default function WindowScrollFade({
 		<EdgeFade
 			side={side}
 			className={cn(
-				"fixed z-30 h-28 via-background/70 transition-opacity duration-200",
+				"fixed z-30 h-28 via-background/70 transition-opacity duration-200 motion-reduce:transition-none",
 				hasHiddenContent ? "opacity-100" : "opacity-0",
 				className,
 			)}
