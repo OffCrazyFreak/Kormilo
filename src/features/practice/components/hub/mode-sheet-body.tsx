@@ -78,7 +78,6 @@ export default function ModeSheetBody({
 				)}
 
 				<ChoiceChips
-					name="practice-length"
 					legend="Koliko pitanja"
 					value={length}
 					onChange={setLength}
@@ -94,7 +93,6 @@ export default function ModeSheetBody({
 
 				{learnerLevel === "B" ? (
 					<ChoiceChips
-						name="practice-level"
 						legend="Pitanja za"
 						value={level}
 						onChange={setLevel}
