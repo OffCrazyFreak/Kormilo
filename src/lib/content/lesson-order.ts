@@ -3,7 +3,7 @@ import type { ILesson } from "@/content/types";
 import { getLesson, getLessonsByArea } from "@/lib/content/course-selectors";
 import { learnableLessons } from "@/lib/content/learnable-lessons";
 
-export interface ILessonOrderOptions {
+interface ILessonOrderOptions {
 	/** Leaves the first-aid lessons out, for a learner the exam does not ask about them. */
 	firstAidExempt?: boolean;
 }
