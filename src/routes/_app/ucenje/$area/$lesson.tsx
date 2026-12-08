@@ -28,7 +28,11 @@ export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 		return {
 			title: lesson.title,
 			summary: lesson.summary,
-			areaTitle: getArea(content, lesson.area)?.title ?? params.area,
+			// The intro lesson sits under "propisi" but is shown one level up, so its breadcrumb has no area.
+			areaTitle:
+				lesson.slug === content.introLessonSlug
+					? undefined
+					: getArea(content, lesson.area)?.title,
 		};
 	},
 	head: ({ matches, params, loaderData }) => {
@@ -45,7 +49,14 @@ export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 				? [
 						breadcrumbJsonLd([
 							{ name: t("breadcrumb.learn"), path: "/ucenje" },
-							{ name: loaderData.areaTitle, path: `/ucenje/${params.area}` },
+							...(loaderData.areaTitle
+								? [
+										{
+											name: loaderData.areaTitle,
+											path: `/ucenje/${params.area}`,
+										},
+									]
+								: []),
 							{
 								name: loaderData.title,
 								path: `/ucenje/${params.area}/${params.lesson}`,
