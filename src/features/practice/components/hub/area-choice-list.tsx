@@ -32,6 +32,7 @@ export default function AreaChoiceList({
 			<legend className="text-[0.95rem] font-semibold">Područje</legend>
 
 			<RadioGroup
+				aria-label="Područje"
 				value={value ?? ""}
 				onValueChange={handleChange}
 				className="mt-2 gap-1.5"
