@@ -35,7 +35,7 @@ const pwaPlugins = VitePWA({
 		lang: "hr",
 		dir: "ltr",
 		// Navy matches the iOS launch screens and Chrome's own splash; the theme colour is the app background, so the title bar blends in.
-		background_color: "#002c78",
+		background_color: "#04122a",
 		theme_color: "#04122a",
 		categories: ["education"],
 		icons: [

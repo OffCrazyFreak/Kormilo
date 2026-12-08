@@ -3,13 +3,13 @@ import { BOTTOM_NAV_ITEMS } from "@/components/custom/app-shell/app-nav-items";
 
 const CENTER = "/pocetna";
 
-/** Phones: five tabs on the page background, the colour the theme colour and the system bar below it use, with with Početna in the middle, inside a ring, so the way back to the start is the easiest to hit. */
+/** Phones: five tabs, always in the dark navy of the manifest theme colour so the system bar below blends in, even in light mode, with with Početna in the middle, inside a ring, so the way back to the start is the easiest to hit. */
 export default function BottomNav() {
 	return (
 		<nav
 			aria-label="Glavna navigacija"
 			data-bottom-bar
-			className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] [view-transition-name:bottom-nav] lg:hidden"
+			className="dark fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] [view-transition-name:bottom-nav] lg:hidden"
 		>
 			<ul className="mx-auto grid max-w-xl grid-cols-5 gap-1 px-1">
 				{BOTTOM_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
