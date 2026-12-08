@@ -332,15 +332,15 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Primjer: brodica Galeb, pozivni znak 9A2817",
 				markdown:
-					"**Galeb:** Golf, Alfa, Lima, Eko, Bravo.\n\n**9A2817:** Nove Najn, Alfa, Biso Tu, Okto Eit, Una Uan, Sete Seven.\n\nBrojke možeš izgovoriti kodnom riječi s engleskim nastavkom (Nove Najn) ili samo engleski (Najn). Važno je da govoriš polako i jasno.",
+					"**Galeb:** Golf, Alfa, Lima, Echo, Bravo.\n\n**9A2817:** Nove Najn, Alfa, Biso Tu, Okto Eit, Una Uan, Sete Seven.\n\nBrojke možeš izgovoriti kodnom riječi s engleskim nastavkom (Nove Najn) ili samo engleski (Najn). Važno je da govoriš polako i jasno.",
 			},
 			{
 				type: "remember",
 				level: "B",
 				items: [
 					"Sriči uvijek po međunarodnoj tablici, nikad izmišljenim riječima (Havana, Roma).",
-					"Otok Vis: Viktor, Indija, Siera.",
-					"Tablica nema slova Č, Ć, Đ, Š i Ž: sriči osnovno slovo (za Š kažeš Siera) i po potrebi reci da ima kvačicu.",
+					"Otok Vis: Victor, India, Sierra.",
+					"Tablica nema slova Č, Ć, Đ, Š i Ž: sriči osnovno slovo (za Š kažeš Sierra) i po potrebi reci da ima kvačicu.",
 					"Brojke izgovori kodnom riječi ili engleski, polako i jasno.",
 				],
 			},
@@ -358,7 +358,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"U ovoj tablici slova su zapisana onako kako se izgovaraju (Čarli, Džulijet, Kebek), a službena ITU tablica ih piše engleski (Charlie, Juliett, Quebec). Riječ je ista, samo zapis drukčiji. Uči izgovor, a prepoznaj i engleski zapis.",
+					"Slova se u radiju zapisuju i uče kao u službenoj ITU tablici (Charlie, Juliett, Quebec); treći stupac pokazuje približan izgovor (Čarli, Džulijet, Kebek). Riječ je ista, samo zapis drukčiji.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-015" },
 			{ type: "check", level: "B", questionId: "vhf-radio-017" },
