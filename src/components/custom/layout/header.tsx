@@ -90,7 +90,7 @@ export default function Header() {
 								<span className="text-[#00aef3]">e</span>Instruktor
 							</SheetTitle>
 							<nav
-								className="mt-6 flex flex-col px-3"
+								className="mt-4 flex flex-col px-3"
 								aria-label="Mobilna navigacija"
 							>
 								{NAV.map((n) => (

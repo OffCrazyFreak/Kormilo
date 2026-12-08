@@ -50,14 +50,14 @@ export default function LevelForm({ className }: ILevelFormProps) {
 
 	return (
 		<div className={className}>
-			<fieldset className="space-y-2.5">
+			<fieldset className="space-y-3">
 				<legend className="sr-only">Kategorija</legend>
 
 				<RadioGroup
 					aria-label="Kategorija"
 					value={progress.targetLevel ?? ""}
 					onValueChange={handleLevelChange}
-					className="gap-2.5"
+					className="gap-3"
 				>
 					{LEVEL_CHOICES.map((choice) => {
 						const chosen = progress.targetLevel === choice.level;
@@ -95,7 +95,7 @@ export default function LevelForm({ className }: ILevelFormProps) {
 											</span>
 										)}
 									</span>
-									<span className="mt-0.5 block text-[0.9rem] leading-snug text-muted-foreground">
+									<span className="mt-1 block text-[0.9rem] leading-snug text-muted-foreground">
 										{choice.detail}
 									</span>
 								</span>
@@ -105,7 +105,7 @@ export default function LevelForm({ className }: ILevelFormProps) {
 				</RadioGroup>
 			</fieldset>
 
-			<div className="mt-5">
+			<div className="mt-4">
 				<Label
 					htmlFor={dateId}
 					className="block text-[0.95rem] leading-6 font-semibold"
@@ -125,9 +125,9 @@ export default function LevelForm({ className }: ILevelFormProps) {
 				/>
 			</div>
 
-			<DrivingLicenceField className="mt-5" />
+			<DrivingLicenceField className="mt-4" />
 
-			<ExamOfficeField className="mt-5" />
+			<ExamOfficeField className="mt-4" />
 		</div>
 	);
 }
