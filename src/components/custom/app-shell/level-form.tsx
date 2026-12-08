@@ -1,7 +1,9 @@
 import { Check } from "lucide-react";
-import type { ChangeEvent } from "react";
+import { type ChangeEvent, useId } from "react";
 import DrivingLicenceField from "@/components/custom/exam-settings/driving-licence-field";
 import ExamOfficeField from "@/components/custom/exam-settings/exam-office-field";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { ExamLevel } from "@/content/course-types";
 import { setExamDate, setTargetLevel } from "@/lib/progress/progress-actions";
@@ -29,6 +31,8 @@ const LEVEL_CHOICES: { level: ExamLevel; title: string; detail: string }[] = [
 /** The A or B choice and the optional exam settings, saved to the progress store as they change. */
 export default function LevelForm({ className }: ILevelFormProps) {
 	const { progress, update } = useProgress();
+	const dateId = useId();
+	const dateHintId = `${dateId}-hint`;
 
 	function handleDateChange(event: ChangeEvent<HTMLInputElement>) {
 		const value = event.target.value;
@@ -100,18 +104,25 @@ export default function LevelForm({ className }: ILevelFormProps) {
 				</RadioGroup>
 			</fieldset>
 
-			<label className="mt-5 block">
-				<span className="text-[0.95rem] font-semibold">Datum ispita</span>
-				<span className="block text-[0.85rem] text-muted-foreground">
+			<div className="mt-5">
+				<Label
+					htmlFor={dateId}
+					className="block text-[0.95rem] leading-6 font-semibold"
+				>
+					Datum ispita
+				</Label>
+				<p id={dateHintId} className="text-[0.85rem] text-muted-foreground">
 					Ako ga već znaš, računamo koliko je dana ostalo.
-				</span>
-				<input
+				</p>
+				<Input
+					id={dateId}
 					type="date"
+					aria-describedby={dateHintId}
 					value={progress.examDate ?? ""}
 					onChange={handleDateChange}
-					className="mt-2 h-12 w-full rounded-xl border-2 border-border bg-card px-3 text-[1rem] outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+					className="mt-2 h-12 rounded-xl border-2 border-border bg-card text-[1rem] shadow-none md:text-[1rem] dark:bg-card"
 				/>
-			</label>
+			</div>
 
 			<DrivingLicenceField className="mt-5" />
 
