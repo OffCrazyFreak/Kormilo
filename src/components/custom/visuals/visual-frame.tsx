@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import type { VisualProps } from "@/components/custom/visuals/shared/visual-props";
 import VisualErrorBoundary from "@/components/custom/visuals/visual-error-boundary";
 import { VISUALS } from "@/components/custom/visuals/visual-registry";
@@ -41,9 +42,9 @@ export default function VisualFrame({
 			<VisualErrorBoundary
 				key={instance}
 				fallback={
-					<p className="rounded-2xl bg-tint p-3 text-[0.92rem]">
+					<StatusBox as="p" className="text-[0.92rem]">
 						Ovaj prikaz se nije učitao. Osvježi stranicu ili nastavi s lekcijom.
-					</p>
+					</StatusBox>
 				}
 			>
 				<Suspense

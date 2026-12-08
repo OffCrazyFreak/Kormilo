@@ -2,6 +2,7 @@ import type {
 	OwnKind,
 	ZoneId,
 } from "@/components/custom/visuals/overtaking-zone/overtaking-geometry";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 
 export type VerdictId = ZoneId | "still-overtaking" | "clear";
 
@@ -53,12 +54,9 @@ export default function OvertakingVerdict({
 	const copy = copyFor(verdict, ownKind);
 
 	return (
-		<div
-			aria-live="polite"
-			className="rounded-2xl bg-tint p-3 text-[0.92rem] leading-relaxed"
-		>
+		<StatusBox aria-live="polite" className="text-[0.92rem] leading-relaxed">
 			<p className="font-serif text-lg">{copy.title}</p>
 			<p>{copy.body}</p>
-		</div>
+		</StatusBox>
 	);
 }

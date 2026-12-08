@@ -3,6 +3,7 @@ import {
 	say,
 	spell,
 } from "@/components/custom/visuals/phonetic-alphabet/phonetic-data";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 
 /** Type any word and see it spelled with code words. */
 export default function SpellInput() {
@@ -11,7 +12,7 @@ export default function SpellInput() {
 	const spelled = spell(text);
 
 	return (
-		<div className="space-y-2 rounded-2xl bg-tint p-3">
+		<StatusBox className="space-y-2">
 			<label htmlFor={id} className="text-[0.85rem] font-semibold">
 				Upiši ime brodice, otoka ili svoje ime
 			</label>
@@ -41,6 +42,6 @@ export default function SpellInput() {
 						</li>
 					))}
 			</ol>
-		</div>
+		</StatusBox>
 	);
 }

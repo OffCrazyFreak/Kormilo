@@ -1,6 +1,7 @@
 import { useState } from "react";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import PlayToggle from "@/components/custom/visuals/shared/play-toggle";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
 import {
 	readBoolean,
@@ -78,7 +79,7 @@ export default function WaveHeading({
 				label={`${current.name}: brodica odozgo, valovi dolaze s vrha slike`}
 			/>
 
-			<div className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+			<StatusBox className="text-[0.9rem] leading-relaxed">
 				<div className="flex flex-wrap items-center gap-2">
 					<p className="font-serif text-lg">{current.title}</p>
 					{current.verdict && (
@@ -95,7 +96,7 @@ export default function WaveHeading({
 					)}
 				</div>
 				<p className="mt-1">{current.text}</p>
-			</div>
+			</StatusBox>
 		</div>
 	);
 }

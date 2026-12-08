@@ -11,6 +11,7 @@ import {
 } from "@/components/custom/visuals/shared/buoy/buoy-marks";
 import MarkScene from "@/components/custom/visuals/shared/buoy/mark-scene";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -161,7 +162,7 @@ export default function IalaBuoyExplorer({
 						</dd>
 					</dl>
 
-					<div className="rounded-2xl bg-tint p-3">
+					<StatusBox>
 						{mark.group === "lateral" && (
 							<OptionButtons
 								label="Smjer plovidbe"
@@ -179,7 +180,7 @@ export default function IalaBuoyExplorer({
 						<div className="mt-3 aspect-square max-h-64 w-full">
 							<PassDiagram mark={mark} direction={direction} pass={pass} />
 						</div>
-					</div>
+					</StatusBox>
 				</div>
 			</div>
 		</div>

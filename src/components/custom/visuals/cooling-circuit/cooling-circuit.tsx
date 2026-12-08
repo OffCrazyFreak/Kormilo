@@ -10,6 +10,7 @@ import CoolingScene from "@/components/custom/visuals/cooling-circuit/cooling-sc
 import WaterLegend from "@/components/custom/visuals/cooling-circuit/water-legend";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import PlayToggle from "@/components/custom/visuals/shared/play-toggle";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
 import {
 	readBoolean,
@@ -74,12 +75,12 @@ export default function CoolingCircuit({
 			/>
 
 			{!hideAnswer && (
-				<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+				<StatusBox className="space-y-3 text-[0.9rem] leading-relaxed">
 					<WaterLegend fresh={selected === "indirect"} />
 					<p className="font-serif text-lg">{info.title}</p>
 					<p>{info.lines.join(" ")}</p>
 					<p className="text-[0.8rem] text-ink/70">{VALVE_NOTE}</p>
-				</div>
+				</StatusBox>
 			)}
 		</div>
 	);

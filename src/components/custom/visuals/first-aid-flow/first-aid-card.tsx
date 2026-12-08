@@ -6,6 +6,7 @@ import {
 	type FlowStep,
 } from "@/components/custom/visuals/first-aid-flow/first-aid-steps";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 
 interface IFirstAidCardProps {
 	step: FlowStep;
@@ -24,8 +25,8 @@ export default function FirstAidCard({ step }: IFirstAidCardProps) {
 	const ListTag = card.numbered ? "ol" : "ul";
 
 	return (
-		<div
-			className="space-y-3 rounded-2xl bg-tint p-3 text-[0.92rem] leading-relaxed"
+		<StatusBox
+			className="space-y-3 text-[0.92rem] leading-relaxed"
 			aria-live="polite"
 		>
 			<p className="font-serif text-lg">{card.title}</p>
@@ -60,6 +61,6 @@ export default function FirstAidCard({ step }: IFirstAidCardProps) {
 			{step === "cpr" && (
 				<p className="text-[0.85rem] text-ink/75">{AED_NOTE}</p>
 			)}
-		</div>
+		</StatusBox>
 	);
 }

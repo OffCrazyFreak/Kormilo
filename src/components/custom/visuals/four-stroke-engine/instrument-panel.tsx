@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Gauge from "@/components/custom/visuals/four-stroke-engine/gauge";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 
 const GAUGES = [
 	{
@@ -118,12 +119,13 @@ export default function InstrumentPanel() {
 				))}
 			</div>
 
-			<p
-				className="rounded-2xl bg-tint p-3 text-[0.92rem] leading-relaxed"
+			<StatusBox
+				as="p"
+				className="text-[0.92rem] leading-relaxed"
 				aria-live="polite"
 			>
 				{current.text}
-			</p>
+			</StatusBox>
 			<p className="text-[0.8rem] leading-relaxed text-ink/70">
 				Zeleno područje je normalno prema uputama proizvođača. Točne vrijednosti
 				ovise o motoru, a za ispit je korisno znati što koji instrument pokazuje

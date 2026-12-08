@@ -16,6 +16,7 @@ import {
 } from "@/components/custom/visuals/propeller-walk/propeller-walk-logic";
 import WalkControls from "@/components/custom/visuals/propeller-walk/walk-controls";
 import RouteArrowMarker from "@/components/custom/visuals/shared/sea/route-arrow-marker";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 import {
 	readBoolean,
@@ -109,12 +110,13 @@ export default function PropellerWalk(props: IPropellerWalkProps) {
 				onRudder={setRudder}
 			/>
 			{drawing}
-			<p
-				className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed"
+			<StatusBox
+				as="p"
+				className="text-[0.9rem] leading-relaxed"
 				aria-live="polite"
 			>
 				{swing.text}
-			</p>
+			</StatusBox>
 		</div>
 	);
 }

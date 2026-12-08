@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -208,7 +209,7 @@ export default function ShipLightsViewer({
 				</div>
 			</div>
 
-			<div className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+			<StatusBox className="text-[0.9rem] leading-relaxed">
 				<p className="font-serif text-lg">{info.name}</p>
 				<p>{towing ? TOW_DESCRIPTIONS[towLength] : info.note}</p>
 				{towing && (
@@ -238,7 +239,7 @@ export default function ShipLightsViewer({
 						krmeno 135° prema natrag. Zajedno pokrivaju cijeli krug.
 					</p>
 				)}
-			</div>
+			</StatusBox>
 		</div>
 	);
 }
