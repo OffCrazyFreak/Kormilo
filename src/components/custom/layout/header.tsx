@@ -67,7 +67,7 @@ export default function Header() {
 							type="button"
 							onClick={() => signInWithGoogle()}
 							variant="outline"
-							className="hidden h-9 gap-2 rounded-full border-ocean bg-transparent px-4 text-ocean hover:bg-[#0a63b0]/5 hover:text-ocean md:inline-flex"
+							className="h-9 gap-2 rounded-full border-ocean bg-transparent px-3.5 text-ocean hover:bg-[#0a63b0]/5 hover:text-ocean md:px-4"
 						>
 							<GoogleIcon className="h-4 w-4" />
 							Prijava
