@@ -21,7 +21,7 @@ export default function SignalLadder({
 	const answered = picked !== null;
 
 	return (
-		<fieldset className="m-0 min-w-0 space-y-2 border-0 p-0">
+		<fieldset className="min-w-0 space-y-2 border-0 p-0">
 			<legend className="mb-2 font-serif text-[1.02rem]">
 				Koji signal šalješ?
 			</legend>

@@ -76,7 +76,7 @@ export default function BoatDimensions({
 							<p>Dodirni mjeru da vidiš što točno mjeri.</p>
 						</>
 					)}
-					<p className="mt-2 text-[0.8rem] text-ink/70">
+					<p className="mt-3 text-[0.8rem] text-ink/70">
 						Crtež je okviran, da vidiš gdje se koja mjera uzima.
 					</p>
 				</div>

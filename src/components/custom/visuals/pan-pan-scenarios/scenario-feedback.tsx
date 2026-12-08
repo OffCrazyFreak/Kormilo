@@ -20,13 +20,13 @@ export default function ScenarioFeedback({
 		<div aria-live="polite">
 			{picked !== null && (
 				<div className="space-y-2 text-[0.9rem] leading-relaxed">
-					<p className="m-0 font-semibold">
+					<p className="font-semibold">
 						{picked === scenario.answer
 							? "Točno."
 							: `Nije. Točno je: ${level.name}.`}
 					</p>
-					<p className="m-0">{scenario.reason}</p>
-					<p className="m-0 rounded-xl bg-tint px-3 py-2 text-[0.84rem]">
+					<p>{scenario.reason}</p>
+					<p className="rounded-xl bg-tint px-3 py-2 text-[0.84rem]">
 						Poziv počinje: "{level.opening}" {level.channel}
 					</p>
 				</div>

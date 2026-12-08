@@ -74,7 +74,7 @@ export default function CoolingCircuit({
 			/>
 
 			{!hideAnswer && (
-				<div className="space-y-2 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+				<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
 					<WaterLegend fresh={selected === "indirect"} />
 					<p className="font-serif text-lg">{info.title}</p>
 					<p>{info.lines.join(" ")}</p>

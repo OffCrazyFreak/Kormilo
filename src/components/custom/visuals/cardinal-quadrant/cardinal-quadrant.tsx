@@ -78,7 +78,7 @@ export default function CardinalQuadrant({
 			<div className="grid gap-4 md:grid-cols-2">
 				<QuadrantChart selected={quadrant} onSelect={setQuadrant} />
 
-				<div className="space-y-3">
+				<div className="space-y-4">
 					<MarkScene key={quadrant} mark={selected} />
 
 					<div className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
@@ -87,7 +87,7 @@ export default function CardinalQuadrant({
 							{selected.colorText}; {selected.topmarkText}.
 						</p>
 						<p className="font-semibold">{selected.pass}</p>
-						<p className="mt-1 text-ink/75">
+						<p className="mt-3 text-ink/75">
 							Bljeskovi su kao brojke na satu: istok 3, jug 6 i jedan dugi,
 							zapad 9, a sjever svijetli bez prekida.
 						</p>

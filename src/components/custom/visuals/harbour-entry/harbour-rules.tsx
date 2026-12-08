@@ -13,7 +13,7 @@ export default function HarbourRules() {
 					2).
 				</li>
 			</ol>
-			<p className="mt-2 text-[0.8rem] text-ink/70">
+			<p className="mt-3 text-[0.8rem] text-ink/70">
 				Oba pravila su iz Pravilnika o sigurnosti pomorske plovidbe, ne iz
 				COLREG-a.
 			</p>

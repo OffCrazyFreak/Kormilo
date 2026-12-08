@@ -34,7 +34,7 @@ export default function CallOrder({
 				<p className="font-serif text-[1.02rem]">
 					{CALL_SCRIPTS[call].name}: dijelovi poziva, izmiješani
 				</p>
-				<ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+				<ul className="flex list-none flex-wrap gap-2 p-0">
 					{shuffled.map((step) => (
 						<li
 							key={step.title}
@@ -63,7 +63,7 @@ export default function CallOrder({
 				Složi {CALL_SCRIPTS[call].name} poziv pravim redom.
 			</p>
 
-			<ol className="m-0 list-none space-y-1.5 p-0">
+			<ol className="list-none space-y-2 p-0">
 				{picked.map((title, position) => (
 					<li
 						key={title}

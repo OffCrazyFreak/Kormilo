@@ -15,9 +15,9 @@ function Rows({
 	onSelect,
 }: IChannelStripProps & { rows: readonly (readonly number[])[] }) {
 	return (
-		<div className="grid gap-1.5">
+		<div className="grid gap-2">
 			{rows.map((row) => (
-				<div key={row[0]} className="grid grid-cols-10 gap-1.5">
+				<div key={row[0]} className="grid grid-cols-10 gap-2">
 					{row.map((channel) => (
 						<ChannelChip
 							key={channel}

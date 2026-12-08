@@ -14,7 +14,7 @@ export default function WindCard({ wind: id, showSigns }: IWindCardProps) {
 	const [signsOpen, setSignsOpen] = useState(showSigns);
 
 	return (
-		<div className="space-y-2 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+		<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
 			<div>
 				<p className="font-serif text-xl">
 					{wind.name}{" "}
@@ -40,7 +40,7 @@ export default function WindCard({ wind: id, showSigns }: IWindCardProps) {
 			{signsOpen && wind.signs && (
 				<div>
 					<p className="font-semibold">Znakovi da dolazi</p>
-					<ul className="m-0 list-disc space-y-0.5 pl-5">
+					<ul className="list-disc space-y-1 pl-5">
 						{wind.signs.map((sign) => (
 							<li key={sign}>{sign}</li>
 						))}

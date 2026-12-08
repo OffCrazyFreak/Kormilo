@@ -27,14 +27,14 @@ export default function TrianglesStepper({
 
 	return (
 		<div className="space-y-3">
-			<p className="m-0 font-mono text-[0.72rem] tracking-[0.18em] text-ocean">
+			<p className="mb-1 font-mono text-[0.72rem] tracking-[0.18em] text-ocean">
 				KORAK {step + 1} OD {steps.length}
 			</p>
 			<div aria-live="polite">
-				<h4 className="m-0 font-serif text-[1.15rem] leading-snug">
+				<h4 className="font-serif text-[1.15rem] leading-snug">
 					{info?.title}
 				</h4>
-				<p className="m-0 mt-1 min-h-[5.5rem] text-[0.95rem] leading-snug text-ink">
+				<p className="mt-1 min-h-[5.5rem] text-[0.95rem] leading-snug text-ink">
 					{info?.text}
 				</p>
 			</div>
@@ -70,7 +70,7 @@ export default function TrianglesStepper({
 			</div>
 
 			{step === last && (
-				<p className="m-0 rounded-xl bg-tint p-3 text-[0.85rem] leading-snug text-ink">
+				<p className="rounded-xl bg-tint p-3 text-[0.85rem] leading-snug text-ink">
 					Ruža na karti ima dva kruga: vanjski je pravi, unutarnji magnetski.
 					Pravi kurs (Kp) čitaš na vanjskom.
 				</p>

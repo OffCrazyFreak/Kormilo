@@ -60,7 +60,7 @@ export default function PassMode({ ownKind }: IPassModeProps) {
 			ref={rootRef}
 			className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start"
 		>
-			<div className="space-y-3">
+			<div className="space-y-2">
 				<OvertakingScene
 					own={pose}
 					ownKind={ownKind}

@@ -58,7 +58,7 @@ export default function AnchoringScope({
 
 	if (hideAnswer) {
 		return (
-			<div className="space-y-3">
+			<div className="space-y-4">
 				<SideView depth={depth} weather={weather} showLengths={false} />
 				<SwingCircle
 					boatShare={boatShare}
@@ -86,7 +86,7 @@ export default function AnchoringScope({
 					<ScopeNote depth={depth} weather={weather} />
 					<div className="space-y-2">
 						<p className="text-[0.85rem] font-medium">Postupak sidrenja</p>
-						<div className="flex items-start gap-1.5">
+						<div className="flex items-start gap-2">
 							<OptionButtons
 								className="flex-1"
 								label="Korak sidrenja"

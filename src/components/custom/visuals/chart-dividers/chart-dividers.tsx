@@ -23,13 +23,13 @@ export default function ChartDividers() {
 			<DividersFigure step={step} />
 
 			<div className="space-y-3">
-				<p className="font-mono text-[0.72rem] tracking-[0.18em] text-ocean">
+				<p className="mb-1 font-mono text-[0.72rem] tracking-[0.18em] text-ocean">
 					KORAK {step + 1} OD {DIVIDERS_STEPS.length}
 				</p>
-				<h4 className="m-0 font-serif text-[1.15rem] leading-snug">
+				<h4 className="mb-1 font-serif text-[1.15rem] leading-snug">
 					{info.title}
 				</h4>
-				<p className="m-0 min-h-[5.5rem] text-[0.95rem] leading-snug text-ink">
+				<p className="min-h-[5.5rem] text-[0.95rem] leading-snug text-ink">
 					{info.text}
 				</p>
 
@@ -62,7 +62,7 @@ export default function ChartDividers() {
 					<ResetButton onReset={() => setStep(0)} disabled={step === 0} />
 				</div>
 
-				<p className="m-0 rounded-xl bg-tint p-3 text-[0.85rem] leading-snug text-ink">
+				<p className="rounded-xl bg-tint p-3 text-[0.85rem] leading-snug text-ink">
 					Udaljenost uvijek mjeriš na skali širine, uz lijevi ili desni rub, a
 					nikad na skali dužine: minuta dužine je kraća od nautičke milje.
 				</p>

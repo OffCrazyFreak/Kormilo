@@ -110,7 +110,7 @@ export default function DayShapes({
 					<p className="font-serif text-lg">{info.name}</p>
 					<p className="font-semibold">{shapesText}</p>
 					<p>{info.note}</p>
-					<p className="mt-1 text-ink/70">
+					<p className="mt-3 text-ink/70">
 						Dnevni znakovi su crni i nose se danju, kad se svjetla ne vide.
 					</p>
 				</div>

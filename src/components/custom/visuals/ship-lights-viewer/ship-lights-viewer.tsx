@@ -137,7 +137,7 @@ export default function ShipLightsViewer({
 
 	return (
 		<div className="space-y-4">
-			<div className="flex flex-col gap-1.5">
+			<div className="flex flex-col gap-2">
 				<label htmlFor={selectId} className="text-[0.82rem] font-semibold">
 					Plovilo
 				</label>
@@ -177,7 +177,7 @@ export default function ShipLightsViewer({
 				onChange={(value) => setBearing(Number(value))}
 			/>
 
-			<div className="grid gap-4 rounded-2xl bg-[#04142e] p-3 text-[#eaf3ff] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-center">
+			<div className="grid gap-x-4 gap-y-2 rounded-2xl bg-[#04142e] p-3 text-[#eaf3ff] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-center">
 				<NightView
 					vessel={vesselId}
 					bearing={bearing}
@@ -224,10 +224,10 @@ export default function ShipLightsViewer({
 								možeš očitati.
 							</p>
 						)}
-						<p className="mt-2 text-ink/75">
+						<p className="mt-3 text-ink/75">
 							Teglj se mjeri od krme tegljača do krme zadnjeg tegljenog objekta.
 						</p>
-						<div className="mt-1.5 max-w-96">
+						<div className="mt-2 max-w-96">
 							<TowLengthDiagram tow={towLength} />
 						</div>
 					</>

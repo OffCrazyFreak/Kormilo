@@ -9,9 +9,9 @@ export default function ChannelBlankStrip() {
 		<div className="space-y-3">
 			{[LOWER_ROWS, null, UPPER_ROWS].map((rows) =>
 				rows ? (
-					<div key={rows[0]?.[0]} className="grid gap-1.5">
+					<div key={rows[0]?.[0]} className="grid gap-2">
 						{rows.map((row) => (
-							<div key={row[0]} className="grid grid-cols-10 gap-1.5">
+							<div key={row[0]} className="grid grid-cols-10 gap-2">
 								{row.map((channel) => (
 									<span
 										key={channel}

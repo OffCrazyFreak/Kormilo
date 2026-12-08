@@ -62,7 +62,7 @@ export default function ChartReading({ view = "colours" }: IChartReadingProps) {
 				/>
 			)}
 
-			<div className="space-y-3">
+			<div className="space-y-4">
 				{symbols ? (
 					<>
 						<OptionButtons
@@ -97,13 +97,13 @@ export default function ChartReading({ view = "colours" }: IChartReadingProps) {
 							{picked ? (
 								<>
 									<SeabedSwatch letter={picked.letter} />
-									<p className="m-0">
+									<p>
 										<strong>{picked.letter}</strong> je {picked.name}.{" "}
 										{picked.look}
 									</p>
 								</>
 							) : (
-								<p className="m-0">
+								<p>
 									Slovo uz dubinu kaže od čega je dno. Dodirni slovo i vidiš što
 									znači, a na karti se istakne taj broj.
 								</p>

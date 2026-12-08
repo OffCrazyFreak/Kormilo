@@ -63,7 +63,7 @@ export default function SpellingDrill({ words }: ISpellingDrillProps) {
 			</div>
 
 			<ol
-				className="m-0 flex list-none flex-wrap gap-1.5 p-0"
+				className="flex list-none flex-wrap gap-2 p-0"
 				aria-label="Već sricano"
 			>
 				{letters.map((item, position) => (
