@@ -1,4 +1,4 @@
-import ExemptBadge from "@/features/learn/components/exempt-badge";
+import ExemptBadge from "@/components/custom/content/exempt-badge";
 import useLessonExempt from "@/features/learn/hooks/use-lesson-exempt";
 
 interface IExemptLessonBadgeProps {

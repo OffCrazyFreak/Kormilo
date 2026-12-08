@@ -99,7 +99,9 @@ export function modeQuestionIds(
 			return dueIds(progress.questionBoxes, today, ids);
 
 		case "slabo": {
-			const groups = areaGroups(course, request.level);
+			const groups = areaGroups(course, request.level, {
+				firstAidExempt: isFirstAidExempt(progress, request.level),
+			});
 			const weak = new Set(
 				weakGroups(groups, progress.attempts).map((group) => group.id),
 			);

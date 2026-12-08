@@ -52,7 +52,9 @@ export default function HomeDashboard({
 	);
 
 	const weakAreas = weakGroups(
-		areaGroups(course, level),
+		areaGroups(course, level, {
+			firstAidExempt: isFirstAidExempt(progress, level),
+		}),
 		progress.attempts,
 	).flatMap<IWeakArea>((group) => {
 		const area = getArea(course, group.id as IWeakArea["area"]["slug"]);
