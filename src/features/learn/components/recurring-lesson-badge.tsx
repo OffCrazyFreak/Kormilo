@@ -23,7 +23,7 @@ export default function RecurringLessonBadge({
 			className={cn(
 				"inline-flex w-fit items-center gap-1 rounded-full bg-amber-100 font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-200",
 				size === "normal"
-					? "gap-1.5 px-3 py-1 text-[0.85rem]"
+					? "gap-2 px-3 py-1 text-[0.85rem]"
 					: "px-2 py-px text-[0.72rem]",
 			)}
 		>

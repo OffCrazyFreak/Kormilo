@@ -13,7 +13,7 @@ export default function ExemptBadge({ size = "normal" }: IExemptBadgeProps) {
 			className={cn(
 				"inline-flex w-fit items-center gap-1 rounded-full bg-emerald-50 font-semibold text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300",
 				size === "normal"
-					? "gap-1.5 px-3 py-1 text-[0.85rem]"
+					? "gap-2 px-3 py-1 text-[0.85rem]"
 					: "px-2 py-px text-[0.72rem]",
 			)}
 		>
