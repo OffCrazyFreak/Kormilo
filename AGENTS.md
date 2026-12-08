@@ -58,7 +58,7 @@ Add a rule here only for a mistake agents repeat, cannot learn from the code, an
 ### Content
 
 - Course content (areas, lessons, blocks, questions) is typed data under `src/content/` and read from code, never stored in the database (the database holds only learner state plus the better-auth account, session and user rows; `pnpm db:seed` applies migrations and optional demo data); adding a topic must not need new UI code.
-- Tag every question and lesson block with its level (`A`, `B` or `common`) and its source, so imported material can be traced and removed.
+- Tag every question and lesson with its level (`A`, `B` or `common`) and its source, so imported material can be traced and removed.
 - Write lessons, questions and study cards in our own words; never paste text from a script, handbook or Q&A document.
 
 ## Frontend
