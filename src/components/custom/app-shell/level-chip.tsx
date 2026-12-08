@@ -25,14 +25,14 @@ export default function LevelChip({ className }: ILevelChipProps) {
 				<HeaderCircle>
 					<span
 						aria-hidden="true"
-						className="font-mono text-[0.8rem] leading-none font-semibold"
+						className="font-mono text-[0.9rem] leading-none font-semibold"
 					>
 						{chosen ? level : "?"}
 					</span>
 					{!chosen && (
 						<span
 							aria-hidden="true"
-							className="absolute top-0.5 right-0.5 size-1.5 rounded-full bg-[#ffb43c]"
+							className="absolute top-1 right-1 size-1.5 rounded-full bg-[#ffb43c]"
 						/>
 					)}
 				</HeaderCircle>
