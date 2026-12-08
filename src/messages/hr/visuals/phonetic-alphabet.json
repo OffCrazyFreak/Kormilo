@@ -1,7 +1,7 @@
 {
 	"spellTitle": "Sriči",
 	"symbolHeading": "{kind, select, digit {Znamenka} other {Slovo}} {symbol}",
-	"itu": "ITU: {value}",
+	"examShort": "Na ispitu često samo: {value}",
 	"pronunciation": "Izgovor: {value}",
 	"symbolLabel": "{symbol}: {word}",
 	"drill": {

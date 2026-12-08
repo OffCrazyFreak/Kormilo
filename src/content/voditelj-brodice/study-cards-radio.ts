@@ -66,7 +66,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Kako sričeš slova i brojeve (spelovanje)?",
 		reworded: true,
 		answer:
-			"Spelovanje je sricanje slova i brojeva po međunarodnoj tablici, kad je veza loša ili je riječ teška (ime brodice, otoka, pozivni znak).\nSlova: Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliett, Kilo, Lima, Mike, November, Oscar, Papa, Quebec, Romeo, Sierra, Tango, Uniform, Victor, Whiskey, X-ray, Yankee, Zulu.\nBrojke: nada, una, biso, tera, karte, panta, soksi, sete, okto, nove. Primjer: 9A2817 je Nove Najn, Alfa, Biso Tu, Okto Eit, Una Uan, Sete Seven.",
+			"Spelovanje je sricanje slova i brojeva po međunarodnoj tablici, kad je veza loša ili je riječ teška (ime brodice, otoka, pozivni znak).\nSlova: Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliett, Kilo, Lima, Mike, November, Oscar, Papa, Quebec, Romeo, Sierra, Tango, Uniform, Victor, Whiskey, X-ray, Yankee, Zulu.\nBrojke: Nadazero, Unaone, Bissotwo, Terrathree, Kartefour, Pantafive, Soxisix, Setteseven, Oktoeight, Novenine (pitanja često pišu samo prvi dio, na primjer nada, una, biso). Primjer: 9A2817 je Novenine, Alfa, Bissotwo, Oktoeight, Unaone, Setteseven.",
 		ref: "Radio 6",
 		source: "qa-doc-question",
 	},

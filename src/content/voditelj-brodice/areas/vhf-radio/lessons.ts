@@ -311,20 +311,19 @@ const lessons: ILesson[] = [
 			{
 				type: "table",
 				level: "B",
-				caption:
-					"Brojke: ITU kodna riječ, izgovor na hrvatskom i engleski izgovor",
-				columns: ["Brojka", "ITU zapis", "Izgovor (hrvatski)", "Engleski"],
+				caption: "Brojke: službeni zapis (ITU)",
+				columns: ["Brojka", "ITU zapis"],
 				rows: [
-					["0", "Nadazero", "Nada", "Ziro"],
-					["1", "Unaone", "Una", "Uan"],
-					["2", "Bissotwo", "Biso", "Tu"],
-					["3", "Terrathree", "Tera", "Tri"],
-					["4", "Kartefour", "Karte", "For"],
-					["5", "Pantafive", "Panta", "Fajv"],
-					["6", "Soxisix", "Soksi", "Siks"],
-					["7", "Setteseven", "Sete", "Seven"],
-					["8", "Oktoeight", "Okto", "Eit"],
-					["9", "Novenine", "Nove", "Najn"],
+					["0", "Nadazero"],
+					["1", "Unaone"],
+					["2", "Bissotwo"],
+					["3", "Terrathree"],
+					["4", "Kartefour"],
+					["5", "Pantafive"],
+					["6", "Soxisix"],
+					["7", "Setteseven"],
+					["8", "Oktoeight"],
+					["9", "Novenine"],
 				],
 			},
 			{
@@ -332,7 +331,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Primjer: brodica Galeb, pozivni znak 9A2817",
 				markdown:
-					"**Galeb:** Golf, Alfa, Lima, Echo, Bravo.\n\n**9A2817:** Nove Najn, Alfa, Biso Tu, Okto Eit, Una Uan, Sete Seven.\n\nBrojke možeš izgovoriti kodnom riječi s engleskim nastavkom (Nove Najn) ili samo engleski (Najn). Važno je da govoriš polako i jasno.",
+					"**Galeb:** Golf, Alfa, Lima, Echo, Bravo.\n\n**9A2817:** Novenine, Alfa, Bissotwo, Oktoeight, Unaone, Setteseven.\n\nSvaku brojku izgovori kodnom riječi, cijelu, kako je u tablici. Pitanja na ispitu često pišu samo prvi dio riječi (nove, biso, okto, una, sete). Važno je da govoriš polako i jasno.",
 			},
 			{
 				type: "remember",
@@ -341,7 +340,7 @@ const lessons: ILesson[] = [
 					"Sriči uvijek po međunarodnoj tablici, nikad izmišljenim riječima (Havana, Roma).",
 					"Otok Vis: Victor, India, Sierra.",
 					"Tablica nema slova Č, Ć, Đ, Š i Ž: sriči osnovno slovo (za Š kažeš Sierra) i po potrebi reci da ima kvačicu.",
-					"Brojke izgovori kodnom riječi ili engleski, polako i jasno.",
+					"Brojke izgovori kodnom riječi, polako i jasno.",
 				],
 			},
 			{
@@ -366,7 +365,7 @@ const lessons: ILesson[] = [
 		cheatSheet: [
 			"Sriči kad je veza loša ili je riječ teška.",
 			"A Alfa, B Bravo, C Charlie, D Delta, E Echo ... Z Zulu.",
-			"Brojke: nada, una, biso, tera, karte, panta, soksi, sete, okto, nove.",
+			"Brojke: Nadazero, Unaone, Bissotwo, Terrathree, Kartefour, Pantafive, Soxisix, Setteseven, Oktoeight, Novenine.",
 			"Č, Ć, Đ, Š, Ž: sriči osnovno slovo i po potrebi reci da ima kvačicu.",
 		],
 		source: "original",
@@ -414,7 +413,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Cijeli MAYDAY poziv",
 				markdown:
-					'*Kanal 16, snaga 25 W.*\n\n"MAYDAY, MAYDAY, MAYDAY.\n\nOvdje brodica Galeb, Galeb, Galeb, pozivni znak Nove Najn Alfa Biso Tu Okto Eit Una Uan Sete Seven.\n\nMAYDAY, brodica Galeb, pozivni znak 9A2817.\n\nPozicija: 43 stupnja 20 minuta sjever, 016 stupnjeva 18 minuta istok, južno od otoka Šolte.\n\nPožar u prostoru motora, ne možemo ga ugasiti.\n\nTrebamo hitnu pomoć, spremamo se napustiti brodicu.\n\nNa brodici su četiri osobe, svi imaju prsluke.\n\nPrijem."',
+					'*Kanal 16, snaga 25 W.*\n\n"MAYDAY, MAYDAY, MAYDAY.\n\nOvdje brodica Galeb, Galeb, Galeb, pozivni znak Novenine Alfa Bissotwo Oktoeight Unaone Setteseven.\n\nMAYDAY, brodica Galeb, pozivni znak 9A2817.\n\nPozicija: 43 stupnja 20 minuta sjever, 016 stupnjeva 18 minuta istok, južno od otoka Šolte.\n\nPožar u prostoru motora, ne možemo ga ugasiti.\n\nTrebamo hitnu pomoć, spremamo se napustiti brodicu.\n\nNa brodici su četiri osobe, svi imaju prsluke.\n\nPrijem."',
 			},
 			{
 				type: "example",

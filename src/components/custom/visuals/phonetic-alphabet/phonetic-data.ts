@@ -32,32 +32,30 @@ interface ILetterWord {
 	symbol: (typeof LETTER_ROWS)[number][0];
 	/** Official ITU spelling. */
 	itu: string;
-	spoken?: undefined;
-	english?: undefined;
+	short?: undefined;
 }
 
 interface IDigitWord {
 	symbol: string;
+	/** Official ITU code word, spoken whole ("Novenine"). */
 	itu: string;
-	/** How the Croatian scripts write the pronunciation. */
-	spoken: string;
-	/** Plain English digit, said after the code word ("Nove Najn"). */
-	english: string;
+	/** First half of the code word, which is how exam questions write it ("Nove"). */
+	short: string;
 }
 
 export type ICodeWord = ILetterWord | IDigitWord;
 
 const DIGIT_ROWS = [
-	["0", "Nadazero", "Nada", "Ziro"],
-	["1", "Unaone", "Una", "Uan"],
-	["2", "Bissotwo", "Biso", "Tu"],
-	["3", "Terrathree", "Tera", "Tri"],
-	["4", "Kartefour", "Karte", "For"],
-	["5", "Pantafive", "Panta", "Fajv"],
-	["6", "Soxisix", "Soksi", "Siks"],
-	["7", "Setteseven", "Sete", "Seven"],
-	["8", "Oktoeight", "Okto", "Eit"],
-	["9", "Novenine", "Nove", "Najn"],
+	["0", "Nadazero", "Nada"],
+	["1", "Unaone", "Una"],
+	["2", "Bissotwo", "Biso"],
+	["3", "Terrathree", "Tera"],
+	["4", "Kartefour", "Karte"],
+	["5", "Pantafive", "Panta"],
+	["6", "Soxisix", "Soksi"],
+	["7", "Setteseven", "Sete"],
+	["8", "Oktoeight", "Okto"],
+	["9", "Novenine", "Nove"],
 ] as const;
 
 export const LETTERS: ILetterWord[] = LETTER_ROWS.map(([symbol, itu]) => ({
@@ -65,13 +63,15 @@ export const LETTERS: ILetterWord[] = LETTER_ROWS.map(([symbol, itu]) => ({
 	itu,
 }));
 
-export const DIGITS: ICodeWord[] = DIGIT_ROWS.map(
-	([symbol, itu, spoken, english]) => ({ symbol, itu, spoken, english }),
-);
+export const DIGITS: ICodeWord[] = DIGIT_ROWS.map(([symbol, itu, short]) => ({
+	symbol,
+	itu,
+	short,
+}));
 
-/** Letters are shown with the official ITU spelling (Charlie, not Čarli); digits keep the spoken form the lessons teach. */
+/** Letters and digits are both shown with the official ITU spelling (Charlie, Novenine), never a respelling. */
 export function say(word: ICodeWord): string {
-	return word.english ? [word.spoken, word.english].join(" ") : word.itu;
+	return word.itu;
 }
 
 const BY_SYMBOL = new Map<string, ICodeWord>(
@@ -107,7 +107,7 @@ export function spell(text: string): ISpelledSymbol[] {
 		});
 }
 
-/** "9A2817" becomes "Nove Najn, Alfa, Biso Tu, Okto Eit, Una Uan, Sete Seven", as in the lessons. */
+/** "9A2817" becomes "Novenine, Alfa, Bissotwo, Oktoeight, Unaone, Setteseven", as in the lessons. */
 export function spellAloud(text: string): string {
 	return spell(text)
 		.map(({ symbol, word }) => (word ? say(word) : symbol))
