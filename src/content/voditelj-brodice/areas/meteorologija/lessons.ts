@@ -568,7 +568,7 @@ const lessons: ILesson[] = [
 		cheatSheet: [
 			"Jadranska struja kruži suprotno od kazaljke na satu.",
 			"Plima i oseka nastaju od privlačenja Mjeseca i Sunca.",
-			"Na Jadranu razlika od oko 30 cm (jug) do oko 1 m (sjever).",
+			"Na Jadranu razlika od oko 20 do 30 cm (jug) do oko 30 do 50 cm (sjever).",
 		],
 		source: "original",
 	},
