@@ -155,6 +155,23 @@ const recurringTopics: IRecurringTopic[] = [
 			"qa-113",
 		],
 	},
+	{
+		id: "plovidba-uz-obalu",
+		title: "Udaljenost od obale i kupači",
+		perExam: 1,
+		questionIds: [
+			"propisi-028",
+			"propisi-029",
+			"propisi-030",
+			"propisi-032",
+			"propisi-036",
+			"propisi-040",
+			"propisi-041",
+			"propisi-042",
+			"propisi-043",
+		],
+		cardIds: ["qa-057"],
+	},
 ];
 
 export default recurringTopics;
