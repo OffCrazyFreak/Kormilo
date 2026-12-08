@@ -33,6 +33,7 @@ export default function ChoiceChips<T extends string | number>({
 			<legend className="text-[0.95rem] font-semibold">{legend}</legend>
 
 			<RadioGroup
+				aria-label={legend}
 				value={String(value)}
 				onValueChange={handleChange}
 				className="mt-2 flex gap-2"

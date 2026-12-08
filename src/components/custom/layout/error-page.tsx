@@ -30,7 +30,7 @@ export default function ErrorPage({ reset }: IErrorPageProps) {
 						type="button"
 						variant="link"
 						onClick={handleRetry}
-						className="h-auto p-0 font-normal text-current underline"
+						className="h-auto p-0 font-normal text-current underline underline-offset-[auto]"
 					>
 						Pokušaj ponovno
 					</Button>

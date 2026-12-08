@@ -54,6 +54,7 @@ export default function LevelForm({ className }: ILevelFormProps) {
 				<legend className="sr-only">Kategorija</legend>
 
 				<RadioGroup
+					aria-label="Kategorija"
 					value={progress.targetLevel ?? ""}
 					onValueChange={handleLevelChange}
 					className="gap-2.5"
