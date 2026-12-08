@@ -1,32 +1,47 @@
 import type { LinkProps } from "@tanstack/react-router";
 import type { AppNavPath } from "@/components/custom/app-shell/app-nav-items";
+import type { AreaSlug } from "@/content/types";
 import areasIndex from "@/content/voditelj-brodice/areas-index";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";
+import type { PracticeMode } from "@/features/practice/utils/practice-search";
 
-interface IAppNavLink {
+export interface IAppNavLink {
 	label: string;
 	link: LinkProps;
 	/** Compared with the current path (and `?mode=` on practice sets) to mark the link active; the longest match wins. */
 	matchKey: string;
+	/** Ties a count to the link; links without one show no badge. */
+	badge?: NavBadgeKey;
 }
 
-type PracticeSetMode =
-	| "mjesovito"
-	| "ponavljanje"
-	| "pogresni"
-	| "slabo"
-	| "oznaceno";
+/** What a sub-link counts, so the sidebar can show it without the link knowing the course. */
+export type NavBadgeKey =
+	| { kind: "area-progress"; area: AreaSlug }
+	| { kind: "practice-count"; mode: PracticeMode }
+	| { kind: "oral-due" };
 
-function practiceLink(label: string, mode: PracticeSetMode): IAppNavLink {
+/** A section's row: where its label goes and the subpages under its chevron. */
+interface IAppNavSection {
+	/** The overview page the label links to. */
+	overview: LinkProps;
+	links: IAppNavLink[];
+}
+
+// Each mode opens the same set-up sheet as its card on the practice page, so the learner picks the area, length and level first.
+function practiceLink(
+	label: string,
+	mode: PracticeMode,
+	counts = true,
+): IAppNavLink {
 	return {
 		label,
-		link: { to: "/vjezba/serija", search: { mode } },
+		link: { to: "/vjezba", search: { sheet: mode } },
 		matchKey: `/vjezba/serija?mode=${mode}`,
+		badge: counts ? { kind: "practice-count", mode } : undefined,
 	};
 }
 
 const LEARN_LINKS: IAppNavLink[] = [
-	{ label: "Pregled", link: { to: "/ucenje" }, matchKey: "/ucenje" },
 	{
 		label: lectureZero.title,
 		link: {
@@ -39,12 +54,13 @@ const LEARN_LINKS: IAppNavLink[] = [
 		label: area.title,
 		link: { to: "/ucenje/$area", params: { area: area.slug } } as LinkProps,
 		matchKey: `/ucenje/${area.slug}`,
+		badge: { kind: "area-progress", area: area.slug } as NavBadgeKey,
 	})),
 ];
 
 const PRACTICE_LINKS: IAppNavLink[] = [
-	{ label: "Po područjima", link: { to: "/vjezba" }, matchKey: "/vjezba" },
-	practiceLink("Sve mješovito", "mjesovito"),
+	practiceLink("Po područjima", "podrucje", false),
+	practiceLink("Sve mješovito", "mjesovito", false),
 	practiceLink("Za ponoviti danas", "ponavljanje"),
 	practiceLink("Pogrešni odgovori", "pogresni"),
 	practiceLink("Slaba područja", "slabo"),
@@ -53,11 +69,11 @@ const PRACTICE_LINKS: IAppNavLink[] = [
 		label: "Usmeni ispit",
 		link: { to: "/vjezba/usmeno" },
 		matchKey: "/vjezba/usmeno",
+		badge: { kind: "oral-due" },
 	},
 ];
 
 const EXAM_LINKS: IAppNavLink[] = [
-	{ label: "Novi probni ispit", link: { to: "/ispit" }, matchKey: "/ispit" },
 	{
 		label: "Povijest",
 		link: { to: "/ispit/povijest" },
@@ -65,11 +81,11 @@ const EXAM_LINKS: IAppNavLink[] = [
 	},
 ];
 
-/** Sections that open as an accordion in the sidebar; Početna and Napredak are plain links. */
-export const APP_NAV_LINKS: Partial<Record<AppNavPath, IAppNavLink[]>> = {
-	"/ucenje": LEARN_LINKS,
-	"/vjezba": PRACTICE_LINKS,
-	"/ispit": EXAM_LINKS,
+/** Sections that open as an accordion in the sidebar; Početna and Napredak are plain links. The label of each goes to its overview page, the chevron opens the subpages. */
+export const APP_NAV_SECTIONS: Partial<Record<AppNavPath, IAppNavSection>> = {
+	"/ucenje": { overview: { to: "/ucenje" }, links: LEARN_LINKS },
+	"/vjezba": { overview: { to: "/vjezba" }, links: PRACTICE_LINKS },
+	"/ispit": { overview: { to: "/ispit" }, links: EXAM_LINKS },
 };
 
 function matches(key: string, current: string) {
