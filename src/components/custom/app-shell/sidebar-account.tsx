@@ -1,6 +1,7 @@
-import { ChevronsUpDown, UserRound } from "lucide-react";
+import { ChevronsUpDown } from "lucide-react";
 import AccountAvatar from "@/components/custom/app-shell/account-avatar";
 import AccountMenuContent from "@/components/custom/app-shell/account-menu-content";
+import GoogleIcon from "@/components/custom/icons/google-icon";
 import {
 	DropdownMenu,
 	DropdownMenuTrigger,
@@ -52,8 +53,8 @@ export default function SidebarAccount() {
 					tooltip="Prijava Googleom"
 					onClick={() => signInWithGoogle()}
 				>
-					<span className={AVATAR}>
-						<UserRound className="size-4" aria-hidden="true" />
+					<span className="grid size-8 shrink-0 place-items-center rounded-full border border-sidebar-border bg-white">
+						<GoogleIcon className="size-4" />
 					</span>
 					<span className="grid flex-1 text-left leading-tight">
 						<span className="truncate font-semibold">Prijava Googleom</span>

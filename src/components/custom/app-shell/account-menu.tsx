@@ -1,18 +1,14 @@
-import { UserRound } from "lucide-react";
 import AccountAvatar from "@/components/custom/app-shell/account-avatar";
 import AccountMenuContent from "@/components/custom/app-shell/account-menu-content";
 import HeaderCircle, {
 	HEADER_CIRCLE_TAP_AREA,
 } from "@/components/custom/app-shell/header-circle";
+import GoogleIcon from "@/components/custom/icons/google-icon";
+import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/components/ui/tooltip";
 import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 
@@ -39,21 +35,16 @@ export default function AccountMenu() {
 		}
 
 		return (
-			<Tooltip>
-				<TooltipTrigger asChild>
-					<button
-						type="button"
-						onClick={() => signInWithGoogle()}
-						aria-label="Prijava Googleom"
-						className={HEADER_CIRCLE_TAP_AREA}
-					>
-						<HeaderCircle>
-							<UserRound className="size-4" aria-hidden="true" />
-						</HeaderCircle>
-					</button>
-				</TooltipTrigger>
-				<TooltipContent>Prijava Googleom</TooltipContent>
-			</Tooltip>
+			<Button
+				type="button"
+				variant="outline"
+				onClick={() => signInWithGoogle()}
+				aria-label="Prijava Googleom"
+				className="h-9 gap-2 rounded-full border-ink/20 bg-card px-3.5 font-semibold text-primary dark:border-white/20"
+			>
+				<GoogleIcon className="size-4" />
+				Prijava
+			</Button>
 		);
 	}
 
