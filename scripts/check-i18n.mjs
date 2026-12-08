@@ -24,7 +24,28 @@ const TEXT_ATTRIBUTES = new Set([
 const LETTERS = /\p{L}{2,}/u;
 const CROATIAN_LETTER = /[čćžšđČĆŽŠĐ]/;
 const PLAIN_WORDS = /^[\p{L}.,;:!?()'"„“”–-]+$/u;
-const BRAND = /^\s*(eInstruktor|e)?\s*$/;
+// Names, symbols and HTML tokens that are the same in every language.
+const NAMES = new Set([
+	"eInstruktor",
+	"Instruktor",
+	"Jakov",
+	"Jakovac",
+	"LinkedIn",
+	"GitHub",
+	"Tanstack",
+	"Router",
+	"Query",
+	"noopener",
+	"noreferrer",
+	"noindex",
+	"nofollow",
+]);
+function onlyNames(text) {
+	return text
+		.split(/[\s,©]+/)
+		.filter(Boolean)
+		.every((word) => NAMES.has(word) || !LETTERS.test(word));
+}
 
 const listing = process.argv.includes("--list");
 const scope =
@@ -82,6 +103,31 @@ function hitsIn(file) {
 		hits.push({ file, line: line + 1, kind, text: textOf(node) });
 	}
 
+	// Messages for developers, never shown to a learner: thrown errors and log calls.
+	function isDeveloperMessage(node) {
+		for (let parent = node.parent; parent; parent = parent.parent) {
+			if (ts.isThrowStatement(parent)) {
+				return true;
+			}
+
+			if (
+				ts.isNewExpression(parent) &&
+				/Error$/.test(parent.expression.getText())
+			) {
+				return true;
+			}
+
+			if (
+				ts.isCallExpression(parent) &&
+				/^(console\.|super$)/.test(parent.expression.getText())
+			) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	function inImportOrClass(node) {
 		for (let parent = node.parent; parent; parent = parent.parent) {
 			if (ts.isImportDeclaration(parent) || ts.isExportDeclaration(parent)) {
@@ -100,7 +146,7 @@ function hitsIn(file) {
 		if (ts.isJsxText(node)) {
 			const text = node.getText();
 
-			if (LETTERS.test(text) && !BRAND.test(text)) {
+			if (LETTERS.test(text) && !onlyNames(text)) {
 				add(node, "jsx-text");
 			}
 		} else if (
@@ -116,7 +162,8 @@ function hitsIn(file) {
 				(ts.isStringLiteral(literal) ||
 					ts.isNoSubstitutionTemplateLiteral(literal) ||
 					ts.isTemplateExpression(literal)) &&
-				LETTERS.test(literal.getText())
+				LETTERS.test(literal.getText()) &&
+				!onlyNames(literal.getText().replace(/["'`{}]/g, ""))
 			) {
 				add(node, "attribute");
 			}
@@ -125,7 +172,14 @@ function hitsIn(file) {
 				ts.isNoSubstitutionTemplateLiteral(node) ||
 				ts.isTemplateHead(node)) &&
 			(CROATIAN_LETTER.test(node.text) || looksLikeSentence(node.text)) &&
-			!inImportOrClass(node)
+			!onlyNames(node.text) &&
+			!isDeveloperMessage(node) &&
+			!inImportOrClass(node) &&
+			!/i18n-ignore/.test(
+				source.text.split("\n")[
+					source.getLineAndCharacterOfPosition(node.getStart()).line
+				],
+			)
 		) {
 			add(node, "croatian-literal");
 		}
