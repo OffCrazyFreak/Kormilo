@@ -50,10 +50,10 @@ export default function BadgeMedal({
 
 			<span className="min-w-0">
 				<span className="block font-semibold leading-snug">{badge.title}</span>
-				<span className="mt-0.5 block text-[0.85rem] leading-snug text-muted-foreground">
+				<span className="mt-1 block text-[0.85rem] leading-snug text-muted-foreground">
 					{badge.description}
 				</span>
-				<span className="mt-1 block text-[0.78rem] text-muted-foreground">
+				<span className="mt-2 block text-[0.78rem] text-muted-foreground">
 					{earned ? `Osvojeno ${formatDay(earnedAt)}` : "Još nije osvojeno"}
 				</span>
 			</span>

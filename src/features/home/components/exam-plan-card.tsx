@@ -35,7 +35,7 @@ export default function ExamPlanCard({
 	weakestSubject,
 }: IExamPlanCardProps) {
 	return (
-		<section className="rounded-[1rem] border border-border bg-card p-5 sm:p-6">
+		<section className="rounded-[1rem] border border-border bg-card p-4">
 			<p className="font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
 				DO ISPITA
 			</p>
@@ -48,7 +48,7 @@ export default function ExamPlanCard({
 					: "Ovo je najkorisnije za posljednje dane."}
 			</p>
 
-			<ul className="mt-3 m-0 list-none space-y-1 p-0">
+			<ul className="mt-3 list-none space-y-1 p-0">
 				{dueQuestions > 0 && (
 					<li>
 						<Link

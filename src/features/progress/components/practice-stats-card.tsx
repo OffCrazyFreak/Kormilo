@@ -32,7 +32,7 @@ export default function PracticeStatsCard({
 	return (
 		<section
 			aria-labelledby="stats-title"
-			className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
+			className="rounded-[0.9rem] border border-border bg-card p-4"
 		>
 			<h2 id="stats-title" className="font-serif text-xl">
 				Pokrivenost i točnost
@@ -47,7 +47,7 @@ export default function PracticeStatsCard({
 						<dt className="text-[0.8rem] text-muted-foreground">
 							{figure.label}
 						</dt>
-						<dd className="mt-0.5 font-serif text-[1.45rem] leading-tight tabular-nums">
+						<dd className="mt-1 font-serif text-[1.45rem] leading-tight tabular-nums">
 							{figure.value}
 						</dd>
 					</div>

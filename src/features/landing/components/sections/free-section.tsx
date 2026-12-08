@@ -19,7 +19,7 @@ export default function FreeSection({ reduce }: IFreeSectionProps) {
 			<div className="mx-auto max-w-5xl">
 				<motion.div {...reveal(reduce)}>
 					<GlassPanel>
-						<div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-center">
+						<div className="grid gap-4 md:grid-cols-[1.3fr_1fr] md:items-center">
 							<div>
 								<h2 className="font-serif text-3xl md:text-4xl">
 									Sve je besplatno. Zauvijek.
@@ -32,7 +32,7 @@ export default function FreeSection({ reduce }: IFreeSectionProps) {
 									čuvaš napredak i slabe teme na svim uređajima, jednim klikom i
 									bez lozinke.
 								</p>
-								<div className="mt-5 flex flex-wrap gap-3">
+								<div className="mt-4 flex flex-wrap gap-3">
 									<FreeChip />
 									<span
 										className="font-mono text-[0.76rem]"
@@ -68,7 +68,7 @@ export default function FreeSection({ reduce }: IFreeSectionProps) {
 							</ul>
 						</div>
 						<div
-							className="mt-6 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[0.76rem]"
+							className="mt-4 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.76rem]"
 							style={{ color: MUTE }}
 						>
 							{harbours.map((h) => (

@@ -11,7 +11,7 @@ export default function ReadinessSection({ reduce }: IReadinessSectionProps) {
 	const value = readiness.sampleValue;
 	return (
 		<section className="relative px-5 py-12 md:px-12">
-			<div className="mx-auto grid max-w-5xl gap-10 md:grid-cols-2 md:items-center">
+			<div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-center">
 				<div>
 					<span
 						className="font-mono text-[0.78rem] tracking-widest"
@@ -30,7 +30,7 @@ export default function ReadinessSection({ reduce }: IReadinessSectionProps) {
 						{readiness.sublabel}, a aplikacija te vraća na teme na kojima
 						griješiš.
 					</p>
-					<ul className="mt-6 flex flex-wrap gap-2">
+					<ul className="mt-4 flex flex-wrap gap-2">
 						{readiness.badges.map((b) => (
 							<li
 								key={b.name}

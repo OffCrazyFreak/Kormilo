@@ -28,7 +28,7 @@ export default function TodayCard({ today, streak }: ITodayCardProps) {
 	return (
 		<section
 			aria-labelledby="today-title"
-			className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
+			className="rounded-[0.9rem] border border-border bg-card p-4"
 		>
 			<div className="flex items-center gap-4">
 				<svg
@@ -77,7 +77,7 @@ export default function TodayCard({ today, streak }: ITodayCardProps) {
 			</div>
 
 			<p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3 text-[0.9rem]">
-				<span className="inline-flex items-center gap-1.5 font-semibold">
+				<span className="inline-flex items-center gap-2 font-semibold">
 					<CalendarDays
 						className="size-4 text-ocean dark:text-[#4cc2ff]"
 						aria-hidden="true"
