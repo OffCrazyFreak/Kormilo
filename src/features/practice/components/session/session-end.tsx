@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ListRestart, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { Button } from "@/components/ui/button";
 import type { IQuestion } from "@/content/types";
@@ -61,7 +62,10 @@ export default function SessionEnd({
 				position={null}
 			/>
 
-			<main className="mx-auto max-w-4xl px-4 pt-8 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6">
+			<PageShell
+				width="reading"
+				className="pb-[calc(9rem+env(safe-area-inset-bottom))]"
+			>
 				<p className="font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
 					KRAJ SERIJE
 				</p>
@@ -102,7 +106,7 @@ export default function SessionEnd({
 				)}
 
 				<LoginNudgeSlot trigger="practice-set" />
-			</main>
+			</PageShell>
 
 			<SessionActionBar>
 				<Button

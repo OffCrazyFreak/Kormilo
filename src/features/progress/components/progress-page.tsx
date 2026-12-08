@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import PageShell from "@/components/custom/layout/page-shell";
 import course from "@/content/voditelj-brodice";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";
 import BadgeCelebration from "@/features/progress/components/badge-celebration";
@@ -42,7 +43,7 @@ export default function ProgressPage() {
 	const today = toStudyDay(new Date());
 
 	return (
-		<main className="mx-auto max-w-5xl px-4 pt-6 pb-8 sm:px-6 lg:pt-10">
+		<PageShell>
 			<h1 className="font-serif text-3xl leading-tight">Napredak</h1>
 			<p className="mt-1 text-[0.95rem] text-muted-foreground">
 				Kategorija {level}. Spremnost, točnost, dani učenja i značke.
@@ -112,6 +113,6 @@ export default function ProgressPage() {
 					</div>
 				</div>
 			)}
-		</main>
+		</PageShell>
 	);
 }

@@ -1,5 +1,6 @@
 import { Flag } from "lucide-react";
 import { useEffect, useReducer, useRef, useState } from "react";
+import PageShell from "@/components/custom/layout/page-shell";
 import { isCorrectSelection } from "@/components/custom/question/grade-answer";
 import QuestionView from "@/components/custom/question/question-view";
 import { Button } from "@/components/ui/button";
@@ -146,7 +147,10 @@ export default function PracticeSet({
 				onOpenChange={setLeaving}
 			/>
 
-			<main className="mx-auto max-w-4xl px-4 pt-6 pb-[calc(7rem+env(safe-area-inset-bottom))] sm:px-6">
+			<PageShell
+				width="reading"
+				className="pb-[calc(7rem+env(safe-area-inset-bottom))]"
+			>
 				<section
 					ref={questionRef}
 					tabIndex={-1}
@@ -180,7 +184,7 @@ export default function PracticeSet({
 						{flagged ? "Označeno za kasnije" : "Označi za kasnije"}
 					</Button>
 				)}
-			</main>
+			</PageShell>
 
 			<SessionActionBar>
 				{checked ? (

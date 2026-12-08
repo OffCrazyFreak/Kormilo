@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { History, Play } from "lucide-react";
 import { useRef, useState } from "react";
+import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import { RadioGroup } from "@/components/ui/radio-group";
 import type { ExamLevel } from "@/content/course-types";
@@ -132,7 +133,7 @@ export default function ExamStartPage() {
 	}
 
 	return (
-		<main className="mx-auto max-w-5xl px-4 pt-6 pb-8 sm:px-6 lg:pt-10">
+		<PageShell>
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<h1 className="font-serif text-3xl leading-tight">Probni ispit</h1>
 
@@ -248,6 +249,6 @@ export default function ExamStartPage() {
 					onCloseFocus={() => startButton.current?.focus()}
 				/>
 			)}
-		</main>
+		</PageShell>
 	);
 }
