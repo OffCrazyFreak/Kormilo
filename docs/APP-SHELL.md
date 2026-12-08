@@ -14,6 +14,7 @@ The app screens live under the pathless `_app` layout route; the landing, the le
 - Every tap target in the shell, the reader and the sheets is at least 44 px, except the three header circles (logo, category chip, account), which are 32 px circles with a 40 px tap area so they match the compass. Sheets close with a round "Zatvori" button; the level sheet also keeps its "Gotovo" button.
 - Both layouts mount the shadcn `Toaster` (`ui/sonner.tsx`: top center, rich colours, system theme), used for the progress write-error toast and the app update prompt.
 - Icon-only buttons (level button, sign-in, back to top, the practice flag, the visuals' play and reset buttons) name themselves with `aria-label` and show the same text in a shadcn `Tooltip`; one `TooltipProvider` in `src/routes/__root.tsx` covers every page, and the sidebar keeps its own. The tooltip opens on hover and keyboard focus, not on touch.
+- The layout also mounts `WindowScrollFade` (`components/custom/scroll-fade/`): a fixed gradient at the bottom edge, under the bars, so content fades out instead of being cut off; it hides at the end of the page. Scrolling panels use `ScrollFade` or `ScrollFadeArea` the same way: the sidebar list and the bottom sheets (`SheetScrollBody`) fade at the end that still has content. The landing has its own scene and no fade.
 
 ## Routes
 
