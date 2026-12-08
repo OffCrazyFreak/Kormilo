@@ -41,7 +41,9 @@ export default function HomeDashboard({
 		? daysBetween(today, progress.examDate)
 		: null;
 	const office = getExamOffice(course, progress.examOffice);
-	const inLastWeek = daysLeft !== null && daysLeft >= 0 && daysLeft <= 7;
+	const passed = progress.passedAt !== null;
+	const inLastWeek =
+		!passed && daysLeft !== null && daysLeft >= 0 && daysLeft <= 7;
 	const readinessNow = readiness(
 		subjectGroups(course, level, {
 			firstAidExempt: isFirstAidExempt(progress, level),
@@ -67,7 +69,11 @@ export default function HomeDashboard({
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<h1 className="font-serif text-3xl leading-tight">{t("title")}</h1>
 				{progress.examDate && (
-					<ExamDateChip examDate={progress.examDate} today={today} />
+					<ExamDateChip
+						examDate={progress.examDate}
+						today={today}
+						passed={passed}
+					/>
 				)}
 			</div>
 
