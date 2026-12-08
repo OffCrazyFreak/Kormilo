@@ -50,7 +50,7 @@ export function setExamOffice(
 
 /** Only a B candidate is examined on first aid, and a driving licence exempts them from it. */
 export function isFirstAidExempt(
-	progress: IProgressState,
+	progress: Pick<IProgressState, "hasDrivingLicence">,
 	level: ExamLevel,
 ): boolean {
 	return level === "B" && progress.hasDrivingLicence === true;
