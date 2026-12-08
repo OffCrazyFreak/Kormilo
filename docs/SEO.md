@@ -6,8 +6,13 @@
 - Pass `noindex: true` for app screens that should stay out of search; `/ucenje`, the area pages and every lesson, the intro lesson included, stay indexed.
 - When the production domain is set, change `SITE_ORIGIN` in `src/lib/seo/site.ts` and the `Sitemap:` line of `public/robots.txt`, which holds the full sitemap URL.
 
+- Structured data (JSON-LD) goes in through `pageHead({ jsonLd })` with the helpers in `src/lib/seo/json-ld.ts`: `WebSite` on the landing, `BreadcrumbList` on area and lesson pages. It is invisible, so it adds no look change. Google dropped FAQ, Practice problem and Course info rich results, so none of those are added.
+- Area titles read "{area}: lekcije za ispit za voditelja brodice" and lesson titles "{lesson}: ispit za voditelja brodice" (`seo.json`), so the search title carries the topic.
+- Lesson block titles (`Zapamti`, `Primjer`, table captions) are `h2` under the lesson's `h1`, styled as before.
+
 ## Sitemap and robots
 
+- The sitemap has no `lastmod`: Google ignores a date it cannot verify, and the content has no real per-page change dates yet.
 - App screens are hidden with `noindex`, not with robots rules, because crawlers must load a page to see `noindex`.
 
 ## Legal pages

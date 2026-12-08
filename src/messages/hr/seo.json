@@ -20,12 +20,16 @@
 		"title": "Lekcije za voditelja brodice",
 		"description": "Kratke vizualne lekcije za ispit za voditelja brodice A i B: plovne oznake, svjetla, izbjegavanje sudara, meteorologija, VHF radio i više."
 	},
+	"breadcrumb": {
+		"learn": "Lekcije"
+	},
 	"area": {
-		"title": "{area}: lekcije",
+		"title": "{area}: lekcije za ispit za voditelja brodice",
 		"fallbackTitle": "Lekcije",
 		"fallbackDescription": "Lekcije za ispit za voditelja brodice."
 	},
 	"lesson": {
+		"title": "{lesson}: ispit za voditelja brodice",
 		"fallbackTitle": "Lekcija",
 		"fallbackDescription": "Lekcija za ispit za voditelja brodice."
 	},
