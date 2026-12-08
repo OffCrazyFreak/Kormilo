@@ -8,7 +8,7 @@ import type {
 	SessionLength,
 } from "@/lib/practice/practice-search";
 import type { ISessionAnswer } from "@/lib/practice/practice-session";
-import { weakGroups } from "@/lib/progress/accuracy";
+import { measuredAttempts, weakGroups } from "@/lib/progress/accuracy";
 import { dueIds } from "@/lib/progress/leitner";
 import {
 	flaggedIds,
@@ -83,6 +83,11 @@ export function modeQuestionIds(
 	);
 	const ids = pool.map((question) => question.id);
 	const allowed = new Set(ids);
+	// The learner's own flags, mistakes and due cards stay reachable for skipped first aid: only the areas they have not chosen to study are left out.
+	const savedIds = practicePool(course, request.level, request).map(
+		(question) => question.id,
+	);
+	const savedAllowed = new Set(savedIds);
 
 	switch (request.mode) {
 		case "podrucje":
@@ -90,20 +95,22 @@ export function modeQuestionIds(
 			return ids;
 
 		case "pogresni":
-			return onlyIn(wrongQuestionIds(progress.attempts), allowed);
+			return onlyIn(wrongQuestionIds(progress.attempts), savedAllowed);
 
 		case "oznaceno":
-			return onlyIn(flaggedIds(progress.flagged), allowed);
+			return onlyIn(flaggedIds(progress.flagged), savedAllowed);
 
 		case "ponavljanje":
-			return dueIds(progress.questionBoxes, today, ids);
+			return dueIds(progress.questionBoxes, today, savedIds);
 
 		case "slabo": {
 			const groups = areaGroups(course, request.level, {
 				firstAidExempt: isFirstAidExempt(progress, request.level),
 			});
 			const weak = new Set(
-				weakGroups(groups, progress.attempts).map((group) => group.id),
+				weakGroups(groups, measuredAttempts(progress.attempts)).map(
+					(group) => group.id,
+				),
 			);
 
 			return onlyIn(

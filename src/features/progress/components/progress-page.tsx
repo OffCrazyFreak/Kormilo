@@ -14,7 +14,11 @@ import useAuthStatus from "@/lib/auth/use-auth-status";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
 import { subjectGroups } from "@/lib/content/question-groups";
 import { toStudyDay } from "@/lib/dates/study-day";
-import { coverage, recentAccuracy } from "@/lib/progress/accuracy";
+import {
+	coverage,
+	measuredAttempts,
+	recentAccuracy,
+} from "@/lib/progress/accuracy";
 import { finishedExamSessions } from "@/lib/progress/exam-session-selectors";
 import { isFirstAidExempt, setPassed } from "@/lib/progress/progress-actions";
 import { hasAnyProgress } from "@/lib/progress/progress-schema";
@@ -31,6 +35,7 @@ export default function ProgressPage() {
 		firstAidExempt: isFirstAidExempt(progress, level),
 	});
 	const pool = groups.flatMap((group) => group.questionIds);
+	const measured = measuredAttempts(progress.attempts);
 	const lessons = courseLessonOrder(course, level, {
 		firstAidExempt: isFirstAidExempt(progress, level),
 	});
@@ -76,9 +81,9 @@ export default function ProgressPage() {
 								readiness={readiness(groups, progress.attempts)}
 							/>
 							<PracticeStatsCard
-								coverage={coverage(progress.attempts, pool)}
-								accuracy={recentAccuracy(progress.attempts, pool).accuracy}
-								answers={progress.attempts.length}
+								coverage={coverage(measured, pool)}
+								accuracy={recentAccuracy(measured, pool).accuracy}
+								answers={measured.length}
 								lessonsDone={
 									lessons.filter(
 										(lesson) => progress.lessonsDone[lesson.slug] !== undefined,

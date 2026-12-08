@@ -20,7 +20,7 @@ export default function FirstVisit({ intro }: IFirstVisitProps) {
 			/>
 
 			<p className="relative font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
-				DOBRO DOŠAO
+				ZA POČETAK
 			</p>
 			<h1
 				id="first-visit-title"
