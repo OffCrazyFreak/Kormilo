@@ -31,9 +31,13 @@ export default function AreaCard({ area, done, total, ready }: IAreaCardProps) {
 				</span>
 			</span>
 
-			<span className="mt-auto block space-y-2.5 pt-4">
-				<RecurringAreaBadge area={area.slug} />
-				<ProgressMeter done={done} total={total} ready={ready} />
+			<span className="mt-auto block pt-4">
+				<ProgressMeter
+					done={done}
+					total={total}
+					ready={ready}
+					badge={<RecurringAreaBadge area={area.slug} />}
+				/>
 			</span>
 		</Link>
 	);
