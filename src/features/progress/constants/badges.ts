@@ -35,7 +35,7 @@ export const BADGES = [
 	{
 		id: "uvod-gotov",
 		title: "Uvod gotov",
-		description: "Pročitao si lekciju Kako do dozvole.",
+		description: "Lekcija Kako do dozvole je pročitana.",
 		icon: Compass,
 		earned: introDone,
 	},

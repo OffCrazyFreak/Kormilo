@@ -26,7 +26,7 @@ export default function FirstVisit({ intro }: IFirstVisitProps) {
 				id="first-visit-title"
 				className="relative mt-3 max-w-md font-serif text-[2rem] leading-tight text-white sm:text-4xl"
 			>
-				Kreni od Lekcije 0
+				Kreni od prve lekcije
 			</h1>
 			<p className="relative mt-3 max-w-md text-[1rem] leading-relaxed text-[#eaf3ff]/85">
 				Za {intro.minutes} minuta saznaš koja ti kategorija treba, gdje se
@@ -42,7 +42,7 @@ export default function FirstVisit({ intro }: IFirstVisitProps) {
 						to="/ucenje/$area/$lesson"
 						params={{ area: intro.area, lesson: intro.slug }}
 					>
-						Počni s Lekcijom 0
+						Počni s prvom lekcijom
 						<ArrowRight className="size-4" aria-hidden="true" />
 					</Link>
 				</Button>

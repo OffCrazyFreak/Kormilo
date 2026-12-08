@@ -77,7 +77,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"Najavljena reforma ispita (računalni dio ispita i obavezna praktična nastava za B) još nije donesena i ne vrijedi: dok se pravilnik ne donese, vrijedi sadašnji oblik ispita (HRT, 22.06.2026.: javno savjetovanje tek slijedi). Više u Lekciji 0: Kako do dozvole.",
+					"Najavljena reforma ispita (računalni dio ispita i obavezna praktična nastava za B) još nije donesena i ne vrijedi: dok se pravilnik ne donese, vrijedi sadašnji oblik ispita (HRT, 22.06.2026.: javno savjetovanje tek slijedi). Više u lekciji Kako do dozvole.",
 			},
 			{ type: "check", level: "B", questionId: "propisi-031" },
 		],

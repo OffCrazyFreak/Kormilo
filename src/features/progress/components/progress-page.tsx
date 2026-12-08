@@ -64,7 +64,7 @@ export default function ProgressPage() {
 								params={{ area: lectureZero.area, lesson: lectureZero.slug }}
 								className="font-semibold text-ocean underline underline-offset-2 dark:text-[#4cc2ff]"
 							>
-								Lekcije 0
+								lekcije Kako do dozvole
 							</Link>{" "}
 							ili odgovori na nekoliko pitanja u vježbi.
 						</p>
