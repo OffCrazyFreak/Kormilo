@@ -23,6 +23,10 @@ The readiness thresholds are the owner's approved starting values, to be tuned w
 
 The card Početna shows in the last week before the exam (`ExamPlanCard`) states no exam facts, only links into screens that already exist.
 
+## Exam date and passed mark
+
+`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the chip says "Ispit je položen" whatever the date is, and the last-week plan card is hidden. With a past date and no mark, the chip reads "Ispit je bio {date} Položen?" and opens the settings sheet. The "Ispit je položen" switch sits in `LevelForm` (the sheet and the account page) and on the progress page; all of them call `setPassed`.
+
 ## Badges
 
 All badges are tied to competence (UX research section 7). There are no time-spent or login badges and no leaderboards.

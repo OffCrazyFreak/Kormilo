@@ -9,7 +9,8 @@
 	"dateChip": {
 		"upcoming": "Ispit za {days, plural, one {{days} dan} few {{days} dana} other {{days} dana}}",
 		"today": "Ispit je danas",
-		"past": "Ispit je prošao"
+		"past": "Ispit je bio {date} Položen?",
+		"passed": "Ispit je položen"
 	},
 	"plan": {
 		"eyebrow": "DO ISPITA",
