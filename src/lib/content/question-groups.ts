@@ -34,8 +34,9 @@ export function subjectGroups(
 export function areaGroups(
 	course: ICourse,
 	level: ExamLevel,
+	options: IExamPoolOptions = {},
 ): ICourseQuestionGroup<AreaSlug>[] {
-	const pool = examPool(course, level);
+	const pool = examPool(course, level, options);
 
 	return course.areas
 		.map((area) => ({
