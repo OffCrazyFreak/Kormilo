@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import SwitchRow from "@/components/custom/form/switch-row";
 import { setDrivingLicence } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
@@ -11,6 +12,7 @@ export default function DrivingLicenceField({
 	className,
 }: IDrivingLicenceFieldProps) {
 	const { progress, level, update } = useProgress();
+	const t = useTranslations("examSettings.drivingLicence");
 
 	if (level !== "B") {
 		return null;
@@ -19,8 +21,8 @@ export default function DrivingLicenceField({
 	return (
 		<div className={className}>
 			<SwitchRow
-				title="Imaš vozačku dozvolu?"
-				description="Na ispitu B te oslobađa prve pomoći, pa je izostavljamo iz probnih ispita i procjene spremnosti."
+				title={t("title")}
+				description={t("description")}
 				checked={progress.hasDrivingLicence === true}
 				onCheckedChange={(checked) =>
 					update((current) => setDrivingLicence(current, checked))

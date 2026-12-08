@@ -4,35 +4,6 @@ export type PressureSystem = (typeof SYSTEMS)[number];
 export const TRENDS = ["raste", "pada", "nagli"] as const;
 export type PressureTrend = (typeof TRENDS)[number];
 
-interface ISystemInfo {
-	name: string;
-	letter: "H" | "L";
-	pressure: string;
-	weather: string;
-	rotation: string;
-	/** What the arrows do on the map, from the rule that air flows from high to low pressure. */
-	flow: string;
-}
-
-export const SYSTEM_INFO: Record<PressureSystem, ISystemInfo> = {
-	anticiklona: {
-		name: "Anticiklona",
-		letter: "H",
-		pressure: "visok tlak",
-		weather: "uglavnom lijepo vrijeme",
-		rotation: "u smjeru kazaljke na satu",
-		flow: "Zrak ide iz visokog tlaka prema van, pa strelice izlaze iz središta.",
-	},
-	ciklona: {
-		name: "Ciklona",
-		letter: "L",
-		pressure: "nizak tlak",
-		weather: "oblaci, kiša, vjetar",
-		rotation: "suprotno od kazaljke na satu",
-		flow: "Zrak ide prema niskom tlaku, pa se strelice uvijaju prema središtu.",
-	},
-};
-
 interface IPoint {
 	x: number;
 	y: number;
@@ -121,22 +92,4 @@ export const TREND_READINGS: Record<PressureTrend, number[]> = {
 	raste: [100, 92, 84, 76, 68, 60],
 	pada: [60, 68, 76, 84, 92, 100],
 	nagli: [60, 62, 66, 78, 104, 140],
-};
-
-export const TREND_TEXT: Record<
-	PressureTrend,
-	{ label: string; text: string }
-> = {
-	raste: {
-		label: "Tlak raste",
-		text: "Približava se anticiklona: uglavnom lijepo vrijeme.",
-	},
-	pada: {
-		label: "Tlak pada",
-		text: "Približava se ciklona: oblaci, kiša, vjetar.",
-	},
-	nagli: {
-		label: "Nagli pad",
-		text: "Pogoršanje i jak vjetar. Što brže pada, to je bliže i jače.",
-	},
 };

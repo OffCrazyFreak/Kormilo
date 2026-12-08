@@ -1,4 +1,5 @@
 import type { PointerEvent } from "react";
+import { useTranslations } from "use-intl";
 import BearingMark from "@/components/custom/visuals/bearing-fix/bearing-mark";
 import Lighthouse from "@/components/custom/visuals/bearing-fix/lighthouse";
 import {
@@ -46,6 +47,7 @@ export default function RuleFigure({
 	showDistances,
 	onDragX,
 }: IRuleFigureProps) {
+	const t = useTranslations("visuals.bearing-fix.rule");
 	const pxPerMinute = OFFSET / example.runMinutes;
 	const pxPerMile = OFFSET / example.distanceNm;
 	const boatX = POINT_A + minute * pxPerMinute;
@@ -73,7 +75,7 @@ export default function RuleFigure({
 		<svg
 			viewBox="0 0 360 236"
 			role="img"
-			aria-label={`Brodica plovi ravnim kursom pokraj svjetionika. Pramčani kut je sada ${Math.round(bearing)}°.`}
+			aria-label={t("figureLabel", { angle: Math.round(bearing) })}
 			className="block h-auto w-full rounded-[0.6rem] border border-ink/15"
 			style={{ background: PALETTE.sea }}
 		>
@@ -104,7 +106,7 @@ export default function RuleFigure({
 				textAnchor="end"
 				fill={PALETTE.navy}
 			>
-				kurs
+				{t("course")}
 			</text>
 			{showDistances &&
 				miles.map((mile) => (
@@ -148,7 +150,7 @@ export default function RuleFigure({
 						y={COURSE_Y - 38}
 						textAnchor="middle"
 					>
-						{example.distanceNm} NM
+						{t("distance", { distance: example.distanceNm })}
 					</text>
 					<line
 						x1={LIGHT.x + 10}
@@ -159,7 +161,7 @@ export default function RuleFigure({
 						strokeWidth="2"
 					/>
 					<text x={LIGHT.x + 16} y={(COURSE_Y + LIGHT.y) / 2 + 4}>
-						{example.distanceNm} NM
+						{t("distance", { distance: example.distanceNm })}
 					</text>
 				</g>
 			)}

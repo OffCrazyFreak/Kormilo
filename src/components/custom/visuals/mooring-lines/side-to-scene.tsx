@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import { LINE_COLORS } from "@/components/custom/visuals/mooring-lines/mooring-data";
 import {
 	Bollard,
@@ -16,6 +17,8 @@ const QUAY_EDGE = 50;
 
 /** Boat lying alongside the quay, bow to the right; the three lines are schematic, not exact leads. */
 export default function SideToScene({ showNames }: ISideToSceneProps) {
+	const t = useTranslations("visuals.mooring-lines.scene");
+
 	return (
 		<g>
 			<rect y={QUAY_EDGE} width="340" height="150" fill={PALETTE.sea} />
@@ -46,16 +49,16 @@ export default function SideToScene({ showNames }: ISideToSceneProps) {
 			{showNames && (
 				<>
 					<SceneLabel x={108} y={34}>
-						krmeni
+						{t("sternLine")}
 					</SceneLabel>
 					<SceneLabel x={212} y={34}>
-						špring
+						{t("spring")}
 					</SceneLabel>
 					<SceneLabel x={272} y={34}>
-						pramčani
+						{t("bowLine")}
 					</SceneLabel>
 					<SceneLabel x={18} y={22} anchor="start">
-						obala
+						{t("quay")}
 					</SceneLabel>
 				</>
 			)}

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LogOut, UserRound } from "lucide-react";
+import { useTranslations } from "use-intl";
 import {
 	DropdownMenuContent,
 	DropdownMenuItem,
@@ -23,6 +24,7 @@ export default function AccountMenuContent({
 	side = "bottom",
 }: IAccountMenuContentProps) {
 	const signOut = useSignOut();
+	const t = useTranslations("appShell.accountMenu");
 
 	return (
 		<DropdownMenuContent
@@ -42,7 +44,7 @@ export default function AccountMenuContent({
 			<DropdownMenuItem asChild className={MENU_ITEM}>
 				<Link to="/racun">
 					<UserRound aria-hidden="true" />
-					Račun
+					{t("account")}
 				</Link>
 			</DropdownMenuItem>
 
@@ -50,7 +52,7 @@ export default function AccountMenuContent({
 
 			<DropdownMenuItem className={MENU_ITEM} onSelect={() => signOut()}>
 				<LogOut aria-hidden="true" />
-				Odjava
+				{t("signOut")}
 			</DropdownMenuItem>
 		</DropdownMenuContent>
 	);

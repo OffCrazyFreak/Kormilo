@@ -1,11 +1,10 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import PressureMap from "@/components/custom/visuals/pressure-systems/pressure-map";
 import {
 	type PressureSystem,
 	type PressureTrend,
-	SYSTEM_INFO,
 	SYSTEMS,
-	TREND_TEXT,
 	TRENDS,
 } from "@/components/custom/visuals/pressure-systems/pressure-math";
 import TrendChart from "@/components/custom/visuals/pressure-systems/trend-chart";
@@ -47,7 +46,7 @@ export default function PressureSystems({
 }: IPressureSystemsProps) {
 	const [selectedSystem, setSelectedSystem] = useState(system);
 	const [selectedTrend, setSelectedTrend] = useState(trend);
-	const info = SYSTEM_INFO[selectedSystem];
+	const t = useTranslations("visuals.pressure-systems");
 	const showMap = view !== "trend";
 	const showTrend = view !== "map";
 
@@ -57,10 +56,10 @@ export default function PressureSystems({
 				<section className="space-y-4">
 					{!hideAnswer && (
 						<OptionButtons
-							label="Sustav tlaka"
+							label={t("systemGroup")}
 							options={SYSTEMS.map((id) => ({
 								value: id,
-								label: `${SYSTEM_INFO[id].name} (${SYSTEM_INFO[id].letter})`,
+								label: t(`systems.${id}.option`),
 							}))}
 							value={selectedSystem}
 							onChange={setSelectedSystem}
@@ -74,13 +73,12 @@ export default function PressureSystems({
 					{!hideAnswer && (
 						<StatusBox className="text-[0.9rem] leading-relaxed">
 							<p className="font-serif text-lg">
-								{info.name}: {info.pressure}
+								{t(`systems.${selectedSystem}.title`)}
 							</p>
-							<p>
-								Kruži {info.rotation} (sjeverna polutka). Vrijeme:{" "}
-								{info.weather}.
+							<p>{t(`systems.${selectedSystem}.summary`)}</p>
+							<p className="mt-1 text-ink/70">
+								{t(`systems.${selectedSystem}.flow`)}
 							</p>
-							<p className="mt-1 text-ink/70">{info.flow}</p>
 						</StatusBox>
 					)}
 				</section>
@@ -90,10 +88,10 @@ export default function PressureSystems({
 				<section className="space-y-4">
 					{!hideAnswer && (
 						<OptionButtons
-							label="Kretanje tlaka"
+							label={t("trendGroup")}
 							options={TRENDS.map((id) => ({
 								value: id,
-								label: TREND_TEXT[id].label,
+								label: t(`trends.${id}.label`),
 							}))}
 							value={selectedTrend}
 							onChange={setSelectedTrend}
@@ -106,11 +104,8 @@ export default function PressureSystems({
 
 					{!hideAnswer && (
 						<StatusBox className="text-[0.9rem] leading-relaxed">
-							<p>{TREND_TEXT[selectedTrend].text}</p>
-							<p className="mt-1 text-[0.8rem] text-ink/70">
-								Crtež je okviran, bez točnih vrijednosti. Prati kako se tlak
-								mijenja, a ne koliki je: bilježi barometar svakih nekoliko sati.
-							</p>
+							<p>{t(`trends.${selectedTrend}.text`)}</p>
+							<p className="mt-1 text-[0.8rem] text-ink/70">{t("trendNote")}</p>
 						</StatusBox>
 					)}
 				</section>

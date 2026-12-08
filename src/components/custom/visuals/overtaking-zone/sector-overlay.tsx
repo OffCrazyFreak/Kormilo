@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	CENTER,
 	EDGE_SOFTNESS,
@@ -50,6 +51,7 @@ const textHalo = {
 } as const;
 
 export default function SectorOverlay({ showLabels }: ISectorOverlayProps) {
+	const t = useTranslations("visuals.overtaking-zone.scene");
 	const bands = [...fadeBands(SECTOR_FROM, 1), ...fadeBands(SECTOR_TO, -1)];
 	// Port side, so the label stays clear of the starboard lane in the pass view.
 	const arcStart = pointAt(SECTOR_TO, 64);
@@ -96,7 +98,7 @@ export default function SectorOverlay({ showLabels }: ISectorOverlayProps) {
 				fill={PALETTE.navy}
 				{...textHalo}
 			>
-				poprečnica
+				{t("beam")}
 			</text>
 
 			{showLabels && (
@@ -113,7 +115,7 @@ export default function SectorOverlay({ showLabels }: ISectorOverlayProps) {
 						textAnchor="end"
 						{...textHalo}
 					>
-						22,5°
+						{t("angle")}
 					</text>
 					<text
 						x={zoneLabel.x}
@@ -122,7 +124,7 @@ export default function SectorOverlay({ showLabels }: ISectorOverlayProps) {
 						fill={BOUNDARY}
 						{...textHalo}
 					>
-						zona pretjecanja
+						{t("zone")}
 					</text>
 				</g>
 			)}

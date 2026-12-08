@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import LateralChannel from "@/components/custom/visuals/iala-buoy-explorer/lateral-channel";
 import OpenWater from "@/components/custom/visuals/iala-buoy-explorer/open-water";
 import type { IMark } from "@/components/custom/visuals/shared/buoy/buoy-marks";
@@ -20,13 +21,14 @@ export default function PassDiagram({
 	pass,
 }: IPassDiagramProps) {
 	const arrowId = useId();
+	const t = useTranslations("visuals.iala-buoy-explorer");
 
 	return (
 		<svg
 			viewBox="0 0 200 200"
 			className="block h-full max-h-64 w-full"
 			role="img"
-			aria-label={`Kuda prolaziš: ${pass}`}
+			aria-label={t("passLabel", { pass })}
 		>
 			<defs>
 				<RouteArrowMarker id={arrowId} />

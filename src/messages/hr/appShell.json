@@ -1,0 +1,56 @@
+{
+	"nav": {
+		"home": "Početna",
+		"learn": "Učenje",
+		"practice": "Vježba",
+		"exam": "Ispit",
+		"progress": "Napredak"
+	},
+	"practiceLinks": {
+		"byArea": "Po područjima",
+		"mixed": "Sve mješovito",
+		"dueToday": "Za ponoviti danas",
+		"wrongAnswers": "Pogrešni odgovori",
+		"weakAreas": "Slaba područja",
+		"bookmarked": "Označena pitanja",
+		"oralExam": "Usmeni ispit"
+	},
+	"accountMenu": {
+		"account": "Račun",
+		"signOut": "Odjava",
+		"triggerLabel": "Račun: {name}"
+	},
+	"notFound": {
+		"title": "Ova stranica ne postoji",
+		"description": "Možda je lekcija premještena ili je adresa krivo upisana. Sve lekcije su na jednom mjestu.",
+		"lessonsLink": "Idi na lekcije"
+	},
+	"categoryName": "Kategorija {level}",
+	"levelChip": {
+		"change": "Razina {level}, promijeni",
+		"level": "Razina {level}",
+		"choose": "Odaberi razinu"
+	},
+	"levelForm": {
+		"category": "Kategorija",
+		"recommended": "PREPORUKA",
+		"detail": {
+			"A": "Od 15 godina. Brodica do 7 m i 15 kW, do 6 NM od obale.",
+			"B": "Od 16 godina. Brodice do 15 m i jahte do 18 m, do 12 NM. Pokriva i sve iz A."
+		},
+		"examDate": "Datum ispita",
+		"examDateHint": "Ako ga već znaš, računamo koliko je dana ostalo."
+	},
+	"levelSheet": {
+		"title": "Za koju kategoriju učiš?",
+		"description": "Lekcije, pitanja i procjena spremnosti prate kategoriju koju odabereš. Možeš je promijeniti kad god želiš."
+	},
+	"sidebar": {
+		"saveProgress": "Spremi napredak na račun",
+		"chooseCategory": "Odaberi kategoriju",
+		"changeCategory": "Promijeni kategoriju",
+		"whichCategory": "Za koju učiš?",
+		"openSection": "Otvori: {label}",
+		"closeSection": "Zatvori: {label}"
+	}
+}

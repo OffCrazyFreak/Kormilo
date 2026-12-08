@@ -2,6 +2,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import AppNotFoundPage from "@/components/custom/app-shell/app-not-found-page";
 import areasIndex from "@/content/voditelj-brodice/areas-index";
 import AreaPage from "@/features/learn/components/area-page";
+import headTranslator from "@/lib/i18n/head-translator";
 import pageHead from "@/lib/seo/page-head";
 
 // The small area index keeps the course content out of the main bundle, where route loaders end up.
@@ -19,13 +20,18 @@ export const Route = createFileRoute("/_app/ucenje/$area/")({
 
 		return { title: area.title, summary: area.summary };
 	},
-	head: ({ params, loaderData }) =>
-		pageHead({
+	head: ({ matches, params, loaderData }) => {
+		const t = headTranslator(matches, "seo");
+
+		return pageHead({
+			t,
 			path: `/ucenje/${params.area}`,
-			title: loaderData ? `${loaderData.title}: lekcije` : "Lekcije",
-			description:
-				loaderData?.summary ?? "Lekcije za ispit za voditelja brodice.",
-		}),
+			title: loaderData
+				? t("area.title", { area: loaderData.title })
+				: t("area.fallbackTitle"),
+			description: loaderData?.summary ?? t("area.fallbackDescription"),
+		});
+	},
 	notFoundComponent: AppNotFoundPage,
 	component: AreaRoute,
 });

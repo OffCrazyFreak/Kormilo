@@ -1,8 +1,6 @@
+import { useTranslations } from "use-intl";
 import FourMooringScene from "@/components/custom/visuals/mooring-lines/four-mooring-scene";
-import {
-	MODE_DESCRIPTIONS,
-	type MooringMode,
-} from "@/components/custom/visuals/mooring-lines/mooring-data";
+import type { MooringMode } from "@/components/custom/visuals/mooring-lines/mooring-data";
 import SideToScene from "@/components/custom/visuals/mooring-lines/side-to-scene";
 
 interface IMooringSceneProps {
@@ -13,6 +11,7 @@ interface IMooringSceneProps {
 
 export default function MooringScene({ mode, hideAnswer }: IMooringSceneProps) {
 	const showNames = !hideAnswer;
+	const t = useTranslations("visuals.mooring-lines");
 
 	return (
 		<svg
@@ -20,9 +19,7 @@ export default function MooringScene({ mode, hideAnswer }: IMooringSceneProps) {
 			className="mx-auto block w-full max-w-md rounded-2xl"
 			role="img"
 			aria-label={
-				hideAnswer
-					? "Brodica vezana uz obalu, pogled odozgo."
-					: MODE_DESCRIPTIONS[mode]
+				hideAnswer ? t("hiddenSceneLabel") : t(`modes.${mode}.description`)
 			}
 		>
 			{mode === "side" ? (

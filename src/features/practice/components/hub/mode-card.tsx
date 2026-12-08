@@ -1,4 +1,5 @@
 import { ChevronRight } from "lucide-react";
+import { useTranslations } from "use-intl";
 import type { IPracticeModeInfo } from "@/features/practice/constants/practice-modes";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,7 @@ export default function ModeCard({
 	empty,
 	onOpen,
 }: IModeCardProps) {
+	const t = useTranslations("practice");
 	const Icon = info.icon;
 
 	const body = (
@@ -37,7 +39,7 @@ export default function ModeCard({
 			<span className="min-w-0 flex-1">
 				<span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
 					<span className="text-[1.02rem] font-semibold leading-snug">
-						{info.title}
+						{t(`modes.${info.messageKey}.title`)}
 					</span>
 					{countLabel && (
 						<span
@@ -53,7 +55,9 @@ export default function ModeCard({
 					)}
 				</span>
 				<span className="mt-1 block text-[0.88rem] leading-snug text-muted-foreground">
-					{empty ? info.empty : info.description}
+					{empty
+						? t(`modes.${info.messageKey}.empty`)
+						: t(`modes.${info.messageKey}.description`)}
 				</span>
 			</span>
 

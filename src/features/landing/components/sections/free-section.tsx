@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useTranslations } from "use-intl";
 import FreeChip from "@/features/landing/components/free-chip";
 import GlassPanel from "@/features/landing/components/glass-panel";
 import {
@@ -14,6 +15,8 @@ interface IFreeSectionProps {
 }
 
 export default function FreeSection({ reduce }: IFreeSectionProps) {
+	const t = useTranslations("landing.pricing");
+
 	return (
 		<section className="relative px-5 py-12 md:px-12">
 			<div className="mx-auto max-w-5xl">
@@ -22,15 +25,13 @@ export default function FreeSection({ reduce }: IFreeSectionProps) {
 						<div className="grid gap-4 md:grid-cols-[1.3fr_1fr] md:items-center">
 							<div>
 								<h2 className="font-serif text-3xl md:text-4xl">
-									Sve je besplatno. Zauvijek.
+									{t("title")}
 								</h2>
 								<p
 									className="mt-3 text-[1rem] leading-relaxed"
 									style={{ color: MUTE }}
 								>
-									Cijela aplikacija radi bez registracije. Prijavom Googleom
-									čuvaš napredak i slabe teme na svim uređajima, jednim klikom i
-									bez lozinke.
+									{t("description")}
 								</p>
 								<div className="mt-4 flex flex-wrap gap-3">
 									<FreeChip />
@@ -38,23 +39,25 @@ export default function FreeSection({ reduce }: IFreeSectionProps) {
 										className="font-mono text-[0.76rem]"
 										style={{ color: OCEAN }}
 									>
-										bez oglasa i bez plaćanja
+										{t("noAds")}
 									</span>
 								</div>
 							</div>
 							<ul className="space-y-2 text-[0.94rem]">
 								{costs.map((c) => (
 									<li
-										key={c.label}
+										key={c.id}
 										className="flex items-center justify-between gap-4 border-b pb-2"
 										style={{ borderColor: "rgba(0,44,120,0.12)" }}
 									>
-										<span>{c.label}</span>
+										<span>{t(`costs.${c.id}.label`)}</span>
 										<span
 											className="shrink-0 whitespace-nowrap font-mono text-[0.85rem]"
 											style={{ color: NAVY }}
 										>
-											{c.range}
+											{c.id === "course"
+												? t("approximateRange", { from: c.from, to: c.to })
+												: t("approximate", { amount: c.amount })}
 										</span>
 									</li>
 								))}
@@ -62,8 +65,7 @@ export default function FreeSection({ reduce }: IFreeSectionProps) {
 									className="pt-1 text-[0.8rem]"
 									style={{ color: "rgba(0,44,120,0.6)" }}
 								>
-									Iznosi su okvirni i mogu se promijeniti, posebno kad stignu
-									najavljena nova pravila. Zadnje provjereno {factsCheckedOn}
+									{t("footnote", { date: factsCheckedOn })}
 								</li>
 							</ul>
 						</div>
@@ -72,7 +74,7 @@ export default function FreeSection({ reduce }: IFreeSectionProps) {
 							style={{ color: MUTE }}
 						>
 							{harbours.map((h) => (
-								<span key={h.name}>{h.name}</span>
+								<span key={h.id}>{t(`harbours.${h.id}`)}</span>
 							))}
 						</div>
 					</GlassPanel>

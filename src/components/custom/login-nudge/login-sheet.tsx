@@ -1,4 +1,5 @@
 import { Cloud } from "lucide-react";
+import { useTranslations } from "use-intl";
 import GoogleSignInButton from "@/components/custom/auth/google-sign-in-button";
 import SheetScrollBody from "@/components/custom/scroll-fade/sheet-scroll-body";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,8 @@ export default function LoginSheet({
 	onOpenChange,
 	title,
 }: ILoginSheetProps) {
+	const t = useTranslations("loginNudge");
+
 	return (
 		<Sheet open={open} onOpenChange={onOpenChange}>
 			<SheetContent
@@ -36,14 +39,8 @@ export default function LoginSheet({
 					<SheetTitle className="mt-4 font-serif text-xl">{title}</SheetTitle>
 					<SheetDescription asChild>
 						<div className="mt-2 space-y-2 text-[0.95rem] leading-relaxed">
-							<p>
-								Besplatno je i ostaje. Prijava Googleom sprema tvoj napredak i
-								prenosi ga na drugi uređaj. Što je već riješeno, ostaje.
-							</p>
-							<p>
-								Bez prijave napredak je samo u ovom pregledniku i nestaje ako
-								očistiš njegove podatke.
-							</p>
+							<p>{t("free")}</p>
+							<p>{t("localOnly")}</p>
 						</div>
 					</SheetDescription>
 
@@ -55,7 +52,7 @@ export default function LoginSheet({
 							variant="ghost"
 							className="mt-2 h-12 w-full rounded-full text-[1rem] font-semibold"
 						>
-							Ne sada
+							{t("notNow")}
 						</Button>
 					</SheetClose>
 				</SheetScrollBody>

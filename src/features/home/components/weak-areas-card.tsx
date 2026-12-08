@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { useTranslations } from "use-intl";
 import AreaIcon from "@/components/custom/content/area-icon";
 import type { IArea } from "@/content/types";
 
@@ -14,19 +15,20 @@ interface IWeakAreasCardProps {
 }
 
 export default function WeakAreasCard({ areas }: IWeakAreasCardProps) {
+	const t = useTranslations("home.weakAreas");
+
 	return (
 		<section
 			aria-labelledby="weak-areas-title"
 			className="rounded-[0.9rem] border border-border bg-card p-4"
 		>
 			<h2 id="weak-areas-title" className="font-serif text-xl">
-				Slaba područja
+				{t("title")}
 			</h2>
 
 			{areas.length === 0 ? (
 				<p className="mt-2 text-[0.92rem] leading-relaxed text-muted-foreground">
-					Ovdje se pojave područja ispod 70 % točnih, kad u njima odgovoriš na
-					barem 5 pitanja. Za sada nema nijednog.
+					{t("empty")}
 				</p>
 			) : (
 				<ul className="mt-3 space-y-2">
@@ -46,7 +48,10 @@ export default function WeakAreasCard({ areas }: IWeakAreasCardProps) {
 										{area.title}
 									</span>
 									<span className="text-[0.8rem] text-muted-foreground">
-										{Math.round(accuracy * 100)} % točnih od {answered} odgovora
+										{t("stats", {
+											percent: Math.round(accuracy * 100),
+											answered,
+										})}
 									</span>
 								</span>
 								<ArrowRight

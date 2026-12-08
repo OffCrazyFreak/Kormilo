@@ -1,34 +1,6 @@
 export const COOLING_MODES = ["direct", "indirect"] as const;
 export type CoolingMode = (typeof COOLING_MODES)[number];
 
-export const MODE_LABELS: Record<CoolingMode, string> = {
-	direct: "Izravno",
-	indirect: "Neizravno",
-};
-
-export const MODE_INFO: Record<
-	CoolingMode,
-	{ title: string; lines: string[] }
-> = {
-	direct: {
-		title: "Vodeno izravno hlađenje",
-		lines: [
-			"Morska voda prolazi kroz motor i izlazi van.",
-			"Jeftinije i češće.",
-		],
-	},
-	indirect: {
-		title: "Vodeno neizravno hlađenje",
-		lines: [
-			"Slatka voda kruži kroz motor, a nju u hladnjaku hladi morska voda.",
-			"Motor je zaštićen od soli.",
-		],
-	},
-};
-
-export const VALVE_NOTE =
-	"Morska voda ulazi kroz ventil morske vode na trupu. Prije paljenja ga otvori, a nakon gašenja ga je preporučljivo zatvoriti.";
-
 export interface IArrowSpot {
 	x: number;
 	y: number;

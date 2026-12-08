@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useId, useState } from "react";
+import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
 import { SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
@@ -10,7 +11,6 @@ import course from "@/content/voditelj-brodice";
 import AreaChoiceList from "@/features/practice/components/hub/area-choice-list";
 import ChoiceChips from "@/features/practice/components/hub/choice-chips";
 import { PRACTICE_MODE_INFO } from "@/features/practice/constants/practice-modes";
-import { pluralHr } from "@/lib/plural";
 import {
 	type IPracticeContext,
 	modeQuestionIds,
@@ -31,6 +31,7 @@ export default function ModeSheetBody({
 	learnerLevel,
 	context,
 }: IModeSheetBodyProps) {
+	const t = useTranslations("practice");
 	const info = PRACTICE_MODE_INFO[mode];
 	const switchId = useId();
 	const [pickedArea, setArea] = useState<AreaSlug | undefined>(undefined);
@@ -65,8 +66,12 @@ export default function ModeSheetBody({
 
 	return (
 		<>
-			<SheetTitle className="pr-10 font-serif text-xl">{info.title}</SheetTitle>
-			<SheetDescription className="mt-1">{info.description}</SheetDescription>
+			<SheetTitle className="pr-10 font-serif text-xl">
+				{t(`modes.${info.messageKey}.title`)}
+			</SheetTitle>
+			<SheetDescription className="mt-1">
+				{t(`modes.${info.messageKey}.description`)}
+			</SheetDescription>
 
 			<div className="mt-4 space-y-4">
 				{needsArea && (
@@ -78,7 +83,7 @@ export default function ModeSheetBody({
 				)}
 
 				<ChoiceChips
-					legend="Koliko pitanja"
+					legend={t("modeSheet.lengthLegend")}
 					value={length}
 					onChange={setLength}
 					choices={[
@@ -86,34 +91,36 @@ export default function ModeSheetBody({
 						{ value: 20, label: "20" },
 						{
 							value: "sve",
-							label: waitsForArea ? "Sva" : `Sva (${available.length})`,
+							label: waitsForArea
+								? t("modeSheet.all")
+								: t("modeSheet.allCount", { count: available.length }),
 						},
 					]}
 				/>
 
 				{learnerLevel === "B" ? (
 					<ChoiceChips
-						legend="Pitanja za"
+						legend={t("modeSheet.levelLegend")}
 						value={level}
 						onChange={setLevel}
 						choices={[
-							{ value: "B", label: "Kategoriju B" },
-							{ value: "A", label: "Samo A" },
+							{ value: "B", label: t("modeSheet.levelB") },
+							{ value: "A", label: t("modeSheet.levelAOnly") },
 						]}
 					/>
 				) : (
 					<p className="text-[0.9rem] text-muted-foreground">
-						Učiš za kategoriju A, pa dobivaš samo pitanja za A.
+						{t("modeSheet.levelANote")}
 					</p>
 				)}
 
 				<div className="flex items-start justify-between gap-4 rounded-2xl border border-border p-4">
 					<label htmlFor={switchId} className="min-w-0 cursor-pointer">
 						<span className="block text-[0.95rem] font-semibold">
-							Odgovori na kraju serije
+							{t("modeSheet.endFeedback")}
 						</span>
 						<span className="mt-1 block text-[0.85rem] leading-snug text-muted-foreground">
-							Točno i netočno vidiš tek na kraju, kao na našem probnom ispitu.
+							{t("modeSheet.endFeedbackDescription")}
 						</span>
 					</label>
 					<Switch
@@ -142,11 +149,15 @@ export default function ModeSheetBody({
 								feedback: endFeedback ? "end" : "instant",
 							}}
 						>
-							Kreni ({count} {pluralHr(count, "pitanje", "pitanja", "pitanja")})
+							{t("modeSheet.start", { count })}
 							<ArrowRight className="size-4" aria-hidden="true" />
 						</Link>
 					) : (
-						<span>{waitsForArea ? "Odaberi područje" : "Nema pitanja"}</span>
+						<span>
+							{waitsForArea
+								? t("modeSheet.pickArea")
+								: t("modeSheet.noQuestions")}
+						</span>
 					)}
 				</Button>
 			</div>

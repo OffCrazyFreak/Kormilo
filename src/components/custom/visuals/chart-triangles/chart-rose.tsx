@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	bearingVector,
 	CENTER,
@@ -17,6 +18,7 @@ function onRing(bearing: number, radius: number) {
 
 /** The chart's compass rose: a degree ring from 0 at true north, clockwise. */
 export default function ChartRose() {
+	const t = useTranslations("visuals.chart-triangles");
 	const north = onRing(0, RING_OUTER + 14);
 
 	return (
@@ -108,7 +110,7 @@ export default function ChartRose() {
 				strokeWidth="3"
 				paintOrder="stroke"
 			>
-				pravi
+				{t("roseTrue")}
 			</text>
 		</g>
 	);

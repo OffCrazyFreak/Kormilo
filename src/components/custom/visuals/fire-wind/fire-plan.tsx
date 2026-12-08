@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	CENTER,
 	FIRE_LOCAL,
@@ -28,6 +29,7 @@ export default function FirePlan({
 	label,
 	hideAnswer,
 }: IFirePlanProps) {
+	const t = useTranslations("visuals.fire-wind");
 	const fire = placeOnBoat(FIRE_LOCAL, heading);
 	const left = plumeEdge(fire, -PLUME_HALF_ANGLE);
 	const right = plumeEdge(fire, PLUME_HALF_ANGLE);
@@ -66,7 +68,7 @@ export default function FirePlan({
 				fontWeight="600"
 				fill={PALETTE.navy}
 			>
-				vjetar puše prema dolje
+				{t("wind")}
 			</text>
 
 			<g transform={`translate(${CENTER.x} ${CENTER.y}) rotate(${heading})`}>

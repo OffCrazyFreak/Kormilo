@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import BoatDrawing from "@/components/custom/visuals/boat-types/boat-drawing";
 import {
 	BOAT_TYPE_IDS,
@@ -32,43 +33,35 @@ export default function BoatTypes({
 	type,
 	hideAnswer = false,
 }: IBoatTypesProps) {
+	const t = useTranslations("visuals.boat-types");
 	const [selected, setSelected] = useState<BoatTypeId>(type ?? "gajeta");
 	const boat = BOAT_TYPES[selected];
+	const name = t(`boats.${selected}.name`);
 
 	if (hideAnswer) {
-		return (
-			<BoatDrawing
-				boat={boat}
-				label="Brodica sa strane i odozgo, pramac desno"
-			/>
-		);
+		return <BoatDrawing boat={boat} label={t("hiddenLabel")} />;
 	}
 
 	return (
 		<div className="space-y-4">
 			<OptionButtons
-				label="Tip brodice"
+				label={t("typeLabel")}
 				options={BOAT_TYPE_IDS.map((id) => ({
 					value: id,
-					label: BOAT_TYPES[id].name,
+					label: t(`boats.${id}.name`),
 				}))}
 				value={selected}
 				onChange={setSelected}
 			/>
 
 			<div className="grid gap-4 md:grid-cols-2 md:items-center">
-				<BoatDrawing
-					boat={boat}
-					label={`${boat.name} sa strane i odozgo, pramac desno`}
-				/>
+				<BoatDrawing boat={boat} label={t("drawingLabel", { name })} />
 
 				<StatusBox className="text-[0.9rem] leading-relaxed">
-					<p className="font-serif text-lg">{boat.name}</p>
-					<p>{boat.hint}</p>
-					<p className="mt-1 text-ink/70">{boat.feel}</p>
-					<p className="mt-3 text-[0.8rem] text-ink/70">
-						Crteži su okvirni, da vidiš oblik trupa, a ne točne mjere.
-					</p>
+					<p className="font-serif text-lg">{name}</p>
+					<p>{t(`boats.${selected}.hint`)}</p>
+					<p className="mt-1 text-ink/70">{t(`boats.${selected}.feel`)}</p>
+					<p className="mt-3 text-[0.8rem] text-ink/70">{t("footnote")}</p>
 				</StatusBox>
 			</div>
 		</div>

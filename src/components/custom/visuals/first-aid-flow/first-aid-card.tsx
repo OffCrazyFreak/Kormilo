@@ -1,8 +1,7 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
-	AED_NOTE,
 	CARDS,
-	DROWNING_FIRST,
 	type FlowStep,
 } from "@/components/custom/visuals/first-aid-flow/first-aid-steps";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
@@ -12,10 +11,7 @@ interface IFirstAidCardProps {
 	step: FlowStep;
 }
 
-const CASUALTIES = [
-	{ value: "adult", label: "Na suhom" },
-	{ value: "drowned", label: "Izvađena iz vode" },
-] as const;
+const CASUALTIES = ["adult", "drowned"] as const;
 
 /** Action card for the step the learner reached; drowning only adds the first move, so it is never the default. */
 export default function FirstAidCard({ step }: IFirstAidCardProps) {
@@ -23,18 +19,22 @@ export default function FirstAidCard({ step }: IFirstAidCardProps) {
 	const card = CARDS[step];
 	const drowned = step === "cpr" && casualty === "drowned";
 	const ListTag = card.numbered ? "ol" : "ul";
+	const t = useTranslations("visuals.first-aid-flow");
 
 	return (
 		<StatusBox
 			className="space-y-3 text-[0.92rem] leading-relaxed"
 			aria-live="polite"
 		>
-			<p className="font-serif text-lg">{card.title}</p>
+			<p className="font-serif text-lg">{t(`cards.${step}.title`)}</p>
 
 			{step === "cpr" && (
 				<OptionButtons
-					label="Gdje je osoba"
-					options={CASUALTIES}
+					label={t("casualtyGroup")}
+					options={CASUALTIES.map((value) => ({
+						value,
+						label: t(`casualties.${value}`),
+					}))}
 					value={casualty}
 					onChange={setCasualty}
 				/>
@@ -42,7 +42,7 @@ export default function FirstAidCard({ step }: IFirstAidCardProps) {
 
 			{drowned && (
 				<p className="rounded-xl bg-white p-2 font-semibold dark:bg-paper">
-					{DROWNING_FIRST}
+					{t("drowningFirst")}
 				</p>
 			)}
 
@@ -54,12 +54,12 @@ export default function FirstAidCard({ step }: IFirstAidCardProps) {
 				}
 			>
 				{card.lines.map((line) => (
-					<li key={line}>{line}</li>
+					<li key={line}>{t(line)}</li>
 				))}
 			</ListTag>
 
 			{step === "cpr" && (
-				<p className="text-[0.85rem] text-ink/75">{AED_NOTE}</p>
+				<p className="text-[0.85rem] text-ink/75">{t("aedNote")}</p>
 			)}
 		</StatusBox>
 	);

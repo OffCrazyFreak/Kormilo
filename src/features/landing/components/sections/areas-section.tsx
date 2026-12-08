@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useTranslations } from "use-intl";
 import areas from "@/content/voditelj-brodice/areas-index";
 import { MUTE, OCEAN } from "@/features/landing/constants/palette";
 import { reveal } from "@/features/landing/utils/reveal";
@@ -8,15 +9,15 @@ interface IAreasSectionProps {
 }
 
 export default function AreasSection({ reduce }: IAreasSectionProps) {
+	const t = useTranslations("landing.areas");
+
 	return (
 		<section className="relative px-5 py-12 md:px-12">
 			<div className="mx-auto max-w-5xl">
 				<div className="flex flex-wrap items-end justify-between gap-3">
-					<h2 className="font-serif text-3xl md:text-4xl">
-						Što sve moraš znati
-					</h2>
+					<h2 className="font-serif text-3xl md:text-4xl">{t("title")}</h2>
 					<span className="font-mono text-[0.78rem]" style={{ color: OCEAN }}>
-						{areas.length} područja gradiva, 5 ispitnih predmeta za B
+						{t("count", { count: areas.length })}
 					</span>
 				</div>
 				<div className="mt-8 grid gap-3 sm:grid-cols-2">

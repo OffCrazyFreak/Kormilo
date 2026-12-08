@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { useTranslations } from "use-intl";
 import type { IExamOffice } from "@/content/course-types";
 import { EXAM_OFFICES_CHECKED_ON } from "@/content/voditelj-brodice/exam-offices";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,8 @@ export default function OfficeNotesCard({
 	defaultOpen = false,
 	className,
 }: IOfficeNotesCardProps) {
+	const t = useTranslations("examSettings.officeNotes");
+
 	return (
 		<details
 			open={defaultOpen}
@@ -30,7 +33,7 @@ export default function OfficeNotesCard({
 			<summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
 				<span className="min-w-0">
 					<span className="block text-[0.95rem] font-semibold">
-						Što kandidati javljaju iz tog ureda
+						{t("title")}
 					</span>
 					<span className="block text-[0.85rem] text-muted-foreground">
 						{office.name}
@@ -44,13 +47,11 @@ export default function OfficeNotesCard({
 
 			<div className="pb-4">
 				<p className="text-[0.85rem] leading-snug text-muted-foreground">
-					Prema izvještajima kandidata, nije službeno; ovisi i o ispitivaču.
+					{t("disclaimer")}
 				</p>
 
 				{office.notes.length === 0 ? (
-					<p className="mt-3 text-[0.92rem]">
-						Za ovaj ured nemamo novijih izvještaja.
-					</p>
+					<p className="mt-3 text-[0.92rem]">{t("empty")}</p>
 				) : (
 					<ul className="mt-3 space-y-3">
 						{office.notes.map((note) => (
@@ -64,7 +65,7 @@ export default function OfficeNotesCard({
 										rel="noopener noreferrer"
 										className="inline-flex min-h-11 items-center text-ocean underline underline-offset-2 dark:text-[#4cc2ff]"
 									>
-										Izvor: {sourceName(note.source)}
+										{t("source", { source: sourceName(note.source) })}
 									</a>
 								</p>
 							</li>
@@ -73,7 +74,7 @@ export default function OfficeNotesCard({
 				)}
 
 				<p className="mt-2 text-[0.78rem] text-muted-foreground">
-					Zadnje provjereno {EXAM_OFFICES_CHECKED_ON}
+					{t("checkedOn", { date: EXAM_OFFICES_CHECKED_ON })}
 				</p>
 			</div>
 		</details>

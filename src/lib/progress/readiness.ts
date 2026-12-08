@@ -23,7 +23,7 @@ const READINESS_LABELS = [
 	"spreman",
 ] as const;
 
-export type ReadinessLabel = (typeof READINESS_LABELS)[number];
+type ReadinessLabel = (typeof READINESS_LABELS)[number];
 
 export interface ISubjectReadiness {
 	id: string;

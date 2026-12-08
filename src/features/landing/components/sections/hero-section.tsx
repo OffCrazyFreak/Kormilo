@@ -1,7 +1,7 @@
+import { useTranslations } from "use-intl";
 import FreeChip from "@/features/landing/components/free-chip";
 import LandingCtas from "@/features/landing/components/landing-ctas";
 import Sailboat from "@/features/landing/components/sailboat";
-import { cta } from "@/features/landing/constants/landing-content";
 import { MUTE, OCEAN } from "@/features/landing/constants/palette";
 
 interface IHeroSectionProps {
@@ -9,6 +9,8 @@ interface IHeroSectionProps {
 }
 
 export default function HeroSection({ reduce }: IHeroSectionProps) {
+	const t = useTranslations("landing");
+
 	return (
 		<section className="relative flex min-h-svh flex-col justify-center px-5 pt-24 pb-10 md:px-12">
 			<div className="mx-auto w-full max-w-6xl">
@@ -16,23 +18,23 @@ export default function HeroSection({ reduce }: IHeroSectionProps) {
 					className="font-mono text-[0.76rem] tracking-[0.24em]"
 					style={{ color: OCEAN }}
 				>
-					VODITELJ BRODICE / TVOJE LJETO NA MORU
+					{t("hero.eyebrow")}
 				</p>
 				<h1 className="mt-4 max-w-4xl font-serif text-[2.7rem] leading-[1.02] sm:text-6xl md:text-7xl">
-					Zaplovi mirno,
-					<br />
-					<span className="italic" style={{ color: OCEAN }}>
-						stigni spremno
-					</span>{" "}
-					u luku.
+					{t.rich("hero.title", {
+						br: () => <br />,
+						accent: (chunks) => (
+							<span className="italic" style={{ color: OCEAN }}>
+								{chunks}
+							</span>
+						),
+					})}
 				</h1>
 				<p
 					className="mt-4 max-w-lg text-[1.1rem] leading-relaxed"
 					style={{ color: MUTE }}
 				>
-					eInstruktor te vodi kroz cijeli ispit za voditelja brodice, mirno i
-					jasno, od vedrog jutra do zvjezdane noći. Dok sunce prelazi nebo,
-					gradivo ti postaje sve jasnije.
+					{t("hero.description")}
 				</p>
 				<div className="mt-8">
 					<LandingCtas />
@@ -40,7 +42,7 @@ export default function HeroSection({ reduce }: IHeroSectionProps) {
 				<div className="mt-4 flex flex-wrap items-center gap-3">
 					<FreeChip />
 					<span className="text-[0.86rem]" style={{ color: MUTE }}>
-						{cta.freeNote}
+						{t("cta.freeNote")}
 					</span>
 				</div>
 			</div>

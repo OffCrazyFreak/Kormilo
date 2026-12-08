@@ -7,7 +7,6 @@ export const SHARE_IMAGE = {
 	path: "/og-image.png",
 	width: 1200,
 	height: 630,
-	alt: "eInstruktor: besplatna priprema za ispit za voditelja brodice",
 } as const;
 
 export function absoluteUrl(path: string): string {

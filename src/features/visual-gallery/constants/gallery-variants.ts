@@ -3,8 +3,8 @@ import type { VisualId } from "@/content/types";
 import course from "@/content/voditelj-brodice";
 
 interface IGalleryVisual {
+	/** The title is in the messages under visualGallery.titles.<id>. */
 	id: VisualId;
-	title: string;
 	/** Every prop combination the course content passes, plus the extra modes each visual offers; question media are added below. */
 	variants: VisualProps[];
 }
@@ -12,7 +12,6 @@ interface IGalleryVisual {
 const BASE_GALLERY: IGalleryVisual[] = [
 	{
 		id: "iala-buoy-explorer",
-		title: "IALA oznake",
 		variants: [
 			{ focus: "all" },
 			{ focus: "lateral" },
@@ -26,7 +25,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "cardinal-quadrant",
-		title: "Kardinalne oznake",
 		variants: [
 			{ mode: "explore" },
 			{ mark: "N" },
@@ -38,7 +36,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "ship-lights-viewer",
-		title: "Svjetla plovila",
 		variants: [
 			{ focus: "sectors", vessel: "power-12-50m" },
 			{ focus: "power-driven", vessel: "power-over-50m" },
@@ -62,7 +59,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "day-shapes",
-		title: "Dnevni znakovi",
 		variants: [
 			{ mode: "builder" },
 			{ state: "anchored" },
@@ -74,7 +70,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "sound-signal-player",
-		title: "Zvučni signali",
 		variants: [
 			{ set: "manoeuvre" },
 			{ set: "fog" },
@@ -93,7 +88,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "collision-situations",
-		title: "Izbjegavanje sudara",
 		variants: [
 			{ focus: "constant-bearing" },
 			{ situation: "head-on" },
@@ -109,7 +103,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "compass-course-calculator",
-		title: "Kurs i kompas",
 		variants: [
 			{ mode: "course" },
 			{ mode: "course", trueCourse: 135 },
@@ -123,7 +116,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "light-characteristic-reader",
-		title: "Karakteristika svjetla",
 		variants: [
 			{ code: "B C Bl(4) 10s 21m 15-10M" },
 			{ code: "B C Bl(4) 10s 21m 15-10M", showSectors: true },
@@ -132,7 +124,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "vhf-radio-call",
-		title: "VHF poziv",
 		variants: [
 			{ mode: "controls" },
 			{ call: "mayday" },
@@ -144,7 +135,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "phonetic-alphabet",
-		title: "Sricanje",
 		variants: [
 			{ mode: "letters" },
 			{ mode: "drill", words: ["Vis", "Hvar", "Krk", "Mljet", "Lastovo"] },
@@ -153,7 +143,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "adriatic-winds",
-		title: "Vjetrovi Jadrana",
 		variants: [
 			{ mode: "explore" },
 			{ compare: ["bura", "jugo"], show: "signs" },
@@ -165,12 +154,10 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "beaufort-scale",
-		title: "Beaufortova ljestvica",
 		variants: [{ mode: "explore" }, { value: 6 }],
 	},
 	{
 		id: "four-stroke-engine",
-		title: "Motor",
 		variants: [
 			{ mode: "four-stroke" },
 			{ mode: "two-stroke" },
@@ -181,7 +168,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "navigation-areas-map",
-		title: "Područja plovidbe",
 		variants: [
 			{ rings: ["1", "3", "6", "12", "20"], showCertificate: true },
 			{ highlight: "III" },
@@ -192,7 +178,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "chart-triangles",
-		title: "Dva trokuta na karti",
 		variants: [
 			{},
 			{ course: 135 },
@@ -204,7 +189,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "bearing-fix",
-		title: "Pozicija iz dva azimuta",
 		variants: [
 			{},
 			{ mode: "rule", example: "question" },
@@ -215,7 +199,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "wind-current-arrows",
-		title: "Vjetar i struja",
 		variants: [
 			{},
 			{ wind: "N", current: "E", only: "wind" },
@@ -226,7 +209,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "propeller-walk",
-		title: "Propeler i krma",
 		variants: [
 			{},
 			{ propeller: "lijevokretni", gear: "krmom" },
@@ -238,7 +220,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "man-overboard",
-		title: "Čovjek u moru",
 		variants: [
 			{ side: "desno" },
 			{ side: "lijevo" },
@@ -247,12 +228,10 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "bilge-ventilation",
-		title: "Ventilacija prije pokretanja",
 		variants: [{}, { hideAnswer: true }],
 	},
 	{
 		id: "cooling-circuit",
-		title: "Hlađenje motora",
 		variants: [
 			{},
 			{ mode: "indirect" },
@@ -262,12 +241,10 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "adriatic-current",
-		title: "Struja na Jadranu",
 		variants: [{}, { hideAnswer: true }],
 	},
 	{
 		id: "harbour-entry",
-		title: "Ulaz u luku",
 		variants: [
 			{},
 			{ scenario: "both-small" },
@@ -277,12 +254,10 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "first-aid-flow",
-		title: "Prva pomoć korak po korak",
 		variants: [{}, { hideAnswer: true }],
 	},
 	{
 		id: "pan-pan-scenarios",
-		title: "MAYDAY, PAN PAN ili SECURITE",
 		variants: [
 			{},
 			{ scenario: "rudder" },
@@ -292,7 +267,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "overtaking-zone",
-		title: "Zona pretjecanja",
 		variants: [
 			{},
 			{ position: "head-on" },
@@ -303,7 +277,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "coast-distance",
-		title: "Udaljenost od obale",
 		variants: [
 			{},
 			{ length: 20 },
@@ -313,7 +286,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "anchoring-scope",
-		title: "Sidrenje",
 		variants: [
 			{},
 			{ depth: 3 },
@@ -324,7 +296,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "mooring-lines",
-		title: "Konopi pri pristajanju",
 		variants: [
 			{},
 			{ mode: "four-buoy" },
@@ -334,7 +305,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "wave-heading",
-		title: "Plovidba po valovima",
 		variants: [
 			{},
 			{ heading: "beam" },
@@ -345,7 +315,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "chart-scale",
-		title: "Mjerilo karte",
 		variants: [
 			{},
 			{ scale: "1000000" },
@@ -356,7 +325,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "speed-over-ground",
-		title: "Brzina kroz vodu i preko dna",
 		variants: [
 			{},
 			{ current: "krma", speed: 7, currentSpeed: 2 },
@@ -366,7 +334,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "battery-wiring",
-		title: "Akumulatori",
 		variants: [
 			{},
 			{ wiring: "paralelni" },
@@ -375,12 +342,10 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "fuelling-order",
-		title: "Točenje goriva",
 		variants: [{}, { hideAnswer: true }],
 	},
 	{
 		id: "fire-wind",
-		title: "Požar na brodici",
 		variants: [
 			{},
 			{ view: "jet" },
@@ -391,7 +356,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "manoeuvre-signals",
-		title: "Prolaz uz zvučne signale",
 		variants: [
 			{},
 			{ side: "port" },
@@ -401,12 +365,10 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "vhf-channels",
-		title: "VHF kanali",
 		variants: [{}, { hideAnswer: true }],
 	},
 	{
 		id: "pressure-systems",
-		title: "Tlak, ciklona i anticiklona",
 		variants: [
 			{},
 			{ system: "anticiklona", trend: "raste" },
@@ -416,7 +378,6 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "boat-types",
-		title: "Tipovi brodica",
 		variants: [
 			{ type: "pasara" },
 			{ type: "gajeta" },
@@ -427,12 +388,10 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "boat-dimensions",
-		title: "Mjere brodice",
 		variants: [{}, { dimension: "duljina" }, { dimension: "gaz" }],
 	},
 	{
 		id: "knot-steps",
-		title: "Uzlovi",
 		variants: [
 			{ knot: "pasnjak" },
 			{ knot: "muski", compare: ["muski", "zastavni", "vrzni"] },
@@ -444,12 +403,10 @@ const BASE_GALLERY: IGalleryVisual[] = [
 	},
 	{
 		id: "chart-dividers",
-		title: "Šestar na karti",
 		variants: [{}],
 	},
 	{
 		id: "chart-reading",
-		title: "Čitanje karte",
 		variants: [{ view: "colours" }, { view: "bottom" }, { view: "symbols" }],
 	},
 ];

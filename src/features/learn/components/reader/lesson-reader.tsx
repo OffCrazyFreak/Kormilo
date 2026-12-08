@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, CircleCheck, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { markNudgeDue } from "@/components/custom/login-nudge/nudge-session";
@@ -38,6 +39,8 @@ const PERCENT_STEP = 0.05;
 
 export default function LessonReader({ lesson }: ILessonReaderProps) {
 	const { progress, ready, level, update } = useProgress();
+	const t = useTranslations("learn");
+	const tBlocks = useTranslations("learn.blocks");
 	const [sessionId] = useState(() => randomId());
 	const percent = useReadingPercent();
 
@@ -98,7 +101,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 					className="-ml-1 inline-flex min-h-11 items-center gap-1 text-[0.92rem] font-semibold text-ocean dark:text-[#4cc2ff]"
 				>
 					<ChevronLeft className="size-4" aria-hidden="true" />
-					{isIntro ? "Učenje" : area?.title}
+					{isIntro ? t("title") : area?.title}
 				</Link>
 				<h1 className="font-serif text-[1.85rem] leading-tight sm:text-4xl">
 					{lesson.title}
@@ -110,12 +113,12 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 				<div className="mt-4 flex flex-wrap items-center gap-2 text-[0.85rem]">
 					<span className="inline-flex items-center gap-2 rounded-full bg-muted px-3 py-1">
 						<Clock className="size-3.5" aria-hidden="true" />
-						{lesson.minutes} min
+						{t("minutes", { minutes: lesson.minutes })}
 					</span>
 
 					{isBLesson && (
 						<span className="rounded-full bg-primary px-3 py-1 font-semibold text-primary-foreground">
-							Kategorija B
+							{t("reader.categoryB")}
 						</span>
 					)}
 
@@ -125,7 +128,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 					{done && (
 						<span className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
 							<CircleCheck className="size-3.5" aria-hidden="true" />
-							Gotovo
+							{t("done")}
 						</span>
 					)}
 				</div>
@@ -134,8 +137,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 
 				{ready && isBLesson && level === "A" && (
 					<p className="mt-4 rounded-2xl border border-dashed border-ink/25 p-4 text-[0.95rem] dark:border-white/20">
-						Ova lekcija je za kategoriju B. Za ispit A ti ne treba, ali je
-						slobodno možeš pročitati.
+						{t("reader.bLessonNote")}
 					</p>
 				)}
 
@@ -145,7 +147,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 							<BOnlyBlock
 								key={key}
 								collapsed={collapsed}
-								summary={blockSummary(block)}
+								summary={blockSummary(block, tBlocks)}
 							>
 								<LessonBlock
 									block={block}

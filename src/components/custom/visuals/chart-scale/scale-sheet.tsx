@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	areaOnChartCm,
 	type ScaleId,
@@ -36,6 +37,7 @@ export default function ScaleSheet({
 	showLabels,
 	label,
 }: IScaleSheetProps) {
+	const t = useTranslations("visuals.chart-scale.sheet");
 	const side = areaOnChartCm(scale) * CM_PX;
 	const centre = LEFT + SHEET_PX / 2;
 	const middle = TOP + SHEET_PX / 2;
@@ -132,7 +134,7 @@ export default function ScaleSheet({
 						fill={PALETTE.navy}
 						{...HALO}
 					>
-						isto područje
+						{t("sameArea")}
 					</text>
 				</g>
 			) : null}
@@ -169,7 +171,7 @@ export default function ScaleSheet({
 					fontSize="12"
 					fill={PALETTE.navy}
 				>
-					1 cm na karti (mreža je po 1 cm)
+					{t("ruler")}
 				</text>
 			) : null}
 		</svg>

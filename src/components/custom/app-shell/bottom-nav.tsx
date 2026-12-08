@@ -1,18 +1,22 @@
 import { Link } from "@tanstack/react-router";
+import { useTranslations } from "use-intl";
 import { BOTTOM_NAV_ITEMS } from "@/components/custom/app-shell/app-nav-items";
 
 const CENTER = "/pocetna";
 
 /** Phones: five tabs, always in the dark navy of the manifest theme colour so the system bar below blends in, even in light mode, with with Početna in the middle, inside a ring, so the way back to the start is the easiest to hit. */
 export default function BottomNav() {
+	const t = useTranslations("appShell.nav");
+	const tCommon = useTranslations("common");
+
 	return (
 		<nav
-			aria-label="Glavna navigacija"
+			aria-label={tCommon("mainNavigation")}
 			data-bottom-bar
 			className="dark fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background text-foreground pb-[env(safe-area-inset-bottom)] [view-transition-name:bottom-nav] lg:hidden"
 		>
 			<ul className="mx-auto grid max-w-xl grid-cols-5 gap-1 px-1">
-				{BOTTOM_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+				{BOTTOM_NAV_ITEMS.map(({ to, labelKey, icon: Icon }) => (
 					<li key={to}>
 						<Link
 							to={to}
@@ -35,7 +39,7 @@ export default function BottomNav() {
 									aria-hidden="true"
 								/>
 							)}
-							{label}
+							{t(labelKey)}
 						</Link>
 					</li>
 				))}

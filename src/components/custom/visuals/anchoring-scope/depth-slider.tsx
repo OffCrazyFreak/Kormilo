@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import {
 	DEPTH_RANGE,
 	formatMetres,
@@ -10,6 +11,7 @@ interface IDepthSliderProps {
 }
 
 export default function DepthSlider({ value, onChange }: IDepthSliderProps) {
+	const t = useTranslations("visuals.anchoring-scope");
 	const id = useId();
 
 	return (
@@ -18,7 +20,7 @@ export default function DepthSlider({ value, onChange }: IDepthSliderProps) {
 				htmlFor={id}
 				className="flex justify-between gap-2 text-[0.85rem] font-medium"
 			>
-				<span>Dubina mora</span>
+				<span>{t("depthSlider")}</span>
 				<span className="font-mono">{formatMetres(value)}</span>
 			</label>
 			<input

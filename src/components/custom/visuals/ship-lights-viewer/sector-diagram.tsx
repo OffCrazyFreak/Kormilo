@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	PALETTE,
 	SIGNAL,
@@ -28,6 +29,7 @@ function wedge(from: number, to: number, radius: number): string {
 
 /** Top-down view with each light's arc: masthead 225°, sidelights 112,5° each, stern 135°. */
 export default function SectorDiagram({ bearing }: ISectorDiagramProps) {
+	const t = useTranslations("visuals.ship-lights-viewer.sectorDiagram");
 	const [eyeX, eyeY] = coords(bearing, 132);
 	const [lineX, lineY] = coords(bearing, 120);
 
@@ -36,7 +38,7 @@ export default function SectorDiagram({ bearing }: ISectorDiagramProps) {
 			viewBox="0 0 300 300"
 			className="block w-full max-w-72"
 			role="img"
-			aria-label={`Sektori svjetala gledano odozgo. Ti si na ${Math.round(bearing)}° od pramca.`}
+			aria-label={t("label", { degrees: String(Math.round(bearing)) })}
 		>
 			<rect width="300" height="300" rx="16" fill={PALETTE.night} />
 			<path d={wedge(247.5, 112.5, 118)} fill="#fff7d6" opacity="0.16" />
@@ -46,16 +48,16 @@ export default function SectorDiagram({ bearing }: ISectorDiagramProps) {
 
 			<g fontSize="11" fontFamily="var(--font-mono)" fill="#eaf3ff">
 				<text x="10" y="20">
-					jarbolno 225°
+					{t("masthead")}
 				</text>
 				<text x="10" y="290">
-					krmeno 135°
+					{t("stern")}
 				</text>
 				<text x="204" y="112">
-					112,5°
+					{t("sidelight")}
 				</text>
 				<text x="64" y="112">
-					112,5°
+					{t("sidelight")}
 				</text>
 			</g>
 

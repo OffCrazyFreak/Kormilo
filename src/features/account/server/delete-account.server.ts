@@ -3,7 +3,7 @@ import { account, session, user, userProfile, verification } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import randomId from "@/lib/random-id";
 
-const DELETED_USER_NAME = "Obrisani korisnik";
+const DELETED_USER_NAME = "Obrisani korisnik"; // A name written to the database for a deleted account, not shown in the interface. i18n-ignore
 
 const DELETED_EMAIL_DOMAIN = "@deleted.invalid";
 

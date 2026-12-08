@@ -3,13 +3,20 @@ import type { FlowStep } from "@/components/custom/visuals/first-aid-flow/first-
 type NodeKind = "action" | "question" | "end";
 
 export interface IFlowNode {
-	id: string;
+	/** The box text is `visuals.first-aid-flow.nodes.<id>`, one drawn line per line break. */
+	id:
+		| "start"
+		| "responds"
+		| "end-responds"
+		| "call"
+		| "breathes"
+		| "end-recovery"
+		| "end-cpr";
 	kind: NodeKind;
 	x: number;
 	y: number;
 	w: number;
 	h: number;
-	lines: readonly string[];
 	/** Steps whose path has reached this node. */
 	reachedIn: readonly FlowStep[];
 }
@@ -17,7 +24,7 @@ export interface IFlowNode {
 interface IFlowEdge {
 	id: string;
 	d: string;
-	label?: { text: string; x: number; y: number };
+	label?: { answer: "yes" | "no"; x: number; y: number };
 	reachedIn: readonly FlowStep[];
 }
 
@@ -43,7 +50,6 @@ export const NODES: readonly IFlowNode[] = [
 		y: 6,
 		w: 320,
 		h: 46,
-		lines: ["Mjesto je sigurno? Glasno pozovi", "i lagano protresi za ramena."],
 		reachedIn: ALL_STEPS,
 	},
 	{
@@ -53,7 +59,6 @@ export const NODES: readonly IFlowNode[] = [
 		y: 78,
 		w: 160,
 		h: 40,
-		lines: ["Reagira?"],
 		reachedIn: ALL_STEPS,
 	},
 	{
@@ -63,7 +68,6 @@ export const NODES: readonly IFlowNode[] = [
 		y: 74,
 		w: 74,
 		h: 48,
-		lines: ["Reagira"],
 		reachedIn: ["responds"],
 	},
 	{
@@ -73,11 +77,6 @@ export const NODES: readonly IFlowNode[] = [
 		y: 146,
 		w: 320,
 		h: 62,
-		lines: [
-			"Zovi 112 (na moru 195). Zabaci glavu,",
-			"podigni bradu, najviše 10 s gledaj,",
-			"slušaj i osjećaj.",
-		],
 		reachedIn: PAST_RESPONSE,
 	},
 	{
@@ -87,7 +86,6 @@ export const NODES: readonly IFlowNode[] = [
 		y: 234,
 		w: 180,
 		h: 40,
-		lines: ["Diše normalno?"],
 		reachedIn: PAST_RESPONSE,
 	},
 	{
@@ -97,7 +95,6 @@ export const NODES: readonly IFlowNode[] = [
 		y: 316,
 		w: 168,
 		h: 64,
-		lines: ["Bočni (stabilni)", "položaj"],
 		reachedIn: ["recovery"],
 	},
 	{
@@ -107,7 +104,6 @@ export const NODES: readonly IFlowNode[] = [
 		y: 316,
 		w: 168,
 		h: 64,
-		lines: ["Oživljavanje", "30 : 2"],
 		reachedIn: ["cpr"],
 	},
 ];
@@ -117,26 +113,26 @@ export const EDGES: readonly IFlowEdge[] = [
 	{
 		id: "responds-yes",
 		d: "M260 98 H280",
-		label: { text: "Da", x: 270, y: 92 },
+		label: { answer: "yes", x: 270, y: 92 },
 		reachedIn: ["responds"],
 	},
 	{
 		id: "responds-no",
 		d: "M180 118 V146",
-		label: { text: "Ne", x: 192, y: 136 },
+		label: { answer: "no", x: 192, y: 136 },
 		reachedIn: PAST_RESPONSE,
 	},
 	{ id: "call-breathes", d: "M180 208 V234", reachedIn: PAST_RESPONSE },
 	{
 		id: "breathes-yes",
 		d: "M180 274 V292 H92 V316",
-		label: { text: "Da", x: 112, y: 288 },
+		label: { answer: "yes", x: 112, y: 288 },
 		reachedIn: ["recovery"],
 	},
 	{
 		id: "breathes-no",
 		d: "M180 274 V292 H268 V316",
-		label: { text: "Ne", x: 248, y: 288 },
+		label: { answer: "no", x: 248, y: 288 },
 		reachedIn: ["cpr"],
 	},
 ];

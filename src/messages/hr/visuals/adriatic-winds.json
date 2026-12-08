@@ -1,0 +1,81 @@
+{
+	"map": {
+		"label": "Ruža vjetrova na Jadranu",
+		"labelWithWinds": "Ruža vjetrova na Jadranu: {winds}",
+		"croatia": "Hrvatska",
+		"italy": "Italija"
+	},
+	"pickerLabel": "Vjetar",
+	"quiz": {
+		"prompt": "Koji vjetar puše iz smjera {direction}?",
+		"explanation": "{name} puše {from}."
+	},
+	"card": {
+		"blows": "Puše {from}.",
+		"blowsAlsoCalled": "Puše {from}; zovu ga i {alsoCalled}.",
+		"showSigns": "Pokaži znakove da dolazi",
+		"signsTitle": "Znakovi da dolazi"
+	},
+	"names": {
+		"tramontana": "Tramontana",
+		"bura": "Bura",
+		"levanat": "Levanat",
+		"jugo": "Jugo",
+		"ostro": "Oštro",
+		"lebic": "Lebić",
+		"ponente": "Ponente",
+		"maestral": "Maestral"
+	},
+	"from": {
+		"tramontana": "sa sjevera",
+		"bura": "sa sjeveroistoka, s kopna",
+		"levanat": "s istoka",
+		"jugo": "s jugoistoka, s mora",
+		"ostro": "s juga",
+		"lebic": "s jugozapada, s otvorenog mora",
+		"ponente": "sa zapada",
+		"maestral": "sa sjeverozapada, s mora"
+	},
+	"alsoCalled": {
+		"levanat": "levant",
+		"jugo": "šilok, široko",
+		"lebic": "garbin",
+		"ponente": "pulenat"
+	},
+	"character": {
+		"tramontana": "Hladan vjetar sa sjevera, sličan buri.",
+		"bura": "Hladan, suh vjetar koji se s planina spušta na more u jakim udarima (refulima). Dolazi naglo i brzo može postati orkanski. Najopasniji je vjetar na Jadranu.",
+		"levanat": "Istočnjak. Često ima obilježja bure; uz ciklonu može donijeti kišu, a ponekad je topao vjetar lijepog vremena.",
+		"jugo": "Topao i vlažan vjetar s mora. Jača postupno, puše ujednačeno uzduž Jadrana, diže velike i duge valove i donosi oblake i kišu.",
+		"ostro": "Topao i vlažan vjetar s juga, sličan jugu.",
+		"lebic": "Vjetar s otvorenog mora, često kratak i nakon juga. Nemirne su luke i uvale otvorene prema jugozapadu.",
+		"ponente": "Rijedak zapadni vjetar kod nas. Dolazi brzo, kratko traje i može biti opasan.",
+		"maestral": "Ugodan ljetni dnevni vjetar. Počinje prije podne, najjači je rano poslijepodne i slabi prema zalasku sunca. Redoviti maestral znak je stabilnog lijepog vremena."
+	},
+	"signs": {
+		"cloudCap": "bijela kapa oblaka na primorskim planinama",
+		"dryAir": "zrak suh i proziran",
+		"pressureRises": "tlak raste",
+		"seaFalls": "razina mora pada",
+		"pressureFalls": "tlak pada",
+		"haze": "sumaglica na jugoistoku",
+		"moreClouds": "sve više oblaka i vlage u zraku",
+		"seaRises": "razina mora raste"
+	},
+	"advice": {
+		"bura": "Čim vidiš znakove bure, odmah kreni u najbližu sigurnu luku ili uvalu.",
+		"jugo": "Imaš više vremena nego kod bure, ali valovi rastu satima. Ne čekaj zadnji trenutak.",
+		"maestral": "U uskim kanalima, na primjer Hvarskom i Pelješkom, zna biti dosta jak."
+	},
+	"day": {
+		"title": "Maestral kroz ljetni dan",
+		"hour": "Sat",
+		"periods": {
+			"night": "Noć i rano jutro: slabi burin puše s kopna prema moru.",
+			"morning": "Jutro: tišina, more se smiruje. Maestral još ne puše.",
+			"rising": "Prije podne: maestral počinje i jača.",
+			"peak": "Rano poslijepodne: maestral je najjači.",
+			"fading": "Kasno poslijepodne: maestral slabi i prestaje prije zalaska sunca."
+		}
+	}
+}

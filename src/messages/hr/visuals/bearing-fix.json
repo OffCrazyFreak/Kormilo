@@ -1,0 +1,31 @@
+{
+	"fix": {
+		"figureLabel": "Karta s obalom, svjetionikom i zvonikom i crtama azimuta koje se sijeku na moru",
+		"lighthouse": "svjetionik",
+		"church": "zvonik",
+		"youAreHere": "tu si",
+		"stepCounter": "KORAK {current} OD {total}",
+		"steps": {
+			"marks": "Na karti su svjetionik i zvonik, a s brodice vidiš oba.",
+			"lighthouse": "U istom trenutku izmjeriš azimut na svjetionik: 040°. Ucrtaš crtu od svjetionika prema moru, u suprotnom smjeru (220°). Negdje si na toj crti.",
+			"church": "Izmjeriš i zvonik: 310°. Crtu od zvonika ucrtaš prema moru, u smjeru 130°. I na njoj si.",
+			"cross": "Na obje crte si samo tamo gdje se sijeku. Tu si."
+		},
+		"back": "Natrag",
+		"next": "Dalje",
+		"repeat": "Ponovi",
+		"note": "Kompasni azimut prvo ispravi za devijaciju i varijaciju, pa crtaj. Najbolje je kad se crte sijeku blizu pravog kuta, kao ovdje."
+	},
+	"rule": {
+		"figureLabel": "Brodica plovi ravnim kursom pokraj svjetionika. Pramčani kut je sada {angle}°.",
+		"course": "kurs",
+		"distance": "{distance} NM",
+		"moveBoat": "Pomakni brodicu",
+		"ahead": "Svjetionik je još ispred pramca. Plovi istim kursom i brzinom dok pramčani kut ne bude 45°.",
+		"at45": "U {time} svjetionik je pod pramčanim kutom 45°. Zapiši vrijeme.",
+		"sailOn": "Plovi dalje dok svjetionik ne bude točno po boku (90°).",
+		"abeam": "U {time} je točno po boku (90°). Ploviš {knots, plural, one {# čvor} few {# čvora} other {# čvorova}}.",
+		"arithmetic": "Za {minutes, plural, one {# minutu} few {# minute} other {# minuta}}, {example, select, lesson {trećinu sata} other {pola sata}}, prijeđeš {knots} x {fraction} = {distance} NM. Toliko je svjetionik od tebe kad je po boku: <b>{distance} NM</b>.",
+		"footnote": "Pramčani kut mjeriš od pramca, a ne od sjevera. Pravilo vrijedi kad kurs i brzina ostanu isti i nema struje. Crtice na kursu su nautičke milje."
+	}
+}

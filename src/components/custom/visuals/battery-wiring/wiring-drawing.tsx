@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	BATTERY_AH,
 	BATTERY_VOLTS,
@@ -23,6 +24,7 @@ interface IBatteryProps {
 }
 
 function Battery({ left, mirrored = false }: IBatteryProps) {
+	const t = useTranslations("visuals.battery-wiring");
 	const minusX = left + (mirrored ? 80 : 20);
 	const plusX = left + (mirrored ? 20 : 80);
 
@@ -70,7 +72,7 @@ function Battery({ left, mirrored = false }: IBatteryProps) {
 				fontWeight="700"
 				fill={PALETTE.navy}
 			>
-				{BATTERY_VOLTS} V
+				{t("volts", { value: BATTERY_VOLTS })}
 			</text>
 			<text
 				x={left + 50}
@@ -79,7 +81,7 @@ function Battery({ left, mirrored = false }: IBatteryProps) {
 				fontSize="12"
 				fill={PALETTE.mute}
 			>
-				{BATTERY_AH} Ah
+				{t("ampereHours", { value: BATTERY_AH })}
 			</text>
 		</g>
 	);
@@ -124,16 +126,14 @@ function Wire({ d, color }: { d: string; color: string }) {
 /** Two 12 V, 100 Ah batteries from the front; wires are drawn first so the posts and tags stay on top. */
 export default function WiringDrawing({ wiring }: IWiringDrawingProps) {
 	const serial = wiring === "serijski";
-	const label = serial
-		? "Dva akumulatora spojena serijski: plus prvog žicom na minus drugog, slobodni minus i plus su izlaz"
-		: "Dva akumulatora spojena paralelno: plus na plus i minus na minus";
+	const t = useTranslations("visuals.battery-wiring");
 
 	return (
 		<svg
 			viewBox="0 0 320 196"
 			className="block w-full rounded-2xl"
 			role="img"
-			aria-label={label}
+			aria-label={t(`wirings.${wiring}.drawingLabel`)}
 		>
 			<rect width="320" height="196" fill={PALETTE.foam} rx="16" />
 
@@ -142,8 +142,8 @@ export default function WiringDrawing({ wiring }: IWiringDrawingProps) {
 					<Wire d="M110 90 V62 H210 V90" color={PALETTE.navy} />
 					<Wire d="M50 90 V52" color={SIGNAL.black} />
 					<Wire d="M270 90 V52" color={SIGNAL.red} />
-					<Tag x={50} y={40} text="izlaz −" />
-					<Tag x={270} y={40} text="izlaz +" />
+					<Tag x={50} y={40} text={t("outputMinus")} />
+					<Tag x={270} y={40} text={t("outputPlus")} />
 				</>
 			) : (
 				<>
@@ -151,8 +151,8 @@ export default function WiringDrawing({ wiring }: IWiringDrawingProps) {
 					<Wire d="M50 90 V30 H270 V90" color={SIGNAL.black} />
 					<circle cx="160" cy="62" r="5" fill={SIGNAL.red} />
 					<circle cx="160" cy="30" r="5" fill={SIGNAL.black} />
-					<Tag x={160} y={82} text="izlaz +" />
-					<Tag x={160} y={20} text="izlaz −" />
+					<Tag x={160} y={82} text={t("outputPlus")} />
+					<Tag x={160} y={20} text={t("outputMinus")} />
 				</>
 			)}
 

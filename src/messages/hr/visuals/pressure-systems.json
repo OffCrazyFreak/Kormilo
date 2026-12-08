@@ -1,0 +1,46 @@
+{
+	"systemGroup": "Sustav tlaka",
+	"systems": {
+		"anticiklona": {
+			"letter": "H",
+			"option": "Anticiklona (H)",
+			"title": "Anticiklona: visok tlak",
+			"summary": "Kruži u smjeru kazaljke na satu (sjeverna polutka). Vrijeme: uglavnom lijepo vrijeme.",
+			"flow": "Zrak ide iz visokog tlaka prema van, pa strelice izlaze iz središta."
+		},
+		"ciklona": {
+			"letter": "L",
+			"option": "Ciklona (L)",
+			"title": "Ciklona: nizak tlak",
+			"summary": "Kruži suprotno od kazaljke na satu (sjeverna polutka). Vrijeme: oblaci, kiša, vjetar.",
+			"flow": "Zrak ide prema niskom tlaku, pa se strelice uvijaju prema središtu."
+		}
+	},
+	"map": {
+		"hiddenLabel": "Karta tlaka sa sjeverne polutke: središte {letter} s kružnim izobarama",
+		"label": "Karta tlaka sa sjeverne polutke: {system, select, anticiklona {anticiklona (H), strelice vjetra kruže u smjeru kazaljke na satu i idu od središta} other {ciklona (L), strelice vjetra kruže suprotno od kazaljke na satu i idu prema središtu}}",
+		"north": "S",
+		"hemisphere": "sjeverna polutka"
+	},
+	"trendGroup": "Kretanje tlaka",
+	"trends": {
+		"raste": {
+			"label": "Tlak raste",
+			"text": "Približava se anticiklona: uglavnom lijepo vrijeme."
+		},
+		"pada": {
+			"label": "Tlak pada",
+			"text": "Približava se ciklona: oblaci, kiša, vjetar."
+		},
+		"nagli": {
+			"label": "Nagli pad",
+			"text": "Pogoršanje i jak vjetar. Što brže pada, to je bliže i jače."
+		}
+	},
+	"trendNote": "Crtež je okviran, bez točnih vrijednosti. Prati kako se tlak mijenja, a ne koliki je: bilježi barometar svakih nekoliko sati.",
+	"chart": {
+		"label": "Krivulja tlaka zraka kroz nekoliko sati, očitanja barometra: {trend, select, raste {tlak postupno raste} pada {tlak postupno pada} other {tlak je prvo gotovo ravan, a zatim naglo pada}}",
+		"pressure": "tlak",
+		"hours": "sati"
+	}
+}

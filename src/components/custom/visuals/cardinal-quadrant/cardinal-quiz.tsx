@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	QUADRANT_MARK,
 	QUADRANTS,
@@ -14,24 +15,12 @@ interface ICardinalQuizProps {
 	start: Quadrant;
 }
 
-const NAMES: Record<Quadrant, string> = {
-	N: "sjeverna (N)",
-	E: "istočna (E)",
-	S: "južna (S)",
-	W: "zapadna (W)",
-};
-
-const SIDES: Record<Quadrant, string> = {
-	N: "sjeverno od nje",
-	E: "istočno od nje",
-	S: "južno od nje",
-	W: "zapadno od nje",
-};
-
 export default function CardinalQuiz({ kind, start }: ICardinalQuizProps) {
 	const [quadrant, setQuadrant] = useState<Quadrant>(start);
 	const [round, setRound] = useState(0);
 	const mark = MARKS[QUADRANT_MARK[quadrant]];
+	const t = useTranslations("visuals.cardinal-quadrant.quiz");
+	const tMarks = useTranslations("visuals.shared-buoy.marks");
 
 	function next() {
 		const others = QUADRANTS.filter((option) => option !== quadrant);
@@ -48,16 +37,22 @@ export default function CardinalQuiz({ kind, start }: ICardinalQuizProps) {
 				key={`${quadrant}-${round}`}
 				prompt={
 					kind === "identify"
-						? "Koja je ovo kardinalna oznaka?"
-						: `Ispred pramca je ${NAMES[quadrant]} kardinalna oznaka. Kuda je prolaziš?`
+						? t("identifyPrompt")
+						: t("passPrompt", { quadrant })
 				}
 				choices={QUADRANTS.map((option) => ({
 					value: option,
 					label:
-						kind === "identify" ? NAMES[option] : `Prođem ${SIDES[option]}`,
+						kind === "identify"
+							? t(`names.${option}`)
+							: t("passChoice", { quadrant: option }),
 				}))}
 				answer={quadrant}
-				explanation={`${mark.colorText}, vršni znak: ${mark.topmarkText}. Vrhovi stožaca pokazuju gdje je crna boja. ${mark.pass}`}
+				explanation={t("explanation", {
+					color: tMarks(`${mark.id}.color`),
+					topmark: tMarks(`${mark.id}.topmark`),
+					pass: tMarks(`${mark.id}.pass`),
+				})}
 				onNext={next}
 			/>
 		</div>

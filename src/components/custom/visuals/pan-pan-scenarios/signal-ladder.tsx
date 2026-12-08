@@ -1,8 +1,9 @@
 import { Check, X } from "lucide-react";
+import { useTranslations } from "use-intl";
 import {
 	SIGNAL_IDS,
-	SIGNAL_LEVELS,
 	type SignalId,
+	useSignalLevels,
 } from "@/components/custom/visuals/pan-pan-scenarios/signal-levels";
 import { cn } from "@/lib/utils";
 
@@ -18,16 +19,18 @@ export default function SignalLadder({
 	picked,
 	onPick,
 }: ISignalLadderProps) {
+	const t = useTranslations("visuals.pan-pan-scenarios");
+	const levels = useSignalLevels();
 	const answered = picked !== null;
 
 	return (
 		<fieldset className="min-w-0 space-y-2 border-0 p-0">
 			<legend className="mb-2 font-serif text-[1.02rem]">
-				Koji signal šalješ?
+				{t("question")}
 			</legend>
 
 			{SIGNAL_IDS.map((id) => {
-				const level = SIGNAL_LEVELS[id];
+				const level = levels[id];
 				const isAnswer = id === answer;
 				const isPicked = id === picked;
 

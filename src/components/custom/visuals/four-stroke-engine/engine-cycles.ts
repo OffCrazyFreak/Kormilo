@@ -1,3 +1,5 @@
+import type messages from "@/messages/hr/visuals/four-stroke-engine.json";
+
 export const ENGINE_MODES = ["four-stroke", "two-stroke", "diesel"] as const;
 
 export type EngineMode = (typeof ENGINE_MODES)[number];
@@ -13,61 +15,32 @@ export type StrokeId = (typeof STROKE_IDS)[number];
 
 interface IStroke {
 	id: StrokeId;
-	name: string;
-	text: string;
+	/** Message key under `strokeNames`. */
+	name: keyof typeof messages.strokeNames;
+	/** Message key under `strokeTexts`. */
+	text: keyof typeof messages.strokeTexts;
 }
-
-const EXHAUST_TEXT =
-	"Klip ide gore, ispušni ventil je otvoren i izgoreni plinovi izlaze.";
 
 export const CYCLES: Record<EngineMode, IStroke[]> = {
 	"four-stroke": [
-		{
-			id: "intake",
-			name: "Usis",
-			text: "Klip ide dolje, usisni ventil je otvoren i u cilindar ulazi smjesa goriva i zraka.",
-		},
-		{
-			id: "compression",
-			name: "Kompresija",
-			text: "Klip ide gore, oba ventila su zatvorena i smjesa se sabija.",
-		},
-		{
-			id: "power",
-			name: "Ekspanzija (radni takt)",
-			text: "Svjećica pali smjesu, plinovi se šire i guraju klip dolje. Samo ovaj takt daje rad.",
-		},
-		{ id: "exhaust", name: "Ispuh", text: EXHAUST_TEXT },
+		{ id: "intake", name: "intake", text: "petrolIntake" },
+		{ id: "compression", name: "compression", text: "petrolCompression" },
+		{ id: "power", name: "power", text: "petrolPower" },
+		{ id: "exhaust", name: "exhaust", text: "exhaust" },
 	],
 	diesel: [
-		{
-			id: "intake",
-			name: "Usis",
-			text: "Klip ide dolje i usisava samo zrak. Dizel nema rasplinjač ni svjećicu.",
-		},
-		{
-			id: "compression",
-			name: "Kompresija",
-			text: "Klip sabija zrak toliko da se zagrije na oko 700 °C.",
-		},
-		{
-			id: "power",
-			name: "Ekspanzija (radni takt)",
-			text: "Rasprskač ubrizga gorivo u vrući zrak, gorivo se samo zapali i gura klip dolje.",
-		},
-		{ id: "exhaust", name: "Ispuh", text: EXHAUST_TEXT },
+		{ id: "intake", name: "intake", text: "dieselIntake" },
+		{ id: "compression", name: "compression", text: "dieselCompression" },
+		{ id: "power", name: "power", text: "dieselPower" },
+		{ id: "exhaust", name: "exhaust", text: "exhaust" },
 	],
 	"two-stroke": [
 		{
 			id: "compression",
-			name: "1. takt: izmjena medija i kompresija",
-			text: "Klip ide gore. Iznad njega sabija smjesu, a ispod njega u kućište ulazi nova smjesa.",
+			name: "twoStrokeCompression",
+			text: "twoStrokeCompression",
 		},
-		{
-			id: "power",
-			name: "2. takt: izgaranje i ekspanzija",
-			text: "Svjećica pali smjesu i klip ide dolje. Pri dnu se otvaraju kanali: izgoreni plinovi izlaze, a nova smjesa ulazi iz kućišta. Nema ventila.",
-		},
+		{ id: "power", name: "twoStrokePower", text: "twoStrokePower" },
 	],
 };
 

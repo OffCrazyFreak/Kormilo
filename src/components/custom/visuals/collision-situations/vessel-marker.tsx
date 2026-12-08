@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import type { IVesselState } from "@/components/custom/visuals/collision-situations/collision-rules";
 import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
@@ -17,6 +18,7 @@ export default function VesselMarker({
 	role,
 	own,
 }: IVesselMarkerProps) {
+	const t = useTranslations("visuals.collision-situations.roles");
 	const fill = own ? PALETTE.navy : PALETTE.ocean;
 
 	return (
@@ -70,7 +72,7 @@ export default function VesselMarker({
 						y={vessel.y + 47}
 						fill={role === "give-way" ? "#b46a00" : "#0b7a43"}
 					>
-						{role === "give-way" ? "uklanja se" : "ima prednost"}
+						{role === "give-way" ? t("giveWay") : t("standOn")}
 					</text>
 				)}
 			</g>

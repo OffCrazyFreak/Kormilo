@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import FireJet, {
 	type JetAim,
 } from "@/components/custom/visuals/fire-wind/fire-jet";
@@ -49,6 +50,7 @@ export default function FireWind({
 	const [selected, setSelected] = useState<FireView>(view);
 	const [turn, setTurn] = useState(heading ?? 150);
 	const [aim, setAim] = useState<JetAim>("base");
+	const t = useTranslations("visuals.fire-wind");
 
 	const fire = placeOnBoat(FIRE_LOCAL, turn);
 	const smoky = PEOPLE_LOCAL.some((local) =>
@@ -57,23 +59,19 @@ export default function FireWind({
 
 	if (hideAnswer) {
 		return selected === "jet" ? (
-			<FireJet aim={undefined} label="Plamen na palubi i aparat za gašenje" />
+			<FireJet aim={undefined} label={t("hiddenJetLabel")} />
 		) : (
-			<FirePlan
-				heading={turn}
-				hideAnswer
-				label="Brodica odozgo s požarom na krmi, ljudima i smjerom vjetra"
-			/>
+			<FirePlan heading={turn} hideAnswer label={t("hiddenPlanLabel")} />
 		);
 	}
 
 	return (
 		<div className="space-y-4">
 			<OptionButtons
-				label="Prikaz"
+				label={t("viewGroup")}
 				options={[
-					{ value: "wind", label: "Okreni brodicu" },
-					{ value: "jet", label: "Kamo mlaz" },
+					{ value: "wind", label: t("views.wind") },
+					{ value: "jet", label: t("views.jet") },
 				]}
 				value={selected}
 				onChange={setSelected}
@@ -84,11 +82,11 @@ export default function FireWind({
 					<FirePlan
 						heading={turn}
 						hideAnswer={false}
-						label={`Brodica odozgo, pramac pod kutom ${turn} stupnjeva. ${smoky ? "Dim ide prema ljudima." : "Vjetar odnosi dim od ljudi."}`}
+						label={t("planLabel", { turn, smoky: smoky ? "yes" : "no" })}
 					/>
 					<label className="block text-[0.82rem]">
 						<span className="mb-1 flex justify-between">
-							<span>Okreni brodicu</span>
+							<span>{t("turnLabel")}</span>
 							<span className="font-mono">{turn}°</span>
 						</span>
 						<input
@@ -106,29 +104,18 @@ export default function FireWind({
 							smoky ? "bg-[#e0322b]" : "bg-[#14a05a]",
 						)}
 					>
-						{smoky
-							? "Vjetar nosi dim i plamen prema ljudima."
-							: "Vjetar odnosi dim i plamen od ljudi."}
+						{smoky ? t("smoky") : t("clear")}
 					</p>
-					<p className="text-[0.82rem] text-ink/70">
-						Požar je na krmi. Kad gori na pramcu, okreni krmu u vjetar.
-					</p>
+					<p className="text-[0.82rem] text-ink/70">{t("sternNote")}</p>
 				</div>
 			) : (
 				<div className="space-y-2">
-					<FireJet
-						aim={aim}
-						label={
-							aim === "base"
-								? "Mlaz aparata ide u podnožje plamena"
-								: "Mlaz aparata ide u vrh plamena"
-						}
-					/>
+					<FireJet aim={aim} label={t(`jetLabels.${aim}`)} />
 					<OptionButtons
-						label="Kamo ciljaš mlaz"
+						label={t("aimGroup")}
 						options={[
-							{ value: "base", label: "U podnožje" },
-							{ value: "top", label: "U vrh" },
+							{ value: "base", label: t("aims.base") },
+							{ value: "top", label: t("aims.top") },
 						]}
 						value={aim}
 						onChange={setAim}
@@ -140,9 +127,7 @@ export default function FireWind({
 							aim === "base" ? "bg-[#14a05a]" : "bg-[#e0322b]",
 						)}
 					>
-						{aim === "base"
-							? "Mlaz usmjeri u podnožje plamena."
-							: "Ne u vrh plamena."}
+						{t(`verdicts.${aim}`)}
 					</p>
 				</div>
 			)}

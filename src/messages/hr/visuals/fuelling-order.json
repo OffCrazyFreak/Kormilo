@@ -1,0 +1,55 @@
+{
+	"drawingLabel": "Brodica vezana uz benzinsku postaju s crpkom za gorivo",
+	"board": {
+		"label": "Stanje na brodici",
+		"motor": "Motor: <b>{state, select, started {upaljen} stopped {ugašen} other {radi}}</b>",
+		"passengers": "Putnici: <b>{place, select, ashore {na obali} other {na brodici}}</b>"
+	},
+	"placedLabel": "Poredano",
+	"miss": "Po redoslijedu lekcije sada je na redu korak {number}: <b>{step}</b> {why}",
+	"done": "{mistakes, plural, =0 {Redoslijed je točan, bez pogreške.} other {Redoslijed je točan. Pogrešnih dodira: {mistakes}.}}",
+	"prompt": "Dodirni korak koji ide sljedeći ({number} od {total}). Koraci 2 do 7 slijede redoslijed lekcije, a bitno je da su svi gotovi prije točenja.",
+	"restart": "Ispočetka",
+	"steps": {
+		"moor": {
+			"text": "Pristani i čvrsto veži brodicu.",
+			"why": "Prvo se veže, tek onda slijedi sve ostalo."
+		},
+		"engineOff": {
+			"text": "Ugasi motor i sve uređaje koji mogu iskriti.",
+			"why": "Pare goriva i jedna iskra mogu izazvati požar ili eksploziju."
+		},
+		"disembark": {
+			"text": "Iskrcaj putnike, na brodici ostaje samo posada.",
+			"why": "Ako dođe do požara ili eksplozije, na brodici treba biti što manje ljudi."
+		},
+		"noFlame": {
+			"text": "Zabrana pušenja i otvorenog plamena.",
+			"why": "Pare goriva i otvoreni plamen ne idu zajedno."
+		},
+		"extinguisher": {
+			"text": "Aparat za gašenje stavi u pripravu.",
+			"why": "Aparat je spreman prije točenja, ne tek kad zatreba."
+		},
+		"closeOpenings": {
+			"text": "Zatvori otvore na palubi da pare ne uđu u unutrašnjost.",
+			"why": "Otvori se zatvaraju prije točenja da pare ne uđu u unutrašnjost."
+		},
+		"static": {
+			"text": "Odvedi statički elektricitet (kliješta za uzemljenje ili pištolj stalno u dodiru s grlom spremnika).",
+			"why": "Statički elektricitet odvodi se prije i tijekom točenja."
+		},
+		"fill": {
+			"text": "Toči. Voditelj je cijelo vrijeme uz mjesto točenja.",
+			"why": "Točiš tek kad je sve prije toga gotovo, a voditelj ne odlazi od mjesta točenja."
+		},
+		"ventilate": {
+			"text": "Nakon točenja provjetri prostor motora i spremnika ventilatorom.",
+			"why": "Pare se moraju ukloniti prije prve iskre pri paljenju."
+		},
+		"restart": {
+			"text": "Tek onda upali motor i ukrcaj putnike.",
+			"why": "Motor se pali tek nakon provjetravanja, a putnici ulaze zadnji."
+		}
+	}
+}

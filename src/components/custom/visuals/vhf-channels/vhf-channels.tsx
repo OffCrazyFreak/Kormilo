@@ -1,11 +1,15 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 import ChannelBlankStrip from "@/components/custom/visuals/vhf-channels/channel-blank-strip";
-import { channelInfo } from "@/components/custom/visuals/vhf-channels/channel-data";
+import {
+	channelKind,
+	simplexVariant,
+} from "@/components/custom/visuals/vhf-channels/channel-data";
 import ChannelLegend from "@/components/custom/visuals/vhf-channels/channel-legend";
 import ChannelStrip from "@/components/custom/visuals/vhf-channels/channel-strip";
 
@@ -21,11 +25,15 @@ export function fromVisualProps(
 }
 
 export default function VhfChannels({ hideAnswer = false }: IVhfChannelsProps) {
+	const t = useTranslations("visuals.vhf-channels");
 	const [selected, setSelected] = useState(16);
 
 	if (hideAnswer) {
 		return <ChannelBlankStrip />;
 	}
+
+	const info = t(`info.${channelKind(selected)}`, { channel: selected });
+	const variant = simplexVariant(selected);
 
 	return (
 		<div className="space-y-4">
@@ -34,13 +42,11 @@ export default function VhfChannels({ hideAnswer = false }: IVhfChannelsProps) {
 
 			<StatusBox aria-live="polite">
 				<p className="text-[0.92rem] leading-relaxed">
-					{channelInfo(selected)}
+					{variant ? t("info.withVariant", { info, variant }) : info}
 				</p>
 			</StatusBox>
 
-			<p className="text-[0.82rem] text-ink/75">
-				Kanali 27 i 28 imaju od 2019. i simpleks inačice 1027 i 1028 za govor.
-			</p>
+			<p className="text-[0.82rem] text-ink/75">{t("footnote")}</p>
 		</div>
 	);
 }

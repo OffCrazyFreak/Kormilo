@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import OfficeNotesCard from "@/components/custom/exam-settings/office-notes-card";
 import { Label } from "@/components/ui/label";
 import {
@@ -26,6 +27,7 @@ export default function ExamOfficeField({ className }: IExamOfficeFieldProps) {
 	const office = getExamOffice(course, progress.examOffice);
 	const id = useId();
 	const hintId = `${id}-hint`;
+	const t = useTranslations("examSettings.office");
 
 	function handleChange(value: string) {
 		update((current) =>
@@ -39,10 +41,10 @@ export default function ExamOfficeField({ className }: IExamOfficeFieldProps) {
 				htmlFor={id}
 				className="block text-[0.95rem] leading-6 font-semibold"
 			>
-				Gdje polažeš ispit?
+				{t("label")}
 			</Label>
 			<p id={hintId} className="text-[0.85rem] text-muted-foreground">
-				Pokazat ćemo što kandidati javljaju iz tog ureda.
+				{t("hint")}
 			</p>
 
 			<Select value={office?.id ?? NO_OFFICE} onValueChange={handleChange}>
@@ -51,12 +53,12 @@ export default function ExamOfficeField({ className }: IExamOfficeFieldProps) {
 					aria-describedby={hintId}
 					className="mt-2 w-full rounded-xl border-2 border-border bg-card px-3 text-[1rem] shadow-none data-[size=default]:h-12 dark:bg-card dark:hover:bg-card"
 				>
-					<SelectValue>{office?.name ?? "Ne znam još"}</SelectValue>
+					<SelectValue>{office?.name ?? t("unknown")}</SelectValue>
 				</SelectTrigger>
 
 				<SelectContent>
 					<SelectItem value={NO_OFFICE} className="min-h-11 text-[1rem]">
-						Ne znam još
+						{t("unknown")}
 					</SelectItem>
 					{course.examOffices.map((choice) => (
 						<SelectItem

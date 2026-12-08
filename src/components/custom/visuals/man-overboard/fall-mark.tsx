@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import type { IPoint } from "@/components/custom/visuals/man-overboard/mob-steps";
 import { SIGNAL } from "@/components/custom/visuals/shared/visual-palette";
 
@@ -8,6 +9,8 @@ interface IFallMarkProps {
 
 /** The position saved on the GPS: the spot of the fall, which the person drifts away from. */
 export default function FallMark({ at, showLabel }: IFallMarkProps) {
+	const t = useTranslations("visuals.man-overboard.scene");
+
 	return (
 		<g transform={`translate(${at.x} ${at.y})`}>
 			<path
@@ -24,7 +27,7 @@ export default function FallMark({ at, showLabel }: IFallMarkProps) {
 					fontWeight="700"
 					fill={SIGNAL.red}
 				>
-					MOB
+					{t("mobMark")}
 				</text>
 			)}
 		</g>

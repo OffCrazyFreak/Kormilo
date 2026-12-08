@@ -1,0 +1,35 @@
+{
+	"course": "Brodica plovi kursom 090° (prema istoku).",
+	"rule": "Vjetar se imenuje po smjeru odakle puše, a struja po smjeru kamo teče. Crvena strelica pokazuje kamo te gura.",
+	"titles": {
+		"wind": "Vjetar",
+		"current": "Struja"
+	},
+	"names": {
+		"wind": {
+			"N": "Sjeverni vjetar",
+			"E": "Istočni vjetar",
+			"S": "Južni vjetar",
+			"W": "Zapadni vjetar"
+		},
+		"current": {
+			"N": "Sjeverna struja",
+			"E": "Istočna struja",
+			"S": "Južna struja",
+			"W": "Zapadna struja"
+		}
+	},
+	"origin": {
+		"wind": "Dolazi {from, select, N {sa sjevera} E {s istoka} S {s juga} other {sa zapada}}, puše {to, select, N {prema sjeveru} E {prema istoku} S {prema jugu} other {prema zapadu}}.",
+		"current": "Teče {to, select, N {prema sjeveru} E {prema istoku} S {prema jugu} other {prema zapadu}}."
+	},
+	"effect": {
+		"bow": "U pramac te usporava.",
+		"stern": "U krmu te ubrzava.",
+		"side": "S boka te zanosi {to, select, N {prema sjeveru} E {prema istoku} S {prema jugu} other {prema zapadu}}."
+	},
+	"nameLead": "{name}: ",
+	"panelLabel": "{name}. {origin} Brodica plovi prema istoku. {effect}",
+	"hiddenPanelLabel": "{kind, select, wind {Vjetar} other {Struja}} i brodica koja plovi prema istoku",
+	"directionLabel": "Smjer: {kind, select, wind {vjetar} other {struja}}"
+}

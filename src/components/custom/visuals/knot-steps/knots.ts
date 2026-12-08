@@ -1,4 +1,5 @@
 import type { RopeTone } from "@/components/custom/visuals/knot-steps/rope-path";
+import type messages from "@/messages/hr/visuals/knot-steps.json";
 
 export const KNOT_IDS = [
 	"pasnjak",
@@ -17,17 +18,17 @@ interface IRope {
 }
 
 interface IKnotStep {
-	caption: string;
+	/** Message key under `captions`. */
+	caption: keyof (typeof messages)["captions"];
 	/** Drawn in order: later stretches cross over earlier ones. */
 	ropes: IRope[];
 }
 
 interface IKnot {
-	name: string;
-	use: string;
 	/** Something the rope is tied to, drawn under the rope. */
 	prop?: "rail" | "ring";
-	mnemonic?: string;
+	/** Message key under `mnemonics`, for the knots that have one. */
+	mnemonic?: keyof (typeof messages)["mnemonics"];
 	steps: IKnotStep[];
 }
 
@@ -109,13 +110,10 @@ const OSMICA = {
 
 export const KNOTS: Record<KnotId, IKnot> = {
 	pasnjak: {
-		name: "Pašnjak",
-		use: "Čvrsta omča na kraju konopa koja se ne steže; za vez na bitvu ili spašavanje osobe.",
-		mnemonic: "Zec izađe iz rupe, obiđe drvo i vrati se u rupu.",
+		mnemonic: "pasnjak",
 		steps: [
 			{
-				caption:
-					"Na stojećem dijelu napravi malu petlju (rupu), tako da dio prema slobodnom kraju leži preko stojećeg dijela.",
+				caption: "pasnjakLoop",
 				ropes: [
 					r(PASNJAK.standingAndHole),
 					r(PASNJAK.holeTopAndEye),
@@ -123,7 +121,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 				],
 			},
 			{
-				caption: "Slobodni kraj provuci kroz rupu odozdo prema gore.",
+				caption: "pasnjakThrough",
 				ropes: [
 					r(PASNJAK.endUp, "active"),
 					r(PASNJAK.standingAndHole),
@@ -132,7 +130,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 				],
 			},
 			{
-				caption: "Kraj provuci iza stojećeg dijela.",
+				caption: "pasnjakBehind",
 				ropes: [
 					r(PASNJAK.collar, "active"),
 					r(PASNJAK.endUp),
@@ -143,8 +141,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 				],
 			},
 			{
-				caption:
-					"Vrati kraj kroz istu rupu prema dolje, uz dio s kojim je izašao, i zategni.",
+				caption: "pasnjakBack",
 				ropes: [
 					r(PASNJAK.collar),
 					r(PASNJAK.endDown, "active"),
@@ -158,13 +155,10 @@ export const KNOTS: Record<KnotId, IKnot> = {
 		],
 	},
 	muski: {
-		name: "Muški uzao",
-		use: "Spaja dva konopa iste debljine.",
-		mnemonic: "Lijevi preko desnog, pa desni preko lijevog.",
+		mnemonic: "muski",
 		steps: [
 			{
-				caption:
-					"Lijevi kraj stavi preko desnog, omotaj ga oko njega i izvuci gore. To je prvi polu-uzao.",
+				caption: "muskiFirstHitch",
 				ropes: [
 					r(MUSKI.rightIn, "second"),
 					r(MUSKI.leftIn),
@@ -173,8 +167,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 				],
 			},
 			{
-				caption:
-					"Sada desni kraj stavi preko lijevog i opet ga omotaj. Dobiješ dvije petlje koje se drže jedna za drugu.",
+				caption: "muskiSecondHitch",
 				ropes: [
 					r(MUSKI.leftArc),
 					r(MUSKI.rightArc, "second"),
@@ -183,8 +176,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 				],
 			},
 			{
-				caption:
-					"Zategni. Kraj i stojeći dio svakog konopa izlaze zajedno, s iste strane. Ako ne izlaze, ispao je ženski uzao koji popušta.",
+				caption: "muskiTighten",
 				ropes: [
 					r("M144 82 C164 82 164 118 144 118"),
 					r(
@@ -198,16 +190,13 @@ export const KNOTS: Record<KnotId, IKnot> = {
 		],
 	},
 	zastavni: {
-		name: "Zastavni uzao",
-		use: "Spaja dva konopa različite debljine, ili konop s omčom zastave.",
 		steps: [
 			{
-				caption: "Na debljem konopu napravi zavoj u obliku slova U.",
+				caption: "zastavniBight",
 				ropes: [r(ZASTAVNI.bight, "second")],
 			},
 			{
-				caption:
-					"Tanji konop provuci kroz zavoj, pa ga vodi iza oba kraka zavoja.",
+				caption: "zastavniAround",
 				ropes: [
 					r(ZASTAVNI.leftLegHigh, "second"),
 					r(ZASTAVNI.rightLegHigh, "second"),
@@ -218,8 +207,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 				],
 			},
 			{
-				caption:
-					"Kraj provuci preko oba kraka, a ispod samog sebe, i zategni. Oba kratka kraja ostaju s iste strane.",
+				caption: "zastavniTighten",
 				ropes: [
 					r(ZASTAVNI.leftLegHigh, "second"),
 					r(ZASTAVNI.rightLegHigh, "second"),
@@ -233,12 +221,10 @@ export const KNOTS: Record<KnotId, IKnot> = {
 		],
 	},
 	vrzni: {
-		name: "Vrzni uzao",
-		use: "Brzi vez za stup, ogradu ili bitvu; vješanje bokobrana.",
 		prop: "rail",
 		steps: [
 			{
-				caption: "Konop prebaci preko šipke i obavij je jednom.",
+				caption: "vrzniFirstTurn",
 				ropes: [
 					r(VRZNI.standing),
 					r(VRZNI.firstFront),
@@ -246,8 +232,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 				],
 			},
 			{
-				caption:
-					"Kraj prebaci koso preko prvog zavoja i obavij šipku još jednom, malo dalje.",
+				caption: "vrzniSecondTurn",
 				ropes: [
 					r(VRZNI.standing),
 					r(VRZNI.firstFront),
@@ -257,8 +242,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 				],
 			},
 			{
-				caption:
-					"Kraj provuci ispod kosog zavoja i zategni. Krajevi izlaze na suprotne strane. Za duži vez dodaj još jedan polu-uzao.",
+				caption: "vrzniTighten",
 				ropes: [
 					r(VRZNI.standing),
 					r(VRZNI.firstFront),
@@ -271,13 +255,10 @@ export const KNOTS: Record<KnotId, IKnot> = {
 		],
 	},
 	sidreni: {
-		name: "Sidreni uzao",
-		use: "Vezanje konopa za kolut (oko) sidra.",
 		prop: "ring",
 		steps: [
 			{
-				caption:
-					"Provuci kraj dvaput kroz kolut sidra, tako da oko koluta budu dva zavoja. Drugi zavoj ostavi malo labav.",
+				caption: "sidreniTurns",
 				ropes: [
 					r(SIDRENI.standing),
 					r(SIDRENI.firstTurn, "active"),
@@ -286,8 +267,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 				],
 			},
 			{
-				caption:
-					"Kraj prebaci preko stojećeg dijela i provuci ga ispod oba zavoja. To je prvi polu-uzao.",
+				caption: "sidreniFirstHitch",
 				ropes: [
 					r(SIDRENI.firstHitchUnder, "active"),
 					r(SIDRENI.standing),
@@ -298,8 +278,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 				],
 			},
 			{
-				caption:
-					"Kraj još jednom obiđi oko stojećeg dijela i provuci ga kroz petlju: drugi polu-uzao. Zategni i kraj podveži uz stojeći dio.",
+				caption: "sidreniSecondHitch",
 				ropes: [
 					r(SIDRENI.secondHitchUnder, "active"),
 					r(SIDRENI.firstHitchUnder),
@@ -314,12 +293,9 @@ export const KNOTS: Record<KnotId, IKnot> = {
 		],
 	},
 	osmica: {
-		name: "Osmica",
-		use: "Zadebljanje na kraju da konop ne isklizne kroz koloturnik ili rupu.",
 		steps: [
 			{
-				caption:
-					"Na kraju konopa napravi petlju: slobodni kraj prebaci preko stojećeg dijela.",
+				caption: "osmicaLoop",
 				ropes: [
 					r(OSMICA.standing),
 					r(OSMICA.loop),
@@ -327,7 +303,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 				],
 			},
 			{
-				caption: "Kraj provuci ispod stojećeg dijela i vrati ga gore.",
+				caption: "osmicaUnder",
 				ropes: [
 					r(OSMICA.aroundBack, "active"),
 					r(OSMICA.standing),
@@ -336,8 +312,7 @@ export const KNOTS: Record<KnotId, IKnot> = {
 				],
 			},
 			{
-				caption:
-					"Kraj provuci kroz petlju odozgo i zategni. Uzao izgleda kao broj 8.",
+				caption: "osmicaThrough",
 				ropes: [
 					r(OSMICA.aroundBack),
 					r(OSMICA.outOfLoop, "active"),

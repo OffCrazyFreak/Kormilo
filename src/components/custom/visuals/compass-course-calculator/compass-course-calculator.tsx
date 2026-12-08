@@ -1,11 +1,12 @@
 import { useState } from "react";
+import { useFormatter, useTranslations } from "use-intl";
 import {
 	compassFromMagnetic,
 	formatCorrection,
 	formatCourse,
 	magneticFromTrue,
-	pointName,
-	quadrantName,
+	pointCode,
+	quadrantsAt,
 	reciprocal,
 } from "@/components/custom/visuals/compass-course-calculator/course-math";
 import CourseSlider from "@/components/custom/visuals/compass-course-calculator/course-slider";
@@ -53,13 +54,16 @@ export default function CompassCourseCalculator({
 	deviation = -2,
 	hideAnswer = false,
 }: ICompassCourseCalculatorProps) {
+	const t = useTranslations("visuals.compass-course-calculator");
+	const format = useFormatter();
 	const [course, setCourse] = useState(trueCourse);
 	const [variationValue, setVariation] = useState(variation);
 	const [deviationValue, setDeviation] = useState(deviation);
 	const [drift, setDrift] = useState(0);
 	const magnetic = magneticFromTrue(course, variationValue);
 	const compass = compassFromMagnetic(magnetic, deviationValue);
-	const point = pointName(course);
+	const point = pointCode(course);
+	const quadrants = quadrantsAt(course);
 	const conversion = mode === "variation-deviation";
 
 	if (hideAnswer) {
@@ -68,7 +72,9 @@ export default function CompassCourseCalculator({
 				<RoseDial
 					heading={trueCourse}
 					onHeadingChange={() => undefined}
-					label={`Ruža kompasa, kurs ${formatCourse(trueCourse)}`}
+					label={t("roseLabel", {
+						course: formatCourse(trueCourse, format),
+					})}
 					norths={[]}
 				/>
 			</div>
@@ -81,18 +87,20 @@ export default function CompassCourseCalculator({
 				<RoseDial
 					heading={course}
 					onHeadingChange={setCourse}
-					label={`Ruža kompasa, kurs ${formatCourse(course)}`}
+					label={t("roseLabel", {
+						course: formatCourse(course, format),
+					})}
 					norths={
 						conversion
 							? [
-									{ label: "pravi", offset: 0, color: PALETTE.navy },
+									{ id: "true", offset: 0, color: PALETTE.navy },
 									{
-										label: "magnetski",
+										id: "magnetic",
 										offset: variationValue * 3,
 										color: PALETTE.sky,
 									},
 									{
-										label: "kompasni",
+										id: "compass",
 										offset: (variationValue + deviationValue) * 3,
 										color: "#e0322b",
 									},
@@ -103,84 +111,84 @@ export default function CompassCourseCalculator({
 				/>
 				{conversion && (
 					<p className="mt-3 text-center text-[0.72rem] text-ink/60">
-						Kutovi pogrešaka su na crtežu povećani tri puta da se vide.
+						{t("scaleNote")}
 					</p>
 				)}
 			</div>
 
 			<div className="space-y-4">
 				<CourseSlider
-					label={conversion ? "Pravi kurs (Kp)" : "Kurs"}
+					label={conversion ? t("sliders.trueCourse") : t("sliders.course")}
 					value={course}
 					min={COURSE_RANGE.min}
 					max={COURSE_RANGE.max}
-					display={formatCourse(course)}
+					display={formatCourse(course, format)}
 					onChange={setCourse}
 				/>
 
 				{conversion ? (
 					<>
 						<CourseSlider
-							label="Varijacija"
+							label={t("sliders.variation")}
 							value={variationValue}
 							min={CORRECTION_RANGE.min}
 							max={CORRECTION_RANGE.max}
-							display={formatCorrection(variationValue)}
+							display={formatCorrection(variationValue, format)}
 							onChange={setVariation}
 						/>
 						<CourseSlider
-							label="Devijacija"
+							label={t("sliders.deviation")}
 							value={deviationValue}
 							min={CORRECTION_RANGE.min}
 							max={CORRECTION_RANGE.max}
-							display={formatCorrection(deviationValue)}
+							display={formatCorrection(deviationValue, format)}
 							onChange={setDeviation}
 						/>
 
 						<StatusBox as="dl" className="space-y-2 font-mono text-[0.85rem]">
 							<div className="flex flex-wrap justify-between gap-x-3">
-								<dt>Km = Kp - var</dt>
+								<dt>{t("formulas.magnetic")}</dt>
 								<dd>
 									{course} - ({variationValue}) ={" "}
-									<strong>{formatCourse(magnetic)}</strong>
+									<strong>{formatCourse(magnetic, format)}</strong>
 								</dd>
 							</div>
 							<div className="flex flex-wrap justify-between gap-x-3">
-								<dt>Kk = Km - dev</dt>
+								<dt>{t("formulas.compass")}</dt>
 								<dd>
 									{Math.round(magnetic * 10) / 10} - ({deviationValue}) ={" "}
 									<strong className="text-[#b02a22] dark:text-red-300">
-										{formatCourse(compass)}
+										{formatCourse(compass, format)}
 									</strong>
 								</dd>
 							</div>
 						</StatusBox>
 						<p className="text-[0.82rem] leading-relaxed text-ink/75">
-							S karte na kompas oduzimaš, s kompasa na kartu zbrajaš. Istočno
-							(E) je plus, zapadno (W) minus. Na ruži: plava crta je magnetski,
-							crvena kompasni sjever.
+							{t("conversionNote")}
 						</p>
 
 						<CourseSlider
-							label="Zanos (vjetar ili struja)"
+							label={t("sliders.drift")}
 							value={drift}
 							min={-20}
 							max={20}
 							display={
 								drift === 0
-									? "nema"
-									: `${drift > 0 ? "udesno" : "ulijevo"} ${Math.abs(drift)}°`
+									? t("sliders.noDrift")
+									: t("sliders.driftValue", {
+											side: drift > 0 ? "right" : "left",
+											degrees: Math.abs(drift),
+										})
 							}
 							onChange={setDrift}
 						/>
 						{drift !== 0 && (
 							<p className="text-[0.82rem] leading-relaxed">
-								Isprekidana crta je stvarni put preko dna:{" "}
-								<span className="font-mono">
-									{formatCourse(course + drift)}
-								</span>
-								. Da ostaneš na crti s karte, pramac drži za {Math.abs(drift)}°
-								na drugu stranu.
+								{t.rich("driftNote", {
+									course: formatCourse(course + drift, format),
+									degrees: Math.abs(drift),
+									mono: (chunks) => <span className="font-mono">{chunks}</span>,
+								})}
 							</p>
 						)}
 					</>
@@ -189,16 +197,30 @@ export default function CompassCourseCalculator({
 						as="dl"
 						className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 text-[0.9rem]"
 					>
-						<dt className="text-ink/60">Kurs</dt>
-						<dd className="font-mono font-semibold">{formatCourse(course)}</dd>
-						<dt className="text-ink/60">Smjer</dt>
-						<dd>
-							{point.name} ({point.code})
+						<dt className="text-ink/60">{t("reading.course")}</dt>
+						<dd className="font-mono font-semibold">
+							{formatCourse(course, format)}
 						</dd>
-						<dt className="text-ink/60">Kvadrant</dt>
-						<dd>{quadrantName(course)}</dd>
-						<dt className="text-ink/60">Povratni kurs</dt>
-						<dd className="font-mono">{formatCourse(reciprocal(course))}</dd>
+						<dt className="text-ink/60">{t("reading.direction")}</dt>
+						<dd>
+							{t("reading.directionValue", {
+								name: t(`points.${point}`),
+								code: point,
+							})}
+						</dd>
+						<dt className="text-ink/60">{t("reading.quadrant")}</dt>
+						<dd>
+							{quadrants.second
+								? t("reading.onBorder", {
+										first: quadrants.first,
+										second: quadrants.second,
+									})
+								: t("reading.inQuadrant", { quadrant: quadrants.first })}
+						</dd>
+						<dt className="text-ink/60">{t("reading.reciprocal")}</dt>
+						<dd className="font-mono">
+							{formatCourse(reciprocal(course), format)}
+						</dd>
 					</StatusBox>
 				)}
 			</div>

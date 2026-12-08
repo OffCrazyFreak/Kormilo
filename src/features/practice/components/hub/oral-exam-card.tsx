@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, MessagesSquare } from "lucide-react";
-import { pluralHr } from "@/lib/plural";
+import { useTranslations } from "use-intl";
 
 interface IOralExamCardProps {
 	/** Null while progress is loading. */
@@ -9,6 +9,8 @@ interface IOralExamCardProps {
 }
 
 export default function OralExamCard({ dueCount, total }: IOralExamCardProps) {
+	const t = useTranslations("practice");
+
 	return (
 		<Link
 			to="/vjezba/usmeno"
@@ -20,13 +22,13 @@ export default function OralExamCard({ dueCount, total }: IOralExamCardProps) {
 
 			<span className="min-w-0 flex-1">
 				<span className="block text-[1.02rem] font-semibold leading-snug">
-					Usmeni ispit
+					{t("oral.title")}
 				</span>
 				<span className="mt-1 block text-[0.88rem] leading-snug text-muted-foreground">
-					Pravi ispit je usmeni. {total}{" "}
-					{pluralHr(total, "kartica", "kartice", "kartica")}: odgovori naglas,
-					pa otkrij odgovor.
-					{dueCount !== null && dueCount > 0 && ` Za ponoviti: ${dueCount}.`}
+					{t("oralCard.description", { total })}
+					{dueCount !== null &&
+						dueCount > 0 &&
+						` ${t("oralCard.due", { count: dueCount })}`}
 				</span>
 			</span>
 

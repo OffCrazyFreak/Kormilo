@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
+import { useTranslations } from "use-intl";
 import GoogleIcon from "@/components/custom/icons/google-icon";
 import { Button } from "@/components/ui/button";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";
-import { cta } from "@/features/landing/constants/landing-content";
 import useHasLocalProgress from "@/features/landing/hooks/use-has-local-progress";
 import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus, { canOfferSignIn } from "@/lib/auth/use-auth-status";
@@ -19,6 +19,7 @@ interface ILandingCtasProps {
  * Button with brand-blue styling layered on top.
  */
 export default function LandingCtas({ onDark, centered }: ILandingCtasProps) {
+	const t = useTranslations("landing.cta");
 	const hasProgress = useHasLocalProgress();
 	const showSignIn = canOfferSignIn(useAuthStatus());
 
@@ -34,13 +35,13 @@ export default function LandingCtas({ onDark, centered }: ILandingCtasProps) {
 				className="h-auto rounded-full bg-[#002c78] px-7 py-3.5 text-[0.98rem] font-semibold text-white shadow-[0_10px_30px_rgba(0,44,120,0.28)] transition-transform hover:-translate-y-0.5 hover:bg-[#002c78]"
 			>
 				{hasProgress ? (
-					<Link to="/pocetna">{cta.continue}</Link>
+					<Link to="/pocetna">{t("continue")}</Link>
 				) : (
 					<Link
 						to="/ucenje/$area/$lesson"
 						params={{ area: lectureZero.area, lesson: lectureZero.slug }}
 					>
-						{cta.primary}
+						{t("start")}
 					</Link>
 				)}
 			</Button>
@@ -57,7 +58,7 @@ export default function LandingCtas({ onDark, centered }: ILandingCtasProps) {
 					)}
 				>
 					<GoogleIcon className="h-4 w-4" />
-					{cta.secondary}
+					{t("signIn")}
 				</Button>
 			)}
 		</div>

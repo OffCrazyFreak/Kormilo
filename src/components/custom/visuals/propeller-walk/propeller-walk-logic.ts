@@ -15,7 +15,8 @@ export interface ISwing {
 	strength: "slabo" | "jako";
 	/** Degrees the hull turns on screen, positive is clockwise (stern to the left). */
 	angle: number;
-	text: string;
+	/** Which explanation fits; the component writes it out. */
+	note: "astern" | "ahead" | "rudderAstern" | "rudderAhead";
 }
 
 /** Seen from astern: a desnokretni propeller turns clockwise going ahead and the other way astern. */
@@ -31,22 +32,16 @@ function signed(side: Side, degrees: number): number {
 	return side === "lijevo" ? degrees : -degrees;
 }
 
-function sideWord(side: Side): string {
-	return side === "lijevo" ? "ulijevo" : "udesno";
-}
-
 /** Prop walk: astern from the lesson (desnokretni pulls the stern to the left), ahead from standard seamanship (weak, the other way). */
 export function propellerSwing(propeller: Propeller, gear: Gear): ISwing {
 	const asternSide: Side = propeller === "desnokretni" ? "lijevo" : "desno";
 
 	if (gear === "krmom") {
-		const bok = asternSide === "lijevo" ? "lijevim" : "desnim";
-
 		return {
 			stern: asternSide,
 			strength: "jako",
 			angle: signed(asternSide, 8),
-			text: `U vožnji krmom vijak se vrti obrnuto i krma se zanosi ${sideWord(asternSide)}. Zato lakše pristaješ ${bok} bokom.`,
+			note: "astern",
 		};
 	}
 
@@ -56,7 +51,7 @@ export function propellerSwing(propeller: Propeller, gear: Gear): ISwing {
 		stern: aheadSide,
 		strength: "slabo",
 		angle: signed(aheadSide, 2.5),
-		text: `U vožnji naprijed izboj je slab: krma se tek malo zanosi ${sideWord(aheadSide)}, a kormilo to lako ispravi.`,
+		note: "ahead",
 	};
 }
 
@@ -66,7 +61,7 @@ export function rudderSwing(rudder: Rudder, gear: Gear): ISwing {
 		return {
 			strength: "slabo",
 			angle: 0,
-			text: "U vožnji krmom mlaz vijka ne struji preko kormila, pa kormilo gotovo ne djeluje.",
+			note: "rudderAstern",
 		};
 	}
 
@@ -76,6 +71,6 @@ export function rudderSwing(rudder: Rudder, gear: Gear): ISwing {
 		stern,
 		strength: "jako",
 		angle: signed(stern, 10),
-		text: `Mlaz vijka udara u list kormila i skreće ${sideWord(rudder)}. Krmu gura ${sideWord(stern)}, pa pramac ide ${sideWord(rudder)}.`,
+		note: "rudderAhead",
 	};
 }

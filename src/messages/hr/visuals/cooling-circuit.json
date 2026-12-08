@@ -1,0 +1,31 @@
+{
+	"modeLabel": "Vrsta hlađenja",
+	"play": "Pokreni tok vode",
+	"pause": "Zaustavi tok vode",
+	"hiddenLabel": "Shema hlađenja motora u trupu brodice sa cijevima i strelicama toka",
+	"sceneLabel": "{title}: {description}",
+	"modes": {
+		"direct": {
+			"label": "Izravno",
+			"title": "Vodeno izravno hlađenje",
+			"description": "Morska voda prolazi kroz motor i izlazi van. Jeftinije i češće."
+		},
+		"indirect": {
+			"label": "Neizravno",
+			"title": "Vodeno neizravno hlađenje",
+			"description": "Slatka voda kruži kroz motor, a nju u hladnjaku hladi morska voda. Motor je zaštićen od soli."
+		}
+	},
+	"valveNote": "Morska voda ulazi kroz ventil morske vode na trupu. Prije paljenja ga otvori, a nakon gašenja ga je preporučljivo zatvoriti.",
+	"scene": {
+		"engine": "Motor",
+		"exchanger": "Hladnjak",
+		"valveFirstLine": "Ventil",
+		"valveSecondLine": "morske vode",
+		"outlet": "Izlaz"
+	},
+	"legend": {
+		"sea": "Morska voda",
+		"fresh": "Slatka voda"
+	}
+}

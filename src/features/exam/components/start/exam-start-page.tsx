@@ -1,6 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { History, Play } from "lucide-react";
 import { useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import { RadioGroup } from "@/components/ui/radio-group";
@@ -31,31 +32,29 @@ import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 import randomId from "@/lib/random-id";
 
-const LEVELS: { level: ExamLevel; title: string }[] = [
-	{ level: "A", title: "Kategorija A" },
-	{ level: "B", title: "Kategorija B" },
-];
+const LEVELS: ExamLevel[] = ["A", "B"];
 
-const TIMER_TITLES: Record<TimerChoice, string> = {
-	standard: "Standardno",
-	extended: "Produlji",
-	none: "Bez vremena",
-};
+const TIMER_CHOICES: TimerChoice[] = ["standard", "extended", "none"];
 
-function timerDetail(level: ExamLevel, choice: TimerChoice): string {
+function timerDetail(
+	level: ExamLevel,
+	choice: TimerChoice,
+	t: ReturnType<typeof useTranslations<"exam.start">>,
+): string {
 	const minutes = timerMinutes(course, level, choice);
 
 	if (minutes === null) {
-		return "Rješavaj svojim tempom, sat ne teče.";
+		return t("timer.noneDetail");
 	}
 
 	return choice === "extended"
-		? `${minutes} minuta, dvostruko vrijeme.`
-		: `${minutes} minuta, kao u našoj simulaciji.`;
+		? t("timer.extendedDetail", { minutes })
+		: t("timer.standardDetail", { minutes });
 }
 
 export default function ExamStartPage() {
 	const navigate = useNavigate();
+	const t = useTranslations("exam.start");
 	const { progress, ready, level: learnerLevel, update } = useProgress();
 	const [pickedLevel, setPickedLevel] = useState<ExamLevel | null>(null);
 	const [timer, setTimer] = useState<TimerChoice>("standard");
@@ -66,18 +65,17 @@ export default function ExamStartPage() {
 	const level = pickedLevel ?? learnerLevel;
 	const running = activeExamSession(progress);
 	const hasHistory = finishedExamSessions(progress).length > 0;
-	const timerChoices = Object.keys(TIMER_TITLES) as TimerChoice[];
 
 	function handleLevelChange(value: string) {
-		const choice = LEVELS.find((item) => item.level === value);
+		const choice = LEVELS.find((item) => item === value);
 
 		if (choice) {
-			setPickedLevel(choice.level);
+			setPickedLevel(choice);
 		}
 	}
 
 	function handleTimerChange(value: string) {
-		const choice = timerChoices.find((item) => item === value);
+		const choice = TIMER_CHOICES.find((item) => item === value);
 
 		if (choice) {
 			setTimer(choice);
@@ -135,7 +133,7 @@ export default function ExamStartPage() {
 	return (
 		<PageShell>
 			<div className="flex flex-wrap items-center justify-between gap-3">
-				<h1 className="font-serif text-3xl leading-tight">Probni ispit</h1>
+				<h1 className="font-serif text-3xl leading-tight">{t("title")}</h1>
 
 				{hasHistory && (
 					<Link
@@ -143,7 +141,7 @@ export default function ExamStartPage() {
 						className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 font-semibold text-ocean hover:bg-accent dark:text-[#4cc2ff]"
 					>
 						<History className="size-4" aria-hidden="true" />
-						Povijest ispita
+						{t("historyLink")}
 					</Link>
 				)}
 			</div>
@@ -158,27 +156,29 @@ export default function ExamStartPage() {
 						{running && <ResumeCard session={running} />}
 
 						<fieldset className="space-y-3">
-							<legend className="mb-3 font-serif text-xl">Kategorija</legend>
+							<legend className="mb-3 font-serif text-xl">
+								{t("category.heading")}
+							</legend>
 
 							<RadioGroup
-								aria-label="Kategorija"
+								aria-label={t("category.heading")}
 								value={level}
 								onValueChange={handleLevelChange}
 								className="gap-3"
 							>
 								{LEVELS.map((choice) => (
 									<ChoiceCard
-										key={choice.level}
-										value={choice.level}
-										checked={level === choice.level}
-										marker={choice.level}
-										title={choice.title}
+										key={choice}
+										value={choice}
+										checked={level === choice}
+										marker={choice}
+										title={t("category.title", { level: choice })}
 										detail={
-											choice.level === learnerLevel
-												? "Za ovu kategoriju učiš."
-												: choice.level === "A"
-													? "Samo osnove plovidbe."
-													: "Svih pet predmeta."
+											choice === learnerLevel
+												? t("category.learning")
+												: choice === "A"
+													? t("category.detailA")
+													: t("category.detailB")
 										}
 									/>
 								))}
@@ -186,15 +186,17 @@ export default function ExamStartPage() {
 						</fieldset>
 
 						<fieldset className="space-y-3">
-							<legend className="mb-3 font-serif text-xl">Vrijeme</legend>
+							<legend className="mb-3 font-serif text-xl">
+								{t("timer.heading")}
+							</legend>
 
 							<RadioGroup
-								aria-label="Vrijeme"
+								aria-label={t("timer.heading")}
 								value={timer}
 								onValueChange={handleTimerChange}
 								className="gap-3"
 							>
-								{timerChoices.map((choice) => (
+								{TIMER_CHOICES.map((choice) => (
 									<ChoiceCard
 										key={choice}
 										value={choice}
@@ -204,8 +206,8 @@ export default function ExamStartPage() {
 												? "∞"
 												: (timerMinutes(course, level, choice) ?? "")
 										}
-										title={TIMER_TITLES[choice]}
-										detail={timerDetail(level, choice)}
+										title={t(`timer.titles.${choice}`)}
+										detail={timerDetail(level, choice, t)}
 									/>
 								))}
 							</RadioGroup>
@@ -233,7 +235,7 @@ export default function ExamStartPage() {
 							className="h-14 w-full rounded-full text-[1.05rem] font-semibold"
 						>
 							<Play className="size-5" aria-hidden="true" />
-							{running ? "Započni novi ispit" : "Započni ispit"}
+							{running ? t("startNewButton") : t("startButton")}
 						</Button>
 					</div>
 				</div>

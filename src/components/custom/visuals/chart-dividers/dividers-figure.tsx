@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import type { DividersStep } from "@/components/custom/visuals/chart-dividers/dividers-steps";
 
 interface IDividersFigureProps {
@@ -40,11 +41,13 @@ const LON_MINUTES = Array.from({ length: 11 }, (_, index) => index * 2);
 
 /** A chart with its two scales and a pair of dividers that carries a distance from the route to the latitude scale. */
 export default function DividersFigure({ step }: IDividersFigureProps) {
+	const t = useTranslations("visuals.chart-dividers.figure");
+
 	return (
 		<svg
 			viewBox="0 0 360 250"
 			role="img"
-			aria-label="Karta sa skalom širine i dužine i šestar koji prenosi udaljenost s rute na skalu širine"
+			aria-label={t("label")}
 			className="block h-auto w-full rounded-[0.6rem] border border-ink/15 bg-white"
 		>
 			<rect
@@ -156,7 +159,7 @@ export default function DividersFigure({ step }: IDividersFigureProps) {
 						fontWeight="700"
 						fill={INK}
 					>
-						10 minuta = 10 NM
+						{t("reading")}
 					</text>
 				</g>
 			)}

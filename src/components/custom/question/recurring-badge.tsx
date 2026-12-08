@@ -1,4 +1,5 @@
 import { Repeat } from "lucide-react";
+import { useTranslations } from "use-intl";
 import course from "@/content/voditelj-brodice";
 import { isRecurring } from "@/lib/content/recurring";
 
@@ -9,6 +10,8 @@ interface IRecurringBadgeProps {
 
 /** Marks what the examiners ask at (nearly) every exam; shows nothing for other items. */
 export default function RecurringBadge({ itemId }: IRecurringBadgeProps) {
+	const t = useTranslations("question");
+
 	if (!isRecurring(course, itemId)) {
 		return null;
 	}
@@ -16,7 +19,7 @@ export default function RecurringBadge({ itemId }: IRecurringBadgeProps) {
 	return (
 		<span className="flex w-fit items-center gap-2 rounded-full bg-amber-100 px-2.5 py-1 text-[0.78rem] font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">
 			<Repeat className="size-3.5" aria-hidden="true" />
-			Redovito na ispitu
+			{t("recurring")}
 		</span>
 	);
 }

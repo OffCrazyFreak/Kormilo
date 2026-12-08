@@ -1,6 +1,8 @@
+import type headTranslator from "@/lib/i18n/head-translator";
 import { absoluteUrl, SHARE_IMAGE, SITE_NAME } from "@/lib/seo/site";
 
 interface IPageHeadInput {
+	t: ReturnType<typeof headTranslator<"seo">>;
 	path: string;
 	title: string;
 	description: string;
@@ -8,6 +10,7 @@ interface IPageHeadInput {
 }
 
 export default function pageHead({
+	t,
 	path,
 	title,
 	description,
@@ -30,7 +33,7 @@ export default function pageHead({
 			{ property: "og:image", content: image },
 			{ property: "og:image:width", content: String(SHARE_IMAGE.width) },
 			{ property: "og:image:height", content: String(SHARE_IMAGE.height) },
-			{ property: "og:image:alt", content: SHARE_IMAGE.alt },
+			{ property: "og:image:alt", content: t("shareImageAlt") },
 
 			{ name: "twitter:card", content: "summary_large_image" },
 			{ name: "twitter:title", content: title },

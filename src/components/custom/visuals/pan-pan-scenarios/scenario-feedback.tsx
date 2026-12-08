@@ -1,33 +1,42 @@
-import type { IScenario } from "@/components/custom/visuals/pan-pan-scenarios/scenario-data";
+import { useTranslations } from "use-intl";
 import {
-	SIGNAL_LEVELS,
+	SCENARIOS,
+	type ScenarioId,
+} from "@/components/custom/visuals/pan-pan-scenarios/scenario-data";
+import {
 	type SignalId,
+	useSignalLevels,
 } from "@/components/custom/visuals/pan-pan-scenarios/signal-levels";
 
 interface IScenarioFeedbackProps {
-	scenario: IScenario;
+	scenarioId: ScenarioId;
 	picked: SignalId | null;
 }
 
 /** Live region so a screen reader announces the result as soon as a rung is chosen. */
 export default function ScenarioFeedback({
-	scenario,
+	scenarioId,
 	picked,
 }: IScenarioFeedbackProps) {
-	const level = SIGNAL_LEVELS[scenario.answer];
+	const t = useTranslations("visuals.pan-pan-scenarios");
+	const { answer } = SCENARIOS[scenarioId];
+	const level = useSignalLevels()[answer];
 
 	return (
 		<div aria-live="polite">
 			{picked !== null && (
 				<div className="space-y-2 text-[0.9rem] leading-relaxed">
 					<p className="font-semibold">
-						{picked === scenario.answer
-							? "Točno."
-							: `Nije. Točno je: ${level.name}.`}
+						{picked === answer
+							? t("feedback.correct")
+							: t("feedback.incorrect", { answer: level.name })}
 					</p>
-					<p>{scenario.reason}</p>
+					<p>{t(`scenarios.${scenarioId}.reason`)}</p>
 					<p className="rounded-xl bg-tint px-3 py-2 text-[0.84rem]">
-						Poziv počinje: "{level.opening}" {level.channel}
+						{t("feedback.opening", {
+							opening: level.opening,
+							channel: level.channel,
+						})}
 					</p>
 				</div>
 			)}

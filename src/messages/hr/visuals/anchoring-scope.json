@@ -1,0 +1,65 @@
+{
+	"weather": {
+		"label": "Vrijeme",
+		"calm": "Lijepo vrijeme",
+		"wind": "Puše vjetar"
+	},
+	"sideHeading": "Sa strane",
+	"topHeading": "Odozgo: krug zaokreta",
+	"topNote": "U krugu zaokreta ne smije biti drugih plovila ni plićina.",
+	"procedureHeading": "Postupak sidrenja",
+	"stepsLabel": "Korak sidrenja",
+	"stepHint": "Dodirni korak da ga vidiš na crtežu.",
+	"steps": {
+		"karta": {
+			"label": "1 Karta",
+			"text": "Na karti provjeri dno, dubinu i zabrane (kabeli, cjevovodi)."
+		},
+		"prilaz": {
+			"label": "2 Prilaz",
+			"text": "Polako priđi točki sidrenja uz vjetar ili struju, pramcem prema njima."
+		},
+		"spusti": {
+			"label": "3 Spusti",
+			"text": "Zaustavi brodicu i spusti sidro, nemoj ga bacati."
+		},
+		"popustaj": {
+			"label": "4 Popuštaj",
+			"text": "Pusti da te vjetar odgura unatrag i popuštaj lanac."
+		},
+		"krmom": {
+			"label": "5 Krmom",
+			"text": "Lagano zavozi krmom da se sidro ukopa."
+		},
+		"provjeri": {
+			"label": "6 Provjeri",
+			"text": "Zapamti dvije točke na obali i povremeno provjeri da se ne pomičeš."
+		}
+	},
+	"depthSlider": "Dubina mora",
+	"chainRange": "{min} do {max}",
+	"note": {
+		"calm": "Dubina {depth}: daj <b>{range}</b> lanca ili konopa, 3 do 4 puta više od dubine.",
+		"wind": "Kad puše, kad očekuješ vjetar ili ostaješ preko noći, daj <b>još više</b> lanca nego po lijepom vremenu. Po lijepom vremenu to je {range}, a za vjetar lekcija ne daje broj.",
+		"scale": "Crtež je okviran, brodica nije u mjerilu."
+	},
+	"sideView": {
+		"label": "Brodica na sidru sa strane, dubina {depth}",
+		"strongWind": "jak vjetar",
+		"windOrCurrent": "vjetar ili struja",
+		"depth": "dubina {depth}",
+		"slowly": "polako",
+		"astern": "krmom",
+		"chain": "lanac {range}",
+		"chainMore": "lanac: još više",
+		"ratio": "3 do 4 × dubina",
+		"ratioMore": "nego 3 do 4 × dubina"
+	},
+	"swingCircle": {
+		"label": "Usidrena brodica odozgo i krug u kojem se okreće oko sidra",
+		"wind": "vjetar",
+		"shallows": "plićina",
+		"radius": "polumjer: od sidra do krme"
+	},
+	"shorePoint": "točka {number}"
+}

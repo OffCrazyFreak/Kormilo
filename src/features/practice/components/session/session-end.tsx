@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ListRestart, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { Button } from "@/components/ui/button";
@@ -20,16 +21,16 @@ interface ISessionEndProps {
 	onAgain: (answers: ISessionAnswer[]) => void;
 }
 
-function verdict(share: number): string {
+function verdictKey(share: number) {
 	if (share >= 0.85) {
-		return "Odlično, samo tako nastavi.";
+		return "end.verdictGreat";
 	}
 
 	if (share >= 0.6) {
-		return "Dobro ide. Pogledaj pogreške dok su svježe.";
+		return "end.verdictGood";
 	}
 
-	return "Pogledaj pogreške, pa pročitaj lekcije koje ih objašnjavaju.";
+	return "end.verdictReview";
 }
 
 export default function SessionEnd({
@@ -38,6 +39,7 @@ export default function SessionEnd({
 	answers,
 	onAgain,
 }: ISessionEndProps) {
+	const t = useTranslations("practice");
 	const [showMistakes, setShowMistakes] = useState(false);
 	const headingRef = useRef<HTMLHeadingElement>(null);
 	const summary = sessionSummary(answers, questions);
@@ -58,7 +60,7 @@ export default function SessionEnd({
 			<SessionTopBar
 				title={title}
 				closeTo="/vjezba"
-				closeLabel="Natrag na vježbu"
+				closeLabel={t("backToPractice")}
 				position={null}
 			/>
 
@@ -67,7 +69,7 @@ export default function SessionEnd({
 				className="pb-[calc(9rem+env(safe-area-inset-bottom))]"
 			>
 				<p className="font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
-					KRAJ SERIJE
+					{t("end.heading")}
 				</p>
 				<h1
 					ref={headingRef}
@@ -79,10 +81,12 @@ export default function SessionEnd({
 						<span className="text-muted-foreground"> / {summary.total}</span>
 					</span>
 					<span className="text-[1.05rem] text-muted-foreground">
-						{Math.round(share * 100)} % točnih
+						{t("end.percentCorrect", { percent: Math.round(share * 100) })}
 					</span>
 				</h1>
-				<p className="mt-3 text-[1.02rem] leading-relaxed">{verdict(share)}</p>
+				<p className="mt-3 text-[1.02rem] leading-relaxed">
+					{t(verdictKey(share))}
+				</p>
 
 				<AreaSplit scores={summary.byArea} />
 
@@ -96,8 +100,8 @@ export default function SessionEnd({
 					>
 						<ListRestart className="size-4" aria-hidden="true" />
 						{showMistakes
-							? "Sakrij pogreške"
-							: `Pogledaj pogreške (${mistakes})`}
+							? t("end.hideMistakes")
+							: t("end.showMistakes", { count: mistakes })}
 					</Button>
 				)}
 
@@ -114,7 +118,7 @@ export default function SessionEnd({
 					variant="outline"
 					className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
 				>
-					<Link to="/vjezba">Natrag na vježbu</Link>
+					<Link to="/vjezba">{t("backToPractice")}</Link>
 				</Button>
 				<Button
 					type="button"
@@ -122,7 +126,7 @@ export default function SessionEnd({
 					className="order-first h-12 rounded-full text-[1rem] font-semibold sm:order-none sm:flex-1"
 				>
 					<RotateCcw className="size-4" aria-hidden="true" />
-					Još 10
+					{t("end.again")}
 				</Button>
 			</SessionActionBar>
 		</>

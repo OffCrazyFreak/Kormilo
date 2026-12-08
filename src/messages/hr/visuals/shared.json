@@ -1,0 +1,15 @@
+{
+	"hazardRock": "hrid",
+	"play": "Pokreni",
+	"pause": "Zaustavi",
+	"reset": "Vrati na početak",
+	"quiz": {
+		"correct": "Točno.",
+		"incorrect": "Nije. Točno je: {answer}.",
+		"next": "Novo pitanje"
+	},
+	"frame": {
+		"error": "Ovaj prikaz se nije učitao. Osvježi stranicu ili nastavi s lekcijom.",
+		"loading": "Učitavam prikaz"
+	}
+}

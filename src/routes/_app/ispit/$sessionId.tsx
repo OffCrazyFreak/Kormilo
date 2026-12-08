@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import ExamRunnerPage from "@/features/exam/components/runner/exam-runner-page";
+import headTranslator from "@/lib/i18n/head-translator";
 import pageHead from "@/lib/seo/page-head";
 
 const searchSchema = z.object({
@@ -11,13 +12,17 @@ const searchSchema = z.object({
 export const Route = createFileRoute("/_app/ispit/$sessionId")({
 	staticData: { immersive: true },
 	validateSearch: searchSchema,
-	head: ({ params }) =>
-		pageHead({
+	head: ({ matches, params }) => {
+		const t = headTranslator(matches, "seo");
+
+		return pageHead({
+			t,
 			path: `/ispit/${params.sessionId}`,
-			title: "Probni ispit u tijeku",
-			description: "Probni ispit za voditelja brodice.",
+			title: t("examRunner.title"),
+			description: t("examRunner.description"),
 			noindex: true,
-		}),
+		});
+	},
 	component: ExamRunnerRoute,
 });
 

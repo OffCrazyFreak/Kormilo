@@ -1,0 +1,38 @@
+{
+	"roseLabel": "Ruža kompasa, kurs {course}",
+	"scaleNote": "Kutovi pogrešaka su na crtežu povećani tri puta da se vide.",
+	"sliders": {
+		"trueCourse": "Pravi kurs (Kp)",
+		"course": "Kurs",
+		"variation": "Varijacija",
+		"deviation": "Devijacija",
+		"drift": "Zanos (vjetar ili struja)",
+		"noDrift": "nema",
+		"driftValue": "{side, select, right {udesno} other {ulijevo}} {degrees}°"
+	},
+	"formulas": {
+		"magnetic": "Km = Kp - var",
+		"compass": "Kk = Km - dev"
+	},
+	"conversionNote": "S karte na kompas oduzimaš, s kompasa na kartu zbrajaš. Istočno (E) je plus, zapadno (W) minus. Na ruži: plava crta je magnetski, crvena kompasni sjever.",
+	"driftNote": "Isprekidana crta je stvarni put preko dna: <mono>{course}</mono>. Da ostaneš na crti s karte, pramac drži za {degrees}° na drugu stranu.",
+	"reading": {
+		"course": "Kurs",
+		"direction": "Smjer",
+		"directionValue": "{name} ({code})",
+		"quadrant": "Kvadrant",
+		"reciprocal": "Povratni kurs",
+		"inQuadrant": "kvadrant {quadrant}",
+		"onBorder": "granica kvadranata {first} i {second}"
+	},
+	"points": {
+		"N": "sjever",
+		"NE": "sjeveroistok",
+		"E": "istok",
+		"SE": "jugoistok",
+		"S": "jug",
+		"SW": "jugozapad",
+		"W": "zapad",
+		"NW": "sjeverozapad"
+	}
+}

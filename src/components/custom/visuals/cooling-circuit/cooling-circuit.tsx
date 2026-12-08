@@ -1,10 +1,8 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	COOLING_MODES,
 	type CoolingMode,
-	MODE_INFO,
-	MODE_LABELS,
-	VALVE_NOTE,
 } from "@/components/custom/visuals/cooling-circuit/cooling-geometry";
 import CoolingScene from "@/components/custom/visuals/cooling-circuit/cooling-scene";
 import WaterLegend from "@/components/custom/visuals/cooling-circuit/water-legend";
@@ -37,23 +35,25 @@ export default function CoolingCircuit({
 	mode = "direct",
 	hideAnswer = false,
 }: ICoolingCircuitProps) {
+	const t = useTranslations("visuals.cooling-circuit");
 	const [selected, setSelected] = useState<CoolingMode>(mode);
 	const [playing, setPlaying] = useAutoplay();
-	const info = MODE_INFO[selected];
+	const title = t(`modes.${selected}.title`);
+	const description = t(`modes.${selected}.description`);
 
 	const label = hideAnswer
-		? "Shema hlađenja motora u trupu brodice sa cijevima i strelicama toka"
-		: `${info.title}: ${info.lines.join(" ")}`;
+		? t("hiddenLabel")
+		: t("sceneLabel", { title, description });
 
 	return (
 		<div className="space-y-4">
 			{!hideAnswer && (
 				<div className="flex items-start justify-between gap-3">
 					<OptionButtons
-						label="Vrsta hlađenja"
+						label={t("modeLabel")}
 						options={COOLING_MODES.map((id) => ({
 							value: id,
-							label: MODE_LABELS[id],
+							label: t(`modes.${id}.label`),
 						}))}
 						value={selected}
 						onChange={setSelected}
@@ -61,8 +61,8 @@ export default function CoolingCircuit({
 					<PlayToggle
 						playing={playing}
 						onToggle={() => setPlaying((value) => !value)}
-						playLabel="Pokreni tok vode"
-						pauseLabel="Zaustavi tok vode"
+						playLabel={t("play")}
+						pauseLabel={t("pause")}
 					/>
 				</div>
 			)}
@@ -77,9 +77,9 @@ export default function CoolingCircuit({
 			{!hideAnswer && (
 				<StatusBox className="space-y-3 text-[0.9rem] leading-relaxed">
 					<WaterLegend fresh={selected === "indirect"} />
-					<p className="font-serif text-lg">{info.title}</p>
-					<p>{info.lines.join(" ")}</p>
-					<p className="text-[0.8rem] text-ink/70">{VALVE_NOTE}</p>
+					<p className="font-serif text-lg">{title}</p>
+					<p>{description}</p>
+					<p className="text-[0.8rem] text-ink/70">{t("valveNote")}</p>
 				</StatusBox>
 			)}
 		</div>

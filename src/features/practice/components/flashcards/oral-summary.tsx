@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { CircleCheck, RotateCcw } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import SessionActionBar from "@/features/practice/components/session/session-action-bar";
-import { pluralHr } from "@/lib/plural";
 
 interface IOralSummaryProps {
 	round: number;
@@ -13,16 +13,13 @@ interface IOralSummaryProps {
 	onRepeat: () => void;
 }
 
-function cards(count: number): string {
-	return `${count} ${pluralHr(count, "kartica", "kartice", "kartica")}`;
-}
-
 export default function OralSummary({
 	round,
 	known,
 	missed,
 	onRepeat,
 }: IOralSummaryProps) {
+	const t = useTranslations("practice");
 	const allKnown = missed === 0;
 	const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -38,31 +35,37 @@ export default function OralSummary({
 				className="pb-[calc(9rem+env(safe-area-inset-bottom))]"
 			>
 				<p className="font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
-					{round === 1 ? "KRAJ KRUGA" : `KRAJ ${round}. KRUGA`}
+					{round === 1
+						? t("summary.firstRound")
+						: t("summary.laterRound", { round })}
 				</p>
 				<h1
 					ref={headingRef}
 					tabIndex={-1}
 					className="mt-2 font-serif text-[1.9rem] leading-tight outline-none"
 				>
-					{allKnown ? "Sve znaš za sada" : `Još ${cards(missed)} za ponoviti`}
+					{allKnown
+						? t("summary.allKnown")
+						: t("summary.remaining", { count: missed })}
 				</h1>
 
 				<dl className="mt-8 grid grid-cols-2 gap-3">
 					<div className="rounded-[0.8rem] border border-border bg-card p-4">
-						<dt className="text-[0.85rem] text-muted-foreground">Znam</dt>
+						<dt className="text-[0.85rem] text-muted-foreground">
+							{t("cards.known")}
+						</dt>
 						<dd className="mt-1 font-serif text-3xl tabular-nums">{known}</dd>
 					</div>
 					<div className="rounded-[0.8rem] border border-border bg-card p-4">
-						<dt className="text-[0.85rem] text-muted-foreground">Ne znam</dt>
+						<dt className="text-[0.85rem] text-muted-foreground">
+							{t("cards.unknown")}
+						</dt>
 						<dd className="mt-1 font-serif text-3xl tabular-nums">{missed}</dd>
 					</div>
 				</dl>
 
 				<p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
-					{allKnown
-						? "Kartica koju znaš vraća se za 2 dana, a kad je opet znaš, za 6 dana. Ponavljanje prije roka ne mijenja razmak."
-						: "Nepoznate kartice ponovi odmah, dok je odgovor svjež. Vraćaju se svaki put kad otvoriš kartice, dok ih ne znaš."}
+					{allKnown ? t("summary.allKnownNote") : t("summary.missedNote")}
 				</p>
 			</PageShell>
 
@@ -73,7 +76,7 @@ export default function OralSummary({
 					className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
 				>
 					<Link to="/vjezba/usmeno" search={(previous) => previous}>
-						Natrag na kartice
+						{t("cards.back")}
 					</Link>
 				</Button>
 				{allKnown ? null : (
@@ -83,7 +86,7 @@ export default function OralSummary({
 						className="order-first h-12 rounded-full text-[1rem] font-semibold sm:order-none sm:flex-1"
 					>
 						<RotateCcw className="size-4" aria-hidden="true" />
-						Ponovi {missed} {pluralHr(missed, "karticu", "kartice", "kartica")}
+						{t("summary.repeat", { count: missed })}
 					</Button>
 				)}
 				{allKnown && (
@@ -93,7 +96,7 @@ export default function OralSummary({
 					>
 						<Link to="/vjezba">
 							<CircleCheck className="size-4" aria-hidden="true" />
-							Na vježbu pitanja
+							{t("summary.toQuestions")}
 						</Link>
 					</Button>
 				)}

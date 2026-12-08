@@ -1,0 +1,103 @@
+{
+	"updatedOn": "Zadnja izmjena {date}",
+	"inShort": "Ukratko",
+	"contact": "Kontakt: putem <link>GitHub repozitorija</link>",
+	"privacy": {
+		"eyebrow": "PRAVILA PRIVATNOSTI",
+		"title": "Privatnost",
+		"summary": {
+			"local": "Bez prijave napredak ostaje u tvom pregledniku i ne šaljemo ga nikamo. Hosting, kao kod svake web stranice, pri posjetu vidi tvoju IP adresu.",
+			"google": "S Google prijavom spremamo tvoje ime, e-mail, sliku profila, Googleov ID računa, ključeve za prijavu i napredak, da ih vidiš na svakom uređaju.",
+			"deletion": "Kad se prijaviš, račun brišeš na stranici Račun. Brisanje uklanja Googleov ID, ključeve za prijavu i sve sesije, a ime, e-mail i sliku zamjenjuje anonimnim podacima.",
+			"noTracking": "Nemamo oglase ni kolačiće za praćenje."
+		},
+		"whoWeAre": {
+			"title": "Tko smo",
+			"body": "eInstruktor je besplatna aplikacija za pripremu ispita za voditelja brodice. Vodi je i održava autor projekta, koji je odgovoran za podatke opisane na ovoj stranici."
+		},
+		"signedOut": {
+			"title": "Bez prijave: sve je u tvom pregledniku",
+			"intro": "Aplikaciju možeš koristiti bez računa. Tada se tvoj napredak sprema samo u <b>localStorage</b> tvog preglednika, na tvom uređaju:",
+			"profile": "odabrana kategorija (A ili B), datum ispita, ured gdje polažeš i imaš li vozačku dozvolu, ako to upišeš",
+			"answers": "odgovori na pitanja, završene lekcije i označena pitanja",
+			"exams": "probni ispiti, značke, dani učenja, oznaka da je ispit položen i zatvorene obavijesti",
+			"browserMemory": "U sessionStorage bilježimo samo je li ti se ponuda za prijavu već prikazala, da je ne vidiš više puta u istom posjetu. Dok si u računu, preglednik pamti i što je već spremljeno na račun, da šalje samo promjene. Pamti i tvoje ime i adresu Google slike, da se tvoj avatar prikaže odmah pri sljedećem otvaranju; to se briše kad se odjaviš ili obrišeš račun. Ako se sesija završi na drugom uređaju, ostaje do sljedećeg posjeta, pa avatar može nakratko prikazati staro ime i sliku.",
+			"notSent": "Taj napredak ne šaljemo nikamo. Obrišeš ga tako da u pregledniku očistiš podatke ove stranice."
+		},
+		"signedIn": {
+			"title": "S Google prijavom",
+			"intro": "Prijava je dobrovoljna i služi samo tome da ti se napredak čuva i prenosi na druge uređaje. Kad se prijaviš Googleom, u našu bazu podataka spremamo:",
+			"identity": "ime, e-mail adresu i sliku profila koje nam pošalje Google",
+			"progress": "napredak: odgovore, lekcije, probne ispite, oznake, značke, dane učenja, kategoriju, datum ispita, ured gdje polažeš, imaš li vozačku dozvolu i dan kad je ispit označen kao položen",
+			"tokens": "Googleov ID tvog računa i ključeve za prijavu koje Google izdaje (access, refresh i ID token)",
+			"session": "podatke o sesiji: kolačić sesije, IP adresu i vrstu preglednika s kojeg se prijavljuješ",
+			"sync": "Kad se prijaviš, napredak koji je već u pregledniku prenosimo na račun, a dok si u računu, svaka promjena se nekoliko sekundi kasnije sprema i na račun. Tako ga vidiš na svakom uređaju na kojem se prijaviš.",
+			"cookies": "Kolačić sesije nužan je da bi prijava radila. Uz njega stoji drugi kolačić s potpisanom kopijom podataka sesije (ime, e-pošta, adresa slike, IP adresa, vrsta preglednika i oznaka sesije) koja vrijedi najviše 5 minuta, da stranica ne mora svaki put pitati bazu. Lozinku ne spremamo jer je nema: prijava ide samo preko Googlea."
+		},
+		"retention": {
+			"title": "Zašto i koliko dugo",
+			"purpose": "Podatke koristimo samo da bi ti aplikacija radila: da vidiš svoj napredak, slabe teme i spremnost za ispit. Ne prodajemo ih, ne dijelimo ih radi oglasa i ne koristimo analitiku trećih strana.",
+			"legalBasis": "Podaci s računom čuvaju se dok imaš račun. Pravna osnova je usluga koju tražiš kad se prijaviš (članak 6. stavak 1. točka (b) Opće uredbe o zaštiti podataka, GDPR)."
+		},
+		"processors": {
+			"title": "Tko još obrađuje podatke",
+			"google": "Google, za prijavu (od njega dobivamo ime, e-mail, sliku i ID)",
+			"netlify": "Netlify, hosting na kojem aplikacija radi",
+			"database": "pružatelj baze podataka u kojoj se čuva napredak s računom",
+			"hostingLogs": "Hosting pri svakom posjetu vidi tvoju IP adresu i može kratko čuvati tehničke zapise radi sigurnosti i rada servera, i kad nisi u računu.",
+			"outsideEu": "Google i Netlify su tvrtke iz SAD-a, pa se podaci koje obrađuju mogu obrađivati i izvan Europske unije."
+		},
+		"deletion": {
+			"title": "Brisanje računa",
+			"intro": "Kad se prijaviš, račun brišeš na stranici <link>Račun</link> gumbom \"Obriši račun\". Brisanje odmah:",
+			"unlinksGoogle": "uklanja vezu s Googleom: Googleov ID tvog računa i ključeve za prijavu (access, refresh i ID token)",
+			"removesSessions": "briše sve sesije, pa te odjavljuje na svim uređajima, i zahtjeve za potvrdu koji još čekaju",
+			"removesProfile": "briše kategoriju, datum ispita, ured, podatak o vozačkoj dozvoli i oznaku da je ispit položen",
+			"anonymises": "ime, e-mail i sliku trajno zamjenjuje anonimnim podacima, pa se više ne mogu vratiti",
+			"whatStays": "Odgovori na pitanja, lekcije, probni ispiti, oznake, značke i dani učenja ostaju u bazi bez imena, e-maila i veze s Google računom, kao statistika o tome koja su pitanja teška. Napredak u ovom pregledniku brišemo samo ako to odabereš u istom koraku. Ako se poslije opet prijaviš istim Google računom, dobivaš novi, prazan račun.",
+			"noAccess": "Ako ne možeš ući u račun, brisanje zatraži preko <link>GitHub repozitorija</link>: otvori issue s naslovom \"Zahtjev za brisanje\" i u njega ne upisuj osobne podatke. Javit ćemo ti se preko tvog GitHub računa."
+		},
+		"rights": {
+			"title": "Tvoja prava",
+			"body": "Možeš tražiti uvid u svoje podatke, ispravak, brisanje ili ograničenje obrade. Javi nam se putem <link>GitHub repozitorija</link>, kao i za brisanje, bez osobnih podataka u samom issueu. Ako misliš da podatke obrađujemo protivno propisima, možeš se obratiti Agenciji za zaštitu osobnih podataka (AZOP).",
+			"terms": "Pravila korištenja aplikacije su u <link>uvjetima korištenja</link>."
+		}
+	},
+	"terms": {
+		"eyebrow": "UVJETI KORIŠTENJA",
+		"title": "Uvjeti korištenja",
+		"summary": {
+			"unofficial": "eInstruktor je besplatno pomagalo za učenje. Nije službena aplikacija Ministarstva ni lučke kapetanije.",
+			"estimate": "Spremnost i probni ispit su procjena, ne jamstvo da ćeš položiti.",
+			"officialSources": "Kad se nešto u aplikaciji razlikuje od službenih izvora, vrijede službeni izvori."
+		},
+		"about": {
+			"title": "Što je eInstruktor",
+			"body": "eInstruktor je besplatna aplikacija za pripremu ispita za voditelja brodice kategorije A i B: kratke lekcije, pitanja za vježbu i probni ispit. Koristiš je s računom ili bez njega, bez plaćanja i bez oglasa.",
+			"unofficial": "Aplikacija nije službeni izvor. Ispit polažeš pred povjerenstvom Ministarstva mora, prometa i infrastrukture ili lučke kapetanije, i samo oni odlučuju je li položen."
+		},
+		"estimate": {
+			"title": "Procjena, ne jamstvo",
+			"body": "Spremnost za ispit, slabe teme i rezultat probnog ispita računa aplikacija iz tvojih odgovora. To je <b>procjena</b>, a ne jamstvo da ćeš položiti. Pravi ispit je usmeni, a službenog popisa pitanja ni propisanog broja pitanja nema, pa je naš probni ispit simulacija, ne službeni format."
+		},
+		"sources": {
+			"title": "Odakle je sadržaj",
+			"lessons": "Lekcije i pitanja za vježbu napisali smo sami, prema Pravilniku o brodicama i jahtama (NN 27/05 i izmjene) i Pravilniku o brodicama, čamcima i jahtama (NN 13/20, 52/20).",
+			"oralCards": "Pitanja i odgovore na karticama za usmeni ispit napisali smo sami prema propisima koji danas vrijede (Pravilnik o sigurnosti pomorske plovidbe, NN 52/25).",
+			"changes": "Pristojbe, postupak prijave i propisi mogu se promijeniti. Uz činjenice piše kad smo ih zadnji put provjerili.",
+			"precedence": "Ako se nešto u aplikaciji razlikuje od Narodnih novina, Ministarstva ili lučke kapetanije, <b>vrijede službeni izvori</b>."
+		},
+		"errors": {
+			"title": "Greške u sadržaju",
+			"body": "Trudimo se da sve bude točno, ali greške su moguće. Ako nađeš pogrešan odgovor ili zastarjelo pravilo, javi nam putem <link>GitHub repozitorija</link>."
+		},
+		"usage": {
+			"title": "Korištenje i odgovornost",
+			"ownStudy": "Sadržaj koristi za vlastito učenje.",
+			"noAbuse": "Ne pokušavaj ometati rad aplikacije ni pristupati tuđim podacima.",
+			"asIs": "Aplikacija se nudi takva kakva jest. Ne odgovaramo za štetu koja nastane oslanjanjem na njezin sadržaj, ni na ispitu ni na moru.",
+			"changes": "Aplikaciju i ove uvjete možemo mijenjati. Datum zadnje izmjene je na vrhu stranice.",
+			"privacy": "Kako postupamo s tvojim podacima, piše u <link>pravilima privatnosti</link>."
+		}
+	}
+}

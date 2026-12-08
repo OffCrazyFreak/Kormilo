@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import course from "@/content/voditelj-brodice";
@@ -36,6 +37,7 @@ export default function OralRounds({
 	asAskedOnly = false,
 }: IOralRoundsProps) {
 	const { progress, level, update } = useProgress();
+	const t = useTranslations("practice");
 
 	const [cards] = useState(() =>
 		reviewOrder(
@@ -74,13 +76,9 @@ export default function OralRounds({
 	if (cards.length === 0) {
 		return (
 			<EmptySet
-				title={deckTitle(deck)}
-				message={
-					asAskedOnly
-						? "U ovom predmetu nema izvornih pitanja. Isključi prekidač na popisu kartica."
-						: "U ovom predmetu nema kartica za tvoju kategoriju. Odaberi drugi predmet na popisu kartica."
-				}
-				back={{ to: "/vjezba/usmeno", label: "Natrag na kartice" }}
+				title={deckTitle(deck, t)}
+				message={asAskedOnly ? t("cards.emptyAsAsked") : t("cards.emptyLevel")}
+				back={{ to: "/vjezba/usmeno", label: t("cards.back") }}
 			/>
 		);
 	}
@@ -109,10 +107,10 @@ export default function OralRounds({
 	return (
 		<>
 			<SessionTopBar
-				title={deckTitle(deck)}
+				title={deckTitle(deck, t)}
 				closeTo="/vjezba/usmeno"
-				closeLabel="Zatvori kartice"
-				itemLabel="Kartica"
+				closeLabel={t("cards.close")}
+				itemLabel={t("cards.item")}
 				position={
 					card ? { current: state.index + 1, total: state.queue.length } : null
 				}
@@ -134,7 +132,10 @@ export default function OralRounds({
 						<section
 							ref={cardRef}
 							tabIndex={-1}
-							aria-label={`Kartica ${state.index + 1} od ${state.queue.length}`}
+							aria-label={t("cards.position", {
+								current: state.index + 1,
+								total: state.queue.length,
+							})}
 							className="rounded-[1rem] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
 						>
 							<FlashCard
@@ -155,7 +156,7 @@ export default function OralRounds({
 								onClick={handleReveal}
 								className="h-12 w-full rounded-full text-[1rem] font-semibold"
 							>
-								Prikaži odgovor
+								{t("cards.reveal")}
 							</Button>
 						) : (
 							<>
@@ -165,7 +166,7 @@ export default function OralRounds({
 									onClick={() => handleGrade(true)}
 									className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
 								>
-									Znam
+									{t("cards.known")}
 								</Button>
 								<Button
 									key="missed"
@@ -174,7 +175,7 @@ export default function OralRounds({
 									onClick={() => handleGrade(false)}
 									className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
 								>
-									Ne znam
+									{t("cards.unknown")}
 								</Button>
 							</>
 						)}

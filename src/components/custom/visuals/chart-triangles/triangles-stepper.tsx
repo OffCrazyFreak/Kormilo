@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import { SLIDE } from "@/components/custom/visuals/chart-triangles/triangles-geometry";
 import type { ITrianglesStep } from "@/components/custom/visuals/chart-triangles/triangles-steps";
 import CourseSlider from "@/components/custom/visuals/compass-course-calculator/course-slider";
@@ -22,6 +23,7 @@ export default function TrianglesStepper({
 	offset,
 	onOffsetChange,
 }: ITrianglesStepperProps) {
+	const t = useTranslations("visuals.chart-triangles.stepper");
 	const last = steps.length - 1;
 	const info = steps[step];
 	const share = Math.round((offset / SLIDE) * 100);
@@ -29,7 +31,7 @@ export default function TrianglesStepper({
 	return (
 		<div className="space-y-3">
 			<p className="mb-1 font-mono text-[0.72rem] tracking-[0.18em] text-ocean">
-				KORAK {step + 1} OD {steps.length}
+				{t("progress", { number: step + 1, total: steps.length })}
 			</p>
 			<div aria-live="polite">
 				<h4 className="font-serif text-[1.15rem] leading-snug">
@@ -42,11 +44,11 @@ export default function TrianglesStepper({
 
 			{step === 3 && (
 				<CourseSlider
-					label="Klizi prvi trokut prema ruži"
+					label={t("slider")}
 					value={share}
 					min={0}
 					max={100}
-					display={share === 100 ? "kroz središte" : `${share} %`}
+					display={share === 100 ? t("throughCentre") : `${share} %`}
 					onChange={(value) => onOffsetChange((value / 100) * SLIDE)}
 				/>
 			)}
@@ -58,22 +60,21 @@ export default function TrianglesStepper({
 					disabled={step === 0}
 					className={`${BUTTON} border border-ink/15 bg-paper text-ink enabled:hover:border-[#00aef3] disabled:opacity-40`}
 				>
-					Natrag
+					{t("back")}
 				</button>
 				<button
 					type="button"
 					onClick={() => onStepChange(step < last ? step + 1 : 0)}
 					className={`${BUTTON} bg-brand text-white hover:bg-[#0a63b0]`}
 				>
-					{step < last ? "Dalje" : "Ponovi"}
+					{step < last ? t("next") : t("repeat")}
 				</button>
 				<ResetButton onReset={() => onStepChange(0)} disabled={step === 0} />
 			</div>
 
 			{step === last && (
 				<StatusBox as="p" className="text-[0.85rem] leading-snug text-ink">
-					Ruža na karti ima dva kruga: vanjski je pravi, unutarnji magnetski.
-					Pravi kurs (Kp) čitaš na vanjskom.
+					{t("note")}
 				</StatusBox>
 			)}
 		</div>

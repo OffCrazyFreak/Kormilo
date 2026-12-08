@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import KnotDrawing from "@/components/custom/visuals/knot-steps/knot-drawing";
 import KnotStepper from "@/components/custom/visuals/knot-steps/knot-stepper";
 import {
@@ -37,6 +38,7 @@ export default function KnotSteps({
 	compare = [],
 	hideName = false,
 }: IKnotStepsProps) {
+	const t = useTranslations("visuals.knot-steps");
 	const [selected, setSelected] = useState<KnotId>(knot);
 
 	if (compare.length < 2) {
@@ -62,13 +64,13 @@ export default function KnotSteps({
 						<KnotDrawing
 							knot={id}
 							step={KNOTS[id].steps.length - 1}
-							label={KNOTS[id].name}
+							label={t(`names.${id}`)}
 						/>
 						<span className="mt-1 block font-serif text-[1rem]">
-							{KNOTS[id].name}
+							{t(`names.${id}`)}
 						</span>
 						<span className="block text-[0.8rem] leading-snug text-ink/70">
-							{KNOTS[id].use}
+							{t(`uses.${id}`)}
 						</span>
 					</button>
 				))}

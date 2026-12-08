@@ -1,4 +1,5 @@
 import { Pause, Play } from "lucide-react";
+import { useTranslations } from "use-intl";
 import {
 	Tooltip,
 	TooltipContent,
@@ -18,10 +19,11 @@ export default function PlayToggle({
 	playing,
 	onToggle,
 	tone = "day",
-	playLabel = "Pokreni",
-	pauseLabel = "Zaustavi",
+	playLabel,
+	pauseLabel,
 }: IPlayToggleProps) {
-	const label = playing ? pauseLabel : playLabel;
+	const t = useTranslations("visuals.shared");
+	const label = playing ? (pauseLabel ?? t("pause")) : (playLabel ?? t("play"));
 
 	return (
 		<Tooltip>

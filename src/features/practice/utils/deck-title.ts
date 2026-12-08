@@ -1,3 +1,4 @@
+import type { useTranslations } from "use-intl";
 import { SUBJECT_LABELS } from "@/content/voditelj-brodice/subjects";
 import {
 	ALL_DECKS,
@@ -5,10 +6,13 @@ import {
 	RECURRING_DECK,
 } from "@/lib/practice/flashcard-deck";
 
-export function deckTitle(deck: DeckId): string {
+export function deckTitle(
+	deck: DeckId,
+	t: ReturnType<typeof useTranslations<"practice">>,
+): string {
 	if (deck === RECURRING_DECK) {
-		return "Redovito na ispitu";
+		return t("decks.recurring");
 	}
 
-	return deck === ALL_DECKS ? "Sve kartice" : SUBJECT_LABELS[deck];
+	return deck === ALL_DECKS ? t("decks.all") : SUBJECT_LABELS[deck];
 }

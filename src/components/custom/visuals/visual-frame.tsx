@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { useTranslations } from "use-intl";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import type { VisualProps } from "@/components/custom/visuals/shared/visual-props";
 import VisualErrorBoundary from "@/components/custom/visuals/visual-error-boundary";
@@ -28,6 +29,7 @@ export default function VisualFrame({
 	hideAnswer = false,
 	className,
 }: IVisualFrameProps) {
+	const t = useTranslations("visuals.shared.frame");
 	const Visual = VISUALS[visual];
 	const shownProps = hideAnswer ? { ...props, hideAnswer: true } : props;
 	const instance = `${visual}:${JSON.stringify(shownProps ?? {})}`;
@@ -43,14 +45,14 @@ export default function VisualFrame({
 				key={instance}
 				fallback={
 					<StatusBox as="p" className="text-[0.92rem]">
-						Ovaj prikaz se nije učitao. Osvježi stranicu ili nastavi s lekcijom.
+						{t("error")}
 					</StatusBox>
 				}
 			>
 				<Suspense
 					fallback={
 						<Skeleton className="h-72 rounded-2xl">
-							<span className="sr-only">Učitavam prikaz</span>
+							<span className="sr-only">{t("loading")}</span>
 						</Skeleton>
 					}
 				>

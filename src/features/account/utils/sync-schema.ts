@@ -26,7 +26,7 @@ function limitedRecord<T extends z.ZodType>(value: T, max: number) {
 	return z
 		.record(idSchema, value)
 		.refine((record) => Object.keys(record).length <= max, {
-			message: `At most ${max} entries`,
+			message: `At most ${max} entries`, // A validation message for developers. i18n-ignore
 		});
 }
 

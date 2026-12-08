@@ -1,37 +1,32 @@
+import type { useFormatter } from "use-intl";
 import { normalizeDegrees } from "@/components/custom/visuals/shared/bearing";
 
-const POINT_NAMES = [
-	["N", "sjever"],
-	["NE", "sjeveroistok"],
-	["E", "istok"],
-	["SE", "jugoistok"],
-	["S", "jug"],
-	["SW", "jugozapad"],
-	["W", "zapad"],
-	["NW", "sjeverozapad"],
-] as const;
+const POINT_CODES = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] as const;
 
-/** Nearest of the eight main points, e.g. 135 is SE (jugoistok). */
-export function pointName(course: number): { code: string; name: string } {
-	const [code, name] =
-		POINT_NAMES[Math.round(normalizeDegrees(course) / 45) % 8] ??
-		POINT_NAMES[0];
-
-	return { code, name };
+/** Nearest of the eight main points, e.g. 135 is SE. */
+export function pointCode(course: number): (typeof POINT_CODES)[number] {
+	return POINT_CODES[Math.round(normalizeDegrees(course) / 45) % 8] ?? "N";
 }
 
-/** Quadrant I is 0 to 90, II 90 to 180 and so on; exactly 0, 90, 180 or 270 sits on a border. */
-export function quadrantName(course: number): string {
+const QUADRANTS = ["I", "II", "III", "IV"] as const;
+
+/** Quadrant I is 0 to 90, II 90 to 180 and so on; exactly 0, 90, 180 or 270 sits on a border between two. */
+export function quadrantsAt(course: number): {
+	first: string;
+	second?: string;
+} {
 	const degrees = normalizeDegrees(course);
-	const names = ["I", "II", "III", "IV"];
 
 	if (degrees % 90 === 0) {
 		const index = degrees / 90;
 
-		return `granica kvadranata ${names[(index + 3) % 4]} i ${names[index]}`;
+		return {
+			first: QUADRANTS[(index + 3) % 4] ?? "IV",
+			second: QUADRANTS[index],
+		};
 	}
 
-	return `kvadrant ${names[Math.floor(degrees / 90)]}`;
+	return { first: QUADRANTS[Math.floor(degrees / 90)] ?? "I" };
 }
 
 export function reciprocal(course: number): number {
@@ -53,18 +48,21 @@ export function compassFromMagnetic(
 	return normalizeDegrees(magneticCourse - deviation);
 }
 
-export function formatCourse(course: number): string {
-	const rounded = Math.round(normalizeDegrees(course) * 10) / 10;
-	const [whole, fraction] = String(rounded).split(".");
+type Formatter = ReturnType<typeof useFormatter>;
 
-	return `${(whole ?? "0").padStart(3, "0")}${fraction ? `,${fraction}` : ""}°`;
+export function formatCourse(course: number, format: Formatter): string {
+	const rounded = Math.round(normalizeDegrees(course) * 10) / 10;
+
+	return `${format.number(rounded, { minimumIntegerDigits: 3, maximumFractionDigits: 1 })}°`;
 }
 
 /** Signed with E or W, the way it is printed beside the compass rose on a chart. */
-export function formatCorrection(value: number): string {
+export function formatCorrection(value: number, format: Formatter): string {
 	if (value === 0) {
 		return "0°";
 	}
 
-	return `${value > 0 ? "+" : "-"}${String(Math.abs(value)).replace(".", ",")}° ${value > 0 ? "E" : "W"}`;
+	const degrees = format.number(Math.abs(value), { maximumFractionDigits: 10 });
+
+	return `${value > 0 ? "+" : "-"}${degrees}° ${value > 0 ? "E" : "W"}`;
 }

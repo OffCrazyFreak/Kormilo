@@ -1,11 +1,9 @@
+import { useTranslations } from "use-intl";
 import {
 	PALETTE,
 	SIGNAL,
 } from "@/components/custom/visuals/shared/visual-palette";
-import {
-	TOW_SPAN_LABELS,
-	type TowLength,
-} from "@/components/custom/visuals/ship-lights-viewer/tow-length";
+import type { TowLength } from "@/components/custom/visuals/ship-lights-viewer/tow-length";
 
 interface ITowLengthDiagramProps {
 	tow: TowLength;
@@ -19,6 +17,7 @@ const TOW_METRES: Record<TowLength, number> = { short: 120, long: 280 };
 
 /** Top-down sketch: the tow is measured from the tug's stern to the stern of the last towed object. */
 export default function TowLengthDiagram({ tow }: ITowLengthDiagramProps) {
+	const t = useTranslations("visuals.ship-lights-viewer.towDiagram");
 	const towStern = TUG_STERN + TOW_METRES[tow] * SCALE;
 	const barge = { width: 52, height: 16 };
 	const midY = HULL_Y + 9;
@@ -28,7 +27,7 @@ export default function TowLengthDiagram({ tow }: ITowLengthDiagramProps) {
 			viewBox="0 0 320 96"
 			className="block w-full"
 			role="img"
-			aria-label={`Tegljač i ${TOW_SPAN_LABELS[tow]}, mjereno od krme tegljača do krme zadnjeg tegljenog objekta.`}
+			aria-label={t("label", { tow })}
 		>
 			<rect width="320" height="96" rx="12" fill={PALETTE.sea} />
 
@@ -77,7 +76,7 @@ export default function TowLengthDiagram({ tow }: ITowLengthDiagramProps) {
 				paintOrder="stroke"
 			>
 				<text x="10" y="14" fill={PALETTE.navy}>
-					Tegljač
+					{t("tug")}
 				</text>
 				<text x={LIMIT_X + 5} y="14" fill={SIGNAL.red}>
 					200 m
@@ -88,7 +87,7 @@ export default function TowLengthDiagram({ tow }: ITowLengthDiagramProps) {
 					textAnchor="middle"
 					fill={PALETTE.navy}
 				>
-					{TOW_SPAN_LABELS[tow]}
+					{t("span", { tow })}
 				</text>
 			</g>
 		</svg>

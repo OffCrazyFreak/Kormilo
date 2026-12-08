@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import {
 	EDGES,
 	type IFlowNode,
@@ -26,17 +27,14 @@ export default function FirstAidDiagram({
 	hideAnswer,
 }: IFirstAidDiagramProps) {
 	const arrowId = useId();
+	const t = useTranslations("visuals.first-aid-flow");
 
 	return (
 		<svg
 			viewBox="0 0 360 390"
 			className="mx-auto block w-full max-w-md"
 			role="img"
-			aria-label={
-				hideAnswer
-					? "Dijagram: osoba ne reagira. Prvo pitanje je reagira li, drugo diše li normalno, a svaki odgovor vodi do jednog završnog postupka."
-					: "Dijagram prve pomoći: reagira li osoba, zovi 112 i provjeri disanje, pa bočni položaj ili oživljavanje."
-			}
+			aria-label={hideAnswer ? t("diagramHiddenLabel") : t("diagramLabel")}
 		>
 			<defs>
 				<RouteArrowMarker id={arrowId} color={PALETTE.navy} />
@@ -64,7 +62,7 @@ export default function FirstAidDiagram({
 								textAnchor="middle"
 								fill={PALETTE.navy}
 							>
-								{edge.label.text}
+								{t(edge.label.answer)}
 							</text>
 						)}
 					</g>
@@ -77,8 +75,13 @@ export default function FirstAidDiagram({
 				const blank = hideAnswer && node.kind === "end";
 				const isQuestion = node.kind === "question";
 				const lineHeight = 14;
+				const texts = t(`nodes.${node.id}`).split("\n");
 				const firstLineY =
-					node.y + node.h / 2 - ((node.lines.length - 1) * lineHeight) / 2 + 4;
+					node.y + node.h / 2 - ((texts.length - 1) * lineHeight) / 2 + 4;
+				const lines = texts.map((text, index) => ({
+					text,
+					y: firstLineY + index * lineHeight,
+				}));
 
 				return (
 					<g key={node.id} opacity={reached ? 1 : 0.4}>
@@ -119,13 +122,9 @@ export default function FirstAidDiagram({
 								textAnchor="middle"
 								fill={isQuestion ? "white" : PALETTE.navy}
 							>
-								{node.lines.map((line, index) => (
-									<tspan
-										key={line}
-										x={node.x + node.w / 2}
-										y={firstLineY + index * lineHeight}
-									>
-										{line}
+								{lines.map((line) => (
+									<tspan key={line.y} x={node.x + node.w / 2} y={line.y}>
+										{line.text}
 									</tspan>
 								))}
 							</text>

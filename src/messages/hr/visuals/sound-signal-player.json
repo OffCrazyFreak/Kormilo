@@ -1,0 +1,37 @@
+{
+	"patterns": {
+		"short": "Mijenjam kurs udesno.",
+		"short-short": "Mijenjam kurs ulijevo.",
+		"short-short-short": "Stroj mi radi krmom.",
+		"five-short": "Ne razumijem tvoju namjeru, sumnjam da se dovoljno uklanjaš. Pazi!",
+		"long": "Prilazim zavoju ili rtu iza kojeg se ne vidi. Plovilo s druge strane odgovara jednim dugim.",
+		"long-long-short": "U uskom kanalu: želim te prestići s tvoje desne strane.",
+		"long-long-short-short": "U uskom kanalu: želim te prestići s tvoje lijeve strane.",
+		"long-short-long-short": "Slažem se, možeš me prestići.",
+		"fog-power-making-way": "Motorno plovilo koje se kreće kroz vodu. Ponavlja u razmacima do 2 minute.",
+		"fog-power-stopped": "Motorno plovilo u plovidbi koje stoji i ne kreće se kroz vodu.",
+		"fog-long-short-short": "Jedrilica, ribar, tegljač, plovilo nesposobno za manevar ili ograničeno manevriranjem ili gazom.",
+		"fog-towed": "Tegljeni objekt s posadom, odmah nakon signala tegljača.",
+		"fog-anchored": "Usidreno plovilo: brza zvonjava oko 5 sekundi, barem jednom u minuti.",
+		"fog-aground": "Nasukano plovilo: tri odvojena udarca zvona, zvonjava, pa opet tri udarca.",
+		"sos": "SOS: tri kratka, tri duga, tri kratka. Znak pogibelji, svjetlom ili zvukom."
+	},
+	"sets": {
+		"manoeuvre": "Signali u manevru",
+		"fog": "Signali pri smanjenoj vidljivosti",
+		"distress": "Znak pogibelji"
+	},
+	"elements": {
+		"short": "kratki",
+		"long": "dugi",
+		"bell": "zvono",
+		"stroke": "udarac zvona"
+	},
+	"buttonLabel": "{action, select, stop {Zaustavi} other {Poslušaj}} signal{named, select, yes {: {label}} other {}}",
+	"quizHint": "Pritisni zvučnik i poslušaj. Crtice su dugi, točke kratki signali.",
+	"quizPrompt": "Što znači ovaj signal?",
+	"singleTitle": "Poslušaj signal",
+	"timing": "kratki 1 s, dugi 4 do 6 s",
+	"reveal": "Pokaži što znači",
+	"footnote": "Zvuk se pušta samo kad pritisneš zvučnik. Bez zvuka prati točke i crtice."
+}

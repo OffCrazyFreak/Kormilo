@@ -1,0 +1,58 @@
+{
+	"diagramHiddenLabel": "Dijagram: osoba ne reagira. Prvo pitanje je reagira li, drugo diše li normalno, a svaki odgovor vodi do jednog završnog postupka.",
+	"diagramLabel": "Dijagram prve pomoći: reagira li osoba, zovi 112 i provjeri disanje, pa bočni položaj ili oživljavanje.",
+	"nodes": {
+		"start": "Mjesto je sigurno? Glasno pozovi\ni lagano protresi za ramena.",
+		"responds": "Reagira?",
+		"end-responds": "Reagira",
+		"call": "Zovi 112 (na moru 195). Zabaci glavu,\npodigni bradu, najviše 10 s gledaj,\nslušaj i osjećaj.",
+		"breathes": "Diše normalno?",
+		"end-recovery": "Bočni (stabilni)\npoložaj",
+		"end-cpr": "Oživljavanje\n30 : 2"
+	},
+	"yes": "Da",
+	"no": "Ne",
+	"back": "Natrag",
+	"restart": "Ispočetka",
+	"questions": {
+		"check-response": "Reagira li osoba na glas i protresanje?",
+		"check-breathing": "Diše li normalno?"
+	},
+	"casualtyGroup": "Gdje je osoba",
+	"casualties": {
+		"adult": "Na suhom",
+		"drowned": "Izvađena iz vode"
+	},
+	"cards": {
+		"check-response": {
+			"title": "Provjeri osobu",
+			"safety": "Provjeri je li mjesto sigurno.",
+			"shout": "Glasno pozovi osobu i lagano je protresi za ramena."
+		},
+		"responds": {
+			"title": "Osoba reagira",
+			"scope": "Ovaj slijed vrijedi za osobu koja ne reagira.",
+			"notNeeded": "Ova osoba reagira, pa ti ne treba."
+		},
+		"check-breathing": {
+			"title": "Zovi pomoć i provjeri disanje",
+			"call": "Odmah zovi 112 (na moru 195) ili neka to učini netko drugi.",
+			"airway": "Zabaci osobi glavu i podigni joj bradu.",
+			"look": "Najviše 10 sekundi gledaj, slušaj i osjećaj diše li normalno."
+		},
+		"recovery": {
+			"title": "Bočni (stabilni) položaj",
+			"turn": "Okreni je u bočni (stabilni) položaj i stalno je prati.",
+			"monitor": "Ako prestane normalno disati, odmah počni oživljavanje."
+		},
+		"cpr": {
+			"title": "Oživljavanje odrasle osobe",
+			"hands": "Ruke na sredinu prsa, laktovi ispruženi.",
+			"compressions": "30 pritisaka na prsa, brzo i snažno (oko 100 do 120 u minuti, 5 do 6 cm duboko).",
+			"breaths": "2 upuha usta na usta.",
+			"repeat": "Ponavljaj 30 : 2 dok ne stigne pomoć ili osoba ne prodiše."
+		}
+	},
+	"drowningFirst": "Osobi izvađenoj iz vode prvo daj 5 upuha, pa nastavi 30 : 2.",
+	"aedNote": "Ako je blizu AED (automatski vanjski defibrilator), uključi ga i slijedi glasovne upute."
+}

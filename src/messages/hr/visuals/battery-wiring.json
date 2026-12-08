@@ -1,0 +1,24 @@
+{
+	"wiringGroup": "Vrsta spoja",
+	"wirings": {
+		"serijski": {
+			"label": "Serijski",
+			"summary": "Serijski spoj (plus jednog na minus drugog): 12 V + 12 V = 24 V.",
+			"drawingLabel": "Dva akumulatora spojena serijski: plus prvog žicom na minus drugog, slobodni minus i plus su izlaz"
+		},
+		"paralelni": {
+			"label": "Paralelni",
+			"summary": "Paralelni spoj (plus na plus, minus na minus): 100 Ah + 100 Ah = 200 Ah.",
+			"drawingLabel": "Dva akumulatora spojena paralelno: plus na plus i minus na minus"
+		}
+	},
+	"note": "Dva akumulatora od 12 V i 100 Ah. Ah je kapacitet, a ne napon.",
+	"voltage": "Napon",
+	"capacity": "Kapacitet",
+	"added": "zbraja se",
+	"unchanged": "ostaje isto",
+	"outputMinus": "izlaz −",
+	"outputPlus": "izlaz +",
+	"volts": "{value} V",
+	"ampereHours": "{value} Ah"
+}
