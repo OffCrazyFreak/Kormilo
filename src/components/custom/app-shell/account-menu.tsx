@@ -16,7 +16,16 @@ export default function AccountMenu() {
 	const { googleSignIn, viewer } = useAuthStatus();
 
 	if (viewer.status === "loading") {
-		return <span className="size-10" aria-hidden="true" />;
+		// The remembered viewer fills the spot while the session loads; it is not clickable until the real session arrives.
+		return viewer.hint ? (
+			<span className={HEADER_CIRCLE_TAP_AREA} aria-hidden="true">
+				<HeaderCircle>
+					<AccountAvatar user={viewer.hint} />
+				</HeaderCircle>
+			</span>
+		) : (
+			<span className="size-10" aria-hidden="true" />
+		);
 	}
 
 	if (viewer.status === "anonymous") {

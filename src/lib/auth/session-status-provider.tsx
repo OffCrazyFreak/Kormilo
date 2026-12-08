@@ -1,9 +1,11 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { authClient } from "@/lib/auth/auth-client";
 import {
 	AuthStatusContext,
 	type ViewerState,
 } from "@/lib/auth/auth-status-context";
+import useViewerHint from "@/lib/auth/use-viewer-hint";
+import { clearViewerHint, saveViewerHint } from "@/lib/auth/viewer-hint";
 
 interface ISessionStatusProviderProps {
 	children: ReactNode;
@@ -11,12 +13,27 @@ interface ISessionStatusProviderProps {
 
 function useViewerState(): ViewerState {
 	const session = authClient.useSession();
+	const hint = useViewerHint();
+	const user = session.data?.user;
+	const signedInName = user?.name;
+	const signedInImage = user?.image ?? null;
+	const settled = !session.isPending;
+
+	useEffect(() => {
+		if (!settled) {
+			return;
+		}
+
+		if (signedInName !== undefined) {
+			saveViewerHint({ name: signedInName, image: signedInImage });
+		} else {
+			clearViewerHint();
+		}
+	}, [settled, signedInName, signedInImage]);
 
 	if (session.isPending) {
-		return { status: "loading" };
+		return { status: "loading", hint };
 	}
-
-	const user = session.data?.user;
 
 	return user
 		? {
