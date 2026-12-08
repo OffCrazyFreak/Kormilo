@@ -840,6 +840,108 @@ const questions: IQuestion[] = [
 		difficulty: 1,
 		source: "original",
 	},
+	{
+		id: "propisi-040",
+		area: "propisi",
+		lesson: "plovidba-uz-obalu",
+		level: "B",
+		type: "single",
+		prompt: "Koliko daleko od obale prirodnog kupališta smiju plivati kupači?",
+		options: [
+			{ id: "a", text: "Najviše 50 m", correct: false },
+			{ id: "b", text: "Najviše 100 m", correct: true },
+			{ id: "c", text: "Najviše 150 m", correct: false },
+			{ id: "d", text: "Najviše 300 m", correct: false },
+		],
+		explanation:
+			"Kupačima je zabranjeno plivati na udaljenosti većoj od 100 m od obale prirodnog kupališta (NN 72/21, čl. 53. st. 2).",
+		ruleRef:
+			"Pravilnik o uvjetima i načinu održavanja reda u lukama, čl. 53. (NN 72/21)",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "propisi-041",
+		area: "propisi",
+		lesson: "plovidba-uz-obalu",
+		level: "B",
+		type: "single",
+		prompt: "Gdje smiju plivati kupači na uređenom kupalištu?",
+		options: [
+			{
+				id: "a",
+				text: "Samo unutar ograđenog vodenog prostora kupališta",
+				correct: true,
+			},
+			{ id: "b", text: "Do 100 m od obale, i izvan ograde", correct: false },
+			{ id: "c", text: "Do 50 m od ograde", correct: false },
+			{ id: "d", text: "Svugdje gdje nema brodica", correct: false },
+		],
+		explanation:
+			"Na uređenom kupalištu kupači smiju plivati samo unutar ograđenog vodenog prostora (NN 72/21, čl. 53. st. 1). Ogradu čine plutače i uže.",
+		ruleRef:
+			"Pravilnik o uvjetima i načinu održavanja reda u lukama, čl. 53. (NN 72/21)",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "propisi-042",
+		area: "propisi",
+		lesson: "plovidba-uz-obalu",
+		level: "B",
+		type: "true-false",
+		prompt:
+			"Kupač smije plivati izvan ograde uređenog kupališta ako je dobar plivač.",
+		options: [
+			{ id: "t", text: "Točno", correct: false },
+			{ id: "f", text: "Netočno", correct: true },
+		],
+		explanation:
+			"Zabrana vrijedi za sve kupače: izvan ograđenog vodenog prostora uređenog kupališta plivati se ne smije (NN 72/21, čl. 53. st. 1).",
+		ruleRef:
+			"Pravilnik o uvjetima i načinu održavanja reda u lukama, čl. 53. (NN 72/21)",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "propisi-043",
+		area: "propisi",
+		lesson: "plovidba-uz-obalu",
+		level: "B",
+		type: "true-false",
+		prompt:
+			"Motorna brodica smije polako proći kroz uređeno kupalište ako pazi na kupače.",
+		options: [
+			{ id: "t", text: "Točno", correct: false },
+			{ id: "f", text: "Netočno", correct: true },
+		],
+		explanation:
+			"U području uređenog kupališta zabranjena je plovidba plovnih objekata (NN 72/21, čl. 50. st. 2). Dopušteni su samo pedalina i daska za veslanje (NN 52/25, čl. 49. st. 5).",
+		ruleRef:
+			"Pravilnik o uvjetima i načinu održavanja reda u lukama, čl. 50. st. 2 (NN 72/21)",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "propisi-044",
+		area: "propisi",
+		lesson: "nezgode-i-nadzor",
+		level: "B",
+		type: "single",
+		prompt:
+			"Koliko najviše alkohola u krvi smije imati voditelj brodice tijekom plovidbe?",
+		options: [
+			{ id: "a", text: "Nimalo, 0,0 g/kg", correct: false },
+			{ id: "b", text: "Najviše 0,5 g/kg", correct: true },
+			{ id: "c", text: "Najviše 0,8 g/kg", correct: false },
+			{ id: "d", text: "Najviše 1,0 g/kg", correct: false },
+		],
+		explanation:
+			"Zapovjednik, član posade i voditelj brodice u krvi smiju imati najviše 0,5 g/kg alkohola (Pomorski zakonik, čl. 134. st. 2). Droge i druge tvari koje mijenjaju stanje svijesti zabranjene su posve.",
+		ruleRef: "Pomorski zakonik, čl. 134. st. 2",
+		difficulty: 1,
+		source: "original",
+	},
 ];
 
 export default questions;
