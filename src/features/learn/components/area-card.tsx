@@ -16,7 +16,7 @@ export default function AreaCard({ area, done, total, ready }: IAreaCardProps) {
 		<Link
 			to="/ucenje/$area"
 			params={{ area: area.slug }}
-			className="flex h-full flex-col rounded-[0.9rem] border border-border bg-card p-4 text-foreground outline-none transition-colors hover:border-ocean/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 sm:p-5 dark:hover:border-[#4cc2ff]/50"
+			className="flex h-full flex-col rounded-[0.9rem] border border-border bg-card p-4 text-foreground outline-none transition-colors hover:border-ocean/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50"
 		>
 			<span className="flex items-start gap-3">
 				<span className="grid size-11 shrink-0 place-items-center rounded-xl bg-tint text-ocean dark:bg-accent dark:text-[#4cc2ff]">

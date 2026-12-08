@@ -10,7 +10,7 @@ export default function QuickStartCard({ dueCount }: IQuickStartCardProps) {
 	return (
 		<section
 			aria-labelledby="quick-start-title"
-			className="relative overflow-hidden rounded-[1rem] bg-brand p-5 text-[#eaf3ff] sm:p-7 dark:ring-1 dark:ring-white/15"
+			className="relative overflow-hidden rounded-[1rem] bg-brand p-4 text-[#eaf3ff] dark:ring-1 dark:ring-white/15"
 		>
 			<p className="flex items-center gap-2 font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
 				<Zap className="size-4" aria-hidden="true" />
@@ -30,7 +30,7 @@ export default function QuickStartCard({ dueCount }: IQuickStartCardProps) {
 
 			<Button
 				asChild
-				className="mt-5 h-12 rounded-full bg-[#00aef3] px-6 text-[1rem] font-semibold text-[#002c78] hover:bg-[#4cc2ff]"
+				className="mt-4 h-12 rounded-full bg-[#00aef3] px-6 text-[1rem] font-semibold text-[#002c78] hover:bg-[#4cc2ff]"
 			>
 				<Link to="/vjezba/serija" search={{ mode: "mjesovito", length: 10 }}>
 					Kreni

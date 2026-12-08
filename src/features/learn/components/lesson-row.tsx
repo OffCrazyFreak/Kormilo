@@ -47,7 +47,7 @@ export default function LessonRow({
 
 			<span className="min-w-0 flex-1">
 				<span className="block font-semibold leading-snug">{lesson.title}</span>
-				<span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.82rem] text-muted-foreground">
+				<span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.82rem] text-muted-foreground">
 					{lesson.minutes} min
 					{lesson.level === "B" && (
 						<span className="rounded-full bg-primary px-2 py-px font-mono text-[0.68rem] font-semibold text-primary-foreground">

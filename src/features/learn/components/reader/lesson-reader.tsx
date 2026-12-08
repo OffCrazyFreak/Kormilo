@@ -129,13 +129,13 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 				<ExemptLessonNote lessonSlug={lesson.slug} />
 
 				{ready && isBLesson && level === "A" && (
-					<p className="mt-5 rounded-2xl border border-dashed border-ink/25 p-4 text-[0.95rem] dark:border-white/20">
+					<p className="mt-4 rounded-2xl border border-dashed border-ink/25 p-4 text-[0.95rem] dark:border-white/20">
 						Ova lekcija je za kategoriju B. Za ispit A ti ne treba, ali je
 						slobodno možeš pročitati.
 					</p>
 				)}
 
-				<div className="mt-8 space-y-6">
+				<div className="mt-8 space-y-8">
 					{blocks.map(({ block, key, badged, collapsed }) => {
 						return badged ? (
 							<BOnlyBlock
@@ -161,7 +161,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 					})}
 				</div>
 
-				<div className="mt-10">
+				<div className="mt-8">
 					<LessonEndCard
 						lesson={lesson}
 						next={next}

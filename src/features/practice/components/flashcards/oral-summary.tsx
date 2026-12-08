@@ -44,7 +44,7 @@ export default function OralSummary({
 					{allKnown ? "Sve znaš za sada" : `Još ${cards(missed)} za ponoviti`}
 				</h1>
 
-				<dl className="mt-6 grid grid-cols-2 gap-3">
+				<dl className="mt-8 grid grid-cols-2 gap-3">
 					<div className="rounded-[0.8rem] border border-border bg-card p-4">
 						<dt className="text-[0.85rem] text-muted-foreground">Znam</dt>
 						<dd className="mt-1 font-serif text-3xl tabular-nums">{known}</dd>
@@ -55,7 +55,7 @@ export default function OralSummary({
 					</div>
 				</dl>
 
-				<p className="mt-5 text-[0.95rem] leading-relaxed text-muted-foreground">
+				<p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
 					{allKnown
 						? "Kartica koju znaš vraća se za 2 dana, a kad je opet znaš, za 6 dana. Ponavljanje prije roka ne mijenja razmak."
 						: "Nepoznate kartice ponovi odmah, dok je odgovor svjež. Vraćaju se svaki put kad otvoriš kartice, dok ih ne znaš."}

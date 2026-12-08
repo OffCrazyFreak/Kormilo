@@ -30,7 +30,7 @@ export default function ProgressMeter({
 				indicatorClassName="rounded-full bg-[#00aef3] transition-transform duration-500"
 			/>
 
-			<div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+			<div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
 				<p aria-hidden="true" className="text-[0.8rem] text-muted-foreground">
 					<span className={ready ? undefined : "invisible"}>{text}</span>
 				</p>

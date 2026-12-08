@@ -16,7 +16,7 @@ export default function IntroLessonCard({
 		<Link
 			to="/ucenje/$area/$lesson"
 			params={{ area: lesson.area, lesson: lesson.slug }}
-			className="flex h-full flex-col rounded-[0.9rem] border border-border bg-card p-4 text-foreground outline-none transition-colors hover:border-ocean/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 sm:p-5 dark:hover:border-[#4cc2ff]/50"
+			className="flex h-full flex-col rounded-[0.9rem] border border-border bg-card p-4 text-foreground outline-none transition-colors hover:border-ocean/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50"
 		>
 			<span className="flex items-start gap-3">
 				<span className="grid size-11 shrink-0 place-items-center rounded-xl bg-tint text-ocean dark:bg-accent dark:text-[#4cc2ff]">
@@ -33,7 +33,7 @@ export default function IntroLessonCard({
 				</span>
 			</span>
 
-			<span className="mt-auto flex items-center gap-1.5 pt-4 text-[0.8rem] text-muted-foreground">
+			<span className="mt-auto flex items-center gap-2 pt-4 text-[0.8rem] text-muted-foreground">
 				{done ? (
 					<>
 						<CircleCheck className="size-3.5 text-ocean" aria-hidden="true" />

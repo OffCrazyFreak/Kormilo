@@ -27,7 +27,7 @@ export default function AreaSplit({ scores }: IAreaSplitProps) {
 								{score.correct} / {score.total}
 							</span>
 						</div>
-						<div className="mt-1.5 h-2 rounded-full bg-tint dark:bg-accent">
+						<div className="mt-2 h-2 rounded-full bg-tint dark:bg-accent">
 							<div
 								className="motion-bar-grow h-full rounded-full bg-[#0a63b0] dark:bg-[#4cc2ff]"
 								style={{ width: `${(score.correct / score.total) * 100}%` }}
