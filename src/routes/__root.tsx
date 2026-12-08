@@ -11,6 +11,7 @@ import TanStackQueryDevtools from "@/components/custom/devtools/query-devtools-p
 import BackToTopButton from "@/components/custom/layout/back-to-top-button";
 import RequestPersistentStorage from "@/components/custom/pwa/request-persistent-storage";
 import ServiceWorkerRegistration from "@/components/custom/pwa/service-worker-registration";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import AnalyticsBridge from "@/lib/analytics/analytics-bridge";
 import { authConfigQueryOptions } from "@/lib/auth/auth-config.functions";
 import AuthStatusProvider from "@/lib/auth/auth-status-provider";
@@ -123,11 +124,13 @@ function RootDocument({ children }: IRootDocumentProps) {
 			</head>
 			<body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(0,174,243,0.22)]">
 				<AuthStatusProvider>
-					<AnalyticsBridge />
-					{children}
-					<BackToTopButton />
-					<ServiceWorkerRegistration />
-					<RequestPersistentStorage />
+					<TooltipProvider>
+						<AnalyticsBridge />
+						{children}
+						<BackToTopButton />
+						<ServiceWorkerRegistration />
+						<RequestPersistentStorage />
+					</TooltipProvider>
 				</AuthStatusProvider>
 				<TanStackDevtools
 					config={{

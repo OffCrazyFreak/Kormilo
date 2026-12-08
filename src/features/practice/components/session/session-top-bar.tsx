@@ -1,5 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { Flag, X } from "lucide-react";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 interface ISessionTopBarProps {
@@ -65,23 +70,29 @@ export default function SessionTopBar({
 				)}
 
 				{flag && (
-					<button
-						type="button"
-						onClick={flag.onToggle}
-						aria-pressed={flag.flagged}
-						aria-label="Označi za kasnije"
-						title={flag.flagged ? "Označeno za kasnije" : "Označi za kasnije"}
-						className={cn(
-							ICON_BUTTON_CLASS,
-							flag.flagged && "text-[#c27400] dark:text-[#ffb43c]",
-						)}
-					>
-						<Flag
-							className="size-5"
-							fill={flag.flagged ? "currentColor" : "none"}
-							aria-hidden="true"
-						/>
-					</button>
+					<Tooltip>
+						<TooltipTrigger asChild>
+							<button
+								type="button"
+								onClick={flag.onToggle}
+								aria-pressed={flag.flagged}
+								aria-label="Označi za kasnije"
+								className={cn(
+									ICON_BUTTON_CLASS,
+									flag.flagged && "text-[#c27400] dark:text-[#ffb43c]",
+								)}
+							>
+								<Flag
+									className="size-5"
+									fill={flag.flagged ? "currentColor" : "none"}
+									aria-hidden="true"
+								/>
+							</button>
+						</TooltipTrigger>
+						<TooltipContent>
+							{flag.flagged ? "Označeno za kasnije" : "Označi za kasnije"}
+						</TooltipContent>
+					</Tooltip>
 				)}
 			</div>
 
