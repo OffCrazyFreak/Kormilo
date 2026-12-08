@@ -13,7 +13,7 @@ eInstruktor installs to the home screen or desktop and keeps working without sig
 | Worker active in | production builds only; `registerType: "prompt"`, so a deploy waits for the learner's "Osvježi" |
 | Page head | `viewport-fit=cover` and `interactive-widget=resizes-content` (as the owner's other app), so `env(safe-area-inset-*)` works; `body` pads the left and right insets for landscape phones |
 | Icons | navy tile with the white compass: `public/brand/icons` (any and maskable 192 and 512, apple-touch 180), `public/splash` (18 iOS launch screens), `public/brand/shortcuts` (Učenje, Vježba, Ispit, two tiles each) |
-| Screenshots | `public/screenshots`, one narrow (390x844) and one wide (1920x1080), of the Učenje screen, listed in the manifest and used on the landing, where the phone sits at the left and the desktop one in front of it at the right, both fully visible |
+| Screenshots | `public/screenshots`, one narrow (390x844) and one wide (1920x1080), of the Učenje screen, listed in the manifest and used on the landing, where the phone sits at the left and the desktop one in front of it at the right, covering a corner of the phone |
 
 ## How the worker is built
 
