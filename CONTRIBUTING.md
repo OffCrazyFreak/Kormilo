@@ -33,7 +33,7 @@ or code. These guidelines keep the process smooth for everyone.
 2. Follow the project conventions in [AGENTS.md](./AGENTS.md). Highlights:
    - **pnpm** for package management (`pnpm add` / `pnpm remove`, never edit
      `package.json` by hand).
-   - **Biome** for lint/format; `pnpm check` runs Biome, the type check and the tests together.
+   - **Biome** for lint/format; `pnpm check` runs Biome and the type check.
    - **TypeScript** - no `any`; types must be clean before you open a PR.
    - Prefer `function foo() {}` declarations over arrow consts (except small
      inline functions); import React APIs as `import { useState } from 'react'`.
@@ -62,8 +62,8 @@ or code. These guidelines keep the process smooth for everyone.
 
 ## Pull request checklist
 
-- [ ] `pnpm check` passes (Biome, types and tests).
-- [ ] App builds (`pnpm build`) and relevant tests pass.
+- [ ] `pnpm check` and `pnpm dead-code` pass (Biome, types, unused code).
+- [ ] App builds (`pnpm build`).
 - [ ] No secrets or sensitive data included; env vars added to both `.env` and
       `.env.example`.
 - [ ] You agree to the [CLA](./CLA.md).

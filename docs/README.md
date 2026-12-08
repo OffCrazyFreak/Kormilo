@@ -1,15 +1,14 @@
 # Docs
 
 - [DEVELOPMENT.md](./DEVELOPMENT.md): local setup, the database switch, scripts, git hooks and the Netlify dev workaround.
-- [CONTENT.md](./CONTENT.md): how course content is stored as typed data, its invariants test and the selectors that read it.
+- [CONTENT.md](./CONTENT.md): how course content is stored as typed data, the rules to keep by hand and the selectors that read it.
 - [DATABASE.md](./DATABASE.md): the user progress tables, migrations and the seed script.
-- [v1-feature-plan.md](./v1-feature-plan.md): product scope and feature verdicts for v1.
-- [VISUALS.md](./VISUALS.md): the interactive visuals, their registry, props and the /vizuali gallery.
+- [VISUALS.md](./VISUALS.md): the interactive visuals, the /vizuali gallery and their conventions.
 - [SEO.md](./SEO.md): page heads, canonical URLs, the sitemap and robots, the legal pages and where landing facts live.
-- [APP-SHELL.md](./APP-SHELL.md): the app layout and tabs, the level sheet, the learn routes, the lesson reader and the shared question component.
-- [PROGRESS.md](./PROGRESS.md): the local progress store, its shape, the hook and the derived values (coverage, accuracy, readiness, streak, due items).
-- [PRACTICE.md](./PRACTICE.md): the practice hub and modes, the set runner and its search params, the oral cards and the links into practice.
-- [EXAM.md](./EXAM.md): the mock exam screens, the end-time timer, scoring per subject and how sessions are stored.
-- [ACCOUNTS.md](./ACCOUNTS.md): Google sign-in, the auth status context, the account menu, the login nudge, the account page, account deletion and the server function guards.
-- [PWA.md](./PWA.md): the manifest, the service worker, the install banner, card and sheet, and how to regenerate the icons.
+- [APP-SHELL.md](./APP-SHELL.md): the app layout and tap targets, not-found pages, the first-aid exemption in lessons, the shared question component, hydration and motion.
+- [PROGRESS.md](./PROGRESS.md): the local progress store and the rules behind readiness and badges.
+- [PRACTICE.md](./PRACTICE.md): practice sets, answer order and the oral cards.
+- [EXAM.md](./EXAM.md): the mock exam's first-aid exemption, the end-time timer and how sessions are stored and synced.
+- [ACCOUNTS.md](./ACCOUNTS.md): Google sign-in, the remembered viewer and session cache, the login nudge, the account page guard, account deletion and the server function guards.
+- [PWA.md](./PWA.md): the manifest colours, the service worker and how to regenerate the icons.
 - [SYNC.md](./SYNC.md): how browser progress and the account are merged, what is sent, the conflict rules, the baseline and the limits.
