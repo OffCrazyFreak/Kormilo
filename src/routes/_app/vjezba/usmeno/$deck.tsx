@@ -8,7 +8,7 @@ import {
 	ALL_DECKS,
 	type DeckId,
 	RECURRING_DECK,
-} from "@/features/practice/utils/flashcard-deck";
+} from "@/lib/practice/flashcard-deck";
 import pageHead from "@/lib/seo/page-head";
 
 const DECK_IDS: readonly string[] = [

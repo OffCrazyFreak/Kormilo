@@ -1,5 +1,5 @@
 import type { AreaSlug, IQuestion } from "@/content/types";
-import type { ISessionAnswer } from "@/features/practice/utils/practice-session";
+import type { ISessionAnswer } from "@/lib/practice/practice-session";
 
 export interface IAreaScore {
 	area: AreaSlug;

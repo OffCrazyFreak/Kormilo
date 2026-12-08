@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import PracticeSetPage from "@/features/practice/components/session/practice-set-page";
-import { practiceSearchSchema } from "@/features/practice/utils/practice-search";
+import { practiceSearchSchema } from "@/lib/practice/practice-search";
 import pageHead from "@/lib/seo/page-head";
 
 export const Route = createFileRoute("/_app/vjezba/serija")({

@@ -3,7 +3,7 @@ import type { AppNavPath } from "@/components/custom/app-shell/app-nav-items";
 import type { AreaSlug } from "@/content/types";
 import areasIndex from "@/content/voditelj-brodice/areas-index";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";
-import type { PracticeMode } from "@/features/practice/utils/practice-search";
+import type { PracticeMode } from "@/lib/practice/practice-search";
 
 export interface IAppNavLink {
 	label: string;

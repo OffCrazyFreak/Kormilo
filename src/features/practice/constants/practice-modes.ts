@@ -7,7 +7,7 @@ import {
 	Shuffle,
 	TrendingDown,
 } from "lucide-react";
-import type { PracticeMode } from "@/features/practice/utils/practice-search";
+import type { PracticeMode } from "@/lib/practice/practice-search";
 
 export interface IPracticeModeInfo {
 	mode: PracticeMode;

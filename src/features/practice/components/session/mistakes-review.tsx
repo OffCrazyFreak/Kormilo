@@ -1,6 +1,6 @@
 import QuestionView from "@/components/custom/question/question-view";
 import type { IQuestion } from "@/content/types";
-import type { ISessionAnswer } from "@/features/practice/utils/practice-session";
+import type { ISessionAnswer } from "@/lib/practice/practice-session";
 
 interface IMistakesReviewProps {
 	questions: IQuestion[];

@@ -9,20 +9,16 @@ import {
 	HUB_MODES,
 	PRACTICE_MODE_INFO,
 } from "@/features/practice/constants/practice-modes";
-import {
-	ALL_DECKS,
-	deckCards,
-	deckStats,
-} from "@/features/practice/utils/flashcard-deck";
+import { areaGroups } from "@/lib/content/question-groups";
+import { toStudyDay } from "@/lib/dates/study-day";
+import { pluralHr } from "@/lib/plural";
+import { ALL_DECKS, deckCards, deckStats } from "@/lib/practice/flashcard-deck";
 import {
 	type IPracticeContext,
 	modeQuestionIds,
 	practicePool,
-} from "@/features/practice/utils/practice-pool";
-import type { PracticeMode } from "@/features/practice/utils/practice-search";
-import { areaGroups } from "@/lib/content/question-groups";
-import { toStudyDay } from "@/lib/dates/study-day";
-import { pluralHr } from "@/lib/plural";
+} from "@/lib/practice/practice-pool";
+import type { PracticeMode } from "@/lib/practice/practice-search";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 
@@ -55,8 +51,13 @@ export default function PracticeHub() {
 	const { sheet } = hubRoute.useSearch();
 	const navigate = hubRoute.useNavigate();
 
+	// Opening adds a history entry, so Back closes the sheet; closing replaces it, so Back does not reopen it. The page must not jump to the top either way.
 	function setOpenMode(mode: PracticeMode | null) {
-		void navigate({ search: { sheet: mode ?? undefined } });
+		void navigate({
+			search: { sheet: mode ?? undefined },
+			replace: mode === null,
+			resetScroll: false,
+		});
 	}
 
 	const context: IPracticeContext = {

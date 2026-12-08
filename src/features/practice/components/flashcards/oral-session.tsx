@@ -1,7 +1,7 @@
 import OralRounds from "@/features/practice/components/flashcards/oral-rounds";
 import SessionTopBar from "@/features/practice/components/session/session-top-bar";
 import { deckTitle } from "@/features/practice/utils/deck-title";
-import type { DeckId } from "@/features/practice/utils/flashcard-deck";
+import type { DeckId } from "@/lib/practice/flashcard-deck";
 import useProgress from "@/lib/progress/use-progress";
 
 interface IOralSessionProps {
