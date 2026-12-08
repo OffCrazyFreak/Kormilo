@@ -48,7 +48,7 @@ export default function BilgeVentilation({
 	}
 
 	return (
-		<div className="mx-auto max-w-2xl space-y-3">
+		<div className="mx-auto max-w-2xl space-y-4">
 			<BilgeSection
 				label={`Bočni presjek prostora motora, korak ${index + 1} od ${BILGE_STEPS.length}: ${step.text}`}
 				vapour={step.vapour}
@@ -64,7 +64,7 @@ export default function BilgeVentilation({
 				<p className="mt-1 text-[0.92rem] leading-relaxed">{step.text}</p>
 			</div>
 
-			<div className="flex items-start gap-1.5">
+			<div className="flex items-start gap-2">
 				<OptionButtons
 					className="flex-1"
 					label="Koraci prije paljenja motora"

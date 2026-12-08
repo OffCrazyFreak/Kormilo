@@ -34,14 +34,14 @@ export default function VisualFrame({
 	return (
 		<figure
 			className={cn(
-				"min-w-0 rounded-[0.9rem] border border-ink/12 bg-white/85 p-3 text-ink shadow-[0_10px_30px_-18px_rgba(0,44,120,0.45)] dark:bg-card dark:shadow-none sm:p-5",
+				"min-w-0 rounded-[0.9rem] border border-ink/12 bg-white/85 p-3 text-ink shadow-[0_10px_30px_-18px_rgba(0,44,120,0.45)] dark:bg-card dark:shadow-none sm:p-4",
 				className,
 			)}
 		>
 			<VisualErrorBoundary
 				key={instance}
 				fallback={
-					<p className="rounded-2xl bg-tint p-4 text-[0.92rem]">
+					<p className="rounded-2xl bg-tint p-3 text-[0.92rem]">
 						Ovaj prikaz se nije učitao. Osvježi stranicu ili nastavi s lekcijom.
 					</p>
 				}

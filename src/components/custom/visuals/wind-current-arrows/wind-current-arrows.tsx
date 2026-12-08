@@ -55,7 +55,7 @@ export default function WindCurrentArrows({
 
 			<div
 				className={
-					kinds.length > 1 ? "grid grid-cols-2 gap-3" : "mx-auto max-w-72"
+					kinds.length > 1 ? "grid grid-cols-2 gap-4" : "mx-auto max-w-72"
 				}
 			>
 				{kinds.map((kind) => (
@@ -72,7 +72,7 @@ export default function WindCurrentArrows({
 			</div>
 
 			{!hideAnswer && (
-				<div className="space-y-2 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+				<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
 					{kinds.map((kind) => {
 						const stream = describeStream(kind, named[kind]);
 

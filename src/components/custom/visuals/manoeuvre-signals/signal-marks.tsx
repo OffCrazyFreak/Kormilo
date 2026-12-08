@@ -16,7 +16,7 @@ export default function SignalMarks({ marks }: ISignalMarksProps) {
 
 	return (
 		<span role="img" aria-label={describeMarks(marks)}>
-			<span className="inline-flex items-center gap-1.5" aria-hidden="true">
+			<span className="inline-flex items-center gap-2" aria-hidden="true">
 				{marks.map((mark, index) => (
 					<span
 						// biome-ignore lint/suspicious/noArrayIndexKey: marks are a fixed list without ids

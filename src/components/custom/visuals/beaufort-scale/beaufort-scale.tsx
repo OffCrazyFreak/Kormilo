@@ -45,7 +45,7 @@ export default function BeaufortScale({
 
 	if (hideAnswer) {
 		return (
-			<div className="space-y-2">
+			<div className="space-y-4">
 				<SeaState force={force} label={`More pri ${force} Bofora`} />
 				<p className="font-serif text-2xl">{force} Bofora</p>
 			</div>
@@ -88,7 +88,7 @@ export default function BeaufortScale({
 
 				<p className="text-[0.92rem] leading-relaxed">{level.sea}</p>
 				<p
-					className="rounded-xl bg-[#ffe89a]/60 p-2.5 text-[0.9rem] leading-relaxed dark:bg-amber-400/15 dark:text-amber-200"
+					className="rounded-xl bg-[#ffe89a]/60 p-3 text-[0.9rem] leading-relaxed dark:bg-amber-400/15 dark:text-amber-200"
 					aria-live="polite"
 				>
 					<span className="font-semibold">Za malu brodicu: </span>

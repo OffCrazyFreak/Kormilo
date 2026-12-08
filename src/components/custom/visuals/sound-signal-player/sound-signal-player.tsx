@@ -68,7 +68,7 @@ export default function SoundSignalPlayer({
 	const shown = pattern ? [pattern] : ids;
 
 	return (
-		<div className="space-y-3">
+		<div className="space-y-4">
 			<div className="flex items-baseline justify-between gap-3">
 				<p className="font-serif text-lg">
 					{pattern ? "Poslušaj signal" : SET_TITLES[set]}

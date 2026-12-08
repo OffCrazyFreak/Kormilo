@@ -17,7 +17,7 @@ export default function DirectionPicker({
 	onChange,
 }: IDirectionPickerProps) {
 	return (
-		<fieldset className="m-0 min-w-0 border-0 p-0">
+		<fieldset className="min-w-0 border-0 p-0">
 			<legend className="sr-only">{label}</legend>
 
 			<div className="grid grid-cols-4 gap-1">

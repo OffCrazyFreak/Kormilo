@@ -16,9 +16,9 @@ const ITEMS = [
 
 export default function ChannelLegend() {
 	return (
-		<ul className="flex list-none flex-wrap gap-x-4 gap-y-1.5 p-0 text-[0.82rem]">
+		<ul className="flex list-none flex-wrap gap-x-4 gap-y-2 p-0 text-[0.82rem]">
 			{ITEMS.map((item) => (
-				<li key={item.label} className="inline-flex items-center gap-1.5">
+				<li key={item.label} className="inline-flex items-center gap-2">
 					<span
 						className={`size-3.5 rounded border ${item.swatch}`}
 						aria-hidden

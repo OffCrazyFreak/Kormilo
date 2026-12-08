@@ -27,11 +27,11 @@ export default function FixMode() {
 			/>
 
 			<div className="space-y-3">
-				<p className="m-0 font-mono text-[0.72rem] tracking-[0.18em] text-ocean">
+				<p className="mb-1 font-mono text-[0.72rem] tracking-[0.18em] text-ocean">
 					KORAK {step + 1} OD {STEPS.length}
 				</p>
 				<p
-					className="m-0 min-h-[4.5rem] text-[0.95rem] leading-snug"
+					className="min-h-[4.5rem] text-[0.95rem] leading-snug"
 					aria-live="polite"
 				>
 					{STEPS[step]}
@@ -56,7 +56,7 @@ export default function FixMode() {
 					<ResetButton onReset={() => setStep(0)} disabled={step === 0} />
 				</div>
 
-				<p className="m-0 rounded-xl bg-tint p-3 text-[0.85rem] leading-snug">
+				<p className="rounded-xl bg-tint p-3 text-[0.85rem] leading-snug">
 					Kompasni azimut prvo ispravi za devijaciju i varijaciju, pa crtaj.
 					Najbolje je kad se crte sijeku blizu pravog kuta, kao ovdje.
 				</p>

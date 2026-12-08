@@ -53,7 +53,7 @@ export default function MooringLines({
 
 			<MooringScene mode={selected} hideAnswer={false} />
 
-			<div className="space-y-2 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+			<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
 				<ul className="space-y-1">
 					{LEGENDS[selected].map((item) => (
 						<li key={item.name} className="flex items-start gap-2">
