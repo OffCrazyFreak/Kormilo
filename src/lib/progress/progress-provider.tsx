@@ -7,7 +7,7 @@ import {
 
 interface IProgressProviderProps {
 	children: ReactNode;
-	/** Tests pass a store over in-memory storage. */
+	/** A store over other storage, instead of the browser one. */
 	store?: IProgressStore;
 }
 

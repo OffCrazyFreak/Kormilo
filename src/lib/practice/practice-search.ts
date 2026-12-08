@@ -15,7 +15,7 @@ export const practiceModeSchema = z.enum(PRACTICE_MODES);
 
 export type PracticeMode = z.output<typeof practiceModeSchema>;
 
-// Listed here instead of read from the course, so route validation does not pull every question into the main bundle; a test keeps them in step.
+// Listed here instead of read from the course, so route validation does not pull every question into the main bundle; keep them in step with the course areas.
 const AREA_SLUGS = [
 	"karte-navigacija",
 	"plovne-oznake",
