@@ -8,7 +8,8 @@ import type { IStreak } from "@/lib/progress/streak";
 
 interface ITodayCardProps {
 	today: ITodayActivity;
-	streak: IStreak;
+	/** Null once the exam is passed: the days of learning are no longer counted. */
+	streak: IStreak | null;
 }
 
 const RING_RADIUS = 22;
@@ -80,20 +81,22 @@ export default function TodayCard({ today, streak }: ITodayCardProps) {
 				</div>
 			</div>
 
-			<p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3 text-[0.9rem]">
-				<span className="inline-flex items-center gap-2 font-semibold">
-					<CalendarDays
-						className="size-4 text-ocean dark:text-[#4cc2ff]"
-						aria-hidden="true"
-					/>
-					{t("thisWeek", { count: streak.daysThisWeek })}
-				</span>
-				{streak.run > 1 && (
-					<span className="text-muted-foreground">
-						{t("run", { count: streak.run })}
+			{streak && (
+				<p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-3 text-[0.9rem]">
+					<span className="inline-flex items-center gap-2 font-semibold">
+						<CalendarDays
+							className="size-4 text-ocean dark:text-[#4cc2ff]"
+							aria-hidden="true"
+						/>
+						{t("thisWeek", { count: streak.daysThisWeek })}
 					</span>
-				)}
-			</p>
+					{streak.run > 1 && (
+						<span className="text-muted-foreground">
+							{t("run", { count: streak.run })}
+						</span>
+					)}
+				</p>
+			)}
 		</section>
 	);
 }
