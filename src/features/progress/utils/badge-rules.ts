@@ -3,7 +3,11 @@ import { getLessonsByArea } from "@/lib/content/course-selectors";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
 import { subjectGroups } from "@/lib/content/question-groups";
 import { addDays } from "@/lib/dates/study-day";
-import { firstAttempts, recentAccuracy } from "@/lib/progress/accuracy";
+import {
+	firstAttempts,
+	measuredAttempts,
+	recentAccuracy,
+} from "@/lib/progress/accuracy";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 import { MIN_ANSWERS } from "@/lib/progress/readiness";
@@ -51,11 +55,10 @@ export function everySubjectAt80({ progress, course, level }: IBadgeContext) {
 		firstAidExempt: isFirstAidExempt(progress, level),
 	});
 
+	const attempts = measuredAttempts(progress.attempts);
+
 	return groups.every((group) => {
-		const { answered, accuracy } = recentAccuracy(
-			progress.attempts,
-			group.questionIds,
-		);
+		const { answered, accuracy } = recentAccuracy(attempts, group.questionIds);
 
 		return (
 			answered >= MIN_ANSWERS &&

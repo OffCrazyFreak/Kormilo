@@ -1,6 +1,7 @@
 import {
 	coverage,
 	type IQuestionGroup,
+	measuredAttempts,
 	recentAccuracy,
 } from "@/lib/progress/accuracy";
 import type { IAttempt } from "@/lib/progress/progress-schema";
@@ -72,8 +73,7 @@ export function readiness(
 	subjects: readonly IQuestionGroup[],
 	attempts: readonly IAttempt[],
 ): IReadiness {
-	// Lesson checks come right after the explanation is read, so they are easy and would inflate the score.
-	const measured = attempts.filter((attempt) => attempt.mode !== "check");
+	const measured = measuredAttempts(attempts);
 
 	const perSubject = subjects.map((subject) => {
 		const { answered, accuracy } = recentAccuracy(
