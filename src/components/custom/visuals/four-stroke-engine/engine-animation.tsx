@@ -1,5 +1,6 @@
 import { useAnimationFrame, useInView } from "motion/react";
 import { useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	CYCLES,
 	cycleDegrees,
@@ -29,6 +30,7 @@ export default function EngineAnimation({
 	frozenStroke,
 	drawingOnly = false,
 }: IEngineAnimationProps) {
+	const t = useTranslations("visuals.four-stroke-engine");
 	const [playing, setPlaying] = useAutoplay(!frozenStroke);
 	const [angle, setAngle] = useState(
 		frozenStroke ? middleOf(mode, frozenStroke) : 30,
@@ -56,8 +58,11 @@ export default function EngineAnimation({
 			angle={angle}
 			label={
 				revealed && stroke && !drawingOnly
-					? `${stroke.name}: ${stroke.text}`
-					: "Presjek cilindra; strelica pokazuje kamo ide klip."
+					? t("strokeLabel", {
+							name: t(`strokeNames.${stroke.name}`),
+							text: t(`strokeTexts.${stroke.text}`),
+						})
+					: t("cylinderLabel")
 			}
 		/>
 	);
@@ -93,7 +98,7 @@ export default function EngineAnimation({
 										: "border-ink/15 bg-paper",
 								)}
 							>
-								{item.name}
+								{t(`strokeNames.${item.name}`)}
 							</button>
 						</li>
 					))}
@@ -104,23 +109,21 @@ export default function EngineAnimation({
 					aria-live={playing ? "off" : "polite"}
 				>
 					{revealed && stroke ? (
-						stroke.text
+						t(`strokeTexts.${stroke.text}`)
 					) : (
 						<button
 							type="button"
 							onClick={() => setRevealed(true)}
 							className="font-semibold text-ocean underline underline-offset-2 outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 						>
-							Pokaži koji je takt
+							{t("reveal")}
 						</button>
 					)}
 				</StatusBox>
 
 				<PlayRow playing={playing} onToggle={() => setPlaying(!playing)}>
 					<p className="text-[0.8rem] text-ink/70">
-						{mode === "two-stroke"
-							? "Dva takta u jednom okretaju radilice."
-							: "Četiri takta u dva okretaja radilice."}
+						{mode === "two-stroke" ? t("twoStrokeNote") : t("fourStrokeNote")}
 					</p>
 				</PlayRow>
 			</div>

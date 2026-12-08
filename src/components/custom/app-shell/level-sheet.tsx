@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslations } from "use-intl";
 import LevelForm from "@/components/custom/app-shell/level-form";
 import SheetScrollBody from "@/components/custom/scroll-fade/sheet-scroll-body";
 import { Button } from "@/components/ui/button";
@@ -17,6 +18,9 @@ interface ILevelSheetProps {
 }
 
 export default function LevelSheet({ children }: ILevelSheetProps) {
+	const t = useTranslations("appShell.levelSheet");
+	const tCommon = useTranslations("common");
+
 	return (
 		<Sheet>
 			<SheetTrigger asChild>{children}</SheetTrigger>
@@ -26,19 +30,16 @@ export default function LevelSheet({ children }: ILevelSheetProps) {
 				className="mx-auto max-h-[90svh] max-w-xl gap-0 overflow-hidden rounded-t-[1.6rem] p-0"
 			>
 				<SheetScrollBody>
-					<SheetTitle className="font-serif text-xl">
-						Za koju kategoriju učiš?
-					</SheetTitle>
+					<SheetTitle className="font-serif text-xl">{t("title")}</SheetTitle>
 					<SheetDescription className="mt-1">
-						Lekcije, pitanja i procjena spremnosti prate kategoriju koju
-						odabereš. Možeš je promijeniti kad god želiš.
+						{t("description")}
 					</SheetDescription>
 
 					<LevelForm className="mt-4" />
 
 					<SheetClose asChild>
 						<Button className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold">
-							Gotovo
+							{tCommon("done")}
 						</Button>
 					</SheetClose>
 				</SheetScrollBody>

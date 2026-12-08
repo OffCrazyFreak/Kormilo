@@ -1,4 +1,4 @@
-import { toast } from "sonner";
+import toastError from "@/lib/errors/toast-error";
 import {
 	EMPTY_PROGRESS,
 	type IProgressState,
@@ -149,11 +149,7 @@ function createProgressStore(
 	};
 }
 
-function warnStorageUnavailable() {
-	toast.error("Napredak se ne može spremiti u ovom pregledniku");
-}
-
 export const browserProgressStore = createProgressStore(
 	() => (typeof window === "undefined" ? null : window.localStorage),
-	{ onWriteError: warnStorageUnavailable },
+	{ onWriteError: () => toastError("progressNotSaved") },
 );

@@ -1,6 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
+import { useTranslations } from "use-intl";
 import { deleteAccount } from "@/features/account/server/account.functions";
 import { stopAllProgressSyncs } from "@/features/account/utils/progress-sync";
 import { browserBaselineStorage } from "@/features/account/utils/sync-baseline";
@@ -10,6 +11,7 @@ import { EMPTY_PROGRESS } from "@/lib/progress/progress-schema";
 import useProgress from "@/lib/progress/use-progress";
 
 export default function useDeleteAccount() {
+	const t = useTranslations("account.deleteDialog");
 	const navigate = useNavigate();
 	const { update } = useProgress();
 
@@ -41,7 +43,7 @@ export default function useDeleteAccount() {
 		// The server already ended every session; this only tells the client, so it may fail without harm.
 		await authClient.signOut().catch(() => undefined);
 
-		toast.success("Račun je obrisan.");
+		toast.success(t("deleted"));
 		await navigate({ to: "/napredak" });
 	}
 

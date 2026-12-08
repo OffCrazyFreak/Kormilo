@@ -1,15 +1,16 @@
+import { useTranslations } from "use-intl";
 import {
 	PALETTE,
 	SIGNAL,
 } from "@/components/custom/visuals/shared/visual-palette";
 import SogArrow from "@/components/custom/visuals/speed-over-ground/sog-arrow";
 import SogLabel from "@/components/custom/visuals/speed-over-ground/sog-label";
-import {
-	type CurrentSide,
-	formatKnots,
-	type ISpeeds,
-	type IVector,
+import type {
+	CurrentSide,
+	ISpeeds,
+	IVector,
 } from "@/components/custom/visuals/speed-over-ground/sog-math";
+import { useFormatKnots } from "@/components/custom/visuals/speed-over-ground/use-format-knots";
 
 interface ISogFigureProps {
 	speeds: ISpeeds;
@@ -39,6 +40,8 @@ export default function SogFigure({
 	hideGround,
 	label,
 }: ISogFigureProps) {
+	const t = useTranslations("visuals.speed-over-ground.figure");
+	const formatKnots = useFormatKnots();
 	const beam = side === "bok";
 	const shift = beam ? 0 : COLUMN;
 
@@ -93,7 +96,7 @@ export default function SogFigure({
 				y={waterMidY}
 				anchor={beam ? "start" : "end"}
 				color={PALETTE.navy}
-				title="Log, kroz vodu"
+				title={t("log")}
 				value={formatKnots(-speeds.water.y)}
 			/>
 			<SogLabel
@@ -101,7 +104,7 @@ export default function SogFigure({
 				y={currentTopY - 12}
 				anchor="middle"
 				color={SIGNAL.green}
-				title="Struja"
+				title={t("current")}
 				value={formatKnots(Math.hypot(speeds.current.x, speeds.current.y))}
 			/>
 			{!hideGround && (
@@ -110,7 +113,7 @@ export default function SogFigure({
 					y={groundMid.y}
 					anchor={beam ? "end" : "start"}
 					color={SIGNAL.red}
-					title="GPS, preko dna"
+					title={t("ground")}
 					value={beam ? undefined : formatKnots(speeds.groundSpeed)}
 				/>
 			)}

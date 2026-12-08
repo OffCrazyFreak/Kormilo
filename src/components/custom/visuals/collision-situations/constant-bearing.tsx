@@ -1,5 +1,6 @@
 import { useAnimationFrame, useInView } from "motion/react";
 import { useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import { bearingFrom } from "@/components/custom/visuals/shared/bearing";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import PlayRow from "@/components/custom/visuals/shared/play-row";
@@ -14,14 +15,6 @@ const OTHER_SPEED: Record<Case, number> = {
 	risk: 160,
 	ahead: 230,
 	astern: 105,
-};
-
-const VERDICTS: Record<Case, string> = {
-	risk: "Smjer prema drugom plovilu se ne mijenja: postoji rizik sudara. Djeluj na vrijeme.",
-	ahead:
-		"Smjer se pomiče prema naprijed: drugo plovilo će proći ispred tvog pramca.",
-	astern:
-		"Smjer se pomiče prema natrag: drugo plovilo će proći iza tvoje krme.",
 };
 
 const SAMPLES = [0, 0.25, 0.5];
@@ -43,10 +36,11 @@ interface IConstantBearingProps {
 export default function ConstantBearing({
 	hideAnswer = false,
 }: IConstantBearingProps) {
+	const t = useTranslations("visuals.collision-situations.bearing");
 	const [caseId, setCaseId] = useState<Case>("risk");
 	const [playing, setPlaying] = useAutoplay();
-	const [t, setT] = useState(0.5);
-	const now = positions(t, caseId);
+	const [progress, setProgress] = useState(0.5);
+	const now = positions(progress, caseId);
 	const bearing = Math.round(
 		bearingFrom(now.other.x - now.own.x, now.other.y - now.own.y),
 	);
@@ -56,7 +50,7 @@ export default function ConstantBearing({
 
 	useAnimationFrame((_, delta) => {
 		if (playing && onScreen) {
-			setT((previous) => (previous + delta / 1000 / 6) % END);
+			setProgress((previous) => (previous + delta / 1000 / 6) % END);
 		}
 	});
 
@@ -64,11 +58,11 @@ export default function ConstantBearing({
 		<div ref={rootRef} className="space-y-4">
 			{!hideAnswer && (
 				<OptionButtons
-					label="Što se događa"
+					label={t("pickerLabel")}
 					options={[
-						{ value: "risk", label: "Smjer stoji" },
-						{ value: "ahead", label: "Prolazi ispred" },
-						{ value: "astern", label: "Prolazi iza" },
+						{ value: "risk", label: t("options.risk") },
+						{ value: "ahead", label: t("options.ahead") },
+						{ value: "astern", label: t("options.astern") },
 					]}
 					value={caseId}
 					onChange={setCaseId}
@@ -79,14 +73,10 @@ export default function ConstantBearing({
 				viewBox="0 0 300 300"
 				className="mx-auto block w-full max-w-lg"
 				role="img"
-				aria-label={
-					hideAnswer
-						? "Dva plovila i smjer prema drugom plovilu"
-						: VERDICTS[caseId]
-				}
+				aria-label={hideAnswer ? t("hiddenLabel") : t(`verdicts.${caseId}`)}
 			>
 				<rect width="300" height="300" rx="16" fill={PALETTE.sea} />
-				{SAMPLES.filter((sample) => sample < t).map((sample) => {
+				{SAMPLES.filter((sample) => sample < progress).map((sample) => {
 					const past = positions(sample, caseId);
 
 					return (
@@ -137,14 +127,14 @@ export default function ConstantBearing({
 					fontFamily="var(--font-mono)"
 					fill={PALETTE.navy}
 				>
-					smjer: {String(bearing).padStart(3, "0")}°
+					{t("reading", { value: String(bearing).padStart(3, "0") })}
 				</text>
 			</svg>
 
 			<PlayRow playing={playing} onToggle={() => setPlaying(!playing)}>
 				{!hideAnswer && (
 					<p className="text-[0.9rem] leading-snug" aria-live="polite">
-						{VERDICTS[caseId]}
+						{t(`verdicts.${caseId}`)}
 					</p>
 				)}
 			</PlayRow>

@@ -1,8 +1,8 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	DAY_STATES,
 	type DayState,
-	SHAPE_NAMES,
 	STATES,
 } from "@/components/custom/visuals/day-shapes/day-shape-states";
 import MastFigure from "@/components/custom/visuals/day-shapes/mast-figure";
@@ -43,16 +43,19 @@ export default function DayShapes({
 }: IDayShapesProps) {
 	const [selected, setSelected] = useState<DayState>(state ?? "anchored");
 	const [round, setRound] = useState(0);
+	const t = useTranslations("visuals.day-shapes");
 
 	if (mode === "builder") {
 		return <ShapeBuilder />;
 	}
 
 	const info = DAY_STATES[selected];
-	const shapesText = info.shapes.map((shape) => SHAPE_NAMES[shape]).join(", ");
+	const shapesText = info.shapes
+		.map((shape) => t(`shapes.${shape}`))
+		.join(", ");
 
 	if (hideAnswer) {
-		return <MastFigure shapes={info.shapes} label="Dnevni znak na jarbolu" />;
+		return <MastFigure shapes={info.shapes} label={t("hiddenMastLabel")} />;
 	}
 
 	if (mode === "quiz") {
@@ -66,16 +69,19 @@ export default function DayShapes({
 
 		return (
 			<div className="grid gap-4 md:grid-cols-2">
-				<MastFigure shapes={info.shapes} label={`Dnevni znak: ${shapesText}`} />
+				<MastFigure
+					shapes={info.shapes}
+					label={t("quizMastLabel", { shapes: shapesText })}
+				/>
 				<QuizChoices
 					key={`${selected}-${round}`}
-					prompt="Što javlja plovilo s ovim dnevnim znakom?"
+					prompt={t("quizPrompt")}
 					choices={choices.sort().map((option) => ({
 						value: option,
-						label: DAY_STATES[option].name,
+						label: t(`states.${option}.name`),
 					}))}
 					answer={selected}
-					explanation={info.note}
+					explanation={t(`states.${selected}.note`)}
 					onNext={() => {
 						const others = STATES.filter((option) => option !== selected);
 
@@ -92,10 +98,10 @@ export default function DayShapes({
 	return (
 		<div className="space-y-4">
 			<OptionButtons
-				label="Stanje plovila"
+				label={t("stateGroup")}
 				options={STATES.map((option) => ({
 					value: option,
-					label: DAY_STATES[option].name,
+					label: t(`states.${option}.name`),
 				}))}
 				value={selected}
 				onChange={setSelected}
@@ -104,16 +110,17 @@ export default function DayShapes({
 			<div className="grid gap-4 md:grid-cols-2 md:items-center">
 				<MastFigure
 					shapes={info.shapes}
-					label={`${info.name}: ${shapesText}`}
+					label={t("stateMastLabel", {
+						name: t(`states.${selected}.name`),
+						shapes: shapesText,
+					})}
 				/>
 
 				<StatusBox className="text-[0.9rem] leading-relaxed">
-					<p className="font-serif text-lg">{info.name}</p>
+					<p className="font-serif text-lg">{t(`states.${selected}.name`)}</p>
 					<p className="font-semibold">{shapesText}</p>
-					<p>{info.note}</p>
-					<p className="mt-3 text-ink/70">
-						Dnevni znakovi su crni i nose se danju, kad se svjetla ne vide.
-					</p>
+					<p>{t(`states.${selected}.note`)}</p>
+					<p className="mt-3 text-ink/70">{t("explanation")}</p>
 				</StatusBox>
 			</div>
 		</div>

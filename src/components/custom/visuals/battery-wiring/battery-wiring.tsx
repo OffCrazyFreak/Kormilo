@@ -1,6 +1,6 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
-	WIRING_INFO,
 	WIRINGS,
 	type Wiring,
 } from "@/components/custom/visuals/battery-wiring/battery-wiring-data";
@@ -33,6 +33,7 @@ export default function BatteryWiring({
 	hideAnswer = false,
 }: IBatteryWiringProps) {
 	const [selected, setSelected] = useState<Wiring>(wiring);
+	const t = useTranslations("visuals.battery-wiring");
 
 	if (hideAnswer) {
 		return (
@@ -45,10 +46,10 @@ export default function BatteryWiring({
 	return (
 		<div className="space-y-4">
 			<OptionButtons
-				label="Vrsta spoja"
+				label={t("wiringGroup")}
 				options={WIRINGS.map((id) => ({
 					value: id,
-					label: WIRING_INFO[id].label,
+					label: t(`wirings.${id}.label`),
 				}))}
 				value={selected}
 				onChange={setSelected}
@@ -59,9 +60,7 @@ export default function BatteryWiring({
 				<ResultTiles wiring={selected} />
 			</div>
 
-			<p className="text-[0.8rem] text-ink/70">
-				Dva akumulatora od 12 V i 100 Ah. Ah je kapacitet, a ne napon.
-			</p>
+			<p className="text-[0.8rem] text-ink/70">{t("note")}</p>
 		</div>
 	);
 }

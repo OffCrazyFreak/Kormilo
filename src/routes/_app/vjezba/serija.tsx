@@ -1,18 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
 import PracticeSetPage from "@/features/practice/components/session/practice-set-page";
+import headTranslator from "@/lib/i18n/head-translator";
 import { practiceSearchSchema } from "@/lib/practice/practice-search";
 import pageHead from "@/lib/seo/page-head";
 
 export const Route = createFileRoute("/_app/vjezba/serija")({
 	staticData: { immersive: true },
 	validateSearch: practiceSearchSchema,
-	head: () =>
-		pageHead({
+	head: ({ matches }) => {
+		const t = headTranslator(matches, "seo");
+
+		return pageHead({
+			t,
 			path: "/vjezba/serija",
-			title: "Serija pitanja",
-			description: "Serija pitanja za ispit za voditelja brodice.",
+			title: t("practiceSet.title"),
+			description: t("practiceSet.description"),
 			noindex: true,
-		}),
+		});
+	},
 	component: PracticeSetRoute,
 });
 

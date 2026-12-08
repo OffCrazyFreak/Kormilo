@@ -12,9 +12,18 @@ interface IPose extends IPoint {
 	heading: number;
 }
 
+type MobStepId =
+	| "helm"
+	| "throwBuoy"
+	| "lookout"
+	| "markPosition"
+	| "turnBack"
+	| "approach"
+	| "stopEngine";
+
 export interface IMobStep {
-	/** The lesson's "Redoslijed" line for this step, in its own words. */
-	text: string;
+	/** Names the lesson's "Redoslijed" line for this step. */
+	id: MobStepId;
 	boat: IPose;
 	person: IPoint;
 	/** Index into TRACK of the last point the boat has passed. */
@@ -50,7 +59,7 @@ const TRACK: IPoint[] = [
 
 const BASE_STEPS: [IMobStep, ...IMobStep[]] = [
 	{
-		text: 'Kormilo na stranu pada i viči "Čovjek u moru!".',
+		id: "helm",
 		boat: { x: 158, y: 188, heading: 28 },
 		person: { x: 166, y: 216 },
 		trackEnd: 2,
@@ -60,7 +69,7 @@ const BASE_STEPS: [IMobStep, ...IMobStep[]] = [
 		engineStopped: false,
 	},
 	{
-		text: "Baci kolut ili bilo što što pluta.",
+		id: "throwBuoy",
 		boat: { x: 186, y: 160, heading: 62 },
 		person: { x: 166, y: 219 },
 		trackEnd: 3,
@@ -70,7 +79,7 @@ const BASE_STEPS: [IMobStep, ...IMobStep[]] = [
 		engineStopped: false,
 	},
 	{
-		text: "Jedna osoba samo gleda i pokazuje rukom gdje je osoba u moru i ne skida pogled s nje.",
+		id: "lookout",
 		boat: { x: 224, y: 150, heading: 105 },
 		person: { x: 167, y: 222 },
 		trackEnd: 4,
@@ -80,7 +89,7 @@ const BASE_STEPS: [IMobStep, ...IMobStep[]] = [
 		engineStopped: false,
 	},
 	{
-		text: "Označi poziciju (tipka MOB na GPS-u, ako je imaš).",
+		id: "markPosition",
 		boat: { x: 256, y: 174, heading: 155 },
 		person: { x: 167, y: 225 },
 		trackEnd: 5,
@@ -90,7 +99,7 @@ const BASE_STEPS: [IMobStep, ...IMobStep[]] = [
 		engineStopped: false,
 	},
 	{
-		text: "Smanji brzinu i vrati se u krugu na mjesto pada. To je obični okret.",
+		id: "turnBack",
 		boat: { x: 210, y: 270, heading: 255 },
 		person: { x: 167, y: 228 },
 		trackEnd: 8,
@@ -100,7 +109,7 @@ const BASE_STEPS: [IMobStep, ...IMobStep[]] = [
 		engineStopped: false,
 	},
 	{
-		text: "Priđi polako, po mogućnosti pramcem u vjetar i val, tako da je osoba uz bok kraj tebe.",
+		id: "approach",
 		boat: { x: 149, y: 234, heading: 0 },
 		person: { x: 166, y: 231 },
 		trackEnd: 11,
@@ -110,7 +119,7 @@ const BASE_STEPS: [IMobStep, ...IMobStep[]] = [
 		engineStopped: false,
 	},
 	{
-		text: "Prije nego je dohvatiš, ugasi motor ili ga stavi u ler, da je vijak ne ozlijedi.",
+		id: "stopEngine",
 		boat: { x: 149, y: 234, heading: 0 },
 		person: { x: 166, y: 232 },
 		trackEnd: 11,

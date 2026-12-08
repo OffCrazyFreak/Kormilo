@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, LayoutGrid, Send } from "lucide-react";
+import { useTranslations } from "use-intl";
 import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar-offset";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -20,6 +21,7 @@ export default function ExamActionBar({
 	onOpenGrid,
 	onSubmit,
 }: IExamActionBarProps) {
+	const t = useTranslations("exam.runner.actionBar");
 	return (
 		<div
 			data-bottom-bar
@@ -37,18 +39,18 @@ export default function ExamActionBar({
 					className="h-12 flex-1 rounded-full text-[0.95rem] font-semibold"
 				>
 					<ChevronLeft className="size-5" aria-hidden="true" />
-					Prethodno
+					{t("previous")}
 				</Button>
 
 				<Button
 					type="button"
 					variant="outline"
 					onClick={onOpenGrid}
-					aria-label="Pregled svih pitanja"
+					aria-label={t("gridLabel")}
 					className="h-12 shrink-0 rounded-full px-4 text-[0.95rem] font-semibold"
 				>
 					<LayoutGrid className="size-5" aria-hidden="true" />
-					<span className="hidden sm:inline">Pregled</span>
+					<span className="hidden sm:inline">{t("grid")}</span>
 				</Button>
 
 				{isLast ? (
@@ -57,7 +59,7 @@ export default function ExamActionBar({
 						onClick={onSubmit}
 						className="h-12 flex-1 rounded-full text-[0.95rem] font-semibold"
 					>
-						Predaj
+						{t("submit")}
 						<Send className="size-4" aria-hidden="true" />
 					</Button>
 				) : (
@@ -66,7 +68,7 @@ export default function ExamActionBar({
 						onClick={onNext}
 						className="h-12 flex-1 rounded-full text-[0.95rem] font-semibold"
 					>
-						Sljedeće
+						{t("next")}
 						<ChevronRight className="size-5" aria-hidden="true" />
 					</Button>
 				)}

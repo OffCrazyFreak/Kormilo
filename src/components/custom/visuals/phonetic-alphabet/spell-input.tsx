@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	say,
 	spell,
@@ -7,6 +8,7 @@ import StatusBox from "@/components/custom/visuals/shared/status-box";
 
 /** Type any word and see it spelled with code words. */
 export default function SpellInput() {
+	const t = useTranslations("visuals.phonetic-alphabet.input");
 	const id = useId();
 	const [text, setText] = useState("Galeb");
 	const spelled = spell(text);
@@ -14,7 +16,7 @@ export default function SpellInput() {
 	return (
 		<StatusBox className="space-y-2">
 			<label htmlFor={id} className="text-[0.85rem] font-semibold">
-				Upiši ime brodice, otoka ili svoje ime
+				{t("label")}
 			</label>
 			<input
 				id={id}
@@ -37,7 +39,7 @@ export default function SpellInput() {
 							<span className="font-mono font-bold">{item.symbol}</span>{" "}
 							{item.word ? say(item.word) : "?"}
 							{item.hasMark && (
-								<span className="text-ink/60"> (s kvačicom)</span>
+								<span className="text-ink/60">{t("hasMark")}</span>
 							)}
 						</li>
 					))}

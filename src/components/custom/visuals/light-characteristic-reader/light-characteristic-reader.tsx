@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { useTranslations } from "use-intl";
 import LightPlayer from "@/components/custom/visuals/light-characteristic-reader/light-player";
 import { SECTORS } from "@/components/custom/visuals/light-characteristic-reader/light-sectors";
 import SectorChart from "@/components/custom/visuals/light-characteristic-reader/sector-chart";
@@ -10,6 +11,7 @@ import {
 	MAX_INPUT_LENGTH,
 	parseLightCode,
 } from "@/components/custom/visuals/shared/light/parse-light-code";
+import { useLightMeaning } from "@/components/custom/visuals/shared/light/use-light-meaning";
 import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
 import {
 	readBoolean,
@@ -59,6 +61,8 @@ export default function LightCharacteristicReader({
 	showSectors = false,
 	hideAnswer = false,
 }: ILightCharacteristicReaderProps) {
+	const t = useTranslations("visuals.light-characteristic-reader");
+	const describe = useLightMeaning();
 	const inputId = useId();
 	const sliderId = useId();
 	const [text, setText] = useState(color ? `${code} ${color}` : (code ?? ""));
@@ -89,7 +93,7 @@ export default function LightCharacteristicReader({
 		<div className="space-y-4">
 			<div className="space-y-2">
 				<label htmlFor={inputId} className="text-[0.85rem] font-semibold">
-					Karakteristika svjetla
+					{t("inputLabel")}
 				</label>
 				<input
 					id={inputId}
@@ -135,11 +139,9 @@ export default function LightCharacteristicReader({
 								htmlFor={sliderId}
 								className="flex justify-between text-[0.82rem]"
 							>
-								<span>Položaj broda</span>
+								<span>{t("boatPosition")}</span>
 								<span>
-									{sector
-										? `${sector.color === "red" ? "crveni" : "bijeli"} sektor`
-										: ""}
+									{sector ? t("sectorName", { color: sector.color }) : ""}
 								</span>
 							</label>
 							<input
@@ -153,8 +155,8 @@ export default function LightCharacteristicReader({
 							/>
 							<p className="text-[0.85rem] leading-relaxed" aria-live="polite">
 								{sector?.color === "red"
-									? "Svjetlo je crveno: u sektoru si nad plićinom. Promijeni kurs dok opet ne vidiš bijelo."
-									: "Svjetlo je bijelo: ploviš u sigurnom sektoru."}
+									? t("redSectorNote")
+									: t("whiteSectorNote")}
 							</p>
 						</div>
 					)}
@@ -178,14 +180,13 @@ export default function LightCharacteristicReader({
 									{part.text}
 								</code>
 								<span className="text-[0.88rem] leading-snug">
-									{part.meaning}
+									{describe(part.meaning)}
 								</span>
 							</li>
 						))}
 					{light.colors.length > 1 && light.rhythm !== "alternating" && (
 						<li className="rounded-xl bg-[#ffe89a]/50 p-3 text-[0.88rem] leading-snug dark:bg-amber-400/15 dark:text-amber-200">
-							Više boja znači sektore: iz različitih smjerova vidiš drugu boju.
-							Ritam je isti u svakom sektoru.
+							{t("multiColorNote")}
 						</li>
 					)}
 				</ol>

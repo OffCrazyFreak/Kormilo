@@ -1,0 +1,26 @@
+{
+	"intro": "Povuci brodicu oko opasnosti ili odaberi kvadrant. Kardinalna oznaka stoji u kvadrantu sigurne vode, a prolaziš sa strane po kojoj se zove.",
+	"quadrantGroup": "Kvadrant",
+	"markSummary": "{color}; {topmark}.",
+	"flashNote": "Bljeskovi su kao brojke na satu: istok 3, jug 6 i jedan dugi, zapad 9, a sjever svijetli bez prekida.",
+	"chartLabel": "Kvadranti oko opasnosti. Brodica je u kvadrantu {quadrant}.",
+	"hazard": "opasnost",
+	"quiz": {
+		"identifyPrompt": "Koja je ovo kardinalna oznaka?",
+		"passPrompt": "Ispred pramca je {quadrant, select, N {sjeverna (N)} E {istočna (E)} S {južna (S)} other {zapadna (W)}} kardinalna oznaka. Kuda je prolaziš?",
+		"names": {
+			"N": "sjeverna (N)",
+			"E": "istočna (E)",
+			"S": "južna (S)",
+			"W": "zapadna (W)"
+		},
+		"passChoice": "{quadrant, select, N {Prođem sjeverno od nje} E {Prođem istočno od nje} S {Prođem južno od nje} other {Prođem zapadno od nje}}",
+		"explanation": "{color}, vršni znak: {topmark}. Vrhovi stožaca pokazuju gdje je crna boja. {pass}"
+	},
+	"compass": {
+		"northWest": "NW",
+		"northEast": "NE",
+		"southWest": "SW",
+		"southEast": "SE"
+	}
+}

@@ -12,7 +12,7 @@ interface IKeyframe {
 }
 
 interface IHarbourVessel {
-	name: string;
+	id: "boat" | "ship" | "boatA" | "boatB";
 	large: boolean;
 	givesWay: boolean;
 	keys: readonly IKeyframe[];
@@ -20,10 +20,7 @@ interface IHarbourVessel {
 
 export interface IHarbourScenario {
 	id: ScenarioId;
-	button: string;
-	title: string;
-	explanation: string;
-	rule: string;
+
 	/** Frame shown as question media, before anything has moved aside. */
 	questionFrame: number;
 	vessels: readonly [IHarbourVessel, IHarbourVessel];
@@ -35,15 +32,10 @@ export const ROLES_SHOWN_AT = 0.3;
 export const SCENARIOS: Record<ScenarioId, IHarbourScenario> = {
 	"larger-vessel": {
 		id: "larger-vessel",
-		button: "Veće plovilo",
-		title: "Brodica do 20 m i veće plovilo",
-		explanation:
-			"Tvoja brodica od 8 m izlazi iz luke, a veliki trajekt ulazi. Blizu ulaza se sklanjaš većem, iako ti izlaziš. Isto vrijedi i kad ti ulaziš, a on izlazi.",
-		rule: "Čl. 46. st. 1: do 20 m se sklanjaš većem u luci i u polukrugu od 1 NM od ulaza.",
 		questionFrame: 0.42,
 		vessels: [
 			{
-				name: "Brodica 8 m",
+				id: "boat",
 				large: false,
 				givesWay: true,
 				keys: [
@@ -54,7 +46,7 @@ export const SCENARIOS: Record<ScenarioId, IHarbourScenario> = {
 				],
 			},
 			{
-				name: "Veći brod",
+				id: "ship",
 				large: true,
 				givesWay: false,
 				keys: [
@@ -68,15 +60,10 @@ export const SCENARIOS: Record<ScenarioId, IHarbourScenario> = {
 	},
 	"both-small": {
 		id: "both-small",
-		button: "Dvije brodice",
-		title: "Dvije brodice od po 8 m",
-		explanation:
-			"Nijedna nije veća, pa pravilo o veličini ne vrijedi. Brodica koja izlazi ima prednost, a ona koja ulazi ne smije je ometati: pričeka sa strane.",
-		rule: "Čl. 46. st. 2: plovila koja ulaze ne smiju ometati ona koja izlaze.",
 		questionFrame: 0.3,
 		vessels: [
 			{
-				name: "Brodica A 8 m",
+				id: "boatA",
 				large: false,
 				givesWay: false,
 				keys: [
@@ -86,7 +73,7 @@ export const SCENARIOS: Record<ScenarioId, IHarbourScenario> = {
 				],
 			},
 			{
-				name: "Brodica B 8 m",
+				id: "boatB",
 				large: false,
 				givesWay: true,
 				keys: [

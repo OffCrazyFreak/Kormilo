@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import course from "@/content/voditelj-brodice";
 import EmptySet from "@/features/practice/components/session/empty-set";
 import PracticeSet from "@/features/practice/components/session/practice-set";
@@ -29,6 +30,7 @@ export default function FrozenPracticeSet({
 	onAgain,
 }: IFrozenPracticeSetProps) {
 	const { progress, level } = useProgress();
+	const t = useTranslations("practice");
 
 	const [questions] = useState(() =>
 		selectPracticeQuestions(
@@ -42,7 +44,10 @@ export default function FrozenPracticeSet({
 
 	if (questions.length === 0) {
 		return (
-			<EmptySet title={title} message={PRACTICE_MODE_INFO[search.mode].empty} />
+			<EmptySet
+				title={title}
+				message={t(`modes.${PRACTICE_MODE_INFO[search.mode].messageKey}.empty`)}
+			/>
 		);
 	}
 

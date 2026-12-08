@@ -1,0 +1,49 @@
+{
+	"askHeading": "Plovilo straga pita",
+	"askLabel": "Signal plovila straga",
+	"replyHeading": "Plovilo ispred odgovara",
+	"replyLabel": "Odgovor plovila ispred",
+	"astern": "Straga",
+	"ahead": "Ispred",
+	"marksNote": "Crtica je dugi signal (4 do 6 sekundi), točka kratki (oko 1 sekundu).",
+	"silence": "tišina",
+	"marks": {
+		"long": "dugi",
+		"short": "kratki"
+	},
+	"ask": {
+		"starboard": {
+			"button": "2 duga i 1 kratak",
+			"meaning": "Želim proći s tvoje desne strane."
+		},
+		"port": {
+			"button": "2 duga i 2 kratka",
+			"meaning": "Želim proći s tvoje lijeve strane."
+		}
+	},
+	"replies": {
+		"agree": {
+			"button": "Slaže se",
+			"meaning": "Slažem se."
+		},
+		"refuse": {
+			"button": "Ne odgovara",
+			"meaning": "Bez odgovora ili s najmanje 5 kratkih: bez pristanka ne pretječeš."
+		}
+	},
+	"scene": {
+		"hiddenLabel": "Uski kanal: dva plovila plove prema gore, jedno iza drugoga.",
+		"overtakingLabel": "Plovilo straga pretječe plovilo ispred s njegove {side, select, starboard {desne} other {lijeve}} strane.",
+		"holdingLabel": "Plovilo straga ostaje iza plovila ispred, jer nema pristanka za pretjecanje s njegove {side, select, starboard {desne} other {lijeve}} strane.",
+		"ahead": "Plovilo ispred",
+		"astern": "Plovilo straga",
+		"starboardSide": {
+			"first": "tvoj",
+			"second": "desni bok"
+		},
+		"portSide": {
+			"first": "tvoj",
+			"second": "lijevi bok"
+		}
+	}
+}

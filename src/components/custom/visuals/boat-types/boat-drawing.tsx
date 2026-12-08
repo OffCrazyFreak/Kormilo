@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import type { IBoatType } from "@/components/custom/visuals/boat-types/boat-shapes";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
@@ -8,6 +9,8 @@ interface IBoatDrawingProps {
 
 /** One boat type from the side and from above, on the same water, so the hull shapes can be compared. */
 export default function BoatDrawing({ boat, label }: IBoatDrawingProps) {
+	const t = useTranslations("visuals.boat-types.drawing");
+
 	return (
 		<svg
 			viewBox="0 0 320 236"
@@ -18,7 +21,7 @@ export default function BoatDrawing({ boat, label }: IBoatDrawingProps) {
 			<rect width="320" height="236" fill={PALETTE.foam} />
 
 			<text x="10" y="16" fontSize="10" fill={PALETTE.mute}>
-				Sa strane
+				{t("side")}
 			</text>
 			<rect y="72" width="320" height="50" fill={PALETTE.sea} />
 			<path
@@ -48,7 +51,7 @@ export default function BoatDrawing({ boat, label }: IBoatDrawingProps) {
 			/>
 
 			<text x="10" y="142" fontSize="10" fill={PALETTE.mute}>
-				Odozgo
+				{t("top")}
 			</text>
 			<g transform="translate(0 130)">
 				<rect y="10" width="320" height="100" fill={PALETTE.sea} />
@@ -70,10 +73,10 @@ export default function BoatDrawing({ boat, label }: IBoatDrawingProps) {
 					strokeDasharray="4 4"
 				/>
 				<text x="10" y="104" fontSize="9" fill={PALETTE.mute}>
-					krma
+					{t("stern")}
 				</text>
 				<text x="262" y="104" fontSize="9" fill={PALETTE.mute}>
-					pramac
+					{t("bow")}
 				</text>
 			</g>
 		</svg>

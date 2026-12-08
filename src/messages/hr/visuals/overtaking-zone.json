@@ -1,0 +1,51 @@
+{
+	"modePickerLabel": "Prikaz",
+	"modes": {
+		"position": "Položaj",
+		"pass": "Pretjecanje do kraja"
+	},
+	"kindPickerLabel": "Vrsta tvoje brodice",
+	"kinds": {
+		"power": "Ti si motorna brodica",
+		"sail": "Ti si jedrilica"
+	},
+	"scene": {
+		"otherVessel": "drugo plovilo",
+		"you": "ti",
+		"beam": "poprečnica",
+		"angle": "22,5°",
+		"zone": "zona pretjecanja",
+		"hiddenLabel": "Pogled odozgo: drugo plovilo u sredini i tvoja brodica oko njega."
+	},
+	"fromBow": "{angle}° od pramca",
+	"pass": {
+		"label": "Tvoja brodica pretječe drugo plovilo usporednim kursom, od zone pretjecanja do daleko ispred njegova pramca.",
+		"slider": "Prolaz"
+	},
+	"position": {
+		"label": "Tvoja brodica je na {angle}° od pramca drugog plovila, u smjeru kazaljke na satu. Osjenčana je zona pretjecanja, više od 22,5° iza njegove poprečnice.",
+		"slider": "Tvoj položaj oko drugog plovila"
+	},
+	"verdicts": {
+		"overtaking": {
+			"title": "Pretječeš",
+			"body": "Dolaziš više od 22,5° iza njegove poprečnice. {kind, select, sail {Uklanjaš se, iako si jedrilica.} other {Uklanjaš se ti.}} Noću odavde vidiš samo njegovo krmeno svjetlo, a jedno bijelo svjetlo ima i usidreno plovilo, zato prati udaljenost."
+		},
+		"edge": {
+			"title": "Na granici",
+			"body": "Kut se s broda ne vidi točno, zato u dvojbi smatraj da pretječeš. {kind, select, sail {Uklanjaš se, iako si jedrilica.} other {Uklanjaš se ti.}}"
+		},
+		"ahead": {
+			"title": "Izvan zone pretjecanja",
+			"body": "Ako mu ovamo prilaziš izravno, to je susret ili križanje. Noću odavde vidiš barem jedno njegovo bočno svjetlo, ne krmeno. Ako ovamo dolaziš pretječući, i dalje pretječeš (vidi Pretjecanje do kraja)."
+		},
+		"still-overtaking": {
+			"title": "I dalje pretječeš",
+			"body": "Kut je sad ispred granice, ali to ne mijenja ulogu. {kind, select, sail {Uklanjaš se, iako si jedrilica.} other {Uklanjaš se ti.}} Ne presijecaj mu kurs ispred pramca dok ga potpuno ne prestigneš i ne udaljiš se."
+		},
+		"clear": {
+			"title": "Pretjecanje je gotovo",
+			"body": "Sad si potpuno ispred i plovila su dovoljno razmaknuta."
+		}
+	}
+}

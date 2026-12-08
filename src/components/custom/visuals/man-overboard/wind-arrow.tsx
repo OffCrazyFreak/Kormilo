@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
 interface IWindArrowProps {
@@ -7,6 +8,8 @@ interface IWindArrowProps {
 
 /** Wind and waves come from the top of the drawing. */
 export default function WindArrow({ x, y }: IWindArrowProps) {
+	const t = useTranslations("visuals.man-overboard.scene");
+
 	return (
 		<g transform={`translate(${x} ${y})`} aria-hidden>
 			<path
@@ -24,7 +27,7 @@ export default function WindArrow({ x, y }: IWindArrowProps) {
 				fontWeight="700"
 				fill={PALETTE.ocean}
 			>
-				vjetar i val
+				{t("windAndWaves")}
 			</text>
 		</g>
 	);

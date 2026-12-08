@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	crossingAsStandOn,
 	SCENARIO_IDS,
@@ -43,22 +44,13 @@ export function fromVisualProps(
 	};
 }
 
-const LABELS: Record<SituationId, string> = {
-	"head-on": "Pramac u pramac",
-	crossing: "Križanje",
-	overtaking: "Pretjecanje",
-	"sail-opposite-tacks": "Jedra, različiti bokovi",
-	"sail-same-tack": "Jedra, isti bok",
-	"power-vs-sail": "Motor i jedra",
-	"narrow-channel": "Uski kanal",
-};
-
 export default function CollisionSituations({
 	situation,
 	focus,
 	own,
 	hideAnswer = false,
 }: ICollisionSituationsProps) {
+	const t = useTranslations("visuals.collision-situations");
 	const [selected, setSelected] = useState<SituationId>(situation ?? "head-on");
 
 	if (focus === "constant-bearing") {
@@ -83,8 +75,11 @@ export default function CollisionSituations({
 	return (
 		<div className="space-y-4">
 			<OptionButtons
-				label="Situacija"
-				options={SITUATIONS.map((id) => ({ value: id, label: LABELS[id] }))}
+				label={t("pickerLabel")}
+				options={SITUATIONS.map((id) => ({
+					value: id,
+					label: t(`options.${id}`),
+				}))}
 				value={selected}
 				onChange={setSelected}
 			/>
@@ -93,8 +88,8 @@ export default function CollisionSituations({
 				<div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start">
 					<CollisionScene key={`${selected}-${own}`} scenario={scenario} />
 					<StatusBox className="text-[0.92rem] leading-relaxed">
-						<p className="font-serif text-lg">{scenario.title}</p>
-						<p>{scenario.explanation}</p>
+						<p className="font-serif text-lg">{t(`titles.${scenario.id}`)}</p>
+						<p>{t(`explanations.${scenario.explanationId}`)}</p>
 					</StatusBox>
 				</div>
 			) : (

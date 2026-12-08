@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { useTranslations } from "use-intl";
 import CourseLine from "@/components/custom/content/course-line";
 import type { IArea, ILesson } from "@/content/types";
 
@@ -16,6 +17,7 @@ export default function ContinueCard({
 	percent,
 }: IContinueCardProps) {
 	const started = percent > 0;
+	const t = useTranslations("content.continueCard");
 
 	return (
 		<Link
@@ -29,10 +31,10 @@ export default function ContinueCard({
 			/>
 
 			<span className="relative font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
-				NASTAVI
+				{t("eyebrow")}
 			</span>
 			<span className="relative mt-3 block text-[0.85rem] text-[#eaf3ff]/75">
-				{area?.title ?? "Prije svega"}
+				{area?.title ?? t("beforeEverything")}
 			</span>
 			<span className="relative mt-1 block font-serif text-[1.6rem] leading-tight text-white">
 				{lesson.title}
@@ -45,11 +47,11 @@ export default function ContinueCard({
 			<span className="relative mt-2 flex items-center justify-between gap-3 text-[0.9rem]">
 				<span className="text-[#eaf3ff]/80">
 					{started
-						? `Pročitano ${Math.round(percent * 100)} %`
-						: `Nova lekcija, ${lesson.minutes} min`}
+						? t("read", { percent: Math.round(percent * 100) })
+						: t("newLesson", { minutes: lesson.minutes })}
 				</span>
 				<span className="inline-flex items-center gap-2 font-semibold text-white">
-					{started ? "Nastavi" : "Počni"}
+					{started ? t("resume") : t("start")}
 					<ArrowRight
 						className="size-4 transition-transform group-hover:translate-x-0.5"
 						aria-hidden="true"

@@ -1,4 +1,5 @@
 import { ChevronsUpDown } from "lucide-react";
+import { useTranslations } from "use-intl";
 import AccountAvatar from "@/components/custom/app-shell/account-avatar";
 import AccountMenuContent from "@/components/custom/app-shell/account-menu-content";
 import GoogleIcon from "@/components/custom/icons/google-icon";
@@ -17,6 +18,8 @@ const AVATAR =
 /** Sign-in for an anonymous learner, the account menu once signed in; nothing while sign-in is off. */
 export default function SidebarAccount() {
 	const { googleSignIn, viewer } = useAuthStatus();
+	const t = useTranslations("appShell");
+	const tCommon = useTranslations("common");
 
 	if (viewer.status === "loading") {
 		// The remembered name and photo fill the row while the session loads; only the email is still missing.
@@ -50,16 +53,18 @@ export default function SidebarAccount() {
 			<SidebarMenuItem>
 				<SidebarMenuButton
 					size="lg"
-					tooltip="Prijava Googleom"
+					tooltip={tCommon("signInWithGoogle")}
 					onClick={() => signInWithGoogle()}
 				>
 					<span className="grid size-8 shrink-0 place-items-center rounded-full border border-sidebar-border bg-white">
 						<GoogleIcon className="size-4" />
 					</span>
 					<span className="grid flex-1 text-left leading-tight">
-						<span className="truncate font-semibold">Prijava Googleom</span>
+						<span className="truncate font-semibold">
+							{tCommon("signInWithGoogle")}
+						</span>
 						<span className="truncate text-xs text-sidebar-foreground/70">
-							Spremi napredak na račun
+							{t("sidebar.saveProgress")}
 						</span>
 					</span>
 				</SidebarMenuButton>
@@ -75,8 +80,8 @@ export default function SidebarAccount() {
 				<DropdownMenuTrigger asChild>
 					<SidebarMenuButton
 						size="lg"
-						tooltip={`Račun: ${user.name}`}
-						aria-label={`Račun: ${user.name}`}
+						tooltip={t("accountMenu.triggerLabel", { name: user.name })}
+						aria-label={t("accountMenu.triggerLabel", { name: user.name })}
 					>
 						<span className={AVATAR}>
 							<AccountAvatar user={user} />

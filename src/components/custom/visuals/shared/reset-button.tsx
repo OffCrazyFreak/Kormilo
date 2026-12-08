@@ -1,4 +1,5 @@
 import { RotateCcw } from "lucide-react";
+import { useTranslations } from "use-intl";
 import {
 	Tooltip,
 	TooltipContent,
@@ -18,9 +19,12 @@ interface IResetButtonProps {
 export default function ResetButton({
 	onReset,
 	disabled = false,
-	label = "Vrati na početak",
+	label,
 	className,
 }: IResetButtonProps) {
+	const t = useTranslations("visuals.shared");
+	const text = label ?? t("reset");
+
 	return (
 		<Tooltip>
 			<TooltipTrigger asChild>
@@ -28,7 +32,7 @@ export default function ResetButton({
 					type="button"
 					onClick={onReset}
 					disabled={disabled}
-					aria-label={label}
+					aria-label={text}
 					className={cn(
 						"inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-paper text-ink outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 enabled:hover:border-[#00aef3] disabled:opacity-40",
 						className,
@@ -37,7 +41,7 @@ export default function ResetButton({
 					<RotateCcw className="size-4" aria-hidden />
 				</button>
 			</TooltipTrigger>
-			<TooltipContent>{label}</TooltipContent>
+			<TooltipContent>{text}</TooltipContent>
 		</Tooltip>
 	);
 }

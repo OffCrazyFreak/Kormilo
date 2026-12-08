@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Inbox } from "lucide-react";
+import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import SessionTopBar from "@/features/practice/components/session/session-top-bar";
@@ -11,13 +12,17 @@ interface IEmptySetProps {
 	back?: { to: "/vjezba" | "/vjezba/usmeno"; label: string };
 }
 
-const PRACTICE_HUB = { to: "/vjezba", label: "Natrag na vježbu" } as const;
-
 export default function EmptySet({
 	title,
 	message,
-	back = PRACTICE_HUB,
+	back: customBack,
 }: IEmptySetProps) {
+	const t = useTranslations("practice");
+	const back = customBack ?? {
+		to: "/vjezba" as const,
+		label: t("backToPractice"),
+	};
+
 	return (
 		<>
 			<SessionTopBar
@@ -33,7 +38,7 @@ export default function EmptySet({
 				</span>
 
 				<h1 className="mt-4 font-serif text-2xl leading-tight">
-					Ovdje sad nema pitanja
+					{t("set.emptyTitle")}
 				</h1>
 				<p className="mt-3 text-[1rem] leading-relaxed text-muted-foreground">
 					{message}
@@ -45,7 +50,7 @@ export default function EmptySet({
 							to="/vjezba/serija"
 							search={{ mode: "mjesovito", length: 10 }}
 						>
-							Brza serija, 10 pitanja
+							{t("quickSet")}
 						</Link>
 					</Button>
 					<Button

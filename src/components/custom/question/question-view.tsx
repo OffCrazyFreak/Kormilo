@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { useTranslations } from "use-intl";
 import AnswerOption from "@/components/custom/question/answer-option";
 import {
 	isCorrectSelection,
@@ -40,6 +41,7 @@ export default function QuestionView({
 	className,
 }: IQuestionViewProps) {
 	const baseId = useId();
+	const t = useTranslations("question");
 	const [revealedAtMount] = useState(revealed);
 	const promptId = `${baseId}-prompt`;
 	const multiple = question.type === "multi";
@@ -89,9 +91,7 @@ export default function QuestionView({
 			)}
 
 			{multiple && (
-				<p className="text-[0.88rem] text-muted-foreground">
-					Odaberi sve točne odgovore.
-				</p>
+				<p className="text-[0.88rem] text-muted-foreground">{t("selectAll")}</p>
 			)}
 
 			{readOnly ? (

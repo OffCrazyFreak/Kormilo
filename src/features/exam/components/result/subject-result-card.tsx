@@ -1,4 +1,5 @@
 import { CircleCheck, CircleX } from "lucide-react";
+import { useTranslations } from "use-intl";
 import type { ISubjectScore } from "@/features/exam/utils/score-exam";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +17,7 @@ export default function SubjectResultCard({
 	requirement,
 }: ISubjectResultCardProps) {
 	const Icon = subject.passed ? CircleCheck : CircleX;
+	const t = useTranslations("exam.result.subjects");
 
 	return (
 		<li
@@ -70,7 +72,7 @@ export default function SubjectResultCard({
 					)}
 				>
 					<Icon className="size-4" aria-hidden="true" />
-					{subject.passed ? "Zadovoljeno" : "Nije zadovoljeno"}
+					{subject.passed ? t("passed") : t("failed")}
 				</span>
 				<span className="text-muted-foreground">{requirement}</span>
 			</div>

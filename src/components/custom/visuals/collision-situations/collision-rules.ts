@@ -25,7 +25,8 @@ interface IVerdict {
 	situation: Situation;
 	/** Which vessel keeps clear: the first one passed in, the second, or both. */
 	giveWay: "a" | "b" | "both";
-	rule: string;
+	/** Number of the COLREG rule that decides the case. */
+	rule: 12 | 13 | 14 | 15 | 18;
 }
 
 const HEAD_ON_TOLERANCE = 6;
@@ -63,18 +64,18 @@ export function classifySituation(
 	windFrom = 0,
 ): IVerdict {
 	if (isAbaftTheBeam(relativeBearing(b, a))) {
-		return { situation: "overtaking", giveWay: "a", rule: "COLREG pravilo 13" };
+		return { situation: "overtaking", giveWay: "a", rule: 13 };
 	}
 
 	if (isAbaftTheBeam(relativeBearing(a, b))) {
-		return { situation: "overtaking", giveWay: "b", rule: "COLREG pravilo 13" };
+		return { situation: "overtaking", giveWay: "b", rule: 13 };
 	}
 
 	if (a.kind !== b.kind) {
 		return {
 			situation: "power-vs-sail",
 			giveWay: a.kind === "power" ? "a" : "b",
-			rule: "COLREG pravilo 18",
+			rule: 18,
 		};
 	}
 
@@ -86,7 +87,7 @@ export function classifySituation(
 			return {
 				situation: "sail-opposite-tacks",
 				giveWay: tackA === "port" ? "a" : "b",
-				rule: "COLREG pravilo 12",
+				rule: 12,
 			};
 		}
 
@@ -94,7 +95,7 @@ export function classifySituation(
 			situation: "sail-same-tack",
 			giveWay:
 				windwardness(a, windFrom) > windwardness(b, windFrom) ? "a" : "b",
-			rule: "COLREG pravilo 12",
+			rule: 12,
 		};
 	}
 
@@ -102,12 +103,12 @@ export function classifySituation(
 	const aheadOfB = Math.min(relativeBearing(b, a), 360 - relativeBearing(b, a));
 
 	if (aheadOfA <= HEAD_ON_TOLERANCE && aheadOfB <= HEAD_ON_TOLERANCE) {
-		return { situation: "head-on", giveWay: "both", rule: "COLREG pravilo 14" };
+		return { situation: "head-on", giveWay: "both", rule: 14 };
 	}
 
 	return {
 		situation: "crossing",
 		giveWay: relativeBearing(a, b) < 180 ? "a" : "b",
-		rule: "COLREG pravilo 15",
+		rule: 15,
 	};
 }

@@ -1,0 +1,82 @@
+{
+	"modeLabel": "Vrsta motora",
+	"modes": {
+		"four-stroke": "Četverotaktni benzinski",
+		"two-stroke": "Dvotaktni",
+		"diesel": "Dizel"
+	},
+	"strokeNames": {
+		"intake": "Usis",
+		"compression": "Kompresija",
+		"power": "Ekspanzija (radni takt)",
+		"exhaust": "Ispuh",
+		"twoStrokeCompression": "1. takt: izmjena medija i kompresija",
+		"twoStrokePower": "2. takt: izgaranje i ekspanzija"
+	},
+	"strokeTexts": {
+		"petrolIntake": "Klip ide dolje, usisni ventil je otvoren i u cilindar ulazi smjesa goriva i zraka.",
+		"petrolCompression": "Klip ide gore, oba ventila su zatvorena i smjesa se sabija.",
+		"petrolPower": "Svjećica pali smjesu, plinovi se šire i guraju klip dolje. Samo ovaj takt daje rad.",
+		"exhaust": "Klip ide gore, ispušni ventil je otvoren i izgoreni plinovi izlaze.",
+		"dieselIntake": "Klip ide dolje i usisava samo zrak. Dizel nema rasplinjač ni svjećicu.",
+		"dieselCompression": "Klip sabija zrak toliko da se zagrije na oko 700 °C.",
+		"dieselPower": "Rasprskač ubrizga gorivo u vrući zrak, gorivo se samo zapali i gura klip dolje.",
+		"twoStrokeCompression": "Klip ide gore. Iznad njega sabija smjesu, a ispod njega u kućište ulazi nova smjesa.",
+		"twoStrokePower": "Svjećica pali smjesu i klip ide dolje. Pri dnu se otvaraju kanali: izgoreni plinovi izlaze, a nova smjesa ulazi iz kućišta. Nema ventila."
+	},
+	"strokeLabel": "{name}: {text}",
+	"cylinderLabel": "Presjek cilindra; strelica pokazuje kamo ide klip.",
+	"reveal": "Pokaži koji je takt",
+	"twoStrokeNote": "Dva takta u jednom okretaju radilice.",
+	"fourStrokeNote": "Četiri takta u dva okretaja radilice.",
+	"cylinder": {
+		"intake": "usis",
+		"exhaust": "ispuh",
+		"injector": "rasprskač",
+		"sparkPlug": "svjećica"
+	},
+	"panel": {
+		"situationLabel": "Situacija",
+		"footnote": "Zeleno područje je normalno prema uputama proizvođača. Točne vrijednosti ovise o motoru, a za ispit je korisno znati što koji instrument pokazuje i što znači nagla promjena.",
+		"gaugeState": "{name}: {state, select, normal {u normalnom području} other {izvan normalnog područja}}"
+	},
+	"gauges": {
+		"oil": {
+			"name": "Tlak ulja (manometar)",
+			"unit": "bar"
+		},
+		"temperature": {
+			"name": "Temperatura (termometar)",
+			"unit": "°C"
+		},
+		"rpm": {
+			"name": "Okretaji (brojač)",
+			"unit": "o/min"
+		},
+		"voltage": {
+			"name": "Napon (voltmetar)",
+			"unit": "V"
+		},
+		"fuel": {
+			"name": "Gorivo (nivokaz)"
+		}
+	},
+	"situations": {
+		"normal": {
+			"label": "Sve normalno",
+			"text": "Sve kazaljke su u zelenom. Motor pratiš i sluhom, vidom (dim, kontrolni mlaz vode) i opipom izlazne vode."
+		},
+		"overheating": {
+			"label": "Pregrijavanje",
+			"text": "Temperatura raste. Smanji gas na prazni hod i pogledaj kontrolni mlaz. Ako vode nema, ugasi motor i provjeri usis morske vode i impeler."
+		},
+		"oil-pressure": {
+			"label": "Pad tlaka ulja",
+			"text": "Nagli pad tlaka ulja: motor odmah ugasi, inače se može oštetiti. Provjeri razinu ulja šipkom."
+		},
+		"charging": {
+			"label": "Napon pada",
+			"text": "Akumulator se ne puni. Štedi struju (VHF ti treba za pomoć) i kad je sigurno provjeri spojeve i remen."
+		}
+	}
+}

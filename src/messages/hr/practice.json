@@ -1,0 +1,142 @@
+{
+	"title": "Vježba",
+	"backToPractice": "Natrag na vježbu",
+	"quickSet": "Brza serija, 10 pitanja",
+	"questionCount": "{count, plural, one {{count} pitanje} few {{count} pitanja} other {{count} pitanja}}",
+	"modes": {
+		"byArea": {
+			"title": "Po područjima",
+			"description": "Odaberi jedno područje i vježbaj samo njega.",
+			"empty": "Za tvoju kategoriju još nema pitanja."
+		},
+		"mixed": {
+			"title": "Sve mješovito",
+			"description": "Pitanja iz svih područja, izmiješana.",
+			"empty": "Za tvoju kategoriju još nema pitanja."
+		},
+		"wrong": {
+			"title": "Pogrešni odgovori",
+			"description": "Pitanja u kojima je bilo pogrešaka. Nestaju kad ih točno riješiš u dvije različite serije.",
+			"empty": "Još nema pogrešnih odgovora. Kad negdje pogriješiš, pitanje čeka ovdje."
+		},
+		"weak": {
+			"title": "Slaba područja",
+			"description": "Područja ispod 70 % točnih, s barem 5 odgovora.",
+			"empty": "Nijedno područje nije ispod 70 %. Ovdje se pojave kad ih bude."
+		},
+		"flagged": {
+			"title": "Označena pitanja",
+			"description": "Pitanja označena zastavicom za kasnije.",
+			"empty": "Nema označenih pitanja. Zastavicom u seriji spremiš pitanje za kasnije."
+		},
+		"due": {
+			"title": "Za ponoviti danas",
+			"description": "Pogrešna pitanja dolaze odmah, točna nakon 2 pa nakon 6 dana.",
+			"empty": "Danas nema ništa za ponoviti. Pitanja se ovdje vrate kad dođe njihov dan."
+		}
+	},
+	"hub": {
+		"intro": "{count, plural, one {{count} pitanje} few {{count} pitanja} other {{count} pitanja}} za kategoriju {level}. Svaki odgovor ide u tvoju procjenu spremnosti.",
+		"areaCount": "{count} područja",
+		"modesHeading": "NAČINI VJEŽBE",
+		"oralHeading": "USMENI ISPIT"
+	},
+	"quickStart": {
+		"eyebrow": "BRZI POČETAK",
+		"description": "Izmiješana pitanja iz svih područja, s objašnjenjem nakon svakog odgovora.",
+		"due": "Danas te čeka i {count} za ponoviti.",
+		"start": "Kreni"
+	},
+	"oralCard": {
+		"description": "Pravi ispit je usmeni. {total, plural, one {{total} kartica} few {{total} kartice} other {{total} kartica}}: odgovori naglas, pa otkrij odgovor.",
+		"due": "Za ponoviti: {count}."
+	},
+	"modeSheet": {
+		"area": "Područje",
+		"lengthLegend": "Koliko pitanja",
+		"all": "Sva",
+		"allCount": "Sva ({count})",
+		"levelLegend": "Pitanja za",
+		"levelB": "Kategoriju B",
+		"levelAOnly": "Samo A",
+		"levelANote": "Učiš za kategoriju A, pa dobivaš samo pitanja za A.",
+		"endFeedback": "Odgovori na kraju serije",
+		"endFeedbackDescription": "Točno i netočno vidiš tek na kraju, kao na našem probnom ispitu.",
+		"start": "Kreni ({count, plural, one {{count} pitanje} few {{count} pitanja} other {{count} pitanja}})",
+		"pickArea": "Odaberi područje",
+		"noQuestions": "Nema pitanja"
+	},
+	"set": {
+		"close": "Zatvori seriju",
+		"check": "Provjeri",
+		"finish": "Završi seriju",
+		"next": "Dalje",
+		"seeResult": "Pogledaj rezultat",
+		"questionPosition": "Pitanje {current} od {total}",
+		"questionItem": "Pitanje",
+		"flag": "Označi za kasnije",
+		"flagged": "Označeno za kasnije",
+		"progress": "Napredak serije",
+		"emptyTitle": "Ovdje sad nema pitanja"
+	},
+	"leaveSheet": {
+		"title": "Prekinuti seriju?",
+		"description": "Već spremljeno: {count, plural, one {{count} odgovor} few {{count} odgovora} other {{count} odgovora}}. Ako izađeš, rezultat serije nećeš vidjeti.",
+		"stay": "Nastavi seriju",
+		"leave": "Izađi"
+	},
+	"end": {
+		"heading": "KRAJ SERIJE",
+		"percentCorrect": "{percent} % točnih",
+		"verdictGreat": "Odlično, samo tako nastavi.",
+		"verdictGood": "Dobro ide. Pogledaj pogreške dok su svježe.",
+		"verdictReview": "Pogledaj pogreške, pa pročitaj lekcije koje ih objašnjavaju.",
+		"hideMistakes": "Sakrij pogreške",
+		"showMistakes": "Pogledaj pogreške ({count})",
+		"again": "Još 10",
+		"byArea": "PO PODRUČJIMA",
+		"mistakesLabel": "Pogreške iz serije",
+		"mistakePosition": "POGREŠKA {current} OD {total}"
+	},
+	"decks": {
+		"recurring": "Redovito na ispitu",
+		"all": "Sve kartice"
+	},
+	"oral": {
+		"title": "Usmeni ispit",
+		"intro": "Na ispitu ti pitanja postavlja tročlano povjerenstvo, a ti odgovaraš naglas. Pročitaj pitanje, odgovori, pa otkrij odgovor i reci znaš li ga.",
+		"asAskedTitle": "Samo izvorna pitanja",
+		"asAskedDescription": "Skriva pitanja koja smo preformulirali iz naslova tema i ostavlja ona koja su već pitanja.",
+		"statsTotal": "{count, plural, one {{count} kartica} few {{count} kartice} other {{count} kartica}}",
+		"statsDue": "{count} za ponoviti",
+		"statsNew": "{count, plural, one {{count} nova} few {{count} nove} other {{count} novih}}",
+		"statsUnknown": "{count, plural, one {{count} nepoznata} few {{count} nepoznate} other {{count} nepoznatih}}"
+	},
+	"cards": {
+		"levelCommon": "A i B",
+		"levelA": "Kategorija A",
+		"levelB": "Kategorija B",
+		"answerAloud": "Odgovori naglas, pa otkrij.",
+		"answer": "ODGOVOR",
+		"correction": "Ispravak",
+		"emptyAsAsked": "U ovom predmetu nema izvornih pitanja. Isključi prekidač na popisu kartica.",
+		"emptyLevel": "U ovom predmetu nema kartica za tvoju kategoriju. Odaberi drugi predmet na popisu kartica.",
+		"back": "Natrag na kartice",
+		"close": "Zatvori kartice",
+		"item": "Kartica",
+		"position": "Kartica {current} od {total}",
+		"reveal": "Prikaži odgovor",
+		"known": "Znam",
+		"unknown": "Ne znam"
+	},
+	"summary": {
+		"firstRound": "KRAJ KRUGA",
+		"laterRound": "KRAJ {round}. KRUGA",
+		"allKnown": "Sve znaš za sada",
+		"remaining": "Još {count, plural, one {{count} kartica} few {{count} kartice} other {{count} kartica}} za ponoviti",
+		"allKnownNote": "Kartica koju znaš vraća se za 2 dana, a kad je opet znaš, za 6 dana. Ponavljanje prije roka ne mijenja razmak.",
+		"missedNote": "Nepoznate kartice ponovi odmah, dok je odgovor svjež. Vraćaju se svaki put kad otvoriš kartice, dok ih ne znaš.",
+		"repeat": "Ponovi {count, plural, one {{count} karticu} few {{count} kartice} other {{count} kartica}}",
+		"toQuestions": "Na vježbu pitanja"
+	}
+}

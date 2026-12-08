@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
+import { useTranslations } from "use-intl";
 import { isCorrectSelection } from "@/components/custom/question/grade-answer";
 import QuestionView from "@/components/custom/question/question-view";
 import type { IQuestion } from "@/content/types";
@@ -17,12 +18,6 @@ interface IExamReviewProps {
 
 type ReviewStatus = "correct" | "wrong" | "empty";
 
-const STATUS_TEXT: Record<ReviewStatus, string> = {
-	correct: "Točno",
-	wrong: "Netočno",
-	empty: "Bez odgovora",
-};
-
 function ignoreChange() {}
 
 // The grade saved at hand-in is the record, so the review matches the score even after a question is reworded; older sessions are graded again.
@@ -38,6 +33,7 @@ function wasCorrect(
 
 /** Every exam question with the learner's answer, the right one and the explanation. */
 export default function ExamReview({ session, filter }: IExamReviewProps) {
+	const t = useTranslations("exam.result.review");
 	const answers = session.answers ?? {};
 
 	const blocks = examBlocks(course, session.level, session.questionIds).map(
@@ -66,8 +62,8 @@ export default function ExamReview({ session, filter }: IExamReviewProps) {
 	const mistakes = all.filter((item) => item.status !== "correct").length;
 
 	const tabs: { value: ReviewFilter; label: string }[] = [
-		{ value: "pogreske", label: `Pogreške (${mistakes})` },
-		{ value: "sva", label: `Sva pitanja (${all.length})` },
+		{ value: "pogreske", label: t("mistakesTab", { count: mistakes }) },
+		{ value: "sva", label: t("allTab", { count: all.length }) },
 	];
 
 	return (
@@ -78,12 +74,12 @@ export default function ExamReview({ session, filter }: IExamReviewProps) {
 				className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 font-semibold text-ocean hover:bg-accent dark:text-[#4cc2ff]"
 			>
 				<ChevronLeft className="size-5" aria-hidden="true" />
-				Rezultat
+				{t("back")}
 			</Link>
 
-			<h1 className="mt-2 font-serif text-3xl leading-tight">Pregled ispita</h1>
+			<h1 className="mt-2 font-serif text-3xl leading-tight">{t("title")}</h1>
 
-			<nav aria-label="Što prikazati" className="mt-4 flex flex-wrap gap-2">
+			<nav aria-label={t("tabsLabel")} className="mt-4 flex flex-wrap gap-2">
 				{tabs.map((tab) => (
 					<Link
 						key={tab.value}
@@ -106,7 +102,7 @@ export default function ExamReview({ session, filter }: IExamReviewProps) {
 
 			{filter === "pogreske" && mistakes === 0 && (
 				<p className="mt-8 rounded-[0.8rem] border border-border bg-card p-4 text-[1rem]">
-					Nema pogrešaka. Svako pitanje je točno.
+					{t("noMistakes")}
 				</p>
 			)}
 
@@ -133,10 +129,12 @@ export default function ExamReview({ session, filter }: IExamReviewProps) {
 										className="rounded-[0.9rem] border border-border bg-card p-4"
 									>
 										<p className="mb-3 flex items-center justify-between gap-3 font-mono text-[0.78rem] font-semibold tracking-[0.12em] text-muted-foreground">
-											<span>PITANJE {item.number}</span>
+											<span>
+												{t("questionNumber", { number: item.number })}
+											</span>
 											{item.status === "empty" && (
 												<span className="rounded-full bg-muted px-2.5 py-0.5 tracking-normal">
-													{STATUS_TEXT.empty}
+													{t("status.empty")}
 												</span>
 											)}
 										</p>

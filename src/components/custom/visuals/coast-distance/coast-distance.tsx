@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	DEFAULT_LENGTH,
 	LENGTH_RANGE,
@@ -36,16 +37,13 @@ export default function CoastDistance({
 	length = DEFAULT_LENGTH,
 	hideAnswer = false,
 }: ICoastDistanceProps) {
+	const t = useTranslations("visuals.coast-distance");
 	const [value, setValue] = useState(length);
 	const distance = minDistance(value);
 
 	if (hideAnswer) {
 		return (
-			<CoastScene
-				length={length}
-				showLabels={false}
-				label="Odozgo: obala na vrhu, a ispod nje u moru tri crte udaljenosti od obale i brodica"
-			/>
+			<CoastScene length={length} showLabels={false} label={t("hiddenLabel")} />
 		);
 	}
 
@@ -58,33 +56,26 @@ export default function CoastDistance({
 					length={value}
 					minDistance={distance}
 					showLabels
-					label={`Odozgo: plovilo od ${value} m drži najmanje ${distance} m od obale, do ${SPEED_ZONE_M} m od obale plovi najviše ${SPEED_LIMIT_KN} čvorova, a glisira samo dalje od ${SPEED_ZONE_M} m`}
+					label={t("sceneLabel", {
+						length: value,
+						distance,
+						zone: SPEED_ZONE_M,
+						limit: SPEED_LIMIT_KN,
+					})}
 				/>
 
 				<StatusBox className="space-y-3 text-[0.9rem] leading-relaxed">
 					<p className="font-serif text-lg">
-						Plovilo {lengthClass(value)}: najmanje {distance} m od obale
+						{t("heading", { size: lengthClass(value), distance })}
 					</p>
 					<ul className="list-disc space-y-1 pl-5">
 						<li>
-							Do {SPEED_ZONE_M} m od obale najviše {SPEED_LIMIT_KN} čvorova, ako
-							nije drukčije propisano (čl. 50. st. 1).
+							{t("speedRule", { zone: SPEED_ZONE_M, limit: SPEED_LIMIT_KN })}
 						</li>
-						<li>
-							Glisiranje samo dalje od {SPEED_ZONE_M} m, gdje nije zabranjeno.
-						</li>
-						<li>
-							Bliže smiješ samo radi uplovljavanja u luku ili isplovljavanja iz
-							nje, sidrenja ili pristajanja, ili ako to zahtijeva oblik plovnog
-							puta, uz toliko malu brzinu da možeš brzo skrenuti ili stati.
-						</li>
+						<li>{t("planingRule", { zone: SPEED_ZONE_M })}</li>
+						<li>{t("exceptionRule")}</li>
 					</ul>
-					<p className="text-[0.8rem] text-ink/70">
-						Sve se mjeri od obale. Ograda kupališta, sidrenje i privez imaju
-						druge mjere, vidi tablicu i tekst lekcije. Brodica na crtežu nije u
-						mjerilu. Izvor: Pravilnik o sigurnosti pomorske plovidbe (NN 52/25,
-						izmjena NN 40/26).
-					</p>
+					<p className="text-[0.8rem] text-ink/70">{t("footnote")}</p>
 				</StatusBox>
 			</div>
 		</div>

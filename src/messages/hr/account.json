@@ -1,0 +1,37 @@
+{
+	"title": "Račun",
+	"identity": {
+		"label": "Prijavljeni račun",
+		"description": "Prijava je preko Googlea. Napredak se sprema na tvoj račun i vidiš ga na svakom uređaju na kojem se prijaviš."
+	},
+	"signOut": {
+		"title": "Odjava",
+		"description": "Napredak ostaje na računu i u ovom pregledniku.",
+		"button": "Odjavi se"
+	},
+	"preparation": {
+		"title": "Priprema",
+		"description": "Kategorija, datum ispita, vozačka dozvola i ured spremaju se na račun."
+	},
+	"deletion": {
+		"title": "Brisanje računa",
+		"description": "Brisanje uklanja vezu s Googleom i tvoje osobne podatke. Što točno brišemo piše u <link>pravilima privatnosti</link>."
+	},
+	"deleteDialog": {
+		"trigger": "Obriši račun",
+		"title": "Obrisati račun?",
+		"whatGoes": "Brišemo vezu s Googleom (ID računa i ključeve za prijavu), sve tvoje prijave na drugim uređajima, kategoriju i datum ispita. Ime, e-mail i sliku zamjenjujemo anonimnim podacima. To se ne može poništiti.",
+		"whatStays": "Odgovori, lekcije i ispiti ostaju u bazi bez veze s tobom, kao statistika o tome koja su pitanja teška.",
+		"clearBrowser": "Obriši i napredak u ovom pregledniku",
+		"failed": "Brisanje nije uspjelo. Provjeri vezu i pokušaj ponovno.",
+		"cancel": "Odustani",
+		"confirm": "Obriši račun",
+		"pending": "Brišemo račun",
+		"deleted": "Račun je obrisan."
+	},
+	"sync": {
+		"firstMerge": "Prenijeli smo {count, plural, one {{count} odgovor} few {{count} odgovora} other {{count} odgovora}} na tvoj račun.",
+		"failing": "Napredak trenutačno ne stiže na račun",
+		"failingDescription": "Čuva se u ovom pregledniku i šaljemo ga čim veza proradi."
+	}
+}

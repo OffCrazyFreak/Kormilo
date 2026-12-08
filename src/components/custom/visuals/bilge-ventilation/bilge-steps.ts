@@ -1,33 +1,12 @@
 interface IBilgeStep {
-	label: string;
-	text: string;
+	id: "vapour" | "blower" | "start";
 	blowerOn: boolean;
 	vapour: boolean;
 	engineMayStart: boolean;
 }
 
 export const BILGE_STEPS: readonly IBilgeStep[] = [
-	{
-		label: "Pare dolje",
-		text: "Benzinske pare su teže od zraka i skupljaju se na dnu. Iskra pri paljenju može ih zapaliti.",
-		blowerOn: false,
-		vapour: true,
-		engineMayStart: false,
-	},
-	{
-		label: "Ventilator radi",
-		text: "Provjetri prostor ventilatorom (puhalom). Pare s dna odlaze van.",
-		blowerOn: true,
-		vapour: false,
-		engineMayStart: false,
-	},
-	{
-		label: "Pali motor",
-		text: "Tek kad je prostor provjetren, upali motor. Ugradnja mora biti takva da se motor ne može pokrenuti prije provjetravanja.",
-		blowerOn: true,
-		vapour: false,
-		engineMayStart: true,
-	},
+	{ id: "vapour", blowerOn: false, vapour: true, engineMayStart: false },
+	{ id: "blower", blowerOn: true, vapour: false, engineMayStart: false },
+	{ id: "start", blowerOn: true, vapour: false, engineMayStart: true },
 ];
-
-export const BILGE_NOTE = "Vrijedi za benzinski motor u zatvorenom prostoru.";

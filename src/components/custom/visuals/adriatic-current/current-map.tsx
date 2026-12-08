@@ -1,5 +1,6 @@
 import { useReducedMotion } from "motion/react";
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import {
 	CURRENT_LEGS,
 	type ICurrentLeg,
@@ -22,6 +23,7 @@ export default function CurrentMap({
 	active,
 	showNames,
 }: ICurrentMapProps) {
+	const t = useTranslations("visuals.adriatic-current");
 	const ids = useId();
 	const reduce = useReducedMotion();
 	const frameId = `${ids}-frame`;
@@ -115,13 +117,13 @@ export default function CurrentMap({
 					fontFamily="var(--font-serif)"
 				>
 					<text x="270" y="166" fontWeight="600">
-						Hrvatska
+						{t("croatia")}
 					</text>
 					<text x="26" y="206" fontWeight="600">
-						Italija
+						{t("italy")}
 					</text>
 					<text x="248" y="326" textAnchor="end" fontWeight="600">
-						Otrantska vrata
+						{t("otranto")}
 					</text>
 				</g>
 			)}

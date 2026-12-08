@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import QuestionView from "@/components/custom/question/question-view";
 import type { IQuestion } from "@/content/types";
 import type { ISessionAnswer } from "@/lib/practice/practice-session";
@@ -13,10 +14,11 @@ export default function MistakesReview({
 	questions,
 	answers,
 }: IMistakesReviewProps) {
+	const t = useTranslations("practice");
 	const wrong = answers.filter((answer) => !answer.correct);
 
 	return (
-		<ol aria-label="Pogreške iz serije" className="mt-8 space-y-8">
+		<ol aria-label={t("end.mistakesLabel")} className="mt-8 space-y-8">
 			{wrong.map((answer, position) => {
 				const question = questions.find((q) => q.id === answer.questionId);
 
@@ -26,7 +28,10 @@ export default function MistakesReview({
 						className="rounded-[0.9rem] border border-border bg-card p-4"
 					>
 						<p className="mb-3 font-mono text-[0.74rem] tracking-[0.16em] text-muted-foreground">
-							POGREŠKA {position + 1} OD {wrong.length}
+							{t("end.mistakePosition", {
+								current: position + 1,
+								total: wrong.length,
+							})}
 						</p>
 						<QuestionView
 							question={question}

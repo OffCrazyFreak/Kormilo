@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	formatClock,
 	type IRuleExample,
@@ -18,6 +19,7 @@ interface IRuleModeProps {
 
 /** The learner moves the boat along its course and records the 45 and 90 degree readings. */
 export default function RuleMode({ example }: IRuleModeProps) {
+	const t = useTranslations("visuals.bearing-fix.rule");
 	const [minute, setMinute] = useState(-MINUTES_BEFORE);
 	const max = example.runMinutes + MINUTES_AFTER;
 
@@ -38,7 +40,7 @@ export default function RuleMode({ example }: IRuleModeProps) {
 				/>
 				<label className="block space-y-1">
 					<span className="flex justify-between text-[0.85rem] text-ink/80">
-						<span>Pomakni brodicu</span>
+						<span>{t("moveBoat")}</span>
 						<span className="font-mono font-semibold text-ink">
 							{formatClock(example.startMinutes + minute)}
 						</span>

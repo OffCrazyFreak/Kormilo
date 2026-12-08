@@ -1,4 +1,5 @@
 import { CarFront } from "lucide-react";
+import { useTranslations } from "use-intl";
 import useLessonExempt from "@/features/learn/hooks/use-lesson-exempt";
 
 interface IExemptLessonNoteProps {
@@ -9,7 +10,10 @@ interface IExemptLessonNoteProps {
 export default function ExemptLessonNote({
 	lessonSlug,
 }: IExemptLessonNoteProps) {
-	if (!useLessonExempt(lessonSlug)) {
+	const t = useTranslations("learn");
+	const exempt = useLessonExempt(lessonSlug);
+
+	if (!exempt) {
 		return null;
 	}
 
@@ -19,10 +23,7 @@ export default function ExemptLessonNote({
 				className="mt-1 size-5 shrink-0 text-emerald-700 dark:text-emerald-300"
 				aria-hidden="true"
 			/>
-			<span>
-				Imaš vozačku dozvolu, pa prvu pomoć ne polažeš na ispitu. Ovu lekciju
-				možeš preskočiti, a ostaje otvorena ako je želiš pročitati.
-			</span>
+			<span>{t("exemptNote")}</span>
 		</p>
 	);
 }

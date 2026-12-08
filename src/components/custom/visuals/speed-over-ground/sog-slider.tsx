@@ -1,5 +1,5 @@
 import type { INumberRange } from "@/components/custom/visuals/shared/visual-props";
-import { formatKnots } from "@/components/custom/visuals/speed-over-ground/sog-math";
+import { useFormatKnots } from "@/components/custom/visuals/speed-over-ground/use-format-knots";
 
 interface ISogSliderProps {
 	label: string;
@@ -14,6 +14,8 @@ export default function SogSlider({
 	range,
 	onChange,
 }: ISogSliderProps) {
+	const formatKnots = useFormatKnots();
+
 	return (
 		<label className="block space-y-1">
 			<span className="flex justify-between text-[0.85rem] text-ink/80">

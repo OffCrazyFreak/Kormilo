@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import GoogleIcon from "@/components/custom/icons/google-icon";
 import { Button } from "@/components/ui/button";
 import signInWithGoogle from "@/lib/auth/sign-in-with-google";
@@ -16,12 +17,13 @@ export default function GoogleSignInButton({
 	returnTo,
 }: IGoogleSignInButtonProps) {
 	const { googleSignIn } = useAuthStatus();
+	const t = useTranslations("auth");
+	const tCommon = useTranslations("common");
 
 	if (!googleSignIn) {
 		return (
 			<p className={cn("text-[0.9rem] text-muted-foreground", className)}>
-				Prijava trenutačno nije uključena, pa se napredak sprema samo u ovom
-				pregledniku.
+				{t("signInOff")}
 			</p>
 		);
 	}
@@ -33,7 +35,7 @@ export default function GoogleSignInButton({
 			className={cn("h-12 gap-2 rounded-full px-6 font-semibold", className)}
 		>
 			<GoogleIcon className="size-4" />
-			Prijava Googleom
+			{tCommon("signInWithGoogle")}
 		</Button>
 	);
 }

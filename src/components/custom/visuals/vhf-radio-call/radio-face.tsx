@@ -1,4 +1,5 @@
 import { ChevronDown, ChevronUp, Mic, Sun } from "lucide-react";
+import { useTranslations } from "use-intl";
 import type { ControlId } from "@/components/custom/visuals/vhf-radio-call/radio-controls";
 import RadioKey from "@/components/custom/visuals/vhf-radio-call/radio-key";
 import { cn } from "@/lib/utils";
@@ -42,6 +43,8 @@ export default function RadioFace({
 	onControl,
 	onChange,
 }: IRadioFaceProps) {
+	const t = useTranslations("visuals.vhf-radio-call.radio");
+
 	function set(patch: Partial<IRadioState>, control: ControlId) {
 		onChange({ ...state, ...patch });
 		onControl(control);
@@ -69,7 +72,7 @@ export default function RadioFace({
 							className="text-5xl leading-none font-bold tabular-nums"
 							aria-live="polite"
 						>
-							<span className="sr-only">Kanal </span>
+							<span className="sr-only">{t("channelPrefix")}</span>
 							{String(state.channel).padStart(2, "0")}
 						</p>
 						<p
@@ -78,19 +81,19 @@ export default function RadioFace({
 								state.transmitting ? "bg-[#e0322b] text-white" : "opacity-30",
 							)}
 						>
-							TX
+							{t("transmitIndicator")}
 						</p>
 					</>
 				) : (
 					<p className="w-full py-3 text-center text-[0.8rem] text-[#eaf3ff]/60">
-						Uređaj je ugašen
+						{t("off")}
 					</p>
 				)}
 			</div>
 
 			<div className="mt-3 grid grid-cols-4 gap-2">
 				<RadioKey
-					label="VOL"
+					label={t("volumeKey")}
 					active={highlight === "volume"}
 					pressed={state.on}
 					onClick={() => set({ on: !state.on, channel: 16 }, "volume")}
@@ -98,7 +101,7 @@ export default function RadioFace({
 					{state.on ? "ON" : "OFF"}
 				</RadioKey>
 				<RadioKey
-					label="Kanal gore"
+					label={t("channelUp")}
 					active={highlight === "channel"}
 					onClick={() =>
 						set({ channel: stepChannel(state.channel, 1) }, "channel")
@@ -107,7 +110,7 @@ export default function RadioFace({
 					<ChevronUp className="size-5" aria-hidden />
 				</RadioKey>
 				<RadioKey
-					label="Kanal dolje"
+					label={t("channelDown")}
 					active={highlight === "channel"}
 					onClick={() =>
 						set({ channel: stepChannel(state.channel, -1) }, "channel")
@@ -133,15 +136,15 @@ export default function RadioFace({
 					1/25
 				</RadioKey>
 				<RadioKey
-					label="Dual watch"
+					label={t("dualWatch")}
 					active={highlight === "dual-watch"}
 					pressed={state.dualWatch}
 					onClick={() => set({ dualWatch: !state.dualWatch }, "dual-watch")}
 				>
-					DW
+					{t("dualWatchKey")}
 				</RadioKey>
 				<RadioKey
-					label="Dimmer"
+					label={t("dimmer")}
 					active={highlight === "dimmer"}
 					pressed={state.dim}
 					onClick={() => set({ dim: !state.dim }, "dimmer")}
@@ -149,12 +152,12 @@ export default function RadioFace({
 					<Sun className="size-4" aria-hidden />
 				</RadioKey>
 				<RadioKey
-					label="DISTRESS, digitalni poziv u pogibelji"
+					label={t("distressLabel")}
 					active={highlight === "distress"}
 					onClick={() => onControl("distress")}
 					className="border-2 border-dashed border-[#ff5a4a] bg-[#7a1d18] text-[0.62rem] text-white"
 				>
-					DISTRESS
+					{t("distressKey")}
 				</RadioKey>
 			</div>
 
@@ -165,7 +168,7 @@ export default function RadioFace({
 				)}
 			>
 				<label className="flex flex-1 items-center gap-2 text-[0.75rem]">
-					<span>SQL</span>
+					<span>{t("squelchShort")}</span>
 					<input
 						type="range"
 						min={0}
@@ -175,7 +178,7 @@ export default function RadioFace({
 							set({ squelch: Number(event.target.value) }, "squelch")
 						}
 						className="flex-1 accent-[#ffb43c]"
-						aria-label="Squelch"
+						aria-label={t("squelch")}
 					/>
 				</label>
 				<button
@@ -189,7 +192,7 @@ export default function RadioFace({
 						event.key === " " && set({ transmitting: true }, "ptt")
 					}
 					onKeyUp={() => onChange({ ...state, transmitting: false })}
-					aria-label="Tipka za govor, drži dok govoriš"
+					aria-label={t("talkKey")}
 					className={cn(
 						"inline-flex size-12 items-center justify-center rounded-full bg-[#3a4253] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 						highlight === "ptt" && "ring-2 ring-[#ffb43c]",

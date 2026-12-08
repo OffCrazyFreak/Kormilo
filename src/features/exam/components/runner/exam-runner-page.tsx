@@ -1,5 +1,6 @@
 import { Link, Navigate, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import course from "@/content/voditelj-brodice";
@@ -23,6 +24,8 @@ interface IMissingExamProps {
 }
 
 function MissingExam({ title, description, action }: IMissingExamProps) {
+	const t = useTranslations("exam.runner");
+
 	return (
 		<PageShell width="narrow">
 			<h1 className="font-serif text-3xl leading-tight">{title}</h1>
@@ -35,7 +38,7 @@ function MissingExam({ title, description, action }: IMissingExamProps) {
 					asChild
 					className="h-12 rounded-full px-6 text-[1rem] font-semibold"
 				>
-					<Link to="/ispit">Na probni ispit</Link>
+					<Link to="/ispit">{t("backToStart")}</Link>
 				</Button>
 				{action}
 			</div>
@@ -50,6 +53,7 @@ export default function ExamRunnerPage({
 	const navigate = useNavigate();
 	const { progress, ready, update } = useProgress();
 	const session = findExamSession(progress, sessionId);
+	const t = useTranslations("exam.runner");
 
 	if (!ready) {
 		return (
@@ -62,8 +66,8 @@ export default function ExamRunnerPage({
 	if (!session) {
 		return (
 			<MissingExam
-				title="Ovaj ispit ne postoji"
-				description="Ispit koji još traje sprema se samo u ovom pregledniku. Možda je započet na drugom uređaju ili je zamijenjen novim ispitom."
+				title={t("missing.title")}
+				description={t("missing.description")}
 			/>
 		);
 	}
@@ -87,8 +91,8 @@ export default function ExamRunnerPage({
 	) {
 		return (
 			<MissingExam
-				title="Ovaj ispit se više ne može nastaviti"
-				description="U međuvremenu smo promijenili pitanja, pa ovaj ispit više nije potpun. Odustani od njega i započni novi."
+				title={t("outdated.title")}
+				description={t("outdated.description")}
 				action={
 					<Button
 						type="button"
@@ -99,7 +103,7 @@ export default function ExamRunnerPage({
 						}}
 						className="h-12 rounded-full px-6 text-[1rem] font-semibold"
 					>
-						Odustani
+						{t("outdated.discard")}
 					</Button>
 				}
 			/>

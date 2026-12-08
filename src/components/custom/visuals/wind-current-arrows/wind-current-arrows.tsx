@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
@@ -6,10 +7,10 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 import StreamPanel from "@/components/custom/visuals/wind-current-arrows/stream-panel";
+import { useStreamText } from "@/components/custom/visuals/wind-current-arrows/use-stream-text";
 import {
 	DIRECTIONS,
 	type Direction,
-	describeStream,
 	type StreamKind,
 } from "@/components/custom/visuals/wind-current-arrows/wind-current-logic";
 
@@ -42,6 +43,8 @@ export default function WindCurrentArrows({
 	only,
 	hideAnswer = false,
 }: IWindCurrentArrowsProps) {
+	const t = useTranslations("visuals.wind-current-arrows");
+	const describeStream = useStreamText();
 	const [named, setNamed] = useState<Record<StreamKind, Direction>>({
 		wind,
 		current,
@@ -50,9 +53,7 @@ export default function WindCurrentArrows({
 
 	return (
 		<div className="space-y-4">
-			<p className="text-[0.9rem] text-ink/80">
-				Brodica plovi kursom 090° (prema istoku).
-			</p>
+			<p className="text-[0.9rem] text-ink/80">{t("course")}</p>
 
 			<div
 				className={
@@ -79,15 +80,14 @@ export default function WindCurrentArrows({
 
 						return (
 							<p key={kind}>
-								<span className="font-semibold">{stream.name}: </span>
+								<span className="font-semibold">
+									{t("nameLead", { name: stream.name })}
+								</span>
 								{stream.origin} {stream.effect}
 							</p>
 						);
 					})}
-					<p className="text-[0.8rem] text-ink/70">
-						Vjetar se imenuje po smjeru odakle puše, a struja po smjeru kamo
-						teče. Crvena strelica pokazuje kamo te gura.
-					</p>
+					<p className="text-[0.8rem] text-ink/70">{t("rule")}</p>
 				</StatusBox>
 			)}
 		</div>

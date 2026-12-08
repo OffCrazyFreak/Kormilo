@@ -1,4 +1,5 @@
 import { ChevronsUpDown } from "lucide-react";
+import { useTranslations } from "use-intl";
 import LevelSheet from "@/components/custom/app-shell/level-sheet";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import useProgress from "@/lib/progress/use-progress";
@@ -7,7 +8,10 @@ import useProgress from "@/lib/progress/use-progress";
 export default function SidebarLevelButton() {
 	const { progress, ready, level } = useProgress();
 	const chosen = ready && progress.targetLevel !== null;
-	const title = chosen ? `Kategorija ${level}` : "Odaberi kategoriju";
+	const t = useTranslations("appShell");
+	const title = chosen
+		? t("categoryName", { level })
+		: t("sidebar.chooseCategory");
 
 	return (
 		<SidebarMenuItem>
@@ -22,7 +26,9 @@ export default function SidebarLevelButton() {
 					<span className="grid flex-1 text-left leading-tight">
 						<span className="truncate font-semibold">{title}</span>
 						<span className="truncate text-xs text-sidebar-foreground/70">
-							{chosen ? "Promijeni kategoriju" : "Za koju učiš?"}
+							{chosen
+								? t("sidebar.changeCategory")
+								: t("sidebar.whichCategory")}
 						</span>
 					</span>
 					<ChevronsUpDown aria-hidden="true" className="ml-auto" />

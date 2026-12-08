@@ -1,3 +1,4 @@
+import type { useTranslations } from "use-intl";
 import type { LessonBlock } from "@/content/types";
 
 const SUMMARY_LENGTH = 90;
@@ -21,7 +22,10 @@ function shorten(text: string): string {
 }
 
 /** One line that tells an A learner what a collapsed B block is about. */
-export function blockSummary(block: LessonBlock): string {
+export function blockSummary(
+	block: LessonBlock,
+	t: ReturnType<typeof useTranslations<"learn.blocks">>,
+): string {
 	switch (block.type) {
 		case "text":
 		case "warning":
@@ -30,12 +34,12 @@ export function blockSummary(block: LessonBlock): string {
 		case "example":
 			return shorten(block.title ?? firstLine(block.markdown));
 		case "remember":
-			return shorten(block.title ?? block.items[0] ?? "Zapamti");
+			return shorten(block.title ?? block.items[0] ?? t("remember"));
 		case "table":
-			return shorten(block.caption ?? "Tablica");
+			return shorten(block.caption ?? t("table"));
 		case "visual":
-			return shorten(block.caption ?? "Interaktivni prikaz");
+			return shorten(block.caption ?? t("visual"));
 		case "check":
-			return "Pitanje za provjeru";
+			return t("check");
 	}
 }

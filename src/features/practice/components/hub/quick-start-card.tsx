@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Zap } from "lucide-react";
+import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
 
 interface IQuickStartCardProps {
@@ -7,6 +8,8 @@ interface IQuickStartCardProps {
 }
 
 export default function QuickStartCard({ dueCount }: IQuickStartCardProps) {
+	const t = useTranslations("practice");
+
 	return (
 		<section
 			aria-labelledby="quick-start-title"
@@ -14,18 +17,17 @@ export default function QuickStartCard({ dueCount }: IQuickStartCardProps) {
 		>
 			<p className="flex items-center gap-2 font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
 				<Zap className="size-4" aria-hidden="true" />
-				BRZI POČETAK
+				{t("quickStart.eyebrow")}
 			</p>
 			<h2
 				id="quick-start-title"
 				className="mt-2 font-serif text-2xl leading-tight text-white sm:text-[1.7rem]"
 			>
-				Brza serija, 10 pitanja
+				{t("quickSet")}
 			</h2>
 			<p className="mt-2 max-w-md text-[0.95rem] leading-relaxed text-[#eaf3ff]/80">
-				Izmiješana pitanja iz svih područja, s objašnjenjem nakon svakog
-				odgovora.
-				{dueCount > 0 && ` Danas te čeka i ${dueCount} za ponoviti.`}
+				{t("quickStart.description")}
+				{dueCount > 0 && ` ${t("quickStart.due", { count: dueCount })}`}
 			</p>
 
 			<Button
@@ -33,7 +35,7 @@ export default function QuickStartCard({ dueCount }: IQuickStartCardProps) {
 				className="mt-4 h-12 rounded-full bg-[#00aef3] px-6 text-[1rem] font-semibold text-[#002c78] hover:bg-[#4cc2ff]"
 			>
 				<Link to="/vjezba/serija" search={{ mode: "mjesovito", length: 10 }}>
-					Kreni
+					{t("quickStart.start")}
 					<ArrowRight className="size-4" aria-hidden="true" />
 				</Link>
 			</Button>

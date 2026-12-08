@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import ChannelChip from "@/components/custom/visuals/vhf-channels/channel-chip";
 import {
 	LOWER_ROWS,
@@ -37,10 +38,12 @@ export default function ChannelStrip({
 	selected,
 	onSelect,
 }: IChannelStripProps) {
+	const t = useTranslations("visuals.vhf-channels.strip");
+
 	return (
 		<div className="space-y-3">
 			<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
-				Kanali 1 do 28
+				{t("lower")}
 			</p>
 			<Rows rows={LOWER_ROWS} selected={selected} onSelect={onSelect} />
 
@@ -51,11 +54,11 @@ export default function ChannelStrip({
 						"repeating-linear-gradient(135deg, rgba(0,44,120,0.08) 0 6px, transparent 6px 12px)",
 				}}
 			>
-				Kanala 29 do 59 nema
+				{t("gap")}
 			</div>
 
 			<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
-				Kanali 60 do 88
+				{t("upper")}
 			</p>
 			<Rows rows={UPPER_ROWS} selected={selected} onSelect={onSelect} />
 		</div>

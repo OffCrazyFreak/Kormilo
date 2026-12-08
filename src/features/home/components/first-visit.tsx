@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { useTranslations } from "use-intl";
 import LevelSheet from "@/components/custom/app-shell/level-sheet";
 import { Button } from "@/components/ui/button";
 import type { ILesson } from "@/content/types";
@@ -9,6 +10,8 @@ interface IFirstVisitProps {
 }
 
 export default function FirstVisit({ intro }: IFirstVisitProps) {
+	const t = useTranslations("home.firstVisit");
+
 	return (
 		<section
 			aria-labelledby="first-visit-title"
@@ -20,17 +23,16 @@ export default function FirstVisit({ intro }: IFirstVisitProps) {
 			/>
 
 			<p className="relative font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
-				ZA POČETAK
+				{t("eyebrow")}
 			</p>
 			<h1
 				id="first-visit-title"
 				className="relative mt-3 max-w-md font-serif text-[2rem] leading-tight text-white sm:text-4xl"
 			>
-				Kreni od prve lekcije
+				{t("title")}
 			</h1>
 			<p className="relative mt-3 max-w-md text-[1rem] leading-relaxed text-[#eaf3ff]/85">
-				Za {intro.minutes} minuta saznaš koja ti kategorija treba, gdje se
-				prijaviti, što ponijeti i kako izgleda usmeni ispit.
+				{t("description", { minutes: intro.minutes })}
 			</p>
 
 			<div className="relative mt-4 flex flex-col gap-2 sm:flex-row">
@@ -42,7 +44,7 @@ export default function FirstVisit({ intro }: IFirstVisitProps) {
 						to="/ucenje/$area/$lesson"
 						params={{ area: intro.area, lesson: intro.slug }}
 					>
-						Počni s prvom lekcijom
+						{t("start")}
 						<ArrowRight className="size-4" aria-hidden="true" />
 					</Link>
 				</Button>
@@ -53,13 +55,13 @@ export default function FirstVisit({ intro }: IFirstVisitProps) {
 						variant="ghost"
 						className="h-12 rounded-full px-6 text-[1rem] font-semibold text-white hover:bg-white/10 hover:text-white"
 					>
-						Odaberi razinu
+						{t("chooseLevel")}
 					</Button>
 				</LevelSheet>
 			</div>
 
 			<p className="relative mt-4 text-[0.85rem] text-[#eaf3ff]/70">
-				Bez registracije. Napredak ostaje u ovom pregledniku.
+				{t("note")}
 			</p>
 		</section>
 	);

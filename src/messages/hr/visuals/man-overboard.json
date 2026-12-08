@@ -1,0 +1,24 @@
+{
+	"sidePickerLabel": "Na koju je stranu osoba pala",
+	"sideOption": "{side, select, desno {Pala je s desnog boka} other {Pala je s lijevog boka}}",
+	"helmHint": "{side, select, desno {Pala je s desnog boka, pa kormilo ide do kraja udesno. Krma i vijak se odmiču od osobe.} other {Pala je s lijevog boka, pa kormilo ide do kraja ulijevo. Krma i vijak se odmiču od osobe.}}",
+	"scene": {
+		"hiddenLabel": "Brodica i osoba u moru, korak {number} od {total}",
+		"label": "Osoba je pala s {side, select, desno {desnog} other {lijevog}} boka. Korak {number} od {total}: {step}",
+		"engineStopped": "motor stoji",
+		"windAndWaves": "vjetar i val",
+		"mobMark": "MOB"
+	},
+	"progress": "Korak {number} od {total}",
+	"back": "Natrag",
+	"next": "Sljedeći korak",
+	"steps": {
+		"helm": "Kormilo na stranu pada i viči \"Čovjek u moru!\".",
+		"throwBuoy": "Baci kolut ili bilo što što pluta.",
+		"lookout": "Jedna osoba samo gleda i pokazuje rukom gdje je osoba u moru i ne skida pogled s nje.",
+		"markPosition": "Označi poziciju (tipka MOB na GPS-u, ako je imaš).",
+		"turnBack": "Smanji brzinu i vrati se u krugu na mjesto pada. To je obični okret.",
+		"approach": "Priđi polako, po mogućnosti pramcem u vjetar i val, tako da je osoba uz bok kraj tebe.",
+		"stopEngine": "Prije nego je dohvatiš, ugasi motor ili ga stavi u ler, da je vijak ne ozlijedi."
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"chartLabel": "Područja plovidbe od obale prema pučini. Brodica je u području {area}.",
+	"ring": "{distance} NM",
+	"sliderLabel": "Udaljenost od najbliže obale",
+	"inHarbour": "u luci",
+	"distance": "{distance, number} NM",
+	"areaHeading": "Područje",
+	"certificate": "Kategorija <b>{certificate}</b> smije u područja {areas}.",
+	"licence": {
+		"a": "Tu smiješ s kategorijom A ili B.",
+		"b": "Tu smiješ samo s kategorijom B: A ide najdalje 6 NM od obale.",
+		"none": "Ovdje ne smiješ ni s A ni s B: B ide najdalje 12 NM od obale."
+	},
+	"limitsNote": "Ograničenja tvoje brodice piše i u upisnom listu.",
+	"areas": {
+		"IV": "luke, zaljevi, ušća rijeka i rijeke dokle su plovne s mora",
+		"IIIc": "do 1 NM od obale",
+		"IIIb": "do 3 NM od obale",
+		"IIIa": "do 6 NM od obale",
+		"III": "do 12 NM od obale",
+		"II": "do 20 NM od obale",
+		"I": "sva mora"
+	}
+}

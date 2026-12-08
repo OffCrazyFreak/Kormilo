@@ -1,0 +1,41 @@
+{
+	"rhythmLabel": "Ritam svjetla {code}",
+	"rhythms": {
+		"fixed": "stalno svjetlo (F): svijetli bez prekida",
+		"flash": "bljesak (Fl, HHI Bl): svjetlo kraće od tame",
+		"long-flash": "dugi bljesak (LFl, HHI DBl): bljesak od najmanje 2 s",
+		"occulting": "prekidno (Oc, HHI Pk): svjetlo dulje od tame",
+		"isophase": "izofazno (Iso, HHI Izo): svjetlo i tama traju jednako",
+		"quick": "brzi bljeskovi (Q, HHI K): 50 do 79 u minuti",
+		"very-quick": "vrlo brzi bljeskovi (VQ, HHI VK): 80 do 159 u minuti",
+		"ultra-quick": "ultra brzi bljeskovi (UQ, HHI UK): 160 i više u minuti",
+		"morse": "Morseovo slovo (Mo)",
+		"alternating": "naizmjenično u više boja (Al)"
+	},
+	"colors": {
+		"white": "bijelo",
+		"red": "crveno",
+		"green": "zeleno",
+		"yellow": "žuto",
+		"blue": "plavo"
+	},
+	"parts": {
+		"colorPair": "{first} i {second}",
+		"color": "boja: {colors} svjetlo",
+		"alternatingColor": "naizmjenično {colors} svjetlo",
+		"groupPair": "{first} pa {second}",
+		"groups": "skupine od {groups} bljeska",
+		"singleGroup": "{count} u skupini",
+		"morseLetter": "slovo {letter}",
+		"plusLongFlash": "pa jedan dugi bljesak",
+		"invalidMorse": "Morseov znak piše se kao jedno ili dva slova ili znamenke, na primjer Mo(A).",
+		"invalidGroups": "Skupina ima najviše {flashes, plural, one {# bljesak} few {# bljeska} other {# bljeskova}}, a svjetlo najviše {groups, plural, one {# skupinu} few {# skupine} other {# skupina}}, na primjer Fl(2+1).",
+		"period": "period: cijeli ciklus traje {value} s, pa se ponavlja",
+		"height": "visina: svjetlo je {value} m iznad mora",
+		"rangePair": "{first} do {second}",
+		"range": "domet: {miles} nautičkih milja (M)",
+		"rangeForColor": "{miles} M za {color}",
+		"rangeByColor": "domet: {ranges} (M je nautička milja)",
+		"unknown": "ovaj dio ne prepoznajemo, provjeri zapis"
+	}
+}

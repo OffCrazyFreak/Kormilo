@@ -1,0 +1,65 @@
+{
+	"rule": "COLREG pravilo {number}",
+	"pickerLabel": "Situacija",
+	"options": {
+		"head-on": "Pramac u pramac",
+		"crossing": "Križanje",
+		"overtaking": "Pretjecanje",
+		"sail-opposite-tacks": "Jedra, različiti bokovi",
+		"sail-same-tack": "Jedra, isti bok",
+		"power-vs-sail": "Motor i jedra",
+		"narrow-channel": "Uski kanal"
+	},
+	"titles": {
+		"head-on": "Susret pramac u pramac",
+		"crossing": "Križanje kurseva",
+		"overtaking": "Pretjecanje",
+		"sail-opposite-tacks": "Jedrilice, vjetar u različite bokove",
+		"sail-same-tack": "Jedrilice, vjetar u isti bok",
+		"power-vs-sail": "Motorno plovilo i jedrilica"
+	},
+	"explanations": {
+		"head-on": "Dva motorna plovila idu jedno prema drugom. Oba skreću udesno, na vrijeme i odlučno, i mimoilaze se lijevim bokovima.",
+		"crossing": "Drugo plovilo ti je s desne strane, pa se ti uklanjaš. Skreni udesno i prođi mu iza krme, nikad ispred pramca.",
+		"crossing-stand-on": "Drugo plovilo ti je s lijeve strane, pa se ono uklanja. Ti zadržavaš kurs i brzinu i pratiš ga. Ako ne reagira, daj pet kratkih signala i, ako treba, sam izbjegni sudar.",
+		"overtaking": "Tko pretječe, taj se uklanja, i kad je drugo plovilo jedrilica. Pretječeš kad prilaziš iz sektora njegova krmenog svjetla, više od 22,5° iza poprečnice.",
+		"sail-opposite-tacks": "Jedrilice primaju vjetar u različite bokove. Uklanja se ona koja vjetar prima s lijeve strane.",
+		"sail-same-tack": "Obje primaju vjetar u isti bok. Uklanja se ona u privjetrini, bliže vjetru. Ona u zavjetrini ima prednost.",
+		"power-vs-sail": "Motorno plovilo uklanja se jedrilici pod jedrima. Jedrilica ipak ustupa ribaru, plovilu nesposobnom za manevar i plovilu ograničenom u manevriranju."
+	},
+	"scene": {
+		"hiddenLabel": "Dva plovila na kursevima koji se sijeku",
+		"label": "{title}. {explanation}",
+		"wind": "vjetar",
+		"otherVessel": "drugo plovilo",
+		"you": "Ti",
+		"legend": "Isprekidana crta je put.",
+		"legendRoles": " Narančasti krug: plovilo koje se uklanja. Pravilo: {rule}."
+	},
+	"roles": {
+		"giveWay": "uklanja se",
+		"standOn": "ima prednost"
+	},
+	"bearing": {
+		"pickerLabel": "Što se događa",
+		"hiddenLabel": "Dva plovila i smjer prema drugom plovilu",
+		"reading": "smjer: {value}°",
+		"options": {
+			"risk": "Smjer stoji",
+			"ahead": "Prolazi ispred",
+			"astern": "Prolazi iza"
+		},
+		"verdicts": {
+			"risk": "Smjer prema drugom plovilu se ne mijenja: postoji rizik sudara. Djeluj na vrijeme.",
+			"ahead": "Smjer se pomiče prema naprijed: drugo plovilo će proći ispred tvog pramca.",
+			"astern": "Smjer se pomiče prema natrag: drugo plovilo će proći iza tvoje krme."
+		}
+	},
+	"channel": {
+		"hiddenLabel": "Uski kanal s velikim brodom na sredini plovnog puta.",
+		"label": "Uski kanal: brodica plovi uz desni rub, a veliki brod sredinom plovnog puta.",
+		"largeShip": "veliki brod",
+		"you": "Ti",
+		"explanation": "U uskom kanalu drži se desnog ruba kanala. Brodica ne smije ometati veliki brod koji može ploviti samo sredinom kanala, a pretjecanje se najavljuje zvučnim signalima i čeka pristanak."
+	}
+}

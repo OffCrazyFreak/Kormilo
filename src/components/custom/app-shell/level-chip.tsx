@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import HeaderCircle, {
 	HEADER_CIRCLE_TAP_AREA,
 } from "@/components/custom/app-shell/header-circle";
@@ -18,6 +19,7 @@ interface ILevelChipProps {
 export default function LevelChip({ className }: ILevelChipProps) {
 	const { progress, ready, level } = useProgress();
 	const chosen = ready && progress.targetLevel !== null;
+	const t = useTranslations("appShell.levelChip");
 
 	return (
 		<Tooltip>
@@ -31,9 +33,7 @@ export default function LevelChip({ className }: ILevelChipProps) {
 								event.preventDefault();
 							}
 						}}
-						aria-label={
-							chosen ? `Razina ${level}, promijeni` : "Odaberi razinu"
-						}
+						aria-label={chosen ? t("change", { level }) : t("choose")}
 						className={cn(HEADER_CIRCLE_TAP_AREA, className)}
 					>
 						<HeaderCircle>
@@ -55,7 +55,7 @@ export default function LevelChip({ className }: ILevelChipProps) {
 			</LevelSheet>
 
 			<TooltipContent>
-				{chosen ? `Razina ${level}` : "Odaberi razinu"}
+				{chosen ? t("level", { level }) : t("choose")}
 			</TooltipContent>
 		</Tooltip>
 	);

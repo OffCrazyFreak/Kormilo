@@ -1,5 +1,6 @@
 import { RotateCcw } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import ScenarioCard from "@/components/custom/visuals/pan-pan-scenarios/scenario-card";
 import {
 	SCENARIO_IDS,
@@ -11,8 +12,8 @@ import ScenarioFeedback from "@/components/custom/visuals/pan-pan-scenarios/scen
 import SignalLadder from "@/components/custom/visuals/pan-pan-scenarios/signal-ladder";
 import {
 	SIGNAL_IDS,
-	SIGNAL_LEVELS,
 	type SignalId,
+	useSignalLevels,
 } from "@/components/custom/visuals/pan-pan-scenarios/signal-levels";
 import {
 	readBoolean,
@@ -40,6 +41,8 @@ export default function PanPanScenarios({
 	hideAnswer = false,
 	scenario = "fire",
 }: IPanPanScenariosProps) {
+	const t = useTranslations("visuals.pan-pan-scenarios");
+	const levels = useSignalLevels();
 	const [seen, setSeen] = useState<ScenarioId[]>([scenario]);
 	const [picked, setPicked] = useState<SignalId | null>(null);
 	const [score, setScore] = useState({ right: 0, total: 0 });
@@ -49,15 +52,15 @@ export default function PanPanScenarios({
 	if (hideAnswer) {
 		return (
 			<div className="space-y-4">
-				<ScenarioCard scenario={current} />
-				<p className="font-serif text-[1.02rem]">Koji signal šalješ?</p>
+				<ScenarioCard scenarioId={currentId} />
+				<p className="font-serif text-[1.02rem]">{t("question")}</p>
 				<ul className="flex list-none flex-wrap gap-2 p-0">
 					{SIGNAL_IDS.map((id) => (
 						<li
 							key={id}
 							className="rounded-2xl border border-ink/15 bg-paper px-3 py-2 text-[0.88rem] font-bold"
 						>
-							{SIGNAL_LEVELS[id].name}
+							{levels[id].name}
 						</li>
 					))}
 				</ul>
@@ -82,18 +85,17 @@ export default function PanPanScenarios({
 		<div className="flex flex-col gap-4">
 			<div className="flex flex-wrap items-center justify-between gap-x-3 text-[0.8rem] opacity-70">
 				<span>
-					Scenarij {seen.length} od {SCENARIO_IDS.length}
+					{t("progress", {
+						number: seen.length,
+						total: SCENARIO_IDS.length,
+					})}
 				</span>
-				{score.total > 0 && (
-					<span>
-						Točno: {score.right} od {score.total}
-					</span>
-				)}
+				{score.total > 0 && <span>{t("score", score)}</span>}
 			</div>
 
-			<ScenarioCard scenario={current} />
+			<ScenarioCard scenarioId={currentId} />
 			<SignalLadder answer={current.answer} picked={picked} onPick={pick} />
-			<ScenarioFeedback scenario={current} picked={picked} />
+			<ScenarioFeedback scenarioId={currentId} picked={picked} />
 
 			{picked !== null && (
 				<button
@@ -102,7 +104,7 @@ export default function PanPanScenarios({
 					className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 				>
 					<RotateCcw className="size-4" aria-hidden />
-					Sljedeći scenarij
+					{t("next")}
 				</button>
 			)}
 		</div>

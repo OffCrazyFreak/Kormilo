@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { useTranslations } from "use-intl";
 import BoatScene from "@/components/custom/visuals/propeller-walk/boat-scene";
 import PropInset from "@/components/custom/visuals/propeller-walk/prop-inset";
 import {
@@ -46,6 +47,7 @@ export function fromVisualProps(
 }
 
 export default function PropellerWalk(props: IPropellerWalkProps) {
+	const t = useTranslations("visuals.propeller-walk");
 	const hideAnswer = props.hideAnswer ?? false;
 	const [mode, setMode] = useState<Mode>(props.mode ?? "izboj");
 	const [propeller, setPropeller] = useState<Propeller>(
@@ -61,8 +63,8 @@ export default function PropellerWalk(props: IPropellerWalkProps) {
 		? rudderSwing(rudder, gear)
 		: propellerSwing(propeller, gear);
 	const label = isRudder
-		? `Brodica odozgo, pramac gore, vožnja ${gear}, kormilo ${rudder}`
-		: `Brodica odozgo, pramac gore, ${propeller} vijak, vožnja ${gear}`;
+		? t("drawingLabel.rudder", { gear, rudder })
+		: t("drawingLabel.propeller", { propeller, gear });
 
 	const drawing = (
 		<svg
@@ -115,7 +117,7 @@ export default function PropellerWalk(props: IPropellerWalkProps) {
 				className="text-[0.9rem] leading-relaxed"
 				aria-live="polite"
 			>
-				{swing.text}
+				{t(`swing.${swing.note}`, { stern: swing.stern ?? "", rudder })}
 			</StatusBox>
 		</div>
 	);

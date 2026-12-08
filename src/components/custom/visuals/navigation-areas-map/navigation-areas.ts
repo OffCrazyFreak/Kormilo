@@ -13,21 +13,17 @@ export type AreaId = (typeof AREA_IDS)[number];
 interface IArea {
 	/** Outer limit in nautical miles from the nearest coast of the mainland or an island. */
 	limit: number;
-	text: string;
 }
 
 /** Pravilnik o brodicama, jahtama i čamcima (NN 13/20), article 37. */
 export const AREAS: Record<AreaId, IArea> = {
-	IV: {
-		limit: 0,
-		text: "luke, zaljevi, ušća rijeka i rijeke dokle su plovne s mora",
-	},
-	IIIc: { limit: 1, text: "do 1 NM od obale" },
-	IIIb: { limit: 3, text: "do 3 NM od obale" },
-	IIIa: { limit: 6, text: "do 6 NM od obale" },
-	III: { limit: 12, text: "do 12 NM od obale" },
-	II: { limit: 20, text: "do 20 NM od obale" },
-	I: { limit: Number.POSITIVE_INFINITY, text: "sva mora" },
+	IV: { limit: 0 },
+	IIIc: { limit: 1 },
+	IIIb: { limit: 3 },
+	IIIa: { limit: 6 },
+	III: { limit: 12 },
+	II: { limit: 20 },
+	I: { limit: Number.POSITIVE_INFINITY },
 };
 
 export const CERTIFICATE_AREAS: Record<"A" | "B", AreaId[]> = {

@@ -1,5 +1,6 @@
 import { ChevronsUp } from "lucide-react";
 import { type CSSProperties, useEffect, useState } from "react";
+import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
 import {
 	Tooltip,
@@ -11,8 +12,6 @@ import { cn } from "@/lib/utils";
 
 /** Far enough down that the button answers a real problem instead of nagging. */
 const THRESHOLD_PX = 600;
-
-const LABEL = "Natrag na vrh";
 
 /** A fixed bar along the bottom (the tab bar, a question action bar, the install banner) is marked with data-bottom-bar; the button sits above the highest one. */
 function bottomBarHeight(): number {
@@ -33,6 +32,7 @@ function bottomBarHeight(): number {
 export default function BackToTopButton() {
 	const [visible, setVisible] = useState(false);
 	const [barHeight, setBarHeight] = useState(0);
+	const t = useTranslations("layout");
 
 	useEffect(() => {
 		let frame = 0;
@@ -79,7 +79,7 @@ export default function BackToTopButton() {
 					<Button
 						type="button"
 						size="icon"
-						aria-label={LABEL}
+						aria-label={t("backToTop")}
 						onClick={scrollToTop}
 						// inert also clears the tab order and the accessibility tree, which opacity alone leaves behind.
 						inert={!visible}
@@ -92,7 +92,7 @@ export default function BackToTopButton() {
 						<ChevronsUp aria-hidden="true" />
 					</Button>
 				</TooltipTrigger>
-				<TooltipContent>{LABEL}</TooltipContent>
+				<TooltipContent>{t("backToTop")}</TooltipContent>
 			</Tooltip>
 		</div>
 	);

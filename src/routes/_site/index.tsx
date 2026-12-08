@@ -1,15 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
 import LandingPage from "@/features/landing/components/landing-page";
+import headTranslator from "@/lib/i18n/head-translator";
 import pageHead from "@/lib/seo/page-head";
 
 export const Route = createFileRoute("/_site/")({
-	head: () =>
-		pageHead({
+	head: ({ matches }) => {
+		const t = headTranslator(matches, "seo");
+
+		return pageHead({
+			t,
 			path: "/",
-			title: "Besplatna priprema za ispit za voditelja brodice",
-			description:
-				"Kratke vizualne lekcije, pitanja po područjima i probni ispit za voditelja brodice kategorije A i B. Besplatno i bez registracije.",
-		}),
+			title: t("landing.title"),
+			description: t("landing.description"),
+		});
+	},
 	component: Home,
 });
 

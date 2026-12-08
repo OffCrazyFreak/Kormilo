@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import PassingScene from "@/components/custom/visuals/manoeuvre-signals/passing-scene";
 import {
 	AHEAD_ANSWERS,
@@ -39,6 +40,7 @@ export default function ManoeuvreSignals({
 	answer = "agree",
 	hideAnswer = false,
 }: IManoeuvreSignalsProps) {
+	const t = useTranslations("visuals.manoeuvre-signals");
 	const [asked, setAsked] = useState<PassSide>(side);
 	const [reply, setReply] = useState<AheadAnswer>(answer);
 
@@ -46,30 +48,25 @@ export default function ManoeuvreSignals({
 		return <PassingScene side={asked} answer={reply} hideAnswer />;
 	}
 
-	const ask = ASK_SIGNALS[asked];
-	const answered = AHEAD_REPLIES[reply];
-
 	return (
 		<div className="space-y-4">
 			<div className="space-y-2">
-				<p className="text-[0.85rem] font-medium">Plovilo straga pita</p>
+				<p className="text-[0.85rem] font-medium">{t("askHeading")}</p>
 				<OptionButtons
-					label="Signal plovila straga"
+					label={t("askLabel")}
 					options={PASS_SIDES.map((id) => ({
 						value: id,
-						label: ASK_SIGNALS[id].buttonLabel,
+						label: t(`ask.${id}.button`),
 					}))}
 					value={asked}
 					onChange={setAsked}
 				/>
-				<p className="pt-2 text-[0.85rem] font-medium">
-					Plovilo ispred odgovara
-				</p>
+				<p className="pt-2 text-[0.85rem] font-medium">{t("replyHeading")}</p>
 				<OptionButtons
-					label="Odgovor plovila ispred"
+					label={t("replyLabel")}
 					options={AHEAD_ANSWERS.map((id) => ({
 						value: id,
-						label: AHEAD_REPLIES[id].buttonLabel,
+						label: t(`replies.${id}.button`),
 					}))}
 					value={reply}
 					onChange={setReply}
@@ -81,21 +78,19 @@ export default function ManoeuvreSignals({
 			<StatusBox as="dl" className="space-y-3 text-[0.9rem] leading-relaxed">
 				<div>
 					<dt className="flex items-center gap-3 font-medium">
-						Straga <SignalMarks marks={ask.marks} />
+						{t("astern")} <SignalMarks marks={ASK_SIGNALS[asked]} />
 					</dt>
-					<dd>{ask.meaning}</dd>
+					<dd>{t(`ask.${asked}.meaning`)}</dd>
 				</div>
 				<div>
 					<dt className="flex items-center gap-3 font-medium">
-						Ispred <SignalMarks marks={answered.marks} />
+						{t("ahead")} <SignalMarks marks={AHEAD_REPLIES[reply]} />
 					</dt>
-					<dd>{answered.meaning}</dd>
+					<dd>{t(`replies.${reply}.meaning`)}</dd>
 				</div>
 			</StatusBox>
 
-			<p className="text-[0.8rem] text-ink/70">
-				Crtica je dugi signal (4 do 6 sekundi), točka kratki (oko 1 sekundu).
-			</p>
+			<p className="text-[0.8rem] text-ink/70">{t("marksNote")}</p>
 		</div>
 	);
 }

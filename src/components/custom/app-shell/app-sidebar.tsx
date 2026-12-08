@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	APP_NAV_ITEMS,
 	type AppNavPath,
@@ -35,6 +36,7 @@ function sectionOf(current: string): AppNavPath | null {
 export default function AppSidebar() {
 	const contentRef = useRef<HTMLDivElement>(null);
 	const current = useCurrentNavKey();
+	const t = useTranslations("common");
 	const routeSection = sectionOf(current);
 	const [wasInSection, setWasInSection] = useState(routeSection);
 	// Until the learner opens or closes one, the open section is the one the page is in; entering or leaving a section hands it back to the route.
@@ -55,7 +57,7 @@ export default function AppSidebar() {
 				<div className="flex items-center gap-2 group-data-[collapsible=icon]:flex-col">
 					<Link
 						to="/"
-						aria-label="eInstruktor, naslovnica"
+						aria-label={t("homeLinkLabel")}
 						className="flex min-w-0 flex-1 items-center gap-2 rounded-lg p-1.5 outline-none focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/60 group-data-[collapsible=icon]:flex-none"
 					>
 						<BrandMark />
@@ -71,7 +73,7 @@ export default function AppSidebar() {
 			<div className="relative flex min-h-0 flex-1 flex-col">
 				<SidebarContent ref={contentRef} className="scroll-py-12">
 					<SidebarGroup>
-						<nav aria-label="Glavna navigacija">
+						<nav aria-label={t("mainNavigation")}>
 							<SidebarMenu>
 								{APP_NAV_ITEMS.map((item) => (
 									<SidebarNavItem

@@ -1,10 +1,8 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import QuizChoices from "@/components/custom/visuals/shared/quiz-choices";
 import SignalRow from "@/components/custom/visuals/sound-signal-player/signal-row";
-import {
-	PATTERNS,
-	type PatternId,
-} from "@/components/custom/visuals/sound-signal-player/sound-patterns";
+import type { PatternId } from "@/components/custom/visuals/sound-signal-player/sound-patterns";
 import { useSignalPlayer } from "@/components/custom/visuals/sound-signal-player/use-signal-player";
 
 interface ISignalQuizProps {
@@ -13,6 +11,7 @@ interface ISignalQuizProps {
 
 /** Plays a signal from the set and asks what it means. */
 export default function SignalQuiz({ ids }: ISignalQuizProps) {
+	const t = useTranslations("visuals.sound-signal-player");
 	const player = useSignalPlayer();
 	const [current, setCurrent] = useState<PatternId>(ids[0] ?? "short");
 	const [round, setRound] = useState(0);
@@ -34,15 +33,16 @@ export default function SignalQuiz({ ids }: ISignalQuizProps) {
 				onPlay={() => player.play(current)}
 				onStop={player.stop}
 			>
-				<p className="text-[0.82rem] text-ink/70">
-					Pritisni zvučnik i poslušaj. Crtice su dugi, točke kratki signali.
-				</p>
+				<p className="text-[0.82rem] text-ink/70">{t("quizHint")}</p>
 			</SignalRow>
 
 			<QuizChoices
 				key={`${current}-${round}`}
-				prompt="Što znači ovaj signal?"
-				choices={ids.map((id) => ({ value: id, label: PATTERNS[id].meaning }))}
+				prompt={t("quizPrompt")}
+				choices={ids.map((id) => ({
+					value: id,
+					label: t(`patterns.${id}`),
+				}))}
 				answer={current}
 				onNext={next}
 			/>

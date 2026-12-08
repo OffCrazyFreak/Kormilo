@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar-offset";
 import { cn } from "@/lib/utils";
 
@@ -8,10 +9,12 @@ interface IReadingProgressProps {
 
 /** A thin bar at the very top of the screen; the lesson has no header, so it is the only bar. */
 export default function ReadingProgress({ percent }: IReadingProgressProps) {
+	const t = useTranslations("learn");
+
 	return (
 		<div
 			role="progressbar"
-			aria-label="Pročitano"
+			aria-label={t("reader.readingProgress")}
 			aria-valuemin={0}
 			aria-valuemax={100}
 			aria-valuenow={Math.round(percent * 100)}

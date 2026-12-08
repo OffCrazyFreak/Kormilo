@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
+import { useTranslations } from "use-intl";
 import ReadinessExplainer from "@/components/custom/readiness/readiness-explainer";
-import SubjectRow, {
-	LABEL_TEXT,
-} from "@/components/custom/readiness/subject-row";
+import SubjectRow from "@/components/custom/readiness/subject-row";
 import { Button } from "@/components/ui/button";
 import { isExamSubjectId } from "@/content/voditelj-brodice/subjects";
 import type { IReadiness } from "@/lib/progress/readiness";
@@ -12,6 +11,8 @@ interface IReadinessCardProps {
 }
 
 export default function ReadinessCard({ readiness }: IReadinessCardProps) {
+	const t = useTranslations("home.readiness");
+	const labelText = useTranslations("readiness.label");
 	const showWeakest =
 		readiness.subjects.length > 1 && readiness.weakest !== null;
 
@@ -24,16 +25,16 @@ export default function ReadinessCard({ readiness }: IReadinessCardProps) {
 		>
 			<div className="flex items-baseline justify-between gap-3">
 				<h2 id="readiness-title" className="font-serif text-xl">
-					Spremnost
+					{t("title")}
 				</h2>
 				<span className="text-[0.8rem] text-muted-foreground">
-					Procjena, ne jamstvo
+					{t("estimate")}
 				</span>
 			</div>
 
 			<p className="mt-1 text-[0.95rem]">
-				<span className="text-muted-foreground">Ukupno: </span>
-				<span className="font-semibold">{LABEL_TEXT[readiness.overall]}</span>
+				<span className="text-muted-foreground">{`${t("overall")} `}</span>
+				<span className="font-semibold">{labelText(readiness.overall)}</span>
 			</p>
 
 			<ul className="mt-3 space-y-1">
@@ -62,7 +63,7 @@ export default function ReadinessCard({ readiness }: IReadinessCardProps) {
 							length: 10,
 						}}
 					>
-						Vježbaj najslabije
+						{t("practiseWeakest")}
 					</Link>
 				</Button>
 			)}

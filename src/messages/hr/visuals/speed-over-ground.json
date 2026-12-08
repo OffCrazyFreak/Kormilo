@@ -1,0 +1,25 @@
+{
+	"knots": "{value} čv",
+	"currentFrom": "Struja dolazi",
+	"sides": {
+		"pramac": "U pramac",
+		"krma": "U krmu",
+		"bok": "S desnog boka"
+	},
+	"logSlider": "Brzinomjer (log), kroz vodu",
+	"currentSlider": "Struja",
+	"logNote": "Log ne vidi struju, GPS je vidi. Za vrijeme dolaska računaj s brzinom preko dna.",
+	"summary": {
+		"pramac": "Struja u pramac oduzima: {log} - {current} = {ground} preko dna.",
+		"krma": "Struja u krmu dodaje: {log} + {current} = {ground} preko dna.",
+		"bok": "Struja s boka te zanosi u stranu: pramac gleda naprijed, a brodica ide ukoso."
+	},
+	"figure": {
+		"hiddenLabel": "Brodica odozgo, pramac gore. Brzinomjer kroz vodu {log}, struja {side, select, pramac {u pramac} krma {u krmu} other {s desnog boka}} {current}.",
+		"driftLabel": "Brodica odozgo, pramac gore. Brzinomjer kroz vodu {log}, struja {side, select, pramac {u pramac} krma {u krmu} other {s desnog boka}} {current}, struja zanosi brodicu u stranu.",
+		"groundLabel": "Brodica odozgo, pramac gore. Brzinomjer kroz vodu {log}, struja {side, select, pramac {u pramac} krma {u krmu} other {s desnog boka}} {current}, GPS preko dna {ground}.",
+		"log": "Log, kroz vodu",
+		"current": "Struja",
+		"ground": "GPS, preko dna"
+	}
+}

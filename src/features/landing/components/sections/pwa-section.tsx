@@ -1,5 +1,6 @@
 import { Hand, WifiOff } from "lucide-react";
 import { motion } from "motion/react";
+import { useTranslations } from "use-intl";
 import InstallCard from "@/components/custom/pwa/install-card";
 import InstallPerk from "@/components/custom/pwa/install-perk";
 import GlassPanel from "@/features/landing/components/glass-panel";
@@ -11,24 +12,14 @@ interface IPwaSectionProps {
 }
 
 const PERKS = [
-	{
-		id: "home",
-		icon: Hand,
-		title: "Otvaraš je jednim dodirom",
-		description:
-			"Ima vlastitu ikonu na početnom zaslonu i otvara se preko cijelog ekrana, bez adresne trake.",
-	},
-	{
-		id: "offline",
-		icon: WifiOff,
-		title: "Radi i bez signala",
-		description:
-			"Lekcije, vježba i probni ispit rade i bez interneta. Prijava i sinkronizacija čekaju da se vratiš na mrežu.",
-	},
+	{ id: "home", icon: Hand },
+	{ id: "offline", icon: WifiOff },
 ] as const;
 
 /** Install pitch with a permanent install card; the card tells a browser without install support to use another one. */
 export default function PwaSection({ reduce }: IPwaSectionProps) {
+	const t = useTranslations("landing.pwa");
+
 	return (
 		<section className="relative px-5 py-12 md:px-12">
 			<div className="mx-auto max-w-5xl">
@@ -37,24 +28,26 @@ export default function PwaSection({ reduce }: IPwaSectionProps) {
 						<div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
 							<div className="space-y-4">
 								<h2 className="font-serif text-3xl md:text-4xl">
-									Aplikacija uvijek pri ruci
+									{t("title")}
 								</h2>
 
 								<div className="space-y-4">
 									<InstallPerk />
 
-									{PERKS.map(({ id, icon: Icon, title, description }) => (
+									{PERKS.map(({ id, icon: Icon }) => (
 										<div key={id} className="flex items-center gap-4">
 											<div className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary md:size-16">
 												<Icon aria-hidden="true" className="size-6 md:size-8" />
 											</div>
 											<div className="space-y-1">
-												<h3 className="font-semibold text-pretty">{title}</h3>
+												<h3 className="font-semibold text-pretty">
+													{t(`perks.${id}.title`)}
+												</h3>
 												<p
 													className="text-sm text-pretty"
 													style={{ color: MUTE }}
 												>
-													{description}
+													{t(`perks.${id}.description`)}
 												</p>
 											</div>
 										</div>
@@ -67,7 +60,7 @@ export default function PwaSection({ reduce }: IPwaSectionProps) {
 							<div className="relative order-first mx-auto aspect-[20/17] w-full max-w-md md:order-last">
 								<img
 									src="/screenshots/screenshot-narrow.png"
-									alt="eInstruktor na mobitelu"
+									alt={t("mobileScreenshotAlt")}
 									width={390}
 									height={844}
 									loading="lazy"
@@ -75,7 +68,7 @@ export default function PwaSection({ reduce }: IPwaSectionProps) {
 								/>
 								<img
 									src="/screenshots/screenshot-wide.png"
-									alt="eInstruktor na računalu"
+									alt={t("desktopScreenshotAlt")}
 									width={1920}
 									height={1080}
 									loading="lazy"

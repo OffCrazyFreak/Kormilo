@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import type { SymbolPart } from "@/components/custom/visuals/chart-reading/chart-parts";
 
 interface IChartSymbolsFigureProps {
@@ -56,6 +57,7 @@ export default function ChartSymbolsFigure({
 	active,
 	onPick,
 }: IChartSymbolsFigureProps) {
+	const t = useTranslations("visuals.chart-reading");
 	// The buttons beside the drawing are the keyboard and screen reader path, so the drawing itself only takes taps.
 	function tap(part: SymbolPart) {
 		return onPick
@@ -67,7 +69,7 @@ export default function ChartSymbolsFigure({
 		<svg
 			viewBox="0 0 320 190"
 			role="img"
-			aria-label="Primjer karte sa znakovima za kabel, cjevovod i sidrenje"
+			aria-label={t("symbolsChartLabel")}
 			className="block h-auto w-full rounded-[0.6rem] border border-ink/15 bg-white"
 		>
 			<rect width="320" height="190" fill={WATER} />
@@ -108,7 +110,7 @@ export default function ChartSymbolsFigure({
 					strokeDasharray="6 4"
 				/>
 				<text x="186" y="106" fontSize="11" fill={MAGENTA} fontStyle="italic">
-					Oil
+					{t("pipelineLabel")}
 				</text>
 			</g>
 

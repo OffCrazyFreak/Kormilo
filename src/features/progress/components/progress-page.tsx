@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import course from "@/content/voditelj-brodice";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";
@@ -28,6 +29,7 @@ import { streak } from "@/lib/progress/streak";
 import useProgress from "@/lib/progress/use-progress";
 
 export default function ProgressPage() {
+	const t = useTranslations("progress");
 	const { progress, ready, level, update } = useProgress();
 	const { viewer } = useAuthStatus();
 	const awards = useBadgeAwards();
@@ -44,9 +46,9 @@ export default function ProgressPage() {
 
 	return (
 		<PageShell>
-			<h1 className="font-serif text-3xl leading-tight">Napredak</h1>
+			<h1 className="font-serif text-3xl leading-tight">{t("title")}</h1>
 			<p className="mt-1 text-[0.95rem] text-muted-foreground">
-				Kategorija {level}. Spremnost, točnost, dani učenja i značke.
+				{t("subtitle", { level })}
 			</p>
 
 			{!ready ? (
@@ -64,15 +66,20 @@ export default function ProgressPage() {
 
 					{!hasAnyProgress(progress) && (
 						<p className="mt-8 rounded-[0.9rem] bg-tint p-4 text-[0.95rem] leading-relaxed dark:bg-accent">
-							Ovdje se skuplja sve što riješiš. Kreni od{" "}
-							<Link
-								to="/ucenje/$area/$lesson"
-								params={{ area: lectureZero.area, lesson: lectureZero.slug }}
-								className="font-semibold text-ocean underline underline-offset-2 dark:text-[#4cc2ff]"
-							>
-								lekcije Kako do dozvole
-							</Link>{" "}
-							ili odgovori na nekoliko pitanja u vježbi.
+							{t.rich("empty", {
+								link: (chunks) => (
+									<Link
+										to="/ucenje/$area/$lesson"
+										params={{
+											area: lectureZero.area,
+											lesson: lectureZero.slug,
+										}}
+										className="font-semibold text-ocean underline underline-offset-2 dark:text-[#4cc2ff]"
+									>
+										{chunks}
+									</Link>
+								),
+							})}
 						</p>
 					)}
 

@@ -5,8 +5,22 @@ import areasIndex from "@/content/voditelj-brodice/areas-index";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";
 import type { PracticeMode } from "@/lib/practice/practice-search";
 
+/** A title from the course content, or the name of a practice mode in `appShell.practiceLinks`. */
+type NavLinkLabel =
+	| { title: string }
+	| {
+			key:
+				| "byArea"
+				| "mixed"
+				| "dueToday"
+				| "wrongAnswers"
+				| "weakAreas"
+				| "bookmarked"
+				| "oralExam";
+	  };
+
 export interface IAppNavLink {
-	label: string;
+	label: NavLinkLabel;
 	link: LinkProps;
 	/** Compared with the current path (and `?mode=` on practice sets) to mark the link active; the longest match wins. */
 	matchKey: string;
@@ -29,7 +43,7 @@ interface IAppNavSection {
 
 // Each mode opens the same set-up sheet as its card on the practice page, so the learner picks the area, length and level first.
 function practiceLink(
-	label: string,
+	label: NavLinkLabel,
 	mode: PracticeMode,
 	counts = true,
 ): IAppNavLink {
@@ -43,7 +57,7 @@ function practiceLink(
 
 const LEARN_LINKS: IAppNavLink[] = [
 	{
-		label: lectureZero.title,
+		label: { title: lectureZero.title },
 		link: {
 			to: "/ucenje/$area/$lesson",
 			params: { area: lectureZero.area, lesson: lectureZero.slug },
@@ -51,7 +65,7 @@ const LEARN_LINKS: IAppNavLink[] = [
 		matchKey: `/ucenje/${lectureZero.area}/${lectureZero.slug}`,
 	},
 	...areasIndex.map((area) => ({
-		label: area.title,
+		label: { title: area.title },
 		link: { to: "/ucenje/$area", params: { area: area.slug } } as LinkProps,
 		matchKey: `/ucenje/${area.slug}`,
 		badge: { kind: "area-progress", area: area.slug } as NavBadgeKey,
@@ -59,14 +73,14 @@ const LEARN_LINKS: IAppNavLink[] = [
 ];
 
 const PRACTICE_LINKS: IAppNavLink[] = [
-	practiceLink("Po područjima", "podrucje", false),
-	practiceLink("Sve mješovito", "mjesovito", false),
-	practiceLink("Za ponoviti danas", "ponavljanje"),
-	practiceLink("Pogrešni odgovori", "pogresni"),
-	practiceLink("Slaba područja", "slabo"),
-	practiceLink("Označena pitanja", "oznaceno"),
+	practiceLink({ key: "byArea" }, "podrucje", false),
+	practiceLink({ key: "mixed" }, "mjesovito", false),
+	practiceLink({ key: "dueToday" }, "ponavljanje"),
+	practiceLink({ key: "wrongAnswers" }, "pogresni"),
+	practiceLink({ key: "weakAreas" }, "slabo"),
+	practiceLink({ key: "bookmarked" }, "oznaceno"),
 	{
-		label: "Usmeni ispit",
+		label: { key: "oralExam" },
 		link: { to: "/vjezba/usmeno" },
 		matchKey: "/vjezba/usmeno",
 		badge: { kind: "oral-due" },

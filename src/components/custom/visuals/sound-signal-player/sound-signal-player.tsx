@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	readBoolean,
 	readOption,
@@ -37,18 +38,13 @@ export function fromVisualProps(
 	};
 }
 
-const SET_TITLES: Record<SignalSet, string> = {
-	manoeuvre: "Signali u manevru",
-	fog: "Signali pri smanjenoj vidljivosti",
-	distress: "Znak pogibelji",
-};
-
 export default function SoundSignalPlayer({
 	pattern,
 	set = "manoeuvre",
 	mode = "list",
 	hideAnswer = false,
 }: ISoundSignalPlayerProps) {
+	const t = useTranslations("visuals.sound-signal-player");
 	const player = useSignalPlayer();
 	const [revealed, setRevealed] = useState(false);
 	const ids = PATTERN_IDS.filter((id) => PATTERNS[id].set === set);
@@ -71,12 +67,10 @@ export default function SoundSignalPlayer({
 		<div className="space-y-4">
 			<div className="flex items-baseline justify-between gap-3">
 				<p className="font-serif text-lg">
-					{pattern ? "Poslušaj signal" : SET_TITLES[set]}
+					{pattern ? t("singleTitle") : t(`sets.${set}`)}
 				</p>
 				{!hideAnswer && (
-					<p className="font-mono text-[0.72rem] text-ink/60">
-						kratki 1 s, dugi 4 do 6 s
-					</p>
+					<p className="font-mono text-[0.72rem] text-ink/60">{t("timing")}</p>
 				)}
 			</div>
 
@@ -85,7 +79,7 @@ export default function SoundSignalPlayer({
 					<SignalRow
 						key={id}
 						id={id}
-						label={hideAnswer ? undefined : PATTERNS[id].meaning}
+						label={hideAnswer ? undefined : t(`patterns.${id}`)}
 						playing={player.playingId === id}
 						elapsed={player.elapsed}
 						onPlay={() => player.play(id)}
@@ -97,21 +91,18 @@ export default function SoundSignalPlayer({
 								onClick={() => setRevealed(true)}
 								className="text-[0.85rem] font-semibold text-ocean underline underline-offset-2 outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 							>
-								Pokaži što znači
+								{t("reveal")}
 							</button>
 						) : (
 							<p className="text-[0.88rem] leading-snug">
-								{PATTERNS[id].meaning}
+								{t(`patterns.${id}`)}
 							</p>
 						)}
 					</SignalRow>
 				))}
 			</div>
 
-			<p className="text-[0.78rem] text-ink/60">
-				Zvuk se pušta samo kad pritisneš zvučnik. Bez zvuka prati točke i
-				crtice.
-			</p>
+			<p className="text-[0.78rem] text-ink/60">{t("footnote")}</p>
 		</div>
 	);
 }

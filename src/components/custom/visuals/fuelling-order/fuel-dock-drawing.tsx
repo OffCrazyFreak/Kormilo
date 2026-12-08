@@ -1,10 +1,13 @@
+import { useTranslations } from "use-intl";
 /** For questions: a boat at a fuel dock with a pump. No steps and no text, so it gives no answer away. */
 export default function FuelDockDrawing() {
+	const t = useTranslations("visuals.fuelling-order");
+
 	return (
 		<svg
 			viewBox="0 0 360 200"
 			role="img"
-			aria-label="Brodica vezana uz benzinsku postaju s crpkom za gorivo"
+			aria-label={t("drawingLabel")}
 			className="block h-auto w-full max-w-md dark:rounded-2xl dark:bg-[#f6fafe]"
 		>
 			<rect x="0" y="120" width="360" height="80" fill="#cfe8fb" />

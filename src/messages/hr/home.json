@@ -1,0 +1,54 @@
+{
+	"title": "Tvoja priprema",
+	"loading": "Učitavam tvoj napredak",
+	"allLessonsDone": {
+		"eyebrow": "SVE LEKCIJE SU GOTOVE",
+		"title": "Sad je red na pitanja.",
+		"link": "Idi na vježbu"
+	},
+	"dateChip": {
+		"upcoming": "Ispit za {days, plural, one {{days} dan} few {{days} dana} other {{days} dana}}",
+		"today": "Ispit je danas",
+		"past": "Ispit je prošao"
+	},
+	"plan": {
+		"eyebrow": "DO ISPITA",
+		"title": "{days, plural, =0 {Ispit je danas} =1 {Ispit je sutra} one {Još {days} dana do ispita} few {Još {days} dana do ispita} other {Još {days} dana do ispita}}",
+		"restHint": "Bez novih lekcija: ponovi i odmori se.",
+		"lastDaysHint": "Ovo je najkorisnije za posljednje dane.",
+		"reviewDue": "Ponovi što je na redu ({count, plural, one {{count} pitanje} few {{count} pitanja} other {{count} pitanja}})",
+		"weakestSubject": "Vježbaj najslabiji predmet",
+		"warmUp": "Deset pitanja za zagrijavanje",
+		"mockExam": "Jedan probni ispit",
+		"oralCards": "Usmene kartice",
+		"oralCardsDue": "Usmene kartice ({count, plural, one {{count} kartica} few {{count} kartice} other {{count} kartica}} na redu)"
+	},
+	"firstVisit": {
+		"eyebrow": "ZA POČETAK",
+		"title": "Kreni od prve lekcije",
+		"description": "Za {minutes, plural, one {# minutu} few {# minute} other {# minuta}} saznaš koja ti kategorija treba, gdje se prijaviti, što ponijeti i kako izgleda usmeni ispit.",
+		"start": "Počni s prvom lekcijom",
+		"chooseLevel": "Odaberi razinu",
+		"note": "Bez registracije. Napredak ostaje u ovom pregledniku."
+	},
+	"readiness": {
+		"title": "Spremnost",
+		"estimate": "Procjena, ne jamstvo",
+		"overall": "Ukupno:",
+		"practiseWeakest": "Vježbaj najslabije"
+	},
+	"today": {
+		"title": "DANAS",
+		"goalMet": "Cilj ispunjen",
+		"goalMetByLesson": "Cilj ispunjen: lekcija gotova",
+		"progress": "{answered} od {goal} pitanja",
+		"rule": "Dan se broji s {goal} pitanja ili jednom lekcijom.",
+		"thisWeek": "{count} od zadnjih 7 dana",
+		"run": "Zaredom {count, plural, one {{count} dan} few {{count} dana} other {{count} dana}}"
+	},
+	"weakAreas": {
+		"title": "Slaba područja",
+		"empty": "Ovdje se pojave područja ispod 70 % točnih, kad u njima odgovoriš na barem 5 pitanja. Za sada nema nijednog.",
+		"stats": "{percent} % točnih od {answered} odgovora"
+	}
+}

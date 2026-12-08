@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	DIGITS,
 	type ICodeWord,
@@ -9,6 +10,7 @@ import { cn } from "@/lib/utils";
 
 /** All 26 letters and 10 digits; tap one to see how it is said on the radio. */
 export default function LetterGrid() {
+	const t = useTranslations("visuals.phonetic-alphabet");
 	const [selected, setSelected] = useState<ICodeWord>(LETTERS[0] as ICodeWord);
 
 	return (
@@ -18,13 +20,16 @@ export default function LetterGrid() {
 				className="rounded-2xl bg-tint px-4 py-3 text-ink"
 			>
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
-					{/\d/.test(selected.symbol) ? "Znamenka" : "Slovo"} {selected.symbol}
+					{t("symbolHeading", {
+						kind: selected.english ? "digit" : "letter",
+						symbol: selected.symbol,
+					})}
 				</p>
 				<p className="font-serif text-3xl">{say(selected)}</p>
 				<p className="font-mono text-[0.8rem] text-ink/65">
-					{selected.english
-						? `ITU: ${selected.itu}`
-						: `Izgovor: ${selected.spoken}`}
+					{selected.english === undefined
+						? t("pronunciation", { value: t(`spoken.${selected.symbol}`) })
+						: t("itu", { value: selected.itu })}
 				</p>
 			</div>
 
@@ -57,6 +62,8 @@ function SymbolButtons({
 	onSelect,
 	className,
 }: ISymbolButtonsProps) {
+	const t = useTranslations("visuals.phonetic-alphabet");
+
 	return (
 		<ul className={cn("grid list-none gap-2 p-0", className)}>
 			{words.map((word) => (
@@ -64,7 +71,10 @@ function SymbolButtons({
 					<button
 						type="button"
 						aria-pressed={word.symbol === selected.symbol}
-						aria-label={`${word.symbol}: ${say(word)}`}
+						aria-label={t("symbolLabel", {
+							symbol: word.symbol,
+							word: say(word),
+						})}
 						onClick={() => onSelect(word)}
 						className={cn(
 							"min-h-11 w-full rounded-xl border px-2 py-1 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",

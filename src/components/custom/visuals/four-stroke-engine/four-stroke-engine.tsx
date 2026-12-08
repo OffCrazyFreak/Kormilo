@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import EngineAnimation from "@/components/custom/visuals/four-stroke-engine/engine-animation";
 import {
 	ENGINE_MODES,
@@ -37,18 +38,13 @@ export function fromVisualProps(
 	};
 }
 
-const MODE_LABELS: Record<EngineMode, string> = {
-	"four-stroke": "Četverotaktni benzinski",
-	"two-stroke": "Dvotaktni",
-	diesel: "Dizel",
-};
-
 export default function FourStrokeEngine({
 	mode = "four-stroke",
 	stroke,
 	paused = false,
 	hideAnswer = false,
 }: IFourStrokeEngineProps) {
+	const t = useTranslations("visuals.four-stroke-engine");
 	const [engine, setEngine] = useState<EngineMode>(
 		mode === "instruments" ? "four-stroke" : mode,
 	);
@@ -63,10 +59,10 @@ export default function FourStrokeEngine({
 		<div className="space-y-4">
 			{!frozen && !hideAnswer && (
 				<OptionButtons
-					label="Vrsta motora"
+					label={t("modeLabel")}
 					options={ENGINE_MODES.map((id) => ({
 						value: id,
-						label: MODE_LABELS[id],
+						label: t(`modes.${id}`),
 					}))}
 					value={engine}
 					onChange={setEngine}

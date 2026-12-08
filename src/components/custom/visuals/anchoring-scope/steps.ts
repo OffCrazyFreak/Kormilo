@@ -9,39 +9,6 @@ export const STEP_IDS = [
 
 export type StepId = (typeof STEP_IDS)[number];
 
-interface IStep {
-	label: string;
-	text: string;
-}
-
-/** Lesson "Postupak sidrenja", steps 1 to 6 in order. */
-export const STEPS: Record<StepId, IStep> = {
-	karta: {
-		label: "1 Karta",
-		text: "Na karti provjeri dno, dubinu i zabrane (kabeli, cjevovodi).",
-	},
-	prilaz: {
-		label: "2 Prilaz",
-		text: "Polako priđi točki sidrenja uz vjetar ili struju, pramcem prema njima.",
-	},
-	spusti: {
-		label: "3 Spusti",
-		text: "Zaustavi brodicu i spusti sidro, nemoj ga bacati.",
-	},
-	popustaj: {
-		label: "4 Popuštaj",
-		text: "Pusti da te vjetar odgura unatrag i popuštaj lanac.",
-	},
-	krmom: {
-		label: "5 Krmom",
-		text: "Lagano zavozi krmom da se sidro ukopa.",
-	},
-	provjeri: {
-		label: "6 Provjeri",
-		text: "Zapamti dvije točke na obali i povremeno provjeri da se ne pomičeš.",
-	},
-};
-
 /** How far the bow sits from the anchor, as a share of the final distance, in each step. */
 export function bowShare(step: StepId | undefined): number {
 	switch (step) {

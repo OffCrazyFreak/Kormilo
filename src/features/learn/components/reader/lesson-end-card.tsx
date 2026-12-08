@@ -6,6 +6,7 @@ import {
 	NotebookText,
 	RotateCcw,
 } from "lucide-react";
+import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
 import type { AreaSlug, ILesson } from "@/content/types";
 
@@ -34,13 +35,15 @@ export default function LessonEndCard({
 	onUnread,
 	cheatSheetArea,
 }: ILessonEndCardProps) {
+	const t = useTranslations("learn");
+
 	return (
 		<section
-			aria-label="Kraj lekcije"
+			aria-label={t("endCard.label")}
 			className="rounded-[1rem] bg-brand dark:ring-1 dark:ring-white/15 p-4 text-[#eaf3ff]"
 		>
 			<p className="font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
-				KRAJ LEKCIJE
+				{t("endCard.heading")}
 			</p>
 
 			{next ? (
@@ -52,7 +55,7 @@ export default function LessonEndCard({
 				>
 					<span className="min-w-0 flex-1">
 						<span className="block text-[0.8rem] text-[#eaf3ff]/75">
-							Sljedeća lekcija, {next.minutes} min
+							{t("endCard.nextLesson", { minutes: next.minutes })}
 						</span>
 						<span className="mt-1 block font-semibold">{next.title}</span>
 					</span>
@@ -62,9 +65,13 @@ export default function LessonEndCard({
 				<Link to="/ucenje" onClick={onFinish} className={FORWARD_LINK_CLASS}>
 					<span className="min-w-0 flex-1">
 						<span className="block text-[0.8rem] text-[#eaf3ff]/75">
-							{areaTitle ? `Područje gotovo: ${areaTitle}` : "Područje gotovo"}
+							{areaTitle
+								? t("endCard.areaDoneNamed", { area: areaTitle })
+								: t("endCard.areaDone")}
 						</span>
-						<span className="mt-1 block font-semibold">Natrag na učenje</span>
+						<span className="mt-1 block font-semibold">
+							{t("endCard.backToLearn")}
+						</span>
 					</span>
 					<CircleCheck className="size-5 shrink-0" aria-hidden="true" />
 				</Link>
@@ -86,7 +93,7 @@ export default function LessonEndCard({
 						}}
 					>
 						<ListChecks className="size-4" aria-hidden="true" />
-						Vježbaj ovu temu
+						{t("endCard.practiceTopic")}
 					</Link>
 				</Button>
 
@@ -102,7 +109,7 @@ export default function LessonEndCard({
 							hash="brzi-pregled"
 						>
 							<NotebookText className="size-4" aria-hidden="true" />
-							Brzi pregled područja
+							{t("endCard.areaCheatSheet")}
 						</Link>
 					</Button>
 				)}
@@ -115,7 +122,7 @@ export default function LessonEndCard({
 						className="h-12 rounded-full text-[0.95rem] font-semibold text-[#eaf3ff] hover:bg-white/10 hover:text-white"
 					>
 						<RotateCcw className="size-4" aria-hidden="true" />
-						Vrati u nepročitano
+						{t("endCard.markUnread")}
 					</Button>
 				)}
 			</div>

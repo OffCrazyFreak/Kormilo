@@ -1,41 +1,51 @@
-export interface ICodeWord {
-	symbol: string;
+const LETTER_ROWS = [
+	["A", "Alfa"],
+	["B", "Bravo"],
+	["C", "Charlie"],
+	["D", "Delta"],
+	["E", "Echo"],
+	["F", "Foxtrot"],
+	["G", "Golf"],
+	["H", "Hotel"],
+	["I", "India"],
+	["J", "Juliett"],
+	["K", "Kilo"],
+	["L", "Lima"],
+	["M", "Mike"],
+	["N", "November"],
+	["O", "Oscar"],
+	["P", "Papa"],
+	["Q", "Quebec"],
+	["R", "Romeo"],
+	["S", "Sierra"],
+	["T", "Tango"],
+	["U", "Uniform"],
+	["V", "Victor"],
+	["W", "Whiskey"],
+	["X", "X-ray"],
+	["Y", "Yankee"],
+	["Z", "Zulu"],
+] as const;
+
+interface ILetterWord {
+	/** Also the key of the letter's pronunciation in the messages. */
+	symbol: (typeof LETTER_ROWS)[number][0];
 	/** Official ITU spelling. */
+	itu: string;
+	spoken?: undefined;
+	english?: undefined;
+}
+
+interface IDigitWord {
+	symbol: string;
 	itu: string;
 	/** How the Croatian scripts write the pronunciation. */
 	spoken: string;
 	/** Plain English digit, said after the code word ("Nove Najn"). */
-	english?: string;
+	english: string;
 }
 
-const LETTER_ROWS = [
-	["A", "Alfa", "Alfa"],
-	["B", "Bravo", "Bravo"],
-	["C", "Charlie", "Čarli"],
-	["D", "Delta", "Delta"],
-	["E", "Echo", "Eko"],
-	["F", "Foxtrot", "Fokstrot"],
-	["G", "Golf", "Golf"],
-	["H", "Hotel", "Hotel"],
-	["I", "India", "Indija"],
-	["J", "Juliett", "Džulijet"],
-	["K", "Kilo", "Kilo"],
-	["L", "Lima", "Lima"],
-	["M", "Mike", "Majk"],
-	["N", "November", "November"],
-	["O", "Oscar", "Oskar"],
-	["P", "Papa", "Papa"],
-	["Q", "Quebec", "Kebek"],
-	["R", "Romeo", "Romio"],
-	["S", "Sierra", "Siera"],
-	["T", "Tango", "Tango"],
-	["U", "Uniform", "Juniform"],
-	["V", "Victor", "Viktor"],
-	["W", "Whiskey", "Viski"],
-	["X", "X-ray", "Iksrej"],
-	["Y", "Yankee", "Jenki"],
-	["Z", "Zulu", "Zulu"],
-] as const;
+export type ICodeWord = ILetterWord | IDigitWord;
 
 const DIGIT_ROWS = [
 	["0", "Nadazero", "Nada", "Ziro"],
@@ -50,9 +60,10 @@ const DIGIT_ROWS = [
 	["9", "Novenine", "Nove", "Najn"],
 ] as const;
 
-export const LETTERS: ICodeWord[] = LETTER_ROWS.map(
-	([symbol, itu, spoken]) => ({ symbol, itu, spoken }),
-);
+export const LETTERS: ILetterWord[] = LETTER_ROWS.map(([symbol, itu]) => ({
+	symbol,
+	itu,
+}));
 
 export const DIGITS: ICodeWord[] = DIGIT_ROWS.map(
 	([symbol, itu, spoken, english]) => ({ symbol, itu, spoken, english }),
@@ -63,7 +74,7 @@ export function say(word: ICodeWord): string {
 	return word.english ? [word.spoken, word.english].join(" ") : word.itu;
 }
 
-const BY_SYMBOL = new Map(
+const BY_SYMBOL = new Map<string, ICodeWord>(
 	[...LETTERS, ...DIGITS].map((word) => [word.symbol, word]),
 );
 

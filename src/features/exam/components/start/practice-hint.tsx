@@ -1,4 +1,5 @@
 import { Lightbulb } from "lucide-react";
+import { useTranslations } from "use-intl";
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import { examPool } from "@/lib/content/exam-questions";
 import { measuredAttempts, recentAccuracy } from "@/lib/progress/accuracy";
@@ -20,6 +21,7 @@ export default function PracticeHint({
 	attempts,
 	firstAidExempt,
 }: IPracticeHintProps) {
+	const t = useTranslations("exam.start.practiceHint");
 	const { accuracy } = recentAccuracy(
 		measuredAttempts(attempts),
 		examPool(course, level, { firstAidExempt }).map((question) => question.id),
@@ -35,15 +37,14 @@ export default function PracticeHint({
 				aria-hidden="true"
 			/>
 			<span>
-				Preporučeno kad ti točnost u vježbi prijeđe{" "}
-				{Math.round(SUGGESTED_ACCURACY * 100)} %.
+				{t("recommended", {
+					percent: Math.round(SUGGESTED_ACCURACY * 100),
+				})}
 				{percent !== null && (
 					<>
 						{" "}
 						<span className="font-semibold text-foreground">
-							{reached
-								? `Tvoja je ${percent} %, možeš krenuti.`
-								: `Sad je ${percent} %.`}
+							{reached ? t("reached", { percent }) : t("current", { percent })}
 						</span>
 					</>
 				)}

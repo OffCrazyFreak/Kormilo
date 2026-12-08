@@ -1,0 +1,15 @@
+{
+	"explainer": {
+		"title": "Kako računamo?",
+		"text": "Za svaki predmet gledamo tvojih zadnjih 20 prvih odgovora iz vježbe i probnog ispita (pitanja unutar lekcija ne broje) i koliko je pitanja već viđeno. Ocjena je Spremno uz barem 85 % točnih i 80 % viđenih pitanja, a ispit se polaže po predmetima, pa ukupna procjena prati najslabiji."
+	},
+	"label": {
+		"premalo-podataka": "Premalo podataka",
+		"za-pocetak": "Za početak",
+		"na-dobrom-putu": "Na dobrom putu",
+		"spreman": "Spremno"
+	},
+	"accuracy": "{percent} %",
+	"target": "Cilj za Spremno",
+	"weakest": "Najslabije."
+}

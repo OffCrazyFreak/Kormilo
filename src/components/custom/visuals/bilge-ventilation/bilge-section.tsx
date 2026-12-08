@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import BilgeBlower from "@/components/custom/visuals/bilge-ventilation/bilge-blower";
 import RouteArrowMarker from "@/components/custom/visuals/shared/sea/route-arrow-marker";
 import {
@@ -36,6 +37,7 @@ export default function BilgeSection({
 	safe,
 	drawingOnly,
 }: IBilgeSectionProps) {
+	const t = useTranslations("visuals.bilge-ventilation.drawing");
 	const ids = useId();
 	const reduce = useReducedMotion();
 	const gradientId = `${ids}-vapour`;
@@ -134,7 +136,7 @@ export default function BilgeSection({
 						fontWeight="600"
 						fill="white"
 					>
-						Motor
+						{t("engine")}
 					</text>
 				)}
 			</g>
@@ -183,17 +185,17 @@ export default function BilgeSection({
 					>
 						{vapour && (
 							<text x="178" y="190" textAnchor="middle" fontWeight="600">
-								Benzinske pare
+								{t("vapour")}
 							</text>
 						)}
 						<text x="180" y="221" textAnchor="middle">
-							Sintina (dno)
+							{t("bilge")}
 						</text>
 						<text x="247" y="138" textAnchor="middle" fontWeight="600">
-							Iskra
+							{t("spark")}
 						</text>
 						<text x="296" y="83" textAnchor="middle" fontWeight="600">
-							Ventilator
+							{t("blower")}
 						</text>
 					</g>
 				</>

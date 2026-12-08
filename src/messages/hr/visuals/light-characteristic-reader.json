@@ -1,0 +1,13 @@
+{
+	"inputLabel": "Karakteristika svjetla",
+	"boatPosition": "Položaj broda",
+	"sectorName": "{color, select, red {crveni} other {bijeli}} sektor",
+	"redSectorNote": "Svjetlo je crveno: u sektoru si nad plićinom. Promijeni kurs dok opet ne vidiš bijelo.",
+	"whiteSectorNote": "Svjetlo je bijelo: ploviš u sigurnom sektoru.",
+	"multiColorNote": "Više boja znači sektore: iz različitih smjerova vidiš drugu boju. Ritam je isti u svakom sektoru.",
+	"lighthouseLabel": "Svjetionik s karakteristikom {code}",
+	"sectorChart": {
+		"label": "Brod je na smjeru {degrees}° od svjetionika.",
+		"shallows": "plićina"
+	}
+}

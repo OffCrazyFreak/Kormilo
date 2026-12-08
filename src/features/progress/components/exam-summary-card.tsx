@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, CircleCheck, CircleX } from "lucide-react";
+import { useTranslations } from "use-intl";
 import { formatDay } from "@/lib/dates/format-day";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
@@ -10,6 +11,7 @@ interface IExamSummaryCardProps {
 }
 
 export default function ExamSummaryCard({ sessions }: IExamSummaryCardProps) {
+	const t = useTranslations("progress.exams");
 	const latest = sessions[0];
 	const passed = sessions.filter((session) => session.passed).length;
 
@@ -19,13 +21,13 @@ export default function ExamSummaryCard({ sessions }: IExamSummaryCardProps) {
 			className="rounded-[0.9rem] border border-border bg-card p-4"
 		>
 			<h2 id="exam-summary-title" className="font-serif text-xl">
-				Probni ispiti
+				{t("title")}
 			</h2>
 
 			{latest ? (
 				<>
 					<p className="mt-2 text-[1.05rem] font-semibold">
-						Položeno {passed} od {sessions.length}
+						{t("passedCount", { passed, total: sessions.length })}
 					</p>
 					<p
 						className={cn(
@@ -40,15 +42,17 @@ export default function ExamSummaryCard({ sessions }: IExamSummaryCardProps) {
 						) : (
 							<CircleX className="size-4" aria-hidden="true" />
 						)}
-						Zadnji {formatDay(latest.finishedAt ?? latest.startedAt)}:{" "}
-						{latest.passed ? "položeno" : "nije položeno"}, {latest.score ?? 0}{" "}
-						od {latest.questionIds.length}
+						{t("latest", {
+							date: formatDay(latest.finishedAt ?? latest.startedAt),
+							result: latest.passed ? "passed" : "failed",
+							score: latest.score ?? 0,
+							total: latest.questionIds.length,
+						})}
 					</p>
 				</>
 			) : (
 				<p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
-					Još nema predanog probnog ispita. Kad ga predaš, ovdje vidiš kako ti
-					ide.
+					{t("empty")}
 				</p>
 			)}
 
@@ -56,7 +60,7 @@ export default function ExamSummaryCard({ sessions }: IExamSummaryCardProps) {
 				to={latest ? "/ispit/povijest" : "/ispit"}
 				className="mt-3 -ml-2 flex w-fit min-h-11 items-center gap-1 rounded-full px-2 font-semibold text-ocean hover:bg-accent dark:text-[#4cc2ff]"
 			>
-				{latest ? "Povijest ispita" : "Riješi probni ispit"}
+				{latest ? t("history") : t("start")}
 				<ChevronRight className="size-4" aria-hidden="true" />
 			</Link>
 		</section>

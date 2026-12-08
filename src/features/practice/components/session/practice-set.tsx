@@ -1,5 +1,6 @@
 import { Flag } from "lucide-react";
 import { useEffect, useReducer, useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import { isCorrectSelection } from "@/components/custom/question/grade-answer";
 import QuestionView from "@/components/custom/question/question-view";
@@ -33,6 +34,7 @@ export default function PracticeSet({
 	onAgain,
 }: IPracticeSetProps) {
 	const { progress, update } = useProgress();
+	const t = useTranslations("practice");
 	const [sessionId] = useState(randomId);
 	const [leaving, setLeaving] = useState(false);
 	const checkedAt = useRef(0);
@@ -125,17 +127,17 @@ export default function PracticeSet({
 	}
 
 	const checkLabel = !deferFeedback
-		? "Provjeri"
+		? t("set.check")
 		: isLast
-			? "Završi seriju"
-			: "Dalje";
+			? t("set.finish")
+			: t("set.next");
 
 	return (
 		<>
 			<SessionTopBar
 				title={title}
 				closeTo="/vjezba"
-				closeLabel="Zatvori seriju"
+				closeLabel={t("set.close")}
 				onClose={state.answers.length > 0 ? () => setLeaving(true) : undefined}
 				position={{ current: state.index + 1, total: questions.length }}
 				flag={{ flagged, onToggle: handleToggleFlag }}
@@ -154,7 +156,10 @@ export default function PracticeSet({
 				<section
 					ref={questionRef}
 					tabIndex={-1}
-					aria-label={`Pitanje ${state.index + 1} od ${questions.length}`}
+					aria-label={t("set.questionPosition", {
+						current: state.index + 1,
+						total: questions.length,
+					})}
 					className="-m-2 rounded-2xl p-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
 				>
 					<QuestionView
@@ -181,7 +186,7 @@ export default function PracticeSet({
 							fill={flagged ? "currentColor" : "none"}
 							aria-hidden="true"
 						/>
-						{flagged ? "Označeno za kasnije" : "Označi za kasnije"}
+						{flagged ? t("set.flagged") : t("set.flag")}
 					</Button>
 				)}
 			</PageShell>
@@ -194,7 +199,7 @@ export default function PracticeSet({
 						onClick={handleNext}
 						className="h-12 w-full rounded-full text-[1rem] font-semibold"
 					>
-						{isLast ? "Pogledaj rezultat" : "Dalje"}
+						{isLast ? t("set.seeResult") : t("set.next")}
 					</Button>
 				) : (
 					<Button

@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useTranslations } from "use-intl";
 
 /**
  * Readiness shown as a speedometer gauge: a 270 degree arc with the gap
@@ -28,10 +29,11 @@ export default function Speedometer({
 	fill,
 	valueColor,
 	labelColor,
-	label = "SPREMNOST",
+	label,
 	animated,
 	glow = false,
 }: ISpeedometerProps) {
+	const t = useTranslations("landing.readiness");
 	const r = 84;
 	const circumference = 2 * Math.PI * r;
 	const arc = 0.75; // 270 degrees, gap centered at the bottom
@@ -44,7 +46,7 @@ export default function Speedometer({
 			height={size}
 			viewBox="0 0 220 220"
 			role="img"
-			aria-label={`Spremnost za ispit ${value} posto`}
+			aria-label={t("gaugeAria", { value })}
 		>
 			<circle
 				cx="110"
@@ -85,7 +87,7 @@ export default function Speedometer({
 				fontFamily="var(--font-serif)"
 				fill={valueColor}
 			>
-				{value}%
+				{t("gaugeValue", { value })}
 			</text>
 			<text
 				x="110"
@@ -96,7 +98,7 @@ export default function Speedometer({
 				fontFamily="var(--font-mono)"
 				fill={labelColor}
 			>
-				{label}
+				{label ?? t("gaugeLabel")}
 			</text>
 		</svg>
 	);

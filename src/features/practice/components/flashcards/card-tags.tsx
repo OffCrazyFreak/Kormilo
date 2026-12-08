@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import ExemptBadge from "@/components/custom/content/exempt-badge";
 import RecurringBadge from "@/components/custom/question/recurring-badge";
 import type { IStudyCard, Level } from "@/content/types";
@@ -9,13 +10,14 @@ interface ICardTagsProps {
 	subject: string;
 }
 
-const LEVEL_TAG: Record<Level, string> = {
-	common: "A i B",
-	A: "Kategorija A",
-	B: "Kategorija B",
-};
+const LEVEL_TAG_KEYS = {
+	common: "cards.levelCommon",
+	A: "cards.levelA",
+	B: "cards.levelB",
+} as const satisfies Record<Level, string>;
 
 export default function CardTags({ card, subject }: ICardTagsProps) {
+	const t = useTranslations("practice");
 	const exempt = useFirstAidExempt();
 
 	return (
@@ -24,7 +26,7 @@ export default function CardTags({ card, subject }: ICardTagsProps) {
 				{subject}
 			</span>
 			<span className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[0.72rem] tracking-wider text-muted-foreground">
-				{LEVEL_TAG[card.level]}
+				{t(LEVEL_TAG_KEYS[card.level])}
 			</span>
 			<RecurringBadge itemId={card.id} />
 			{exempt && course.firstAidCardIds.includes(card.id) && (

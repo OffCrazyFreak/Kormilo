@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
+import { useTranslations } from "use-intl";
 import ReadinessExplainer from "@/components/custom/readiness/readiness-explainer";
-import SubjectRow, {
-	LABEL_TEXT,
-} from "@/components/custom/readiness/subject-row";
+import SubjectRow from "@/components/custom/readiness/subject-row";
 import { Button } from "@/components/ui/button";
 import {
 	isExamSubjectId,
@@ -16,6 +15,8 @@ interface IReadinessPanelProps {
 }
 
 export default function ReadinessPanel({ readiness }: IReadinessPanelProps) {
+	const t = useTranslations("progress.readiness");
+	const labelText = useTranslations("readiness.label");
 	const weakest = readiness.weakest;
 	const showWeakest = readiness.subjects.length > 1 && weakest !== null;
 
@@ -26,23 +27,26 @@ export default function ReadinessPanel({ readiness }: IReadinessPanelProps) {
 		>
 			<div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
 				<h2 id="readiness-title" className="font-serif text-xl text-white">
-					Spremnost za ispit
+					{t("title")}
 				</h2>
 				<span className="text-[0.82rem] text-[#eaf3ff]/75">
-					Procjena, ne jamstvo
+					{t("estimate")}
 				</span>
 			</div>
 
 			<p className="mt-3 font-serif text-[2rem] leading-tight text-white">
-				{LABEL_TEXT[readiness.overall]}
+				{labelText(readiness.overall)}
 			</p>
 
 			{showWeakest && weakest && (
 				<p className="mt-1 text-[0.95rem]">
-					Najslabije:{" "}
-					<span className="font-semibold text-[#ffb43c]">
-						{SUBJECT_LABELS[weakest.id as ReadinessSubjectId] ?? weakest.id}
-					</span>
+					{t.rich("weakest", {
+						subject:
+							SUBJECT_LABELS[weakest.id as ReadinessSubjectId] ?? weakest.id,
+						accent: (chunks) => (
+							<span className="font-semibold text-[#ffb43c]">{chunks}</span>
+						),
+					})}
 				</p>
 			)}
 
@@ -72,7 +76,7 @@ export default function ReadinessPanel({ readiness }: IReadinessPanelProps) {
 							length: 10,
 						}}
 					>
-						Vježbaj najslabije
+						{t("practiseWeakest")}
 					</Link>
 				</Button>
 			)}

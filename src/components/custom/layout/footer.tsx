@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
+import { useTranslations } from "use-intl";
 import FloatingDuck from "@/components/custom/layout/floating-duck";
 import FooterWaves from "@/components/custom/layout/footer-waves";
 import { GithubIcon, type GithubIconHandle } from "@/components/ui/github-icon";
@@ -12,6 +13,7 @@ export default function Footer() {
 	const year = new Date().getFullYear();
 	const linkedinRef = useRef<LinkedinIconHandle>(null);
 	const githubRef = useRef<GithubIconHandle>(null);
+	const t = useTranslations("layout.footer");
 
 	return (
 		<footer className="relative overflow-hidden border-t border-border bg-background px-4 pt-1.5 pb-5 sm:pb-1.5">
@@ -20,18 +22,18 @@ export default function Footer() {
 			<div className="page-wrap relative z-10 flex items-center justify-between gap-4 text-xs text-muted-foreground">
 				<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
 					<p>eInstruktor © Jakov Jakovac {year}</p>
-					<nav aria-label="Pravne stranice" className="flex gap-3">
+					<nav aria-label={t("legalNav")} className="flex gap-3">
 						<Link
 							to="/privatnost"
 							className="-my-1 rounded-sm py-1 text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
 						>
-							Privatnost
+							{t("privacy")}
 						</Link>
 						<Link
 							to="/uvjeti"
 							className="-my-1 rounded-sm py-1 text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
 						>
-							Uvjeti
+							{t("terms")}
 						</Link>
 					</nav>
 				</div>

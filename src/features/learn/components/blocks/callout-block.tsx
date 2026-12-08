@@ -6,6 +6,7 @@ import {
 	TriangleAlert,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { useTranslations } from "use-intl";
 import { cn } from "@/lib/utils";
 
 type CalloutKind = "remember" | "warning" | "example" | "source-note";
@@ -18,28 +19,33 @@ interface ICalloutBlockProps {
 
 const CALLOUTS: Record<
 	CalloutKind,
-	{ label: string; icon: LucideIcon; className: string; iconClassName: string }
+	{
+		labelKey: "remember" | "warning" | "example" | "sourceNote";
+		icon: LucideIcon;
+		className: string;
+		iconClassName: string;
+	}
 > = {
 	remember: {
-		label: "Zapamti",
+		labelKey: "remember",
 		icon: Bookmark,
 		className: "border-[#00aef3]/45 bg-tint dark:bg-accent",
 		iconClassName: "text-ocean dark:text-[#4cc2ff]",
 	},
 	warning: {
-		label: "Pažnja",
+		labelKey: "warning",
 		icon: TriangleAlert,
 		className: "border-[#ffb43c]/70 bg-[#fff6e6] dark:bg-[#3a2a0c]",
 		iconClassName: "text-[#a35f00] dark:text-[#ffd48a]",
 	},
 	example: {
-		label: "Primjer",
+		labelKey: "example",
 		icon: PenLine,
 		className: "border-dashed border-ocean/40 bg-card",
 		iconClassName: "text-ocean dark:text-[#4cc2ff]",
 	},
 	"source-note": {
-		label: "Napomena",
+		labelKey: "sourceNote",
 		icon: History,
 		className: "border-border bg-muted",
 		iconClassName: "text-muted-foreground",
@@ -51,7 +57,9 @@ export default function CalloutBlock({
 	title,
 	children,
 }: ICalloutBlockProps) {
-	const { label, icon: Icon, className, iconClassName } = CALLOUTS[kind];
+	const t = useTranslations("learn.blocks");
+	const { labelKey, icon: Icon, className, iconClassName } = CALLOUTS[kind];
+	const label = t(labelKey);
 
 	return (
 		<div

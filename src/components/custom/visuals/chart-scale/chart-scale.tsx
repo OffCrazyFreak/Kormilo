@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import ScaleSheet from "@/components/custom/visuals/chart-scale/scale-sheet";
 import {
 	AREA_M,
@@ -40,15 +41,12 @@ export default function ChartScale({
 	scale = "100000",
 	hideAnswer = false,
 }: IChartScaleProps) {
+	const t = useTranslations("visuals.chart-scale");
 	const [selected, setSelected] = useState<ScaleId>(scale);
 
 	if (hideAnswer) {
 		return (
-			<ScaleSheet
-				scale={scale}
-				showLabels={false}
-				label="Isječak karte s centimetarskom mrežom, crvenim kvadratom istog dijela mora i ravnalom od 1 cm"
-			/>
+			<ScaleSheet scale={scale} showLabels={false} label={t("hiddenLabel")} />
 		);
 	}
 
@@ -58,7 +56,7 @@ export default function ChartScale({
 	return (
 		<div className="space-y-4">
 			<OptionButtons
-				label="Mjerilo karte"
+				label={t("scaleLabel")}
 				options={SCALE_IDS.map((id) => ({ value: id, label: scaleLabel(id) }))}
 				value={selected}
 				onChange={setSelected}
@@ -68,25 +66,31 @@ export default function ChartScale({
 				<ScaleSheet
 					scale={selected}
 					showLabels
-					label={`Isječak karte ${SHEET_CM} x ${SHEET_CM} cm u mjerilu ${scaleLabel(selected)}: 1 cm je ${perCm}, a crveni kvadrat je ${formatLength(AREA_M)} x ${formatLength(AREA_M)} mora`}
+					label={t("sheetLabel", {
+						size: SHEET_CM,
+						scale: scaleLabel(selected),
+						perCm,
+						area: formatLength(AREA_M),
+					})}
 				/>
 
 				<StatusBox className="space-y-3 text-[0.9rem] leading-relaxed">
-					<p className="font-serif text-2xl">1 cm = {perCm}</p>
+					<p className="font-serif text-2xl">{t("perCm", { perCm })}</p>
 					<p>
-						{scaleLabel(selected)} znači: 1 cm na karti je{" "}
-						{formatNumber(denominator(selected))} cm u prirodi, a to je {perCm}.
+						{t("meaning", {
+							scale: scaleLabel(selected),
+							real: formatNumber(denominator(selected)),
+							perCm,
+						})}
 					</p>
 					<p>
-						Isječak {SHEET_CM} x {SHEET_CM} cm pokriva {coverage} x {coverage}.
-						Crveni kvadrat je isti komad mora ({formatLength(AREA_M)} x{" "}
-						{formatLength(AREA_M)}) na svakom mjerilu; kad je sitan kao točkica,
-						označen je krugom.
+						{t("coverage", {
+							size: SHEET_CM,
+							coverage,
+							area: formatLength(AREA_M),
+						})}
 					</p>
-					<p className="font-medium">
-						Što je broj iza dvotočke manji, karta je krupnija: pokriva manje
-						područje, ali ima više detalja.
-					</p>
+					<p className="font-medium">{t("rule")}</p>
 				</StatusBox>
 			</div>
 		</div>

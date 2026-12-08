@@ -1,3 +1,4 @@
+import type { useTranslations } from "use-intl";
 import { formatDegrees } from "@/components/custom/visuals/chart-triangles/reading-mark";
 import { normalizeDegrees } from "@/components/custom/visuals/shared/bearing";
 
@@ -26,7 +27,10 @@ function backCourseSum(course: number): string {
 }
 
 /** Steps in the order of the lesson block "Kurs s karte očitaš s dva trokuta". */
-export function trianglesSteps(route: IRoute): ITrianglesStep[] {
+export function trianglesSteps(
+	route: IRoute,
+	t: ReturnType<typeof useTranslations<"visuals.chart-triangles">>,
+): ITrianglesStep[] {
 	const from = route.reverse ? "B" : "A";
 	const to = route.reverse ? "A" : "B";
 	const reading = formatDegrees(travelBearing(route));
@@ -34,26 +38,21 @@ export function trianglesSteps(route: IRoute): ITrianglesStep[] {
 
 	return [
 		{
-			title: "Spoji dvije točke",
-			text: `Povuci crtu kursa od polazne točke ${from} do dolazne točke ${to}. Strelica pokazuje kamo ploviš.`,
+			title: t("steps.join.title"),
+			text: t("steps.join.text", { from, to }),
 		},
+		{ title: t("steps.first.title"), text: t("steps.first.text") },
+		{ title: t("steps.second.title"), text: t("steps.second.text") },
+		{ title: t("steps.slide.title"), text: t("steps.slide.text") },
 		{
-			title: "Prvi trokut na crtu",
-			text: "Jednim trokutom pokriješ crtu kursa: najdulja stranica mu leži točno na crti.",
-		},
-		{
-			title: "Drugi trokut uz prvi",
-			text: "Drugi trokut prisloni uz katetu prvog i drži ga čvrsto. Po njemu ćeš kliziti.",
-		},
-		{
-			title: "Klizi bez okretanja",
-			text: "Kliziš prvi trokut uz drugi, bez okretanja i bez odvajanja, dok najdulja stranica ne prođe kroz središte najbliže ruže. Ostaje usporedna s crtom kursa.",
-		},
-		{
-			title: "Očitaj kut na rubu ruže",
+			title: t("steps.read.title"),
 			text: route.reverse
-				? `Natrag od B do A ploviš povratnim kursom: ${backCourseSum(route.course)}. Pramac u središtu ruže gleda prema A, pa čitaš ${reading}, a ne ${opposite}.`
-				: `Zamisli pramac u središtu ruže okrenut kamo ploviš, prema ${to}. Na toj strani najdulja stranica siječe vanjski krug na ${reading}. Suprotna strana, ${opposite}, bila bi pogreška za 180°.`,
+				? t("steps.read.reverse", {
+						sum: backCourseSum(route.course),
+						reading,
+						opposite,
+					})
+				: t("steps.read.forward", { to, reading, opposite }),
 		},
 	];
 }

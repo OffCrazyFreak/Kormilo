@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Cloud, LogOut } from "lucide-react";
 import type { ReactNode } from "react";
+import { useTranslations } from "use-intl";
 import LevelForm from "@/components/custom/app-shell/level-form";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
@@ -13,8 +14,8 @@ interface IAccountPageProps {
 	viewer: IViewer;
 }
 
-function section(title: string, children: ReactNode) {
-	const id = `account-${title.toLowerCase().replace(/\s+/g, "-")}`;
+function section(name: string, title: string, children: ReactNode) {
+	const id = `account-${name}`;
 
 	return (
 		<section
@@ -30,17 +31,18 @@ function section(title: string, children: ReactNode) {
 }
 
 export default function AccountPage({ viewer }: IAccountPageProps) {
+	const t = useTranslations("account");
 	const signOut = useSignOut();
 	const deletion = useDeleteAccount();
 
 	return (
 		<PageShell>
-			<h1 className="font-serif text-3xl leading-tight">Račun</h1>
+			<h1 className="font-serif text-3xl leading-tight">{t("title")}</h1>
 
 			<div className="mt-8 grid gap-4 lg:grid-cols-[1fr_1.1fr] lg:items-start">
 				<div className="space-y-4">
 					<section
-						aria-label="Prijavljeni račun"
+						aria-label={t("identity.label")}
 						className="rounded-[0.9rem] bg-brand p-4 text-[#eaf3ff] dark:ring-1 dark:ring-white/15"
 					>
 						<div className="flex items-center gap-4">
@@ -71,16 +73,16 @@ export default function AccountPage({ viewer }: IAccountPageProps) {
 								className="mt-1 size-5 shrink-0 text-[#00aef3]"
 								aria-hidden="true"
 							/>
-							Prijava je preko Googlea. Napredak se sprema na tvoj račun i vidiš
-							ga na svakom uređaju na kojem se prijaviš.
+							{t("identity.description")}
 						</p>
 					</section>
 
 					{section(
-						"Odjava",
+						"odjava",
+						t("signOut.title"),
 						<>
 							<p className="mt-1 text-[0.95rem] leading-relaxed text-muted-foreground">
-								Napredak ostaje na računu i u ovom pregledniku.
+								{t("signOut.description")}
 							</p>
 							<Button
 								type="button"
@@ -89,7 +91,7 @@ export default function AccountPage({ viewer }: IAccountPageProps) {
 								className="mt-4 h-12 w-full rounded-full text-[0.98rem] font-semibold sm:w-auto sm:px-6"
 							>
 								<LogOut className="size-4" aria-hidden="true" />
-								Odjavi se
+								{t("signOut.button")}
 							</Button>
 						</>,
 					)}
@@ -97,29 +99,31 @@ export default function AccountPage({ viewer }: IAccountPageProps) {
 
 				<div className="space-y-4">
 					{section(
-						"Priprema",
+						"priprema",
+						t("preparation.title"),
 						<>
 							<p className="mt-1 text-[0.95rem] leading-relaxed text-muted-foreground">
-								Kategorija, datum ispita, vozačka dozvola i ured spremaju se na
-								račun.
+								{t("preparation.description")}
 							</p>
 							<LevelForm className="mt-4" />
 						</>,
 					)}
 
 					{section(
-						"Brisanje računa",
+						"brisanje-računa", // The id of the section, kept as it was. i18n-ignore
+						t("deletion.title"),
 						<>
 							<p className="mt-1 text-[0.95rem] leading-relaxed text-muted-foreground">
-								Brisanje uklanja vezu s Googleom i tvoje osobne podatke. Što
-								točno brišemo piše u{" "}
-								<Link
-									to="/privatnost"
-									className="font-medium text-ocean underline underline-offset-2 dark:text-[#4cc2ff]"
-								>
-									pravilima privatnosti
-								</Link>
-								.
+								{t.rich("deletion.description", {
+									link: (chunks) => (
+										<Link
+											to="/privatnost"
+											className="font-medium text-ocean underline underline-offset-2 dark:text-[#4cc2ff]"
+										>
+											{chunks}
+										</Link>
+									),
+								})}
 							</p>
 							<div className="mt-4">
 								<DeleteAccountDialog

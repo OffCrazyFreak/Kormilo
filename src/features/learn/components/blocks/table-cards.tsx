@@ -1,3 +1,5 @@
+import { useTranslations } from "use-intl";
+
 interface ITableCardsProps {
 	caption?: string;
 	columns: string[];
@@ -10,12 +12,13 @@ export default function TableCards({
 	columns,
 	rows,
 }: ITableCardsProps) {
+	const t = useTranslations("learn");
 	// With two columns the title already says what the value is, so a label would only repeat the header.
 	const labelled = columns.length > 2;
 
 	return (
 		<section
-			aria-label={caption ?? "Tablica"}
+			aria-label={caption ?? t("blocks.table")}
 			className="overflow-hidden rounded-2xl border border-border bg-card sm:hidden"
 		>
 			{caption && <h3 className="px-3 pt-3 pb-2 font-semibold">{caption}</h3>}

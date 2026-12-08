@@ -12,9 +12,28 @@ type RhythmKind =
 	| "morse"
 	| "alternating";
 
+/** What one part of a code says, as data; `useLightMeaning` turns it into text. */
+export type LightMeaning =
+	| {
+			kind: "rhythm";
+			rhythm: RhythmKind;
+			groups: number[];
+			morse: string | null;
+			plusLongFlash: boolean;
+	  }
+	| { kind: "colors"; colors: LightColor[]; alternating: boolean }
+	| { kind: "period" | "height"; value: string }
+	| { kind: "range"; miles: number[] }
+	| {
+			kind: "range-by-color";
+			ranges: { miles: number; color: LightColor }[];
+	  }
+	| { kind: "invalid-groups"; flashes: number; groups: number }
+	| { kind: "invalid-morse" | "unknown" };
+
 export interface ILightPart {
 	text: string;
-	meaning: string;
+	meaning: LightMeaning;
 	known: boolean;
 }
 
@@ -51,19 +70,6 @@ export const RHYTHM_CODES: Record<string, RhythmKind> = {
 	Mo: "morse",
 };
 
-export const RHYTHM_NAMES: Record<RhythmKind, string> = {
-	fixed: "stalno svjetlo (F): svijetli bez prekida",
-	flash: "bljesak (Fl, HHI Bl): svjetlo kraće od tame",
-	"long-flash": "dugi bljesak (LFl, HHI DBl): bljesak od najmanje 2 s",
-	occulting: "prekidno (Oc, HHI Pk): svjetlo dulje od tame",
-	isophase: "izofazno (Iso, HHI Izo): svjetlo i tama traju jednako",
-	quick: "brzi bljeskovi (Q, HHI K): 50 do 79 u minuti",
-	"very-quick": "vrlo brzi bljeskovi (VQ, HHI VK): 80 do 159 u minuti",
-	"ultra-quick": "ultra brzi bljeskovi (UQ, HHI UK): 160 i više u minuti",
-	morse: "Morseovo slovo (Mo)",
-	alternating: "naizmjenično u više boja (Al)",
-};
-
 /** "B" is white in HHI notation; English charts write W. */
 export const COLOR_CODES: Record<string, LightColor> = {
 	W: "white",
@@ -76,12 +82,4 @@ export const COLOR_CODES: Record<string, LightColor> = {
 	Ž: "yellow",
 	Bu: "blue",
 	Pl: "blue",
-};
-
-export const COLOR_NAMES: Record<LightColor, string> = {
-	white: "bijelo",
-	red: "crveno",
-	green: "zeleno",
-	yellow: "žuto",
-	blue: "plavo",
 };

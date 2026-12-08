@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
 interface IShoreBearingsProps {
@@ -5,16 +6,17 @@ interface IShoreBearingsProps {
 }
 
 const MARKS = [
-	{ x: 60, label: "točka 1" },
-	{ x: 316, label: "točka 2" },
+	{ x: 60, number: 1 },
+	{ x: 316, number: 2 },
 ];
 
 /** Step 6: two fixed points on shore, checked from the boat now and then to see it is not dragging. */
 export default function ShoreBearings({ from }: IShoreBearingsProps) {
+	const t = useTranslations("visuals.anchoring-scope");
 	return (
 		<g>
 			{MARKS.map((mark) => (
-				<g key={mark.label}>
+				<g key={mark.number}>
 					<line
 						x1={from.x}
 						y1={from.y}
@@ -42,7 +44,7 @@ export default function ShoreBearings({ from }: IShoreBearingsProps) {
 						paintOrder="stroke"
 						textAnchor="middle"
 					>
-						{mark.label}
+						{t("shorePoint", { number: mark.number })}
 					</text>
 				</g>
 			))}
