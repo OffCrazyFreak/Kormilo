@@ -14,13 +14,13 @@ export default function FuellingBoard({ placed }: IFuellingBoardProps) {
 			className="flex list-none flex-wrap gap-2 p-0 text-[0.85rem]"
 			aria-label="Stanje na brodici"
 		>
-			<li className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-tint px-3">
+			<li className="inline-flex min-h-9 items-center gap-2 rounded-full bg-tint px-3">
 				<Power className="size-4 text-ocean" aria-hidden />
 				<span>
 					Motor: <strong>{motor}</strong>
 				</span>
 			</li>
-			<li className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-tint px-3">
+			<li className="inline-flex min-h-9 items-center gap-2 rounded-full bg-tint px-3">
 				<Users className="size-4 text-ocean" aria-hidden />
 				<span>
 					Putnici: <strong>{passengers}</strong>
