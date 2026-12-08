@@ -6,7 +6,7 @@ export interface ISessionAnswer {
 
 type SessionPhase = "answering" | "checked" | "finished";
 
-interface IPracticeSessionState {
+export interface IPracticeSessionState {
 	questionIds: string[];
 	index: number;
 	/** The options picked for the current question. */

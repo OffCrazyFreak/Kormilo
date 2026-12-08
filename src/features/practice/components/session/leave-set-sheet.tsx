@@ -14,12 +14,15 @@ interface ILeaveSetSheetProps {
 	/** Answers already given in this set; they stay saved either way. */
 	answered: number;
 	onOpenChange: (open: boolean) => void;
+	/** Leaving on purpose ends the set, so it is not offered again. */
+	onLeave: () => void;
 }
 
 export default function LeaveSetSheet({
 	open,
 	answered,
 	onOpenChange,
+	onLeave,
 }: ILeaveSetSheetProps) {
 	const t = useTranslations("practice");
 
@@ -47,7 +50,9 @@ export default function LeaveSetSheet({
 						variant="outline"
 						className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
 					>
-						<Link to="/vjezba">{t("leaveSheet.leave")}</Link>
+						<Link to="/vjezba" onClick={onLeave}>
+							{t("leaveSheet.leave")}
+						</Link>
 					</Button>
 				</div>
 			</SheetContent>

@@ -15,6 +15,8 @@ interface ISessionTopBarProps {
 	closeLabel: string;
 	/** Replaces the close link with a button, so the caller can ask before leaving. */
 	onClose?: () => void;
+	/** Runs when the close link is followed; closing on purpose ends the session. */
+	onLeave?: () => void;
 	/** Null on the end screen, which has no position or bar. */
 	position: { current: number; total: number } | null;
 	/** Read out before the position, such as "Kartica 3 / 7". */
@@ -29,6 +31,7 @@ export default function SessionTopBar({
 	closeTo,
 	closeLabel,
 	onClose,
+	onLeave,
 	position,
 	itemLabel,
 	flag,
@@ -57,6 +60,7 @@ export default function SessionTopBar({
 									: undefined
 							}
 							aria-label={closeLabel}
+							onClick={onLeave}
 						>
 							<X className={cn("size-6", ICON_COLOR)} aria-hidden="true" />
 						</Link>
