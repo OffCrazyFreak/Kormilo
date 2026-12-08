@@ -7,6 +7,7 @@ import course from "@/content/voditelj-brodice";
 import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
 import ChoiceCard from "@/features/exam/components/start/choice-card";
 import ExamRules from "@/features/exam/components/start/exam-rules";
+import NewExamDialog from "@/features/exam/components/start/new-exam-dialog";
 import PracticeHint from "@/features/exam/components/start/practice-hint";
 import ResumeCard from "@/features/exam/components/start/resume-card";
 import {
@@ -21,6 +22,7 @@ import randomSeed from "@/lib/content/random-seed";
 import { startExamSession } from "@/lib/progress/exam-session-actions";
 import {
 	activeExamSession,
+	answeredCount,
 	finishedExamSessions,
 } from "@/lib/progress/exam-session-selectors";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
@@ -56,10 +58,25 @@ export default function ExamStartPage() {
 	const [pickedLevel, setPickedLevel] = useState<ExamLevel | null>(null);
 	const [timer, setTimer] = useState<TimerChoice>("standard");
 	const [starting, setStarting] = useState(false);
+	const [confirmingNew, setConfirmingNew] = useState(false);
 
 	const level = pickedLevel ?? learnerLevel;
 	const running = activeExamSession(progress);
 	const hasHistory = finishedExamSessions(progress).length > 0;
+
+	// An exam whose time is up is submitted on start and stays in the history, so only a running one needs a question.
+	function handleStartClick() {
+		const unfinished =
+			running !== undefined &&
+			!(running.endsAt && running.endsAt <= Date.now());
+
+		if (unfinished) {
+			setConfirmingNew(true);
+			return;
+		}
+
+		handleStart();
+	}
 
 	function handleStart() {
 		if (starting) {
@@ -181,7 +198,7 @@ export default function ExamStartPage() {
 
 						<Button
 							type="button"
-							onClick={handleStart}
+							onClick={handleStartClick}
 							disabled={starting}
 							className="h-14 w-full rounded-full text-[1.05rem] font-semibold"
 						>
@@ -190,6 +207,16 @@ export default function ExamStartPage() {
 						</Button>
 					</div>
 				</div>
+			)}
+
+			{running && (
+				<NewExamDialog
+					open={confirmingNew}
+					onOpenChange={setConfirmingNew}
+					answered={answeredCount(running)}
+					total={running.questionIds.length}
+					onConfirm={handleStart}
+				/>
 			)}
 		</main>
 	);
