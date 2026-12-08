@@ -78,9 +78,13 @@ export default function AreaPage({ area }: IAreaPageProps) {
 				{area.summary}
 			</p>
 
-			<div className="mt-4 space-y-2.5">
-				<RecurringAreaBadge area={area.slug} />
-				<ProgressMeter done={done} total={toLearn.length} ready={ready} />
+			<div className="mt-4">
+				<ProgressMeter
+					done={done}
+					total={toLearn.length}
+					ready={ready}
+					badge={<RecurringAreaBadge area={area.slug} />}
+				/>
 			</div>
 
 			<h2 className="sr-only">Lekcije</h2>
