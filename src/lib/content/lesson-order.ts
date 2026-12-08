@@ -1,21 +1,32 @@
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import type { ILesson } from "@/content/types";
 import { getLesson, getLessonsByArea } from "@/lib/content/course-selectors";
+import { learnableLessons } from "@/lib/content/learnable-lessons";
+
+export interface ILessonOrderOptions {
+	/** Leaves the first-aid lessons out, for a learner the exam does not ask about them. */
+	firstAidExempt?: boolean;
+}
 
 /** Lekcija 0 first, then every area's lessons for the level (every lesson without one), in area order. */
 export function courseLessonOrder(
 	course: ICourse,
 	level?: ExamLevel,
+	{ firstAidExempt = false }: ILessonOrderOptions = {},
 ): ILesson[] {
 	const intro = getLesson(course, course.introLessonSlug);
 	const areas = [...course.areas].sort(
 		(first, second) => first.order - second.order,
 	);
 
-	return [
-		...(intro ? [intro] : []),
-		...areas.flatMap((area) => getLessonsByArea(course, area.slug, level)),
-	];
+	return learnableLessons(
+		course,
+		[
+			...(intro ? [intro] : []),
+			...areas.flatMap((area) => getLessonsByArea(course, area.slug, level)),
+		],
+		firstAidExempt,
+	);
 }
 
 function nextInOrder(order: ILesson[], slug: string) {
@@ -31,8 +42,9 @@ export function nextLesson(
 	course: ICourse,
 	slug: string,
 	level: ExamLevel,
+	options?: ILessonOrderOptions,
 ): ILesson | undefined {
-	const inLevel = nextInOrder(courseLessonOrder(course, level), slug);
+	const inLevel = nextInOrder(courseLessonOrder(course, level, options), slug);
 
 	return inLevel.found
 		? inLevel.next
@@ -43,8 +55,9 @@ export function firstUnreadLesson(
 	course: ICourse,
 	level: ExamLevel,
 	lessonsDone: Record<string, number>,
+	options?: ILessonOrderOptions,
 ): ILesson | undefined {
-	return courseLessonOrder(course, level).find(
+	return courseLessonOrder(course, level, options).find(
 		(lesson) => lessonsDone[lesson.slug] === undefined,
 	);
 }

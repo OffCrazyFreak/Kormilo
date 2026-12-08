@@ -9,7 +9,9 @@ import LessonRow from "@/features/learn/components/lesson-row";
 import ProgressMeter from "@/features/learn/components/progress-meter";
 import RecurringAreaBadge from "@/features/learn/components/recurring-area-badge";
 import { getLessonsByArea } from "@/lib/content/course-selectors";
+import { learnableLessons } from "@/lib/content/learnable-lessons";
 import { pluralHr } from "@/lib/plural";
+import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 
 interface IAreaPageProps {
@@ -25,7 +27,12 @@ export default function AreaPage({ area }: IAreaPageProps) {
 					(lesson) => lesson.level === "B",
 				)
 			: [];
-	const done = lessons.filter(
+	const toLearn = learnableLessons(
+		course,
+		lessons,
+		isFirstAidExempt(progress, level),
+	);
+	const done = toLearn.filter(
 		(lesson) => progress.lessonsDone[lesson.slug] !== undefined,
 	).length;
 
@@ -73,7 +80,7 @@ export default function AreaPage({ area }: IAreaPageProps) {
 
 			<div className="mt-4 space-y-2.5">
 				<RecurringAreaBadge area={area.slug} />
-				<ProgressMeter done={done} total={lessons.length} ready={ready} />
+				<ProgressMeter done={done} total={toLearn.length} ready={ready} />
 			</div>
 
 			<h2 className="sr-only">Lekcije</h2>

@@ -19,6 +19,7 @@ import { getArea } from "@/lib/content/course-selectors";
 import { nextLesson } from "@/lib/content/lesson-order";
 import { getVisibleBlocks } from "@/lib/content/visible-blocks";
 import {
+	isFirstAidExempt,
 	markLessonDone,
 	markLessonUnread,
 	openLesson,
@@ -42,7 +43,9 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 	const isIntro = lesson.slug === course.introLessonSlug;
 	const isBLesson = lesson.level === "B";
 	const area = getArea(course, lesson.area);
-	const upcoming = nextLesson(course, lesson.slug, level);
+	const upcoming = nextLesson(course, lesson.slug, level, {
+		firstAidExempt: isFirstAidExempt(progress, level),
+	});
 	// Lekcija 0 sits in "propisi" but leads on to the first lesson of the course; after the last lesson of any other area the learner goes back to the learn screen.
 	const next = isIntro || upcoming?.area === lesson.area ? upcoming : undefined;
 	const done = ready && progress.lessonsDone[lesson.slug] !== undefined;
