@@ -14,7 +14,7 @@ export default function RecurringBadge({ itemId }: IRecurringBadgeProps) {
 	}
 
 	return (
-		<span className="flex w-fit items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-[0.78rem] font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">
+		<span className="flex w-fit items-center gap-2 rounded-full bg-amber-100 px-2.5 py-1 text-[0.78rem] font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-200">
 			<Repeat className="size-3.5" aria-hidden="true" />
 			Redovito na ispitu
 		</span>

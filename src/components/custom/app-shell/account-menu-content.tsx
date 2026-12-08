@@ -9,7 +9,7 @@ import {
 import type { IViewer } from "@/lib/auth/auth-status-context";
 import useSignOut from "@/lib/auth/use-sign-out";
 
-const MENU_ITEM = "min-h-11 cursor-pointer gap-2.5 px-3 text-[0.95rem]";
+const MENU_ITEM = "min-h-11 cursor-pointer gap-3 px-3 text-[0.95rem]";
 
 interface IAccountMenuContentProps {
 	user: IViewer;

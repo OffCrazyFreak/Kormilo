@@ -23,7 +23,7 @@ export default function ExamDateChip({ examDate, today }: IExamDateChipProps) {
 			<Button
 				type="button"
 				variant="ghost"
-				className="h-11 gap-1.5 rounded-full bg-[#ffb43c]/20 px-3.5 has-[>svg]:px-3.5 text-[0.85rem] font-semibold text-[#7a4600] hover:bg-[#ffb43c]/30 hover:text-[#7a4600] focus-visible:ring-ring/60 dark:text-[#ffd48a] dark:hover:bg-[#ffb43c]/30 dark:hover:text-[#ffd48a]"
+				className="h-11 gap-2 rounded-full bg-[#ffb43c]/20 px-3.5 has-[>svg]:px-3.5 text-[0.85rem] font-semibold text-[#7a4600] hover:bg-[#ffb43c]/30 hover:text-[#7a4600] focus-visible:ring-ring/60 dark:text-[#ffd48a] dark:hover:bg-[#ffb43c]/30 dark:hover:text-[#ffd48a]"
 			>
 				<CalendarClock aria-hidden="true" />
 				{chipText(daysBetween(today, examDate))}

@@ -57,7 +57,7 @@ export default function ExamClock({ remaining }: IExamClockProps) {
 				role="timer"
 				aria-label="Preostalo vrijeme"
 				className={cn(
-					"inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 font-mono text-[0.95rem] font-semibold tabular-nums",
+					"inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 font-mono text-[0.95rem] font-semibold tabular-nums",
 					low
 						? "bg-[#ffb43c] text-[#002c78]"
 						: "bg-tint text-ink dark:bg-accent dark:text-[#dbe9fb]",
