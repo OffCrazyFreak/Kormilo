@@ -170,7 +170,7 @@ const recurringTopics: IRecurringTopic[] = [
 			"propisi-042",
 			"propisi-043",
 		],
-		cardIds: ["qa-057"],
+		cardIds: ["qa-057", "qa-064"],
 	},
 ];
 
