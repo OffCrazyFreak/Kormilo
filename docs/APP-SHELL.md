@@ -9,7 +9,7 @@
 - The fixed exam and practice action bars and the reading progress bar start beside the sidebar (`sidebar-offset.ts`). The sidebar's open state is not saved between visits.
 - The bottom bar and the exam and practice action bars are always dark navy, also in light mode, because an installed app takes the system bar colour from the manifest alone; they set their own text colour for that reason.
 - Every page inside the shell renders its `main` through `PageShell` (`components/custom/layout/page-shell.tsx`): three widths (`wide`, `reading`, `narrow` for a short message state), 24 px at the top on phones and 40 px from `lg`, 32 px at the bottom. A page with a fixed bar at the bottom passes its own bottom padding as `className`, see Fixed bottom bars.
-- The exam office picked in the level sheet only decides which candidate notes show; it changes nothing else.
+- The exam office picked in the level sheet only decides which candidate notes show, in the card at the bottom of the left column on Početna (hidden when that office has no notes); it changes nothing else.
 - The account menu has no Napredak entry, because Napredak is a tab already; see [ACCOUNTS.md](./ACCOUNTS.md).
 - `AppLayout` takes a `background` slot rendered inside the progress provider; the `_app` route mounts the account sync there ([SYNC.md](./SYNC.md)), so the shared layout never imports a feature.
 - Tap targets in the top bar, the bottom bar, the reader and the sheets are at least 44 px. In the top bar the category chip and the account button are 32 px circles with a 40 px tap area, so they match the compass, and the logo link is 32 px high. The sidebar uses the smaller shadcn sizes (28 px trigger and subpage rows, 32 px section rows).

@@ -17,7 +17,7 @@ Readiness, the "80 % u svakom predmetu", "Sto odgovora" and correct-run badges, 
 
 For a B learner with a driving licence (`isFirstAidExempt`) the first-aid lessons' questions are left out of the subjects (`subjectGroups(course, level, { firstAidExempt })`), so readiness, the progress page and the "80 % u svakom predmetu" badge ignore them.
 
-The readiness thresholds are the owner's approved starting values, to be tuned with real data; the UI says "Procjena, ne jamstvo".
+The readiness thresholds are the owner's approved starting values, to be tuned with real data; the terms page says that readiness is an estimate, not a guarantee.
 
 ## Last week before the exam
 
