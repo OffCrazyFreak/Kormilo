@@ -3,6 +3,7 @@ import { ChevronRight, CircleCheck } from "lucide-react";
 import type { ILesson } from "@/content/types";
 import ExemptLessonBadge from "@/features/learn/components/exempt-lesson-badge";
 import RecurringLessonBadge from "@/features/learn/components/recurring-lesson-badge";
+import useLessonExempt from "@/features/learn/hooks/use-lesson-exempt";
 import { cn } from "@/lib/utils";
 
 interface ILessonRowProps {
@@ -18,11 +19,16 @@ export default function LessonRow({
 	done,
 	inProgress,
 }: ILessonRowProps) {
+	const exempt = useLessonExempt(lesson.slug);
+
 	return (
 		<Link
 			to="/ucenje/$area/$lesson"
 			params={{ area: lesson.area, lesson: lesson.slug }}
-			className="flex min-h-16 items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-foreground outline-none hover:border-ocean/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50"
+			className={cn(
+				"flex min-h-16 items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-foreground outline-none hover:border-ocean/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50",
+				exempt && "opacity-60 hover:opacity-100 focus-visible:opacity-100",
+			)}
 		>
 			<span
 				className={cn(
