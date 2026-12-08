@@ -23,6 +23,7 @@ import type { PracticeMode } from "@/features/practice/utils/practice-search";
 import { areaGroups } from "@/lib/content/question-groups";
 import { toStudyDay } from "@/lib/dates/study-day";
 import { pluralHr } from "@/lib/plural";
+import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 
 function questionCount(count: number): string {
@@ -65,8 +66,11 @@ export default function PracticeHub() {
 		<main className="mx-auto max-w-5xl px-4 pt-7 pb-8 sm:px-6 lg:pt-10">
 			<h1 className="font-serif text-3xl leading-tight sm:text-4xl">Vježba</h1>
 			<p className="mt-2 text-[1rem] text-muted-foreground">
-				{questionCount(practicePool(course, level).length)} za kategoriju{" "}
-				{level}. Svaki odgovor ide u tvoju procjenu spremnosti.
+				{questionCount(
+					practicePool(course, level, {}, isFirstAidExempt(progress, level))
+						.length,
+				)}{" "}
+				za kategoriju {level}. Svaki odgovor ide u tvoju procjenu spremnosti.
 			</p>
 
 			<div className="mt-6">
