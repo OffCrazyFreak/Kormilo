@@ -66,7 +66,7 @@ Add a rule here only for a mistake agents repeat, cannot learn from the code, an
 ### Folder structure
 
 - `src/routes/` holds routing only: thin route files that set `head`, loaders and guards, then render a feature component.
-- Put code that one area uses in `src/features/<area>/`, grouped into `components/`, `hooks/`, `utils/`, `server/`, `constants/` and `typings/` as needed; `routes` imports features and shared code, a feature imports only shared code (`src/components`, `src/lib`, `src/hooks`, `src/utils`, `src/db`, `src/content`), never another feature, and shared code imports neither.
+- Put code that one area uses in `src/features/<area>/`, grouped into `components/`, `hooks/`, `utils/`, `server/`, `constants/` and `typings/` as needed; `routes` imports features and shared code, a feature imports only shared code (`src/components`, `src/lib`, `src/hooks`, `src/utils`, `src/db`, `src/content`), never another feature (move what two features need into shared code), and shared code imports neither.
 - `src/components/ui/` holds vendored shadcn primitives; `src/components/custom/` holds shared app components grouped by topic.
 - When you add a file to a folder past about 15 files (except vendored `src/components/ui/`), group related files into one level of subfolders, in its own commit.
 
