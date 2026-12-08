@@ -21,15 +21,15 @@ export default function LetterGrid() {
 			>
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
 					{t("symbolHeading", {
-						kind: selected.english ? "digit" : "letter",
+						kind: selected.short ? "digit" : "letter",
 						symbol: selected.symbol,
 					})}
 				</p>
 				<p className="font-serif text-3xl">{say(selected)}</p>
 				<p className="font-mono text-[0.8rem] text-ink/65">
-					{selected.english === undefined
+					{selected.short === undefined
 						? t("pronunciation", { value: t(`spoken.${selected.symbol}`) })
-						: t("itu", { value: selected.itu })}
+						: t("examShort", { value: selected.short })}
 				</p>
 			</div>
 
