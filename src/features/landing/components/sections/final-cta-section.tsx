@@ -21,7 +21,7 @@ export default function FinalCtaSection() {
 						Počni večeras, bez registracije, i uči svojim tempom.
 					</p>
 					<div className="mt-8 flex justify-center">
-						<LandingCtas onDark />
+						<LandingCtas onDark centered />
 					</div>
 					<div className="mt-4 flex justify-center">
 						<FreeChip onDark />
