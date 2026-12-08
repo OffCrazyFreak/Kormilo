@@ -6,6 +6,7 @@ import BottomNav from "@/components/custom/app-shell/bottom-nav";
 import RouteProgress from "@/components/custom/layout/route-progress";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
+import WindowScrollFade from "@/components/custom/scroll-fade/window-scroll-fade";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
 import ProgressProvider from "@/lib/progress/progress-provider";
@@ -44,6 +45,9 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 						<Outlet />
 					</div>
 				</div>
+
+				{/* Content fades out above the tab bar or the page edge instead of being cut off; it hides at the end of the page. */}
+				<WindowScrollFade />
 
 				{!immersive && <BottomNav />}
 				{!immersive && <InstallBanner aboveTabBar />}

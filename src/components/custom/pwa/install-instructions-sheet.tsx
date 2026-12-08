@@ -13,6 +13,7 @@ import {
 	installSheetDescription,
 } from "@/components/custom/pwa/install-copy";
 import type { InstallPlatform } from "@/components/custom/pwa/use-install-prompt";
+import SheetScrollBody from "@/components/custom/scroll-fade/sheet-scroll-body";
 import { Button } from "@/components/ui/button";
 import {
 	Sheet,
@@ -121,32 +122,34 @@ export default function InstallInstructionsSheet({
 		<Sheet open={open} onOpenChange={onOpenChange}>
 			<SheetContent
 				side="bottom"
-				className="mx-auto max-h-[90svh] max-w-xl gap-0 overflow-y-auto rounded-t-[1.6rem] px-5 pt-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
+				className="mx-auto max-h-[90svh] max-w-xl gap-0 overflow-hidden rounded-t-[1.6rem] px-5 pt-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
 			>
-				<SheetTitle className="font-serif text-xl">
-					{installActionLabel(platform)}
-				</SheetTitle>
-				<SheetDescription className="mt-1">
-					{installSheetDescription(platform)}
-				</SheetDescription>
+				<SheetScrollBody>
+					<SheetTitle className="font-serif text-xl">
+						{installActionLabel(platform)}
+					</SheetTitle>
+					<SheetDescription className="mt-1">
+						{installSheetDescription(platform)}
+					</SheetDescription>
 
-				<ol className="mt-5 flex flex-col gap-4">
-					{steps.map((step, index) => (
-						// biome-ignore lint/suspicious/noArrayIndexKey: the lists are fixed
-						<li key={index} className="flex items-center gap-3">
-							<span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary">
-								{index + 1}
-							</span>
-							<span>{step}</span>
-						</li>
-					))}
-				</ol>
+					<ol className="mt-5 flex flex-col gap-4">
+						{steps.map((step, index) => (
+							// biome-ignore lint/suspicious/noArrayIndexKey: the lists are fixed
+							<li key={index} className="flex items-center gap-3">
+								<span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary">
+									{index + 1}
+								</span>
+								<span>{step}</span>
+							</li>
+						))}
+					</ol>
 
-				<SheetClose asChild>
-					<Button className="mt-6 h-12 w-full rounded-full text-[1rem] font-semibold">
-						Gotovo
-					</Button>
-				</SheetClose>
+					<SheetClose asChild>
+						<Button className="mt-6 h-12 w-full rounded-full text-[1rem] font-semibold">
+							Gotovo
+						</Button>
+					</SheetClose>
+				</SheetScrollBody>
 			</SheetContent>
 		</Sheet>
 	);

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
 	APP_NAV_ITEMS,
 	type AppNavPath,
@@ -11,6 +11,7 @@ import SidebarNavItem from "@/components/custom/app-shell/sidebar-nav-item";
 import useCurrentNavKey from "@/components/custom/app-shell/use-current-nav-key";
 import BrandMark from "@/components/custom/layout/brand-mark";
 import Wordmark from "@/components/custom/layout/wordmark";
+import ScrollFade from "@/components/custom/scroll-fade/scroll-fade";
 import {
 	Sidebar,
 	SidebarContent,
@@ -32,6 +33,7 @@ function sectionOf(current: string): AppNavPath | null {
 
 /** The left sidebar from lg: logo, name and trigger, the five sections, then category and account. On the icon rail the trigger sits under the logo. */
 export default function AppSidebar() {
+	const contentRef = useRef<HTMLDivElement>(null);
 	const current = useCurrentNavKey();
 	const routeSection = sectionOf(current);
 	const [wasInSection, setWasInSection] = useState(routeSection);
@@ -66,25 +68,34 @@ export default function AppSidebar() {
 				</div>
 			</SidebarHeader>
 
-			<SidebarContent>
-				<SidebarGroup>
-					<nav aria-label="Glavna navigacija">
-						<SidebarMenu>
-							{APP_NAV_ITEMS.map((item) => (
-								<SidebarNavItem
-									key={item.to}
-									item={item}
-									current={current}
-									open={openSection === item.to}
-									onOpenChange={(open) =>
-										setChosen({ section: open ? item.to : null })
-									}
-								/>
-							))}
-						</SidebarMenu>
-					</nav>
-				</SidebarGroup>
-			</SidebarContent>
+			<div className="relative flex min-h-0 flex-1 flex-col">
+				<SidebarContent ref={contentRef}>
+					<SidebarGroup>
+						<nav aria-label="Glavna navigacija">
+							<SidebarMenu>
+								{APP_NAV_ITEMS.map((item) => (
+									<SidebarNavItem
+										key={item.to}
+										item={item}
+										current={current}
+										open={openSection === item.to}
+										onOpenChange={(open) =>
+											setChosen({ section: open ? item.to : null })
+										}
+									/>
+								))}
+							</SidebarMenu>
+						</nav>
+					</SidebarGroup>
+				</SidebarContent>
+
+				<ScrollFade
+					targetRef={contentRef}
+					side="top"
+					className="from-sidebar"
+				/>
+				<ScrollFade targetRef={contentRef} className="from-sidebar" />
+			</div>
 
 			<SidebarFooter>
 				<SidebarMenu>
