@@ -40,7 +40,7 @@ export default function AdriaticCurrent({
 	}
 
 	return (
-		<div className="mx-auto max-w-md space-y-3">
+		<div className="mx-auto max-w-md space-y-4">
 			<CurrentMap
 				label={`Jadran sa strujom, korak ${index + 1} od ${CURRENT_STEPS.length}: ${step.text}`}
 				active={step.leg}
@@ -54,7 +54,7 @@ export default function AdriaticCurrent({
 				<p className="mt-1 text-[0.92rem] leading-relaxed">{step.text}</p>
 			</div>
 
-			<div className="flex items-start gap-1.5">
+			<div className="flex items-start gap-2">
 				<OptionButtons
 					className="flex-1"
 					label="Dionice struje"

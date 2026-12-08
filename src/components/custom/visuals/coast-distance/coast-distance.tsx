@@ -60,7 +60,7 @@ export default function CoastDistance({
 					label={`Odozgo: plovilo od ${value} m drži najmanje ${distance} m od obale, do ${SPEED_ZONE_M} m od obale plovi najviše ${SPEED_LIMIT_KN} čvorova, a glisira samo dalje od ${SPEED_ZONE_M} m`}
 				/>
 
-				<div className="space-y-2 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+				<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
 					<p className="font-serif text-lg">
 						Plovilo {lengthClass(value)}: najmanje {distance} m od obale
 					</p>

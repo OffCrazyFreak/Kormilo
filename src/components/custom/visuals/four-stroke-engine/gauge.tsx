@@ -34,7 +34,7 @@ export default function Gauge({ name, unit, value, normal }: IGaugeProps) {
 	const inRange = value >= normal[0] && value <= normal[1];
 
 	return (
-		<figure className="m-0 rounded-2xl bg-[#1d2433] p-2 text-center text-[#eaf3ff]">
+		<figure className="rounded-2xl bg-[#1d2433] p-2 text-center text-[#eaf3ff]">
 			<svg
 				viewBox="0 0 100 80"
 				className="block w-full"

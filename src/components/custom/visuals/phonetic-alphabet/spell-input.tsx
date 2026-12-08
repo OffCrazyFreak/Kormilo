@@ -22,10 +22,7 @@ export default function SpellInput() {
 				onChange={(event) => setText(event.target.value)}
 				className="min-h-11 w-full rounded-xl border border-ink/20 bg-paper px-3 text-[0.95rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 			/>
-			<ol
-				className="m-0 flex list-none flex-wrap gap-1.5 p-0"
-				aria-live="polite"
-			>
+			<ol className="flex list-none flex-wrap gap-2 p-0" aria-live="polite">
 				{spelled
 					.map((item, position) => ({
 						...item,

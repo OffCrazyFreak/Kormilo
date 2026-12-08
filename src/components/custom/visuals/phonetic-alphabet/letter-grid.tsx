@@ -12,7 +12,7 @@ export default function LetterGrid() {
 	const [selected, setSelected] = useState<ICodeWord>(LETTERS[0] as ICodeWord);
 
 	return (
-		<div className="space-y-3">
+		<div className="space-y-4">
 			<div
 				aria-live="polite"
 				className="rounded-2xl bg-tint px-4 py-3 text-ink"
@@ -58,7 +58,7 @@ function SymbolButtons({
 	className,
 }: ISymbolButtonsProps) {
 	return (
-		<ul className={cn("m-0 grid list-none gap-1.5 p-0", className)}>
+		<ul className={cn("grid list-none gap-2 p-0", className)}>
 			{words.map((word) => (
 				<li key={word.symbol}>
 					<button

@@ -51,9 +51,9 @@ export default function PressureSystems({
 	const showTrend = view !== "map";
 
 	return (
-		<div className="space-y-6">
+		<div className="space-y-8">
 			{showMap && (
-				<section className="space-y-3">
+				<section className="space-y-4">
 					{!hideAnswer && (
 						<OptionButtons
 							label="Sustav tlaka"
@@ -86,7 +86,7 @@ export default function PressureSystems({
 			)}
 
 			{showTrend && (
-				<section className="space-y-3">
+				<section className="space-y-4">
 					{!hideAnswer && (
 						<OptionButtons
 							label="Kretanje tlaka"

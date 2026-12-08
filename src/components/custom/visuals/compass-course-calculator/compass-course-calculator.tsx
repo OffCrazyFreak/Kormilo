@@ -75,7 +75,7 @@ export default function CompassCourseCalculator({
 	}
 
 	return (
-		<div className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center">
+		<div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center">
 			<div className="mx-auto w-full max-w-80">
 				<RoseDial
 					heading={course}
@@ -101,7 +101,7 @@ export default function CompassCourseCalculator({
 					track={conversion && drift !== 0 ? course + drift : undefined}
 				/>
 				{conversion && (
-					<p className="mt-1 text-center text-[0.72rem] text-ink/60">
+					<p className="mt-3 text-center text-[0.72rem] text-ink/60">
 						Kutovi pogrešaka su na crtežu povećani tri puta da se vide.
 					</p>
 				)}
@@ -136,17 +136,17 @@ export default function CompassCourseCalculator({
 							onChange={setDeviation}
 						/>
 
-						<dl className="space-y-1.5 rounded-2xl bg-tint p-3 font-mono text-[0.85rem]">
+						<dl className="space-y-2 rounded-2xl bg-tint p-3 font-mono text-[0.85rem]">
 							<div className="flex flex-wrap justify-between gap-x-3">
 								<dt>Km = Kp - var</dt>
-								<dd className="m-0">
+								<dd>
 									{course} - ({variationValue}) ={" "}
 									<strong>{formatCourse(magnetic)}</strong>
 								</dd>
 							</div>
 							<div className="flex flex-wrap justify-between gap-x-3">
 								<dt>Kk = Km - dev</dt>
-								<dd className="m-0">
+								<dd>
 									{Math.round(magnetic * 10) / 10} - ({deviationValue}) ={" "}
 									<strong className="text-[#b02a22] dark:text-red-300">
 										{formatCourse(compass)}
@@ -184,21 +184,17 @@ export default function CompassCourseCalculator({
 						)}
 					</>
 				) : (
-					<dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 rounded-2xl bg-tint p-3 text-[0.9rem]">
+					<dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 rounded-2xl bg-tint p-3 text-[0.9rem]">
 						<dt className="text-ink/60">Kurs</dt>
-						<dd className="m-0 font-mono font-semibold">
-							{formatCourse(course)}
-						</dd>
+						<dd className="font-mono font-semibold">{formatCourse(course)}</dd>
 						<dt className="text-ink/60">Smjer</dt>
-						<dd className="m-0">
+						<dd>
 							{point.name} ({point.code})
 						</dd>
 						<dt className="text-ink/60">Kvadrant</dt>
-						<dd className="m-0">{quadrantName(course)}</dd>
+						<dd>{quadrantName(course)}</dd>
 						<dt className="text-ink/60">Povratni kurs</dt>
-						<dd className="m-0 font-mono">
-							{formatCourse(reciprocal(course))}
-						</dd>
+						<dd className="font-mono">{formatCourse(reciprocal(course))}</dd>
 					</dl>
 				)}
 			</div>

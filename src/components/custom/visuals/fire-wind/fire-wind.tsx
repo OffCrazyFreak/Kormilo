@@ -68,7 +68,7 @@ export default function FireWind({
 	}
 
 	return (
-		<div className="space-y-3">
+		<div className="space-y-4">
 			<OptionButtons
 				label="Prikaz"
 				options={[

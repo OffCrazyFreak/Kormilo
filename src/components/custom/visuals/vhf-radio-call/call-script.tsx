@@ -50,7 +50,7 @@ export default function CallScript({ call }: ICallScriptProps) {
 								onChange={(event) =>
 									setFields({ ...fields, [field]: event.target.value })
 								}
-								className="mt-0.5 min-h-10 w-full rounded-lg border border-ink/20 bg-paper px-2 text-[0.88rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+								className="mt-1 min-h-10 w-full rounded-lg border border-ink/20 bg-paper px-2 text-[0.88rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 							/>
 						</label>
 					))}
@@ -74,7 +74,7 @@ export default function CallScript({ call }: ICallScriptProps) {
 					/>
 				)}
 
-				<ol className="m-0 list-none space-y-2 p-0" aria-live="polite">
+				<ol className="list-none space-y-2 p-0" aria-live="polite">
 					{steps.slice(0, shown).map((step, position) => (
 						<li
 							key={step.title}
@@ -89,7 +89,7 @@ export default function CallScript({ call }: ICallScriptProps) {
 							<p className="font-mono text-[0.7rem] tracking-[0.12em] text-ocean uppercase">
 								{position + 1}. {step.title}
 							</p>
-							<p className="mt-0.5 text-[0.94rem] leading-snug">{step.line}</p>
+							<p className="mt-1 text-[0.94rem] leading-snug">{step.line}</p>
 						</li>
 					))}
 				</ol>

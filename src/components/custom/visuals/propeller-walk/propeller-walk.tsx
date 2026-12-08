@@ -97,7 +97,7 @@ export default function PropellerWalk(props: IPropellerWalkProps) {
 	}
 
 	return (
-		<div className="space-y-3">
+		<div className="space-y-4">
 			<WalkControls
 				mode={mode}
 				propeller={propeller}
