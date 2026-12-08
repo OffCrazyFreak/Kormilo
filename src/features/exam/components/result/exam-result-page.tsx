@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { History, ListChecks, RotateCcw, SearchCheck } from "lucide-react";
+import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { Button } from "@/components/ui/button";
 import course from "@/content/voditelj-brodice";
@@ -38,15 +39,15 @@ export default function ExamResultPage({
 
 	if (!ready) {
 		return (
-			<main className="mx-auto max-w-5xl px-4 pt-6 pb-8 sm:px-6 lg:pt-10">
+			<PageShell>
 				<ExamSkeleton />
-			</main>
+			</PageShell>
 		);
 	}
 
 	if (!session || session.finishedAt === null) {
 		return (
-			<main className="mx-auto flex max-w-xl flex-col items-start px-4 pt-10 pb-8 sm:px-6">
+			<PageShell width="narrow">
 				<h1 className="font-serif text-3xl leading-tight">
 					{session ? "Ovaj ispit još traje" : "Ovaj rezultat ne postoji"}
 				</h1>
@@ -69,15 +70,15 @@ export default function ExamResultPage({
 						<Link to="/ispit">Na probni ispit</Link>
 					)}
 				</Button>
-			</main>
+			</PageShell>
 		);
 	}
 
 	if (review) {
 		return (
-			<main className="mx-auto max-w-4xl px-4 pt-6 pb-8 sm:px-6 lg:pt-10">
+			<PageShell width="reading">
 				<ExamReview session={session} filter={review} />
-			</main>
+			</PageShell>
 		);
 	}
 
@@ -86,7 +87,7 @@ export default function ExamResultPage({
 	const mistakes = totalQuestions(session) - (session.score ?? 0);
 
 	return (
-		<main className="mx-auto max-w-5xl px-4 pt-6 pb-8 sm:px-6 lg:pt-10">
+		<PageShell>
 			<div className="grid gap-4 lg:grid-cols-[1fr_1.1fr] lg:items-start">
 				<div className="space-y-4">
 					<VerdictCard session={session} total={totalQuestions(session)} />
@@ -175,6 +176,6 @@ export default function ExamResultPage({
 			</div>
 
 			<LoginNudgeSlot trigger="exam-result" />
-		</main>
+		</PageShell>
 	);
 }

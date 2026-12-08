@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, CircleCheck, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
+import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { markNudgeDue } from "@/components/custom/login-nudge/nudge-session";
 import type { ILesson } from "@/content/types";
@@ -87,7 +88,10 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 		<>
 			<ReadingProgress percent={percent} />
 
-			<main className="mx-auto max-w-4xl px-4 pt-5 pb-[calc(3rem+env(safe-area-inset-bottom))] sm:px-6">
+			<PageShell
+				width="reading"
+				className="pb-[calc(3rem+env(safe-area-inset-bottom))]"
+			>
 				<Link
 					to={isIntro ? "/ucenje" : "/ucenje/$area"}
 					params={isIntro ? undefined : { area: lesson.area }}
@@ -174,7 +178,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 						cheatSheetArea={isIntro ? null : lesson.area}
 					/>
 				</div>
-			</main>
+			</PageShell>
 
 			<LoginNudgeSlot trigger="lesson" />
 		</>

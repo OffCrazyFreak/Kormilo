@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Inbox } from "lucide-react";
+import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import SessionTopBar from "@/features/practice/components/session/session-top-bar";
 
@@ -26,7 +27,7 @@ export default function EmptySet({
 				position={null}
 			/>
 
-			<main className="mx-auto flex max-w-xl flex-col items-start px-4 pt-10 pb-8 sm:px-6">
+			<PageShell width="narrow">
 				<span className="grid size-14 place-items-center rounded-2xl bg-tint text-ocean dark:bg-accent dark:text-[#4cc2ff]">
 					<Inbox className="size-7" aria-hidden="true" />
 				</span>
@@ -64,7 +65,7 @@ export default function EmptySet({
 						</Link>
 					</Button>
 				</div>
-			</main>
+			</PageShell>
 		</>
 	);
 }

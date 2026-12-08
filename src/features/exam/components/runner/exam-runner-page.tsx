@@ -1,5 +1,6 @@
 import { Link, Navigate, useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import course from "@/content/voditelj-brodice";
 import ExamRunner from "@/features/exam/components/runner/exam-runner";
@@ -23,7 +24,7 @@ interface IMissingExamProps {
 
 function MissingExam({ title, description, action }: IMissingExamProps) {
 	return (
-		<main className="mx-auto flex max-w-xl flex-col items-start px-4 pt-10 sm:px-6">
+		<PageShell width="narrow">
 			<h1 className="font-serif text-3xl leading-tight">{title}</h1>
 			<p className="mt-3 text-[1rem] leading-relaxed text-muted-foreground">
 				{description}
@@ -38,7 +39,7 @@ function MissingExam({ title, description, action }: IMissingExamProps) {
 				</Button>
 				{action}
 			</div>
-		</main>
+		</PageShell>
 	);
 }
 
@@ -52,9 +53,9 @@ export default function ExamRunnerPage({
 
 	if (!ready) {
 		return (
-			<main className="mx-auto max-w-4xl px-4 pt-6">
+			<PageShell width="reading">
 				<ExamSkeleton />
-			</main>
+			</PageShell>
 		);
 	}
 

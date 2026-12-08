@@ -1,4 +1,5 @@
 import ContinueCard from "@/components/custom/content/continue-card";
+import PageShell from "@/components/custom/layout/page-shell";
 import course from "@/content/voditelj-brodice";
 import AreaCard from "@/features/learn/components/area-card";
 import IntroLessonCard from "@/features/learn/components/intro-lesson-card";
@@ -35,7 +36,7 @@ export default function LearnOverview() {
 	const areaCount = lessonCounts.filter((count) => count > 0).length;
 
 	return (
-		<main className="mx-auto max-w-5xl px-4 pt-7 pb-8 sm:px-6 lg:pt-10">
+		<PageShell>
 			<h1 className="font-serif text-3xl leading-tight sm:text-4xl">Učenje</h1>
 			<p className="mt-2 text-[1rem] text-muted-foreground">
 				{areaCount} područja i {lessonCount}{" "}
@@ -93,6 +94,6 @@ export default function LearnOverview() {
 					);
 				})}
 			</ul>
-		</main>
+		</PageShell>
 	);
 }
