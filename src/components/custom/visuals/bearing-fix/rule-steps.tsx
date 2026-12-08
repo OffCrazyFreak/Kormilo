@@ -2,6 +2,7 @@ import {
 	formatClock,
 	type IRuleExample,
 } from "@/components/custom/visuals/bearing-fix/rule-examples";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 
 interface IRuleStepsProps {
 	example: IRuleExample;
@@ -35,7 +36,7 @@ export default function RuleSteps({ example, minute }: IRuleStepsProps) {
 			)}
 
 			{minute >= example.runMinutes && (
-				<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.95rem] leading-snug">
+				<StatusBox className="space-y-3 text-[0.95rem] leading-snug">
 					<p>
 						U {second} je točno po boku (90°). Ploviš {example.knots} čvorova.
 					</p>
@@ -45,7 +46,7 @@ export default function RuleSteps({ example, minute }: IRuleStepsProps) {
 						Toliko je svjetionik od tebe kad je po boku:{" "}
 						<strong>{example.distanceNm} NM</strong>.
 					</p>
-				</div>
+				</StatusBox>
 			)}
 
 			<p className="text-[0.8rem] text-ink/70">

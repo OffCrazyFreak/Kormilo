@@ -1,6 +1,7 @@
 import { useState } from "react";
 import FixFigure from "@/components/custom/visuals/bearing-fix/fix-figure";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 
 const STEPS = [
 	"Na karti su svjetionik i zvonik, a s brodice vidiš oba.",
@@ -56,10 +57,10 @@ export default function FixMode() {
 					<ResetButton onReset={() => setStep(0)} disabled={step === 0} />
 				</div>
 
-				<p className="rounded-xl bg-tint p-3 text-[0.85rem] leading-snug">
+				<StatusBox as="p" className="text-[0.85rem] leading-snug">
 					Kompasni azimut prvo ispravi za devijaciju i varijaciju, pa crtaj.
 					Najbolje je kad se crte sijeku blizu pravog kuta, kao ovdje.
-				</p>
+				</StatusBox>
 			</div>
 		</div>
 	);

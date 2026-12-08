@@ -6,7 +6,7 @@ import {
 } from "@/components/custom/visuals/collision-situations/collision-rules";
 import type { IScenario } from "@/components/custom/visuals/collision-situations/collision-scenarios";
 import VesselMarker from "@/components/custom/visuals/collision-situations/vessel-marker";
-import PlayToggle from "@/components/custom/visuals/shared/play-toggle";
+import PlayRow from "@/components/custom/visuals/shared/play-row";
 import RouteArrowMarker from "@/components/custom/visuals/shared/sea/route-arrow-marker";
 import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
@@ -168,14 +168,13 @@ export default function CollisionScene({
 				/>
 			</svg>
 
-			<div className="flex items-center gap-3">
-				<PlayToggle playing={playing} onToggle={() => setPlaying(!playing)} />
+			<PlayRow playing={playing} onToggle={() => setPlaying(!playing)}>
 				<p className="text-[0.8rem] text-ink/70">
 					Isprekidana crta je put.
 					{!hideAnswer &&
 						` Narančasti krug: plovilo koje se uklanja. Pravilo: ${verdict.rule}.`}
 				</p>
-			</div>
+			</PlayRow>
 		</div>
 	);
 }

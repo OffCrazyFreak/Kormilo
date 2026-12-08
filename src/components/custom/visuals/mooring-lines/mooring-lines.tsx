@@ -8,6 +8,7 @@ import {
 } from "@/components/custom/visuals/mooring-lines/mooring-data";
 import MooringScene from "@/components/custom/visuals/mooring-lines/mooring-scene";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -53,7 +54,7 @@ export default function MooringLines({
 
 			<MooringScene mode={selected} hideAnswer={false} />
 
-			<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+			<StatusBox className="space-y-3 text-[0.9rem] leading-relaxed">
 				<ul className="space-y-1">
 					{LEGENDS[selected].map((item) => (
 						<li key={item.name} className="flex items-start gap-2">
@@ -72,7 +73,7 @@ export default function MooringLines({
 				<p className="text-[0.8rem] text-ink/70">
 					Crtež je shematski: pokazuje čemu koji konop služi, a ne točne mjere.
 				</p>
-			</div>
+			</StatusBox>
 		</div>
 	);
 }

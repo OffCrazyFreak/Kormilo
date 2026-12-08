@@ -1,4 +1,5 @@
 import { useState } from "react";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -72,7 +73,7 @@ export default function WindCurrentArrows({
 			</div>
 
 			{!hideAnswer && (
-				<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+				<StatusBox className="space-y-3 text-[0.9rem] leading-relaxed">
 					{kinds.map((kind) => {
 						const stream = describeStream(kind, named[kind]);
 
@@ -87,7 +88,7 @@ export default function WindCurrentArrows({
 						Vjetar se imenuje po smjeru odakle puše, a struja po smjeru kamo
 						teče. Crvena strelica pokazuje kamo te gura.
 					</p>
-				</div>
+				</StatusBox>
 			)}
 		</div>
 	);

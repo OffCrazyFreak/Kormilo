@@ -2,7 +2,7 @@ import { useAnimationFrame, useInView } from "motion/react";
 import { useRef, useState } from "react";
 import { bearingFrom } from "@/components/custom/visuals/shared/bearing";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
-import PlayToggle from "@/components/custom/visuals/shared/play-toggle";
+import PlayRow from "@/components/custom/visuals/shared/play-row";
 import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
 import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
@@ -141,14 +141,13 @@ export default function ConstantBearing({
 				</text>
 			</svg>
 
-			<div className="flex items-center gap-3">
-				<PlayToggle playing={playing} onToggle={() => setPlaying(!playing)} />
+			<PlayRow playing={playing} onToggle={() => setPlaying(!playing)}>
 				{!hideAnswer && (
 					<p className="text-[0.9rem] leading-snug" aria-live="polite">
 						{VERDICTS[caseId]}
 					</p>
 				)}
-			</div>
+			</PlayRow>
 		</div>
 	);
 }

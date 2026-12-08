@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	CALL_SCRIPTS,
 	type CallId,
@@ -32,7 +33,7 @@ export default function CallScript({ call }: ICallScriptProps) {
 				</p>
 			</div>
 
-			<details className="rounded-2xl bg-tint p-3">
+			<StatusBox as="details">
 				<summary className="cursor-pointer text-[0.88rem] font-semibold">
 					Tvoji podaci
 				</summary>
@@ -55,7 +56,7 @@ export default function CallScript({ call }: ICallScriptProps) {
 						</label>
 					))}
 				</div>
-			</details>
+			</StatusBox>
 
 			<div className="grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start">
 				{current && (

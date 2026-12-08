@@ -9,6 +9,7 @@ import MastFigure from "@/components/custom/visuals/day-shapes/mast-figure";
 import ShapeBuilder from "@/components/custom/visuals/day-shapes/shape-builder";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import QuizChoices from "@/components/custom/visuals/shared/quiz-choices";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -106,14 +107,14 @@ export default function DayShapes({
 					label={`${info.name}: ${shapesText}`}
 				/>
 
-				<div className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+				<StatusBox className="text-[0.9rem] leading-relaxed">
 					<p className="font-serif text-lg">{info.name}</p>
 					<p className="font-semibold">{shapesText}</p>
 					<p>{info.note}</p>
 					<p className="mt-3 text-ink/70">
 						Dnevni znakovi su crni i nose se danju, kad se svjetla ne vide.
 					</p>
-				</div>
+				</StatusBox>
 			</div>
 		</div>
 	);

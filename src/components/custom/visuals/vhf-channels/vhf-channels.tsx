@@ -1,4 +1,5 @@
 import { useState } from "react";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	type VisualProps,
@@ -31,11 +32,11 @@ export default function VhfChannels({ hideAnswer = false }: IVhfChannelsProps) {
 			<ChannelLegend />
 			<ChannelStrip selected={selected} onSelect={setSelected} />
 
-			<div className="rounded-2xl bg-tint p-3" aria-live="polite">
+			<StatusBox aria-live="polite">
 				<p className="text-[0.92rem] leading-relaxed">
 					{channelInfo(selected)}
 				</p>
-			</div>
+			</StatusBox>
 
 			<p className="text-[0.82rem] text-ink/75">
 				Kanali 27 i 28 imaju od 2019. i simpleks inačice 1027 i 1028 za govor.
