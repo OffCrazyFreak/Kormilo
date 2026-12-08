@@ -510,6 +510,12 @@ const lessons: ILesson[] = [
 					"**Osobna plovila** (skuteri, jet ski) imaju zasebna pravila, u čl. 49. st. 4. do 7. Pravilnika (NN 52/25).\n\n**Kupači** smiju plivati samo unutar ograđenog uređenog kupališta (ograda od plutača i užeta), a na prirodnom kupalištu najviše 100 m od obale (Pravilnik NN 72/21, čl. 53.). Za plovila vrijedi i opća dužnost: ne smiješ ugroziti nikoga (čl. 49. st. 8. Pravilnika NN 52/25), pa uz kupače plovi sporo i drži razmak.",
 			},
 			{
+				type: "warning",
+				level: "B",
+				markdown:
+					"**Pozor na stare skripte.** Starije skripte (na primjer one iz 2013.) uče drukčija pravila: jahte 150 m, ostale brodice 50 m od obale, a do 150 m od obale najviše 5 čvorova. Danas vrijedi duljina plovila (kraće od 15 m 50 m, od 15 do 30 m 150 m, 30 m i dulje 300 m) i najviše 8 čvorova do 300 m od obale (Pravilnik NN 52/25, čl. 49. i 50.). Ako ispitivač spomene stari broj, odgovori po važećem propisu i reci da se promijenio.",
+			},
+			{
 				type: "visual",
 				level: "B",
 				visual: "coast-distance",
