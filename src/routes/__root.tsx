@@ -7,6 +7,7 @@ import {
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { type ReactNode, useEffect } from "react";
+import { IntlProvider } from "use-intl";
 import TanStackQueryDevtools from "@/components/custom/devtools/query-devtools-plugin";
 import BackToTopButton from "@/components/custom/layout/back-to-top-button";
 import RequestPersistentStorage from "@/components/custom/pwa/request-persistent-storage";
@@ -15,11 +16,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import AnalyticsBridge from "@/lib/analytics/analytics-bridge";
 import { authConfigQueryOptions } from "@/lib/auth/auth-config.functions";
 import AuthStatusProvider from "@/lib/auth/auth-status-provider";
+import loadMessages from "@/lib/i18n/load-messages";
+import type { Locale } from "@/lib/i18n/locales";
 import { iosStartupImages } from "@/lib/pwa/ios-startup-images";
 import appCss from "@/styles.css?url";
 
 interface IRouterContext {
 	queryClient: QueryClient;
+	getLocale: () => Locale;
 }
 
 interface IRootDocumentProps {
@@ -86,9 +90,15 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 			})),
 		],
 	}),
-	// Cached for the whole visit, so client navigations never call the server for it again.
-	loader: ({ context }) =>
-		context.queryClient.ensureQueryData(authConfigQueryOptions()),
+	// The auth config is cached for the whole visit, so client navigations never call the server for it again. The messages are one chunk per language (see vite.config.ts), named so the service worker leaves the other languages out of its precache.
+	loader: async ({ context }) => {
+		await context.queryClient.ensureQueryData(authConfigQueryOptions());
+
+		const locale = context.getLocale();
+		const messages = await loadMessages(locale);
+
+		return { locale, messages };
+	},
 	shellComponent: RootDocument,
 });
 
@@ -111,8 +121,10 @@ function ignoreTransitionAborts() {
 function RootDocument({ children }: IRootDocumentProps) {
 	useEffect(ignoreTransitionAborts, []);
 
+	const { locale, messages } = Route.useLoaderData();
+
 	return (
-		<html lang="hr" suppressHydrationWarning>
+		<html lang={locale} suppressHydrationWarning>
 			<head>
 				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: runs before hydration, see HEAD_CLEANUP_SCRIPT */}
 				<script dangerouslySetInnerHTML={{ __html: HEAD_CLEANUP_SCRIPT }} />
@@ -123,15 +135,21 @@ function RootDocument({ children }: IRootDocumentProps) {
 				<HeadContent />
 			</head>
 			<body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(0,174,243,0.22)]">
-				<AuthStatusProvider>
-					<TooltipProvider>
-						<AnalyticsBridge />
-						{children}
-						<BackToTopButton />
-						<ServiceWorkerRegistration />
-						<RequestPersistentStorage />
-					</TooltipProvider>
-				</AuthStatusProvider>
+				<IntlProvider
+					locale={locale}
+					messages={messages}
+					timeZone="Europe/Zagreb"
+				>
+					<AuthStatusProvider>
+						<TooltipProvider>
+							<AnalyticsBridge />
+							{children}
+							<BackToTopButton />
+							<ServiceWorkerRegistration />
+							<RequestPersistentStorage />
+						</TooltipProvider>
+					</AuthStatusProvider>
+				</IntlProvider>
 				<TanStackDevtools
 					config={{
 						position: "bottom-right",
