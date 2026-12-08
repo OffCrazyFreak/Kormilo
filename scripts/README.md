@@ -1,5 +1,5 @@
 # Scripts
 
-`local-setup.mjs` and `preview.mjs` back `pnpm local:setup` and `pnpm preview`; they are plain Node with no `src/` imports.
+`local-setup.mjs` and `preview.mjs` back `pnpm local:setup` and `pnpm preview`, and `check-spacing.mjs` backs `pnpm check:spacing`; they are plain Node with no `src/` imports.
 
 Run a TypeScript script with `node --env-file-if-exists=.env.local --import ./scripts/alias-loader.mjs scripts/<name>.ts`. Node 22.18 or newer strips the types, and `alias-loader.mjs` resolves the `@/` alias and extensionless imports, so scripts reuse `src/` code without a build step. Node type stripping does not support enums, parameter properties or `.tsx` files.
