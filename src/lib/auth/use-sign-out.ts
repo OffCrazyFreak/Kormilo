@@ -1,6 +1,7 @@
 import { useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth/auth-client";
+import { clearViewerHint } from "@/lib/auth/viewer-hint";
 
 /** Signs out and leaves the account page, whose guard would otherwise bounce; local progress stays in this browser. */
 export default function useSignOut() {
@@ -14,6 +15,8 @@ export default function useSignOut() {
 
 			return;
 		}
+
+		clearViewerHint();
 
 		if (router.state.location.pathname.startsWith("/racun")) {
 			await router.navigate({ to: "/napredak" });

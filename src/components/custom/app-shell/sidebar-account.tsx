@@ -18,9 +18,21 @@ export default function SidebarAccount() {
 	const { googleSignIn, viewer } = useAuthStatus();
 
 	if (viewer.status === "loading") {
+		// The remembered name and photo fill the row while the session loads; only the email is still missing.
 		return (
 			<SidebarMenuItem>
-				<Skeleton className="h-12 w-full rounded-md" />
+				{viewer.hint ? (
+					<div className="flex h-12 items-center gap-2 px-2" aria-hidden="true">
+						<span className={AVATAR}>
+							<AccountAvatar user={viewer.hint} />
+						</span>
+						<span className="min-w-0 flex-1 truncate font-semibold">
+							{viewer.hint.name}
+						</span>
+					</div>
+				) : (
+					<Skeleton className="h-12 w-full rounded-md" />
+				)}
 			</SidebarMenuItem>
 		);
 	}

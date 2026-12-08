@@ -1,7 +1,8 @@
-import type { IViewer } from "@/lib/auth/auth-status-context";
+import avatarPhotoUrl from "@/lib/auth/google-photo";
+import type { IViewerHint } from "@/lib/auth/viewer-hint";
 
 interface IAccountAvatarProps {
-	user: IViewer;
+	user: IViewerHint;
 }
 
 /** The Google photo, or the first letter of the name while there is none. */
@@ -9,8 +10,12 @@ export default function AccountAvatar({ user }: IAccountAvatarProps) {
 	if (user.image) {
 		return (
 			<img
-				src={user.image}
+				src={avatarPhotoUrl(user.image)}
 				alt=""
+				width={96}
+				height={96}
+				decoding="async"
+				fetchPriority="high"
 				referrerPolicy="no-referrer"
 				className="size-full object-cover"
 			/>

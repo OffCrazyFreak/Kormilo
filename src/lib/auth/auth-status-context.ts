@@ -1,4 +1,5 @@
 import { createContext } from "react";
+import type { IViewerHint } from "@/lib/auth/viewer-hint";
 
 export interface IViewer {
 	id: string;
@@ -8,7 +9,7 @@ export interface IViewer {
 }
 
 export type ViewerState =
-	| { status: "loading" }
+	| { status: "loading"; hint: IViewerHint | null }
 	| { status: "anonymous" }
 	| { status: "signed-in"; user: IViewer };
 
