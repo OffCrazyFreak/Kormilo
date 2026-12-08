@@ -17,6 +17,7 @@ const { renderToStaticMarkup } = requireApp("react-dom/server");
 const lucide = requireApp("lucide-react");
 
 const NAVY = "#002c78";
+const APP_NAVY = "#04122a"; // the dark app background, also the manifest background_color
 const SKY = "#00aef3";
 const WHITE = "#ffffff";
 const CORNER = 96 / 512; // brand corner radius, as a share of the tile
@@ -71,7 +72,7 @@ await (await iconTile(180, { rounded: false, markRatio: 0.62 })).toFile(
 	path.join(icons, "apple-touch-icon-180.png"),
 );
 
-// iOS launch screens: brand navy, with the mark in the middle. The manifest background_color is the darker app navy, so these only match it after a rerun with that colour.
+// iOS launch screens: the app navy the manifest uses, so the launch screen and the first frame match, with the mark in the middle.
 const splash = path.join(ROOT, "public/splash");
 await mkdir(splash, { recursive: true });
 const devices = JSON.parse(
@@ -87,7 +88,12 @@ for (const device of devices) {
 	const mark = Math.round(Math.min(pxWidth, pxHeight) * 0.3);
 
 	await sharp({
-		create: { width: pxWidth, height: pxHeight, channels: 4, background: NAVY },
+		create: {
+			width: pxWidth,
+			height: pxHeight,
+			channels: 4,
+			background: APP_NAVY,
+		},
 	})
 		.composite([
 			{
