@@ -17,6 +17,7 @@ import {
 import SwingCircle from "@/components/custom/visuals/anchoring-scope/swing-circle";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readNumber,
@@ -103,12 +104,13 @@ export default function AnchoringScope({
 								disabled={step === undefined}
 							/>
 						</div>
-						<p
-							className="min-h-12 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed"
+						<StatusBox
+							as="p"
+							className="min-h-12 text-[0.9rem] leading-relaxed"
 							aria-live="polite"
 						>
 							{step ? STEPS[step].text : "Dodirni korak da ga vidiš na crtežu."}
-						</p>
+						</StatusBox>
 					</div>
 				</div>
 

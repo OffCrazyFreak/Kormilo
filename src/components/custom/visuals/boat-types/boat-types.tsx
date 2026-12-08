@@ -6,6 +6,7 @@ import {
 	type BoatTypeId,
 } from "@/components/custom/visuals/boat-types/boat-shapes";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -61,14 +62,14 @@ export default function BoatTypes({
 					label={`${boat.name} sa strane i odozgo, pramac desno`}
 				/>
 
-				<div className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+				<StatusBox className="text-[0.9rem] leading-relaxed">
 					<p className="font-serif text-lg">{boat.name}</p>
 					<p>{boat.hint}</p>
 					<p className="mt-1 text-ink/70">{boat.feel}</p>
 					<p className="mt-3 text-[0.8rem] text-ink/70">
 						Crteži su okvirni, da vidiš oblik trupa, a ne točne mjere.
 					</p>
-				</div>
+				</StatusBox>
 			</div>
 		</div>
 	);

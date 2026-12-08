@@ -10,6 +10,7 @@ import {
 } from "@/components/custom/visuals/manoeuvre-signals/passing-signals";
 import SignalMarks from "@/components/custom/visuals/manoeuvre-signals/signal-marks";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -77,7 +78,7 @@ export default function ManoeuvreSignals({
 
 			<PassingScene side={asked} answer={reply} hideAnswer={false} />
 
-			<dl className="space-y-3 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+			<StatusBox as="dl" className="space-y-3 text-[0.9rem] leading-relaxed">
 				<div>
 					<dt className="flex items-center gap-3 font-medium">
 						Straga <SignalMarks marks={ask.marks} />
@@ -90,7 +91,7 @@ export default function ManoeuvreSignals({
 					</dt>
 					<dd>{answered.meaning}</dd>
 				</div>
-			</dl>
+			</StatusBox>
 
 			<p className="text-[0.8rem] text-ink/70">
 				Crtica je dugi signal (4 do 6 sekundi), točka kratki (oko 1 sekundu).

@@ -9,6 +9,7 @@ import {
 } from "@/components/custom/visuals/man-overboard/mob-steps";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -73,7 +74,7 @@ export default function ManOverboard({
 					/>
 				)}
 
-				<div className="min-h-20 rounded-2xl bg-tint p-3" aria-live="polite">
+				<StatusBox className="min-h-20" aria-live="polite">
 					<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
 						Korak {index + 1} od {STEP_COUNT}
 					</p>
@@ -87,7 +88,7 @@ export default function ManOverboard({
 							)}
 						</>
 					)}
-				</div>
+				</StatusBox>
 
 				<div className="flex gap-2">
 					<button

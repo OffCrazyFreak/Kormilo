@@ -6,6 +6,7 @@ import {
 	type KnotId,
 } from "@/components/custom/visuals/knot-steps/knots";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 
 interface IKnotStepperProps {
 	knot: KnotId;
@@ -40,7 +41,7 @@ export default function KnotStepper({ knot, hideName }: IKnotStepperProps) {
 					</div>
 				)}
 
-				<div className="min-h-20 rounded-2xl bg-tint p-3" aria-live="polite">
+				<StatusBox className="min-h-20" aria-live="polite">
 					<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
 						Korak {step + 1} od {total}
 					</p>
@@ -49,7 +50,7 @@ export default function KnotStepper({ knot, hideName }: IKnotStepperProps) {
 							{current?.caption}
 						</p>
 					)}
-				</div>
+				</StatusBox>
 
 				{!hideName && info.mnemonic && (
 					<p className="text-[0.85rem] italic text-ink/75">{info.mnemonic}</p>

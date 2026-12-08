@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	CONTROL_IDS,
 	CONTROLS,
@@ -36,7 +37,7 @@ export default function ControlsTour() {
 				onChange={setRadio}
 			/>
 
-			<div className="space-y-3 rounded-2xl bg-tint p-3" aria-live="polite">
+			<StatusBox className="space-y-3" aria-live="polite">
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
 					Kontrola {index + 1} od {CONTROL_IDS.length}
 				</p>
@@ -81,7 +82,7 @@ export default function ControlsTour() {
 						disabled={control === "volume" && radio === INITIAL}
 					/>
 				</div>
-			</div>
+			</StatusBox>
 		</div>
 	);
 }
