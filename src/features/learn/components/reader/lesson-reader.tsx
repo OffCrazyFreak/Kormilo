@@ -15,6 +15,7 @@ import LessonEndCard from "@/features/learn/components/reader/lesson-end-card";
 import ReadingProgress from "@/features/learn/components/reader/reading-progress";
 import RecurringLessonBadge from "@/features/learn/components/recurring-lesson-badge";
 import useReadingPercent from "@/features/learn/hooks/use-reading-percent";
+import useResumeReading from "@/features/learn/hooks/use-resume-reading";
 import { blockSummary } from "@/features/learn/utils/block-summary";
 import { track } from "@/lib/analytics/track";
 import { getArea } from "@/lib/content/course-selectors";
@@ -54,6 +55,12 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 	const next = isIntro || upcoming?.area === lesson.area ? upcoming : undefined;
 	const done = ready && progress.lessonsDone[lesson.slug] !== undefined;
 	const savedPercent = Math.floor(percent / PERCENT_STEP) * PERCENT_STEP;
+	const stoppedAt =
+		!done && progress.lastLesson?.slug === lesson.slug
+			? progress.lastLesson.percent
+			: 0;
+
+	useResumeReading(ready, stoppedAt);
 
 	// A B learner needs every block; an A learner sees B depth folded away, and a whole B lesson stays open because it was opened on purpose.
 	const blocks = getVisibleBlocks(lesson, "B").map((visible, position) => ({
