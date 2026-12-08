@@ -73,19 +73,10 @@ const PRACTICE_LINKS: IAppNavLink[] = [
 	},
 ];
 
-const EXAM_LINKS: IAppNavLink[] = [
-	{
-		label: "Povijest",
-		link: { to: "/ispit/povijest" },
-		matchKey: "/ispit/povijest",
-	},
-];
-
-/** Sections that open as an accordion in the sidebar; Početna and Napredak are plain links. The label of each goes to its overview page, the chevron opens the subpages. */
+/** Sections that open as an accordion in the sidebar; Početna, Ispit and Napredak are plain links. The label of each goes to its overview page, the chevron opens the subpages. */
 export const APP_NAV_SECTIONS: Partial<Record<AppNavPath, IAppNavSection>> = {
 	"/ucenje": { overview: { to: "/ucenje" }, links: LEARN_LINKS },
 	"/vjezba": { overview: { to: "/vjezba" }, links: PRACTICE_LINKS },
-	"/ispit": { overview: { to: "/ispit" }, links: EXAM_LINKS },
 };
 
 function matches(key: string, current: string) {
