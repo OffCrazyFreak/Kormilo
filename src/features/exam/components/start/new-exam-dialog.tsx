@@ -15,6 +15,8 @@ interface INewExamDialogProps {
 	answered: number;
 	total: number;
 	onConfirm: () => void;
+	/** Where focus goes when the dialog closes; it has no trigger of its own to return to. */
+	onCloseFocus: () => void;
 }
 
 // An in-page dialog, because native confirm() is unreliable inside embedded browsers.
@@ -24,10 +26,17 @@ export default function NewExamDialog({
 	answered,
 	total,
 	onConfirm,
+	onCloseFocus,
 }: INewExamDialogProps) {
 	return (
 		<AlertDialog open={open} onOpenChange={onOpenChange}>
-			<AlertDialogContent className="rounded-[0.9rem] p-5 sm:p-6">
+			<AlertDialogContent
+				className="rounded-[0.9rem] p-5 sm:p-6"
+				onCloseAutoFocus={(event) => {
+					event.preventDefault();
+					onCloseFocus();
+				}}
+			>
 				<AlertDialogHeader className="text-left">
 					<AlertDialogTitle className="font-serif text-xl">
 						Početi novi ispit?
