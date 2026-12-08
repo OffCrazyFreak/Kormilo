@@ -498,7 +498,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Osobna plovila** (skuteri, jet ski) imaju zasebna pravila, u čl. 49. st. 4. do 7. Pravilnika (NN 52/25).\n\n**Kupači** izvan uređenog kupališta nemaju propisanu udaljenost u metrima. Vrijedi opća dužnost: ne smiješ ugroziti nikoga (čl. 49. st. 8.), pa uz kupače plovi sporo i drži razmak.",
+					"**Osobna plovila** (skuteri, jet ski) imaju zasebna pravila, u čl. 49. st. 4. do 7. Pravilnika (NN 52/25).\n\n**Kupači** smiju plivati samo unutar ograđenog uređenog kupališta (ograda od plutača i užeta), a na prirodnom kupalištu najviše 100 m od obale (Pravilnik NN 72/21, čl. 53.). Za plovila vrijedi i opća dužnost: ne smiješ ugroziti nikoga (čl. 49. st. 8. Pravilnika NN 52/25), pa uz kupače plovi sporo i drži razmak.",
 			},
 			{
 				type: "visual",
