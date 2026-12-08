@@ -64,14 +64,14 @@ export default function PwaSection({ reduce }: IPwaSectionProps) {
 								<InstallCard permanent />
 							</div>
 
-							<div className="relative order-first mx-auto w-full sm:w-auto md:order-last">
+							<div className="relative order-first mx-auto aspect-[20/17] w-full max-w-md md:order-last">
 								<img
 									src="/screenshots/screenshot-narrow.png"
 									alt="eInstruktor na mobitelu"
 									width={390}
 									height={844}
 									loading="lazy"
-									className="relative z-10 ml-[6%] w-[46%] -rotate-2 rounded-lg border-4 border-foreground/80 shadow-xl sm:ml-0 sm:w-56 sm:rounded-3xl"
+									className="absolute top-0 left-0 z-10 w-[36%] -rotate-2 rounded-lg border-4 border-foreground/80 shadow-xl sm:rounded-2xl"
 								/>
 								<img
 									src="/screenshots/screenshot-wide.png"
@@ -79,7 +79,7 @@ export default function PwaSection({ reduce }: IPwaSectionProps) {
 									width={1920}
 									height={1080}
 									loading="lazy"
-									className="absolute top-1/2 left-[28%] z-10 w-[66%] -translate-y-1/2 rotate-6 rounded-xl border shadow-xl sm:left-[35%] sm:w-80 md:z-0"
+									className="absolute right-0 bottom-[6%] z-20 w-[70%] rotate-2 rounded-xl border shadow-xl"
 								/>
 							</div>
 						</div>
