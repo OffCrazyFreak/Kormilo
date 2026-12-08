@@ -11,5 +11,9 @@ export async function lookupRequestSession(): ReturnType<SessionLookup> {
 		return null;
 	}
 
-	return auth.api.getSession({ headers: getRequestHeaders() });
+	// Account and sync functions read the database, so a revoked session never passes on a cached cookie.
+	return auth.api.getSession({
+		headers: getRequestHeaders(),
+		query: { disableCookieCache: true },
+	});
 }
