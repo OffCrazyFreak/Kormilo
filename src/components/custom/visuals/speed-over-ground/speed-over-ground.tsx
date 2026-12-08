@@ -1,5 +1,6 @@
 import { useState } from "react";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readNumber,
@@ -97,7 +98,7 @@ export default function SpeedOverGround({
 						onChange={setDrift}
 					/>
 
-					<div className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+					<StatusBox className="text-[0.9rem] leading-relaxed">
 						<p className="font-semibold">
 							{summaryLine(log, drift, side, speeds)}
 						</p>
@@ -107,7 +108,7 @@ export default function SpeedOverGround({
 								brzinom preko dna.
 							</p>
 						)}
-					</div>
+					</StatusBox>
 				</div>
 			</div>
 		</div>

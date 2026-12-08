@@ -10,6 +10,7 @@ import {
 } from "@/components/custom/visuals/pressure-systems/pressure-math";
 import TrendChart from "@/components/custom/visuals/pressure-systems/trend-chart";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -71,7 +72,7 @@ export default function PressureSystems({
 					</div>
 
 					{!hideAnswer && (
-						<div className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+						<StatusBox className="text-[0.9rem] leading-relaxed">
 							<p className="font-serif text-lg">
 								{info.name}: {info.pressure}
 							</p>
@@ -80,7 +81,7 @@ export default function PressureSystems({
 								{info.weather}.
 							</p>
 							<p className="mt-1 text-ink/70">{info.flow}</p>
-						</div>
+						</StatusBox>
 					)}
 				</section>
 			)}
@@ -104,13 +105,13 @@ export default function PressureSystems({
 					</div>
 
 					{!hideAnswer && (
-						<div className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+						<StatusBox className="text-[0.9rem] leading-relaxed">
 							<p>{TREND_TEXT[selectedTrend].text}</p>
 							<p className="mt-1 text-[0.8rem] text-ink/70">
 								Crtež je okviran, bez točnih vrijednosti. Prati kako se tlak
 								mijenja, a ne koliki je: bilježi barometar svakih nekoliko sati.
 							</p>
-						</div>
+						</StatusBox>
 					)}
 				</section>
 			)}

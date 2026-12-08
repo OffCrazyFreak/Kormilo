@@ -9,7 +9,8 @@ import {
 	strokeIndexAt,
 } from "@/components/custom/visuals/four-stroke-engine/engine-cycles";
 import EngineCylinder from "@/components/custom/visuals/four-stroke-engine/engine-cylinder";
-import PlayToggle from "@/components/custom/visuals/shared/play-toggle";
+import PlayRow from "@/components/custom/visuals/shared/play-row";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
 import { cn } from "@/lib/utils";
 
@@ -98,8 +99,8 @@ export default function EngineAnimation({
 					))}
 				</ol>
 
-				<div
-					className="min-h-16 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed"
+				<StatusBox
+					className="min-h-16 text-[0.9rem] leading-relaxed"
 					aria-live={playing ? "off" : "polite"}
 				>
 					{revealed && stroke ? (
@@ -113,16 +114,15 @@ export default function EngineAnimation({
 							Pokaži koji je takt
 						</button>
 					)}
-				</div>
+				</StatusBox>
 
-				<div className="flex items-center gap-3">
-					<PlayToggle playing={playing} onToggle={() => setPlaying(!playing)} />
+				<PlayRow playing={playing} onToggle={() => setPlaying(!playing)}>
 					<p className="text-[0.8rem] text-ink/70">
 						{mode === "two-stroke"
 							? "Dva takta u jednom okretaju radilice."
 							: "Četiri takta u dva okretaja radilice."}
 					</p>
-				</div>
+				</PlayRow>
 			</div>
 		</div>
 	);

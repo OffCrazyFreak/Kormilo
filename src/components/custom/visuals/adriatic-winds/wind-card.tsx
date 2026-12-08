@@ -3,6 +3,7 @@ import {
 	WINDS,
 	type WindId,
 } from "@/components/custom/visuals/adriatic-winds/winds";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 
 interface IWindCardProps {
 	wind: WindId;
@@ -14,7 +15,7 @@ export default function WindCard({ wind: id, showSigns }: IWindCardProps) {
 	const [signsOpen, setSignsOpen] = useState(showSigns);
 
 	return (
-		<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+		<StatusBox className="space-y-3 text-[0.9rem] leading-relaxed">
 			<div>
 				<p className="font-serif text-xl">
 					{wind.name}{" "}
@@ -52,6 +53,6 @@ export default function WindCard({ wind: id, showSigns }: IWindCardProps) {
 					{wind.advice}
 				</p>
 			)}
-		</div>
+		</StatusBox>
 	);
 }

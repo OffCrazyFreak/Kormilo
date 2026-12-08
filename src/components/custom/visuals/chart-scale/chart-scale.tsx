@@ -13,6 +13,7 @@ import {
 	sheetCoverageM,
 } from "@/components/custom/visuals/chart-scale/scales";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -70,7 +71,7 @@ export default function ChartScale({
 					label={`Isječak karte ${SHEET_CM} x ${SHEET_CM} cm u mjerilu ${scaleLabel(selected)}: 1 cm je ${perCm}, a crveni kvadrat je ${formatLength(AREA_M)} x ${formatLength(AREA_M)} mora`}
 				/>
 
-				<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+				<StatusBox className="space-y-3 text-[0.9rem] leading-relaxed">
 					<p className="font-serif text-2xl">1 cm = {perCm}</p>
 					<p>
 						{scaleLabel(selected)} znači: 1 cm na karti je{" "}
@@ -86,7 +87,7 @@ export default function ChartScale({
 						Što je broj iza dvotočke manji, karta je krupnija: pokriva manje
 						područje, ali ima više detalja.
 					</p>
-				</div>
+				</StatusBox>
 			</div>
 		</div>
 	);

@@ -9,6 +9,7 @@ import CollisionScene from "@/components/custom/visuals/collision-situations/col
 import ConstantBearing from "@/components/custom/visuals/collision-situations/constant-bearing";
 import NarrowChannel from "@/components/custom/visuals/collision-situations/narrow-channel";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -91,10 +92,10 @@ export default function CollisionSituations({
 			{scenario ? (
 				<div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start">
 					<CollisionScene key={`${selected}-${own}`} scenario={scenario} />
-					<div className="rounded-2xl bg-tint p-3 text-[0.92rem] leading-relaxed">
+					<StatusBox className="text-[0.92rem] leading-relaxed">
 						<p className="font-serif text-lg">{scenario.title}</p>
 						<p>{scenario.explanation}</p>
-					</div>
+					</StatusBox>
 				</div>
 			) : (
 				<NarrowChannel />

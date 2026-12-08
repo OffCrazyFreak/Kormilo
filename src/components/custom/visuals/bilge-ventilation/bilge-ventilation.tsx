@@ -6,6 +6,7 @@ import {
 } from "@/components/custom/visuals/bilge-ventilation/bilge-steps";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	type VisualProps,
@@ -57,12 +58,12 @@ export default function BilgeVentilation({
 				drawingOnly={false}
 			/>
 
-			<div className="min-h-24 rounded-2xl bg-tint p-3" aria-live="polite">
+			<StatusBox className="min-h-24" aria-live="polite">
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
 					Korak {index + 1} od {BILGE_STEPS.length}
 				</p>
 				<p className="mt-1 text-[0.92rem] leading-relaxed">{step.text}</p>
-			</div>
+			</StatusBox>
 
 			<div className="flex items-start gap-2">
 				<OptionButtons

@@ -3,6 +3,7 @@ import {
 	formatMetres,
 	type Weather,
 } from "@/components/custom/visuals/anchoring-scope/scope";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 
 interface IScopeNoteProps {
 	depth: number;
@@ -14,10 +15,7 @@ export default function ScopeNote({ depth, weather }: IScopeNoteProps) {
 	const calmText = formatChainRange(depth);
 
 	return (
-		<div
-			className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed"
-			aria-live="polite"
-		>
+		<StatusBox className="text-[0.9rem] leading-relaxed" aria-live="polite">
 			{weather === "calm" ? (
 				<p>
 					Dubina {formatMetres(depth)}: daj <strong>{calmText}</strong> lanca
@@ -33,6 +31,6 @@ export default function ScopeNote({ depth, weather }: IScopeNoteProps) {
 			<p className="mt-3 text-[0.8rem] text-ink/70">
 				Crtež je okviran, brodica nije u mjerilu.
 			</p>
-		</div>
+		</StatusBox>
 	);
 }

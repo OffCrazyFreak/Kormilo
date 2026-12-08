@@ -9,6 +9,7 @@ import {
 import { MARKS } from "@/components/custom/visuals/shared/buoy/buoy-marks";
 import MarkScene from "@/components/custom/visuals/shared/buoy/mark-scene";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -81,7 +82,7 @@ export default function CardinalQuadrant({
 				<div className="space-y-4">
 					<MarkScene key={quadrant} mark={selected} />
 
-					<div className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+					<StatusBox className="text-[0.9rem] leading-relaxed">
 						<p className="font-serif text-lg">{selected.name}</p>
 						<p>
 							{selected.colorText}; {selected.topmarkText}.
@@ -91,7 +92,7 @@ export default function CardinalQuadrant({
 							Bljeskovi su kao brojke na satu: istok 3, jug 6 i jedan dugi,
 							zapad 9, a sjever svijetli bez prekida.
 						</p>
-					</div>
+					</StatusBox>
 				</div>
 			</div>
 		</div>

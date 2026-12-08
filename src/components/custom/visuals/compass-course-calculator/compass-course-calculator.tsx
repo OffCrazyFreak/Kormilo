@@ -10,6 +10,7 @@ import {
 } from "@/components/custom/visuals/compass-course-calculator/course-math";
 import CourseSlider from "@/components/custom/visuals/compass-course-calculator/course-slider";
 import RoseDial from "@/components/custom/visuals/compass-course-calculator/rose-dial";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 import {
 	readBoolean,
@@ -136,7 +137,7 @@ export default function CompassCourseCalculator({
 							onChange={setDeviation}
 						/>
 
-						<dl className="space-y-2 rounded-2xl bg-tint p-3 font-mono text-[0.85rem]">
+						<StatusBox as="dl" className="space-y-2 font-mono text-[0.85rem]">
 							<div className="flex flex-wrap justify-between gap-x-3">
 								<dt>Km = Kp - var</dt>
 								<dd>
@@ -153,7 +154,7 @@ export default function CompassCourseCalculator({
 									</strong>
 								</dd>
 							</div>
-						</dl>
+						</StatusBox>
 						<p className="text-[0.82rem] leading-relaxed text-ink/75">
 							S karte na kompas oduzimaš, s kompasa na kartu zbrajaš. Istočno
 							(E) je plus, zapadno (W) minus. Na ruži: plava crta je magnetski,
@@ -184,7 +185,10 @@ export default function CompassCourseCalculator({
 						)}
 					</>
 				) : (
-					<dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 rounded-2xl bg-tint p-3 text-[0.9rem]">
+					<StatusBox
+						as="dl"
+						className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 text-[0.9rem]"
+					>
 						<dt className="text-ink/60">Kurs</dt>
 						<dd className="font-mono font-semibold">{formatCourse(course)}</dd>
 						<dt className="text-ink/60">Smjer</dt>
@@ -195,7 +199,7 @@ export default function CompassCourseCalculator({
 						<dd>{quadrantName(course)}</dd>
 						<dt className="text-ink/60">Povratni kurs</dt>
 						<dd className="font-mono">{formatCourse(reciprocal(course))}</dd>
-					</dl>
+					</StatusBox>
 				)}
 			</div>
 		</div>

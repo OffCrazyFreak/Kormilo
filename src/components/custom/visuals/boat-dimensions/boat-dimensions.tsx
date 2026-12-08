@@ -6,6 +6,7 @@ import {
 	type DimensionId,
 } from "@/components/custom/visuals/boat-dimensions/dimensions";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -64,7 +65,7 @@ export default function BoatDimensions({
 					label="Brodica sa strane i odozgo: duljina, širina, visina i gaz"
 				/>
 
-				<div className="rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+				<StatusBox className="text-[0.9rem] leading-relaxed">
 					{info ? (
 						<>
 							<p className="font-serif text-lg">{info.name}</p>
@@ -79,7 +80,7 @@ export default function BoatDimensions({
 					<p className="mt-3 text-[0.8rem] text-ink/70">
 						Crtež je okviran, da vidiš gdje se koja mjera uzima.
 					</p>
-				</div>
+				</StatusBox>
 			</div>
 		</div>
 	);

@@ -9,6 +9,7 @@ import {
 } from "@/components/custom/visuals/coast-distance/coast-rules";
 import CoastScene from "@/components/custom/visuals/coast-distance/coast-scene";
 import LengthSlider from "@/components/custom/visuals/coast-distance/length-slider";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readNumber,
@@ -60,7 +61,7 @@ export default function CoastDistance({
 					label={`Odozgo: plovilo od ${value} m drži najmanje ${distance} m od obale, do ${SPEED_ZONE_M} m od obale plovi najviše ${SPEED_LIMIT_KN} čvorova, a glisira samo dalje od ${SPEED_ZONE_M} m`}
 				/>
 
-				<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.9rem] leading-relaxed">
+				<StatusBox className="space-y-3 text-[0.9rem] leading-relaxed">
 					<p className="font-serif text-lg">
 						Plovilo {lengthClass(value)}: najmanje {distance} m od obale
 					</p>
@@ -84,7 +85,7 @@ export default function CoastDistance({
 						mjerilu. Izvor: Pravilnik o sigurnosti pomorske plovidbe (NN 52/25,
 						izmjena NN 40/26).
 					</p>
-				</div>
+				</StatusBox>
 			</div>
 		</div>
 	);

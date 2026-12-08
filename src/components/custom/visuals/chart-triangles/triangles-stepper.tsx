@@ -2,6 +2,7 @@ import { SLIDE } from "@/components/custom/visuals/chart-triangles/triangles-geo
 import type { ITrianglesStep } from "@/components/custom/visuals/chart-triangles/triangles-steps";
 import CourseSlider from "@/components/custom/visuals/compass-course-calculator/course-slider";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 
 interface ITrianglesStepperProps {
 	steps: ITrianglesStep[];
@@ -70,10 +71,10 @@ export default function TrianglesStepper({
 			</div>
 
 			{step === last && (
-				<p className="rounded-xl bg-tint p-3 text-[0.85rem] leading-snug text-ink">
+				<StatusBox as="p" className="text-[0.85rem] leading-snug text-ink">
 					Ruža na karti ima dva kruga: vanjski je pravi, unutarnji magnetski.
 					Pravi kurs (Kp) čitaš na vanjskom.
-				</p>
+				</StatusBox>
 			)}
 		</div>
 	);

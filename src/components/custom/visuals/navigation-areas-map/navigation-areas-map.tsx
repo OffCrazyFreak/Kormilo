@@ -8,6 +8,7 @@ import {
 	CERTIFICATE_AREAS,
 	certificateFor,
 } from "@/components/custom/visuals/navigation-areas-map/navigation-areas";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	readOption,
@@ -112,13 +113,13 @@ export default function NavigationAreasMap({
 			</div>
 
 			<div className="grid gap-2 sm:grid-cols-2">
-				<div className="rounded-2xl bg-tint p-3" aria-live="polite">
+				<StatusBox aria-live="polite">
 					<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
 						Područje
 					</p>
 					<p className="font-serif text-2xl">{area}</p>
 					<p className="text-[0.9rem]">{AREAS[area].text}</p>
-				</div>
+				</StatusBox>
 
 				{(showCertificate || certificate) && (
 					<div className="rounded-2xl bg-[#ffe89a]/50 p-3 text-[0.9rem] leading-relaxed dark:bg-amber-400/15 dark:text-amber-200">

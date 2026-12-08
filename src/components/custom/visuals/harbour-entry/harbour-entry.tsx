@@ -8,7 +8,8 @@ import {
 } from "@/components/custom/visuals/harbour-entry/harbour-scenarios";
 import HarbourScene from "@/components/custom/visuals/harbour-entry/harbour-scene";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
-import PlayToggle from "@/components/custom/visuals/shared/play-toggle";
+import PlayRow from "@/components/custom/visuals/shared/play-row";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
 import {
 	readBoolean,
@@ -103,27 +104,26 @@ export default function HarbourEntry({
 			<div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start">
 				<div className="space-y-2">
 					<HarbourScene scenario={current} t={t} />
-					<div className="flex items-center gap-3">
-						<PlayToggle
-							playing={playing}
-							onToggle={toggle}
-							playLabel={t >= 1 ? "Ponovi" : "Pokreni"}
-						/>
+					<PlayRow
+						playing={playing}
+						onToggle={toggle}
+						playLabel={t >= 1 ? "Ponovi" : "Pokreni"}
+					>
 						<p className="text-[0.8rem] text-ink/70">
 							Isprekidana crta je put. Narančasti krug: plovilo koje se uklanja.
 						</p>
-					</div>
+					</PlayRow>
 				</div>
 
 				<div className="space-y-3">
-					<div
-						className="rounded-2xl bg-tint p-3 text-[0.92rem] leading-relaxed"
+					<StatusBox
+						className="text-[0.92rem] leading-relaxed"
 						aria-live="polite"
 					>
 						<p className="font-serif text-lg">{current.title}</p>
 						<p>{current.explanation}</p>
 						<p className="mt-1 text-[0.85rem] text-ink/75">{current.rule}</p>
-					</div>
+					</StatusBox>
 					<HarbourRules />
 				</div>
 			</div>

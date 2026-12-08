@@ -7,6 +7,7 @@ import {
 	SHUFFLED_ORDER,
 } from "@/components/custom/visuals/fuelling-order/fuelling-steps";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
 	type VisualProps,
@@ -88,11 +89,11 @@ export default function FuellingOrder({
 				)}
 
 				{done && (
-					<p className="rounded-2xl bg-tint p-3 text-[0.92rem] leading-relaxed">
+					<StatusBox as="p" className="text-[0.92rem] leading-relaxed">
 						{mistakes === 0
 							? "Redoslijed je točan, bez pogreške."
 							: `Redoslijed je točan. Pogrešnih dodira: ${mistakes}.`}
-					</p>
+					</StatusBox>
 				)}
 			</div>
 

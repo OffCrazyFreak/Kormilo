@@ -5,6 +5,7 @@ import {
 	type DividersStep,
 } from "@/components/custom/visuals/chart-dividers/dividers-steps";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
+import StatusBox from "@/components/custom/visuals/shared/status-box";
 import type { VisualProps } from "@/components/custom/visuals/shared/visual-props";
 
 // The route and the numbers are fixed, so there is nothing to read from props.
@@ -62,10 +63,10 @@ export default function ChartDividers() {
 					<ResetButton onReset={() => setStep(0)} disabled={step === 0} />
 				</div>
 
-				<p className="rounded-xl bg-tint p-3 text-[0.85rem] leading-snug text-ink">
+				<StatusBox as="p" className="text-[0.85rem] leading-snug text-ink">
 					Udaljenost uvijek mjeriš na skali širine, uz lijevi ili desni rub, a
 					nikad na skali dužine: minuta dužine je kraća od nautičke milje.
-				</p>
+				</StatusBox>
 			</div>
 		</div>
 	);
