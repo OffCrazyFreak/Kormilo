@@ -35,6 +35,10 @@ Nothing checks these automatically since the tests were removed (2026-12-07), so
 
 A full explanation lives in one place. When a second lesson or chapter needs practically the same text, write a short pointer ("Isto kao u lekciji X.") plus only what is new there. Tables, "Zapamti" boxes, cheat sheets, one-line reminders and application examples may repeat a fact. A chapter summary and a first-lesson introduction only say what comes, they do not teach the rules that later lessons own (the intro lesson is an overview too). Copy is informal singular and ungendered.
 
+## Spelling letters and digits on the radio
+
+Letters and digits are written with the official ITU code words (Charlie, Nadazero, Novenine, ITU Radio Regulations Appendix 14) in every language, because the code is the same everywhere. The lessons and the phonetic-alphabet visual never respell a digit (no "Najn", "Ziro") and show no second copy of the same word; only the letters keep a Croatian pronunciation column. Exam questions write digits by their first half (nada, nove); the lesson says so once and the visual shows it as a labelled hint, so keep question texts as they are.
+
 ## Reading content
 
 The lesson reader, the only caller of `getVisibleBlocks`, always asks for level B, so an A learner still gets the B blocks, folded.
