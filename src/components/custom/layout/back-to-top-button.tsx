@@ -1,6 +1,11 @@
 import { ChevronsUp } from "lucide-react";
 import { type CSSProperties, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import scrollToTop from "@/lib/scroll-to-top";
 import { cn } from "@/lib/utils";
 
@@ -69,22 +74,26 @@ export default function BackToTopButton() {
 			}
 			className="pointer-events-none fixed right-4 bottom-[calc(var(--bar)+1rem)] z-[45] md:right-6 md:bottom-[calc(var(--bar)+1.5rem)]"
 		>
-			<Button
-				type="button"
-				size="icon"
-				aria-label={LABEL}
-				title={LABEL}
-				onClick={scrollToTop}
-				// inert also clears the tab order and the accessibility tree, which opacity alone leaves behind.
-				inert={!visible}
-				className={cn(
-					"pointer-events-auto size-12 rounded-full shadow-lg md:size-14 [&_svg]:size-6! md:[&_svg]:size-7!",
-					"transition duration-300 motion-reduce:transition-none",
-					visible ? "scale-100 opacity-100" : "scale-75 opacity-0",
-				)}
-			>
-				<ChevronsUp aria-hidden="true" />
-			</Button>
+			<Tooltip>
+				<TooltipTrigger asChild>
+					<Button
+						type="button"
+						size="icon"
+						aria-label={LABEL}
+						onClick={scrollToTop}
+						// inert also clears the tab order and the accessibility tree, which opacity alone leaves behind.
+						inert={!visible}
+						className={cn(
+							"pointer-events-auto size-12 rounded-full shadow-lg md:size-14 [&_svg]:size-6! md:[&_svg]:size-7!",
+							"transition duration-300 motion-reduce:transition-none",
+							visible ? "scale-100 opacity-100" : "scale-75 opacity-0",
+						)}
+					>
+						<ChevronsUp aria-hidden="true" />
+					</Button>
+				</TooltipTrigger>
+				<TooltipContent>{LABEL}</TooltipContent>
+			</Tooltip>
 		</div>
 	);
 }

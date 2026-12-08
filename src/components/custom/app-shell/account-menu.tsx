@@ -8,6 +8,11 @@ import {
 	DropdownMenu,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip";
 import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 
@@ -34,17 +39,21 @@ export default function AccountMenu() {
 		}
 
 		return (
-			<button
-				type="button"
-				onClick={() => signInWithGoogle()}
-				aria-label="Prijava Googleom"
-				title="Prijava Googleom"
-				className={HEADER_CIRCLE_TAP_AREA}
-			>
-				<HeaderCircle>
-					<UserRound className="size-4" aria-hidden="true" />
-				</HeaderCircle>
-			</button>
+			<Tooltip>
+				<TooltipTrigger asChild>
+					<button
+						type="button"
+						onClick={() => signInWithGoogle()}
+						aria-label="Prijava Googleom"
+						className={HEADER_CIRCLE_TAP_AREA}
+					>
+						<HeaderCircle>
+							<UserRound className="size-4" aria-hidden="true" />
+						</HeaderCircle>
+					</button>
+				</TooltipTrigger>
+				<TooltipContent>Prijava Googleom</TooltipContent>
+			</Tooltip>
 		);
 	}
 
