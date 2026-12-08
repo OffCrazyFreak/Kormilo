@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import type { ChangeEvent } from "react";
 import DrivingLicenceField from "@/components/custom/exam-settings/driving-licence-field";
 import ExamOfficeField from "@/components/custom/exam-settings/exam-office-field";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { ExamLevel } from "@/content/course-types";
 import { setExamDate, setTargetLevel } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
@@ -35,63 +36,68 @@ export default function LevelForm({ className }: ILevelFormProps) {
 		update((current) => setExamDate(current, value === "" ? null : value));
 	}
 
+	function handleLevelChange(value: string) {
+		const choice = LEVEL_CHOICES.find((item) => item.level === value);
+
+		if (choice) {
+			update((current) => setTargetLevel(current, choice.level));
+		}
+	}
+
 	return (
 		<div className={className}>
 			<fieldset className="space-y-2.5">
 				<legend className="sr-only">Kategorija</legend>
 
-				{LEVEL_CHOICES.map((choice) => {
-					const chosen = progress.targetLevel === choice.level;
+				<RadioGroup
+					value={progress.targetLevel ?? ""}
+					onValueChange={handleLevelChange}
+					className="gap-2.5"
+				>
+					{LEVEL_CHOICES.map((choice) => {
+						const chosen = progress.targetLevel === choice.level;
 
-					return (
-						<label
-							key={choice.level}
-							className={cn(
-								"flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border-2 bg-card p-4 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/60",
-								chosen
-									? "border-primary bg-tint dark:bg-accent"
-									: "border-border",
-							)}
-						>
-							<input
-								type="radio"
-								name="target-level"
-								value={choice.level}
-								checked={chosen}
-								onChange={() =>
-									update((current) => setTargetLevel(current, choice.level))
-								}
-								className="sr-only"
-							/>
-
-							<span
-								aria-hidden="true"
+						return (
+							<label
+								key={choice.level}
 								className={cn(
-									"grid size-9 shrink-0 place-items-center rounded-full border-2 font-mono font-semibold",
+									"flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border-2 bg-card p-4 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/60",
 									chosen
-										? "border-primary bg-primary text-primary-foreground"
-										: "border-ink/25 text-ocean dark:text-[#4cc2ff] dark:border-white/20",
+										? "border-primary bg-tint dark:bg-accent"
+										: "border-border",
 								)}
 							>
-								{chosen ? <Check className="size-4" /> : choice.level}
-							</span>
+								<RadioGroupItem value={choice.level} className="sr-only" />
 
-							<span className="min-w-0">
-								<span className="flex flex-wrap items-center gap-2 font-semibold">
-									{choice.title}
-									{choice.level === "B" && (
-										<span className="rounded-full bg-[#ffb43c]/25 px-2 py-0.5 font-mono text-[0.68rem] tracking-wider text-[#8a5200] dark:text-[#ffd48a]">
-											PREPORUKA
-										</span>
+								<span
+									aria-hidden="true"
+									className={cn(
+										"grid size-9 shrink-0 place-items-center rounded-full border-2 font-mono font-semibold",
+										chosen
+											? "border-primary bg-primary text-primary-foreground"
+											: "border-ink/25 text-ocean dark:text-[#4cc2ff] dark:border-white/20",
 									)}
+								>
+									{chosen ? <Check className="size-4" /> : choice.level}
 								</span>
-								<span className="mt-0.5 block text-[0.9rem] leading-snug text-muted-foreground">
-									{choice.detail}
+
+								<span className="min-w-0">
+									<span className="flex flex-wrap items-center gap-2 font-semibold">
+										{choice.title}
+										{choice.level === "B" && (
+											<span className="rounded-full bg-[#ffb43c]/25 px-2 py-0.5 font-mono text-[0.68rem] tracking-wider text-[#8a5200] dark:text-[#ffd48a]">
+												PREPORUKA
+											</span>
+										)}
+									</span>
+									<span className="mt-0.5 block text-[0.9rem] leading-snug text-muted-foreground">
+										{choice.detail}
+									</span>
 								</span>
-							</span>
-						</label>
-					);
-				})}
+							</label>
+						);
+					})}
+				</RadioGroup>
 			</fieldset>
 
 			<label className="mt-5 block">
