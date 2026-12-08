@@ -33,7 +33,6 @@
 	},
 	"readiness": {
 		"title": "Spremnost",
-		"estimate": "Procjena, ne jamstvo",
 		"overall": "Ukupno:",
 		"practiseWeakest": "Vježbaj najslabije"
 	},
@@ -50,5 +49,11 @@
 		"title": "Slaba područja",
 		"empty": "Ovdje se pojave područja ispod 70 % točnih, kad u njima odgovoriš na barem 5 pitanja. Za sada nema nijednog.",
 		"stats": "{percent} % točnih od {answered} odgovora"
+	},
+	"officeNotes": {
+		"title": "Što kandidati javljaju iz tog ureda",
+		"disclaimer": "Prema izvještajima kandidata, nije službeno; ovisi i o ispitivaču.",
+		"source": "Izvor: {source}",
+		"checkedOn": "Zadnje provjereno {date}"
 	}
 }

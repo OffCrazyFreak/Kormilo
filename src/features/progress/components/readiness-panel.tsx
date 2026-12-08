@@ -25,14 +25,9 @@ export default function ReadinessPanel({ readiness }: IReadinessPanelProps) {
 			aria-labelledby="readiness-title"
 			className="rounded-[1rem] bg-brand p-4 text-[#eaf3ff] dark:ring-1 dark:ring-white/15"
 		>
-			<div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-				<h2 id="readiness-title" className="font-serif text-xl text-white">
-					{t("title")}
-				</h2>
-				<span className="text-[0.82rem] text-[#eaf3ff]/75">
-					{t("estimate")}
-				</span>
-			</div>
+			<h2 id="readiness-title" className="font-serif text-xl text-white">
+				{t("title")}
+			</h2>
 
 			<p className="mt-3 font-serif text-[2rem] leading-tight text-white">
 				{labelText(readiness.overall)}

@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 
 interface IOfficeNotesCardProps {
 	office: IExamOffice;
-	defaultOpen?: boolean;
 	className?: string;
 }
 
@@ -17,14 +16,12 @@ function sourceName(url: string): string {
 /** Candidate reports from one exam office, folded so it never pushes the learner's own plan aside. */
 export default function OfficeNotesCard({
 	office,
-	defaultOpen = false,
 	className,
 }: IOfficeNotesCardProps) {
-	const t = useTranslations("examSettings.officeNotes");
+	const t = useTranslations("home.officeNotes");
 
 	return (
 		<details
-			open={defaultOpen}
 			className={cn(
 				"group rounded-2xl border border-border bg-card px-4",
 				className,
@@ -50,28 +47,24 @@ export default function OfficeNotesCard({
 					{t("disclaimer")}
 				</p>
 
-				{office.notes.length === 0 ? (
-					<p className="mt-3 text-[0.92rem]">{t("empty")}</p>
-				) : (
-					<ul className="mt-3 space-y-3">
-						{office.notes.map((note) => (
-							<li key={`${note.when}-${note.source}`}>
-								<p className="text-[0.92rem] leading-snug">{note.text}</p>
-								<p className="flex flex-wrap items-center gap-x-2 text-[0.78rem] text-muted-foreground">
-									<span className="font-mono">{note.when}</span>
-									<a
-										href={note.source}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="inline-flex min-h-11 items-center text-ocean underline underline-offset-2 dark:text-[#4cc2ff]"
-									>
-										{t("source", { source: sourceName(note.source) })}
-									</a>
-								</p>
-							</li>
-						))}
-					</ul>
-				)}
+				<ul className="mt-3 space-y-3">
+					{office.notes.map((note) => (
+						<li key={`${note.when}-${note.source}`}>
+							<p className="text-[0.92rem] leading-snug">{note.text}</p>
+							<p className="flex flex-wrap items-center gap-x-2 text-[0.78rem] text-muted-foreground">
+								<span className="font-mono">{note.when}</span>
+								<a
+									href={note.source}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="inline-flex min-h-11 items-center text-ocean underline underline-offset-2 dark:text-[#4cc2ff]"
+								>
+									{t("source", { source: sourceName(note.source) })}
+								</a>
+							</p>
+						</li>
+					))}
+				</ul>
 
 				<p className="mt-2 text-[0.78rem] text-muted-foreground">
 					{t("checkedOn", { date: EXAM_OFFICES_CHECKED_ON })}

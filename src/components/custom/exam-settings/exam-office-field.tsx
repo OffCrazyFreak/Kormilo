@@ -1,6 +1,5 @@
 import { useId } from "react";
 import { useTranslations } from "use-intl";
-import OfficeNotesCard from "@/components/custom/exam-settings/office-notes-card";
 import { Label } from "@/components/ui/label";
 import {
 	Select,
@@ -71,10 +70,6 @@ export default function ExamOfficeField({ className }: IExamOfficeFieldProps) {
 					))}
 				</SelectContent>
 			</Select>
-
-			{office && (
-				<OfficeNotesCard office={office} defaultOpen className="mt-3" />
-			)}
 		</div>
 	);
 }

@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 import ContinueCard from "@/components/custom/content/continue-card";
-import OfficeNotesCard from "@/components/custom/exam-settings/office-notes-card";
 import type { ExamLevel } from "@/content/course-types";
 import course from "@/content/voditelj-brodice";
 import { isExamSubjectId } from "@/content/voditelj-brodice/subjects";
 import ExamDateChip from "@/features/home/components/exam-date-chip";
 import ExamPlanCard from "@/features/home/components/exam-plan-card";
+import OfficeNotesCard from "@/features/home/components/office-notes-card";
 import ReadinessCard from "@/features/home/components/readiness-card";
 import TodayCard from "@/features/home/components/today-card";
 import WeakAreasCard, {
@@ -71,8 +71,6 @@ export default function HomeDashboard({
 				)}
 			</div>
 
-			{office && <OfficeNotesCard office={office} className="mt-8" />}
-
 			<div className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start">
 				<div className="motion-stagger space-y-4">
 					{inLastWeek && (
@@ -127,6 +125,10 @@ export default function HomeDashboard({
 						today={todayActivity(progress, today)}
 						streak={streak(progress.studyDays, today)}
 					/>
+
+					{office && office.notes.length > 0 && (
+						<OfficeNotesCard office={office} />
+					)}
 				</div>
 
 				<div className="motion-stagger space-y-4">
