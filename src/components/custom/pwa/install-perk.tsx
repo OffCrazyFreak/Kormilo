@@ -1,9 +1,7 @@
 import { MonitorSmartphone } from "lucide-react";
 import { useState } from "react";
-import {
-	INSTALL_PERK_TITLE,
-	installPerkText,
-} from "@/components/custom/pwa/install-copy";
+import { useTranslations } from "use-intl";
+import installDevice from "@/components/custom/pwa/install-copy";
 import InstallInstructionsSheet from "@/components/custom/pwa/install-instructions-sheet";
 import { useInstallPrompt } from "@/components/custom/pwa/use-install-prompt";
 import { Button } from "@/components/ui/button";
@@ -13,6 +11,7 @@ export default function InstallPerk() {
 	const { ready, platform, canPromoteInstall, promptInstall, canInstall } =
 		useInstallPrompt();
 	const [instructionsOpen, setInstructionsOpen] = useState(false);
+	const t = useTranslations("pwa.perk");
 
 	// Nothing to advertise to someone running the installed app, or inside a webview with nowhere to install it.
 	if (ready && !canPromoteInstall) {
@@ -26,11 +25,9 @@ export default function InstallPerk() {
 			</span>
 
 			<span className="block min-w-0 flex-1 space-y-1">
-				<span className="block font-semibold text-pretty">
-					{INSTALL_PERK_TITLE}
-				</span>
+				<span className="block font-semibold text-pretty">{t("title")}</span>
 				<span className="block text-sm font-normal text-muted-foreground text-pretty">
-					{installPerkText(platform)}
+					{t(`text.${installDevice(platform)}`)}
 				</span>
 			</span>
 		</>

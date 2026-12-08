@@ -1,0 +1,39 @@
+{
+	"boats": {
+		"pasara": {
+			"name": "Pasara",
+			"hint": "Ravno odsječena krma (zrcalo) i šiljast pramac. Česta brodica za izlete.",
+			"feel": "Široka krma, oštar pramac."
+		},
+		"gajeta": {
+			"name": "Gajeta",
+			"hint": "Šiljast pramac i šiljasta krma. Široka i stabilna, ribarska.",
+			"feel": "Najšira, oba kraja šiljasta."
+		},
+		"guc": {
+			"name": "Guc",
+			"hint": "Sličan gajeti, ali uži.",
+			"feel": "Uža od gajete, oba kraja šiljasta."
+		},
+		"leut": {
+			"name": "Leut",
+			"hint": "Šiljast pramac i krma, a na pramcu je istaknut kljun (rilo).",
+			"feel": "Kao gajeta, ali s kljunom naprijed."
+		},
+		"batana": {
+			"name": "Batana",
+			"hint": "Ravno dno i ravna krma. Mala ribarska brodica.",
+			"feel": "Uska, ravno dno, nisko uz vodu."
+		}
+	},
+	"typeLabel": "Tip brodice",
+	"hiddenLabel": "Brodica sa strane i odozgo, pramac desno",
+	"drawingLabel": "{name} sa strane i odozgo, pramac desno",
+	"footnote": "Crteži su okvirni, da vidiš oblik trupa, a ne točne mjere.",
+	"drawing": {
+		"side": "Sa strane",
+		"top": "Odozgo",
+		"stern": "krma",
+		"bow": "pramac"
+	}
+}

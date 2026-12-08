@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import VisualFrame from "@/components/custom/visuals/visual-frame";
 import type { VisualId } from "@/content/types";
 import GalleryLink from "@/features/visual-gallery/components/gallery-link";
@@ -12,27 +13,29 @@ interface IVisualGalleryProps {
 
 /** Internal QA page: every visual with every prop combination the lessons and questions use. */
 export default function VisualGallery({ only, variant }: IVisualGalleryProps) {
+	const t = useTranslations("visualGallery");
 	const shown = only ? GALLERY.filter((visual) => visual.id === only) : GALLERY;
 
 	return (
 		<div className="mx-auto max-w-5xl px-4 pt-24 pb-16 sm:px-6">
 			<p className="font-mono text-[0.72rem] tracking-[0.16em] text-ocean uppercase">
-				Interna stranica
+				{t("eyebrow")}
 			</p>
-			<h1 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">Vizuali</h1>
+			<h1 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">
+				{t("title")}
+			</h1>
 			<p className="mt-2 max-w-2xl text-[0.95rem] leading-relaxed text-ink/75">
-				Svaki interaktivni prikaz iz lekcija, sa svim postavkama koje lekcije i
-				pitanja koriste. Stranica nije u tražilicama.
+				{t("description")}
 			</p>
 
-			<nav aria-label="Vizuali" className="mt-8 flex flex-wrap gap-2">
-				<GalleryLink to={undefined} active={!only} label="Svi" />
+			<nav aria-label={t("title")} className="mt-8 flex flex-wrap gap-2">
+				<GalleryLink to={undefined} active={!only} label={t("all")} />
 				{GALLERY.map((visual) => (
 					<GalleryLink
 						key={visual.id}
 						to={visual.id}
 						active={only === visual.id}
-						label={visual.title}
+						label={t(`titles.${visual.id}`)}
 					/>
 				))}
 			</nav>
@@ -48,7 +51,7 @@ export default function VisualGallery({ only, variant }: IVisualGalleryProps) {
 							id={`${visual.id}-title`}
 							className="font-serif text-2xl text-ink"
 						>
-							{visual.title}
+							{t(`titles.${visual.id}`)}
 						</h2>
 						<p className="font-mono text-[0.75rem] text-ocean">{visual.id}</p>
 

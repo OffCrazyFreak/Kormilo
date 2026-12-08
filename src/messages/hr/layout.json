@@ -1,0 +1,25 @@
+{
+	"backToTop": "Natrag na vrh",
+	"backHome": "Natrag na početnu",
+	"errorPage": {
+		"eyebrow": "Greška",
+		"title": "Nešto je pošlo po krivu",
+		"description": "Pokušaj ponovno, a ako se ponovi, vrati se na početnu.",
+		"retry": "Pokušaj ponovno"
+	},
+	"notFoundTitle": "Stranica nije pronađena",
+	"footer": {
+		"legalNav": "Pravne stranice",
+		"privacy": "Privatnost",
+		"terms": "Uvjeti"
+	},
+	"header": {
+		"nav": {
+			"lessons": "Lekcije",
+			"practice": "Vježba",
+			"exam": "Ispit"
+		},
+		"openMenu": "Otvori izbornik",
+		"mobileNav": "Mobilna navigacija"
+	}
+}

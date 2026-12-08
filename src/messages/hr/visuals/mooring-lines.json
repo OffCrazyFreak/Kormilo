@@ -1,0 +1,39 @@
+{
+	"modeGroup": "Vrsta veza",
+	"modes": {
+		"side": {
+			"label": "Bokom uz obalu",
+			"note": "Brodica se veže bokom uz obalu ili uz drugo plovilo.",
+			"description": "Brodica leži bokom uz obalu, vezana pramčanim, krmenim konopom i špringom."
+		},
+		"four-buoy": {
+			"label": "Četverovez, plutača",
+			"note": "Tako stane više plovila uz istu obalu.",
+			"description": "Četverovez: brodica je krmom okrenuta obali i vezana za nju, a pramac drži plutača."
+		},
+		"four-anchor": {
+			"label": "Četverovez, sidro",
+			"note": "Tako stane više plovila uz istu obalu.",
+			"description": "Četverovez: brodica je krmom okrenuta obali i vezana za nju, a pramac drži sidro."
+		}
+	},
+	"legend": {
+		"bowLine": "<name>Pramčani</name>: drži pramac uz obalu",
+		"sternLine": "<name>Krmeni</name>: drži krmu uz obalu",
+		"spring": "<name>Špring</name>: sprječava da brodica klizi naprijed ili natrag uz obalu",
+		"stern": "<name>Krma</name>: vezana za obalu",
+		"bowBuoy": "<name>Pramac</name>: na plutači (mooringu)",
+		"bowAnchor": "<name>Pramac</name>: na sidru"
+	},
+	"drawingNote": "Crtež je shematski: pokazuje čemu koji konop služi, a ne točne mjere.",
+	"hiddenSceneLabel": "Brodica vezana uz obalu, pogled odozgo.",
+	"scene": {
+		"quay": "obala",
+		"sternTied": "krma vezana za obalu",
+		"bowOnBuoy": "pramac na plutači",
+		"bowOnAnchor": "pramac na sidru",
+		"sternLine": "krmeni",
+		"spring": "špring",
+		"bowLine": "pramčani"
+	}
+}

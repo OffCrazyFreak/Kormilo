@@ -1,4 +1,5 @@
 import { type PointerEvent, useId, useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	QUADRANT_MARK,
 	QUADRANTS,
@@ -40,6 +41,7 @@ export default function QuadrantChart({
 	selected,
 	onSelect,
 }: IQuadrantChartProps) {
+	const t = useTranslations("visuals.cardinal-quadrant");
 	const svgRef = useRef<SVGSVGElement>(null);
 	const [dragged, setDragged] = useState<[number, number] | null>(null);
 	const [dragging, setDragging] = useState(false);
@@ -73,7 +75,7 @@ export default function QuadrantChart({
 			viewBox={`0 0 ${SIZE} ${SIZE}`}
 			className="block w-full touch-pan-y select-none"
 			role="img"
-			aria-label={`Kvadranti oko opasnosti. Brodica je u kvadrantu ${selected}.`}
+			aria-label={t("chartLabel", { quadrant: selected })}
 			onPointerDown={(event) => {
 				event.currentTarget.setPointerCapture(event.pointerId);
 				setDragging(true);
@@ -114,21 +116,21 @@ export default function QuadrantChart({
 				opacity="0.6"
 			>
 				<text x="8" y="16">
-					NW
+					{t("compass.northWest")}
 				</text>
 				<text x={SIZE - 26} y="16">
-					NE
+					{t("compass.northEast")}
 				</text>
 				<text x="8" y={SIZE - 8}>
-					SW
+					{t("compass.southWest")}
 				</text>
 				<text x={SIZE - 24} y={SIZE - 8}>
-					SE
+					{t("compass.southEast")}
 				</text>
 			</g>
 
 			<circle cx={C} cy={C} r="34" fill="#a3b4c8" opacity="0.45" />
-			<HazardRock x={C} y={C} label="opasnost" />
+			<HazardRock x={C} y={C} label={t("hazard")} />
 
 			{QUADRANTS.map((quadrant) => {
 				const [x, y] = MARK_POSITION[quadrant];

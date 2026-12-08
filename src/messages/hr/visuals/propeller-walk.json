@@ -1,0 +1,51 @@
+{
+	"drawingLabel": {
+		"rudder": "Brodica odozgo, pramac gore, vožnja {gear, select, naprijed {naprijed} other {krmom}}, kormilo {rudder, select, lijevo {lijevo} other {desno}}",
+		"propeller": "Brodica odozgo, pramac gore, {propeller, select, desnokretni {desnokretni} other {lijevokretni}} vijak, vožnja {gear, select, naprijed {naprijed} other {krmom}}"
+	},
+	"scene": {
+		"gears": {
+			"naprijed": "naprijed",
+			"krmom": "krmom"
+		},
+		"stern": "krma",
+		"bow": "pramac",
+		"port": "lijevo",
+		"starboard": "desno"
+	},
+	"inset": {
+		"title": "pogled s krme",
+		"portShort": "L",
+		"starboardShort": "D",
+		"turnsRight": "vrti se udesno",
+		"turnsLeft": "vrti se ulijevo"
+	},
+	"swing": {
+		"astern": "U vožnji krmom vijak se vrti obrnuto i krma se zanosi {stern, select, lijevo {ulijevo} other {udesno}}. Zato lakše pristaješ {stern, select, lijevo {lijevim} other {desnim}} bokom.",
+		"ahead": "U vožnji naprijed izboj je slab: krma se tek malo zanosi {stern, select, lijevo {ulijevo} other {udesno}}, a kormilo to lako ispravi.",
+		"rudderAstern": "U vožnji krmom mlaz vijka ne struji preko kormila, pa kormilo gotovo ne djeluje.",
+		"rudderAhead": "Mlaz vijka udara u list kormila i skreće {rudder, select, lijevo {ulijevo} other {udesno}}. Krmu gura {stern, select, lijevo {ulijevo} other {udesno}}, pa pramac ide {rudder, select, lijevo {ulijevo} other {udesno}}."
+	},
+	"controls": {
+		"viewLabel": "Što gledaš",
+		"propellerLabel": "Vijak",
+		"gearLabel": "Vožnja",
+		"rudderLabel": "Kormilo",
+		"modes": {
+			"izboj": "Izboj krme",
+			"kormilo": "Kormilo"
+		},
+		"propellers": {
+			"desnokretni": "Desnokretni",
+			"lijevokretni": "Lijevokretni"
+		},
+		"gears": {
+			"naprijed": "Naprijed",
+			"krmom": "Krmom"
+		},
+		"rudders": {
+			"lijevo": "Lijevo",
+			"desno": "Desno"
+		}
+	}
+}

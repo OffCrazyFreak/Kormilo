@@ -1,9 +1,7 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import BilgeSection from "@/components/custom/visuals/bilge-ventilation/bilge-section";
-import {
-	BILGE_NOTE,
-	BILGE_STEPS,
-} from "@/components/custom/visuals/bilge-ventilation/bilge-steps";
+import { BILGE_STEPS } from "@/components/custom/visuals/bilge-ventilation/bilge-steps";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
@@ -23,14 +21,10 @@ export function fromVisualProps(
 	return { hideAnswer: readBoolean(props, "hideAnswer") };
 }
 
-const STEP_OPTIONS = BILGE_STEPS.map((step, index) => ({
-	value: String(index),
-	label: `${index + 1}. ${step.label}`,
-}));
-
 export default function BilgeVentilation({
 	hideAnswer = false,
 }: IBilgeVentilationProps) {
+	const t = useTranslations("visuals.bilge-ventilation");
 	const [index, setIndex] = useState(0);
 	const step = BILGE_STEPS[index] ?? BILGE_STEPS[0];
 
@@ -38,7 +32,7 @@ export default function BilgeVentilation({
 		return (
 			<div className="mx-auto max-w-2xl">
 				<BilgeSection
-					label="Bočni presjek prostora motora s benzinskim motorom i dnom brodice."
+					label={t("drawingLabel")}
 					vapour
 					blowerOn={false}
 					safe={false}
@@ -48,10 +42,13 @@ export default function BilgeVentilation({
 		);
 	}
 
+	const progress = { number: index + 1, total: BILGE_STEPS.length };
+	const stepText = t(`steps.${step.id}.text`);
+
 	return (
 		<div className="mx-auto max-w-2xl space-y-4">
 			<BilgeSection
-				label={`Bočni presjek prostora motora, korak ${index + 1} od ${BILGE_STEPS.length}: ${step.text}`}
+				label={t("stepDrawingLabel", { ...progress, step: stepText })}
 				vapour={step.vapour}
 				blowerOn={step.blowerOn}
 				safe={step.engineMayStart}
@@ -60,23 +57,26 @@ export default function BilgeVentilation({
 
 			<StatusBox className="min-h-24" aria-live="polite">
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
-					Korak {index + 1} od {BILGE_STEPS.length}
+					{t("progress", progress)}
 				</p>
-				<p className="mt-1 text-[0.92rem] leading-relaxed">{step.text}</p>
+				<p className="mt-1 text-[0.92rem] leading-relaxed">{stepText}</p>
 			</StatusBox>
 
 			<div className="flex items-start gap-2">
 				<OptionButtons
 					className="flex-1"
-					label="Koraci prije paljenja motora"
-					options={STEP_OPTIONS}
+					label={t("pickerLabel")}
+					options={BILGE_STEPS.map(({ id }, position) => ({
+						value: String(position),
+						label: `${position + 1}. ${t(`steps.${id}.label`)}`,
+					}))}
 					value={String(index)}
 					onChange={(value) => setIndex(Number(value))}
 				/>
 				<ResetButton onReset={() => setIndex(0)} disabled={index === 0} />
 			</div>
 
-			<p className="text-[0.82rem] text-ink/70">{BILGE_NOTE}</p>
+			<p className="text-[0.82rem] text-ink/70">{t("note")}</p>
 		</div>
 	);
 }

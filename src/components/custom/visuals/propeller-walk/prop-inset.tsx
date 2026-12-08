@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
 interface IPropInsetProps {
@@ -14,6 +15,7 @@ export default function PropInset({
 	arrowId,
 	showLabels,
 }: IPropInsetProps) {
+	const t = useTranslations("visuals.propeller-walk.inset");
 	const arc = clockwise
 		? "M -39.8 -23 A 46 46 0 0 1 39.8 -23"
 		: "M 39.8 -23 A 46 46 0 0 0 -39.8 -23";
@@ -35,7 +37,7 @@ export default function PropInset({
 				fontWeight="600"
 				fill={PALETTE.navy}
 			>
-				pogled s krme
+				{t("title")}
 			</text>
 			<circle r={36} fill={PALETTE.seaDeep} opacity={0.45} />
 
@@ -70,10 +72,10 @@ export default function PropInset({
 				markerEnd={`url(#${arrowId})`}
 			/>
 			<text x={-48} y={50} fontSize="12" fill={PALETTE.mute}>
-				L
+				{t("portShort")}
 			</text>
 			<text x={38} y={50} fontSize="12" fill={PALETTE.mute}>
-				D
+				{t("starboardShort")}
 			</text>
 
 			{showLabels && (
@@ -84,7 +86,7 @@ export default function PropInset({
 					fontWeight="600"
 					fill={PALETTE.navy}
 				>
-					{clockwise ? "vrti se udesno" : "vrti se ulijevo"}
+					{clockwise ? t("turnsRight") : t("turnsLeft")}
 				</text>
 			)}
 		</g>

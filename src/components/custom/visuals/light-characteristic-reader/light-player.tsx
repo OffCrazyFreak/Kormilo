@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import LighthouseScene from "@/components/custom/visuals/light-characteristic-reader/lighthouse-scene";
 import type { LightColor } from "@/components/custom/visuals/shared/light/light-code";
 import { buildLightSequence } from "@/components/custom/visuals/shared/light/light-sequence";
@@ -20,6 +21,8 @@ export default function LightPlayer({
 	playing,
 	onTogglePlaying,
 }: ILightPlayerProps) {
+	const t = useTranslations("visuals.light-characteristic-reader");
+	const tLight = useTranslations("visuals.shared-light");
 	const light = parseLightCode(code);
 	const segments = buildLightSequence(
 		light,
@@ -32,14 +35,14 @@ export default function LightPlayer({
 			<LighthouseScene
 				lit={segment?.on ?? true}
 				color={segment?.color ?? color}
-				label={`Svjetionik s karakteristikom ${code}`}
+				label={t("lighthouseLabel", { code })}
 			/>
 			<LightTimeline
 				segments={segments}
 				progress={progress}
 				playing={playing}
 				onTogglePlaying={onTogglePlaying}
-				label={`Ritam svjetla ${code}`}
+				label={tLight("rhythmLabel", { code })}
 			/>
 		</div>
 	);

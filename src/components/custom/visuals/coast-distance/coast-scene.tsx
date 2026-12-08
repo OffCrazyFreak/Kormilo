@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import {
 	SPEED_LIMIT_KN,
 	SPEED_ZONE_M,
@@ -40,6 +41,7 @@ export default function CoastScene({
 	showLabels,
 	label,
 }: ICoastSceneProps) {
+	const t = useTranslations("visuals.coast-distance.scene");
 	const hatchId = useId();
 	const boatLength = 16 + (length - 5);
 	const boatWidth = 8 + length * 0.1;
@@ -146,7 +148,7 @@ export default function CoastScene({
 						fill={SIGNAL.red}
 						{...HALO}
 					>
-						najmanje {minDistance} m od obale
+						{t("minDistance", { distance: minDistance })}
 					</text>
 				</g>
 			) : null}
@@ -161,7 +163,7 @@ export default function CoastScene({
 						fill={PALETTE.navy}
 						{...HALO}
 					>
-						do {SPEED_ZONE_M} m: najviše {SPEED_LIMIT_KN} čvorova
+						{t("speedZone", { zone: SPEED_ZONE_M, limit: SPEED_LIMIT_KN })}
 					</text>
 					<text
 						x={WIDTH - 8}
@@ -171,10 +173,10 @@ export default function CoastScene({
 						fill={PALETTE.navy}
 						{...HALO}
 					>
-						glisiranje samo dalje od {SPEED_ZONE_M} m
+						{t("planingZone", { zone: SPEED_ZONE_M })}
 					</text>
 					<text x="8" y="24" fontSize="12" fill={PALETTE.mute}>
-						obala
+						{t("shore")}
 					</text>
 				</>
 			) : null}

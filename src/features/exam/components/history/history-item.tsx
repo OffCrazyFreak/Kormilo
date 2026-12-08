@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, CircleCheck, CircleX } from "lucide-react";
-import { formatExamTime } from "@/features/exam/utils/exam-dates";
+import { useFormatter, useTranslations } from "use-intl";
 import {
 	storedSubjectScores,
 	totalQuestions,
@@ -17,6 +17,8 @@ export default function HistoryItem({ session }: IHistoryItemProps) {
 	const finishedAt = session.finishedAt ?? session.startedAt;
 	const passed = session.passed === true;
 	const Icon = passed ? CircleCheck : CircleX;
+	const t = useTranslations("exam.history");
+	const format = useFormatter();
 
 	return (
 		<li>
@@ -29,7 +31,10 @@ export default function HistoryItem({ session }: IHistoryItemProps) {
 					<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
 						<span className="font-semibold">{formatDay(finishedAt)}</span>
 						<span className="text-[0.85rem] text-muted-foreground">
-							{formatExamTime(finishedAt)}
+							{format.dateTime(finishedAt, {
+								hour: "2-digit",
+								minute: "2-digit",
+							})}
 						</span>
 						<span className="rounded-full bg-tint px-2 py-0.5 font-mono text-[0.72rem] font-semibold text-ocean dark:bg-accent dark:text-[#4cc2ff]">
 							{session.level}
@@ -45,13 +50,16 @@ export default function HistoryItem({ session }: IHistoryItemProps) {
 						)}
 					>
 						<Icon className="size-4" aria-hidden="true" />
-						{passed ? "Položeno" : "Nije položeno"}
+						{passed ? t("passed") : t("failed")}
 						<span className="font-normal text-muted-foreground">
 							{session.score ?? 0}/{totalQuestions(session)}
 						</span>
 					</p>
 
-					<ul aria-label="Po predmetima" className="mt-2 flex flex-wrap gap-2">
+					<ul
+						aria-label={t("subjectsLabel")}
+						className="mt-2 flex flex-wrap gap-2"
+					>
 						{storedSubjectScores(session).map((subject) => (
 							<li
 								key={subject.subjectId}
@@ -64,8 +72,10 @@ export default function HistoryItem({ session }: IHistoryItemProps) {
 								)}
 							>
 								<span className="sr-only">
-									{subject.label},{" "}
-									{subject.passed ? "zadovoljeno" : "nije zadovoljeno"}:
+									{t("subjectStatus", {
+										subject: subject.label,
+										passed: subject.passed ? "yes" : "no",
+									})}
 								</span>
 								{!subject.passed && (
 									<CircleX

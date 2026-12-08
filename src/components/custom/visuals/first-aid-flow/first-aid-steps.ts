@@ -24,63 +24,52 @@ export function stepFor(answers: Answers): FlowStep {
 	return answers[1] ? "recovery" : "cpr";
 }
 
-export const QUESTIONS: Partial<Record<FlowStep, string>> = {
-	"check-response": "Reagira li osoba na glas i protresanje?",
-	"check-breathing": "Diše li normalno?",
+export const QUESTIONS: Partial<
+	Record<FlowStep, "questions.check-response" | "questions.check-breathing">
+> = {
+	"check-response": "questions.check-response",
+	"check-breathing": "questions.check-breathing",
 };
 
 interface IStepCard {
-	title: string;
-	lines: readonly string[];
+	/** Message keys in `visuals.first-aid-flow`; the title is `cards.<step>.title`. */
+	lines: readonly CardLine[];
 	/** Numbered when the order matters. */
 	numbered?: boolean;
 }
 
+type CardLine =
+	| `cards.check-response.${"safety" | "shout"}`
+	| `cards.responds.${"scope" | "notNeeded"}`
+	| `cards.check-breathing.${"call" | "airway" | "look"}`
+	| `cards.recovery.${"turn" | "monitor"}`
+	| `cards.cpr.${"hands" | "compressions" | "breaths" | "repeat"}`;
+
 export const CARDS: Record<FlowStep, IStepCard> = {
 	"check-response": {
-		title: "Provjeri osobu",
-		lines: [
-			"Provjeri je li mjesto sigurno.",
-			"Glasno pozovi osobu i lagano je protresi za ramena.",
-		],
+		lines: ["cards.check-response.safety", "cards.check-response.shout"],
 	},
 	responds: {
-		title: "Osoba reagira",
-		lines: [
-			"Ovaj slijed vrijedi za osobu koja ne reagira.",
-			"Ova osoba reagira, pa ti ne treba.",
-		],
+		lines: ["cards.responds.scope", "cards.responds.notNeeded"],
 	},
 	"check-breathing": {
-		title: "Zovi pomoć i provjeri disanje",
 		numbered: true,
 		lines: [
-			"Odmah zovi 112 (na moru 195) ili neka to učini netko drugi.",
-			"Zabaci osobi glavu i podigni joj bradu.",
-			"Najviše 10 sekundi gledaj, slušaj i osjećaj diše li normalno.",
+			"cards.check-breathing.call",
+			"cards.check-breathing.airway",
+			"cards.check-breathing.look",
 		],
 	},
 	recovery: {
-		title: "Bočni (stabilni) položaj",
-		lines: [
-			"Okreni je u bočni (stabilni) položaj i stalno je prati.",
-			"Ako prestane normalno disati, odmah počni oživljavanje.",
-		],
+		lines: ["cards.recovery.turn", "cards.recovery.monitor"],
 	},
 	cpr: {
-		title: "Oživljavanje odrasle osobe",
 		numbered: true,
 		lines: [
-			"Ruke na sredinu prsa, laktovi ispruženi.",
-			"30 pritisaka na prsa, brzo i snažno (oko 100 do 120 u minuti, 5 do 6 cm duboko).",
-			"2 upuha usta na usta.",
-			"Ponavljaj 30 : 2 dok ne stigne pomoć ili osoba ne prodiše.",
+			"cards.cpr.hands",
+			"cards.cpr.compressions",
+			"cards.cpr.breaths",
+			"cards.cpr.repeat",
 		],
 	},
 };
-
-export const DROWNING_FIRST =
-	"Osobi izvađenoj iz vode prvo daj 5 upuha, pa nastavi 30 : 2.";
-
-export const AED_NOTE =
-	"Ako je blizu AED (automatski vanjski defibrilator), uključi ga i slijedi glasovne upute.";

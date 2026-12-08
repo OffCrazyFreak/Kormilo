@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	Accordion,
 	AccordionContent,
@@ -13,11 +14,13 @@ interface ILandingFaqProps {
 
 /** FAQ built on the shadcn Accordion, themed light or dark per section. */
 export default function LandingFaq({ dark }: ILandingFaqProps) {
+	const t = useTranslations("landing.faq.items");
+
 	return (
 		<Accordion type="single" collapsible className="mt-8 w-full space-y-3">
 			{faqs.map((f, i) => (
 				<AccordionItem
-					key={f.q}
+					key={f}
 					value={`faq-${i}`}
 					className={cn(
 						"rounded-2xl border px-5 backdrop-blur-md",
@@ -27,7 +30,7 @@ export default function LandingFaq({ dark }: ILandingFaqProps) {
 					)}
 				>
 					<AccordionTrigger className="py-4 text-left text-[1.02rem] font-semibold hover:no-underline">
-						{f.q}
+						{t(`${f}.question`)}
 					</AccordionTrigger>
 					<AccordionContent
 						className={cn(
@@ -35,7 +38,7 @@ export default function LandingFaq({ dark }: ILandingFaqProps) {
 							dark ? "text-[#eaf3ff]/82" : "text-[#002c78]/72",
 						)}
 					>
-						{f.a}
+						{t(`${f}.answer`)}
 					</AccordionContent>
 				</AccordionItem>
 			))}

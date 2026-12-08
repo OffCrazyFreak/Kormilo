@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
+import { useTranslations } from "use-intl";
 import {
 	type PressureTrend,
 	TREND_READINGS,
@@ -14,12 +15,6 @@ interface ITrendChartProps {
 	hideAnswer?: boolean;
 }
 
-const SHAPE_LABEL: Record<PressureTrend, string> = {
-	raste: "tlak postupno raste",
-	pada: "tlak postupno pada",
-	nagli: "tlak je prvo gotovo ravan, a zatim naglo pada",
-};
-
 const LEFT = 44;
 const RIGHT = 300;
 const TOP = 12;
@@ -34,6 +29,7 @@ export default function TrendChart({
 	trend,
 	hideAnswer = false,
 }: ITrendChartProps) {
+	const t = useTranslations("visuals.pressure-systems.chart");
 	const reduce = useReducedMotion();
 	const readings = TREND_READINGS[trend];
 	const points = readings.map((y, i) => ({
@@ -50,7 +46,7 @@ export default function TrendChart({
 			viewBox="0 0 320 190"
 			className="block w-full rounded-2xl"
 			role="img"
-			aria-label={`Krivulja tlaka zraka kroz nekoliko sati, očitanja barometra: ${SHAPE_LABEL[trend]}`}
+			aria-label={t("label", { trend })}
 		>
 			<rect width="320" height="190" fill={PALETTE.foam} rx="16" />
 
@@ -67,7 +63,7 @@ export default function TrendChart({
 				fontSize="11"
 				fill={PALETTE.mute}
 			>
-				tlak
+				{t("pressure")}
 			</text>
 			<text
 				x={RIGHT}
@@ -76,7 +72,7 @@ export default function TrendChart({
 				fontSize="11"
 				fill={PALETTE.mute}
 			>
-				sati
+				{t("hours")}
 			</text>
 
 			{points.map((p) => (

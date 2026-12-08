@@ -1,0 +1,28 @@
+{
+	"drawingLabel": "Bočni presjek prostora motora s benzinskim motorom i dnom brodice.",
+	"stepDrawingLabel": "Bočni presjek prostora motora, korak {number} od {total}: {step}",
+	"progress": "Korak {number} od {total}",
+	"pickerLabel": "Koraci prije paljenja motora",
+	"note": "Vrijedi za benzinski motor u zatvorenom prostoru.",
+	"drawing": {
+		"engine": "Motor",
+		"vapour": "Benzinske pare",
+		"bilge": "Sintina (dno)",
+		"spark": "Iskra",
+		"blower": "Ventilator"
+	},
+	"steps": {
+		"vapour": {
+			"label": "Pare dolje",
+			"text": "Benzinske pare su teže od zraka i skupljaju se na dnu. Iskra pri paljenju može ih zapaliti."
+		},
+		"blower": {
+			"label": "Ventilator radi",
+			"text": "Provjetri prostor ventilatorom (puhalom). Pare s dna odlaze van."
+		},
+		"start": {
+			"label": "Pali motor",
+			"text": "Tek kad je prostor provjetren, upali motor. Ugradnja mora biti takva da se motor ne može pokrenuti prije provjetravanja."
+		}
+	}
+}

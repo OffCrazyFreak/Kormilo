@@ -1,12 +1,11 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import ChartFigure from "@/components/custom/visuals/chart-reading/chart-figure";
 import {
 	CHART_PARTS,
 	type ChartPart,
-	PART_INFO,
 	SEABED,
-	type SeabedLetter,
-	SYMBOL_INFO,
+	type Seabed,
 	SYMBOL_PARTS,
 	type SymbolPart,
 } from "@/components/custom/visuals/chart-reading/chart-parts";
@@ -33,11 +32,11 @@ export function fromVisualProps(
 
 export default function ChartReading({ view = "colours" }: IChartReadingProps) {
 	const [part, setPart] = useState<ChartPart | undefined>(undefined);
-	const [letter, setLetter] = useState<SeabedLetter | undefined>(undefined);
+	const [seabed, setSeabed] = useState<Seabed | undefined>(undefined);
 	const [symbol, setSymbol] = useState<SymbolPart | undefined>(undefined);
 	const bottom = view === "bottom";
 	const symbols = view === "symbols";
-	const picked = SEABED.find((entry) => entry.letter === letter);
+	const t = useTranslations("visuals.chart-reading");
 
 	return (
 		<div className="grid gap-4 md:grid-cols-2 md:items-start">
@@ -52,12 +51,12 @@ export default function ChartReading({ view = "colours" }: IChartReadingProps) {
 				<ChartFigure
 					active={bottom ? "sounding" : part}
 					showSeabed={bottom}
-					activeLetter={letter}
+					activeSeabed={seabed}
 					onPickPart={(next) =>
 						setPart((current) => (current === next ? undefined : next))
 					}
-					onPickLetter={(next) =>
-						setLetter((current) => (current === next ? undefined : next))
+					onPickSeabed={(next) =>
+						setSeabed((current) => (current === next ? undefined : next))
 					}
 				/>
 			)}
@@ -66,66 +65,63 @@ export default function ChartReading({ view = "colours" }: IChartReadingProps) {
 				{symbols ? (
 					<>
 						<OptionButtons
-							label="Znak na karti"
+							label={t("symbolGroup")}
 							options={SYMBOL_PARTS.map((entry) => ({
 								value: entry,
-								label: SYMBOL_INFO[entry].label,
+								label: t(`symbols.${entry}.label`),
 							}))}
 							value={symbol}
 							onChange={setSymbol}
 							onDeselect={() => setSymbol(undefined)}
 						/>
 						<p className="min-h-12 text-[0.95rem] leading-snug text-ink">
-							{symbol
-								? SYMBOL_INFO[symbol].meaning
-								: "Dodirni znak i vidiš što znači na karti."}
+							{symbol ? t(`symbols.${symbol}.meaning`) : t("symbolHint")}
 						</p>
 					</>
 				) : bottom ? (
 					<>
 						<OptionButtons
-							label="Slovo vrste dna"
+							label={t("letterGroup")}
 							options={SEABED.map((entry) => ({
-								value: entry.letter,
-								label: entry.letter,
+								value: entry,
+								label: t(`seabed.${entry}.letter`),
 							}))}
-							value={letter}
-							onChange={setLetter}
-							onDeselect={() => setLetter(undefined)}
+							value={seabed}
+							onChange={setSeabed}
+							onDeselect={() => setSeabed(undefined)}
 						/>
 						<div className="flex min-h-[4.5rem] items-center gap-3 text-[0.95rem] leading-snug text-ink">
-							{picked ? (
+							{seabed ? (
 								<>
-									<SeabedSwatch letter={picked.letter} />
+									<SeabedSwatch seabed={seabed} />
 									<p>
-										<strong>{picked.letter}</strong> je {picked.name}.{" "}
-										{picked.look}
+										{t.rich("letterMeaning", {
+											b: (chunks) => <strong>{chunks}</strong>,
+											letter: t(`seabed.${seabed}.letter`),
+											name: t(`seabed.${seabed}.name`),
+											look: t(`seabed.${seabed}.look`),
+										})}
 									</p>
 								</>
 							) : (
-								<p>
-									Slovo uz dubinu kaže od čega je dno. Dodirni slovo i vidiš što
-									znači, a na karti se istakne taj broj.
-								</p>
+								<p>{t("letterHint")}</p>
 							)}
 						</div>
 					</>
 				) : (
 					<>
 						<OptionButtons
-							label="Dio karte"
+							label={t("partGroup")}
 							options={CHART_PARTS.map((entry) => ({
 								value: entry,
-								label: PART_INFO[entry].label,
+								label: t(`parts.${entry}.label`),
 							}))}
 							value={part}
 							onChange={setPart}
 							onDeselect={() => setPart(undefined)}
 						/>
 						<p className="min-h-12 text-[0.95rem] leading-snug text-ink">
-							{part
-								? PART_INFO[part].meaning
-								: "Dodirni dio karte i vidiš što znači na slici."}
+							{part ? t(`parts.${part}.meaning`) : t("partHint")}
 						</p>
 					</>
 				)}

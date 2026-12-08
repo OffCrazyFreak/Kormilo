@@ -1,0 +1,11 @@
+{
+	"continueCard": {
+		"eyebrow": "NASTAVI",
+		"beforeEverything": "Prije svega",
+		"read": "Pročitano {percent} %",
+		"newLesson": "Nova lekcija, {minutes} min",
+		"resume": "Nastavi",
+		"start": "Počni"
+	},
+	"exemptBadge": "Uz vozačku se ne polaže"
+}

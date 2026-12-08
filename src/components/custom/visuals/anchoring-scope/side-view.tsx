@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import AnchorMark from "@/components/custom/visuals/anchoring-scope/anchor-mark";
 import {
 	anchorDistance,
@@ -37,6 +38,7 @@ export default function SideView({
 	step,
 	showLengths,
 }: ISideViewProps) {
+	const t = useTranslations("visuals.anchoring-scope");
 	const arrowId = useId();
 	const scale = sideScale(depth, ROOM);
 	const bedY = WATER_Y + depth * scale;
@@ -51,7 +53,7 @@ export default function SideView({
 		<svg
 			viewBox={`0 0 ${WIDTH} ${height}`}
 			role="img"
-			aria-label={`Brodica na sidru sa strane, dubina ${formatMetres(depth)}`}
+			aria-label={t("sideView.label", { depth: formatMetres(depth) })}
 			className="w-full"
 		>
 			<defs>
@@ -85,7 +87,9 @@ export default function SideView({
 				markerEnd={`url(#${arrowId})`}
 			/>
 			<text x={12} y={11} fontSize="12" fill={PALETTE.ocean}>
-				{weather === "wind" ? "jak vjetar" : "vjetar ili struja"}
+				{weather === "wind"
+					? t("sideView.strongWind")
+					: t("sideView.windOrCurrent")}
 			</text>
 
 			<line
@@ -104,7 +108,7 @@ export default function SideView({
 				fontWeight="700"
 				fill={PALETTE.navy}
 			>
-				dubina {formatMetres(depth)}
+				{t("sideView.depth", { depth: formatMetres(depth) })}
 			</text>
 
 			{!down && (
@@ -149,7 +153,7 @@ export default function SideView({
 				<StepArrow
 					from={bowX + 20}
 					to={bowX - 10}
-					label="polako"
+					label={t("sideView.slowly")}
 					y={WATER_Y - 22}
 				/>
 			)}
@@ -157,7 +161,7 @@ export default function SideView({
 				<StepArrow
 					from={bowX + 24}
 					to={Math.min(bowX + 54, WIDTH - 6)}
-					label="krmom"
+					label={t("sideView.astern")}
 					y={WATER_Y - 22}
 				/>
 			)}
@@ -173,11 +177,13 @@ export default function SideView({
 				>
 					<tspan fontWeight="700">
 						{weather === "wind"
-							? "lanac: još više"
-							: `lanac ${formatChainRange(depth)}`}
+							? t("sideView.chainMore")
+							: t("sideView.chain", {
+									range: t("chainRange", formatChainRange(depth)),
+								})}
 					</tspan>
 					<tspan x={WIDTH - 8} dy={14}>
-						{weather === "wind" ? "nego 3 do 4 × dubina" : "3 do 4 × dubina"}
+						{weather === "wind" ? t("sideView.ratioMore") : t("sideView.ratio")}
 					</tspan>
 				</text>
 			)}

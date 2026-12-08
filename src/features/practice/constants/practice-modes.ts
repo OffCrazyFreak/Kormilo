@@ -11,59 +11,40 @@ import type { PracticeMode } from "@/lib/practice/practice-search";
 
 export interface IPracticeModeInfo {
 	mode: PracticeMode;
-	title: string;
-	description: string;
-	/** Shown on the hub card while the mode has no questions yet. */
-	empty: string;
+	/** Names the mode's title, description and empty text under `practice.modes`. */
+	messageKey: "byArea" | "mixed" | "wrong" | "weak" | "flagged" | "due";
 	icon: LucideIcon;
 }
 
 export const PRACTICE_MODE_INFO: Record<PracticeMode, IPracticeModeInfo> = {
 	podrucje: {
 		mode: "podrucje",
-		title: "Po područjima",
-		description: "Odaberi jedno područje i vježbaj samo njega.",
-		empty: "Za tvoju kategoriju još nema pitanja.",
+		messageKey: "byArea",
 		icon: MapIcon,
 	},
 	mjesovito: {
 		mode: "mjesovito",
-		title: "Sve mješovito",
-		description: "Pitanja iz svih područja, izmiješana.",
-		empty: "Za tvoju kategoriju još nema pitanja.",
+		messageKey: "mixed",
 		icon: Shuffle,
 	},
 	pogresni: {
 		mode: "pogresni",
-		title: "Pogrešni odgovori",
-		description:
-			"Pitanja u kojima je bilo pogrešaka. Nestaju kad ih točno riješiš u dvije različite serije.",
-		empty:
-			"Još nema pogrešnih odgovora. Kad negdje pogriješiš, pitanje čeka ovdje.",
+		messageKey: "wrong",
 		icon: CircleX,
 	},
 	slabo: {
 		mode: "slabo",
-		title: "Slaba područja",
-		description: "Područja ispod 70 % točnih, s barem 5 odgovora.",
-		empty: "Nijedno područje nije ispod 70 %. Ovdje se pojave kad ih bude.",
+		messageKey: "weak",
 		icon: TrendingDown,
 	},
 	oznaceno: {
 		mode: "oznaceno",
-		title: "Označena pitanja",
-		description: "Pitanja označena zastavicom za kasnije.",
-		empty:
-			"Nema označenih pitanja. Zastavicom u seriji spremiš pitanje za kasnije.",
+		messageKey: "flagged",
 		icon: Flag,
 	},
 	ponavljanje: {
 		mode: "ponavljanje",
-		title: "Za ponoviti danas",
-		description:
-			"Pogrešna pitanja dolaze odmah, točna nakon 2 pa nakon 6 dana.",
-		empty:
-			"Danas nema ništa za ponoviti. Pitanja se ovdje vrate kad dođe njihov dan.",
+		messageKey: "due",
 		icon: CalendarClock,
 	},
 };

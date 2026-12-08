@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import FirstAidCard from "@/components/custom/visuals/first-aid-flow/first-aid-card";
 import FirstAidDiagram from "@/components/custom/visuals/first-aid-flow/first-aid-diagram";
 import {
@@ -36,6 +37,7 @@ export default function FirstAidFlow({
 	const [answers, setAnswers] = useState<Answers>([]);
 	const step = stepFor(answers);
 	const question = QUESTIONS[step];
+	const t = useTranslations("visuals.first-aid-flow");
 
 	if (hideAnswer) {
 		return <FirstAidDiagram step="check-response" hideAnswer />;
@@ -48,14 +50,14 @@ export default function FirstAidFlow({
 			<div className="space-y-4">
 				{question && (
 					<div className="space-y-2">
-						<p className="font-serif text-xl">{question}</p>
+						<p className="font-serif text-xl">{t(question)}</p>
 						<div className="flex gap-2">
 							{[
-								{ label: "Da", value: true },
-								{ label: "Ne", value: false },
+								{ id: "yes" as const, value: true },
+								{ id: "no" as const, value: false },
 							].map((option) => (
 								<button
-									key={option.label}
+									key={option.id}
 									type="button"
 									onClick={() => setAnswers([...answers, option.value])}
 									className={cn(
@@ -63,7 +65,7 @@ export default function FirstAidFlow({
 										"border-ink bg-brand text-white hover:bg-[#0a63b0]",
 									)}
 								>
-									{option.label}
+									{t(option.id)}
 								</button>
 							))}
 						</div>
@@ -79,10 +81,10 @@ export default function FirstAidFlow({
 						onClick={() => setAnswers(answers.slice(0, -1))}
 						className={SECONDARY_BUTTON}
 					>
-						Natrag
+						{t("back")}
 					</button>
 					<ResetButton
-						label="Ispočetka"
+						label={t("restart")}
 						onReset={() => setAnswers([])}
 						disabled={answers.length === 0}
 					/>

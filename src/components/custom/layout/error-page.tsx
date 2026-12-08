@@ -1,4 +1,5 @@
 import { Link, useRouter } from "@tanstack/react-router";
+import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
 
 interface IErrorPageProps {
@@ -8,6 +9,7 @@ interface IErrorPageProps {
 // The message stays generic on purpose: a raw error can carry paths or values that are not for visitors.
 export default function ErrorPage({ reset }: IErrorPageProps) {
 	const router = useRouter();
+	const t = useTranslations("layout");
 
 	// A failed loader stays failed until the router loads again, so clearing the boundary alone would show the same page.
 	function handleRetry() {
@@ -19,11 +21,11 @@ export default function ErrorPage({ reset }: IErrorPageProps) {
 		<main className="grid min-h-svh place-items-center p-6 text-center">
 			<div>
 				<p className="text-sm font-medium text-neutral-500 dark:text-neutral-400">
-					Greška
+					{t("errorPage.eyebrow")}
 				</p>
-				<h1 className="mt-2 text-2xl font-semibold">Nešto je pošlo po krivu</h1>
+				<h1 className="mt-2 text-2xl font-semibold">{t("errorPage.title")}</h1>
 				<p className="mx-auto mt-2 max-w-sm text-sm text-neutral-600 dark:text-neutral-300">
-					Pokušaj ponovno, a ako se ponovi, vrati se na početnu.
+					{t("errorPage.description")}
 				</p>
 				<div className="mt-4 flex items-center justify-center gap-4 text-sm">
 					<Button
@@ -32,10 +34,10 @@ export default function ErrorPage({ reset }: IErrorPageProps) {
 						onClick={handleRetry}
 						className="h-auto p-0 font-normal text-current underline underline-offset-[auto]"
 					>
-						Pokušaj ponovno
+						{t("errorPage.retry")}
 					</Button>
 					<Link to="/" className="underline">
-						Natrag na početnu
+						{t("backHome")}
 					</Link>
 				</div>
 			</div>

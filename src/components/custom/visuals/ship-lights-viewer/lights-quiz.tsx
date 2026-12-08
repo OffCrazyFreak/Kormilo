@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import QuizChoices from "@/components/custom/visuals/shared/quiz-choices";
 import {
 	distractors,
@@ -7,7 +8,6 @@ import {
 } from "@/components/custom/visuals/ship-lights-viewer/lights-quiz-pool";
 import NightView from "@/components/custom/visuals/ship-lights-viewer/night-view";
 import type { VesselId } from "@/components/custom/visuals/ship-lights-viewer/vessel-lights";
-import { VESSELS } from "@/components/custom/visuals/ship-lights-viewer/vessels";
 import randomSeed from "@/lib/content/random-seed";
 import { seededShuffle } from "@/lib/content/seeded-shuffle";
 
@@ -36,6 +36,7 @@ function buildQuestion(vessel: VesselId, bearing: number): IQuestion {
 
 /** Reverse mode: only the lights are shown, the learner names the vessel. */
 export default function LightsQuiz() {
+	const t = useTranslations("visuals.ship-lights-viewer");
 	const [question, setQuestion] = useState<IQuestion>({
 		vessel: "trawler",
 		bearing: 90,
@@ -54,18 +55,18 @@ export default function LightsQuiz() {
 				vessel={question.vessel}
 				bearing={question.bearing}
 				lightsOnly
-				label="Svjetla plovila koje treba prepoznati"
+				label={t("quiz.viewLabel")}
 			/>
 
 			<QuizChoices
 				key={round}
-				prompt="Noću vidiš ova svjetla. Koje je to plovilo?"
+				prompt={t("quiz.prompt")}
 				choices={question.choices.map((id) => ({
 					value: id,
-					label: VESSELS[id].name,
+					label: t(`vessels.${id}.name`),
 				}))}
 				answer={question.vessel}
-				explanation={VESSELS[question.vessel].note}
+				explanation={t(`vessels.${question.vessel}.note`)}
 				onNext={next}
 			/>
 		</div>

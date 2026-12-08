@@ -1,8 +1,11 @@
 import { HardDrive } from "lucide-react";
+import { useTranslations } from "use-intl";
 import GoogleSignInButton from "@/components/custom/auth/google-sign-in-button";
 
 /** The quiet note for anonymous learners; it promises only what sign-in does today. */
 export default function LocalOnlyCard() {
+	const t = useTranslations("progress.localOnly");
+
 	return (
 		<section
 			aria-labelledby="local-only-title"
@@ -16,12 +19,10 @@ export default function LocalOnlyCard() {
 					className="size-4 text-ocean dark:text-[#4cc2ff]"
 					aria-hidden="true"
 				/>
-				Napredak je samo u ovom pregledniku
+				{t("title")}
 			</h2>
 			<p className="mt-2 text-[0.92rem] leading-relaxed text-muted-foreground">
-				Ako očistiš podatke preglednika, nestaje. Prijava Googleom sprema ga na
-				račun i prenosi na drugi uređaj, a što je već riješeno, ostaje.
-				Besplatno je i ostaje.
+				{t("description")}
 			</p>
 			<GoogleSignInButton className="mt-4" />
 		</section>

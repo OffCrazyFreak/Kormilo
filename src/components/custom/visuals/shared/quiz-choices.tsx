@@ -1,5 +1,6 @@
 import { Check, RotateCcw, X } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import { cn } from "@/lib/utils";
 
 interface IChoice {
@@ -26,6 +27,7 @@ export default function QuizChoices({
 	onNext,
 	tone = "day",
 }: IQuizChoicesProps) {
+	const t = useTranslations("visuals.shared");
 	const [picked, setPicked] = useState<string | null>(null);
 	const answered = picked !== null;
 	const correct = picked === answer;
@@ -79,7 +81,9 @@ export default function QuizChoices({
 				{answered && (
 					<div className="space-y-2 text-[0.9rem] leading-relaxed">
 						<p className="font-semibold">
-							{correct ? "Točno." : `Nije. Točno je: ${answerLabel}.`}
+							{correct
+								? t("quiz.correct")
+								: t("quiz.incorrect", { answer: answerLabel ?? "" })}
 						</p>
 						{explanation && <p className="opacity-85">{explanation}</p>}
 					</div>
@@ -98,7 +102,7 @@ export default function QuizChoices({
 					)}
 				>
 					<RotateCcw className="size-4" aria-hidden />
-					Novo pitanje
+					{t("quiz.next")}
 				</button>
 			)}
 		</div>

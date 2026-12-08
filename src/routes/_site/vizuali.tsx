@@ -3,6 +3,8 @@ import { z } from "zod";
 import { VISUALS } from "@/components/custom/visuals/visual-registry";
 import type { VisualId } from "@/content/types";
 import VisualGallery from "@/features/visual-gallery/components/visual-gallery";
+import headTranslator from "@/lib/i18n/head-translator";
+import { SITE_NAME } from "@/lib/seo/site";
 
 const VISUAL_IDS = Object.keys(VISUALS) as [VisualId, ...VisualId[]];
 
@@ -13,12 +15,16 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/_site/vizuali")({
 	validateSearch: searchSchema,
-	head: () => ({
-		meta: [
-			{ title: "Vizuali | eInstruktor" },
-			{ name: "robots", content: "noindex, nofollow" },
-		],
-	}),
+	head: ({ matches }) => {
+		const t = headTranslator(matches, "seo");
+
+		return {
+			meta: [
+				{ title: `${t("visuals.title")} | ${SITE_NAME}` },
+				{ name: "robots", content: "noindex, nofollow" },
+			],
+		};
+	},
 	component: VisualGalleryPage,
 });
 

@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import OralRounds from "@/features/practice/components/flashcards/oral-rounds";
 import SessionTopBar from "@/features/practice/components/session/session-top-bar";
 import { deckTitle } from "@/features/practice/utils/deck-title";
@@ -12,13 +13,14 @@ interface IOralSessionProps {
 /** Waits for the stored card boxes, because the order puts due and new cards first. */
 export default function OralSession({ deck, asAskedOnly }: IOralSessionProps) {
 	const { ready } = useProgress();
+	const t = useTranslations("practice");
 
 	if (!ready) {
 		return (
 			<SessionTopBar
-				title={deckTitle(deck)}
+				title={deckTitle(deck, t)}
 				closeTo="/vjezba/usmeno"
-				closeLabel="Zatvori kartice"
+				closeLabel={t("cards.close")}
 				position={null}
 			/>
 		);

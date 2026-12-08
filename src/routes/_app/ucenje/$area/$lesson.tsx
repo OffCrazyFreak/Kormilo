@@ -4,6 +4,7 @@ import type { ICourse } from "@/content/course-types";
 import course from "@/content/voditelj-brodice";
 import LessonReader from "@/features/learn/components/reader/lesson-reader";
 import { getLesson } from "@/lib/content/course-selectors";
+import headTranslator from "@/lib/i18n/head-translator";
 import pageHead from "@/lib/seo/page-head";
 
 function findLesson(content: ICourse, area: string, slug: string) {
@@ -25,13 +26,16 @@ export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 
 		return { title: lesson.title, summary: lesson.summary };
 	},
-	head: ({ params, loaderData }) =>
-		pageHead({
+	head: ({ matches, params, loaderData }) => {
+		const t = headTranslator(matches, "seo");
+
+		return pageHead({
+			t,
 			path: `/ucenje/${params.area}/${params.lesson}`,
-			title: loaderData?.title ?? "Lekcija",
-			description:
-				loaderData?.summary ?? "Lekcija za ispit za voditelja brodice.",
-		}),
+			title: loaderData?.title ?? t("lesson.fallbackTitle"),
+			description: loaderData?.summary ?? t("lesson.fallbackDescription"),
+		});
+	},
 	notFoundComponent: AppNotFoundPage,
 	component: LessonRoute,
 });

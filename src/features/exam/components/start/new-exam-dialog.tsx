@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	AlertDialog,
 	AlertDialogAction,
@@ -28,6 +29,8 @@ export default function NewExamDialog({
 	onConfirm,
 	onCloseFocus,
 }: INewExamDialogProps) {
+	const t = useTranslations("exam.start.newExamDialog");
+
 	return (
 		<AlertDialog open={open} onOpenChange={onOpenChange}>
 			<AlertDialogContent
@@ -39,23 +42,22 @@ export default function NewExamDialog({
 			>
 				<AlertDialogHeader className="text-left">
 					<AlertDialogTitle className="font-serif text-xl">
-						Početi novi ispit?
+						{t("title")}
 					</AlertDialogTitle>
 					<AlertDialogDescription className="text-[0.95rem] leading-relaxed">
-						Imaš ispit u tijeku, odgovoreno je {answered} od {total}. Ako kreneš
-						ispočetka, taj se ispit briše.
+						{t("description", { answered, total })}
 					</AlertDialogDescription>
 				</AlertDialogHeader>
 
 				<AlertDialogFooter className="mt-2">
 					<AlertDialogCancel className="h-12 rounded-full text-[0.95rem] font-semibold">
-						Zadrži stari ispit
+						{t("keep")}
 					</AlertDialogCancel>
 					<AlertDialogAction
 						onClick={onConfirm}
 						className="h-12 rounded-full text-[0.95rem] font-semibold"
 					>
-						Počni novi
+						{t("confirm")}
 					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>

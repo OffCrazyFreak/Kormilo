@@ -1,8 +1,10 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
-	CALL_SCRIPTS,
 	type CallId,
-	DEFAULT_FIELDS,
+	callSteps,
+	defaultFields,
+	type StepId,
 } from "@/components/custom/visuals/vhf-radio-call/call-scripts";
 import { cn } from "@/lib/utils";
 
@@ -20,24 +22,26 @@ export default function CallOrder({
 	call,
 	hideAnswer = false,
 }: ICallOrderProps) {
-	const steps = CALL_SCRIPTS[call].steps(DEFAULT_FIELDS[call]);
+	const t = useTranslations("visuals.vhf-radio-call");
+	const name = t(`calls.${call}.name`);
+	const steps = callSteps(call, defaultFields(call, t), t);
 	const shuffled = SHUFFLE.filter((index) => index < steps.length)
 		.map((index) => steps[index])
 		.filter((step) => step !== undefined);
-	const [picked, setPicked] = useState<string[]>([]);
-	const [wrong, setWrong] = useState<string | null>(null);
+	const [picked, setPicked] = useState<StepId[]>([]);
+	const [wrong, setWrong] = useState<StepId | null>(null);
 	const done = picked.length === steps.length;
 
 	if (hideAnswer) {
 		return (
 			<div className="space-y-2">
 				<p className="font-serif text-[1.02rem]">
-					{CALL_SCRIPTS[call].name}: dijelovi poziva, izmiješani
+					{t("order.shuffledTitle", { name })}
 				</p>
 				<ul className="flex list-none flex-wrap gap-2 p-0">
 					{shuffled.map((step) => (
 						<li
-							key={step.title}
+							key={step.id}
 							className="rounded-2xl border border-ink/15 bg-paper px-3 py-2 text-[0.88rem]"
 						>
 							{step.title}
@@ -48,28 +52,26 @@ export default function CallOrder({
 		);
 	}
 
-	function pick(title: string) {
-		if (steps[picked.length]?.title === title) {
-			setPicked([...picked, title]);
+	function pick(id: StepId) {
+		if (steps[picked.length]?.id === id) {
+			setPicked([...picked, id]);
 			setWrong(null);
 		} else {
-			setWrong(title);
+			setWrong(id);
 		}
 	}
 
 	return (
 		<div className="space-y-4">
-			<p className="font-serif text-[1.02rem]">
-				Složi {CALL_SCRIPTS[call].name} poziv pravim redom.
-			</p>
+			<p className="font-serif text-[1.02rem]">{t("order.prompt", { name })}</p>
 
 			<ol className="list-none space-y-2 p-0">
-				{picked.map((title, position) => (
+				{picked.map((id, position) => (
 					<li
-						key={title}
+						key={id}
 						className="rounded-xl bg-[#14a05a]/10 px-3 py-2 text-[0.9rem]"
 					>
-						{position + 1}. {title}
+						{position + 1}. {t(`steps.${id}.title`)}
 					</li>
 				))}
 			</ol>
@@ -77,15 +79,15 @@ export default function CallOrder({
 			{!done && (
 				<div className="flex flex-wrap gap-2">
 					{shuffled
-						.filter((step) => !picked.includes(step.title))
+						.filter((step) => !picked.includes(step.id))
 						.map((step) => (
 							<button
-								key={step.title}
+								key={step.id}
 								type="button"
-								onClick={() => pick(step.title)}
+								onClick={() => pick(step.id)}
 								className={cn(
 									"min-h-11 rounded-2xl border px-3 text-[0.88rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
-									wrong === step.title
+									wrong === step.id
 										? "border-[#e0322b] bg-[#e0322b]/10"
 										: "border-ink/15 bg-paper hover:border-[#00aef3]",
 								)}
@@ -97,15 +99,10 @@ export default function CallOrder({
 			)}
 
 			<div aria-live="polite" className="text-[0.9rem]">
-				{wrong && !done && (
-					<p>
-						To ide kasnije. Što se kaže odmah nakon koraka{" "}
-						{picked.length || "početka"}?
-					</p>
-				)}
+				{wrong && !done && <p>{t("order.wrong", { count: picked.length })}</p>}
 				{done && (
 					<div className="space-y-2">
-						<p className="font-semibold">Točno. Ovako zvuči cijeli poziv:</p>
+						<p className="font-semibold">{t("order.done")}</p>
 						<p className="leading-relaxed">
 							{steps.map((step) => step.line).join(" ")}
 						</p>
@@ -114,7 +111,7 @@ export default function CallOrder({
 							onClick={() => setPicked([])}
 							className="min-h-10 rounded-full border border-ink/20 px-4 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 						>
-							Ponovi
+							{t("order.repeat")}
 						</button>
 					</div>
 				)}

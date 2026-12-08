@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import FuelDockDrawing from "@/components/custom/visuals/fuelling-order/fuel-dock-drawing";
 import FuellingBoard from "@/components/custom/visuals/fuelling-order/fuelling-board";
 import FuellingPool from "@/components/custom/visuals/fuelling-order/fuelling-pool";
@@ -32,6 +33,7 @@ interface IMiss {
 export default function FuellingOrder({
 	hideAnswer = false,
 }: IFuellingOrderProps) {
+	const t = useTranslations("visuals.fuelling-order");
 	const [placed, setPlaced] = useState(0);
 	const [miss, setMiss] = useState<IMiss | undefined>();
 	const [mistakes, setMistakes] = useState(0);
@@ -66,16 +68,16 @@ export default function FuellingOrder({
 		<div className="space-y-4">
 			<FuellingBoard placed={placed} />
 
-			<ol className="grid list-none gap-2 p-0" aria-label="Poredano">
+			<ol className="grid list-none gap-2 p-0" aria-label={t("placedLabel")}>
 				{FUELLING_STEPS.slice(0, placed).map((step, index) => (
 					<li
-						key={step.text}
+						key={step}
 						className="flex gap-2 rounded-2xl bg-tint px-3 py-2 text-[0.92rem] leading-snug"
 					>
 						<span className="min-w-7 shrink-0 whitespace-nowrap font-mono font-semibold text-ocean">
 							{index + 1}.
 						</span>
-						<span>{step.text}</span>
+						<span>{t(`steps.${step}.text`)}</span>
 					</li>
 				))}
 			</ol>
@@ -83,16 +85,18 @@ export default function FuellingOrder({
 			<div aria-live="polite">
 				{miss && wrongStep && (
 					<p className="rounded-2xl border border-[#e0322b]/40 bg-[#e0322b]/8 p-3 text-[0.9rem] leading-relaxed">
-						Po redoslijedu lekcije sada je na redu korak {placed + 1}:{" "}
-						<strong>{wrongStep.text}</strong> {wrongStep.why}
+						{t.rich("miss", {
+							number: placed + 1,
+							step: t(`steps.${wrongStep}.text`),
+							why: t(`steps.${wrongStep}.why`),
+							b: (chunks) => <strong>{chunks}</strong>,
+						})}
 					</p>
 				)}
 
 				{done && (
 					<StatusBox as="p" className="text-[0.92rem] leading-relaxed">
-						{mistakes === 0
-							? "Redoslijed je točan, bez pogreške."
-							: `Redoslijed je točan. Pogrešnih dodira: ${mistakes}.`}
+						{t("done", { mistakes })}
 					</StatusBox>
 				)}
 			</div>
@@ -100,9 +104,7 @@ export default function FuellingOrder({
 			{!done && (
 				<div className="space-y-2">
 					<p className="text-[0.85rem] text-ink/75">
-						Dodirni korak koji ide sljedeći ({placed + 1} od {total}). Koraci 2
-						do 7 slijede redoslijed lekcije, a bitno je da su svi gotovi prije
-						točenja.
+						{t("prompt", { number: placed + 1, total })}
 					</p>
 					<FuellingPool
 						remaining={remaining}
@@ -115,7 +117,7 @@ export default function FuellingOrder({
 			)}
 
 			<ResetButton
-				label="Ispočetka"
+				label={t("restart")}
 				onReset={restart}
 				disabled={placed === 0 && mistakes === 0}
 			/>

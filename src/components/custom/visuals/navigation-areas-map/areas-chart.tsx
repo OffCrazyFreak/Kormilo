@@ -1,4 +1,5 @@
 import { type PointerEvent, useId, useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	AREA_IDS,
 	AREAS,
@@ -39,6 +40,7 @@ export default function AreasChart({
 	tinted,
 	rings,
 }: IAreasChartProps) {
+	const t = useTranslations("visuals.navigation-areas-map");
 	const svgRef = useRef<SVGSVGElement>(null);
 	const clipId = useId();
 	const [dragging, setDragging] = useState(false);
@@ -62,7 +64,7 @@ export default function AreasChart({
 			viewBox={`0 0 ${WIDTH} 230`}
 			className="mx-auto block w-full max-w-2xl touch-pan-y select-none"
 			role="img"
-			aria-label={`Područja plovidbe od obale prema pučini. Brodica je u području ${area}.`}
+			aria-label={t("chartLabel", { area })}
 			onPointerDown={(event) => {
 				event.currentTarget.setPointerCapture(event.pointerId);
 				setDragging(true);
@@ -130,7 +132,7 @@ export default function AreasChart({
 							fontFamily="var(--font-mono)"
 							fill={PALETTE.navy}
 						>
-							{nm} NM
+							{t("ring", { distance: nm })}
 						</text>
 					</g>
 				))}
@@ -145,7 +147,7 @@ export default function AreasChart({
 					stroke={PALETTE.landEdge}
 				/>
 				<text x="6" y="98" fontSize="8.5" fill={PALETTE.navy} fontWeight="700">
-					IV
+					{AREA_IDS[0]}
 				</text>
 			</g>
 

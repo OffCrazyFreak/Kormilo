@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
 import {
 	PALETTE,
@@ -45,6 +46,8 @@ export default function WaveScene({
 	hideAnswer,
 	moving,
 }: IWaveSceneProps) {
+	const t = useTranslations("visuals.wave-heading.scene");
+
 	return (
 		<svg
 			viewBox="0 0 340 250"
@@ -77,7 +80,7 @@ export default function WaveScene({
 						strokeWidth="3"
 						paintOrder="stroke"
 					>
-						otprilike do 30° na svaku stranu
+						{t("wedge")}
 					</text>
 				</g>
 			)}
@@ -124,7 +127,7 @@ export default function WaveScene({
 					strokeWidth="3"
 					paintOrder="stroke"
 				>
-					val
+					{t("wave")}
 				</text>
 			</g>
 		</svg>

@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import DimensionArrow from "@/components/custom/visuals/boat-dimensions/dimension-arrow";
 import {
 	DIMENSIONS,
@@ -22,12 +23,14 @@ export default function DimensionDrawing({
 	showLabels,
 	label,
 }: IDimensionDrawingProps) {
+	const t = useTranslations("visuals.boat-dimensions");
+
 	function active(id: DimensionId) {
 		return focus === undefined || focus === id;
 	}
 
 	function text(id: DimensionId) {
-		return showLabels ? DIMENSIONS[id].name : undefined;
+		return showLabels ? t(`dimensions.${id}.name`) : undefined;
 	}
 
 	return (
@@ -64,10 +67,10 @@ export default function DimensionDrawing({
 				strokeWidth="1.5"
 			/>
 			<text x="296" y="68" fontSize="9" fill={PALETTE.ocean} textAnchor="end">
-				vodena linija
+				{t("waterline")}
 			</text>
 			<text x="64" y="106" fontSize="9" fill={PALETTE.mute}>
-				kobilica
+				{t("keel")}
 			</text>
 
 			<DimensionArrow

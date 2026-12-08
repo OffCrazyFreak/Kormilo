@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { useTranslations } from "use-intl";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
@@ -10,10 +11,7 @@ import LightsQuiz from "@/components/custom/visuals/ship-lights-viewer/lights-qu
 import NightView from "@/components/custom/visuals/ship-lights-viewer/night-view";
 import SectorDiagram from "@/components/custom/visuals/ship-lights-viewer/sector-diagram";
 import {
-	TOW_DESCRIPTIONS,
 	TOW_LENGTHS,
-	TOW_OPTIONS,
-	TOW_SPAN_LABELS,
 	type TowLength,
 } from "@/components/custom/visuals/ship-lights-viewer/tow-length";
 import TowLengthDiagram from "@/components/custom/visuals/ship-lights-viewer/tow-length-diagram";
@@ -69,17 +67,11 @@ const VIEW_BEARINGS: Record<View, number> = {
 };
 
 const VIEW_OPTIONS = [
-	{ value: "0", label: "Sprijeda" },
-	{ value: "90", label: "S desnog boka" },
-	{ value: "270", label: "S lijevog boka" },
-	{ value: "180", label: "Straga" },
+	{ value: "0", labelKey: "views.bow" },
+	{ value: "90", labelKey: "views.starboard" },
+	{ value: "270", labelKey: "views.port" },
+	{ value: "180", labelKey: "views.stern" },
 ] as const;
-
-const GROUP_LABELS: Record<VesselGroup, string> = {
-	"power-driven": "Motorna plovila",
-	sailing: "Jedrilice i vesla",
-	special: "Ribari, tegljači i posebna stanja",
-};
 
 export default function ShipLightsViewer({
 	focus,
@@ -89,6 +81,7 @@ export default function ShipLightsViewer({
 	tow,
 	hideAnswer = false,
 }: IShipLightsViewerProps) {
+	const t = useTranslations("visuals.ship-lights-viewer");
 	const selectId = useId();
 	const sliderId = useId();
 	const startVessel = vessel ?? (tow ? "towing" : undefined);
@@ -107,7 +100,7 @@ export default function ShipLightsViewer({
 					tow={towLength}
 					hideTowSignals
 					lightsOnly
-					label="Svjetla plovila noću"
+					label={t("nightView.hiddenLabel")}
 				/>
 			</div>
 		);
@@ -128,19 +121,22 @@ export default function ShipLightsViewer({
 	const groups = [
 		...new Set([...focusGroups, ...listed.map((id) => VESSELS[id].group)]),
 	];
-	const info = VESSELS[vesselId];
 	const towing = vesselId === "towing";
 	const mastheadsVisible = vesselLights(vesselId, towLength).some(
 		(shipLight) =>
 			shipLight.kind === "masthead" && isVisibleFrom(shipLight, bearing),
 	);
-	const viewLabel = `${info.name}${towing ? `, ${TOW_SPAN_LABELS[towLength]}` : ""}, gledano s ${Math.round(bearing)}° od pramca`;
+	const viewLabel = t("viewLabel", {
+		name: t(`vessels.${vesselId}.name`),
+		tow: towing ? towLength : "none",
+		degrees: String(Math.round(bearing)),
+	});
 
 	return (
 		<div className="space-y-4">
 			<div className="flex flex-col gap-2">
 				<label htmlFor={selectId} className="text-[0.82rem] font-semibold">
-					Plovilo
+					{t("vesselLabel")}
 				</label>
 				<select
 					id={selectId}
@@ -149,12 +145,12 @@ export default function ShipLightsViewer({
 					className="min-h-11 w-full rounded-xl border border-ink/20 bg-paper px-3 text-[0.92rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 				>
 					{groups.map((group) => (
-						<optgroup key={group} label={GROUP_LABELS[group]}>
+						<optgroup key={group} label={t(`groups.${group}`)}>
 							{listed
 								.filter((id) => VESSELS[id].group === group)
 								.map((id) => (
 									<option key={id} value={id}>
-										{VESSELS[id].name}
+										{t(`vessels.${id}.name`)}
 									</option>
 								))}
 						</optgroup>
@@ -164,16 +160,22 @@ export default function ShipLightsViewer({
 
 			{towing && (
 				<OptionButtons
-					label="Duljina tegla"
-					options={TOW_OPTIONS}
+					label={t("towLengthLabel")}
+					options={TOW_LENGTHS.map((value) => ({
+						value,
+						label: t(`tow.options.${value}`),
+					}))}
 					value={towLength}
 					onChange={setTowLength}
 				/>
 			)}
 
 			<OptionButtons
-				label="Odakle gledaš"
-				options={VIEW_OPTIONS}
+				label={t("viewpointLabel")}
+				options={VIEW_OPTIONS.map(({ value, labelKey }) => ({
+					value,
+					label: t(labelKey),
+				}))}
 				value={String(bearing)}
 				onChange={(value) => setBearing(Number(value))}
 			/>
@@ -194,7 +196,7 @@ export default function ShipLightsViewer({
 						htmlFor={sliderId}
 						className="flex justify-between text-[0.82rem]"
 					>
-						<span>Obiđi plovilo u krug</span>
+						<span>{t("orbitSlider")}</span>
 						<span className="font-mono">{Math.round(bearing)}°</span>
 					</label>
 					<input
@@ -210,34 +212,26 @@ export default function ShipLightsViewer({
 			</div>
 
 			<StatusBox className="text-[0.9rem] leading-relaxed">
-				<p className="font-serif text-lg">{info.name}</p>
-				<p>{towing ? TOW_DESCRIPTIONS[towLength] : info.note}</p>
+				<p className="font-serif text-lg">{t(`vessels.${vesselId}.name`)}</p>
+				<p>
+					{towing
+						? t(`tow.descriptions.${towLength}`)
+						: t(`vessels.${vesselId}.note`)}
+				</p>
 				{towing && (
 					<>
-						<p className="mt-1">
-							Uz to tegljač ima bočna svjetla, krmeno i žuto svjetlo za
-							tegljenje iznad krmenog (isti luk od 135° prema natrag). Tegljeni
-							objekt obično nosi samo bočna i krmeno svjetlo.
-						</p>
+						<p className="mt-1">{t("tow.otherLights")}</p>
 						{!mastheadsVisible && (
-							<p className="mt-1 text-ink/75">
-								S ove strane ne vidiš jarbolna svjetla, pa duljinu tegla ne
-								možeš očitati.
-							</p>
+							<p className="mt-1 text-ink/75">{t("tow.mastheadsHidden")}</p>
 						)}
-						<p className="mt-3 text-ink/75">
-							Teglj se mjeri od krme tegljača do krme zadnjeg tegljenog objekta.
-						</p>
+						<p className="mt-3 text-ink/75">{t("tow.howMeasured")}</p>
 						<div className="mt-2 max-w-96">
 							<TowLengthDiagram tow={towLength} />
 						</div>
 					</>
 				)}
 				{focus === "sectors" && (
-					<p className="mt-1 text-ink/75">
-						Jarbolno svjetlo svijetli 225° prema naprijed, svako bočno 112,5°, a
-						krmeno 135° prema natrag. Zajedno pokrivaju cijeli krug.
-					</p>
+					<p className="mt-1 text-ink/75">{t("sectorsNote")}</p>
 				)}
 			</StatusBox>
 		</div>

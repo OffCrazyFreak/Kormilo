@@ -1,7 +1,7 @@
 import { Timer } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import { crossedMark, formatClock } from "@/features/exam/utils/exam-timer";
-import { pluralHr } from "@/lib/plural";
 import { cn } from "@/lib/utils";
 
 interface IExamClockProps {
@@ -11,18 +11,11 @@ interface IExamClockProps {
 
 const LOW_TIME_MS = 5 * 60_000;
 
-function minutesLeftText(minutes: number): string {
-	if (minutes === 1) {
-		return "Još jedna minuta.";
-	}
-
-	return `Još ${minutes} ${pluralHr(minutes, "minuta", "minute", "minuta")}.`;
-}
-
 /** The time left; a screen reader hears it only at the 10, 5 and 1 minute marks, never every second. */
 export default function ExamClock({ remaining }: IExamClockProps) {
 	const previous = useRef<number | null>(null);
-	const [announcement, setAnnouncement] = useState("");
+	const [announcedMark, setAnnouncedMark] = useState<number | null>(null);
+	const t = useTranslations("exam.runner.clock");
 
 	useEffect(() => {
 		if (remaining === null) {
@@ -37,14 +30,14 @@ export default function ExamClock({ remaining }: IExamClockProps) {
 		previous.current = remaining;
 
 		if (mark !== null) {
-			setAnnouncement(minutesLeftText(mark));
+			setAnnouncedMark(mark);
 		}
 	}, [remaining]);
 
 	if (remaining === null) {
 		return (
 			<span className="shrink-0 rounded-full bg-muted px-3 py-1.5 text-[0.8rem] font-semibold text-muted-foreground">
-				Bez vremena
+				{t("noLimit")}
 			</span>
 		);
 	}
@@ -55,7 +48,7 @@ export default function ExamClock({ remaining }: IExamClockProps) {
 		<>
 			<span
 				role="timer"
-				aria-label="Preostalo vrijeme"
+				aria-label={t("label")}
 				className={cn(
 					"inline-flex h-9 shrink-0 items-center gap-2 rounded-full px-3 font-mono text-[0.95rem] font-semibold tabular-nums",
 					low
@@ -68,7 +61,7 @@ export default function ExamClock({ remaining }: IExamClockProps) {
 			</span>
 
 			<span className="sr-only" aria-live="polite">
-				{announcement}
+				{announcedMark !== null && t("minutesLeft", { count: announcedMark })}
 			</span>
 		</>
 	);

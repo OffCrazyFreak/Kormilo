@@ -34,11 +34,11 @@ export function sideScale(depth: number, width: number): number {
 	return Math.min(9, width / anchorDistance(depth, "wind"));
 }
 
-/** "15 do 20 m" for a 5 m depth. */
-export function formatChainRange(depth: number): string {
+/** The two ends of the chain rule as shown: "15" and "20 m" for a 5 m depth. */
+export function formatChainRange(depth: number): Record<"min" | "max", string> {
 	const { min, max } = chainRange(depth);
 
-	return `${formatNumber(min)} do ${formatMetres(max)}`;
+	return { min: formatNumber(min), max: formatMetres(max) };
 }
 
 export function formatMetres(value: number): string {

@@ -1,185 +1,97 @@
 import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { useTranslations } from "use-intl";
 import LegalPage from "@/features/legal/components/legal-page";
 import LegalSection from "@/features/legal/components/legal-section";
 import { CONTACT_URL } from "@/features/legal/constants/legal";
 
-const SUMMARY = [
-	"Bez prijave napredak ostaje u tvom pregledniku i ne šaljemo ga nikamo. Hosting, kao kod svake web stranice, pri posjetu vidi tvoju IP adresu.",
-	"S Google prijavom spremamo tvoje ime, e-mail, sliku profila, Googleov ID računa, ključeve za prijavu i napredak, da ih vidiš na svakom uređaju.",
-	"Kad se prijaviš, račun brišeš na stranici Račun. Brisanje uklanja Googleov ID, ključeve za prijavu i sve sesije, a ime, e-mail i sliku zamjenjuje anonimnim podacima.",
-	"Nemamo oglase ni kolačiće za praćenje.",
-];
+const SUMMARY = ["local", "google", "deletion", "noTracking"] as const;
+
+function contactLink(chunks: ReactNode) {
+	return (
+		<a href={CONTACT_URL} target="_blank" rel="noreferrer">
+			{chunks}
+		</a>
+	);
+}
 
 export default function PrivacyPage() {
+	const t = useTranslations("legal.privacy");
+
 	return (
 		<LegalPage
-			eyebrow="PRAVILA PRIVATNOSTI"
-			title="Privatnost"
-			summary={SUMMARY}
+			eyebrow={t("eyebrow")}
+			title={t("title")}
+			summary={SUMMARY.map((id) => ({ id, text: t(`summary.${id}`) }))}
 		>
-			<LegalSection title="Tko smo">
-				<p>
-					eInstruktor je besplatna aplikacija za pripremu ispita za voditelja
-					brodice. Vodi je i održava autor projekta, koji je odgovoran za
-					podatke opisane na ovoj stranici.
-				</p>
+			<LegalSection title={t("whoWeAre.title")}>
+				<p>{t("whoWeAre.body")}</p>
 			</LegalSection>
 
-			<LegalSection title="Bez prijave: sve je u tvom pregledniku">
+			<LegalSection title={t("signedOut.title")}>
 				<p>
-					Aplikaciju možeš koristiti bez računa. Tada se tvoj napredak sprema
-					samo u <strong>localStorage</strong> tvog preglednika, na tvom
-					uređaju:
+					{t.rich("signedOut.intro", {
+						b: (chunks) => <strong>{chunks}</strong>,
+					})}
 				</p>
 				<ul>
-					<li>
-						odabrana kategorija (A ili B), datum ispita, ured gdje polažeš i
-						imaš li vozačku dozvolu, ako to upišeš
-					</li>
-					<li>odgovori na pitanja, završene lekcije i označena pitanja</li>
-					<li>
-						probni ispiti, značke, dani učenja, oznaka da je ispit položen i
-						zatvorene obavijesti
-					</li>
+					<li>{t("signedOut.profile")}</li>
+					<li>{t("signedOut.answers")}</li>
+					<li>{t("signedOut.exams")}</li>
 				</ul>
-				<p>
-					U sessionStorage bilježimo samo je li ti se ponuda za prijavu već
-					prikazala, da je ne vidiš više puta u istom posjetu. Dok si u računu,
-					preglednik pamti i što je već spremljeno na račun, da šalje samo
-					promjene. Pamti i tvoje ime i adresu Google slike, da se tvoj avatar
-					prikaže odmah pri sljedećem otvaranju; to se briše kad se odjaviš ili
-					obrišeš račun. Ako se sesija završi na drugom uređaju, ostaje do
-					sljedećeg posjeta, pa avatar može nakratko prikazati staro ime i
-					sliku.
-				</p>
-				<p>
-					Taj napredak ne šaljemo nikamo. Obrišeš ga tako da u pregledniku
-					očistiš podatke ove stranice.
-				</p>
+				<p>{t("signedOut.browserMemory")}</p>
+				<p>{t("signedOut.notSent")}</p>
 			</LegalSection>
 
-			<LegalSection title="S Google prijavom">
+			<LegalSection title={t("signedIn.title")}>
+				<p>{t("signedIn.intro")}</p>
+				<ul>
+					<li>{t("signedIn.identity")}</li>
+					<li>{t("signedIn.progress")}</li>
+					<li>{t("signedIn.tokens")}</li>
+					<li>{t("signedIn.session")}</li>
+				</ul>
+				<p>{t("signedIn.sync")}</p>
+				<p>{t("signedIn.cookies")}</p>
+			</LegalSection>
+
+			<LegalSection title={t("retention.title")}>
+				<p>{t("retention.purpose")}</p>
+				<p>{t("retention.legalBasis")}</p>
+			</LegalSection>
+
+			<LegalSection title={t("processors.title")}>
+				<ul>
+					<li>{t("processors.google")}</li>
+					<li>{t("processors.netlify")}</li>
+					<li>{t("processors.database")}</li>
+				</ul>
+				<p>{t("processors.hostingLogs")}</p>
+				<p>{t("processors.outsideEu")}</p>
+			</LegalSection>
+
+			<LegalSection title={t("deletion.title")}>
 				<p>
-					Prijava je dobrovoljna i služi samo tome da ti se napredak čuva i
-					prenosi na druge uređaje. Kad se prijaviš Googleom, u našu bazu
-					podataka spremamo:
+					{t.rich("deletion.intro", {
+						link: (chunks) => <Link to="/racun">{chunks}</Link>,
+					})}
 				</p>
 				<ul>
-					<li>ime, e-mail adresu i sliku profila koje nam pošalje Google</li>
-					<li>
-						napredak: odgovore, lekcije, probne ispite, oznake, značke, dane
-						učenja, kategoriju, datum ispita, ured gdje polažeš, imaš li vozačku
-						dozvolu i dan kad je ispit označen kao položen
-					</li>
-					<li>
-						Googleov ID tvog računa i ključeve za prijavu koje Google izdaje
-						(access, refresh i ID token)
-					</li>
-					<li>
-						podatke o sesiji: kolačić sesije, IP adresu i vrstu preglednika s
-						kojeg se prijavljuješ
-					</li>
+					<li>{t("deletion.unlinksGoogle")}</li>
+					<li>{t("deletion.removesSessions")}</li>
+					<li>{t("deletion.removesProfile")}</li>
+					<li>{t("deletion.anonymises")}</li>
 				</ul>
-				<p>
-					Kad se prijaviš, napredak koji je već u pregledniku prenosimo na
-					račun, a dok si u računu, svaka promjena se nekoliko sekundi kasnije
-					sprema i na račun. Tako ga vidiš na svakom uređaju na kojem se
-					prijaviš.
-				</p>
-				<p>
-					Kolačić sesije nužan je da bi prijava radila. Uz njega stoji drugi
-					kolačić s potpisanom kopijom podataka sesije (ime, e-pošta, adresa
-					slike, IP adresa, vrsta preglednika i oznaka sesije) koja vrijedi
-					najviše 5 minuta, da stranica ne mora svaki put pitati bazu. Lozinku
-					ne spremamo jer je nema: prijava ide samo preko Googlea.
-				</p>
+				<p>{t("deletion.whatStays")}</p>
+				<p>{t.rich("deletion.noAccess", { link: contactLink })}</p>
 			</LegalSection>
 
-			<LegalSection title="Zašto i koliko dugo">
+			<LegalSection title={t("rights.title")}>
+				<p>{t.rich("rights.body", { link: contactLink })}</p>
 				<p>
-					Podatke koristimo samo da bi ti aplikacija radila: da vidiš svoj
-					napredak, slabe teme i spremnost za ispit. Ne prodajemo ih, ne
-					dijelimo ih radi oglasa i ne koristimo analitiku trećih strana.
-				</p>
-				<p>
-					Podaci s računom čuvaju se dok imaš račun. Pravna osnova je usluga
-					koju tražiš kad se prijaviš (članak 6. stavak 1. točka (b) Opće uredbe
-					o zaštiti podataka, GDPR).
-				</p>
-			</LegalSection>
-
-			<LegalSection title="Tko još obrađuje podatke">
-				<ul>
-					<li>
-						Google, za prijavu (od njega dobivamo ime, e-mail, sliku i ID)
-					</li>
-					<li>Netlify, hosting na kojem aplikacija radi</li>
-					<li>pružatelj baze podataka u kojoj se čuva napredak s računom</li>
-				</ul>
-				<p>
-					Hosting pri svakom posjetu vidi tvoju IP adresu i može kratko čuvati
-					tehničke zapise radi sigurnosti i rada servera, i kad nisi u računu.
-				</p>
-				<p>
-					Google i Netlify su tvrtke iz SAD-a, pa se podaci koje obrađuju mogu
-					obrađivati i izvan Europske unije.
-				</p>
-			</LegalSection>
-
-			<LegalSection title="Brisanje računa">
-				<p>
-					Kad se prijaviš, račun brišeš na stranici{" "}
-					<Link to="/racun">Račun</Link> gumbom "Obriši račun". Brisanje odmah:
-				</p>
-				<ul>
-					<li>
-						uklanja vezu s Googleom: Googleov ID tvog računa i ključeve za
-						prijavu (access, refresh i ID token)
-					</li>
-					<li>
-						briše sve sesije, pa te odjavljuje na svim uređajima, i zahtjeve za
-						potvrdu koji još čekaju
-					</li>
-					<li>
-						briše kategoriju, datum ispita, ured, podatak o vozačkoj dozvoli i
-						oznaku da je ispit položen
-					</li>
-					<li>
-						ime, e-mail i sliku trajno zamjenjuje anonimnim podacima, pa se više
-						ne mogu vratiti
-					</li>
-				</ul>
-				<p>
-					Odgovori na pitanja, lekcije, probni ispiti, oznake, značke i dani
-					učenja ostaju u bazi bez imena, e-maila i veze s Google računom, kao
-					statistika o tome koja su pitanja teška. Napredak u ovom pregledniku
-					brišemo samo ako to odabereš u istom koraku. Ako se poslije opet
-					prijaviš istim Google računom, dobivaš novi, prazan račun.
-				</p>
-				<p>
-					Ako ne možeš ući u račun, brisanje zatraži preko{" "}
-					<a href={CONTACT_URL} target="_blank" rel="noreferrer">
-						GitHub repozitorija
-					</a>
-					: otvori issue s naslovom "Zahtjev za brisanje" i u njega ne upisuj
-					osobne podatke. Javit ćemo ti se preko tvog GitHub računa.
-				</p>
-			</LegalSection>
-
-			<LegalSection title="Tvoja prava">
-				<p>
-					Možeš tražiti uvid u svoje podatke, ispravak, brisanje ili ograničenje
-					obrade. Javi nam se putem{" "}
-					<a href={CONTACT_URL} target="_blank" rel="noreferrer">
-						GitHub repozitorija
-					</a>
-					, kao i za brisanje, bez osobnih podataka u samom issueu. Ako misliš
-					da podatke obrađujemo protivno propisima, možeš se obratiti Agenciji
-					za zaštitu osobnih podataka (AZOP).
-				</p>
-				<p>
-					Pravila korištenja aplikacije su u{" "}
-					<Link to="/uvjeti">uvjetima korištenja</Link>.
+					{t.rich("rights.terms", {
+						link: (chunks) => <Link to="/uvjeti">{chunks}</Link>,
+					})}
 				</p>
 			</LegalSection>
 		</LegalPage>

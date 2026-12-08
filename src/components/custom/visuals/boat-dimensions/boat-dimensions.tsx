@@ -1,8 +1,8 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import DimensionDrawing from "@/components/custom/visuals/boat-dimensions/dimension-drawing";
 import {
 	DIMENSION_IDS,
-	DIMENSIONS,
 	type DimensionId,
 } from "@/components/custom/visuals/boat-dimensions/dimensions";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
@@ -33,14 +33,14 @@ export default function BoatDimensions({
 	hideAnswer = false,
 }: IBoatDimensionsProps) {
 	const [selected, setSelected] = useState<DimensionId | undefined>(dimension);
-	const info = selected ? DIMENSIONS[selected] : undefined;
+	const t = useTranslations("visuals.boat-dimensions");
 
 	if (hideAnswer) {
 		return (
 			<DimensionDrawing
 				focus={dimension}
 				showLabels={false}
-				label="Brodica sa strane i odozgo sa strelicama za mjere"
+				label={t("hiddenDrawingLabel")}
 			/>
 		);
 	}
@@ -48,10 +48,10 @@ export default function BoatDimensions({
 	return (
 		<div className="space-y-4">
 			<OptionButtons
-				label="Mjera brodice"
+				label={t("dimensionGroup")}
 				options={DIMENSION_IDS.map((id) => ({
 					value: id,
-					label: DIMENSIONS[id].name,
+					label: t(`dimensions.${id}.name`),
 				}))}
 				value={selected}
 				onChange={setSelected}
@@ -62,24 +62,24 @@ export default function BoatDimensions({
 				<DimensionDrawing
 					focus={selected}
 					showLabels
-					label="Brodica sa strane i odozgo: duljina, širina, visina i gaz"
+					label={t("drawingLabel")}
 				/>
 
 				<StatusBox className="text-[0.9rem] leading-relaxed">
-					{info ? (
+					{selected ? (
 						<>
-							<p className="font-serif text-lg">{info.name}</p>
-							<p>{info.meaning}</p>
+							<p className="font-serif text-lg">
+								{t(`dimensions.${selected}.name`)}
+							</p>
+							<p>{t(`dimensions.${selected}.meaning`)}</p>
 						</>
 					) : (
 						<>
-							<p className="font-serif text-lg">Četiri mjere brodice</p>
-							<p>Dodirni mjeru da vidiš što točno mjeri.</p>
+							<p className="font-serif text-lg">{t("overviewTitle")}</p>
+							<p>{t("overviewHint")}</p>
 						</>
 					)}
-					<p className="mt-3 text-[0.8rem] text-ink/70">
-						Crtež je okviran, da vidiš gdje se koja mjera uzima.
-					</p>
+					<p className="mt-3 text-[0.8rem] text-ink/70">{t("drawingNote")}</p>
 				</StatusBox>
 			</div>
 		</div>

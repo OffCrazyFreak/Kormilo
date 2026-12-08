@@ -1,9 +1,6 @@
 import { getAuth } from "@/lib/auth/auth";
 
-const SIGN_IN_UNAVAILABLE = {
-	code: "SIGN_IN_UNAVAILABLE",
-	message: "Prijava trenutačno nije dostupna",
-};
+const SIGN_IN_UNAVAILABLE = { code: "SIGN_IN_UNAVAILABLE" };
 
 /** Serves /api/auth/*; answers 503 when the server has no sign-in settings. */
 export function handleAuthRequest(request: Request): Promise<Response> {

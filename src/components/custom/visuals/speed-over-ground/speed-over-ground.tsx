@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
@@ -10,7 +11,6 @@ import {
 import SogFigure from "@/components/custom/visuals/speed-over-ground/sog-figure";
 import {
 	CURRENT_RANGE,
-	CURRENT_SIDE_LABELS,
 	CURRENT_SIDES,
 	type CurrentSide,
 	computeSpeeds,
@@ -21,6 +21,7 @@ import {
 	figureLabel,
 	summaryLine,
 } from "@/components/custom/visuals/speed-over-ground/sog-summary";
+import { useFormatKnots } from "@/components/custom/visuals/speed-over-ground/use-format-knots";
 
 interface ISpeedOverGroundProps {
 	current?: CurrentSide;
@@ -48,10 +49,13 @@ export default function SpeedOverGround({
 	currentSpeed,
 	hideAnswer = false,
 }: ISpeedOverGroundProps) {
+	const t = useTranslations("visuals.speed-over-ground");
+	const formatKnots = useFormatKnots();
 	const [side, setSide] = useState<CurrentSide>(current ?? "pramac");
 	const [log, setLog] = useState(speed ?? 6);
 	const [drift, setDrift] = useState(currentSpeed ?? 2);
 	const speeds = computeSpeeds(log, drift, side);
+	const readings = { log, currentSpeed: drift, side };
 
 	if (hideAnswer) {
 		return (
@@ -59,7 +63,7 @@ export default function SpeedOverGround({
 				speeds={speeds}
 				side={side}
 				hideGround
-				label={figureLabel(log, drift, side, undefined)}
+				label={figureLabel(t, formatKnots, readings, undefined)}
 			/>
 		);
 	}
@@ -67,10 +71,10 @@ export default function SpeedOverGround({
 	return (
 		<div className="space-y-4">
 			<OptionButtons
-				label="Struja dolazi"
+				label={t("currentFrom")}
 				options={CURRENT_SIDES.map((id) => ({
 					value: id,
-					label: CURRENT_SIDE_LABELS[id],
+					label: t(`sides.${id}`),
 				}))}
 				value={side}
 				onChange={setSide}
@@ -81,18 +85,18 @@ export default function SpeedOverGround({
 					speeds={speeds}
 					side={side}
 					hideGround={false}
-					label={figureLabel(log, drift, side, speeds)}
+					label={figureLabel(t, formatKnots, readings, speeds)}
 				/>
 
 				<div className="space-y-3">
 					<SogSlider
-						label="Brzinomjer (log), kroz vodu"
+						label={t("logSlider")}
 						value={log}
 						range={LOG_RANGE}
 						onChange={setLog}
 					/>
 					<SogSlider
-						label="Struja"
+						label={t("currentSlider")}
 						value={drift}
 						range={CURRENT_RANGE}
 						onChange={setDrift}
@@ -100,13 +104,10 @@ export default function SpeedOverGround({
 
 					<StatusBox className="text-[0.9rem] leading-relaxed">
 						<p className="font-semibold">
-							{summaryLine(log, drift, side, speeds)}
+							{summaryLine(t, formatKnots, readings, speeds)}
 						</p>
 						{side !== "bok" && (
-							<p className="mt-1 text-ink/70">
-								Log ne vidi struju, GPS je vidi. Za vrijeme dolaska računaj s
-								brzinom preko dna.
-							</p>
+							<p className="mt-1 text-ink/70">{t("logNote")}</p>
 						)}
 					</StatusBox>
 				</div>

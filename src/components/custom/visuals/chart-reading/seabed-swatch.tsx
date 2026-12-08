@@ -1,7 +1,8 @@
-import type { SeabedLetter } from "@/components/custom/visuals/chart-reading/chart-parts";
+import { useTranslations } from "use-intl";
+import type { Seabed } from "@/components/custom/visuals/chart-reading/chart-parts";
 
 interface ISeabedSwatchProps {
-	letter: SeabedLetter;
+	seabed: Seabed;
 }
 
 const INK = "#0b2a5b";
@@ -9,9 +10,9 @@ const SAND = "#e9d79a";
 const WATER = "#a9d8f2";
 
 /** A cross-section of the seabed under the water, so each chart letter has a picture, not only a word. */
-function bed(letter: SeabedLetter) {
-	switch (letter) {
-		case "M":
+function bed(seabed: Seabed) {
+	switch (seabed) {
+		case "mud":
 			return (
 				<>
 					<rect x="0" y="34" width="96" height="26" fill="#9b8b73" />
@@ -30,7 +31,7 @@ function bed(letter: SeabedLetter) {
 				</>
 			);
 
-		case "P":
+		case "sand":
 			return (
 				<>
 					<rect x="0" y="34" width="96" height="26" fill={SAND} />
@@ -46,7 +47,7 @@ function bed(letter: SeabedLetter) {
 				</>
 			);
 
-		case "Š":
+		case "gravel":
 			return (
 				<>
 					<rect x="0" y="34" width="96" height="26" fill="#cfc4ad" />
@@ -64,7 +65,7 @@ function bed(letter: SeabedLetter) {
 				</>
 			);
 
-		case "K":
+		case "stone":
 			return (
 				<>
 					<rect x="0" y="34" width="96" height="26" fill="#8a8f98" />
@@ -74,7 +75,7 @@ function bed(letter: SeabedLetter) {
 				</>
 			);
 
-		case "Šk":
+		case "shells":
 			return (
 				<>
 					<rect x="0" y="34" width="96" height="26" fill={SAND} />
@@ -90,7 +91,7 @@ function bed(letter: SeabedLetter) {
 				</>
 			);
 
-		case "Kor":
+		case "coral":
 			return (
 				<>
 					<rect x="0" y="34" width="96" height="26" fill="#d9c7a0" />
@@ -107,7 +108,7 @@ function bed(letter: SeabedLetter) {
 				</>
 			);
 
-		case "T":
+		case "grass":
 			return (
 				<>
 					<rect x="0" y="34" width="96" height="26" fill={SAND} />
@@ -124,7 +125,7 @@ function bed(letter: SeabedLetter) {
 				</>
 			);
 
-		case "Hr":
+		case "reef":
 			return (
 				<>
 					<rect x="0" y="34" width="96" height="26" fill="#9b8b73" />
@@ -140,12 +141,14 @@ function bed(letter: SeabedLetter) {
 	}
 }
 
-export default function SeabedSwatch({ letter }: ISeabedSwatchProps) {
+export default function SeabedSwatch({ seabed }: ISeabedSwatchProps) {
+	const t = useTranslations("visuals.chart-reading");
+
 	return (
 		<svg
 			viewBox="0 0 96 60"
 			role="img"
-			aria-label="Presjek morskog dna"
+			aria-label={t("seabedSwatchLabel")}
 			className="block h-auto w-28 shrink-0 rounded-[0.5rem] border border-ink/15"
 		>
 			<rect width="96" height="34" fill={WATER} />
@@ -156,7 +159,7 @@ export default function SeabedSwatch({ letter }: ISeabedSwatchProps) {
 				strokeWidth="1.2"
 				opacity=".8"
 			/>
-			{bed(letter)}
+			{bed(seabed)}
 			<path d="M0 34 H96" stroke={INK} strokeWidth="1" opacity=".5" />
 		</svg>
 	);

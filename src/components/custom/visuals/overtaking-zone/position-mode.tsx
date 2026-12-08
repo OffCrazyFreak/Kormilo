@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import CourseSlider from "@/components/custom/visuals/compass-course-calculator/course-slider";
 import {
 	type OwnKind,
@@ -18,6 +19,7 @@ export default function PositionMode({
 	startAngle,
 	ownKind,
 }: IPositionModeProps) {
+	const t = useTranslations("visuals.overtaking-zone");
 	const [angle, setAngle] = useState(startAngle);
 	const zone = zoneAt(angle);
 
@@ -29,14 +31,14 @@ export default function PositionMode({
 					ownKind={ownKind}
 					showLane={false}
 					showLabels
-					label={`Tvoja brodica je na ${angle}° od pramca drugog plovila, u smjeru kazaljke na satu. Osjenčana je zona pretjecanja, više od 22,5° iza njegove poprečnice.`}
+					label={t("position.label", { angle })}
 				/>
 				<CourseSlider
-					label="Tvoj položaj oko drugog plovila"
+					label={t("position.slider")}
 					value={angle}
 					min={0}
 					max={359}
-					display={`${angle}° od pramca`}
+					display={t("fromBow", { angle })}
 					onChange={setAngle}
 				/>
 			</div>

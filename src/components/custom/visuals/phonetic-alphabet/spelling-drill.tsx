@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	DIGITS,
 	type ICodeWord,
@@ -30,6 +31,7 @@ function sayWord(word: ICodeWord | null | undefined): string {
 }
 
 export default function SpellingDrill({ words }: ISpellingDrillProps) {
+	const t = useTranslations("visuals.phonetic-alphabet");
 	const [wordIndex, setWordIndex] = useState(0);
 	const [done, setDone] = useState<string[]>([]);
 	const [wrong, setWrong] = useState<string | null>(null);
@@ -57,14 +59,14 @@ export default function SpellingDrill({ words }: ISpellingDrillProps) {
 		<div className="space-y-4">
 			<div>
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
-					Sriči
+					{t("spellTitle")}
 				</p>
 				<p className="font-serif text-3xl">{word}</p>
 			</div>
 
 			<ol
 				className="flex list-none flex-wrap gap-2 p-0"
-				aria-label="Već sricano"
+				aria-label={t("drill.spelledLabel")}
 			>
 				{letters.map((item, position) => (
 					<li
@@ -89,9 +91,12 @@ export default function SpellingDrill({ words }: ISpellingDrillProps) {
 			{current && !finished && (
 				<div className="space-y-2">
 					<p className="text-[0.92rem]">
-						Kako izgovaraš {/\d/.test(current.symbol) ? "znamenku" : "slovo"}{" "}
-						<strong className="font-mono">{current.word?.symbol}</strong>
-						{current.hasMark ? " (bez kvačice)" : ""}?
+						{t.rich("drill.question", {
+							kind: /\d/.test(current.symbol) ? "digit" : "letter",
+							symbol: current.word?.symbol ?? "",
+							mark: current.hasMark ? "yes" : "no",
+							b: (chunks) => <strong className="font-mono">{chunks}</strong>,
+						})}
 					</p>
 					<div className="flex flex-wrap gap-2">
 						{choicesFor(current.word?.symbol ?? "A", done.length).map(
@@ -118,13 +123,15 @@ export default function SpellingDrill({ words }: ISpellingDrillProps) {
 			<div aria-live="polite">
 				{finished && (
 					<div className="space-y-2">
-						<p className="font-semibold">Točno: {done.join(", ")}.</p>
+						<p className="font-semibold">
+							{t("drill.done", { words: done.join(", ") })}
+						</p>
 						<button
 							type="button"
 							onClick={nextWord}
 							className="inline-flex min-h-10 items-center rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 						>
-							{words.length > 1 ? "Sljedeći otok" : "Ponovi"}
+							{words.length > 1 ? t("drill.nextIsland") : t("drill.repeat")}
 						</button>
 					</div>
 				)}

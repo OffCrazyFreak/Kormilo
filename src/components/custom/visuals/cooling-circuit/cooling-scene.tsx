@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	type CoolingMode,
 	ENGINE_BOX,
@@ -56,6 +57,7 @@ export default function CoolingScene({
 	label,
 	hideAnswer,
 }: ICoolingSceneProps) {
+	const t = useTranslations("visuals.cooling-circuit.scene");
 	const indirect = mode === "indirect";
 
 	return (
@@ -78,11 +80,11 @@ export default function CoolingScene({
 				strokeWidth="3"
 			/>
 
-			<Box box={ENGINE_BOX} title={hideAnswer ? undefined : "Motor"} />
+			<Box box={ENGINE_BOX} title={hideAnswer ? undefined : t("engine")} />
 			{indirect && (
 				<Box
 					box={EXCHANGER_BOX}
-					title={hideAnswer ? undefined : "Hladnjak"}
+					title={hideAnswer ? undefined : t("exchanger")}
 					titleX={238}
 				/>
 			)}
@@ -111,13 +113,13 @@ export default function CoolingScene({
 			{!hideAnswer && (
 				<g fontSize="11" fill={PALETTE.navy}>
 					<text x="278" y="206" textAnchor="end">
-						Ventil
+						{t("valveFirstLine")}
 					</text>
 					<text x="278" y="219" textAnchor="end">
-						morske vode
+						{t("valveSecondLine")}
 					</text>
 					<text x="338" y="256" textAnchor="middle">
-						Izlaz
+						{t("outlet")}
 					</text>
 				</g>
 			)}

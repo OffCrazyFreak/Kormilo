@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Flag, X } from "lucide-react";
+import { useTranslations } from "use-intl";
 import TopBarIconButton from "@/components/custom/layout/top-bar-icon-button";
 import ExamClock from "@/features/exam/components/runner/exam-clock";
 import type { IExamBlock } from "@/features/exam/utils/exam-blocks";
@@ -27,14 +28,13 @@ export default function ExamTopBar({
 	onToggleFlag,
 	answeredPerBlock,
 }: IExamTopBarProps) {
+	const t = useTranslations("exam.runner.topBar");
+
 	return (
 		<header className="sticky top-0 z-40 border-b border-border bg-background/92 pt-[env(safe-area-inset-top)] backdrop-blur-md">
 			<div className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-2 sm:px-4">
 				<TopBarIconButton asChild>
-					<Link
-						to="/ispit"
-						aria-label="Izađi iz ispita, odgovori ostaju spremljeni"
-					>
+					<Link to="/ispit" aria-label={t("exit")}>
 						<X className="size-6 text-primary" aria-hidden="true" />
 					</Link>
 				</TopBarIconButton>
@@ -54,7 +54,7 @@ export default function ExamTopBar({
 					type="button"
 					onClick={onToggleFlag}
 					aria-pressed={flagged}
-					aria-label="Označi pitanje za kasnije"
+					aria-label={t("flag")}
 				>
 					<Flag
 						className={cn(

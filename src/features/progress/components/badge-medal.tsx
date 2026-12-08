@@ -1,10 +1,11 @@
 import { motion, useReducedMotion } from "motion/react";
-import type { IBadge } from "@/features/progress/constants/badges";
+import { useTranslations } from "use-intl";
+import type { BADGES } from "@/features/progress/constants/badges";
 import { formatDay } from "@/lib/dates/format-day";
 import { cn } from "@/lib/utils";
 
 interface IBadgeMedalProps {
-	badge: IBadge;
+	badge: (typeof BADGES)[number];
 	earnedAt: number | undefined;
 	/** Just earned on this visit; it gets one ring of light unless the learner asked for less motion. */
 	fresh: boolean;
@@ -15,6 +16,7 @@ export default function BadgeMedal({
 	earnedAt,
 	fresh,
 }: IBadgeMedalProps) {
+	const t = useTranslations("progress");
 	const reduceMotion = useReducedMotion();
 	const earned = earnedAt !== undefined;
 	const Icon = badge.icon;
@@ -49,12 +51,16 @@ export default function BadgeMedal({
 			</span>
 
 			<span className="min-w-0">
-				<span className="block font-semibold leading-snug">{badge.title}</span>
+				<span className="block font-semibold leading-snug">
+					{t(`badges.${badge.id}.title`)}
+				</span>
 				<span className="mt-1 block text-[0.85rem] leading-snug text-muted-foreground">
-					{badge.description}
+					{t(`badges.${badge.id}.description`)}
 				</span>
 				<span className="mt-2 block text-[0.78rem] text-muted-foreground">
-					{earned ? `Osvojeno ${formatDay(earnedAt)}` : "Još nije osvojeno"}
+					{earned
+						? t("badgeMedal.earnedOn", { date: formatDay(earnedAt) })
+						: t("badgeMedal.notEarned")}
 				</span>
 			</span>
 		</li>

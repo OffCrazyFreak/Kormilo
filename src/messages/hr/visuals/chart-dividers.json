@@ -1,0 +1,29 @@
+{
+	"stepCount": "KORAK {step} OD {total}",
+	"back": "Natrag",
+	"next": "Dalje",
+	"repeat": "Ponovi",
+	"scaleNote": "Udaljenost uvijek mjeriš na skali širine, uz lijevi ili desni rub, a nikad na skali dužine: minuta dužine je kraća od nautičke milje.",
+	"steps": {
+		"0": {
+			"title": "Dvije točke na karti",
+			"text": "Želiš znati koliko je daleko od točke A do točke B. Udaljenost se mjeri šestarom, a ne ravnalom."
+		},
+		"1": {
+			"title": "Rastvori šestar",
+			"text": "Jedan vrh stavi na A, a drugi na B. Od sada ne mijenjaj razmak među vrhovima."
+		},
+		"2": {
+			"title": "Prenesi ga na skalu širine",
+			"text": "Podigni šestar, ne mijenjajući razmak, i prenesi ga na skalu širine uz lijevi rub karte, otprilike u visini rute."
+		},
+		"3": {
+			"title": "Pročitaj milje",
+			"text": "Razmak vrhova na skali širine je 10 minuta. Jedna minuta širine je jedna nautička milja, pa je A do B udaljeno 10 NM."
+		}
+	},
+	"figure": {
+		"label": "Karta sa skalom širine i dužine i šestar koji prenosi udaljenost s rute na skalu širine",
+		"reading": "10 minuta = 10 NM"
+	}
+}

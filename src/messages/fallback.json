@@ -1,0 +1,13 @@
+{
+	"layout": {
+		"backToTop": "Natrag na vrh",
+		"backHome": "Natrag na početnu",
+		"errorPage": {
+			"eyebrow": "Greška",
+			"title": "Nešto je pošlo po krivu",
+			"description": "Pokušaj ponovno, a ako se ponovi, vrati se na početnu.",
+			"retry": "Pokušaj ponovno"
+		},
+		"notFoundTitle": "Stranica nije pronađena"
+	}
+}

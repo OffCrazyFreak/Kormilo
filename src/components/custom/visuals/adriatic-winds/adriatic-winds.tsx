@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import AdriaticMap from "@/components/custom/visuals/adriatic-winds/adriatic-map";
 import MaestralDay from "@/components/custom/visuals/adriatic-winds/maestral-day";
 import WindCard from "@/components/custom/visuals/adriatic-winds/wind-card";
@@ -55,6 +56,7 @@ export default function AdriaticWinds({
 	direction,
 	hideAnswer = false,
 }: IAdriaticWindsProps) {
+	const t = useTranslations("visuals.adriatic-winds");
 	const [selected, setSelected] = useState<WindId>(
 		highlight ?? compare[0] ?? "bura",
 	);
@@ -86,10 +88,16 @@ export default function AdriaticWinds({
 				<AdriaticMap selected={[answer]} hideNames />
 				<QuizChoices
 					key={`${answer}-${round}`}
-					prompt={`Koji vjetar puše iz smjera ${quizDirection}?`}
-					choices={WIND_IDS.map((id) => ({ value: id, label: WINDS[id].name }))}
+					prompt={t("quiz.prompt", { direction: quizDirection })}
+					choices={WIND_IDS.map((id) => ({
+						value: id,
+						label: t(`names.${id}`),
+					}))}
 					answer={answer}
-					explanation={`${WINDS[answer].name} puše ${WINDS[answer].directionName}.`}
+					explanation={t("quiz.explanation", {
+						name: t(`names.${answer}`),
+						from: t(`from.${answer}`),
+					})}
 					onNext={() => {
 						const others = DIRECTIONS.filter((item) => item !== quizDirection);
 
@@ -110,8 +118,11 @@ export default function AdriaticWinds({
 		<div className="space-y-4">
 			{!comparing && (
 				<OptionButtons
-					label="Vjetar"
-					options={WIND_IDS.map((id) => ({ value: id, label: WINDS[id].name }))}
+					label={t("pickerLabel")}
+					options={WIND_IDS.map((id) => ({
+						value: id,
+						label: t(`names.${id}`),
+					}))}
 					value={selected}
 					onChange={setSelected}
 				/>

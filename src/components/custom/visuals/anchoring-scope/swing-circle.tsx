@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import AnchorMark from "@/components/custom/visuals/anchoring-scope/anchor-mark";
 import ShoreBearings from "@/components/custom/visuals/anchoring-scope/shore-bearings";
 import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
@@ -31,6 +32,7 @@ export default function SwingCircle({
 	showCircle,
 	showBearings,
 }: ISwingCircleProps) {
+	const t = useTranslations("visuals.anchoring-scope.swingCircle");
 	const arrowId = useId();
 	const length = Math.max(20, R * boatShare);
 	const scale = length / ICON_LENGTH;
@@ -42,7 +44,7 @@ export default function SwingCircle({
 		<svg
 			viewBox="0 0 360 236"
 			role="img"
-			aria-label="Usidrena brodica odozgo i krug u kojem se okreće oko sidra"
+			aria-label={t("label")}
 			className="w-full"
 		>
 			<defs>
@@ -110,12 +112,12 @@ export default function SwingCircle({
 				markerEnd={`url(#${arrowId})`}
 			/>
 			<text x="14" y={CY - 8} fontSize="12" fill={PALETTE.ocean}>
-				vjetar
+				{t("wind")}
 			</text>
 
 			<HazardRock x={248} y={44} label="" />
 			<text x={268} y={46} fontSize="12" fill={PALETTE.navy} textAnchor="start">
-				plićina
+				{t("shallows")}
 			</text>
 			<BoatIcon x={110} y={210} heading={20} fill={PALETTE.mute} />
 
@@ -135,7 +137,7 @@ export default function SwingCircle({
 						paintOrder="stroke"
 						textAnchor="middle"
 					>
-						polumjer: od sidra do krme
+						{t("radius")}
 					</text>
 				</g>
 			)}

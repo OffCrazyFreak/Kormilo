@@ -1,0 +1,92 @@
+{
+	"scene": {
+		"hiddenLabel": "Oznaka koju treba prepoznati",
+		"label": "{name}: {color}, vršni znak {topmark}"
+	},
+	"marks": {
+		"port": {
+			"name": "Lijeva lateralna oznaka",
+			"color": "crvena",
+			"topmark": "crveni valjak",
+			"meaning": "Lijevi rub plovnog puta kad uplovljavaš u luku.",
+			"pass": "Uplovljavaš: ostavi je sebi s lijeve strane."
+		},
+		"starboard": {
+			"name": "Desna lateralna oznaka",
+			"color": "zelena",
+			"topmark": "zeleni stožac vrhom gore",
+			"meaning": "Desni rub plovnog puta kad uplovljavaš u luku.",
+			"pass": "Uplovljavaš: ostavi je sebi s desne strane."
+		},
+		"preferred-channel-starboard": {
+			"name": "Račvanje: glavni kanal desno",
+			"color": "crvena sa širokim zelenim pojasom",
+			"topmark": "crveni valjak",
+			"meaning": "Mjesto gdje se kanal dijeli. Glavni plovni put nastavlja desno.",
+			"pass": "Za glavni kanal ostavi je lijevo, kao crvenu oznaku."
+		},
+		"preferred-channel-port": {
+			"name": "Račvanje: glavni kanal lijevo",
+			"color": "zelena sa širokim crvenim pojasom",
+			"topmark": "zeleni stožac vrhom gore",
+			"meaning": "Mjesto gdje se kanal dijeli. Glavni plovni put nastavlja lijevo.",
+			"pass": "Za glavni kanal ostavi je desno, kao zelenu oznaku."
+		},
+		"north": {
+			"name": "Sjeverna kardinalna (N)",
+			"color": "crna gore, žuta dolje",
+			"topmark": "dva crna stošca, oba vrhom gore",
+			"meaning": "Sigurna voda je sjeverno od oznake.",
+			"pass": "Prođi sjeverno od nje."
+		},
+		"east": {
+			"name": "Istočna kardinalna (E)",
+			"color": "crna sa širokim žutim pojasom",
+			"topmark": "dva crna stošca spojena bazama",
+			"meaning": "Sigurna voda je istočno od oznake.",
+			"pass": "Prođi istočno od nje."
+		},
+		"south": {
+			"name": "Južna kardinalna (S)",
+			"color": "žuta gore, crna dolje",
+			"topmark": "dva crna stošca, oba vrhom dolje",
+			"meaning": "Sigurna voda je južno od oznake.",
+			"pass": "Prođi južno od nje."
+		},
+		"west": {
+			"name": "Zapadna kardinalna (W)",
+			"color": "žuta sa širokim crnim pojasom",
+			"topmark": "dva crna stošca spojena vrhovima",
+			"meaning": "Sigurna voda je zapadno od oznake.",
+			"pass": "Prođi zapadno od nje."
+		},
+		"isolated-danger": {
+			"name": "Usamljena opasnost",
+			"color": "crna s jednim ili više crvenih pojaseva",
+			"topmark": "dvije crne kugle jedna iznad druge",
+			"meaning": "Mala opasnost (npr. hrid) oko koje je plovna voda.",
+			"pass": "Možeš je proći sa svih strana, ali na sigurnoj udaljenosti."
+		},
+		"safe-water": {
+			"name": "Sigurne vode",
+			"color": "okomite crvene i bijele pruge",
+			"topmark": "jedna crvena kugla",
+			"meaning": "Oko oznake je plovna voda, često sredina kanala ili prilaz luci.",
+			"pass": "Voda je sigurna sa svih strana."
+		},
+		"special": {
+			"name": "Posebna oznaka",
+			"color": "žuta",
+			"topmark": "žuti križ u obliku slova X",
+			"meaning": "Područje posebne namjene: kabel, uzgajalište, vojna zona, granica kupališta.",
+			"pass": "Nije za vođenje plovidbe. Označava područje posebne namjene."
+		},
+		"new-danger": {
+			"name": "Nova opasnost",
+			"color": "okomite plave i žute pruge",
+			"topmark": "žuti uspravni križ",
+			"meaning": "Opasnost koja još nije na kartama, npr. olupina.",
+			"pass": "Zaobiđi je široko, dok je ne zamijene stalne oznake."
+		}
+	}
+}

@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import {
 	type IHarbourScenario,
 	poseAt,
@@ -26,6 +27,7 @@ export default function HarbourScene({
 	t,
 	hideAnswer = false,
 }: IHarbourSceneProps) {
+	const translate = useTranslations("visuals.harbour-entry");
 	const arrowId = useId();
 	const rolesShown = !hideAnswer && t >= ROLES_SHOWN_AT;
 
@@ -36,8 +38,11 @@ export default function HarbourScene({
 			role="img"
 			aria-label={
 				hideAnswer
-					? "Ulaz u luku s polukrugom od 1 NM i dva plovila u blizini ulaza."
-					: `Ulaz u luku s polukrugom od 1 NM. ${scenario.title}. ${scenario.explanation} Pravilo je iz hrvatskog propisa, ne iz COLREG-a.`
+					? translate("scene.hiddenLabel")
+					: translate("scene.label", {
+							title: translate(`scenarios.${scenario.id}.title`),
+							explanation: translate(`scenarios.${scenario.id}.explanation`),
+						})
 			}
 		>
 			<defs>
@@ -77,14 +82,14 @@ export default function HarbourScene({
 			<g fontSize="10" fill={PALETTE.navy}>
 				{!hideAnswer && (
 					<text x="150" y="16" textAnchor="middle" fontWeight="700">
-						Hrvatski propis (NN 52/25, čl. 46.), ne COLREG
+						{translate("scene.source")}
 					</text>
 				)}
 				<text x="68" y="44">
-					luka
+					{translate("scene.harbour")}
 				</text>
 				<text x="126" y="104" textAnchor="end">
-					ulaz
+					{translate("scene.entrance")}
 				</text>
 				<line
 					x1={ENTRANCE.x}
@@ -96,14 +101,14 @@ export default function HarbourScene({
 				/>
 				<rect x="193" y="136" width="30" height="14" rx="4" fill="white" />
 				<text x="208" y="147" textAnchor="middle" fontWeight="700">
-					1 NM
+					{translate("scene.radius")}
 				</text>
 			</g>
 
 			{!hideAnswer &&
 				scenario.vessels.map((vessel) => (
 					<path
-						key={vessel.name}
+						key={vessel.id}
 						d={trackPath(vessel.keys)}
 						fill="none"
 						stroke={vessel.large ? PALETTE.ocean : PALETTE.navy}
@@ -120,12 +125,12 @@ export default function HarbourScene({
 
 					return (
 						<HarbourVessel
-							key={`${layer}-${vessel.name}`}
+							key={`${layer}-${vessel.id}`}
 							x={pose.x}
 							y={pose.y}
 							heading={pose.heading}
 							large={vessel.large}
-							name={vessel.name}
+							name={translate(`vessels.${vessel.id}`)}
 							role={
 								rolesShown ? (vessel.givesWay ? "give-way" : "stand-on") : null
 							}

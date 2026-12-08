@@ -1,0 +1,113 @@
+{
+	"vesselLabel": "Plovilo",
+	"towLengthLabel": "Duljina tegla",
+	"viewpointLabel": "Odakle gledaš",
+	"orbitSlider": "Obiđi plovilo u krug",
+	"viewLabel": "{name}{tow, select, short {, tegalj do 200 m} long {, tegalj dulji od 200 m} other {}}, gledano s {degrees}° od pramca",
+	"views": {
+		"bow": "Sprijeda",
+		"starboard": "S desnog boka",
+		"port": "S lijevog boka",
+		"stern": "Straga"
+	},
+	"groups": {
+		"power-driven": "Motorna plovila",
+		"sailing": "Jedrilice i vesla",
+		"special": "Ribari, tegljači i posebna stanja"
+	},
+	"tow": {
+		"options": {
+			"short": "Tegalj do 200 m",
+			"long": "Tegalj dulji od 200 m"
+		},
+		"descriptions": {
+			"short": "Tegalj do 200 m (i točno 200 m): dva jarbolna svjetla u okomici.",
+			"long": "Tegalj dulji od 200 m: tri jarbolna svjetla u okomici."
+		},
+		"otherLights": "Uz to tegljač ima bočna svjetla, krmeno i žuto svjetlo za tegljenje iznad krmenog (isti luk od 135° prema natrag). Tegljeni objekt obično nosi samo bočna i krmeno svjetlo.",
+		"mastheadsHidden": "S ove strane ne vidiš jarbolna svjetla, pa duljinu tegla ne možeš očitati.",
+		"howMeasured": "Teglj se mjeri od krme tegljača do krme zadnjeg tegljenog objekta."
+	},
+	"sectorsNote": "Jarbolno svjetlo svijetli 225° prema naprijed, svako bočno 112,5°, a krmeno 135° prema natrag. Zajedno pokrivaju cijeli krug.",
+	"nightView": {
+		"hiddenLabel": "Svjetla plovila noću",
+		"noLights": "S ove strane ne vidiš nijedno svjetlo."
+	},
+	"quiz": {
+		"viewLabel": "Svjetla plovila koje treba prepoznati",
+		"prompt": "Noću vidiš ova svjetla. Koje je to plovilo?"
+	},
+	"sectorDiagram": {
+		"label": "Sektori svjetala gledano odozgo. Ti si na {degrees}° od pramca.",
+		"masthead": "jarbolno 225°",
+		"stern": "krmeno 135°",
+		"sidelight": "112,5°"
+	},
+	"towDiagram": {
+		"label": "Tegljač i {tow, select, long {tegalj dulji od 200 m} other {tegalj do 200 m}}, mjereno od krme tegljača do krme zadnjeg tegljenog objekta.",
+		"tug": "Tegljač",
+		"span": "{tow, select, long {tegalj dulji od 200 m} other {tegalj do 200 m}}"
+	},
+	"vessels": {
+		"power-under-7m": {
+			"name": "Motorna brodica do 7 m, sporija od 7 čv",
+			"note": "Dovoljno je jedno bijelo svjetlo vidljivo sa svih strana; bočna ako je moguće."
+		},
+		"power-under-12m": {
+			"name": "Motorno plovilo do 12 m",
+			"note": "Bočna svjetla (često u jednom fenjeru na pramcu) i bijelo kružno svjetlo."
+		},
+		"power-12-50m": {
+			"name": "Motorno plovilo 12 do 50 m",
+			"note": "Jarbolno svjetlo, bočna svjetla i krmeno svjetlo."
+		},
+		"power-over-50m": {
+			"name": "Motorno plovilo 50 m i dulje",
+			"note": "Dva jarbolna svjetla: prednje niže, stražnje više. Uz to bočna i krmeno."
+		},
+		"sailing-under-20m": {
+			"name": "Jedrilica pod jedrima",
+			"note": "Bočna i krmeno svjetlo. Do 20 m smiju biti u jednom trobojnom fenjeru na vrhu jarbola."
+		},
+		"motor-sailing": {
+			"name": "Jedrilica na jedra i motor",
+			"note": "Čim radi motor, to je motorno plovilo: nosi i jarbolno svjetlo."
+		},
+		"rowing": {
+			"name": "Brodica na vesla",
+			"note": "Ne mora imati stalna svjetla, ali mora imati pripremljenu svjetiljku s bijelim svjetlom."
+		},
+		"trawler": {
+			"name": "Ribarsko plovilo koje koćari",
+			"note": "Zeleno iznad bijelog kružnog. Dok plovi kroz vodu, još bočna i krmeno."
+		},
+		"fishing": {
+			"name": "Ribarsko plovilo, ostali ribolov",
+			"note": "Crveno iznad bijelog kružnog. Dok plovi kroz vodu, još bočna i krmeno."
+		},
+		"towing": {
+			"name": "Tegljač",
+			"note": "Dva jarbolna svjetla u okomici (tri ako je tegalj dulji od 200 m), bočna, krmeno i žuto svjetlo za tegljenje iznad krmenog."
+		},
+		"pilot": {
+			"name": "Peljarski brod u službi",
+			"note": "Bijelo iznad crvenog kružnog. U plovidbi još bočna i krmeno."
+		},
+		"not-under-command": {
+			"name": "Plovilo nesposobno za manevar",
+			"note": "Dva crvena kružna svjetla u okomici. Kad plovi kroz vodu, dodaje bočna i krmeno."
+		},
+		"restricted": {
+			"name": "Plovilo ograničeno u manevriranju",
+			"note": "Crveno, bijelo, crveno kružno u okomici. U plovidbi još jarbolno, bočna i krmeno."
+		},
+		"anchored": {
+			"name": "Usidreno plovilo (do 50 m)",
+			"note": "Jedno bijelo kružno svjetlo na pramcu. Dulje od 50 m ima još jedno niže na krmi."
+		},
+		"aground": {
+			"name": "Nasukano plovilo",
+			"note": "Svjetla usidrenog plovila i dva crvena kružna svjetla u okomici."
+		}
+	}
+}

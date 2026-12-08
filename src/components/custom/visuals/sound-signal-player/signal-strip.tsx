@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	type IScheduledSound,
 	signalLength,
@@ -12,13 +13,6 @@ interface ISignalStripProps {
 
 /** Every strip shares one time scale, so a single short blast still looks short next to a long one. */
 const SCALE_SECONDS = 15;
-
-const LABELS = {
-	short: "kratki",
-	long: "dugi",
-	bell: "zvono",
-	stroke: "udarac zvona",
-} as const;
 
 /** Short blasts stay dots at any width, so they never read as dashes on a wide screen. */
 function blastWidth(sound: IScheduledSound, length: number) {
@@ -35,13 +29,14 @@ function blastWidth(sound: IScheduledSound, length: number) {
 
 /** Dots for short blasts and bars for long ones, placed to scale; the one sounding now lights up. */
 export default function SignalStrip({ sounds, elapsed }: ISignalStripProps) {
+	const t = useTranslations("visuals.sound-signal-player.elements");
 	const length = Math.max(signalLength(sounds), SCALE_SECONDS);
 
 	return (
 		<div
 			className="relative h-7 w-full"
 			role="img"
-			aria-label={sounds.map((sound) => LABELS[sound.element]).join(", ")}
+			aria-label={sounds.map((sound) => t(sound.element)).join(", ")}
 		>
 			<div className="absolute inset-x-0 top-1/2 h-px bg-ink/15" />
 			{sounds.map((sound) => {

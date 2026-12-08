@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import course from "@/content/voditelj-brodice";
 import type { IAreaScore } from "@/features/practice/utils/session-summary";
 import { getArea } from "@/lib/content/course-selectors";
@@ -7,13 +8,15 @@ interface IAreaSplitProps {
 }
 
 export default function AreaSplit({ scores }: IAreaSplitProps) {
+	const t = useTranslations("practice");
+
 	return (
 		<section aria-labelledby="area-split-title" className="mt-8">
 			<h2
 				id="area-split-title"
 				className="font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]"
 			>
-				PO PODRUČJIMA
+				{t("end.byArea")}
 			</h2>
 
 			<ul className="mt-3 space-y-3">

@@ -1,4 +1,5 @@
 import { Repeat } from "lucide-react";
+import { useTranslations } from "use-intl";
 import course from "@/content/voditelj-brodice";
 import { isRecurringLesson } from "@/lib/content/recurring";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,8 @@ export default function RecurringLessonBadge({
 	lessonSlug,
 	size = "normal",
 }: IRecurringLessonBadgeProps) {
+	const t = useTranslations("learn");
+
 	if (!isRecurringLesson(course, lessonSlug)) {
 		return null;
 	}
@@ -31,7 +34,7 @@ export default function RecurringLessonBadge({
 				className={size === "normal" ? "size-3.5" : "size-3"}
 				aria-hidden="true"
 			/>
-			{size === "tiny" ? "Redovito" : "Redovito na ispitu"}
+			{size === "tiny" ? t("recurring.short") : t("recurring.long")}
 		</span>
 	);
 }

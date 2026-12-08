@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useTranslations } from "use-intl";
 import GlassPanel from "@/features/landing/components/glass-panel";
 import { pillars } from "@/features/landing/constants/landing-content";
 import { MUTE, OCEAN } from "@/features/landing/constants/palette";
@@ -9,11 +10,13 @@ interface IPillarsSectionProps {
 }
 
 export default function PillarsSection({ reduce }: IPillarsSectionProps) {
+	const t = useTranslations("landing.pillars");
+
 	return (
 		<section className="relative px-5 py-12 md:px-12">
 			<div className="mx-auto max-w-6xl">
 				<h2 className="max-w-2xl font-serif text-3xl md:text-4xl">
-					Kako te eInstruktor vodi
+					{t("title")}
 				</h2>
 				<div className="mt-8 grid gap-4 md:grid-cols-3">
 					{pillars.map((p) => (
@@ -24,18 +27,20 @@ export default function PillarsSection({ reduce }: IPillarsSectionProps) {
 							{...reveal(reduce)}
 						>
 							<GlassPanel className="h-full">
-								<h3 className="font-serif text-2xl">{p.name}</h3>
+								<h3 className="font-serif text-2xl">
+									{t(`${p.messageKey}.name`)}
+								</h3>
 								<p
 									className="mt-1 text-[0.92rem] font-medium"
 									style={{ color: OCEAN }}
 								>
-									{p.tagline}
+									{t(`${p.messageKey}.tagline`)}
 								</p>
 								<p
 									className="mt-3 text-[0.94rem] leading-relaxed"
 									style={{ color: MUTE }}
 								>
-									{p.detail}
+									{t(`${p.messageKey}.detail`)}
 								</p>
 							</GlassPanel>
 						</motion.div>

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu";
 import LevelChip from "@/components/custom/app-shell/level-chip";
 import BrandMark from "@/components/custom/layout/brand-mark";
@@ -8,6 +9,7 @@ import useHideOnScroll from "@/lib/use-hide-on-scroll";
 /** Phones only: from lg the logo, category and account live in the left rail. It slides away while scrolling down. */
 export default function AppTopBar() {
 	const hidden = useHideOnScroll();
+	const t = useTranslations("common");
 
 	return (
 		<header
@@ -18,7 +20,7 @@ export default function AppTopBar() {
 				<Link
 					to="/"
 					className="flex items-center gap-2 rounded-lg"
-					aria-label="eInstruktor, naslovnica"
+					aria-label={t("homeLinkLabel")}
 				>
 					<BrandMark />
 					<span className="hidden min-[400px]:inline">

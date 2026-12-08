@@ -1,5 +1,6 @@
 import { CircleHelp } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import { isCorrectSelection } from "@/components/custom/question/grade-answer";
 import QuestionView from "@/components/custom/question/question-view";
 import { Button } from "@/components/ui/button";
@@ -35,6 +36,7 @@ export default function CheckBlock({
 	sessionId,
 }: ICheckBlockProps) {
 	const { progress, ready, update } = useProgress();
+	const t = useTranslations("learn");
 	// Set once the learner answers or asks to answer again; until then the saved answer is shown.
 	const [answer, setAnswer] = useState<{
 		selected: string[];
@@ -73,12 +75,12 @@ export default function CheckBlock({
 
 	return (
 		<section
-			aria-label="Pitanje za provjeru"
+			aria-label={t("blocks.check")}
 			className="rounded-[0.9rem] border-2 border-ink/12 bg-[#f4f9ff] p-4 dark:bg-card dark:border-white/20"
 		>
 			<p className="mb-3 flex items-center gap-2 font-mono text-[0.74rem] font-semibold tracking-[0.16em] text-ocean dark:text-[#4cc2ff]">
 				<CircleHelp className="size-4" aria-hidden="true" />
-				PROVJERI SE
+				{t("check.heading")}
 			</p>
 
 			<QuestionView
@@ -98,7 +100,7 @@ export default function CheckBlock({
 					onClick={() => setAnswer({ selected: [], revealed: false })}
 					className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold sm:w-auto sm:px-8"
 				>
-					Odgovori ponovno
+					{t("check.again")}
 				</Button>
 			) : (
 				<Button
@@ -107,7 +109,7 @@ export default function CheckBlock({
 					disabled={selected.length === 0}
 					className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold sm:w-auto sm:px-8"
 				>
-					Provjeri
+					{t("check.submit")}
 				</Button>
 			)}
 		</section>

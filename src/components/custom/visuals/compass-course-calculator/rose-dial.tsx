@@ -4,7 +4,7 @@ import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
 interface INorthArrow {
-	label: string;
+	id: "true" | "magnetic" | "compass";
 	/** Degrees from true north. */
 	offset: number;
 	color: string;
@@ -120,7 +120,7 @@ export default function RoseDial({
 				const [x, y] = polar(north.offset, 92);
 
 				return (
-					<g key={north.label}>
+					<g key={north.id}>
 						<line
 							x1={C}
 							y1={C}

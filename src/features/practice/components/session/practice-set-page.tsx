@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import course from "@/content/voditelj-brodice";
 import { SUBJECT_LABELS } from "@/content/voditelj-brodice/subjects";
 import FrozenPracticeSet from "@/features/practice/components/session/frozen-practice-set";
@@ -19,7 +20,10 @@ interface IPracticeSetPageProps {
 	onLengthTen: () => void;
 }
 
-function setTitle(search: IPracticeSearch): string {
+function setTitle(
+	search: IPracticeSearch,
+	t: ReturnType<typeof useTranslations<"practice">>,
+): string {
 	const lesson = search.lesson ? getLesson(course, search.lesson) : undefined;
 	const area = search.area ? getArea(course, search.area) : undefined;
 
@@ -35,7 +39,7 @@ function setTitle(search: IPracticeSearch): string {
 		return SUBJECT_LABELS[search.subject];
 	}
 
-	return PRACTICE_MODE_INFO[search.mode].title;
+	return t(`modes.${PRACTICE_MODE_INFO[search.mode].messageKey}.title`);
 }
 
 /** Waits for the stored progress, because wrong, weak, flagged and due sets are built from it. */
@@ -44,9 +48,10 @@ export default function PracticeSetPage({
 	onLengthTen,
 }: IPracticeSetPageProps) {
 	const { ready } = useProgress();
+	const t = useTranslations("practice");
 	const [run, setRun] = useState(0);
 	const [exclusions, setExclusions] = useState<IPracticeExclusions>({});
-	const title = setTitle(search);
+	const title = setTitle(search, t);
 
 	function handleAgain(answers: ISessionAnswer[]) {
 		setExclusions(againExclusions(search.mode, answers));
@@ -59,7 +64,7 @@ export default function PracticeSetPage({
 			<SessionTopBar
 				title={title}
 				closeTo="/vjezba"
-				closeLabel="Zatvori seriju"
+				closeLabel={t("set.close")}
 				position={null}
 			/>
 		);

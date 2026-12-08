@@ -1,0 +1,63 @@
+{
+	"shapes": {
+		"ball": "kugla",
+		"cone-up": "stožac vrhom gore",
+		"cone-down": "stožac vrhom dolje",
+		"diamond": "dvostruki stožac spojen bazama",
+		"hourglass": "dvostruki stožac spojen vrhovima",
+		"cylinder": "valjak"
+	},
+	"states": {
+		"anchored": {
+			"name": "Usidreno plovilo",
+			"note": "Jedna crna kugla na pramčanom dijelu, gdje se najbolje vidi."
+		},
+		"not-under-command": {
+			"name": "Nesposobno za manevar",
+			"note": "Dvije kugle u okomici, kao dva crvena svjetla noću."
+		},
+		"aground": {
+			"name": "Nasukano plovilo",
+			"note": "Tri kugle u okomici."
+		},
+		"restricted-manoeuvrability": {
+			"name": "Ograničeno u manevriranju",
+			"note": "Kugla, dvostruki stožac spojen bazama, kugla. Noću crveno, bijelo, crveno."
+		},
+		"constrained-by-draught": {
+			"name": "Ograničeno gazom",
+			"note": "Jedan valjak."
+		},
+		"fishing": {
+			"name": "Ribarsko plovilo u ribolovu",
+			"note": "Dva stošca spojena vrhovima. Plovilo kraće od 20 m smije umjesto toga pokazati košaru."
+		},
+		"motor-sailing": {
+			"name": "Jedrilica na jedra i motor",
+			"note": "Stožac vrhom dolje, na pramcu. Po pravilima je to motorno plovilo."
+		},
+		"towing": {
+			"name": "Tegljač, tegalj dulji od 200 m",
+			"note": "Dvostruki stožac spojen bazama, na tegljaču i na tegljenom objektu."
+		}
+	},
+	"hiddenMastLabel": "Dnevni znak na jarbolu",
+	"quizMastLabel": "Dnevni znak: {shapes}",
+	"stateMastLabel": "{name}: {shapes}",
+	"quizPrompt": "Što javlja plovilo s ovim dnevnim znakom?",
+	"stateGroup": "Stanje plovila",
+	"explanation": "Dnevni znakovi su crni i nose se danju, kad se svjetla ne vide.",
+	"builder": {
+		"mastLabel": "Na užetu: {shapes}",
+		"nothing": "ništa",
+		"prompt": "Složi dnevni znak: <b>{name}</b>",
+		"add": "Dodaj: {shape}",
+		"undo": "Makni zadnji",
+		"clear": "Očisti",
+		"check": "Provjeri",
+		"correct": "Točno.",
+		"incorrect": "Nije još.",
+		"hint": "Pogledaj redoslijed odozgo prema dolje i broj znakova.",
+		"next": "Sljedeći znak"
+	}
+}

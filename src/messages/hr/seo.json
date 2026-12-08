@@ -1,0 +1,79 @@
+{
+	"shareImageAlt": "eInstruktor: besplatna priprema za ispit za voditelja brodice",
+	"landing": {
+		"title": "Besplatna priprema za ispit za voditelja brodice",
+		"description": "Kratke vizualne lekcije, pitanja po područjima i probni ispit za voditelja brodice kategorije A i B. Besplatno i bez registracije."
+	},
+	"home": {
+		"title": "Početna",
+		"description": "Tvoja priprema za ispit za voditelja brodice: sljedeća lekcija, današnji cilj i spremnost po predmetima."
+	},
+	"account": {
+		"title": "Račun",
+		"description": "Tvoj račun, kategorija, datum ispita, odjava i brisanje."
+	},
+	"progress": {
+		"title": "Napredak",
+		"description": "Spremnost po predmetima, točnost i dani učenja."
+	},
+	"learn": {
+		"title": "Lekcije za voditelja brodice",
+		"description": "Kratke vizualne lekcije za ispit za voditelja brodice A i B: plovne oznake, svjetla, izbjegavanje sudara, meteorologija, VHF radio i više."
+	},
+	"area": {
+		"title": "{area}: lekcije",
+		"fallbackTitle": "Lekcije",
+		"fallbackDescription": "Lekcije za ispit za voditelja brodice."
+	},
+	"lesson": {
+		"fallbackTitle": "Lekcija",
+		"fallbackDescription": "Lekcija za ispit za voditelja brodice."
+	},
+	"exam": {
+		"title": "Probni ispit",
+		"description": "Probni ispit za voditelja brodice kategorije A i B, s vremenom ili bez njega, s rezultatom po predmetima."
+	},
+	"examRunner": {
+		"title": "Probni ispit u tijeku",
+		"description": "Probni ispit za voditelja brodice."
+	},
+	"examResult": {
+		"title": "Rezultat probnog ispita",
+		"description": "Rezultat probnog ispita po predmetima i pregled pogrešaka."
+	},
+	"examHistory": {
+		"title": "Povijest probnih ispita",
+		"description": "Svi tvoji probni ispiti s rezultatom po predmetima."
+	},
+	"practice": {
+		"title": "Vježba",
+		"description": "Pitanja po područjima, pogrešni odgovori, slaba područja i usmeni ispit."
+	},
+	"practiceSet": {
+		"title": "Serija pitanja",
+		"description": "Serija pitanja za ispit za voditelja brodice."
+	},
+	"oral": {
+		"title": "Usmeni ispit",
+		"description": "Kartice s pitanjima usmenog ispita za voditelja brodice, po predmetima."
+	},
+	"oralDeck": {
+		"fallbackTitle": "Usmeni ispit",
+		"description": "Kartice za usmeni ispit za voditelja brodice."
+	},
+	"offline": {
+		"title": "Nema internetske veze",
+		"description": "Stranica koju aplikacija prikazuje bez interneta."
+	},
+	"privacy": {
+		"title": "Privatnost",
+		"description": "Što eInstruktor sprema u tvom pregledniku, što s Google prijavom u bazi podataka i kako obrisati račun."
+	},
+	"terms": {
+		"title": "Uvjeti korištenja",
+		"description": "eInstruktor je besplatno pomagalo za učenje: procjena spremnosti nije jamstvo, a službeni izvori uvijek imaju prednost."
+	},
+	"visuals": {
+		"title": "Vizuali"
+	}
+}

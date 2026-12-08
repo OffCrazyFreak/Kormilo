@@ -1,7 +1,8 @@
+import { useTranslations } from "use-intl";
 import {
-	CALL_SCRIPTS,
 	type CallId,
-	DEFAULT_FIELDS,
+	callSteps,
+	defaultFields,
 } from "@/components/custom/visuals/vhf-radio-call/call-scripts";
 
 /** The three levels of the ladder, most urgent first. */
@@ -23,38 +24,29 @@ interface ISignalLevel {
 	color: string;
 }
 
-const MEANINGS: Record<SignalId, string> = {
-	mayday: "Pogibelj: neposredna životna opasnost",
-	"pan-pan": "Žurnost: ozbiljan problem, ali bez neposredne opasnosti za život",
-	securite: "Sigurnost: upozorenje drugima",
-};
-
-const CHANNELS: Record<SignalId, string> = {
-	mayday: "Kanal 16, puna snaga (25 W), svim postajama.",
-	"pan-pan": "Kanal 16, pa radni kanal kad se netko javi.",
-	securite: "Najava na kanalu 16, obavijest na radnom kanalu.",
-};
-
 const COLORS: Record<SignalId, string> = {
 	mayday: "#e0322b",
 	"pan-pan": "#ffb43c",
 	securite: "#2f6fe4",
 };
 
-function buildLevel(id: SignalId): ISignalLevel {
-	const script = CALL_SCRIPTS[id];
+export function useSignalLevels(): Record<SignalId, ISignalLevel> {
+	const t = useTranslations("visuals.pan-pan-scenarios");
+	const radio = useTranslations("visuals.vhf-radio-call");
+
+	function buildLevel(id: SignalId): ISignalLevel {
+		return {
+			name: radio(`calls.${id}.name`),
+			meaning: t(`meanings.${id}`),
+			channel: t(`channels.${id}`),
+			opening: callSteps(id, defaultFields(id, radio), radio)[0]?.line ?? "",
+			color: COLORS[id],
+		};
+	}
 
 	return {
-		name: script.name,
-		meaning: MEANINGS[id],
-		channel: CHANNELS[id],
-		opening: script.steps(DEFAULT_FIELDS[id])[0]?.line ?? "",
-		color: COLORS[id],
+		mayday: buildLevel("mayday"),
+		"pan-pan": buildLevel("pan-pan"),
+		securite: buildLevel("securite"),
 	};
 }
-
-export const SIGNAL_LEVELS: Record<SignalId, ISignalLevel> = {
-	mayday: buildLevel("mayday"),
-	"pan-pan": buildLevel("pan-pan"),
-	securite: buildLevel("securite"),
-};

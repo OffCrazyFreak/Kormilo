@@ -1,0 +1,44 @@
+{
+	"pickerLabel": "Primjer",
+	"play": "Pokreni",
+	"replay": "Ponovi",
+	"legend": "Isprekidana crta je put. Narančasti krug: plovilo koje se uklanja.",
+	"rules": {
+		"title": "Provjeri redom",
+		"size": "Ti si do 20 m, a u igri je veće plovilo? Sklanjaš se, čak i kad izlaziš (čl. 46. st. 1).",
+		"direction": "Inače plovilo koje ulazi ne smije ometati ono koje izlazi (čl. 46. st. 2).",
+		"source": "Oba pravila su iz Pravilnika o sigurnosti pomorske plovidbe, ne iz COLREG-a."
+	},
+	"scene": {
+		"hiddenLabel": "Ulaz u luku s polukrugom od 1 NM i dva plovila u blizini ulaza.",
+		"label": "Ulaz u luku s polukrugom od 1 NM. {title}. {explanation} Pravilo je iz hrvatskog propisa, ne iz COLREG-a.",
+		"source": "Hrvatski propis (NN 52/25, čl. 46.), ne COLREG",
+		"harbour": "luka",
+		"entrance": "ulaz",
+		"radius": "1 NM"
+	},
+	"roles": {
+		"giveWay": "uklanja se",
+		"standOn": "ima prednost"
+	},
+	"vessels": {
+		"boat": "Brodica 8 m",
+		"ship": "Veći brod",
+		"boatA": "Brodica A 8 m",
+		"boatB": "Brodica B 8 m"
+	},
+	"scenarios": {
+		"larger-vessel": {
+			"button": "Veće plovilo",
+			"title": "Brodica do 20 m i veće plovilo",
+			"explanation": "Tvoja brodica od 8 m izlazi iz luke, a veliki trajekt ulazi. Blizu ulaza se sklanjaš većem, iako ti izlaziš. Isto vrijedi i kad ti ulaziš, a on izlazi.",
+			"rule": "Čl. 46. st. 1: do 20 m se sklanjaš većem u luci i u polukrugu od 1 NM od ulaza."
+		},
+		"both-small": {
+			"button": "Dvije brodice",
+			"title": "Dvije brodice od po 8 m",
+			"explanation": "Nijedna nije veća, pa pravilo o veličini ne vrijedi. Brodica koja izlazi ima prednost, a ona koja ulazi ne smije je ometati: pričeka sa strane.",
+			"rule": "Čl. 46. st. 2: plovila koja ulaze ne smiju ometati ona koja izlaze."
+		}
+	}
+}

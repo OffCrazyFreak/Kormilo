@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useFormatter, useTranslations } from "use-intl";
 import {
 	WIND_IDS,
 	WINDS,
@@ -28,13 +29,20 @@ export default function AdriaticMap({
 	onSelect,
 }: IAdriaticMapProps) {
 	const clipId = useId();
+	const t = useTranslations("visuals.adriatic-winds");
+	const format = useFormatter();
+	const names = selected.map((id) => t(`names.${id}`));
 
 	return (
 		<svg
 			viewBox="0 0 320 300"
 			className="block w-full"
 			role="img"
-			aria-label={`Ruža vjetrova na Jadranu${selected.length && !hideNames ? `: ${selected.map((id) => WINDS[id].name).join(" i ")}` : ""}`}
+			aria-label={
+				selected.length && !hideNames
+					? t("map.labelWithWinds", { winds: format.list(names) })
+					: t("map.label")
+			}
 		>
 			<defs>
 				<clipPath id={clipId}>
@@ -79,10 +87,10 @@ export default function AdriaticMap({
 				fontFamily="var(--font-serif)"
 			>
 				<text x="246" y="124">
-					Hrvatska
+					{t("map.croatia")}
 				</text>
 				<text x="40" y="200">
-					Italija
+					{t("map.italy")}
 				</text>
 			</g>
 
@@ -125,7 +133,9 @@ export default function AdriaticMap({
 							fontWeight={active ? 700 : 500}
 							fill={PALETTE.navy}
 						>
-							{hideNames ? wind.direction : `${wind.name} ${wind.direction}`}
+							{hideNames
+								? wind.direction
+								: `${t(`names.${id}`)} ${wind.direction}`}
 						</text>
 					</g>
 				);

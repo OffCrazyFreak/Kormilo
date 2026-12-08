@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Flag, X } from "lucide-react";
+import { useTranslations } from "use-intl";
 import TopBarIconButton from "@/components/custom/layout/top-bar-icon-button";
 import {
 	Tooltip,
@@ -29,9 +30,11 @@ export default function SessionTopBar({
 	closeLabel,
 	onClose,
 	position,
-	itemLabel = "Pitanje",
+	itemLabel,
 	flag,
 }: ISessionTopBarProps) {
+	const t = useTranslations("practice");
+
 	return (
 		<header className="sticky top-0 z-40 border-b border-border bg-background/92 pt-[env(safe-area-inset-top)] backdrop-blur-md">
 			<div className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-2 sm:px-4">
@@ -66,7 +69,9 @@ export default function SessionTopBar({
 
 				{position && (
 					<p className="shrink-0 font-mono text-[0.9rem] tabular-nums">
-						<span className="sr-only">{itemLabel} </span>
+						<span className="sr-only">
+							{itemLabel ?? t("set.questionItem")}{" "}
+						</span>
 						{position.current} / {position.total}
 					</p>
 				)}
@@ -78,7 +83,7 @@ export default function SessionTopBar({
 								type="button"
 								onClick={flag.onToggle}
 								aria-pressed={flag.flagged}
-								aria-label="Označi za kasnije"
+								aria-label={t("set.flag")}
 							>
 								<Flag
 									className={cn(
@@ -93,7 +98,7 @@ export default function SessionTopBar({
 							</TopBarIconButton>
 						</TooltipTrigger>
 						<TooltipContent>
-							{flag.flagged ? "Označeno za kasnije" : "Označi za kasnije"}
+							{flag.flagged ? t("set.flagged") : t("set.flag")}
 						</TooltipContent>
 					</Tooltip>
 				)}
@@ -102,7 +107,7 @@ export default function SessionTopBar({
 			{position && (
 				<div
 					role="progressbar"
-					aria-label="Napredak serije"
+					aria-label={t("set.progress")}
 					aria-valuemin={0}
 					aria-valuemax={position.total}
 					aria-valuenow={position.current - 1}

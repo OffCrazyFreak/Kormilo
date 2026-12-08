@@ -39,26 +39,7 @@ export function channelKind(channel: number): ChannelKind {
 	return isDuplex(channel) ? "duplex" : "simplex";
 }
 
-/** One or two sentences for the card under the strip; wording follows the lesson "Kanali i služba bdijenja". */
-export function channelInfo(channel: number): string {
-	const kind = channelKind(channel);
-
-	if (kind === "distress") {
-		return "Kanal 16 (156,8 MHz): pogibelj, sigurnost i pozivanje. Simpleks je, pa govori jedan pa drugi.";
-	}
-
-	if (kind === "dsc") {
-		return "Kanal 70: samo za digitalno pozivanje (DSC). Nije za govor.";
-	}
-
-	const base =
-		kind === "duplex"
-			? `Kanal ${channel}: dupleks. Dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom.`
-			: `Kanal ${channel}: simpleks. Slanje i prijem su na istoj frekvenciji, govori jedan pa drugi. Veza brod-brod je uvijek simpleks.`;
-
-	if (channel === 27 || channel === 28) {
-		return `${base} Ima od 2019. i simpleks inačicu ${1000 + channel} za govor.`;
-	}
-
-	return base;
+/** The separate simplex channel for voice that a duplex channel also has, if it has one. */
+export function simplexVariant(channel: number): number | undefined {
+	return channel === 27 || channel === 28 ? 1000 + channel : undefined;
 }

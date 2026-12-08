@@ -2,12 +2,6 @@ export const CURRENT_SIDES = ["pramac", "krma", "bok"] as const;
 
 export type CurrentSide = (typeof CURRENT_SIDES)[number];
 
-export const CURRENT_SIDE_LABELS: Record<CurrentSide, string> = {
-	pramac: "U pramac",
-	krma: "U krmu",
-	bok: "S desnog boka",
-};
-
 /** Log speed starts at 4 kn so a 3 kn bow current never pushes the boat backwards over ground. */
 export const LOG_RANGE = { min: 4, max: 10, step: 1 };
 export const CURRENT_RANGE = { min: 1, max: 3, step: 1 };
@@ -55,8 +49,4 @@ function currentVector(speed: number, side: CurrentSide): IVector {
 
 	// From the starboard beam the water flows to port, so the boat drifts left.
 	return { x: -speed, y: 0 };
-}
-
-export function formatKnots(value: number): string {
-	return `${value.toLocaleString("hr-HR", { maximumFractionDigits: 1 })} čv`;
 }

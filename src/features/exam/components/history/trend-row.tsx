@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import { totalQuestions } from "@/features/exam/utils/stored-subject-scores";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
@@ -17,9 +18,12 @@ function share(session: IExamSession): number {
 
 /** The last ten results as bars, oldest on the left, so the direction reads at a glance. */
 export default function TrendRow({ sessions }: ITrendRowProps) {
+	const t = useTranslations("exam.history");
 	const recent = sessions.slice(0, TREND_LENGTH).reverse();
 	const summary = recent
-		.map((session) => `${Math.round(share(session) * 100)} %`)
+		.map((session) =>
+			t("trend.percent", { value: Math.round(share(session) * 100) }),
+		)
 		.join(", ");
 
 	return (
@@ -29,14 +33,14 @@ export default function TrendRow({ sessions }: ITrendRowProps) {
 		>
 			<div className="flex items-baseline justify-between gap-3">
 				<h2 id="trend-title" className="font-serif text-xl">
-					Kretanje
+					{t("trend.heading")}
 				</h2>
 				<span className="text-[0.82rem] text-muted-foreground">
-					Zadnjih {recent.length}, starije lijevo
+					{t("trend.range", { count: recent.length })}
 				</span>
 			</div>
 
-			<p className="sr-only">Točnost od starijeg prema novijem: {summary}.</p>
+			<p className="sr-only">{t("trend.summary", { values: summary })}</p>
 
 			<div aria-hidden="true" className="mt-4 flex h-24 items-end gap-2">
 				{recent.map((session) => (
@@ -74,11 +78,11 @@ export default function TrendRow({ sessions }: ITrendRowProps) {
 			>
 				<span className="inline-flex items-center gap-2">
 					<span className="size-2.5 rounded-[0.2rem] bg-[#0a63b0] dark:bg-[#4cc2ff]" />
-					Položeno
+					{t("passed")}
 				</span>
 				<span className="inline-flex items-center gap-2">
 					<span className="size-2.5 rounded-[0.2rem] bg-[#0a63b0]/35 dark:bg-[#4cc2ff]/35" />
-					Nije položeno
+					{t("failed")}
 				</span>
 			</div>
 		</section>

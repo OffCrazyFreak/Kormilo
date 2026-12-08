@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import CardinalQuiz from "@/components/custom/visuals/cardinal-quadrant/cardinal-quiz";
 import QuadrantChart from "@/components/custom/visuals/cardinal-quadrant/quadrant-chart";
 import {
@@ -42,6 +43,8 @@ export default function CardinalQuadrant({
 	hideAnswer = false,
 }: ICardinalQuadrantProps) {
 	const [quadrant, setQuadrant] = useState<Quadrant>(mark);
+	const t = useTranslations("visuals.cardinal-quadrant");
+	const tMarks = useTranslations("visuals.shared-buoy.marks");
 
 	if (hideAnswer) {
 		return (
@@ -61,16 +64,13 @@ export default function CardinalQuadrant({
 
 	return (
 		<div className="space-y-4">
-			<p className="text-[0.92rem] leading-relaxed">
-				Povuci brodicu oko opasnosti ili odaberi kvadrant. Kardinalna oznaka
-				stoji u kvadrantu sigurne vode, a prolaziš sa strane po kojoj se zove.
-			</p>
+			<p className="text-[0.92rem] leading-relaxed">{t("intro")}</p>
 
 			<OptionButtons
-				label="Kvadrant"
+				label={t("quadrantGroup")}
 				options={QUADRANTS.map((option) => ({
 					value: option,
-					label: MARKS[QUADRANT_MARK[option]].name,
+					label: tMarks(`${QUADRANT_MARK[option]}.name`),
 				}))}
 				value={quadrant}
 				onChange={setQuadrant}
@@ -83,15 +83,17 @@ export default function CardinalQuadrant({
 					<MarkScene key={quadrant} mark={selected} />
 
 					<StatusBox className="text-[0.9rem] leading-relaxed">
-						<p className="font-serif text-lg">{selected.name}</p>
+						<p className="font-serif text-lg">
+							{tMarks(`${selected.id}.name`)}
+						</p>
 						<p>
-							{selected.colorText}; {selected.topmarkText}.
+							{t("markSummary", {
+								color: tMarks(`${selected.id}.color`),
+								topmark: tMarks(`${selected.id}.topmark`),
+							})}
 						</p>
-						<p className="font-semibold">{selected.pass}</p>
-						<p className="mt-3 text-ink/75">
-							Bljeskovi su kao brojke na satu: istok 3, jug 6 i jedan dugi,
-							zapad 9, a sjever svijetli bez prekida.
-						</p>
+						<p className="font-semibold">{tMarks(`${selected.id}.pass`)}</p>
+						<p className="mt-3 text-ink/75">{t("flashNote")}</p>
 					</StatusBox>
 				</div>
 			</div>

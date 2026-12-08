@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import type {
 	Gear,
 	ISwing,
@@ -28,6 +29,7 @@ export default function BoatScene({
 	arrowId,
 	flowArrowId,
 }: IBoatSceneProps) {
+	const t = useTranslations("visuals.propeller-walk.scene");
 	const angle = swing?.angle ?? 0;
 	const rudderAngle = rudder === "desno" ? -28 : rudder === "lijevo" ? 28 : 0;
 	const ahead = gear === "naprijed";
@@ -106,7 +108,7 @@ export default function BoatScene({
 					fontWeight="600"
 					fill={PALETTE.ocean}
 				>
-					{gear}
+					{t(`gears.${gear}`)}
 				</text>
 
 				{swing?.stern && (
@@ -115,7 +117,7 @@ export default function BoatScene({
 						y={234}
 						edge={34}
 						strength={swing.strength}
-						label="krma"
+						label={t("stern")}
 						arrowId={arrowId}
 					/>
 				)}
@@ -125,7 +127,7 @@ export default function BoatScene({
 						y={80}
 						edge={30}
 						strength={swing.strength}
-						label="pramac"
+						label={t("bow")}
 						arrowId={arrowId}
 					/>
 				)}
@@ -139,7 +141,7 @@ export default function BoatScene({
 				transform="rotate(-90 10 150)"
 				textAnchor="middle"
 			>
-				lijevo
+				{t("port")}
 			</text>
 			<text
 				x={222}
@@ -149,7 +151,7 @@ export default function BoatScene({
 				transform="rotate(90 222 150)"
 				textAnchor="middle"
 			>
-				desno
+				{t("starboard")}
 			</text>
 		</g>
 	);

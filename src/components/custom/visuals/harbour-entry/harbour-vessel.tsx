@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
@@ -25,6 +26,7 @@ export default function HarbourVessel({
 	named,
 	layer,
 }: IHarbourVesselProps) {
+	const t = useTranslations("visuals.harbour-entry.roles");
 	// The long hull blocks the harbour mouth, so its label goes beside it instead of below.
 	const labelX = large ? x + 60 : x;
 	const labelY = large ? y - 4 : y + 32;
@@ -78,7 +80,7 @@ export default function HarbourVessel({
 					y={labelY + 12}
 					fill={role === "give-way" ? "#b46a00" : "#0b7a43"}
 				>
-					{role === "give-way" ? "uklanja se" : "ima prednost"}
+					{role === "give-way" ? t("giveWay") : t("standOn")}
 				</text>
 			)}
 		</g>

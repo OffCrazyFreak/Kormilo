@@ -1,0 +1,71 @@
+{
+	"question": "Koji signal šalješ?",
+	"progress": "Scenarij {number} od {total}",
+	"score": "Točno: {right} od {total}",
+	"next": "Sljedeći scenarij",
+	"feedback": {
+		"correct": "Točno.",
+		"incorrect": "Nije. Točno je: {answer}.",
+		"opening": "Poziv počinje: \"{opening}\" {channel}"
+	},
+	"meanings": {
+		"mayday": "Pogibelj: neposredna životna opasnost",
+		"pan-pan": "Žurnost: ozbiljan problem, ali bez neposredne opasnosti za život",
+		"securite": "Sigurnost: upozorenje drugima"
+	},
+	"channels": {
+		"mayday": "Kanal 16, puna snaga (25 W), svim postajama.",
+		"pan-pan": "Kanal 16, pa radni kanal kad se netko javi.",
+		"securite": "Najava na kanalu 16, obavijest na radnom kanalu."
+	},
+	"scenarios": {
+		"fire": {
+			"text": "Požar se širi po brodici i spremaš se napustiti je.",
+			"reason": "Požar koji se širi i napuštanje plovila su neposredna životna opasnost."
+		},
+		"flooding": {
+			"text": "More prodire u brodicu.",
+			"reason": "Prodor mora ugrožava plovilo i ljude, to je neposredna opasnost."
+		},
+		"man-overboard": {
+			"text": "Osoba je pala u more.",
+			"reason": "Osoba u moru je u neposrednoj životnoj opasnosti, pa je to MAYDAY."
+		},
+		"rudder": {
+			"text": "Kormilo ti je otpalo, ali je brodica stabilna i nitko nije ozlijeđen.",
+			"reason": "Gubitak kormila je ozbiljan problem za koji trebaš pomoć, ali ljudi nisu u neposrednoj životnoj opasnosti."
+		},
+		"propeller": {
+			"text": "Vijak ti je otpao, ali je brodica stabilna i nitko nije ozlijeđen.",
+			"reason": "Gubitak vijka je ozbiljan problem, ali nitko nije u neposrednoj životnoj opasnosti."
+		},
+		"engine": {
+			"text": "Motor ti se pokvario, a brodica je usidrena na sigurnom.",
+			"reason": "Kvar motora na sigurnom je ozbiljan problem, ali nema neposredne opasnosti za život."
+		},
+		"minor-fire": {
+			"text": "Na brodici je manji požar.",
+			"reason": "Manji požar je žurnost. Požar koji se širi ili ga ne možeš ugasiti bio bi MAYDAY."
+		},
+		"medico": {
+			"text": "Član posade ima jaku bol u prsima i otežano disanje. Pri svijesti je, a treba ti liječnički savjet.",
+			"reason": "Teška bolest je žurnost. Uz PAN PAN dodaš MEDICO i opišeš osobu i stanje."
+		},
+		"log": {
+			"text": "Vidiš plutajući balvan u plovnom putu.",
+			"reason": "Balvan je opasnost za druge, ali nitko nije u nevolji. To je upozorenje."
+		},
+		"buoy": {
+			"text": "Vidiš otkinutu plutaču koja pluta u plovnom putu.",
+			"reason": "Predmet koji pluta je opasnost za druge, ali nitko nije u nevolji. To je upozorenje za sigurnost plovidbe."
+		},
+		"loose-boat": {
+			"text": "Vidiš odvezanu brodicu u kanalu.",
+			"reason": "Odvezana brodica je opasnost za druge, pa je to upozorenje."
+		},
+		"storm": {
+			"text": "Stiže nevrijeme jače od prognoze.",
+			"reason": "Nevrijeme jače od prognoze je upozorenje drugima."
+		}
+	}
+}

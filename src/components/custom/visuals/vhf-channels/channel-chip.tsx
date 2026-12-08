@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	type ChannelKind,
 	channelKind,
@@ -22,11 +23,13 @@ export default function ChannelChip({
 	selected,
 	onSelect,
 }: IChannelChipProps) {
+	const t = useTranslations("visuals.vhf-channels");
+
 	return (
 		<button
 			type="button"
 			aria-pressed={selected}
-			aria-label={`Kanal ${channel}`}
+			aria-label={t("chipLabel", { channel })}
 			onClick={() => onSelect(channel)}
 			className={cn(
 				"min-h-11 min-w-0 rounded-lg border font-mono text-[0.8rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",

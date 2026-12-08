@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	type ReadinessSubjectId,
 	SUBJECT_LABELS,
@@ -6,7 +7,6 @@ import {
 	type ISubjectReadiness,
 	MIN_ANSWERS,
 	READY_ACCURACY,
-	type ReadinessLabel,
 } from "@/lib/progress/readiness";
 import { cn } from "@/lib/utils";
 
@@ -15,18 +15,12 @@ interface ISubjectRowProps {
 	weakest: boolean;
 }
 
-export const LABEL_TEXT: Record<ReadinessLabel, string> = {
-	"premalo-podataka": "Premalo podataka",
-	"za-pocetak": "Za početak",
-	"na-dobrom-putu": "Na dobrom putu",
-	spreman: "Spremno",
-};
-
 function subjectLabel(id: string): string {
 	return SUBJECT_LABELS[id as ReadinessSubjectId] ?? id;
 }
 
 export default function SubjectRow({ subject, weakest }: ISubjectRowProps) {
+	const t = useTranslations("readiness");
 	const measured =
 		subject.label !== "premalo-podataka" && subject.accuracy !== null;
 
@@ -43,7 +37,9 @@ export default function SubjectRow({ subject, weakest }: ISubjectRowProps) {
 				</span>
 				<span className="shrink-0 text-[0.82rem] text-muted-foreground">
 					{measured
-						? `${Math.round((subject.accuracy ?? 0) * 100)} %`
+						? t("accuracy", {
+								percent: Math.round((subject.accuracy ?? 0) * 100),
+							})
 						: `${subject.answered}/${MIN_ANSWERS}`}
 				</span>
 			</div>
@@ -57,7 +53,7 @@ export default function SubjectRow({ subject, weakest }: ISubjectRowProps) {
 				)}
 				<span
 					aria-hidden="true"
-					title="Cilj za Spremno"
+					title={t("target")}
 					className="absolute -top-1 h-4 w-0.5 rounded-full bg-brand/50 dark:bg-white/50"
 					style={{ left: `${READY_ACCURACY * 100}%` }}
 				/>
@@ -66,10 +62,10 @@ export default function SubjectRow({ subject, weakest }: ISubjectRowProps) {
 			<p className="mt-2 text-[0.8rem] text-muted-foreground">
 				{weakest && (
 					<span className="font-semibold text-[#a35f00] dark:text-[#ffd48a]">
-						Najslabije.{" "}
+						{t("weakest")}{" "}
 					</span>
 				)}
-				{LABEL_TEXT[subject.label]}
+				{t(`label.${subject.label}`)}
 			</p>
 		</li>
 	);

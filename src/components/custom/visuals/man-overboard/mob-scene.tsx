@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import BuoyMark from "@/components/custom/visuals/man-overboard/buoy-mark";
 import FallMark from "@/components/custom/visuals/man-overboard/fall-mark";
 import {
@@ -29,6 +30,7 @@ export default function MobScene({
 	label,
 	showLabels,
 }: IMobSceneProps) {
+	const t = useTranslations("visuals.man-overboard.scene");
 	const track = trackFor(side).slice(0, step.trackEnd + 1);
 	const { boat, person } = step;
 	const fall = fallPointFor(side);
@@ -110,7 +112,7 @@ export default function MobScene({
 						opacity="0.9"
 					/>
 					<text x={boat.x} y={boat.y + 35} fill={PALETTE.navy}>
-						motor stoji
+						{t("engineStopped")}
 					</text>
 				</g>
 			)}

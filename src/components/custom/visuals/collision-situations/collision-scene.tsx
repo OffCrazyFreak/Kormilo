@@ -1,5 +1,6 @@
 import { useAnimationFrame, useInView } from "motion/react";
 import { useId, useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	classifySituation,
 	type IVesselState,
@@ -72,9 +73,10 @@ export default function CollisionScene({
 	scenario,
 	hideAnswer = false,
 }: ICollisionSceneProps) {
+	const t = useTranslations("visuals.collision-situations");
 	const arrowId = useId();
 	const [playing, setPlaying] = useAutoplay();
-	const [t, setT] = useState(0);
+	const [progress, setProgress] = useState(0);
 	const verdict = classifySituation(
 		scenario.own,
 		scenario.other,
@@ -89,7 +91,7 @@ export default function CollisionScene({
 
 	useAnimationFrame((_, delta) => {
 		if (playing && onScreen) {
-			setT((previous) => (previous + delta / 1000 / LOOP_SECONDS) % 1);
+			setProgress((previous) => (previous + delta / 1000 / LOOP_SECONDS) % 1);
 		}
 	});
 
@@ -101,8 +103,11 @@ export default function CollisionScene({
 				role="img"
 				aria-label={
 					hideAnswer
-						? "Dva plovila na kursevima koji se sijeku"
-						: `${scenario.title}. ${scenario.explanation}`
+						? t("scene.hiddenLabel")
+						: t("scene.label", {
+								title: t(`titles.${scenario.id}`),
+								explanation: t(`explanations.${scenario.explanationId}`),
+							})
 				}
 			>
 				<defs>
@@ -131,7 +136,7 @@ export default function CollisionScene({
 						fontSize="10"
 						fill={PALETTE.navy}
 					>
-						vjetar
+						{t("scene.wind")}
 					</text>
 				)}
 
@@ -155,14 +160,14 @@ export default function CollisionScene({
 				/>
 
 				<VesselMarker
-					vessel={positionAt(scenario.other, otherSpeed, t, otherTurns)}
-					label="drugo plovilo"
+					vessel={positionAt(scenario.other, otherSpeed, progress, otherTurns)}
+					label={t("scene.otherVessel")}
 					role={hideAnswer ? null : otherTurns ? "give-way" : "stand-on"}
 					own={false}
 				/>
 				<VesselMarker
-					vessel={positionAt(scenario.own, ownSpeed, t, ownTurns)}
-					label="Ti"
+					vessel={positionAt(scenario.own, ownSpeed, progress, ownTurns)}
+					label={t("scene.you")}
 					role={hideAnswer ? null : ownTurns ? "give-way" : "stand-on"}
 					own
 				/>
@@ -170,9 +175,11 @@ export default function CollisionScene({
 
 			<PlayRow playing={playing} onToggle={() => setPlaying(!playing)}>
 				<p className="text-[0.8rem] text-ink/70">
-					Isprekidana crta je put.
+					{t("scene.legend")}
 					{!hideAnswer &&
-						` Narančasti krug: plovilo koje se uklanja. Pravilo: ${verdict.rule}.`}
+						t("scene.legendRoles", {
+							rule: t("rule", { number: verdict.rule }),
+						})}
 				</p>
 			</PlayRow>
 		</div>

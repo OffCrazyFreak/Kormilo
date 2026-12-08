@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import type {
 	AheadAnswer,
 	PassSide,
@@ -27,31 +28,23 @@ const TRACKS: Record<PassSide, string> = {
 	port: "M170 254 C170 214 88 220 88 170 V78 C88 40 170 52 170 30",
 };
 
-function sceneLabel(hideAnswer: boolean, side: PassSide, answer: AheadAnswer) {
-	if (hideAnswer) {
-		return "Uski kanal: dva plovila plove prema gore, jedno iza drugoga.";
-	}
-
-	const passSide = side === "starboard" ? "desne" : "lijeve";
-
-	return answer === "agree"
-		? `Plovilo straga pretječe plovilo ispred s njegove ${passSide} strane.`
-		: `Plovilo straga ostaje iza plovila ispred, jer nema pristanka za pretjecanje s njegove ${passSide} strane.`;
-}
-
 export default function PassingScene({
 	side,
 	answer,
 	hideAnswer,
 }: IPassingSceneProps) {
+	const t = useTranslations("visuals.manoeuvre-signals.scene");
 	const agreed = answer === "agree";
+	const label = hideAnswer
+		? t("hiddenLabel")
+		: t(agreed ? "overtakingLabel" : "holdingLabel", { side });
 
 	return (
 		<svg
 			viewBox="0 0 340 330"
 			className="mx-auto block w-full max-w-md"
 			role="img"
-			aria-label={sceneLabel(hideAnswer, side, answer)}
+			aria-label={label}
 		>
 			<rect width="340" height="330" rx="16" fill={PALETTE.land} />
 			<path
@@ -91,26 +84,26 @@ export default function PassingScene({
 
 			<g fontWeight="700" textAnchor="middle" fill={PALETTE.navy} style={HALO}>
 				<text x="170" y="164" fontSize="12">
-					Plovilo ispred
+					{t("ahead")}
 				</text>
 				<text x="170" y="306" fontSize="12">
-					Plovilo straga
+					{t("astern")}
 				</text>
 			</g>
 
 			{!hideAnswer && (
 				<g fontSize="12" fontWeight="700" fill={PALETTE.navy} style={HALO}>
 					<text x="194" y="116">
-						tvoj
+						{t("starboardSide.first")}
 					</text>
 					<text x="194" y="130">
-						desni bok
+						{t("starboardSide.second")}
 					</text>
 					<text x="146" y="116" textAnchor="end">
-						tvoj
+						{t("portSide.first")}
 					</text>
 					<text x="146" y="130" textAnchor="end">
-						lijevi bok
+						{t("portSide.second")}
 					</text>
 				</g>
 			)}

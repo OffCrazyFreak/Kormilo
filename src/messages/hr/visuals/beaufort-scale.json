@@ -1,0 +1,82 @@
+{
+	"seaLabel": "More pri {force} Bofora",
+	"seaDescription": "More pri {force} Bf: {sea}",
+	"forceValue": "{force} Bofora",
+	"unit": "Bofora",
+	"slider": "Snaga vjetra u Boforima",
+	"adviceHeading": "Za malu brodicu: ",
+	"advice": {
+		"calm": "Mirni uvjeti. I dalje prati prognozu prije i tijekom plovidbe.",
+		"gentle": "Mala brodica još plovi ugodno. Pazi hoće li vjetar jačati.",
+		"whitecaps": "Pojavljuju se bijele kreste: mala otvorena brodica postaje mokra i nestabilna. Ako nisi iskusan, ne isplovljavaj.",
+		"dangerous": "Opasno za malu brodicu. Ostani u luci ili se skloni u najbližu luku ili uvalu.",
+		"storm": "Ne isplovljavaj. Ako si već vani, odmah traži zaklon i po potrebi zovi pomoć."
+	},
+	"levels": {
+		"0": {
+			"name": "tišina",
+			"speed": "manje od 1 čvorova",
+			"sea": "More je glatko kao ogledalo."
+		},
+		"1": {
+			"name": "lahor",
+			"speed": "1 do 3 čvorova",
+			"sea": "Sitni nabori bez pjene."
+		},
+		"2": {
+			"name": "povjetarac",
+			"speed": "4 do 6 čvorova",
+			"sea": "Mali valići, kreste se ne lome."
+		},
+		"3": {
+			"name": "slabi vjetar",
+			"speed": "7 do 10 čvorova",
+			"sea": "Veći valići, kreste se počinju lomiti, ponegdje bijele kapice."
+		},
+		"4": {
+			"name": "umjereni vjetar",
+			"speed": "11 do 16 čvorova",
+			"sea": "Mali valovi koji se produžuju, česte bijele kreste."
+		},
+		"5": {
+			"name": "umjereno jaki vjetar",
+			"speed": "17 do 21 čvorova",
+			"sea": "Umjereni, duži valovi, mnogo bijelih kresta, ponegdje prska."
+		},
+		"6": {
+			"name": "jaki vjetar",
+			"speed": "22 do 27 čvorova",
+			"sea": "Stvaraju se veliki valovi, bijele kreste su posvuda, sve više prskanja."
+		},
+		"7": {
+			"name": "žestoki vjetar",
+			"speed": "28 do 33 čvorova",
+			"sea": "More se gomila, pjena s lomljenih valova pruža se u prugama niz vjetar."
+		},
+		"8": {
+			"name": "olujni vjetar",
+			"speed": "34 do 40 čvorova",
+			"sea": "Duži i viši valovi, vrhovi se lome u prskanje, pjena u jasnim prugama."
+		},
+		"9": {
+			"name": "jaki olujni vjetar",
+			"speed": "41 do 47 čvorova",
+			"sea": "Visoki valovi, guste pruge pjene, kreste se prevrću, prskanje smanjuje vidljivost."
+		},
+		"10": {
+			"name": "orkanski vjetar",
+			"speed": "48 do 55 čvorova",
+			"sea": "Vrlo visoki valovi s dugim prevrnutim krestama, more je bijelo od pjene."
+		},
+		"11": {
+			"name": "jaki orkanski vjetar",
+			"speed": "56 do 63 čvorova",
+			"sea": "Izuzetno visoki valovi, more je prekriveno pjenom, vidljivost je slaba."
+		},
+		"12": {
+			"name": "orkan",
+			"speed": "64 i više čvorova",
+			"sea": "Zrak je pun pjene i prskanja, more je potpuno bijelo, vidljivost vrlo slaba."
+		}
+	}
+}

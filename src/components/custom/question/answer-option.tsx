@@ -1,5 +1,6 @@
 import { Check, X } from "lucide-react";
 import type { ChangeEvent } from "react";
+import { useTranslations } from "use-intl";
 import type { OptionFeedback } from "@/components/custom/question/grade-answer";
 import type { IAnswerOption } from "@/content/types";
 import { cn } from "@/lib/utils";
@@ -17,12 +18,12 @@ interface IAnswerOptionProps {
 	readOnly?: boolean;
 }
 
-const FEEDBACK_NOTE: Record<OptionFeedback, string | null> = {
-	"correct-chosen": "Tvoj odgovor, točno",
-	"correct-missed": "Točan odgovor",
-	"wrong-chosen": "Tvoj odgovor, netočno",
+const FEEDBACK_NOTE_KEYS = {
+	"correct-chosen": "correctChosen",
+	"correct-missed": "correctMissed",
+	"wrong-chosen": "wrongChosen",
 	neutral: null,
-};
+} as const satisfies Record<OptionFeedback, string | null>;
 
 export default function AnswerOption({
 	option,
@@ -38,7 +39,9 @@ export default function AnswerOption({
 	const isRight =
 		feedback === "correct-chosen" || feedback === "correct-missed";
 	const isWrong = feedback === "wrong-chosen";
-	const note = feedback ? FEEDBACK_NOTE[feedback] : null;
+	const t = useTranslations("question.note");
+	const noteKey = feedback ? FEEDBACK_NOTE_KEYS[feedback] : null;
+	const note = noteKey ? t(noteKey) : null;
 
 	function handleChange(event: ChangeEvent<HTMLInputElement>) {
 		onToggle(option.id, event.target.checked);

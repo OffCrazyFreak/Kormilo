@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import PracticeHub from "@/features/practice/components/hub/practice-hub";
+import headTranslator from "@/lib/i18n/head-translator";
 import { practiceModeSchema } from "@/lib/practice/practice-search";
 import pageHead from "@/lib/seo/page-head";
 
@@ -11,13 +12,16 @@ const hubSearchSchema = z.object({
 
 export const Route = createFileRoute("/_app/vjezba/")({
 	validateSearch: hubSearchSchema,
-	head: () =>
-		pageHead({
+	head: ({ matches }) => {
+		const t = headTranslator(matches, "seo");
+
+		return pageHead({
+			t,
 			path: "/vjezba",
-			title: "Vježba",
-			description:
-				"Pitanja po područjima, pogrešni odgovori, slaba područja i usmeni ispit.",
+			title: t("practice.title"),
+			description: t("practice.description"),
 			noindex: true,
-		}),
+		});
+	},
 	component: PracticeHub,
 });

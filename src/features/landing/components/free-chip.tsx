@@ -1,5 +1,5 @@
+import { useTranslations } from "use-intl";
 import { Badge } from "@/components/ui/badge";
-import { cta } from "@/features/landing/constants/landing-content";
 import { cn } from "@/lib/utils";
 
 interface IFreeChipProps {
@@ -8,6 +8,8 @@ interface IFreeChipProps {
 
 /** The "100% besplatno" chip, built on the shadcn Badge. */
 export default function FreeChip({ onDark }: IFreeChipProps) {
+	const t = useTranslations("landing");
+
 	return (
 		<Badge
 			variant="outline"
@@ -19,7 +21,7 @@ export default function FreeChip({ onDark }: IFreeChipProps) {
 			)}
 		>
 			<span className="inline-block h-1.5 w-1.5 rounded-full bg-[#00aef3]" />
-			{cta.free}
+			{t("free")}
 		</Badge>
 	);
 }

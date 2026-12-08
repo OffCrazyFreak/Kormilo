@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import BuoyFigure from "@/components/custom/visuals/shared/buoy/buoy-figure";
 import type { IMark } from "@/components/custom/visuals/shared/buoy/buoy-marks";
 import { buildLightSequence } from "@/components/custom/visuals/shared/light/light-sequence";
@@ -14,6 +15,8 @@ interface IMarkSceneProps {
 
 /** The mark at dusk, so its colours and its flashing light read at the same time. */
 export default function MarkScene({ mark, hideName = false }: IMarkSceneProps) {
+	const t = useTranslations("visuals.shared-buoy");
+	const tLight = useTranslations("visuals.shared-light");
 	const [playing, setPlaying] = useAutoplay();
 	const light = parseLightCode(mark.light);
 	const segments = buildLightSequence(light);
@@ -31,8 +34,12 @@ export default function MarkScene({ mark, hideName = false }: IMarkSceneProps) {
 				role="img"
 				aria-label={
 					hideName
-						? "Oznaka koju treba prepoznati"
-						: `${mark.name}: ${mark.colorText}, vršni znak ${mark.topmarkText}`
+						? t("scene.hiddenLabel")
+						: t("scene.label", {
+								name: t(`marks.${mark.id}.name`),
+								color: t(`marks.${mark.id}.color`),
+								topmark: t(`marks.${mark.id}.topmark`),
+							})
 				}
 			>
 				<circle cx="160" cy="162" r="22" fill="#ffe89a" opacity="0.9" />
@@ -60,7 +67,7 @@ export default function MarkScene({ mark, hideName = false }: IMarkSceneProps) {
 						progress={progress}
 						playing={playing}
 						onTogglePlaying={() => setPlaying(!playing)}
-						label={`Ritam svjetla ${mark.light}`}
+						label={tLight("rhythmLabel", { code: mark.light })}
 					/>
 				</div>
 			)}

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { describePass } from "@/components/custom/visuals/iala-buoy-explorer/describe-pass";
+import { useTranslations } from "use-intl";
+import { useDescribePass } from "@/components/custom/visuals/iala-buoy-explorer/describe-pass";
 import PassDiagram, {
 	type Direction,
 } from "@/components/custom/visuals/iala-buoy-explorer/pass-diagram";
@@ -43,15 +44,6 @@ export function fromVisualProps(
 	};
 }
 
-const GROUP_LABELS: Record<MarkGroup, string> = {
-	lateral: "Lateralne",
-	cardinal: "Kardinalne",
-	"isolated-danger": "Usamljena opasnost",
-	"safe-water": "Sigurne vode",
-	special: "Posebna",
-	"new-danger": "Nova opasnost",
-};
-
 const FOCUS_GROUPS: Record<Focus, MarkGroup[]> = {
 	all: [
 		"lateral",
@@ -65,16 +57,20 @@ const FOCUS_GROUPS: Record<Focus, MarkGroup[]> = {
 	other: ["isolated-danger", "safe-water", "special", "new-danger"],
 };
 
-const SHORT_NAMES: Partial<Record<MarkId, string>> = {
-	port: "Lijeva",
-	starboard: "Desna",
-	"preferred-channel-starboard": "Račvanje, kanal desno",
-	"preferred-channel-port": "Račvanje, kanal lijevo",
-	north: "N",
-	east: "E",
-	south: "S",
-	west: "W",
-};
+const SHORT_NAME_IDS = [
+	"port",
+	"starboard",
+	"preferred-channel-starboard",
+	"preferred-channel-port",
+	"north",
+	"east",
+	"south",
+	"west",
+] as const;
+
+function hasShortName(id: MarkId): id is (typeof SHORT_NAME_IDS)[number] {
+	return (SHORT_NAME_IDS as readonly MarkId[]).includes(id);
+}
 
 export default function IalaBuoyExplorer({
 	focus = "all",
@@ -92,6 +88,9 @@ export default function IalaBuoyExplorer({
 	const [direction, setDirection] = useState<Direction>(initialDirection);
 	const mark = MARKS[markId];
 	const siblings = MARK_IDS.filter((id) => MARKS[id].group === mark.group);
+	const t = useTranslations("visuals.iala-buoy-explorer");
+	const tMarks = useTranslations("visuals.shared-buoy.marks");
+	const describePass = useDescribePass();
 	const pass = describePass(mark, direction);
 
 	function selectGroup(group: MarkGroup) {
@@ -110,10 +109,10 @@ export default function IalaBuoyExplorer({
 		<div className="space-y-4">
 			{groups.length > 1 && (
 				<OptionButtons
-					label="Vrsta oznake"
+					label={t("groupGroup")}
 					options={groups.map((group) => ({
 						value: group,
-						label: GROUP_LABELS[group],
+						label: t(`groups.${group}`),
 					}))}
 					value={mark.group}
 					onChange={selectGroup}
@@ -122,10 +121,12 @@ export default function IalaBuoyExplorer({
 
 			{siblings.length > 1 && (
 				<OptionButtons
-					label="Oznaka"
+					label={t("markGroup")}
 					options={siblings.map((id) => ({
 						value: id,
-						label: SHORT_NAMES[id] ?? MARKS[id].name,
+						label: hasShortName(id)
+							? t(`shortNames.${id}`)
+							: tMarks(`${id}.name`),
 					}))}
 					value={markId}
 					onChange={setMarkId}
@@ -138,26 +139,28 @@ export default function IalaBuoyExplorer({
 				<div className="flex flex-col gap-3">
 					<div>
 						<p className="font-mono text-[0.7rem] tracking-[0.14em] text-ocean uppercase">
-							IALA regija A
+							{t("region")}
 						</p>
 						<h3 className="mt-1 font-serif text-xl leading-tight">
-							{mark.name}
+							{tMarks(`${mark.id}.name`)}
 						</h3>
 						<p className="mt-1 text-[0.92rem] leading-relaxed text-ink/80">
-							{mark.meaning}
+							{tMarks(`${mark.id}.meaning`)}
 						</p>
 					</div>
 
 					<dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 text-[0.88rem]">
-						<dt className="text-ink/60">Boja</dt>
-						<dd>{mark.colorText}</dd>
-						<dt className="text-ink/60">Vršni znak</dt>
-						<dd>{mark.topmarkText}</dd>
-						<dt className="text-ink/60">Svjetlo</dt>
+						<dt className="text-ink/60">{t("color")}</dt>
+						<dd>{tMarks(`${mark.id}.color`)}</dd>
+						<dt className="text-ink/60">{t("topmark")}</dt>
+						<dd>{tMarks(`${mark.id}.topmark`)}</dd>
+						<dt className="text-ink/60">{t("light")}</dt>
 						<dd className="font-mono">
 							{mark.light}
 							{mark.lightAlt && (
-								<span className="text-ink/60"> ili {mark.lightAlt}</span>
+								<span className="text-ink/60">
+									{` ${t("alternativeLight", { light: mark.lightAlt })}`}
+								</span>
 							)}
 						</dd>
 					</dl>
@@ -165,17 +168,17 @@ export default function IalaBuoyExplorer({
 					<StatusBox>
 						{mark.group === "lateral" && (
 							<OptionButtons
-								label="Smjer plovidbe"
+								label={t("directionGroup")}
 								options={[
-									{ value: "inbound", label: "Uplovljavam" },
-									{ value: "outbound", label: "Isplovljavam" },
+									{ value: "inbound", label: t("directions.inbound") },
+									{ value: "outbound", label: t("directions.outbound") },
 								]}
 								value={direction}
 								onChange={setDirection}
 								className="mb-3"
 							/>
 						)}
-						<p className="text-[0.9rem] font-semibold">Kuda prolaziš</p>
+						<p className="text-[0.9rem] font-semibold">{t("passTitle")}</p>
 						<p className="text-[0.9rem]">{pass}</p>
 						<div className="mt-3 aspect-square max-h-64 w-full">
 							<PassDiagram mark={mark} direction={direction} pass={pass} />

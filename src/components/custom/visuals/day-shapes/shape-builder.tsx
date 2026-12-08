@@ -1,11 +1,10 @@
 import { Eraser, Undo2 } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import DayShapeIcon from "@/components/custom/visuals/day-shapes/day-shape-icon";
 import {
-	DAY_STATES,
 	type DayState,
 	matchesState,
-	SHAPE_NAMES,
 	SHAPES,
 	type Shape,
 	STATES,
@@ -20,6 +19,7 @@ export default function ShapeBuilder() {
 	const [stack, setStack] = useState<Shape[]>([]);
 	const [checked, setChecked] = useState(false);
 	const correct = matchesState(stack, target);
+	const t = useTranslations("visuals.day-shapes");
 
 	function add(shape: Shape) {
 		if (stack.length < MAX_SHAPES) {
@@ -40,12 +40,19 @@ export default function ShapeBuilder() {
 		<div className="grid gap-4 md:grid-cols-2">
 			<MastFigure
 				shapes={stack}
-				label={`Na užetu: ${stack.map((shape) => SHAPE_NAMES[shape]).join(", ") || "ništa"}`}
+				label={t("builder.mastLabel", {
+					shapes:
+						stack.map((shape) => t(`shapes.${shape}`)).join(", ") ||
+						t("builder.nothing"),
+				})}
 			/>
 
 			<div className="space-y-3">
 				<p className="font-serif text-[1.02rem] leading-snug">
-					Složi dnevni znak: <strong>{DAY_STATES[target].name}</strong>
+					{t.rich("builder.prompt", {
+						b: (chunks) => <strong>{chunks}</strong>,
+						name: t(`states.${target}.name`),
+					})}
 				</p>
 
 				<div className="grid grid-cols-3 gap-2">
@@ -55,7 +62,7 @@ export default function ShapeBuilder() {
 							type="button"
 							onClick={() => add(shape)}
 							disabled={stack.length >= MAX_SHAPES}
-							aria-label={`Dodaj: ${SHAPE_NAMES[shape]}`}
+							aria-label={t("builder.add", { shape: t(`shapes.${shape}`) })}
 							className="force-light flex h-14 items-center justify-center rounded-2xl border border-ink/15 bg-paper outline-none hover:border-[#00aef3] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:opacity-40"
 						>
 							<svg viewBox="0 0 40 40" className="size-9" aria-hidden="true">
@@ -71,21 +78,23 @@ export default function ShapeBuilder() {
 						onClick={() => setStack(stack.slice(0, -1))}
 						className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ink/20 px-3 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
-						<Undo2 className="size-4" aria-hidden /> Makni zadnji
+						<Undo2 className="size-4" aria-hidden />
+						{` ${t("builder.undo")}`}
 					</button>
 					<button
 						type="button"
 						onClick={() => setStack([])}
 						className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ink/20 px-3 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
-						<Eraser className="size-4" aria-hidden /> Očisti
+						<Eraser className="size-4" aria-hidden />
+						{` ${t("builder.clear")}`}
 					</button>
 					<button
 						type="button"
 						onClick={() => setChecked(true)}
 						className="inline-flex min-h-10 items-center rounded-full bg-brand px-4 text-[0.85rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
-						Provjeri
+						{t("builder.check")}
 					</button>
 				</div>
 
@@ -93,20 +102,16 @@ export default function ShapeBuilder() {
 					{checked && (
 						<>
 							<p className="font-semibold">
-								{correct ? "Točno." : "Nije još."}
+								{correct ? t("builder.correct") : t("builder.incorrect")}
 							</p>
-							<p>
-								{correct
-									? DAY_STATES[target].note
-									: "Pogledaj redoslijed odozgo prema dolje i broj znakova."}
-							</p>
+							<p>{correct ? t(`states.${target}.note`) : t("builder.hint")}</p>
 							{correct && (
 								<button
 									type="button"
 									onClick={nextTarget}
 									className="mt-2 inline-flex min-h-10 items-center rounded-full bg-[#ffb43c] px-4 text-[0.85rem] font-semibold text-[#04142e] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 								>
-									Sljedeći znak
+									{t("builder.next")}
 								</button>
 							)}
 						</>

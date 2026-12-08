@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	PALETTE,
 	SIGNAL,
@@ -21,10 +22,12 @@ function Swatch({ color, label }: { color: string; label: string }) {
 }
 
 export default function WaterLegend({ fresh }: IWaterLegendProps) {
+	const t = useTranslations("visuals.cooling-circuit.legend");
+
 	return (
 		<p className="flex flex-wrap gap-x-4 gap-y-1 text-[0.85rem] font-medium">
-			<Swatch color={PALETTE.ocean} label="Morska voda" />
-			{fresh && <Swatch color={SIGNAL.red} label="Slatka voda" />}
+			<Swatch color={PALETTE.ocean} label={t("sea")} />
+			{fresh && <Swatch color={SIGNAL.red} label={t("fresh")} />}
 		</p>
 	);
 }

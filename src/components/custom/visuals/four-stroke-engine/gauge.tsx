@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	PALETTE,
 	SIGNAL,
@@ -30,6 +31,7 @@ function arc(from: number, to: number, radius: number): string {
 
 /** Round dial with an unnumbered green band: the normal range depends on the engine. */
 export default function Gauge({ name, unit, value, normal }: IGaugeProps) {
+	const t = useTranslations("visuals.four-stroke-engine.panel");
 	const [needleX, needleY] = polar(value, 30);
 	const inRange = value >= normal[0] && value <= normal[1];
 
@@ -39,7 +41,10 @@ export default function Gauge({ name, unit, value, normal }: IGaugeProps) {
 				viewBox="0 0 100 80"
 				className="block w-full"
 				role="img"
-				aria-label={`${name}: ${inRange ? "u normalnom području" : "izvan normalnog područja"}`}
+				aria-label={t("gaugeState", {
+					name,
+					state: inRange ? "normal" : "outside",
+				})}
 			>
 				<path d={arc(0, 1, 38)} fill="none" stroke="#3a4253" strokeWidth="7" />
 				<path
