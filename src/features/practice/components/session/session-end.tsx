@@ -8,9 +8,9 @@ import AreaSplit from "@/features/practice/components/session/area-split";
 import MistakesReview from "@/features/practice/components/session/mistakes-review";
 import SessionActionBar from "@/features/practice/components/session/session-action-bar";
 import SessionTopBar from "@/features/practice/components/session/session-top-bar";
-import type { ISessionAnswer } from "@/features/practice/utils/practice-session";
 import { sessionSummary } from "@/features/practice/utils/session-summary";
 import { track } from "@/lib/analytics/track";
+import type { ISessionAnswer } from "@/lib/practice/practice-session";
 
 interface ISessionEndProps {
 	title: string;

@@ -4,13 +4,13 @@ import { SUBJECT_LABELS } from "@/content/voditelj-brodice/subjects";
 import FrozenPracticeSet from "@/features/practice/components/session/frozen-practice-set";
 import SessionTopBar from "@/features/practice/components/session/session-top-bar";
 import { PRACTICE_MODE_INFO } from "@/features/practice/constants/practice-modes";
+import { getArea, getLesson } from "@/lib/content/course-selectors";
 import {
 	againExclusions,
 	type IPracticeExclusions,
-} from "@/features/practice/utils/practice-pool";
-import type { IPracticeSearch } from "@/features/practice/utils/practice-search";
-import type { ISessionAnswer } from "@/features/practice/utils/practice-session";
-import { getArea, getLesson } from "@/lib/content/course-selectors";
+} from "@/lib/practice/practice-pool";
+import type { IPracticeSearch } from "@/lib/practice/practice-search";
+import type { ISessionAnswer } from "@/lib/practice/practice-session";
 import useProgress from "@/lib/progress/use-progress";
 
 interface IPracticeSetPageProps {

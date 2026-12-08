@@ -81,8 +81,10 @@ export default function SidebarNavItem({
 							if (!sidebarOpen) {
 								event.preventDefault();
 								setSidebarOpen(true);
-								onOpenChange(true);
 							}
+
+							// Going to a section's overview opens it, also when another section's chevron was used last.
+							onOpenChange(true);
 						}}
 					>
 						<Icon aria-hidden="true" />
@@ -112,7 +114,11 @@ export default function SidebarNavItem({
 										asChild
 										isActive={activeLink?.matchKey === entry.matchKey}
 									>
-										<Link {...entry.link} className={LINK_COLOR}>
+										<Link
+											{...entry.link}
+											title={entry.label}
+											className={LINK_COLOR}
+										>
 											<span className="min-w-0 flex-1 truncate">
 												{entry.label}
 											</span>

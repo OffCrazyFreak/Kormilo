@@ -13,7 +13,7 @@ import {
 	type ISessionAnswer,
 	practiceSessionReducer,
 	startSession,
-} from "@/features/practice/utils/practice-session";
+} from "@/lib/practice/practice-session";
 import { recordAnswer, toggleFlag } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 import randomId from "@/lib/random-id";

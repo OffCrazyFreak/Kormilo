@@ -11,15 +11,11 @@ import TodayCard from "@/features/home/components/today-card";
 import WeakAreasCard, {
 	type IWeakArea,
 } from "@/features/home/components/weak-areas-card";
-import {
-	ALL_DECKS,
-	deckCards,
-	deckStats,
-} from "@/features/practice/utils/flashcard-deck";
-import { modeQuestionIds } from "@/features/practice/utils/practice-pool";
 import { getArea, getExamOffice } from "@/lib/content/course-selectors";
 import { areaGroups, subjectGroups } from "@/lib/content/question-groups";
 import { daysBetween, toStudyDay } from "@/lib/dates/study-day";
+import { ALL_DECKS, deckCards, deckStats } from "@/lib/practice/flashcard-deck";
+import { modeQuestionIds } from "@/lib/practice/practice-pool";
 import { weakGroups } from "@/lib/progress/accuracy";
 import { continueTarget } from "@/lib/progress/continue-target";
 import { todayActivity } from "@/lib/progress/daily-goal";
