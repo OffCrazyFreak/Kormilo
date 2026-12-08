@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Flag, X } from "lucide-react";
+import TopBarIconButton from "@/components/custom/layout/top-bar-icon-button";
 import {
 	Tooltip,
 	TooltipContent,
@@ -20,8 +21,7 @@ interface ISessionTopBarProps {
 	flag?: { flagged: boolean; onToggle: () => void };
 }
 
-const ICON_BUTTON_CLASS =
-	"grid size-11 shrink-0 place-items-center rounded-full text-primary outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:text-foreground";
+const ICON_COLOR = "text-primary dark:text-foreground";
 
 export default function SessionTopBar({
 	title,
@@ -36,26 +36,28 @@ export default function SessionTopBar({
 		<header className="sticky top-0 z-40 border-b border-border bg-background/92 pt-[env(safe-area-inset-top)] backdrop-blur-md">
 			<div className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-2 sm:px-4">
 				{onClose ? (
-					<button
+					<TopBarIconButton
 						type="button"
 						onClick={onClose}
 						aria-label={closeLabel}
 						aria-haspopup="dialog"
-						className={ICON_BUTTON_CLASS}
 					>
-						<X className="size-6" aria-hidden="true" />
-					</button>
+						<X className={cn("size-6", ICON_COLOR)} aria-hidden="true" />
+					</TopBarIconButton>
 				) : (
-					<Link
-						to={closeTo}
-						search={
-							closeTo === "/vjezba/usmeno" ? (previous) => previous : undefined
-						}
-						aria-label={closeLabel}
-						className={ICON_BUTTON_CLASS}
-					>
-						<X className="size-6" aria-hidden="true" />
-					</Link>
+					<TopBarIconButton asChild>
+						<Link
+							to={closeTo}
+							search={
+								closeTo === "/vjezba/usmeno"
+									? (previous) => previous
+									: undefined
+							}
+							aria-label={closeLabel}
+						>
+							<X className={cn("size-6", ICON_COLOR)} aria-hidden="true" />
+						</Link>
+					</TopBarIconButton>
 				)}
 
 				<p className="min-w-0 flex-1 truncate text-[0.95rem] font-semibold">
@@ -72,22 +74,23 @@ export default function SessionTopBar({
 				{flag && (
 					<Tooltip>
 						<TooltipTrigger asChild>
-							<button
+							<TopBarIconButton
 								type="button"
 								onClick={flag.onToggle}
 								aria-pressed={flag.flagged}
 								aria-label="Označi za kasnije"
-								className={cn(
-									ICON_BUTTON_CLASS,
-									flag.flagged && "text-[#c27400] dark:text-[#ffb43c]",
-								)}
 							>
 								<Flag
-									className="size-5"
+									className={cn(
+										"size-5",
+										flag.flagged
+											? "text-[#c27400] dark:text-[#ffb43c]"
+											: ICON_COLOR,
+									)}
 									fill={flag.flagged ? "currentColor" : "none"}
 									aria-hidden="true"
 								/>
-							</button>
+							</TopBarIconButton>
 						</TooltipTrigger>
 						<TooltipContent>
 							{flag.flagged ? "Označeno za kasnije" : "Označi za kasnije"}

@@ -1,4 +1,5 @@
 import { Link, useRouter } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 
 interface IErrorPageProps {
 	reset: () => void;
@@ -25,9 +26,14 @@ export default function ErrorPage({ reset }: IErrorPageProps) {
 					Pokušaj ponovno, a ako se ponovi, vrati se na početnu.
 				</p>
 				<div className="mt-4 flex items-center justify-center gap-4 text-sm">
-					<button type="button" onClick={handleRetry} className="underline">
+					<Button
+						type="button"
+						variant="link"
+						onClick={handleRetry}
+						className="h-auto p-0 font-normal text-current underline"
+					>
 						Pokušaj ponovno
-					</button>
+					</Button>
 					<Link to="/" className="underline">
 						Natrag na početnu
 					</Link>
