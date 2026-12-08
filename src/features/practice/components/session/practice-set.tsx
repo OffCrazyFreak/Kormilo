@@ -16,14 +16,19 @@ import {
 	practiceSessionReducer,
 	startSession,
 } from "@/lib/practice/practice-session";
+import type { IPracticeSnapshot } from "@/lib/practice/practice-snapshot";
 import { recordAnswer, toggleFlag } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 import randomId from "@/lib/random-id";
+import { clearSnapshot, writeSnapshot } from "@/lib/session/session-snapshot";
 
 interface IPracticeSetProps {
 	title: string;
 	questions: IQuestion[];
 	deferFeedback: boolean;
+	/** Where this set is saved while it runs, so it can be continued. */
+	snapshotKey: string;
+	resume: IPracticeSnapshot | null;
 	onAgain: (answers: ISessionAnswer[]) => void;
 }
 
@@ -31,22 +36,32 @@ export default function PracticeSet({
 	title,
 	questions,
 	deferFeedback,
+	snapshotKey,
+	resume,
 	onAgain,
 }: IPracticeSetProps) {
 	const { progress, update } = useProgress();
 	const t = useTranslations("practice");
-	const [sessionId] = useState(randomId);
+	const [sessionId] = useState(() => resume?.sessionId ?? randomId());
 	const [leaving, setLeaving] = useState(false);
 	const checkedAt = useRef(0);
 	const questionRef = useRef<HTMLElement>(null);
 	const shownIndex = useRef<number | null>(null);
 
-	const [state, dispatch] = useReducer(practiceSessionReducer, null, () =>
-		startSession(
-			questions.map((question) => question.id),
-			deferFeedback,
-		),
+	const [state, dispatch] = useReducer(
+		practiceSessionReducer,
+		null,
+		() =>
+			resume?.state ??
+			startSession(
+				questions.map((question) => question.id),
+				deferFeedback,
+			),
 	);
+
+	useEffect(() => {
+		writeSnapshot(snapshotKey, { sessionId, state });
+	}, [snapshotKey, sessionId, state]);
 
 	const question = questions[state.index];
 	const isLast = state.index === questions.length - 1;
@@ -139,6 +154,7 @@ export default function PracticeSet({
 				closeTo="/vjezba"
 				closeLabel={t("set.close")}
 				onClose={state.answers.length > 0 ? () => setLeaving(true) : undefined}
+				onLeave={() => clearSnapshot(snapshotKey)}
 				position={{ current: state.index + 1, total: questions.length }}
 				flag={{ flagged, onToggle: handleToggleFlag }}
 			/>
@@ -147,6 +163,7 @@ export default function PracticeSet({
 				open={leaving}
 				answered={state.answers.length}
 				onOpenChange={setLeaving}
+				onLeave={() => clearSnapshot(snapshotKey)}
 			/>
 
 			<PageShell
