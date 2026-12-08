@@ -1,3 +1,4 @@
+import PageShell from "@/components/custom/layout/page-shell";
 import course from "@/content/voditelj-brodice";
 import FirstVisit from "@/features/home/components/first-visit";
 import HomeDashboard from "@/features/home/components/home-dashboard";
@@ -11,7 +12,7 @@ export default function HomePage() {
 	const intro = getLesson(course, course.introLessonSlug);
 
 	return (
-		<main className="mx-auto max-w-5xl px-4 pt-6 pb-8 sm:px-6 lg:pt-10">
+		<PageShell>
 			{!ready ? (
 				<HomeSkeleton />
 			) : (
@@ -23,6 +24,6 @@ export default function HomePage() {
 					)}
 				</div>
 			)}
-		</main>
+		</PageShell>
 	);
 }

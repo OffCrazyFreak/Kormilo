@@ -1,4 +1,5 @@
 import { getRouteApi } from "@tanstack/react-router";
+import PageShell from "@/components/custom/layout/page-shell";
 import type { ExamLevel } from "@/content/course-types";
 import course from "@/content/voditelj-brodice";
 import ModeCard from "@/features/practice/components/hub/mode-card";
@@ -80,7 +81,7 @@ export default function PracticeHub() {
 	const cardStats = deckStats(cards, progress.cardBoxes, context.today);
 
 	return (
-		<main className="mx-auto max-w-5xl px-4 pt-7 pb-8 sm:px-6 lg:pt-10">
+		<PageShell>
 			<h1 className="font-serif text-3xl leading-tight sm:text-4xl">Vježba</h1>
 			<p className="mt-2 text-[1rem] text-muted-foreground">
 				{questionCount(
@@ -136,6 +137,6 @@ export default function PracticeHub() {
 				context={context}
 				onClose={() => setOpenMode(null)}
 			/>
-		</main>
+		</PageShell>
 	);
 }

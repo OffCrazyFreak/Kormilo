@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Cloud, LogOut } from "lucide-react";
 import type { ReactNode } from "react";
 import LevelForm from "@/components/custom/app-shell/level-form";
+import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import DeleteAccountDialog from "@/features/account/components/delete-account-dialog";
 import useDeleteAccount from "@/features/account/hooks/use-delete-account";
@@ -33,7 +34,7 @@ export default function AccountPage({ viewer }: IAccountPageProps) {
 	const deletion = useDeleteAccount();
 
 	return (
-		<main className="mx-auto max-w-5xl px-4 pt-6 pb-8 sm:px-6 lg:pt-10">
+		<PageShell>
 			<h1 className="font-serif text-3xl leading-tight">Račun</h1>
 
 			<div className="mt-8 grid gap-4 lg:grid-cols-[1fr_1.1fr] lg:items-start">
@@ -131,6 +132,6 @@ export default function AccountPage({ viewer }: IAccountPageProps) {
 					)}
 				</div>
 			</div>
-		</main>
+		</PageShell>
 	);
 }

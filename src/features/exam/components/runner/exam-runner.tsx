@@ -1,5 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import PageShell from "@/components/custom/layout/page-shell";
 import QuestionView from "@/components/custom/question/question-view";
 import course from "@/content/voditelj-brodice";
 import ExamActionBar from "@/features/exam/components/runner/exam-action-bar";
@@ -136,7 +137,10 @@ export default function ExamRunner({
 				)}
 			/>
 
-			<main className="mx-auto max-w-4xl px-4 pt-5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-6">
+			<PageShell
+				width="reading"
+				className="pb-[calc(6.5rem+env(safe-area-inset-bottom))]"
+			>
 				<div ref={questionRef} tabIndex={-1} className="outline-none">
 					<SubjectHeader
 						block={block}
@@ -158,7 +162,7 @@ export default function ExamRunner({
 						showLessonLink={false}
 					/>
 				</div>
-			</main>
+			</PageShell>
 
 			<ExamActionBar
 				isFirst={index === 0}

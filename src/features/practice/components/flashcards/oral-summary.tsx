@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { CircleCheck, RotateCcw } from "lucide-react";
 import { useEffect, useRef } from "react";
+import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import SessionActionBar from "@/features/practice/components/session/session-action-bar";
 import { pluralHr } from "@/lib/plural";
@@ -32,7 +33,10 @@ export default function OralSummary({
 
 	return (
 		<>
-			<main className="mx-auto max-w-4xl px-4 pt-8 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6">
+			<PageShell
+				width="reading"
+				className="pb-[calc(9rem+env(safe-area-inset-bottom))]"
+			>
 				<p className="font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
 					{round === 1 ? "KRAJ KRUGA" : `KRAJ ${round}. KRUGA`}
 				</p>
@@ -60,7 +64,7 @@ export default function OralSummary({
 						? "Kartica koju znaš vraća se za 2 dana, a kad je opet znaš, za 6 dana. Ponavljanje prije roka ne mijenja razmak."
 						: "Nepoznate kartice ponovi odmah, dok je odgovor svjež. Vraćaju se svaki put kad otvoriš kartice, dok ih ne znaš."}
 				</p>
-			</main>
+			</PageShell>
 
 			<SessionActionBar>
 				<Button

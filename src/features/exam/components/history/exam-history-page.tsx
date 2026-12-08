@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, Play } from "lucide-react";
+import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import HistoryItem from "@/features/exam/components/history/history-item";
 import TrendRow from "@/features/exam/components/history/trend-row";
@@ -15,7 +16,7 @@ export default function ExamHistoryPage() {
 	const passedCount = sessions.filter((session) => session.passed).length;
 
 	return (
-		<main className="mx-auto max-w-5xl px-4 pt-6 pb-8 sm:px-6 lg:pt-10">
+		<PageShell>
 			<Link
 				to="/ispit"
 				className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 font-semibold text-ocean hover:bg-accent dark:text-[#4cc2ff]"
@@ -68,6 +69,6 @@ export default function ExamHistoryPage() {
 					</div>
 				</>
 			)}
-		</main>
+		</PageShell>
 	);
 }
