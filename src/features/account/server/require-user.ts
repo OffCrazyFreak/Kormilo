@@ -5,7 +5,7 @@ interface ISessionUser {
 	image?: string | null;
 }
 
-/** Reads the signed-in user for the current request; the real one asks better-auth, tests pass their own. */
+/** Reads the signed-in user for the current request; the real one asks better-auth. */
 export type SessionLookup = () => Promise<{ user: ISessionUser } | null>;
 
 class UnauthorizedError extends Error {

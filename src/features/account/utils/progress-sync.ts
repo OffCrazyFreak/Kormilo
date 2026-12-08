@@ -33,7 +33,7 @@ interface IProgressSyncOptions {
 interface IProgressSync {
 	start: () => void;
 	stop: () => void;
-	/** Runs a sync now; resolves when it and any queued one are done. Tests use it. */
+	/** Runs a sync now; resolves when it and any queued one are done. */
 	flush: () => Promise<void>;
 }
 

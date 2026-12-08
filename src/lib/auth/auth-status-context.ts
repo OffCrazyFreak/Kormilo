@@ -19,7 +19,7 @@ export interface IAuthStatus {
 	viewer: ViewerState;
 }
 
-// Without a provider (component tests) the app is anonymous with sign-in off; tests that need a viewer pass their own value.
+// Without a provider the app is anonymous with sign-in off.
 export const AuthStatusContext = createContext<IAuthStatus>({
 	googleSignIn: false,
 	viewer: { status: "anonymous" },
