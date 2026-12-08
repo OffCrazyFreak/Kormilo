@@ -422,18 +422,6 @@ pre code {
   animation: motion-bar-grow var(--motion-slow) var(--motion-ease-out) both;
 }
 
-.skeleton {
-  background-color: color-mix(in oklab, var(--muted) 85%, transparent);
-  background-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    color-mix(in oklab, var(--foreground) 7%, transparent) 50%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: motion-shimmer 1.6s linear infinite;
-}
-
 .motion-route-bar {
   transform-origin: left center;
   animation: motion-route-bar 2.4s var(--motion-ease-out) 150ms both;
@@ -472,10 +460,6 @@ pre code {
   }
 
   .motion-bar-grow {
-    animation: none;
-  }
-
-  .skeleton {
     animation: none;
   }
 

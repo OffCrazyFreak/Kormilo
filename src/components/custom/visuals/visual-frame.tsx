@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { VisualProps } from "@/components/custom/visuals/shared/visual-props";
 import VisualErrorBoundary from "@/components/custom/visuals/visual-error-boundary";
 import { VISUALS } from "@/components/custom/visuals/visual-registry";
+import { Skeleton } from "@/components/ui/skeleton";
 import type { VisualId } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -47,9 +48,9 @@ export default function VisualFrame({
 			>
 				<Suspense
 					fallback={
-						<div className="h-72 skeleton rounded-2xl bg-tint">
+						<Skeleton className="h-72 rounded-2xl">
 							<span className="sr-only">Učitavam prikaz</span>
-						</div>
+						</Skeleton>
 					}
 				>
 					<Visual props={shownProps} />
