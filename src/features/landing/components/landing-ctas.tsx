@@ -10,18 +10,25 @@ import { cn } from "@/lib/utils";
 
 interface ILandingCtasProps {
 	onDark?: boolean;
+	/** Centres the buttons under centred text; they line up to the left by default. */
+	centered?: boolean;
 }
 
 /**
  * The two primary calls to action, shared across sections. Built on the shadcn
  * Button with brand-blue styling layered on top.
  */
-export default function LandingCtas({ onDark }: ILandingCtasProps) {
+export default function LandingCtas({ onDark, centered }: ILandingCtasProps) {
 	const hasProgress = useHasLocalProgress();
 	const showSignIn = canOfferSignIn(useAuthStatus());
 
 	return (
-		<div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+		<div
+			className={cn(
+				"flex flex-col gap-4 sm:flex-row sm:items-center",
+				centered ? "items-center" : "items-start",
+			)}
+		>
 			<Button
 				asChild
 				className="h-auto rounded-full bg-[#002c78] px-7 py-3.5 text-[0.98rem] font-semibold text-white shadow-[0_10px_30px_rgba(0,44,120,0.28)] transition-transform hover:-translate-y-0.5 hover:bg-[#002c78]"
