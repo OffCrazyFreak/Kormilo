@@ -160,6 +160,7 @@ export default function ExamStartPage() {
 							<legend className="mb-2.5 font-serif text-xl">Kategorija</legend>
 
 							<RadioGroup
+								aria-label="Kategorija"
 								value={level}
 								onValueChange={handleLevelChange}
 								className="gap-2.5"
@@ -187,6 +188,7 @@ export default function ExamStartPage() {
 							<legend className="mb-2.5 font-serif text-xl">Vrijeme</legend>
 
 							<RadioGroup
+								aria-label="Vrijeme"
 								value={timer}
 								onValueChange={handleTimerChange}
 								className="gap-2.5"

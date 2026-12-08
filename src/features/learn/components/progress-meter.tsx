@@ -25,6 +25,7 @@ export default function ProgressMeter({
 			<Progress
 				value={share * 100}
 				aria-label={text}
+				getValueLabel={() => text}
 				className="h-1.5 bg-tint dark:bg-accent"
 				indicatorClassName="rounded-full bg-[#00aef3] transition-transform duration-500"
 			/>

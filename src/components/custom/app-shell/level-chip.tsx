@@ -25,6 +25,12 @@ export default function LevelChip({ className }: ILevelChipProps) {
 				<TooltipTrigger asChild>
 					<button
 						type="button"
+						// The category sheet hands focus back here when it closes; only keyboard focus should show the hint then.
+						onFocus={(event) => {
+							if (!event.currentTarget.matches(":focus-visible")) {
+								event.preventDefault();
+							}
+						}}
 						aria-label={
 							chosen ? `Razina ${level}, promijeni` : "Odaberi razinu"
 						}

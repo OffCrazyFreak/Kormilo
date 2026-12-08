@@ -51,13 +51,19 @@ export default function ExamOfficeField({ className }: IExamOfficeFieldProps) {
 					aria-describedby={hintId}
 					className="mt-2 w-full rounded-xl border-2 border-border bg-card px-3 text-[1rem] shadow-none data-[size=default]:h-12 dark:bg-card dark:hover:bg-card"
 				>
-					<SelectValue />
+					<SelectValue>{office?.name ?? "Ne znam još"}</SelectValue>
 				</SelectTrigger>
 
 				<SelectContent>
-					<SelectItem value={NO_OFFICE}>Ne znam još</SelectItem>
+					<SelectItem value={NO_OFFICE} className="min-h-11 text-[1rem]">
+						Ne znam još
+					</SelectItem>
 					{course.examOffices.map((choice) => (
-						<SelectItem key={choice.id} value={choice.id}>
+						<SelectItem
+							key={choice.id}
+							value={choice.id}
+							className="min-h-11 text-[1rem]"
+						>
 							{choice.name}
 						</SelectItem>
 					))}
