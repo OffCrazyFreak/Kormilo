@@ -16,7 +16,7 @@ export default function AccountMenu() {
 	const { googleSignIn, viewer } = useAuthStatus();
 
 	if (viewer.status === "loading") {
-		return <span className="size-9" aria-hidden="true" />;
+		return <span className="size-10" aria-hidden="true" />;
 	}
 
 	if (viewer.status === "anonymous") {
@@ -33,7 +33,7 @@ export default function AccountMenu() {
 				className={HEADER_CIRCLE_TAP_AREA}
 			>
 				<HeaderCircle>
-					<UserRound className="size-3.5" aria-hidden="true" />
+					<UserRound className="size-4" aria-hidden="true" />
 				</HeaderCircle>
 			</button>
 		);

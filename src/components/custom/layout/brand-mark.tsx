@@ -1,8 +1,8 @@
 export default function BrandMark() {
 	return (
 		<svg
-			width="26"
-			height="26"
+			width="32"
+			height="32"
 			viewBox="0 0 32 32"
 			aria-hidden="true"
 			className="text-ink"
