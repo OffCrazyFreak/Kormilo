@@ -311,9 +311,9 @@ const questions: IQuestion[] = [
 		type: "single",
 		prompt: "Koja riječ u tablici sricanja označava slovo J?",
 		options: [
-			{ id: "a", text: "Džulijet (Juliett)", correct: true },
-			{ id: "b", text: "Jenki (Yankee)", correct: false },
-			{ id: "c", text: "Juniform (Uniform)", correct: false },
+			{ id: "a", text: "Juliett (izgovor Džulijet)", correct: true },
+			{ id: "b", text: "Yankee (izgovor Jenki)", correct: false },
+			{ id: "c", text: "Uniform (izgovor Juniform)", correct: false },
 			{ id: "d", text: "Jadran", correct: false },
 		],
 		explanation:
