@@ -117,7 +117,7 @@ type CostItem = {
 	note: string;
 };
 
-/** Approximate, changeable costs in EUR, matching Lekcija 0. */
+/** Approximate, changeable costs in EUR, matching the lesson "Kako do dozvole" (lecture-0.ts). */
 export const costs: CostItem[] = [
 	{ label: "Ispit A", range: "cca 23 EUR", note: "okvirno" },
 	{ label: "Ispit B", range: "cca 58 EUR", note: "okvirno" },
@@ -177,7 +177,7 @@ export const readiness = {
 	sublabel: "Raste kako svladavaš područja",
 	sampleValue: 78,
 	badges: [
-		{ name: "Lekcija 0", detail: "Prva svladana lekcija." },
+		{ name: "Uvod gotov", detail: "Prva svladana lekcija." },
 		{ name: "Prvi probni ispit", detail: "Prva simulacija je predana." },
 		{ name: "Sva područja", detail: "Otvorena su ti sva područja gradiva." },
 	] satisfies Badge[],

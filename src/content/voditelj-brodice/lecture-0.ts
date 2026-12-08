@@ -4,7 +4,7 @@ const lesson: ILesson = {
 	slug: "kako-do-dozvole",
 	area: "propisi",
 	order: 0,
-	title: "Lekcija 0: Kako do dozvole",
+	title: "Kako do dozvole",
 	summary:
 		"A ili B, gdje se prijaviti, što ponijeti, koliko otprilike košta i kako izgleda usmeni ispit.",
 	level: "common",
