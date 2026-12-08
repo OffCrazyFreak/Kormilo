@@ -69,7 +69,7 @@ export default function AppSidebar() {
 			</SidebarHeader>
 
 			<div className="relative flex min-h-0 flex-1 flex-col">
-				<SidebarContent ref={contentRef}>
+				<SidebarContent ref={contentRef} className="scroll-py-12">
 					<SidebarGroup>
 						<nav aria-label="Glavna navigacija">
 							<SidebarMenu>
@@ -92,9 +92,9 @@ export default function AppSidebar() {
 				<ScrollFade
 					targetRef={contentRef}
 					side="top"
-					className="from-sidebar"
+					className="from-sidebar h-12"
 				/>
-				<ScrollFade targetRef={contentRef} className="from-sidebar" />
+				<ScrollFade targetRef={contentRef} className="from-sidebar h-12" />
 			</div>
 
 			<SidebarFooter>

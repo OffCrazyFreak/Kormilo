@@ -63,7 +63,7 @@ export default function QuestionGridSheet({
 			<SheetContent
 				side="bottom"
 				onOpenAutoFocus={focusCurrentCell}
-				className="mx-auto max-h-[88svh] max-w-2xl gap-0 overflow-hidden rounded-t-[1.6rem] px-5 pt-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
+				className="mx-auto max-h-[88svh] max-w-2xl gap-0 overflow-hidden rounded-t-[1.6rem] p-0"
 			>
 				<SheetScrollBody>
 					<SheetTitle className="font-serif text-xl">Pregled</SheetTitle>
