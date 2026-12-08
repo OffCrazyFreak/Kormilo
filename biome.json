@@ -15,6 +15,7 @@
 			"**/drizzle.config.ts",
 			"**/scripts/**/*",
 			"!**/src/routeTree.gen.ts",
+			"!**/src/messages/*/index.ts",
 			"!**/src/styles.css"
 		]
 	},
