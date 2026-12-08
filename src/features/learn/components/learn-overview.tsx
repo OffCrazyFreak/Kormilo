@@ -7,8 +7,10 @@ import {
 	getLesson,
 	getLessonsByArea,
 } from "@/lib/content/course-selectors";
+import { learnableLessons } from "@/lib/content/learnable-lessons";
 import { pluralHr } from "@/lib/plural";
 import { continueTarget } from "@/lib/progress/continue-target";
+import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 
 export default function LearnOverview() {
@@ -19,8 +21,15 @@ export default function LearnOverview() {
 		(first, second) => first.order - second.order,
 	);
 
+	const firstAidExempt = isFirstAidExempt(progress, level);
+
 	const lessonCounts = areas.map(
-		(area) => getLessonsByArea(course, area.slug, level).length,
+		(area) =>
+			learnableLessons(
+				course,
+				getLessonsByArea(course, area.slug, level),
+				firstAidExempt,
+			).length,
 	);
 	const lessonCount = lessonCounts.reduce((sum, count) => sum + count, 0);
 	const areaCount = lessonCounts.filter((count) => count > 0).length;
@@ -63,7 +72,11 @@ export default function LearnOverview() {
 					</li>
 				)}
 				{areas.map((area) => {
-					const lessons = getLessonsByArea(course, area.slug, level);
+					const lessons = learnableLessons(
+						course,
+						getLessonsByArea(course, area.slug, level),
+						firstAidExempt,
+					);
 					const done = lessons.filter(
 						(lesson) => progress.lessonsDone[lesson.slug] !== undefined,
 					).length;
