@@ -1,4 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from "react";
+import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import course from "@/content/voditelj-brodice";
 import { SUBJECT_LABELS } from "@/content/voditelj-brodice/subjects";
@@ -126,7 +127,10 @@ export default function OralRounds({
 				/>
 			) : (
 				<>
-					<main className="mx-auto max-w-4xl px-4 pt-6 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:px-6">
+					<PageShell
+						width="reading"
+						className="pb-[calc(9rem+env(safe-area-inset-bottom))]"
+					>
 						<section
 							ref={cardRef}
 							tabIndex={-1}
@@ -141,7 +145,7 @@ export default function OralRounds({
 								onReveal={handleReveal}
 							/>
 						</section>
-					</main>
+					</PageShell>
 
 					<SessionActionBar>
 						{state.phase === "front" ? (

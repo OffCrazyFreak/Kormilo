@@ -1,6 +1,7 @@
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Layers } from "lucide-react";
 import SwitchRow from "@/components/custom/form/switch-row";
+import PageShell from "@/components/custom/layout/page-shell";
 import course from "@/content/voditelj-brodice";
 import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
 import { deckTitle } from "@/features/practice/utils/deck-title";
@@ -61,7 +62,7 @@ export default function OralDecks() {
 		.filter(({ stats }) => stats.total > 0);
 
 	return (
-		<main className="mx-auto max-w-4xl px-4 pt-7 pb-8 sm:px-6 lg:pt-10">
+		<PageShell width="reading">
 			<Link
 				to="/vjezba"
 				className="-ml-1 inline-flex min-h-11 items-center gap-1 text-[0.92rem] font-semibold text-ocean dark:text-[#4cc2ff]"
@@ -120,6 +121,6 @@ export default function OralDecks() {
 					</li>
 				))}
 			</ul>
-		</main>
+		</PageShell>
 	);
 }

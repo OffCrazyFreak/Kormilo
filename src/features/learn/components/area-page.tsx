@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronDown, ChevronLeft } from "lucide-react";
 import AreaIcon from "@/components/custom/content/area-icon";
+import PageShell from "@/components/custom/layout/page-shell";
 import type { IArea } from "@/content/types";
 import course from "@/content/voditelj-brodice";
 import { SUBJECT_LABELS } from "@/content/voditelj-brodice/subjects";
@@ -50,7 +51,7 @@ export default function AreaPage({ area }: IAreaPageProps) {
 	}
 
 	return (
-		<main className="mx-auto max-w-4xl px-4 pt-5 pb-8 sm:px-6 lg:pt-8">
+		<PageShell width="reading">
 			<Link
 				to="/ucenje"
 				className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[0.9rem] font-medium text-ocean hover:text-primary dark:text-[#4cc2ff]"
@@ -114,6 +115,6 @@ export default function AreaPage({ area }: IAreaPageProps) {
 			<div className="mt-8">
 				<CheatSheet lessons={lessons} />
 			</div>
-		</main>
+		</PageShell>
 	);
 }

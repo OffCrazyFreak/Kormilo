@@ -1,10 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { Compass } from "lucide-react";
+import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 
 export default function AppNotFoundPage() {
 	return (
-		<main className="mx-auto flex max-w-xl flex-col items-start px-4 pt-10 pb-8 sm:px-6 lg:pt-16">
+		<PageShell width="narrow">
 			<span className="grid size-14 place-items-center rounded-2xl bg-tint text-ocean dark:bg-accent dark:text-[#4cc2ff]">
 				<Compass className="size-7" aria-hidden="true" />
 			</span>
@@ -26,6 +27,6 @@ export default function AppNotFoundPage() {
 			>
 				<Link to="/ucenje">Idi na lekcije</Link>
 			</Button>
-		</main>
+		</PageShell>
 	);
 }
