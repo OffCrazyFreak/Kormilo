@@ -2,15 +2,18 @@ import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
 import ErrorPage from "@/components/custom/layout/error-page";
 import NotFoundPage from "@/components/custom/layout/not-found-page";
+import { createLocaleRewrite } from "@/lib/i18n/locale-rewrite";
 import { getContext } from "@/lib/query/get-context";
 import { routeTree } from "@/routeTree.gen";
 
 export function getRouter() {
-	const context = getContext();
+	const localeRewrite = createLocaleRewrite();
+	const context = { ...getContext(), getLocale: localeRewrite.getLocale };
 
 	const router = createTanStackRouter({
 		routeTree,
 		context,
+		rewrite: localeRewrite.rewrite,
 		scrollRestoration: true,
 		defaultPreload: "intent",
 		defaultPreloadStaleTime: 0,

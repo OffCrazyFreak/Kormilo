@@ -3,6 +3,7 @@ import {
 	createMiddleware,
 	createStart,
 } from "@tanstack/react-start";
+import { canonicalSearchUrl } from "@/lib/http/canonical-search";
 import { applySecurityHeaders } from "@/lib/security-headers";
 
 // Netlify applies the netlify.toml headers to static files only; pages, server functions and /api/auth come from this middleware.
@@ -13,6 +14,27 @@ const securityHeadersMiddleware = createMiddleware().server(
 	},
 );
 
+// Pages are redirected to the query form the router writes itself; see canonical-search.ts for why.
+const canonicalSearchMiddleware = createMiddleware().server(
+	async ({ next, request }) => {
+		if (
+			request.method === "GET" &&
+			request.headers.get("accept")?.includes("text/html")
+		) {
+			const canonical = canonicalSearchUrl(new URL(request.url));
+
+			if (canonical) {
+				return new Response(null, {
+					status: 308,
+					headers: { Location: canonical.toString() },
+				});
+			}
+		}
+
+		return next();
+	},
+);
+
 // Start adds this check by itself only while src/start.ts defines no middleware, so it is listed here to keep it.
 const csrfMiddleware = createCsrfMiddleware({
 	filter: (ctx) => ctx.handlerType === "serverFn",
@@ -20,5 +42,9 @@ const csrfMiddleware = createCsrfMiddleware({
 
 // Headers go first so they also reach the 403 that the CSRF check returns.
 export const startInstance = createStart(() => ({
-	requestMiddleware: [securityHeadersMiddleware, csrfMiddleware],
+	requestMiddleware: [
+		securityHeadersMiddleware,
+		canonicalSearchMiddleware,
+		csrfMiddleware,
+	],
 }));
