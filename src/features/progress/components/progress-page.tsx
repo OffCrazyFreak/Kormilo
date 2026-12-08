@@ -31,7 +31,9 @@ export default function ProgressPage() {
 		firstAidExempt: isFirstAidExempt(progress, level),
 	});
 	const pool = groups.flatMap((group) => group.questionIds);
-	const lessons = courseLessonOrder(course, level);
+	const lessons = courseLessonOrder(course, level, {
+		firstAidExempt: isFirstAidExempt(progress, level),
+	});
 	const today = toStudyDay(new Date());
 
 	return (
