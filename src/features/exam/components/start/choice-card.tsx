@@ -1,24 +1,21 @@
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
+import { RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 
 interface IChoiceCardProps {
-	name: string;
 	value: string;
 	checked: boolean;
-	onSelect: () => void;
 	/** Short text in the round marker, such as "A"; a check replaces it when chosen. */
 	marker: ReactNode;
 	title: string;
 	detail: string;
 }
 
-/** One radio row of the start screen, styled like the level sheet's choices. */
+/** One radio row of the start screen, styled like the level sheet's choices; it belongs inside a RadioGroup. */
 export default function ChoiceCard({
-	name,
 	value,
 	checked,
-	onSelect,
 	marker,
 	title,
 	detail,
@@ -32,14 +29,7 @@ export default function ChoiceCard({
 					: "border-border hover:border-ocean/45 dark:hover:border-[#4cc2ff]/50",
 			)}
 		>
-			<input
-				type="radio"
-				name={name}
-				value={value}
-				checked={checked}
-				onChange={onSelect}
-				className="sr-only"
-			/>
+			<RadioGroupItem value={value} className="sr-only" />
 
 			<span
 				aria-hidden="true"

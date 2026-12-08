@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { History, Play } from "lucide-react";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { RadioGroup } from "@/components/ui/radio-group";
 import type { ExamLevel } from "@/content/course-types";
 import course from "@/content/voditelj-brodice";
 import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
@@ -64,6 +65,23 @@ export default function ExamStartPage() {
 	const level = pickedLevel ?? learnerLevel;
 	const running = activeExamSession(progress);
 	const hasHistory = finishedExamSessions(progress).length > 0;
+	const timerChoices = Object.keys(TIMER_TITLES) as TimerChoice[];
+
+	function handleLevelChange(value: string) {
+		const choice = LEVELS.find((item) => item.level === value);
+
+		if (choice) {
+			setPickedLevel(choice.level);
+		}
+	}
+
+	function handleTimerChange(value: string) {
+		const choice = timerChoices.find((item) => item === value);
+
+		if (choice) {
+			setTimer(choice);
+		}
+	}
 
 	// An exam whose time is up is submitted on start and stays in the history, so only a running one needs a question.
 	function handleStartClick() {
@@ -141,45 +159,53 @@ export default function ExamStartPage() {
 						<fieldset className="space-y-2.5">
 							<legend className="mb-2.5 font-serif text-xl">Kategorija</legend>
 
-							{LEVELS.map((choice) => (
-								<ChoiceCard
-									key={choice.level}
-									name="exam-level"
-									value={choice.level}
-									checked={level === choice.level}
-									onSelect={() => setPickedLevel(choice.level)}
-									marker={choice.level}
-									title={choice.title}
-									detail={
-										choice.level === learnerLevel
-											? "Za ovu kategoriju učiš."
-											: choice.level === "A"
-												? "Samo osnove plovidbe."
-												: "Svih pet predmeta."
-									}
-								/>
-							))}
+							<RadioGroup
+								value={level}
+								onValueChange={handleLevelChange}
+								className="gap-2.5"
+							>
+								{LEVELS.map((choice) => (
+									<ChoiceCard
+										key={choice.level}
+										value={choice.level}
+										checked={level === choice.level}
+										marker={choice.level}
+										title={choice.title}
+										detail={
+											choice.level === learnerLevel
+												? "Za ovu kategoriju učiš."
+												: choice.level === "A"
+													? "Samo osnove plovidbe."
+													: "Svih pet predmeta."
+										}
+									/>
+								))}
+							</RadioGroup>
 						</fieldset>
 
 						<fieldset className="space-y-2.5">
 							<legend className="mb-2.5 font-serif text-xl">Vrijeme</legend>
 
-							{(Object.keys(TIMER_TITLES) as TimerChoice[]).map((choice) => (
-								<ChoiceCard
-									key={choice}
-									name="exam-timer"
-									value={choice}
-									checked={timer === choice}
-									onSelect={() => setTimer(choice)}
-									marker={
-										choice === "none"
-											? "∞"
-											: (timerMinutes(course, level, choice) ?? "")
-									}
-									title={TIMER_TITLES[choice]}
-									detail={timerDetail(level, choice)}
-								/>
-							))}
+							<RadioGroup
+								value={timer}
+								onValueChange={handleTimerChange}
+								className="gap-2.5"
+							>
+								{timerChoices.map((choice) => (
+									<ChoiceCard
+										key={choice}
+										value={choice}
+										checked={timer === choice}
+										marker={
+											choice === "none"
+												? "∞"
+												: (timerMinutes(course, level, choice) ?? "")
+										}
+										title={TIMER_TITLES[choice]}
+										detail={timerDetail(level, choice)}
+									/>
+								))}
+							</RadioGroup>
 						</fieldset>
 					</div>
 

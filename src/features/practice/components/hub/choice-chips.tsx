@@ -1,3 +1,4 @@
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
 
 interface IChoice<T extends string | number> {
@@ -6,7 +7,6 @@ interface IChoice<T extends string | number> {
 }
 
 interface IChoiceChipsProps<T extends string | number> {
-	name: string;
 	legend: string;
 	choices: IChoice<T>[];
 	value: T;
@@ -15,17 +15,28 @@ interface IChoiceChipsProps<T extends string | number> {
 
 /** A row of radio chips, such as the set length; arrow keys move between them like any radio group. */
 export default function ChoiceChips<T extends string | number>({
-	name,
 	legend,
 	choices,
 	value,
 	onChange,
 }: IChoiceChipsProps<T>) {
+	function handleChange(picked: string) {
+		const choice = choices.find((item) => String(item.value) === picked);
+
+		if (choice) {
+			onChange(choice.value);
+		}
+	}
+
 	return (
 		<fieldset className="min-w-0">
 			<legend className="text-[0.95rem] font-semibold">{legend}</legend>
 
-			<div className="mt-2 flex gap-2">
+			<RadioGroup
+				value={String(value)}
+				onValueChange={handleChange}
+				className="mt-2 flex gap-2"
+			>
 				{choices.map((choice) => {
 					const chosen = choice.value === value;
 
@@ -39,19 +50,15 @@ export default function ChoiceChips<T extends string | number>({
 									: "border-border bg-card hover:border-ocean/45 dark:hover:border-[#4cc2ff]/50",
 							)}
 						>
-							<input
-								type="radio"
-								name={name}
+							<RadioGroupItem
 								value={String(choice.value)}
-								checked={chosen}
-								onChange={() => onChange(choice.value)}
 								className="sr-only"
 							/>
 							{choice.label}
 						</label>
 					);
 				})}
-			</div>
+			</RadioGroup>
 		</fieldset>
 	);
 }

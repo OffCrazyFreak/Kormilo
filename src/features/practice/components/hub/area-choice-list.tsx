@@ -1,4 +1,5 @@
 import AreaIcon from "@/components/custom/content/area-icon";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { AreaSlug, IArea } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -18,11 +19,23 @@ export default function AreaChoiceList({
 	value,
 	onChange,
 }: IAreaChoiceListProps) {
+	function handleChange(picked: string) {
+		const choice = choices.find(({ area }) => area.slug === picked);
+
+		if (choice) {
+			onChange(choice.area.slug);
+		}
+	}
+
 	return (
 		<fieldset className="min-w-0">
 			<legend className="text-[0.95rem] font-semibold">Područje</legend>
 
-			<div className="mt-2 space-y-1.5">
+			<RadioGroup
+				value={value ?? ""}
+				onValueChange={handleChange}
+				className="mt-2 gap-1.5"
+			>
 				{choices.map(({ area, count }) => {
 					const chosen = area.slug === value;
 
@@ -36,14 +49,7 @@ export default function AreaChoiceList({
 									: "border-border bg-card hover:border-ocean/45 dark:hover:border-[#4cc2ff]/50",
 							)}
 						>
-							<input
-								type="radio"
-								name="practice-area"
-								value={area.slug}
-								checked={chosen}
-								onChange={() => onChange(area.slug)}
-								className="sr-only"
-							/>
+							<RadioGroupItem value={area.slug} className="sr-only" />
 							<AreaIcon
 								name={area.icon}
 								className="size-5 shrink-0 text-ocean dark:text-[#4cc2ff]"
@@ -57,7 +63,7 @@ export default function AreaChoiceList({
 						</label>
 					);
 				})}
-			</div>
+			</RadioGroup>
 		</fieldset>
 	);
 }
