@@ -11,7 +11,7 @@ export default function NarrowChannel({
 	hideAnswer = false,
 }: INarrowChannelProps) {
 	return (
-		<div className="space-y-2">
+		<div className="space-y-4">
 			<svg
 				viewBox="0 0 300 300"
 				className="mx-auto block w-full max-w-lg"

@@ -65,7 +65,7 @@ export default function BoatTypes({
 					<p className="font-serif text-lg">{boat.name}</p>
 					<p>{boat.hint}</p>
 					<p className="mt-1 text-ink/70">{boat.feel}</p>
-					<p className="mt-2 text-[0.8rem] text-ink/70">
+					<p className="mt-3 text-[0.8rem] text-ink/70">
 						Crteži su okvirni, da vidiš oblik trupa, a ne točne mjere.
 					</p>
 				</div>

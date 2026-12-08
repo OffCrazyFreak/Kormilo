@@ -79,35 +79,37 @@ export default function NavigationAreasMap({
 	}
 
 	return (
-		<div className="space-y-3">
-			<AreasChart
-				distance={distance}
-				onDistanceChange={setDistance}
-				tinted={tinted}
-				rings={rings}
-			/>
+		<div className="space-y-4">
+			<div className="space-y-2">
+				<AreasChart
+					distance={distance}
+					onDistanceChange={setDistance}
+					tinted={tinted}
+					rings={rings}
+				/>
 
-			<label
-				htmlFor={sliderId}
-				className="flex justify-between text-[0.85rem] font-medium"
-			>
-				<span>Udaljenost od najbliže obale</span>
-				<span className="font-mono">
-					{distance <= 0
-						? "u luci"
-						: `${String(distance).replace(".", ",")} NM`}
-				</span>
-			</label>
-			<input
-				id={sliderId}
-				type="range"
-				min={0}
-				max={25}
-				step={0.1}
-				value={distance}
-				onChange={(event) => setDistance(Number(event.target.value))}
-				className="w-full accent-ink"
-			/>
+				<label
+					htmlFor={sliderId}
+					className="flex justify-between text-[0.85rem] font-medium"
+				>
+					<span>Udaljenost od najbliže obale</span>
+					<span className="font-mono">
+						{distance <= 0
+							? "u luci"
+							: `${String(distance).replace(".", ",")} NM`}
+					</span>
+				</label>
+				<input
+					id={sliderId}
+					type="range"
+					min={0}
+					max={25}
+					step={0.1}
+					value={distance}
+					onChange={(event) => setDistance(Number(event.target.value))}
+					className="w-full accent-ink"
+				/>
+			</div>
 
 			<div className="grid gap-2 sm:grid-cols-2">
 				<div className="rounded-2xl bg-tint p-3" aria-live="polite">

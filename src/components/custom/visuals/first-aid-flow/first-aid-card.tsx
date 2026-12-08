@@ -25,7 +25,7 @@ export default function FirstAidCard({ step }: IFirstAidCardProps) {
 
 	return (
 		<div
-			className="space-y-2 rounded-2xl bg-tint p-3 text-[0.92rem] leading-relaxed"
+			className="space-y-3 rounded-2xl bg-tint p-3 text-[0.92rem] leading-relaxed"
 			aria-live="polite"
 		>
 			<p className="font-serif text-lg">{card.title}</p>

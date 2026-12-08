@@ -30,7 +30,7 @@ export default function ScopeNote({ depth, weather }: IScopeNoteProps) {
 					vremenu to je {calmText}, a za vjetar lekcija ne daje broj.
 				</p>
 			)}
-			<p className="mt-2 text-[0.8rem] text-ink/70">
+			<p className="mt-3 text-[0.8rem] text-ink/70">
 				Crtež je okviran, brodica nije u mjerilu.
 			</p>
 		</div>

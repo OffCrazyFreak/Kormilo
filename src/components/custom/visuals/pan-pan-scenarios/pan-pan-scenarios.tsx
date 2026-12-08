@@ -48,10 +48,10 @@ export default function PanPanScenarios({
 
 	if (hideAnswer) {
 		return (
-			<div className="space-y-3">
+			<div className="space-y-4">
 				<ScenarioCard scenario={current} />
-				<p className="m-0 font-serif text-[1.02rem]">Koji signal šalješ?</p>
-				<ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+				<p className="font-serif text-[1.02rem]">Koji signal šalješ?</p>
+				<ul className="flex list-none flex-wrap gap-2 p-0">
 					{SIGNAL_IDS.map((id) => (
 						<li
 							key={id}

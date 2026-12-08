@@ -27,10 +27,10 @@ export default function OptionButtons<T extends string>({
 	className,
 }: IOptionButtonsProps<T>) {
 	return (
-		<fieldset className={cn("m-0 min-w-0 border-0 p-0", className)}>
+		<fieldset className={cn("min-w-0 border-0 p-0", className)}>
 			<legend className="sr-only">{label}</legend>
 
-			<div className="flex flex-wrap gap-1.5">
+			<div className="flex flex-wrap gap-2">
 				{options.map((option) => {
 					const selected = option.value === value;
 

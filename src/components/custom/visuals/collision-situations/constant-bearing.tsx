@@ -61,7 +61,7 @@ export default function ConstantBearing({
 	});
 
 	return (
-		<div ref={rootRef} className="space-y-3">
+		<div ref={rootRef} className="space-y-4">
 			{!hideAnswer && (
 				<OptionButtons
 					label="Što se događa"

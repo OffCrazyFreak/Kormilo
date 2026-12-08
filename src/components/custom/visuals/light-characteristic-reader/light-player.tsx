@@ -28,7 +28,7 @@ export default function LightPlayer({
 	const { segment, progress } = useLightPlayback(segments, playing);
 
 	return (
-		<>
+		<div className="space-y-2">
 			<LighthouseScene
 				lit={segment?.on ?? true}
 				color={segment?.color ?? color}
@@ -41,6 +41,6 @@ export default function LightPlayer({
 				onTogglePlaying={onTogglePlaying}
 				label={`Ritam svjetla ${code}`}
 			/>
-		</>
+		</div>
 	);
 }

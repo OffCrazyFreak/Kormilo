@@ -147,13 +147,13 @@ export default function IalaBuoyExplorer({
 						</p>
 					</div>
 
-					<dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[0.88rem]">
+					<dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-2 text-[0.88rem]">
 						<dt className="text-ink/60">Boja</dt>
-						<dd className="m-0">{mark.colorText}</dd>
+						<dd>{mark.colorText}</dd>
 						<dt className="text-ink/60">Vršni znak</dt>
-						<dd className="m-0">{mark.topmarkText}</dd>
+						<dd>{mark.topmarkText}</dd>
 						<dt className="text-ink/60">Svjetlo</dt>
-						<dd className="m-0 font-mono">
+						<dd className="font-mono">
 							{mark.light}
 							{mark.lightAlt && (
 								<span className="text-ink/60"> ili {mark.lightAlt}</span>
@@ -171,12 +171,12 @@ export default function IalaBuoyExplorer({
 								]}
 								value={direction}
 								onChange={setDirection}
-								className="mb-2"
+								className="mb-3"
 							/>
 						)}
 						<p className="text-[0.9rem] font-semibold">Kuda prolaziš</p>
 						<p className="text-[0.9rem]">{pass}</p>
-						<div className="mt-2 aspect-square max-h-64 w-full">
+						<div className="mt-3 aspect-square max-h-64 w-full">
 							<PassDiagram mark={mark} direction={direction} pass={pass} />
 						</div>
 					</div>

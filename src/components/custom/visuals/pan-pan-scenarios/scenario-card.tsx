@@ -12,9 +12,7 @@ export default function ScenarioCard({ scenario }: IScenarioCardProps) {
 			<span className="grid size-10 shrink-0 place-items-center rounded-full bg-paper text-brand dark:text-ink">
 				<Icon className="size-5" aria-hidden />
 			</span>
-			<p className="m-0 font-serif text-[1.05rem] leading-snug">
-				{scenario.text}
-			</p>
+			<p className="font-serif text-[1.05rem] leading-snug">{scenario.text}</p>
 		</div>
 	);
 }

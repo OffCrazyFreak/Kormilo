@@ -16,30 +16,30 @@ export default function RuleSteps({ example, minute }: IRuleStepsProps) {
 	return (
 		<div className="space-y-3" aria-live="polite">
 			{minute < 0 && (
-				<p className="m-0 text-[0.95rem] leading-snug">
+				<p className="text-[0.95rem] leading-snug">
 					Svjetionik je još ispred pramca. Plovi istim kursom i brzinom dok
 					pramčani kut ne bude 45°.
 				</p>
 			)}
 
 			{minute >= 0 && (
-				<p className="m-0 text-[0.95rem] leading-snug">
+				<p className="text-[0.95rem] leading-snug">
 					U {first} svjetionik je pod pramčanim kutom 45°. Zapiši vrijeme.
 				</p>
 			)}
 
 			{minute >= 0 && minute < example.runMinutes && (
-				<p className="m-0 text-[0.95rem] leading-snug">
+				<p className="text-[0.95rem] leading-snug">
 					Plovi dalje dok svjetionik ne bude točno po boku (90°).
 				</p>
 			)}
 
 			{minute >= example.runMinutes && (
-				<div className="space-y-2 rounded-2xl bg-tint p-3 text-[0.95rem] leading-snug">
-					<p className="m-0">
+				<div className="space-y-3 rounded-2xl bg-tint p-3 text-[0.95rem] leading-snug">
+					<p>
 						U {second} je točno po boku (90°). Ploviš {example.knots} čvorova.
 					</p>
-					<p className="m-0">
+					<p>
 						Za {example.runMinutes} minuta, {example.hourWords}, prijeđeš{" "}
 						{example.knots} x {example.hourFraction} = {example.distanceNm} NM.
 						Toliko je svjetionik od tebe kad je po boku:{" "}
@@ -48,7 +48,7 @@ export default function RuleSteps({ example, minute }: IRuleStepsProps) {
 				</div>
 			)}
 
-			<p className="m-0 text-[0.8rem] text-ink/70">
+			<p className="text-[0.8rem] text-ink/70">
 				Pramčani kut mjeriš od pramca, a ne od sjevera. Pravilo vrijedi kad kurs
 				i brzina ostanu isti i nema struje. Crtice na kursu su nautičke milje.
 			</p>

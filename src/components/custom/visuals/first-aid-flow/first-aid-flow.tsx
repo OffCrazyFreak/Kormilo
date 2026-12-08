@@ -45,7 +45,7 @@ export default function FirstAidFlow({
 		<div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start">
 			<FirstAidDiagram step={step} hideAnswer={false} />
 
-			<div className="space-y-3">
+			<div className="space-y-4">
 				{question && (
 					<div className="space-y-2">
 						<p className="font-serif text-xl">{question}</p>

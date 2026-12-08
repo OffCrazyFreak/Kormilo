@@ -41,7 +41,7 @@ export default function SignalRow({
 					<Volume2 className="size-5" aria-hidden />
 				)}
 			</button>
-			<div className="min-w-0 flex-1 space-y-1.5">
+			<div className="min-w-0 flex-1 space-y-2">
 				<SignalStrip
 					sounds={scheduleSignal(id)}
 					elapsed={playing ? elapsed : null}

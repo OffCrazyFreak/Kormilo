@@ -99,7 +99,7 @@ export default function LightCharacteristicReader({
 					spellCheck={false}
 					className="min-h-11 w-full rounded-xl border border-ink/20 bg-paper px-3 font-mono text-[0.95rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 				/>
-				<div className="flex flex-wrap gap-1.5">
+				<div className="flex flex-wrap gap-2">
 					{PRESETS.map((preset) => (
 						<button
 							key={preset}
@@ -160,7 +160,7 @@ export default function LightCharacteristicReader({
 					)}
 				</div>
 
-				<ol className="m-0 list-none space-y-2 p-0">
+				<ol className="list-none space-y-2 p-0">
 					{light.parts
 						.map((part, position) => ({
 							...part,
@@ -170,7 +170,7 @@ export default function LightCharacteristicReader({
 							<li
 								key={part.id}
 								className={cn(
-									"flex gap-3 rounded-xl p-2.5",
+									"flex gap-3 rounded-xl p-3",
 									part.known ? "bg-tint" : "bg-[#e0322b]/10",
 								)}
 							>
@@ -183,7 +183,7 @@ export default function LightCharacteristicReader({
 							</li>
 						))}
 					{light.colors.length > 1 && light.rhythm !== "alternating" && (
-						<li className="rounded-xl bg-[#ffe89a]/50 p-2.5 text-[0.88rem] leading-snug dark:bg-amber-400/15 dark:text-amber-200">
+						<li className="rounded-xl bg-[#ffe89a]/50 p-3 text-[0.88rem] leading-snug dark:bg-amber-400/15 dark:text-amber-200">
 							Više boja znači sektore: iz različitih smjerova vidiš drugu boju.
 							Ritam je isti u svakom sektoru.
 						</li>

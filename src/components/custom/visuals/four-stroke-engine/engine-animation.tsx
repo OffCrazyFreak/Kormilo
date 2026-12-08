@@ -73,8 +73,8 @@ export default function EngineAnimation({
 		<div ref={rootRef} className="grid gap-4 md:grid-cols-2 md:items-center">
 			{cylinder}
 
-			<div className="space-y-3">
-				<ol className="m-0 grid list-none gap-1.5 p-0">
+			<div className="space-y-4">
+				<ol className="grid list-none gap-2 p-0">
 					{strokes.map((item, position) => (
 						<li key={item.id}>
 							<button
