@@ -36,7 +36,7 @@ export default function LeaveSetSheet({
 					rezultat serije nećeš vidjeti.
 				</SheetDescription>
 
-				<div className="mt-6 flex flex-col gap-2 sm:flex-row-reverse">
+				<div className="mt-4 flex flex-col gap-2 sm:flex-row-reverse">
 					<SheetClose asChild>
 						<Button className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1">
 							Nastavi seriju

@@ -49,7 +49,7 @@ export default function LearnOverview() {
 			</p>
 
 			{ready && target && (
-				<div className="mt-6">
+				<div className="mt-8">
 					<ContinueCard
 						lesson={target.lesson}
 						area={getArea(course, target.lesson.area)}
@@ -58,7 +58,7 @@ export default function LearnOverview() {
 				</div>
 			)}
 
-			<h2 className="mt-10 font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
+			<h2 className="mt-8 font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
 				POGLAVLJA
 			</h2>
 

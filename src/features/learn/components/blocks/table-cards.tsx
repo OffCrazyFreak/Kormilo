@@ -20,16 +20,16 @@ export default function TableCards({
 		>
 			{caption && <h3 className="px-3 pt-3 pb-2 font-semibold">{caption}</h3>}
 
-			<ul className="m-0 list-none p-0">
+			<ul className="list-none p-0">
 				{rows.map(([title, ...values], rowIndex) => (
 					<li
 						// biome-ignore lint/suspicious/noArrayIndexKey: static lesson content, never reordered
 						key={rowIndex}
 						className="border-t border-border px-3 py-2.5"
 					>
-						<p className="m-0 font-semibold">{title}</p>
+						<p className="font-semibold">{title}</p>
 
-						<dl className="m-0 mt-1 space-y-1 text-[0.94rem]">
+						<dl className="mt-1 space-y-1 text-[0.94rem]">
 							{values.map((value, index) => (
 								// biome-ignore lint/suspicious/noArrayIndexKey: static lesson content, never reordered
 								<div key={index}>
@@ -38,7 +38,7 @@ export default function TableCards({
 											{columns[index + 1]}
 										</dt>
 									)}
-									<dd className="m-0">{value}</dd>
+									<dd>{value}</dd>
 								</div>
 							))}
 						</dl>
