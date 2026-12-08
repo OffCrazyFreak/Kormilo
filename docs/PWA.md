@@ -6,7 +6,7 @@ eInstruktor installs to the home screen or desktop and keeps working without sig
 
 | Thing | Value |
 | --- | --- |
-| Colours | `background_color` and `theme_color` both `#04122a` (the dark app background, because an installed app takes the system bar colour from the manifest alone and cannot follow the theme; the generated iOS launch screens and icons keep the brand navy `#002c78`; the page head still has a light and a dark `theme-color`). The bars along the screen edge (bottom tabs, exam and practice action bars) carry the `dark` class, so they are `#04122a` in light mode too and the system bar next to them has the same colour; the light page above them keeps its own colour |
+| Colours | `background_color` and `theme_color` both `#04122a` (the dark app background, because an installed app takes the system bar colour from the manifest alone and cannot follow the theme; the generated iOS launch screens use the same `#04122a`, while the icons keep the brand navy `#002c78`; the page head still has a light and a dark `theme-color`). The bars along the screen edge (bottom tabs, exam and practice action bars) carry the `dark` class, so they are `#04122a` in light mode too and the system bar next to them has the same colour; the light page above them keeps its own colour |
 | Worker source | `src/sw/sw.ts`, type-checked on its own with `tsc -p src/sw` (the DOM and WebWorker types clash, so the root `tsconfig.json` excludes it) |
 
 ## How the worker is built
