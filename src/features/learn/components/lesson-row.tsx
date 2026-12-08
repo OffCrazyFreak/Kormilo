@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, CircleCheck } from "lucide-react";
+import { useTranslations } from "use-intl";
 import type { ILesson } from "@/content/types";
 import ExemptLessonBadge from "@/features/learn/components/exempt-lesson-badge";
 import RecurringLessonBadge from "@/features/learn/components/recurring-lesson-badge";
@@ -19,6 +20,7 @@ export default function LessonRow({
 	done,
 	inProgress,
 }: ILessonRowProps) {
+	const t = useTranslations("learn");
 	const exempt = useLessonExempt(lesson.slug);
 
 	return (
@@ -39,7 +41,7 @@ export default function LessonRow({
 				)}
 			>
 				{done ? (
-					<CircleCheck className="size-5" aria-label="Gotovo" />
+					<CircleCheck className="size-5" aria-label={t("done")} />
 				) : (
 					position
 				)}
@@ -48,7 +50,7 @@ export default function LessonRow({
 			<span className="min-w-0 flex-1">
 				<span className="block font-semibold leading-snug">{lesson.title}</span>
 				<span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.82rem] text-muted-foreground">
-					{lesson.minutes} min
+					{t("minutes", { minutes: lesson.minutes })}
 					{lesson.level === "B" && (
 						<span className="rounded-full bg-primary px-2 py-px font-mono text-[0.68rem] font-semibold text-primary-foreground">
 							B
@@ -58,7 +60,7 @@ export default function LessonRow({
 					<ExemptLessonBadge lessonSlug={lesson.slug} size="small" />
 					{inProgress && !done && (
 						<span className="font-semibold text-[#a35f00] dark:text-[#ffd48a]">
-							U tijeku
+							{t("lessonRow.inProgress")}
 						</span>
 					)}
 				</span>

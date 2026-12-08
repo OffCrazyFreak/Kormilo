@@ -1,0 +1,36 @@
+{
+	"groupGroup": "Vrsta oznake",
+	"groups": {
+		"lateral": "Lateralne",
+		"cardinal": "Kardinalne",
+		"isolated-danger": "Usamljena opasnost",
+		"safe-water": "Sigurne vode",
+		"special": "Posebna",
+		"new-danger": "Nova opasnost"
+	},
+	"markGroup": "Oznaka",
+	"shortNames": {
+		"port": "Lijeva",
+		"starboard": "Desna",
+		"preferred-channel-starboard": "Račvanje, kanal desno",
+		"preferred-channel-port": "Račvanje, kanal lijevo",
+		"north": "N",
+		"east": "E",
+		"south": "S",
+		"west": "W"
+	},
+	"region": "IALA regija A",
+	"color": "Boja",
+	"topmark": "Vršni znak",
+	"light": "Svjetlo",
+	"alternativeLight": "ili {light}",
+	"directionGroup": "Smjer plovidbe",
+	"directions": {
+		"inbound": "Uplovljavam",
+		"outbound": "Isplovljavam"
+	},
+	"passTitle": "Kuda prolaziš",
+	"passLabel": "Kuda prolaziš: {pass}",
+	"lateralPass": "{direction, select, inbound {{side, select, port {Uplovljavaš: ostavi je sebi s lijeve strane.} other {Uplovljavaš: ostavi je sebi s desne strane.}}} other {{side, select, port {Isplovljavaš: ostavi je sebi s lijeve strane.} other {Isplovljavaš: ostavi je sebi s desne strane.}}}}",
+	"harbour": "LUKA"
+}

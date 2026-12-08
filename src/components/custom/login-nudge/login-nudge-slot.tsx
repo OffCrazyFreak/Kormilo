@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslations } from "use-intl";
 import LoginSheet from "@/components/custom/login-nudge/login-sheet";
 import {
 	type LoginNudgeTrigger,
@@ -19,11 +20,11 @@ interface ILoginNudgeSlotProps {
 	trigger: LoginNudgeTrigger;
 }
 
-const TITLES: Record<LoginNudgeTrigger, string> = {
-	"practice-set": "Spremi napredak",
-	lesson: "Spremi napredak",
-	"exam-result": "Spremi rezultat i napredak",
-};
+const TITLE_KEYS = {
+	"practice-set": "practiceSet",
+	lesson: "lesson",
+	"exam-result": "examResult",
+} as const satisfies Record<LoginNudgeTrigger, string>;
 
 // Lets the learner see the result first, so the sheet never covers the moment it was earned.
 const OPEN_DELAY_MS = 800;
@@ -33,6 +34,7 @@ export default function LoginNudgeSlot({ trigger }: ILoginNudgeSlotProps) {
 	const { googleSignIn, viewer } = useAuthStatus();
 	const { progress, ready, update } = useProgress();
 	const [open, setOpen] = useState(false);
+	const t = useTranslations("loginNudge.title");
 
 	const eligible =
 		ready &&
@@ -72,7 +74,7 @@ export default function LoginNudgeSlot({ trigger }: ILoginNudgeSlotProps) {
 		<LoginSheet
 			open={open}
 			onOpenChange={handleOpenChange}
-			title={TITLES[trigger]}
+			title={t(TITLE_KEYS[trigger])}
 		/>
 	);
 }

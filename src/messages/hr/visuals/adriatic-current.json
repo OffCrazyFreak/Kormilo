@@ -1,0 +1,28 @@
+{
+	"hiddenMapLabel": "Obris Jadrana sa strelicama morske struje.",
+	"mapLabel": "Jadran sa strujom, korak {step} od {total}: {text}",
+	"stepCounter": "Korak {step} od {total}",
+	"stepOption": "{number}. {label}",
+	"stepGroup": "Dionice struje",
+	"steps": {
+		"entry": {
+			"label": "Ulaz",
+			"text": "Struja ulazi u Jadran kroz Otrantska vrata, na jugu."
+		},
+		"east": {
+			"label": "Istočna obala",
+			"text": "Ide uz istočnu obalu (Albanija, Crna Gora, Hrvatska) prema sjeverozapadu."
+		},
+		"west": {
+			"label": "Talijanska obala",
+			"text": "Vraća se uz talijansku obalu i tako izlazi iz Jadrana."
+		},
+		"loop": {
+			"label": "Cijeli krug",
+			"text": "Kruži suprotno od kazaljke na satu. Obično je slaba, a jača u kanalima i tjesnacima."
+		}
+	},
+	"croatia": "Hrvatska",
+	"italy": "Italija",
+	"otranto": "Otrantska vrata"
+}

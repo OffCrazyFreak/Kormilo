@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import { SECTORS } from "@/components/custom/visuals/light-characteristic-reader/light-sectors";
 import {
 	PALETTE,
@@ -26,6 +27,7 @@ function wedge(from: number, to: number, radius: number): string {
 
 /** Chart view of a sector light: white over safe water, red over the shoals on either side. */
 export default function SectorChart({ bearing }: ISectorChartProps) {
+	const t = useTranslations("visuals.light-characteristic-reader.sectorChart");
 	const [boatX, boatY] = polar(bearing, 150);
 
 	return (
@@ -33,7 +35,7 @@ export default function SectorChart({ bearing }: ISectorChartProps) {
 			viewBox="0 0 300 220"
 			className="block w-full"
 			role="img"
-			aria-label={`Brod je na smjeru ${Math.round(bearing)}° od svjetionika.`}
+			aria-label={t("label", { degrees: String(Math.round(bearing)) })}
 		>
 			<rect width="300" height="220" rx="14" fill={PALETTE.sea} />
 			{SECTORS.map((sector) => (
@@ -57,10 +59,10 @@ export default function SectorChart({ bearing }: ISectorChartProps) {
 			</g>
 			<g fontSize="9" fill={PALETTE.navy}>
 				<text x="30" y="150">
-					plićina
+					{t("shallows")}
 				</text>
 				<text x="236" y="150">
-					plićina
+					{t("shallows")}
 				</text>
 			</g>
 			<circle cx={L.x} cy={L.y} r="6" fill={PALETTE.navy} />

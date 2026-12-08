@@ -1,0 +1,13 @@
+{
+	"hiddenLabel": "Isječak karte s centimetarskom mrežom, crvenim kvadratom istog dijela mora i ravnalom od 1 cm",
+	"scaleLabel": "Mjerilo karte",
+	"sheetLabel": "Isječak karte {size} x {size} cm u mjerilu {scale}: 1 cm je {perCm}, a crveni kvadrat je {area} x {area} mora",
+	"perCm": "1 cm = {perCm}",
+	"meaning": "{scale} znači: 1 cm na karti je {real} cm u prirodi, a to je {perCm}.",
+	"coverage": "Isječak {size} x {size} cm pokriva {coverage} x {coverage}. Crveni kvadrat je isti komad mora ({area} x {area}) na svakom mjerilu; kad je sitan kao točkica, označen je krugom.",
+	"rule": "Što je broj iza dvotočke manji, karta je krupnija: pokriva manje područje, ali ima više detalja.",
+	"sheet": {
+		"sameArea": "isto područje",
+		"ruler": "1 cm na karti (mreža je po 1 cm)"
+	}
+}

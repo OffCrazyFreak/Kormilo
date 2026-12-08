@@ -1,0 +1,28 @@
+{
+	"hiddenJetLabel": "Plamen na palubi i aparat za gašenje",
+	"hiddenPlanLabel": "Brodica odozgo s požarom na krmi, ljudima i smjerom vjetra",
+	"viewGroup": "Prikaz",
+	"views": {
+		"wind": "Okreni brodicu",
+		"jet": "Kamo mlaz"
+	},
+	"planLabel": "Brodica odozgo, pramac pod kutom {turn, plural, one {# stupanj} few {# stupnja} other {# stupnjeva}}. {smoky, select, yes {Dim ide prema ljudima.} other {Vjetar odnosi dim od ljudi.}}",
+	"turnLabel": "Okreni brodicu",
+	"smoky": "Vjetar nosi dim i plamen prema ljudima.",
+	"clear": "Vjetar odnosi dim i plamen od ljudi.",
+	"sternNote": "Požar je na krmi. Kad gori na pramcu, okreni krmu u vjetar.",
+	"jetLabels": {
+		"base": "Mlaz aparata ide u podnožje plamena",
+		"top": "Mlaz aparata ide u vrh plamena"
+	},
+	"aimGroup": "Kamo ciljaš mlaz",
+	"aims": {
+		"base": "U podnožje",
+		"top": "U vrh"
+	},
+	"verdicts": {
+		"base": "Mlaz usmjeri u podnožje plamena.",
+		"top": "Ne u vrh plamena."
+	},
+	"wind": "vjetar puše prema dolje"
+}

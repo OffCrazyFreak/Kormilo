@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
 import {
 	Sheet,
@@ -7,7 +8,6 @@ import {
 	SheetDescription,
 	SheetTitle,
 } from "@/components/ui/sheet";
-import { pluralHr } from "@/lib/plural";
 
 interface ILeaveSetSheetProps {
 	open: boolean;
@@ -21,6 +21,8 @@ export default function LeaveSetSheet({
 	answered,
 	onOpenChange,
 }: ILeaveSetSheetProps) {
+	const t = useTranslations("practice");
+
 	return (
 		<Sheet open={open} onOpenChange={onOpenChange}>
 			<SheetContent
@@ -28,18 +30,16 @@ export default function LeaveSetSheet({
 				className="mx-auto max-w-xl gap-0 rounded-t-[1.6rem] px-5 pt-6 pb-[calc(1.25rem+env(safe-area-inset-bottom))]"
 			>
 				<SheetTitle className="pr-10 font-serif text-xl">
-					Prekinuti seriju?
+					{t("leaveSheet.title")}
 				</SheetTitle>
 				<SheetDescription className="mt-1">
-					Već spremljeno: {answered}{" "}
-					{pluralHr(answered, "odgovor", "odgovora", "odgovora")}. Ako izađeš,
-					rezultat serije nećeš vidjeti.
+					{t("leaveSheet.description", { count: answered })}
 				</SheetDescription>
 
 				<div className="mt-4 flex flex-col gap-2 sm:flex-row-reverse">
 					<SheetClose asChild>
 						<Button className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1">
-							Nastavi seriju
+							{t("leaveSheet.stay")}
 						</Button>
 					</SheetClose>
 					<Button
@@ -47,7 +47,7 @@ export default function LeaveSetSheet({
 						variant="outline"
 						className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
 					>
-						<Link to="/vjezba">Izađi</Link>
+						<Link to="/vjezba">{t("leaveSheet.leave")}</Link>
 					</Button>
 				</div>
 			</SheetContent>

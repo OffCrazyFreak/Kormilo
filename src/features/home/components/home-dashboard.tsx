@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useTranslations } from "use-intl";
 import ContinueCard from "@/components/custom/content/continue-card";
 import OfficeNotesCard from "@/components/custom/exam-settings/office-notes-card";
 import type { ExamLevel } from "@/content/course-types";
@@ -33,6 +34,7 @@ export default function HomeDashboard({
 	progress,
 	level,
 }: IHomeDashboardProps) {
+	const t = useTranslations("home");
 	const today = toStudyDay(new Date());
 	const target = continueTarget(course, progress, level);
 	const daysLeft = progress.examDate
@@ -63,7 +65,7 @@ export default function HomeDashboard({
 	return (
 		<>
 			<div className="flex flex-wrap items-center justify-between gap-3">
-				<h1 className="font-serif text-3xl leading-tight">Tvoja priprema</h1>
+				<h1 className="font-serif text-3xl leading-tight">{t("title")}</h1>
 				{progress.examDate && (
 					<ExamDateChip examDate={progress.examDate} today={today} />
 				)}
@@ -107,16 +109,16 @@ export default function HomeDashboard({
 					) : (
 						<section className="rounded-[1rem] bg-brand dark:ring-1 dark:ring-white/15 p-4 text-[#eaf3ff]">
 							<p className="font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
-								SVE LEKCIJE SU GOTOVE
+								{t("allLessonsDone.eyebrow")}
 							</p>
 							<p className="mt-2 font-serif text-2xl text-white">
-								Sad je red na pitanja.
+								{t("allLessonsDone.title")}
 							</p>
 							<Link
 								to="/vjezba"
 								className="mt-4 inline-flex min-h-11 items-center font-semibold text-white hover:text-white"
 							>
-								Idi na vježbu
+								{t("allLessonsDone.link")}
 							</Link>
 						</section>
 					)}

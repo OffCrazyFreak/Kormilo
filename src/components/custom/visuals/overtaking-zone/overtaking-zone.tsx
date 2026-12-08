@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	OWN_KINDS,
 	type OwnKind,
@@ -43,22 +44,13 @@ export function fromVisualProps(
 	};
 }
 
-const MODE_LABELS: Record<ModeId, string> = {
-	position: "Položaj",
-	pass: "Pretjecanje do kraja",
-};
-
-const KIND_LABELS: Record<OwnKind, string> = {
-	power: "Ti si motorna brodica",
-	sail: "Ti si jedrilica",
-};
-
 export default function OvertakingZone({
 	position = "overtaking",
 	own = "power",
 	mode = "position",
 	hideAnswer = false,
 }: IOvertakingZoneProps) {
+	const t = useTranslations("visuals.overtaking-zone");
 	const [selectedMode, setSelectedMode] = useState<ModeId>(mode);
 	const [ownKind, setOwnKind] = useState<OwnKind>(own);
 	const startAngle = POSITION_ANGLES[position];
@@ -70,7 +62,7 @@ export default function OvertakingZone({
 				ownKind={own}
 				showLane={false}
 				showLabels={false}
-				label="Pogled odozgo: drugo plovilo u sredini i tvoja brodica oko njega."
+				label={t("scene.hiddenLabel")}
 			/>
 		);
 	}
@@ -79,16 +71,19 @@ export default function OvertakingZone({
 		<div className="space-y-4">
 			<div className="space-y-2">
 				<OptionButtons
-					label="Prikaz"
-					options={MODES.map((id) => ({ value: id, label: MODE_LABELS[id] }))}
+					label={t("modePickerLabel")}
+					options={MODES.map((id) => ({
+						value: id,
+						label: t(`modes.${id}`),
+					}))}
 					value={selectedMode}
 					onChange={setSelectedMode}
 				/>
 				<OptionButtons
-					label="Vrsta tvoje brodice"
+					label={t("kindPickerLabel")}
 					options={OWN_KINDS.map((id) => ({
 						value: id,
-						label: KIND_LABELS[id],
+						label: t(`kinds.${id}`),
 					}))}
 					value={ownKind}
 					onChange={setOwnKind}

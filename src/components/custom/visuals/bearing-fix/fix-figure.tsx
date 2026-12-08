@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import Lighthouse from "@/components/custom/visuals/bearing-fix/lighthouse";
 import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
 import {
@@ -16,8 +17,8 @@ const POSITION = { x: 190, y: 178 };
 
 /** True bearings from the boat to each object; 040 and 310 cross at 90 degrees, the best case. */
 const FIX_OBJECTS = [
-	{ name: "svjetionik", bearing: 40, distance: 150 },
-	{ name: "zvonik", bearing: 310, distance: 140 },
+	{ id: "lighthouse", bearing: 40, distance: 150 },
+	{ id: "church", bearing: 310, distance: 140 },
 ] as const;
 
 function along(degrees: number, distance: number) {
@@ -38,11 +39,13 @@ export default function FixFigure({
 	showPosition,
 	showLabels,
 }: IFixFigureProps) {
+	const t = useTranslations("visuals.bearing-fix.fix");
+
 	return (
 		<svg
 			viewBox="0 0 360 236"
 			role="img"
-			aria-label="Karta s obalom, svjetionikom i zvonikom i crtama azimuta koje se sijeku na moru"
+			aria-label={t("figureLabel")}
 			className="block h-auto w-full rounded-[0.6rem] border border-ink/15"
 			style={{ background: PALETTE.sea }}
 		>
@@ -54,7 +57,7 @@ export default function FixFigure({
 			<Lighthouse
 				x={LIGHT.x}
 				y={LIGHT.y}
-				label={showLabels ? "svjetionik" : undefined}
+				label={showLabels ? t("lighthouse") : undefined}
 			/>
 			<g fill={SIGNAL.white} stroke={PALETTE.navy} strokeWidth="1.2">
 				<rect x={CHURCH.x - 4} y={CHURCH.y - 4} width="8" height="16" />
@@ -71,7 +74,7 @@ export default function FixFigure({
 					textAnchor="middle"
 					fill={PALETTE.navy}
 				>
-					zvonik
+					{t("church")}
 				</text>
 			)}
 
@@ -81,7 +84,7 @@ export default function FixFigure({
 				const label = along(object.bearing, object.distance * 0.45);
 
 				return (
-					<g key={object.name}>
+					<g key={object.id}>
 						<line
 							x1={from.x}
 							y1={from.y}
@@ -121,7 +124,7 @@ export default function FixFigure({
 						fontWeight="700"
 						fill={SIGNAL.red}
 					>
-						tu si
+						{t("youAreHere")}
 					</text>
 				</g>
 			)}

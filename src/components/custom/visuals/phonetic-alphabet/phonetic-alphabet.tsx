@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import LetterGrid from "@/components/custom/visuals/phonetic-alphabet/letter-grid";
 import SpellInput from "@/components/custom/visuals/phonetic-alphabet/spell-input";
 import SpellingDrill from "@/components/custom/visuals/phonetic-alphabet/spelling-drill";
@@ -36,11 +37,13 @@ export default function PhoneticAlphabet({
 	words = DEFAULT_WORDS,
 	hideAnswer = false,
 }: IPhoneticAlphabetProps) {
+	const t = useTranslations("visuals.phonetic-alphabet");
+
 	if (hideAnswer) {
 		return (
 			<div className="rounded-2xl bg-tint px-4 py-3 text-ink">
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
-					Sriči
+					{t("spellTitle")}
 				</p>
 				<p className="font-serif text-3xl">{words.join(", ")}</p>
 			</div>

@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
+import { useTranslations } from "use-intl";
 import {
-	BEAUFORT,
+	FORCES,
 	smallBoatAdvice,
 } from "@/components/custom/visuals/beaufort-scale/beaufort-data";
 import SeaState from "@/components/custom/visuals/beaufort-scale/sea-state";
@@ -35,41 +36,46 @@ export default function BeaufortScale({
 	value = 3,
 	hideAnswer = false,
 }: IBeaufortScaleProps) {
+	const t = useTranslations("visuals.beaufort-scale");
 	const sliderId = useId();
 	const [force, setForce] = useState(Math.round(value));
-	const level = BEAUFORT[force] ?? BEAUFORT[0];
-
-	if (!level) {
-		return null;
-	}
+	const level = FORCES[force] ?? 0;
 
 	if (hideAnswer) {
 		return (
 			<div className="space-y-4">
-				<SeaState force={force} label={`More pri ${force} Bofora`} />
-				<p className="font-serif text-2xl">{force} Bofora</p>
+				<SeaState force={force} label={t("seaLabel", { force })} />
+				<p className="font-serif text-2xl">{t("forceValue", { force })}</p>
 			</div>
 		);
 	}
 
 	return (
 		<div className="grid gap-4 md:grid-cols-2 md:items-center">
-			<SeaState force={force} label={`More pri ${force} Bf: ${level.sea}`} />
+			<SeaState
+				force={force}
+				label={t("seaDescription", {
+					force,
+					sea: t(`levels.${level}.sea`),
+				})}
+			/>
 
 			<div className="space-y-3">
 				<div className="flex items-end gap-3">
 					<p className="font-serif text-6xl leading-none">{force}</p>
 					<div className="pb-1">
 						<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
-							Bofora
+							{t("unit")}
 						</p>
-						<p className="font-serif text-xl leading-tight">{level.name}</p>
+						<p className="font-serif text-xl leading-tight">
+							{t(`levels.${level}.name`)}
+						</p>
 					</div>
 				</div>
-				<p className="font-mono text-[0.95rem]">{level.knots} čvorova</p>
+				<p className="font-mono text-[0.95rem]">{t(`levels.${level}.speed`)}</p>
 
 				<label htmlFor={sliderId} className="sr-only">
-					Snaga vjetra u Boforima
+					{t("slider")}
 				</label>
 				<input
 					id={sliderId}
@@ -86,13 +92,15 @@ export default function BeaufortScale({
 					<span>12</span>
 				</div>
 
-				<p className="text-[0.92rem] leading-relaxed">{level.sea}</p>
+				<p className="text-[0.92rem] leading-relaxed">
+					{t(`levels.${level}.sea`)}
+				</p>
 				<p
 					className="rounded-xl bg-[#ffe89a]/60 p-3 text-[0.9rem] leading-relaxed dark:bg-amber-400/15 dark:text-amber-200"
 					aria-live="polite"
 				>
-					<span className="font-semibold">Za malu brodicu: </span>
-					{smallBoatAdvice(force)}
+					<span className="font-semibold">{t("adviceHeading")}</span>
+					{t(`advice.${smallBoatAdvice(force)}`)}
 				</p>
 			</div>
 		</div>

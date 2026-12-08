@@ -1,0 +1,46 @@
+{
+	"spellTitle": "Sriči",
+	"symbolHeading": "{kind, select, digit {Znamenka} other {Slovo}} {symbol}",
+	"itu": "ITU: {value}",
+	"pronunciation": "Izgovor: {value}",
+	"symbolLabel": "{symbol}: {word}",
+	"drill": {
+		"spelledLabel": "Već sricano",
+		"question": "Kako izgovaraš {kind, select, digit {znamenku} other {slovo}} <b>{symbol}</b>{mark, select, yes { (bez kvačice)} other {}}?",
+		"done": "Točno: {words}.",
+		"nextIsland": "Sljedeći otok",
+		"repeat": "Ponovi"
+	},
+	"input": {
+		"label": "Upiši ime brodice, otoka ili svoje ime",
+		"hasMark": " (s kvačicom)"
+	},
+	"spoken": {
+		"A": "Alfa",
+		"B": "Bravo",
+		"C": "Čarli",
+		"D": "Delta",
+		"E": "Eko",
+		"F": "Fokstrot",
+		"G": "Golf",
+		"H": "Hotel",
+		"I": "Indija",
+		"J": "Džulijet",
+		"K": "Kilo",
+		"L": "Lima",
+		"M": "Majk",
+		"N": "November",
+		"O": "Oskar",
+		"P": "Papa",
+		"Q": "Kebek",
+		"R": "Romio",
+		"S": "Siera",
+		"T": "Tango",
+		"U": "Juniform",
+		"V": "Viktor",
+		"W": "Viski",
+		"X": "Iksrej",
+		"Y": "Jenki",
+		"Z": "Zulu"
+	}
+}

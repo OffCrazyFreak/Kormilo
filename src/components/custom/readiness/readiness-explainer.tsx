@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import { cn } from "@/lib/utils";
 
 interface IReadinessExplainerProps {
@@ -8,17 +9,14 @@ interface IReadinessExplainerProps {
 export default function ReadinessExplainer({
 	className,
 }: IReadinessExplainerProps) {
+	const t = useTranslations("readiness.explainer");
+
 	return (
 		<details className={cn("text-[0.88rem]", className)}>
 			<summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-ocean dark:text-[#4cc2ff]">
-				Kako računamo?
+				{t("title")}
 			</summary>
-			<p className="leading-relaxed text-muted-foreground">
-				Za svaki predmet gledamo tvojih zadnjih 20 prvih odgovora iz vježbe i
-				probnog ispita (pitanja unutar lekcija ne broje) i koliko je pitanja već
-				viđeno. Ocjena je Spremno uz barem 85 % točnih i 80 % viđenih pitanja, a
-				ispit se polaže po predmetima, pa ukupna procjena prati najslabiji.
-			</p>
+			<p className="leading-relaxed text-muted-foreground">{t("text")}</p>
 		</details>
 	);
 }

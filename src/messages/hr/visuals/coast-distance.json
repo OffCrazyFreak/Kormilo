@@ -1,0 +1,16 @@
+{
+	"hiddenLabel": "Odozgo: obala na vrhu, a ispod nje u moru tri crte udaljenosti od obale i brodica",
+	"sceneLabel": "Odozgo: plovilo od {length} m drži najmanje {distance} m od obale, do {zone} m od obale plovi najviše {limit} čvorova, a glisira samo dalje od {zone} m",
+	"heading": "Plovilo {size, select, long {30 m i dulje} medium {15 m i dulje, a kraće od 30 m} other {kraće od 15 m}}: najmanje {distance} m od obale",
+	"speedRule": "Do {zone} m od obale najviše {limit} čvorova, ako nije drukčije propisano (čl. 50. st. 1).",
+	"planingRule": "Glisiranje samo dalje od {zone} m, gdje nije zabranjeno.",
+	"exceptionRule": "Bliže smiješ samo radi uplovljavanja u luku ili isplovljavanja iz nje, sidrenja ili pristajanja, ili ako to zahtijeva oblik plovnog puta, uz toliko malu brzinu da možeš brzo skrenuti ili stati.",
+	"footnote": "Sve se mjeri od obale. Ograda kupališta, sidrenje i privez imaju druge mjere, vidi tablicu i tekst lekcije. Brodica na crtežu nije u mjerilu. Izvor: Pravilnik o sigurnosti pomorske plovidbe (NN 52/25, izmjena NN 40/26).",
+	"lengthSlider": "Duljina plovila",
+	"scene": {
+		"minDistance": "najmanje {distance} m od obale",
+		"speedZone": "do {zone} m: najviše {limit} čvorova",
+		"planingZone": "glisiranje samo dalje od {zone} m",
+		"shore": "obala"
+	}
+}

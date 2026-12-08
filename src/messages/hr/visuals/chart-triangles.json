@@ -1,0 +1,39 @@
+{
+	"roseTrue": "pravi",
+	"figure": {
+		"hiddenLabel": "Karta s ružom i crtom kursa od {from} do {to}",
+		"label": "Karta s ružom, crtom kursa od {from} do {to} i dva trokuta. Korak {number}: {title}"
+	},
+	"stepper": {
+		"progress": "KORAK {number} OD {total}",
+		"slider": "Klizi prvi trokut prema ruži",
+		"throughCentre": "kroz središte",
+		"back": "Natrag",
+		"next": "Dalje",
+		"repeat": "Ponovi",
+		"note": "Ruža na karti ima dva kruga: vanjski je pravi, unutarnji magnetski. Pravi kurs (Kp) čitaš na vanjskom."
+	},
+	"steps": {
+		"join": {
+			"title": "Spoji dvije točke",
+			"text": "Povuci crtu kursa od polazne točke {from} do dolazne točke {to}. Strelica pokazuje kamo ploviš."
+		},
+		"first": {
+			"title": "Prvi trokut na crtu",
+			"text": "Jednim trokutom pokriješ crtu kursa: najdulja stranica mu leži točno na crti."
+		},
+		"second": {
+			"title": "Drugi trokut uz prvi",
+			"text": "Drugi trokut prisloni uz katetu prvog i drži ga čvrsto. Po njemu ćeš kliziti."
+		},
+		"slide": {
+			"title": "Klizi bez okretanja",
+			"text": "Kliziš prvi trokut uz drugi, bez okretanja i bez odvajanja, dok najdulja stranica ne prođe kroz središte najbliže ruže. Ostaje usporedna s crtom kursa."
+		},
+		"read": {
+			"title": "Očitaj kut na rubu ruže",
+			"forward": "Zamisli pramac u središtu ruže okrenut kamo ploviš, prema {to}. Na toj strani najdulja stranica siječe vanjski krug na {reading}. Suprotna strana, {opposite}, bila bi pogreška za 180°.",
+			"reverse": "Natrag od B do A ploviš povratnim kursom: {sum}. Pramac u središtu ruže gleda prema A, pa čitaš {reading}, a ne {opposite}."
+		}
+	}
+}

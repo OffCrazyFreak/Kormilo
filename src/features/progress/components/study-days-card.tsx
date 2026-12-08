@@ -1,8 +1,8 @@
 import { Anchor, CalendarDays } from "lucide-react";
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import { Switch } from "@/components/ui/switch";
 import { formatDay } from "@/lib/dates/format-day";
-import { pluralHr } from "@/lib/plural";
 import type { IStreak } from "@/lib/progress/streak";
 
 interface IStudyDaysCardProps {
@@ -12,10 +12,6 @@ interface IStudyDaysCardProps {
 	onPassedChange: (passed: boolean) => void;
 }
 
-function days(count: number): string {
-	return `${count} ${pluralHr(count, "dan", "dana", "dana")}`;
-}
-
 // The audience learns for one exam, so once it is passed the streak has done its job and disappears (UX research section 7).
 export default function StudyDaysCard({
 	streak,
@@ -23,6 +19,7 @@ export default function StudyDaysCard({
 	passedAt,
 	onPassedChange,
 }: IStudyDaysCardProps) {
+	const t = useTranslations("progress.studyDays");
 	const switchId = useId();
 
 	return (
@@ -31,7 +28,7 @@ export default function StudyDaysCard({
 			className="rounded-[0.9rem] border border-border bg-card p-4"
 		>
 			<h2 id="study-days-title" className="font-serif text-xl">
-				{passedAt === null ? "Dani učenja" : "Ispit je položen"}
+				{passedAt === null ? t("title") : t("passedTitle")}
 			</h2>
 
 			{passedAt === null ? (
@@ -41,12 +38,11 @@ export default function StudyDaysCard({
 							className="size-5 text-ocean dark:text-[#4cc2ff]"
 							aria-hidden="true"
 						/>
-						{streak.daysThisWeek} od zadnjih 7 dana
+						{t("thisWeek", { count: streak.daysThisWeek })}
 					</p>
 					<p className="text-[0.9rem] text-muted-foreground">
-						{streak.run > 1 && `Zaredom ${days(streak.run)}. `}
-						Ukupno {days(totalDays)}. Dan se broji s 5 pitanja ili jednom
-						lekcijom.
+						{streak.run > 1 && `${t("run", { count: streak.run })} `}
+						{t("total", { count: totalDays })}
 					</p>
 				</div>
 			) : (
@@ -55,16 +51,15 @@ export default function StudyDaysCard({
 						className="mt-1 size-5 shrink-0 text-[#a35f00] dark:text-[#ffd48a]"
 						aria-hidden="true"
 					/>
-					Čestitamo! Ispit je označen kao položen {formatDay(passedAt)}. Dane
-					učenja više ne brojimo, a lekcije i vježba ostaju ti za ponavljanje.
+					{t("congratulations", { date: formatDay(passedAt) })}
 				</p>
 			)}
 
 			<div className="mt-4 flex min-h-12 items-center justify-between gap-4 border-t border-border pt-3">
 				<label htmlFor={switchId} className="min-w-0">
-					<span className="block font-semibold">Ispit je položen</span>
+					<span className="block font-semibold">{t("passedSwitch")}</span>
 					<span className="block text-[0.85rem] text-muted-foreground">
-						Završava praćenje dana učenja.
+						{t("passedSwitchHint")}
 					</span>
 				</label>
 				<Switch

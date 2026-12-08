@@ -1,0 +1,48 @@
+{
+	"back": "Natrag",
+	"next": "Sljedeći korak",
+	"stepCount": "Korak {step} od {total}",
+	"hiddenDrawingLabel": "Uzao, korak {step} od {total}",
+	"drawingLabel": "{name}, korak {step} od {total}: {caption}",
+	"names": {
+		"pasnjak": "Pašnjak",
+		"muski": "Muški uzao",
+		"zastavni": "Zastavni uzao",
+		"vrzni": "Vrzni uzao",
+		"sidreni": "Sidreni uzao",
+		"osmica": "Osmica"
+	},
+	"uses": {
+		"pasnjak": "Čvrsta omča na kraju konopa koja se ne steže; za vez na bitvu ili spašavanje osobe.",
+		"muski": "Spaja dva konopa iste debljine.",
+		"zastavni": "Spaja dva konopa različite debljine, ili konop s omčom zastave.",
+		"vrzni": "Brzi vez za stup, ogradu ili bitvu; vješanje bokobrana.",
+		"sidreni": "Vezanje konopa za kolut (oko) sidra.",
+		"osmica": "Zadebljanje na kraju da konop ne isklizne kroz koloturnik ili rupu."
+	},
+	"mnemonics": {
+		"pasnjak": "Zec izađe iz rupe, obiđe drvo i vrati se u rupu.",
+		"muski": "Lijevi preko desnog, pa desni preko lijevog."
+	},
+	"captions": {
+		"pasnjakLoop": "Na stojećem dijelu napravi malu petlju (rupu), tako da dio prema slobodnom kraju leži preko stojećeg dijela.",
+		"pasnjakThrough": "Slobodni kraj provuci kroz rupu odozdo prema gore.",
+		"pasnjakBehind": "Kraj provuci iza stojećeg dijela.",
+		"pasnjakBack": "Vrati kraj kroz istu rupu prema dolje, uz dio s kojim je izašao, i zategni.",
+		"muskiFirstHitch": "Lijevi kraj stavi preko desnog, omotaj ga oko njega i izvuci gore. To je prvi polu-uzao.",
+		"muskiSecondHitch": "Sada desni kraj stavi preko lijevog i opet ga omotaj. Dobiješ dvije petlje koje se drže jedna za drugu.",
+		"muskiTighten": "Zategni. Kraj i stojeći dio svakog konopa izlaze zajedno, s iste strane. Ako ne izlaze, ispao je ženski uzao koji popušta.",
+		"zastavniBight": "Na debljem konopu napravi zavoj u obliku slova U.",
+		"zastavniAround": "Tanji konop provuci kroz zavoj, pa ga vodi iza oba kraka zavoja.",
+		"zastavniTighten": "Kraj provuci preko oba kraka, a ispod samog sebe, i zategni. Oba kratka kraja ostaju s iste strane.",
+		"vrzniFirstTurn": "Konop prebaci preko šipke i obavij je jednom.",
+		"vrzniSecondTurn": "Kraj prebaci koso preko prvog zavoja i obavij šipku još jednom, malo dalje.",
+		"vrzniTighten": "Kraj provuci ispod kosog zavoja i zategni. Krajevi izlaze na suprotne strane. Za duži vez dodaj još jedan polu-uzao.",
+		"sidreniTurns": "Provuci kraj dvaput kroz kolut sidra, tako da oko koluta budu dva zavoja. Drugi zavoj ostavi malo labav.",
+		"sidreniFirstHitch": "Kraj prebaci preko stojećeg dijela i provuci ga ispod oba zavoja. To je prvi polu-uzao.",
+		"sidreniSecondHitch": "Kraj još jednom obiđi oko stojećeg dijela i provuci ga kroz petlju: drugi polu-uzao. Zategni i kraj podveži uz stojeći dio.",
+		"osmicaLoop": "Na kraju konopa napravi petlju: slobodni kraj prebaci preko stojećeg dijela.",
+		"osmicaUnder": "Kraj provuci ispod stojećeg dijela i vrati ga gore.",
+		"osmicaThrough": "Kraj provuci kroz petlju odozgo i zategni. Uzao izgleda kao broj 8."
+	}
+}

@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	WIRING_INFO,
 	type Wiring,
@@ -15,6 +16,8 @@ interface ITileProps {
 }
 
 function Tile({ title, value, added }: ITileProps) {
+	const t = useTranslations("visuals.battery-wiring");
+
 	return (
 		<div
 			className={cn(
@@ -24,7 +27,7 @@ function Tile({ title, value, added }: ITileProps) {
 		>
 			<p className="text-[0.8rem] opacity-80">{title}</p>
 			<p className="font-serif text-2xl">{value}</p>
-			<p className="text-[0.8rem]">{added ? "zbraja se" : "ostaje isto"}</p>
+			<p className="text-[0.8rem]">{added ? t("added") : t("unchanged")}</p>
 		</div>
 	);
 }
@@ -32,24 +35,25 @@ function Tile({ title, value, added }: ITileProps) {
 /** The resulting voltage and capacity; the tile of the quantity that adds up is highlighted. */
 export default function ResultTiles({ wiring }: IResultTilesProps) {
 	const info = WIRING_INFO[wiring];
+	const t = useTranslations("visuals.battery-wiring");
 
 	return (
 		<div className="space-y-3">
 			<div className="grid grid-cols-2 gap-3">
 				<Tile
-					title="Napon"
-					value={`${info.volts} V`}
+					title={t("voltage")}
+					value={t("volts", { value: info.volts })}
 					added={info.adds === "napon"}
 				/>
 				<Tile
-					title="Kapacitet"
-					value={`${info.ampereHours} Ah`}
+					title={t("capacity")}
+					value={t("ampereHours", { value: info.ampereHours })}
 					added={info.adds === "kapacitet"}
 				/>
 			</div>
 
 			<p className="text-[0.9rem] leading-relaxed">
-				{info.label} spoj ({info.rule}): {info.sum}.
+				{t(`wirings.${wiring}.summary`)}
 			</p>
 		</div>
 	);

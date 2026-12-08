@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
@@ -10,17 +11,15 @@ interface INarrowChannelProps {
 export default function NarrowChannel({
 	hideAnswer = false,
 }: INarrowChannelProps) {
+	const t = useTranslations("visuals.collision-situations.channel");
+
 	return (
 		<div className="space-y-4">
 			<svg
 				viewBox="0 0 300 300"
 				className="mx-auto block w-full max-w-lg"
 				role="img"
-				aria-label={
-					hideAnswer
-						? "Uski kanal s velikim brodom na sredini plovnog puta."
-						: "Uski kanal: brodica plovi uz desni rub, a veliki brod sredinom plovnog puta."
-				}
+				aria-label={hideAnswer ? t("hiddenLabel") : t("label")}
 			>
 				<rect width="300" height="300" rx="16" fill={PALETTE.land} />
 				<path
@@ -49,7 +48,7 @@ export default function NarrowChannel({
 					fontSize="10"
 					fill={PALETTE.navy}
 				>
-					veliki brod
+					{t("largeShip")}
 				</text>
 				{!hideAnswer && (
 					<>
@@ -62,7 +61,7 @@ export default function NarrowChannel({
 							fontWeight="700"
 							fill={PALETTE.navy}
 						>
-							Ti
+							{t("you")}
 						</text>
 						<path
 							d="M212 200 V120"
@@ -75,11 +74,7 @@ export default function NarrowChannel({
 				)}
 			</svg>
 			{!hideAnswer && (
-				<p className="text-[0.9rem] leading-relaxed">
-					U uskom kanalu drži se desnog ruba kanala. Brodica ne smije ometati
-					veliki brod koji može ploviti samo sredinom kanala, a pretjecanje se
-					najavljuje zvučnim signalima i čeka pristanak.
-				</p>
+				<p className="text-[0.9rem] leading-relaxed">{t("explanation")}</p>
 			)}
 		</div>
 	);

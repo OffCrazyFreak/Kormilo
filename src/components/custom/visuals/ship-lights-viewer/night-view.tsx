@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import Lamp from "@/components/custom/visuals/shared/light/lamp";
 import type { TowLength } from "@/components/custom/visuals/ship-lights-viewer/tow-length";
 import {
@@ -38,6 +39,7 @@ export default function NightView({
 	lightsOnly = false,
 	label,
 }: INightViewProps) {
+	const t = useTranslations("visuals.ship-lights-viewer.nightView");
 	const skyId = useId();
 	const radians = (bearing * Math.PI) / 180;
 	const hullHalf = 30 + Math.abs(Math.sin(radians)) * (HALF_LENGTH - 30);
@@ -124,7 +126,7 @@ export default function NightView({
 					fill="#eaf3ff"
 					fontSize="12"
 				>
-					S ove strane ne vidiš nijedno svjetlo.
+					{t("noLights")}
 				</text>
 			)}
 		</svg>

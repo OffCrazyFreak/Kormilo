@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	MAESTRAL_START_HOUR,
 	maestralStrength,
@@ -7,44 +8,44 @@ import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
 const HOURS = Array.from({ length: 61 }, (_, index) => 6 + index * 0.25);
 
-function describe(hour: number): string {
+type DayPeriod = "night" | "morning" | "rising" | "peak" | "fading";
+
+function periodAt(hour: number): DayPeriod {
 	if (hour < 8 || hour >= 20.5) {
-		return "Noć i rano jutro: slabi burin puše s kopna prema moru.";
+		return "night";
 	}
 
 	if (hour < MAESTRAL_START_HOUR) {
-		return "Jutro: tišina, more se smiruje. Maestral još ne puše.";
+		return "morning";
 	}
 
 	if (hour < 13) {
-		return "Prije podne: maestral počinje i jača.";
+		return "rising";
 	}
 
-	if (hour <= 16) {
-		return "Rano poslijepodne: maestral je najjači.";
-	}
-
-	return "Kasno poslijepodne: maestral slabi i prestaje prije zalaska sunca.";
+	return hour <= 16 ? "peak" : "fading";
 }
 
 /** Drag the clock through a summer day and watch the maestral rise and fall. */
 export default function MaestralDay() {
 	const sliderId = useId();
+	const t = useTranslations("visuals.adriatic-winds.day");
 	const [hour, setHour] = useState(14);
 	const path = HOURS.map(
 		(h, index) =>
 			`${index === 0 ? "M" : "L"}${((h - 6) / 15) * 280 + 10} ${90 - maestralStrength(h) * 70}`,
 	).join(" ");
 	const markerX = ((hour - 6) / 15) * 280 + 10;
+	const description = t(`periods.${periodAt(hour)}`);
 
 	return (
 		<div className="space-y-2 rounded-2xl border border-ink/10 bg-paper p-3">
-			<p className="font-semibold">Maestral kroz ljetni dan</p>
+			<p className="font-semibold">{t("title")}</p>
 			<svg
 				viewBox="0 0 300 110"
 				className="block w-full"
 				role="img"
-				aria-label={describe(hour)}
+				aria-label={description}
 			>
 				<path d={`${path} L290 90 L10 90 z`} fill={PALETTE.sky} opacity="0.2" />
 				<path d={path} fill="none" stroke={PALETTE.ocean} strokeWidth="2.5" />
@@ -85,7 +86,7 @@ export default function MaestralDay() {
 				/>
 			</svg>
 			<label htmlFor={sliderId} className="flex justify-between text-[0.82rem]">
-				<span>Sat</span>
+				<span>{t("hour")}</span>
 				<span className="font-mono">
 					{String(Math.floor(hour)).padStart(2, "0")}:
 					{hour % 1 === 0.5 ? "30" : "00"}
@@ -102,7 +103,7 @@ export default function MaestralDay() {
 				className="w-full accent-[#ffb43c]"
 			/>
 			<p className="text-[0.9rem]" aria-live="polite">
-				{describe(hour)}
+				{description}
 			</p>
 		</div>
 	);

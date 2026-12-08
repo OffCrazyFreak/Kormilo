@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { CircleCheck, Compass } from "lucide-react";
+import { useTranslations } from "use-intl";
 import type { ILesson } from "@/content/types";
 
 interface IIntroLessonCardProps {
@@ -12,6 +13,8 @@ export default function IntroLessonCard({
 	lesson,
 	done,
 }: IIntroLessonCardProps) {
+	const t = useTranslations("learn");
+
 	return (
 		<Link
 			to="/ucenje/$area/$lesson"
@@ -37,10 +40,10 @@ export default function IntroLessonCard({
 				{done ? (
 					<>
 						<CircleCheck className="size-3.5 text-ocean" aria-hidden="true" />
-						Gotovo
+						{t("done")}
 					</>
 				) : (
-					`${lesson.minutes} min`
+					t("minutes", { minutes: lesson.minutes })
 				)}
 			</span>
 		</Link>

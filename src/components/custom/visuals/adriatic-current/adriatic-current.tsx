@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import { CURRENT_STEPS } from "@/components/custom/visuals/adriatic-current/current-legs";
 import CurrentMap from "@/components/custom/visuals/adriatic-current/current-map";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
@@ -20,46 +21,47 @@ export function fromVisualProps(
 	return { hideAnswer: readBoolean(props, "hideAnswer") };
 }
 
-const STEP_OPTIONS = CURRENT_STEPS.map((step, index) => ({
-	value: String(index),
-	label: `${index + 1}. ${step.label}`,
-}));
-
 export default function AdriaticCurrent({
 	hideAnswer = false,
 }: IAdriaticCurrentProps) {
 	const [index, setIndex] = useState(0);
 	const step = CURRENT_STEPS[index] ?? CURRENT_STEPS[0];
+	const t = useTranslations("visuals.adriatic-current");
 
 	if (hideAnswer || !step) {
-		return (
-			<CurrentMap
-				label="Obris Jadrana sa strelicama morske struje."
-				showNames={false}
-			/>
-		);
+		return <CurrentMap label={t("hiddenMapLabel")} showNames={false} />;
 	}
+
+	const position = { step: index + 1, total: CURRENT_STEPS.length };
+	const text = t(`steps.${step.id}.text`);
+	const options = CURRENT_STEPS.map(({ id }, number) => ({
+		value: String(number),
+		label: t("stepOption", {
+			number: number + 1,
+			label: t(`steps.${id}.label`),
+		}),
+	}));
 
 	return (
 		<div className="mx-auto max-w-md space-y-4">
 			<CurrentMap
-				label={`Jadran sa strujom, korak ${index + 1} od ${CURRENT_STEPS.length}: ${step.text}`}
+				label={t("mapLabel", { ...position, text })}
 				active={step.leg}
 				showNames
 			/>
 
 			<StatusBox className="min-h-24" aria-live="polite">
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
-					Korak {index + 1} od {CURRENT_STEPS.length}
+					{t("stepCounter", position)}
 				</p>
-				<p className="mt-1 text-[0.92rem] leading-relaxed">{step.text}</p>
+				<p className="mt-1 text-[0.92rem] leading-relaxed">{text}</p>
 			</StatusBox>
 
 			<div className="flex items-start gap-2">
 				<OptionButtons
 					className="flex-1"
-					label="Dionice struje"
-					options={STEP_OPTIONS}
+					label={t("stepGroup")}
+					options={options}
 					value={String(index)}
 					onChange={(value) => setIndex(Number(value))}
 				/>

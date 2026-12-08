@@ -1,9 +1,7 @@
 import { CircleCheck, CircleX, TimerOff } from "lucide-react";
+import { useFormatter, useTranslations } from "use-intl";
 import course from "@/content/voditelj-brodice";
-import {
-	durationMinutes,
-	formatExamTime,
-} from "@/features/exam/utils/exam-dates";
+import { durationMinutes } from "@/features/exam/utils/exam-dates";
 import { timerMinutes } from "@/features/exam/utils/exam-timer";
 import { formatDay } from "@/lib/dates/format-day";
 import { endedByClock } from "@/lib/progress/exam-session-selectors";
@@ -17,6 +15,8 @@ interface IVerdictCardProps {
 
 /** Laid out like the commission's record: the official grading writes POLOŽIO or NIJE POLOŽIO, so the verdict is a stamp. */
 export default function VerdictCard({ session, total }: IVerdictCardProps) {
+	const t = useTranslations("exam.result.verdict");
+	const format = useFormatter();
 	const passed = session.passed === true;
 	const finishedAt = session.finishedAt ?? session.startedAt;
 	const Icon = passed ? CircleCheck : CircleX;
@@ -24,6 +24,10 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 	// An untimed exam left open for days would read as thousands of minutes; no timer allows longer than the extended one.
 	const showDuration =
 		minutes <= (timerMinutes(course, session.level, "extended") ?? 0);
+	const when = {
+		date: formatDay(finishedAt),
+		time: format.dateTime(finishedAt, { hour: "2-digit", minute: "2-digit" }),
+	};
 
 	return (
 		<section
@@ -31,11 +35,12 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 			className="relative overflow-hidden rounded-[1rem] bg-brand p-4 text-[#eaf3ff] dark:ring-1 dark:ring-white/15"
 		>
 			<p className="font-mono text-[0.72rem] tracking-[0.2em] text-[#8fd3f7]">
-				ZAPISNIK PROBNOG ISPITA · KATEGORIJA {session.level}
+				{t("eyebrow", { level: session.level })}
 			</p>
 			<p className="mt-1 text-[0.9rem] text-[#eaf3ff]/80">
-				{formatDay(finishedAt)} u {formatExamTime(finishedAt)}
-				{showDuration && `, trajalo ${minutes} min`}
+				{showDuration
+					? t("dateWithDuration", { ...when, minutes })
+					: t("date", when)}
 			</p>
 
 			<div className="mt-4 flex flex-col items-start gap-4">
@@ -49,7 +54,7 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 					)}
 				>
 					<Icon className="size-7" aria-hidden="true" />
-					{passed ? "POLOŽENO" : "NIJE POLOŽENO"}
+					{passed ? t("passed") : t("failed")}
 				</h1>
 
 				<p>
@@ -58,7 +63,7 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 						<span className="text-2xl text-[#eaf3ff]/70">/{total}</span>
 					</span>
 					<span className="mt-1 block text-[0.85rem] text-[#eaf3ff]/80">
-						točnih odgovora
+						{t("correctAnswers")}
 					</span>
 				</p>
 			</div>
@@ -66,17 +71,19 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 			<p className="mt-4 text-[0.98rem] leading-relaxed">
 				{passed
 					? session.level === "B"
-						? "Svi predmeti su zadovoljeni. Ponovi simulaciju još koji put prije pravog ispita."
-						: "Probni ispit je položen. Ponovi simulaciju još koji put prije pravog ispita."
+						? t("passedB")
+						: t("passedA")
 					: session.level === "B"
-						? "Za prolaz treba zadovoljiti svaki predmet. Pogledaj koji su te zadržali."
-						: `Za prolaz treba ${course.examFormats.A.passPercent} % točnih. Pogledaj pogreške i vježbaj.`}
+						? t("failedB")
+						: t("failedA", {
+								percent: course.examFormats.A.passPercent,
+							})}
 			</p>
 
 			{endedByClock(session) && (
 				<p className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[0.85rem]">
 					<TimerOff className="size-4" aria-hidden="true" />
-					Vrijeme je isteklo.
+					{t("timeUp")}
 				</p>
 			)}
 		</section>

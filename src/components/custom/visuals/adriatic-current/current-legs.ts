@@ -4,8 +4,8 @@ export interface ICurrentLeg {
 }
 
 interface ICurrentStep {
-	label: string;
-	text: string;
+	/** The label and text are in `visuals.adriatic-current.steps.<id>`. */
+	id: "entry" | "east" | "west" | "loop";
 	/** Leg to highlight; no leg means the whole loop. */
 	leg?: ICurrentLeg["id"];
 }
@@ -35,23 +35,8 @@ export const CURRENT_LEGS: readonly ICurrentLeg[] = [
 ];
 
 export const CURRENT_STEPS: readonly ICurrentStep[] = [
-	{
-		label: "Ulaz",
-		text: "Struja ulazi u Jadran kroz Otrantska vrata, na jugu.",
-		leg: "ulaz",
-	},
-	{
-		label: "Istočna obala",
-		text: "Ide uz istočnu obalu (Albanija, Crna Gora, Hrvatska) prema sjeverozapadu.",
-		leg: "istok",
-	},
-	{
-		label: "Talijanska obala",
-		text: "Vraća se uz talijansku obalu i tako izlazi iz Jadrana.",
-		leg: "zapad",
-	},
-	{
-		label: "Cijeli krug",
-		text: "Kruži suprotno od kazaljke na satu. Obično je slaba, a jača u kanalima i tjesnacima.",
-	},
+	{ id: "entry", leg: "ulaz" },
+	{ id: "east", leg: "istok" },
+	{ id: "west", leg: "zapad" },
+	{ id: "loop" },
 ];

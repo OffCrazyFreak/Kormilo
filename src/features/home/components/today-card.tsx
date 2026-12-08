@@ -1,5 +1,5 @@
 import { CalendarDays } from "lucide-react";
-import { pluralHr } from "@/lib/plural";
+import { useTranslations } from "use-intl";
 import {
 	DAILY_QUESTION_GOAL,
 	type ITodayActivity,
@@ -14,16 +14,20 @@ interface ITodayCardProps {
 const RING_RADIUS = 22;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 
-function goalText({ questions, lessons, goalMet }: ITodayActivity): string {
-	if (goalMet) {
-		return lessons > 0 ? "Cilj ispunjen: lekcija gotova" : "Cilj ispunjen";
-	}
-
-	return `${questions} od ${DAILY_QUESTION_GOAL} pitanja`;
-}
-
 export default function TodayCard({ today, streak }: ITodayCardProps) {
+	const t = useTranslations("home.today");
 	const share = today.goalMet ? 1 : today.questions / DAILY_QUESTION_GOAL;
+
+	function goalText(): string {
+		if (today.goalMet) {
+			return today.lessons > 0 ? t("goalMetByLesson") : t("goalMet");
+		}
+
+		return t("progress", {
+			answered: today.questions,
+			goal: DAILY_QUESTION_GOAL,
+		});
+	}
 
 	return (
 		<section
@@ -67,11 +71,11 @@ export default function TodayCard({ today, streak }: ITodayCardProps) {
 						id="today-title"
 						className="font-mono text-[0.72rem] tracking-[0.18em] text-ocean dark:text-[#4cc2ff]"
 					>
-						DANAS
+						{t("title")}
 					</h2>
-					<p className="mt-1 text-[1.05rem] font-semibold">{goalText(today)}</p>
+					<p className="mt-1 text-[1.05rem] font-semibold">{goalText()}</p>
 					<p className="text-[0.85rem] text-muted-foreground">
-						Dan se broji s {DAILY_QUESTION_GOAL} pitanja ili jednom lekcijom.
+						{t("rule", { goal: DAILY_QUESTION_GOAL })}
 					</p>
 				</div>
 			</div>
@@ -82,11 +86,11 @@ export default function TodayCard({ today, streak }: ITodayCardProps) {
 						className="size-4 text-ocean dark:text-[#4cc2ff]"
 						aria-hidden="true"
 					/>
-					{streak.daysThisWeek} od zadnjih 7 dana
+					{t("thisWeek", { count: streak.daysThisWeek })}
 				</span>
 				{streak.run > 1 && (
 					<span className="text-muted-foreground">
-						Zaredom {streak.run} {pluralHr(streak.run, "dan", "dana", "dana")}
+						{t("run", { count: streak.run })}
 					</span>
 				)}
 			</p>

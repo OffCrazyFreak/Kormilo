@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
 interface IHazardRockProps {
@@ -6,7 +7,9 @@ interface IHazardRockProps {
 	label?: string;
 }
 
-export default function HazardRock({ x, y, label = "hrid" }: IHazardRockProps) {
+export default function HazardRock({ x, y, label }: IHazardRockProps) {
+	const t = useTranslations("visuals.shared");
+
 	return (
 		<g>
 			<path
@@ -22,7 +25,7 @@ export default function HazardRock({ x, y, label = "hrid" }: IHazardRockProps) {
 				fontSize="9"
 				fill={PALETTE.navy}
 			>
-				{label}
+				{label ?? t("hazardRock")}
 			</text>
 		</g>
 	);

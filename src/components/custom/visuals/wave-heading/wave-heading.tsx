@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import PlayToggle from "@/components/custom/visuals/shared/play-toggle";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
@@ -35,6 +36,7 @@ export default function WaveHeading({
 	heading,
 	hideAnswer = false,
 }: IWaveHeadingProps) {
+	const t = useTranslations("visuals.wave-heading");
 	const [selected, setSelected] = useState<WaveHeadingId>(heading ?? "bow");
 	const [playing, setPlaying] = useAutoplay();
 	const current = WAVE_HEADING_CASES[selected];
@@ -46,7 +48,7 @@ export default function WaveHeading({
 				kind={selected}
 				hideAnswer
 				moving={playing}
-				label="Brodica odozgo i valovi koji dolaze s vrha slike"
+				label={t("hiddenLabel")}
 			/>
 		);
 	}
@@ -55,10 +57,10 @@ export default function WaveHeading({
 		<div className="space-y-4">
 			<div className="flex items-start justify-between gap-3">
 				<OptionButtons
-					label="Odakle dolazi val"
+					label={t("sourceLabel")}
 					options={WAVE_HEADING_IDS.map((id) => ({
 						value: id,
-						label: WAVE_HEADING_CASES[id].name,
+						label: t(`cases.${id}.name`),
 					}))}
 					value={selected}
 					onChange={setSelected}
@@ -66,8 +68,8 @@ export default function WaveHeading({
 				<PlayToggle
 					playing={playing}
 					onToggle={() => setPlaying((value) => !value)}
-					playLabel="Pokreni valove"
-					pauseLabel="Zaustavi valove"
+					playLabel={t("play")}
+					pauseLabel={t("pause")}
 				/>
 			</div>
 
@@ -76,26 +78,24 @@ export default function WaveHeading({
 				kind={selected}
 				hideAnswer={false}
 				moving={playing}
-				label={`${current.name}: brodica odozgo, valovi dolaze s vrha slike`}
+				label={t("sceneLabel", { name: t(`cases.${selected}.name`) })}
 			/>
 
 			<StatusBox className="text-[0.9rem] leading-relaxed">
 				<div className="flex flex-wrap items-center gap-2">
-					<p className="font-serif text-lg">{current.title}</p>
+					<p className="font-serif text-lg">{t(`cases.${selected}.title`)}</p>
 					{current.verdict && (
 						<span
 							className={cn(
 								"rounded-full px-2.5 py-0.5 text-[0.75rem] font-medium text-white",
-								current.verdict.tone === "good"
-									? "bg-[#14a05a]"
-									: "bg-[#e0322b]",
+								current.verdict === "good" ? "bg-[#14a05a]" : "bg-[#e0322b]",
 							)}
 						>
-							{current.verdict.text}
+							{t(`verdicts.${current.verdict}`)}
 						</span>
 					)}
 				</div>
-				<p className="mt-1">{current.text}</p>
+				<p className="mt-1">{t(`cases.${selected}.text`)}</p>
 			</StatusBox>
 		</div>
 	);

@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { useTranslations } from "use-intl";
 import LightRing from "@/components/custom/visuals/overtaking-zone/light-ring";
 import {
 	CENTER,
@@ -32,6 +33,7 @@ export default function OvertakingScene({
 	showLabels,
 	label,
 }: IOvertakingSceneProps) {
+	const t = useTranslations("visuals.overtaking-zone.scene");
 	const clipId = useId();
 
 	return (
@@ -91,11 +93,11 @@ export default function OvertakingScene({
 				/>
 			)}
 
-			<SceneTag x={CENTER} y={CENTER - 42} text="drugo plovilo" />
+			<SceneTag x={CENTER} y={CENTER - 42} text={t("otherVessel")} />
 			<SceneTag
 				x={own.x}
 				y={own.y > TAG_FLIP_Y ? own.y - 24 : own.y + 32}
-				text="ti"
+				text={t("you")}
 			/>
 		</svg>
 	);

@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import type { Direction } from "@/components/custom/visuals/iala-buoy-explorer/pass-diagram";
 import SmallMark from "@/components/custom/visuals/iala-buoy-explorer/small-mark";
 import type { IMark } from "@/components/custom/visuals/shared/buoy/buoy-marks";
@@ -19,6 +20,7 @@ export default function LateralChannel({
 	direction,
 	arrowId,
 }: ILateralChannelProps) {
+	const t = useTranslations("visuals.iala-buoy-explorer");
 	const fork = mark.id.startsWith("preferred-channel");
 	const mainRight = mark.id === "preferred-channel-starboard";
 	const route =
@@ -39,7 +41,7 @@ export default function LateralChannel({
 				fill={PALETTE.navy}
 				fontWeight="600"
 			>
-				LUKA
+				{t("harbour")}
 			</text>
 
 			<SmallMark

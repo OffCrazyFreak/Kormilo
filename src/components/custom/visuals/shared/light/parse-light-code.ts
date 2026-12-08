@@ -1,11 +1,10 @@
 import {
 	COLOR_CODES,
-	COLOR_NAMES,
 	type ILightCharacteristic,
 	type ILightPart,
 	type LightColor,
+	type LightMeaning,
 	RHYTHM_CODES,
-	RHYTHM_NAMES,
 } from "@/components/custom/visuals/shared/light/light-code";
 import { MORSE_CODE } from "@/components/custom/visuals/shared/light/morse-code";
 
@@ -72,13 +71,9 @@ function readToken(token: string, result: ILightCharacteristic): ILightPart {
 			result.rhythm = "alternating";
 		}
 
-		const names = colors.map((color) => COLOR_NAMES[color]).join(" i ");
-
 		return {
 			text: token,
-			meaning: alternating
-				? `naizmjenično ${names} svjetlo`
-				: `boja: ${names} svjetlo`,
+			meaning: { kind: "colors", colors, alternating },
 			known: true,
 		};
 	}
@@ -102,10 +97,7 @@ function readRhythm(
 		const letters = inside.toUpperCase();
 
 		if (!isValidMorse(letters)) {
-			return unreadable(
-				token,
-				`Morseov znak piše se kao jedno ili dva slova ili znamenke, na primjer Mo(A).`,
-			);
+			return unreadable(token, { kind: "invalid-morse" });
 		}
 
 		result.morse = letters || null;
@@ -116,28 +108,25 @@ function readRhythm(
 			.filter((count) => Number.isFinite(count) && count > 0);
 
 		if (!areValidGroups(groups)) {
-			return unreadable(
-				token,
-				`Skupina ima najviše ${LIMITS.flashesPerGroup} bljeskova, a svjetlo najviše ${LIMITS.groups} skupine, na primjer Fl(2+1).`,
-			);
+			return unreadable(token, {
+				kind: "invalid-groups",
+				flashes: LIMITS.flashesPerGroup,
+				groups: LIMITS.groups,
+			});
 		}
 
 		result.groups = groups;
 	}
 
-	const extras = [
-		result.groups.length > 1
-			? `skupine od ${result.groups.join(" pa ")} bljeska`
-			: result.groups[0]
-				? `${result.groups[0]} u skupini`
-				: "",
-		result.morse ? `slovo ${result.morse}` : "",
-		result.plusLongFlash ? "pa jedan dugi bljesak" : "",
-	].filter((extra) => extra !== "");
-
 	return {
 		text: token,
-		meaning: [RHYTHM_NAMES[kind], ...extras].join("; "),
+		meaning: {
+			kind: "rhythm",
+			rhythm: kind,
+			groups: result.groups,
+			morse: result.morse,
+			plusLongFlash: result.plusLongFlash,
+		},
 		known: true,
 	};
 }
@@ -156,7 +145,7 @@ function areValidGroups(groups: readonly number[]): boolean {
 	);
 }
 
-function unreadable(token: string, meaning: string): ILightPart {
+function unreadable(token: string, meaning: LightMeaning): ILightPart {
 	return { text: token, meaning, known: false };
 }
 
@@ -185,7 +174,7 @@ function readMeasure(token: string, result: ILightCharacteristic): ILightPart {
 
 		return {
 			text: token,
-			meaning: `period: cijeli ciklus traje ${period[1]} s, pa se ponavlja`,
+			meaning: { kind: "period", value: period[1] },
 			known: true,
 		};
 	}
@@ -197,7 +186,7 @@ function readMeasure(token: string, result: ILightCharacteristic): ILightPart {
 
 		return {
 			text: token,
-			meaning: `visina: svjetlo je ${height[1]} m iznad mora`,
+			meaning: { kind: "height", value: height[1] },
 			known: true,
 		};
 	}
@@ -210,24 +199,25 @@ function readMeasure(token: string, result: ILightCharacteristic): ILightPart {
 		return { text: token, meaning: describeRanges(result), known: true };
 	}
 
-	return unreadable(token, "ovaj dio ne prepoznajemo, provjeri zapis");
+	return unreadable(token, { kind: "unknown" });
 }
 
 function parseDecimal(text: string): number {
 	return Number.parseFloat(text.replace(",", "."));
 }
 
-function describeRanges(result: ILightCharacteristic): string {
+function describeRanges(result: ILightCharacteristic): LightMeaning {
 	const { ranges, colors } = result;
 
 	if (ranges.length > 1 && ranges.length === colors.length) {
-		const perColor = ranges.map(
-			(miles, index) =>
-				`${miles} M za ${COLOR_NAMES[colors[index] ?? "white"]}`,
-		);
-
-		return `domet: ${perColor.join(", ")} (M je nautička milja)`;
+		return {
+			kind: "range-by-color",
+			ranges: ranges.map((miles, index) => ({
+				miles,
+				color: colors[index] ?? "white",
+			})),
+		};
 	}
 
-	return `domet: ${ranges.join(" do ")} nautičkih milja (M)`;
+	return { kind: "range", miles: ranges };
 }

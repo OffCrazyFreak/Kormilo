@@ -1,45 +1,54 @@
-import {
-	type CurrentSide,
-	formatKnots,
-	type ISpeeds,
+import type { useTranslations } from "use-intl";
+import type {
+	CurrentSide,
+	ISpeeds,
 } from "@/components/custom/visuals/speed-over-ground/sog-math";
+
+interface ISogReadings {
+	log: number;
+	currentSpeed: number;
+	side: CurrentSide;
+}
+
+type Translate = ReturnType<
+	typeof useTranslations<"visuals.speed-over-ground">
+>;
+type FormatKnots = (value: number) => string;
 
 /** The one-line sum the learner should take away, worded like the lesson and question 037. */
 export function summaryLine(
-	log: number,
-	currentSpeed: number,
-	side: CurrentSide,
+	t: Translate,
+	formatKnots: FormatKnots,
+	{ log, currentSpeed, side }: ISogReadings,
 	speeds: ISpeeds,
 ): string {
-	if (side === "pramac") {
-		return `Struja u pramac oduzima: ${log} - ${currentSpeed} = ${formatKnots(speeds.groundSpeed)} preko dna.`;
-	}
-
-	if (side === "krma") {
-		return `Struja u krmu dodaje: ${log} + ${currentSpeed} = ${formatKnots(speeds.groundSpeed)} preko dna.`;
-	}
-
-	return "Struja s boka te zanosi u stranu: pramac gleda naprijed, a brodica ide ukoso.";
+	return t(`summary.${side}`, {
+		log: String(log),
+		current: String(currentSpeed),
+		ground: formatKnots(speeds.groundSpeed),
+	});
 }
 
 export function figureLabel(
-	log: number,
-	currentSpeed: number,
-	side: CurrentSide,
+	t: Translate,
+	formatKnots: FormatKnots,
+	{ log, currentSpeed, side }: ISogReadings,
 	speeds: ISpeeds | undefined,
 ): string {
-	const where = {
-		pramac: "u pramac",
-		krma: "u krmu",
-		bok: "s desnog boka",
-	}[side];
-	const base = `Brodica odozgo, pramac gore. Brzinomjer kroz vodu ${formatKnots(log)}, struja ${where} ${formatKnots(currentSpeed)}`;
+	const readings = {
+		log: formatKnots(log),
+		current: formatKnots(currentSpeed),
+		side,
+	};
 
 	if (!speeds) {
-		return `${base}.`;
+		return t("figure.hiddenLabel", readings);
 	}
 
 	return side === "bok"
-		? `${base}, struja zanosi brodicu u stranu.`
-		: `${base}, GPS preko dna ${formatKnots(speeds.groundSpeed)}.`;
+		? t("figure.driftLabel", readings)
+		: t("figure.groundLabel", {
+				...readings,
+				ground: formatKnots(speeds.groundSpeed),
+			});
 }

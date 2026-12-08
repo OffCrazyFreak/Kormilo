@@ -1,5 +1,6 @@
 import { TriangleAlert } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { useTranslations } from "use-intl";
 import type { IStudyCard } from "@/content/types";
 import CardTags from "@/features/practice/components/flashcards/card-tags";
 
@@ -19,6 +20,7 @@ export default function FlashCard({
 	revealed,
 	onReveal,
 }: IFlashCardProps) {
+	const t = useTranslations("practice");
 	const backRef = useRef<HTMLElement>(null);
 
 	// The front button disappears on reveal, so focus goes to the answer instead of falling back to the page.
@@ -40,7 +42,7 @@ export default function FlashCard({
 					{card.prompt}
 				</span>
 				<span className="mt-4 block text-[0.9rem] text-muted-foreground">
-					Odgovori naglas, pa otkrij.
+					{t("cards.answerAloud")}
 				</span>
 			</button>
 		);
@@ -62,7 +64,7 @@ export default function FlashCard({
 			</h2>
 
 			<p className="mt-4 font-mono text-[0.72rem] tracking-[0.18em] text-ocean dark:text-[#4cc2ff]">
-				ODGOVOR
+				{t("cards.answer")}
 			</p>
 			<p className="mt-2 whitespace-pre-line text-[1.02rem] leading-relaxed">
 				{card.answer}
@@ -71,12 +73,12 @@ export default function FlashCard({
 			{card.correction && (
 				<aside
 					role="note"
-					aria-label="Ispravak"
+					aria-label={t("cards.correction")}
 					className="mt-4 rounded-2xl border-l-4 border-[#ffb43c] bg-[#fff6e6] p-4 dark:bg-[#3a2a0c]"
 				>
 					<p className="flex items-center gap-2 text-[0.88rem] font-semibold text-[#8a5200] dark:text-[#ffd48a]">
 						<TriangleAlert className="size-4" aria-hidden="true" />
-						Ispravak
+						{t("cards.correction")}
 					</p>
 					<p className="mt-2 text-[0.95rem] leading-relaxed">
 						{card.correction}

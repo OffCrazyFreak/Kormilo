@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useTranslations } from "use-intl";
 import GlassPanel from "@/features/landing/components/glass-panel";
 import {
 	categories,
@@ -12,12 +13,12 @@ interface ICategoriesSectionProps {
 }
 
 export default function CategoriesSection({ reduce }: ICategoriesSectionProps) {
+	const t = useTranslations("landing.categories");
+
 	return (
 		<section className="relative px-5 py-12 md:px-12">
 			<div className="mx-auto max-w-5xl">
-				<h2 className="font-serif text-3xl md:text-4xl">
-					Dvije kategorije, jedno more
-				</h2>
+				<h2 className="font-serif text-3xl md:text-4xl">{t("title")}</h2>
 				<div className="mt-8 grid gap-4 md:grid-cols-2">
 					{categories.map((c, i) => (
 						<motion.div
@@ -43,29 +44,30 @@ export default function CategoriesSection({ reduce }: ICategoriesSectionProps) {
 										className="font-mono text-[0.76rem]"
 										style={{ color: OCEAN }}
 									>
-										od {c.minAge} godina
+										{t("minAge", { age: c.minAge })}
 									</span>
 								</div>
-								<h3 className="mt-3 text-lg font-semibold">{c.title}</h3>
+								<h3 className="mt-3 text-lg font-semibold">
+									{t(`${c.messageKey}.title`)}
+								</h3>
 								<p
 									className="mt-1 text-[0.95rem] font-medium"
 									style={{ color: OCEAN }}
 								>
-									{c.summary}
+									{t(`${c.messageKey}.summary`)}
 								</p>
 								<p
 									className="mt-3 text-[0.94rem] leading-relaxed"
 									style={{ color: MUTE }}
 								>
-									{c.detail}
+									{t(`${c.messageKey}.detail`)}
 								</p>
 							</GlassPanel>
 						</motion.div>
 					))}
 				</div>
 				<p className="mt-4 text-[0.8rem]" style={{ color: MUTE }}>
-					Prema Pravilniku o brodicama i jahtama. Propisi se mogu promijeniti.
-					Zadnje provjereno {factsCheckedOn}
+					{t("footnote", { date: factsCheckedOn })}
 				</p>
 			</div>
 		</section>

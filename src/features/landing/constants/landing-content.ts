@@ -1,43 +1,32 @@
 /**
- * Single source of truth for the FACTS shown on the landing page.
+ * Single source of truth for the FACTS shown on the landing page; their wording is in src/messages/<locale>/landing.json.
  * Prices, procedure and rules change, so copy stays deliberately soft ("okvirno")
  * and points people to official sources.
  */
 
 type Category = {
 	code: "A" | "B";
+	messageKey: "a" | "b";
 	minAge: number;
-	title: string;
-	summary: string;
-	detail: string;
 	recommended: boolean;
 };
 
 export const categories: Category[] = [
-	{
-		code: "A",
-		minAge: 15,
-		title: "Kategorija A",
-		summary: "Osnovna, mala brodica uz obalu",
-		detail:
-			"Od 15 godina. Brodica za osobne potrebe do 7 m i do 15 kW, do 6 NM od obale. Dovoljno za mirno ljeto blizu luke.",
-		recommended: false,
-	},
-	{
-		code: "B",
-		minAge: 16,
-		title: "Kategorija B",
-		summary: "Uobičajen izbor, pokriva A i daje puno više slobode",
-		detail:
-			"Od 16 godina. Brodice do 15 m i jahte do 18 m za osobne potrebe, do 12 NM od obale. Motor jači od 15 kW tek s 18 godina. Pokriva sve iz kategorije A i za većinu ljudi je pravi izbor.",
-		recommended: true,
-	},
+	{ code: "A", messageKey: "a", minAge: 15, recommended: false },
+	{ code: "B", messageKey: "b", minAge: 16, recommended: true },
 ];
 
 type ProcedureStep = {
 	n: number;
-	title: string;
-	detail: string;
+	id:
+		| "category"
+		| "study"
+		| "office"
+		| "date"
+		| "documents"
+		| "fee"
+		| "exam"
+		| "result";
 	/** The step where eInstruktor helps. Studying can start right away. */
 	app?: boolean;
 };
@@ -48,84 +37,52 @@ type ProcedureStep = {
  * and the exam date are still ahead of you.
  */
 export const procedure: ProcedureStep[] = [
-	{
-		n: 1,
-		title: "Odaberi kategoriju",
-		detail: "A ili B, ovisno o dobi i planovima.",
-	},
-	{
-		n: 2,
-		title: "Uči",
-		detail: "Ovdje ulazi eInstruktor. Kreni odmah, dok ostalo još čeka.",
-		app: true,
-	},
-	{
-		n: 3,
-		title: "Odaberi gdje polažeš",
-		detail: "Ministarstvo u Zagrebu ili lučka kapetanija na obali.",
-	},
-	{
-		n: 4,
-		title: "Javi se za termin",
-		detail:
-			"E-poštom zatraži datum ispita. Termini nisu isti u svim gradovima.",
-	},
-	{
-		n: 5,
-		title: "Pripremi dokumente",
-		detail:
-			"Molba, preslika osobne, dvije fotografije 3 x 3,5 cm i preslika vozačke, ako je imaš.",
-	},
-	{
-		n: 6,
-		title: "Uplati pristojbu",
-		detail: "Podaci za uplatu ovise o uredu u kojem polažeš.",
-	},
-	{
-		n: 7,
-		title: "Izađi na ispit",
-		detail: "Usmeno, pred tročlanim povjerenstvom. Vožnje brodicom nema.",
-	},
-	{
-		n: 8,
-		title: "Rezultat i pregled",
-		detail: "Rezultat znaš odmah. Ako ne prođeš, prijaviš novi termin.",
-	},
+	{ n: 1, id: "category" },
+	{ n: 2, id: "study", app: true },
+	{ n: 3, id: "office" },
+	{ n: 4, id: "date" },
+	{ n: 5, id: "documents" },
+	{ n: 6, id: "fee" },
+	{ n: 7, id: "exam" },
+	{ n: 8, id: "result" },
 ];
 
 type Harbour = {
-	name: string;
+	id:
+		| "zagreb"
+		| "pula"
+		| "rijeka"
+		| "senj"
+		| "zadar"
+		| "sibenik"
+		| "split"
+		| "ploce"
+		| "dubrovnik";
 	kind: "ministarstvo" | "kapetanija";
 };
 
 /** Where you can sit the exam. */
 export const harbours: Harbour[] = [
-	{ name: "Zagreb / Ministarstvo", kind: "ministarstvo" },
-	{ name: "Pula", kind: "kapetanija" },
-	{ name: "Rijeka", kind: "kapetanija" },
-	{ name: "Senj", kind: "kapetanija" },
-	{ name: "Zadar", kind: "kapetanija" },
-	{ name: "Šibenik", kind: "kapetanija" },
-	{ name: "Split", kind: "kapetanija" },
-	{ name: "Ploče", kind: "kapetanija" },
-	{ name: "Dubrovnik", kind: "kapetanija" },
+	{ id: "zagreb", kind: "ministarstvo" },
+	{ id: "pula", kind: "kapetanija" },
+	{ id: "rijeka", kind: "kapetanija" },
+	{ id: "senj", kind: "kapetanija" },
+	{ id: "zadar", kind: "kapetanija" },
+	{ id: "sibenik", kind: "kapetanija" },
+	{ id: "split", kind: "kapetanija" },
+	{ id: "ploce", kind: "kapetanija" },
+	{ id: "dubrovnik", kind: "kapetanija" },
 ];
 
-type CostItem = {
-	label: string;
-	range: string;
-	note: string;
-};
+type CostItem =
+	| { id: "examA" | "examB"; amount: number }
+	| { id: "course"; from: number; to: number };
 
 /** Approximate, changeable costs in EUR, matching the lesson "Kako do dozvole" (lecture-0.ts). */
 export const costs: CostItem[] = [
-	{ label: "Ispit A", range: "cca 23 EUR", note: "okvirno" },
-	{ label: "Ispit B", range: "cca 58 EUR", note: "okvirno" },
-	{
-		label: "Tečaj (nije obavezan)",
-		range: "cca 150 do 350 EUR",
-		note: "ako nemaš iskustva",
-	},
+	{ id: "examA", amount: 23 },
+	{ id: "examB", amount: 58 },
+	{ id: "course", from: 150, to: 350 },
 ];
 
 /** The day the facts on this page were last compared with official sources. */
@@ -133,88 +90,20 @@ export const factsCheckedOn = "23.11.2026.";
 
 type Pillar = {
 	id: "ucenje" | "vjezbanje" | "ispit";
-	step: string;
-	name: string;
-	tagline: string;
-	detail: string;
+	messageKey: "learn" | "practice" | "exam";
 };
 
 /** The 3 app pillars. */
 export const pillars: Pillar[] = [
-	{
-		id: "ucenje",
-		step: "01",
-		name: "Učenje",
-		tagline: "Kratke vizualne lekcije",
-		detail: "Gradivo razbijeno na male, jasne dijelove. Bez zida teksta.",
-	},
-	{
-		id: "vjezbanje",
-		step: "02",
-		name: "Vježbanje",
-		tagline: "Pitanja po područjima",
-		detail:
-			"Vježbaš po temama i usmenim karticama, a fokus ide na tvoje slabe točke i teme koje se redovito pitaju.",
-	},
-	{
-		id: "ispit",
-		step: "03",
-		name: "Ispit",
-		tagline: "Probni ispit po predmetima",
-		detail:
-			"Bez odmah vidljivih odgovora, uz rezultat po predmetima i pregled grešaka.",
-	},
+	{ id: "ucenje", messageKey: "learn" },
+	{ id: "vjezbanje", messageKey: "practice" },
+	{ id: "ispit", messageKey: "exam" },
 ];
-
-type Badge = {
-	name: string;
-	detail: string;
-};
 
 /** Readiness and light gamification. */
 export const readiness = {
-	label: "Spremnost za ispit",
-	sublabel: "Raste kako svladavaš područja",
 	sampleValue: 78,
-	badges: [
-		{ name: "Uvod gotov", detail: "Prva svladana lekcija." },
-		{ name: "Prvi probni ispit", detail: "Prva simulacija je predana." },
-		{ name: "Sva područja", detail: "Otvorena su ti sva područja gradiva." },
-	] satisfies Badge[],
-};
-
-type Faq = {
-	q: string;
-	a: string;
-};
-
-export const faqs: Faq[] = [
-	{
-		q: "Mogu li polagati na engleskom ili njemačkom?",
-		a: "Ovisi o uredu i terminu, pa to dogovori unaprijed, kad se javljaš za termin.",
-	},
-	{
-		q: "Kada su ispiti?",
-		a: "Termine određuje ured u kojem polažeš i nisu isti u svim gradovima. Ured ti mjesto i vrijeme javlja unaprijed.",
-	},
-	{
-		q: "Koliko traje priprema?",
-		a: "Ovisi o tvom tempu i predznanju. Gradivo je podijeljeno na kratke lekcije, pa učiš u koracima.",
-	},
-	{
-		q: "Je li stvarno besplatno?",
-		a: "Da. Cijela aplikacija je 100% besplatna, bez skrivenih troškova.",
-	},
-];
-
-export const quote = "Sigurna luka počinje dobrom pripremom.";
-
-/** Shared CTA copy so every call to action says the same thing. */
-export const cta = {
-	primary: "Počni besplatno",
-	continue: "Nastavi",
-	secondary: "Prijava Googleom",
-	free: "100% besplatno",
-	freeNote:
-		"Bez registracije. Napredak ostaje u tvom pregledniku dok se ne prijaviš.",
+	badges: ["introDone", "firstMockExam", "allAreas"],
 } as const;
+
+export const faqs = ["languages", "dates", "duration", "free"] as const;

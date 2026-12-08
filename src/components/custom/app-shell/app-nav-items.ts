@@ -16,17 +16,18 @@ export type AppNavPath =
 
 export interface IAppNavItem {
 	to: AppNavPath;
-	label: string;
+	/** Its name in `appShell.nav`. */
+	labelKey: "home" | "learn" | "practice" | "exam" | "progress";
 	icon: LucideIcon;
 }
 
 /** Sidebar order: the home page first, then the learning path. */
 export const APP_NAV_ITEMS: IAppNavItem[] = [
-	{ to: "/pocetna", label: "Početna", icon: House },
-	{ to: "/ucenje", label: "Učenje", icon: BookOpen },
-	{ to: "/vjezba", label: "Vježba", icon: ListChecks },
-	{ to: "/ispit", label: "Ispit", icon: ClipboardCheck },
-	{ to: "/napredak", label: "Napredak", icon: Gauge },
+	{ to: "/pocetna", labelKey: "home", icon: House },
+	{ to: "/ucenje", labelKey: "learn", icon: BookOpen },
+	{ to: "/vjezba", labelKey: "practice", icon: ListChecks },
+	{ to: "/ispit", labelKey: "exam", icon: ClipboardCheck },
+	{ to: "/napredak", labelKey: "progress", icon: Gauge },
 ];
 
 /** Phone order: Početna in the middle, learning and progress on the left, practice and exam on the right. */

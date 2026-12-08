@@ -1,4 +1,5 @@
 import { Flag, Send } from "lucide-react";
+import { useTranslations } from "use-intl";
 import SheetScrollBody from "@/components/custom/scroll-fade/sheet-scroll-body";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,16 +20,6 @@ interface IQuestionGridSheetProps {
 	isFlagged: (questionId: string) => boolean;
 	onGoTo: (index: number) => void;
 	onSubmit: () => void;
-}
-
-function cellLabel(number: number, answered: boolean, flagged: boolean) {
-	return [
-		`Pitanje ${number}`,
-		answered ? "odgovoreno" : "bez odgovora",
-		flagged ? "označeno" : null,
-	]
-		.filter(Boolean)
-		.join(", ");
 }
 
 // Focus lands on the open question, so a keyboard user starts where they are.
@@ -58,6 +49,8 @@ export default function QuestionGridSheet({
 	onGoTo,
 	onSubmit,
 }: IQuestionGridSheetProps) {
+	const t = useTranslations("exam.runner.grid");
+
 	return (
 		<Sheet open={open} onOpenChange={onOpenChange}>
 			<SheetContent
@@ -66,9 +59,9 @@ export default function QuestionGridSheet({
 				className="mx-auto max-h-[88svh] max-w-2xl gap-0 overflow-hidden rounded-t-[1.6rem] p-0"
 			>
 				<SheetScrollBody>
-					<SheetTitle className="font-serif text-xl">Pregled</SheetTitle>
+					<SheetTitle className="font-serif text-xl">{t("title")}</SheetTitle>
 					<SheetDescription className="mt-1">
-						Dodirni broj da otvoriš pitanje.
+						{t("description")}
 					</SheetDescription>
 
 					<ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[0.82rem] text-muted-foreground">
@@ -77,21 +70,21 @@ export default function QuestionGridSheet({
 								aria-hidden="true"
 								className="size-4 rounded-[0.3rem] bg-[#0a63b0] dark:bg-[#4cc2ff]"
 							/>
-							Odgovoreno
+							{t("answered")}
 						</li>
 						<li className="inline-flex items-center gap-2">
 							<span
 								aria-hidden="true"
 								className="size-4 rounded-[0.3rem] border-2 border-dashed border-ink/30 dark:border-white/30"
 							/>
-							Bez odgovora
+							{t("unanswered")}
 						</li>
 						<li className="inline-flex items-center gap-2">
 							<Flag
 								className="size-4 fill-current text-[#c77800] dark:text-[#ffb43c]"
 								aria-hidden="true"
 							/>
-							Označeno
+							{t("flagged")}
 						</li>
 					</ul>
 
@@ -123,7 +116,11 @@ export default function QuestionGridSheet({
 													<button
 														type="button"
 														onClick={() => onGoTo(index)}
-														aria-label={cellLabel(index + 1, done, flagged)}
+														aria-label={t("cellLabel", {
+															number: index + 1,
+															answered: done ? "yes" : "no",
+															flagged: flagged ? "yes" : "no",
+														})}
 														aria-current={
 															index === current ? "step" : undefined
 														}
@@ -160,7 +157,7 @@ export default function QuestionGridSheet({
 						className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold"
 					>
 						<Send className="size-4" aria-hidden="true" />
-						Predaj ispit
+						{t("submit")}
 					</Button>
 				</SheetScrollBody>
 			</SheetContent>

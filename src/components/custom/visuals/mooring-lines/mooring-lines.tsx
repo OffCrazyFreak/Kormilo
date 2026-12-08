@@ -1,8 +1,7 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	LEGENDS,
-	MODE_LABELS,
-	MODE_NOTES,
 	MOORING_MODES,
 	type MooringMode,
 } from "@/components/custom/visuals/mooring-lines/mooring-data";
@@ -35,6 +34,7 @@ export default function MooringLines({
 	hideAnswer = false,
 }: IMooringLinesProps) {
 	const [selected, setSelected] = useState<MooringMode>(mode);
+	const t = useTranslations("visuals.mooring-lines");
 
 	if (hideAnswer) {
 		return <MooringScene mode={selected} hideAnswer />;
@@ -43,10 +43,10 @@ export default function MooringLines({
 	return (
 		<div className="space-y-4">
 			<OptionButtons
-				label="Vrsta veza"
+				label={t("modeGroup")}
 				options={MOORING_MODES.map((id) => ({
 					value: id,
-					label: MODE_LABELS[id],
+					label: t(`modes.${id}.label`),
 				}))}
 				value={selected}
 				onChange={setSelected}
@@ -57,22 +57,24 @@ export default function MooringLines({
 			<StatusBox className="space-y-3 text-[0.9rem] leading-relaxed">
 				<ul className="space-y-1">
 					{LEGENDS[selected].map((item) => (
-						<li key={item.name} className="flex items-start gap-2">
+						<li key={item.id} className="flex items-start gap-2">
 							<span
 								aria-hidden="true"
 								className="mt-2 h-1.5 w-5 shrink-0 rounded-full dark:ring-1 dark:ring-ink/70"
 								style={{ backgroundColor: item.color }}
 							/>
 							<span>
-								<span className="font-medium">{item.name}</span>: {item.text}
+								{t.rich(`legend.${item.id}`, {
+									name: (chunks) => (
+										<span className="font-medium">{chunks}</span>
+									),
+								})}
 							</span>
 						</li>
 					))}
 				</ul>
-				<p className="text-ink/70">{MODE_NOTES[selected]}</p>
-				<p className="text-[0.8rem] text-ink/70">
-					Crtež je shematski: pokazuje čemu koji konop služi, a ne točne mjere.
-				</p>
+				<p className="text-ink/70">{t(`modes.${selected}.note`)}</p>
+				<p className="text-[0.8rem] text-ink/70">{t("drawingNote")}</p>
 			</StatusBox>
 		</div>
 	);

@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { useTranslations } from "use-intl";
 import AreasChart from "@/components/custom/visuals/navigation-areas-map/areas-chart";
 import {
 	AREA_IDS,
@@ -62,6 +63,7 @@ export default function NavigationAreasMap({
 	showCertificate = false,
 	hideAnswer = false,
 }: INavigationAreasMapProps) {
+	const t = useTranslations("visuals.navigation-areas-map");
 	const sliderId = useId();
 	const [distance, setDistance] = useState(highlight ? middleOf(highlight) : 2);
 	const area = areaAt(distance);
@@ -93,11 +95,9 @@ export default function NavigationAreasMap({
 					htmlFor={sliderId}
 					className="flex justify-between text-[0.85rem] font-medium"
 				>
-					<span>Udaljenost od najbliže obale</span>
+					<span>{t("sliderLabel")}</span>
 					<span className="font-mono">
-						{distance <= 0
-							? "u luci"
-							: `${String(distance).replace(".", ",")} NM`}
+						{distance <= 0 ? t("inHarbour") : t("distance", { distance })}
 					</span>
 				</label>
 				<input
@@ -115,31 +115,30 @@ export default function NavigationAreasMap({
 			<div className="grid gap-2 sm:grid-cols-2">
 				<StatusBox aria-live="polite">
 					<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
-						Područje
+						{t("areaHeading")}
 					</p>
 					<p className="font-serif text-2xl">{area}</p>
-					<p className="text-[0.9rem]">{AREAS[area].text}</p>
+					<p className="text-[0.9rem]">{t(`areas.${area}`)}</p>
 				</StatusBox>
 
 				{(showCertificate || certificate) && (
 					<div className="rounded-2xl bg-[#ffe89a]/50 p-3 text-[0.9rem] leading-relaxed dark:bg-amber-400/15 dark:text-amber-200">
 						{certificate ? (
 							<p>
-								Kategorija <strong>{certificate}</strong> smije u područja{" "}
-								{CERTIFICATE_AREAS[certificate].join(", ")}.
+								{t.rich("certificate", {
+									certificate,
+									areas: CERTIFICATE_AREAS[certificate].join(", "),
+									b: (chunks) => <strong>{chunks}</strong>,
+								})}
 							</p>
 						) : (
 							<p>
-								{licence === "A" && "Tu smiješ s kategorijom A ili B."}
-								{licence === "B" &&
-									"Tu smiješ samo s kategorijom B: A ide najdalje 6 NM od obale."}
-								{licence === null &&
-									"Ovdje ne smiješ ni s A ni s B: B ide najdalje 12 NM od obale."}
+								{licence === "A" && t("licence.a")}
+								{licence === "B" && t("licence.b")}
+								{licence === null && t("licence.none")}
 							</p>
 						)}
-						<p className="mt-1 text-[0.8rem] text-ink/70">
-							Ograničenja tvoje brodice piše i u upisnom listu.
-						</p>
+						<p className="mt-1 text-[0.8rem] text-ink/70">{t("limitsNote")}</p>
 					</div>
 				)}
 			</div>

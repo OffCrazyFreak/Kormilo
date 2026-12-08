@@ -1,8 +1,8 @@
+import { useTranslations } from "use-intl";
 import {
 	ISOBAR_RADII,
 	MAP_CENTER,
 	type PressureSystem,
-	SYSTEM_INFO,
 	spiralArrows,
 } from "@/components/custom/visuals/pressure-systems/pressure-math";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
@@ -18,13 +18,14 @@ export default function PressureMap({
 	system,
 	hideArrows = false,
 }: IPressureMapProps) {
-	const info = SYSTEM_INFO[system];
+	const t = useTranslations("visuals.pressure-systems");
+	const letter = t(`systems.${system}.letter`);
 	const arrows = spiralArrows(system);
 	const centreFill = system === "anticiklona" ? PALETTE.sun : PALETTE.navy;
 	const letterFill = system === "anticiklona" ? PALETTE.navy : "white";
 	const label = hideArrows
-		? `Karta tlaka sa sjeverne polutke: središte ${info.letter} s kružnim izobarama`
-		: `Karta tlaka sa sjeverne polutke: ${info.name.toLowerCase()} (${info.letter}), strelice vjetra kruže ${info.rotation} i idu ${system === "ciklona" ? "prema središtu" : "od središta"}`;
+		? t("map.hiddenLabel", { letter })
+		: t("map.label", { system });
 
 	return (
 		<svg
@@ -78,18 +79,18 @@ export default function PressureMap({
 				fontWeight="700"
 				fill={letterFill}
 			>
-				{info.letter}
+				{letter}
 			</text>
 
 			<g transform="translate(286 34)">
 				<path d="M0 -16 L6 6 L0 2 L-6 6 Z" fill={PALETTE.navy} />
 				<text y="22" textAnchor="middle" fontSize="11" fill={PALETTE.navy}>
-					S
+					{t("map.north")}
 				</text>
 			</g>
 
 			<text x="14" y="288" fontSize="11" fill={PALETTE.mute}>
-				sjeverna polutka
+				{t("map.hemisphere")}
 			</text>
 		</svg>
 	);

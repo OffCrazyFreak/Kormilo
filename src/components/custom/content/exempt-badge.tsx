@@ -1,4 +1,5 @@
 import { CarFront } from "lucide-react";
+import { useTranslations } from "use-intl";
 import { cn } from "@/lib/utils";
 
 interface IExemptBadgeProps {
@@ -8,6 +9,8 @@ interface IExemptBadgeProps {
 
 /** "Uz vozačku se ne polaže": the first-aid parts a learner with a driving licence may skip. */
 export default function ExemptBadge({ size = "normal" }: IExemptBadgeProps) {
+	const t = useTranslations("content");
+
 	return (
 		<span
 			className={cn(
@@ -21,7 +24,7 @@ export default function ExemptBadge({ size = "normal" }: IExemptBadgeProps) {
 				className={size === "normal" ? "size-3.5" : "size-3"}
 				aria-hidden="true"
 			/>
-			Uz vozačku se ne polaže
+			{t("exemptBadge")}
 		</span>
 	);
 }

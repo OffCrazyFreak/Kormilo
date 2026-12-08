@@ -1,11 +1,7 @@
 import { CircleAlert, Plus } from "lucide-react";
 import { useState } from "react";
-import {
-	INSTALL_UNSUPPORTED_TEXT,
-	INSTALL_UNSUPPORTED_TITLE,
-	installActionLabel,
-	installPitch,
-} from "@/components/custom/pwa/install-copy";
+import { useTranslations } from "use-intl";
+import installDevice from "@/components/custom/pwa/install-copy";
 import InstallInstructionsSheet from "@/components/custom/pwa/install-instructions-sheet";
 import { useInstallPrompt } from "@/components/custom/pwa/use-install-prompt";
 import { Button } from "@/components/ui/button";
@@ -27,6 +23,7 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 		promptInstall,
 	} = useInstallPrompt();
 	const [instructionsOpen, setInstructionsOpen] = useState(false);
+	const t = useTranslations("pwa");
 
 	// The landing page promises installation, so it owes an explanation where it is not possible.
 	if (permanent && showUnsupportedNotice) {
@@ -37,9 +34,9 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 					className="mt-1 size-5 shrink-0 text-primary"
 				/>
 				<div className="space-y-1">
-					<p className="font-semibold">{INSTALL_UNSUPPORTED_TITLE}</p>
+					<p className="font-semibold">{t("unsupported.title")}</p>
 					<p className="text-sm text-muted-foreground">
-						{INSTALL_UNSUPPORTED_TEXT}
+						{t("unsupported.text")}
 					</p>
 				</div>
 			</div>
@@ -87,7 +84,7 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 							!permanent && "text-muted-foreground",
 						)}
 					>
-						{installPitch(platform)}
+						{t(`pitch.${installDevice(platform)}`)}
 					</p>
 				</div>
 
@@ -96,7 +93,7 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 					onClick={handleInstall}
 				>
 					<Plus aria-hidden="true" className="size-4" />
-					{installActionLabel(platform)}
+					{t(`action.${installDevice(platform)}`)}
 				</Button>
 			</div>
 

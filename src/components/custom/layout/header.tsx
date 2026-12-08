@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
+import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu";
 import GoogleIcon from "@/components/custom/icons/google-icon";
 import BrandMark from "@/components/custom/layout/brand-mark";
@@ -17,12 +18,14 @@ import useAuthStatus, { canOfferSignIn } from "@/lib/auth/use-auth-status";
 
 // Real routes instead of landing anchors, so the links work on the legal pages and the gallery too.
 const NAV = [
-	{ label: "Lekcije", to: "/ucenje" },
-	{ label: "Vježba", to: "/vjezba" },
-	{ label: "Ispit", to: "/ispit" },
+	{ labelKey: "lessons", to: "/ucenje" },
+	{ labelKey: "practice", to: "/vjezba" },
+	{ labelKey: "exam", to: "/ispit" },
 ] as const;
 
 export default function Header() {
+	const t = useTranslations("layout.header");
+	const tCommon = useTranslations("common");
 	const authStatus = useAuthStatus();
 	const { viewer } = authStatus;
 	// The remembered viewer already fills the spot while the session loads, as in the app header.
@@ -37,7 +40,7 @@ export default function Header() {
 				<Link
 					to="/"
 					className="flex items-center gap-2"
-					aria-label="eInstruktor, naslovnica"
+					aria-label={tCommon("homeLinkLabel")}
 				>
 					<BrandMark />
 					<Wordmark />
@@ -45,15 +48,15 @@ export default function Header() {
 
 				<nav
 					className="hidden items-center gap-8 md:flex"
-					aria-label="Glavna navigacija"
+					aria-label={tCommon("mainNavigation")}
 				>
 					{NAV.map((n) => (
 						<Link
-							key={n.label}
+							key={n.to}
 							to={n.to}
 							className="group relative text-sm font-medium text-ink data-[status=active]:text-[#00aef3]"
 						>
-							{n.label}
+							{t(`nav.${n.labelKey}`)}
 							<span className="absolute -bottom-1.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-[#00aef3] transition-transform duration-300 ease-out group-hover:scale-x-100 group-data-[status=active]:scale-x-100" />
 						</Link>
 					))}
@@ -70,7 +73,7 @@ export default function Header() {
 							className="h-9 gap-2 rounded-full border-ocean bg-transparent px-3.5 text-ocean hover:bg-[#0a63b0]/5 hover:text-ocean md:px-4"
 						>
 							<GoogleIcon className="h-4 w-4" />
-							Prijava
+							{tCommon("signIn")}
 						</Button>
 					)}
 
@@ -80,7 +83,7 @@ export default function Header() {
 								variant="outline"
 								size="icon"
 								className="rounded-full border-ink/20 bg-transparent text-ink md:hidden"
-								aria-label="Otvori izbornik"
+								aria-label={t("openMenu")}
 							>
 								<Menu className="h-5 w-5" />
 							</Button>
@@ -91,15 +94,15 @@ export default function Header() {
 							</SheetTitle>
 							<nav
 								className="mt-4 flex flex-col px-3"
-								aria-label="Mobilna navigacija"
+								aria-label={t("mobileNav")}
 							>
 								{NAV.map((n) => (
-									<SheetClose asChild key={n.label}>
+									<SheetClose asChild key={n.to}>
 										<Link
 											to={n.to}
 											className="rounded-lg px-3 py-3 text-base font-medium text-ink/80 transition-colors hover:bg-tint hover:text-ink"
 										>
-											{n.label}
+											{t(`nav.${n.labelKey}`)}
 										</Link>
 									</SheetClose>
 								))}
@@ -113,7 +116,7 @@ export default function Header() {
 											className="w-full gap-2 rounded-full"
 										>
 											<GoogleIcon className="h-4 w-4" />
-											Prijava Googleom
+											{tCommon("signInWithGoogle")}
 										</Button>
 									</SheetClose>
 								</div>

@@ -1,9 +1,9 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	CONTROL_IDS,
-	CONTROLS,
 	type ControlId,
 } from "@/components/custom/visuals/vhf-radio-call/radio-controls";
 import RadioFace, {
@@ -22,10 +22,10 @@ const INITIAL: IRadioState = {
 
 /** Press any control, or step through them in order, and read what it does. */
 export default function ControlsTour() {
+	const t = useTranslations("visuals.vhf-radio-call");
 	const [radio, setRadio] = useState(INITIAL);
 	const [control, setControl] = useState<ControlId>("volume");
 	const index = CONTROL_IDS.indexOf(control);
-	const info = CONTROLS[control];
 	const squelchTooHigh = control === "squelch" && radio.squelch >= 9;
 
 	return (
@@ -39,13 +39,18 @@ export default function ControlsTour() {
 
 			<StatusBox className="space-y-3" aria-live="polite">
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
-					Kontrola {index + 1} od {CONTROL_IDS.length}
+					{t("tour.position", {
+						current: index + 1,
+						total: CONTROL_IDS.length,
+					})}
 				</p>
-				<p className="font-serif text-lg">{info.name}</p>
-				<p className="text-[0.92rem] leading-relaxed">{info.what}</p>
+				<p className="font-serif text-lg">{t(`controls.${control}.name`)}</p>
+				<p className="text-[0.92rem] leading-relaxed">
+					{t(`controls.${control}.what`)}
+				</p>
 				{squelchTooHigh && (
 					<p className="text-[0.9rem] font-semibold text-[#b02a22] dark:text-red-300">
-						Squelch je skoro do kraja: slabi pozivi u pogibelji se više ne čuju.
+						{t("tour.squelchWarning")}
 					</p>
 				)}
 				<div className="flex gap-2">
@@ -60,7 +65,7 @@ export default function ControlsTour() {
 						}
 						className="min-h-10 rounded-full border border-ink/20 px-4 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
-						Prethodna
+						{t("tour.previous")}
 					</button>
 					<button
 						type="button"
@@ -71,10 +76,10 @@ export default function ControlsTour() {
 						}
 						className="min-h-10 rounded-full bg-brand px-4 text-[0.85rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
-						Sljedeća kontrola
+						{t("tour.next")}
 					</button>
 					<ResetButton
-						label="Ispočetka"
+						label={t("restart")}
 						onReset={() => {
 							setControl("volume");
 							setRadio(INITIAL);

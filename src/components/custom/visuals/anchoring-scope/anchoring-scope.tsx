@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import DepthSlider from "@/components/custom/visuals/anchoring-scope/depth-slider";
 import {
 	boatShareOfRadius,
@@ -11,7 +12,6 @@ import ScopeNote from "@/components/custom/visuals/anchoring-scope/scope-note";
 import SideView from "@/components/custom/visuals/anchoring-scope/side-view";
 import {
 	STEP_IDS,
-	STEPS,
 	type StepId,
 } from "@/components/custom/visuals/anchoring-scope/steps";
 import SwingCircle from "@/components/custom/visuals/anchoring-scope/swing-circle";
@@ -43,8 +43,8 @@ export function fromVisualProps(
 }
 
 const WEATHER_OPTIONS = [
-	{ value: "calm", label: "Lijepo vrijeme" },
-	{ value: "wind", label: "Puše vjetar" },
+	{ value: "calm", labelKey: "weather.calm" },
+	{ value: "wind", labelKey: "weather.wind" },
 ] as const;
 
 export default function AnchoringScope({
@@ -52,6 +52,7 @@ export default function AnchoringScope({
 	weather: initialWeather = "calm",
 	hideAnswer = false,
 }: IAnchoringScopeProps) {
+	const t = useTranslations("visuals.anchoring-scope");
 	const [depth, setDepth] = useState(initialDepth);
 	const [weather, setWeather] = useState<Weather>(initialWeather);
 	const [step, setStep] = useState<StepId | undefined>();
@@ -74,26 +75,31 @@ export default function AnchoringScope({
 		<div className="space-y-4">
 			<DepthSlider value={depth} onChange={setDepth} />
 			<OptionButtons
-				label="Vrijeme"
-				options={WEATHER_OPTIONS}
+				label={t("weather.label")}
+				options={WEATHER_OPTIONS.map(({ value, labelKey }) => ({
+					value,
+					label: t(labelKey),
+				}))}
 				value={weather}
 				onChange={setWeather}
 			/>
 
 			<div className="grid gap-4 md:grid-cols-2">
 				<div className="space-y-3">
-					<p className="text-[0.85rem] font-medium">Sa strane</p>
+					<p className="text-[0.85rem] font-medium">{t("sideHeading")}</p>
 					<SideView depth={depth} weather={weather} step={step} showLengths />
 					<ScopeNote depth={depth} weather={weather} />
 					<div className="space-y-2">
-						<p className="text-[0.85rem] font-medium">Postupak sidrenja</p>
+						<p className="text-[0.85rem] font-medium">
+							{t("procedureHeading")}
+						</p>
 						<div className="flex items-start gap-2">
 							<OptionButtons
 								className="flex-1"
-								label="Korak sidrenja"
+								label={t("stepsLabel")}
 								options={STEP_IDS.map((id) => ({
 									value: id,
-									label: STEPS[id].label,
+									label: t(`steps.${id}.label`),
 								}))}
 								value={step}
 								onChange={setStep}
@@ -109,20 +115,20 @@ export default function AnchoringScope({
 							className="min-h-12 text-[0.9rem] leading-relaxed"
 							aria-live="polite"
 						>
-							{step ? STEPS[step].text : "Dodirni korak da ga vidiš na crtežu."}
+							{step ? t(`steps.${step}.text`) : t("stepHint")}
 						</StatusBox>
 					</div>
 				</div>
 
 				<div className="space-y-2">
-					<p className="text-[0.85rem] font-medium">Odozgo: krug zaokreta</p>
+					<p className="text-[0.85rem] font-medium">{t("topHeading")}</p>
 					<SwingCircle
 						boatShare={boatShare}
 						showCircle
 						showBearings={step === "provjeri"}
 					/>
 					<p className="text-[0.85rem] leading-relaxed text-ink/75">
-						U krugu zaokreta ne smije biti drugih plovila ni plićina.
+						{t("topNote")}
 					</p>
 				</div>
 			</div>

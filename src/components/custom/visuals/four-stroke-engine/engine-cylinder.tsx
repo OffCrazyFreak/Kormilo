@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import {
 	type EngineMode,
 	pistonLift,
@@ -28,6 +29,7 @@ export default function EngineCylinder({
 	angle,
 	label,
 }: IEngineCylinderProps) {
+	const t = useTranslations("visuals.four-stroke-engine.cylinder");
 	const lift = pistonLift(mode, angle);
 	const pistonTop = BDC_TOP - lift * STROKE_PX;
 	const crankAngle =
@@ -161,16 +163,16 @@ export default function EngineCylinder({
 			<g fontSize="9" fill={PALETTE.navy} textAnchor="middle">
 				{mode !== "two-stroke" && (
 					<text x="72" y="16">
-						usis
+						{t("intake")}
 					</text>
 				)}
 				{mode !== "two-stroke" && (
 					<text x="168" y="16">
-						ispuh
+						{t("exhaust")}
 					</text>
 				)}
 				<text x="120" y="16">
-					{mode === "diesel" ? "rasprskač" : "svjećica"}
+					{mode === "diesel" ? t("injector") : t("sparkPlug")}
 				</text>
 			</g>
 		</svg>

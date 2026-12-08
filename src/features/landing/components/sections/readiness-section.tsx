@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import GlassPanel from "@/features/landing/components/glass-panel";
 import Speedometer from "@/features/landing/components/speedometer";
 import { readiness } from "@/features/landing/constants/landing-content";
@@ -8,7 +9,9 @@ interface IReadinessSectionProps {
 }
 
 export default function ReadinessSection({ reduce }: IReadinessSectionProps) {
+	const t = useTranslations("landing.readiness");
 	const value = readiness.sampleValue;
+
 	return (
 		<section className="relative px-5 py-12 md:px-12">
 			<div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-2 md:items-center">
@@ -17,27 +20,23 @@ export default function ReadinessSection({ reduce }: IReadinessSectionProps) {
 						className="font-mono text-[0.78rem] tracking-widest"
 						style={{ color: OCEAN }}
 					>
-						SPREMNOST
+						{t("eyebrow")}
 					</span>
-					<h2 className="mt-2 font-serif text-3xl md:text-4xl">
-						{readiness.label}
-					</h2>
+					<h2 className="mt-2 font-serif text-3xl md:text-4xl">{t("title")}</h2>
 					<p
 						className="mt-4 text-[1rem] leading-relaxed"
 						style={{ color: MUTE }}
 					>
-						Brzinomjer spremnosti raste kako svladavaš područja.{" "}
-						{readiness.sublabel}, a aplikacija te vraća na teme na kojima
-						griješiš.
+						{t("description")}
 					</p>
 					<ul className="mt-4 flex flex-wrap gap-2">
 						{readiness.badges.map((b) => (
 							<li
-								key={b.name}
+								key={b}
 								className="rounded-full border px-3 py-1.5 font-mono text-[0.72rem]"
 								style={{ borderColor: "rgba(0,174,243,0.5)", color: OCEAN }}
 							>
-								{b.name}
+								{t(`badges.${b}.name`)}
 							</li>
 						))}
 					</ul>

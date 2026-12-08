@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, CircleCheck, CircleX } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { useTranslations } from "use-intl";
 import type { IQuestion } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +21,7 @@ export default function QuestionFeedback({
 	takeFocus,
 }: IQuestionFeedbackProps) {
 	const panelRef = useRef<HTMLDivElement>(null);
+	const t = useTranslations("question");
 
 	// Screen reader and keyboard users land on the result right after checking.
 	useEffect(() => {
@@ -55,7 +57,7 @@ export default function QuestionFeedback({
 					) : (
 						<CircleX className="size-5" aria-hidden="true" />
 					)}
-					{correct ? "Točno" : "Netočno"}
+					{correct ? t("correct") : t("incorrect")}
 				</p>
 			)}
 
@@ -63,7 +65,7 @@ export default function QuestionFeedback({
 
 			{question.ruleRef && (
 				<p className="mt-3 font-mono text-[0.78rem] text-muted-foreground">
-					<span className="font-semibold tracking-wider">PRAVILO</span>{" "}
+					<span className="font-semibold tracking-wider">{t("rule")}</span>{" "}
 					{question.ruleRef}
 				</p>
 			)}
@@ -74,7 +76,7 @@ export default function QuestionFeedback({
 					params={{ area: question.area, lesson: question.lesson }}
 					className="mt-3 inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-semibold text-ocean hover:text-ink dark:text-[#4cc2ff] dark:hover:text-white"
 				>
-					Pročitaj lekciju
+					{t("readLesson")}
 					<ArrowRight className="size-4" aria-hidden="true" />
 				</Link>
 			)}

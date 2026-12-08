@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import { LINE_COLORS } from "@/components/custom/visuals/mooring-lines/mooring-data";
 import {
 	Bollard,
@@ -50,6 +51,7 @@ export default function FourMooringScene({
 	showNames,
 }: IFourMooringSceneProps) {
 	const endY = end === "buoy" ? 234 : 231;
+	const t = useTranslations("visuals.mooring-lines.scene");
 
 	return (
 		<g>
@@ -84,13 +86,13 @@ export default function FourMooringScene({
 			{showNames && (
 				<>
 					<SceneLabel x={18} y={22} anchor="start">
-						obala
+						{t("quay")}
 					</SceneLabel>
 					<SceneLabel x={170} y={34}>
-						krma vezana za obalu
+						{t("sternTied")}
 					</SceneLabel>
 					<SceneLabel x={170} y={282}>
-						{end === "buoy" ? "pramac na plutači" : "pramac na sidru"}
+						{end === "buoy" ? t("bowOnBuoy") : t("bowOnAnchor")}
 					</SceneLabel>
 				</>
 			)}

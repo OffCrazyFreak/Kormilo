@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import type { ILesson } from "@/content/types";
 import CheatSheetLesson from "@/features/learn/components/cheat-sheet-lesson";
 
@@ -6,6 +7,7 @@ interface ICheatSheetProps {
 }
 
 export default function CheatSheet({ lessons }: ICheatSheetProps) {
+	const t = useTranslations("learn");
 	const withNotes = lessons.filter((lesson) => lesson.cheatSheet.length > 0);
 
 	return (
@@ -15,10 +17,10 @@ export default function CheatSheet({ lessons }: ICheatSheetProps) {
 			className="scroll-mt-20 rounded-[1rem] border border-border bg-card p-4"
 		>
 			<h2 id="brzi-pregled-title" className="font-serif text-2xl">
-				Brzi pregled
+				{t("cheatSheet.title")}
 			</h2>
 			<p className="mt-1 text-[0.92rem] text-muted-foreground">
-				Najvažnije iz svake lekcije, za ponavljanje prije ispita.
+				{t("cheatSheet.description")}
 			</p>
 
 			<div className="mt-4 space-y-4">

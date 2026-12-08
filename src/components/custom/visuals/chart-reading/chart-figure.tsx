@@ -1,6 +1,7 @@
+import { useTranslations } from "use-intl";
 import {
 	type ChartPart,
-	type SeabedLetter,
+	type Seabed,
 	SOUNDINGS,
 } from "@/components/custom/visuals/chart-reading/chart-parts";
 
@@ -9,11 +10,11 @@ interface IChartFigureProps {
 	active?: ChartPart;
 	/** Letters of the seabed shown next to the soundings. */
 	showSeabed: boolean;
-	/** The seabed letter the learner picked; the other soundings fade. */
-	activeLetter?: SeabedLetter;
+	/** The seabed type whose letter the learner picked; the other soundings fade. */
+	activeSeabed?: Seabed;
 	/** Tapping a part of the drawing picks it, the same as its button. */
 	onPickPart?: (part: ChartPart) => void;
-	onPickLetter?: (letter: SeabedLetter) => void;
+	onPickSeabed?: (seabed: Seabed) => void;
 }
 
 const LAND = "#f1d98c";
@@ -22,8 +23,8 @@ const DEEP = "#fbfdff";
 const INK = "#0b2a5b";
 
 /** Rough width of a sounding label at 12 px, so the highlight ring fits around it. */
-function labelWidth(spot: (typeof SOUNDINGS)[number]): number {
-	return (String(spot.depth).length + spot.letter.length + 1) * 6.4;
+function labelWidth(depth: number, letter: string): number {
+	return (String(depth).length + letter.length + 1) * 6.4;
 }
 
 function fade(part: ChartPart, active: ChartPart | undefined): number {
@@ -34,10 +35,12 @@ function fade(part: ChartPart, active: ChartPart | undefined): number {
 export default function ChartFigure({
 	active,
 	showSeabed,
-	activeLetter,
+	activeSeabed,
 	onPickPart,
-	onPickLetter,
+	onPickSeabed,
 }: IChartFigureProps) {
+	const t = useTranslations("visuals.chart-reading");
+
 	// The buttons beside the drawing are the keyboard and screen reader path, so the drawing itself only takes taps.
 	function tap(part: ChartPart) {
 		return onPickPart
@@ -49,7 +52,7 @@ export default function ChartFigure({
 		<svg
 			viewBox="0 0 320 190"
 			role="img"
-			aria-label="Primjer pomorske karte s kopnom, plićinom, dubinama i visinom"
+			aria-label={t("chartLabel")}
 			className="block h-auto w-full rounded-[0.6rem] border border-ink/15 bg-white"
 		>
 			<g opacity={fade("deep", active)} {...tap("deep")}>
@@ -118,18 +121,20 @@ export default function ChartFigure({
 				{SOUNDINGS.map((spot) => {
 					const dimmed =
 						showSeabed &&
-						activeLetter !== undefined &&
-						activeLetter !== spot.letter;
-					const picked = showSeabed && activeLetter === spot.letter;
+						activeSeabed !== undefined &&
+						activeSeabed !== spot.bottom;
+					const picked = showSeabed && activeSeabed === spot.bottom;
+					const letter = t(`seabed.${spot.bottom}.letter`);
+					const width = labelWidth(spot.depth, letter);
 
 					return (
 						<g
-							key={spot.letter}
+							key={spot.bottom}
 							opacity={dimmed ? 0.22 : 1}
 							style={{ transition: "opacity 200ms ease" }}
-							{...(showSeabed && onPickLetter
+							{...(showSeabed && onPickSeabed
 								? {
-										onClick: () => onPickLetter(spot.letter),
+										onClick: () => onPickSeabed(spot.bottom),
 										className: "cursor-pointer",
 									}
 								: {})}
@@ -137,15 +142,15 @@ export default function ChartFigure({
 							<rect
 								x={spot.x - 5}
 								y={spot.y - 16}
-								width={labelWidth(spot) + 10}
+								width={width + 10}
 								height="24"
 								fill="transparent"
 							/>
 							{picked && (
 								<circle
-									cx={spot.x + labelWidth(spot) / 2}
+									cx={spot.x + width / 2}
 									cy={spot.y - 4}
-									r={labelWidth(spot) / 2 + 7}
+									r={width / 2 + 7}
 									fill="#ffffff"
 									stroke="#d9304f"
 									strokeWidth="2"
@@ -158,7 +163,7 @@ export default function ChartFigure({
 								fontWeight={picked ? 700 : 400}
 							>
 								{spot.depth}
-								{showSeabed ? ` ${spot.letter}` : ""}
+								{showSeabed ? ` ${letter}` : ""}
 							</text>
 						</g>
 					);

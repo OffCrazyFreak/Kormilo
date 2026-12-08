@@ -1,8 +1,13 @@
-import type {
-	Gear,
-	Mode,
-	Propeller,
-	Rudder,
+import { useTranslations } from "use-intl";
+import {
+	GEARS,
+	type Gear,
+	MODES,
+	type Mode,
+	PROPELLERS,
+	type Propeller,
+	RUDDERS,
+	type Rudder,
 } from "@/components/custom/visuals/propeller-walk/propeller-walk-logic";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 
@@ -17,36 +22,21 @@ interface IWalkControlsProps {
 	onRudder: (rudder: Rudder) => void;
 }
 
-const MODE_OPTIONS = [
-	{ value: "izboj", label: "Izboj krme" },
-	{ value: "kormilo", label: "Kormilo" },
-] as const;
-
-const PROPELLER_OPTIONS = [
-	{ value: "desnokretni", label: "Desnokretni" },
-	{ value: "lijevokretni", label: "Lijevokretni" },
-] as const;
-
-const GEAR_OPTIONS = [
-	{ value: "naprijed", label: "Naprijed" },
-	{ value: "krmom", label: "Krmom" },
-] as const;
-
-const RUDDER_OPTIONS = [
-	{ value: "lijevo", label: "Lijevo" },
-	{ value: "desno", label: "Desno" },
-] as const;
-
 const ROW = "flex flex-wrap items-center gap-x-3 gap-y-1";
 const ROW_TITLE = "w-16 text-[0.8rem] text-ink/70";
 
 /** The view switch plus the propeller, gear and rudder toggles the view uses. */
 export default function WalkControls(props: IWalkControlsProps) {
+	const t = useTranslations("visuals.propeller-walk.controls");
+
 	return (
 		<div className="space-y-2">
 			<OptionButtons
-				label="Što gledaš"
-				options={MODE_OPTIONS}
+				label={t("viewLabel")}
+				options={MODES.map((value) => ({
+					value,
+					label: t(`modes.${value}`),
+				}))}
 				value={props.mode}
 				onChange={props.onMode}
 			/>
@@ -54,11 +44,14 @@ export default function WalkControls(props: IWalkControlsProps) {
 			{props.mode === "izboj" && (
 				<div className={ROW}>
 					<span aria-hidden="true" className={ROW_TITLE}>
-						Vijak
+						{t("propellerLabel")}
 					</span>
 					<OptionButtons
-						label="Vijak"
-						options={PROPELLER_OPTIONS}
+						label={t("propellerLabel")}
+						options={PROPELLERS.map((value) => ({
+							value,
+							label: t(`propellers.${value}`),
+						}))}
 						value={props.propeller}
 						onChange={props.onPropeller}
 					/>
@@ -66,11 +59,14 @@ export default function WalkControls(props: IWalkControlsProps) {
 			)}
 			<div className={ROW}>
 				<span aria-hidden="true" className={ROW_TITLE}>
-					Vožnja
+					{t("gearLabel")}
 				</span>
 				<OptionButtons
-					label="Vožnja"
-					options={GEAR_OPTIONS}
+					label={t("gearLabel")}
+					options={GEARS.map((value) => ({
+						value,
+						label: t(`gears.${value}`),
+					}))}
 					value={props.gear}
 					onChange={props.onGear}
 				/>
@@ -78,11 +74,14 @@ export default function WalkControls(props: IWalkControlsProps) {
 			{props.mode === "kormilo" && (
 				<div className={ROW}>
 					<span aria-hidden="true" className={ROW_TITLE}>
-						Kormilo
+						{t("rudderLabel")}
 					</span>
 					<OptionButtons
-						label="Kormilo"
-						options={RUDDER_OPTIONS}
+						label={t("rudderLabel")}
+						options={RUDDERS.map((value) => ({
+							value,
+							label: t(`rudders.${value}`),
+						}))}
 						value={props.rudder}
 						onChange={props.onRudder}
 					/>

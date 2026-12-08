@@ -1,15 +1,11 @@
-import { toast } from "sonner";
 import { authClient } from "@/lib/auth/auth-client";
 import { safeRedirect } from "@/lib/auth/safe-redirect";
+import toastError from "@/lib/errors/toast-error";
 
 function currentPath(): string {
 	return typeof window === "undefined"
 		? "/"
 		: `${window.location.pathname}${window.location.search}`;
-}
-
-function signInFailed() {
-	toast.error("Prijava nije uspjela. Pokušaj ponovno.");
 }
 
 /** Starts the Google sign-in flow and comes back to `returnTo`, by default the page the learner is on. */
@@ -26,9 +22,9 @@ export default async function signInWithGoogle(
 		});
 
 		if (error) {
-			signInFailed();
+			toastError("signInFailed");
 		}
 	} catch {
-		signInFailed();
+		toastError("signInFailed");
 	}
 }

@@ -1,7 +1,5 @@
-import {
-	describeMarks,
-	type SignalMark,
-} from "@/components/custom/visuals/manoeuvre-signals/passing-signals";
+import { useTranslations } from "use-intl";
+import type { SignalMark } from "@/components/custom/visuals/manoeuvre-signals/passing-signals";
 import { cn } from "@/lib/utils";
 
 interface ISignalMarksProps {
@@ -10,12 +8,17 @@ interface ISignalMarksProps {
 
 /** A signal drawn as dashes (long) and dots (short); the words are for screen readers. */
 export default function SignalMarks({ marks }: ISignalMarksProps) {
+	const t = useTranslations("visuals.manoeuvre-signals");
+
 	if (marks.length === 0) {
-		return <span className="text-[0.85rem] text-ink/70">tišina</span>;
+		return <span className="text-[0.85rem] text-ink/70">{t("silence")}</span>;
 	}
 
 	return (
-		<span role="img" aria-label={describeMarks(marks)}>
+		<span
+			role="img"
+			aria-label={marks.map((mark) => t(`marks.${mark}`)).join(", ")}
+		>
 			<span className="inline-flex items-center gap-2" aria-hidden="true">
 				{marks.map((mark, index) => (
 					<span

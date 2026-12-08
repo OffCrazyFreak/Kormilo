@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslations } from "use-intl";
 import TrianglesFigure from "@/components/custom/visuals/chart-triangles/triangles-figure";
 import { SLIDE } from "@/components/custom/visuals/chart-triangles/triangles-geometry";
 import TrianglesStepper from "@/components/custom/visuals/chart-triangles/triangles-stepper";
@@ -36,9 +37,10 @@ export default function ChartTriangles({
 	reverse = false,
 	hideAnswer = false,
 }: IChartTrianglesProps) {
+	const t = useTranslations("visuals.chart-triangles");
 	const route = { course, reverse };
 	const bearing = travelBearing(route);
-	const steps = trianglesSteps(route);
+	const steps = trianglesSteps(route, t);
 	const [step, setStep] = useState(0);
 	const [offset, setOffset] = useState(0);
 	const from = reverse ? "B" : "A";
@@ -60,7 +62,7 @@ export default function ChartTriangles({
 				step={0}
 				offset={0}
 				onOffsetChange={setOffset}
-				label={`Karta s ružom i crtom kursa od ${from} do ${to}`}
+				label={t("figure.hiddenLabel", { from, to })}
 			/>
 		);
 	}
@@ -74,7 +76,12 @@ export default function ChartTriangles({
 				step={step}
 				offset={offset}
 				onOffsetChange={setOffset}
-				label={`Karta s ružom, crtom kursa od ${from} do ${to} i dva trokuta. Korak ${step + 1}: ${steps[step]?.title ?? ""}`}
+				label={t("figure.label", {
+					from,
+					to,
+					number: step + 1,
+					title: steps[step]?.title ?? "",
+				})}
 			/>
 			<TrianglesStepper
 				steps={steps}

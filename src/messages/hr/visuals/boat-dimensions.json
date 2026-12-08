@@ -1,0 +1,28 @@
+{
+	"hiddenDrawingLabel": "Brodica sa strane i odozgo sa strelicama za mjere",
+	"drawingLabel": "Brodica sa strane i odozgo: duljina, širina, visina i gaz",
+	"dimensionGroup": "Mjera brodice",
+	"dimensions": {
+		"duljina": {
+			"name": "Duljina",
+			"meaning": "Od krajnje pramčane do krajnje krmene točke trupa, bez kormila, kosnika i krmenih platformi."
+		},
+		"sirina": {
+			"name": "Širina",
+			"meaning": "Najveća udaljenost između bokova."
+		},
+		"visina": {
+			"name": "Visina",
+			"meaning": "Od kobilice do palube ili ruba boka."
+		},
+		"gaz": {
+			"name": "Gaz",
+			"meaning": "Od kobilice do vodene linije, koliko je brodica uronjena."
+		}
+	},
+	"overviewTitle": "Četiri mjere brodice",
+	"overviewHint": "Dodirni mjeru da vidiš što točno mjeri.",
+	"drawingNote": "Crtež je okviran, da vidiš gdje se koja mjera uzima.",
+	"waterline": "vodena linija",
+	"keel": "kobilica"
+}

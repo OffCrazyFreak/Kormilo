@@ -1,4 +1,5 @@
 import { type MotionValue, motion, useTransform } from "motion/react";
+import { useFormatter } from "use-intl";
 import { LAMP_COLORS } from "@/components/custom/visuals/shared/light/light-colors";
 import {
 	type ILightSegment,
@@ -24,7 +25,14 @@ export default function LightTimeline({
 	onTogglePlaying,
 	label,
 }: ILightTimelineProps) {
+	const format = useFormatter();
 	const length = total(segments);
+	// Rounded with toFixed first, because Intl rounds halves differently.
+	const shownLength = format.number(Number(length.toFixed(1)), {
+		minimumFractionDigits: Number.isInteger(length) ? 0 : 1,
+		maximumFractionDigits: 1,
+		useGrouping: false,
+	});
 	const playheadX = useTransform(progress, (value) => value * WIDTH);
 	const blocks = withStartTimes(segments);
 
@@ -66,7 +74,7 @@ export default function LightTimeline({
 
 				<div className="mt-1 flex justify-between font-mono text-[0.7rem] text-[#eaf3ff]/70">
 					<span>0 s</span>
-					<span>{formatSeconds(length)} s</span>
+					<span>{shownLength} s</span>
 				</div>
 			</div>
 		</div>
@@ -82,10 +90,4 @@ function withStartTimes(segments: readonly ILightSegment[]) {
 
 		return block;
 	});
-}
-
-function formatSeconds(seconds: number): string {
-	return Number.isInteger(seconds)
-		? String(seconds)
-		: seconds.toFixed(1).replace(".", ",");
 }

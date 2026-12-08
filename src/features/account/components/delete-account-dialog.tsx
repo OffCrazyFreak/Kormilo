@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { useTranslations } from "use-intl";
 import {
 	AlertDialog,
 	AlertDialogCancel,
@@ -24,6 +25,7 @@ export default function DeleteAccountDialog({
 	failed,
 	onConfirm,
 }: IDeleteAccountDialogProps) {
+	const t = useTranslations("account.deleteDialog");
 	const [clearBrowser, setClearBrowser] = useState(false);
 	const switchId = useId();
 
@@ -35,34 +37,26 @@ export default function DeleteAccountDialog({
 					variant="outline"
 					className="h-12 w-full rounded-full border-destructive/40 text-[0.98rem] font-semibold text-destructive hover:bg-destructive/10 hover:text-destructive sm:w-auto sm:px-6"
 				>
-					Obriši račun
+					{t("trigger")}
 				</Button>
 			</AlertDialogTrigger>
 
 			<AlertDialogContent className="rounded-[0.9rem] p-4">
 				<AlertDialogHeader className="text-left">
 					<AlertDialogTitle className="font-serif text-xl">
-						Obrisati račun?
+						{t("title")}
 					</AlertDialogTitle>
 					<AlertDialogDescription asChild>
 						<div className="space-y-2 text-[0.95rem] leading-relaxed">
-							<p>
-								Brišemo vezu s Googleom (ID računa i ključeve za prijavu), sve
-								tvoje prijave na drugim uređajima, kategoriju i datum ispita.
-								Ime, e-mail i sliku zamjenjujemo anonimnim podacima. To se ne
-								može poništiti.
-							</p>
-							<p>
-								Odgovori, lekcije i ispiti ostaju u bazi bez veze s tobom, kao
-								statistika o tome koja su pitanja teška.
-							</p>
+							<p>{t("whatGoes")}</p>
+							<p>{t("whatStays")}</p>
 						</div>
 					</AlertDialogDescription>
 				</AlertDialogHeader>
 
 				<div className="flex min-h-12 items-center justify-between gap-4 rounded-2xl bg-muted px-4 py-3">
 					<label htmlFor={switchId} className="text-[0.95rem] leading-snug">
-						Obriši i napredak u ovom pregledniku
+						{t("clearBrowser")}
 					</label>
 					<Switch
 						id={switchId}
@@ -74,7 +68,7 @@ export default function DeleteAccountDialog({
 
 				{failed && (
 					<p role="alert" className="text-[0.92rem] text-destructive">
-						Brisanje nije uspjelo. Provjeri vezu i pokušaj ponovno.
+						{t("failed")}
 					</p>
 				)}
 
@@ -83,7 +77,7 @@ export default function DeleteAccountDialog({
 						disabled={pending}
 						className="h-12 rounded-full text-[0.95rem] font-semibold"
 					>
-						Odustani
+						{t("cancel")}
 					</AlertDialogCancel>
 					<Button
 						type="button"
@@ -92,7 +86,7 @@ export default function DeleteAccountDialog({
 						onClick={() => onConfirm(clearBrowser)}
 						className="h-12 rounded-full text-[0.95rem] font-semibold"
 					>
-						{pending ? "Brišemo račun" : "Obriši račun"}
+						{pending ? t("pending") : t("confirm")}
 					</Button>
 				</AlertDialogFooter>
 			</AlertDialogContent>

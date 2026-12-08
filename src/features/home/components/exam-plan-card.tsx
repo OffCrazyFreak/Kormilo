@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { useTranslations } from "use-intl";
 import type { ExamSubjectId } from "@/content/types";
-import { pluralHr } from "@/lib/plural";
 
 interface IExamPlanCardProps {
 	/** Whole days until the exam, 0 on the day itself. */
@@ -15,18 +15,6 @@ interface IExamPlanCardProps {
 const ROW_CLASS =
 	"flex min-h-11 items-center justify-between gap-3 rounded-xl px-3 py-2 text-[0.95rem] font-semibold text-foreground outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/60";
 
-function title(daysLeft: number): string {
-	if (daysLeft === 0) {
-		return "Ispit je danas";
-	}
-
-	if (daysLeft === 1) {
-		return "Ispit je sutra";
-	}
-
-	return `Još ${daysLeft} dana do ispita`;
-}
-
 /** The last week before the exam: a short list of what is worth doing, instead of the next unread lesson. */
 export default function ExamPlanCard({
 	daysLeft,
@@ -34,18 +22,18 @@ export default function ExamPlanCard({
 	dueCards,
 	weakestSubject,
 }: IExamPlanCardProps) {
+	const t = useTranslations("home.plan");
+
 	return (
 		<section className="rounded-[1rem] border border-border bg-card p-4">
 			<p className="font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
-				DO ISPITA
+				{t("eyebrow")}
 			</p>
 			<h2 className="mt-2 font-serif text-2xl leading-tight">
-				{title(daysLeft)}
+				{t("title", { days: daysLeft })}
 			</h2>
 			<p className="mt-1 text-[0.92rem] text-muted-foreground">
-				{daysLeft <= 1
-					? "Bez novih lekcija: ponovi i odmori se."
-					: "Ovo je najkorisnije za posljednje dane."}
+				{daysLeft <= 1 ? t("restHint") : t("lastDaysHint")}
 			</p>
 
 			<ul className="mt-3 list-none space-y-1 p-0">
@@ -56,10 +44,7 @@ export default function ExamPlanCard({
 							search={{ mode: "ponavljanje", length: 10 }}
 							className={ROW_CLASS}
 						>
-							<span>
-								Ponovi što je na redu ({dueQuestions}{" "}
-								{pluralHr(dueQuestions, "pitanje", "pitanja", "pitanja")})
-							</span>
+							<span>{t("reviewDue", { count: dueQuestions })}</span>
 							<ArrowRight className="size-4 shrink-0" aria-hidden="true" />
 						</Link>
 					</li>
@@ -75,18 +60,14 @@ export default function ExamPlanCard({
 						}}
 						className={ROW_CLASS}
 					>
-						<span>
-							{weakestSubject
-								? "Vježbaj najslabiji predmet"
-								: "Deset pitanja za zagrijavanje"}
-						</span>
+						<span>{weakestSubject ? t("weakestSubject") : t("warmUp")}</span>
 						<ArrowRight className="size-4 shrink-0" aria-hidden="true" />
 					</Link>
 				</li>
 
 				<li>
 					<Link to="/ispit" className={ROW_CLASS}>
-						<span>Jedan probni ispit</span>
+						<span>{t("mockExam")}</span>
 						<ArrowRight className="size-4 shrink-0" aria-hidden="true" />
 					</Link>
 				</li>
@@ -94,10 +75,9 @@ export default function ExamPlanCard({
 				<li>
 					<Link to="/vjezba/usmeno" className={ROW_CLASS}>
 						<span>
-							Usmene kartice
 							{dueCards > 0
-								? ` (${dueCards} ${pluralHr(dueCards, "kartica", "kartice", "kartica")} na redu)`
-								: ""}
+								? t("oralCardsDue", { count: dueCards })
+								: t("oralCards")}
 						</span>
 						<ArrowRight className="size-4 shrink-0" aria-hidden="true" />
 					</Link>

@@ -1,0 +1,190 @@
+{
+	"shared": {
+		"loading": "Učitavam probni ispit"
+	},
+	"start": {
+		"title": "Probni ispit",
+		"historyLink": "Povijest ispita",
+		"startButton": "Započni ispit",
+		"startNewButton": "Započni novi ispit",
+		"category": {
+			"heading": "Kategorija",
+			"title": "Kategorija {level}",
+			"learning": "Za ovu kategoriju učiš.",
+			"detailA": "Samo osnove plovidbe.",
+			"detailB": "Svih pet predmeta."
+		},
+		"timer": {
+			"heading": "Vrijeme",
+			"titles": {
+				"standard": "Standardno",
+				"extended": "Produlji",
+				"none": "Bez vremena"
+			},
+			"noneDetail": "Rješavaj svojim tempom, sat ne teče.",
+			"standardDetail": "{minutes, plural, one {# minuta} few {# minute} other {# minuta}}, kao u našoj simulaciji.",
+			"extendedDetail": "{minutes, plural, one {# minuta} few {# minute} other {# minuta}}, dvostruko vrijeme."
+		},
+		"rules": {
+			"heading": "Pravila",
+			"questionsA": "{count, plural, one {# pitanje} few {# pitanja} other {# pitanja}} iz osnova plovidbe.",
+			"time": "{minutes, plural, one {# minuta} few {# minute} other {# minuta}}, ako ne odabereš drukčije.",
+			"passA": "Prolaziš sa {percent} % točnih, to je {needed} od {total}.",
+			"questionsB": "{total, plural, one {# pitanje} few {# pitanja} other {# pitanja}}, {perSubject} iz svakog od {subjects} predmeta, predmet po predmet.",
+			"passB": "Predmet prolaziš sa {needed} od {total} točnih, a ispit samo ako prođeš sve predmete.",
+			"firstAidExempt": "Imaš vozačku dozvolu, pa prvu pomoć ne pitamo, kao ni na pravom ispitu.",
+			"navigation": "Možeš se vraćati na bilo koje pitanje, označiti ga za kasnije i predati ispit prije kraja.",
+			"simulationNote": "Stvarni ispit je usmeni, pred tročlanim povjerenstvom, i svaki predmet se ocjenjuje posebno. Službenog popisa ni broja pitanja nema, pa je ovo naša simulacija."
+		},
+		"practiceHint": {
+			"recommended": "Preporučeno kad ti točnost u vježbi prijeđe {percent} %.",
+			"reached": "Tvoja je {percent} %, možeš krenuti.",
+			"current": "Sad je {percent} %."
+		},
+		"resume": {
+			"eyebrow": "ISPIT U TIJEKU · KATEGORIJA {level}",
+			"timeUpTitle": "Vrijeme je isteklo",
+			"waitingTitle": "Ispit te čeka",
+			"answered": "Odgovoreno {answered} od {total}",
+			"timeLeft": "Još {time}",
+			"viewResult": "Pogledaj rezultat",
+			"continue": "Nastavi ispit",
+			"timeUpNote": "Ako kreneš ispočetka, ovaj se predaje i ostaje u povijesti.",
+			"discardNote": "Ako kreneš ispočetka, ovaj se ispit briše."
+		},
+		"newExamDialog": {
+			"title": "Početi novi ispit?",
+			"description": "Imaš ispit u tijeku, odgovoreno je {answered} od {total}. Ako kreneš ispočetka, taj se ispit briše.",
+			"keep": "Zadrži stari ispit",
+			"confirm": "Počni novi"
+		}
+	},
+	"runner": {
+		"backToStart": "Na probni ispit",
+		"missing": {
+			"title": "Ovaj ispit ne postoji",
+			"description": "Ispit koji još traje sprema se samo u ovom pregledniku. Možda je započet na drugom uređaju ili je zamijenjen novim ispitom."
+		},
+		"outdated": {
+			"title": "Ovaj ispit se više ne može nastaviti",
+			"description": "U međuvremenu smo promijenili pitanja, pa ovaj ispit više nije potpun. Odustani od njega i započni novi.",
+			"discard": "Odustani"
+		},
+		"topBar": {
+			"exit": "Izađi iz ispita, odgovori ostaju spremljeni",
+			"flag": "Označi pitanje za kasnije"
+		},
+		"clock": {
+			"noLimit": "Bez vremena",
+			"label": "Preostalo vrijeme",
+			"minutesLeft": "{count, plural, =1 {Još jedna minuta.} one {Još # minuta.} few {Još # minute.} other {Još # minuta.}}"
+		},
+		"subjectHeader": {
+			"position": "PREDMET {number} OD {count}",
+			"single": "JEDAN PREDMET",
+			"question": "Pitanje {number} od {count}"
+		},
+		"actionBar": {
+			"previous": "Prethodno",
+			"gridLabel": "Pregled svih pitanja",
+			"grid": "Pregled",
+			"submit": "Predaj",
+			"next": "Sljedeće"
+		},
+		"grid": {
+			"title": "Pregled",
+			"description": "Dodirni broj da otvoriš pitanje.",
+			"answered": "Odgovoreno",
+			"unanswered": "Bez odgovora",
+			"flagged": "Označeno",
+			"cellLabel": "Pitanje {number}, {answered, select, yes {odgovoreno} other {bez odgovora}}{flagged, select, yes {, označeno} other {}}",
+			"submit": "Predaj ispit"
+		},
+		"submitDialog": {
+			"title": "Predati ispit?",
+			"answered": "Odgovoreno je {answered} od {total}.",
+			"unanswered": "{unanswered, plural, one {# pitanje je} few {# pitanja su} other {# pitanja je}} bez odgovora. Pitanje bez odgovora broji se kao netočno.",
+			"flagged": "{flagged, plural, one {# pitanje je označeno} few {# pitanja su označena} other {# pitanja je označeno}}. Pitanje bez odgovora broji se kao netočno.",
+			"unansweredAndFlagged": "{unanswered, plural, one {# pitanje je} few {# pitanja su} other {# pitanja je}} bez odgovora, a {flagged, plural, one {# pitanje je označeno} few {# pitanja su označena} other {# pitanja je označeno}}. Pitanje bez odgovora broji se kao netočno.",
+			"final": "Nakon predaje odgovori se više ne mogu mijenjati.",
+			"cancel": "Nastavi ispit",
+			"confirm": "Predaj ispit"
+		}
+	},
+	"result": {
+		"running": {
+			"title": "Ovaj ispit još traje",
+			"description": "Rezultat dobiješ kad predaš ispit.",
+			"continue": "Nastavi ispit"
+		},
+		"missing": {
+			"title": "Ovaj rezultat ne postoji",
+			"descriptionSignedIn": "Rezultat s drugog uređaja stiže kad se napredak uskladi s računom.",
+			"descriptionSignedOut": "Rezultati se spremaju samo u ovom pregledniku.",
+			"back": "Na probni ispit"
+		},
+		"actions": {
+			"reviewMistakes": "Pregledaj pogreške",
+			"reviewAll": "Pregledaj pitanja",
+			"practice": "Idi na vježbu",
+			"newExam": "Novi ispit",
+			"history": "Povijest ispita"
+		},
+		"subjects": {
+			"heading": "Po predmetima",
+			"allPassed": "Svi zadovoljeni",
+			"failedCount": "Nije zadovoljeno: {failed} od {total}",
+			"requirementA": "Treba {percent} %",
+			"requirementB": "Treba {needed} od {total}",
+			"passed": "Zadovoljeno",
+			"failed": "Nije zadovoljeno"
+		},
+		"simulationNote": "Stvarni ispit je usmeni, pred tročlanim povjerenstvom, i svaki predmet se ocjenjuje posebno. Službenog popisa ni broja pitanja nema, pa je ovo naša simulacija.",
+		"verdict": {
+			"eyebrow": "ZAPISNIK PROBNOG ISPITA · KATEGORIJA {level}",
+			"date": "{date} u {time}",
+			"dateWithDuration": "{date} u {time}, trajalo {minutes} min",
+			"passed": "POLOŽENO",
+			"failed": "NIJE POLOŽENO",
+			"correctAnswers": "točnih odgovora",
+			"passedA": "Probni ispit je položen. Ponovi simulaciju još koji put prije pravog ispita.",
+			"passedB": "Svi predmeti su zadovoljeni. Ponovi simulaciju još koji put prije pravog ispita.",
+			"failedA": "Za prolaz treba {percent} % točnih. Pogledaj pogreške i vježbaj.",
+			"failedB": "Za prolaz treba zadovoljiti svaki predmet. Pogledaj koji su te zadržali.",
+			"timeUp": "Vrijeme je isteklo."
+		},
+		"review": {
+			"back": "Rezultat",
+			"title": "Pregled ispita",
+			"tabsLabel": "Što prikazati",
+			"mistakesTab": "Pogreške ({count})",
+			"allTab": "Sva pitanja ({count})",
+			"noMistakes": "Nema pogrešaka. Svako pitanje je točno.",
+			"questionNumber": "PITANJE {number}",
+			"status": {
+				"correct": "Točno",
+				"wrong": "Netočno",
+				"empty": "Bez odgovora"
+			}
+		}
+	},
+	"history": {
+		"back": "Probni ispit",
+		"title": "Povijest ispita",
+		"empty": "Još nema predanog probnog ispita. Kad ga predaš, ovdje vidiš datum, rezultat po predmetima i kako napreduješ.",
+		"firstExam": "Riješi prvi ispit",
+		"passedCount": "Položeno {passed} od {total}.",
+		"savedAccount": "Spremljeno i na tvoj račun.",
+		"savedBrowser": "Spremljeno samo u ovom pregledniku.",
+		"passed": "Položeno",
+		"failed": "Nije položeno",
+		"subjectsLabel": "Po predmetima",
+		"subjectStatus": "{subject}, {passed, select, yes {zadovoljeno} other {nije zadovoljeno}}:",
+		"trend": {
+			"heading": "Kretanje",
+			"range": "Zadnjih {count}, starije lijevo",
+			"percent": "{value} %",
+			"summary": "Točnost od starijeg prema novijem: {values}."
+		}
+	}
+}

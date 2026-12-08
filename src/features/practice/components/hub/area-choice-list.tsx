@@ -1,3 +1,4 @@
+import { useTranslations } from "use-intl";
 import AreaIcon from "@/components/custom/content/area-icon";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { AreaSlug, IArea } from "@/content/types";
@@ -19,6 +20,8 @@ export default function AreaChoiceList({
 	value,
 	onChange,
 }: IAreaChoiceListProps) {
+	const t = useTranslations("practice");
+
 	function handleChange(picked: string) {
 		const choice = choices.find(({ area }) => area.slug === picked);
 
@@ -29,10 +32,12 @@ export default function AreaChoiceList({
 
 	return (
 		<fieldset className="min-w-0">
-			<legend className="text-[0.95rem] font-semibold">Područje</legend>
+			<legend className="text-[0.95rem] font-semibold">
+				{t("modeSheet.area")}
+			</legend>
 
 			<RadioGroup
-				aria-label="Područje"
+				aria-label={t("modeSheet.area")}
 				value={value ?? ""}
 				onValueChange={handleChange}
 				className="mt-2 gap-2"

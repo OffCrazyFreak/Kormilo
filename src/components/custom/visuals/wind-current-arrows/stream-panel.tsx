@@ -1,9 +1,10 @@
+import { useTranslations } from "use-intl";
 import DirectionPicker from "@/components/custom/visuals/wind-current-arrows/direction-picker";
 import StreamScene from "@/components/custom/visuals/wind-current-arrows/stream-scene";
-import {
-	type Direction,
-	describeStream,
-	type StreamKind,
+import { useStreamText } from "@/components/custom/visuals/wind-current-arrows/use-stream-text";
+import type {
+	Direction,
+	StreamKind,
 } from "@/components/custom/visuals/wind-current-arrows/wind-current-logic";
 
 interface IStreamPanelProps {
@@ -13,25 +14,21 @@ interface IStreamPanelProps {
 	hideAnswer: boolean;
 }
 
-const TITLE: Record<StreamKind, string> = {
-	wind: "Vjetar",
-	current: "Struja",
-};
-
 export default function StreamPanel({
 	kind,
 	named,
 	onChange,
 	hideAnswer,
 }: IStreamPanelProps) {
-	const stream = describeStream(kind, named);
+	const t = useTranslations("visuals.wind-current-arrows");
+	const describeStream = useStreamText();
 	const label = hideAnswer
-		? `${TITLE[kind]} i brodica koja plovi prema istoku`
-		: `${stream.name}. ${stream.origin} Brodica plovi prema istoku. ${stream.effect}`;
+		? t("hiddenPanelLabel", { kind })
+		: t("panelLabel", describeStream(kind, named));
 
 	return (
 		<div className="min-w-0 space-y-2">
-			<p className="font-serif text-lg">{TITLE[kind]}</p>
+			<p className="font-serif text-lg">{t(`titles.${kind}`)}</p>
 
 			<StreamScene
 				kind={kind}
@@ -42,7 +39,7 @@ export default function StreamPanel({
 
 			{!hideAnswer && (
 				<DirectionPicker
-					label={`Smjer: ${TITLE[kind].toLowerCase()}`}
+					label={t("directionLabel", { kind })}
 					value={named}
 					onChange={onChange}
 				/>

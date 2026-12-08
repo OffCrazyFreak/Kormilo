@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { History, ListChecks, RotateCcw, SearchCheck } from "lucide-react";
+import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { Button } from "@/components/ui/button";
@@ -23,10 +24,18 @@ interface IExamResultPageProps {
 	review: ReviewFilter | null;
 }
 
-function requirementText(level: "A" | "B"): string {
+function requirementText(
+	level: "A" | "B",
+	t: ReturnType<typeof useTranslations<"exam.result">>,
+): string {
 	return level === "A"
-		? `Treba ${course.examFormats.A.passPercent} %`
-		: `Treba ${course.examFormats.B.passPerSubject} od ${course.examFormats.B.questionsPerSubject}`;
+		? t("subjects.requirementA", {
+				percent: course.examFormats.A.passPercent,
+			})
+		: t("subjects.requirementB", {
+				needed: course.examFormats.B.passPerSubject,
+				total: course.examFormats.B.questionsPerSubject,
+			});
 }
 
 export default function ExamResultPage({
@@ -36,6 +45,7 @@ export default function ExamResultPage({
 	const { progress, ready } = useProgress();
 	const signedIn = useAuthStatus().viewer.status === "signed-in";
 	const session = findExamSession(progress, sessionId);
+	const t = useTranslations("exam.result");
 
 	if (!ready) {
 		return (
@@ -49,14 +59,14 @@ export default function ExamResultPage({
 		return (
 			<PageShell width="narrow">
 				<h1 className="font-serif text-3xl leading-tight">
-					{session ? "Ovaj ispit još traje" : "Ovaj rezultat ne postoji"}
+					{session ? t("running.title") : t("missing.title")}
 				</h1>
 				<p className="mt-3 text-[1rem] leading-relaxed text-muted-foreground">
 					{session
-						? "Rezultat dobiješ kad predaš ispit."
+						? t("running.description")
 						: signedIn
-							? "Rezultat s drugog uređaja stiže kad se napredak uskladi s računom."
-							: "Rezultati se spremaju samo u ovom pregledniku."}
+							? t("missing.descriptionSignedIn")
+							: t("missing.descriptionSignedOut")}
 				</p>
 				<Button
 					asChild
@@ -64,10 +74,10 @@ export default function ExamResultPage({
 				>
 					{session ? (
 						<Link to="/ispit/$sessionId" params={{ sessionId }}>
-							Nastavi ispit
+							{t("running.continue")}
 						</Link>
 					) : (
-						<Link to="/ispit">Na probni ispit</Link>
+						<Link to="/ispit">{t("missing.back")}</Link>
 					)}
 				</Button>
 			</PageShell>
@@ -103,7 +113,9 @@ export default function ExamResultPage({
 								search={{ pregled: mistakes > 0 ? "pogreske" : "sva" }}
 							>
 								<SearchCheck className="size-4" aria-hidden="true" />
-								{mistakes > 0 ? "Pregledaj pogreške" : "Pregledaj pitanja"}
+								{mistakes > 0
+									? t("actions.reviewMistakes")
+									: t("actions.reviewAll")}
 							</Link>
 						</Button>
 
@@ -115,7 +127,7 @@ export default function ExamResultPage({
 							{/* Practice modes land with the practice screens; then this opens the weak subjects directly. */}
 							<Link to="/vjezba">
 								<ListChecks className="size-4" aria-hidden="true" />
-								Idi na vježbu
+								{t("actions.practice")}
 							</Link>
 						</Button>
 
@@ -126,7 +138,7 @@ export default function ExamResultPage({
 						>
 							<Link to="/ispit">
 								<RotateCcw className="size-4" aria-hidden="true" />
-								Novi ispit
+								{t("actions.newExam")}
 							</Link>
 						</Button>
 
@@ -137,7 +149,7 @@ export default function ExamResultPage({
 						>
 							<Link to="/ispit/povijest">
 								<History className="size-4" aria-hidden="true" />
-								Povijest ispita
+								{t("actions.history")}
 							</Link>
 						</Button>
 					</div>
@@ -146,13 +158,16 @@ export default function ExamResultPage({
 				<section aria-labelledby="subjects-title">
 					<div className="flex items-baseline justify-between gap-3">
 						<h2 id="subjects-title" className="font-serif text-xl">
-							Po predmetima
+							{t("subjects.heading")}
 						</h2>
 						{subjects.length > 1 && (
 							<span className="text-[0.85rem] text-muted-foreground">
 								{failed === 0
-									? "Svi zadovoljeni"
-									: `Nije zadovoljeno: ${failed} od ${subjects.length}`}
+									? t("subjects.allPassed")
+									: t("subjects.failedCount", {
+											failed,
+											total: subjects.length,
+										})}
 							</span>
 						)}
 					</div>
@@ -162,15 +177,13 @@ export default function ExamResultPage({
 							<SubjectResultCard
 								key={subject.subjectId}
 								subject={subject}
-								requirement={requirementText(session.level)}
+								requirement={requirementText(session.level, t)}
 							/>
 						))}
 					</ul>
 
 					<p className="mt-4 text-[0.85rem] leading-relaxed text-muted-foreground">
-						Stvarni ispit je usmeni, pred tročlanim povjerenstvom, i svaki
-						predmet se ocjenjuje posebno. Službenog popisa ni broja pitanja
-						nema, pa je ovo naša simulacija.
+						{t("simulationNote")}
 					</p>
 				</section>
 			</div>

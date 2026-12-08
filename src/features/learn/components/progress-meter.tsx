@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslations } from "use-intl";
 import { Progress } from "@/components/ui/progress";
 
 interface IProgressMeterProps {
@@ -16,9 +17,10 @@ export default function ProgressMeter({
 	ready,
 	badge,
 }: IProgressMeterProps) {
+	const t = useTranslations("learn");
 	const shown = ready ? done : 0;
 	const share = total === 0 ? 0 : shown / total;
-	const text = `${shown} od ${total} lekcija`;
+	const text = t("progressMeter", { done: shown, total });
 
 	return (
 		<div>

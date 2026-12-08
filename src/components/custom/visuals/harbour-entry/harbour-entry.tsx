@@ -1,5 +1,6 @@
 import { useAnimationFrame, useInView, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
+import { useTranslations } from "use-intl";
 import HarbourRules from "@/components/custom/visuals/harbour-entry/harbour-rules";
 import {
 	SCENARIO_IDS,
@@ -39,11 +40,12 @@ export default function HarbourEntry({
 	scenario,
 	hideAnswer = false,
 }: IHarbourEntryProps) {
+	const t = useTranslations("visuals.harbour-entry");
 	const [selected, setSelected] = useState<ScenarioId>(
 		scenario ?? "larger-vessel",
 	);
 	const [playing, setPlaying] = useAutoplay(!hideAnswer);
-	const [t, setT] = useState(0);
+	const [progress, setProgress] = useState(0);
 	const reduceMotion = useReducedMotion();
 	const rootRef = useRef<HTMLDivElement>(null);
 	const onScreen = useInView(rootRef);
@@ -54,9 +56,9 @@ export default function HarbourEntry({
 			return;
 		}
 
-		const next = t + delta / 1000 / DURATION_SECONDS;
+		const next = progress + delta / 1000 / DURATION_SECONDS;
 
-		setT(Math.min(1, next));
+		setProgress(Math.min(1, next));
 
 		if (next >= 1) {
 			setPlaying(false);
@@ -65,7 +67,7 @@ export default function HarbourEntry({
 
 	function choose(id: ScenarioId) {
 		setSelected(id);
-		setT(0);
+		setProgress(0);
 		setPlaying(!reduceMotion);
 	}
 
@@ -76,8 +78,8 @@ export default function HarbourEntry({
 			return;
 		}
 
-		if (t >= 1) {
-			setT(0);
+		if (progress >= 1) {
+			setProgress(0);
 		}
 
 		setPlaying(true);
@@ -92,10 +94,10 @@ export default function HarbourEntry({
 	return (
 		<div ref={rootRef} className="space-y-4">
 			<OptionButtons
-				label="Primjer"
+				label={t("pickerLabel")}
 				options={SCENARIO_IDS.map((id) => ({
 					value: id,
-					label: SCENARIOS[id].button,
+					label: t(`scenarios.${id}.button`),
 				}))}
 				value={selected}
 				onChange={choose}
@@ -103,15 +105,13 @@ export default function HarbourEntry({
 
 			<div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start">
 				<div className="space-y-2">
-					<HarbourScene scenario={current} t={t} />
+					<HarbourScene scenario={current} t={progress} />
 					<PlayRow
 						playing={playing}
 						onToggle={toggle}
-						playLabel={t >= 1 ? "Ponovi" : "Pokreni"}
+						playLabel={progress >= 1 ? t("replay") : t("play")}
 					>
-						<p className="text-[0.8rem] text-ink/70">
-							Isprekidana crta je put. Narančasti krug: plovilo koje se uklanja.
-						</p>
+						<p className="text-[0.8rem] text-ink/70">{t("legend")}</p>
 					</PlayRow>
 				</div>
 
@@ -120,9 +120,13 @@ export default function HarbourEntry({
 						className="text-[0.92rem] leading-relaxed"
 						aria-live="polite"
 					>
-						<p className="font-serif text-lg">{current.title}</p>
-						<p>{current.explanation}</p>
-						<p className="mt-1 text-[0.85rem] text-ink/75">{current.rule}</p>
+						<p className="font-serif text-lg">
+							{t(`scenarios.${current.id}.title`)}
+						</p>
+						<p>{t(`scenarios.${current.id}.explanation`)}</p>
+						<p className="mt-1 text-[0.85rem] text-ink/75">
+							{t(`scenarios.${current.id}.rule`)}
+						</p>
 					</StatusBox>
 					<HarbourRules />
 				</div>

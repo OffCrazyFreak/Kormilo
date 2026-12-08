@@ -1,14 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import TermsPage from "@/features/legal/components/terms-page";
+import headTranslator from "@/lib/i18n/head-translator";
 import pageHead from "@/lib/seo/page-head";
 
 export const Route = createFileRoute("/_site/uvjeti")({
-	head: () =>
-		pageHead({
+	head: ({ matches }) => {
+		const t = headTranslator(matches, "seo");
+
+		return pageHead({
+			t,
 			path: "/uvjeti",
-			title: "Uvjeti korištenja",
-			description:
-				"eInstruktor je besplatno pomagalo za učenje: procjena spremnosti nije jamstvo, a službeni izvori uvijek imaju prednost.",
-		}),
+			title: t("terms.title"),
+			description: t("terms.description"),
+		});
+	},
 	component: TermsPage,
 });

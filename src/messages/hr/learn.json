@@ -1,0 +1,59 @@
+{
+	"title": "Učenje",
+	"done": "Gotovo",
+	"minutes": "{minutes} min",
+	"overview": {
+		"intro": "{areaCount} područja i {lessonCount, plural, one {# kratka lekcija} few {# kratke lekcije} other {# kratkih lekcija}} za kategoriju {level}. Kreni redom ili otvori temu koja te zanima.",
+		"chapters": "POGLAVLJA"
+	},
+	"areaPage": {
+		"lessons": "Lekcije",
+		"bOnlyLessons": "Još {count, plural, one {# lekcija} few {# lekcije} other {# lekcija}} samo za kategoriju B"
+	},
+	"progressMeter": "{done} od {total} lekcija",
+	"lessonRow": {
+		"inProgress": "U tijeku"
+	},
+	"cheatSheet": {
+		"title": "Brzi pregled",
+		"description": "Najvažnije iz svake lekcije, za ponavljanje prije ispita."
+	},
+	"exemptNote": "Imaš vozačku dozvolu, pa prvu pomoć ne polažeš na ispitu. Ovu lekciju možeš preskočiti, a ostaje otvorena ako je želiš pročitati.",
+	"recurring": {
+		"short": "Redovito",
+		"long": "Redovito na ispitu",
+		"areaCount": "{count, plural, one {# redovita} few {# redovite} other {# redovitih}}",
+		"areaCountLabel": "{count, plural, one {# lekcija} few {# lekcije} other {# lekcija}} redovito na ispitu"
+	},
+	"blocks": {
+		"forCategoryB": "ZA KATEGORIJU B",
+		"remember": "Zapamti",
+		"warning": "Pažnja",
+		"example": "Primjer",
+		"sourceNote": "Napomena",
+		"table": "Tablica",
+		"visual": "Interaktivni prikaz",
+		"check": "Pitanje za provjeru"
+	},
+	"check": {
+		"heading": "PROVJERI SE",
+		"again": "Odgovori ponovno",
+		"submit": "Provjeri"
+	},
+	"reader": {
+		"categoryB": "Kategorija B",
+		"bLessonNote": "Ova lekcija je za kategoriju B. Za ispit A ti ne treba, ali je slobodno možeš pročitati.",
+		"readingProgress": "Pročitano"
+	},
+	"endCard": {
+		"label": "Kraj lekcije",
+		"heading": "KRAJ LEKCIJE",
+		"nextLesson": "Sljedeća lekcija, {minutes} min",
+		"areaDone": "Područje gotovo",
+		"areaDoneNamed": "Područje gotovo: {area}",
+		"backToLearn": "Natrag na učenje",
+		"practiceTopic": "Vježbaj ovu temu",
+		"areaCheatSheet": "Brzi pregled područja",
+		"markUnread": "Vrati u nepročitano"
+	}
+}

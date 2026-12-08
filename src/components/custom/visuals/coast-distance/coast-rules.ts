@@ -15,10 +15,10 @@ export function minDistance(length: number): number {
 	return length >= 15 ? 150 : 50;
 }
 
-export function lengthClass(length: number): string {
+export function lengthClass(length: number): "long" | "medium" | "short" {
 	if (length >= 30) {
-		return "30 m i dulje";
+		return "long";
 	}
 
-	return length >= 15 ? "15 m i dulje, a kraće od 30 m" : "kraće od 15 m";
+	return length >= 15 ? "medium" : "short";
 }

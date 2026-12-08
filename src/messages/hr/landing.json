@@ -1,0 +1,192 @@
+{
+	"free": "100% besplatno",
+	"cta": {
+		"start": "Počni besplatno",
+		"continue": "Nastavi",
+		"signIn": "Prijava Googleom",
+		"freeNote": "Bez registracije. Napredak ostaje u tvom pregledniku dok se ne prijaviš."
+	},
+	"hero": {
+		"eyebrow": "VODITELJ BRODICE / TVOJE LJETO NA MORU",
+		"title": "Zaplovi mirno,<br></br><accent>stigni spremno</accent> u luku.",
+		"description": "eInstruktor te vodi kroz cijeli ispit za voditelja brodice, mirno i jasno, od vedrog jutra do zvjezdane noći. Dok sunce prelazi nebo, gradivo ti postaje sve jasnije."
+	},
+	"intro": {
+		"title": "Dozvola nije papir. To je ljeto u kojem ti<accent> upravljaš</accent> brodom.",
+		"description": "Za voditelja brodice ne treba talent, nego malo reda. Podijelimo gradivo na male dijelove, vježbamo tvoje slabe točke i simuliramo pravi ispit. Ostalo je uživanje na moru."
+	},
+	"categories": {
+		"title": "Dvije kategorije, jedno more",
+		"minAge": "od {age, plural, one {# godine} few {# godine} other {# godina}}",
+		"footnote": "Prema Pravilniku o brodicama i jahtama. Propisi se mogu promijeniti. Zadnje provjereno {date}",
+		"a": {
+			"title": "Kategorija A",
+			"summary": "Osnovna, mala brodica uz obalu",
+			"detail": "Od 15 godina. Brodica za osobne potrebe do 7 m i do 15 kW, do 6 NM od obale. Dovoljno za mirno ljeto blizu luke."
+		},
+		"b": {
+			"title": "Kategorija B",
+			"summary": "Uobičajen izbor, pokriva A i daje puno više slobode",
+			"detail": "Od 16 godina. Brodice do 15 m i jahte do 18 m za osobne potrebe, do 12 NM od obale. Motor jači od 15 kW tek s 18 godina. Pokriva sve iz kategorije A i za većinu ljudi je pravi izbor."
+		}
+	},
+	"procedure": {
+		"title": "Osam koraka do mora",
+		"weAreHere": "TU SMO MI",
+		"steps": {
+			"category": {
+				"title": "Odaberi kategoriju",
+				"detail": "A ili B, ovisno o dobi i planovima."
+			},
+			"study": {
+				"title": "Uči",
+				"detail": "Ovdje ulazi eInstruktor. Kreni odmah, dok ostalo još čeka."
+			},
+			"office": {
+				"title": "Odaberi gdje polažeš",
+				"detail": "Ministarstvo u Zagrebu ili lučka kapetanija na obali."
+			},
+			"date": {
+				"title": "Javi se za termin",
+				"detail": "E-poštom zatraži datum ispita. Termini nisu isti u svim gradovima."
+			},
+			"documents": {
+				"title": "Pripremi dokumente",
+				"detail": "Molba, preslika osobne, dvije fotografije 3 x 3,5 cm i preslika vozačke, ako je imaš."
+			},
+			"fee": {
+				"title": "Uplati pristojbu",
+				"detail": "Podaci za uplatu ovise o uredu u kojem polažeš."
+			},
+			"exam": {
+				"title": "Izađi na ispit",
+				"detail": "Usmeno, pred tročlanim povjerenstvom. Vožnje brodicom nema."
+			},
+			"result": {
+				"title": "Rezultat i pregled",
+				"detail": "Rezultat znaš odmah. Ako ne prođeš, prijaviš novi termin."
+			}
+		}
+	},
+	"areas": {
+		"title": "Što sve moraš znati",
+		"count": "{count, plural, one {# područje} few {# područja} other {# područja}} gradiva, 5 ispitnih predmeta za B"
+	},
+	"pillars": {
+		"title": "Kako te eInstruktor vodi",
+		"learn": {
+			"name": "Učenje",
+			"tagline": "Kratke vizualne lekcije",
+			"detail": "Gradivo razbijeno na male, jasne dijelove. Bez zida teksta."
+		},
+		"practice": {
+			"name": "Vježbanje",
+			"tagline": "Pitanja po područjima",
+			"detail": "Vježbaš po temama i usmenim karticama, a fokus ide na tvoje slabe točke i teme koje se redovito pitaju."
+		},
+		"exam": {
+			"name": "Ispit",
+			"tagline": "Probni ispit po predmetima",
+			"detail": "Bez odmah vidljivih odgovora, uz rezultat po predmetima i pregled grešaka."
+		}
+	},
+	"readiness": {
+		"eyebrow": "SPREMNOST",
+		"title": "Spremnost za ispit",
+		"description": "Brzinomjer spremnosti raste kako svladavaš područja. Raste kako svladavaš područja, a aplikacija te vraća na teme na kojima griješiš.",
+		"gaugeLabel": "SPREMNOST",
+		"gaugeValue": "{value}%",
+		"gaugeAria": "Spremnost za ispit {value} posto",
+		"badges": {
+			"introDone": {
+				"name": "Uvod gotov",
+				"detail": "Prva svladana lekcija."
+			},
+			"firstMockExam": {
+				"name": "Prvi probni ispit",
+				"detail": "Prva simulacija je predana."
+			},
+			"allAreas": {
+				"name": "Sva područja",
+				"detail": "Otvorena su ti sva područja gradiva."
+			}
+		}
+	},
+	"pricing": {
+		"title": "Sve je besplatno. Zauvijek.",
+		"description": "Cijela aplikacija radi bez registracije. Prijavom Googleom čuvaš napredak i slabe teme na svim uređajima, jednim klikom i bez lozinke.",
+		"noAds": "bez oglasa i bez plaćanja",
+		"footnote": "Iznosi su okvirni i mogu se promijeniti, posebno kad stignu najavljena nova pravila. Zadnje provjereno {date}",
+		"approximate": "cca {amount} EUR",
+		"approximateRange": "cca {from} do {to} EUR",
+		"costs": {
+			"examA": {
+				"label": "Ispit A",
+				"note": "okvirno"
+			},
+			"examB": {
+				"label": "Ispit B",
+				"note": "okvirno"
+			},
+			"course": {
+				"label": "Tečaj (nije obavezan)",
+				"note": "ako nemaš iskustva"
+			}
+		},
+		"harbours": {
+			"zagreb": "Zagreb / Ministarstvo",
+			"pula": "Pula",
+			"rijeka": "Rijeka",
+			"senj": "Senj",
+			"zadar": "Zadar",
+			"sibenik": "Šibenik",
+			"split": "Split",
+			"ploce": "Ploče",
+			"dubrovnik": "Dubrovnik"
+		}
+	},
+	"pwa": {
+		"title": "Aplikacija uvijek pri ruci",
+		"perks": {
+			"home": {
+				"title": "Otvaraš je jednim dodirom",
+				"description": "Ima vlastitu ikonu na početnom zaslonu i otvara se preko cijelog ekrana, bez adresne trake."
+			},
+			"offline": {
+				"title": "Radi i bez signala",
+				"description": "Lekcije, vježba i probni ispit rade i bez interneta. Prijava i sinkronizacija čekaju da se vratiš na mrežu."
+			}
+		},
+		"mobileScreenshotAlt": "eInstruktor na mobitelu",
+		"desktopScreenshotAlt": "eInstruktor na računalu"
+	},
+	"quote": {
+		"text": "“Sigurna luka počinje dobrom pripremom.”",
+		"source": "JADRANSKA MUDROST"
+	},
+	"faq": {
+		"title": "Česta pitanja",
+		"items": {
+			"languages": {
+				"question": "Mogu li polagati na engleskom ili njemačkom?",
+				"answer": "Ovisi o uredu i terminu, pa to dogovori unaprijed, kad se javljaš za termin."
+			},
+			"dates": {
+				"question": "Kada su ispiti?",
+				"answer": "Termine određuje ured u kojem polažeš i nisu isti u svim gradovima. Ured ti mjesto i vrijeme javlja unaprijed."
+			},
+			"duration": {
+				"question": "Koliko traje priprema?",
+				"answer": "Ovisi o tvom tempu i predznanju. Gradivo je podijeljeno na kratke lekcije, pa učiš u koracima."
+			},
+			"free": {
+				"question": "Je li stvarno besplatno?",
+				"answer": "Da. Cijela aplikacija je 100% besplatna, bez skrivenih troškova."
+			}
+		}
+	},
+	"finalCta": {
+		"title": "More te zove. <accent>Tvoje ljeto počinje.</accent>",
+		"description": "Počni večeras, bez registracije, i uči svojim tempom."
+	}
+}

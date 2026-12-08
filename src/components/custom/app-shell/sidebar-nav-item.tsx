@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
+import { useTranslations } from "use-intl";
 import type { IAppNavItem } from "@/components/custom/app-shell/app-nav-items";
 import {
 	APP_NAV_SECTIONS,
@@ -42,7 +43,9 @@ export default function SidebarNavItem({
 	open,
 	onOpenChange,
 }: ISidebarNavItemProps) {
-	const { to, label, icon: Icon } = item;
+	const { to, labelKey, icon: Icon } = item;
+	const t = useTranslations("appShell");
+	const label = t(`nav.${labelKey}`);
 	const section = APP_NAV_SECTIONS[to];
 	const { open: sidebarOpen, setOpen: setSidebarOpen } = useSidebar();
 	const badgeFor = useNavBadges();
@@ -94,7 +97,10 @@ export default function SidebarNavItem({
 
 				<CollapsibleTrigger asChild>
 					<SidebarMenuAction
-						aria-label={`${open ? "Zatvori" : "Otvori"}: ${label}`}
+						aria-label={t(
+							open ? "sidebar.closeSection" : "sidebar.openSection",
+							{ label },
+						)}
 					>
 						<ChevronRight
 							aria-hidden="true"
@@ -107,6 +113,10 @@ export default function SidebarNavItem({
 					<SidebarMenuSub>
 						{section.links.map((entry) => {
 							const badge = badgeFor(entry);
+							const entryLabel =
+								"key" in entry.label
+									? t(`practiceLinks.${entry.label.key}`)
+									: entry.label.title;
 
 							return (
 								<SidebarMenuSubItem key={entry.matchKey}>
@@ -116,11 +126,11 @@ export default function SidebarNavItem({
 									>
 										<Link
 											{...entry.link}
-											title={entry.label}
+											title={entryLabel}
 											className={LINK_COLOR}
 										>
 											<span className="min-w-0 flex-1 truncate">
-												{entry.label}
+												{entryLabel}
 											</span>
 											{badge && (
 												<Badge
