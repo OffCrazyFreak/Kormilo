@@ -6,7 +6,7 @@ import { formatStudyDay } from "@/lib/dates/format-day";
 import { daysBetween } from "@/lib/dates/study-day";
 
 interface IExamDateChipProps {
-	examDate: string;
+	examDate: string | null;
 	today: string;
 	passed: boolean;
 }
@@ -17,12 +17,14 @@ export default function ExamDateChip({
 	passed,
 }: IExamDateChipProps) {
 	const t = useTranslations("home.dateChip");
-	const daysLeft = daysBetween(today, examDate);
 
 	function chipText(): string {
-		if (passed) {
+		// Without a date the chip only exists for a passed exam.
+		if (passed || examDate === null) {
 			return t("passed");
 		}
+
+		const daysLeft = daysBetween(today, examDate);
 
 		if (daysLeft > 0) {
 			return t("upcoming", { days: daysLeft });
