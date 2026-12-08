@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import LandingPage from "@/features/landing/components/landing-page";
 import headTranslator from "@/lib/i18n/head-translator";
+import { webSiteJsonLd } from "@/lib/seo/json-ld";
 import pageHead from "@/lib/seo/page-head";
 
 export const Route = createFileRoute("/_site/")({
@@ -12,6 +13,7 @@ export const Route = createFileRoute("/_site/")({
 			path: "/",
 			title: t("landing.title"),
 			description: t("landing.description"),
+			jsonLd: [webSiteJsonLd()],
 		});
 	},
 	component: Home,

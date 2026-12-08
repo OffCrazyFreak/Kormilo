@@ -1,4 +1,5 @@
 import type headTranslator from "@/lib/i18n/head-translator";
+import type { webSiteJsonLd } from "@/lib/seo/json-ld";
 import { absoluteUrl, SHARE_IMAGE, SITE_NAME } from "@/lib/seo/site";
 
 interface IPageHeadInput {
@@ -7,6 +8,7 @@ interface IPageHeadInput {
 	title: string;
 	description: string;
 	noindex?: boolean;
+	jsonLd?: ReturnType<typeof webSiteJsonLd>[];
 }
 
 export default function pageHead({
@@ -15,6 +17,7 @@ export default function pageHead({
 	title,
 	description,
 	noindex = false,
+	jsonLd = [],
 }: IPageHeadInput) {
 	const url = absoluteUrl(path);
 	const image = absoluteUrl(SHARE_IMAGE.path);
@@ -43,5 +46,6 @@ export default function pageHead({
 			...(noindex ? [{ name: "robots", content: "noindex" }] : []),
 		],
 		links: [{ rel: "canonical", href: url }],
+		scripts: jsonLd,
 	};
 }
