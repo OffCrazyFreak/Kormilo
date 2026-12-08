@@ -27,17 +27,17 @@ export default function HeroSection({ reduce }: IHeroSectionProps) {
 					u luku.
 				</h1>
 				<p
-					className="mt-6 max-w-lg text-[1.1rem] leading-relaxed"
+					className="mt-4 max-w-lg text-[1.1rem] leading-relaxed"
 					style={{ color: MUTE }}
 				>
 					eInstruktor te vodi kroz cijeli ispit za voditelja brodice, mirno i
 					jasno, od vedrog jutra do zvjezdane noći. Dok sunce prelazi nebo,
 					gradivo ti postaje sve jasnije.
 				</p>
-				<div className="mt-9">
+				<div className="mt-8">
 					<LandingCtas />
 				</div>
-				<div className="mt-6 flex flex-wrap items-center gap-3">
+				<div className="mt-4 flex flex-wrap items-center gap-3">
 					<FreeChip />
 					<span className="text-[0.86rem]" style={{ color: MUTE }}>
 						{cta.freeNote}

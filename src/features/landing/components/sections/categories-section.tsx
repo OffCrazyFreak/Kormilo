@@ -18,7 +18,7 @@ export default function CategoriesSection({ reduce }: ICategoriesSectionProps) {
 				<h2 className="font-serif text-3xl md:text-4xl">
 					Dvije kategorije, jedno more
 				</h2>
-				<div className="mt-8 grid gap-6 md:grid-cols-2">
+				<div className="mt-8 grid gap-4 md:grid-cols-2">
 					{categories.map((c, i) => (
 						<motion.div
 							key={c.code}
@@ -63,7 +63,7 @@ export default function CategoriesSection({ reduce }: ICategoriesSectionProps) {
 						</motion.div>
 					))}
 				</div>
-				<p className="mt-5 text-[0.8rem]" style={{ color: MUTE }}>
+				<p className="mt-4 text-[0.8rem]" style={{ color: MUTE }}>
 					Prema Pravilniku o brodicama i jahtama. Propisi se mogu promijeniti.
 					Zadnje provjereno {factsCheckedOn}
 				</p>

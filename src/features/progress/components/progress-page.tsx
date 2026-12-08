@@ -53,7 +53,7 @@ export default function ProgressPage() {
 			) : (
 				<div className="motion-fade-in">
 					{awards.fresh.length > 0 && (
-						<div className="mt-5">
+						<div className="mt-8">
 							<BadgeCelebration
 								badgeIds={awards.fresh}
 								onDismiss={awards.dismiss}
@@ -62,7 +62,7 @@ export default function ProgressPage() {
 					)}
 
 					{!hasAnyProgress(progress) && (
-						<p className="mt-5 rounded-[0.9rem] bg-tint p-4 text-[0.95rem] leading-relaxed dark:bg-accent">
+						<p className="mt-8 rounded-[0.9rem] bg-tint p-4 text-[0.95rem] leading-relaxed dark:bg-accent">
 							Ovdje se skuplja sve što riješiš. Kreni od{" "}
 							<Link
 								to="/ucenje/$area/$lesson"
@@ -75,7 +75,7 @@ export default function ProgressPage() {
 						</p>
 					)}
 
-					<div className="mt-5 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start">
+					<div className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start">
 						<div className="space-y-4">
 							<ReadinessPanel
 								readiness={readiness(groups, progress.attempts)}

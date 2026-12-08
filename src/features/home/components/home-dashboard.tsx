@@ -69,9 +69,9 @@ export default function HomeDashboard({
 				)}
 			</div>
 
-			{office && <OfficeNotesCard office={office} className="mt-4" />}
+			{office && <OfficeNotesCard office={office} className="mt-8" />}
 
-			<div className="mt-5 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start">
+			<div className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start">
 				<div className="motion-stagger space-y-4">
 					{inLastWeek && (
 						<ExamPlanCard
@@ -105,7 +105,7 @@ export default function HomeDashboard({
 							percent={target.percent}
 						/>
 					) : (
-						<section className="rounded-[1rem] bg-brand dark:ring-1 dark:ring-white/15 p-5 text-[#eaf3ff] sm:p-6">
+						<section className="rounded-[1rem] bg-brand dark:ring-1 dark:ring-white/15 p-4 text-[#eaf3ff]">
 							<p className="font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
 								SVE LEKCIJE SU GOTOVE
 							</p>

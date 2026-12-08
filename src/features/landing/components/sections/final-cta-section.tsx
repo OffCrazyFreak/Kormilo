@@ -23,7 +23,7 @@ export default function FinalCtaSection() {
 					<div className="mt-8 flex justify-center">
 						<LandingCtas onDark />
 					</div>
-					<div className="mt-6 flex justify-center">
+					<div className="mt-4 flex justify-center">
 						<FreeChip onDark />
 					</div>
 				</GlassPanel>

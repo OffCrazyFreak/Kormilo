@@ -16,7 +16,7 @@ export default function ExamSummaryCard({ sessions }: IExamSummaryCardProps) {
 	return (
 		<section
 			aria-labelledby="exam-summary-title"
-			className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
+			className="rounded-[0.9rem] border border-border bg-card p-4"
 		>
 			<h2 id="exam-summary-title" className="font-serif text-xl">
 				Probni ispiti
@@ -29,7 +29,7 @@ export default function ExamSummaryCard({ sessions }: IExamSummaryCardProps) {
 					</p>
 					<p
 						className={cn(
-							"mt-1 flex items-center gap-1.5 text-[0.9rem]",
+							"mt-1 flex items-center gap-2 text-[0.9rem]",
 							latest.passed
 								? "text-emerald-700 dark:text-emerald-400"
 								: "text-rose-700 dark:text-rose-400",
