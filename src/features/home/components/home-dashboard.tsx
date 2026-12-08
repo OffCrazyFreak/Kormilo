@@ -68,7 +68,7 @@ export default function HomeDashboard({
 		<>
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<h1 className="font-serif text-3xl leading-tight">{t("title")}</h1>
-				{progress.examDate && (
+				{(progress.examDate || passed) && (
 					<ExamDateChip
 						examDate={progress.examDate}
 						today={today}
@@ -131,7 +131,7 @@ export default function HomeDashboard({
 
 					<TodayCard
 						today={todayActivity(progress, today)}
-						streak={streak(progress.studyDays, today)}
+						streak={passed ? null : streak(progress.studyDays, today)}
 					/>
 				</div>
 
