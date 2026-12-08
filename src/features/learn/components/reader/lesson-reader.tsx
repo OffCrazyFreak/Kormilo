@@ -8,6 +8,7 @@ import course from "@/content/voditelj-brodice";
 import BOnlyBlock from "@/features/learn/components/blocks/b-only-block";
 import LessonBlock from "@/features/learn/components/blocks/lesson-block";
 import ExemptLessonBadge from "@/features/learn/components/exempt-lesson-badge";
+import ExemptLessonNote from "@/features/learn/components/exempt-lesson-note";
 import LessonEndCard from "@/features/learn/components/reader/lesson-end-card";
 import ReadingProgress from "@/features/learn/components/reader/reading-progress";
 import RecurringLessonBadge from "@/features/learn/components/recurring-lesson-badge";
@@ -121,6 +122,8 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 						</span>
 					)}
 				</div>
+
+				<ExemptLessonNote lessonSlug={lesson.slug} />
 
 				{ready && isBLesson && level === "A" && (
 					<p className="mt-5 rounded-2xl border border-dashed border-ink/25 p-4 text-[0.95rem] dark:border-white/20">
