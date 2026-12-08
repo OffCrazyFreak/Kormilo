@@ -87,11 +87,11 @@ export default function ExamResultPage({
 
 	return (
 		<main className="mx-auto max-w-5xl px-4 pt-6 pb-8 sm:px-6 lg:pt-10">
-			<div className="grid gap-5 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+			<div className="grid gap-4 lg:grid-cols-[1fr_1.1fr] lg:items-start">
 				<div className="space-y-4">
 					<VerdictCard session={session} total={totalQuestions(session)} />
 
-					<div className="grid gap-2.5 sm:grid-cols-2">
+					<div className="grid gap-2 sm:grid-cols-2">
 						<Button
 							asChild
 							className="h-12 rounded-full text-[0.98rem] font-semibold"
@@ -156,7 +156,7 @@ export default function ExamResultPage({
 						)}
 					</div>
 
-					<ul className="mt-3 space-y-2.5">
+					<ul className="mt-3 space-y-3">
 						{subjects.map((subject) => (
 							<SubjectResultCard
 								key={subject.subjectId}

@@ -28,7 +28,7 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 	return (
 		<section
 			aria-labelledby="verdict-title"
-			className="relative overflow-hidden rounded-[1rem] bg-brand p-5 text-[#eaf3ff] sm:p-7 dark:ring-1 dark:ring-white/15"
+			className="relative overflow-hidden rounded-[1rem] bg-brand p-4 text-[#eaf3ff] dark:ring-1 dark:ring-white/15"
 		>
 			<p className="font-mono text-[0.72rem] tracking-[0.2em] text-[#8fd3f7]">
 				ZAPISNIK PROBNOG ISPITA · KATEGORIJA {session.level}
@@ -38,11 +38,11 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 				{showDuration && `, trajalo ${minutes} min`}
 			</p>
 
-			<div className="mt-5 flex flex-col items-start gap-5">
+			<div className="mt-4 flex flex-col items-start gap-4">
 				<h1
 					id="verdict-title"
 					className={cn(
-						"inline-flex -rotate-2 items-center gap-2.5 rounded-[0.6rem] border-[3px] px-4 py-2 font-mono text-[1.45rem] font-bold tracking-[0.08em] sm:text-[1.7rem]",
+						"inline-flex -rotate-2 items-center gap-2 rounded-[0.6rem] border-[3px] px-4 py-2 font-mono text-[1.45rem] font-bold tracking-[0.08em] sm:text-[1.7rem]",
 						passed
 							? "border-[#5fe0a8] text-[#5fe0a8]"
 							: "border-[#ff9aa8] text-[#ff9aa8]",
@@ -63,7 +63,7 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 				</p>
 			</div>
 
-			<p className="mt-5 text-[0.98rem] leading-relaxed">
+			<p className="mt-4 text-[0.98rem] leading-relaxed">
 				{passed
 					? session.level === "B"
 						? "Svi predmeti su zadovoljeni. Ponovi simulaciju još koji put prije pravog ispita."
