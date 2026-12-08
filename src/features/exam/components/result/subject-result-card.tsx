@@ -63,7 +63,7 @@ export default function SubjectResultCard({
 			<div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[0.85rem]">
 				<span
 					className={cn(
-						"inline-flex items-center gap-1.5 font-semibold",
+						"inline-flex items-center gap-2 font-semibold",
 						subject.passed
 							? "text-emerald-700 dark:text-emerald-400"
 							: "text-rose-700 dark:text-rose-400",

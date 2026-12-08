@@ -47,7 +47,7 @@ export default function ExamRules({
 	return (
 		<section
 			aria-labelledby="exam-rules-title"
-			className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
+			className="rounded-[0.9rem] border border-border bg-card p-4"
 		>
 			<h2 id="exam-rules-title" className="font-serif text-xl">
 				Pravila
@@ -55,7 +55,7 @@ export default function ExamRules({
 
 			<ul className="mt-3 space-y-2 text-[0.98rem] leading-snug">
 				{rulesFor(course, level, firstAidExempt).map((rule) => (
-					<li key={rule} className="flex gap-2.5">
+					<li key={rule} className="flex gap-2">
 						<span
 							aria-hidden="true"
 							className="mt-2 size-1.5 shrink-0 rounded-full bg-[#00aef3]"
@@ -63,7 +63,7 @@ export default function ExamRules({
 						{rule}
 					</li>
 				))}
-				<li className="flex gap-2.5">
+				<li className="flex gap-2">
 					<span
 						aria-hidden="true"
 						className="mt-2 size-1.5 shrink-0 rounded-full bg-[#00aef3]"
@@ -73,8 +73,8 @@ export default function ExamRules({
 				</li>
 			</ul>
 
-			<p className="mt-4 flex gap-2.5 rounded-xl bg-[#fff6e6] p-3 text-[0.92rem] leading-snug text-[#6b4300] dark:bg-[#3a2a0c] dark:text-[#ffd48a]">
-				<Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+			<p className="mt-4 flex gap-2 rounded-xl bg-[#fff6e6] p-3 text-[0.92rem] leading-snug text-[#6b4300] dark:bg-[#3a2a0c] dark:text-[#ffd48a]">
+				<Info className="mt-1 size-4 shrink-0" aria-hidden="true" />
 				Stvarni ispit je usmeni, pred tročlanim povjerenstvom, i svaki predmet
 				se ocjenjuje posebno. Službenog popisa ni broja pitanja nema, pa je ovo
 				naša simulacija.
