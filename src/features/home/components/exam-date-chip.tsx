@@ -2,23 +2,35 @@ import { CalendarClock } from "lucide-react";
 import { useTranslations } from "use-intl";
 import LevelSheet from "@/components/custom/app-shell/level-sheet";
 import { Button } from "@/components/ui/button";
+import { formatStudyDay } from "@/lib/dates/format-day";
 import { daysBetween } from "@/lib/dates/study-day";
 
 interface IExamDateChipProps {
 	examDate: string;
 	today: string;
+	passed: boolean;
 }
 
-export default function ExamDateChip({ examDate, today }: IExamDateChipProps) {
+export default function ExamDateChip({
+	examDate,
+	today,
+	passed,
+}: IExamDateChipProps) {
 	const t = useTranslations("home.dateChip");
 	const daysLeft = daysBetween(today, examDate);
 
 	function chipText(): string {
+		if (passed) {
+			return t("passed");
+		}
+
 		if (daysLeft > 0) {
 			return t("upcoming", { days: daysLeft });
 		}
 
-		return daysLeft === 0 ? t("today") : t("past");
+		return daysLeft === 0
+			? t("today")
+			: t("past", { date: formatStudyDay(examDate) });
 	}
 
 	return (
