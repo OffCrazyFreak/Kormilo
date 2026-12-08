@@ -83,11 +83,9 @@ export function modeQuestionIds(
 	);
 	const ids = pool.map((question) => question.id);
 	const allowed = new Set(ids);
-	// The learner's own flags, mistakes and due cards stay reachable for skipped first aid: only the areas they have not chosen to study are left out.
-	const savedIds = practicePool(course, request.level, request).map(
-		(question) => question.id,
-	);
-	const savedAllowed = new Set(savedIds);
+	// The learner's own flags, mistakes and due cards stay reachable for skipped first aid.
+	const savedIds = () =>
+		practicePool(course, request.level, request).map((question) => question.id);
 
 	switch (request.mode) {
 		case "podrucje":
@@ -95,13 +93,13 @@ export function modeQuestionIds(
 			return ids;
 
 		case "pogresni":
-			return onlyIn(wrongQuestionIds(progress.attempts), savedAllowed);
+			return onlyIn(wrongQuestionIds(progress.attempts), new Set(savedIds()));
 
 		case "oznaceno":
-			return onlyIn(flaggedIds(progress.flagged), savedAllowed);
+			return onlyIn(flaggedIds(progress.flagged), new Set(savedIds()));
 
 		case "ponavljanje":
-			return dueIds(progress.questionBoxes, today, savedIds);
+			return dueIds(progress.questionBoxes, today, savedIds());
 
 		case "slabo": {
 			const groups = areaGroups(course, request.level, {

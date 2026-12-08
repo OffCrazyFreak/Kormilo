@@ -20,7 +20,7 @@ A 404 under `_app` renders `AppNotFoundPage` inside the shell (never immersive) 
 ## Lesson reader
 
 - The reader has no fixed bottom bar.
-- For a B learner with a driving licence the first-aid lessons are skippable, stay open to read and say so everywhere they appear, including the oral card on the same topic (`course.firstAidCardIds`). Practice leaves the first-aid lessons' questions out of every mode, as mock exams do, unless one of those lessons is picked. The badges "Sve lekcije" and "Prvo područje", the weak-area list and the area count in practice apply the same exemption, so a licence holder can earn them without the first-aid lessons. Questions a learner flagged or got wrong in a first-aid lesson stay out of "Označeno", "Pogrešni" and "Ponavljanje" while the exemption holds.
+- For a B learner with a driving licence the first-aid lessons are skippable, stay open to read and say so everywhere they appear, including the oral card on the same topic (`course.firstAidCardIds`). Practice leaves the first-aid lessons' questions out of the area, mixed and weak-area modes, as mock exams do, unless one of those lessons is picked. The badges "Sve lekcije" and "Prvo područje", the weak-area list and the area count in practice apply the same exemption, so a licence holder can earn them without the first-aid lessons. Questions a learner flagged, got wrong or has due in a first-aid lesson still show in "Označeno", "Pogrešni" and "Ponavljanje", because those lists are the learner's own.
 - Callouts are `role="note"` with their label. Below `sm` a table shows as one card per row; from `sm` a wide table scrolls in a focusable region named by its caption.
 
 ## Question component

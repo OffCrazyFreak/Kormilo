@@ -16,7 +16,7 @@ import { areaGroups, subjectGroups } from "@/lib/content/question-groups";
 import { daysBetween, toStudyDay } from "@/lib/dates/study-day";
 import { ALL_DECKS, deckCards, deckStats } from "@/lib/practice/flashcard-deck";
 import { modeQuestionIds } from "@/lib/practice/practice-pool";
-import { weakGroups } from "@/lib/progress/accuracy";
+import { measuredAttempts, weakGroups } from "@/lib/progress/accuracy";
 import { continueTarget } from "@/lib/progress/continue-target";
 import { todayActivity } from "@/lib/progress/daily-goal";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
@@ -51,7 +51,7 @@ export default function HomeDashboard({
 		areaGroups(course, level, {
 			firstAidExempt: isFirstAidExempt(progress, level),
 		}),
-		progress.attempts,
+		measuredAttempts(progress.attempts),
 	).flatMap<IWeakArea>((group) => {
 		const area = getArea(course, group.id as IWeakArea["area"]["slug"]);
 
