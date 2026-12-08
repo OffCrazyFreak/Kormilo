@@ -2,11 +2,9 @@ import { ChevronDown } from "lucide-react";
 import { useTranslations } from "use-intl";
 import type { IExamOffice } from "@/content/course-types";
 import { EXAM_OFFICES_CHECKED_ON } from "@/content/voditelj-brodice/exam-offices";
-import { cn } from "@/lib/utils";
 
 interface IOfficeNotesCardProps {
 	office: IExamOffice;
-	className?: string;
 }
 
 function sourceName(url: string): string {
@@ -14,19 +12,11 @@ function sourceName(url: string): string {
 }
 
 /** Candidate reports from one exam office, folded so it never pushes the learner's own plan aside. */
-export default function OfficeNotesCard({
-	office,
-	className,
-}: IOfficeNotesCardProps) {
+export default function OfficeNotesCard({ office }: IOfficeNotesCardProps) {
 	const t = useTranslations("home.officeNotes");
 
 	return (
-		<details
-			className={cn(
-				"group rounded-2xl border border-border bg-card px-4",
-				className,
-			)}
-		>
+		<details className="group rounded-2xl border border-border bg-card px-4">
 			<summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
 				<span className="min-w-0">
 					<span className="block text-[0.95rem] font-semibold">
