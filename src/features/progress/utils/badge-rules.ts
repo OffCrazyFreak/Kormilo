@@ -83,7 +83,7 @@ export function passedMockExam({ progress }: IBadgeContext): boolean {
 
 // Only first answers count, so answering a question again right after its explanation cannot build the run.
 function longestCorrectRun(progress: IProgressState): number {
-	const ordered = firstAttempts(progress.attempts).sort(
+	const ordered = firstAttempts(measuredAttempts(progress.attempts)).sort(
 		(first, second) => first.answeredAt - second.answeredAt,
 	);
 
@@ -118,5 +118,5 @@ export function studiedSevenOfFourteen({ progress }: IBadgeContext) {
 }
 
 export function answeredHundred({ progress }: IBadgeContext): boolean {
-	return progress.attempts.length >= ANSWER_GOAL;
+	return measuredAttempts(progress.attempts).length >= ANSWER_GOAL;
 }

@@ -9,7 +9,7 @@ interface ICourseQuestionGroup<Id extends string = string> {
 	questionIds: string[];
 }
 
-// Readiness follows the exam: one pool for A, the five subjects for B, both without the Lekcija 0 questions and the exempt ones.
+// Readiness follows the exam: one pool for A, the five subjects for B, both without the intro lesson questions and the exempt ones.
 export function subjectGroups(
 	course: ICourse,
 	level: ExamLevel,

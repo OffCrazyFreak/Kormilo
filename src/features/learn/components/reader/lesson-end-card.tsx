@@ -18,7 +18,7 @@ interface ILessonEndCardProps {
 	/** Runs when the learner follows the one forward link: it marks the lesson done. */
 	onFinish: () => void;
 	onUnread: () => void;
-	/** Null for Lekcija 0, which has no area cheat sheet. */
+	/** Null for the intro lesson, which has no area cheat sheet. */
 	cheatSheetArea: AreaSlug | null;
 }
 

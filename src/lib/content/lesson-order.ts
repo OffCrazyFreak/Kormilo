@@ -8,7 +8,7 @@ interface ILessonOrderOptions {
 	firstAidExempt?: boolean;
 }
 
-/** Lekcija 0 first, then every area's lessons for the level (every lesson without one), in area order. */
+/** The intro lesson first, then every area's lessons for the level (every lesson without one), in area order. */
 export function courseLessonOrder(
 	course: ICourse,
 	level?: ExamLevel,

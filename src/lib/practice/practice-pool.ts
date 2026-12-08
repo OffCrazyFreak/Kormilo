@@ -38,7 +38,7 @@ interface IPracticeRequest extends IPoolFilter {
 	length: SessionLength;
 }
 
-// Lekcija 0 is about getting the licence, which the exam does not ask, so its questions show up only when that lesson is picked.
+// The intro lesson is about getting the licence, which the exam does not ask, so its questions show up only when that lesson is picked.
 // First aid works the same for a learner with a driving licence: left out unless one of its lessons is picked.
 export function practicePool(
 	course: ICourse,
