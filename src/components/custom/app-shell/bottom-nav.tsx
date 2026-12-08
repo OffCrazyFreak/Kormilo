@@ -9,7 +9,7 @@ export default function BottomNav() {
 		<nav
 			aria-label="Glavna navigacija"
 			data-bottom-bar
-			className="dark fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background pb-[env(safe-area-inset-bottom)] [view-transition-name:bottom-nav] lg:hidden"
+			className="dark fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background text-foreground pb-[env(safe-area-inset-bottom)] [view-transition-name:bottom-nav] lg:hidden"
 		>
 			<ul className="mx-auto grid max-w-xl grid-cols-5 gap-1 px-1">
 				{BOTTOM_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
