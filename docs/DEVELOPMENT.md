@@ -47,6 +47,10 @@ Turso credentials in `.env.local` do nothing on their own, so `pnpm dev` and `pn
 
 TypeScript scripts in `scripts/` run with plain Node through `scripts/alias-loader.mjs`; see [scripts/README.md](../scripts/README.md).
 
+## UI components
+
+Use the shadcn component from `src/components/ui/` wherever one exists (Button, Tooltip, Select, RadioGroup, Progress, Skeleton, Label, Input, Sheet, Dropdown Menu, Alert Dialog, Switch, Sidebar, Toaster) instead of a hand-styled element; restyle it with `className` at the call site, and add a missing one by hand in the style of the existing files, importing from `radix-ui`, without changing `package.json`. A label around a `RadioGroupItem` passes Biome's label rule (`biome.json` lists it as an input). Native elements stay where the docs say so: the quiz answers are native radios and checkboxes ([APP-SHELL.md](./APP-SHELL.md)), folds are native `details`, and fixed or segmented bars animated with `scaleX` (reading progress, practice and exam top bars, readiness bars) stay plain divs.
+
 ## Tests
 
 The repository has no automatic tests: the owner had them removed on 2026-12-07. `pnpm check` is Biome and `tsc --noEmit` only, so check a change by running the app. Rules the old content test enforced (unique ids and slugs, one correct option per single or true-false question, a visible question behind every `check` block, no long dashes in copy) are now kept by hand, see [CONTENT.md](./CONTENT.md).
