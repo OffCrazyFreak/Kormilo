@@ -25,7 +25,11 @@ const NAV = [
 export default function Header() {
 	const authStatus = useAuthStatus();
 	const showSignIn = canOfferSignIn(authStatus);
-	const signedIn = authStatus.viewer.status === "signed-in";
+	const { viewer } = authStatus;
+	// The remembered viewer already fills the spot while the session loads, as in the app header.
+	const showAccount =
+		viewer.status === "signed-in" ||
+		(viewer.status === "loading" && viewer.hint !== null);
 
 	return (
 		<header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/70 backdrop-blur-md [view-transition-name:site-header]">
@@ -56,7 +60,7 @@ export default function Header() {
 				</nav>
 
 				<div className="flex items-center gap-2">
-					{signedIn && <AccountMenu />}
+					{showAccount && <AccountMenu />}
 
 					{showSignIn && (
 						<Button
