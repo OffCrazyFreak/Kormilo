@@ -1,6 +1,5 @@
 import { Outlet, useMatches } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { Toaster } from "sonner";
 import AppSidebar from "@/components/custom/app-shell/app-sidebar";
 import AppTopBar from "@/components/custom/app-shell/app-top-bar";
 import BottomNav from "@/components/custom/app-shell/bottom-nav";
@@ -8,6 +7,7 @@ import RouteProgress from "@/components/custom/layout/route-progress";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
 import { SidebarProvider } from "@/components/ui/sidebar";
+import { Toaster } from "@/components/ui/sonner";
 import ProgressProvider from "@/lib/progress/progress-provider";
 import { cn } from "@/lib/utils";
 
@@ -49,7 +49,7 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 				{!immersive && <InstallBanner aboveTabBar />}
 				<AppUpdatePrompt />
 
-				<Toaster position="top-center" richColors theme="system" />
+				<Toaster />
 			</SidebarProvider>
 
 			{background}

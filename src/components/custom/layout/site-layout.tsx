@@ -1,10 +1,10 @@
 import { Outlet, useRouterState } from "@tanstack/react-router";
-import { Toaster } from "sonner";
 import Footer from "@/components/custom/layout/footer";
 import Header from "@/components/custom/layout/header";
 import RouteProgress from "@/components/custom/layout/route-progress";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
+import { Toaster } from "@/components/ui/sonner";
 
 export default function SiteLayout() {
 	const isLanding = useRouterState({
@@ -20,7 +20,7 @@ export default function SiteLayout() {
 			<Footer />
 			<InstallBanner />
 			<AppUpdatePrompt />
-			<Toaster position="top-center" richColors theme="system" />
+			<Toaster />
 		</div>
 	);
 }
