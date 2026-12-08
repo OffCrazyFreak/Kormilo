@@ -221,6 +221,7 @@ export default function ExamStartPage() {
 							course={course}
 							level={level}
 							attempts={progress.attempts}
+							firstAidExempt={isFirstAidExempt(progress, level)}
 						/>
 
 						<Button

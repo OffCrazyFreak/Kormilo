@@ -4,6 +4,8 @@ Everything works without an account. Google sign-in only adds progress kept on t
 
 ## Sign-in
 
+Sign-in is Google only, through better-auth (`src/lib/auth/`); `useAuthStatus()` gives an anonymous, loading or signed-in viewer.
+
 While the viewer from `useAuthStatus()` is `loading` it carries a `hint` (name and photo address) kept in localStorage (`viewer-hint.ts`), so the app's top bar and sidebar show the avatar before the session answers. The hint is saved when the session answers signed in and cleared on sign-out, on account deletion and on a clean anonymous answer; a failed session request keeps it, because it says nothing about sign-out. The server render never has it (`useViewerHint()` gives a null server snapshot), so the client switches after hydration.
 
 The better-auth config turns on `session.cookieCache` (5 minutes), so the browser's session call skips the database, and a session revoked on another device keeps showing here for up to that long. The account routes that would trust and renew the cached cookie (`/update-user`, `/update-session`, `/link-social`, `/unlink-account`, `/list-accounts`, `/list-sessions`) are switched off with `disabledPaths`, because the app never calls them. `lookupRequestSession()` passes `disableCookieCache`, so the account and sync functions always read the database. `avatarPhotoUrl()` asks Google for the 96 px version of the photo.

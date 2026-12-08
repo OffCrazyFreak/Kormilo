@@ -7,7 +7,7 @@ interface IIntroLessonCardProps {
 	done: boolean;
 }
 
-/** Lekcija 0 as the first card of the chapter grid, shaped like an area card. */
+/** The intro lesson as the first card of the chapter grid, shaped like an area card. */
 export default function IntroLessonCard({
 	lesson,
 	done,

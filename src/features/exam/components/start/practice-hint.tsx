@@ -8,6 +8,7 @@ interface IPracticeHintProps {
 	course: ICourse;
 	level: ExamLevel;
 	attempts: readonly IAttempt[];
+	firstAidExempt: boolean;
 }
 
 // A hint, never a gate: the bootsbase.de app comparison suggests starting mock exams at about 80 percent.
@@ -17,10 +18,11 @@ export default function PracticeHint({
 	course,
 	level,
 	attempts,
+	firstAidExempt,
 }: IPracticeHintProps) {
 	const { accuracy } = recentAccuracy(
 		measuredAttempts(attempts),
-		examPool(course, level).map((question) => question.id),
+		examPool(course, level, { firstAidExempt }).map((question) => question.id),
 	);
 
 	const percent = accuracy === null ? null : Math.round(accuracy * 100);
