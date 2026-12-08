@@ -61,7 +61,7 @@ export default function SafeMarkdown({
 						key={block.key}
 						start={block.ordered && block.start !== 1 ? block.start : undefined}
 						className={cn(
-							"space-y-1.5 pl-5",
+							"space-y-2 pl-5",
 							block.ordered ? "list-decimal" : "list-disc",
 						)}
 					>

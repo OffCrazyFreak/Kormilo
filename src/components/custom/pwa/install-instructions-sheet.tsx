@@ -132,7 +132,7 @@ export default function InstallInstructionsSheet({
 						{installSheetDescription(platform)}
 					</SheetDescription>
 
-					<ol className="mt-5 flex flex-col gap-4">
+					<ol className="mt-4 flex flex-col gap-4">
 						{steps.map((step, index) => (
 							// biome-ignore lint/suspicious/noArrayIndexKey: the lists are fixed
 							<li key={index} className="flex items-center gap-3">
@@ -145,7 +145,7 @@ export default function InstallInstructionsSheet({
 					</ol>
 
 					<SheetClose asChild>
-						<Button className="mt-6 h-12 w-full rounded-full text-[1rem] font-semibold">
+						<Button className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold">
 							Gotovo
 						</Button>
 					</SheetClose>
