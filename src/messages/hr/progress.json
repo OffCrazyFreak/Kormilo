@@ -5,7 +5,6 @@
 	"loading": "Učitavam tvoj napredak",
 	"readiness": {
 		"title": "Spremnost za ispit",
-		"estimate": "Procjena, ne jamstvo",
 		"weakest": "Najslabije: <accent>{subject}</accent>",
 		"practiseWeakest": "Vježbaj najslabije"
 	},

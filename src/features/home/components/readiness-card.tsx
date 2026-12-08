@@ -23,14 +23,9 @@ export default function ReadinessCard({ readiness }: IReadinessCardProps) {
 			aria-labelledby="readiness-title"
 			className="rounded-[0.9rem] border border-border bg-card p-4"
 		>
-			<div className="flex items-baseline justify-between gap-3">
-				<h2 id="readiness-title" className="font-serif text-xl">
-					{t("title")}
-				</h2>
-				<span className="text-[0.8rem] text-muted-foreground">
-					{t("estimate")}
-				</span>
-			</div>
+			<h2 id="readiness-title" className="font-serif text-xl">
+				{t("title")}
+			</h2>
 
 			<p className="mt-1 text-[0.95rem]">
 				<span className="text-muted-foreground">{`${t("overall")} `}</span>
