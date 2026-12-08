@@ -74,9 +74,7 @@ export default function PracticeHub() {
 
 	// A link to a mode with nothing to practise leaves the sheet shut, as its card does.
 	const openMode =
-		sheet && (isAlwaysOpen(sheet) || (ready && counts[sheet] > 0))
-			? sheet
-			: null;
+		sheet && ready && (isAlwaysOpen(sheet) || counts[sheet] > 0) ? sheet : null;
 
 	const cards = deckCards(course, level, ALL_DECKS);
 	const cardStats = deckStats(cards, progress.cardBoxes, context.today);

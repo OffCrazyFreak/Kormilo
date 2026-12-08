@@ -51,7 +51,7 @@ const lesson: ILesson = {
 			level: "common",
 			title: "Predložak e-maila za prijavu",
 			markdown:
-				"**Predmet:** Prijava ispita za voditelja brodice kategorije B\n\nPoštovani,\n\nželio/željela bih prijaviti ispit za voditelja brodice kategorije B.\n\nMolim Vas informaciju o prvim slobodnim terminima, potrebnoj dokumentaciji i podacima za uplatu pristojbe.\n\nLijep pozdrav,\nIme i prezime\nBroj mobitela",
+				"**Predmet:** Prijava ispita za voditelja brodice kategorije B\n\nPoštovani,\n\nželim prijaviti ispit za voditelja brodice kategorije B.\n\nMolim Vas informaciju o prvim slobodnim terminima, potrebnoj dokumentaciji i podacima za uplatu pristojbe.\n\nLijep pozdrav,\nIme i prezime\nBroj mobitela",
 		},
 		{
 			type: "remember",

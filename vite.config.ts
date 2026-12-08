@@ -34,7 +34,7 @@ const pwaPlugins = VitePWA({
 		display: "standalone",
 		lang: "hr",
 		dir: "ltr",
-		// The dark app navy shows on Chrome's splash and the title bar; the iOS launch screens are generated separately and keep the brand navy.
+		// The dark app navy shows on Chrome's splash and the title bar; the iOS launch screens are generated with the same colour.
 		background_color: "#04122a",
 		theme_color: "#04122a",
 		categories: ["education"],

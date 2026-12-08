@@ -1,7 +1,7 @@
 import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 // Better Auth osnovne tablice (model: user/session/account/verification).
-// Ručno održavano jer @better-auth/cli trenutno kasni za better-auth 1.6.x.
+// Ručno održavano jer @better-auth/cli trenutno kasni za better-auth 1.7.x.
 
 export const user = sqliteTable("user", {
 	id: text("id").primaryKey(),

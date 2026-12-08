@@ -33,7 +33,7 @@ Nothing checks these automatically since the tests were removed (2026-12-07), so
 
 ## Writing lessons
 
-A full explanation lives in one place. When a second lesson or chapter needs practically the same text, write a short pointer ("Isto kao u lekciji X.") plus only what is new there. Tables, "Zapamti" boxes, cheat sheets, one-line reminders and application examples may repeat a fact. A chapter summary and a first-lesson introduction only say what comes, they do not teach the rules that later lessons own (Lekcija 0 is an overview too). Copy is informal singular and ungendered.
+A full explanation lives in one place. When a second lesson or chapter needs practically the same text, write a short pointer ("Isto kao u lekciji X.") plus only what is new there. Tables, "Zapamti" boxes, cheat sheets, one-line reminders and application examples may repeat a fact. A chapter summary and a first-lesson introduction only say what comes, they do not teach the rules that later lessons own (the intro lesson is an overview too). Copy is informal singular and ungendered.
 
 ## Reading content
 
