@@ -25,7 +25,7 @@ export default function VisualGallery({ only, variant }: IVisualGalleryProps) {
 				pitanja koriste. Stranica nije u tražilicama.
 			</p>
 
-			<nav aria-label="Vizuali" className="mt-5 flex flex-wrap gap-1.5">
+			<nav aria-label="Vizuali" className="mt-8 flex flex-wrap gap-2">
 				<GalleryLink to={undefined} active={!only} label="Svi" />
 				{GALLERY.map((visual) => (
 					<GalleryLink
@@ -37,7 +37,7 @@ export default function VisualGallery({ only, variant }: IVisualGalleryProps) {
 				))}
 			</nav>
 
-			<div className="mt-10 space-y-14">
+			<div className="mt-8 space-y-8">
 				{shown.map((visual) => (
 					<section
 						key={visual.id}
@@ -52,7 +52,7 @@ export default function VisualGallery({ only, variant }: IVisualGalleryProps) {
 						</h2>
 						<p className="font-mono text-[0.75rem] text-ocean">{visual.id}</p>
 
-						<div className="mt-4 space-y-8">
+						<div className="mt-4 space-y-4">
 							{visual.variants
 								.filter(
 									(_, position) =>

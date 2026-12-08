@@ -22,7 +22,7 @@ export default function ReadinessPanel({ readiness }: IReadinessPanelProps) {
 	return (
 		<section
 			aria-labelledby="readiness-title"
-			className="rounded-[1rem] bg-brand p-5 text-[#eaf3ff] sm:p-6 dark:ring-1 dark:ring-white/15"
+			className="rounded-[1rem] bg-brand p-4 text-[#eaf3ff] dark:ring-1 dark:ring-white/15"
 		>
 			<div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
 				<h2 id="readiness-title" className="font-serif text-xl text-white">
@@ -46,7 +46,7 @@ export default function ReadinessPanel({ readiness }: IReadinessPanelProps) {
 				</p>
 			)}
 
-			<ul className="mt-5 space-y-1 rounded-[0.8rem] bg-card p-2 text-card-foreground">
+			<ul className="mt-4 space-y-1 rounded-[0.8rem] bg-card p-2 text-card-foreground">
 				{readiness.subjects.map((subject) => (
 					<SubjectRow
 						key={subject.id}

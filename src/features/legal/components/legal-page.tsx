@@ -30,7 +30,7 @@ export default function LegalPage({
 					Zadnja izmjena {LEGAL_UPDATED_ON}
 				</p>
 
-				<div className="mt-8 rounded-2xl border border-[#00aef3]/35 bg-tint p-6">
+				<div className="mt-8 rounded-2xl border border-[#00aef3]/35 bg-tint p-4">
 					<h2 className="text-sm font-semibold tracking-wide text-ocean">
 						Ukratko
 					</h2>
@@ -41,9 +41,9 @@ export default function LegalPage({
 					</ul>
 				</div>
 
-				<div className="mt-10 space-y-9">{children}</div>
+				<div className="mt-8 space-y-8">{children}</div>
 
-				<p className="mt-12 border-t border-ink/10 pt-6 text-[0.95rem] text-ink/80">
+				<p className="mt-8 border-t border-ink/10 pt-6 text-[0.95rem] text-ink/80">
 					Kontakt: putem{" "}
 					<a
 						href={CONTACT_URL}

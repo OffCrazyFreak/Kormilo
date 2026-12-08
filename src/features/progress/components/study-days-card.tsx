@@ -28,7 +28,7 @@ export default function StudyDaysCard({
 	return (
 		<section
 			aria-labelledby="study-days-title"
-			className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
+			className="rounded-[0.9rem] border border-border bg-card p-4"
 		>
 			<h2 id="study-days-title" className="font-serif text-xl">
 				{passedAt === null ? "Dani učenja" : "Ispit je položen"}
@@ -52,7 +52,7 @@ export default function StudyDaysCard({
 			) : (
 				<p className="mt-2 flex gap-2 text-[0.95rem] leading-relaxed">
 					<Anchor
-						className="mt-0.5 size-5 shrink-0 text-[#a35f00] dark:text-[#ffd48a]"
+						className="mt-1 size-5 shrink-0 text-[#a35f00] dark:text-[#ffd48a]"
 						aria-hidden="true"
 					/>
 					Čestitamo! Ispit je označen kao položen {formatDay(passedAt)}. Dane

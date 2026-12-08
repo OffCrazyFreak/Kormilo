@@ -18,7 +18,7 @@ export default function GlassPanel({
 	return (
 		<Card
 			className={cn(
-				"block rounded-[var(--radius)] border p-7 shadow-none backdrop-blur-md",
+				"block rounded-[var(--radius)] border p-4 shadow-none backdrop-blur-md",
 				className,
 			)}
 			style={

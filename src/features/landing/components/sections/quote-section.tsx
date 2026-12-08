@@ -12,7 +12,7 @@ export default function QuoteSection() {
 					&ldquo;{quote}&rdquo;
 				</blockquote>
 				<p
-					className="mt-5 font-mono text-[0.76rem] tracking-widest"
+					className="mt-4 font-mono text-[0.76rem] tracking-widest"
 					style={{ color: "rgba(234,243,255,0.7)" }}
 				>
 					JADRANSKA MUDROST
