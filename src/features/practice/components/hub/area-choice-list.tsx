@@ -35,7 +35,7 @@ export default function AreaChoiceList({
 				aria-label="Područje"
 				value={value ?? ""}
 				onValueChange={handleChange}
-				className="mt-2 gap-1.5"
+				className="mt-2 gap-2"
 			>
 				{choices.map(({ area, count }) => {
 					const chosen = area.slug === value;

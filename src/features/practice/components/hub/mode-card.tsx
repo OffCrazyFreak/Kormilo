@@ -11,7 +11,7 @@ interface IModeCardProps {
 }
 
 const CARD_CLASS =
-	"flex h-full w-full items-start gap-3 rounded-[0.9rem] border border-border bg-card p-4 text-left sm:p-5";
+	"flex h-full w-full items-start gap-3 rounded-[0.9rem] border border-border bg-card p-4 text-left";
 
 export default function ModeCard({
 	info,

@@ -31,7 +31,7 @@ export default function EmptySet({
 					<Inbox className="size-7" aria-hidden="true" />
 				</span>
 
-				<h1 className="mt-6 font-serif text-2xl leading-tight">
+				<h1 className="mt-4 font-serif text-2xl leading-tight">
 					Ovdje sad nema pitanja
 				</h1>
 				<p className="mt-3 text-[1rem] leading-relaxed text-muted-foreground">

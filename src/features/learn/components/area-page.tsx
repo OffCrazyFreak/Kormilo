@@ -88,7 +88,7 @@ export default function AreaPage({ area }: IAreaPageProps) {
 			</div>
 
 			<h2 className="sr-only">Lekcije</h2>
-			<ol className="mt-6 space-y-2.5">
+			<ol className="mt-8 space-y-3">
 				{lessons.map((lesson, index) => row(lesson, index + 1))}
 			</ol>
 
@@ -103,7 +103,7 @@ export default function AreaPage({ area }: IAreaPageProps) {
 							aria-hidden="true"
 						/>
 					</summary>
-					<ul className="space-y-2.5 px-3 pb-3">
+					<ul className="space-y-3 px-3 pb-3">
 						{bOnly.map((lesson, index) =>
 							row(lesson, lessons.length + index + 1),
 						)}
@@ -111,7 +111,7 @@ export default function AreaPage({ area }: IAreaPageProps) {
 				</details>
 			)}
 
-			<div className="mt-10">
+			<div className="mt-8">
 				<CheatSheet lessons={lessons} />
 			</div>
 		</main>

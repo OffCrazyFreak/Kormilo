@@ -27,7 +27,7 @@ export default function LessonBlock({
 		case "remember":
 			return (
 				<CalloutBlock kind="remember" title={block.title}>
-					<ul className="list-disc space-y-1.5 pl-5">
+					<ul className="list-disc space-y-2 pl-5">
 						{block.items.map((item) => (
 							<li key={item}>{item}</li>
 						))}
