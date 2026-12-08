@@ -20,7 +20,6 @@ import {
 	SidebarMenuSub,
 	SidebarMenuSubButton,
 	SidebarMenuSubItem,
-	useSidebar,
 } from "@/components/ui/sidebar";
 
 // The global link colour would otherwise tint every row blue.
@@ -47,7 +46,6 @@ export default function SidebarNavItem({
 	const t = useTranslations("appShell");
 	const label = t(`nav.${labelKey}`);
 	const section = APP_NAV_SECTIONS[to];
-	const { open: sidebarOpen, setOpen: setSidebarOpen } = useSidebar();
 	const badgeFor = useNavBadges();
 
 	const active = current === to || current.startsWith(`${to}/`);
@@ -79,16 +77,8 @@ export default function SidebarNavItem({
 					<Link
 						{...section.overview}
 						className={LINK_COLOR}
-						onClick={(event) => {
-							// On the icon rail the subpages have no room, so the first tap opens the sidebar instead.
-							if (!sidebarOpen) {
-								event.preventDefault();
-								setSidebarOpen(true);
-							}
-
-							// Going to a section's overview opens it, also when another section's chevron was used last.
-							onOpenChange(true);
-						}}
+						// Going to a section's overview opens it, also when another section's chevron was used last. On the icon rail the tap still goes to the page.
+						onClick={() => onOpenChange(true)}
 					>
 						<Icon aria-hidden="true" />
 						<span>{label}</span>
