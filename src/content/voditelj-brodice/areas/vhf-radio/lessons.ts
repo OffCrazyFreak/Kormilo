@@ -385,7 +385,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**MAYDAY** (izgovor: mejdej) šalješ samo kad su **ljudi ili plovilo u neposrednoj životnoj opasnosti**: požar koji ne možeš ugasiti, prodor mora, sudar, nasukavanje s oštećenjem, eksplozija, napuštanje plovila, pad čovjeka u more. Odluku donosi isključivo voditelj. Šalje se na **kanalu 16**, punom snagom (25 W), svim postajama.",
+					"**MAYDAY** (izgovor: mejdej) šalješ samo kad su **ljudi ili plovilo u neposrednoj životnoj opasnosti**: požar koji ne možeš ugasiti, prodor mora, sudar, nasukavanje s oštećenjem, eksplozija, napuštanje plovila, čovjek u moru kojeg si izgubio iz vida ili ga ne možeš izvući. Odluku donosi isključivo voditelj. Šalje se na **kanalu 16**, punom snagom (25 W), svim postajama.",
 			},
 			{
 				type: "remember",
