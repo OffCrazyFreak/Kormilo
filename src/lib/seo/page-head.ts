@@ -1,5 +1,5 @@
 import type headTranslator from "@/lib/i18n/head-translator";
-import type { webSiteJsonLd } from "@/lib/seo/json-ld";
+import type { IJsonLdScript } from "@/lib/seo/json-ld";
 import { absoluteUrl, SHARE_IMAGE, SITE_NAME } from "@/lib/seo/site";
 
 interface IPageHeadInput {
@@ -8,7 +8,7 @@ interface IPageHeadInput {
 	title: string;
 	description: string;
 	noindex?: boolean;
-	jsonLd?: ReturnType<typeof webSiteJsonLd>[];
+	jsonLd?: IJsonLdScript[];
 }
 
 export default function pageHead({
