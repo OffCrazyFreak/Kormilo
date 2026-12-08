@@ -38,7 +38,7 @@ export default function HistoryItem({ session }: IHistoryItemProps) {
 
 					<p
 						className={cn(
-							"mt-1 inline-flex items-center gap-1.5 text-[0.9rem] font-semibold",
+							"mt-1 inline-flex items-center gap-2 text-[0.9rem] font-semibold",
 							passed
 								? "text-emerald-700 dark:text-emerald-400"
 								: "text-rose-700 dark:text-rose-400",
@@ -51,10 +51,7 @@ export default function HistoryItem({ session }: IHistoryItemProps) {
 						</span>
 					</p>
 
-					<ul
-						aria-label="Po predmetima"
-						className="mt-2 flex flex-wrap gap-1.5"
-					>
+					<ul aria-label="Po predmetima" className="mt-2 flex flex-wrap gap-2">
 						{storedSubjectScores(session).map((subject) => (
 							<li
 								key={subject.subjectId}

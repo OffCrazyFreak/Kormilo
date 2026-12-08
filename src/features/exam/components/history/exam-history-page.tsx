@@ -29,18 +29,18 @@ export default function ExamHistoryPage() {
 			</h1>
 
 			{!ready ? (
-				<div className="mt-5">
+				<div className="mt-8">
 					<ExamSkeleton />
 				</div>
 			) : sessions.length === 0 ? (
-				<div className="mt-5 max-w-xl rounded-[0.9rem] border border-border bg-card p-5">
+				<div className="mt-8 max-w-xl rounded-[0.9rem] border border-border bg-card p-4">
 					<p className="text-[1rem] leading-relaxed">
 						Još nema predanog probnog ispita. Kad ga predaš, ovdje vidiš datum,
 						rezultat po predmetima i kako napreduješ.
 					</p>
 					<Button
 						asChild
-						className="mt-5 h-12 rounded-full px-6 text-[1rem] font-semibold"
+						className="mt-4 h-12 rounded-full px-6 text-[1rem] font-semibold"
 					>
 						<Link to="/ispit">
 							<Play className="size-4" aria-hidden="true" />
@@ -57,10 +57,10 @@ export default function ExamHistoryPage() {
 							: " Spremljeno samo u ovom pregledniku."}
 					</p>
 
-					<div className="mt-5 grid gap-4 lg:grid-cols-[1fr_1.3fr] lg:items-start">
+					<div className="mt-8 grid gap-4 lg:grid-cols-[1fr_1.3fr] lg:items-start">
 						<TrendRow sessions={sessions} />
 
-						<ul className="space-y-2.5">
+						<ul className="space-y-3">
 							{sessions.map((session) => (
 								<HistoryItem key={session.id} session={session} />
 							))}

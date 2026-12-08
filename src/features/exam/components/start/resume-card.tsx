@@ -20,7 +20,7 @@ export default function ResumeCard({ session }: IResumeCardProps) {
 	return (
 		<section
 			aria-labelledby="resume-title"
-			className="rounded-[1rem] bg-brand p-5 text-[#eaf3ff] sm:p-6 dark:ring-1 dark:ring-white/15"
+			className="rounded-[1rem] bg-brand p-4 text-[#eaf3ff] dark:ring-1 dark:ring-white/15"
 		>
 			<p className="font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
 				ISPIT U TIJEKU · KATEGORIJA {session.level}
@@ -36,7 +36,7 @@ export default function ResumeCard({ session }: IResumeCardProps) {
 				</span>
 
 				{remaining !== null && !timeUp && (
-					<span className="inline-flex items-center gap-1.5">
+					<span className="inline-flex items-center gap-2">
 						<Timer className="size-4" aria-hidden="true" />
 						Još {formatClock(remaining)}
 					</span>
@@ -45,7 +45,7 @@ export default function ResumeCard({ session }: IResumeCardProps) {
 
 			<Button
 				asChild
-				className="mt-5 h-12 w-full rounded-full bg-[#ffb43c] text-[1rem] font-semibold text-[#002c78] hover:bg-[#ffc25e] sm:w-auto sm:px-7"
+				className="mt-4 h-12 w-full rounded-full bg-[#ffb43c] text-[1rem] font-semibold text-[#002c78] hover:bg-[#ffc25e] sm:w-auto sm:px-7"
 			>
 				<Link to="/ispit/$sessionId" params={{ sessionId: session.id }}>
 					{timeUp ? "Pogledaj rezultat" : "Nastavi ispit"}

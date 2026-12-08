@@ -25,7 +25,7 @@ export default function TrendRow({ sessions }: ITrendRowProps) {
 	return (
 		<section
 			aria-labelledby="trend-title"
-			className="rounded-[0.9rem] border border-border bg-card p-4 sm:p-5"
+			className="rounded-[0.9rem] border border-border bg-card p-4"
 		>
 			<div className="flex items-baseline justify-between gap-3">
 				<h2 id="trend-title" className="font-serif text-xl">
@@ -38,7 +38,7 @@ export default function TrendRow({ sessions }: ITrendRowProps) {
 
 			<p className="sr-only">Točnost od starijeg prema novijem: {summary}.</p>
 
-			<div aria-hidden="true" className="mt-4 flex h-24 items-end gap-1.5">
+			<div aria-hidden="true" className="mt-4 flex h-24 items-end gap-2">
 				{recent.map((session) => (
 					<div
 						key={session.id}
@@ -57,7 +57,7 @@ export default function TrendRow({ sessions }: ITrendRowProps) {
 				))}
 			</div>
 
-			<div aria-hidden="true" className="mt-1.5 flex gap-1.5">
+			<div aria-hidden="true" className="mt-2 flex gap-2">
 				{recent.map((session) => (
 					<span
 						key={session.id}
@@ -72,11 +72,11 @@ export default function TrendRow({ sessions }: ITrendRowProps) {
 				aria-hidden="true"
 				className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[0.78rem] text-muted-foreground"
 			>
-				<span className="inline-flex items-center gap-1.5">
+				<span className="inline-flex items-center gap-2">
 					<span className="size-2.5 rounded-[0.2rem] bg-[#0a63b0] dark:bg-[#4cc2ff]" />
 					Položeno
 				</span>
-				<span className="inline-flex items-center gap-1.5">
+				<span className="inline-flex items-center gap-2">
 					<span className="size-2.5 rounded-[0.2rem] bg-[#0a63b0]/35 dark:bg-[#4cc2ff]/35" />
 					Nije položeno
 				</span>
