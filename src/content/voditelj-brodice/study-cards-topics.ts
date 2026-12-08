@@ -151,7 +151,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Požar: gasi odmah prijenosnim aparatom, ugasi motor i zatvori gorivo i plin, okreni brodicu da vjetar odnosi plamen i dim od ljudi, mlaz usmjeri u podnožje plamena. Gorivo i struju ne gasi vodom. Ako ne uspiješ: prsluci, signal pogibelji, napuštanje po naredbi voditelja.\nProdor vode: izbacuj vodu pumpom ili kablićem i zatvori rupu (čep, krpa, jastuk). Ako brodicu ne možeš spasiti, makni je s plovnog puta i nasukaj na pogodno dno, pazeći prvo na ljude.\nNasukavanje: ne vozi odmah punim gasom krmom. Prvo provjeri dno, štetu i prodire li voda.\nČovjek u moru (MOB): kormilo odmah na stranu pada i dozovi ostale, baci kolut, jedna osoba stalno pokazuje gdje je osoba u moru, označi poziciju, smanji brzinu i vrati se u krugu. Priđi polako pramcem u vjetar i val, a prije izvlačenja motor u ler ili ugasi. Ako izgubiš osobu iz vida, MAYDAY na kanalu 16 ili 195.",
 		correction:
-			"Čovjek u moru: ako ga ne možeš odmah izvući ili mu prijeti opasnost po život, javi MAYDAY. PAN PAN je kad je osoba spašena ili je stanje pod kontrolom. Ako se pogorša, prijeđi na MAYDAY.",
+			"Čovjek u moru: ako ga izgubiš iz vida ili ga ne možeš izvući, odmah javi MAYDAY na kanalu 16 ili nazovi 195 (MRCC Rijeka).",
 		ref: "Teme 14",
 		source: "qa-doc-question",
 	},

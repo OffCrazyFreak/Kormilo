@@ -854,7 +854,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Najviše 300 m", correct: false },
 		],
 		explanation:
-			"Kupačima je zabranjeno plivati na udaljenosti većoj od 100 m od obale prirodnog kupališta (NN 72/21, čl. 53. st. 2).",
+			"Kupačima je zabranjeno plivati na udaljenosti većoj od 100 m od obale prirodnog kupališta (NN 72/21, čl. 53. st. 2). Iznimka je plivanje uz vlastito sigurno usidreno plovilo kojemu je vijak zaustavljen.",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama, čl. 53. (NN 72/21)",
 		difficulty: 1,
@@ -897,7 +897,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "Netočno", correct: true },
 		],
 		explanation:
-			"Zabrana vrijedi za sve kupače: izvan ograđenog vodenog prostora uređenog kupališta plivati se ne smije (NN 72/21, čl. 53. st. 1).",
+			"Zabrana vrijedi za sve kupače, ma koliko dobro plivali: izvan ograđenog vodenog prostora uređenog kupališta plivati se ne smije (NN 72/21, čl. 53. st. 1). Iznimka je plivanje uz vlastito sigurno usidreno plovilo kojemu je vijak zaustavljen.",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama, čl. 53. (NN 72/21)",
 		difficulty: 1,

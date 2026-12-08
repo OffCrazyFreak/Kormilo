@@ -507,7 +507,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Skuteri (jet ski)** su brodice, pa za njih vrijede ista pravila o udaljenosti od obale i o glisiranju kao za ostale brodice (Pravilnik NN 52/25, čl. 49. i 50.).\n\n**Kupači** smiju plivati samo unutar ograđenog uređenog kupališta (ograda od plutača i užeta), a na prirodnom kupalištu najviše 100 m od obale. Iznimka je plivanje uz vlastito sigurno usidreno plovilo kojemu je vijak zaustavljen (Pravilnik NN 72/21, čl. 53.). Za plovila vrijedi i opća dužnost: ne smiješ ugroziti nikoga (čl. 49. st. 8. Pravilnika NN 52/25), pa uz kupače plovi sporo i drži razmak.",
+					"**Skuteri (jet ski)** su brodice, pa za njih vrijede ista pravila o udaljenosti od obale i o glisiranju kao za ostale brodice (Pravilnik NN 52/25, čl. 49. i 50.).\n\n**Kupači** smiju plivati samo unutar ograđenog uređenog kupališta (ograda od plutača i užeta), a na prirodnom kupalištu najviše 100 m od obale. Iznimka je plivanje uz vlastito sigurno usidreno plovilo kojemu je vijak zaustavljen (Pravilnik NN 72/21, čl. 53.). U području uređenog kupališta zabranjena je plovidba plovila, a dopuštene su samo pedalina i daska za veslanje (Pravilnik NN 72/21, čl. 50. st. 2; NN 52/25, čl. 49. st. 5). Za plovila vrijedi i opća dužnost: ne smiješ ugroziti nikoga (čl. 49. st. 8. Pravilnika NN 52/25), pa uz kupače plovi sporo i drži razmak.",
 			},
 			{
 				type: "warning",
@@ -551,12 +551,14 @@ const lessons: ILesson[] = [
 					"Ronilački balon: žuti ili narančasti, najmanje 30 cm.",
 					"Od ronilačke oznake ili zastave A drži najmanje 50 m.",
 					"Kupači: unutar ograde kupališta, a na prirodnom kupalištu do 100 m od obale.",
+					"Kroz uređeno kupalište ne ploviš, osim pedaline i daske za veslanje.",
 				],
 			},
 			{ type: "check", level: "B", questionId: "propisi-028" },
 			{ type: "check", level: "B", questionId: "propisi-030" },
 			{ type: "check", level: "B", questionId: "propisi-040" },
 			{ type: "check", level: "B", questionId: "propisi-042" },
+			{ type: "check", level: "B", questionId: "propisi-043" },
 		],
 		cheatSheet: [
 			"Od obale: kraće od 15 m 50 m, 15 do 30 m 150 m, 30 m i dulje 300 m.",
