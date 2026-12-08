@@ -1,8 +1,8 @@
+import ExemptBadge from "@/components/custom/content/exempt-badge";
 import RecurringBadge from "@/components/custom/question/recurring-badge";
 import type { IStudyCard, Level } from "@/content/types";
 import course from "@/content/voditelj-brodice";
-import ExemptBadge from "@/features/learn/components/exempt-badge";
-import useFirstAidExempt from "@/features/learn/hooks/use-first-aid-exempt";
+import useFirstAidExempt from "@/lib/progress/use-first-aid-exempt";
 
 interface ICardTagsProps {
 	card: IStudyCard;

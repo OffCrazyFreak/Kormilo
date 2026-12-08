@@ -1,5 +1,6 @@
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import { getLessonsByArea } from "@/lib/content/course-selectors";
+import { learnableLessons } from "@/lib/content/learnable-lessons";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
 import { subjectGroups } from "@/lib/content/question-groups";
 import { addDays } from "@/lib/dates/study-day";
@@ -33,8 +34,14 @@ export function introDone({ progress, course }: IBadgeContext): boolean {
 }
 
 export function anyAreaDone({ progress, course, level }: IBadgeContext) {
+	const exempt = isFirstAidExempt(progress, level);
+
 	return course.areas.some((area) => {
-		const lessons = getLessonsByArea(course, area.slug, level);
+		const lessons = learnableLessons(
+			course,
+			getLessonsByArea(course, area.slug, level),
+			exempt,
+		);
 
 		return (
 			lessons.length > 0 &&
@@ -44,9 +51,9 @@ export function anyAreaDone({ progress, course, level }: IBadgeContext) {
 }
 
 export function allLessonsDone({ progress, course, level }: IBadgeContext) {
-	return courseLessonOrder(course, level).every(
-		(lesson) => progress.lessonsDone[lesson.slug] !== undefined,
-	);
+	return courseLessonOrder(course, level, {
+		firstAidExempt: isFirstAidExempt(progress, level),
+	}).every((lesson) => progress.lessonsDone[lesson.slug] !== undefined);
 }
 
 // Each subject needs enough answers to be measured, the same floor readiness uses.
