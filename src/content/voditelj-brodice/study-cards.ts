@@ -361,7 +361,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Što su plima i oseka?",
 		reworded: true,
 		answer:
-			"To su periodične, vertikalne oscilacije morske razine, koje se javljaju pod utjecajem gravitacijskih sila Sunca i Mjeseca na Zemlju.Utjecaj Mjeseca veći je od utjecaja Sunca. Plima je dizanje morske razine, a oseka spuštanje. U jednom danu nastupaju dvije plime i dvije oseke.Oscilacije u Jadranu kreću se od cca 0,25 na jugu do 1 m na sjeveru.",
+			"To su periodične, vertikalne oscilacije morske razine, koje se javljaju pod utjecajem gravitacijskih sila Sunca i Mjeseca na Zemlju.Utjecaj Mjeseca veći je od utjecaja Sunca. Plima je dizanje morske razine, a oseka spuštanje. U jednom danu obično nastupaju dvije plime i dvije oseke. Oscilacije u Jadranu kreću se od oko 20 do 30 cm na jugu do oko 30 do 50 cm na sjeveru.",
 		ref: "III.5.3",
 		source: "qa-doc",
 	},
