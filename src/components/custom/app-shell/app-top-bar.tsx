@@ -12,9 +12,9 @@ export default function AppTopBar() {
 	return (
 		<header
 			data-hidden={hidden}
-			className="sticky top-0 z-40 border-b border-border bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-[top] duration-200 ease-out [view-transition-name:app-top-bar] data-[hidden=true]:top-[calc(-4rem-env(safe-area-inset-top))] data-[hidden=true]:focus-within:top-0 lg:hidden"
+			className="sticky top-0 z-40 border-b border-border bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-[top] duration-200 ease-out [view-transition-name:app-top-bar] data-[hidden=true]:top-[calc(-3.5rem-1px-env(safe-area-inset-top))] data-[hidden=true]:focus-within:top-0 lg:hidden"
 		>
-			<div className="flex h-16 items-center justify-between gap-3 px-4">
+			<div className="flex h-14 items-center justify-between gap-3 px-4">
 				<Link
 					to="/"
 					className="flex items-center gap-2 rounded-lg"
