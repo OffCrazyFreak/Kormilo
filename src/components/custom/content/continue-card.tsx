@@ -21,7 +21,7 @@ export default function ContinueCard({
 		<Link
 			to="/ucenje/$area/$lesson"
 			params={{ area: lesson.area, lesson: lesson.slug }}
-			className="group relative block overflow-hidden rounded-[1rem] bg-brand dark:ring-1 dark:ring-white/15 p-5 text-[#eaf3ff] outline-none hover:text-[#eaf3ff] focus-visible:ring-[3px] focus-visible:ring-ring sm:p-6"
+			className="group relative block overflow-hidden rounded-[1rem] bg-brand dark:ring-1 dark:ring-white/15 p-4 text-[#eaf3ff] outline-none hover:text-[#eaf3ff] focus-visible:ring-[3px] focus-visible:ring-ring"
 		>
 			<span
 				aria-hidden="true"
@@ -38,7 +38,7 @@ export default function ContinueCard({
 				{lesson.title}
 			</span>
 
-			<span className="relative mt-5 block">
+			<span className="relative mt-4 block">
 				<CourseLine percent={percent} />
 			</span>
 
@@ -48,7 +48,7 @@ export default function ContinueCard({
 						? `Pročitano ${Math.round(percent * 100)} %`
 						: `Nova lekcija, ${lesson.minutes} min`}
 				</span>
-				<span className="inline-flex items-center gap-1.5 font-semibold text-white">
+				<span className="inline-flex items-center gap-2 font-semibold text-white">
 					{started ? "Nastavi" : "Počni"}
 					<ArrowRight
 						className="size-4 transition-transform group-hover:translate-x-0.5"

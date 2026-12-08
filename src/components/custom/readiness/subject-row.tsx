@@ -63,7 +63,7 @@ export default function SubjectRow({ subject, weakest }: ISubjectRowProps) {
 				/>
 			</div>
 
-			<p className="mt-1.5 text-[0.8rem] text-muted-foreground">
+			<p className="mt-2 text-[0.8rem] text-muted-foreground">
 				{weakest && (
 					<span className="font-semibold text-[#a35f00] dark:text-[#ffd48a]">
 						Najslabije.{" "}
