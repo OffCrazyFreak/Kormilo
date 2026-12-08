@@ -3,8 +3,9 @@ import AppNotFoundPage from "@/components/custom/app-shell/app-not-found-page";
 import type { ICourse } from "@/content/course-types";
 import course from "@/content/voditelj-brodice";
 import LessonReader from "@/features/learn/components/reader/lesson-reader";
-import { getLesson } from "@/lib/content/course-selectors";
+import { getArea, getLesson } from "@/lib/content/course-selectors";
 import headTranslator from "@/lib/i18n/head-translator";
+import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import pageHead from "@/lib/seo/page-head";
 
 function findLesson(content: ICourse, area: string, slug: string) {
@@ -24,7 +25,11 @@ export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 			throw notFound();
 		}
 
-		return { title: lesson.title, summary: lesson.summary };
+		return {
+			title: lesson.title,
+			summary: lesson.summary,
+			areaTitle: getArea(content, lesson.area)?.title ?? params.area,
+		};
 	},
 	head: ({ matches, params, loaderData }) => {
 		const t = headTranslator(matches, "seo");
@@ -32,8 +37,22 @@ export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 		return pageHead({
 			t,
 			path: `/ucenje/${params.area}/${params.lesson}`,
-			title: loaderData?.title ?? t("lesson.fallbackTitle"),
+			title: loaderData
+				? t("lesson.title", { lesson: loaderData.title })
+				: t("lesson.fallbackTitle"),
 			description: loaderData?.summary ?? t("lesson.fallbackDescription"),
+			jsonLd: loaderData
+				? [
+						breadcrumbJsonLd([
+							{ name: t("breadcrumb.learn"), path: "/ucenje" },
+							{ name: loaderData.areaTitle, path: `/ucenje/${params.area}` },
+							{
+								name: loaderData.title,
+								path: `/ucenje/${params.area}/${params.lesson}`,
+							},
+						]),
+					]
+				: [],
 		});
 	},
 	notFoundComponent: AppNotFoundPage,

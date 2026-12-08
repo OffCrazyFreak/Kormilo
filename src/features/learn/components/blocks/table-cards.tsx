@@ -21,7 +21,7 @@ export default function TableCards({
 			aria-label={caption ?? t("blocks.table")}
 			className="overflow-hidden rounded-2xl border border-border bg-card sm:hidden"
 		>
-			{caption && <h3 className="px-3 pt-3 pb-2 font-semibold">{caption}</h3>}
+			{caption && <h2 className="px-3 pt-3 pb-2 font-semibold">{caption}</h2>}
 
 			<ul className="list-none p-0">
 				{rows.map(([title, ...values], rowIndex) => (
