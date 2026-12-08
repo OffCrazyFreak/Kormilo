@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { getRouteApi } from "@tanstack/react-router";
 import type { ExamLevel } from "@/content/course-types";
 import course from "@/content/voditelj-brodice";
 import ModeCard from "@/features/practice/components/hub/mode-card";
@@ -43,9 +43,21 @@ function countLabel(
 	return questionCount(count);
 }
 
+const hubRoute = getRouteApi("/_app/vjezba/");
+
+// Area and mixed sets always have questions, so their card opens even before the counts are known.
+function isAlwaysOpen(mode: PracticeMode): boolean {
+	return mode === "podrucje" || mode === "mjesovito";
+}
+
 export default function PracticeHub() {
 	const { progress, ready, level } = useProgress();
-	const [openMode, setOpenMode] = useState<PracticeMode | null>(null);
+	const { sheet } = hubRoute.useSearch();
+	const navigate = hubRoute.useNavigate();
+
+	function setOpenMode(mode: PracticeMode | null) {
+		void navigate({ search: { sheet: mode ?? undefined } });
+	}
 
 	const context: IPracticeContext = {
 		progress,
@@ -58,6 +70,12 @@ export default function PracticeHub() {
 			modeQuestionIds(course, { mode, level }, context).length,
 		]),
 	) as Record<PracticeMode, number>;
+
+	// A link to a mode with nothing to practise leaves the sheet shut, as its card does.
+	const openMode =
+		sheet && (isAlwaysOpen(sheet) || (ready && counts[sheet] > 0))
+			? sheet
+			: null;
 
 	const cards = deckCards(course, level, ALL_DECKS);
 	const cardStats = deckStats(cards, progress.cardBoxes, context.today);
@@ -83,15 +101,14 @@ export default function PracticeHub() {
 
 			<ul className="motion-stagger mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 				{HUB_MODES.map((mode) => {
-					const alwaysOpen = mode === "podrucje" || mode === "mjesovito";
-					const empty = ready && !alwaysOpen && counts[mode] === 0;
+					const empty = ready && !isAlwaysOpen(mode) && counts[mode] === 0;
 
 					return (
 						<li key={mode}>
 							<ModeCard
 								info={PRACTICE_MODE_INFO[mode]}
 								countLabel={
-									ready || alwaysOpen
+									ready || isAlwaysOpen(mode)
 										? countLabel(mode, counts[mode], level)
 										: null
 								}

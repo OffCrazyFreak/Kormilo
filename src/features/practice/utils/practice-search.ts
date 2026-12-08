@@ -11,7 +11,9 @@ const PRACTICE_MODES = [
 	"ponavljanje",
 ] as const;
 
-export type PracticeMode = (typeof PRACTICE_MODES)[number];
+export const practiceModeSchema = z.enum(PRACTICE_MODES);
+
+export type PracticeMode = z.output<typeof practiceModeSchema>;
 
 // Listed here instead of read from the course, so route validation does not pull every question into the main bundle; a test keeps them in step.
 const AREA_SLUGS = [
@@ -32,7 +34,7 @@ const SESSION_LENGTHS = [10, 20, "sve"] as const;
 export type SessionLength = (typeof SESSION_LENGTHS)[number];
 
 export const practiceSearchSchema = z.object({
-	mode: z.enum(PRACTICE_MODES).default("mjesovito").catch("mjesovito"),
+	mode: practiceModeSchema.default("mjesovito").catch("mjesovito"),
 	area: z.enum(AREA_SLUGS).optional().catch(undefined),
 	lesson: z.string().max(120).optional().catch(undefined),
 	subject: z.enum(EXAM_SUBJECT_IDS).optional().catch(undefined),

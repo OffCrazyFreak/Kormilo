@@ -1,8 +1,14 @@
 import { Link } from "@tanstack/react-router";
-import { APP_NAV_ITEMS } from "@/components/custom/app-shell/app-nav-items";
+import { useState } from "react";
+import {
+	APP_NAV_ITEMS,
+	type AppNavPath,
+} from "@/components/custom/app-shell/app-nav-items";
+import { APP_NAV_SECTIONS } from "@/components/custom/app-shell/app-nav-links";
 import SidebarAccount from "@/components/custom/app-shell/sidebar-account";
 import SidebarLevelButton from "@/components/custom/app-shell/sidebar-level-button";
 import SidebarNavItem from "@/components/custom/app-shell/sidebar-nav-item";
+import useCurrentNavKey from "@/components/custom/app-shell/use-current-nav-key";
 import BrandMark from "@/components/custom/layout/brand-mark";
 import Wordmark from "@/components/custom/layout/wordmark";
 import {
@@ -15,8 +21,32 @@ import {
 	SidebarTrigger,
 } from "@/components/ui/sidebar";
 
+/** The section that holds the current page, if any. */
+function sectionOf(current: string): AppNavPath | null {
+	const paths = Object.keys(APP_NAV_SECTIONS) as AppNavPath[];
+
+	return (
+		paths.find((to) => current === to || current.startsWith(`${to}/`)) ?? null
+	);
+}
+
 /** The left sidebar from lg: logo, name and trigger, the five sections, then category and account. On the icon rail the trigger sits under the logo. */
 export default function AppSidebar() {
+	const current = useCurrentNavKey();
+	const routeSection = sectionOf(current);
+	const [wasInSection, setWasInSection] = useState(routeSection);
+	// Until the learner opens or closes one, the open section is the one the page is in; entering or leaving a section hands it back to the route.
+	const [chosen, setChosen] = useState<{ section: AppNavPath | null } | null>(
+		null,
+	);
+
+	if (wasInSection !== routeSection) {
+		setWasInSection(routeSection);
+		setChosen(null);
+	}
+
+	const openSection = chosen ? chosen.section : routeSection;
+
 	return (
 		<Sidebar collapsible="icon" className="[view-transition-name:nav-rail]">
 			<SidebarHeader>
@@ -41,7 +71,15 @@ export default function AppSidebar() {
 					<nav aria-label="Glavna navigacija">
 						<SidebarMenu>
 							{APP_NAV_ITEMS.map((item) => (
-								<SidebarNavItem key={item.to} item={item} />
+								<SidebarNavItem
+									key={item.to}
+									item={item}
+									current={current}
+									open={openSection === item.to}
+									onOpenChange={(open) =>
+										setChosen({ section: open ? item.to : null })
+									}
+								/>
 							))}
 						</SidebarMenu>
 					</nav>
