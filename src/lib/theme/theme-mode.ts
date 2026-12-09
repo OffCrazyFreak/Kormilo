@@ -13,7 +13,14 @@ function isThemeMode(value: unknown): value is ThemeMode {
 	return THEME_MODES.some((mode) => mode === value);
 }
 
-function readThemeMode(): ThemeMode {
+// Kept in memory too, so a blocked storage still lets the choice last until the page closes.
+let chosenMode: ThemeMode | null = null;
+
+export function readThemeMode(): ThemeMode {
+	if (chosenMode) {
+		return chosenMode;
+	}
+
 	try {
 		const stored = window.localStorage.getItem(STORAGE_KEY);
 
@@ -52,6 +59,8 @@ export function applyThemeMode(mode: ThemeMode): void {
 }
 
 export function saveThemeMode(mode: ThemeMode): void {
+	chosenMode = mode;
+
 	try {
 		window.localStorage.setItem(STORAGE_KEY, mode);
 	} catch {
