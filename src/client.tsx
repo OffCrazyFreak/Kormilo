@@ -11,7 +11,8 @@ const locale = LOCALES.find(
 );
 
 if (locale && needsCourse(window.location.pathname)) {
-	await loadCourse(locale);
+	// A failed download must not stop the page from starting; the app route then loads the course again and shows its error page.
+	await loadCourse(locale).catch(() => undefined);
 }
 
 startTransition(() => {

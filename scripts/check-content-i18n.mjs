@@ -144,8 +144,28 @@ function hash(item) {
 		.slice(0, 12);
 }
 
+function sorted(value) {
+	if (Array.isArray(value)) {
+		return value.map(sorted);
+	}
+
+	if (value && typeof value === "object") {
+		return Object.fromEntries(
+			Object.keys(value)
+				.sort()
+				.map((key) => [key, sorted(value[key])]),
+		);
+	}
+
+	return value;
+}
+
+// The order of an item's fields does not matter, only which fields it has and what the non-text ones hold.
 function sameShape(first, second) {
-	return JSON.stringify(skeleton(first)) === JSON.stringify(skeleton(second));
+	return (
+		JSON.stringify(sorted(skeleton(first))) ===
+		JSON.stringify(sorted(skeleton(second)))
+	);
 }
 
 const ENTITIES = [
@@ -181,10 +201,7 @@ for (const locale of LOCALES) {
 
 	for (const { name, key } of ENTITIES) {
 		const original = new Map(
-			modules.base[name === "areas" ? "areas" : name].map((item) => [
-				key(item),
-				item,
-			]),
+			modules.base[name].map((item) => [key(item), item]),
 		);
 		const translated = new Map(
 			translation[name].map((item) => [key(item), item]),
