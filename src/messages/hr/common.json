@@ -1,8 +1,12 @@
 {
 	"breadcrumbLabel": "Putanja stranice",
+	"close": "Zatvori",
 	"done": "Gotovo",
 	"homeLinkLabel": "eInstruktor, naslovnica",
 	"mainNavigation": "Glavna navigacija",
+	"sidebarMenuDescription": "Glavna navigacija.",
+	"sidebarMenuTitle": "Izbornik",
 	"signIn": "Prijava",
-	"signInWithGoogle": "Prijava Googleom"
+	"signInWithGoogle": "Prijava Googleom",
+	"toggleSidebar": "Otvori ili zatvori bočnu traku"
 }
