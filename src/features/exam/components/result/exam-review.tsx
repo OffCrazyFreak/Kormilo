@@ -4,8 +4,8 @@ import { useTranslations } from "use-intl";
 import { isCorrectSelection } from "@/components/custom/question/grade-answer";
 import QuestionView from "@/components/custom/question/question-view";
 import type { IQuestion } from "@/content/types";
-import course from "@/content/voditelj-brodice";
 import { examBlocks } from "@/features/exam/utils/exam-blocks";
+import useCourse from "@/lib/content/course-context";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
 
@@ -33,6 +33,8 @@ function wasCorrect(
 
 /** Every exam question with the learner's answer, the right one and the explanation. */
 export default function ExamReview({ session, filter }: IExamReviewProps) {
+	const course = useCourse();
+
 	const t = useTranslations("exam.result.review");
 	const answers = session.answers ?? {};
 

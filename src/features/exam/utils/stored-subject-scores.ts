@@ -1,16 +1,16 @@
-import {
-	type ReadinessSubjectId,
-	SUBJECT_LABELS,
-} from "@/content/voditelj-brodice/subjects";
+import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
 import type { ISubjectScore } from "@/features/exam/utils/score-exam";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 
 // The saved result is the record, so a later content change never rewrites an old exam's score.
-export function storedSubjectScores(session: IExamSession): ISubjectScore[] {
+export function storedSubjectScores(
+	session: IExamSession,
+	labels: Record<ReadinessSubjectId, string>,
+): ISubjectScore[] {
 	return Object.entries(session.perSubject ?? {}).map(
 		([subjectId, result]) => ({
 			subjectId: subjectId as ReadinessSubjectId,
-			label: SUBJECT_LABELS[subjectId as ReadinessSubjectId] ?? subjectId,
+			label: labels[subjectId as ReadinessSubjectId] ?? subjectId,
 			...result,
 		}),
 	);

@@ -3,9 +3,9 @@ import { ChevronLeft, ChevronRight, Layers } from "lucide-react";
 import { useTranslations } from "use-intl";
 import SwitchRow from "@/components/custom/form/switch-row";
 import PageShell from "@/components/custom/layout/page-shell";
-import course from "@/content/voditelj-brodice";
 import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
 import { deckTitle } from "@/features/practice/utils/deck-title";
+import useCourse from "@/lib/content/course-context";
 import { toStudyDay } from "@/lib/dates/study-day";
 import {
 	ALL_DECKS,
@@ -46,6 +46,8 @@ function statsLine(
 }
 
 export default function OralDecks() {
+	const course = useCourse();
+
 	const { progress, ready, level } = useProgress();
 	const t = useTranslations("practice");
 	const today = toStudyDay(new Date());
@@ -107,7 +109,7 @@ export default function OralDecks() {
 							</span>
 							<span className="min-w-0 flex-1">
 								<span className="block font-semibold leading-snug">
-									{deckTitle(deck, t)}
+									{deckTitle(deck, course.subjectLabels, t)}
 								</span>
 								<span className="text-[0.85rem] text-muted-foreground">
 									{statsLine(stats, ready, t)}

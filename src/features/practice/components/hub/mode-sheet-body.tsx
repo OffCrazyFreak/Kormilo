@@ -7,10 +7,10 @@ import { SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
 import type { ExamLevel } from "@/content/course-types";
 import type { AreaSlug } from "@/content/types";
-import course from "@/content/voditelj-brodice";
 import AreaChoiceList from "@/features/practice/components/hub/area-choice-list";
 import ChoiceChips from "@/features/practice/components/hub/choice-chips";
 import { PRACTICE_MODE_INFO } from "@/features/practice/constants/practice-modes";
+import useCourse from "@/lib/content/course-context";
 import {
 	type IPracticeContext,
 	modeQuestionIds,
@@ -31,6 +31,8 @@ export default function ModeSheetBody({
 	learnerLevel,
 	context,
 }: IModeSheetBodyProps) {
+	const course = useCourse();
+
 	const t = useTranslations("practice");
 	const info = PRACTICE_MODE_INFO[mode];
 	const switchId = useId();

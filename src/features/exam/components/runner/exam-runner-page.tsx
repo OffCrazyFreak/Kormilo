@@ -3,10 +3,10 @@ import type { ReactNode } from "react";
 import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
-import course from "@/content/voditelj-brodice";
 import ExamRunner from "@/features/exam/components/runner/exam-runner";
 import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
 import { examBlocks, isPlayableExam } from "@/features/exam/utils/exam-blocks";
+import useCourse from "@/lib/content/course-context";
 import { discardExamSession } from "@/lib/progress/exam-session-actions";
 import { findExamSession } from "@/lib/progress/exam-session-selectors";
 import useProgress from "@/lib/progress/use-progress";
@@ -50,6 +50,8 @@ export default function ExamRunnerPage({
 	sessionId,
 	questionNumber,
 }: IExamRunnerPageProps) {
+	const course = useCourse();
+
 	const navigate = useNavigate();
 	const { progress, ready, update } = useProgress();
 	const session = findExamSession(progress, sessionId);

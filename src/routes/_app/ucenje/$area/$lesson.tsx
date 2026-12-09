@@ -1,9 +1,10 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import AppNotFoundPage from "@/components/custom/app-shell/app-not-found-page";
 import type { ICourse } from "@/content/course-types";
-import course from "@/content/voditelj-brodice";
 import LessonReader from "@/features/learn/components/reader/lesson-reader";
+import useCourse from "@/lib/content/course-context";
 import { getArea, getLesson } from "@/lib/content/course-selectors";
+import { loadCourse } from "@/lib/content/load-course";
 import headTranslator from "@/lib/i18n/head-translator";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import pageHead from "@/lib/seo/page-head";
@@ -17,8 +18,8 @@ function findLesson(content: ICourse, area: string, slug: string) {
 export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 	staticData: { immersive: true },
 	// Loaders are not code-split, so the course loads lazily here; only the head text goes into the page payload.
-	loader: async ({ params }) => {
-		const { default: content } = await import("@/content/voditelj-brodice");
+	loader: async ({ params, context }) => {
+		const content = await loadCourse(context.getLocale());
 		const lesson = findLesson(content, params.area, params.lesson);
 
 		if (!lesson) {
@@ -71,6 +72,7 @@ export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 });
 
 function LessonRoute() {
+	const course = useCourse();
 	const params = Route.useParams();
 	const lesson = findLesson(course, params.area, params.lesson);
 

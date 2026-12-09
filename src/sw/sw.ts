@@ -26,8 +26,8 @@ const PAGES_CACHE = "pages";
 // Signed-in pages carry the viewer's name and email in their HTML, so they are never kept, whatever the language prefix.
 const PRIVATE_PATHS = ["/racun"];
 
-// The message chunk of each language: only Croatian is precached, the others are kept the first time a visitor loads them, so offline works for the languages that were opened.
-const LANGUAGE_CHUNK = /^\/assets\/messages-/;
+// The message, area and course chunks of each language: only Croatian is precached, the others are kept the first time a visitor loads them, so offline works for the languages that were opened.
+const LANGUAGE_CHUNK = /^\/assets\/(messages-|content-|areas-(en|de)-)/;
 
 function isPrivatePath(pathname: string): boolean {
 	const path = stripLocale(pathname, LOCALES);

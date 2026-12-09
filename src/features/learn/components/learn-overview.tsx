@@ -1,9 +1,9 @@
 import { useTranslations } from "use-intl";
 import ContinueCard from "@/components/custom/content/continue-card";
 import PageShell from "@/components/custom/layout/page-shell";
-import course from "@/content/voditelj-brodice";
 import AreaCard from "@/features/learn/components/area-card";
 import IntroLessonCard from "@/features/learn/components/intro-lesson-card";
+import useCourse from "@/lib/content/course-context";
 import {
 	getArea,
 	getLesson,
@@ -15,6 +15,8 @@ import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 
 export default function LearnOverview() {
+	const course = useCourse();
+
 	const { progress, ready, level } = useProgress();
 	const t = useTranslations("learn");
 	const intro = getLesson(course, course.introLessonSlug);
