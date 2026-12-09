@@ -275,7 +275,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"When the connection is poor or a word is hard (the name of a boat or an island, a call sign), you **spell** the word: you replace each letter with an agreed word. That way nobody mixes up B and P or M and N. Only the **international table** is used, and in the exam you will probably spell your own name or the name of an island.",
+					"When the connection is poor or a word is hard (the name of a boat or an island, a call sign), you **spell** the word: you replace each letter with an agreed word. That way nobody mixes up B and P or M and N. You use the **international (ITU) table**, and in the exam you will probably spell your own name or the name of an island.",
 			},
 			{
 				type: "visual",
@@ -292,7 +292,7 @@ const lessons: ILesson[] = [
 				rows: [
 					["A", "Alfa", "AL-FAH"],
 					["B", "Bravo", "BRAH-VOH"],
-					["C", "Charlie", "CHAR-LEE"],
+					["C", "Charlie", "CHAR-LEE or SHAR-LEE"],
 					["D", "Delta", "DELL-TAH"],
 					["E", "Echo", "ECK-OH"],
 					["F", "Foxtrot", "FOKS-TROT"],
@@ -310,7 +310,7 @@ const lessons: ILesson[] = [
 					["R", "Romeo", "ROW-ME-OH"],
 					["S", "Sierra", "SEE-AIR-RAH"],
 					["T", "Tango", "TANG-GO"],
-					["U", "Uniform", "YOU-NEE-FORM"],
+					["U", "Uniform", "YOU-NEE-FORM or OO-NEE-FORM"],
 					["V", "Victor", "VIK-TAH"],
 					["W", "Whiskey", "WISS-KEY"],
 					["X", "X-ray", "ECKS-RAY"],
