@@ -11,7 +11,9 @@
 	"footer": {
 		"legalNav": "Rechtliche Seiten",
 		"privacy": "Datenschutz",
-		"terms": "Bedingungen"
+		"terms": "Bedingungen",
+		"siteNav": "Seiten",
+		"samples": "Beispielfragen"
 	},
 	"header": {
 		"nav": {

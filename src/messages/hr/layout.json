@@ -11,7 +11,9 @@
 	"footer": {
 		"legalNav": "Pravne stranice",
 		"privacy": "Privatnost",
-		"terms": "Uvjeti"
+		"terms": "Uvjeti",
+		"siteNav": "Stranice",
+		"samples": "Primjeri pitanja"
 	},
 	"header": {
 		"nav": {

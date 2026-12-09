@@ -79,5 +79,16 @@
 	},
 	"visuals": {
 		"title": "Grafiken"
+	},
+	"samples": {
+		"title": "Beispielfragen für die Skipper-Prüfung",
+		"description": "Beispielfragen aus allen Bereichen der Skipper-Prüfung, mit richtiger Antwort und Erklärung.",
+		"breadcrumb": "Beispielfragen"
+	},
+	"sampleArea": {
+		"title": "{area}: Beispielfragen für die Skipper-Prüfung",
+		"description": "Beispielfragen aus dem Bereich „{area}“ mit richtiger Antwort und Erklärung. Kostenlose Vorbereitung auf die Skipper-Prüfung.",
+		"fallbackTitle": "Beispielfragen",
+		"fallbackDescription": "Beispielfragen für die Skipper-Prüfung."
 	}
 }

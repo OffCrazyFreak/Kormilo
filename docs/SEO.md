@@ -10,9 +10,15 @@
 - Area titles read "{area}: lekcije za ispit za voditelja brodice" and lesson titles "{lesson}: ispit za voditelja brodice" (`seo.json`), so the search title carries the topic.
 - Lesson block titles (`Zapamti`, `Primjer`, table captions) are `h2` under the lesson's `h1`, styled as before.
 
+## Sample question pages
+
+- `/pitanja` lists the areas and `/pitanja/<area>` shows six questions of one area with every option, the right answer marked and the explanation, in the page itself, so search engines and visitors without scripts can read them. They sit in the site layout, are indexed and are in the sitemap.
+- The questions come from a server function (`src/features/samples/server/sample-questions.functions.ts`), so the browser never downloads the course for these pages (`site-paths.ts` lists the prefix). `pickSampleQuestions` takes evenly spaced questions without a picture; the choice is the same on every visit, so the page does not change between crawls.
+- The page links to the practice screen. Add a new area and its page exists without more work.
+
 ## Sitemap and robots
 
-- The sitemap has no `lastmod`: Google ignores a date it cannot verify, and the content has no real per-page change dates yet.
+- The sitemap lists the sample pages next to the learn pages. It has no `lastmod`: Google ignores a date it cannot verify, and the content has no real per-page change dates yet.
 - App screens are hidden with `noindex`, not with robots rules, because crawlers must load a page to see `noindex`.
 
 ## Legal pages

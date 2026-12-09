@@ -11,7 +11,9 @@
 	"footer": {
 		"legalNav": "Legal pages",
 		"privacy": "Privacy",
-		"terms": "Terms"
+		"terms": "Terms",
+		"siteNav": "Site pages",
+		"samples": "Sample questions"
 	},
 	"header": {
 		"nav": {

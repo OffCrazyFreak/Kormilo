@@ -22,6 +22,14 @@ export default function Footer() {
 			<div className="page-wrap relative z-10 flex items-center justify-between gap-4 text-xs text-muted-foreground">
 				<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
 					<p>eInstruktor © Jakov Jakovac {year}</p>
+					<nav aria-label={t("siteNav")} className="flex gap-3">
+						<Link
+							to="/pitanja"
+							className="-my-1 rounded-sm py-1 text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
+						>
+							{t("samples")}
+						</Link>
+					</nav>
 					<nav aria-label={t("legalNav")} className="flex gap-3">
 						<Link
 							to="/privatnost"
