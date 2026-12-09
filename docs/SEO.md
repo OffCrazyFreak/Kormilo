@@ -6,7 +6,7 @@
 - Pass `noindex: true` for app screens that should stay out of search; `/ucenje`, the area pages and every lesson, the intro lesson included, stay indexed.
 - When the production domain is set, change `SITE_ORIGIN` in `src/lib/seo/site.ts` and the `Sitemap:` line of `public/robots.txt`, which holds the full sitemap URL.
 
-- Structured data (JSON-LD) goes in through `pageHead({ jsonLd })` with the helpers in `src/lib/seo/json-ld.ts`: `WebSite` on the landing, `BreadcrumbList` on area and lesson pages. The same trail is visible at the top of those pages (`Breadcrumbs`, `src/components/custom/layout/breadcrumbs.tsx`); keep the two in step. Google dropped FAQ, Practice problem and Course info rich results, so none of those are added.
+- Structured data (JSON-LD) goes in through `pageHead({ jsonLd })` with the helpers in `src/lib/seo/json-ld.ts`: `WebSite` on the landing, `BreadcrumbList` on area and lesson pages. The same trail is visible at the top of those pages (`Breadcrumbs`, `src/components/custom/layout/breadcrumbs.tsx`); the first step reads the same message as the learn screen title (`seo.breadcrumb.learn` equals `learn.title`), so keep the two in step. Google dropped FAQ, Practice problem and Course info rich results, so none of those are added.
 - Area titles read "{area}: lekcije za ispit za voditelja brodice" and lesson titles "{lesson}: ispit za voditelja brodice" (`seo.json`), so the search title carries the topic.
 - Lesson block titles (`Zapamti`, `Primjer`, table captions) are `h2` under the lesson's `h1`, styled as before.
 
