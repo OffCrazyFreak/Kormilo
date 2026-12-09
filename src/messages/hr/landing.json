@@ -93,7 +93,7 @@
 	"readiness": {
 		"eyebrow": "SPREMNOST",
 		"title": "Spremnost za ispit",
-		"description": "Brzinomjer spremnosti raste kako svladavaš područja. Raste kako svladavaš područja, a aplikacija te vraća na teme na kojima griješiš.",
+		"description": "Brzinomjer spremnosti raste kako svladavaš područja, a aplikacija te vraća na teme na kojima griješiš.",
 		"gaugeLabel": "SPREMNOST",
 		"gaugeValue": "{value}%",
 		"gaugeAria": "Spremnost za ispit {value} posto",
