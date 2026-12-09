@@ -1,0 +1,35 @@
+{
+	"course": "Das Boot fährt Kurs 090° (nach Osten).",
+	"rule": "Der Wind wird nach der Richtung benannt, aus der er weht, die Strömung nach der Richtung, in die sie setzt. Der rote Pfeil zeigt, wohin es dich schiebt.",
+	"titles": {
+		"wind": "Wind",
+		"current": "Strömung"
+	},
+	"names": {
+		"wind": {
+			"N": "Nordwind",
+			"E": "Ostwind",
+			"S": "Südwind",
+			"W": "Westwind"
+		},
+		"current": {
+			"N": "Nordströmung",
+			"E": "Ostströmung",
+			"S": "Südströmung",
+			"W": "Westströmung"
+		}
+	},
+	"origin": {
+		"wind": "Er kommt {from, select, N {aus Norden} E {aus Osten} S {aus Süden} other {aus Westen}} und weht {to, select, N {nach Norden} E {nach Osten} S {nach Süden} other {nach Westen}}.",
+		"current": "Sie setzt {to, select, N {nach Norden} E {nach Osten} S {nach Süden} other {nach Westen}}."
+	},
+	"effect": {
+		"bow": "Von vorn bremst dich das ab.",
+		"stern": "Von hinten schiebt dich das an.",
+		"side": "Von der Seite versetzt dich das {to, select, N {nach Norden} E {nach Osten} S {nach Süden} other {nach Westen}}."
+	},
+	"nameLead": "{name}: ",
+	"panelLabel": "{name}. {origin} Das Boot fährt nach Osten. {effect}",
+	"hiddenPanelLabel": "{kind, select, wind {Wind} other {Strömung}} und ein Boot, das nach Osten fährt",
+	"directionLabel": "Richtung: {kind, select, wind {Wind} other {Strömung}}"
+}

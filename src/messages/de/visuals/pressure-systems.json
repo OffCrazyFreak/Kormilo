@@ -1,0 +1,46 @@
+{
+	"systemGroup": "Drucksystem",
+	"systems": {
+		"anticiklona": {
+			"letter": "H",
+			"option": "Hochdruckgebiet (H)",
+			"title": "Hochdruckgebiet: hoher Luftdruck",
+			"summary": "Dreht sich im Uhrzeigersinn (Nordhalbkugel). Wetter: meist schönes Wetter.",
+			"flow": "Die Luft strömt vom Hochdruck nach außen, deshalb gehen die Pfeile vom Mittelpunkt aus."
+		},
+		"ciklona": {
+			"letter": "T",
+			"option": "Tiefdruckgebiet (T)",
+			"title": "Tiefdruckgebiet: niedriger Luftdruck",
+			"summary": "Dreht sich gegen den Uhrzeigersinn (Nordhalbkugel). Wetter: Wolken, Regen, Wind.",
+			"flow": "Die Luft strömt zum Tiefdruck hin, deshalb winden sich die Pfeile zum Mittelpunkt."
+		}
+	},
+	"map": {
+		"hiddenLabel": "Druckkarte der Nordhalbkugel: Mittelpunkt {letter} mit kreisförmigen Isobaren",
+		"label": "Druckkarte der Nordhalbkugel: {system, select, anticiklona {Hochdruckgebiet (H), die Windpfeile kreisen im Uhrzeigersinn und gehen vom Mittelpunkt weg} other {Tiefdruckgebiet (T), die Windpfeile kreisen gegen den Uhrzeigersinn und gehen zum Mittelpunkt hin}}",
+		"north": "N",
+		"hemisphere": "Nordhalbkugel"
+	},
+	"trendGroup": "Druckverlauf",
+	"trends": {
+		"raste": {
+			"label": "Druck steigt",
+			"text": "Ein Hochdruckgebiet nähert sich: meist schönes Wetter."
+		},
+		"pada": {
+			"label": "Druck fällt",
+			"text": "Ein Tiefdruckgebiet nähert sich: Wolken, Regen, Wind."
+		},
+		"nagli": {
+			"label": "Rascher Fall",
+			"text": "Das Wetter wird schlechter, starker Wind. Je schneller der Druck fällt, desto näher und stärker."
+		}
+	},
+	"trendNote": "Die Zeichnung ist nur ein grober Anhaltspunkt, ohne genaue Werte. Achte darauf, wie sich der Druck ändert, nicht wie hoch er ist: Lies das Barometer alle paar Stunden ab und notiere es.",
+	"chart": {
+		"label": "Kurve des Luftdrucks über mehrere Stunden, Barometerablesungen: {trend, select, raste {der Druck steigt allmählich} pada {der Druck fällt allmählich} other {der Druck ist zuerst fast gleichbleibend und fällt dann plötzlich}}",
+		"pressure": "Druck",
+		"hours": "Std."
+	}
+}

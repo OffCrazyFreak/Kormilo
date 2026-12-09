@@ -1,0 +1,82 @@
+{
+	"modeLabel": "Motorart",
+	"modes": {
+		"four-stroke": "Viertakt-Benziner",
+		"two-stroke": "Zweitakt",
+		"diesel": "Diesel"
+	},
+	"strokeNames": {
+		"intake": "Ansaugen",
+		"compression": "Verdichten",
+		"power": "Arbeiten (Expansion)",
+		"exhaust": "Ausstoßen",
+		"twoStrokeCompression": "1. Takt: Ladungswechsel und Verdichtung",
+		"twoStrokePower": "2. Takt: Verbrennung und Expansion"
+	},
+	"strokeTexts": {
+		"petrolIntake": "Der Kolben geht nach unten, das Einlassventil ist offen und ein Gemisch aus Kraftstoff und Luft strömt in den Zylinder.",
+		"petrolCompression": "Der Kolben geht nach oben, beide Ventile sind geschlossen und das Gemisch wird verdichtet.",
+		"petrolPower": "Die Zündkerze zündet das Gemisch, die Gase dehnen sich aus und drücken den Kolben nach unten. Nur dieser Takt leistet Arbeit.",
+		"exhaust": "Der Kolben geht nach oben, das Auslassventil ist offen und die verbrannten Gase strömen aus.",
+		"dieselIntake": "Der Kolben geht nach unten und saugt nur Luft an. Ein Diesel hat weder Vergaser noch Zündkerze.",
+		"dieselCompression": "Der Kolben verdichtet die Luft so stark, dass sie sich auf etwa 700 °C erhitzt.",
+		"dieselPower": "Die Einspritzdüse spritzt Kraftstoff in die heiße Luft, der Kraftstoff entzündet sich von selbst und drückt den Kolben nach unten.",
+		"twoStrokeCompression": "Der Kolben geht nach oben. Über ihm wird das Gemisch verdichtet, unter ihm strömt neues Gemisch ins Kurbelgehäuse.",
+		"twoStrokePower": "Die Zündkerze zündet das Gemisch und der Kolben geht nach unten. Am unteren Ende öffnen sich die Kanäle: Die verbrannten Gase strömen aus und neues Gemisch strömt aus dem Kurbelgehäuse ein. Es gibt keine Ventile."
+	},
+	"strokeLabel": "{name}: {text}",
+	"cylinderLabel": "Schnitt durch den Zylinder; der Pfeil zeigt, wohin sich der Kolben bewegt.",
+	"reveal": "Zeig, welcher Takt es ist",
+	"twoStrokeNote": "Zwei Takte in einer Umdrehung der Kurbelwelle.",
+	"fourStrokeNote": "Vier Takte in zwei Umdrehungen der Kurbelwelle.",
+	"cylinder": {
+		"intake": "Einlass",
+		"exhaust": "Auslass",
+		"injector": "Injektor",
+		"sparkPlug": "Zündkerze"
+	},
+	"panel": {
+		"situationLabel": "Situation",
+		"footnote": "Der grüne Bereich ist nach den Angaben des Herstellers normal. Die genauen Werte hängen vom Motor ab. Für die Prüfung ist es nützlich zu wissen, was welches Instrument anzeigt und was eine plötzliche Änderung bedeutet.",
+		"gaugeState": "{name}: {state, select, normal {im Normalbereich} other {außerhalb des Normalbereichs}}"
+	},
+	"gauges": {
+		"oil": {
+			"name": "Öldruck (Manometer)",
+			"unit": "bar"
+		},
+		"temperature": {
+			"name": "Temperatur (Thermometer)",
+			"unit": "°C"
+		},
+		"rpm": {
+			"name": "Drehzahlmesser",
+			"unit": "U/min"
+		},
+		"voltage": {
+			"name": "Spannung (Voltmeter)",
+			"unit": "V"
+		},
+		"fuel": {
+			"name": "Kraftstoff (Anzeige)"
+		}
+	},
+	"situations": {
+		"normal": {
+			"label": "Alles normal",
+			"text": "Alle Zeiger stehen im grünen Bereich. Du überwachst den Motor auch mit dem Gehör, mit den Augen (Rauch, Kühlwasser-Kontrollstrahl) und mit der Hand am austretenden Wasser."
+		},
+		"overheating": {
+			"label": "Überhitzung",
+			"text": "Die Temperatur steigt. Nimm das Gas auf Standgas zurück und sieh dir den Kühlwasser-Kontrollstrahl an. Kommt kein Wasser, stelle den Motor ab und prüfe den Seewassereinlass und den Impeller."
+		},
+		"oil-pressure": {
+			"label": "Öldruckabfall",
+			"text": "Plötzlicher Abfall des Öldrucks: Stelle den Motor sofort ab, sonst kann er beschädigt werden. Prüfe den Ölstand mit dem Ölmessstab."
+		},
+		"charging": {
+			"label": "Spannung fällt",
+			"text": "Die Batterie wird nicht geladen. Spare Strom (du brauchst das UKW-Funkgerät, um Hilfe zu rufen) und prüfe, sobald es sicher ist, die Anschlüsse und den Riemen."
+		}
+	}
+}

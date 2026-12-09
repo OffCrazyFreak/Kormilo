@@ -1,0 +1,90 @@
+{
+	"title": "Fortschritt",
+	"subtitle": "Kategorie {level}. Prüfungsreife, Trefferquote, Lerntage und Abzeichen.",
+	"empty": "Hier sammelt sich alles, was du löst. Beginne mit der <link>Lektion So kommst du zum Befähigungsnachweis</link> oder beantworte ein paar Fragen in der Übung.",
+	"loading": "Dein Fortschritt wird geladen",
+	"readiness": {
+		"title": "Prüfungsreife",
+		"weakest": "Am schwächsten: <accent>{subject}</accent>",
+		"practiseWeakest": "Das Schwächste üben"
+	},
+	"stats": {
+		"title": "Abdeckung und Trefferquote",
+		"seenQuestions": "Gesehene Fragen",
+		"recentAccuracy": "Richtig, letzte 20",
+		"noAccuracy": "Noch nichts",
+		"answers": "Antworten",
+		"lessonsDone": "Lektionen fertig",
+		"percent": "{value} %",
+		"lessonsValue": "{done} von {total}"
+	},
+	"studyDays": {
+		"title": "Lerntage",
+		"passedTitle": "Prüfung bestanden",
+		"thisWeek": "{count} der letzten 7 Tage",
+		"run": "{count, plural, one {{count} Tag} other {{count} Tage}} in Folge.",
+		"total": "Insgesamt {count, plural, one {{count} Tag} other {{count} Tage}}. Ein Tag zählt mit 5 Fragen oder einer Lektion.",
+		"congratulations": "Glückwunsch! Die Prüfung ist am {date} als bestanden markiert. Lerntage zählen wir nicht mehr, und Lektionen und Übung bleiben dir zum Wiederholen.",
+		"passedSwitch": "Prüfung bestanden",
+		"passedSwitchHint": "Beendet die Erfassung der Lerntage."
+	},
+	"exams": {
+		"title": "Probeprüfungen",
+		"passedCount": "{passed} von {total} bestanden",
+		"latest": "Letzte am {date}: {result, select, passed {bestanden} other {nicht bestanden}}, {score} von {total}",
+		"empty": "Noch keine abgegebene Probeprüfung. Wenn du eine abgibst, siehst du hier, wie es dir geht.",
+		"history": "Prüfungsverlauf",
+		"start": "Probeprüfung machen"
+	},
+	"localOnly": {
+		"title": "Der Fortschritt ist nur in diesem Browser",
+		"description": "Wenn du die Browserdaten löschst, ist er weg. Die Anmeldung mit Google speichert ihn in deinem Konto und überträgt ihn auf ein anderes Gerät, und was du schon gelöst hast, bleibt erhalten. Das ist kostenlos und bleibt es."
+	},
+	"badgeSection": {
+		"title": "Abzeichen",
+		"count": "{count} von {total}",
+		"description": "Jedes Abzeichen steht für etwas, das du weißt oder geschafft hast."
+	},
+	"badgeMedal": {
+		"earnedOn": "Erhalten am {date}",
+		"notEarned": "Noch nicht erhalten"
+	},
+	"celebration": {
+		"heading": "{count, plural, =1 {Neues Abzeichen} one {# neues Abzeichen} other {# neue Abzeichen}}",
+		"dismiss": "Hinweis zum Abzeichen schließen"
+	},
+	"badges": {
+		"uvod-gotov": {
+			"title": "Einführung fertig",
+			"description": "Die Lektion So kommst du zum Befähigungsnachweis ist gelesen."
+		},
+		"prvo-podrucje": {
+			"title": "Erstes Gebiet",
+			"description": "Alle Lektionen eines Gebiets sind fertig."
+		},
+		"sto-pitanja": {
+			"title": "Hundert Antworten",
+			"description": "Du hast 100 Fragen beantwortet."
+		},
+		"serija-20": {
+			"title": "Serie von 20",
+			"description": "Du hast 20 richtige erste Antworten in Folge."
+		},
+		"tjedan-ucenja": {
+			"title": "Du lernst regelmäßig",
+			"description": "Du hast 7 Lerntage innerhalb von zwei Wochen."
+		},
+		"svi-predmeti-80": {
+			"title": "80 % in jedem Fach",
+			"description": "In jedem Prüfungsfach hast du mindestens 80 % richtig."
+		},
+		"prvi-polozen-ispit": {
+			"title": "Erste bestandene Probeprüfung",
+			"description": "Eine Probeprüfung ist bestanden."
+		},
+		"sve-lekcije": {
+			"title": "Alle Lektionen",
+			"description": "Alle Lektionen für deine Kategorie sind fertig."
+		}
+	}
+}

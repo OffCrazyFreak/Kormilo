@@ -1,0 +1,25 @@
+{
+	"knots": "{value} kn",
+	"currentFrom": "Strömung kommt",
+	"sides": {
+		"pramac": "Von vorn",
+		"krma": "Von achtern",
+		"bok": "Von Steuerbord"
+	},
+	"logSlider": "Logge (Fahrt durchs Wasser)",
+	"currentSlider": "Strömung",
+	"logNote": "Die Logge sieht die Strömung nicht, das GPS schon. Für die Ankunftszeit rechne mit der Fahrt über Grund.",
+	"summary": {
+		"pramac": "Strömung von vorn wird abgezogen: {log} - {current} = {ground} über Grund.",
+		"krma": "Strömung von achtern wird addiert: {log} + {current} = {ground} über Grund.",
+		"bok": "Strömung von der Seite versetzt dich seitwärts: Der Bug zeigt nach vorn, aber das Boot bewegt sich schräg."
+	},
+	"figure": {
+		"hiddenLabel": "Boot von oben, Bug oben. Logge durchs Wasser {log}, Strömung {side, select, pramac {von vorn} krma {von achtern} other {von Steuerbord}} {current}.",
+		"driftLabel": "Boot von oben, Bug oben. Logge durchs Wasser {log}, Strömung {side, select, pramac {von vorn} krma {von achtern} other {von Steuerbord}} {current}, die Strömung versetzt das Boot seitwärts.",
+		"groundLabel": "Boot von oben, Bug oben. Logge durchs Wasser {log}, Strömung {side, select, pramac {von vorn} krma {von achtern} other {von Steuerbord}} {current}, GPS über Grund {ground}.",
+		"log": "Logge, im Wasser",
+		"current": "Strömung",
+		"ground": "GPS, über Grund"
+	}
+}

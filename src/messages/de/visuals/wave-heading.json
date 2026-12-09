@@ -1,0 +1,32 @@
+{
+	"sourceLabel": "Woher die Welle kommt",
+	"play": "Wellen starten",
+	"pause": "Wellen anhalten",
+	"hiddenLabel": "Boot von oben und Wellen, die vom oberen Bildrand kommen",
+	"sceneLabel": "{name}: Boot von oben, Wellen kommen vom oberen Bildrand",
+	"cases": {
+		"bow": {
+			"name": "Welle voraus",
+			"title": "Bug zur Welle, in kleinem Winkel",
+			"text": "Nimm Welle und Wind auf den Bug, etwa bis 30 Grad links oder rechts vom Bug. Stelle die Geschwindigkeit so ein, dass der Bug nicht heftig in jede Welle schlägt."
+		},
+		"beam": {
+			"name": "Seitenwelle",
+			"title": "Eine Welle von der Seite ist am gefährlichsten",
+			"text": "Eine seitliche Welle neigt und kentert ein kleines Boot am leichtesten."
+		},
+		"stern": {
+			"name": "Welle achtern",
+			"title": "Die Welle kommt von achtern",
+			"text": "Pass auf, dass sie dich nicht quer zur Welle dreht."
+		}
+	},
+	"verdicts": {
+		"good": "So nimmst du Wellen",
+		"bad": "Vermeide das"
+	},
+	"scene": {
+		"wedge": "etwa bis 30° auf jeder Seite",
+		"wave": "Welle"
+	}
+}

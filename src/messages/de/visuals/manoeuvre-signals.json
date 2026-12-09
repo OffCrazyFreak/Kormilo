@@ -1,0 +1,49 @@
+{
+	"askHeading": "Das Fahrzeug hinten fragt",
+	"askLabel": "Signal des Fahrzeugs hinten",
+	"replyHeading": "Das Fahrzeug voraus antwortet",
+	"replyLabel": "Antwort des Fahrzeugs voraus",
+	"astern": "Hinten",
+	"ahead": "Voraus",
+	"marksNote": "Ein Strich ist ein langes Signal (4 bis 6 Sekunden), ein Punkt ein kurzes (etwa 1 Sekunde).",
+	"silence": "Stille",
+	"marks": {
+		"long": "lang",
+		"short": "kurz"
+	},
+	"ask": {
+		"starboard": {
+			"button": "2 lang und 1 kurz",
+			"meaning": "Ich möchte dich an deiner Steuerbordseite (desni bok) überholen."
+		},
+		"port": {
+			"button": "2 lang und 2 kurz",
+			"meaning": "Ich möchte dich an deiner Backbordseite (lijevi bok) überholen."
+		}
+	},
+	"replies": {
+		"agree": {
+			"button": "Stimmt zu",
+			"meaning": "Ich bin einverstanden."
+		},
+		"refuse": {
+			"button": "Antwortet nicht",
+			"meaning": "Keine Antwort oder mindestens 5 kurze Töne: Ohne Zustimmung überholst du nicht."
+		}
+	},
+	"scene": {
+		"hiddenLabel": "Enges Fahrwasser: Zwei Fahrzeuge fahren nach oben, eines hinter dem anderen.",
+		"overtakingLabel": "Das Fahrzeug hinten überholt das Fahrzeug voraus an dessen {side, select, starboard {Steuerbordseite} other {Backbordseite}}.",
+		"holdingLabel": "Das Fahrzeug hinten bleibt hinter dem Fahrzeug voraus, weil es keine Zustimmung zum Überholen an dessen {side, select, starboard {Steuerbordseite} other {Backbordseite}} gibt.",
+		"ahead": "Fahrzeug voraus",
+		"astern": "Fahrzeug hinten",
+		"starboardSide": {
+			"first": "dein",
+			"second": "Steuerbord"
+		},
+		"portSide": {
+			"first": "dein",
+			"second": "Backbord"
+		}
+	}
+}

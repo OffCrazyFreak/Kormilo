@@ -1,0 +1,190 @@
+{
+	"shared": {
+		"loading": "Probeprüfung wird geladen"
+	},
+	"start": {
+		"title": "Probeprüfung",
+		"historyLink": "Prüfungsverlauf",
+		"startButton": "Prüfung starten",
+		"startNewButton": "Neue Prüfung starten",
+		"category": {
+			"heading": "Kategorie",
+			"title": "Kategorie {level}",
+			"learning": "Für diese Kategorie lernst du.",
+			"detailA": "Nur Grundlagen der Navigation.",
+			"detailB": "Alle fünf Fächer."
+		},
+		"timer": {
+			"heading": "Zeit",
+			"titles": {
+				"standard": "Standard",
+				"extended": "Verlängert",
+				"none": "Ohne Zeit"
+			},
+			"noneDetail": "Löse in deinem Tempo, die Uhr läuft nicht.",
+			"standardDetail": "{minutes, plural, one {# Minute} other {# Minuten}}, wie in unserer Simulation.",
+			"extendedDetail": "{minutes, plural, one {# Minute} other {# Minuten}}, doppelte Zeit."
+		},
+		"rules": {
+			"heading": "Regeln",
+			"questionsA": "{count, plural, one {# Frage} other {# Fragen}} zu den Grundlagen der Navigation.",
+			"time": "{minutes, plural, one {# Minute} other {# Minuten}}, wenn du nichts anderes wählst.",
+			"passA": "Du bestehst mit {percent} % richtigen Antworten, das sind {needed} von {total}.",
+			"questionsB": "{total, plural, one {# Frage} other {# Fragen}}, {perSubject} aus jedem der {subjects} Fächer, Fach für Fach.",
+			"passB": "Ein Fach bestehst du mit {needed} von {total} richtigen Antworten, die Prüfung nur, wenn du alle Fächer bestehst.",
+			"firstAidExempt": "Du hast einen Führerschein, deshalb fragen wir Erste Hilfe nicht ab, wie auch in der echten Prüfung.",
+			"navigation": "Du kannst zu jeder Frage zurückgehen, sie für später markieren und die Prüfung vor Ablauf der Zeit abgeben.",
+			"simulationNote": "Die echte Prüfung ist mündlich, vor einer dreiköpfigen Prüfungskommission, und jedes Fach wird einzeln bewertet. Eine offizielle Liste oder Fragenzahl gibt es nicht, deshalb ist das hier unsere Simulation."
+		},
+		"practiceHint": {
+			"recommended": "Empfohlen, wenn deine Trefferquote in der Übung {percent} % übersteigt.",
+			"reached": "Du liegst bei {percent} %, du kannst loslegen.",
+			"current": "Gerade sind es {percent} %."
+		},
+		"resume": {
+			"eyebrow": "PRÜFUNG LÄUFT · KATEGORIE {level}",
+			"timeUpTitle": "Die Zeit ist abgelaufen",
+			"waitingTitle": "Deine Prüfung wartet",
+			"answered": "{answered} von {total} beantwortet",
+			"timeLeft": "Noch {time}",
+			"viewResult": "Ergebnis ansehen",
+			"continue": "Prüfung fortsetzen",
+			"timeUpNote": "Wenn du neu beginnst, wird diese Prüfung abgegeben und bleibt im Verlauf.",
+			"discardNote": "Wenn du neu beginnst, wird diese Prüfung gelöscht."
+		},
+		"newExamDialog": {
+			"title": "Neue Prüfung beginnen?",
+			"description": "Du hast eine laufende Prüfung, {answered} von {total} sind beantwortet. Wenn du neu beginnst, wird diese Prüfung gelöscht.",
+			"keep": "Alte Prüfung behalten",
+			"confirm": "Neu beginnen"
+		}
+	},
+	"runner": {
+		"backToStart": "Zur Probeprüfung",
+		"missing": {
+			"title": "Diese Prüfung gibt es nicht",
+			"description": "Eine laufende Prüfung wird nur in diesem Browser gespeichert. Vielleicht wurde sie auf einem anderen Gerät begonnen oder durch eine neue Prüfung ersetzt."
+		},
+		"outdated": {
+			"title": "Diese Prüfung kann nicht mehr fortgesetzt werden",
+			"description": "Wir haben die Fragen inzwischen geändert, deshalb ist diese Prüfung nicht mehr vollständig. Brich sie ab und starte eine neue.",
+			"discard": "Abbrechen"
+		},
+		"topBar": {
+			"exit": "Prüfung verlassen, die Antworten bleiben gespeichert",
+			"flag": "Frage für später markieren"
+		},
+		"clock": {
+			"noLimit": "Ohne Zeit",
+			"label": "Verbleibende Zeit",
+			"minutesLeft": "{count, plural, =1 {Noch eine Minute.} other {Noch # Minuten.}}"
+		},
+		"subjectHeader": {
+			"position": "FACH {number} VON {count}",
+			"single": "EIN FACH",
+			"question": "Frage {number} von {count}"
+		},
+		"actionBar": {
+			"previous": "Zurück",
+			"gridLabel": "Übersicht aller Fragen",
+			"grid": "Übersicht",
+			"submit": "Abgeben",
+			"next": "Weiter"
+		},
+		"grid": {
+			"title": "Übersicht",
+			"description": "Tippe auf eine Nummer, um die Frage zu öffnen.",
+			"answered": "Beantwortet",
+			"unanswered": "Unbeantwortet",
+			"flagged": "Markiert",
+			"cellLabel": "Frage {number}, {answered, select, yes {beantwortet} other {unbeantwortet}}{flagged, select, yes {, markiert} other {}}",
+			"submit": "Prüfung abgeben"
+		},
+		"submitDialog": {
+			"title": "Prüfung abgeben?",
+			"answered": "{answered} von {total} beantwortet.",
+			"unanswered": "{unanswered, plural, one {# Frage ist} other {# Fragen sind}} unbeantwortet. Eine unbeantwortete Frage zählt als falsch.",
+			"flagged": "{flagged, plural, one {# Frage ist markiert} other {# Fragen sind markiert}}. Eine unbeantwortete Frage zählt als falsch.",
+			"unansweredAndFlagged": "{unanswered, plural, one {# Frage ist} other {# Fragen sind}} unbeantwortet, und {flagged, plural, one {# Frage ist markiert} other {# Fragen sind markiert}}. Eine unbeantwortete Frage zählt als falsch.",
+			"final": "Nach dem Abgeben kannst du die Antworten nicht mehr ändern.",
+			"cancel": "Prüfung fortsetzen",
+			"confirm": "Prüfung abgeben"
+		}
+	},
+	"result": {
+		"running": {
+			"title": "Diese Prüfung läuft noch",
+			"description": "Das Ergebnis bekommst du, wenn du die Prüfung abgibst.",
+			"continue": "Prüfung fortsetzen"
+		},
+		"missing": {
+			"title": "Dieses Ergebnis gibt es nicht",
+			"descriptionSignedIn": "Ein Ergebnis von einem anderen Gerät kommt an, sobald dein Fortschritt mit dem Konto abgeglichen ist.",
+			"descriptionSignedOut": "Ergebnisse werden nur in diesem Browser gespeichert.",
+			"back": "Zur Probeprüfung"
+		},
+		"actions": {
+			"reviewMistakes": "Fehler ansehen",
+			"reviewAll": "Fragen ansehen",
+			"practice": "Zur Übung",
+			"newExam": "Neue Prüfung",
+			"history": "Prüfungsverlauf"
+		},
+		"subjects": {
+			"heading": "Nach Fächern",
+			"allPassed": "Alle erfüllt",
+			"failedCount": "Nicht erfüllt: {failed} von {total}",
+			"requirementA": "Nötig: {percent} %",
+			"requirementB": "Nötig: {needed} von {total}",
+			"passed": "Erfüllt",
+			"failed": "Nicht erfüllt"
+		},
+		"simulationNote": "Die echte Prüfung ist mündlich, vor einer dreiköpfigen Prüfungskommission, und jedes Fach wird einzeln bewertet. Eine offizielle Liste oder Fragenzahl gibt es nicht, deshalb ist das hier unsere Simulation.",
+		"verdict": {
+			"eyebrow": "PROTOKOLL DER PROBEPRÜFUNG · KATEGORIE {level}",
+			"date": "{date} um {time} Uhr",
+			"dateWithDuration": "{date} um {time} Uhr, Dauer {minutes} min",
+			"passed": "BESTANDEN",
+			"failed": "NICHT BESTANDEN",
+			"correctAnswers": "richtige Antworten",
+			"passedA": "Die Probeprüfung ist bestanden. Wiederhole die Simulation vor der echten Prüfung noch ein paar Mal.",
+			"passedB": "Alle Fächer sind erfüllt. Wiederhole die Simulation vor der echten Prüfung noch ein paar Mal.",
+			"failedA": "Zum Bestehen brauchst du {percent} % richtige Antworten. Sieh dir die Fehler an und übe.",
+			"failedB": "Zum Bestehen musst du jedes Fach erfüllen. Sieh dir an, welche dich aufgehalten haben.",
+			"timeUp": "Die Zeit ist abgelaufen."
+		},
+		"review": {
+			"back": "Ergebnis",
+			"title": "Prüfung ansehen",
+			"tabsLabel": "Was angezeigt wird",
+			"mistakesTab": "Fehler ({count})",
+			"allTab": "Alle Fragen ({count})",
+			"noMistakes": "Keine Fehler. Jede Frage ist richtig.",
+			"questionNumber": "FRAGE {number}",
+			"status": {
+				"correct": "Richtig",
+				"wrong": "Falsch",
+				"empty": "Unbeantwortet"
+			}
+		}
+	},
+	"history": {
+		"back": "Probeprüfung",
+		"title": "Prüfungsverlauf",
+		"empty": "Noch keine abgegebene Probeprüfung. Wenn du eine abgibst, siehst du hier das Datum, das Ergebnis nach Fächern und wie du vorankommst.",
+		"firstExam": "Erste Prüfung machen",
+		"passedCount": "{passed} von {total} bestanden.",
+		"savedAccount": "Auch in deinem Konto gespeichert.",
+		"savedBrowser": "Nur in diesem Browser gespeichert.",
+		"passed": "Bestanden",
+		"failed": "Nicht bestanden",
+		"subjectsLabel": "Nach Fächern",
+		"subjectStatus": "{subject}, {passed, select, yes {erfüllt} other {nicht erfüllt}}:",
+		"trend": {
+			"heading": "Entwicklung",
+			"range": "Die letzten {count}, ältere links",
+			"percent": "{value} %",
+			"summary": "Trefferquote von älter zu neuer: {values}."
+		}
+	}
+}

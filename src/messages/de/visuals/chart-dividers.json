@@ -1,0 +1,29 @@
+{
+	"stepCount": "SCHRITT {step} VON {total}",
+	"back": "Zurück",
+	"next": "Weiter",
+	"repeat": "Wiederholen",
+	"scaleNote": "Die Entfernung misst du immer an der Breitenskala am linken oder rechten Kartenrand, nie an der Längenskala: Eine Längenminute ist kürzer als eine Seemeile.",
+	"steps": {
+		"0": {
+			"title": "Zwei Punkte auf der Karte",
+			"text": "Du willst wissen, wie weit es von Punkt A bis Punkt B ist. Die Entfernung misst du mit dem Stechzirkel, nicht mit dem Lineal."
+		},
+		"1": {
+			"title": "Öffne den Stechzirkel",
+			"text": "Setze eine Spitze auf A und die andere auf B. Ab jetzt änderst du den Abstand zwischen den Spitzen nicht mehr."
+		},
+		"2": {
+			"title": "Auf die Breitenskala übertragen",
+			"text": "Hebe den Zirkel ab, ohne den Abstand zu ändern, und übertrage ihn auf die Breitenskala am linken Kartenrand, etwa auf Höhe der Route."
+		},
+		"3": {
+			"title": "Die Meilen ablesen",
+			"text": "Der Abstand der Spitzen auf der Breitenskala beträgt 10 Minuten. Eine Breitenminute ist eine Seemeile, also liegen A und B 10 NM auseinander."
+		}
+	},
+	"figure": {
+		"label": "Karte mit Breiten- und Längenskala und ein Stechzirkel, der die Entfernung von der Route auf die Breitenskala überträgt",
+		"reading": "10 Minuten = 10 NM"
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"hiddenLabel": "Von oben: oben die Küste, darunter im Meer drei Abstandslinien zur Küste und ein Boot",
+	"sceneLabel": "Von oben: Ein Fahrzeug von {length} m hält mindestens {distance} m Abstand zur Küste, bis {zone} m von der Küste fährt es höchstens {limit} kn, und es geht nur weiter als {zone} m in Gleitfahrt",
+	"heading": "Fahrzeug {size, select, long {30 m und länger} medium {15 m und länger, aber kürzer als 30 m} other {kürzer als 15 m}}: mindestens {distance} m von der Küste",
+	"speedRule": "Bis {zone} m von der Küste höchstens {limit} kn, wenn nichts anderes vorgeschrieben ist (Art. 50 Abs. 1).",
+	"planingRule": "Gleitfahrt nur weiter als {zone} m, wo sie nicht verboten ist.",
+	"exceptionRule": "Näher heran darfst du nur, um in einen Hafen ein- oder aus ihm auszulaufen, zum Ankern oder Anlegen oder wenn es die Form des Fahrwassers verlangt, und dann so langsam, dass du schnell abdrehen oder stoppen kannst.",
+	"footnote": "Alles wird von der Küste aus gemessen. Absperrungen von Badebereichen, Ankern und Festmachen haben andere Abstände, siehe Tabelle und Lektionstext. Das Boot in der Zeichnung ist nicht maßstabsgetreu. Quelle: Pravilnik o sigurnosti pomorske plovidbe (Verordnung über die Sicherheit der Seeschifffahrt), NN 52/25, Änderung NN 40/26.",
+	"lengthSlider": "Länge des Fahrzeugs",
+	"scene": {
+		"minDistance": "mindestens {distance} m von der Küste",
+		"speedZone": "bis {zone} m: höchstens {limit} kn",
+		"planingZone": "Gleitfahrt nur weiter als {zone} m",
+		"shore": "Küste"
+	}
+}

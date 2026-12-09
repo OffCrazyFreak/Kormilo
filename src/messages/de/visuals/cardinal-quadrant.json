@@ -1,0 +1,26 @@
+{
+	"intro": "Zieh das Boot um die Gefahr oder wähle einen Quadranten. Ein Kardinalzeichen (kardinalna oznaka) steht im Quadranten mit sicherem Wasser, und du passierst es auf der Seite, nach der es benannt ist.",
+	"quadrantGroup": "Quadrant",
+	"markSummary": "{color}; {topmark}.",
+	"flashNote": "Die Blitze entsprechen den Zahlen auf dem Zifferblatt: Osten 3, Süden 6 und ein langer, Westen 9, und Norden leuchtet ohne Unterbrechung.",
+	"chartLabel": "Quadranten um eine Gefahr. Das Boot ist im Quadranten {quadrant}.",
+	"hazard": "Gefahr",
+	"quiz": {
+		"identifyPrompt": "Welches Kardinalzeichen ist das?",
+		"passPrompt": "Vor dem Bug liegt die {quadrant, select, N {Nordtonne (N)} E {Osttonne (E)} S {Südtonne (S)} other {Westtonne (W)}}, ein Kardinalzeichen. Auf welcher Seite passierst du sie?",
+		"names": {
+			"N": "Nordtonne (N)",
+			"E": "Osttonne (E)",
+			"S": "Südtonne (S)",
+			"W": "Westtonne (W)"
+		},
+		"passChoice": "{quadrant, select, N {Ich fahre nördlich an ihr vorbei} E {Ich fahre östlich an ihr vorbei} S {Ich fahre südlich an ihr vorbei} other {Ich fahre westlich an ihr vorbei}}",
+		"explanation": "{color}, Topzeichen: {topmark}. Die Spitzen der Kegel zeigen dorthin, wo die schwarze Farbe ist. {pass}"
+	},
+	"compass": {
+		"northWest": "NW",
+		"northEast": "NE",
+		"southWest": "SW",
+		"southEast": "SE"
+	}
+}
