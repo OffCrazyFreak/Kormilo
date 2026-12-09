@@ -13,7 +13,9 @@ eInstruktor installs to the home screen or desktop and keeps working without sig
 
 vite-plugin-pwa 2.0 skips building the worker with TanStack Start: it reads its output folder from the last Vite config it saw, which is the server build, and treats that as a server build. `vite.config.ts` therefore sets `outDir: "dist/client"` and a small plugin, `build-service-worker`, calls the plugin's `generateSW()` after the client build. Check `dist/client/sw.js` and its "precache N entries" line after a build when you change the plugin or Vite.
 
-The worker precaches the hashed files in `assets/` and the favicons (about 2.8 MB, fetched in the background on the first visit), plus `/offline`, which is server rendered, so it is listed as an extra entry and fetched when the worker installs.
+The worker precaches the hashed files in `assets/` and the favicons (about 2.8 MB, fetched in the background on the first visit), plus the offline page of every language (`/offline`, `/en/offline`, `/de/offline`), which is server rendered, so each is listed as an extra entry and fetched when the worker installs. The catch handler serves the offline page of the failed address's language.
+
+Each language links its own manifest from the page head (`manifestHref`): `manifest.webmanifest` for Croatian, `manifest-en.webmanifest` and `manifest-de.webmanifest` written at build time by `localizedManifests` in `vite.config.ts` from the same base, with the same `id` and `scope` and its own `lang`, name, description, `start_url` and shortcuts. iOS ignores the manifest language, and an installed app keeps the language it was installed from.
 
 ## What the worker does
 

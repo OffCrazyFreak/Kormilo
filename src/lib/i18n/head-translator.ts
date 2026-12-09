@@ -14,7 +14,7 @@ interface IRootData {
 	messages: Messages;
 }
 
-/** The translator for a route's `head()`, which runs outside React, in the language of the page. The router runs a child route's head only after the root loader succeeded, so its data is there. */
+/** The translator for a route's `head()`, which runs outside React, in the language of the page; `locale` names that language for the links and tags that depend on it. The router runs a child route's head only after the root loader succeeded, so its data is there. */
 export default function headTranslator<
 	Namespace extends NamespaceKeys<Messages, NestedKeyOf<Messages>>,
 >(
@@ -24,5 +24,7 @@ export default function headTranslator<
 	const root = matches.find((match) => match.routeId === rootRouteId);
 	const { locale, messages } = root?.loaderData as IRootData;
 
-	return createTranslator({ locale, messages, namespace });
+	return Object.assign(createTranslator({ locale, messages, namespace }), {
+		locale,
+	});
 }

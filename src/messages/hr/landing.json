@@ -99,16 +99,13 @@
 		"gaugeAria": "Spremnost za ispit {value} posto",
 		"badges": {
 			"introDone": {
-				"name": "Uvod gotov",
-				"detail": "Prva svladana lekcija."
+				"name": "Uvod gotov"
 			},
 			"firstMockExam": {
-				"name": "Prvi probni ispit",
-				"detail": "Prva simulacija je predana."
+				"name": "Prvi probni ispit"
 			},
 			"allAreas": {
-				"name": "Sva područja",
-				"detail": "Otvorena su ti sva područja gradiva."
+				"name": "Sva područja"
 			}
 		}
 	},
@@ -121,16 +118,13 @@
 		"approximateRange": "cca {from} do {to} EUR",
 		"costs": {
 			"examA": {
-				"label": "Ispit A",
-				"note": "okvirno"
+				"label": "Ispit A"
 			},
 			"examB": {
-				"label": "Ispit B",
-				"note": "okvirno"
+				"label": "Ispit B"
 			},
 			"course": {
-				"label": "Tečaj (nije obavezan)",
-				"note": "ako nemaš iskustva"
+				"label": "Tečaj (nije obavezan)"
 			}
 		},
 		"harbours": {

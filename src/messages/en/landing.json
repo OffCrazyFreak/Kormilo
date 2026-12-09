@@ -99,16 +99,13 @@
 		"gaugeAria": "Exam readiness {value} percent",
 		"badges": {
 			"introDone": {
-				"name": "Intro done",
-				"detail": "First lesson mastered."
+				"name": "Intro done"
 			},
 			"firstMockExam": {
-				"name": "First mock exam",
-				"detail": "First simulation submitted."
+				"name": "First mock exam"
 			},
 			"allAreas": {
-				"name": "All areas",
-				"detail": "All areas of the material are open to you."
+				"name": "All areas"
 			}
 		}
 	},
@@ -121,16 +118,13 @@
 		"approximateRange": "approx. {from} to {to} EUR",
 		"costs": {
 			"examA": {
-				"label": "Exam A",
-				"note": "approximate"
+				"label": "Exam A"
 			},
 			"examB": {
-				"label": "Exam B",
-				"note": "approximate"
+				"label": "Exam B"
 			},
 			"course": {
-				"label": "Course (not compulsory)",
-				"note": "if you have no experience"
+				"label": "Course (not compulsory)"
 			}
 		},
 		"harbours": {

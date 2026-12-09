@@ -1,7 +1,11 @@
+import type { Locale } from "@/lib/i18n/locales";
+
 /** Every event the app can measure, with the only properties it may carry: no ids, answers, names or dates that point to a person. */
 export interface IAnalyticsEvents {
 	page_view: {
+		/** The path without the language prefix, so a page counts once whichever language it was read in. */
 		path: string;
+		locale: Locale;
 		referrer_host?: string;
 		device: "mobile" | "desktop";
 	};

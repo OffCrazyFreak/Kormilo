@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { useTranslations } from "use-intl";
 import FloatingDuck from "@/components/custom/layout/floating-duck";
 import FooterWaves from "@/components/custom/layout/footer-waves";
+import LanguageSwitch from "@/components/custom/layout/language-switch";
 import { GithubIcon, type GithubIconHandle } from "@/components/ui/github-icon";
 import {
 	LinkedinIcon,
@@ -30,6 +31,7 @@ export default function Footer() {
 							{t("samples")}
 						</Link>
 					</nav>
+					<LanguageSwitch variant="inline" />
 					<nav aria-label={t("legalNav")} className="flex gap-3">
 						<Link
 							to="/privatnost"

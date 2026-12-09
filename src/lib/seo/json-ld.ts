@@ -1,3 +1,4 @@
+import { type Locale, withLocale } from "@/lib/i18n/locales";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
 
 interface IBreadcrumb {
@@ -18,16 +19,17 @@ function jsonLdScript(data: Record<string, unknown>): IJsonLdScript {
 	};
 }
 
-export function webSiteJsonLd() {
+export function webSiteJsonLd(locale: Locale) {
 	return jsonLdScript({
 		"@context": "https://schema.org",
 		"@type": "WebSite",
 		name: SITE_NAME,
-		url: absoluteUrl("/"),
+		url: absoluteUrl(withLocale("/", locale)),
+		inLanguage: locale,
 	});
 }
 
-export function breadcrumbJsonLd(crumbs: IBreadcrumb[]) {
+export function breadcrumbJsonLd(crumbs: IBreadcrumb[], locale: Locale) {
 	return jsonLdScript({
 		"@context": "https://schema.org",
 		"@type": "BreadcrumbList",
@@ -35,7 +37,7 @@ export function breadcrumbJsonLd(crumbs: IBreadcrumb[]) {
 			"@type": "ListItem",
 			position: index + 1,
 			name: crumb.name,
-			item: absoluteUrl(crumb.path),
+			item: absoluteUrl(withLocale(crumb.path, locale)),
 		})),
 	});
 }

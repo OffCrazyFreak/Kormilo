@@ -48,21 +48,24 @@ export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 			description: loaderData?.summary ?? t("lesson.fallbackDescription"),
 			jsonLd: loaderData
 				? [
-						breadcrumbJsonLd([
-							{ name: t("breadcrumb.learn"), path: "/ucenje" },
-							...(loaderData.areaTitle
-								? [
-										{
-											name: loaderData.areaTitle,
-											path: `/ucenje/${params.area}`,
-										},
-									]
-								: []),
-							{
-								name: loaderData.title,
-								path: `/ucenje/${params.area}/${params.lesson}`,
-							},
-						]),
+						breadcrumbJsonLd(
+							[
+								{ name: t("breadcrumb.learn"), path: "/ucenje" },
+								...(loaderData.areaTitle
+									? [
+											{
+												name: loaderData.areaTitle,
+												path: `/ucenje/${params.area}`,
+											},
+										]
+									: []),
+								{
+									name: loaderData.title,
+									path: `/ucenje/${params.area}/${params.lesson}`,
+								},
+							],
+							t.locale,
+						),
 					]
 				: [],
 		});
