@@ -84,7 +84,7 @@ export default function HomeDashboard({
 			</div>
 
 			<div className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-				<div className="motion-stagger space-y-4">
+				<div className="motion-stagger flex flex-col gap-4">
 					{inLastWeek && (
 						<ExamPlanCard
 							daysLeft={daysLeft}
