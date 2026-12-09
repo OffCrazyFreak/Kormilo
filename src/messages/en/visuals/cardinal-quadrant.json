@@ -1,0 +1,26 @@
+{
+	"intro": "Drag the boat around the danger or choose a quadrant. A cardinal mark stands in the quadrant of safe water, and you pass on the side it is named after.",
+	"quadrantGroup": "Quadrant",
+	"markSummary": "{color}; {topmark}.",
+	"flashNote": "The flashes are like the numbers on a clock face: east 3, south 6 and one long, west 9, and north shows a light without a break.",
+	"chartLabel": "Quadrants around a danger. The boat is in the {quadrant} quadrant.",
+	"hazard": "danger",
+	"quiz": {
+		"identifyPrompt": "Which cardinal mark is this?",
+		"passPrompt": "Ahead of the bow is the {quadrant, select, N {north (N)} E {east (E)} S {south (S)} other {west (W)}} cardinal mark. Which way do you pass it?",
+		"names": {
+			"N": "north (N)",
+			"E": "east (E)",
+			"S": "south (S)",
+			"W": "west (W)"
+		},
+		"passChoice": "{quadrant, select, N {Pass to the north of it} E {Pass to the east of it} S {Pass to the south of it} other {Pass to the west of it}}",
+		"explanation": "{color}, topmark: {topmark}. The points of the cones show where the black is. {pass}"
+	},
+	"compass": {
+		"northWest": "NW",
+		"northEast": "NE",
+		"southWest": "SW",
+		"southEast": "SE"
+	}
+}

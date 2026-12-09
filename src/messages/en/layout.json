@@ -1,0 +1,25 @@
+{
+	"backToTop": "Back to top",
+	"backHome": "Back to home",
+	"errorPage": {
+		"eyebrow": "Error",
+		"title": "Something went wrong",
+		"description": "Try again, and if it happens again, go back to the home page.",
+		"retry": "Try again"
+	},
+	"notFoundTitle": "Page not found",
+	"footer": {
+		"legalNav": "Legal pages",
+		"privacy": "Privacy",
+		"terms": "Terms"
+	},
+	"header": {
+		"nav": {
+			"lessons": "Lessons",
+			"practice": "Practice",
+			"exam": "Exam"
+		},
+		"openMenu": "Open menu",
+		"mobileNav": "Mobile navigation"
+	}
+}

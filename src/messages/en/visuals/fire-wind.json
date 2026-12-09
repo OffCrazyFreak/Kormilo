@@ -1,0 +1,28 @@
+{
+	"hiddenJetLabel": "Flames on the deck and a fire extinguisher",
+	"hiddenPlanLabel": "Boat from above with a fire at the stern, people and the wind direction",
+	"viewGroup": "View",
+	"views": {
+		"wind": "Turn the boat",
+		"jet": "Where to aim"
+	},
+	"planLabel": "Boat from above, bow at an angle of {turn, plural, one {# degree} other {# degrees}}. {smoky, select, yes {The smoke is blowing towards the people.} other {The wind carries the smoke away from the people.}}",
+	"turnLabel": "Turn the boat",
+	"smoky": "The wind blows smoke and flames towards the people.",
+	"clear": "The wind carries smoke and flames away from the people.",
+	"sternNote": "The fire is at the stern. When it is burning at the bow, turn the stern into the wind.",
+	"jetLabels": {
+		"base": "The extinguisher jet goes to the base of the flames",
+		"top": "The extinguisher jet goes to the top of the flames"
+	},
+	"aimGroup": "Where you aim the jet",
+	"aims": {
+		"base": "At the base",
+		"top": "At the top"
+	},
+	"verdicts": {
+		"base": "Aim the jet at the base of the flames.",
+		"top": "Not at the top of the flames."
+	},
+	"wind": "wind blows down"
+}

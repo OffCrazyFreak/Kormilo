@@ -1,0 +1,31 @@
+{
+	"fix": {
+		"figureLabel": "Chart with a coast, a lighthouse and a church tower, and bearing lines crossing at sea",
+		"lighthouse": "lighthouse",
+		"church": "church",
+		"youAreHere": "you are here",
+		"stepCounter": "STEP {current} OF {total}",
+		"steps": {
+			"marks": "The chart shows a lighthouse and a church tower, and from the boat you can see both.",
+			"lighthouse": "At the same moment you measure the bearing (azimut) to the lighthouse: 040°. You draw a line from the lighthouse out to sea, in the opposite direction (220°). You are somewhere on that line.",
+			"church": "You also measure the church tower: 310°. You draw the line from the tower out to sea, in the direction 130°. You are on that line too.",
+			"cross": "You are on both lines only where they cross. That is where you are."
+		},
+		"back": "Back",
+		"next": "Next",
+		"repeat": "Repeat",
+		"note": "Correct a compass bearing for deviation (devijacija) and variation (varijacija) first, then draw. It is best when the lines cross near a right angle, as here."
+	},
+	"rule": {
+		"figureLabel": "A boat sails a straight course past a lighthouse. The angle on the bow is now {angle}°.",
+		"course": "course",
+		"distance": "{distance} NM",
+		"moveBoat": "Move the boat",
+		"ahead": "The lighthouse is still ahead of the bow. Sail the same course and speed until the angle on the bow (pramčani kut) is 45°.",
+		"at45": "At {time} the lighthouse is 45° on the bow. Write down the time.",
+		"sailOn": "Sail on until the lighthouse is exactly abeam (90°).",
+		"abeam": "At {time} it is exactly abeam (90°). You are sailing at {knots, plural, one {# knot} other {# knots}}.",
+		"arithmetic": "In {minutes, plural, one {# minute} other {# minutes}}, {example, select, lesson {a third of an hour} other {half an hour}}, you cover {knots} x {fraction} = {distance} NM. That is how far the lighthouse is from you when it is abeam: <b>{distance} NM</b>.",
+		"footnote": "You measure the angle on the bow from the bow, not from north. The rule holds when course and speed stay the same and there is no current. The ticks on the course line are nautical miles."
+	}
+}

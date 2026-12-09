@@ -1,0 +1,16 @@
+{
+	"hiddenLabel": "From above: the coast at the top, and below it in the sea three lines of distance from the coast and a boat",
+	"sceneLabel": "From above: a vessel of {length} m keeps at least {distance} m from the shore, within {zone} m of the shore it goes at most {limit} kn, and it planes only beyond {zone} m",
+	"heading": "Vessel {size, select, long {30 m or longer} medium {15 m or longer, but shorter than 30 m} other {shorter than 15 m}}: at least {distance} m from the shore",
+	"speedRule": "Within {zone} m of the shore at most {limit} kn, unless provided otherwise (Art. 50, para. 1).",
+	"planingRule": "Planing only beyond {zone} m, where it is not prohibited.",
+	"exceptionRule": "You may go closer only to enter or leave a port, to anchor or to berth, or if the shape of the fairway requires it, at a speed low enough that you can turn or stop quickly.",
+	"footnote": "Everything is measured from the shore. Bathing area fences, anchoring and mooring have other distances, see the table and the lesson text. The boat in the drawing is not to scale. Source: Pravilnik o sigurnosti pomorske plovidbe (Ordinance on the Safety of Maritime Navigation), NN 52/25, amended NN 40/26.",
+	"lengthSlider": "Vessel length",
+	"scene": {
+		"minDistance": "at least {distance} m from the shore",
+		"speedZone": "up to {zone} m: max {limit} kn",
+		"planingZone": "planing only beyond {zone} m",
+		"shore": "shore"
+	}
+}

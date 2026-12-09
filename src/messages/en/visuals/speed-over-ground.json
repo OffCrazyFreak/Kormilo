@@ -1,0 +1,25 @@
+{
+	"knots": "{value} kn",
+	"currentFrom": "Current comes from",
+	"sides": {
+		"pramac": "Ahead",
+		"krma": "Astern",
+		"bok": "Starboard side"
+	},
+	"logSlider": "Log reading, through the water",
+	"currentSlider": "Current",
+	"logNote": "The log does not see the current, GPS does. For your arrival time use speed over ground.",
+	"summary": {
+		"pramac": "A current from ahead subtracts: {log} - {current} = {ground} over ground.",
+		"krma": "A current from astern adds: {log} + {current} = {ground} over ground.",
+		"bok": "A current from the side sets you sideways: the bow points ahead, but the boat moves at an angle."
+	},
+	"figure": {
+		"hiddenLabel": "Boat from above, bow at the top. Log through the water {log}, current {side, select, pramac {from ahead} krma {from astern} other {from starboard}} {current}.",
+		"driftLabel": "Boat from above, bow at the top. Log through the water {log}, current {side, select, pramac {from ahead} krma {from astern} other {from starboard}} {current}, the current sets the boat sideways.",
+		"groundLabel": "Boat from above, bow at the top. Log through the water {log}, current {side, select, pramac {from ahead} krma {from astern} other {from starboard}} {current}, GPS over ground {ground}.",
+		"log": "Log, through water",
+		"current": "Current",
+		"ground": "GPS, over ground"
+	}
+}

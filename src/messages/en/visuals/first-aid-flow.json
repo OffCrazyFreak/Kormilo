@@ -1,0 +1,58 @@
+{
+	"diagramHiddenLabel": "Diagram: the person does not respond. The first question is whether they respond, the second whether they breathe normally, and each answer leads to one final action.",
+	"diagramLabel": "First aid diagram: does the person respond, call 112 and check breathing, then recovery position or CPR.",
+	"nodes": {
+		"start": "Is the place safe? Shout loudly\nand gently shake the shoulders.",
+		"responds": "Responds?",
+		"end-responds": "Responds",
+		"call": "Call 112 (at sea 195). Tilt the head back,\nlift the chin, look, listen and feel\nfor 10 s at most.",
+		"breathes": "Breathing normally?",
+		"end-recovery": "Recovery\nposition",
+		"end-cpr": "CPR\n30 : 2"
+	},
+	"yes": "Yes",
+	"no": "No",
+	"back": "Back",
+	"restart": "Start over",
+	"questions": {
+		"check-response": "Does the person respond to your voice and being shaken?",
+		"check-breathing": "Are they breathing normally?"
+	},
+	"casualtyGroup": "Where the person is",
+	"casualties": {
+		"adult": "On dry land",
+		"drowned": "Pulled out of the water"
+	},
+	"cards": {
+		"check-response": {
+			"title": "Check the person",
+			"safety": "Check that the place is safe.",
+			"shout": "Shout loudly to the person and gently shake their shoulders."
+		},
+		"responds": {
+			"title": "The person responds",
+			"scope": "This sequence is for a person who does not respond.",
+			"notNeeded": "This person responds, so you do not need it."
+		},
+		"check-breathing": {
+			"title": "Call for help and check breathing",
+			"call": "Call 112 (at sea 195) straight away, or ask someone else to do it.",
+			"airway": "Tilt their head back and lift their chin.",
+			"look": "Look, listen and feel for no more than 10 seconds to see whether they breathe normally."
+		},
+		"recovery": {
+			"title": "Recovery position",
+			"turn": "Roll them into the recovery position and keep watching them.",
+			"monitor": "If they stop breathing normally, start CPR straight away."
+		},
+		"cpr": {
+			"title": "CPR for an adult",
+			"hands": "Hands on the centre of the chest, elbows straight.",
+			"compressions": "30 chest compressions, fast and hard (about 100 to 120 a minute, 5 to 6 cm deep).",
+			"breaths": "2 mouth-to-mouth breaths.",
+			"repeat": "Repeat 30 : 2 until help arrives or the person starts to breathe."
+		}
+	},
+	"drowningFirst": "For a person pulled out of the water, first give 5 rescue breaths, then continue with 30 : 2.",
+	"aedNote": "If an AED (automated external defibrillator) is nearby, switch it on and follow the voice instructions."
+}

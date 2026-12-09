@@ -1,0 +1,81 @@
+{
+	"map": {
+		"label": "Wind rose of the Adriatic",
+		"labelWithWinds": "Wind rose of the Adriatic: {winds}",
+		"croatia": "Croatia",
+		"italy": "Italy"
+	},
+	"pickerLabel": "Wind",
+	"quiz": {
+		"prompt": "Which wind blows from the {direction}?",
+		"explanation": "{name} blows {from}."
+	},
+	"card": {
+		"blows": "It blows {from}.",
+		"blowsAlsoCalled": "It blows {from}; it is also called {alsoCalled}.",
+		"showSigns": "Show the signs that it is coming",
+		"signsTitle": "Signs that it is coming"
+	},
+	"names": {
+		"tramontana": "Tramontana",
+		"bura": "Bura",
+		"levanat": "Levanat",
+		"jugo": "Jugo",
+		"ostro": "Oštro",
+		"lebic": "Lebić",
+		"ponente": "Ponente",
+		"maestral": "Maestral"
+	},
+	"from": {
+		"tramontana": "from the north",
+		"bura": "from the north-east, off the land",
+		"levanat": "from the east",
+		"jugo": "from the south-east, off the sea",
+		"ostro": "from the south",
+		"lebic": "from the south-west, off the open sea",
+		"ponente": "from the west",
+		"maestral": "from the north-west, off the sea"
+	},
+	"alsoCalled": {
+		"levanat": "levant",
+		"jugo": "šilok, široko",
+		"lebic": "garbin",
+		"ponente": "pulenat"
+	},
+	"character": {
+		"tramontana": "A cold wind from the north, similar to the bura (bora).",
+		"bura": "The bora: a cold, dry wind that falls from the mountains onto the sea in strong gusts (refuli). It arrives suddenly and can quickly reach hurricane force. It is the most dangerous wind on the Adriatic.",
+		"levanat": "An easterly wind. It often has the traits of the bora; with a cyclone it can bring rain, and sometimes it is a warm fair-weather wind.",
+		"jugo": "The sirocco: a warm, humid wind from the sea. It builds up gradually, blows steadily along the Adriatic, raises big, long waves and brings cloud and rain.",
+		"ostro": "A warm, humid wind from the south, similar to the jugo.",
+		"lebic": "A wind from the open sea, often short and coming after the jugo. Harbours and coves open to the south-west are restless.",
+		"ponente": "A rare westerly wind here. It arrives fast, lasts a short time and can be dangerous.",
+		"maestral": "A pleasant summer daytime wind. It starts before noon, is strongest in the early afternoon and fades towards sunset. A regular maestral is a sign of stable fair weather."
+	},
+	"signs": {
+		"cloudCap": "a white cap of cloud on the coastal mountains",
+		"dryAir": "the air is dry and clear",
+		"pressureRises": "pressure rises",
+		"seaFalls": "the sea level falls",
+		"pressureFalls": "pressure falls",
+		"haze": "haze in the south-east",
+		"moreClouds": "more and more cloud and moisture in the air",
+		"seaRises": "the sea level rises"
+	},
+	"advice": {
+		"bura": "As soon as you see the signs of the bora, head straight for the nearest safe port or cove.",
+		"jugo": "You have more time than with the bora, but the waves grow for hours. Do not wait until the last moment.",
+		"maestral": "In narrow channels, for example the Hvar and Pelješac channels, it can be quite strong."
+	},
+	"day": {
+		"title": "The maestral through a summer day",
+		"hour": "Hour",
+		"periods": {
+			"night": "Night and early morning: a weak burin blows from the land towards the sea.",
+			"morning": "Morning: calm, the sea settles. The maestral is not blowing yet.",
+			"rising": "Before noon: the maestral starts and strengthens.",
+			"peak": "Early afternoon: the maestral is at its strongest.",
+			"fading": "Late afternoon: the maestral weakens and stops before sunset."
+		}
+	}
+}

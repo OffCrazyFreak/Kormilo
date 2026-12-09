@@ -1,0 +1,107 @@
+{
+	"chartLabel": "Example of a nautical chart with land, shallows, depths and a height",
+	"symbolsChartLabel": "Example of a chart with symbols for a cable, a pipeline and anchoring",
+	"seabedSwatchLabel": "Section of the seabed",
+	"pipelineLabel": "Oil",
+	"partGroup": "Part of the chart",
+	"partHint": "Tap a part of the chart to see what it means in the picture.",
+	"parts": {
+		"land": {
+			"label": "Yellow area",
+			"meaning": "Land."
+		},
+		"shallow": {
+			"label": "Blue sea",
+			"meaning": "Shallower water. The dotted line on the outer edge is a depth contour, a line of equal depth."
+		},
+		"deep": {
+			"label": "White sea",
+			"meaning": "Deeper water, safe for navigation."
+		},
+		"reef": {
+			"label": "Dotted circle with a cross",
+			"meaning": "An underwater rock of unknown depth, dangerous for navigation. Pass it in a wide arc."
+		},
+		"sounding": {
+			"label": "Number in the sea",
+			"meaning": "Depth in metres. The letter next to the number says what the seabed is made of (M mud, P sand)."
+		},
+		"height": {
+			"label": "Number on land",
+			"meaning": "Height above the sea in metres."
+		}
+	},
+	"letterGroup": "Seabed letter",
+	"letterHint": "The letter next to the depth says what the seabed is made of. Tap a letter to see what it means, and that number is highlighted on the chart.",
+	"letterMeaning": "<b>{letter}</b> is {name}. {look}",
+	"seabed": {
+		"mud": {
+			"letter": "M",
+			"name": "mud",
+			"look": "Fine, soft particles, the bottom is smooth and dark."
+		},
+		"sand": {
+			"letter": "P",
+			"name": "sand",
+			"look": "Fine grains, the bottom is light."
+		},
+		"gravel": {
+			"letter": "Š",
+			"name": "gravel",
+			"look": "Small rounded stones."
+		},
+		"stone": {
+			"letter": "K",
+			"name": "stones",
+			"look": "Larger rocks with sharp edges."
+		},
+		"shells": {
+			"letter": "Šk",
+			"name": "shells",
+			"look": "Shells scattered over the bottom."
+		},
+		"coral": {
+			"letter": "Kor",
+			"name": "coral",
+			"look": "Coral grows in branches from the bottom."
+		},
+		"grass": {
+			"letter": "T",
+			"name": "seagrass",
+			"look": "Seagrass grows upright from the bottom."
+		},
+		"reef": {
+			"letter": "Hr",
+			"name": "rock (rocky islet)",
+			"look": "A rock sticking up from the bottom."
+		}
+	},
+	"symbolGroup": "Chart symbol",
+	"symbolHint": "Tap a symbol to see what it means on the chart.",
+	"symbols": {
+		"cable": {
+			"label": "Wavy line",
+			"meaning": "A wavy purplish-red (magenta) line is a submarine cable for power or telephone. Do not anchor above it."
+		},
+		"pipeline": {
+			"label": "Dashed line with a label",
+			"meaning": "A dashed magenta line with a label, for example Oil or Gas, is a submarine pipeline. Do not anchor above it."
+		},
+		"prohibited": {
+			"label": "Crossed-out anchor",
+			"meaning": "A crossed-out anchor in a dashed area means anchoring is prohibited."
+		},
+		"anchorage": {
+			"label": "Black anchor",
+			"meaning": "A black upright anchor is an anchorage, a place where you may anchor."
+		},
+		"dangerous": {
+			"label": "Anchor and flame",
+			"meaning": "An anchor and a flame symbol in a dashed frame is an anchorage for ships carrying dangerous cargo."
+		},
+		"board": {
+			"label": "Sign on the shore",
+			"meaning": "A white board with a black upside-down anchor stands on the shore where a submarine cable, pipeline or outfall enters the sea. It means: do not anchor here."
+		}
+	}
+}

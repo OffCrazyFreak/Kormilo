@@ -1,0 +1,90 @@
+{
+	"title": "Progress",
+	"subtitle": "Category {level}. Readiness, accuracy, study days and badges.",
+	"empty": "Everything you solve collects here. Start with the <link>lesson How to get a licence</link> or answer a few questions in practice.",
+	"loading": "Loading your progress",
+	"readiness": {
+		"title": "Exam readiness",
+		"weakest": "Weakest: <accent>{subject}</accent>",
+		"practiseWeakest": "Practise the weakest"
+	},
+	"stats": {
+		"title": "Coverage and accuracy",
+		"seenQuestions": "Questions seen",
+		"recentAccuracy": "Correct, last 20",
+		"noAccuracy": "Nothing yet",
+		"answers": "Answers",
+		"lessonsDone": "Lessons done",
+		"percent": "{value}%",
+		"lessonsValue": "{done} of {total}"
+	},
+	"studyDays": {
+		"title": "Study days",
+		"passedTitle": "Exam passed",
+		"thisWeek": "{count} of the last 7 days",
+		"run": "{count, plural, one {{count} day} other {{count} days}} in a row.",
+		"total": "{count, plural, one {{count} day} other {{count} days}} in total. A day counts with 5 questions or one lesson.",
+		"congratulations": "Congratulations! The exam is marked as passed on {date}. We no longer count study days, and the lessons and practice stay available for revision.",
+		"passedSwitch": "Exam passed",
+		"passedSwitchHint": "Stops the study day tracking."
+	},
+	"exams": {
+		"title": "Mock exams",
+		"passedCount": "Passed {passed} of {total}",
+		"latest": "Latest {date}: {result, select, passed {passed} other {not passed}}, {score} of {total}",
+		"empty": "No mock exam submitted yet. Once you submit one, you see here how you are doing.",
+		"history": "Exam history",
+		"start": "Take a mock exam"
+	},
+	"localOnly": {
+		"title": "Progress is only in this browser",
+		"description": "If you clear your browser data, it disappears. Signing in with Google saves it to your account and carries it to another device, and what you have already solved stays. It is free and stays free."
+	},
+	"badgeSection": {
+		"title": "Badges",
+		"count": "{count} of {total}",
+		"description": "Each badge means something you know or something you achieved."
+	},
+	"badgeMedal": {
+		"earnedOn": "Earned {date}",
+		"notEarned": "Not earned yet"
+	},
+	"celebration": {
+		"heading": "{count, plural, =1 {New badge} one {# new badge} other {# new badges}}",
+		"dismiss": "Close the badge notice"
+	},
+	"badges": {
+		"uvod-gotov": {
+			"title": "Intro done",
+			"description": "The lesson How to get a licence has been read."
+		},
+		"prvo-podrucje": {
+			"title": "First area",
+			"description": "All lessons of one area are done."
+		},
+		"sto-pitanja": {
+			"title": "One hundred answers",
+			"description": "You have answered 100 questions."
+		},
+		"serija-20": {
+			"title": "Streak of 20",
+			"description": "You have 20 correct first answers in a row."
+		},
+		"tjedan-ucenja": {
+			"title": "You study regularly",
+			"description": "You have 7 study days within two weeks."
+		},
+		"svi-predmeti-80": {
+			"title": "80% in every subject",
+			"description": "You have at least 80% correct in every exam subject."
+		},
+		"prvi-polozen-ispit": {
+			"title": "First mock exam passed",
+			"description": "A mock exam has been passed."
+		},
+		"sve-lekcije": {
+			"title": "All lessons",
+			"description": "All lessons for your category are done."
+		}
+	}
+}

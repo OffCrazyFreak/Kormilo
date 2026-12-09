@@ -1,0 +1,24 @@
+{
+	"sidePickerLabel": "Which side the person fell from",
+	"sideOption": "{side, select, desno {Fell from the starboard side} other {Fell from the port side}}",
+	"helmHint": "{side, select, desno {The person fell from the starboard side, so the helm goes hard over to starboard. The stern and propeller move away from the person.} other {The person fell from the port side, so the helm goes hard over to port. The stern and propeller move away from the person.}}",
+	"scene": {
+		"hiddenLabel": "Boat and a person in the water, step {number} of {total}",
+		"label": "The person fell from the {side, select, desno {starboard} other {port}} side. Step {number} of {total}: {step}",
+		"engineStopped": "engine stopped",
+		"windAndWaves": "wind and waves",
+		"mobMark": "MOB"
+	},
+	"progress": "Step {number} of {total}",
+	"back": "Back",
+	"next": "Next step",
+	"steps": {
+		"helm": "Put the helm over to the side the person fell and shout “Person overboard!”.",
+		"throwBuoy": "Throw a lifebuoy or anything that floats.",
+		"lookout": "One person only watches, points with a hand to where the person in the water is, and keeps their eyes on them.",
+		"markPosition": "Mark the position (MOB button on the GPS, if you have one).",
+		"turnBack": "Reduce speed and turn back in a circle to the place where they fell. This is a plain turn.",
+		"approach": "Approach slowly, if possible with the bow into the wind and waves, so that the person is alongside you.",
+		"stopEngine": "Before you reach them, stop the engine or put it in neutral, so that the propeller does not injure them."
+	}
+}

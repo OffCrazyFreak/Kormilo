@@ -1,0 +1,63 @@
+{
+	"shapes": {
+		"ball": "ball",
+		"cone-up": "cone, apex up",
+		"cone-down": "cone, apex down",
+		"diamond": "two cones, bases together",
+		"hourglass": "two cones, apexes together",
+		"cylinder": "cylinder"
+	},
+	"states": {
+		"anchored": {
+			"name": "Vessel at anchor",
+			"note": "One black ball in the fore part, where it is seen best."
+		},
+		"not-under-command": {
+			"name": "Not under command",
+			"note": "Two balls in a vertical line, like two red lights at night."
+		},
+		"aground": {
+			"name": "Vessel aground",
+			"note": "Three balls in a vertical line."
+		},
+		"restricted-manoeuvrability": {
+			"name": "Restricted in ability to manoeuvre",
+			"note": "Ball, two cones base to base, ball. At night red, white, red."
+		},
+		"constrained-by-draught": {
+			"name": "Constrained by draught",
+			"note": "One cylinder."
+		},
+		"fishing": {
+			"name": "Fishing vessel engaged in fishing",
+			"note": "Two cones with their apexes together. A vessel shorter than 20 m may show a basket instead."
+		},
+		"motor-sailing": {
+			"name": "Sailing vessel under sail and engine",
+			"note": "A cone with its apex down, forward. Under the rules this is a power-driven vessel."
+		},
+		"towing": {
+			"name": "Tug, tow longer than 200 m",
+			"note": "Two cones base to base, on the tug and on the tow."
+		}
+	},
+	"hiddenMastLabel": "Day shape on a mast",
+	"quizMastLabel": "Day shape: {shapes}",
+	"stateMastLabel": "{name}: {shapes}",
+	"quizPrompt": "What does a vessel with this day shape signal?",
+	"stateGroup": "Vessel status",
+	"explanation": "Day shapes are black and are carried by day, when lights cannot be seen.",
+	"builder": {
+		"mastLabel": "On the line: {shapes}",
+		"nothing": "nothing",
+		"prompt": "Build the day shape: <b>{name}</b>",
+		"add": "Add: {shape}",
+		"undo": "Remove last",
+		"clear": "Clear",
+		"check": "Check",
+		"correct": "Correct.",
+		"incorrect": "Not yet.",
+		"hint": "Look at the order from top to bottom and the number of shapes.",
+		"next": "Next day shape"
+	}
+}

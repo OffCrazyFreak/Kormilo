@@ -1,0 +1,103 @@
+{
+	"updatedOn": "Last updated {date}",
+	"inShort": "In short",
+	"contact": "Contact: through the <link>GitHub repository</link>",
+	"privacy": {
+		"eyebrow": "PRIVACY POLICY",
+		"title": "Privacy",
+		"summary": {
+			"local": "Without signing in, your progress stays in your browser and we send it nowhere. Hosting, as with every website, sees your IP address when you visit.",
+			"google": "With Google sign-in we save your name, email, profile picture, Google account ID, sign-in tokens and progress, so you see them on every device.",
+			"deletion": "Once you have signed in, you delete your account on the Account page. Deleting removes the Google ID, the sign-in tokens and all sessions, and replaces the name, email and picture with anonymous data.",
+			"noTracking": "We have no ads and no tracking cookies."
+		},
+		"whoWeAre": {
+			"title": "Who we are",
+			"body": "eInstruktor is a free app for preparing for the boat skipper exam. It is run and maintained by the author of the project, who is responsible for the data described on this page."
+		},
+		"signedOut": {
+			"title": "Without signing in: everything is in your browser",
+			"intro": "You can use the app without an account. Your progress is then saved only in the <b>localStorage</b> of your browser, on your device:",
+			"profile": "the category you chose (A or B), your exam date, the office where you take the exam and whether you have a driving licence, if you enter them",
+			"answers": "answers to questions, finished lessons and flagged questions",
+			"exams": "mock exams, badges, study days, the mark that the exam is passed and dismissed notices",
+			"browserMemory": "In sessionStorage we record whether the sign-in offer has already been shown to you, so you do not see it several times in the same visit, and the question sets or cards in progress, so you can continue them when you return to the page. This disappears when you close the browser tab. While you are signed in, the browser also remembers what has already been saved to your account, so that it sends only the changes. It also remembers your name and the address of your Google picture, so that your avatar shows straight away the next time you open the app; this is deleted when you sign out or delete your account. If the session ends on another device, it stays until your next visit, so the avatar may briefly show the old name and picture.",
+			"notSent": "We send this progress nowhere. You delete it by clearing the data of this site in your browser."
+		},
+		"signedIn": {
+			"title": "With Google sign-in",
+			"intro": "Signing in is voluntary and serves only to keep your progress and carry it to other devices. When you sign in with Google, we save the following in our database:",
+			"identity": "the name, email address and profile picture that Google sends us",
+			"progress": "progress: answers, lessons, mock exams, flags, badges, study days, category, exam date, the office where you take the exam, whether you have a driving licence and the day the exam was marked as passed",
+			"tokens": "the Google ID of your account and the sign-in tokens that Google issues (access, refresh and ID token)",
+			"session": "session data: the session cookie, the IP address and the type of browser you sign in from",
+			"sync": "When you sign in, we carry the progress that is already in your browser over to your account, and while you are signed in, every change is also saved to your account a few seconds later. This way you see it on every device where you sign in.",
+			"cookies": "The session cookie is necessary for signing in to work. Next to it is a second cookie with a signed copy of the session data (name, email, picture address, IP address, browser type and session ID) that is valid for at most 5 minutes, so the page does not have to ask the database every time. We do not save a password because there is none: signing in goes only through Google."
+		},
+		"retention": {
+			"title": "Why and for how long",
+			"purpose": "We use the data only to make the app work for you: so you see your progress, weak topics and exam readiness. We do not sell it, we do not share it for advertising and we do not use third-party analytics.",
+			"legalBasis": "Data that comes with an account is kept as long as you have the account. The legal basis is the service you ask for when you sign in (Article 6(1)(b) of the General Data Protection Regulation, GDPR)."
+		},
+		"processors": {
+			"title": "Who else processes data",
+			"google": "Google, for signing in (we receive the name, email, picture and ID from it)",
+			"netlify": "Netlify, the hosting on which the app runs",
+			"database": "the provider of the database in which the progress that comes with an account is kept",
+			"hostingLogs": "At every visit the hosting sees your IP address and may keep technical logs for a short time for security and server operation, even when you are not signed in.",
+			"outsideEu": "Google and Netlify are companies from the USA, so the data they process may also be processed outside the European Union."
+		},
+		"deletion": {
+			"title": "Deleting your account",
+			"intro": "Once you have signed in, you delete your account on the <link>Account</link> page with the button “Delete account”. Deleting immediately:",
+			"unlinksGoogle": "removes the link with Google: the Google ID of your account and the sign-in tokens (access, refresh and ID token)",
+			"removesSessions": "deletes all sessions, so you are signed out on all devices, and the confirmation requests that are still waiting",
+			"removesProfile": "deletes the category, exam date, office, the driving licence information and the mark that the exam is passed",
+			"anonymises": "permanently replaces the name, email and picture with anonymous data, so they can no longer be restored",
+			"whatStays": "Answers to questions, lessons, mock exams, flags, badges and study days stay in the database without a name, an email or a link to a Google account, as statistics about which questions are hard. We delete the progress in this browser only if you choose that in the same step. If you later sign in again with the same Google account, you get a new, empty account.",
+			"noAccess": "If you cannot get into your account, request the deletion through the <link>GitHub repository</link>: open an issue titled “Deletion request” and do not enter personal data in it. We will reply to you through your GitHub account."
+		},
+		"rights": {
+			"title": "Your rights",
+			"body": "You can ask for access to your data, correction, deletion or restriction of processing. Contact us through the <link>GitHub repository</link>, as for deletion, without personal data in the issue itself. If you think we process data in breach of the rules, you can contact the Croatian Personal Data Protection Agency (Agencija za zaštitu osobnih podataka, AZOP).",
+			"terms": "The rules for using the app are in the <link>terms of use</link>."
+		}
+	},
+	"terms": {
+		"eyebrow": "TERMS OF USE",
+		"title": "Terms of use",
+		"summary": {
+			"unofficial": "eInstruktor is a free study aid. It is not an official app of the Ministry or of a harbour master''s office (lučka kapetanija).",
+			"estimate": "Readiness and the mock exam are an estimate, not a guarantee that you will pass.",
+			"officialSources": "Where something in the app differs from the official sources, the official sources apply."
+		},
+		"about": {
+			"title": "What eInstruktor is",
+			"body": "eInstruktor is a free app for preparing for the boat skipper exam, categories A and B: short lessons, practice questions and a mock exam. You use it with or without an account, with no payment and no ads.",
+			"unofficial": "The app is not an official source. You take the exam in front of a panel of the Ministry of the Sea, Transport and Infrastructure (Ministarstvo mora, prometa i infrastrukture) or of a harbour master''s office, and only they decide whether it is passed."
+		},
+		"estimate": {
+			"title": "An estimate, not a guarantee",
+			"body": "The app calculates exam readiness, weak topics and the mock exam result from your answers. This is an <b>estimate</b>, not a guarantee that you will pass. The real exam is oral, and there is no official list of questions or prescribed number of questions, so our mock exam is a simulation, not an official format."
+		},
+		"sources": {
+			"title": "Where the content comes from",
+			"lessons": "We wrote the lessons and practice questions ourselves, based on the Ordinance on Boats and Yachts (Pravilnik o brodicama i jahtama, NN 27/05 and amendments) and the Ordinance on Boats, Small Craft and Yachts (Pravilnik o brodicama, čamcima i jahtama, NN 13/20, 52/20).",
+			"oralCards": "We wrote the questions and answers on the oral exam cards ourselves, based on the rules that apply today (Ordinance on the Safety of Maritime Navigation, Pravilnik o sigurnosti pomorske plovidbe, NN 52/25).",
+			"changes": "Fees, the application procedure and the rules may change. Next to the facts we write when we last checked them.",
+			"precedence": "If something in the app differs from the Official Gazette (Narodne novine, NN), the Ministry or a harbour master''s office, <b>the official sources apply</b>."
+		},
+		"errors": {
+			"title": "Errors in the content",
+			"body": "We try to make everything correct, but mistakes are possible. If you find a wrong answer or an outdated rule, tell us through the <link>GitHub repository</link>."
+		},
+		"usage": {
+			"title": "Use and responsibility",
+			"ownStudy": "Use the content for your own study.",
+			"noAbuse": "Do not try to disrupt the app or to access the data of other people.",
+			"asIs": "The app is offered as it is. We are not responsible for damage that arises from relying on its content, either at the exam or at sea.",
+			"changes": "We may change the app and these terms. The date of the last change is at the top of the page.",
+			"privacy": "How we handle your data is described in the <link>privacy policy</link>."
+		}
+	}
+}

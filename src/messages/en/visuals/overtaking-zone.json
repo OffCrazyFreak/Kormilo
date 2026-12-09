@@ -1,0 +1,51 @@
+{
+	"modePickerLabel": "View",
+	"modes": {
+		"position": "Position",
+		"pass": "Overtake to the end"
+	},
+	"kindPickerLabel": "Type of your boat",
+	"kinds": {
+		"power": "You are a power-driven boat",
+		"sail": "You are a sailing vessel"
+	},
+	"scene": {
+		"otherVessel": "other vessel",
+		"you": "you",
+		"beam": "beam",
+		"angle": "22.5°",
+		"zone": "overtaking zone",
+		"hiddenLabel": "View from above: the other vessel in the middle and your boat around it."
+	},
+	"fromBow": "{angle}° from the bow",
+	"pass": {
+		"label": "Your boat overtakes the other vessel on a parallel course, from the overtaking zone to far ahead of its bow.",
+		"slider": "Pass"
+	},
+	"position": {
+		"label": "Your boat is {angle}° from the bow of the other vessel, measured clockwise. The overtaking zone is shaded: more than 22.5° abaft its beam (poprečnica).",
+		"slider": "Your position around the other vessel"
+	},
+	"verdicts": {
+		"overtaking": {
+			"title": "You are overtaking",
+			"body": "You are coming from more than 22.5° abaft its beam. {kind, select, sail {You give way, even though you are a sailing vessel.} other {You give way.}} At night from here you see only its sternlight, and an anchored vessel also shows one white light, so watch the distance."
+		},
+		"edge": {
+			"title": "On the limit",
+			"body": "You cannot judge the angle exactly from a boat, so if in doubt assume you are overtaking. {kind, select, sail {You give way, even though you are a sailing vessel.} other {You give way.}}"
+		},
+		"ahead": {
+			"title": "Outside the overtaking zone",
+			"body": "If you approach it directly here, this is a head-on or crossing situation. At night from here you see at least one of its sidelights, not the sternlight. If you come here while overtaking, you are still overtaking (see Overtake to the end)."
+		},
+		"still-overtaking": {
+			"title": "You are still overtaking",
+			"body": "The angle is now ahead of the limit, but that does not change your role. {kind, select, sail {You give way, even though you are a sailing vessel.} other {You give way.}} Do not cross ahead of its bow until you have completely passed it and are clear of it."
+		},
+		"clear": {
+			"title": "Overtaking is complete",
+			"body": "You are now completely ahead and the vessels are far enough apart."
+		}
+	}
+}

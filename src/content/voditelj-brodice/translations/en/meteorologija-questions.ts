@@ -1,0 +1,1003 @@
+import type { IQuestion } from "@/content/types";
+
+const questions: IQuestion[] = [
+	{
+		id: "meteorologija-001",
+		area: "meteorologija",
+		lesson: "vjetrovi-jadrana",
+		level: "common",
+		type: "single",
+		prompt: "Which direction does the bora (bura) blow from?",
+		media: {
+			visual: "adriatic-winds",
+			props: { highlight: "bura" },
+			revealOnly: true,
+		},
+		options: [
+			{ id: "a", text: "From the north-east (NE)", correct: true },
+			{ id: "b", text: "From the south-east (SE)", correct: false },
+			{ id: "c", text: "From the north-west (NW)", correct: false },
+			{ id: "d", text: "From the south-west (SW)", correct: false },
+		],
+		explanation:
+			"The bora (bura) blows from the north-east, from the land and mountains towards the sea.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-002",
+		area: "meteorologija",
+		lesson: "vjetrovi-jadrana",
+		level: "common",
+		type: "single",
+		prompt: "Which direction does the jugo (sirocco) blow from?",
+		media: {
+			visual: "adriatic-winds",
+			props: { highlight: "jugo" },
+			revealOnly: true,
+		},
+		options: [
+			{ id: "a", text: "From the south-east (SE)", correct: true },
+			{ id: "b", text: "From the south (S)", correct: false },
+			{ id: "c", text: "From the south-west (SW)", correct: false },
+			{ id: "d", text: "From the east (E)", correct: false },
+		],
+		explanation:
+			"The jugo (also called šilok or široko) blows from the south-east, along the Adriatic from the open sea.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-003",
+		area: "meteorologija",
+		lesson: "vjetrovi-jadrana",
+		level: "common",
+		type: "single",
+		prompt: "Which direction does the maestral blow from?",
+		options: [
+			{ id: "a", text: "From the north-west (NW)", correct: true },
+			{ id: "b", text: "From the north-east (NE)", correct: false },
+			{ id: "c", text: "From the west (W)", correct: false },
+			{ id: "d", text: "From the south (S)", correct: false },
+		],
+		explanation:
+			"The maestral, a summer sea breeze, blows from the north-west, from the sea towards the land, mostly by day in summer.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-004",
+		area: "meteorologija",
+		lesson: "vjetrovi-jadrana",
+		level: "common",
+		type: "single",
+		prompt: "Which wind blows from the south-west (SW)?",
+		media: {
+			visual: "adriatic-winds",
+			props: { highlight: "lebic", direction: "SW" },
+		},
+		options: [
+			{ id: "a", text: "Lebić", correct: true },
+			{ id: "b", text: "Levanat", correct: false },
+			{ id: "c", text: "Tramontana", correct: false },
+			{ id: "d", text: "Maestral", correct: false },
+		],
+		explanation:
+			"The lebić (libeccio, also called garbin) blows from the south-west. The levanat is from the east, the tramontana from the north and the maestral from the north-west.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-005",
+		area: "meteorologija",
+		lesson: "vjetrovi-jadrana",
+		level: "common",
+		type: "single",
+		prompt: "Which wind blows from the north (N)?",
+		options: [
+			{ id: "a", text: "Tramontana", correct: true },
+			{ id: "b", text: "Bura", correct: false },
+			{ id: "c", text: "Oštro", correct: false },
+			{ id: "d", text: "Ponente", correct: false },
+		],
+		explanation:
+			"The tramontana blows from the north. The bura is from the north-east, the oštro from the south and the ponente from the west.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-006",
+		area: "meteorologija",
+		lesson: "vjetrovi-jadrana",
+		level: "common",
+		type: "single",
+		prompt: "Which wind blows from the south (S)?",
+		options: [
+			{ id: "a", text: "Oštro", correct: true },
+			{ id: "b", text: "Jugo", correct: false },
+			{ id: "c", text: "Lebić", correct: false },
+			{ id: "d", text: "Levanat", correct: false },
+		],
+		explanation:
+			"The oštro (ostro) blows from due south. The jugo is from the south-east and the lebić from the south-west, so they are easy to mix up.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-007",
+		area: "meteorologija",
+		lesson: "vjetrovi-jadrana",
+		level: "common",
+		type: "true-false",
+		prompt:
+			"A wind is named after the direction it blows to (where it is going).",
+		options: [
+			{ id: "t", text: "True", correct: false },
+			{ id: "f", text: "False", correct: true },
+		],
+		explanation:
+			"A wind is named after the direction it comes from. A north-easterly (bora, bura) comes from the north-east and blows towards the south-west.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-008",
+		area: "meteorologija",
+		lesson: "vjetrovi-jadrana",
+		level: "common",
+		type: "single",
+		prompt: "Which direction does the ponente (pulenat) blow from?",
+		options: [
+			{ id: "a", text: "From the west (W)", correct: true },
+			{ id: "b", text: "From the east (E)", correct: false },
+			{ id: "c", text: "From the north-west (NW)", correct: false },
+			{ id: "d", text: "From the south-west (SW)", correct: false },
+		],
+		explanation:
+			"The ponente, or pulenat, blows from the west. Its opposite is the levanat from the east.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-009",
+		area: "meteorologija",
+		lesson: "bura-i-jugo",
+		level: "common",
+		type: "single",
+		prompt: "Which wind is regarded as the most dangerous on the Adriatic?",
+		options: [
+			{ id: "a", text: "Bura", correct: true },
+			{ id: "b", text: "Maestral", correct: false },
+			{ id: "c", text: "Ponente", correct: false },
+			{ id: "d", text: "Oštro", correct: false },
+		],
+		explanation:
+			"The bora (bura) comes suddenly, blows in strong gusts and can reach hurricane force within a short time. That makes it the most dangerous wind for small boats.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-010",
+		area: "meteorologija",
+		lesson: "bura-i-jugo",
+		level: "common",
+		type: "single",
+		prompt: "What is the best-known sign that the bura is coming?",
+		media: {
+			visual: "adriatic-winds",
+			props: { highlight: "bura", show: "signs" },
+			revealOnly: true,
+		},
+		options: [
+			{
+				id: "a",
+				text: "A cap of white cloud on the tops of the coastal mountains",
+				correct: true,
+			},
+			{
+				id: "b",
+				text: "Mist on the south-eastern horizon",
+				correct: false,
+			},
+			{ id: "c", text: "Air pressure falls suddenly", correct: false },
+			{ id: "d", text: "A warm, humid morning", correct: false },
+		],
+		explanation:
+			"A white cap of cloud forms over Velebit, Biokovo and other coastal mountains. When the cap grows, the bura gets stronger. Mist and falling pressure are signs of the jugo.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-011",
+		area: "meteorologija",
+		lesson: "bura-i-jugo",
+		level: "common",
+		type: "single",
+		prompt: "What is the bura like?",
+		options: [
+			{
+				id: "a",
+				text: "Cold, dry and blows in strong gusts (refule)",
+				correct: true,
+			},
+			{ id: "b", text: "Warm, humid and blows steadily", correct: false },
+			{ id: "c", text: "Weak and blows only at night", correct: false },
+			{
+				id: "d",
+				text: "Brings long-lasting rain and high waves from the open sea",
+				correct: false,
+			},
+		],
+		explanation:
+			"The bora (bura) is a cold, dry wind from the land. It blows in bursts, with strong gusts between which it can almost die away, and it lifts sea spray.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-012",
+		area: "meteorologija",
+		lesson: "bura-i-jugo",
+		level: "common",
+		type: "single",
+		prompt: "What is the jugo like?",
+		media: {
+			visual: "adriatic-winds",
+			props: { highlight: "jugo" },
+			revealOnly: true,
+		},
+		options: [
+			{
+				id: "a",
+				text: "Warm and humid, builds up gradually, brings rain and big waves",
+				correct: true,
+			},
+			{
+				id: "b",
+				text: "Cold and dry, arrives suddenly in gusts",
+				correct: false,
+			},
+			{
+				id: "c",
+				text: "A weak summer wind that blows only in the afternoon",
+				correct: false,
+			},
+			{
+				id: "d",
+				text: "A short summer storm with thunder",
+				correct: false,
+			},
+		],
+		explanation:
+			"The jugo (sirocco) blows from the sea, so it is warm and humid. It builds up slowly, but over a longer time it raises big, long waves and brings cloud and rain.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-013",
+		area: "meteorologija",
+		lesson: "bura-i-jugo",
+		level: "common",
+		type: "single",
+		prompt: "What are the signs that the jugo is coming?",
+		media: {
+			visual: "adriatic-winds",
+			props: { highlight: "jugo", show: "signs" },
+			revealOnly: true,
+		},
+		options: [
+			{
+				id: "a",
+				text: "Pressure falls, there is mist on the south-eastern horizon, the air is more humid, there is more and more cloud",
+				correct: true,
+			},
+			{
+				id: "b",
+				text: "Pressure rises, the air is dry and clear, there is a white cap on the mountains",
+				correct: false,
+			},
+			{
+				id: "c",
+				text: "A clear morning and a sea wind around noon",
+				correct: false,
+			},
+			{
+				id: "d",
+				text: "A sudden drop in temperature and snow on the coast",
+				correct: false,
+			},
+		],
+		explanation:
+			"Before the jugo the pressure falls slowly, the horizon to the south-east turns hazy, humidity rises and clouds build up. The sea level is often higher than usual.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-014",
+		area: "meteorologija",
+		lesson: "bura-i-jugo",
+		level: "common",
+		type: "multi",
+		prompt:
+			"What are the signs that the bura is coming? (Select all that apply.)",
+		options: [
+			{
+				id: "a",
+				text: "A cap of white cloud over the coastal mountains",
+				correct: true,
+			},
+			{ id: "b", text: "Dry and very clear air", correct: true },
+			{ id: "c", text: "Air pressure rises", correct: true },
+			{
+				id: "d",
+				text: "Pressure falls and there is mist on the south-eastern horizon",
+				correct: false,
+			},
+		],
+		explanation:
+			"Before the bora (bura) the air turns dry and very clear, the pressure rises and a cap of cloud forms over the mountains. Falling pressure and mist on the south-eastern horizon announce the jugo.",
+		difficulty: 3,
+		source: "original",
+	},
+	{
+		id: "meteorologija-015",
+		area: "meteorologija",
+		lesson: "bura-i-jugo",
+		level: "common",
+		type: "single",
+		prompt: "Why is the bura more dangerous than the jugo for a small boat?",
+		options: [
+			{
+				id: "a",
+				text: "It comes suddenly and blows in strong gusts, so there is no time to find shelter",
+				correct: true,
+			},
+			{ id: "b", text: "It always lasts longer than the jugo", correct: false },
+			{ id: "c", text: "It brings thick fog", correct: false },
+			{
+				id: "d",
+				text: "It blows only at night, when you cannot see anything",
+				correct: false,
+			},
+		],
+		explanation:
+			"The jugo builds up gradually, so there is time to return to harbour. The bura can turn a calm sea into dangerous gusts of wind within a few minutes.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-016",
+		area: "meteorologija",
+		lesson: "bura-i-jugo",
+		level: "common",
+		type: "true-false",
+		prompt:
+			"The jugo usually builds up gradually, so there is time to take shelter.",
+		options: [
+			{ id: "t", text: "True", correct: true },
+			{ id: "f", text: "False", correct: false },
+		],
+		explanation:
+			"The jugo develops slowly and blows steadily. That gives you time, but do not wait too long, because the waves keep growing for hours.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-017",
+		area: "meteorologija",
+		lesson: "bura-i-jugo",
+		level: "common",
+		type: "single",
+		prompt: "You are at sea and notice signs of the bura. What do you do?",
+		options: [
+			{
+				id: "a",
+				text: "You head straight for the nearest sheltered harbour or cove",
+				correct: true,
+			},
+			{
+				id: "b",
+				text: "You wait to see how hard it will blow",
+				correct: false,
+			},
+			{
+				id: "c",
+				text: "You sail out to open sea to have more room",
+				correct: false,
+			},
+			{
+				id: "d",
+				text: "You drop anchor where you are and wait",
+				correct: false,
+			},
+		],
+		explanation:
+			"The bora (bura) quickly reaches great strength. As soon as you see the signs, take shelter in the nearest safe harbour or cove.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-018",
+		area: "meteorologija",
+		lesson: "maestral-nevera-i-ostali",
+		level: "common",
+		type: "single",
+		prompt: "When does the maestral usually blow?",
+		media: {
+			visual: "adriatic-winds",
+			props: { highlight: "maestral", show: "day-cycle" },
+			revealOnly: true,
+		},
+		options: [
+			{
+				id: "a",
+				text: "In summer by day: it starts before noon, is strongest in the early afternoon and weakens towards sunset",
+				correct: true,
+			},
+			{ id: "b", text: "In winter at night", correct: false },
+			{
+				id: "c",
+				text: "All day and night, for several days in a row",
+				correct: false,
+			},
+			{ id: "d", text: "Only before a storm", correct: false },
+		],
+		explanation:
+			"The maestral (summer sea breeze) arises because the land warms up faster than the sea by day. That is why it blows in summer, by day, and dies down in the evening.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-019",
+		area: "meteorologija",
+		lesson: "maestral-nevera-i-ostali",
+		level: "common",
+		type: "single",
+		prompt: "What does a regular daily maestral in summer mean?",
+		options: [
+			{ id: "a", text: "The weather is stable and fine", correct: true },
+			{ id: "b", text: "The bura is coming", correct: false },
+			{ id: "c", text: "The jugo is coming, with rain", correct: false },
+			{
+				id: "d",
+				text: "A nevera will arrive in a few hours",
+				correct: false,
+			},
+		],
+		explanation:
+			"The maestral goes with fine, stable summer weather. If it is missing or blows unusually, the weather may be changing.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-020",
+		area: "meteorologija",
+		lesson: "maestral-nevera-i-ostali",
+		level: "common",
+		type: "single",
+		prompt: "What is the nevera?",
+		options: [
+			{
+				id: "a",
+				text: "A short, strong summer storm with thunder, strong wind and a downpour",
+				correct: true,
+			},
+			{
+				id: "b",
+				text: "A winter wind that blows for weeks",
+				correct: false,
+			},
+			{
+				id: "c",
+				text: "A light night wind from the land",
+				correct: false,
+			},
+			{
+				id: "d",
+				text: "Fog that rises from the sea in summer",
+				correct: false,
+			},
+		],
+		explanation:
+			"The nevera (a short summer thunderstorm squall) arrives suddenly, usually from the west (from NW to SW), is short and brings strong wind and a heavy shower. It is hard to forecast exactly.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-021",
+		area: "meteorologija",
+		lesson: "maestral-nevera-i-ostali",
+		level: "common",
+		type: "single",
+		prompt: "What announces a nevera?",
+		options: [
+			{
+				id: "a",
+				text: "Tall dark clouds in the west, thunder and sudden gusts of wind",
+				correct: true,
+			},
+			{
+				id: "b",
+				text: "A white cap of cloud over Velebit",
+				correct: false,
+			},
+			{
+				id: "c",
+				text: "A slow rise in pressure over several days",
+				correct: false,
+			},
+			{
+				id: "d",
+				text: "A regular maestral around noon",
+				correct: false,
+			},
+		],
+		explanation:
+			"A nevera is brought by a thunderstorm cloud (cumulonimbus), which grows tall and is dark at the base. When you see it or hear thunder, head for shelter.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-022",
+		area: "meteorologija",
+		lesson: "maestral-nevera-i-ostali",
+		level: "common",
+		type: "single",
+		prompt: "Why is the lebić unpleasant for boats in harbours and coves?",
+		options: [
+			{
+				id: "a",
+				text: "It blows from the open sea and raises waves in harbours and coves open to the south-west",
+				correct: true,
+			},
+			{ id: "b", text: "It is cold and brings snow", correct: false },
+			{
+				id: "c",
+				text: "It blows only at night and nobody expects it",
+				correct: false,
+			},
+			{
+				id: "d",
+				text: "It is never stronger than a light breeze",
+				correct: false,
+			},
+		],
+		explanation:
+			"The lebić (libeccio) blows from the south-west, from the open sea. Harbours and coves facing south-west, which are normally sheltered from the bura and the jugo, then become unsettled.",
+		difficulty: 3,
+		source: "original",
+	},
+	{
+		id: "meteorologija-023",
+		area: "meteorologija",
+		lesson: "maestral-nevera-i-ostali",
+		level: "common",
+		type: "single",
+		prompt: "What is the burin?",
+		options: [
+			{
+				id: "a",
+				text: "A weak night wind from the land towards the sea in fine summer weather",
+				correct: true,
+			},
+			{ id: "b", text: "The strongest gust of the bura", correct: false },
+			{ id: "c", text: "A summer storm with hail", correct: false },
+			{
+				id: "d",
+				text: "A southerly wind that carries sand",
+				correct: false,
+			},
+		],
+		explanation:
+			"The burin is the night counterpart of the maestral. At night the land cools faster than the sea, so a weak wind blows from the land towards the sea.",
+		difficulty: 3,
+		source: "original",
+	},
+	{
+		id: "meteorologija-024",
+		area: "meteorologija",
+		lesson: "elementi-vremena",
+		level: "B",
+		type: "single",
+		prompt: "What is air pressure measured with, and in which unit?",
+		options: [
+			{
+				id: "a",
+				text: "With a barometer, in hectopascals (hPa)",
+				correct: true,
+			},
+			{ id: "b", text: "With a hygrometer, in per cent", correct: false },
+			{ id: "c", text: "With an anemometer, in knots", correct: false },
+			{
+				id: "d",
+				text: "With a thermometer, in degrees Celsius",
+				correct: false,
+			},
+		],
+		explanation:
+			"Pressure is measured with a barometer (on a boat usually an aneroid) and expressed in hectopascals. A hygrometer measures humidity, an anemometer wind and a thermometer temperature.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-025",
+		area: "meteorologija",
+		lesson: "elementi-vremena",
+		level: "B",
+		type: "single",
+		prompt: "What is the condition called when visibility is less than 1 km?",
+		options: [
+			{ id: "a", text: "Fog", correct: true },
+			{ id: "b", text: "Mist", correct: false },
+			{ id: "c", text: "Drizzle", correct: false },
+			{ id: "d", text: "Haze over the coast", correct: false },
+		],
+		explanation: "Below 1 km we speak of fog, and from 1 to 10 km of mist.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-026",
+		area: "meteorologija",
+		lesson: "elementi-vremena",
+		level: "B",
+		type: "true-false",
+		prompt:
+			"When air cools while the amount of water vapour in it stays the same, relative humidity rises.",
+		options: [
+			{ id: "t", text: "True", correct: true },
+			{ id: "f", text: "False", correct: false },
+		],
+		explanation:
+			"Cooler air can hold less vapour, so the same amount of vapour means higher relative humidity. That is why dew and fog form at night and early in the morning.",
+		difficulty: 3,
+		source: "original",
+	},
+	{
+		id: "meteorologija-027",
+		area: "meteorologija",
+		lesson: "tlak-ciklone-anticiklone",
+		level: "B",
+		type: "single",
+		prompt: "What weather does an anticyclone usually bring?",
+		options: [
+			{
+				id: "a",
+				text: "Fine and stable, pressure is high or rising",
+				correct: true,
+			},
+			{ id: "b", text: "Bad, with rain and strong wind", correct: false },
+			{ id: "c", text: "Always thick fog", correct: false },
+			{ id: "d", text: "Thunderstorms every afternoon", correct: false },
+		],
+		explanation:
+			"An anticyclone is a high-pressure area and usually brings fine weather. A cyclone is a low-pressure area and brings cloud, rain and wind.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-028",
+		area: "meteorologija",
+		lesson: "tlak-ciklone-anticiklone",
+		level: "B",
+		type: "single",
+		prompt: "How does air flow around a cyclone in the northern hemisphere?",
+		options: [
+			{ id: "a", text: "Anticlockwise", correct: true },
+			{ id: "b", text: "Clockwise", correct: false },
+			{
+				id: "c",
+				text: "Straight towards the centre, without circling",
+				correct: false,
+			},
+			{ id: "d", text: "It depends on the season", correct: false },
+		],
+		explanation:
+			"Because of the Earth's rotation, air around a cyclone in the northern hemisphere circulates anticlockwise, and around an anticyclone clockwise.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-029",
+		area: "meteorologija",
+		lesson: "tlak-ciklone-anticiklone",
+		level: "B",
+		type: "single",
+		prompt: "The barometer falls sharply in a short time. What do you expect?",
+		options: [
+			{
+				id: "a",
+				text: "The weather getting worse and stronger wind",
+				correct: true,
+			},
+			{ id: "b", text: "Calm, clear weather", correct: false },
+			{
+				id: "c",
+				text: "Nothing, pressure has nothing to do with weather",
+				correct: false,
+			},
+			{
+				id: "d",
+				text: "Only a drop in temperature, without wind",
+				correct: false,
+			},
+		],
+		explanation:
+			"A sudden fall in pressure means a cyclone or bad weather is approaching. The faster the pressure falls, the stronger the wind you can expect.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-030",
+		area: "meteorologija",
+		lesson: "oblaci-magla-oborine",
+		level: "B",
+		type: "single",
+		prompt: "Which cloud brings thunder and a nevera?",
+		options: [
+			{ id: "a", text: "Cumulonimbus", correct: true },
+			{ id: "b", text: "Cirrus", correct: false },
+			{ id: "c", text: "Stratus", correct: false },
+			{ id: "d", text: "Small fair-weather cumulus", correct: false },
+		],
+		explanation:
+			"Cumulonimbus is a tall storm cloud, dark at the base, often with an anvil-shaped top. It brings thunder, a downpour, sometimes hail and strong gusts of wind.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-031",
+		area: "meteorologija",
+		lesson: "oblaci-magla-oborine",
+		level: "B",
+		type: "single",
+		prompt: "How high do low clouds reach?",
+		options: [
+			{ id: "a", text: "Up to about 2 km", correct: true },
+			{ id: "b", text: "Up to about 6 km", correct: false },
+			{ id: "c", text: "Up to about 500 m", correct: false },
+			{ id: "d", text: "Up to about 10 km", correct: false },
+		],
+		explanation:
+			"Low clouds reach up to about 2 km, medium clouds go from about 2 to 7 km and high clouds from about 5 to 13 km.",
+		difficulty: 3,
+		source: "original",
+	},
+	{
+		id: "meteorologija-032",
+		area: "meteorologija",
+		lesson: "beaufort-i-valovi",
+		level: "B",
+		type: "single",
+		prompt: "How many forces does the Beaufort scale have?",
+		media: {
+			visual: "beaufort-scale",
+			props: { mode: "explore" },
+			revealOnly: true,
+		},
+		options: [
+			{ id: "a", text: "From 0 to 12", correct: true },
+			{ id: "b", text: "From 1 to 10", correct: false },
+			{ id: "c", text: "From 0 to 100", correct: false },
+			{ id: "d", text: "From 1 to 5", correct: false },
+		],
+		explanation:
+			"The Beaufort scale describes wind strength in 13 forces, from 0 (calm) to 12 (hurricane force).",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-033",
+		area: "meteorologija",
+		lesson: "beaufort-i-valovi",
+		level: "B",
+		type: "single",
+		prompt:
+			"The forecast gives a wind of force 6 Beaufort. Roughly what speed is that?",
+		media: { visual: "beaufort-scale", props: { value: 6 } },
+		options: [
+			{ id: "a", text: "22 to 27 kn", correct: true },
+			{ id: "b", text: "7 to 10 kn", correct: false },
+			{ id: "c", text: "34 to 40 kn", correct: false },
+			{ id: "d", text: "6 kn", correct: false },
+		],
+		explanation:
+			"Force 6 is a strong breeze, 22 to 27 kn. Beaufort forces are not knots: each force covers a range of speeds.",
+		difficulty: 3,
+		source: "original",
+	},
+	{
+		id: "meteorologija-034",
+		area: "meteorologija",
+		lesson: "beaufort-i-valovi",
+		level: "B",
+		type: "single",
+		prompt: "What is swell?",
+		options: [
+			{
+				id: "a",
+				text: "Waves that remain after the wind stops or arrive from far away before bad weather",
+				correct: true,
+			},
+			{
+				id: "b",
+				text: "Waves that are being raised by the wind blowing at that place",
+				correct: false,
+			},
+			{ id: "c", text: "Completely calm sea with no waves", correct: false },
+			{ id: "d", text: "Sea with no current", correct: false },
+		],
+		explanation:
+			"Wind sea (waves driven by the wind) is raised by the wind blowing at that place. Swell is long, rounded waves without wind: the remains of bad weather or waves that announce it.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-035",
+		area: "meteorologija",
+		lesson: "beaufort-i-valovi",
+		level: "B",
+		type: "single",
+		prompt: "What is wave height?",
+		options: [
+			{
+				id: "a",
+				text: "The vertical distance from the lowest point of the trough to the top of the crest",
+				correct: true,
+			},
+			{
+				id: "b",
+				text: "The horizontal distance between two crests",
+				correct: false,
+			},
+			{
+				id: "c",
+				text: "The time between two crests at the same place",
+				correct: false,
+			},
+			{
+				id: "d",
+				text: "The depth of the sea under the wave",
+				correct: false,
+			},
+		],
+		explanation:
+			"Height is the vertical distance from trough to crest, wavelength is the horizontal distance between two crests, and period is the time between two crests passing the same point.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-036",
+		area: "meteorologija",
+		lesson: "struje-plima-oseka",
+		level: "B",
+		type: "single",
+		prompt: "What are the tides like on the Adriatic?",
+		options: [
+			{
+				id: "a",
+				text: "Small, the difference in level is up to about one metre",
+				correct: true,
+			},
+			{ id: "b", text: "Very large, up to 12 metres", correct: false },
+			{
+				id: "c",
+				text: "There are no tides on the Adriatic",
+				correct: false,
+			},
+			{ id: "d", text: "One high tide a week", correct: false },
+		],
+		explanation:
+			"On the Adriatic the difference between high and low water is small, larger in the north than in the south. Air pressure and wind, especially the jugo, also affect the sea level.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-037",
+		area: "meteorologija",
+		lesson: "struje-plima-oseka",
+		level: "B",
+		type: "single",
+		prompt: "How does the main sea current in the Adriatic flow?",
+		options: [
+			{
+				id: "a",
+				text: "It enters along the eastern (Albanian and Croatian) coast towards the north-west and leaves along the Italian coast",
+				correct: true,
+			},
+			{
+				id: "b",
+				text: "It enters along the Italian coast and leaves along the Croatian coast",
+				correct: false,
+			},
+			{
+				id: "c",
+				text: "It flows only from north to south through the middle of the sea",
+				correct: false,
+			},
+			{
+				id: "d",
+				text: "There is no constant current in the Adriatic",
+				correct: false,
+			},
+		],
+		explanation:
+			"The current enters through the Strait of Otranto (Otrantska vrata), runs along the eastern coast towards the north-west and returns along the Italian coast. It circulates anticlockwise.",
+		difficulty: 3,
+		source: "original",
+	},
+	{
+		id: "meteorologija-038",
+		area: "meteorologija",
+		lesson: "prognoza-i-upozorenja",
+		level: "B",
+		type: "single",
+		prompt: "Who produces the marine weather forecast for the Adriatic?",
+		options: [
+			{
+				id: "a",
+				text: "The Croatian Meteorological and Hydrological Service (DHMZ), Marine Meteorological Centre Split (PMC)",
+				correct: true,
+			},
+			{
+				id: "b",
+				text: "Each harbour master's office (lučka kapetanija) for itself",
+				correct: false,
+			},
+			{ id: "c", text: "The Croatian Register of Shipping", correct: false },
+			{ id: "d", text: "The Ministry of Tourism", correct: false },
+		],
+		explanation:
+			"The marine forecast is produced by DHMZ, Marine Meteorological Centre Split. Harbour master's offices (lučke kapetanije) publish it and coast radio stations broadcast it.",
+		difficulty: 1,
+		source: "original",
+	},
+	{
+		id: "meteorologija-039",
+		area: "meteorologija",
+		lesson: "prognoza-i-upozorenja",
+		level: "B",
+		type: "single",
+		prompt: "How do you get the weather forecast while under way?",
+		options: [
+			{
+				id: "a",
+				text: "Through coast radio stations (obalne radiopostaje) on VHF, at the published times, in Croatian and English",
+				correct: true,
+			},
+			{
+				id: "b",
+				text: "Only in person at the harbour master's office",
+				correct: false,
+			},
+			{
+				id: "c",
+				text: "The forecast is broadcast only once a week",
+				correct: false,
+			},
+			{ id: "d", text: "On VHF channel 16, continuously", correct: false },
+		],
+		explanation:
+			"Coast radio stations (Rijeka Radio, Split Radio, Dubrovnik Radio) broadcast the forecast on their VHF channels at the published times. For the central Adriatic the forecast is also repeated about every ten minutes on channel 67. Channel 16 is for calls and distress, not for long messages.",
+		difficulty: 2,
+		source: "original",
+	},
+	{
+		id: "meteorologija-040",
+		area: "meteorologija",
+		lesson: "prognoza-i-upozorenja",
+		level: "B",
+		type: "true-false",
+		prompt:
+			"Before leaving harbour you can also see the weather forecast on the notice board of the harbour master's office (lučka kapetanija).",
+		options: [
+			{ id: "t", text: "True", correct: true },
+			{ id: "f", text: "False", correct: false },
+		],
+		explanation:
+			"Harbour master's offices and their branch offices (ispostave) publish the marine forecast on a notice board. Today the same forecast is also available online (meteo.hr).",
+		difficulty: 1,
+		source: "original",
+	},
+];
+
+export default questions;

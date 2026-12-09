@@ -1,0 +1,28 @@
+{
+	"hiddenMapLabel": "Outline of the Adriatic with arrows showing the sea current.",
+	"mapLabel": "Adriatic with the current, step {step} of {total}: {text}",
+	"stepCounter": "Step {step} of {total}",
+	"stepOption": "{number}. {label}",
+	"stepGroup": "Stretches of the current",
+	"steps": {
+		"entry": {
+			"label": "Entry",
+			"text": "The current enters the Adriatic through the Strait of Otranto, in the south."
+		},
+		"east": {
+			"label": "East coast",
+			"text": "It runs north-west along the east coast (Albania, Montenegro, Croatia)."
+		},
+		"west": {
+			"label": "Italian coast",
+			"text": "It returns along the Italian coast and so leaves the Adriatic."
+		},
+		"loop": {
+			"label": "Full circle",
+			"text": "It circulates anticlockwise. It is usually weak, but stronger in channels and straits."
+		}
+	},
+	"croatia": "Croatia",
+	"italy": "Italy",
+	"otranto": "Strait of Otranto"
+}
