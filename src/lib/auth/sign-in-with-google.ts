@@ -1,6 +1,7 @@
 import { authClient } from "@/lib/auth/auth-client";
 import { safeRedirect } from "@/lib/auth/safe-redirect";
 import toastError from "@/lib/errors/toast-error";
+import { localeOfPath } from "@/lib/i18n/locales";
 
 function currentPath(): string {
 	return typeof window === "undefined"
@@ -19,6 +20,8 @@ export default async function signInWithGoogle(
 			provider: "google",
 			callbackURL,
 			errorCallbackURL: callbackURL,
+			// Google's sign-in screen follows the page's language.
+			additionalParams: { hl: localeOfPath(window.location.pathname) },
 		});
 
 		if (error) {

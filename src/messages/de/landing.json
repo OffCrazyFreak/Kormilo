@@ -99,16 +99,13 @@
 		"gaugeAria": "Prüfungsreife {value} Prozent",
 		"badges": {
 			"introDone": {
-				"name": "Einführung geschafft",
-				"detail": "Erste gemeisterte Lektion."
+				"name": "Einführung geschafft"
 			},
 			"firstMockExam": {
-				"name": "Erste Probeprüfung",
-				"detail": "Die erste Simulation ist abgegeben."
+				"name": "Erste Probeprüfung"
 			},
 			"allAreas": {
-				"name": "Alle Bereiche",
-				"detail": "Alle Bereiche des Lernstoffs sind für dich geöffnet."
+				"name": "Alle Bereiche"
 			}
 		}
 	},
@@ -121,16 +118,13 @@
 		"approximateRange": "ca. {from} bis {to} EUR",
 		"costs": {
 			"examA": {
-				"label": "Prüfung A",
-				"note": "ungefähr"
+				"label": "Prüfung A"
 			},
 			"examB": {
-				"label": "Prüfung B",
-				"note": "ungefähr"
+				"label": "Prüfung B"
 			},
 			"course": {
-				"label": "Kurs (nicht verpflichtend)",
-				"note": "wenn du keine Erfahrung hast"
+				"label": "Kurs (nicht verpflichtend)"
 			}
 		},
 		"harbours": {

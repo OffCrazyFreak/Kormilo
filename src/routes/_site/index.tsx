@@ -13,7 +13,7 @@ export const Route = createFileRoute("/_site/")({
 			path: "/",
 			title: t("landing.title"),
 			description: t("landing.description"),
-			jsonLd: [webSiteJsonLd()],
+			jsonLd: [webSiteJsonLd(t.locale)],
 		});
 	},
 	component: Home,
