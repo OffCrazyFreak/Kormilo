@@ -2,7 +2,7 @@
 	"restart": "Ispočetka",
 	"order": {
 		"shuffledTitle": "{name}: dijelovi poziva, izmiješani",
-		"prompt": "Složi {name} poziv pravim redom.",
+		"prompt": "Složi pravim redom: {name}.",
 		"wrong": "{count, plural, =0 {To ide kasnije. Što se kaže odmah nakon koraka početka?} other {To ide kasnije. Što se kaže odmah nakon koraka #?}}",
 		"done": "Točno. Ovako zvuči cijeli poziv:",
 		"repeat": "Ponovi"
