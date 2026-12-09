@@ -17,6 +17,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import AnalyticsBridge from "@/lib/analytics/analytics-bridge";
 import { authConfigQueryOptions } from "@/lib/auth/auth-config.functions";
 import AuthStatusProvider from "@/lib/auth/auth-status-provider";
+import { loadAreas } from "@/lib/content/load-course";
 import loadMessages from "@/lib/i18n/load-messages";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/locales";
 import { iosStartupImages } from "@/lib/pwa/ios-startup-images";
@@ -97,9 +98,12 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 		await context.queryClient.ensureQueryData(authConfigQueryOptions());
 
 		const locale = context.getLocale();
-		const messages = await loadMessages(locale);
+		const [messages, areas] = await Promise.all([
+			loadMessages(locale),
+			loadAreas(locale),
+		]);
 
-		return { locale, messages };
+		return { locale, messages, areas };
 	},
 	shellComponent: RootDocument,
 });

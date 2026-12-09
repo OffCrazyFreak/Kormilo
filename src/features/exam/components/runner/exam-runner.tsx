@@ -2,7 +2,6 @@ import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import PageShell from "@/components/custom/layout/page-shell";
 import QuestionView from "@/components/custom/question/question-view";
-import course from "@/content/voditelj-brodice";
 import ExamActionBar from "@/features/exam/components/runner/exam-action-bar";
 import ExamTopBar from "@/features/exam/components/runner/exam-top-bar";
 import QuestionGridSheet from "@/features/exam/components/runner/question-grid-sheet";
@@ -16,6 +15,7 @@ import {
 } from "@/features/exam/utils/exam-blocks";
 import { submitExam } from "@/features/exam/utils/submit-exam";
 import { track } from "@/lib/analytics/track";
+import useCourse from "@/lib/content/course-context";
 import {
 	setExamAnswer,
 	toggleExamFlag,
@@ -39,6 +39,8 @@ export default function ExamRunner({
 	session,
 	questionNumber,
 }: IExamRunnerProps) {
+	const course = useCourse();
+
 	const navigate = useNavigate({ from: "/ispit/$sessionId" });
 	const { update } = useProgress();
 	const [gridOpen, setGridOpen] = useState(false);

@@ -4,12 +4,11 @@ import { useTranslations } from "use-intl";
 import AreaIcon from "@/components/custom/content/area-icon";
 import PageShell from "@/components/custom/layout/page-shell";
 import type { IArea } from "@/content/types";
-import course from "@/content/voditelj-brodice";
-import { SUBJECT_LABELS } from "@/content/voditelj-brodice/subjects";
 import CheatSheet from "@/features/learn/components/cheat-sheet";
 import LessonRow from "@/features/learn/components/lesson-row";
 import ProgressMeter from "@/features/learn/components/progress-meter";
 import RecurringAreaBadge from "@/features/learn/components/recurring-area-badge";
+import useCourse from "@/lib/content/course-context";
 import { getLessonsByArea } from "@/lib/content/course-selectors";
 import { learnableLessons } from "@/lib/content/learnable-lessons";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
@@ -20,6 +19,8 @@ interface IAreaPageProps {
 }
 
 export default function AreaPage({ area }: IAreaPageProps) {
+	const course = useCourse();
+
 	const { progress, ready, level } = useProgress();
 	const t = useTranslations("learn");
 	const lessons = getLessonsByArea(course, area.slug, level);
@@ -68,7 +69,7 @@ export default function AreaPage({ area }: IAreaPageProps) {
 
 				<div className="min-w-0">
 					<p className="font-mono text-[0.72rem] tracking-[0.16em] text-ocean dark:text-[#4cc2ff]">
-						{SUBJECT_LABELS[area.subject].toUpperCase()}
+						{course.subjectLabels[area.subject].toUpperCase()}
 					</p>
 					<h1 className="mt-1 font-serif text-[1.75rem] leading-tight sm:text-4xl">
 						{area.title}

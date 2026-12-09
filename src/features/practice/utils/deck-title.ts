@@ -1,5 +1,5 @@
 import type { useTranslations } from "use-intl";
-import { SUBJECT_LABELS } from "@/content/voditelj-brodice/subjects";
+import type { ICourse } from "@/content/course-types";
 import {
 	ALL_DECKS,
 	type DeckId,
@@ -8,11 +8,12 @@ import {
 
 export function deckTitle(
 	deck: DeckId,
+	subjectLabels: ICourse["subjectLabels"],
 	t: ReturnType<typeof useTranslations<"practice">>,
 ): string {
 	if (deck === RECURRING_DECK) {
 		return t("decks.recurring");
 	}
 
-	return deck === ALL_DECKS ? t("decks.all") : SUBJECT_LABELS[deck];
+	return deck === ALL_DECKS ? t("decks.all") : subjectLabels[deck];
 }

@@ -19,8 +19,15 @@ const pwaPlugins = VitePWA({
 	// The app is rendered on the server, so there is no index.html to precache; the offline page is fetched when the worker installs.
 	injectManifest: {
 		globPatterns: ["assets/**/*.{js,css,woff2}", "favicon.*"],
-		// Croatian is precached; English and German chunks are kept by the worker the first time a visitor loads them.
-		globIgnores: ["assets/messages-en-*", "assets/messages-de-*"],
+		// Croatian is precached; English and German chunks (messages, area names, course) are kept by the worker the first time a visitor loads them.
+		globIgnores: [
+			"assets/messages-en-*",
+			"assets/messages-de-*",
+			"assets/content-en-*",
+			"assets/content-de-*",
+			"assets/areas-en-*",
+			"assets/areas-de-*",
+		],
 		additionalManifestEntries: [
 			{ url: "/offline", revision: Date.now().toString() },
 		],
@@ -174,6 +181,23 @@ const config = defineConfig({
 				// All files of one language become one chunk with a predictable name, which the service worker uses to leave the other languages out of its precache.
 				advancedChunks: {
 					groups: [
+						// The area names are small and every page needs them; the rest of a language's course is one larger chunk that only the app screens load.
+						{
+							test: /voditelj-brodice\/translations\/\w+\/areas\.ts/,
+							name: (moduleId) => {
+								const locale = moduleId.match(/translations\/(\w+)\//)?.[1];
+
+								return locale ? `areas-${locale}` : null;
+							},
+						},
+						{
+							test: /voditelj-brodice\/translations\/\w+\//,
+							name: (moduleId) => {
+								const locale = moduleId.match(/translations\/(\w+)\//)?.[1];
+
+								return locale ? `content-${locale}` : null;
+							},
+						},
 						{
 							test: /src\/messages\//,
 							name: (moduleId) => {

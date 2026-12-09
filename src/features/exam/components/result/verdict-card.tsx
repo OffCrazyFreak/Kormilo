@@ -1,8 +1,8 @@
 import { CircleCheck, CircleX, TimerOff } from "lucide-react";
 import { useFormatter, useTranslations } from "use-intl";
-import course from "@/content/voditelj-brodice";
 import { durationMinutes } from "@/features/exam/utils/exam-dates";
 import { timerMinutes } from "@/features/exam/utils/exam-timer";
+import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
 import { endedByClock } from "@/lib/progress/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
@@ -15,6 +15,8 @@ interface IVerdictCardProps {
 
 /** Laid out like the commission's record: the official grading writes POLOŽIO or NIJE POLOŽIO, so the verdict is a stamp. */
 export default function VerdictCard({ session, total }: IVerdictCardProps) {
+	const course = useCourse();
+
 	const t = useTranslations("exam.result.verdict");
 	const format = useFormatter();
 	const passed = session.passed === true;

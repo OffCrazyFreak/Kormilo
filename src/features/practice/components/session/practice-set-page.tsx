@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useTranslations } from "use-intl";
-import course from "@/content/voditelj-brodice";
-import { SUBJECT_LABELS } from "@/content/voditelj-brodice/subjects";
+import type { ICourse } from "@/content/course-types";
 import FrozenPracticeSet from "@/features/practice/components/session/frozen-practice-set";
 import SessionTopBar from "@/features/practice/components/session/session-top-bar";
 import { PRACTICE_MODE_INFO } from "@/features/practice/constants/practice-modes";
+import useCourse from "@/lib/content/course-context";
 import { getArea, getLesson } from "@/lib/content/course-selectors";
 import {
 	againExclusions,
@@ -23,6 +23,7 @@ interface IPracticeSetPageProps {
 }
 
 function setTitle(
+	course: ICourse,
 	search: IPracticeSearch,
 	t: ReturnType<typeof useTranslations<"practice">>,
 ): string {
@@ -38,7 +39,7 @@ function setTitle(
 	}
 
 	if (search.subject) {
-		return SUBJECT_LABELS[search.subject];
+		return course.subjectLabels[search.subject];
 	}
 
 	return t(`modes.${PRACTICE_MODE_INFO[search.mode].messageKey}.title`);
@@ -53,7 +54,8 @@ export default function PracticeSetPage({
 	const t = useTranslations("practice");
 	const [run, setRun] = useState(0);
 	const [exclusions, setExclusions] = useState<IPracticeExclusions>({});
-	const title = setTitle(search, t);
+	const course = useCourse();
+	const title = setTitle(course, search, t);
 
 	function handleAgain(answers: ISessionAnswer[]) {
 		// The new set has its own address; an older unfinished set saved there must not come back with the answers just given.

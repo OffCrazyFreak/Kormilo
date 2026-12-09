@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import {
 	isExamSubjectId,
 	type ReadinessSubjectId,
-	SUBJECT_LABELS,
 } from "@/content/voditelj-brodice/subjects";
+import useCourse from "@/lib/content/course-context";
 import type { IReadiness } from "@/lib/progress/readiness";
 
 interface IReadinessPanelProps {
@@ -15,6 +15,7 @@ interface IReadinessPanelProps {
 }
 
 export default function ReadinessPanel({ readiness }: IReadinessPanelProps) {
+	const course = useCourse();
 	const t = useTranslations("progress.readiness");
 	const labelText = useTranslations("readiness.label");
 	const weakest = readiness.weakest;
@@ -37,7 +38,8 @@ export default function ReadinessPanel({ readiness }: IReadinessPanelProps) {
 				<p className="mt-1 text-[0.95rem]">
 					{t.rich("weakest", {
 						subject:
-							SUBJECT_LABELS[weakest.id as ReadinessSubjectId] ?? weakest.id,
+							course.subjectLabels[weakest.id as ReadinessSubjectId] ??
+							weakest.id,
 						accent: (chunks) => (
 							<span className="font-semibold text-[#ffb43c]">{chunks}</span>
 						),
