@@ -1,0 +1,25 @@
+{
+	"index": {
+		"eyebrow": "SAMPLE QUESTIONS",
+		"title": "Sample questions for the boat skipper exam",
+		"intro": "A few questions from each area of the exam, with the right answer and an explanation. You can practise all the questions in the app for free.",
+		"breadcrumb": "Sample questions"
+	},
+	"area": {
+		"title": "{area}: sample questions",
+		"intro": "{shown, plural, one {# question} other {# questions}} out of {total} from the area “{area}”. The right answer is marked, and an explanation follows each question.",
+		"otherAreas": "Other areas"
+	},
+	"question": {
+		"number": "Question {number}",
+		"multipleCorrect": "More than one answer is correct.",
+		"correct": "Correct",
+		"explanation": "Explanation:"
+	},
+	"cta": {
+		"title": "Practise all {total} questions",
+		"titleAll": "Practise all the questions",
+		"body": "Free and without signing up: questions by area, a mock exam and the oral exam.",
+		"button": "Start practising"
+	}
+}

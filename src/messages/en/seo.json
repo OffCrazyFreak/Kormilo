@@ -79,5 +79,16 @@
 	},
 	"visuals": {
 		"title": "Visuals"
+	},
+	"samples": {
+		"title": "Sample questions for the boat skipper exam",
+		"description": "Sample questions from every area of the boat skipper exam, with the right answer and an explanation.",
+		"breadcrumb": "Sample questions"
+	},
+	"sampleArea": {
+		"title": "{area}: sample questions for the boat skipper exam",
+		"description": "Sample questions from the area “{area}” with the right answer and an explanation. Free preparation for the boat skipper exam.",
+		"fallbackTitle": "Sample questions",
+		"fallbackDescription": "Sample questions for the boat skipper exam."
 	}
 }
