@@ -28,7 +28,7 @@ export default function SamplesIndexPage() {
 							<Link
 								to="/pitanja/$area"
 								params={{ area: area.slug }}
-								className="flex h-full items-center gap-4 rounded-2xl border border-ink/10 bg-card p-4 hover:border-[#00aef3]/60"
+								className="flex h-full items-center gap-4 rounded-2xl border border-ink/10 bg-card p-4 text-ink hover:border-[#00aef3]/60"
 							>
 								<span className="grid size-12 shrink-0 place-items-center rounded-xl bg-tint text-ocean">
 									<AreaIcon name={area.icon} className="size-6" />
