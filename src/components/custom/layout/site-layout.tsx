@@ -1,6 +1,7 @@
 import { Outlet, useRouterState } from "@tanstack/react-router";
 import Footer from "@/components/custom/layout/footer";
 import Header from "@/components/custom/layout/header";
+import LanguageSuggestion from "@/components/custom/layout/language-suggestion";
 import RouteProgress from "@/components/custom/layout/route-progress";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
@@ -21,6 +22,7 @@ export default function SiteLayout() {
 			<InstallBanner />
 			<AppUpdatePrompt />
 			<Toaster />
+			<LanguageSuggestion />
 		</div>
 	);
 }

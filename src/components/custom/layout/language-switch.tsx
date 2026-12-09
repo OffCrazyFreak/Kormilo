@@ -24,12 +24,11 @@ export default function LanguageSwitch({
 	const current = useLocale();
 	const t = useTranslations("languageSwitch");
 	const labelId = useId();
-	const { pathname, href } = useRouterState({ select: (s) => s.location });
-	// The router's address has no language prefix; what follows the path (query, hash) is kept.
-	const rest = href.slice(pathname.length);
+	// The router's address has no language prefix; the query is kept, the hash is not (it is only known in the browser).
+	const { pathname, searchStr } = useRouterState({ select: (s) => s.location });
 
 	function hrefFor(locale: Locale) {
-		return `${withLocale(pathname, locale)}${rest}`;
+		return `${withLocale(pathname, locale)}${searchStr}`;
 	}
 
 	const links = ENABLED_LOCALES.map((locale) => {

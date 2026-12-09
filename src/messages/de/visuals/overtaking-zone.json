@@ -10,7 +10,7 @@
 		"sail": "Du bist ein Segelboot"
 	},
 	"scene": {
-		"otherVessel": "anderes Fahrzeug",
+		"otherVessel": "anderes Boot",
 		"you": "du",
 		"beam": "Querab-Linie",
 		"angle": "22,5°",
