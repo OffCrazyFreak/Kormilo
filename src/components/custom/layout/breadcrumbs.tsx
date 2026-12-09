@@ -20,7 +20,8 @@ export default function Breadcrumbs({ items }: IBreadcrumbsProps) {
 		<nav aria-label={t("breadcrumbLabel")} className="-ml-1 mb-2">
 			<ol className="flex flex-wrap items-center text-[0.9rem]">
 				{items.map(({ label, link }, index) => (
-					<li key={label} className="flex min-w-0 items-center">
+					// biome-ignore lint/suspicious/noArrayIndexKey: the trail is fixed for a page and its labels can repeat
+					<li key={index} className="flex min-w-0 items-center">
 						{index > 0 && (
 							<ChevronRight
 								className="mx-0.5 size-4 shrink-0 text-muted-foreground"
