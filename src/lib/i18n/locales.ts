@@ -2,10 +2,40 @@ export const LOCALES = ["hr", "en", "de"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
-export const DEFAULT_LOCALE: Locale = "hr";
+export const DEFAULT_LOCALE = "hr" satisfies Locale;
 
-/** The languages visitors can reach. English and German are built behind this list and go live by being added to it. */
-const ENABLED_LOCALES: readonly Locale[] = ["hr"];
+/** The languages visitors can reach. A language goes live by being added to it, once its texts and course are complete. */
+export const ENABLED_LOCALES: readonly Locale[] = ["hr", "en", "de"];
+
+/** Each language in its own language, so a visitor finds theirs whichever language the page is in. */
+export const LOCALE_NAMES: Record<Locale, string> = {
+	hr: "Hrvatski",
+	en: "English",
+	de: "Deutsch",
+};
+
+/** The Open Graph locale of each language, which link previews use. */
+export const OG_LOCALES: Record<Locale, string> = {
+	hr: "hr_HR",
+	en: "en_GB",
+	de: "de_DE",
+};
+
+/** The enabled language a browser prefers, from its `navigator.languages`; none when it prefers a language the site does not have. */
+export function preferredLocale(
+	languages: readonly string[],
+): Locale | undefined {
+	for (const language of languages) {
+		const base = language.toLowerCase().split("-")[0];
+		const match = ENABLED_LOCALES.find((locale) => locale === base);
+
+		if (match) {
+			return match;
+		}
+	}
+
+	return undefined;
+}
 
 function localeFromSegment(
 	segment: string | undefined,

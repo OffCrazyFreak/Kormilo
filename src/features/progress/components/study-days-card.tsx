@@ -3,6 +3,7 @@ import { useId } from "react";
 import { useTranslations } from "use-intl";
 import { Switch } from "@/components/ui/switch";
 import { formatDay } from "@/lib/dates/format-day";
+import useAppLocale from "@/lib/i18n/use-app-locale";
 import type { IStreak } from "@/lib/progress/streak";
 
 interface IStudyDaysCardProps {
@@ -20,6 +21,7 @@ export default function StudyDaysCard({
 	onPassedChange,
 }: IStudyDaysCardProps) {
 	const t = useTranslations("progress.studyDays");
+	const locale = useAppLocale();
 	const switchId = useId();
 
 	return (
@@ -51,7 +53,7 @@ export default function StudyDaysCard({
 						className="mt-1 size-5 shrink-0 text-[#a35f00] dark:text-[#ffd48a]"
 						aria-hidden="true"
 					/>
-					{t("congratulations", { date: formatDay(passedAt) })}
+					{t("congratulations", { date: formatDay(passedAt, locale) })}
 				</p>
 			)}
 

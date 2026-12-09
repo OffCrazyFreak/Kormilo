@@ -9,6 +9,8 @@ import exam from "./exam.json";
 import examSettings from "./examSettings.json";
 import home from "./home.json";
 import landing from "./landing.json";
+import languageSuggestion from "./languageSuggestion.json";
+import languageSwitch from "./languageSwitch.json";
 import layout from "./layout.json";
 import learn from "./learn.json";
 import legal from "./legal.json";
@@ -80,6 +82,8 @@ export default {
 	"examSettings": examSettings,
 	"home": home,
 	"landing": landing,
+	"languageSuggestion": languageSuggestion,
+	"languageSwitch": languageSwitch,
 	"layout": layout,
 	"learn": learn,
 	"legal": legal,

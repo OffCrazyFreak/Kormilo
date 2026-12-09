@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl";
 import ThemeSwitch from "@/components/custom/app-shell/theme-switch";
 import DrivingLicenceField from "@/components/custom/exam-settings/driving-licence-field";
 import ExamOfficeField from "@/components/custom/exam-settings/exam-office-field";
+import LanguageSwitch from "@/components/custom/layout/language-switch";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
@@ -143,6 +144,8 @@ export default function LevelForm({ className }: ILevelFormProps) {
 			<ExamOfficeField className="mt-4" />
 
 			<ThemeSwitch className="mt-4" />
+
+			<LanguageSwitch className="mt-4" />
 		</div>
 	);
 }

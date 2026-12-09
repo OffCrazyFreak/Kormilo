@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight, CircleCheck, CircleX } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { formatDay } from "@/lib/dates/format-day";
+import useAppLocale from "@/lib/i18n/use-app-locale";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
 
@@ -12,6 +13,7 @@ interface IExamSummaryCardProps {
 
 export default function ExamSummaryCard({ sessions }: IExamSummaryCardProps) {
 	const t = useTranslations("progress.exams");
+	const locale = useAppLocale();
 	const latest = sessions[0];
 	const passed = sessions.filter((session) => session.passed).length;
 
@@ -43,7 +45,7 @@ export default function ExamSummaryCard({ sessions }: IExamSummaryCardProps) {
 							<CircleX className="size-4" aria-hidden="true" />
 						)}
 						{t("latest", {
-							date: formatDay(latest.finishedAt ?? latest.startedAt),
+							date: formatDay(latest.finishedAt ?? latest.startedAt, locale),
 							result: latest.passed ? "passed" : "failed",
 							score: latest.score ?? 0,
 							total: latest.questionIds.length,

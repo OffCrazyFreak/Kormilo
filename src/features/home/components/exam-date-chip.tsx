@@ -4,6 +4,7 @@ import LevelSheet from "@/components/custom/app-shell/level-sheet";
 import { Button } from "@/components/ui/button";
 import { formatStudyDay } from "@/lib/dates/format-day";
 import { daysBetween } from "@/lib/dates/study-day";
+import useAppLocale from "@/lib/i18n/use-app-locale";
 
 interface IExamDateChipProps {
 	examDate: string | null;
@@ -17,6 +18,7 @@ export default function ExamDateChip({
 	passed,
 }: IExamDateChipProps) {
 	const t = useTranslations("home.dateChip");
+	const locale = useAppLocale();
 
 	function chipText(): string {
 		// Without a date the chip only exists for a passed exam.
@@ -32,7 +34,7 @@ export default function ExamDateChip({
 
 		return daysLeft === 0
 			? t("today")
-			: t("past", { date: formatStudyDay(examDate) });
+			: t("past", { date: formatStudyDay(examDate, locale) });
 	}
 
 	return (
