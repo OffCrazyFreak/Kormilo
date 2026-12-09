@@ -2,7 +2,7 @@
 	"modeLabel": "Vrsta hlađenja",
 	"play": "Pokreni tok vode",
 	"pause": "Zaustavi tok vode",
-	"hiddenLabel": "Shema hlađenja motora u trupu brodice sa cijevima i strelicama toka",
+	"hiddenLabel": "Shema hlađenja motora u trupu brodice s cijevima i strelicama toka",
 	"sceneLabel": "{title}: {description}",
 	"modes": {
 		"direct": {

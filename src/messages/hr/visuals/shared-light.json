@@ -8,7 +8,7 @@
 		"isophase": "izofazno (Iso, HHI Izo): svjetlo i tama traju jednako",
 		"quick": "brzi bljeskovi (Q, HHI K): 50 do 79 u minuti",
 		"very-quick": "vrlo brzi bljeskovi (VQ, HHI VK): 80 do 159 u minuti",
-		"ultra-quick": "ultra brzi bljeskovi (UQ, HHI UK): 160 i više u minuti",
+		"ultra-quick": "ultrabrzi bljeskovi (UQ, HHI UK): 160 i više u minuti",
 		"morse": "Morseovo slovo (Mo)",
 		"alternating": "naizmjenično u više boja (Al)"
 	},
@@ -33,7 +33,7 @@
 		"period": "period: cijeli ciklus traje {value} s, pa se ponavlja",
 		"height": "visina: svjetlo je {value} m iznad mora",
 		"rangePair": "{first} do {second}",
-		"range": "domet: {miles} nautičkih milja (M)",
+		"range": "domet: {miles} M (M je nautička milja)",
 		"rangeForColor": "{miles} M za {color}",
 		"rangeByColor": "domet: {ranges} (M je nautička milja)",
 		"unknown": "ovaj dio ne prepoznajemo, provjeri zapis"

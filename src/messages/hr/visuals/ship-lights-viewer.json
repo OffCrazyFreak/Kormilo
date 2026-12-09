@@ -26,7 +26,7 @@
 		},
 		"otherLights": "Uz to tegljač ima bočna svjetla, krmeno i žuto svjetlo za tegljenje iznad krmenog (isti luk od 135° prema natrag). Tegljeni objekt obično nosi samo bočna i krmeno svjetlo.",
 		"mastheadsHidden": "S ove strane ne vidiš jarbolna svjetla, pa duljinu tegla ne možeš očitati.",
-		"howMeasured": "Teglj se mjeri od krme tegljača do krme zadnjeg tegljenog objekta."
+		"howMeasured": "Tegalj se mjeri od krme tegljača do krme zadnjeg tegljenog objekta."
 	},
 	"sectorsNote": "Jarbolno svjetlo svijetli 225° prema naprijed, svako bočno 112,5°, a krmeno 135° prema natrag. Zajedno pokrivaju cijeli krug.",
 	"nightView": {
