@@ -1,0 +1,113 @@
+{
+	"vesselLabel": "Fahrzeug",
+	"towLengthLabel": "Anhangslänge",
+	"viewpointLabel": "Dein Standort",
+	"orbitSlider": "Fahrzeug umkreisen",
+	"viewLabel": "{name}{tow, select, short {, Anhang bis 200 m} long {, Anhang über 200 m} other {}}, gesehen von {degrees}° ab Bug",
+	"views": {
+		"bow": "Von vorn",
+		"starboard": "Von Steuerbord",
+		"port": "Von Backbord",
+		"stern": "Von hinten"
+	},
+	"groups": {
+		"power-driven": "Maschinenfahrzeuge",
+		"sailing": "Segel- und Ruderboote",
+		"special": "Fischerei, Schlepper und Sonderfälle"
+	},
+	"tow": {
+		"options": {
+			"short": "Anhang bis 200 m",
+			"long": "Anhang über 200 m"
+		},
+		"descriptions": {
+			"short": "Anhang bis 200 m (auch genau 200 m): zwei Topplichter übereinander.",
+			"long": "Anhang über 200 m: drei Topplichter übereinander."
+		},
+		"otherLights": "Dazu hat der Schlepper Seitenlichter, ein Hecklicht und ein gelbes Schlepplicht (žuto svjetlo za tegljenje) über dem Hecklicht (derselbe Bogen von 135° nach hinten). Der Anhang führt meist nur Seitenlichter und ein Hecklicht.",
+		"mastheadsHidden": "Von dieser Seite siehst du die Topplichter nicht, also kannst du die Länge des Anhangs nicht ablesen.",
+		"howMeasured": "Der Anhang wird vom Heck des Schleppers bis zum Heck des letzten geschleppten Objekts gemessen."
+	},
+	"sectorsNote": "Das Topplicht (jarbolno svjetlo) leuchtet 225° nach vorn, jedes Seitenlicht (bočno svjetlo) 112,5° und das Hecklicht (krmeno svjetlo) 135° nach hinten. Zusammen decken sie den ganzen Kreis ab.",
+	"nightView": {
+		"hiddenLabel": "Lichter des Fahrzeugs bei Nacht",
+		"noLights": "Von dieser Seite siehst du kein Licht."
+	},
+	"quiz": {
+		"viewLabel": "Lichter eines Fahrzeugs, das du erkennen sollst",
+		"prompt": "Du siehst nachts diese Lichter. Welches Fahrzeug ist das?"
+	},
+	"sectorDiagram": {
+		"label": "Lichtsektoren von oben gesehen. Du bist bei {degrees}° ab Bug.",
+		"masthead": "Topplicht 225°",
+		"stern": "Hecklicht 135°",
+		"sidelight": "112,5°"
+	},
+	"towDiagram": {
+		"label": "Schlepper und {tow, select, long {Anhang über 200 m} other {Anhang bis 200 m}}, gemessen vom Heck des Schleppers bis zum Heck des letzten geschleppten Objekts.",
+		"tug": "Schlepper",
+		"span": "{tow, select, long {Anhang über 200 m} other {Anhang bis 200 m}}"
+	},
+	"vessels": {
+		"power-under-7m": {
+			"name": "Motorboot bis 7 m, unter 7 kn",
+			"note": "Ein weißes Licht, das von allen Seiten sichtbar ist, genügt; Seitenlichter, wenn möglich."
+		},
+		"power-under-12m": {
+			"name": "Maschinenfahrzeug bis 12 m",
+			"note": "Seitenlichter (oft in einer Laterne am Bug) und ein weißes Rundumlicht."
+		},
+		"power-12-50m": {
+			"name": "Maschinenfahrzeug 12 bis 50 m",
+			"note": "Topplicht, Seitenlichter und Hecklicht."
+		},
+		"power-over-50m": {
+			"name": "Maschinenfahrzeug ab 50 m",
+			"note": "Zwei Topplichter: das vordere niedriger, das hintere höher. Dazu Seitenlichter und Hecklicht."
+		},
+		"sailing-under-20m": {
+			"name": "Segelboot unter Segeln",
+			"note": "Seitenlichter und Hecklicht. Bis 20 m dürfen sie in einer Dreifarbenlaterne oben im Mast sitzen."
+		},
+		"motor-sailing": {
+			"name": "Segelboot mit Segel und Motor",
+			"note": "Sobald der Motor läuft, ist es ein Maschinenfahrzeug: Es führt auch das Topplicht."
+		},
+		"rowing": {
+			"name": "Ruderboot",
+			"note": "Muss keine festen Lichter führen, aber eine Lampe mit weißem Licht bereithalten."
+		},
+		"trawler": {
+			"name": "Fischender Trawler",
+			"note": "Grün über weißem Rundumlicht. Fährt es durchs Wasser, kommen noch Seitenlichter und Hecklicht dazu."
+		},
+		"fishing": {
+			"name": "Fischendes Fahrzeug (kein Trawl)",
+			"note": "Rot über weißem Rundumlicht. Fährt es durchs Wasser, kommen noch Seitenlichter und Hecklicht dazu."
+		},
+		"towing": {
+			"name": "Schlepper",
+			"note": "Zwei Topplichter übereinander (drei, wenn der Anhang länger als 200 m ist), Seitenlichter, Hecklicht und ein gelbes Schlepplicht über dem Hecklicht."
+		},
+		"pilot": {
+			"name": "Lotsenfahrzeug im Dienst",
+			"note": "Weiß über rotem Rundumlicht. Auf Fahrt kommen noch Seitenlichter und Hecklicht dazu."
+		},
+		"not-under-command": {
+			"name": "Manövrierunfähiges Fahrzeug",
+			"note": "Zwei rote Rundumlichter übereinander. Fährt es durchs Wasser, kommen Seitenlichter und Hecklicht dazu."
+		},
+		"restricted": {
+			"name": "Manövrierbehindertes Fahrzeug",
+			"note": "Rot, Weiß, Rot als Rundumlichter übereinander. Auf Fahrt kommen noch Topplicht, Seitenlichter und Hecklicht dazu."
+		},
+		"anchored": {
+			"name": "Fahrzeug vor Anker (bis 50 m)",
+			"note": "Ein weißes Rundumlicht am Bug. Ab einer Länge von mehr als 50 m kommt noch ein niedrigeres am Heck dazu."
+		},
+		"aground": {
+			"name": "Fahrzeug auf Grund",
+			"note": "Die Lichter eines Fahrzeugs vor Anker und zwei rote Rundumlichter übereinander."
+		}
+	}
+}

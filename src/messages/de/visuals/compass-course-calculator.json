@@ -1,0 +1,38 @@
+{
+	"roseLabel": "Kompassrose, Kurs {course}",
+	"scaleNote": "Die Fehlerwinkel sind in der Zeichnung dreimal vergrößert, damit du sie siehst.",
+	"sliders": {
+		"trueCourse": "Rechtweisender Kurs (Kp)",
+		"course": "Kurs",
+		"variation": "Missweisung",
+		"deviation": "Deviation",
+		"drift": "Versetzung (Wind oder Strömung)",
+		"noDrift": "keine",
+		"driftValue": "{side, select, right {nach rechts} other {nach links}} {degrees}°"
+	},
+	"formulas": {
+		"magnetic": "Km (missweisend) = Kp (rechtweisend) - var",
+		"compass": "Kk (Kompass) = Km (missweisend) - dev"
+	},
+	"conversionNote": "Von der Karte zum Kompass ziehst du ab, vom Kompass zur Karte addierst du. Östlich (E) ist plus, westlich (W) ist minus. Auf der Rose: Die blaue Linie ist magnetisch Nord, die rote ist Kompass-Nord.",
+	"driftNote": "Die gestrichelte Linie ist der tatsächliche Weg über Grund: <mono>{course}</mono>. Um auf der Linie aus der Karte zu bleiben, halte den Bug {degrees}° zur anderen Seite.",
+	"reading": {
+		"course": "Kurs",
+		"direction": "Richtung",
+		"directionValue": "{name} ({code})",
+		"quadrant": "Quadrant",
+		"reciprocal": "Gegenkurs",
+		"inQuadrant": "Quadrant {quadrant}",
+		"onBorder": "Grenze der Quadranten {first} und {second}"
+	},
+	"points": {
+		"N": "Nord",
+		"NE": "Nordost",
+		"E": "Ost",
+		"SE": "Südost",
+		"S": "Süd",
+		"SW": "Südwest",
+		"W": "West",
+		"NW": "Nordwest"
+	}
+}

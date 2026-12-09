@@ -1,0 +1,65 @@
+{
+	"weather": {
+		"label": "Wetter",
+		"calm": "Schönes Wetter",
+		"wind": "Es weht Wind"
+	},
+	"sideHeading": "Von der Seite",
+	"topHeading": "Von oben: Schwojkreis",
+	"topNote": "Im Schwojkreis dürfen keine anderen Fahrzeuge und keine Untiefen sein.",
+	"procedureHeading": "Ankermanöver",
+	"stepsLabel": "Schritt beim Ankern",
+	"stepHint": "Tippe auf einen Schritt, um ihn in der Zeichnung zu sehen.",
+	"steps": {
+		"karta": {
+			"label": "1 Karte",
+			"text": "Prüfe auf der Karte Grund, Tiefe und Verbote (Kabel, Rohrleitungen)."
+		},
+		"prilaz": {
+			"label": "2 Anfahrt",
+			"text": "Fahre langsam an den Ankerplatz heran, mit dem Bug gegen Wind oder Strömung."
+		},
+		"spusti": {
+			"label": "3 Ablassen",
+			"text": "Stoppe das Boot und lass den Anker (sidro) ab, wirf ihn nicht."
+		},
+		"popustaj": {
+			"label": "4 Fieren",
+			"text": "Lass dich vom Wind nach hinten drücken und gib dabei Kette nach."
+		},
+		"krmom": {
+			"label": "5 Zurück",
+			"text": "Fahre leicht rückwärts, damit sich der Anker eingräbt."
+		},
+		"provjeri": {
+			"label": "6 Prüfen",
+			"text": "Merke dir zwei Punkte an Land und prüfe ab und zu, ob du dich nicht bewegst."
+		}
+	},
+	"depthSlider": "Wassertiefe",
+	"chainRange": "{min} bis {max}",
+	"note": {
+		"calm": "Tiefe {depth}: Gib <b>{range}</b> Kette oder Leine aus, das 3- bis 4-Fache der Tiefe.",
+		"wind": "Wenn es weht, du Wind erwartest oder über Nacht bleibst, gib <b>noch mehr</b> Kette aus als bei schönem Wetter. Bei schönem Wetter sind das {range}, für Wind nennt die Lektion keine Zahl.",
+		"scale": "Die Zeichnung ist ungefähr, das Boot ist nicht maßstabsgetreu."
+	},
+	"sideView": {
+		"label": "Boot vor Anker von der Seite, Tiefe {depth}",
+		"strongWind": "starker Wind",
+		"windOrCurrent": "Wind oder Strömung",
+		"depth": "Tiefe {depth}",
+		"slowly": "langsam",
+		"astern": "zurück",
+		"chain": "Kette {range}",
+		"chainMore": "Kette: noch mehr",
+		"ratio": "3 bis 4 × Tiefe",
+		"ratioMore": "als 3 bis 4 × Tiefe"
+	},
+	"swingCircle": {
+		"label": "Boot vor Anker von oben und der Kreis, in dem es sich um den Anker dreht",
+		"wind": "Wind",
+		"shallows": "Untiefe",
+		"radius": "Radius: vom Anker bis zum Heck"
+	},
+	"shorePoint": "Punkt {number}"
+}

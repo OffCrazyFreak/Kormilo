@@ -1,0 +1,51 @@
+{
+	"drawingLabel": {
+		"rudder": "Boot von oben, Bug oben, Fahrt {gear, select, naprijed {vorwärts} other {rückwärts}}, Ruder nach {rudder, select, lijevo {Backbord} other {Steuerbord}}",
+		"propeller": "Boot von oben, Bug oben, {propeller, select, desnokretni {rechtsdrehender} other {linksdrehender}} Propeller, Fahrt {gear, select, naprijed {vorwärts} other {rückwärts}}"
+	},
+	"scene": {
+		"gears": {
+			"naprijed": "vorwärts",
+			"krmom": "rückwärts"
+		},
+		"stern": "Heck",
+		"bow": "Bug",
+		"port": "Bb.",
+		"starboard": "Stb."
+	},
+	"inset": {
+		"title": "Blick vom Heck",
+		"portShort": "B",
+		"starboardShort": "S",
+		"turnsRight": "dreht rechts",
+		"turnsLeft": "dreht links"
+	},
+	"swing": {
+		"astern": "Bei Rückwärtsfahrt dreht sich der Propeller in die Gegenrichtung und das Heck schwenkt nach {stern, select, lijevo {Backbord} other {Steuerbord}} aus. Deshalb legst du leichter mit der {stern, select, lijevo {Backbordseite} other {Steuerbordseite}} an.",
+		"ahead": "Bei Vorwärtsfahrt ist der Radeffekt (izboj krme) schwach: Das Heck schwenkt nur wenig nach {stern, select, lijevo {Backbord} other {Steuerbord}} aus, und das Ruder gleicht das leicht aus.",
+		"rudderAstern": "Bei Rückwärtsfahrt strömt der Propellerstrahl nicht über das Ruder, deshalb wirkt das Ruder kaum.",
+		"rudderAhead": "Der Propellerstrahl trifft das Ruderblatt und wird nach {rudder, select, lijevo {Backbord} other {Steuerbord}} abgelenkt. Er schiebt das Heck nach {stern, select, lijevo {Backbord} other {Steuerbord}}, also dreht der Bug nach {rudder, select, lijevo {Backbord} other {Steuerbord}}."
+	},
+	"controls": {
+		"viewLabel": "Was du dir ansiehst",
+		"propellerLabel": "Propeller",
+		"gearLabel": "Fahrt",
+		"rudderLabel": "Ruder",
+		"modes": {
+			"izboj": "Radeffekt",
+			"kormilo": "Ruder"
+		},
+		"propellers": {
+			"desnokretni": "Rechtsdrehend",
+			"lijevokretni": "Linksdrehend"
+		},
+		"gears": {
+			"naprijed": "Vorwärts",
+			"krmom": "Rückwärts"
+		},
+		"rudders": {
+			"lijevo": "Backbord",
+			"desno": "Steuerbord"
+		}
+	}
+}

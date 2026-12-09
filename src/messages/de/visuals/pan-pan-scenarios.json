@@ -1,0 +1,71 @@
+{
+	"question": "Welches Signal sendest du?",
+	"progress": "Szenario {number} von {total}",
+	"score": "Richtig: {right} von {total}",
+	"next": "Nächstes Szenario",
+	"feedback": {
+		"correct": "Richtig.",
+		"incorrect": "Leider nicht. Richtig ist: {answer}.",
+		"opening": "Der Funkspruch beginnt: „{opening}“ {channel}"
+	},
+	"meanings": {
+		"mayday": "Seenot: unmittelbare Lebensgefahr",
+		"pan-pan": "Dringlichkeit: ernstes Problem, aber keine unmittelbare Lebensgefahr",
+		"securite": "Sicherheit: Warnung an andere"
+	},
+	"channels": {
+		"mayday": "Kanal 16, volle Leistung (25 W), an alle Funkstellen.",
+		"pan-pan": "Kanal 16, dann ein Arbeitskanal, sobald sich jemand meldet.",
+		"securite": "Ankündigung auf Kanal 16, Meldung auf einem Arbeitskanal."
+	},
+	"scenarios": {
+		"fire": {
+			"text": "Ein Brand breitet sich auf dem Boot aus und du bereitest dich darauf vor, es zu verlassen.",
+			"reason": "Ein Brand, der sich ausbreitet, und das Verlassen des Fahrzeugs sind unmittelbare Lebensgefahr."
+		},
+		"flooding": {
+			"text": "Wasser dringt ins Boot ein.",
+			"reason": "Ein Wassereinbruch gefährdet das Fahrzeug und die Menschen, das ist unmittelbare Gefahr."
+		},
+		"man-overboard": {
+			"text": "Eine Person ist ins Meer gefallen.",
+			"reason": "Eine Person im Wasser ist in unmittelbarer Lebensgefahr, also ist das MAYDAY."
+		},
+		"rudder": {
+			"text": "Dein Ruder ist abgefallen, aber das Boot liegt stabil und niemand ist verletzt.",
+			"reason": "Der Verlust des Ruders ist ein ernstes Problem, bei dem du Hilfe brauchst, aber die Menschen sind nicht in unmittelbarer Lebensgefahr."
+		},
+		"propeller": {
+			"text": "Dein Propeller ist abgefallen, aber das Boot liegt stabil und niemand ist verletzt.",
+			"reason": "Der Verlust des Propellers ist ein ernstes Problem, aber niemand ist in unmittelbarer Lebensgefahr."
+		},
+		"engine": {
+			"text": "Dein Motor ist ausgefallen, und das Boot liegt an einem sicheren Ort vor Anker.",
+			"reason": "Ein Motorschaden an einem sicheren Ort ist ein ernstes Problem, aber es besteht keine unmittelbare Lebensgefahr."
+		},
+		"minor-fire": {
+			"text": "Auf dem Boot gibt es einen kleinen Brand.",
+			"reason": "Ein kleiner Brand ist Dringlichkeit. Ein Brand, der sich ausbreitet oder den du nicht löschen kannst, wäre MAYDAY."
+		},
+		"medico": {
+			"text": "Eine Person aus der Besatzung hat starke Brustschmerzen und Atemnot. Sie ist bei Bewusstsein, und du brauchst ärztlichen Rat.",
+			"reason": "Eine schwere Krankheit ist Dringlichkeit. Zu PAN PAN fügst du MEDICO hinzu und beschreibst die Person und ihren Zustand."
+		},
+		"log": {
+			"text": "Du siehst einen treibenden Baumstamm im Fahrwasser.",
+			"reason": "Ein Baumstamm ist eine Gefahr für andere, aber niemand ist in Not. Das ist eine Warnung."
+		},
+		"buoy": {
+			"text": "Du siehst eine losgerissene Tonne, die im Fahrwasser treibt.",
+			"reason": "Ein treibender Gegenstand ist eine Gefahr für andere, aber niemand ist in Not. Das ist eine Warnung für die Sicherheit der Schifffahrt."
+		},
+		"loose-boat": {
+			"text": "Du siehst ein losgemachtes Boot im Kanal.",
+			"reason": "Ein losgemachtes Boot ist eine Gefahr für andere, also ist das eine Warnung."
+		},
+		"storm": {
+			"text": "Ein Unwetter zieht auf, stärker als vorhergesagt.",
+			"reason": "Ein Unwetter, das stärker ist als vorhergesagt, ist eine Warnung an andere."
+		}
+	}
+}

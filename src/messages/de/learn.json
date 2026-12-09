@@ -1,0 +1,59 @@
+{
+	"title": "Lernen",
+	"done": "Erledigt",
+	"minutes": "{minutes} min",
+	"overview": {
+		"intro": "{areaCount} Bereiche und {lessonCount, plural, one {# kurze Lektion} other {# kurze Lektionen}} für die Kategorie {level}. Geh der Reihe nach vor oder öffne das Thema, das dich interessiert.",
+		"chapters": "KAPITEL"
+	},
+	"areaPage": {
+		"lessons": "Lektionen",
+		"bOnlyLessons": "Noch {count, plural, one {# Lektion} other {# Lektionen}} nur für die Kategorie B"
+	},
+	"progressMeter": "{done} von {total, plural, one {# Lektion} other {# Lektionen}}",
+	"lessonRow": {
+		"inProgress": "In Bearbeitung"
+	},
+	"cheatSheet": {
+		"title": "Schnellübersicht",
+		"description": "Das Wichtigste aus jeder Lektion, zum Wiederholen vor der Prüfung."
+	},
+	"exemptNote": "Du hast einen Führerschein, deshalb legst du die Erste Hilfe in der Prüfung nicht ab. Du kannst diese Lektion überspringen. Sie bleibt offen, falls du sie lesen möchtest.",
+	"recurring": {
+		"short": "Häufig",
+		"long": "Kommt oft in der Prüfung dran",
+		"areaCount": "{count} häufig",
+		"areaCountLabel": "{count, plural, one {# Lektion kommt} other {# Lektionen kommen}} oft in der Prüfung dran"
+	},
+	"blocks": {
+		"forCategoryB": "FÜR KATEGORIE B",
+		"remember": "Merke",
+		"warning": "Achtung",
+		"example": "Beispiel",
+		"sourceNote": "Hinweis",
+		"table": "Tabelle",
+		"visual": "Interaktive Ansicht",
+		"check": "Kontrollfrage"
+	},
+	"check": {
+		"heading": "TESTE DICH",
+		"again": "Noch einmal antworten",
+		"submit": "Prüfen"
+	},
+	"reader": {
+		"categoryB": "Kategorie B",
+		"bLessonNote": "Diese Lektion ist für die Kategorie B. Für die Prüfung A brauchst du sie nicht, aber du kannst sie gern lesen.",
+		"readingProgress": "Gelesen"
+	},
+	"endCard": {
+		"label": "Ende der Lektion",
+		"heading": "ENDE DER LEKTION",
+		"nextLesson": "Nächste Lektion, {minutes} min",
+		"areaDone": "Bereich abgeschlossen",
+		"areaDoneNamed": "Bereich abgeschlossen: {area}",
+		"backToLearn": "Zurück zum Lernen",
+		"practiceTopic": "Dieses Thema üben",
+		"areaCheatSheet": "Schnellübersicht des Bereichs",
+		"markUnread": "Als ungelesen markieren"
+	}
+}

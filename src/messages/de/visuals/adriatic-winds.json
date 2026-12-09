@@ -1,0 +1,81 @@
+{
+	"map": {
+		"label": "Windrose der Adria",
+		"labelWithWinds": "Windrose der Adria: {winds}",
+		"croatia": "Kroatien",
+		"italy": "Italien"
+	},
+	"pickerLabel": "Wind",
+	"quiz": {
+		"prompt": "Welcher Wind weht aus Richtung {direction}?",
+		"explanation": "{name} weht {from}."
+	},
+	"card": {
+		"blows": "Er weht {from}.",
+		"blowsAlsoCalled": "Er weht {from}; er heißt auch {alsoCalled}.",
+		"showSigns": "Anzeichen für sein Kommen zeigen",
+		"signsTitle": "Anzeichen für sein Kommen"
+	},
+	"names": {
+		"tramontana": "Tramontana",
+		"bura": "Bura",
+		"levanat": "Levanat",
+		"jugo": "Jugo",
+		"ostro": "Oštro",
+		"lebic": "Lebić",
+		"ponente": "Ponente",
+		"maestral": "Maestral"
+	},
+	"from": {
+		"tramontana": "von Norden",
+		"bura": "von Nordosten, vom Land",
+		"levanat": "von Osten",
+		"jugo": "von Südosten, vom Meer",
+		"ostro": "von Süden",
+		"lebic": "von Südwesten, vom offenen Meer",
+		"ponente": "von Westen",
+		"maestral": "von Nordwesten, vom Meer"
+	},
+	"alsoCalled": {
+		"levanat": "Levante",
+		"jugo": "šilok, široko",
+		"lebic": "Garbin",
+		"ponente": "pulenat"
+	},
+	"character": {
+		"tramontana": "Ein kalter Wind aus Norden, ähnlich der Bura (Bora).",
+		"bura": "Die Bora: ein kalter, trockener Wind, der von den Bergen in starken Böen (refuli) aufs Meer fällt. Er kommt plötzlich und kann schnell Orkanstärke erreichen. Er ist der gefährlichste Wind der Adria.",
+		"levanat": "Ein Ostwind. Er hat oft die Merkmale der Bora; bei einem Tiefdruckgebiet kann er Regen bringen, manchmal ist er ein warmer Schönwetterwind.",
+		"jugo": "Der Scirocco: ein warmer, feuchter Wind vom Meer. Er verstärkt sich allmählich, weht gleichmäßig entlang der Adria, baut große, lange Wellen auf und bringt Wolken und Regen.",
+		"ostro": "Ein warmer, feuchter Wind aus Süden, ähnlich dem Jugo.",
+		"lebic": "Ein Wind vom offenen Meer, oft kurz und nach dem Jugo. Häfen und Buchten, die nach Südwesten offen sind, liegen unruhig.",
+		"ponente": "Ein bei uns seltener Westwind. Er kommt schnell, hält nur kurz an und kann gefährlich sein.",
+		"maestral": "Ein angenehmer sommerlicher Tageswind. Er setzt vor Mittag ein, ist am frühen Nachmittag am stärksten und lässt zum Sonnenuntergang hin nach. Ein regelmäßiger Maestral ist ein Zeichen für stabiles Schönwetter."
+	},
+	"signs": {
+		"cloudCap": "eine weiße Wolkenkappe auf den Küstenbergen",
+		"dryAir": "die Luft ist trocken und klar",
+		"pressureRises": "der Luftdruck steigt",
+		"seaFalls": "der Meeresspiegel sinkt",
+		"pressureFalls": "der Luftdruck fällt",
+		"haze": "Dunst im Südosten",
+		"moreClouds": "immer mehr Wolken und Feuchtigkeit in der Luft",
+		"seaRises": "der Meeresspiegel steigt"
+	},
+	"advice": {
+		"bura": "Sobald du die Anzeichen der Bora siehst, fahr sofort in den nächsten sicheren Hafen oder in die nächste Bucht.",
+		"jugo": "Du hast mehr Zeit als bei der Bora, aber die Wellen wachsen stundenlang. Warte nicht bis zum letzten Moment.",
+		"maestral": "In engen Kanälen, zum Beispiel im Hvar-Kanal und im Pelješac-Kanal, kann er recht stark sein."
+	},
+	"day": {
+		"title": "Der Maestral an einem Sommertag",
+		"hour": "Uhrzeit",
+		"periods": {
+			"night": "Nacht und früher Morgen: Ein schwacher Burin weht vom Land aufs Meer.",
+			"morning": "Morgen: Windstille, das Meer beruhigt sich. Der Maestral weht noch nicht.",
+			"rising": "Vormittag: Der Maestral setzt ein und wird stärker.",
+			"peak": "Früher Nachmittag: Der Maestral ist am stärksten.",
+			"fading": "Später Nachmittag: Der Maestral lässt nach und hört vor Sonnenuntergang auf."
+		}
+	}
+}

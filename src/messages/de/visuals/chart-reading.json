@@ -1,0 +1,107 @@
+{
+	"chartLabel": "Beispiel einer Seekarte mit Land, Flachwasser, Tiefen und einer Höhe",
+	"symbolsChartLabel": "Beispiel einer Karte mit Zeichen für Kabel, Pipeline und Ankern",
+	"seabedSwatchLabel": "Schnitt durch den Meeresboden",
+	"pipelineLabel": "Oil",
+	"partGroup": "Teil der Karte",
+	"partHint": "Tippe auf einen Teil der Karte, dann siehst du, was er im Bild bedeutet.",
+	"parts": {
+		"land": {
+			"label": "Gelbes Gebiet",
+			"meaning": "Land."
+		},
+		"shallow": {
+			"label": "Blaues Meer",
+			"meaning": "Flacheres Wasser. Die gepunktete Linie am Außenrand ist eine Tiefenlinie, eine Linie gleicher Tiefe."
+		},
+		"deep": {
+			"label": "Weißes Meer",
+			"meaning": "Tieferes Wasser, sicher zum Befahren."
+		},
+		"reef": {
+			"label": "Punktierter Kreis mit Kreuz",
+			"meaning": "Ein Unterwasserfelsen unbekannter Tiefe, gefährlich für die Schifffahrt. Umfahre ihn in einem weiten Bogen."
+		},
+		"sounding": {
+			"label": "Zahl im Meer",
+			"meaning": "Tiefe in Metern. Der Buchstabe neben der Zahl sagt, woraus der Meeresboden besteht (M Schlick, P Sand)."
+		},
+		"height": {
+			"label": "Zahl an Land",
+			"meaning": "Höhe über dem Meer in Metern."
+		}
+	},
+	"letterGroup": "Buchstabe der Grundart",
+	"letterHint": "Der Buchstabe neben der Tiefe sagt, woraus der Meeresboden besteht. Tippe auf einen Buchstaben, dann siehst du, was er bedeutet, und die Zahl wird auf der Karte hervorgehoben.",
+	"letterMeaning": "<b>{letter}</b> steht für {name}. {look}",
+	"seabed": {
+		"mud": {
+			"letter": "M",
+			"name": "Schlick",
+			"look": "Feine, weiche Teilchen, der Grund ist glatt und dunkel."
+		},
+		"sand": {
+			"letter": "P",
+			"name": "Sand",
+			"look": "Feine Körner, der Grund ist hell."
+		},
+		"gravel": {
+			"letter": "Š",
+			"name": "Kies",
+			"look": "Kleine, abgerundete Steine."
+		},
+		"stone": {
+			"letter": "K",
+			"name": "Stein",
+			"look": "Größere Felsen mit scharfen Kanten."
+		},
+		"shells": {
+			"letter": "Šk",
+			"name": "Muscheln",
+			"look": "Muschelschalen, die über den Grund verstreut sind."
+		},
+		"coral": {
+			"letter": "Kor",
+			"name": "Korallen",
+			"look": "Korallen wachsen in Ästen vom Grund nach oben."
+		},
+		"grass": {
+			"letter": "T",
+			"name": "Seegras",
+			"look": "Seegras wächst aufrecht vom Grund."
+		},
+		"reef": {
+			"letter": "Hr",
+			"name": "Klippe (Felsen)",
+			"look": "Ein Fels, der aus dem Grund ragt."
+		}
+	},
+	"symbolGroup": "Zeichen auf der Karte",
+	"symbolHint": "Tippe auf ein Zeichen, dann siehst du, was es auf der Karte bedeutet.",
+	"symbols": {
+		"cable": {
+			"label": "Wellenlinie",
+			"meaning": "Eine geschlängelte purpurrote (magenta) Linie ist ein Seekabel für Strom oder Telefon. Über ihm wird nicht geankert."
+		},
+		"pipeline": {
+			"label": "Gestrichelte Linie mit Text",
+			"meaning": "Eine gestrichelte magentafarbene Linie mit Beschriftung, zum Beispiel Oil oder Gas, ist eine Unterwasserleitung (Pipeline). Über ihr wird nicht geankert."
+		},
+		"prohibited": {
+			"label": "Anker durchgestrichen",
+			"meaning": "Ein durchgestrichener Anker in einem gestrichelten Gebiet bedeutet, dass Ankern verboten ist."
+		},
+		"anchorage": {
+			"label": "Schwarzer Anker",
+			"meaning": "Ein schwarzer, aufrechter Anker ist ein Ankerplatz, ein Ort, an dem du ankern darfst."
+		},
+		"dangerous": {
+			"label": "Anker und Flamme",
+			"meaning": "Ein Anker mit einem Flammenzeichen in einem gestrichelten Rahmen ist ein Ankerplatz für Schiffe, die gefährliche Güter befördern."
+		},
+		"board": {
+			"label": "Tafel am Ufer",
+			"meaning": "Eine weiße Tafel mit einem schwarzen, auf dem Kopf stehenden Anker steht am Ufer dort, wo ein Seekabel, eine Pipeline oder eine Einleitung ins Meer führt. Sie bedeutet: Hier nicht ankern."
+		}
+	}
+}

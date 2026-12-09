@@ -1,0 +1,103 @@
+{
+	"updatedOn": "Zuletzt geändert am {date}",
+	"inShort": "Kurz gesagt",
+	"contact": "Kontakt: über das <link>GitHub-Repository</link>",
+	"privacy": {
+		"eyebrow": "DATENSCHUTZERKLÄRUNG",
+		"title": "Datenschutz",
+		"summary": {
+			"local": "Ohne Anmeldung bleibt dein Fortschritt in deinem Browser, und wir senden ihn nirgendwohin. Das Hosting sieht, wie bei jeder Website, bei einem Besuch deine IP-Adresse.",
+			"google": "Mit der Google-Anmeldung speichern wir deinen Namen, deine E-Mail-Adresse, dein Profilbild, die Google-Konto-ID, Anmeldetoken und deinen Fortschritt, damit du sie auf jedem Gerät siehst.",
+			"deletion": "Nach der Anmeldung löschst du dein Konto auf der Seite Konto. Beim Löschen werden die Google-ID, die Anmeldetoken und alle Sitzungen entfernt, und Name, E-Mail-Adresse und Bild werden durch anonyme Daten ersetzt.",
+			"noTracking": "Wir haben keine Werbung und keine Tracking-Cookies."
+		},
+		"whoWeAre": {
+			"title": "Wer wir sind",
+			"body": "eInstruktor ist eine kostenlose App zur Vorbereitung auf die Skipper-Prüfung (voditelj brodice). Sie wird von der Person hinter dem Projekt geführt und gepflegt, und diese Person ist für die auf dieser Seite beschriebenen Daten verantwortlich."
+		},
+		"signedOut": {
+			"title": "Ohne Anmeldung: alles bleibt in deinem Browser",
+			"intro": "Du kannst die App ohne Konto nutzen. Dann wird dein Fortschritt nur im <b>localStorage</b> deines Browsers gespeichert, auf deinem Gerät:",
+			"profile": "die gewählte Kategorie (A oder B), das Prüfungsdatum, das Amt, bei dem du die Prüfung ablegst, und ob du einen Führerschein hast, falls du das eingibst",
+			"answers": "Antworten auf Fragen, abgeschlossene Lektionen und markierte Fragen",
+			"exams": "Probeprüfungen, Abzeichen, Lerntage, die Markierung, dass die Prüfung bestanden ist, und geschlossene Hinweise",
+			"browserMemory": "Im sessionStorage halten wir fest, ob dir das Anmeldeangebot schon angezeigt wurde, damit du es nicht mehrmals im selben Besuch siehst, und außerdem laufende Fragenserien oder Karten, damit du sie nach der Rückkehr auf die Seite fortsetzen kannst. Das verschwindet, wenn du den Browser-Tab schließt. Solange du angemeldet bist, merkt sich der Browser auch, was schon im Konto gespeichert ist, damit er nur die Änderungen sendet. Er merkt sich auch deinen Namen und die Adresse deines Google-Bildes, damit dein Avatar beim nächsten Öffnen sofort angezeigt wird. Das wird gelöscht, wenn du dich abmeldest oder dein Konto löschst. Wenn die Sitzung auf einem anderen Gerät endet, bleibt es bis zum nächsten Besuch, daher kann der Avatar kurz den alten Namen und das alte Bild zeigen.",
+			"notSent": "Diesen Fortschritt senden wir nirgendwohin. Du löschst ihn, indem du im Browser die Daten dieser Website löschst."
+		},
+		"signedIn": {
+			"title": "Mit Google-Anmeldung",
+			"intro": "Die Anmeldung ist freiwillig und dient nur dazu, deinen Fortschritt zu bewahren und auf andere Geräte zu übertragen. Wenn du dich mit Google anmeldest, speichern wir in unserer Datenbank:",
+			"identity": "den Namen, die E-Mail-Adresse und das Profilbild, die Google uns schickt",
+			"progress": "den Fortschritt: Antworten, Lektionen, Probeprüfungen, Markierungen, Abzeichen, Lerntage, Kategorie, Prüfungsdatum, das Amt, bei dem du die Prüfung ablegst, ob du einen Führerschein hast, und den Tag, an dem die Prüfung als bestanden markiert wurde",
+			"tokens": "die Google-ID deines Kontos und die Anmeldetoken, die Google ausstellt (Access-, Refresh- und ID-Token)",
+			"session": "Sitzungsdaten: das Sitzungs-Cookie, die IP-Adresse und die Browserart, mit der du dich anmeldest",
+			"sync": "Wenn du dich anmeldest, übertragen wir den Fortschritt, der schon im Browser liegt, in dein Konto, und solange du angemeldet bist, wird jede Änderung einige Sekunden später auch im Konto gespeichert. So siehst du ihn auf jedem Gerät, auf dem du dich anmeldest.",
+			"cookies": "Das Sitzungs-Cookie ist nötig, damit die Anmeldung funktioniert. Daneben steht ein zweites Cookie mit einer signierten Kopie der Sitzungsdaten (Name, E-Mail, Bildadresse, IP-Adresse, Browserart und Sitzungskennung), die höchstens 5 Minuten gilt, damit die Seite nicht jedes Mal die Datenbank fragen muss. Ein Passwort speichern wir nicht, weil es keines gibt: Die Anmeldung läuft nur über Google."
+		},
+		"retention": {
+			"title": "Warum und wie lange",
+			"purpose": "Wir verwenden die Daten nur, damit die App für dich funktioniert: damit du deinen Fortschritt, deine schwachen Themen und deine Prüfungsreife siehst. Wir verkaufen sie nicht, geben sie nicht für Werbung weiter und nutzen keine Analysedienste von Drittanbietern.",
+			"legalBasis": "Daten, die zu einem Konto gehören, werden aufbewahrt, solange du das Konto hast. Rechtsgrundlage ist die Leistung, die du bei der Anmeldung anfragst (Artikel 6 Absatz 1 Buchstabe b der Datenschutz-Grundverordnung, DSGVO)."
+		},
+		"processors": {
+			"title": "Wer die Daten sonst noch verarbeitet",
+			"google": "Google, für die Anmeldung (von dort erhalten wir Name, E-Mail, Bild und ID)",
+			"netlify": "Netlify, das Hosting, auf dem die App läuft",
+			"database": "der Anbieter der Datenbank, in der der Fortschritt zum Konto gespeichert wird",
+			"hostingLogs": "Das Hosting sieht bei jedem Besuch deine IP-Adresse und kann kurz technische Protokolle für die Sicherheit und den Betrieb des Servers aufbewahren, auch wenn du nicht angemeldet bist.",
+			"outsideEu": "Google und Netlify sind Unternehmen aus den USA, daher können die Daten, die sie verarbeiten, auch außerhalb der Europäischen Union verarbeitet werden."
+		},
+		"deletion": {
+			"title": "Konto löschen",
+			"intro": "Nach der Anmeldung löschst du dein Konto auf der Seite <link>Konto</link> mit der Schaltfläche „Konto löschen“. Beim Löschen passiert sofort Folgendes:",
+			"unlinksGoogle": "Die Verbindung zu Google wird entfernt: die Google-ID deines Kontos und die Anmeldetoken (Access-, Refresh- und ID-Token)",
+			"removesSessions": "Alle Sitzungen werden gelöscht, du wirst also auf allen Geräten abgemeldet, ebenso noch wartende Bestätigungsanfragen",
+			"removesProfile": "Kategorie, Prüfungsdatum, Amt, die Angabe zum Führerschein und die Markierung, dass die Prüfung bestanden ist, werden gelöscht",
+			"anonymises": "Name, E-Mail-Adresse und Bild werden dauerhaft durch anonyme Daten ersetzt und können nicht wiederhergestellt werden",
+			"whatStays": "Antworten auf Fragen, Lektionen, Probeprüfungen, Markierungen, Abzeichen und Lerntage bleiben ohne Namen, E-Mail-Adresse und Verbindung zu einem Google-Konto in der Datenbank, als Statistik darüber, welche Fragen schwer sind. Den Fortschritt in diesem Browser löschen wir nur, wenn du das im selben Schritt wählst. Wenn du dich später wieder mit demselben Google-Konto anmeldest, bekommst du ein neues, leeres Konto.",
+			"noAccess": "Wenn du nicht in dein Konto kommst, bitte über das <link>GitHub-Repository</link> um die Löschung: Öffne ein Issue mit dem Titel „Löschanfrage“ und gib darin keine personenbezogenen Daten an. Wir melden uns über dein GitHub-Konto bei dir."
+		},
+		"rights": {
+			"title": "Deine Rechte",
+			"body": "Du kannst Auskunft über deine Daten, Berichtigung, Löschung oder Einschränkung der Verarbeitung verlangen. Melde dich bei uns über das <link>GitHub-Repository</link>, wie bei der Löschung, ohne personenbezogene Daten im Issue selbst. Wenn du meinst, dass wir Daten entgegen den Vorschriften verarbeiten, kannst du dich an die kroatische Datenschutzbehörde (Agencija za zaštitu osobnih podataka, AZOP) wenden.",
+			"terms": "Die Regeln für die Nutzung der App stehen in den <link>Nutzungsbedingungen</link>."
+		}
+	},
+	"terms": {
+		"eyebrow": "NUTZUNGSBEDINGUNGEN",
+		"title": "Nutzungsbedingungen",
+		"summary": {
+			"unofficial": "eInstruktor ist ein kostenloses Lernhilfsmittel. Es ist keine offizielle App des Ministeriums oder eines Hafenkapitanats (lučka kapetanija).",
+			"estimate": "Prüfungsreife und Probeprüfung sind eine Einschätzung, keine Garantie, dass du bestehst.",
+			"officialSources": "Wenn sich etwas in der App von den offiziellen Quellen unterscheidet, gelten die offiziellen Quellen."
+		},
+		"about": {
+			"title": "Was eInstruktor ist",
+			"body": "eInstruktor ist eine kostenlose App zur Vorbereitung auf die Skipper-Prüfung (voditelj brodice) der Kategorien A und B: kurze Lektionen, Übungsfragen und eine Probeprüfung. Du nutzt sie mit oder ohne Konto, ohne Bezahlung und ohne Werbung.",
+			"unofficial": "Die App ist keine offizielle Quelle. Die Prüfung legst du vor einer Kommission des Ministeriums für Meer, Verkehr und Infrastruktur (Ministarstvo mora, prometa i infrastrukture) oder eines Hafenkapitanats (lučka kapetanija) ab, und nur diese entscheiden, ob sie bestanden ist."
+		},
+		"estimate": {
+			"title": "Einschätzung, keine Garantie",
+			"body": "Prüfungsreife, schwache Themen und das Ergebnis der Probeprüfung berechnet die App aus deinen Antworten. Das ist eine <b>Einschätzung</b> und keine Garantie, dass du bestehst. Die echte Prüfung ist mündlich, und es gibt weder eine offizielle Fragenliste noch eine vorgeschriebene Anzahl von Fragen, daher ist unsere Probeprüfung eine Simulation und kein offizielles Format."
+		},
+		"sources": {
+			"title": "Woher der Inhalt stammt",
+			"lessons": "Die Lektionen und Übungsfragen haben wir selbst geschrieben, nach der Verordnung über Boote und Yachten (Pravilnik o brodicama i jahtama, NN 27/05 und Änderungen) und der Verordnung über Boote, kleine Fahrzeuge und Yachten (Pravilnik o brodicama, čamcima i jahtama, NN 13/20, 52/20).",
+			"oralCards": "Die Fragen und Antworten auf den Karten für die mündliche Prüfung haben wir selbst geschrieben, nach den Vorschriften, die heute gelten (Verordnung über die Sicherheit der Seeschifffahrt, Pravilnik o sigurnosti pomorske plovidbe, NN 52/25).",
+			"changes": "Gebühren, das Anmeldeverfahren und die Vorschriften können sich ändern. Bei den Fakten steht, wann wir sie zuletzt geprüft haben.",
+			"precedence": "Wenn sich etwas in der App vom Amtsblatt (Narodne novine, NN), vom Ministerium oder von einem Hafenkapitanat (lučka kapetanija) unterscheidet, <b>gelten die offiziellen Quellen</b>."
+		},
+		"errors": {
+			"title": "Fehler im Inhalt",
+			"body": "Wir bemühen uns, dass alles stimmt, aber Fehler sind möglich. Wenn du eine falsche Antwort oder eine veraltete Regel findest, sag uns Bescheid über das <link>GitHub-Repository</link>."
+		},
+		"usage": {
+			"title": "Nutzung und Haftung",
+			"ownStudy": "Nutze den Inhalt für dein eigenes Lernen.",
+			"noAbuse": "Versuche nicht, den Betrieb der App zu stören oder auf die Daten anderer zuzugreifen.",
+			"asIs": "Die App wird so angeboten, wie sie ist. Wir haften nicht für Schäden, die entstehen, weil man sich auf ihren Inhalt verlässt, weder in der Prüfung noch auf dem Meer.",
+			"changes": "Wir können die App und diese Bedingungen ändern. Das Datum der letzten Änderung steht oben auf der Seite.",
+			"privacy": "Wie wir mit deinen Daten umgehen, steht in der <link>Datenschutzerklärung</link>."
+		}
+	}
+}

@@ -1,0 +1,39 @@
+{
+	"modeGroup": "Art des Festmachens",
+	"modes": {
+		"side": {
+			"label": "Längsseits",
+			"note": "Das Boot wird mit der Seite am Kai oder an einem anderen Fahrzeug festgemacht.",
+			"description": "Das Boot liegt längsseits (vez bokom) am Kai, festgemacht mit Vorleine, Achterleine und Spring."
+		},
+		"four-buoy": {
+			"label": "Heck zum Kai, Muring",
+			"note": "So haben mehr Fahrzeuge am selben Kai Platz.",
+			"description": "Mediterranes Festmachen (četverovez): Das Boot liegt mit dem Heck zum Kai und ist dort festgemacht, den Bug hält eine Muringtonne."
+		},
+		"four-anchor": {
+			"label": "Heck zum Kai, Anker",
+			"note": "So haben mehr Fahrzeuge am selben Kai Platz.",
+			"description": "Mediterranes Festmachen (četverovez): Das Boot liegt mit dem Heck zum Kai und ist dort festgemacht, den Bug hält ein Anker."
+		}
+	},
+	"legend": {
+		"bowLine": "<name>Vorleine</name> (pramčani konop): hält den Bug am Kai",
+		"sternLine": "<name>Achterleine</name> (krmeni konop): hält das Heck am Kai",
+		"spring": "<name>Spring</name> (špring): verhindert, dass das Boot am Kai nach vorn oder hinten rutscht",
+		"stern": "<name>Heck</name>: am Kai festgemacht",
+		"bowBuoy": "<name>Bug</name>: an der Muringtonne (Mooring)",
+		"bowAnchor": "<name>Bug</name>: am Anker"
+	},
+	"drawingNote": "Die Zeichnung ist schematisch: Sie zeigt, wozu jede Leine dient, nicht die genauen Maße.",
+	"hiddenSceneLabel": "Boot am Kai festgemacht, Ansicht von oben.",
+	"scene": {
+		"quay": "Kai",
+		"sternTied": "Heck am Kai festgemacht",
+		"bowOnBuoy": "Bug an Muringtonne",
+		"bowOnAnchor": "Bug am Anker",
+		"sternLine": "Achterl.",
+		"spring": "Spring",
+		"bowLine": "Vorleine"
+	}
+}

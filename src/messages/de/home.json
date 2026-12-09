@@ -1,0 +1,60 @@
+{
+	"title": "Deine Vorbereitung",
+	"loading": "Dein Fortschritt wird geladen",
+	"allLessonsDone": {
+		"eyebrow": "ALLE LEKTIONEN SIND FERTIG",
+		"title": "Jetzt sind die Fragen dran.",
+		"link": "Zur Übung"
+	},
+	"dateChip": {
+		"upcoming": "Prüfung in {days, plural, one {{days} Tag} other {{days} Tagen}}",
+		"today": "Die Prüfung ist heute",
+		"past": "Die Prüfung war am {date}. Bestanden?",
+		"passed": "Die Prüfung ist bestanden"
+	},
+	"plan": {
+		"eyebrow": "BIS ZUR PRÜFUNG",
+		"title": "{days, plural, =0 {Die Prüfung ist heute} =1 {Die Prüfung ist morgen} one {Noch {days} Tag bis zur Prüfung} other {Noch {days} Tage bis zur Prüfung}}",
+		"restHint": "Keine neuen Lektionen: wiederholen und ausruhen.",
+		"lastDaysHint": "Das ist für die letzten Tage am nützlichsten.",
+		"reviewDue": "Wiederhole, was fällig ist ({count, plural, one {{count} Frage} other {{count} Fragen}})",
+		"weakestSubject": "Das schwächste Fach üben",
+		"warmUp": "Zehn Fragen zum Aufwärmen",
+		"mockExam": "Eine Probeprüfung",
+		"oralCards": "Karten zur mündlichen Prüfung",
+		"oralCardsDue": "Karten zur mündlichen Prüfung ({count, plural, one {{count} Karte} other {{count} Karten}} fällig)"
+	},
+	"firstVisit": {
+		"eyebrow": "ZUM START",
+		"title": "Fang mit der ersten Lektion an",
+		"description": "In {minutes, plural, one {# Minute} other {# Minuten}} erfährst du, welche Kategorie du brauchst, wo du dich anmeldest, was du mitbringst und wie die mündliche Prüfung aussieht.",
+		"start": "Mit der ersten Lektion beginnen",
+		"chooseLevel": "Stufe wählen",
+		"note": "Ohne Registrierung. Der Fortschritt bleibt in diesem Browser."
+	},
+	"readiness": {
+		"title": "Prüfungsreife",
+		"overall": "Gesamt:",
+		"practiseWeakest": "Das Schwächste üben"
+	},
+	"today": {
+		"title": "HEUTE",
+		"goalMet": "Ziel erreicht",
+		"goalMetByLesson": "Ziel erreicht: Lektion fertig",
+		"progress": "{answered} von {goal} Fragen",
+		"rule": "Ein Tag zählt mit {goal} Fragen oder einer Lektion.",
+		"thisWeek": "{count} der letzten 7 Tage",
+		"run": "{count, plural, one {{count} Tag} other {{count} Tage}} in Folge"
+	},
+	"weakAreas": {
+		"title": "Schwache Gebiete",
+		"empty": "Hier erscheinen Gebiete mit weniger als 70 % richtigen Antworten, sobald du dort mindestens 5 Fragen beantwortet hast. Im Moment gibt es keins.",
+		"stats": "{percent} % richtig bei {answered} Antworten"
+	},
+	"officeNotes": {
+		"title": "Was Teilnehmende aus diesem Amt berichten",
+		"disclaimer": "Nach Berichten von Teilnehmenden, nicht offiziell; es hängt auch von der prüfenden Person ab.",
+		"source": "Quelle: {source}",
+		"checkedOn": "Zuletzt geprüft am {date}"
+	}
+}

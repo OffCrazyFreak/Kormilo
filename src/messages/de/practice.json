@@ -1,0 +1,142 @@
+{
+	"title": "Übung",
+	"backToPractice": "Zurück zur Übung",
+	"quickSet": "Schnelle Serie, 10 Fragen",
+	"questionCount": "{count, plural, one {{count} Frage} other {{count} Fragen}}",
+	"modes": {
+		"byArea": {
+			"title": "Nach Bereichen",
+			"description": "Wähle einen Bereich und übe nur diesen.",
+			"empty": "Für deine Kategorie gibt es noch keine Fragen."
+		},
+		"mixed": {
+			"title": "Alles gemischt",
+			"description": "Fragen aus allen Bereichen, gemischt.",
+			"empty": "Für deine Kategorie gibt es noch keine Fragen."
+		},
+		"wrong": {
+			"title": "Falsche Antworten",
+			"description": "Fragen, bei denen Fehler passiert sind. Sie verschwinden, wenn du sie in zwei verschiedenen Serien richtig löst.",
+			"empty": "Noch keine falschen Antworten. Wenn du irgendwo einen Fehler machst, wartet die Frage hier."
+		},
+		"weak": {
+			"title": "Schwache Bereiche",
+			"description": "Bereiche unter 70 % richtig, mit mindestens 5 Antworten.",
+			"empty": "Kein Bereich liegt unter 70 %. Sie erscheinen hier, wenn es welche gibt."
+		},
+		"flagged": {
+			"title": "Markierte Fragen",
+			"description": "Fragen, die du für später mit einer Flagge markiert hast.",
+			"empty": "Keine markierten Fragen. Mit der Flagge in einer Serie merkst du dir eine Frage für später."
+		},
+		"due": {
+			"title": "Heute zu wiederholen",
+			"description": "Falsche Fragen kommen sofort wieder, richtige nach 2 und dann nach 6 Tagen.",
+			"empty": "Heute gibt es nichts zu wiederholen. Die Fragen kommen hier zurück, wenn ihr Tag da ist."
+		}
+	},
+	"hub": {
+		"intro": "{count, plural, one {{count} Frage} other {{count} Fragen}} für Kategorie {level}. Jede Antwort fließt in deine Einschätzung der Prüfungsreife ein.",
+		"areaCount": "{count, plural, one {{count} Bereich} other {{count} Bereiche}}",
+		"modesHeading": "ÜBUNGSARTEN",
+		"oralHeading": "MÜNDLICHE PRÜFUNG"
+	},
+	"quickStart": {
+		"eyebrow": "SCHNELLSTART",
+		"description": "Gemischte Fragen aus allen Bereichen, mit einer Erklärung nach jeder Antwort.",
+		"due": "Heute warten auch {count} zum Wiederholen auf dich.",
+		"start": "Los"
+	},
+	"oralCard": {
+		"description": "Die echte Prüfung ist mündlich. {total, plural, one {{total} Karte} other {{total} Karten}}: Antworte laut, dann decke die Antwort auf.",
+		"due": "Zu wiederholen: {count}."
+	},
+	"modeSheet": {
+		"area": "Bereich",
+		"lengthLegend": "Wie viele Fragen",
+		"all": "Alle",
+		"allCount": "Alle ({count})",
+		"levelLegend": "Fragen für",
+		"levelB": "Kategorie B",
+		"levelAOnly": "Nur A",
+		"levelANote": "Du lernst für Kategorie A, deshalb bekommst du nur Fragen für A.",
+		"endFeedback": "Antworten am Ende der Serie",
+		"endFeedbackDescription": "Richtig und falsch siehst du erst am Ende, wie in unserer Probeprüfung.",
+		"start": "Los ({count, plural, one {{count} Frage} other {{count} Fragen}})",
+		"pickArea": "Wähle einen Bereich",
+		"noQuestions": "Keine Fragen"
+	},
+	"set": {
+		"close": "Serie schließen",
+		"check": "Prüfen",
+		"finish": "Serie beenden",
+		"next": "Weiter",
+		"seeResult": "Ergebnis ansehen",
+		"questionPosition": "Frage {current} von {total}",
+		"questionItem": "Frage",
+		"flag": "Für später markieren",
+		"flagged": "Für später markiert",
+		"progress": "Fortschritt der Serie",
+		"emptyTitle": "Hier gibt es gerade keine Fragen"
+	},
+	"leaveSheet": {
+		"title": "Serie abbrechen?",
+		"description": "Schon gespeichert: {count, plural, one {{count} Antwort} other {{count} Antworten}}. Wenn du gehst, siehst du das Ergebnis der Serie nicht.",
+		"stay": "Serie fortsetzen",
+		"leave": "Verlassen"
+	},
+	"end": {
+		"heading": "ENDE DER SERIE",
+		"percentCorrect": "{percent} % richtig",
+		"verdictGreat": "Sehr gut, mach so weiter.",
+		"verdictGood": "Es läuft gut. Sieh dir die Fehler an, solange sie frisch sind.",
+		"verdictReview": "Sieh dir die Fehler an und lies dann die Lektionen, die sie erklären.",
+		"hideMistakes": "Fehler ausblenden",
+		"showMistakes": "Fehler ansehen ({count})",
+		"again": "Noch 10",
+		"byArea": "NACH BEREICHEN",
+		"mistakesLabel": "Fehler aus der Serie",
+		"mistakePosition": "FEHLER {current} VON {total}"
+	},
+	"decks": {
+		"recurring": "Kommt oft in der Prüfung dran",
+		"all": "Alle Karten"
+	},
+	"oral": {
+		"title": "Mündliche Prüfung",
+		"intro": "In der Prüfung stellt dir eine dreiköpfige Kommission die Fragen, und du antwortest laut. Lies die Frage, antworte, decke dann die Antwort auf und sag, ob du sie kennst.",
+		"asAskedTitle": "Nur Originalfragen",
+		"asAskedDescription": "Blendet die Fragen aus, die wir aus Themenüberschriften umformuliert haben, und lässt die, die schon Fragen sind.",
+		"statsTotal": "{count, plural, one {{count} Karte} other {{count} Karten}}",
+		"statsDue": "{count} zu wiederholen",
+		"statsNew": "{count} neu",
+		"statsUnknown": "{count} unbekannt"
+	},
+	"cards": {
+		"levelCommon": "A und B",
+		"levelA": "Kategorie A",
+		"levelB": "Kategorie B",
+		"answerAloud": "Antworte laut, dann decke auf.",
+		"answer": "ANTWORT",
+		"correction": "Korrektur",
+		"emptyAsAsked": "In diesem Fach gibt es keine Originalfragen. Schalte den Schalter in der Kartenliste aus.",
+		"emptyLevel": "In diesem Fach gibt es keine Karten für deine Kategorie. Wähle in der Kartenliste ein anderes Fach.",
+		"back": "Zurück zu den Karten",
+		"close": "Karten schließen",
+		"item": "Karte",
+		"position": "Karte {current} von {total}",
+		"reveal": "Antwort anzeigen",
+		"known": "Weiß ich",
+		"unknown": "Weiß ich nicht"
+	},
+	"summary": {
+		"firstRound": "ENDE DER RUNDE",
+		"laterRound": "ENDE VON RUNDE {round}",
+		"allKnown": "Du kennst vorerst alles",
+		"remaining": "Noch {count, plural, one {{count} Karte} other {{count} Karten}} zu wiederholen",
+		"allKnownNote": "Eine Karte, die du kennst, kommt nach 2 Tagen wieder, und wenn du sie wieder kennst, nach 6 Tagen. Wiederholen vor der Frist ändert den Abstand nicht.",
+		"missedNote": "Wiederhole unbekannte Karten sofort, solange die Antwort frisch ist. Sie kommen jedes Mal zurück, wenn du die Karten öffnest, bis du sie kennst.",
+		"repeat": "{count, plural, one {{count} Karte} other {{count} Karten}} wiederholen",
+		"toQuestions": "Zur Fragenübung"
+	}
+}

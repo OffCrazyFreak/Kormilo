@@ -1,0 +1,24 @@
+{
+	"wiringGroup": "Art der Schaltung",
+	"wirings": {
+		"serijski": {
+			"label": "In Reihe",
+			"summary": "Reihenschaltung (Plus der einen an Minus der anderen): 12 V + 12 V = 24 V.",
+			"drawingLabel": "Zwei Batterien in Reihe geschaltet: Plus der ersten per Draht an Minus der zweiten, das freie Minus und das freie Plus sind der Ausgang"
+		},
+		"paralelni": {
+			"label": "Parallel",
+			"summary": "Parallelschaltung (Plus an Plus, Minus an Minus): 100 Ah + 100 Ah = 200 Ah.",
+			"drawingLabel": "Zwei Batterien parallel geschaltet: Plus an Plus und Minus an Minus"
+		}
+	},
+	"note": "Zwei Batterien mit 12 V und 100 Ah. Ah ist die Kapazität, nicht die Spannung.",
+	"voltage": "Spannung",
+	"capacity": "Kapazität",
+	"added": "addiert sich",
+	"unchanged": "bleibt gleich",
+	"outputMinus": "Ausgang −",
+	"outputPlus": "Ausgang +",
+	"volts": "{value} V",
+	"ampereHours": "{value} Ah"
+}

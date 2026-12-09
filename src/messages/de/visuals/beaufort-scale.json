@@ -1,0 +1,82 @@
+{
+	"seaLabel": "See bei Windstärke {force}",
+	"seaDescription": "See bei {force} Bft: {sea}",
+	"forceValue": "{force} Beaufort",
+	"unit": "Beaufort",
+	"slider": "Windstärke in Beaufort",
+	"adviceHeading": "Für ein kleines Boot: ",
+	"advice": {
+		"calm": "Ruhige Bedingungen. Verfolge trotzdem vor und während der Fahrt den Wetterbericht.",
+		"gentle": "Ein kleines Boot fährt noch angenehm. Achte darauf, ob der Wind zunimmt.",
+		"whitecaps": "Weiße Schaumkronen tauchen auf: Ein kleines offenes Boot wird nass und instabil. Wenn du wenig Erfahrung hast, lauf nicht aus.",
+		"dangerous": "Gefährlich für ein kleines Boot. Bleib im Hafen oder such Schutz im nächsten Hafen oder in einer Bucht.",
+		"storm": "Lauf nicht aus. Wenn du schon draußen bist, such sofort Schutz und ruf bei Bedarf um Hilfe."
+	},
+	"levels": {
+		"0": {
+			"name": "Windstille",
+			"speed": "weniger als 1 kn",
+			"sea": "Die See ist glatt wie ein Spiegel."
+		},
+		"1": {
+			"name": "leiser Zug",
+			"speed": "1 bis 3 kn",
+			"sea": "Kleine Kräuselwellen ohne Schaum."
+		},
+		"2": {
+			"name": "leichte Brise",
+			"speed": "4 bis 6 kn",
+			"sea": "Kleine Wellen, die Kämme brechen nicht."
+		},
+		"3": {
+			"name": "schwache Brise",
+			"speed": "7 bis 10 kn",
+			"sea": "Größere Wellen, die Kämme beginnen zu brechen, stellenweise weiße Schaumköpfe."
+		},
+		"4": {
+			"name": "mäßige Brise",
+			"speed": "11 bis 16 kn",
+			"sea": "Kleine, länger werdende Wellen, häufig weiße Schaumkämme."
+		},
+		"5": {
+			"name": "frische Brise",
+			"speed": "17 bis 21 kn",
+			"sea": "Mäßige, längere Wellen, viele weiße Schaumkämme, stellenweise Gischt."
+		},
+		"6": {
+			"name": "starker Wind",
+			"speed": "22 bis 27 kn",
+			"sea": "Große Wellen bilden sich, weiße Schaumkämme überall, immer mehr Gischt."
+		},
+		"7": {
+			"name": "steifer Wind",
+			"speed": "28 bis 33 kn",
+			"sea": "Die See türmt sich auf, der Schaum der brechenden Wellen zieht in Streifen mit dem Wind."
+		},
+		"8": {
+			"name": "stürmischer Wind",
+			"speed": "34 bis 40 kn",
+			"sea": "Längere und höhere Wellen, die Kämme brechen zu Gischt, der Schaum liegt in deutlichen Streifen."
+		},
+		"9": {
+			"name": "Sturm",
+			"speed": "41 bis 47 kn",
+			"sea": "Hohe Wellen, dichte Schaumstreifen, die Kämme überschlagen sich, die Gischt verschlechtert die Sicht."
+		},
+		"10": {
+			"name": "schwerer Sturm",
+			"speed": "48 bis 55 kn",
+			"sea": "Sehr hohe Wellen mit langen, überkippenden Kämmen, die See ist weiß vom Schaum."
+		},
+		"11": {
+			"name": "orkanartiger Sturm",
+			"speed": "56 bis 63 kn",
+			"sea": "Außergewöhnlich hohe Wellen, die See ist von Schaum bedeckt, die Sicht ist schlecht."
+		},
+		"12": {
+			"name": "Orkan",
+			"speed": "64 kn und mehr",
+			"sea": "Die Luft ist voller Schaum und Gischt, die See ist völlig weiß, die Sicht ist sehr schlecht."
+		}
+	}
+}
