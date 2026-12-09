@@ -17,7 +17,7 @@
     "check": "biome check . && tsc --noEmit && tsc --noEmit -p src/sw && node scripts/check-spacing.mjs && node scripts/generate-messages-index.mjs --check && node scripts/check-i18n.mjs && node scripts/check-messages.mjs && node scripts/check-content-i18n.mjs",
     "check:spacing": "node scripts/check-spacing.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
-    "check:messages": "node scripts/check-messages.mjs && node scripts/check-content-i18n.mjs",
+    "check:messages": "node scripts/check-messages.mjs",
     "dead-code": "fallow dead-code",
     "code-audit": "fallow audit",
     "db:push": "drizzle-kit push",

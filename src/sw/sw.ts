@@ -27,7 +27,7 @@ const PAGES_CACHE = "pages";
 const PRIVATE_PATHS = ["/racun"];
 
 // The message, area and course chunks of each language: only Croatian is precached, the others are kept the first time a visitor loads them, so offline works for the languages that were opened.
-const LANGUAGE_CHUNK = /^\/assets\/(messages-|content-|areas-(en|de)-)/;
+const LANGUAGE_CHUNK = /^\/assets\/(messages-|content-(en|de)-|areas-(en|de)-)/;
 
 function isPrivatePath(pathname: string): boolean {
 	const path = stripLocale(pathname, LOCALES);
