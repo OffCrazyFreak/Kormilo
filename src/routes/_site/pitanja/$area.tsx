@@ -32,13 +32,16 @@ export const Route = createFileRoute("/_site/pitanja/$area")({
 				: t("sampleArea.fallbackDescription"),
 			jsonLd: loaderData
 				? [
-						breadcrumbJsonLd([
-							{ name: t("samples.breadcrumb"), path: "/pitanja" },
-							{
-								name: loaderData.area.title,
-								path: `/pitanja/${params.area}`,
-							},
-						]),
+						breadcrumbJsonLd(
+							[
+								{ name: t("samples.breadcrumb"), path: "/pitanja" },
+								{
+									name: loaderData.area.title,
+									path: `/pitanja/${params.area}`,
+								},
+							],
+							t.locale,
+						),
 					]
 				: [],
 		});
