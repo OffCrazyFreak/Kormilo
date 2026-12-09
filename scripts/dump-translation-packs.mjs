@@ -1,9 +1,17 @@
 // Writes review packs of one language to a folder: stripped questions for answer tests, and Croatian and translated texts side by side for meaning checks.
 // Usage: node scripts/dump-translation-packs.mjs <locale> <out folder>
 import { mkdirSync, writeFileSync } from "node:fs";
-import { loadModules } from "./lib-load-content.mjs";
+import { loadModules, TEXT_KEYS } from "./lib-load-content.mjs";
 
 const [locale, out] = process.argv.slice(2);
+
+if (!out || locale === "hr") {
+	console.error(
+		"Usage: node scripts/dump-translation-packs.mjs <locale other than hr> <out folder>",
+	);
+	process.exit(1);
+}
+
 const modules = await loadModules();
 const base = modules.base;
 const translation = modules[locale];
@@ -81,25 +89,7 @@ function texts(value, path = "", found = []) {
 			texts(inner, `${path}[${index}]`, found);
 	} else if (value && typeof value === "object") {
 		for (const [key, inner] of Object.entries(value)) {
-			if (
-				[
-					"title",
-					"summary",
-					"markdown",
-					"caption",
-					"columns",
-					"rows",
-					"items",
-					"cheatSheet",
-					"prompt",
-					"answer",
-					"correction",
-					"ref",
-					"name",
-					"text",
-					"when",
-				].includes(key)
-			) {
+			if (TEXT_KEYS.has(key)) {
 				texts(inner, `${path}.${key}`, found);
 			} else if (typeof inner === "object") {
 				texts(inner, `${path}.${key}`, found);

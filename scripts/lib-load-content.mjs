@@ -47,3 +47,24 @@ export async function loadModules() {
 		rmSync(dir, { recursive: true, force: true });
 	}
 }
+
+// Keys whose values are texts a translator changes; the check and the review packs both read exactly these.
+export const TEXT_KEYS = new Set([
+	"title",
+	"summary",
+	"markdown",
+	"caption",
+	"columns",
+	"rows",
+	"items",
+	"cheatSheet",
+	"prompt",
+	"text",
+	"explanation",
+	"ruleRef",
+	"answer",
+	"correction",
+	"ref",
+	"when",
+	"name",
+]);
