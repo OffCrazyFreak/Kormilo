@@ -4,7 +4,7 @@ import { LOCALES } from "@/lib/i18n/locales";
 
 const inputSchema = z.object({
 	locale: z.enum(LOCALES),
-	area: z.string().min(1).max(60),
+	area: z.string().min(1),
 });
 
 // The course is large, so it is read on the server and the browser only gets the few questions a page shows.
@@ -23,7 +23,7 @@ export const getSampleQuestions = createServerFn({ method: "GET" })
 		}
 
 		return {
-			area: { slug: area.slug, title: area.title, subject: area.subject },
+			area: { slug: area.slug, title: area.title },
 			total: course.questions.filter((question) => question.area === area.slug)
 				.length,
 			questions: pickSampleQuestions(course.questions, area.slug).map(
