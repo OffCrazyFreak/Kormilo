@@ -265,7 +265,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Kad je veza loša ili je riječ teška (ime brodice, otoka, pozivni znak), riječ **sričeš**: svako slovo zamijeniš dogovorenom riječi. Tako nitko ne pobrka B i P ili M i N. Koristi se isključivo **međunarodna tablica**, a na ispitu ćeš vjerojatno sricati svoje ime ili ime nekog otoka.",
+					"Kad je veza loša ili je riječ teška (ime brodice, otoka, pozivni znak), riječ **sričeš**: svako slovo zamijeniš dogovorenom riječi. Tako nitko ne pobrka B i P ili M i N. Koristi se **međunarodna (ITU) tablica**, a na ispitu ćeš vjerojatno sricati svoje ime ili ime nekog otoka.",
 			},
 			{
 				type: "visual",

@@ -876,7 +876,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Na VHF kanalu 16 neprekidno", correct: false },
 		],
 		explanation:
-			"Obalne radiopostaje (Rijeka, Split, Dubrovnik) emitiraju prognozu na svojim VHF kanalima u objavljenim terminima. Za srednji Jadran prognoza se ponavlja i svakih desetak minuta na kanalu 67. Kanal 16 služi za pozive i pogibelj, ne za duge poruke.",
+			"Obalne radiopostaje (Rijeka, Split, Dubrovnik) emitiraju prognozu na svojim VHF kanalima u objavljenim terminima. Za srednji Jadran snimljena prognoza neprekidno se ponavlja i na kanalu 67 (stariji priručnici navode svakih desetak minuta). Kanal 16 služi za pozive i pogibelj, ne za duge poruke.",
 		difficulty: 2,
 		source: "original",
 	},

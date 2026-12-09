@@ -279,7 +279,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Ist die Verbindung schlecht oder ein Wort schwierig (der Name eines Bootes oder einer Insel, ein Rufzeichen), **buchstabierst** du das Wort: Du ersetzt jeden Buchstaben durch ein vereinbartes Wort. So verwechselt niemand B und P oder M und N. Benutzt wird ausschließlich die **internationale Tafel**, und in der Prüfung wirst du wahrscheinlich deinen eigenen Namen oder den Namen einer Insel buchstabieren.",
+					"Ist die Verbindung schlecht oder ein Wort schwierig (der Name eines Bootes oder einer Insel, ein Rufzeichen), **buchstabierst** du das Wort: Du ersetzt jeden Buchstaben durch ein vereinbartes Wort. So verwechselt niemand B und P oder M und N. Benutzt wird die **internationale (ITU-)Tafel**, und in der Prüfung wirst du wahrscheinlich deinen eigenen Namen oder den Namen einer Insel buchstabieren.",
 			},
 			{
 				type: "visual",
@@ -307,7 +307,7 @@ const lessons: ILesson[] = [
 					["J", "Juliett", "DSCHU-LI-ETT"],
 					["K", "Kilo", "KI-LOH"],
 					["L", "Lima", "LI-MAH"],
-					["M", "Mike", "MEIK"],
+					["M", "Mike", "MAIK"],
 					["N", "November", "NO-WEM-BER"],
 					["O", "Oscar", "OSS-KAH"],
 					["P", "Papa", "PAH-PAH"],
