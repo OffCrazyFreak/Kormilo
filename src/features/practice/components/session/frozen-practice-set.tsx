@@ -39,7 +39,7 @@ export default function FrozenPracticeSet({
 
 	const snapshotKey = practiceSnapshotKey(search);
 
-	// A set left by the back button or a menu link continues with the same questions; it is dropped when a saved question no longer exists.
+	// A set left by the back button or a menu link continues with the same questions; it is dropped when a saved question or a picked option no longer exists.
 	const [resume] = useState(() => {
 		const snapshot = readPracticeSnapshot(snapshotKey);
 		const ids = snapshot?.state.questionIds ?? [];
@@ -48,7 +48,16 @@ export default function FrozenPracticeSet({
 			level: practiceLevel(level, search.level),
 		});
 
-		return snapshot && saved.length === ids.length && ids.length > 0
+		const current = saved[snapshot?.state.index ?? 0];
+		const optionIds = new Set(current?.options.map((option) => option.id));
+		const pickedKnown = snapshot?.state.selected.every((id) =>
+			optionIds.has(id),
+		);
+
+		return snapshot &&
+			saved.length === ids.length &&
+			ids.length > 0 &&
+			pickedKnown
 			? { snapshot, questions: saved }
 			: null;
 	});
