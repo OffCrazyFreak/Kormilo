@@ -58,8 +58,8 @@ export default function ThemeSwitch({ className }: IThemeSwitchProps) {
 						<label
 							key={choice}
 							className={cn(
-								"flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-2 text-[0.9rem] font-semibold text-muted-foreground has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/60",
-								mode === choice && "bg-card text-foreground shadow-sm",
+								"relative flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-2 text-[0.9rem] font-semibold text-muted-foreground has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/60",
+								mode === choice && "bg-primary text-primary-foreground",
 							)}
 						>
 							<RadioGroupItem value={choice} className="sr-only" />
