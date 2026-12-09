@@ -43,6 +43,10 @@ export default function HomeDashboard({
 		? daysBetween(today, progress.examDate)
 		: null;
 	const office = getExamOffice(course, progress.examOffice);
+	const officeCard =
+		office && office.notes.length > 0 ? (
+			<OfficeNotesCard office={office} />
+		) : null;
 	const passed = progress.passedAt !== null;
 	const inLastWeek =
 		!passed && daysLeft !== null && daysLeft >= 0 && daysLeft <= 7;
@@ -80,8 +84,7 @@ export default function HomeDashboard({
 			</div>
 
 			<div className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-				{/* Below lg the column dissolves into the grid, so the office card can drop to the very end, after readiness and weak areas. */}
-				<div className="motion-stagger space-y-4 max-lg:contents">
+				<div className="motion-stagger space-y-4">
 					{inLastWeek && (
 						<ExamPlanCard
 							daysLeft={daysLeft}
@@ -135,17 +138,16 @@ export default function HomeDashboard({
 						streak={passed ? null : streak(progress.studyDays, today)}
 					/>
 
-					{office && office.notes.length > 0 && (
-						<div className="max-lg:order-last">
-							<OfficeNotesCard office={office} />
-						</div>
-					)}
+					{officeCard && <div className="max-lg:hidden">{officeCard}</div>}
 				</div>
 
 				<div className="motion-stagger space-y-4">
 					<ReadinessCard readiness={readinessNow} />
 					<WeakAreasCard areas={weakAreas} />
 				</div>
+
+				{/* Phones show the card last; it is rendered twice so tab order matches the visual order. */}
+				{officeCard && <div className="lg:hidden">{officeCard}</div>}
 			</div>
 		</>
 	);
