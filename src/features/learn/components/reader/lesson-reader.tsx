@@ -1,7 +1,10 @@
-import { Link } from "@tanstack/react-router";
-import { ChevronLeft, CircleCheck, Clock } from "lucide-react";
+import { linkOptions } from "@tanstack/react-router";
+import { CircleCheck, Clock } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslations } from "use-intl";
+import Breadcrumbs, {
+	type IBreadcrumbItem,
+} from "@/components/custom/layout/breadcrumbs";
 import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { markNudgeDue } from "@/components/custom/login-nudge/nudge-session";
@@ -62,6 +65,19 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 			? progress.lastLesson.percent
 			: 0;
 
+	const trail: IBreadcrumbItem[] = [
+		{ label: t("title"), link: linkOptions({ to: "/ucenje" }) },
+	];
+
+	if (!isIntro && area) {
+		trail.push({
+			label: area.title,
+			link: linkOptions({ to: "/ucenje/$area", params: { area: lesson.area } }),
+		});
+	}
+
+	trail.push({ label: lesson.title });
+
 	useResumeReading(ready, stoppedAt);
 
 	// A B learner needs every block; an A learner sees B depth folded away, and a whole B lesson stays open because it was opened on purpose.
@@ -104,14 +120,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 				width="reading"
 				className="pb-[calc(3rem+env(safe-area-inset-bottom))]"
 			>
-				<Link
-					to={isIntro ? "/ucenje" : "/ucenje/$area"}
-					params={isIntro ? undefined : { area: lesson.area }}
-					className="-ml-1 inline-flex min-h-11 items-center gap-1 text-[0.92rem] font-semibold text-ocean dark:text-[#4cc2ff]"
-				>
-					<ChevronLeft className="size-4" aria-hidden="true" />
-					{isIntro ? t("title") : area?.title}
-				</Link>
+				<Breadcrumbs items={trail} />
 				<h1 className="font-serif text-[1.85rem] leading-tight sm:text-4xl">
 					{lesson.title}
 				</h1>
