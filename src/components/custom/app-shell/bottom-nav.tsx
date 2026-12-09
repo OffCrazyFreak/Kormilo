@@ -4,7 +4,7 @@ import { BOTTOM_NAV_ITEMS } from "@/components/custom/app-shell/app-nav-items";
 
 const CENTER = "/pocetna";
 
-/** Phones: five tabs, always in the dark navy of the manifest theme colour so the system bar below blends in, even in light mode, with with Početna in the middle, inside a ring, so the way back to the start is the easiest to hit. */
+/** Phones: five tabs that follow the theme, with Početna in the middle, inside a ring, so the way back to the start is the easiest to hit. */
 export default function BottomNav() {
 	const t = useTranslations("appShell.nav");
 	const tCommon = useTranslations("common");
