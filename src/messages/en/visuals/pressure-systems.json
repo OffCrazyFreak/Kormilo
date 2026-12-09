@@ -1,0 +1,46 @@
+{
+	"systemGroup": "Pressure system",
+	"systems": {
+		"anticiklona": {
+			"letter": "H",
+			"option": "Anticyclone (H)",
+			"title": "Anticyclone: high pressure",
+			"summary": "Circulates clockwise (northern hemisphere). Weather: mostly fine.",
+			"flow": "Air moves outwards from the high pressure, so the arrows leave the centre."
+		},
+		"ciklona": {
+			"letter": "L",
+			"option": "Cyclone (L)",
+			"title": "Cyclone: low pressure",
+			"summary": "Circulates anticlockwise (northern hemisphere). Weather: cloud, rain, wind.",
+			"flow": "Air moves towards the low pressure, so the arrows spiral in towards the centre."
+		}
+	},
+	"map": {
+		"hiddenLabel": "Pressure chart of the northern hemisphere: centre {letter} with circular isobars",
+		"label": "Pressure chart of the northern hemisphere: {system, select, anticiklona {anticyclone (H), wind arrows circle clockwise and go away from the centre} other {cyclone (L), wind arrows circle anticlockwise and go towards the centre}}",
+		"north": "N",
+		"hemisphere": "northern hemisphere"
+	},
+	"trendGroup": "Pressure trend",
+	"trends": {
+		"raste": {
+			"label": "Pressure rising",
+			"text": "An anticyclone is approaching: mostly fine weather."
+		},
+		"pada": {
+			"label": "Pressure falling",
+			"text": "A cyclone is approaching: cloud, rain, wind."
+		},
+		"nagli": {
+			"label": "Sharp drop",
+			"text": "Worsening weather and strong wind. The faster it falls, the closer and stronger it is."
+		}
+	},
+	"trendNote": "The drawing is approximate, with no exact values. Watch how the pressure changes, not what it is: note the barometer every few hours.",
+	"chart": {
+		"label": "Air pressure curve over a few hours, barometer readings: {trend, select, raste {pressure rises gradually} pada {pressure falls gradually} other {pressure is nearly flat at first, then drops sharply}}",
+		"pressure": "pressure",
+		"hours": "hours"
+	}
+}

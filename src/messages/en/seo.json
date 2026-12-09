@@ -1,0 +1,83 @@
+{
+	"shareImageAlt": "eInstruktor: free preparation for the boat skipper exam",
+	"landing": {
+		"title": "Free preparation for the boat skipper exam",
+		"description": "Short visual lessons, questions by area and a mock exam for the boat skipper exam, categories A and B. Free, no registration."
+	},
+	"home": {
+		"title": "Home",
+		"description": "Your preparation for the boat skipper exam: next lesson, goal for today and readiness by subject."
+	},
+	"account": {
+		"title": "Account",
+		"description": "Your account, category, exam date, sign-out and deletion."
+	},
+	"progress": {
+		"title": "Progress",
+		"description": "Readiness by subject, accuracy and study days."
+	},
+	"learn": {
+		"title": "Lessons for the boat skipper exam",
+		"description": "Short visual lessons for the boat skipper exam, A and B: navigation marks, lights, collision avoidance, weather, VHF radio and more."
+	},
+	"breadcrumb": {
+		"learn": "Lessons"
+	},
+	"area": {
+		"title": "{area}: lessons for the boat skipper exam",
+		"fallbackTitle": "Lessons",
+		"fallbackDescription": "Lessons for the boat skipper exam."
+	},
+	"lesson": {
+		"title": "{lesson}: boat skipper exam",
+		"fallbackTitle": "Lesson",
+		"fallbackDescription": "A lesson for the boat skipper exam."
+	},
+	"exam": {
+		"title": "Mock exam",
+		"description": "A mock exam for the boat skipper exam, categories A and B, timed or untimed, with a result by subject."
+	},
+	"examRunner": {
+		"title": "Mock exam in progress",
+		"description": "A mock exam for the boat skipper exam."
+	},
+	"examResult": {
+		"title": "Mock exam result",
+		"description": "The mock exam result by subject and a review of your mistakes."
+	},
+	"examHistory": {
+		"title": "Mock exam history",
+		"description": "All your mock exams with the result by subject."
+	},
+	"practice": {
+		"title": "Practice",
+		"description": "Questions by area, wrong answers, weak areas and the oral exam."
+	},
+	"practiceSet": {
+		"title": "Question set",
+		"description": "A set of questions for the boat skipper exam."
+	},
+	"oral": {
+		"title": "Oral exam",
+		"description": "Cards with the questions of the oral boat skipper exam, by subject."
+	},
+	"oralDeck": {
+		"fallbackTitle": "Oral exam",
+		"description": "Cards for the oral boat skipper exam."
+	},
+	"offline": {
+		"title": "No internet connection",
+		"description": "The page the app shows when you are offline."
+	},
+	"privacy": {
+		"title": "Privacy",
+		"description": "What eInstruktor saves in your browser, what it saves in the database with Google sign-in, and how to delete your account."
+	},
+	"terms": {
+		"title": "Terms of use",
+		"description": "eInstruktor is a free study aid: the readiness estimate is no guarantee, and official sources always take precedence."
+	},
+	"visuals": {
+		"title": "Visuals"
+	}
+}

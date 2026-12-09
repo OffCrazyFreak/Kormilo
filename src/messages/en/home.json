@@ -1,0 +1,60 @@
+{
+	"title": "Your preparation",
+	"loading": "Loading your progress",
+	"allLessonsDone": {
+		"eyebrow": "ALL LESSONS ARE DONE",
+		"title": "Now it is time for questions.",
+		"link": "Go to practice"
+	},
+	"dateChip": {
+		"upcoming": "Exam in {days, plural, one {{days} day} other {{days} days}}",
+		"today": "Exam is today",
+		"past": "The exam was on {date}. Passed?",
+		"passed": "Exam passed"
+	},
+	"plan": {
+		"eyebrow": "UNTIL THE EXAM",
+		"title": "{days, plural, =0 {Exam is today} =1 {Exam is tomorrow} one {{days} more day until the exam} other {{days} more days until the exam}}",
+		"restHint": "No new lessons: review and rest.",
+		"lastDaysHint": "This is the most useful thing for the last days.",
+		"reviewDue": "Review what is due ({count, plural, one {{count} question} other {{count} questions}})",
+		"weakestSubject": "Practise your weakest subject",
+		"warmUp": "Ten warm-up questions",
+		"mockExam": "One mock exam",
+		"oralCards": "Oral cards",
+		"oralCardsDue": "Oral cards ({count, plural, one {{count} card} other {{count} cards}} due)"
+	},
+	"firstVisit": {
+		"eyebrow": "TO START",
+		"title": "Start with the first lesson",
+		"description": "In {minutes, plural, one {# minute} other {# minutes}} you learn which category you need, where to apply, what to bring and what the oral exam looks like.",
+		"start": "Start with the first lesson",
+		"chooseLevel": "Choose level",
+		"note": "No sign-up needed. Progress stays in this browser."
+	},
+	"readiness": {
+		"title": "Readiness",
+		"overall": "Overall:",
+		"practiseWeakest": "Practise the weakest"
+	},
+	"today": {
+		"title": "TODAY",
+		"goalMet": "Goal met",
+		"goalMetByLesson": "Goal met: lesson finished",
+		"progress": "{answered} of {goal} questions",
+		"rule": "A day counts with {goal} questions or one lesson.",
+		"thisWeek": "{count} of the last 7 days",
+		"run": "{count, plural, one {{count} day} other {{count} days}} in a row"
+	},
+	"weakAreas": {
+		"title": "Weak areas",
+		"empty": "Areas below 70% correct appear here once you have answered at least 5 questions in them. There are none for now.",
+		"stats": "{percent}% correct out of {answered} answers"
+	},
+	"officeNotes": {
+		"title": "What candidates report from that office",
+		"disclaimer": "Based on candidate reports, not official; it also depends on the examiner.",
+		"source": "Source: {source}",
+		"checkedOn": "Last checked {date}"
+	}
+}

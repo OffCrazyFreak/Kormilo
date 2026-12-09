@@ -1,0 +1,39 @@
+{
+	"roseTrue": "true",
+	"figure": {
+		"hiddenLabel": "Chart with a compass rose and the course line from {from} to {to}",
+		"label": "Chart with a compass rose, the course line from {from} to {to} and two set squares. Step {number}: {title}"
+	},
+	"stepper": {
+		"progress": "STEP {number} OF {total}",
+		"slider": "Slide the first set square towards the rose",
+		"throughCentre": "through the centre",
+		"back": "Back",
+		"next": "Next",
+		"repeat": "Repeat",
+		"note": "The rose on the chart has two circles: the outer one is true, the inner one magnetic. You read the true course (pravi kurs, Kp) on the outer one."
+	},
+	"steps": {
+		"join": {
+			"title": "Join the two points",
+			"text": "Draw the course line from the start point {from} to the end point {to}. The arrow shows where you are heading."
+		},
+		"first": {
+			"title": "First set square on the line",
+			"text": "With one set square, cover the course line: its longest side lies exactly on the line."
+		},
+		"second": {
+			"title": "Second set square next to the first",
+			"text": "Place the second set square against the leg of the first and hold it firmly. You will slide along it."
+		},
+		"slide": {
+			"title": "Slide without turning",
+			"text": "Slide the first set square along the second, without turning it and without separating them, until its longest side passes through the centre of the nearest rose. It stays parallel to the course line."
+		},
+		"read": {
+			"title": "Read the angle at the edge of the rose",
+			"forward": "Imagine the bow at the centre of the rose, pointing the way you are heading, towards {to}. On that side the longest side crosses the outer circle at {reading}. The opposite side, {opposite}, would be an error of 180°.",
+			"reverse": "Back from B to A you sail the reciprocal course: {sum}. The bow at the centre of the rose points towards A, so you read {reading}, not {opposite}."
+		}
+	}
+}

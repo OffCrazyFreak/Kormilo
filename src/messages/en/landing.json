@@ -1,0 +1,192 @@
+{
+	"free": "100% free",
+	"cta": {
+		"start": "Start for free",
+		"continue": "Continue",
+		"signIn": "Sign in with Google",
+		"freeNote": "No sign-up needed. Your progress stays in your browser until you sign in."
+	},
+	"hero": {
+		"eyebrow": "BOAT SKIPPER / YOUR SUMMER AT SEA",
+		"title": "Set sail calmly,<br></br><accent>arrive ready</accent> in port.",
+		"description": "eInstruktor guides you through the whole boat skipper exam, calm and clear, from a bright morning to a starry night. As the sun crosses the sky, the material gets clearer and clearer."
+	},
+	"intro": {
+		"title": "A licence is not a piece of paper. It is the summer in which you<accent> steer</accent> a boat.",
+		"description": "To be a boat skipper you do not need talent, just a little order. We split the material into small parts, practise your weak spots and simulate the real exam. The rest is enjoying the sea."
+	},
+	"categories": {
+		"title": "Two categories, one sea",
+		"minAge": "from {age, plural, one {# year} other {# years}} of age",
+		"footnote": "Based on the Pravilnik o brodicama i jahtama (Ordinance on Boats and Yachts). Rules can change. Last checked {date}",
+		"a": {
+			"title": "Category A",
+			"summary": "Basic, a small boat close to the coast",
+			"detail": "From age 15. A boat for personal use up to 7 m and up to 15 kW, up to 6 NM from the coast. Enough for a calm summer near the harbour."
+		},
+		"b": {
+			"title": "Category B",
+			"summary": "The usual choice, covers A and gives much more freedom",
+			"detail": "From age 16. Boats up to 15 m and yachts up to 18 m for personal use, up to 12 NM from the coast. An engine more powerful than 15 kW only from age 18. Covers everything in category A and is the right choice for most people."
+		}
+	},
+	"procedure": {
+		"title": "Eight steps to the sea",
+		"weAreHere": "WE ARE HERE",
+		"steps": {
+			"category": {
+				"title": "Choose a category",
+				"detail": "A or B, depending on your age and plans."
+			},
+			"study": {
+				"title": "Study",
+				"detail": "This is where eInstruktor comes in. Start right away, while the rest is still waiting."
+			},
+			"office": {
+				"title": "Choose where you sit the exam",
+				"detail": "The Ministry in Zagreb or a harbour master's office (lučka kapetanija) on the coast."
+			},
+			"date": {
+				"title": "Ask for a date",
+				"detail": "Request an exam date by email. Dates are not the same in every city."
+			},
+			"documents": {
+				"title": "Prepare your documents",
+				"detail": "Application form, copy of your ID, two photos of 3 x 3.5 cm and a copy of your driving licence, if you have one."
+			},
+			"fee": {
+				"title": "Pay the fee",
+				"detail": "Payment details depend on the office where you sit the exam."
+			},
+			"exam": {
+				"title": "Go to the exam",
+				"detail": "Oral, before a three-member examining board. There is no boat driving."
+			},
+			"result": {
+				"title": "Result and review",
+				"detail": "You know the result straight away. If you do not pass, you book a new date."
+			}
+		}
+	},
+	"areas": {
+		"title": "Everything you need to know",
+		"count": "{count, plural, one {# area} other {# areas}} of material, 5 exam subjects for B"
+	},
+	"pillars": {
+		"title": "How eInstruktor guides you",
+		"learn": {
+			"name": "Learning",
+			"tagline": "Short visual lessons",
+			"detail": "The material broken into small, clear parts. No wall of text."
+		},
+		"practice": {
+			"name": "Practice",
+			"tagline": "Questions by area",
+			"detail": "You practise by topic and with oral cards, and the focus goes on your weak spots and the topics that are asked regularly."
+		},
+		"exam": {
+			"name": "Exam",
+			"tagline": "Mock exam by subject",
+			"detail": "No answers shown straight away, with a result by subject and a review of your mistakes."
+		}
+	},
+	"readiness": {
+		"eyebrow": "READINESS",
+		"title": "Exam readiness",
+		"description": "The readiness gauge rises as you master areas. It rises as you master areas, and the app brings you back to the topics where you make mistakes.",
+		"gaugeLabel": "READINESS",
+		"gaugeValue": "{value}%",
+		"gaugeAria": "Exam readiness {value} percent",
+		"badges": {
+			"introDone": {
+				"name": "Intro done",
+				"detail": "First lesson mastered."
+			},
+			"firstMockExam": {
+				"name": "First mock exam",
+				"detail": "First simulation submitted."
+			},
+			"allAreas": {
+				"name": "All areas",
+				"detail": "All areas of the material are open to you."
+			}
+		}
+	},
+	"pricing": {
+		"title": "Everything is free. Forever.",
+		"description": "The whole app works without sign-up. Signing in with Google keeps your progress and weak topics on all your devices, with one click and no password.",
+		"noAds": "no ads and no payments",
+		"footnote": "Amounts are approximate and may change, especially when the announced new rules arrive. Last checked {date}",
+		"approximate": "approx. {amount} EUR",
+		"approximateRange": "approx. {from} to {to} EUR",
+		"costs": {
+			"examA": {
+				"label": "Exam A",
+				"note": "approximate"
+			},
+			"examB": {
+				"label": "Exam B",
+				"note": "approximate"
+			},
+			"course": {
+				"label": "Course (not compulsory)",
+				"note": "if you have no experience"
+			}
+		},
+		"harbours": {
+			"zagreb": "Zagreb / Ministry",
+			"pula": "Pula",
+			"rijeka": "Rijeka",
+			"senj": "Senj",
+			"zadar": "Zadar",
+			"sibenik": "Šibenik",
+			"split": "Split",
+			"ploce": "Ploče",
+			"dubrovnik": "Dubrovnik"
+		}
+	},
+	"pwa": {
+		"title": "The app always at hand",
+		"perks": {
+			"home": {
+				"title": "Open it with one tap",
+				"description": "It has its own icon on your home screen and opens full screen, without an address bar."
+			},
+			"offline": {
+				"title": "Works without a signal",
+				"description": "Lessons, practice and the mock exam work without internet. Sign-in and sync wait until you are back online."
+			}
+		},
+		"mobileScreenshotAlt": "eInstruktor on a phone",
+		"desktopScreenshotAlt": "eInstruktor on a computer"
+	},
+	"quote": {
+		"text": "“A safe harbour starts with good preparation.”",
+		"source": "ADRIATIC WISDOM"
+	},
+	"faq": {
+		"title": "Frequently asked questions",
+		"items": {
+			"languages": {
+				"question": "Can I sit the exam in English or German?",
+				"answer": "It depends on the office and the date, so arrange it in advance, when you ask for a date."
+			},
+			"dates": {
+				"question": "When are the exams?",
+				"answer": "The office where you sit the exam sets the dates, and they are not the same in every city. The office tells you the place and time in advance."
+			},
+			"duration": {
+				"question": "How long does preparation take?",
+				"answer": "It depends on your pace and prior knowledge. The material is split into short lessons, so you learn in steps."
+			},
+			"free": {
+				"question": "Is it really free?",
+				"answer": "Yes. The whole app is 100% free, with no hidden costs."
+			}
+		}
+	},
+	"finalCta": {
+		"title": "The sea is calling. <accent>Your summer begins.</accent>",
+		"description": "Start tonight, without signing up, and learn at your own pace."
+	}
+}

@@ -1,0 +1,39 @@
+{
+	"boats": {
+		"pasara": {
+			"name": "Pasara",
+			"hint": "A flat-cut stern (transom) and a pointed bow. A common boat for outings.",
+			"feel": "Wide stern, sharp bow."
+		},
+		"gajeta": {
+			"name": "Gajeta",
+			"hint": "A pointed bow and a pointed stern. Wide and stable, a fishing boat.",
+			"feel": "The widest, both ends pointed."
+		},
+		"guc": {
+			"name": "Guc",
+			"hint": "Similar to the gajeta, but narrower.",
+			"feel": "Narrower than the gajeta, both ends pointed."
+		},
+		"leut": {
+			"name": "Leut",
+			"hint": "A pointed bow and stern, with a prominent beak (snout) on the bow.",
+			"feel": "Like the gajeta, but with a beak at the front."
+		},
+		"batana": {
+			"name": "Batana",
+			"hint": "A flat bottom and a flat stern. A small fishing boat.",
+			"feel": "Narrow, flat bottom, low in the water."
+		}
+	},
+	"typeLabel": "Boat type",
+	"hiddenLabel": "Boat from the side and from above, bow to the right",
+	"drawingLabel": "{name} from the side and from above, bow to the right",
+	"footnote": "The drawings are schematic, so you can see the hull shape, not the exact measurements.",
+	"drawing": {
+		"side": "Side",
+		"top": "Top",
+		"stern": "stern",
+		"bow": "bow"
+	}
+}

@@ -1,0 +1,55 @@
+{
+	"drawingLabel": "Boat moored at a petrol station with a fuel pump",
+	"board": {
+		"label": "State of the boat",
+		"motor": "Engine: <b>{state, select, started {started} stopped {off} other {running}}</b>",
+		"passengers": "Passengers: <b>{place, select, ashore {ashore} other {on board}}</b>"
+	},
+	"placedLabel": "In order",
+	"miss": "By the order of the lesson, step {number} is next: <b>{step}</b> {why}",
+	"done": "{mistakes, plural, =0 {The order is correct, with no mistakes.} other {The order is correct. Wrong taps: {mistakes}.}}",
+	"prompt": "Tap the step that comes next ({number} of {total}). Steps 2 to 7 follow the order of the lesson, and what matters is that all of them are done before fuelling.",
+	"restart": "Start over",
+	"steps": {
+		"moor": {
+			"text": "Come alongside and tie the boat up firmly.",
+			"why": "You tie up first, and only then does everything else follow."
+		},
+		"engineOff": {
+			"text": "Switch off the engine and every device that can spark.",
+			"why": "Fuel vapours and a single spark can cause a fire or an explosion."
+		},
+		"disembark": {
+			"text": "Let the passengers off, so that only the crew stay on board.",
+			"why": "If a fire or an explosion happens, as few people as possible should be on the boat."
+		},
+		"noFlame": {
+			"text": "No smoking and no open flame.",
+			"why": "Fuel vapours and an open flame do not go together."
+		},
+		"extinguisher": {
+			"text": "Make the fire extinguisher ready.",
+			"why": "The extinguisher is ready before fuelling, not only when it is needed."
+		},
+		"closeOpenings": {
+			"text": "Close the openings on deck so that vapours do not get inside.",
+			"why": "Openings are closed before fuelling so that vapours do not get inside."
+		},
+		"static": {
+			"text": "Discharge static electricity (earthing clamp, or the nozzle kept in constant contact with the tank filler neck).",
+			"why": "Static electricity is discharged before and during fuelling."
+		},
+		"fill": {
+			"text": "Fuel up. The skipper stays at the filling point the whole time.",
+			"why": "You fuel only when everything before it is done, and the skipper does not leave the filling point."
+		},
+		"ventilate": {
+			"text": "After fuelling, ventilate the engine compartment and the tank space with the blower.",
+			"why": "The vapours must be removed before the first spark when starting."
+		},
+		"restart": {
+			"text": "Only then start the engine and let the passengers board.",
+			"why": "The engine is started only after ventilating, and the passengers board last."
+		}
+	}
+}

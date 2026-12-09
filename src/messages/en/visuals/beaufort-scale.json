@@ -1,0 +1,82 @@
+{
+	"seaLabel": "Sea at force {force}",
+	"seaDescription": "Sea at force {force} Bf: {sea}",
+	"forceValue": "Force {force}",
+	"unit": "Bf",
+	"slider": "Wind force on the Beaufort scale",
+	"adviceHeading": "For a small boat: ",
+	"advice": {
+		"calm": "Calm conditions. Still follow the forecast before and during the trip.",
+		"gentle": "A small boat still sails comfortably. Watch whether the wind gets stronger.",
+		"whitecaps": "White crests appear: a small open boat gets wet and unstable. If you are not experienced, do not go out.",
+		"dangerous": "Dangerous for a small boat. Stay in port or shelter in the nearest port or cove.",
+		"storm": "Do not go out. If you are already out, look for shelter at once and call for help if needed."
+	},
+	"levels": {
+		"0": {
+			"name": "calm",
+			"speed": "less than 1 kn",
+			"sea": "The sea is as smooth as a mirror."
+		},
+		"1": {
+			"name": "light air",
+			"speed": "1 to 3 kn",
+			"sea": "Small ripples without foam."
+		},
+		"2": {
+			"name": "light breeze",
+			"speed": "4 to 6 kn",
+			"sea": "Small wavelets, the crests do not break."
+		},
+		"3": {
+			"name": "gentle breeze",
+			"speed": "7 to 10 kn",
+			"sea": "Larger wavelets, the crests begin to break, a few white horses here and there."
+		},
+		"4": {
+			"name": "moderate breeze",
+			"speed": "11 to 16 kn",
+			"sea": "Small waves getting longer, frequent white crests."
+		},
+		"5": {
+			"name": "fresh breeze",
+			"speed": "17 to 21 kn",
+			"sea": "Moderate, longer waves, many white crests, some spray here and there."
+		},
+		"6": {
+			"name": "strong breeze",
+			"speed": "22 to 27 kn",
+			"sea": "Large waves form, white crests are everywhere, more and more spray."
+		},
+		"7": {
+			"name": "near gale",
+			"speed": "28 to 33 kn",
+			"sea": "The sea heaps up, foam from breaking waves is blown in streaks along the wind."
+		},
+		"8": {
+			"name": "gale",
+			"speed": "34 to 40 kn",
+			"sea": "Longer and higher waves, the tops break into spray, foam in distinct streaks."
+		},
+		"9": {
+			"name": "strong gale",
+			"speed": "41 to 47 kn",
+			"sea": "High waves, dense streaks of foam, crests topple over, spray reduces visibility."
+		},
+		"10": {
+			"name": "storm",
+			"speed": "48 to 55 kn",
+			"sea": "Very high waves with long overhanging crests, the sea is white with foam."
+		},
+		"11": {
+			"name": "violent storm",
+			"speed": "56 to 63 kn",
+			"sea": "Exceptionally high waves, the sea is covered with foam, visibility is poor."
+		},
+		"12": {
+			"name": "hurricane force",
+			"speed": "64 kn or more",
+			"sea": "The air is full of foam and spray, the sea is completely white, visibility is very poor."
+		}
+	}
+}

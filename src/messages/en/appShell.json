@@ -1,0 +1,65 @@
+{
+	"nav": {
+		"home": "Home",
+		"learn": "Learn",
+		"practice": "Practice",
+		"exam": "Exam",
+		"progress": "Progress"
+	},
+	"practiceLinks": {
+		"byArea": "By area",
+		"mixed": "All mixed",
+		"dueToday": "Due for review today",
+		"wrongAnswers": "Wrong answers",
+		"weakAreas": "Weak areas",
+		"bookmarked": "Bookmarked questions",
+		"oralExam": "Oral exam"
+	},
+	"accountMenu": {
+		"account": "Account",
+		"signOut": "Sign out",
+		"triggerLabel": "Account: {name}"
+	},
+	"notFound": {
+		"title": "This page does not exist",
+		"description": "The lesson may have been moved, or the address may have been typed wrongly. All lessons are in one place.",
+		"lessonsLink": "Go to lessons"
+	},
+	"categoryName": "Category {level}",
+	"levelChip": {
+		"change": "Level {level}, change",
+		"level": "Level {level}",
+		"choose": "Choose level"
+	},
+	"levelForm": {
+		"category": "Category",
+		"recommended": "RECOMMENDED",
+		"detail": {
+			"A": "From age 15. Boat up to 7 m and 15 kW, up to 6 NM from the coast.",
+			"B": "From age 16. Boats up to 15 m and yachts up to 18 m, up to 12 NM. Also covers everything in A."
+		},
+		"examDate": "Exam date",
+		"examDateHint": "If you already know it, we count how many days are left.",
+		"passed": "Exam passed",
+		"passedHint": "Ends the countdown to the exam and the tracking of study days."
+	},
+	"levelSheet": {
+		"title": "Which category are you studying for?",
+		"description": "Lessons, questions and the readiness estimate follow the category you choose. You can change it whenever you like."
+	},
+	"sidebar": {
+		"saveProgress": "Save progress to your account",
+		"chooseCategory": "Choose category",
+		"changeCategory": "Change category",
+		"whichCategory": "Which one are you studying for?",
+		"openSection": "Open: {label}",
+		"closeSection": "Close: {label}"
+	},
+	"theme": {
+		"title": "Appearance",
+		"hint": "System follows your device setting.",
+		"light": "Light",
+		"auto": "System",
+		"dark": "Dark"
+	}
+}

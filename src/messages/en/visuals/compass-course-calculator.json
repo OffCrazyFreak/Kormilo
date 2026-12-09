@@ -1,0 +1,38 @@
+{
+	"roseLabel": "Compass rose, course {course}",
+	"scaleNote": "The error angles are drawn three times larger so that you can see them.",
+	"sliders": {
+		"trueCourse": "True course (Kp)",
+		"course": "Course",
+		"variation": "Variation",
+		"deviation": "Deviation",
+		"drift": "Drift (wind or current)",
+		"noDrift": "none",
+		"driftValue": "{side, select, right {to the right} other {to the left}} {degrees}°"
+	},
+	"formulas": {
+		"magnetic": "Km (magnetic) = Kp (true) - var",
+		"compass": "Kk (compass) = Km (magnetic) - dev"
+	},
+	"conversionNote": "From chart to compass you subtract, from compass to chart you add. Easterly (E) is plus, westerly (W) is minus. On the rose: the blue line is magnetic north, the red one is compass north.",
+	"driftNote": "The dashed line is the actual track over the ground: <mono>{course}</mono>. To stay on the line from the chart, point the bow {degrees}° to the other side.",
+	"reading": {
+		"course": "Course",
+		"direction": "Direction",
+		"directionValue": "{name} ({code})",
+		"quadrant": "Quadrant",
+		"reciprocal": "Reciprocal course",
+		"inQuadrant": "quadrant {quadrant}",
+		"onBorder": "border of quadrants {first} and {second}"
+	},
+	"points": {
+		"N": "north",
+		"NE": "north-east",
+		"E": "east",
+		"SE": "south-east",
+		"S": "south",
+		"SW": "south-west",
+		"W": "west",
+		"NW": "north-west"
+	}
+}

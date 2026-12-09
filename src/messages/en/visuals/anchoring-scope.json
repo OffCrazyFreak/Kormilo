@@ -1,0 +1,65 @@
+{
+	"weather": {
+		"label": "Weather",
+		"calm": "Fair weather",
+		"wind": "Windy"
+	},
+	"sideHeading": "From the side",
+	"topHeading": "From above: swinging circle",
+	"topNote": "There must be no other vessels or shallows inside the swinging circle.",
+	"procedureHeading": "Anchoring procedure",
+	"stepsLabel": "Anchoring step",
+	"stepHint": "Tap a step to see it in the drawing.",
+	"steps": {
+		"karta": {
+			"label": "1 Chart",
+			"text": "On the chart, check the seabed, the depth and the prohibited areas (cables, pipelines)."
+		},
+		"prilaz": {
+			"label": "2 Approach",
+			"text": "Approach the anchoring point slowly, heading into the wind or current, bow towards it."
+		},
+		"spusti": {
+			"label": "3 Lower",
+			"text": "Stop the boat and lower the anchor; do not throw it."
+		},
+		"popustaj": {
+			"label": "4 Pay out",
+			"text": "Let the wind push you back and pay out the chain."
+		},
+		"krmom": {
+			"label": "5 Astern",
+			"text": "Gently reverse so that the anchor digs in."
+		},
+		"provjeri": {
+			"label": "6 Check",
+			"text": "Note two points on the shore and check now and then that you are not moving."
+		}
+	},
+	"depthSlider": "Sea depth",
+	"chainRange": "{min} to {max}",
+	"note": {
+		"calm": "Depth {depth}: let out <b>{range}</b> of chain or rope, 3 to 4 times the depth.",
+		"wind": "When it is windy, when you expect wind or when you stay overnight, let out <b>even more</b> chain than in fair weather. In fair weather that is {range}, and the lesson gives no figure for wind.",
+		"scale": "The drawing is schematic; the boat is not to scale."
+	},
+	"sideView": {
+		"label": "Anchored boat from the side, depth {depth}",
+		"strongWind": "strong wind",
+		"windOrCurrent": "wind or current",
+		"depth": "depth {depth}",
+		"slowly": "slowly",
+		"astern": "astern",
+		"chain": "chain {range}",
+		"chainMore": "chain: even more",
+		"ratio": "3 to 4 × depth",
+		"ratioMore": "than 3 to 4 × depth"
+	},
+	"swingCircle": {
+		"label": "Anchored boat from above and the circle in which it swings around the anchor",
+		"wind": "wind",
+		"shallows": "shallows",
+		"radius": "radius: anchor to stern"
+	},
+	"shorePoint": "point {number}"
+}

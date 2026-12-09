@@ -1,0 +1,49 @@
+{
+	"askHeading": "The vessel astern asks",
+	"askLabel": "Signal from the vessel astern",
+	"replyHeading": "The vessel ahead replies",
+	"replyLabel": "Reply from the vessel ahead",
+	"astern": "Astern",
+	"ahead": "Ahead",
+	"marksNote": "A dash is a prolonged blast (4 to 6 seconds), a dot is a short blast (about 1 second).",
+	"silence": "silence",
+	"marks": {
+		"long": "prolonged",
+		"short": "short"
+	},
+	"ask": {
+		"starboard": {
+			"button": "2 prolonged and 1 short",
+			"meaning": "I want to pass you on your starboard side (desni bok)."
+		},
+		"port": {
+			"button": "2 prolonged and 2 short",
+			"meaning": "I want to pass you on your port side (lijevi bok)."
+		}
+	},
+	"replies": {
+		"agree": {
+			"button": "Agrees",
+			"meaning": "I agree."
+		},
+		"refuse": {
+			"button": "No reply",
+			"meaning": "No reply, or at least 5 short blasts: you do not overtake without agreement."
+		}
+	},
+	"scene": {
+		"hiddenLabel": "Narrow channel: two vessels heading up the picture, one behind the other.",
+		"overtakingLabel": "The vessel astern overtakes the vessel ahead on its {side, select, starboard {starboard} other {port}} side.",
+		"holdingLabel": "The vessel astern stays behind the vessel ahead, because there is no agreement to overtake on its {side, select, starboard {starboard} other {port}} side.",
+		"ahead": "Vessel ahead",
+		"astern": "Vessel astern",
+		"starboardSide": {
+			"first": "your",
+			"second": "starboard side"
+		},
+		"portSide": {
+			"first": "your",
+			"second": "port side"
+		}
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"drawingLabel": "Side section of the engine compartment with a petrol engine and the bottom of the boat.",
+	"stepDrawingLabel": "Side section of the engine compartment, step {number} of {total}: {step}",
+	"progress": "Step {number} of {total}",
+	"pickerLabel": "Steps before starting the engine",
+	"note": "Applies to a petrol engine in an enclosed space.",
+	"drawing": {
+		"engine": "Engine",
+		"vapour": "Petrol vapour",
+		"bilge": "Bilge (bottom)",
+		"spark": "Spark",
+		"blower": "Blower"
+	},
+	"steps": {
+		"vapour": {
+			"label": "Vapour low",
+			"text": "Petrol vapour is heavier than air and collects at the bottom. A spark when starting can ignite it."
+		},
+		"blower": {
+			"label": "Blower on",
+			"text": "Ventilate the space with the blower. The vapour from the bottom is carried out."
+		},
+		"start": {
+			"label": "Start the engine",
+			"text": "Only when the space has been ventilated, start the engine. The installation must be such that the engine cannot be started before ventilation."
+		}
+	}
+}

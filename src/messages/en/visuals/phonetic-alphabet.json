@@ -1,0 +1,46 @@
+{
+	"spellTitle": "Spell",
+	"symbolHeading": "{kind, select, digit {Digit} other {Letter}} {symbol}",
+	"examShort": "In the exam often just: {value}",
+	"pronunciation": "Pronunciation: {value}",
+	"symbolLabel": "{symbol}: {word}",
+	"drill": {
+		"spelledLabel": "Already spelled",
+		"question": "How do you say the {kind, select, digit {digit} other {letter}} <b>{symbol}</b>{mark, select, yes { (without the diacritic)} other {}}?",
+		"done": "Correct: {words}.",
+		"nextIsland": "Next island",
+		"repeat": "Repeat"
+	},
+	"input": {
+		"label": "Enter the name of a boat, island or your own name",
+		"hasMark": " (with a diacritic)"
+	},
+	"spoken": {
+		"A": "AL-FAH",
+		"B": "BRAH-VOH",
+		"C": "CHAR-LEE",
+		"D": "DELL-TAH",
+		"E": "ECK-OH",
+		"F": "FOKS-TROT",
+		"G": "GOLF",
+		"H": "HOH-TEL",
+		"I": "IN-DEE-AH",
+		"J": "JEW-LEE-ETT",
+		"K": "KEY-LOH",
+		"L": "LEE-MAH",
+		"M": "MIKE",
+		"N": "NO-VEM-BER",
+		"O": "OSS-CAH",
+		"P": "PAH-PAH",
+		"Q": "KEH-BECK",
+		"R": "ROW-ME-OH",
+		"S": "SEE-AIR-RAH",
+		"T": "TANG-GO",
+		"U": "YOU-NEE-FORM",
+		"V": "VIK-TAH",
+		"W": "WISS-KEY",
+		"X": "ECKS-RAY",
+		"Y": "YANG-KEY",
+		"Z": "ZOO-LOO"
+	}
+}

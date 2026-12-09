@@ -1,0 +1,59 @@
+{
+	"title": "Learn",
+	"done": "Done",
+	"minutes": "{minutes} min",
+	"overview": {
+		"intro": "{areaCount} areas and {lessonCount, plural, one {# short lesson} other {# short lessons}} for category {level}. Go in order or open the topic that interests you.",
+		"chapters": "CHAPTERS"
+	},
+	"areaPage": {
+		"lessons": "Lessons",
+		"bOnlyLessons": "{count, plural, one {# more lesson} other {# more lessons}} for category B only"
+	},
+	"progressMeter": "{done} of {total, plural, one {# lesson} other {# lessons}}",
+	"lessonRow": {
+		"inProgress": "In progress"
+	},
+	"cheatSheet": {
+		"title": "Quick review",
+		"description": "The most important points from each lesson, for revising before the exam."
+	},
+	"exemptNote": "You have a driving licence, so you do not take first aid in the exam. You can skip this lesson, and it stays open if you want to read it.",
+	"recurring": {
+		"short": "Often asked",
+		"long": "Often asked in the exam",
+		"areaCount": "{count} often asked",
+		"areaCountLabel": "{count, plural, one {# lesson} other {# lessons}} often asked in the exam"
+	},
+	"blocks": {
+		"forCategoryB": "FOR CATEGORY B",
+		"remember": "Remember",
+		"warning": "Careful",
+		"example": "Example",
+		"sourceNote": "Note",
+		"table": "Table",
+		"visual": "Interactive view",
+		"check": "Check question"
+	},
+	"check": {
+		"heading": "CHECK YOURSELF",
+		"again": "Answer again",
+		"submit": "Check"
+	},
+	"reader": {
+		"categoryB": "Category B",
+		"bLessonNote": "This lesson is for category B. You do not need it for the A exam, but you are welcome to read it.",
+		"readingProgress": "Read"
+	},
+	"endCard": {
+		"label": "End of lesson",
+		"heading": "END OF LESSON",
+		"nextLesson": "Next lesson, {minutes} min",
+		"areaDone": "Area done",
+		"areaDoneNamed": "Area done: {area}",
+		"backToLearn": "Back to learning",
+		"practiceTopic": "Practise this topic",
+		"areaCheatSheet": "Area quick review",
+		"markUnread": "Mark as unread"
+	}
+}

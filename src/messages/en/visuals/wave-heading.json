@@ -1,0 +1,32 @@
+{
+	"sourceLabel": "Where the wave comes from",
+	"play": "Start waves",
+	"pause": "Stop waves",
+	"hiddenLabel": "Boat from above and waves coming from the top of the picture",
+	"sceneLabel": "{name}: boat from above, waves coming from the top of the picture",
+	"cases": {
+		"bow": {
+			"name": "Wave on the bow",
+			"title": "Bow towards the wave, at a small angle",
+			"text": "Take the wave and wind on the bow, up to about 30 degrees to port or starboard of the bow. Adjust your speed so the bow does not slam hard into every wave."
+		},
+		"beam": {
+			"name": "Wave on the beam",
+			"title": "A wave on the beam is the most dangerous",
+			"text": "A beam wave most easily heels and capsizes a small boat."
+		},
+		"stern": {
+			"name": "Wave on the stern",
+			"title": "The wave comes from astern",
+			"text": "Take care that it does not turn you broadside to the wave."
+		}
+	},
+	"verdicts": {
+		"good": "Take the wave like this",
+		"bad": "Avoid"
+	},
+	"scene": {
+		"wedge": "up to about 30° each side",
+		"wave": "wave"
+	}
+}
