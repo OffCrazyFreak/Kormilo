@@ -1,6 +1,7 @@
 import { Check } from "lucide-react";
 import { type ChangeEvent, useId } from "react";
 import { useTranslations } from "use-intl";
+import ThemeSwitch from "@/components/custom/app-shell/theme-switch";
 import DrivingLicenceField from "@/components/custom/exam-settings/driving-licence-field";
 import ExamOfficeField from "@/components/custom/exam-settings/exam-office-field";
 import { Input } from "@/components/ui/input";
@@ -140,6 +141,8 @@ export default function LevelForm({ className }: ILevelFormProps) {
 			<DrivingLicenceField className="mt-4" />
 
 			<ExamOfficeField className="mt-4" />
+
+			<ThemeSwitch className="mt-4" />
 		</div>
 	);
 }
