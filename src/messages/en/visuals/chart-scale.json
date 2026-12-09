@@ -1,0 +1,13 @@
+{
+	"hiddenLabel": "Chart extract with a centimetre grid, a red square over the same piece of sea and a 1 cm ruler",
+	"scaleLabel": "Chart scale",
+	"sheetLabel": "Chart extract {size} x {size} cm at scale {scale}: 1 cm is {perCm}, and the red square is {area} x {area} of sea",
+	"perCm": "1 cm = {perCm}",
+	"meaning": "{scale} means: 1 cm on the chart is {real} cm in reality, which is {perCm}.",
+	"coverage": "The {size} x {size} cm extract covers {coverage} x {coverage}. The red square is the same piece of sea ({area} x {area}) at every scale; when it is as small as a dot, it is marked with a circle.",
+	"rule": "The smaller the number after the colon, the larger the scale of the chart: it covers a smaller area but has more detail.",
+	"sheet": {
+		"sameArea": "same area",
+		"ruler": "1 cm on the chart (grid squares are 1 cm)"
+	}
+}

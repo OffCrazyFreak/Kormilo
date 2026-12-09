@@ -1,0 +1,22 @@
+{
+	"chipLabel": "Channel {channel}",
+	"info": {
+		"distress": "Channel 16 (156.8 MHz): distress, safety and calling. It is simplex, so one side talks, then the other.",
+		"dsc": "Channel 70: for digital selective calling (DSC) only. Not for voice.",
+		"duplex": "Channel {channel}: duplex. Two frequencies, so you talk as on a telephone. It is used to contact a coast station.",
+		"simplex": "Channel {channel}: simplex. Transmitting and receiving are on the same frequency, one side talks, then the other. Ship-to-ship is always simplex.",
+		"withVariant": "{info} Since 2019 it also has a simplex variant {variant} for voice."
+	},
+	"legend": {
+		"duplex": "Duplex",
+		"simplex": "Simplex",
+		"distress": "16: distress, safety, calling",
+		"dsc": "70: DSC only"
+	},
+	"strip": {
+		"lower": "Channels 1 to 28",
+		"gap": "No channels 29 to 59",
+		"upper": "Channels 60 to 88"
+	},
+	"footnote": "Since 2019 channels 27 and 28 also have simplex variants 1027 and 1028 for voice."
+}

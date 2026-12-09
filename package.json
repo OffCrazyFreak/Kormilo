@@ -18,6 +18,7 @@
     "check:spacing": "node scripts/check-spacing.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "check:messages": "node scripts/check-messages.mjs",
+    "i18n:packs": "node scripts/dump-translation-packs.mjs",
     "dead-code": "fallow dead-code",
     "code-audit": "fallow audit",
     "db:push": "drizzle-kit push",

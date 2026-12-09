@@ -1,0 +1,29 @@
+{
+	"stepCount": "STEP {step} OF {total}",
+	"back": "Back",
+	"next": "Next",
+	"repeat": "Repeat",
+	"scaleNote": "Always measure distance on the latitude scale, at the left or right edge, and never on the longitude scale: a minute of longitude is shorter than a nautical mile.",
+	"steps": {
+		"0": {
+			"title": "Two points on the chart",
+			"text": "You want to know how far it is from point A to point B. Distance is measured with dividers, not with a ruler."
+		},
+		"1": {
+			"title": "Open the dividers",
+			"text": "Put one point on A and the other on B. From now on, do not change the gap between the points."
+		},
+		"2": {
+			"title": "Carry it to the latitude scale",
+			"text": "Lift the dividers without changing the gap and carry them to the latitude scale at the left edge of the chart, roughly level with the route."
+		},
+		"3": {
+			"title": "Read the miles",
+			"text": "The gap between the points on the latitude scale is 10 minutes. One minute of latitude is one nautical mile, so A to B is 10 NM."
+		}
+	},
+	"figure": {
+		"label": "Chart with the latitude and longitude scales and dividers carrying the distance from the route to the latitude scale",
+		"reading": "10 minutes = 10 NM"
+	}
+}

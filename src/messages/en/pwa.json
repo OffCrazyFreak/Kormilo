@@ -1,0 +1,42 @@
+{
+	"close": "Close",
+	"action": {
+		"desktop": "Install the app",
+		"mobile": "Add to home screen"
+	},
+	"pitch": {
+		"desktop": "Install eInstruktor for quicker access.",
+		"mobile": "Add eInstruktor to your home screen for quicker access."
+	},
+	"unsupported": {
+		"title": "This browser does not support installing",
+		"text": "Open eInstruktor in another browser, such as Google Chrome, to add it to your device."
+	},
+	"perk": {
+		"title": "Install as an app",
+		"text": {
+			"desktop": "No download from an app store: install eInstruktor straight from your browser.",
+			"mobile": "No download from an app store: add eInstruktor to your home screen straight from your browser."
+		}
+	},
+	"sheetDescription": {
+		"desktop": "Install eInstruktor on your computer in a few steps.",
+		"mobile": "Add eInstruktor to your home screen in a few steps."
+	},
+	"steps": {
+		"confirmAdd": "Confirm with <b>Add</b>.",
+		"confirmInstall": "Confirm with <b>Install</b>.",
+		"iosShare": "Tap <more></more> next to the address bar, then <share></share> <b>Share</b>. On older iPhones <b>Share</b> is right in the toolbar.",
+		"iosAdd": "Scroll down the menu and choose <add></add> <b>Add to Home Screen</b>.",
+		"macFileMenu": "Open the <b>File</b> menu in the menu bar at the top of the screen.",
+		"macDock": "Choose <dock></dock> <b>Add to Dock</b>.",
+		"androidMenu": "Tap <menu></menu> for the browser menu.",
+		"androidInstall": "Choose <download></download> <b>Install app</b> or <b>Add to Home screen</b>, depending on the browser.",
+		"desktopAddressBar": "Click <monitor></monitor> on the right side of the address bar.",
+		"desktopMenu": "If that icon is missing, open the <menu></menu> menu, then <b>Save and share</b> › <b>Install page as app</b>."
+	},
+	"update": {
+		"message": "A new version of eInstruktor is available.",
+		"action": "Refresh"
+	}
+}

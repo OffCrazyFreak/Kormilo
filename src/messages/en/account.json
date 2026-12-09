@@ -1,0 +1,37 @@
+{
+	"title": "Account",
+	"identity": {
+		"label": "Signed-in account",
+		"description": "You sign in with Google. Your progress is saved to your account, and you see it on every device you sign in on."
+	},
+	"signOut": {
+		"title": "Sign out",
+		"description": "Your progress stays on your account and in this browser.",
+		"button": "Sign out"
+	},
+	"preparation": {
+		"title": "Preparation",
+		"description": "Your category, exam date, driving licence and office are saved to your account."
+	},
+	"deletion": {
+		"title": "Delete account",
+		"description": "Deleting removes the link to Google and your personal data. What exactly we delete is described in the <link>privacy policy</link>."
+	},
+	"deleteDialog": {
+		"trigger": "Delete account",
+		"title": "Delete account?",
+		"whatGoes": "We delete the link to Google (account ID and sign-in keys), all your sign-ins on other devices, and your category and exam date. We replace your name, email and picture with anonymous data. This cannot be undone.",
+		"whatStays": "Answers, lessons and exams stay in the database with no link to you, as statistics on which questions are hard.",
+		"clearBrowser": "Also delete progress in this browser",
+		"failed": "Deleting failed. Check your connection and try again.",
+		"cancel": "Cancel",
+		"confirm": "Delete account",
+		"pending": "Deleting your account",
+		"deleted": "Your account has been deleted."
+	},
+	"sync": {
+		"firstMerge": "We moved {count, plural, one {{count} answer} other {{count} answers}} to your account.",
+		"failing": "Progress is not reaching your account right now",
+		"failingDescription": "It is kept in this browser and we send it as soon as the connection works again."
+	}
+}

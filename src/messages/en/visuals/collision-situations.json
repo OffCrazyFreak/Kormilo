@@ -1,0 +1,65 @@
+{
+	"rule": "COLREG Rule {number}",
+	"pickerLabel": "Situation",
+	"options": {
+		"head-on": "Head-on",
+		"crossing": "Crossing",
+		"overtaking": "Overtaking",
+		"sail-opposite-tacks": "Sail, different sides",
+		"sail-same-tack": "Sail, same side",
+		"power-vs-sail": "Power and sail",
+		"narrow-channel": "Narrow channel"
+	},
+	"titles": {
+		"head-on": "Meeting head-on",
+		"crossing": "Crossing courses",
+		"overtaking": "Overtaking",
+		"sail-opposite-tacks": "Sailing vessels, wind on different sides",
+		"sail-same-tack": "Sailing vessels, wind on the same side",
+		"power-vs-sail": "Power-driven vessel and sailing vessel"
+	},
+	"explanations": {
+		"head-on": "Two power-driven vessels are heading towards each other. Both turn to starboard (desni bok), in good time and decisively, and pass each other port side to port side (lijevi bok).",
+		"crossing": "The other vessel is on your starboard side (desni bok), so you give way. Turn to starboard and pass astern of it, never ahead of its bow.",
+		"crossing-stand-on": "The other vessel is on your port side (lijevi bok), so it gives way. You keep your course and speed and watch it. If it does not react, sound five short blasts and, if needed, avoid the collision with your own manoeuvre.",
+		"overtaking": "The vessel that overtakes gives way, even when the other vessel is a sailing vessel. You are overtaking when you approach from the sector of its stern light, more than 22.5° abaft the beam.",
+		"sail-opposite-tacks": "The sailing vessels have the wind on different sides. The one that has the wind on its port side (lijevi bok) gives way.",
+		"sail-same-tack": "Both have the wind on the same side. The vessel on the windward side (privjetrina), closer to the wind, gives way. The vessel on the leeward side (zavjetrina) stands on.",
+		"power-vs-sail": "A power-driven vessel gives way to a sailing vessel under sail. The sailing vessel, however, gives way to a fishing vessel, a vessel not under command and a vessel restricted in her ability to manoeuvre."
+	},
+	"scene": {
+		"hiddenLabel": "Two vessels on crossing courses",
+		"label": "{title}. {explanation}",
+		"wind": "wind",
+		"otherVessel": "other vessel",
+		"you": "You",
+		"legend": "The dashed line is the track.",
+		"legendRoles": " Orange circle: the give-way vessel. Rule: {rule}."
+	},
+	"roles": {
+		"giveWay": "gives way",
+		"standOn": "stands on"
+	},
+	"bearing": {
+		"pickerLabel": "What is happening",
+		"hiddenLabel": "Two vessels and the bearing to the other vessel",
+		"reading": "bearing: {value}°",
+		"options": {
+			"risk": "Bearing steady",
+			"ahead": "Passes ahead",
+			"astern": "Passes astern"
+		},
+		"verdicts": {
+			"risk": "The bearing to the other vessel is not changing: there is a risk of collision. Act in good time.",
+			"ahead": "The bearing is moving forward: the other vessel will pass ahead of your bow.",
+			"astern": "The bearing is moving aft: the other vessel will pass astern of you."
+		}
+	},
+	"channel": {
+		"hiddenLabel": "A narrow channel with a large ship in the middle of the fairway.",
+		"label": "Narrow channel: the boat keeps to the right-hand edge and the large ship is in the middle of the fairway.",
+		"largeShip": "large ship",
+		"you": "You",
+		"explanation": "In a narrow channel keep to the right-hand edge of the channel. A boat must not impede a large ship that can only navigate in the middle of the channel, and overtaking is announced with sound signals and waits for agreement."
+	}
+}

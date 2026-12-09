@@ -1,0 +1,31 @@
+{
+	"modeLabel": "Type of cooling",
+	"play": "Start the water flow",
+	"pause": "Stop the water flow",
+	"hiddenLabel": "Diagram of engine cooling in a boat hull, with pipes and flow arrows",
+	"sceneLabel": "{title}: {description}",
+	"modes": {
+		"direct": {
+			"label": "Direct",
+			"title": "Direct water cooling",
+			"description": "Sea water passes through the engine and flows out. Cheaper and more common."
+		},
+		"indirect": {
+			"label": "Indirect",
+			"title": "Indirect water cooling",
+			"description": "Fresh water circulates through the engine, and sea water cools it in the heat exchanger. The engine is protected from salt."
+		}
+	},
+	"valveNote": "Sea water enters through the sea water valve on the hull. Open it before starting the engine, and it is a good idea to close it after switching the engine off.",
+	"scene": {
+		"engine": "Engine",
+		"exchanger": "Heat exch.",
+		"valveFirstLine": "Sea water",
+		"valveSecondLine": "valve",
+		"outlet": "Outlet"
+	},
+	"legend": {
+		"sea": "Sea water",
+		"fresh": "Fresh water"
+	}
+}

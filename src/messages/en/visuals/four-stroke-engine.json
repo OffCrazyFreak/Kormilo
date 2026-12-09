@@ -1,0 +1,82 @@
+{
+	"modeLabel": "Engine type",
+	"modes": {
+		"four-stroke": "Four-stroke petrol",
+		"two-stroke": "Two-stroke",
+		"diesel": "Diesel"
+	},
+	"strokeNames": {
+		"intake": "Intake",
+		"compression": "Compression",
+		"power": "Power (expansion)",
+		"exhaust": "Exhaust",
+		"twoStrokeCompression": "Stroke 1: gas exchange and compression",
+		"twoStrokePower": "Stroke 2: combustion and expansion"
+	},
+	"strokeTexts": {
+		"petrolIntake": "The piston moves down, the intake valve is open and a mixture of fuel and air enters the cylinder.",
+		"petrolCompression": "The piston moves up, both valves are closed and the mixture is compressed.",
+		"petrolPower": "The spark plug ignites the mixture, the gases expand and push the piston down. Only this stroke produces power.",
+		"exhaust": "The piston moves up, the exhaust valve is open and the burnt gases flow out.",
+		"dieselIntake": "The piston moves down and draws in air only. A diesel has no carburettor and no spark plug.",
+		"dieselCompression": "The piston compresses the air so much that it heats up to about 700 °C.",
+		"dieselPower": "The injector sprays fuel into the hot air, the fuel ignites by itself and pushes the piston down.",
+		"twoStrokeCompression": "The piston moves up. Above it the mixture is compressed, and below it new mixture enters the crankcase.",
+		"twoStrokePower": "The spark plug ignites the mixture and the piston moves down. Near the bottom the ports open: the burnt gases flow out and new mixture enters from the crankcase. There are no valves."
+	},
+	"strokeLabel": "{name}: {text}",
+	"cylinderLabel": "Cross-section of the cylinder; the arrow shows where the piston moves.",
+	"reveal": "Show which stroke it is",
+	"twoStrokeNote": "Two strokes in one turn of the crankshaft.",
+	"fourStrokeNote": "Four strokes in two turns of the crankshaft.",
+	"cylinder": {
+		"intake": "intake",
+		"exhaust": "exhaust",
+		"injector": "injector",
+		"sparkPlug": "spark plug"
+	},
+	"panel": {
+		"situationLabel": "Situation",
+		"footnote": "The green area is normal according to the engine manufacturer. Exact values depend on the engine, and for the exam it helps to know what each instrument shows and what a sudden change means.",
+		"gaugeState": "{name}: {state, select, normal {in the normal range} other {outside the normal range}}"
+	},
+	"gauges": {
+		"oil": {
+			"name": "Oil pressure (pressure gauge)",
+			"unit": "bar"
+		},
+		"temperature": {
+			"name": "Temperature (thermometer)",
+			"unit": "°C"
+		},
+		"rpm": {
+			"name": "Revs (rev counter)",
+			"unit": "rpm"
+		},
+		"voltage": {
+			"name": "Voltage (voltmeter)",
+			"unit": "V"
+		},
+		"fuel": {
+			"name": "Fuel (fuel gauge)"
+		}
+	},
+	"situations": {
+		"normal": {
+			"label": "All normal",
+			"text": "All needles are in the green. You also monitor the engine by sound, by sight (smoke, the telltale jet of water) and by feeling the outlet water."
+		},
+		"overheating": {
+			"label": "Overheating",
+			"text": "The temperature is rising. Reduce the throttle to idle and look at the telltale jet. If there is no water, stop the engine and check the sea water intake and the impeller."
+		},
+		"oil-pressure": {
+			"label": "Oil pressure drop",
+			"text": "A sudden drop in oil pressure: stop the engine at once, or it can be damaged. Check the oil level with the dipstick."
+		},
+		"charging": {
+			"label": "Voltage falling",
+			"text": "The battery is not charging. Save power (you need the VHF to call for help) and, when it is safe, check the connections and the belt."
+		}
+	}
+}

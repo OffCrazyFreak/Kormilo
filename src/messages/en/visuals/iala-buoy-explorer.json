@@ -1,0 +1,36 @@
+{
+	"groupGroup": "Type of mark",
+	"groups": {
+		"lateral": "Lateral",
+		"cardinal": "Cardinal",
+		"isolated-danger": "Isolated danger",
+		"safe-water": "Safe water",
+		"special": "Special",
+		"new-danger": "New danger"
+	},
+	"markGroup": "Mark",
+	"shortNames": {
+		"port": "Port",
+		"starboard": "Starboard",
+		"preferred-channel-starboard": "Junction, channel to starboard",
+		"preferred-channel-port": "Junction, channel to port",
+		"north": "N",
+		"east": "E",
+		"south": "S",
+		"west": "W"
+	},
+	"region": "IALA Region A",
+	"color": "Colour",
+	"topmark": "Topmark",
+	"light": "Light",
+	"alternativeLight": "or {light}",
+	"directionGroup": "Direction of travel",
+	"directions": {
+		"inbound": "I am entering",
+		"outbound": "I am leaving"
+	},
+	"passTitle": "Where you pass",
+	"passLabel": "Where you pass: {pass}",
+	"lateralPass": "{direction, select, inbound {{side, select, port {You are entering: leave it on your port side.} other {You are entering: leave it on your starboard side.}}} other {{side, select, port {You are leaving: leave it on your port side.} other {You are leaving: leave it on your starboard side.}}}}",
+	"harbour": "HARBOUR"
+}

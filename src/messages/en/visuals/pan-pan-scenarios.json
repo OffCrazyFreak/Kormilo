@@ -1,0 +1,71 @@
+{
+	"question": "Which signal do you send?",
+	"progress": "Scenario {number} of {total}",
+	"score": "Correct: {right} of {total}",
+	"next": "Next scenario",
+	"feedback": {
+		"correct": "Correct.",
+		"incorrect": "Not quite. The correct answer is: {answer}.",
+		"opening": "The call starts: “{opening}” {channel}"
+	},
+	"meanings": {
+		"mayday": "Distress: immediate danger to life",
+		"pan-pan": "Urgency: serious problem, but no immediate danger to life",
+		"securite": "Safety: warning to others"
+	},
+	"channels": {
+		"mayday": "Channel 16, full power (25 W), to all stations.",
+		"pan-pan": "Channel 16, then a working channel once someone answers.",
+		"securite": "Announcement on channel 16, message on a working channel."
+	},
+	"scenarios": {
+		"fire": {
+			"text": "A fire is spreading on the boat and you are getting ready to abandon it.",
+			"reason": "A spreading fire and abandoning the vessel mean immediate danger to life."
+		},
+		"flooding": {
+			"text": "Water is coming into the boat.",
+			"reason": "Flooding endangers the vessel and the people on board. It is immediate danger."
+		},
+		"man-overboard": {
+			"text": "A person has fallen into the sea.",
+			"reason": "A person in the water is in immediate danger to life, so it is MAYDAY."
+		},
+		"rudder": {
+			"text": "Your rudder has fallen off, but the boat is stable and nobody is injured.",
+			"reason": "Losing the rudder is a serious problem and you need help, but people are not in immediate danger to life."
+		},
+		"propeller": {
+			"text": "Your propeller has fallen off, but the boat is stable and nobody is injured.",
+			"reason": "Losing the propeller is a serious problem, but nobody is in immediate danger to life."
+		},
+		"engine": {
+			"text": "Your engine has broken down, and the boat is anchored in a safe place.",
+			"reason": "An engine failure in a safe place is a serious problem, but there is no immediate danger to life."
+		},
+		"minor-fire": {
+			"text": "There is a small fire on the boat.",
+			"reason": "A small fire is urgency. A fire that spreads or that you cannot put out would be MAYDAY."
+		},
+		"medico": {
+			"text": "A crew member has severe chest pain and difficulty breathing. They are conscious, and you need medical advice.",
+			"reason": "Serious illness is urgency. With PAN PAN you add MEDICO and describe the person and the condition."
+		},
+		"log": {
+			"text": "You see a floating log in the fairway.",
+			"reason": "A log is a danger to others, but nobody is in trouble. This is a warning."
+		},
+		"buoy": {
+			"text": "You see a broken-off buoy floating in the fairway.",
+			"reason": "A floating object is a danger to others, but nobody is in trouble. This is a warning for the safety of navigation."
+		},
+		"loose-boat": {
+			"text": "You see a boat adrift in the channel.",
+			"reason": "A boat that has come loose is a danger to others, so this is a warning."
+		},
+		"storm": {
+			"text": "A storm stronger than forecast is approaching.",
+			"reason": "A storm stronger than forecast is a warning to others."
+		}
+	}
+}

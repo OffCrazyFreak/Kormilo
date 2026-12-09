@@ -1,0 +1,28 @@
+{
+	"hiddenDrawingLabel": "Boat from the side and from above with arrows for the measurements",
+	"drawingLabel": "Boat from the side and from above: length, breadth, height and draught",
+	"dimensionGroup": "Boat measurement",
+	"dimensions": {
+		"duljina": {
+			"name": "Length",
+			"meaning": "From the foremost to the aftmost point of the hull, without the rudder, bowsprit and stern platforms."
+		},
+		"sirina": {
+			"name": "Breadth",
+			"meaning": "The greatest distance between the sides."
+		},
+		"visina": {
+			"name": "Height",
+			"meaning": "From the keel to the deck or the edge of the side."
+		},
+		"gaz": {
+			"name": "Draught",
+			"meaning": "From the keel to the waterline (gaz), how deep the boat sits in the water."
+		}
+	},
+	"overviewTitle": "Four boat measurements",
+	"overviewHint": "Tap a measurement to see what exactly it measures.",
+	"drawingNote": "The drawing is schematic, so you can see where each measurement is taken.",
+	"waterline": "waterline",
+	"keel": "keel"
+}

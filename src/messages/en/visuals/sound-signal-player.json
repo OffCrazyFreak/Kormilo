@@ -1,0 +1,37 @@
+{
+	"patterns": {
+		"short": "I am altering my course to starboard.",
+		"short-short": "I am altering my course to port.",
+		"short-short-short": "I am operating astern propulsion.",
+		"five-short": "I do not understand your intentions, or I doubt that you are taking enough action to keep clear. Look out!",
+		"long": "I am approaching a bend or headland that I cannot see round. A vessel on the other side answers with one prolonged blast.",
+		"long-long-short": "In a narrow channel: I intend to overtake you on your starboard side.",
+		"long-long-short-short": "In a narrow channel: I intend to overtake you on your port side.",
+		"long-short-long-short": "I agree, you may overtake me.",
+		"fog-power-making-way": "Power-driven vessel making way through the water. Repeated at intervals of no more than 2 minutes.",
+		"fog-power-stopped": "Power-driven vessel underway, stopped and not making way through the water.",
+		"fog-long-short-short": "Sailing vessel, fishing vessel, tug, vessel not under command, or vessel restricted in her ability to manoeuvre or constrained by her draught.",
+		"fog-towed": "Manned towed vessel, immediately after the signal of the tug.",
+		"fog-anchored": "Vessel at anchor: rapid ringing of the bell for about 5 seconds, at least once a minute.",
+		"fog-aground": "Vessel aground: three separate strokes of the bell, rapid ringing, then three strokes again.",
+		"sos": "SOS: three short, three long, three short. A distress signal, by light or sound."
+	},
+	"sets": {
+		"manoeuvre": "Manoeuvring signals",
+		"fog": "Signals in restricted visibility",
+		"distress": "Distress signal"
+	},
+	"elements": {
+		"short": "short",
+		"long": "prolonged",
+		"bell": "bell",
+		"stroke": "bell stroke"
+	},
+	"buttonLabel": "{action, select, stop {Stop the} other {Listen to the}} signal{named, select, yes {: {label}} other {}}",
+	"quizHint": "Press the speaker and listen. Dashes are prolonged blasts, dots are short blasts.",
+	"quizPrompt": "What does this signal mean?",
+	"singleTitle": "Listen to the signal",
+	"timing": "short 1 s, prolonged 4 to 6 s",
+	"reveal": "Show what it means",
+	"footnote": "Sound plays only when you press the speaker. Without sound, follow the dots and dashes."
+}

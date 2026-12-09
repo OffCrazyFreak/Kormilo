@@ -1,0 +1,24 @@
+{
+	"wiringGroup": "Type of connection",
+	"wirings": {
+		"serijski": {
+			"label": "Series",
+			"summary": "Series connection (plus of one to minus of the other): 12 V + 12 V = 24 V.",
+			"drawingLabel": "Two batteries connected in series: the plus of the first joined by a wire to the minus of the second, the free minus and plus are the output"
+		},
+		"paralelni": {
+			"label": "Parallel",
+			"summary": "Parallel connection (plus to plus, minus to minus): 100 Ah + 100 Ah = 200 Ah.",
+			"drawingLabel": "Two batteries connected in parallel: plus to plus and minus to minus"
+		}
+	},
+	"note": "Two batteries of 12 V and 100 Ah. Ah is capacity, not voltage.",
+	"voltage": "Voltage",
+	"capacity": "Capacity",
+	"added": "adds up",
+	"unchanged": "stays the same",
+	"outputMinus": "output −",
+	"outputPlus": "output +",
+	"volts": "{value} V",
+	"ampereHours": "{value} Ah"
+}
