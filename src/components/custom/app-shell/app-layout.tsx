@@ -4,6 +4,7 @@ import AppSidebar from "@/components/custom/app-shell/app-sidebar";
 import AppTopBar from "@/components/custom/app-shell/app-top-bar";
 import BottomNav from "@/components/custom/app-shell/bottom-nav";
 import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar-offset";
+import LanguageSuggestion from "@/components/custom/layout/language-suggestion";
 import RouteProgress from "@/components/custom/layout/route-progress";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
@@ -55,6 +56,7 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 				<AppUpdatePrompt />
 
 				<Toaster />
+				<LanguageSuggestion />
 			</SidebarProvider>
 
 			{background}

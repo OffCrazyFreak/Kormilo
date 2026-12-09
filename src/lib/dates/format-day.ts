@@ -15,12 +15,19 @@ export function formatStudyDay(day: string, locale: Locale): string {
 		return `${dayOfMonth}.${month}.${year}.`;
 	}
 
+	const date = new Date(`${day}T00:00:00Z`);
+
+	// A stored day that is not a real date is shown as it is, not thrown at the page.
+	if (Number.isNaN(date.getTime())) {
+		return day;
+	}
+
 	return new Intl.DateTimeFormat(NUMERIC_DAY_LOCALES[locale], {
 		day: "2-digit",
 		month: "2-digit",
 		year: "numeric",
 		timeZone: "UTC",
-	}).format(new Date(`${day}T00:00:00Z`));
+	}).format(date);
 }
 
 /** The day of a time on the Zagreb calendar, written for the language. */

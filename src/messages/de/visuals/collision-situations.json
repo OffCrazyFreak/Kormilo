@@ -31,7 +31,7 @@
 		"hiddenLabel": "Zwei Fahrzeuge auf sich kreuzenden Kursen",
 		"label": "{title}. {explanation}",
 		"wind": "Wind",
-		"otherVessel": "anderes Fahrzeug",
+		"otherVessel": "anderes Boot",
 		"you": "Du",
 		"legend": "Die gestrichelte Linie ist der Weg.",
 		"legendRoles": " Oranger Kreis: das ausweichpflichtige Fahrzeug. Regel: {rule}."

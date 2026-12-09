@@ -53,10 +53,6 @@ export default function pageHead({
 			{ property: "og:type", content: "website" },
 			{ property: "og:site_name", content: SITE_NAME },
 			{ property: "og:locale", content: OG_LOCALES[locale] },
-			...ENABLED_LOCALES.filter((other) => other !== locale).map((other) => ({
-				property: "og:locale:alternate",
-				content: OG_LOCALES[other],
-			})),
 			{ property: "og:title", content: title },
 			{ property: "og:description", content: description },
 			{ property: "og:url", content: url },
