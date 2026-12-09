@@ -1,0 +1,13 @@
+{
+	"hiddenLabel": "Kartenausschnitt mit einem Zentimeterraster, einem roten Quadrat über demselben Stück Meer und einem Lineal von 1 cm",
+	"scaleLabel": "Kartenmaßstab",
+	"sheetLabel": "Kartenausschnitt {size} x {size} cm im Maßstab {scale}: 1 cm sind {perCm}, und das rote Quadrat ist {area} x {area} Meer",
+	"perCm": "1 cm = {perCm}",
+	"meaning": "{scale} bedeutet: 1 cm auf der Karte sind {real} cm in der Natur, das sind {perCm}.",
+	"coverage": "Der Ausschnitt von {size} x {size} cm deckt {coverage} x {coverage} ab. Das rote Quadrat ist in jedem Maßstab dasselbe Stück Meer ({area} x {area}); ist es so klein wie ein Punkt, ist es mit einem Kreis markiert.",
+	"rule": "Je kleiner die Zahl hinter dem Doppelpunkt, desto größer ist der Maßstab der Karte: Sie deckt ein kleineres Gebiet ab, zeigt aber mehr Details.",
+	"sheet": {
+		"sameArea": "gleiches Gebiet",
+		"ruler": "1 cm auf der Karte (Raster je 1 cm)"
+	}
+}

@@ -1,0 +1,15 @@
+{
+	"explainer": {
+		"title": "Wie rechnen wir?",
+		"text": "Für jedes Fach schauen wir auf deine letzten 20 ersten Antworten aus der Übung und der Probeprüfung (Fragen innerhalb von Lektionen zählen nicht) und darauf, wie viele Fragen du schon gesehen hast. Die Bewertung ist „Bereit“ ab 85 % richtigen Antworten und 80 % gesehenen Fragen. Die Prüfung wird fachweise abgelegt, deshalb folgt die Gesamteinschätzung dem schwächsten Fach."
+	},
+	"label": {
+		"premalo-podataka": "Zu wenige Daten",
+		"za-pocetak": "Für den Anfang",
+		"na-dobrom-putu": "Auf gutem Weg",
+		"spreman": "Bereit"
+	},
+	"accuracy": "{percent} %",
+	"target": "Ziel für „Bereit“",
+	"weakest": "Am schwächsten."
+}

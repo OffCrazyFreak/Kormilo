@@ -1,0 +1,37 @@
+{
+	"title": "Konto",
+	"identity": {
+		"label": "Angemeldetes Konto",
+		"description": "Die Anmeldung läuft über Google. Dein Fortschritt wird in deinem Konto gespeichert, und du siehst ihn auf jedem Gerät, auf dem du dich anmeldest."
+	},
+	"signOut": {
+		"title": "Abmelden",
+		"description": "Dein Fortschritt bleibt im Konto und in diesem Browser.",
+		"button": "Abmelden"
+	},
+	"preparation": {
+		"title": "Vorbereitung",
+		"description": "Kategorie, Prüfungstermin, Führerschein und Amt werden in deinem Konto gespeichert."
+	},
+	"deletion": {
+		"title": "Konto löschen",
+		"description": "Beim Löschen werden die Verbindung zu Google und deine persönlichen Daten entfernt. Was genau wir löschen, steht in der <link>Datenschutzerklärung</link>."
+	},
+	"deleteDialog": {
+		"trigger": "Konto löschen",
+		"title": "Konto löschen?",
+		"whatGoes": "Wir löschen die Verbindung zu Google (Konto-ID und Anmeldeschlüssel), alle deine Anmeldungen auf anderen Geräten, deine Kategorie und deinen Prüfungstermin. Name, E-Mail und Bild ersetzen wir durch anonyme Daten. Das lässt sich nicht rückgängig machen.",
+		"whatStays": "Antworten, Lektionen und Prüfungen bleiben ohne Verbindung zu dir in der Datenbank, als Statistik darüber, welche Fragen schwer sind.",
+		"clearBrowser": "Auch den Fortschritt in diesem Browser löschen",
+		"failed": "Das Löschen hat nicht geklappt. Prüfe deine Verbindung und versuche es noch einmal.",
+		"cancel": "Abbrechen",
+		"confirm": "Konto löschen",
+		"pending": "Wir löschen das Konto",
+		"deleted": "Das Konto wurde gelöscht."
+	},
+	"sync": {
+		"firstMerge": "Wir haben {count, plural, one {{count} Antwort} other {{count} Antworten}} in dein Konto übertragen.",
+		"failing": "Dein Fortschritt erreicht das Konto gerade nicht",
+		"failingDescription": "Er wird in diesem Browser gespeichert, und wir senden ihn, sobald die Verbindung wieder funktioniert."
+	}
+}

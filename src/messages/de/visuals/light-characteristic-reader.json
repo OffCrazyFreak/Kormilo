@@ -1,0 +1,13 @@
+{
+	"inputLabel": "Kennung des Lichts",
+	"boatPosition": "Schiffsposition",
+	"sectorName": "{color, select, red {Roter} other {Weißer}} Sektor",
+	"redSectorNote": "Das Licht ist rot: Du bist im Sektor über einer Untiefe. Ändere den Kurs, bis du wieder Weiß siehst.",
+	"whiteSectorNote": "Das Licht ist weiß: Du fährst im sicheren Sektor.",
+	"multiColorNote": "Mehrere Farben bedeuten Sektoren: Aus verschiedenen Richtungen siehst du eine andere Farbe. Der Rhythmus ist in jedem Sektor gleich.",
+	"lighthouseLabel": "Leuchtturm mit der Kennung {code}",
+	"sectorChart": {
+		"label": "Das Schiff liegt auf Peilung {degrees}° vom Leuchtturm.",
+		"shallows": "Untiefe"
+	}
+}

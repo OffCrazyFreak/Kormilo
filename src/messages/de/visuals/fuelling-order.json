@@ -1,0 +1,55 @@
+{
+	"drawingLabel": "Boot an einer Tankstelle mit Zapfsäule festgemacht",
+	"board": {
+		"label": "Lage an Bord",
+		"motor": "Motor: <b>{state, select, started {gestartet} stopped {aus} other {läuft}}</b>",
+		"passengers": "Mitfahrende: <b>{place, select, ashore {an Land} other {an Bord}}</b>"
+	},
+	"placedLabel": "Bereits geordnet",
+	"miss": "Nach der Reihenfolge der Lektion ist jetzt Schritt {number} dran: <b>{step}</b> {why}",
+	"done": "{mistakes, plural, =0 {Die Reihenfolge stimmt, ohne Fehler.} other {Die Reihenfolge stimmt. Falsche Berührungen: {mistakes}.}}",
+	"prompt": "Tippe auf den Schritt, der als Nächstes kommt ({number} von {total}). Die Schritte 2 bis 7 folgen der Reihenfolge der Lektion; wichtig ist, dass alle vor dem Tanken erledigt sind.",
+	"restart": "Von vorn",
+	"steps": {
+		"moor": {
+			"text": "Lege an und mache das Boot fest.",
+			"why": "Zuerst wird festgemacht, erst dann kommt alles andere."
+		},
+		"engineOff": {
+			"text": "Stelle den Motor und alle Geräte ab, die Funken schlagen können.",
+			"why": "Kraftstoffdämpfe und ein einziger Funke können einen Brand oder eine Explosion auslösen."
+		},
+		"disembark": {
+			"text": "Lass die Mitfahrenden von Bord gehen, nur die Besatzung bleibt an Bord.",
+			"why": "Bei einem Brand oder einer Explosion sollen so wenige Menschen wie möglich an Bord sein."
+		},
+		"noFlame": {
+			"text": "Rauchverbot und kein offenes Feuer.",
+			"why": "Kraftstoffdämpfe und offenes Feuer passen nicht zusammen."
+		},
+		"extinguisher": {
+			"text": "Halte den Feuerlöscher bereit.",
+			"why": "Der Feuerlöscher ist vor dem Tanken bereit, nicht erst, wenn man ihn braucht."
+		},
+		"closeOpenings": {
+			"text": "Schließe die Öffnungen an Deck, damit keine Dämpfe ins Innere gelangen.",
+			"why": "Die Öffnungen werden vor dem Tanken geschlossen, damit keine Dämpfe ins Innere gelangen."
+		},
+		"static": {
+			"text": "Leite die statische Elektrizität ab (Erdungszange oder Zapfpistole ständig in Kontakt mit dem Tankstutzen).",
+			"why": "Statische Elektrizität wird vor und während des Tankens abgeleitet."
+		},
+		"fill": {
+			"text": "Tanke. Der Skipper (voditelj) bleibt die ganze Zeit an der Zapfstelle.",
+			"why": "Du tankst erst, wenn alles davor erledigt ist, und der Skipper verlässt die Zapfstelle nicht."
+		},
+		"ventilate": {
+			"text": "Lüfte nach dem Tanken den Motorraum und den Tankraum mit dem Gebläse.",
+			"why": "Die Dämpfe müssen weg sein, bevor beim Anlassen der erste Funke entsteht."
+		},
+		"restart": {
+			"text": "Erst dann den Motor starten und die Mitfahrenden an Bord nehmen.",
+			"why": "Der Motor wird erst nach dem Lüften gestartet, die Mitfahrenden gehen als Letzte an Bord."
+		}
+	}
+}

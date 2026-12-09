@@ -1,0 +1,46 @@
+{
+	"spellTitle": "Buchstabiere",
+	"symbolHeading": "{kind, select, digit {Ziffer} other {Buchstabe}} {symbol}",
+	"examShort": "In der Prüfung oft nur: {value}",
+	"pronunciation": "Aussprache: {value}",
+	"symbolLabel": "{symbol}: {word}",
+	"drill": {
+		"spelledLabel": "Schon buchstabiert",
+		"question": "Wie sprichst du {kind, select, digit {die Ziffer} other {den Buchstaben}} <b>{symbol}</b>{mark, select, yes { (ohne diakritisches Zeichen)} other {}} aus?",
+		"done": "Richtig: {words}.",
+		"nextIsland": "Nächste Insel",
+		"repeat": "Wiederholen"
+	},
+	"input": {
+		"label": "Gib den Namen eines Bootes, einer Insel oder deinen eigenen Namen ein",
+		"hasMark": " (mit diakritischem Zeichen)"
+	},
+	"spoken": {
+		"A": "AL-FA",
+		"B": "BRA-WO",
+		"C": "TSCHAR-LI",
+		"D": "DELL-TA",
+		"E": "ECK-O",
+		"F": "FOKS-TROTT",
+		"G": "GOLF",
+		"H": "HO-TELL",
+		"I": "IN-DI-A",
+		"J": "DSCHU-LI-ETT",
+		"K": "KI-LO",
+		"L": "LI-MA",
+		"M": "MAIK",
+		"N": "NO-WEM-BER",
+		"O": "OSS-KA",
+		"P": "PA-PA",
+		"Q": "KE-BECK",
+		"R": "RO-MI-O",
+		"S": "SI-ER-RA",
+		"T": "TANG-GO",
+		"U": "JU-NI-FORM",
+		"V": "WIK-TA",
+		"W": "WISS-KI",
+		"X": "EKS-REI",
+		"Y": "JENG-KI",
+		"Z": "SU-LU"
+	}
+}

@@ -1,0 +1,242 @@
+{
+	"restart": "Von vorn",
+	"order": {
+		"shuffledTitle": "{name}: Teile des Rufs, gemischt",
+		"prompt": "Bring sie in die richtige Reihenfolge: {name}.",
+		"wrong": "{count, plural, =0 {Das kommt später. Was wird direkt nach dem Anfangsschritt gesagt?} other {Das kommt später. Was wird direkt nach Schritt # gesagt?}}",
+		"done": "Richtig. So klingt der ganze Ruf:",
+		"repeat": "Wiederholen"
+	},
+	"script": {
+		"yourDetails": "Deine Angaben",
+		"nextStep": "Nächster Schritt",
+		"finished": "Der Ruf ist beendet."
+	},
+	"fields": {
+		"vessel": "Bootsname",
+		"callSign": "Rufzeichen",
+		"position": "Position",
+		"problem": "Was passiert",
+		"help": "Hilfe, die du brauchst",
+		"people": "Anzahl der Personen"
+	},
+	"routineFields": {
+		"position": "Marina",
+		"problem": "Wann du ankommst und was für ein Boot es ist",
+		"help": "Was du brauchst"
+	},
+	"defaultVessel": "Galeb",
+	"calls": {
+		"mayday": {
+			"name": "MAYDAY",
+			"when": "Seenot: Menschen oder das Fahrzeug sind in unmittelbarer Lebensgefahr. Kanal 16, volle Leistung.",
+			"defaults": {
+				"position": "43 Grad 20 Minuten Nord, 016 Grad 18 Minuten Ost, südlich von Šolta",
+				"problem": "Feuer im Motorraum, wir können es nicht löschen",
+				"help": "Wir brauchen sofort Hilfe, wir bereiten uns darauf vor, das Boot zu verlassen",
+				"people": "vier Personen, alle tragen Rettungswesten"
+			}
+		},
+		"pan-pan": {
+			"name": "PAN PAN",
+			"when": "Dringlichkeit: ernstes Problem, aber keine unmittelbare Lebensgefahr. Kanal 16, dann Arbeitskanal.",
+			"defaults": {
+				"position": "eine halbe Seemeile östlich von Kap Ploča",
+				"problem": "Motorschaden, wir liegen vor Anker, keine unmittelbare Gefahr",
+				"help": "Wir brauchen Schlepphilfe nach Rogoznica",
+				"people": "drei Personen"
+			}
+		},
+		"securite": {
+			"name": "SECURITE",
+			"when": "Sicherheit: Warnung an andere. Ankündigung auf Kanal 16, Meldung auf dem Arbeitskanal.",
+			"defaults": {
+				"position": "43 Grad 25 Minuten Nord, 016 Grad 20 Minuten Ost, Mitte des Kanals von Split (Splitski kanal)",
+				"problem": "Um 10:15 Uhr treibender Baumstamm gesichtet, etwa 5 Meter lang"
+			}
+		},
+		"routine": {
+			"name": "Routineanruf",
+			"when": "Anruf bei der Marina auf Kanal 17, mit geringer Leistung. OVER gibt das Wort ab, OUT beendet das Gespräch.",
+			"defaults": {
+				"position": "Marina Kaštela",
+				"problem": "Wir kommen in etwa 20 Minuten an, das Boot ist 8 Meter lang",
+				"help": "wir brauchen einen Liegeplatz für eine Nacht"
+			}
+		}
+	},
+	"steps": {
+		"maydaySignal": {
+			"title": "Seenotsignal dreimal",
+			"line": "MAYDAY, MAYDAY, MAYDAY."
+		},
+		"maydayCaller": {
+			"title": "Wer ruft",
+			"line": "HIER IST Boot {vessel}, {vessel}, {vessel}, Rufzeichen {spelledCallSign}."
+		},
+		"maydayRepeat": {
+			"title": "MAYDAY und der Name noch einmal",
+			"line": "MAYDAY, Boot {vessel}, Rufzeichen {callSign}."
+		},
+		"maydayPosition": {
+			"title": "Position",
+			"line": "Position: {position}."
+		},
+		"maydayDanger": {
+			"title": "Art der Gefahr",
+			"line": "{problem}."
+		},
+		"maydayHelp": {
+			"title": "Hilfe, die du brauchst",
+			"line": "{help}."
+		},
+		"maydayPeople": {
+			"title": "Personenzahl und Weiteres",
+			"line": "An Bord sind {people}."
+		},
+		"maydayEnd": {
+			"title": "Ende",
+			"line": "OVER."
+		},
+		"panSignal": {
+			"title": "Dringlichkeitssignal dreimal",
+			"line": "PAN PAN, PAN PAN, PAN PAN."
+		},
+		"panAddressee": {
+			"title": "An wen",
+			"line": "ALLE FUNKSTELLEN, ALLE FUNKSTELLEN, ALLE FUNKSTELLEN."
+		},
+		"panCaller": {
+			"title": "Wer ruft",
+			"line": "HIER IST Boot {vessel}, {vessel}, {vessel}, Rufzeichen {callSign}."
+		},
+		"panPosition": {
+			"title": "Position",
+			"line": "Position: {position}."
+		},
+		"panProblem": {
+			"title": "Problem",
+			"line": "{problem}."
+		},
+		"panHelp": {
+			"title": "Hilfe, die du brauchst",
+			"line": "{help}."
+		},
+		"panPeople": {
+			"title": "Personenzahl",
+			"line": "An Bord sind {people}."
+		},
+		"panEnd": {
+			"title": "Ende",
+			"line": "OVER."
+		},
+		"securiteSignal": {
+			"title": "Sicherheitssignal dreimal",
+			"line": "SECURITE, SECURITE, SECURITE."
+		},
+		"securiteAddressee": {
+			"title": "An wen",
+			"line": "ALLE FUNKSTELLEN, ALLE FUNKSTELLEN, ALLE FUNKSTELLEN."
+		},
+		"securiteCaller": {
+			"title": "Wer ruft",
+			"line": "HIER IST Boot {vessel}, {vessel}, {vessel}."
+		},
+		"securiteListen": {
+			"title": "Wo du zuhörst",
+			"line": "Navigationswarnung auf Kanal 72 abhören. OUT."
+		},
+		"securiteWorking": {
+			"title": "Auf dem Arbeitskanal",
+			"line": "SECURITE, SECURITE, SECURITE. ALLE FUNKSTELLEN, HIER IST Boot {vessel}."
+		},
+		"securiteWarning": {
+			"title": "Warnung",
+			"line": "{problem}, auf Position {position}. Gefahr für die Schifffahrt."
+		},
+		"securiteEnd": {
+			"title": "Ende",
+			"line": "OUT."
+		},
+		"routineCall": {
+			"title": "Marina anrufen",
+			"line": "{position}, {position}, HIER IST Boot {vessel}, {vessel}. OVER."
+		},
+		"routineAnswer": {
+			"title": "Die Marina meldet sich",
+			"line": "{vessel}, HIER IST {position}. OVER."
+		},
+		"routineRequest": {
+			"title": "Sag, was du brauchst",
+			"line": "{problem}, {help}. OVER."
+		},
+		"routineReply": {
+			"title": "Die Marina antwortet",
+			"line": "{vessel}, verstanden. Liegeplatz an Pier B, am Eingang wartet eine Person vom Hafenpersonal. OVER."
+		},
+		"routineConfirm": {
+			"title": "Bestätigen und beenden",
+			"line": "Verstanden, Pier B. Danke, OUT."
+		}
+	},
+	"tour": {
+		"position": "Bedienelement {current} von {total}",
+		"squelchWarning": "Squelch ist fast ganz aufgedreht: Schwache Seenotrufe sind dann nicht mehr zu hören.",
+		"previous": "Vorheriges",
+		"next": "Nächstes Bedienelement"
+	},
+	"radio": {
+		"channelPrefix": "Kanal ",
+		"off": "Gerät ist ausgeschaltet",
+		"volumeKey": "VOL",
+		"channelUp": "Kanal hoch",
+		"channelDown": "Kanal runter",
+		"dualWatch": "Dual Watch",
+		"dimmer": "Dimmer",
+		"distressLabel": "DISTRESS, digitaler Seenotruf",
+		"distressKey": "DISTRESS",
+		"dualWatchKey": "DW",
+		"transmitIndicator": "TX",
+		"squelchShort": "SQL",
+		"squelch": "Squelch",
+		"talkKey": "Sprechtaste, gedrückt halten, solange du sprichst"
+	},
+	"controls": {
+		"volume": {
+			"name": "Volume",
+			"what": "Schaltet das Gerät ein und aus und ändert die Lautstärke. Nach dem Einschalten steht das Gerät auf Kanal 16."
+		},
+		"squelch": {
+			"name": "Squelch",
+			"what": "Entfernt das Rauschen. Dreh ihn nur so weit auf, bis das Rauschen verschwindet, niemals ganz, denn sonst hörst du schwache Seenotrufe nicht."
+		},
+		"channel": {
+			"name": "Kanal",
+			"what": "Du wählst den Kanal. Auf 16 rufst du nur an, das Gespräch läuft auf einem Arbeitskanal."
+		},
+		"sixteen": {
+			"name": "Taste 16",
+			"what": "Schneller Wechsel auf Kanal 16, den Kanal für Seenot, Sicherheit und Anruf."
+		},
+		"power": {
+			"name": "1/25 W",
+			"what": "Geringe Leistung für die Nähe (Marina, Nachbarboot), hohe für größere Entfernungen und für Seenot, Dringlichkeit und Sicherheit."
+		},
+		"dual-watch": {
+			"name": "Dual Watch",
+			"what": "Du hörst Kanal 16 und einen weiteren Kanal gleichzeitig."
+		},
+		"dimmer": {
+			"name": "Dimmer",
+			"what": "Helligkeit des Displays, damit es dich nachts nicht blendet."
+		},
+		"ptt": {
+			"name": "Sprechtaste am Mikrofon (PTT)",
+			"what": "Gedrückt: Du sprichst, und auf dem Display leuchtet TX. Losgelassen: Du hörst zu. Auf einem Kanal sprechen nie zwei Personen gleichzeitig."
+		},
+		"distress": {
+			"name": "DISTRESS",
+			"what": "Die rote Taste unter der Klappe sendet einen digitalen (DSC) Seenotruf auf Kanal 70 mit deiner MMSI-Nummer. Halte sie einige Sekunden gedrückt, nur in echter Seenot."
+		}
+	}
+}

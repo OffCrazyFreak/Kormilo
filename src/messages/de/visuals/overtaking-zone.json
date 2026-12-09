@@ -1,0 +1,51 @@
+{
+	"modePickerLabel": "Ansicht",
+	"modes": {
+		"position": "Position",
+		"pass": "Überholen bis zum Ende"
+	},
+	"kindPickerLabel": "Art deines Bootes",
+	"kinds": {
+		"power": "Du bist ein Motorboot",
+		"sail": "Du bist ein Segelboot"
+	},
+	"scene": {
+		"otherVessel": "anderes Fahrzeug",
+		"you": "du",
+		"beam": "Querab-Linie",
+		"angle": "22,5°",
+		"zone": "Überholzone",
+		"hiddenLabel": "Ansicht von oben: das andere Fahrzeug in der Mitte und dein Boot um es herum."
+	},
+	"fromBow": "{angle}° vom Bug",
+	"pass": {
+		"label": "Dein Boot überholt das andere Fahrzeug auf parallelem Kurs, von der Überholzone bis weit vor seinen Bug.",
+		"slider": "Vorbeifahrt"
+	},
+	"position": {
+		"label": "Dein Boot liegt {angle}° vom Bug des anderen Fahrzeugs entfernt, im Uhrzeigersinn gemessen. Die Überholzone ist schattiert: mehr als 22,5° hinter seiner Querab-Linie (poprečnica).",
+		"slider": "Deine Position um das andere Fahrzeug"
+	},
+	"verdicts": {
+		"overtaking": {
+			"title": "Du überholst",
+			"body": "Du kommst aus einer Richtung von mehr als 22,5° hinter seiner Querab-Linie. {kind, select, sail {Du bist ausweichpflichtig, auch wenn du ein Segelboot bist.} other {Du bist ausweichpflichtig.}} Nachts siehst du von hier nur sein Hecklicht, und auch ein Fahrzeug vor Anker zeigt ein einzelnes weißes Licht, also behalte die Entfernung im Auge."
+		},
+		"edge": {
+			"title": "An der Grenze",
+			"body": "Den Winkel kannst du vom Boot aus nicht genau erkennen, also gehe im Zweifel davon aus, dass du überholst. {kind, select, sail {Du bist ausweichpflichtig, auch wenn du ein Segelboot bist.} other {Du bist ausweichpflichtig.}}"
+		},
+		"ahead": {
+			"title": "Außerhalb der Überholzone",
+			"body": "Wenn du dich ihm hier direkt näherst, ist das eine Begegnung auf entgegengesetzten Kursen oder eine Kreuzungssituation. Nachts siehst du von hier mindestens eines seiner Seitenlichter, nicht das Hecklicht. Wenn du aus der Überholzone hierher kommst, überholst du weiterhin (siehe Überholen bis zum Ende)."
+		},
+		"still-overtaking": {
+			"title": "Du überholst weiterhin",
+			"body": "Der Winkel liegt jetzt vor der Grenze, aber das ändert deine Rolle nicht. {kind, select, sail {Du bist ausweichpflichtig, auch wenn du ein Segelboot bist.} other {Du bist ausweichpflichtig.}} Kreuze nicht seinen Kurs vor dem Bug, bis du ihn ganz überholt hast und dich von ihm entfernt hast."
+		},
+		"clear": {
+			"title": "Das Überholen ist abgeschlossen",
+			"body": "Jetzt liegst du ganz vor ihm und die Fahrzeuge haben genug Abstand."
+		}
+	}
+}

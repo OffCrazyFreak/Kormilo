@@ -1,0 +1,48 @@
+{
+	"back": "Zurück",
+	"next": "Nächster Schritt",
+	"stepCount": "Schritt {step} von {total}",
+	"hiddenDrawingLabel": "Knoten, Schritt {step} von {total}",
+	"drawingLabel": "{name}, Schritt {step} von {total}: {caption}",
+	"names": {
+		"pasnjak": "Palstek (pašnjak)",
+		"muski": "Kreuzknoten (muški uzao)",
+		"zastavni": "Schotstek (zastavni uzao)",
+		"vrzni": "Webeleinstek (vrzni uzao)",
+		"sidreni": "Ankerstek (sidreni uzao)",
+		"osmica": "Achtknoten (osmica)"
+	},
+	"uses": {
+		"pasnjak": "Eine feste Schlaufe am Ende einer Leine, die sich nicht zuzieht; zum Festmachen an einem Poller oder zum Retten einer Person.",
+		"muski": "Verbindet zwei Leinen gleicher Dicke.",
+		"zastavni": "Verbindet zwei Leinen unterschiedlicher Dicke oder eine Leine mit der Schlaufe einer Flagge.",
+		"vrzni": "Schnelle Befestigung an einem Pfahl, einer Reling oder einem Poller; zum Aufhängen von Fendern.",
+		"sidreni": "Befestigt eine Leine am Ankerring.",
+		"osmica": "Eine Verdickung am Ende, damit die Leine nicht durch einen Block oder ein Loch rutscht."
+	},
+	"mnemonics": {
+		"pasnjak": "Der Hase kommt aus dem Loch, geht um den Baum und kehrt in das Loch zurück.",
+		"muski": "Links über rechts, dann rechts über links."
+	},
+	"captions": {
+		"pasnjakLoop": "Lege am stehenden Part eine kleine Schlaufe (das Loch), sodass der Teil zum laufenden Ende hin über dem stehenden Part liegt.",
+		"pasnjakThrough": "Führe das laufende Ende von unten nach oben durch das Loch.",
+		"pasnjakBehind": "Führe das Ende hinter dem stehenden Part herum.",
+		"pasnjakBack": "Führe das Ende durch dasselbe Loch wieder nach unten, neben dem Teil, mit dem es herausgekommen ist, und ziehe fest.",
+		"muskiFirstHitch": "Lege das linke Ende über das rechte, wickle es darum und ziehe es nach oben heraus. Das ist der erste halbe Schlag.",
+		"muskiSecondHitch": "Lege nun das rechte Ende über das linke und wickle es wieder darum. Du erhältst zwei Schlaufen, die ineinander greifen.",
+		"muskiTighten": "Ziehe fest. Das Ende und das stehende Part jeder Leine kommen zusammen auf derselben Seite heraus. Wenn nicht, ist daraus ein Altweiberknoten geworden, der nachgibt.",
+		"zastavniBight": "Lege in die dickere Leine eine Bucht in U-Form.",
+		"zastavniAround": "Führe die dünnere Leine durch die Bucht und dann hinter beiden Schenkeln der Bucht herum.",
+		"zastavniTighten": "Führe das Ende über beide Schenkel, aber unter sich selbst hindurch, und ziehe fest. Beide kurzen Enden bleiben auf derselben Seite.",
+		"vrzniFirstTurn": "Wirf die Leine über die Stange und wickle sie einmal darum.",
+		"vrzniSecondTurn": "Führe das Ende schräg über den ersten Törn und wickle es noch einmal um die Stange, ein Stück weiter.",
+		"vrzniTighten": "Führe das Ende unter dem schrägen Törn hindurch und ziehe fest. Die Enden kommen auf entgegengesetzten Seiten heraus. Für eine längere Befestigung füge einen weiteren halben Schlag hinzu.",
+		"sidreniTurns": "Führe das Ende zweimal durch den Ankerring, sodass zwei Törns um den Ring liegen. Lass den zweiten Törn etwas locker.",
+		"sidreniFirstHitch": "Führe das Ende über das stehende Part und unter beiden Törns hindurch. Das ist der erste halbe Schlag.",
+		"sidreniSecondHitch": "Führe das Ende noch einmal um das stehende Part und durch die Schlaufe: der zweite halbe Schlag. Ziehe fest und binde das Ende am stehenden Part fest.",
+		"osmicaLoop": "Lege am Ende der Leine eine Schlaufe: Führe das laufende Ende über das stehende Part.",
+		"osmicaUnder": "Führe das Ende unter dem stehenden Part hindurch und wieder nach oben.",
+		"osmicaThrough": "Stecke das Ende von oben durch die Schlaufe und ziehe fest. Der Knoten sieht aus wie die Zahl 8."
+	}
+}

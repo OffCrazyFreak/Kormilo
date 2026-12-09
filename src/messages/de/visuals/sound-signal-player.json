@@ -1,0 +1,37 @@
+{
+	"patterns": {
+		"short": "Ich ändere meinen Kurs nach Steuerbord.",
+		"short-short": "Ich ändere meinen Kurs nach Backbord.",
+		"short-short-short": "Ich arbeite rückwärts.",
+		"five-short": "Ich verstehe deine Absicht nicht oder bezweifle, dass du genug tust, um auszuweichen. Pass auf!",
+		"long": "Ich nähere mich einer Krümmung oder einer Landspitze, hinter der ich nichts sehen kann. Ein Fahrzeug auf der anderen Seite antwortet mit einem langen Ton.",
+		"long-long-short": "Im engen Fahrwasser: Ich will dich an deiner Steuerbordseite überholen.",
+		"long-long-short-short": "Im engen Fahrwasser: Ich will dich an deiner Backbordseite überholen.",
+		"long-short-long-short": "Ich bin einverstanden, du darfst mich überholen.",
+		"fog-power-making-way": "Maschinenfahrzeug, das Fahrt durchs Wasser macht. Wird in Abständen von höchstens 2 Minuten wiederholt.",
+		"fog-power-stopped": "Maschinenfahrzeug in Fahrt, das gestoppt hat und keine Fahrt durchs Wasser macht.",
+		"fog-long-short-short": "Segelfahrzeug, fischendes Fahrzeug, Schlepper, manövrierunfähiges Fahrzeug oder manövrierbehindertes oder tiefgangbehindertes Fahrzeug.",
+		"fog-towed": "Geschlepptes Fahrzeug mit Besatzung, unmittelbar nach dem Signal des Schleppers.",
+		"fog-anchored": "Fahrzeug vor Anker: schnelles Läuten der Glocke etwa 5 Sekunden lang, mindestens einmal pro Minute.",
+		"fog-aground": "Fahrzeug auf Grund: drei einzelne Glockenschläge, schnelles Läuten, dann wieder drei Schläge.",
+		"sos": "SOS: drei kurze, drei lange, drei kurze Töne. Ein Notzeichen, mit Licht oder Ton."
+	},
+	"sets": {
+		"manoeuvre": "Manöversignale",
+		"fog": "Signale bei verminderter Sicht",
+		"distress": "Notzeichen"
+	},
+	"elements": {
+		"short": "kurz",
+		"long": "lang",
+		"bell": "Glocke",
+		"stroke": "Glockenschlag"
+	},
+	"buttonLabel": "{action, select, stop {Signal stoppen} other {Signal anhören}}{named, select, yes {: {label}} other {}}",
+	"quizHint": "Drücke auf den Lautsprecher und höre zu. Striche sind lange, Punkte kurze Töne.",
+	"quizPrompt": "Was bedeutet dieses Signal?",
+	"singleTitle": "Höre dir das Signal an",
+	"timing": "kurz 1 s, lang 4 bis 6 s",
+	"reveal": "Zeig, was es bedeutet",
+	"footnote": "Der Ton wird nur abgespielt, wenn du auf den Lautsprecher drückst. Ohne Ton folge den Punkten und Strichen."
+}

@@ -1,0 +1,39 @@
+{
+	"boats": {
+		"pasara": {
+			"name": "Pasara",
+			"hint": "Gerade abgeschnittenes Heck (krma, Spiegel) und spitzer Bug (pramac). Ein häufiges Boot für Ausflüge.",
+			"feel": "Breites Heck, scharfer Bug."
+		},
+		"gajeta": {
+			"name": "Gajeta",
+			"hint": "Spitzer Bug und spitzes Heck. Breit und stabil, ein Fischerboot.",
+			"feel": "Am breitesten, beide Enden spitz."
+		},
+		"guc": {
+			"name": "Guc",
+			"hint": "Ähnlich wie die Gajeta, aber schmaler.",
+			"feel": "Schmaler als die Gajeta, beide Enden spitz."
+		},
+		"leut": {
+			"name": "Leut",
+			"hint": "Spitzer Bug und spitzes Heck, am Bug ragt ein Schnabel (rilo) vor.",
+			"feel": "Wie die Gajeta, aber mit Schnabel vorn."
+		},
+		"batana": {
+			"name": "Batana",
+			"hint": "Flacher Boden und gerades Heck. Ein kleines Fischerboot.",
+			"feel": "Schmal, flacher Boden, liegt niedrig im Wasser."
+		}
+	},
+	"typeLabel": "Bootstyp",
+	"hiddenLabel": "Boot von der Seite und von oben, Bug rechts",
+	"drawingLabel": "{name} von der Seite und von oben, Bug rechts",
+	"footnote": "Die Zeichnungen sind ungefähr und zeigen die Rumpfform, nicht die genauen Maße.",
+	"drawing": {
+		"side": "Seitlich",
+		"top": "Oben",
+		"stern": "Heck",
+		"bow": "Bug"
+	}
+}

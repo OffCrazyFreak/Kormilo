@@ -1,0 +1,25 @@
+{
+	"backToTop": "Zurück nach oben",
+	"backHome": "Zurück zur Startseite",
+	"errorPage": {
+		"eyebrow": "Fehler",
+		"title": "Etwas ist schiefgelaufen",
+		"description": "Versuche es noch einmal. Wenn es wieder passiert, geh zurück zur Startseite.",
+		"retry": "Noch einmal versuchen"
+	},
+	"notFoundTitle": "Seite nicht gefunden",
+	"footer": {
+		"legalNav": "Rechtliche Seiten",
+		"privacy": "Datenschutz",
+		"terms": "Bedingungen"
+	},
+	"header": {
+		"nav": {
+			"lessons": "Lektionen",
+			"practice": "Übung",
+			"exam": "Prüfung"
+		},
+		"openMenu": "Menü öffnen",
+		"mobileNav": "Mobile Navigation"
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"sidePickerLabel": "Auf welcher Seite die Person gefallen ist",
+	"sideOption": "{side, select, desno {Von Steuerbord gefallen} other {Von Backbord gefallen}}",
+	"helmHint": "{side, select, desno {Die Person ist von Steuerbord gefallen, also wird das Ruder hart nach Steuerbord gelegt. Heck und Propeller bewegen sich von der Person weg.} other {Die Person ist von Backbord gefallen, also wird das Ruder hart nach Backbord gelegt. Heck und Propeller bewegen sich von der Person weg.}}",
+	"scene": {
+		"hiddenLabel": "Boot und eine Person im Wasser, Schritt {number} von {total}",
+		"label": "Die Person ist von {side, select, desno {Steuerbord} other {Backbord}} gefallen. Schritt {number} von {total}: {step}",
+		"engineStopped": "Motor aus",
+		"windAndWaves": "Wind, Wellen",
+		"mobMark": "MOB"
+	},
+	"progress": "Schritt {number} von {total}",
+	"back": "Zurück",
+	"next": "Nächster Schritt",
+	"steps": {
+		"helm": "Lege das Ruder zur Seite, auf der die Person gefallen ist, und rufe „Person über Bord!“ (čovjek u moru).",
+		"throwBuoy": "Wirf einen Rettungsring oder irgendetwas, das schwimmt.",
+		"lookout": "Eine Person beobachtet nur, zeigt mit der Hand, wo die Person im Wasser ist, und lässt sie nicht aus den Augen.",
+		"markPosition": "Markiere die Position (MOB-Taste am GPS, falls du eins hast).",
+		"turnBack": "Verringere die Geschwindigkeit und fahre im Kreis zur Stelle zurück, an der die Person gefallen ist. Das ist eine einfache Wende.",
+		"approach": "Nähere dich langsam, wenn möglich mit dem Bug in Wind und Wellen, sodass die Person neben dir an der Bordwand liegt.",
+		"stopEngine": "Bevor du sie erreichst, stelle den Motor ab oder schalte ihn in die Neutralstellung (Leerlauf), damit der Propeller sie nicht verletzt."
+	}
+}

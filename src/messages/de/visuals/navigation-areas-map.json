@@ -1,0 +1,24 @@
+{
+	"chartLabel": "Fahrtgebiete (područja plovidbe) von der Küste zum offenen Meer. Das Boot befindet sich im Fahrtgebiet {area}.",
+	"ring": "{distance} NM",
+	"sliderLabel": "Entfernung zur nächsten Küste",
+	"inHarbour": "im Hafen",
+	"distance": "{distance, number} NM",
+	"areaHeading": "Fahrtgebiet",
+	"certificate": "Kategorie <b>{certificate}</b> darf in die Fahrtgebiete {areas}.",
+	"licence": {
+		"a": "Hier darfst du mit Kategorie A oder B fahren.",
+		"b": "Hier darfst du nur mit Kategorie B fahren: A reicht höchstens 6 NM von der Küste.",
+		"none": "Hier darfst du weder mit A noch mit B fahren: B reicht höchstens 12 NM von der Küste."
+	},
+	"limitsNote": "Die Einschränkungen deines Bootes stehen auch in der Eintragungsbescheinigung (upisni list).",
+	"areas": {
+		"IV": "Häfen, Buchten, Flussmündungen und Flüsse, soweit sie vom Meer aus befahrbar sind",
+		"IIIc": "bis 1 NM von der Küste",
+		"IIIb": "bis 3 NM von der Küste",
+		"IIIa": "bis 6 NM von der Küste",
+		"III": "bis 12 NM von der Küste",
+		"II": "bis 20 NM von der Küste",
+		"I": "alle Meere"
+	}
+}

@@ -1,0 +1,65 @@
+{
+	"rule": "KVR Regel {number}",
+	"pickerLabel": "Situation",
+	"options": {
+		"head-on": "Gegenkurse",
+		"crossing": "Kreuzen",
+		"overtaking": "Überholen",
+		"sail-opposite-tacks": "Segel, verschiedene Seiten",
+		"sail-same-tack": "Segel, gleiche Seite",
+		"power-vs-sail": "Motor und Segel",
+		"narrow-channel": "Enges Fahrwasser"
+	},
+	"titles": {
+		"head-on": "Begegnung auf entgegengesetzten Kursen",
+		"crossing": "Kreuzende Kurse",
+		"overtaking": "Überholen",
+		"sail-opposite-tacks": "Segelfahrzeuge, Wind von verschiedenen Seiten",
+		"sail-same-tack": "Segelfahrzeuge, Wind von derselben Seite",
+		"power-vs-sail": "Maschinenfahrzeug und Segelfahrzeug"
+	},
+	"explanations": {
+		"head-on": "Zwei Maschinenfahrzeuge fahren aufeinander zu. Beide drehen rechtzeitig und deutlich nach rechts und passieren einander Backbord (lijevi bok) an Backbord.",
+		"crossing": "Das andere Fahrzeug ist auf deiner Steuerbordseite (desna strana), also weichst du aus. Dreh nach rechts und passiere sein Heck, nie seinen Bug.",
+		"crossing-stand-on": "Das andere Fahrzeug ist auf deiner Backbordseite, also weicht es aus. Du bleibst auf Kurs und Geschwindigkeit (Kurshalter) und behältst es im Auge. Reagiert es nicht, gib fünf kurze Töne und vermeide, wenn nötig, die Kollision durch ein eigenes Manöver.",
+		"overtaking": "Wer überholt (pretječe), weicht aus, auch wenn das andere Fahrzeug ein Segelfahrzeug ist. Du überholst, wenn du dich aus dem Sektor seines Hecklichts näherst, mehr als 22,5° achterlicher als querab (poprečnica).",
+		"sail-opposite-tacks": "Die Segelfahrzeuge haben den Wind von verschiedenen Seiten. Ausweichpflichtig ist das Fahrzeug, das den Wind von Backbord bekommt.",
+		"sail-same-tack": "Beide haben den Wind von derselben Seite. Ausweichpflichtig ist das Fahrzeug auf der Luvseite (privjetrina), das näher am Wind ist. Das Fahrzeug auf der Leeseite (zavjetrina) ist Kurshalter.",
+		"power-vs-sail": "Das Maschinenfahrzeug weicht einem Segelfahrzeug unter Segeln aus. Das Segelfahrzeug muss dagegen fischenden, manövrierunfähigen und manövrierbehinderten Fahrzeugen ausweichen."
+	},
+	"scene": {
+		"hiddenLabel": "Zwei Fahrzeuge auf sich kreuzenden Kursen",
+		"label": "{title}. {explanation}",
+		"wind": "Wind",
+		"otherVessel": "anderes Fahrzeug",
+		"you": "Du",
+		"legend": "Die gestrichelte Linie ist der Weg.",
+		"legendRoles": " Oranger Kreis: das ausweichpflichtige Fahrzeug. Regel: {rule}."
+	},
+	"roles": {
+		"giveWay": "weicht aus",
+		"standOn": "Kurshalter"
+	},
+	"bearing": {
+		"pickerLabel": "Was passiert",
+		"hiddenLabel": "Zwei Fahrzeuge und die Peilung zum anderen Fahrzeug",
+		"reading": "Peilung: {value}°",
+		"options": {
+			"risk": "Peilung bleibt",
+			"ahead": "Passiert voraus",
+			"astern": "Passiert achteraus"
+		},
+		"verdicts": {
+			"risk": "Die Peilung zum anderen Fahrzeug ändert sich nicht: Es besteht Kollisionsgefahr. Handle rechtzeitig.",
+			"ahead": "Die Peilung wandert nach vorn: Das andere Fahrzeug passiert vor deinem Bug.",
+			"astern": "Die Peilung wandert nach achtern: Das andere Fahrzeug passiert hinter deinem Heck."
+		}
+	},
+	"channel": {
+		"hiddenLabel": "Enges Fahrwasser mit einem großen Schiff in der Mitte des Fahrwassers.",
+		"label": "Enges Fahrwasser: Das Boot fährt am rechten Rand, das große Schiff in der Mitte des Fahrwassers.",
+		"largeShip": "großes Schiff",
+		"you": "Du",
+		"explanation": "Im engen Fahrwasser (uski kanal) halte dich am rechten Rand. Ein Boot darf ein großes Schiff nicht behindern, das nur in der Mitte des Fahrwassers fahren kann. Das Überholen wird mit Schallsignalen angekündigt, und du wartest auf die Zustimmung."
+	}
+}

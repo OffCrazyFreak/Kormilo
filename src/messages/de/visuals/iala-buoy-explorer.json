@@ -1,0 +1,36 @@
+{
+	"groupGroup": "Zeichenart",
+	"groups": {
+		"lateral": "Lateral",
+		"cardinal": "Kardinal",
+		"isolated-danger": "Einzelgefahr",
+		"safe-water": "Sicherwasser",
+		"special": "Sonder",
+		"new-danger": "Neue Gefahr"
+	},
+	"markGroup": "Zeichen",
+	"shortNames": {
+		"port": "Bb.",
+		"starboard": "Stb.",
+		"preferred-channel-starboard": "Teilung, Fahrwasser Stb.",
+		"preferred-channel-port": "Teilung, Fahrwasser Bb.",
+		"north": "N",
+		"east": "E",
+		"south": "S",
+		"west": "W"
+	},
+	"region": "IALA-Region A",
+	"color": "Farbe",
+	"topmark": "Topzeichen",
+	"light": "Licht",
+	"alternativeLight": "oder {light}",
+	"directionGroup": "Fahrtrichtung",
+	"directions": {
+		"inbound": "Ich laufe ein",
+		"outbound": "Ich laufe aus"
+	},
+	"passTitle": "Vorbeifahrt",
+	"passLabel": "Vorbeifahrt: {pass}",
+	"lateralPass": "{direction, select, inbound {{side, select, port {Du läufst ein: Lass das Zeichen auf deiner linken Seite liegen.} other {Du läufst ein: Lass das Zeichen auf deiner rechten Seite liegen.}}} other {{side, select, port {Du läufst aus: Lass das Zeichen auf deiner linken Seite liegen.} other {Du läufst aus: Lass das Zeichen auf deiner rechten Seite liegen.}}}}",
+	"harbour": "HAFEN"
+}

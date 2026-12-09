@@ -1,0 +1,92 @@
+{
+	"scene": {
+		"hiddenLabel": "Zu erkennendes Zeichen",
+		"label": "{name}: {color}, Topzeichen {topmark}"
+	},
+	"marks": {
+		"port": {
+			"name": "Backbord-Lateralzeichen",
+			"color": "rot",
+			"topmark": "roter Zylinder",
+			"meaning": "Der linke Rand des Fahrwassers, wenn du in den Hafen einläufst.",
+			"pass": "Du läufst ein: Lass das Zeichen auf deiner linken Seite liegen."
+		},
+		"starboard": {
+			"name": "Steuerbord-Lateralzeichen",
+			"color": "grün",
+			"topmark": "grüner Kegel, Spitze oben",
+			"meaning": "Der rechte Rand des Fahrwassers, wenn du in den Hafen einläufst.",
+			"pass": "Du läufst ein: Lass das Zeichen auf deiner rechten Seite liegen."
+		},
+		"preferred-channel-starboard": {
+			"name": "Gabelung: Hauptkanal rechts",
+			"color": "rot mit breitem grünem Band",
+			"topmark": "roter Zylinder",
+			"meaning": "Eine Stelle, an der sich der Kanal teilt. Das Hauptfahrwasser geht rechts weiter.",
+			"pass": "Lass das Zeichen für den Hauptkanal links liegen, wie ein rotes Zeichen."
+		},
+		"preferred-channel-port": {
+			"name": "Gabelung: Hauptkanal links",
+			"color": "grün mit breitem rotem Band",
+			"topmark": "grüner Kegel, Spitze oben",
+			"meaning": "Eine Stelle, an der sich der Kanal teilt. Das Hauptfahrwasser geht links weiter.",
+			"pass": "Lass das Zeichen für den Hauptkanal rechts liegen, wie ein grünes Zeichen."
+		},
+		"north": {
+			"name": "Nord-Kardinalzeichen (N)",
+			"color": "oben schwarz, unten gelb",
+			"topmark": "zwei schwarze Kegel, Spitzen oben",
+			"meaning": "Sicheres Wasser liegt nördlich des Zeichens.",
+			"pass": "Fahr nördlich daran vorbei."
+		},
+		"east": {
+			"name": "Ost-Kardinalzeichen (E)",
+			"color": "schwarz mit breitem gelbem Band",
+			"topmark": "zwei schwarze Kegel, Basis an Basis",
+			"meaning": "Sicheres Wasser liegt östlich des Zeichens.",
+			"pass": "Fahr östlich daran vorbei."
+		},
+		"south": {
+			"name": "Süd-Kardinalzeichen (S)",
+			"color": "oben gelb, unten schwarz",
+			"topmark": "zwei schwarze Kegel, Spitzen unten",
+			"meaning": "Sicheres Wasser liegt südlich des Zeichens.",
+			"pass": "Fahr südlich daran vorbei."
+		},
+		"west": {
+			"name": "West-Kardinalzeichen (W)",
+			"color": "gelb mit breitem schwarzem Band",
+			"topmark": "zwei schwarze Kegel, Spitze an Spitze",
+			"meaning": "Sicheres Wasser liegt westlich des Zeichens.",
+			"pass": "Fahr westlich daran vorbei."
+		},
+		"isolated-danger": {
+			"name": "Einzelgefahrenzeichen",
+			"color": "schwarz mit einem oder mehreren roten Bändern",
+			"topmark": "zwei schwarze Kugeln übereinander",
+			"meaning": "Eine kleine Gefahr (z. B. eine Klippe, hrid), um die herum befahrbares Wasser liegt.",
+			"pass": "Du kannst auf allen Seiten daran vorbeifahren, aber mit sicherem Abstand."
+		},
+		"safe-water": {
+			"name": "Sicherwasser",
+			"color": "rot-weiß senkrecht gestreift",
+			"topmark": "eine rote Kugel",
+			"meaning": "Um das Zeichen herum ist befahrbares Wasser, oft die Kanalmitte oder die Hafenansteuerung.",
+			"pass": "Das Wasser ist auf allen Seiten sicher."
+		},
+		"special": {
+			"name": "Sonderzeichen",
+			"color": "gelb",
+			"topmark": "gelbes X-Kreuz",
+			"meaning": "Ein Gebiet mit besonderem Zweck: Kabel, Zuchtanlage, Militärzone, Grenze eines Badebereichs.",
+			"pass": "Es dient nicht zur Führung der Schifffahrt. Es kennzeichnet ein Gebiet mit besonderem Zweck."
+		},
+		"new-danger": {
+			"name": "Neue Gefahr",
+			"color": "blau-gelb senkrecht gestreift",
+			"topmark": "gelbes Kreuz aufrecht",
+			"meaning": "Eine Gefahr, die noch nicht in den Karten steht, z. B. ein Wrack.",
+			"pass": "Fahr weit außen herum, bis dauerhafte Zeichen es ersetzen."
+		}
+	}
+}

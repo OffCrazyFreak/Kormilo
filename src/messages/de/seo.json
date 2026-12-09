@@ -1,0 +1,83 @@
+{
+	"shareImageAlt": "eInstruktor: kostenlose Vorbereitung auf die Skipper-Prüfung",
+	"landing": {
+		"title": "Kostenlose Vorbereitung auf die Skipper-Prüfung (voditelj brodice)",
+		"description": "Kurze visuelle Lektionen, Fragen nach Bereichen und eine Probeprüfung für die Skipper-Prüfung der Kategorien A und B. Kostenlos und ohne Registrierung."
+	},
+	"home": {
+		"title": "Start",
+		"description": "Deine Vorbereitung auf die Skipper-Prüfung: nächste Lektion, Ziel für heute und Prüfungsreife nach Fächern."
+	},
+	"account": {
+		"title": "Konto",
+		"description": "Dein Konto, Kategorie, Prüfungsdatum, Abmeldung und Löschung."
+	},
+	"progress": {
+		"title": "Fortschritt",
+		"description": "Prüfungsreife nach Fächern, Trefferquote und Lerntage."
+	},
+	"learn": {
+		"title": "Lektionen für die Skipper-Prüfung",
+		"description": "Kurze visuelle Lektionen für die Skipper-Prüfung A und B: Seezeichen, Lichter, Kollisionsverhütung, Wetterkunde, UKW-Sprechfunk und mehr."
+	},
+	"breadcrumb": {
+		"learn": "Lektionen"
+	},
+	"area": {
+		"title": "{area}: Lektionen für die Skipper-Prüfung",
+		"fallbackTitle": "Lektionen",
+		"fallbackDescription": "Lektionen für die Skipper-Prüfung."
+	},
+	"lesson": {
+		"title": "{lesson}: Skipper-Prüfung",
+		"fallbackTitle": "Lektion",
+		"fallbackDescription": "Eine Lektion für die Skipper-Prüfung."
+	},
+	"exam": {
+		"title": "Probeprüfung",
+		"description": "Probeprüfung für die Skipper-Prüfung der Kategorien A und B, mit oder ohne Zeitlimit, mit Ergebnis nach Fächern."
+	},
+	"examRunner": {
+		"title": "Probeprüfung läuft",
+		"description": "Eine Probeprüfung für die Skipper-Prüfung."
+	},
+	"examResult": {
+		"title": "Ergebnis der Probeprüfung",
+		"description": "Das Ergebnis der Probeprüfung nach Fächern und eine Übersicht deiner Fehler."
+	},
+	"examHistory": {
+		"title": "Verlauf der Probeprüfungen",
+		"description": "Alle deine Probeprüfungen mit Ergebnis nach Fächern."
+	},
+	"practice": {
+		"title": "Übung",
+		"description": "Fragen nach Bereichen, falsche Antworten, schwache Bereiche und die mündliche Prüfung."
+	},
+	"practiceSet": {
+		"title": "Fragenserie",
+		"description": "Eine Fragenserie für die Skipper-Prüfung."
+	},
+	"oral": {
+		"title": "Mündliche Prüfung",
+		"description": "Karten mit den Fragen der mündlichen Skipper-Prüfung, nach Fächern."
+	},
+	"oralDeck": {
+		"fallbackTitle": "Mündliche Prüfung",
+		"description": "Karten für die mündliche Skipper-Prüfung."
+	},
+	"offline": {
+		"title": "Keine Internetverbindung",
+		"description": "Die Seite, die die App ohne Internet anzeigt."
+	},
+	"privacy": {
+		"title": "Datenschutz",
+		"description": "Was eInstruktor in deinem Browser speichert, was bei der Google-Anmeldung in der Datenbank gespeichert wird und wie du dein Konto löschst."
+	},
+	"terms": {
+		"title": "Nutzungsbedingungen",
+		"description": "eInstruktor ist ein kostenloses Lernhilfsmittel: Die Einschätzung der Prüfungsreife ist keine Garantie, und die offiziellen Quellen haben immer Vorrang."
+	},
+	"visuals": {
+		"title": "Grafiken"
+	}
+}
