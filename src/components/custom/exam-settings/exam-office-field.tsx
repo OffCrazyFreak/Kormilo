@@ -8,7 +8,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import course from "@/content/voditelj-brodice";
+import useCourse from "@/lib/content/course-context";
 import { getExamOffice } from "@/lib/content/course-selectors";
 import { setExamOffice } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
@@ -22,6 +22,8 @@ const NO_OFFICE = "ne-znam";
 
 /** The office only unlocks its candidate notes; it changes nothing else in the app. */
 export default function ExamOfficeField({ className }: IExamOfficeFieldProps) {
+	const course = useCourse();
+
 	const { progress, update } = useProgress();
 	const office = getExamOffice(course, progress.examOffice);
 	const id = useId();

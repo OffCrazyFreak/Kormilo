@@ -2,8 +2,6 @@ import { useEffect, useReducer, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
-import course from "@/content/voditelj-brodice";
-import { SUBJECT_LABELS } from "@/content/voditelj-brodice/subjects";
 import FlashCard from "@/features/practice/components/flashcards/flash-card";
 import OralSummary from "@/features/practice/components/flashcards/oral-summary";
 import EmptySet from "@/features/practice/components/session/empty-set";
@@ -16,6 +14,7 @@ import {
 	flashcardReducer,
 	startFlashcards,
 } from "@/features/practice/utils/flashcard-session";
+import useCourse from "@/lib/content/course-context";
 import { subjectOfArea } from "@/lib/content/course-selectors";
 import { getRecurringIds } from "@/lib/content/recurring";
 import { toStudyDay } from "@/lib/dates/study-day";
@@ -41,6 +40,8 @@ export default function OralRounds({
 	deck,
 	asAskedOnly = false,
 }: IOralRoundsProps) {
+	const course = useCourse();
+
 	const { progress, level, update } = useProgress();
 	const t = useTranslations("practice");
 
@@ -107,7 +108,7 @@ export default function OralRounds({
 	if (cards.length === 0) {
 		return (
 			<EmptySet
-				title={deckTitle(deck, t)}
+				title={deckTitle(deck, course.subjectLabels, t)}
 				message={asAskedOnly ? t("cards.emptyAsAsked") : t("cards.emptyLevel")}
 				back={{ to: "/vjezba/usmeno", label: t("cards.back") }}
 			/>
@@ -138,7 +139,7 @@ export default function OralRounds({
 	return (
 		<>
 			<SessionTopBar
-				title={deckTitle(deck, t)}
+				title={deckTitle(deck, course.subjectLabels, t)}
 				closeTo="/vjezba/usmeno"
 				closeLabel={t("cards.close")}
 				itemLabel={t("cards.item")}
@@ -173,7 +174,7 @@ export default function OralRounds({
 							<FlashCard
 								key={cardKey}
 								card={card}
-								subject={subject ? SUBJECT_LABELS[subject] : ""}
+								subject={subject ? course.subjectLabels[subject] : ""}
 								revealed={state.phase === "back"}
 								onReveal={handleReveal}
 							/>

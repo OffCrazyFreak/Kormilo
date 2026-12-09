@@ -2,7 +2,8 @@ import type {
 	IAppNavLink,
 	NavBadgeKey,
 } from "@/components/custom/app-shell/app-nav-links";
-import course from "@/content/voditelj-brodice";
+import type { ICourse } from "@/content/course-types";
+import useCourse from "@/lib/content/course-context";
 import { getLessonsByArea } from "@/lib/content/course-selectors";
 import { learnableLessons } from "@/lib/content/learnable-lessons";
 import { toStudyDay } from "@/lib/dates/study-day";
@@ -18,10 +19,11 @@ interface INavBadgeContext {
 	progress: ReturnType<typeof useProgress>["progress"];
 	level: ReturnType<typeof useProgress>["level"];
 	practice: IPracticeContext;
+	course: ICourse;
 }
 
 function countText(key: NavBadgeKey, context: INavBadgeContext): string | null {
-	const { progress, level } = context;
+	const { course, progress, level } = context;
 
 	if (key.kind === "area-progress") {
 		const lessons = learnableLessons(
@@ -58,7 +60,9 @@ function countText(key: NavBadgeKey, context: INavBadgeContext): string | null {
 /** The count to show on a sidebar link, such as "3/8" lessons done or the questions to repeat today; null shows nothing, and so does the server render. */
 export default function useNavBadges(): (link: IAppNavLink) => string | null {
 	const { progress, ready, level } = useProgress();
+	const course = useCourse();
 	const context: INavBadgeContext = {
+		course,
 		progress,
 		level,
 		practice: { progress, today: toStudyDay(new Date()) },

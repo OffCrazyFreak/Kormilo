@@ -4,7 +4,7 @@ import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { Button } from "@/components/ui/button";
-import course from "@/content/voditelj-brodice";
+import type { ICourse } from "@/content/course-types";
 import ExamReview, {
 	type ReviewFilter,
 } from "@/features/exam/components/result/exam-review";
@@ -16,6 +16,7 @@ import {
 	totalQuestions,
 } from "@/features/exam/utils/stored-subject-scores";
 import useAuthStatus from "@/lib/auth/use-auth-status";
+import useCourse from "@/lib/content/course-context";
 import { findExamSession } from "@/lib/progress/exam-session-selectors";
 import useProgress from "@/lib/progress/use-progress";
 
@@ -25,6 +26,7 @@ interface IExamResultPageProps {
 }
 
 function requirementText(
+	course: ICourse,
 	level: "A" | "B",
 	t: ReturnType<typeof useTranslations<"exam.result">>,
 ): string {
@@ -42,6 +44,7 @@ export default function ExamResultPage({
 	sessionId,
 	review,
 }: IExamResultPageProps) {
+	const course = useCourse();
 	const { progress, ready } = useProgress();
 	const signedIn = useAuthStatus().viewer.status === "signed-in";
 	const session = findExamSession(progress, sessionId);
@@ -92,7 +95,7 @@ export default function ExamResultPage({
 		);
 	}
 
-	const subjects = storedSubjectScores(session);
+	const subjects = storedSubjectScores(session, course.subjectLabels);
 	const failed = subjects.filter((subject) => !subject.passed).length;
 	const mistakes = totalQuestions(session) - (session.score ?? 0);
 
@@ -177,7 +180,7 @@ export default function ExamResultPage({
 							<SubjectResultCard
 								key={subject.subjectId}
 								subject={subject}
-								requirement={requirementText(session.level, t)}
+								requirement={requirementText(course, session.level, t)}
 							/>
 						))}
 					</ul>

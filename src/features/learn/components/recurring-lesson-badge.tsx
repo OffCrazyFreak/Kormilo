@@ -1,6 +1,6 @@
 import { Repeat } from "lucide-react";
 import { useTranslations } from "use-intl";
-import course from "@/content/voditelj-brodice";
+import useCourse from "@/lib/content/course-context";
 import { isRecurringLesson } from "@/lib/content/recurring";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +15,8 @@ export default function RecurringLessonBadge({
 	lessonSlug,
 	size = "normal",
 }: IRecurringLessonBadgeProps) {
+	const course = useCourse();
+
 	const t = useTranslations("learn");
 
 	if (!isRecurringLesson(course, lessonSlug)) {

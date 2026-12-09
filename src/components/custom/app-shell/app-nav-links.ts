@@ -5,9 +5,10 @@ import areasIndex from "@/content/voditelj-brodice/areas-index";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";
 import type { PracticeMode } from "@/lib/practice/practice-search";
 
-/** A title from the course content, or the name of a practice mode in `appShell.practiceLinks`. */
+/** A lesson or an area of the course (its title is read in the language of the page), or the name of a practice mode in `appShell.practiceLinks`. */
 type NavLinkLabel =
-	| { title: string }
+	| { lesson: string }
+	| { area: AreaSlug }
 	| {
 			key:
 				| "byArea"
@@ -57,7 +58,7 @@ function practiceLink(
 
 const LEARN_LINKS: IAppNavLink[] = [
 	{
-		label: { title: lectureZero.title },
+		label: { lesson: lectureZero.slug },
 		link: {
 			to: "/ucenje/$area/$lesson",
 			params: { area: lectureZero.area, lesson: lectureZero.slug },
@@ -65,7 +66,7 @@ const LEARN_LINKS: IAppNavLink[] = [
 		matchKey: `/ucenje/${lectureZero.area}/${lectureZero.slug}`,
 	},
 	...areasIndex.map((area) => ({
-		label: { title: area.title },
+		label: { area: area.slug },
 		link: { to: "/ucenje/$area", params: { area: area.slug } } as LinkProps,
 		matchKey: `/ucenje/${area.slug}`,
 		badge: { kind: "area-progress", area: area.slug } as NavBadgeKey,

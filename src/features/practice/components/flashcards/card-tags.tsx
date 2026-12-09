@@ -2,7 +2,7 @@ import { useTranslations } from "use-intl";
 import ExemptBadge from "@/components/custom/content/exempt-badge";
 import RecurringBadge from "@/components/custom/question/recurring-badge";
 import type { IStudyCard, Level } from "@/content/types";
-import course from "@/content/voditelj-brodice";
+import useCourse from "@/lib/content/course-context";
 import useFirstAidExempt from "@/lib/progress/use-first-aid-exempt";
 
 interface ICardTagsProps {
@@ -17,6 +17,8 @@ const LEVEL_TAG_KEYS = {
 } as const satisfies Record<Level, string>;
 
 export default function CardTags({ card, subject }: ICardTagsProps) {
+	const course = useCourse();
+
 	const t = useTranslations("practice");
 	const exempt = useFirstAidExempt();
 

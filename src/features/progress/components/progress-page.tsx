@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
-import course from "@/content/voditelj-brodice";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";
 import BadgeCelebration from "@/features/progress/components/badge-celebration";
 import BadgesSection from "@/features/progress/components/badges-section";
@@ -13,6 +12,7 @@ import ReadinessPanel from "@/features/progress/components/readiness-panel";
 import StudyDaysCard from "@/features/progress/components/study-days-card";
 import useBadgeAwards from "@/features/progress/hooks/use-badge-awards";
 import useAuthStatus from "@/lib/auth/use-auth-status";
+import useCourse from "@/lib/content/course-context";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
 import { subjectGroups } from "@/lib/content/question-groups";
 import { toStudyDay } from "@/lib/dates/study-day";
@@ -29,6 +29,8 @@ import { streak } from "@/lib/progress/streak";
 import useProgress from "@/lib/progress/use-progress";
 
 export default function ProgressPage() {
+	const course = useCourse();
+
 	const t = useTranslations("progress");
 	const { progress, ready, level, update } = useProgress();
 	const { viewer } = useAuthStatus();

@@ -1,8 +1,8 @@
 import { motion } from "motion/react";
 import { useTranslations } from "use-intl";
-import areas from "@/content/voditelj-brodice/areas-index";
 import { MUTE, OCEAN } from "@/features/landing/constants/palette";
 import { reveal } from "@/features/landing/utils/reveal";
+import useAreas from "@/lib/content/use-areas";
 
 interface IAreasSectionProps {
 	reduce: boolean;
@@ -10,6 +10,7 @@ interface IAreasSectionProps {
 
 export default function AreasSection({ reduce }: IAreasSectionProps) {
 	const t = useTranslations("landing.areas");
+	const areas = useAreas();
 
 	return (
 		<section className="relative px-5 py-12 md:px-12">

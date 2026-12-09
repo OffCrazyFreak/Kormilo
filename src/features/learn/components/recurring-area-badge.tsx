@@ -1,7 +1,7 @@
 import { Repeat } from "lucide-react";
 import { useTranslations } from "use-intl";
 import type { AreaSlug } from "@/content/types";
-import course from "@/content/voditelj-brodice";
+import useCourse from "@/lib/content/course-context";
 import { countRecurringLessons } from "@/lib/content/recurring";
 import useProgress from "@/lib/progress/use-progress";
 
@@ -11,6 +11,8 @@ interface IRecurringAreaBadgeProps {
 
 /** Tells how many lessons of a chapter hold questions the examiners ask at (nearly) every exam; shows nothing when none do. Short enough to sit beside the lesson count. */
 export default function RecurringAreaBadge({ area }: IRecurringAreaBadgeProps) {
+	const course = useCourse();
+
 	const { level } = useProgress();
 	const t = useTranslations("learn");
 	const count = countRecurringLessons(course, area, level);

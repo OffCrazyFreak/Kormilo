@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 import ContinueCard from "@/components/custom/content/continue-card";
 import type { ExamLevel } from "@/content/course-types";
-import course from "@/content/voditelj-brodice";
 import { isExamSubjectId } from "@/content/voditelj-brodice/subjects";
 import ExamDateChip from "@/features/home/components/exam-date-chip";
 import ExamPlanCard from "@/features/home/components/exam-plan-card";
@@ -12,6 +11,7 @@ import TodayCard from "@/features/home/components/today-card";
 import WeakAreasCard, {
 	type IWeakArea,
 } from "@/features/home/components/weak-areas-card";
+import useCourse from "@/lib/content/course-context";
 import { getArea, getExamOffice } from "@/lib/content/course-selectors";
 import { areaGroups, subjectGroups } from "@/lib/content/question-groups";
 import { daysBetween, toStudyDay } from "@/lib/dates/study-day";
@@ -34,6 +34,8 @@ export default function HomeDashboard({
 	progress,
 	level,
 }: IHomeDashboardProps) {
+	const course = useCourse();
+
 	const t = useTranslations("home");
 	const today = toStudyDay(new Date());
 	const target = continueTarget(course, progress, level);

@@ -5,6 +5,7 @@ import type {
 	IStudyCard,
 	Level,
 } from "@/content/types";
+import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
 
 /** The licence category a learner prepares for; content tagged "common" belongs to both. */
 export type ExamLevel = Exclude<Level, "common">;
@@ -53,6 +54,8 @@ export interface IExamOffice {
 export interface ICourse {
 	slug: string;
 	title: string;
+	/** The exam subjects' names in the language of this course. */
+	subjectLabels: Record<ReadinessSubjectId, string>;
 	/** The "how to get the licence" lesson, shown on its own and kept out of area lists and mock exams. */
 	introLessonSlug: string;
 	areas: IArea[];

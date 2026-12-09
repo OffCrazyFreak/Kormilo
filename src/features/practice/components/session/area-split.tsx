@@ -1,6 +1,6 @@
 import { useTranslations } from "use-intl";
-import course from "@/content/voditelj-brodice";
 import type { IAreaScore } from "@/features/practice/utils/session-summary";
+import useCourse from "@/lib/content/course-context";
 import { getArea } from "@/lib/content/course-selectors";
 
 interface IAreaSplitProps {
@@ -8,6 +8,8 @@ interface IAreaSplitProps {
 }
 
 export default function AreaSplit({ scores }: IAreaSplitProps) {
+	const course = useCourse();
+
 	const t = useTranslations("practice");
 
 	return (

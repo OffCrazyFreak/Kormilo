@@ -4,7 +4,7 @@ import { useTranslations } from "use-intl";
 import { isCorrectSelection } from "@/components/custom/question/grade-answer";
 import QuestionView from "@/components/custom/question/question-view";
 import { Button } from "@/components/ui/button";
-import course from "@/content/voditelj-brodice";
+import useCourse from "@/lib/content/course-context";
 import { getQuestions } from "@/lib/content/course-selectors";
 import { recordAnswer } from "@/lib/progress/progress-actions";
 import type { IProgressState } from "@/lib/progress/progress-schema";
@@ -35,6 +35,8 @@ export default function CheckBlock({
 	lessonSlug,
 	sessionId,
 }: ICheckBlockProps) {
+	const course = useCourse();
+
 	const { progress, ready, update } = useProgress();
 	const t = useTranslations("learn");
 	// Set once the learner answers or asks to answer again; until then the saved answer is shown.

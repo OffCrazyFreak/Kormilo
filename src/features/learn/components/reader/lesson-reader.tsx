@@ -6,7 +6,6 @@ import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { markNudgeDue } from "@/components/custom/login-nudge/nudge-session";
 import type { ILesson } from "@/content/types";
-import course from "@/content/voditelj-brodice";
 import BOnlyBlock from "@/features/learn/components/blocks/b-only-block";
 import LessonBlock from "@/features/learn/components/blocks/lesson-block";
 import ExemptLessonBadge from "@/features/learn/components/exempt-lesson-badge";
@@ -18,6 +17,7 @@ import useReadingPercent from "@/features/learn/hooks/use-reading-percent";
 import useResumeReading from "@/features/learn/hooks/use-resume-reading";
 import { blockSummary } from "@/features/learn/utils/block-summary";
 import { track } from "@/lib/analytics/track";
+import useCourse from "@/lib/content/course-context";
 import { getArea } from "@/lib/content/course-selectors";
 import { nextLesson } from "@/lib/content/lesson-order";
 import { getVisibleBlocks } from "@/lib/content/visible-blocks";
@@ -39,6 +39,8 @@ interface ILessonReaderProps {
 const PERCENT_STEP = 0.05;
 
 export default function LessonReader({ lesson }: ILessonReaderProps) {
+	const course = useCourse();
+
 	const { progress, ready, level, update } = useProgress();
 	const t = useTranslations("learn");
 	const tBlocks = useTranslations("learn.blocks");
