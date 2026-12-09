@@ -19,6 +19,7 @@ import pwa from "./pwa.json";
 import pwaPage from "./pwaPage.json";
 import question from "./question.json";
 import readiness from "./readiness.json";
+import samples from "./samples.json";
 import seo from "./seo.json";
 import visualGallery from "./visualGallery.json";
 import visuals_adriatic_current from "./visuals/adriatic-current.json";
@@ -89,6 +90,7 @@ export default {
 	"pwaPage": pwaPage,
 	"question": question,
 	"readiness": readiness,
+	"samples": samples,
 	"seo": seo,
 	"visualGallery": visualGallery,
 	"visuals": {

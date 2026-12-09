@@ -27,6 +27,8 @@ import { Route as AppIspitPovijestRouteImport } from './routes/_app/ispit/povije
 import { Route as AppUcenjeIndexRouteImport } from './routes/_app/ucenje/index'
 import { Route as AppVjezbaIndexRouteImport } from './routes/_app/vjezba/index'
 import { Route as AppVjezbaSerijaRouteImport } from './routes/_app/vjezba/serija'
+import { Route as SitePitanjaIndexRouteImport } from './routes/_site/pitanja/index'
+import { Route as SitePitanjaAreaRouteImport } from './routes/_site/pitanja/$area'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as AppIspitRezultatSessionIdRouteImport } from './routes/_app/ispit/rezultat/$sessionId'
 import { Route as AppUcenjeAreaIndexRouteImport } from './routes/_app/ucenje/$area/index'
@@ -121,6 +123,16 @@ const AppVjezbaSerijaRoute = AppVjezbaSerijaRouteImport.update({
   path: '/vjezba/serija',
   getParentRoute: () => AppRoute,
 } as any)
+const SitePitanjaIndexRoute = SitePitanjaIndexRouteImport.update({
+  id: '/pitanja/',
+  path: '/pitanja/',
+  getParentRoute: () => SiteRoute,
+} as any)
+const SitePitanjaAreaRoute = SitePitanjaAreaRouteImport.update({
+  id: '/pitanja/$area',
+  path: '/pitanja/$area',
+  getParentRoute: () => SiteRoute,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -166,10 +178,12 @@ export interface FileRoutesByFullPath {
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
   '/vjezba/serija': typeof AppVjezbaSerijaRoute
+  '/pitanja/$area': typeof SitePitanjaAreaRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/ispit/': typeof AppIspitIndexRoute
   '/ucenje/': typeof AppUcenjeIndexRoute
   '/vjezba/': typeof AppVjezbaIndexRoute
+  '/pitanja/': typeof SitePitanjaIndexRoute
   '/ispit/rezultat/$sessionId': typeof AppIspitRezultatSessionIdRoute
   '/ucenje/$area/$lesson': typeof AppUcenjeAreaLessonRoute
   '/vjezba/usmeno/$deck': typeof AppVjezbaUsmenoDeckRoute
@@ -189,10 +203,12 @@ export interface FileRoutesByTo {
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
   '/vjezba/serija': typeof AppVjezbaSerijaRoute
+  '/pitanja/$area': typeof SitePitanjaAreaRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/ispit': typeof AppIspitIndexRoute
   '/ucenje': typeof AppUcenjeIndexRoute
   '/vjezba': typeof AppVjezbaIndexRoute
+  '/pitanja': typeof SitePitanjaIndexRoute
   '/ispit/rezultat/$sessionId': typeof AppIspitRezultatSessionIdRoute
   '/ucenje/$area/$lesson': typeof AppUcenjeAreaLessonRoute
   '/vjezba/usmeno/$deck': typeof AppVjezbaUsmenoDeckRoute
@@ -216,10 +232,12 @@ export interface FileRoutesById {
   '/_app/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/_app/ispit/povijest': typeof AppIspitPovijestRoute
   '/_app/vjezba/serija': typeof AppVjezbaSerijaRoute
+  '/_site/pitanja/$area': typeof SitePitanjaAreaRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/_app/ispit/': typeof AppIspitIndexRoute
   '/_app/ucenje/': typeof AppUcenjeIndexRoute
   '/_app/vjezba/': typeof AppVjezbaIndexRoute
+  '/_site/pitanja/': typeof SitePitanjaIndexRoute
   '/_app/ispit/rezultat/$sessionId': typeof AppIspitRezultatSessionIdRoute
   '/_app/ucenje/$area/$lesson': typeof AppUcenjeAreaLessonRoute
   '/_app/vjezba/usmeno/$deck': typeof AppVjezbaUsmenoDeckRoute
@@ -241,10 +259,12 @@ export interface FileRouteTypes {
     | '/ispit/$sessionId'
     | '/ispit/povijest'
     | '/vjezba/serija'
+    | '/pitanja/$area'
     | '/api/auth/$'
     | '/ispit/'
     | '/ucenje/'
     | '/vjezba/'
+    | '/pitanja/'
     | '/ispit/rezultat/$sessionId'
     | '/ucenje/$area/$lesson'
     | '/vjezba/usmeno/$deck'
@@ -264,10 +284,12 @@ export interface FileRouteTypes {
     | '/ispit/$sessionId'
     | '/ispit/povijest'
     | '/vjezba/serija'
+    | '/pitanja/$area'
     | '/api/auth/$'
     | '/ispit'
     | '/ucenje'
     | '/vjezba'
+    | '/pitanja'
     | '/ispit/rezultat/$sessionId'
     | '/ucenje/$area/$lesson'
     | '/vjezba/usmeno/$deck'
@@ -290,10 +312,12 @@ export interface FileRouteTypes {
     | '/_app/ispit/$sessionId'
     | '/_app/ispit/povijest'
     | '/_app/vjezba/serija'
+    | '/_site/pitanja/$area'
     | '/api/auth/$'
     | '/_app/ispit/'
     | '/_app/ucenje/'
     | '/_app/vjezba/'
+    | '/_site/pitanja/'
     | '/_app/ispit/rezultat/$sessionId'
     | '/_app/ucenje/$area/$lesson'
     | '/_app/vjezba/usmeno/$deck'
@@ -437,6 +461,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppVjezbaSerijaRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_site/pitanja/': {
+      id: '/_site/pitanja/'
+      path: '/pitanja'
+      fullPath: '/pitanja/'
+      preLoaderRoute: typeof SitePitanjaIndexRouteImport
+      parentRoute: typeof SiteRoute
+    }
+    '/_site/pitanja/$area': {
+      id: '/_site/pitanja/$area'
+      path: '/pitanja/$area'
+      fullPath: '/pitanja/$area'
+      preLoaderRoute: typeof SitePitanjaAreaRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -535,6 +573,8 @@ interface SiteRouteChildren {
   SiteUvjetiRoute: typeof SiteUvjetiRoute
   SiteVizualiRoute: typeof SiteVizualiRoute
   SiteIndexRoute: typeof SiteIndexRoute
+  SitePitanjaAreaRoute: typeof SitePitanjaAreaRoute
+  SitePitanjaIndexRoute: typeof SitePitanjaIndexRoute
 }
 
 const SiteRouteChildren: SiteRouteChildren = {
@@ -542,6 +582,8 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteUvjetiRoute: SiteUvjetiRoute,
   SiteVizualiRoute: SiteVizualiRoute,
   SiteIndexRoute: SiteIndexRoute,
+  SitePitanjaAreaRoute: SitePitanjaAreaRoute,
+  SitePitanjaIndexRoute: SitePitanjaIndexRoute,
 }
 
 const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)

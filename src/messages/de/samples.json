@@ -1,0 +1,25 @@
+{
+	"index": {
+		"eyebrow": "BEISPIELFRAGEN",
+		"title": "Beispielfragen für die Skipper-Prüfung",
+		"intro": "Einige Fragen aus jedem Prüfungsbereich, mit richtiger Antwort und Erklärung. Alle Fragen kannst du kostenlos in der App üben.",
+		"breadcrumb": "Beispielfragen"
+	},
+	"area": {
+		"title": "{area}: Beispielfragen",
+		"intro": "{shown, plural, one {# Frage} other {# Fragen}} von insgesamt {total} aus dem Bereich „{area}“. Die richtige Antwort ist markiert, und unter jeder Frage steht eine Erklärung.",
+		"otherAreas": "Weitere Bereiche"
+	},
+	"question": {
+		"number": "Frage {number}",
+		"multipleCorrect": "Mehr als eine Antwort ist richtig.",
+		"correct": "Richtig",
+		"explanation": "Erklärung:"
+	},
+	"cta": {
+		"title": "Übe alle {total} Fragen",
+		"titleAll": "Übe alle Fragen",
+		"body": "Kostenlos und ohne Registrierung: Fragen nach Bereichen, eine Probeprüfung und die mündliche Prüfung.",
+		"button": "Jetzt üben"
+	}
+}
