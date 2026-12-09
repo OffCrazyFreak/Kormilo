@@ -20,7 +20,7 @@ const stateSchema = z.object({
 
 const snapshotSchema = z.object({
 	sessionId: z.string(),
-	state: stateSchema,
+	state: stateSchema.refine((state) => state.index < state.questionIds.length),
 });
 
 export type IPracticeSnapshot = z.infer<typeof snapshotSchema>;

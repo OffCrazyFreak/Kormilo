@@ -8,6 +8,7 @@ import {
 	SheetDescription,
 	SheetTitle,
 } from "@/components/ui/sheet";
+import isPlainClick from "@/lib/is-plain-click";
 
 interface ILeaveSetSheetProps {
 	open: boolean;
@@ -50,7 +51,14 @@ export default function LeaveSetSheet({
 						variant="outline"
 						className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
 					>
-						<Link to="/vjezba" onClick={onLeave}>
+						<Link
+							to="/vjezba"
+							onClick={(event) => {
+								if (isPlainClick(event)) {
+									onLeave();
+								}
+							}}
+						>
 							{t("leaveSheet.leave")}
 						</Link>
 					</Button>
