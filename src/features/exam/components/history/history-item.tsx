@@ -7,6 +7,7 @@ import {
 } from "@/features/exam/utils/stored-subject-scores";
 import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
+import useAppLocale from "@/lib/i18n/use-app-locale";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +22,7 @@ export default function HistoryItem({ session }: IHistoryItemProps) {
 	const Icon = passed ? CircleCheck : CircleX;
 	const t = useTranslations("exam.history");
 	const format = useFormatter();
+	const locale = useAppLocale();
 
 	return (
 		<li>
@@ -31,7 +33,9 @@ export default function HistoryItem({ session }: IHistoryItemProps) {
 			>
 				<div className="min-w-0 flex-1">
 					<div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-						<span className="font-semibold">{formatDay(finishedAt)}</span>
+						<span className="font-semibold">
+							{formatDay(finishedAt, locale)}
+						</span>
 						<span className="text-[0.85rem] text-muted-foreground">
 							{format.dateTime(finishedAt, {
 								hour: "2-digit",

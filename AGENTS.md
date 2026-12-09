@@ -51,7 +51,7 @@ Add a rule here only for a mistake agents repeat, cannot learn from the code, an
 
 ### Copy
 
-- The app is Croatian only for now. Write copy friendly, ungendered and in the informal singular ("ti", never "vi"), including `alt`, `title` and accessible names; the company voice "mi" stays.
+- The app is in Croatian, English and German (`docs/I18N.md`); add every text to all three languages. Write copy friendly, ungendered and in the informal singular ("ti" in Croatian, "du" in German, "you" in English, never "vi" or "Sie"), including `alt`, `title` and accessible names; the company voice is "mi", "we" and "wir".
 - Exam facts (ages, fees, documents, places) come from official sources, carry a "zadnje provjereno" date, and say that rules can change.
 - Use the official ITU spelling for the radio alphabet (Charlie, not Čarli) wherever a letter is named; a pronunciation guide may sit beside it.
 

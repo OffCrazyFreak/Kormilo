@@ -2,6 +2,8 @@ import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { setViewerStatus, track } from "@/lib/analytics/track";
 import useAuthStatus from "@/lib/auth/use-auth-status";
+import { stripLocale } from "@/lib/i18n/locales";
+import useAppLocale from "@/lib/i18n/use-app-locale";
 
 function referrerHost(): string | undefined {
 	try {
@@ -21,6 +23,7 @@ function device(): "mobile" | "desktop" {
 export default function AnalyticsBridge() {
 	const router = useRouter();
 	const { viewer } = useAuthStatus();
+	const locale = useAppLocale();
 
 	useEffect(() => {
 		setViewerStatus(viewer.status);
@@ -29,7 +32,8 @@ export default function AnalyticsBridge() {
 	useEffect(() => {
 		// A hydrated first load does not emit onResolved, so the first page view is sent here.
 		track("page_view", {
-			path: window.location.pathname,
+			path: stripLocale(window.location.pathname),
+			locale,
 			referrer_host: referrerHost(),
 			device: device(),
 		});
@@ -37,10 +41,14 @@ export default function AnalyticsBridge() {
 		return router.subscribe("onResolved", ({ toLocation, pathChanged }) => {
 			// The route path only: search strings (the exam moves between questions with one) never leave the browser.
 			if (pathChanged) {
-				track("page_view", { path: toLocation.pathname, device: device() });
+				track("page_view", {
+					path: toLocation.pathname,
+					locale,
+					device: device(),
+				});
 			}
 		});
-	}, [router]);
+	}, [router, locale]);
 
 	return null;
 }

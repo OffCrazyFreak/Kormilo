@@ -11,6 +11,7 @@ import { IntlProvider } from "use-intl";
 import ThemeSync from "@/components/custom/app-shell/theme-sync";
 import TanStackQueryDevtools from "@/components/custom/devtools/query-devtools-plugin";
 import BackToTopButton from "@/components/custom/layout/back-to-top-button";
+import LanguageSuggestion from "@/components/custom/layout/language-suggestion";
 import RequestPersistentStorage from "@/components/custom/pwa/request-persistent-storage";
 import ServiceWorkerRegistration from "@/components/custom/pwa/service-worker-registration";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -21,6 +22,7 @@ import { loadAreas } from "@/lib/content/load-course";
 import loadMessages from "@/lib/i18n/load-messages";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/locales";
 import { iosStartupImages } from "@/lib/pwa/ios-startup-images";
+import manifestHref from "@/lib/pwa/manifest-href";
 import fallbackMessages from "@/messages/fallback.json";
 import appCss from "@/styles.css?url";
 
@@ -42,7 +44,7 @@ const INSTALL_CAPTURE_SCRIPT = `window.addEventListener("beforeinstallprompt",fu
 const HEAD_CLEANUP_SCRIPT = `(function(){var head=document.head;for(var node=head.firstChild,next;node;node=next){next=node.nextSibling;var isNetlifyComment=node.nodeType===8&&/netlify/i.test(node.nodeValue||'');var isBlankText=node.nodeType===3&&!(node.nodeValue||'').trim();if(isNetlifyComment||isBlankText){head.removeChild(node)}}})();`;
 
 export const Route = createRootRouteWithContext<IRouterContext>()({
-	head: () => ({
+	head: ({ loaderData }) => ({
 		meta: [
 			{
 				charSet: "utf-8",
@@ -85,7 +87,13 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 				href: "/brand/icons/apple-touch-icon-180.png",
 				sizes: "180x180",
 			},
-			{ rel: "manifest", href: "/manifest.webmanifest" },
+			{
+				rel: "manifest",
+				href: manifestHref(
+					(loaderData as { locale: Locale } | undefined)?.locale ??
+						DEFAULT_LOCALE,
+				),
+			},
 			...iosStartupImages.map((image) => ({
 				rel: "apple-touch-startup-image",
 				href: image.url,
@@ -156,6 +164,7 @@ function RootDocument({ children }: IRootDocumentProps) {
 						<TooltipProvider>
 							<AnalyticsBridge />
 							<ThemeSync />
+							<LanguageSuggestion />
 							{children}
 							<BackToTopButton />
 							<ServiceWorkerRegistration />

@@ -4,6 +4,7 @@ import { durationMinutes } from "@/features/exam/utils/exam-dates";
 import { timerMinutes } from "@/features/exam/utils/exam-timer";
 import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
+import useAppLocale from "@/lib/i18n/use-app-locale";
 import { endedByClock } from "@/lib/progress/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
@@ -19,6 +20,7 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 
 	const t = useTranslations("exam.result.verdict");
 	const format = useFormatter();
+	const locale = useAppLocale();
 	const passed = session.passed === true;
 	const finishedAt = session.finishedAt ?? session.startedAt;
 	const Icon = passed ? CircleCheck : CircleX;
@@ -27,7 +29,7 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 	const showDuration =
 		minutes <= (timerMinutes(course, session.level, "extended") ?? 0);
 	const when = {
-		date: formatDay(finishedAt),
+		date: formatDay(finishedAt, locale),
 		time: format.dateTime(finishedAt, { hour: "2-digit", minute: "2-digit" }),
 	};
 

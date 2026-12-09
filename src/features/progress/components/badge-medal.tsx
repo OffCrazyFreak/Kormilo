@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "use-intl";
 import type { BADGES } from "@/features/progress/constants/badges";
 import { formatDay } from "@/lib/dates/format-day";
+import useAppLocale from "@/lib/i18n/use-app-locale";
 import { cn } from "@/lib/utils";
 
 interface IBadgeMedalProps {
@@ -17,6 +18,7 @@ export default function BadgeMedal({
 	fresh,
 }: IBadgeMedalProps) {
 	const t = useTranslations("progress");
+	const locale = useAppLocale();
 	const reduceMotion = useReducedMotion();
 	const earned = earnedAt !== undefined;
 	const Icon = badge.icon;
@@ -59,7 +61,7 @@ export default function BadgeMedal({
 				</span>
 				<span className="mt-2 block text-[0.78rem] text-muted-foreground">
 					{earned
-						? t("badgeMedal.earnedOn", { date: formatDay(earnedAt) })
+						? t("badgeMedal.earnedOn", { date: formatDay(earnedAt, locale) })
 						: t("badgeMedal.notEarned")}
 				</span>
 			</span>

@@ -1,4 +1,10 @@
 import type headTranslator from "@/lib/i18n/head-translator";
+import {
+	DEFAULT_LOCALE,
+	ENABLED_LOCALES,
+	OG_LOCALES,
+	withLocale,
+} from "@/lib/i18n/locales";
 import type { IJsonLdScript } from "@/lib/seo/json-ld";
 import { absoluteUrl, SHARE_IMAGE, SITE_NAME } from "@/lib/seo/site";
 
@@ -11,6 +17,22 @@ interface IPageHeadInput {
 	jsonLd?: IJsonLdScript[];
 }
 
+/** Every language version of a page and the default for visitors whose language the site does not have, so search engines show each person their own. */
+function alternateLinks(path: string) {
+	return [
+		...ENABLED_LOCALES.map((locale) => ({
+			rel: "alternate",
+			hrefLang: locale,
+			href: absoluteUrl(withLocale(path, locale)),
+		})),
+		{
+			rel: "alternate",
+			hrefLang: "x-default",
+			href: absoluteUrl(withLocale(path, DEFAULT_LOCALE)),
+		},
+	];
+}
+
 export default function pageHead({
 	t,
 	path,
@@ -19,7 +41,8 @@ export default function pageHead({
 	noindex = false,
 	jsonLd = [],
 }: IPageHeadInput) {
-	const url = absoluteUrl(path);
+	const { locale } = t;
+	const url = absoluteUrl(withLocale(path, locale));
 	const image = absoluteUrl(SHARE_IMAGE.path);
 
 	return {
@@ -29,7 +52,11 @@ export default function pageHead({
 
 			{ property: "og:type", content: "website" },
 			{ property: "og:site_name", content: SITE_NAME },
-			{ property: "og:locale", content: "hr_HR" },
+			{ property: "og:locale", content: OG_LOCALES[locale] },
+			...ENABLED_LOCALES.filter((other) => other !== locale).map((other) => ({
+				property: "og:locale:alternate",
+				content: OG_LOCALES[other],
+			})),
 			{ property: "og:title", content: title },
 			{ property: "og:description", content: description },
 			{ property: "og:url", content: url },
@@ -45,7 +72,10 @@ export default function pageHead({
 
 			...(noindex ? [{ name: "robots", content: "noindex" }] : []),
 		],
-		links: [{ rel: "canonical", href: url }],
+		links: [
+			{ rel: "canonical", href: url },
+			...(noindex ? [] : alternateLinks(path)),
+		],
 		scripts: jsonLd,
 	};
 }

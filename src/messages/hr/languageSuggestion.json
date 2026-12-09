@@ -1,0 +1,17 @@
+{
+	"hr": {
+		"text": "eInstruktor je dostupan i na hrvatskom.",
+		"action": "Prebaci na hrvatski",
+		"dismiss": "Ne, hvala"
+	},
+	"en": {
+		"text": "eInstruktor is also available in English.",
+		"action": "Switch to English",
+		"dismiss": "No thanks"
+	},
+	"de": {
+		"text": "eInstruktor gibt es auch auf Deutsch.",
+		"action": "Auf Deutsch wechseln",
+		"dismiss": "Nein, danke"
+	}
+}

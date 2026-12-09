@@ -13,7 +13,12 @@ import {
 	NetworkOnly,
 	StaleWhileRevalidate,
 } from "workbox-strategies";
-import { LOCALES, stripLocale } from "../lib/i18n/locales";
+import {
+	LOCALES,
+	localeOfPath,
+	stripLocale,
+	withLocale,
+} from "../lib/i18n/locales";
 
 declare const self: ServiceWorkerGlobalScope & {
 	__WB_MANIFEST: { url: string; revision: string | null }[];
@@ -107,7 +112,11 @@ registerRoute(
 // A page that is neither online nor opened before gets the offline page.
 setCatchHandler(async ({ request }) => {
 	if (request.destination === "document") {
-		const offline = await matchPrecache(OFFLINE_PAGE_PATH);
+		// The offline page in the language of the address that failed.
+		const { pathname } = new URL(request.url);
+		const offline = await matchPrecache(
+			withLocale(OFFLINE_PAGE_PATH, localeOfPath(pathname)),
+		);
 
 		if (offline) {
 			return offline;
