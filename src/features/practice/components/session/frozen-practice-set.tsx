@@ -43,7 +43,10 @@ export default function FrozenPracticeSet({
 	const [resume] = useState(() => {
 		const snapshot = readPracticeSnapshot(snapshotKey);
 		const ids = snapshot?.state.questionIds ?? [];
-		const saved = getQuestions(course, { ids });
+		const saved = getQuestions(course, {
+			ids,
+			level: practiceLevel(level, search.level),
+		});
 
 		return snapshot && saved.length === ids.length && ids.length > 0
 			? { snapshot, questions: saved }
