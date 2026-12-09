@@ -1,7 +1,7 @@
 import type { IArea, ILesson } from "@/content/types";
 import { absoluteUrl } from "@/lib/seo/site";
 
-const STATIC_PATHS = ["/", "/ucenje", "/privatnost", "/uvjeti"];
+const STATIC_PATHS = ["/", "/ucenje", "/pitanja", "/privatnost", "/uvjeti"];
 
 interface ISitemapContent {
 	areas: Pick<IArea, "slug">[];
@@ -30,7 +30,9 @@ export function sitemapPaths({ areas, lessons }: ISitemapContent): string[] {
 		(lesson) => `/ucenje/${lesson.area}/${lesson.slug}`,
 	);
 
-	return [...STATIC_PATHS, ...areaPaths, ...lessonPaths];
+	const samplePaths = areas.map((area) => `/pitanja/${area.slug}`);
+
+	return [...STATIC_PATHS, ...areaPaths, ...samplePaths, ...lessonPaths];
 }
 
 export function renderSitemap(paths: string[]): string {

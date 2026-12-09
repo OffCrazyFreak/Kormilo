@@ -79,5 +79,16 @@
 	},
 	"visuals": {
 		"title": "Vizuali"
+	},
+	"samples": {
+		"title": "Primjeri pitanja za ispit za voditelja brodice",
+		"description": "Primjeri pitanja iz svih područja ispita za voditelja brodice, s točnim odgovorom i objašnjenjem.",
+		"breadcrumb": "Primjeri pitanja"
+	},
+	"sampleArea": {
+		"title": "{area}: primjeri pitanja za ispit za voditelja brodice",
+		"description": "Primjeri pitanja iz područja „{area}“ s točnim odgovorom i objašnjenjem. Besplatna priprema za ispit za voditelja brodice.",
+		"fallbackTitle": "Primjeri pitanja",
+		"fallbackDescription": "Primjeri pitanja za ispit za voditelja brodice."
 	}
 }

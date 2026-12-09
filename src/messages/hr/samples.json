@@ -1,0 +1,25 @@
+{
+	"index": {
+		"eyebrow": "PRIMJERI PITANJA",
+		"title": "Primjeri pitanja za ispit za voditelja brodice",
+		"intro": "Nekoliko pitanja iz svakog područja ispita, s točnim odgovorom i objašnjenjem. Sva pitanja vježbaš besplatno u aplikaciji.",
+		"breadcrumb": "Primjeri pitanja"
+	},
+	"area": {
+		"title": "{area}: primjeri pitanja",
+		"intro": "{shown, plural, one {# pitanje} few {# pitanja} other {# pitanja}} od ukupno {total} iz područja „{area}“. Točan odgovor je označen, a ispod svakog pitanja je objašnjenje.",
+		"otherAreas": "Ostala područja"
+	},
+	"question": {
+		"number": "Pitanje {number}",
+		"multipleCorrect": "Ima više točnih odgovora.",
+		"correct": "Točno",
+		"explanation": "Objašnjenje:"
+	},
+	"cta": {
+		"title": "Vježbaj svih {total} pitanja",
+		"titleAll": "Vježbaj sva pitanja",
+		"body": "Besplatno i bez registracije: pitanja po područjima, probni ispit i usmeni ispit.",
+		"button": "Počni vježbati"
+	}
+}
