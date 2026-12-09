@@ -382,7 +382,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Die Küstenfunkstellen (obalne radio postaje) Rijeka radio (Kanal 24, 04, 20 um 05:35, 14:35 und 19:35 Uhr), Split radio (Kanal 07, 21, 81, 23 um 05:45, 12:45 und 19:45 Uhr) und Dubrovnik radio (Kanal 04, 07 um 06:25, 13:20 und 21:20 Uhr) senden meteorologische und navigatorische Berichte und Warnungen aus, und diese Informationen bekommst du auch jederzeit bei den Hafenkapitanaten (lučke kapetanije).",
 		correction:
-			"Heute senden die Küstenstationen die Vorhersage (in UTC): Rijeka radio 05:30, 12:30, 19:30 und 00:30, Split radio 05:45, 12:45, 19:45 und 00:45, Dubrovnik radio 06:20, 13:20, 20:20 und 01:20.",
+			"Heute senden die Küstenstationen die Vorhersage (in UTC): Rijeka radio 05:30, 12:30, 19:30 und 00:30, Split radio 05:45, 12:45, 19:45 und 00:45, Dubrovnik radio 06:20, 13:20, 20:20 und 01:20. Split radio sendet auf den Kanälen 07, 21, 23, 28, 81 und 84.",
 		ref: "III.5.4",
 		source: "qa-doc",
 	},
@@ -437,7 +437,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Maritime Rescue and Coordination Centre (MRCC), die Seenotleitung. In der Republik Kroatien hat das MRCC seinen Sitz in Rijeka. Es ist die nationale Zentrale zur Koordinierung von Suche und Rettung auf See mit folgenden Aufgaben:\n- Such- und Rettungseinsätze im Zuständigkeitsbereich des Such- und Rettungsdienstes der Republik Kroatien außerhalb der inneren Meeresgewässer und des Küstenmeeres der Republik Kroatien koordinieren\n- Such- und Rettungseinsätze direkt mit den nationalen Koordinierungszentralen anderer Staaten abstimmen\n- Rettungseinheiten anderer Staaten zu Hilfe rufen\n- Rettungseinheiten anderer Staaten die Einfahrt in das Küstenmeer und in die inneren Meeresgewässer der Republik Kroatien zu Rettungszwecken erlauben, nachdem die Genehmigung für ein solches Vorgehen von der verantwortlichen Person des Innenministeriums der Republik Kroatien eingeholt wurde\n- (auf Antrag der nationalen Koordinierungszentrale eines anderen Staates und nach Einholung der Genehmigung für ein solches Vorgehen von der verantwortlichen Person des Innenministeriums der Republik Kroatien) das Auslaufen von Rettungseinheiten des Such- und Rettungsdienstes der Republik Kroatien zur Hilfe für Einheiten eines anderen Staates genehmigen\n- andere Ministerien und staatliche Dienste informieren und die Hilfe von Rettungseinheiten und anderen Diensten im Zuständigkeitsbereich dieser Ministerien und staatlichen Dienste anfordern\n- Einheiten in Privatbesitz zu Hilfe rufen, für die mit den Besitzenden entsprechende Verträge geschlossen wurden\n- mit der Luftfahrt-Koordinierungszentrale für Suche und Rettung und mit anderen staatlichen Diensten zusammenarbeiten und sie unterstützen\n- die Ausbildung und Übung von Suche und Rettung vorbereiten und durchführen, selbstständig, in Zusammenarbeit mit den Unterzentralen und in Zusammenarbeit mit den nationalen Koordinierungszentralen anderer Staaten\n- den Schiffsmeldedienst (Ship Reporting System) führen\n- Berichte und Warnungen an Schiffe in Fahrt nach international anerkannten Grundsätzen und Anweisungen senden\n- die Öffentlichkeit über Einzelheiten zu einzelnen Einsätzen informieren, außer wenn der Stab des Such- und Rettungsdienstes diese Aufgabe übernimmt\n- anderen Diensten und Tätigkeiten, deren Arbeit unmittelbar das Maß der Schifffahrtssicherheit beeinflusst, fachliche Hilfe leisten, wenn das die übrigen Aufgaben der nationalen Koordinierungszentrale in keiner Weise behindert\n- Alle Teilnehmenden an der Schifffahrt sollen alle bemerkten Gefahren und Verschmutzungen mit genauer Position so schnell wie möglich dem Dienst melden, unter der Telefonnummer 195 und auf UKW-Kanal 16, und auf Anweisungen für das weitere Vorgehen warten.",
 		correction:
-			"Heute rufst du das MRCC Rijeka unter 195 an, daneben 112 und UKW-Kanal 16.",
+			"Du rufst das MRCC Rijeka unter 195 an, daneben 112 und UKW-Kanal 16 (die ältere Nummer 9155 gilt nicht mehr).",
 		ref: "IV.4",
 		source: "qa-doc",
 	},
@@ -450,7 +450,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Notzeichen sind: das Abfeuern einer roten Rakete oder von Raketen mit Fallschirm, das Anzünden einer Handfackel, Schüsse im Abstand von 1 Min., das Signal SOS mit Schall oder Licht, Rauch, Feuer, Winken mit den Armen von der Haltung am Körper bis in die Waagerechte, ununterbrochenes Tuten oder Pfeifen. Mit der Funkanlage auf UKW-Kanal 16: MAYDAY ist das Notzeichen (signal pogibelji), wenn Menschenleben in Gefahr sind; PAN-PAN (Dringlichkeit, hitnost), wenn die Sicherheit des Schiffes und von Personen in Gefahr ist; SECURITE (Sicherheit, sigurnost), wenn die Sicherheit der Schifffahrt in Gefahr ist.",
 		correction:
-			"Gekreuzte Ruder stehen nicht auf der internationalen Liste der Notzeichen (KVR (COLREG), Anhang IV).",
+			"Gekreuzte Ruder stehen nicht auf der internationalen Liste der Notzeichen (KVR (COLREG), Anhang IV) und fehlen deshalb in der Antwort.",
 		ref: "IV.5",
 		source: "qa-doc",
 	},
