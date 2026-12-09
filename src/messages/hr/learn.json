@@ -10,7 +10,7 @@
 		"lessons": "Lekcije",
 		"bOnlyLessons": "Još {count, plural, one {# lekcija} few {# lekcije} other {# lekcija}} samo za kategoriju B"
 	},
-	"progressMeter": "{done} od {total} lekcija",
+	"progressMeter": "{done} od {total, plural, one {# lekcije} few {# lekcije} other {# lekcija}}",
 	"lessonRow": {
 		"inProgress": "U tijeku"
 	},
