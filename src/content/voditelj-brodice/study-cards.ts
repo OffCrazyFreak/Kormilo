@@ -374,7 +374,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Obalne radio postaje Rijeka radio (kanal 24, 04, 20 u 05.35,14:35 i 19:35), Split radio (kanal 07, 21,81,23 u 05:45, 12:45, 19:45) i Dubrovnik radio (kanal 04, 07 u 06:25, 13:20, 21:20) odašilju meteorološka i navigacijska izvješća i upozorenja, a te informacije mogu se dobiti i u lučkim kapetanijama u svako doba.",
 		correction:
-			"Danas obalne postaje emitiraju prognozu (u UTC): Rijeka radio 05:30, 12:30 i 19:30, Split radio 05:45, 12:45 i 19:45, Dubrovnik radio 06:20, 13:20 i 20:20.",
+			"Danas obalne postaje emitiraju prognozu (u UTC): Rijeka radio 05:30, 12:30, 19:30 i 00:30, Split radio 05:45, 12:45, 19:45 i 00:45, Dubrovnik radio 06:20, 13:20, 20:20 i 01:20.",
 		ref: "III.5.4",
 		source: "qa-doc",
 	},

@@ -1,8 +1,12 @@
 {
 	"breadcrumbLabel": "Breadcrumb",
+	"close": "Close",
 	"done": "Done",
 	"homeLinkLabel": "eInstruktor, home page",
 	"mainNavigation": "Main navigation",
+	"sidebarMenuDescription": "Main navigation.",
+	"sidebarMenuTitle": "Menu",
 	"signIn": "Sign in",
-	"signInWithGoogle": "Sign in with Google"
+	"signInWithGoogle": "Sign in with Google",
+	"toggleSidebar": "Open or close the sidebar"
 }
