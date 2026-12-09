@@ -1,0 +1,39 @@
+{
+	"modeGroup": "Type of mooring",
+	"modes": {
+		"side": {
+			"label": "Alongside the quay",
+			"note": "The boat is tied alongside the quay or alongside another vessel.",
+			"description": "The boat lies alongside the quay, tied with a bow line, a stern line and a spring."
+		},
+		"four-buoy": {
+			"label": "Stern-to, buoy",
+			"note": "This way more vessels fit along the same quay.",
+			"description": "Stern-to mooring (četverovez): the boat has its stern to the quay and is tied to it, and a buoy holds the bow."
+		},
+		"four-anchor": {
+			"label": "Stern-to, anchor",
+			"note": "This way more vessels fit along the same quay.",
+			"description": "Stern-to mooring (četverovez): the boat has its stern to the quay and is tied to it, and an anchor holds the bow."
+		}
+	},
+	"legend": {
+		"bowLine": "<name>Bow line</name>: holds the bow to the quay",
+		"sternLine": "<name>Stern line</name>: holds the stern to the quay",
+		"spring": "<name>Spring</name>: stops the boat from sliding forward or back along the quay",
+		"stern": "<name>Stern</name>: tied to the quay",
+		"bowBuoy": "<name>Bow</name>: on a mooring buoy (mooring)",
+		"bowAnchor": "<name>Bow</name>: on the anchor"
+	},
+	"drawingNote": "The drawing is schematic: it shows what each line is for, not exact measurements.",
+	"hiddenSceneLabel": "Boat moored to the quay, seen from above.",
+	"scene": {
+		"quay": "quay",
+		"sternTied": "stern tied to the quay",
+		"bowOnBuoy": "bow on a buoy",
+		"bowOnAnchor": "bow on the anchor",
+		"sternLine": "stern line",
+		"spring": "spring",
+		"bowLine": "bow line"
+	}
+}

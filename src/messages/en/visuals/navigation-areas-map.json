@@ -1,0 +1,24 @@
+{
+	"chartLabel": "Areas of navigation from the coast out to open sea. Your boat is in area {area}.",
+	"ring": "{distance} NM",
+	"sliderLabel": "Distance from the nearest coast",
+	"inHarbour": "in harbour",
+	"distance": "{distance, number} NM",
+	"areaHeading": "Area",
+	"certificate": "Category <b>{certificate}</b> may go in areas {areas}.",
+	"licence": {
+		"a": "You may go here with category A or B.",
+		"b": "You may go here only with category B: A goes no further than 6 NM from the coast.",
+		"none": "You may not go here with A or B: B goes no further than 12 NM from the coast."
+	},
+	"limitsNote": "The limits of your boat are also written in the registration certificate (upisni list).",
+	"areas": {
+		"IV": "harbours, bays, river mouths and rivers as far as they are navigable from the sea",
+		"IIIc": "up to 1 NM from the coast",
+		"IIIb": "up to 3 NM from the coast",
+		"IIIa": "up to 6 NM from the coast",
+		"III": "up to 12 NM from the coast",
+		"II": "up to 20 NM from the coast",
+		"I": "all seas"
+	}
+}

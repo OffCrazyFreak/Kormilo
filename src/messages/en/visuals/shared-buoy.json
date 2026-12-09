@@ -1,0 +1,92 @@
+{
+	"scene": {
+		"hiddenLabel": "Mark to identify",
+		"label": "{name}: {color}, topmark {topmark}"
+	},
+	"marks": {
+		"port": {
+			"name": "Port lateral mark",
+			"color": "red",
+			"topmark": "red cylinder",
+			"meaning": "The port edge of the fairway when you enter harbour.",
+			"pass": "Entering: leave it on your port side."
+		},
+		"starboard": {
+			"name": "Starboard lateral mark",
+			"color": "green",
+			"topmark": "green cone, point up",
+			"meaning": "The starboard edge of the fairway when you enter harbour.",
+			"pass": "Entering: leave it on your starboard side."
+		},
+		"preferred-channel-starboard": {
+			"name": "Junction: main channel to starboard",
+			"color": "red with a wide green band",
+			"topmark": "red cylinder",
+			"meaning": "A place where the channel divides. The main fairway continues to starboard.",
+			"pass": "For the main channel leave it on your port side, like a red mark."
+		},
+		"preferred-channel-port": {
+			"name": "Junction: main channel to port",
+			"color": "green with a wide red band",
+			"topmark": "green cone, point up",
+			"meaning": "A place where the channel divides. The main fairway continues to port.",
+			"pass": "For the main channel leave it on your starboard side, like a green mark."
+		},
+		"north": {
+			"name": "North cardinal (N)",
+			"color": "black above, yellow below",
+			"topmark": "two black cones, both points up",
+			"meaning": "Safe water is north of the mark.",
+			"pass": "Pass north of it."
+		},
+		"east": {
+			"name": "East cardinal (E)",
+			"color": "black with a wide yellow band",
+			"topmark": "two black cones base to base",
+			"meaning": "Safe water is east of the mark.",
+			"pass": "Pass east of it."
+		},
+		"south": {
+			"name": "South cardinal (S)",
+			"color": "yellow above, black below",
+			"topmark": "two black cones, both points down",
+			"meaning": "Safe water is south of the mark.",
+			"pass": "Pass south of it."
+		},
+		"west": {
+			"name": "West cardinal (W)",
+			"color": "yellow with a wide black band",
+			"topmark": "two black cones point to point",
+			"meaning": "Safe water is west of the mark.",
+			"pass": "Pass west of it."
+		},
+		"isolated-danger": {
+			"name": "Isolated danger",
+			"color": "black with one or more red bands",
+			"topmark": "two black spheres, one above the other",
+			"meaning": "A small danger (for example a rocky islet, hrid) with navigable water around it.",
+			"pass": "You can pass it on any side, but at a safe distance."
+		},
+		"safe-water": {
+			"name": "Safe water",
+			"color": "vertical red and white stripes",
+			"topmark": "one red sphere",
+			"meaning": "There is navigable water around the mark, often the middle of a channel or a harbour approach.",
+			"pass": "The water is safe on all sides."
+		},
+		"special": {
+			"name": "Special mark",
+			"color": "yellow",
+			"topmark": "yellow X-shaped cross",
+			"meaning": "An area for a special purpose: cable, fish farm, military zone, edge of a bathing area.",
+			"pass": "It is not for guiding navigation. It marks an area for a special purpose."
+		},
+		"new-danger": {
+			"name": "New danger",
+			"color": "vertical blue and yellow stripes",
+			"topmark": "yellow upright cross",
+			"meaning": "A danger that is not yet on the charts, for example a wreck.",
+			"pass": "Give it a wide berth until permanent marks replace it."
+		}
+	}
+}

@@ -1,0 +1,113 @@
+{
+	"vesselLabel": "Vessel",
+	"towLengthLabel": "Length of tow",
+	"viewpointLabel": "View from",
+	"orbitSlider": "Go around the vessel",
+	"viewLabel": "{name}{tow, select, short {, tow of up to 200 m} long {, tow longer than 200 m} other {}}, seen from {degrees}° from the bow",
+	"views": {
+		"bow": "From ahead",
+		"starboard": "From starboard",
+		"port": "From port",
+		"stern": "From astern"
+	},
+	"groups": {
+		"power-driven": "Power-driven vessels",
+		"sailing": "Sailing and rowing vessels",
+		"special": "Fishing vessels, tugs and special situations"
+	},
+	"tow": {
+		"options": {
+			"short": "Tow up to 200 m",
+			"long": "Tow longer than 200 m"
+		},
+		"descriptions": {
+			"short": "Tow up to 200 m (and exactly 200 m): two masthead lights in a vertical line.",
+			"long": "Tow longer than 200 m: three masthead lights in a vertical line."
+		},
+		"otherLights": "The tug also has sidelights, a sternlight and a yellow towing light above the sternlight (the same 135° arc towards the stern). The towed object usually carries only sidelights and a sternlight.",
+		"mastheadsHidden": "From this side you cannot see the masthead lights, so you cannot read the length of the tow.",
+		"howMeasured": "The tow is measured from the stern of the tug to the stern of the last towed object."
+	},
+	"sectorsNote": "The masthead light shines 225° forward, each sidelight 112.5°, and the sternlight 135° aft. Together they cover the full circle.",
+	"nightView": {
+		"hiddenLabel": "Vessel lights at night",
+		"noLights": "From this side you cannot see any lights."
+	},
+	"quiz": {
+		"viewLabel": "Vessel lights to identify",
+		"prompt": "At night you see these lights. Which vessel is it?"
+	},
+	"sectorDiagram": {
+		"label": "Light sectors seen from above. You are at {degrees}° from the bow.",
+		"masthead": "masthead 225°",
+		"stern": "stern 135°",
+		"sidelight": "112.5°"
+	},
+	"towDiagram": {
+		"label": "Tug and {tow, select, long {tow longer than 200 m} other {tow of up to 200 m}}, measured from the stern of the tug to the stern of the last towed object.",
+		"tug": "Tug",
+		"span": "{tow, select, long {tow over 200 m} other {tow up to 200 m}}"
+	},
+	"vessels": {
+		"power-under-7m": {
+			"name": "Power-driven boat up to 7 m, slower than 7 kn",
+			"note": "One white light visible from all sides is enough; sidelights if possible."
+		},
+		"power-under-12m": {
+			"name": "Power-driven vessel up to 12 m",
+			"note": "Sidelights (often in one lantern at the bow) and a white all-round light."
+		},
+		"power-12-50m": {
+			"name": "Power-driven vessel 12 to 50 m",
+			"note": "Masthead light, sidelights and sternlight."
+		},
+		"power-over-50m": {
+			"name": "Power-driven vessel 50 m and longer",
+			"note": "Two masthead lights: the forward one lower, the after one higher. Plus sidelights and sternlight."
+		},
+		"sailing-under-20m": {
+			"name": "Sailing vessel under sail",
+			"note": "Sidelights and sternlight. Up to 20 m they may be in one tricolour lantern at the top of the mast."
+		},
+		"motor-sailing": {
+			"name": "Sailing vessel under sail and engine",
+			"note": "As soon as the engine runs, it is a power-driven vessel: it also carries a masthead light."
+		},
+		"rowing": {
+			"name": "Boat under oars",
+			"note": "It does not have to show permanent lights, but must have a torch or lantern with a white light ready."
+		},
+		"trawler": {
+			"name": "Fishing vessel trawling",
+			"note": "Green over white all-round. When making way through the water, also sidelights and sternlight."
+		},
+		"fishing": {
+			"name": "Fishing vessel, other fishing",
+			"note": "Red over white all-round. When making way through the water, also sidelights and sternlight."
+		},
+		"towing": {
+			"name": "Tug",
+			"note": "Two masthead lights in a vertical line (three if the tow is longer than 200 m), sidelights, sternlight and a yellow towing light above the sternlight."
+		},
+		"pilot": {
+			"name": "Pilot vessel on duty",
+			"note": "White over red all-round. Underway, also sidelights and sternlight."
+		},
+		"not-under-command": {
+			"name": "Vessel not under command",
+			"note": "Two red all-round lights in a vertical line. When making way through the water, she adds sidelights and sternlight."
+		},
+		"restricted": {
+			"name": "Vessel restricted in her ability to manoeuvre",
+			"note": "Red, white, red all-round in a vertical line. Underway, also masthead light, sidelights and sternlight."
+		},
+		"anchored": {
+			"name": "Vessel at anchor (up to 50 m)",
+			"note": "One white all-round light at the bow. Over 50 m, also another, lower one at the stern."
+		},
+		"aground": {
+			"name": "Vessel aground",
+			"note": "The lights of a vessel at anchor and two red all-round lights in a vertical line."
+		}
+	}
+}

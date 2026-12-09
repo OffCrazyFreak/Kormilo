@@ -1,0 +1,51 @@
+{
+	"drawingLabel": {
+		"rudder": "Boat from above, bow at the top, going {gear, select, naprijed {ahead} other {astern}}, rudder to {rudder, select, lijevo {port} other {starboard}}",
+		"propeller": "Boat from above, bow at the top, {propeller, select, desnokretni {right-handed} other {left-handed}} propeller, going {gear, select, naprijed {ahead} other {astern}}"
+	},
+	"scene": {
+		"gears": {
+			"naprijed": "ahead",
+			"krmom": "astern"
+		},
+		"stern": "stern",
+		"bow": "bow",
+		"port": "port",
+		"starboard": "stbd"
+	},
+	"inset": {
+		"title": "view from astern",
+		"portShort": "P",
+		"starboardShort": "S",
+		"turnsRight": "turns right",
+		"turnsLeft": "turns left"
+	},
+	"swing": {
+		"astern": "Going astern the propeller turns the other way and the stern swings to {stern, select, lijevo {port} other {starboard}}. That is why it is easier to come alongside with your {stern, select, lijevo {port} other {starboard}} side.",
+		"ahead": "Going ahead the propeller walk is weak: the stern swings only a little to {stern, select, lijevo {port} other {starboard}}, and the rudder easily corrects it.",
+		"rudderAstern": "Going astern the propeller wash does not flow over the rudder, so the rudder has almost no effect.",
+		"rudderAhead": "The propeller wash hits the rudder blade and is deflected to {rudder, select, lijevo {port} other {starboard}}. It pushes the stern to {stern, select, lijevo {port} other {starboard}}, so the bow turns to {rudder, select, lijevo {port} other {starboard}}."
+	},
+	"controls": {
+		"viewLabel": "What you are looking at",
+		"propellerLabel": "Propeller",
+		"gearLabel": "Travel",
+		"rudderLabel": "Rudder",
+		"modes": {
+			"izboj": "Propeller walk",
+			"kormilo": "Rudder"
+		},
+		"propellers": {
+			"desnokretni": "Right-handed",
+			"lijevokretni": "Left-handed"
+		},
+		"gears": {
+			"naprijed": "Ahead",
+			"krmom": "Astern"
+		},
+		"rudders": {
+			"lijevo": "Port",
+			"desno": "Starboard"
+		}
+	}
+}

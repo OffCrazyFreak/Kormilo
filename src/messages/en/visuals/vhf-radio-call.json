@@ -1,0 +1,242 @@
+{
+	"restart": "Start again",
+	"order": {
+		"shuffledTitle": "{name}: parts of the call, shuffled",
+		"prompt": "Put them in the right order: {name}.",
+		"wrong": "{count, plural, =0 {That comes later. What is said right after the opening step?} other {That comes later. What is said right after step #?}}",
+		"done": "Correct. This is how the whole call sounds:",
+		"repeat": "Repeat"
+	},
+	"script": {
+		"yourDetails": "Your details",
+		"nextStep": "Next step",
+		"finished": "The call is finished."
+	},
+	"fields": {
+		"vessel": "Boat name",
+		"callSign": "Call sign",
+		"position": "Position",
+		"problem": "What is happening",
+		"help": "Help you need",
+		"people": "Number of people"
+	},
+	"routineFields": {
+		"position": "Marina",
+		"problem": "When you arrive and what the boat is like",
+		"help": "What you need"
+	},
+	"defaultVessel": "Galeb",
+	"calls": {
+		"mayday": {
+			"name": "MAYDAY",
+			"when": "Distress: people or the vessel are in immediate danger to life. Channel 16, full power.",
+			"defaults": {
+				"position": "43 degrees 20 minutes north, 016 degrees 18 minutes east, south of Šolta",
+				"problem": "Fire in the engine compartment, we cannot put it out",
+				"help": "We require immediate assistance, we are preparing to abandon the boat",
+				"people": "four, all wearing lifejackets"
+			}
+		},
+		"pan-pan": {
+			"name": "PAN PAN",
+			"when": "Urgency: serious problem, but no immediate danger to life. Channel 16, then a working channel.",
+			"defaults": {
+				"position": "half a mile east of Rt Ploča",
+				"problem": "Engine failure, we are at anchor, no immediate danger",
+				"help": "We require a tow to Rogoznica",
+				"people": "three"
+			}
+		},
+		"securite": {
+			"name": "SECURITE",
+			"when": "Safety: warning to others. Announcement on channel 16, message on a working channel.",
+			"defaults": {
+				"position": "43 degrees 25 minutes north, 016 degrees 20 minutes east, middle of the Split Channel",
+				"problem": "Floating log about 5 metres long sighted at 10 hours 15 minutes"
+			}
+		},
+		"routine": {
+			"name": "Routine call",
+			"when": "A call to a marina on channel 17, low power. OVER hands the turn to the other side, OUT ends the conversation.",
+			"defaults": {
+				"position": "Marina Kaštela",
+				"problem": "We will arrive in about 20 minutes, our boat is 8 metres long",
+				"help": "we need a berth for one night"
+			}
+		}
+	},
+	"steps": {
+		"maydaySignal": {
+			"title": "Distress signal three times",
+			"line": "MAYDAY, MAYDAY, MAYDAY."
+		},
+		"maydayCaller": {
+			"title": "Who is calling",
+			"line": "THIS IS {vessel}, {vessel}, {vessel}, call sign {spelledCallSign}."
+		},
+		"maydayRepeat": {
+			"title": "MAYDAY and the name once more",
+			"line": "MAYDAY {vessel}, call sign {callSign}."
+		},
+		"maydayPosition": {
+			"title": "Position",
+			"line": "My position is {position}."
+		},
+		"maydayDanger": {
+			"title": "Nature of the danger",
+			"line": "{problem}."
+		},
+		"maydayHelp": {
+			"title": "Help you need",
+			"line": "{help}."
+		},
+		"maydayPeople": {
+			"title": "Number of people and other details",
+			"line": "Persons on board: {people}."
+		},
+		"maydayEnd": {
+			"title": "End",
+			"line": "OVER."
+		},
+		"panSignal": {
+			"title": "Urgency signal three times",
+			"line": "PAN PAN, PAN PAN, PAN PAN."
+		},
+		"panAddressee": {
+			"title": "To whom",
+			"line": "ALL STATIONS, ALL STATIONS, ALL STATIONS."
+		},
+		"panCaller": {
+			"title": "Who is calling",
+			"line": "THIS IS {vessel}, {vessel}, {vessel}, call sign {callSign}."
+		},
+		"panPosition": {
+			"title": "Position",
+			"line": "My position is {position}."
+		},
+		"panProblem": {
+			"title": "Problem",
+			"line": "{problem}."
+		},
+		"panHelp": {
+			"title": "Help you need",
+			"line": "{help}."
+		},
+		"panPeople": {
+			"title": "Number of people",
+			"line": "Persons on board: {people}."
+		},
+		"panEnd": {
+			"title": "End",
+			"line": "OVER."
+		},
+		"securiteSignal": {
+			"title": "Safety signal three times",
+			"line": "SECURITE, SECURITE, SECURITE."
+		},
+		"securiteAddressee": {
+			"title": "To whom",
+			"line": "ALL STATIONS, ALL STATIONS, ALL STATIONS."
+		},
+		"securiteCaller": {
+			"title": "Who is calling",
+			"line": "THIS IS {vessel}, {vessel}, {vessel}."
+		},
+		"securiteListen": {
+			"title": "Where to listen",
+			"line": "Listen for a navigational warning on channel 72. OUT."
+		},
+		"securiteWorking": {
+			"title": "On the working channel",
+			"line": "SECURITE, SECURITE, SECURITE. ALL STATIONS, THIS IS {vessel}."
+		},
+		"securiteWarning": {
+			"title": "Warning",
+			"line": "{problem}, at position {position}. Danger to navigation."
+		},
+		"securiteEnd": {
+			"title": "End",
+			"line": "OUT."
+		},
+		"routineCall": {
+			"title": "Call the marina",
+			"line": "{position}, {position}, THIS IS {vessel}, {vessel}. OVER."
+		},
+		"routineAnswer": {
+			"title": "The marina answers",
+			"line": "{vessel}, THIS IS {position}. OVER."
+		},
+		"routineRequest": {
+			"title": "Say what you need",
+			"line": "{problem}, {help}. OVER."
+		},
+		"routineReply": {
+			"title": "The marina replies",
+			"line": "{vessel}, message received. Berth at pier B, a deckhand is waiting for you at the entrance. OVER."
+		},
+		"routineConfirm": {
+			"title": "Confirm and finish",
+			"line": "Received, pier B. Thank you, OUT."
+		}
+	},
+	"tour": {
+		"position": "Control {current} of {total}",
+		"squelchWarning": "Squelch is nearly all the way up: weak distress calls can no longer be heard.",
+		"previous": "Previous",
+		"next": "Next control"
+	},
+	"radio": {
+		"channelPrefix": "Channel ",
+		"off": "The set is switched off",
+		"volumeKey": "VOL",
+		"channelUp": "Channel up",
+		"channelDown": "Channel down",
+		"dualWatch": "Dual watch",
+		"dimmer": "Dimmer",
+		"distressLabel": "DISTRESS, digital distress call",
+		"distressKey": "DISTRESS",
+		"dualWatchKey": "DW",
+		"transmitIndicator": "TX",
+		"squelchShort": "SQL",
+		"squelch": "Squelch",
+		"talkKey": "Push-to-talk button, hold while you speak"
+	},
+	"controls": {
+		"volume": {
+			"name": "Volume",
+			"what": "Switches the set on and off and changes the loudness. After switching on, the set is on channel 16."
+		},
+		"squelch": {
+			"name": "Squelch",
+			"what": "Removes noise. Turn it only until the noise disappears, never all the way, because then you cannot hear weak distress calls."
+		},
+		"channel": {
+			"name": "Channel",
+			"what": "You choose the channel. On 16 you only call; the conversation continues on a working channel."
+		},
+		"sixteen": {
+			"name": "Key 16",
+			"what": "Quick switch to channel 16, the channel for distress, calling and safety."
+		},
+		"power": {
+			"name": "1/25 W",
+			"what": "Low power for short range (marina, neighbouring boat), high power for longer distances and for distress, urgency and safety."
+		},
+		"dual-watch": {
+			"name": "Dual watch",
+			"what": "You listen to channel 16 and one other channel at the same time."
+		},
+		"dimmer": {
+			"name": "Dimmer",
+			"what": "Brightness of the display, so it does not dazzle you at night."
+		},
+		"ptt": {
+			"name": "Microphone key (PTT)",
+			"what": "Pressed: you talk and TX lights up on the display. Released: you listen. On one channel two people do not talk at the same time."
+		},
+		"distress": {
+			"name": "DISTRESS",
+			"what": "The red key under the cover sends a digital (DSC) distress call on channel 70 with your MMSI number. Hold it for a few seconds, only in real distress."
+		}
+	}
+}

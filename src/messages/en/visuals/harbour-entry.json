@@ -1,0 +1,44 @@
+{
+	"pickerLabel": "Example",
+	"play": "Play",
+	"replay": "Replay",
+	"legend": "The dashed line is the track. Orange circle: the give-way vessel.",
+	"rules": {
+		"title": "Check in order",
+		"size": "You are up to 20 m and a larger vessel is involved? You give way, even when you are leaving (Art. 46, para. 1).",
+		"direction": "Otherwise the vessel that is entering must not impede the one that is leaving (Art. 46, para. 2).",
+		"source": "Both rules are from the Pravilnik o sigurnosti pomorske plovidbe (Ordinance on the Safety of Maritime Navigation), not from COLREG."
+	},
+	"scene": {
+		"hiddenLabel": "Harbour entrance with a 1 NM semicircle and two vessels near the entrance.",
+		"label": "Harbour entrance with a 1 NM semicircle. {title}. {explanation} The rule is from Croatian regulations, not from COLREG.",
+		"source": "Croatian regulation (NN 52/25, Art. 46), not COLREG",
+		"harbour": "harbour",
+		"entrance": "entrance",
+		"radius": "1 NM"
+	},
+	"roles": {
+		"giveWay": "gives way",
+		"standOn": "stands on"
+	},
+	"vessels": {
+		"boat": "Boat 8 m",
+		"ship": "Larger ship",
+		"boatA": "Boat A 8 m",
+		"boatB": "Boat B 8 m"
+	},
+	"scenarios": {
+		"larger-vessel": {
+			"button": "Larger vessel",
+			"title": "Boat up to 20 m and a larger vessel",
+			"explanation": "Your 8 m boat is leaving the harbour while a large ferry is entering. Near the entrance you give way to the larger vessel, even though you are leaving. The same applies when you are entering and it is leaving.",
+			"rule": "Art. 46, para. 1: up to 20 m you give way to a larger vessel in the harbour and within a semicircle of 1 NM from the entrance."
+		},
+		"both-small": {
+			"button": "Two boats",
+			"title": "Two boats of 8 m each",
+			"explanation": "Neither is larger, so the size rule does not apply. The boat that is leaving stands on, and the one that is entering must not impede it: it waits to one side.",
+			"rule": "Art. 46, para. 2: vessels that are entering must not impede those that are leaving."
+		}
+	}
+}

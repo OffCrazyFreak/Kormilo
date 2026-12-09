@@ -1,0 +1,142 @@
+{
+	"title": "Practice",
+	"backToPractice": "Back to practice",
+	"quickSet": "Quick set, 10 questions",
+	"questionCount": "{count, plural, one {{count} question} other {{count} questions}}",
+	"modes": {
+		"byArea": {
+			"title": "By area",
+			"description": "Choose one area and practise only that.",
+			"empty": "There are no questions for your category yet."
+		},
+		"mixed": {
+			"title": "Everything mixed",
+			"description": "Questions from all areas, shuffled.",
+			"empty": "There are no questions for your category yet."
+		},
+		"wrong": {
+			"title": "Wrong answers",
+			"description": "Questions where you made mistakes. They disappear once you answer them correctly in two different sets.",
+			"empty": "No wrong answers yet. When you get something wrong, the question waits here."
+		},
+		"weak": {
+			"title": "Weak areas",
+			"description": "Areas under 70% correct, with at least 5 answers.",
+			"empty": "No area is under 70%. They show up here when there are some."
+		},
+		"flagged": {
+			"title": "Flagged questions",
+			"description": "Questions you flagged for later.",
+			"empty": "No flagged questions. Use the flag in a set to save a question for later."
+		},
+		"due": {
+			"title": "To review today",
+			"description": "Wrong questions come back straight away, correct ones after 2 and then after 6 days.",
+			"empty": "Nothing to review today. Questions come back here when their day arrives."
+		}
+	},
+	"hub": {
+		"intro": "{count, plural, one {{count} question} other {{count} questions}} for category {level}. Every answer counts towards your readiness estimate.",
+		"areaCount": "{count, plural, one {{count} area} other {{count} areas}}",
+		"modesHeading": "PRACTICE MODES",
+		"oralHeading": "ORAL EXAM"
+	},
+	"quickStart": {
+		"eyebrow": "QUICK START",
+		"description": "Shuffled questions from all areas, with an explanation after every answer.",
+		"due": "Also due for review today: {count}.",
+		"start": "Start"
+	},
+	"oralCard": {
+		"description": "The real exam is oral. {total, plural, one {{total} card} other {{total} cards}}: answer aloud, then reveal the answer.",
+		"due": "To review: {count}."
+	},
+	"modeSheet": {
+		"area": "Area",
+		"lengthLegend": "How many questions",
+		"all": "All",
+		"allCount": "All ({count})",
+		"levelLegend": "Questions for",
+		"levelB": "Category B",
+		"levelAOnly": "A only",
+		"levelANote": "You are studying for category A, so you only get questions for A.",
+		"endFeedback": "Answers at the end of the set",
+		"endFeedbackDescription": "You see what is right and wrong only at the end, as in our mock exam.",
+		"start": "Start ({count, plural, one {{count} question} other {{count} questions}})",
+		"pickArea": "Choose an area",
+		"noQuestions": "No questions"
+	},
+	"set": {
+		"close": "Close the set",
+		"check": "Check",
+		"finish": "Finish the set",
+		"next": "Next",
+		"seeResult": "See the result",
+		"questionPosition": "Question {current} of {total}",
+		"questionItem": "Question",
+		"flag": "Flag for later",
+		"flagged": "Flagged for later",
+		"progress": "Set progress",
+		"emptyTitle": "No questions here right now"
+	},
+	"leaveSheet": {
+		"title": "End the set early?",
+		"description": "Already saved: {count, plural, one {{count} answer} other {{count} answers}}. If you leave, you will not see the result of this set.",
+		"stay": "Continue the set",
+		"leave": "Leave"
+	},
+	"end": {
+		"heading": "END OF SET",
+		"percentCorrect": "{percent}% correct",
+		"verdictGreat": "Excellent, keep it up.",
+		"verdictGood": "Going well. Look at the mistakes while they are fresh.",
+		"verdictReview": "Look at the mistakes, then read the lessons that explain them.",
+		"hideMistakes": "Hide mistakes",
+		"showMistakes": "See mistakes ({count})",
+		"again": "10 more",
+		"byArea": "BY AREA",
+		"mistakesLabel": "Mistakes from the set",
+		"mistakePosition": "MISTAKE {current} OF {total}"
+	},
+	"decks": {
+		"recurring": "Often asked in the exam",
+		"all": "All cards"
+	},
+	"oral": {
+		"title": "Oral exam",
+		"intro": "At the exam, a panel of three asks you the questions and you answer aloud. Read the question, answer, then reveal the answer and say whether you knew it.",
+		"asAskedTitle": "Original questions only",
+		"asAskedDescription": "Hides the questions we reworded from topic titles and keeps the ones that are already questions.",
+		"statsTotal": "{count, plural, one {{count} card} other {{count} cards}}",
+		"statsDue": "{count} to review",
+		"statsNew": "{count} new",
+		"statsUnknown": "{count} unknown"
+	},
+	"cards": {
+		"levelCommon": "A and B",
+		"levelA": "Category A",
+		"levelB": "Category B",
+		"answerAloud": "Answer aloud, then reveal.",
+		"answer": "ANSWER",
+		"correction": "Correction",
+		"emptyAsAsked": "This subject has no original questions. Turn off the switch on the card list.",
+		"emptyLevel": "This subject has no cards for your category. Choose another subject on the card list.",
+		"back": "Back to cards",
+		"close": "Close the cards",
+		"item": "Card",
+		"position": "Card {current} of {total}",
+		"reveal": "Show the answer",
+		"known": "I know it",
+		"unknown": "I do not know it"
+	},
+	"summary": {
+		"firstRound": "END OF ROUND",
+		"laterRound": "END OF ROUND {round}",
+		"allKnown": "You know everything for now",
+		"remaining": "{count, plural, one {{count} card} other {{count} cards}} still to review",
+		"allKnownNote": "A card you know comes back after 2 days, and when you know it again, after 6 days. Repeating it before then does not change the interval.",
+		"missedNote": "Repeat the cards you do not know straight away, while the answer is fresh. They come back every time you open the cards, until you know them.",
+		"repeat": "Repeat {count, plural, one {{count} card} other {{count} cards}}",
+		"toQuestions": "To question practice"
+	}
+}

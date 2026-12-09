@@ -1,0 +1,190 @@
+{
+	"shared": {
+		"loading": "Loading the mock exam"
+	},
+	"start": {
+		"title": "Mock exam",
+		"historyLink": "Exam history",
+		"startButton": "Start exam",
+		"startNewButton": "Start new exam",
+		"category": {
+			"heading": "Category",
+			"title": "Category {level}",
+			"learning": "This is the category you are studying for.",
+			"detailA": "Basics of navigation only.",
+			"detailB": "All five subjects."
+		},
+		"timer": {
+			"heading": "Time",
+			"titles": {
+				"standard": "Standard",
+				"extended": "Extended",
+				"none": "No timer"
+			},
+			"noneDetail": "Work at your own pace, the clock does not run.",
+			"standardDetail": "{minutes, plural, one {# minute} other {# minutes}}, as in our simulation.",
+			"extendedDetail": "{minutes, plural, one {# minute} other {# minutes}}, double the time."
+		},
+		"rules": {
+			"heading": "Rules",
+			"questionsA": "{count, plural, one {# question} other {# questions}} on the basics of navigation.",
+			"time": "{minutes, plural, one {# minute} other {# minutes}}, unless you choose otherwise.",
+			"passA": "You pass with {percent}% correct, that is {needed} of {total}.",
+			"questionsB": "{total, plural, one {# question} other {# questions}}, {perSubject} from each of the {subjects} subjects, one subject at a time.",
+			"passB": "You pass a subject with {needed} of {total} correct, and the exam only if you pass every subject.",
+			"firstAidExempt": "You hold a driving licence, so we do not ask about first aid, just like in the real exam.",
+			"navigation": "You can go back to any question, flag it for later and submit the exam before the end.",
+			"simulationNote": "The real exam is oral, before a three-member examining board, and each subject is marked separately. There is no official list or number of questions, so this is our simulation."
+		},
+		"practiceHint": {
+			"recommended": "Recommended once your accuracy in practice goes above {percent}%.",
+			"reached": "Yours is {percent}%, you can start.",
+			"current": "It is {percent}% now."
+		},
+		"resume": {
+			"eyebrow": "EXAM IN PROGRESS · CATEGORY {level}",
+			"timeUpTitle": "Time is up",
+			"waitingTitle": "Your exam is waiting",
+			"answered": "Answered {answered} of {total}",
+			"timeLeft": "{time} left",
+			"viewResult": "View result",
+			"continue": "Continue exam",
+			"timeUpNote": "If you start over, this one is submitted and stays in your history.",
+			"discardNote": "If you start over, this exam is deleted."
+		},
+		"newExamDialog": {
+			"title": "Start a new exam?",
+			"description": "You have an exam in progress, {answered} of {total} answered. If you start over, that exam is deleted.",
+			"keep": "Keep the old exam",
+			"confirm": "Start new"
+		}
+	},
+	"runner": {
+		"backToStart": "Back to mock exam",
+		"missing": {
+			"title": "This exam does not exist",
+			"description": "An exam in progress is saved only in this browser. It may have been started on another device or replaced by a new exam."
+		},
+		"outdated": {
+			"title": "This exam can no longer be continued",
+			"description": "We have changed the questions in the meantime, so this exam is no longer complete. Give it up and start a new one.",
+			"discard": "Give up"
+		},
+		"topBar": {
+			"exit": "Leave the exam, your answers stay saved",
+			"flag": "Flag question for later"
+		},
+		"clock": {
+			"noLimit": "No timer",
+			"label": "Time left",
+			"minutesLeft": "{count, plural, =1 {One minute left.} other {# minutes left.}}"
+		},
+		"subjectHeader": {
+			"position": "SUBJECT {number} OF {count}",
+			"single": "ONE SUBJECT",
+			"question": "Question {number} of {count}"
+		},
+		"actionBar": {
+			"previous": "Previous",
+			"gridLabel": "Overview of all questions",
+			"grid": "Overview",
+			"submit": "Submit",
+			"next": "Next"
+		},
+		"grid": {
+			"title": "Overview",
+			"description": "Tap a number to open the question.",
+			"answered": "Answered",
+			"unanswered": "Unanswered",
+			"flagged": "Flagged",
+			"cellLabel": "Question {number}, {answered, select, yes {answered} other {unanswered}}{flagged, select, yes {, flagged} other {}}",
+			"submit": "Submit exam"
+		},
+		"submitDialog": {
+			"title": "Submit the exam?",
+			"answered": "{answered} of {total} answered.",
+			"unanswered": "{unanswered, plural, one {# question is} other {# questions are}} unanswered. An unanswered question counts as wrong.",
+			"flagged": "{flagged, plural, one {# question is flagged} other {# questions are flagged}}. An unanswered question counts as wrong.",
+			"unansweredAndFlagged": "{unanswered, plural, one {# question is} other {# questions are}} unanswered, and {flagged, plural, one {# question is flagged} other {# questions are flagged}}. An unanswered question counts as wrong.",
+			"final": "After you submit, answers can no longer be changed.",
+			"cancel": "Continue exam",
+			"confirm": "Submit exam"
+		}
+	},
+	"result": {
+		"running": {
+			"title": "This exam is still in progress",
+			"description": "You get the result once you submit the exam.",
+			"continue": "Continue exam"
+		},
+		"missing": {
+			"title": "This result does not exist",
+			"descriptionSignedIn": "A result from another device arrives once your progress syncs with your account.",
+			"descriptionSignedOut": "Results are saved only in this browser.",
+			"back": "Back to mock exam"
+		},
+		"actions": {
+			"reviewMistakes": "Review mistakes",
+			"reviewAll": "Review questions",
+			"practice": "Go to practice",
+			"newExam": "New exam",
+			"history": "Exam history"
+		},
+		"subjects": {
+			"heading": "By subject",
+			"allPassed": "All passed",
+			"failedCount": "Not passed: {failed} of {total}",
+			"requirementA": "{percent}% needed",
+			"requirementB": "{needed} of {total} needed",
+			"passed": "Passed",
+			"failed": "Not passed"
+		},
+		"simulationNote": "The real exam is oral, before a three-member examining board, and each subject is marked separately. There is no official list or number of questions, so this is our simulation.",
+		"verdict": {
+			"eyebrow": "MOCK EXAM REPORT · CATEGORY {level}",
+			"date": "{date} at {time}",
+			"dateWithDuration": "{date} at {time}, took {minutes} min",
+			"passed": "PASSED",
+			"failed": "NOT PASSED",
+			"correctAnswers": "correct answers",
+			"passedA": "You passed the mock exam. Run the simulation a few more times before the real exam.",
+			"passedB": "All subjects are passed. Run the simulation a few more times before the real exam.",
+			"failedA": "You need {percent}% correct to pass. Look at your mistakes and practise.",
+			"failedB": "To pass, you need to pass every subject. See which ones held you back.",
+			"timeUp": "Time is up."
+		},
+		"review": {
+			"back": "Result",
+			"title": "Exam review",
+			"tabsLabel": "What to show",
+			"mistakesTab": "Mistakes ({count})",
+			"allTab": "All questions ({count})",
+			"noMistakes": "No mistakes. Every question is correct.",
+			"questionNumber": "QUESTION {number}",
+			"status": {
+				"correct": "Correct",
+				"wrong": "Wrong",
+				"empty": "Unanswered"
+			}
+		}
+	},
+	"history": {
+		"back": "Mock exam",
+		"title": "Exam history",
+		"empty": "No mock exam submitted yet. Once you submit one, you see the date, the result by subject and your progress here.",
+		"firstExam": "Take your first exam",
+		"passedCount": "Passed {passed} of {total}.",
+		"savedAccount": "Also saved to your account.",
+		"savedBrowser": "Saved only in this browser.",
+		"passed": "Passed",
+		"failed": "Not passed",
+		"subjectsLabel": "By subject",
+		"subjectStatus": "{subject}, {passed, select, yes {passed} other {not passed}}:",
+		"trend": {
+			"heading": "Trend",
+			"range": "Last {count}, older on the left",
+			"percent": "{value}%",
+			"summary": "Accuracy from older to newer: {values}."
+		}
+	}
+}

@@ -1,0 +1,35 @@
+{
+	"course": "The boat is sailing on course 090° (towards the east).",
+	"rule": "Wind is named by the direction it blows from, current by the direction it flows to. The red arrow shows where it pushes you.",
+	"titles": {
+		"wind": "Wind",
+		"current": "Current"
+	},
+	"names": {
+		"wind": {
+			"N": "North wind",
+			"E": "East wind",
+			"S": "South wind",
+			"W": "West wind"
+		},
+		"current": {
+			"N": "Northward current",
+			"E": "Eastward current",
+			"S": "Southward current",
+			"W": "Westward current"
+		}
+	},
+	"origin": {
+		"wind": "It comes {from, select, N {from the north} E {from the east} S {from the south} other {from the west}} and blows {to, select, N {towards the north} E {towards the east} S {towards the south} other {towards the west}}.",
+		"current": "It flows {to, select, N {towards the north} E {towards the east} S {towards the south} other {towards the west}}."
+	},
+	"effect": {
+		"bow": "On the bow it slows you down.",
+		"stern": "On the stern it speeds you up.",
+		"side": "On the beam it sets you {to, select, N {towards the north} E {towards the east} S {towards the south} other {towards the west}}."
+	},
+	"nameLead": "{name}: ",
+	"panelLabel": "{name}. {origin} The boat is sailing east. {effect}",
+	"hiddenPanelLabel": "{kind, select, wind {Wind} other {Current}} and a boat sailing east",
+	"directionLabel": "Direction: {kind, select, wind {wind} other {current}}"
+}

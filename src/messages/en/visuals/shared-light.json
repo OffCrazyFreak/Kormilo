@@ -1,0 +1,41 @@
+{
+	"rhythmLabel": "Light rhythm {code}",
+	"rhythms": {
+		"fixed": "fixed light (F): shines without a break",
+		"flash": "flash (Fl, HHI Bl): light shorter than the dark",
+		"long-flash": "long flash (LFl, HHI DBl): a flash of at least 2 s",
+		"occulting": "occulting (Oc, HHI Pk): light longer than the dark",
+		"isophase": "isophase (Iso, HHI Izo): light and dark last equally long",
+		"quick": "quick flashes (Q, HHI K): 50 to 79 a minute",
+		"very-quick": "very quick flashes (VQ, HHI VK): 80 to 159 a minute",
+		"ultra-quick": "ultra quick flashes (UQ, HHI UK): 160 or more a minute",
+		"morse": "Morse code letter (Mo)",
+		"alternating": "alternating in several colours (Al)"
+	},
+	"colors": {
+		"white": "white",
+		"red": "red",
+		"green": "green",
+		"yellow": "yellow",
+		"blue": "blue"
+	},
+	"parts": {
+		"colorPair": "{first} and {second}",
+		"color": "colour: {colors} light",
+		"alternatingColor": "alternating {colors} light",
+		"groupPair": "{first} then {second}",
+		"groups": "groups of {groups} flashes",
+		"singleGroup": "{count} in a group",
+		"morseLetter": "letter {letter}",
+		"plusLongFlash": "then one long flash",
+		"invalidMorse": "A Morse symbol is written as one or two letters or digits, for example Mo(A).",
+		"invalidGroups": "A group has at most {flashes, plural, one {# flash} other {# flashes}}, and a light has at most {groups, plural, one {# group} other {# groups}}, for example Fl(2+1).",
+		"period": "period: the whole cycle lasts {value} s, then it repeats",
+		"height": "height: the light is {value} m above the sea",
+		"rangePair": "{first} to {second}",
+		"range": "range: {miles} M (M is a nautical mile)",
+		"rangeForColor": "{miles} M for {color}",
+		"rangeByColor": "range: {ranges} (M is a nautical mile)",
+		"unknown": "we do not recognise this part, check the notation"
+	}
+}

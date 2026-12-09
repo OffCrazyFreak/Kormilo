@@ -1,0 +1,15 @@
+{
+	"hazardRock": "rock",
+	"play": "Play",
+	"pause": "Stop",
+	"reset": "Back to start",
+	"quiz": {
+		"correct": "Correct.",
+		"incorrect": "Not quite. The correct answer is: {answer}.",
+		"next": "New question"
+	},
+	"frame": {
+		"error": "This view did not load. Refresh the page or continue with the lesson.",
+		"loading": "Loading view"
+	}
+}

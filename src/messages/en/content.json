@@ -1,0 +1,11 @@
+{
+	"continueCard": {
+		"eyebrow": "CONTINUE",
+		"beforeEverything": "First of all",
+		"read": "{percent}% read",
+		"newLesson": "New lesson, {minutes} min",
+		"resume": "Continue",
+		"start": "Start"
+	},
+	"exemptBadge": "Not taken if you have a driving licence"
+}
