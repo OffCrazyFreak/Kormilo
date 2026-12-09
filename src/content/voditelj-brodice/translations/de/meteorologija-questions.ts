@@ -984,7 +984,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Die Küstenfunkstellen (Rijeka, Split, Dubrovnik) senden den Wetterbericht auf ihren UKW-Kanälen zu den veröffentlichten Zeiten. Für die mittlere Adria wird er außerdem etwa alle zehn Minuten auf Kanal 67 wiederholt. Kanal 16 dient für Anrufe und Seenot, nicht für lange Nachrichten.",
+			"Die Küstenfunkstellen (Rijeka, Split, Dubrovnik) senden den Wetterbericht auf ihren UKW-Kanälen zu den veröffentlichten Zeiten. Für die mittlere Adria wird außerdem eine Bandansage laufend auf Kanal 67 wiederholt (ältere Lehrbücher nennen etwa alle zehn Minuten). Kanal 16 dient für Anrufe und Seenot, nicht für lange Nachrichten.",
 		difficulty: 2,
 		source: "original",
 	},
