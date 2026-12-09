@@ -17,7 +17,7 @@ export default function Breadcrumbs({ items }: IBreadcrumbsProps) {
 	const t = useTranslations("common");
 
 	return (
-		<nav aria-label={t("breadcrumbLabel")} className="-ml-1">
+		<nav aria-label={t("breadcrumbLabel")} className="-ml-1 mb-2">
 			<ol className="flex flex-wrap items-center text-[0.9rem]">
 				{items.map(({ label, link }, index) => (
 					<li key={label} className="flex min-w-0 items-center">
