@@ -1,7 +1,8 @@
-import { Link } from "@tanstack/react-router";
-import { ChevronDown, ChevronLeft } from "lucide-react";
+import { linkOptions } from "@tanstack/react-router";
+import { ChevronDown } from "lucide-react";
 import { useTranslations } from "use-intl";
 import AreaIcon from "@/components/custom/content/area-icon";
+import Breadcrumbs from "@/components/custom/layout/breadcrumbs";
 import PageShell from "@/components/custom/layout/page-shell";
 import type { IArea } from "@/content/types";
 import CheatSheet from "@/features/learn/components/cheat-sheet";
@@ -54,13 +55,12 @@ export default function AreaPage({ area }: IAreaPageProps) {
 
 	return (
 		<PageShell width="reading">
-			<Link
-				to="/ucenje"
-				className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-[0.9rem] font-medium text-ocean hover:text-primary dark:text-[#4cc2ff]"
-			>
-				<ChevronLeft className="size-4" aria-hidden="true" />
-				{t("title")}
-			</Link>
+			<Breadcrumbs
+				items={[
+					{ label: t("title"), link: linkOptions({ to: "/ucenje" }) },
+					{ label: area.title },
+				]}
+			/>
 
 			<div className="mt-3 flex items-start gap-4">
 				<span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-tint text-ocean dark:bg-accent dark:text-[#4cc2ff]">
