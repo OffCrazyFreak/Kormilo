@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useTranslations } from "use-intl";
-import course from "@/content/voditelj-brodice";
 import EmptySet from "@/features/practice/components/session/empty-set";
 import PracticeSet from "@/features/practice/components/session/practice-set";
 import { PRACTICE_MODE_INFO } from "@/features/practice/constants/practice-modes";
+import useCourse from "@/lib/content/course-context";
 import { getQuestions } from "@/lib/content/course-selectors";
 import randomSeed from "@/lib/content/random-seed";
 import { toStudyDay } from "@/lib/dates/study-day";
@@ -34,6 +34,8 @@ export default function FrozenPracticeSet({
 	exclusions,
 	onAgain,
 }: IFrozenPracticeSetProps) {
+	const course = useCourse();
+
 	const { progress, level } = useProgress();
 	const t = useTranslations("practice");
 

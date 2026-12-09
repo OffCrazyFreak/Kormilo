@@ -37,6 +37,7 @@ import oralQuestionCards from "./study-cards-oral-questions";
 import practicalCards from "./study-cards-practical";
 import radioCards from "./study-cards-radio";
 import topicCards from "./study-cards-topics";
+import { SUBJECT_LABELS } from "./subjects";
 
 const areaModules = [
 	{
@@ -91,6 +92,7 @@ const areaModules = [
 const course: ICourse = {
 	slug: "voditelj-brodice",
 	title: "Voditelj brodice",
+	subjectLabels: SUBJECT_LABELS,
 	introLessonSlug: lectureZero.slug,
 	areas: areaModules.map((module) => module.area),
 	lessons: [lectureZero, ...areaModules.flatMap((module) => module.lessons)],

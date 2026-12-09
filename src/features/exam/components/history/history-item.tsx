@@ -5,6 +5,7 @@ import {
 	storedSubjectScores,
 	totalQuestions,
 } from "@/features/exam/utils/stored-subject-scores";
+import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,7 @@ interface IHistoryItemProps {
 }
 
 export default function HistoryItem({ session }: IHistoryItemProps) {
+	const course = useCourse();
 	const finishedAt = session.finishedAt ?? session.startedAt;
 	const passed = session.passed === true;
 	const Icon = passed ? CircleCheck : CircleX;
@@ -60,32 +62,34 @@ export default function HistoryItem({ session }: IHistoryItemProps) {
 						aria-label={t("subjectsLabel")}
 						className="mt-2 flex flex-wrap gap-2"
 					>
-						{storedSubjectScores(session).map((subject) => (
-							<li
-								key={subject.subjectId}
-								title={subject.label}
-								className={cn(
-									"inline-flex items-center gap-1 rounded-[0.5rem] border px-2 py-1 font-mono text-[0.8rem] tabular-nums",
-									subject.passed
-										? "border-emerald-600/35 dark:border-emerald-500/40"
-										: "border-rose-600/45 bg-rose-50 dark:border-rose-500/50 dark:bg-rose-950/40",
-								)}
-							>
-								<span className="sr-only">
-									{t("subjectStatus", {
-										subject: subject.label,
-										passed: subject.passed ? "yes" : "no",
-									})}
-								</span>
-								{!subject.passed && (
-									<CircleX
-										className="size-3.5 text-rose-700 dark:text-rose-400"
-										aria-hidden="true"
-									/>
-								)}
-								{subject.correct}/{subject.total}
-							</li>
-						))}
+						{storedSubjectScores(session, course.subjectLabels).map(
+							(subject) => (
+								<li
+									key={subject.subjectId}
+									title={subject.label}
+									className={cn(
+										"inline-flex items-center gap-1 rounded-[0.5rem] border px-2 py-1 font-mono text-[0.8rem] tabular-nums",
+										subject.passed
+											? "border-emerald-600/35 dark:border-emerald-500/40"
+											: "border-rose-600/45 bg-rose-50 dark:border-rose-500/50 dark:bg-rose-950/40",
+									)}
+								>
+									<span className="sr-only">
+										{t("subjectStatus", {
+											subject: subject.label,
+											passed: subject.passed ? "yes" : "no",
+										})}
+									</span>
+									{!subject.passed && (
+										<CircleX
+											className="size-3.5 text-rose-700 dark:text-rose-400"
+											aria-hidden="true"
+										/>
+									)}
+									{subject.correct}/{subject.total}
+								</li>
+							),
+						)}
 					</ul>
 				</div>
 

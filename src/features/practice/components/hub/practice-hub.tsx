@@ -1,8 +1,7 @@
 import { getRouteApi } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
-import type { ExamLevel } from "@/content/course-types";
-import course from "@/content/voditelj-brodice";
+import type { ExamLevel, ICourse } from "@/content/course-types";
 import ModeCard from "@/features/practice/components/hub/mode-card";
 import ModeSheet from "@/features/practice/components/hub/mode-sheet";
 import OralExamCard from "@/features/practice/components/hub/oral-exam-card";
@@ -11,6 +10,7 @@ import {
 	HUB_MODES,
 	PRACTICE_MODE_INFO,
 } from "@/features/practice/constants/practice-modes";
+import useCourse from "@/lib/content/course-context";
 import { areaGroups } from "@/lib/content/question-groups";
 import { toStudyDay } from "@/lib/dates/study-day";
 import { ALL_DECKS, deckCards, deckStats } from "@/lib/practice/flashcard-deck";
@@ -25,6 +25,7 @@ import useProgress from "@/lib/progress/use-progress";
 
 // Area and mixed sets always have questions, so their chip says how big the pool is instead of a count to clear.
 function countLabel(
+	course: ICourse,
 	mode: PracticeMode,
 	count: number,
 	level: ExamLevel,
@@ -45,6 +46,8 @@ function isAlwaysOpen(mode: PracticeMode): boolean {
 }
 
 export default function PracticeHub() {
+	const course = useCourse();
+
 	const { progress, ready, level } = useProgress();
 	const t = useTranslations("practice");
 	const { sheet } = hubRoute.useSearch();
@@ -113,7 +116,7 @@ export default function PracticeHub() {
 								info={PRACTICE_MODE_INFO[mode]}
 								countLabel={
 									ready || isAlwaysOpen(mode)
-										? countLabel(mode, counts[mode], level, t)
+										? countLabel(course, mode, counts[mode], level, t)
 										: null
 								}
 								empty={empty}

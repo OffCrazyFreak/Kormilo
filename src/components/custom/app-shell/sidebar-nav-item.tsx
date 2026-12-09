@@ -5,6 +5,7 @@ import type { IAppNavItem } from "@/components/custom/app-shell/app-nav-items";
 import {
 	APP_NAV_SECTIONS,
 	activeNavLink,
+	type IAppNavLink,
 } from "@/components/custom/app-shell/app-nav-links";
 import useNavBadges from "@/components/custom/app-shell/use-nav-badges";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +22,8 @@ import {
 	SidebarMenuSubButton,
 	SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
+import useCourse from "@/lib/content/course-context";
+import useAreas from "@/lib/content/use-areas";
 
 // The global link colour would otherwise tint every row blue.
 const LINK_COLOR =
@@ -47,6 +50,24 @@ export default function SidebarNavItem({
 	const label = t(`nav.${labelKey}`);
 	const section = APP_NAV_SECTIONS[to];
 	const badgeFor = useNavBadges();
+	const course = useCourse();
+	const areas = useAreas();
+
+	function linkTitle(label: IAppNavLink["label"]): string {
+		if ("key" in label) {
+			return t(`practiceLinks.${label.key}`);
+		}
+
+		if ("area" in label) {
+			return (
+				areas.find((area) => area.slug === label.area)?.title ?? label.area
+			);
+		}
+
+		return (
+			course.lessons.find((lesson) => lesson.slug === label.lesson)?.title ?? ""
+		);
+	}
 
 	const active = current === to || current.startsWith(`${to}/`);
 
@@ -103,10 +124,7 @@ export default function SidebarNavItem({
 					<SidebarMenuSub>
 						{section.links.map((entry) => {
 							const badge = badgeFor(entry);
-							const entryLabel =
-								"key" in entry.label
-									? t(`practiceLinks.${entry.label.key}`)
-									: entry.label.title;
+							const entryLabel = linkTitle(entry.label);
 
 							return (
 								<SidebarMenuSubItem key={entry.matchKey}>

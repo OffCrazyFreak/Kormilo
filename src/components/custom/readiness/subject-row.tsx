@@ -1,8 +1,6 @@
 import { useTranslations } from "use-intl";
-import {
-	type ReadinessSubjectId,
-	SUBJECT_LABELS,
-} from "@/content/voditelj-brodice/subjects";
+import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
+import useCourse from "@/lib/content/course-context";
 import {
 	type ISubjectReadiness,
 	MIN_ANSWERS,
@@ -15,11 +13,11 @@ interface ISubjectRowProps {
 	weakest: boolean;
 }
 
-function subjectLabel(id: string): string {
-	return SUBJECT_LABELS[id as ReadinessSubjectId] ?? id;
-}
-
 export default function SubjectRow({ subject, weakest }: ISubjectRowProps) {
+	const course = useCourse();
+	const subjectLabel = (id: string) =>
+		course.subjectLabels[id as ReadinessSubjectId] ?? id;
+
 	const t = useTranslations("readiness");
 	const measured =
 		subject.label !== "premalo-podataka" && subject.accuracy !== null;

@@ -3,7 +3,6 @@ import type { IQuestion } from "@/content/types";
 import {
 	A_SUBJECT_ID,
 	type ReadinessSubjectId,
-	SUBJECT_LABELS,
 } from "@/content/voditelj-brodice/subjects";
 import { getQuestions, subjectOfArea } from "@/lib/content/course-selectors";
 
@@ -38,7 +37,7 @@ export function examBlocks(
 	return [...bySubject].map(([subjectId, questions]) => {
 		const block = {
 			subjectId,
-			label: SUBJECT_LABELS[subjectId],
+			label: course.subjectLabels[subjectId],
 			questions,
 			startIndex,
 		};

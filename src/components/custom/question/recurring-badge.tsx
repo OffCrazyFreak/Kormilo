@@ -1,6 +1,6 @@
 import { Repeat } from "lucide-react";
 import { useTranslations } from "use-intl";
-import course from "@/content/voditelj-brodice";
+import useCourse from "@/lib/content/course-context";
 import { isRecurring } from "@/lib/content/recurring";
 
 interface IRecurringBadgeProps {
@@ -10,6 +10,8 @@ interface IRecurringBadgeProps {
 
 /** Marks what the examiners ask at (nearly) every exam; shows nothing for other items. */
 export default function RecurringBadge({ itemId }: IRecurringBadgeProps) {
+	const course = useCourse();
+
 	const t = useTranslations("question");
 
 	if (!isRecurring(course, itemId)) {

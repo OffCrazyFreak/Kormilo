@@ -5,8 +5,7 @@ import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import { RadioGroup } from "@/components/ui/radio-group";
-import type { ExamLevel } from "@/content/course-types";
-import course from "@/content/voditelj-brodice";
+import type { ExamLevel, ICourse } from "@/content/course-types";
 import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
 import ChoiceCard from "@/features/exam/components/start/choice-card";
 import ExamRules from "@/features/exam/components/start/exam-rules";
@@ -20,6 +19,7 @@ import {
 } from "@/features/exam/utils/exam-timer";
 import { isExpired, submitIfExpired } from "@/features/exam/utils/submit-exam";
 import { track } from "@/lib/analytics/track";
+import useCourse from "@/lib/content/course-context";
 import { questionsForExam } from "@/lib/content/exam-questions";
 import randomSeed from "@/lib/content/random-seed";
 import { startExamSession } from "@/lib/progress/exam-session-actions";
@@ -37,6 +37,7 @@ const LEVELS: ExamLevel[] = ["A", "B"];
 const TIMER_CHOICES: TimerChoice[] = ["standard", "extended", "none"];
 
 function timerDetail(
+	course: ICourse,
 	level: ExamLevel,
 	choice: TimerChoice,
 	t: ReturnType<typeof useTranslations<"exam.start">>,
@@ -53,6 +54,8 @@ function timerDetail(
 }
 
 export default function ExamStartPage() {
+	const course = useCourse();
+
 	const navigate = useNavigate();
 	const t = useTranslations("exam.start");
 	const { progress, ready, level: learnerLevel, update } = useProgress();
@@ -207,7 +210,7 @@ export default function ExamStartPage() {
 												: (timerMinutes(course, level, choice) ?? "")
 										}
 										title={t(`timer.titles.${choice}`)}
-										detail={timerDetail(level, choice, t)}
+										detail={timerDetail(course, level, choice, t)}
 									/>
 								))}
 							</RadioGroup>
