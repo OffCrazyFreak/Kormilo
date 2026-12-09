@@ -3,27 +3,8 @@
 // `--report` lists what is missing without failing; by default only a language that is live (ENABLED_LOCALES) must be complete.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { LOCALES, loadModules, ROOT } from "./lib-load-content.mjs";
+import { LOCALES, loadModules, ROOT, TEXT_KEYS } from "./lib-load-content.mjs";
 
-const TEXT_KEYS = new Set([
-	"title",
-	"summary",
-	"markdown",
-	"caption",
-	"columns",
-	"rows",
-	"items",
-	"cheatSheet",
-	"prompt",
-	"text",
-	"explanation",
-	"ruleRef",
-	"answer",
-	"correction",
-	"ref",
-	"when",
-	"name",
-]);
 // A translation that is the same as its Croatian text is only suspicious above this length.
 const SAME_TEXT_LENGTH = 40;
 
