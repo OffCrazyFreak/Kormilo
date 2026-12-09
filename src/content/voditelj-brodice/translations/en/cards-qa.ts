@@ -382,7 +382,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"The coast radio stations Rijeka radio (channels 24, 04, 20 at 05:35, 14:35 and 19:35), Split radio (channels 07, 21, 81, 23 at 05:45, 12:45, 19:45) and Dubrovnik radio (channels 04, 07 at 06:25, 13:20, 21:20) broadcast meteorological and navigational reports and warnings, and this information can also be obtained at the harbour master's offices (lučke kapetanije) at any time.",
 		correction:
-			"Today the coast stations broadcast the forecast (in UTC): Rijeka radio 05:30, 12:30, 19:30 and 00:30, Split radio 05:45, 12:45, 19:45 and 00:45, Dubrovnik radio 06:20, 13:20, 20:20 and 01:20.",
+			"Today the coast stations broadcast the forecast (in UTC): Rijeka radio 05:30, 12:30, 19:30 and 00:30, Split radio 05:45, 12:45, 19:45 and 00:45, Dubrovnik radio 06:20, 13:20, 20:20 and 01:20. Split radio broadcasts on channels 07, 21, 23, 28, 81 and 84.",
 		ref: "III.5.4",
 		source: "qa-doc",
 	},
@@ -436,7 +436,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Maritime Rescue and Coordination Centre (MRCC). In the Republic of Croatia the MRCC is located in Rijeka. It is the national centre for coordinating search and rescue at sea, with the following tasks:\n- to coordinate search and rescue operations in the area of responsibility of the search and rescue service of the Republic of Croatia outside the internal sea waters and the territorial sea of the Republic of Croatia\n- to coordinate search and rescue operations directly with the national search and rescue coordination centres of other states\n- to call rescue units of other states for help\n- to allow rescue units of other states to enter the territorial sea and internal sea waters of the Republic of Croatia for rescue purposes, after obtaining approval for such action from the responsible person of the Ministry of the Interior of the Republic of Croatia\n- to approve (on the basis of a request from the national search and rescue coordination centre of another state and after obtaining approval for such action from the responsible person of the Ministry of the Interior of the Republic of Croatia) the departure of rescue units of the search and rescue service of the Republic of Croatia to help the units of another state\n- to report to other ministries and state services and to request the help of rescue units and other services under the competence of those ministries and state services\n- to call for help units in private ownership with whose owners appropriate contracts have been concluded\n- to cooperate with and assist the aeronautical search and rescue coordination centre and other state services\n- to prepare and carry out training and exercises in search and rescue, independently, in cooperation with sub-centres and in cooperation with the national search and rescue coordination centres of other states\n- to run the ship reporting service (Ship Reporting System).\n- to send reports and warnings to ships under way in line with internationally accepted principles and instructions\n- to inform the public about the details of individual operations, unless this duty is taken over by the headquarters of the search and rescue service\n- to give expert help to other services and activities whose work directly affects the level of safety of navigation, provided it does not in any way hinder the other tasks of the national search and rescue coordination centre\n- All participants in navigation should report all dangers and pollution they notice, with the exact position, to the service as soon as possible, by telephone on 195 and on VHF 16, and wait for instructions on how to proceed.",
 		correction:
-			"Today you call MRCC Rijeka on 195, as well as 112 and VHF channel 16.",
+			"You call MRCC Rijeka on 195, as well as 112 and VHF channel 16 (the older number 9155 is no longer valid).",
 		ref: "IV.4",
 		source: "qa-doc",
 	},
@@ -449,7 +449,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"The distress signals are: firing a red rocket or parachute rockets, lighting a flare, firing guns at intervals of 1 minute, the signal S.O.S. by sound or light, smoke, fire, waving the arms from a position by the body to the horizontal, continuous sounding or whistling.\nBy radio on VHF 16: MAYDAY is the signal of DISTRESS when human lives are in danger; PAN-PAN (URGENCY) when the safety of a ship and of persons is in danger; SECURITE (SAFETY) when the safety of navigation is in danger.",
 		correction:
-			"Crossed oars are not on the international list of distress signals (COLREG, Annex IV).",
+			"Crossed oars are not on the international list of distress signals (COLREG, Annex IV), so they are left out of the answer.",
 		ref: "IV.5",
 		source: "qa-doc",
 	},
