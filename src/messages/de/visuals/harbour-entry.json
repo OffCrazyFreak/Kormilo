@@ -1,0 +1,44 @@
+{
+	"pickerLabel": "Beispiel",
+	"play": "Starten",
+	"replay": "Wiederholen",
+	"legend": "Die gestrichelte Linie ist der Weg. Oranger Kreis: das ausweichpflichtige Fahrzeug.",
+	"rules": {
+		"title": "Prüfe der Reihe nach",
+		"size": "Du bist bis 20 m lang und ein größeres Fahrzeug ist beteiligt? Du weichst aus, auch wenn du ausläufst (Art. 46 Abs. 1).",
+		"direction": "Sonst darf das einlaufende Fahrzeug das auslaufende nicht behindern (Art. 46 Abs. 2).",
+		"source": "Beide Regeln stammen aus dem Pravilnik o sigurnosti pomorske plovidbe (Verordnung über die Sicherheit der Seeschifffahrt), nicht aus der KVR (COLREG)."
+	},
+	"scene": {
+		"hiddenLabel": "Hafeneinfahrt mit einem Halbkreis von 1 NM und zwei Fahrzeugen in der Nähe der Einfahrt.",
+		"label": "Hafeneinfahrt mit einem Halbkreis von 1 NM. {title}. {explanation} Die Regel stammt aus dem kroatischen Recht, nicht aus der KVR.",
+		"source": "Kroatische Vorschrift (NN 52/25, Art. 46), nicht KVR",
+		"harbour": "Hafen",
+		"entrance": "Einfahrt",
+		"radius": "1 NM"
+	},
+	"roles": {
+		"giveWay": "weicht aus",
+		"standOn": "Vorrang"
+	},
+	"vessels": {
+		"boat": "Boot 8 m",
+		"ship": "Großschiff",
+		"boatA": "Boot A 8 m",
+		"boatB": "Boot B 8 m"
+	},
+	"scenarios": {
+		"larger-vessel": {
+			"button": "Größeres Fahrzeug",
+			"title": "Boot bis 20 m und ein größeres Fahrzeug",
+			"explanation": "Dein Boot mit 8 m läuft aus dem Hafen aus, während eine große Fähre einläuft. In der Nähe der Einfahrt weichst du dem größeren Fahrzeug aus, obwohl du ausläufst. Dasselbe gilt, wenn du einläufst und es ausläuft.",
+			"rule": "Art. 46 Abs. 1: Bis 20 m weichst du im Hafen und im Halbkreis von 1 NM um die Einfahrt einem größeren Fahrzeug aus."
+		},
+		"both-small": {
+			"button": "Zwei Boote",
+			"title": "Zwei Boote mit je 8 m",
+			"explanation": "Keines ist größer, also gilt die Größenregel nicht. Das Boot, das ausläuft, hat Vorrang, und das einlaufende darf es nicht behindern: Es wartet seitlich ab.",
+			"rule": "Art. 46 Abs. 2: Einlaufende Fahrzeuge dürfen auslaufende nicht behindern."
+		}
+	}
+}

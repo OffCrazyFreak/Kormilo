@@ -1,0 +1,192 @@
+{
+	"free": "100 % kostenlos",
+	"cta": {
+		"start": "Kostenlos starten",
+		"continue": "Weiter",
+		"signIn": "Mit Google anmelden",
+		"freeNote": "Ohne Registrierung. Dein Fortschritt bleibt in deinem Browser, bis du dich anmeldest."
+	},
+	"hero": {
+		"eyebrow": "SKIPPER / DEIN SOMMER AUF DEM MEER",
+		"title": "Segle ruhig los,<br></br><accent>komm bereit</accent> im Hafen an.",
+		"description": "eInstruktor führt dich durch die ganze Prüfung zum Skipper (voditelj brodice), ruhig und klar, vom hellen Morgen bis zur Sternennacht. Während die Sonne über den Himmel zieht, wird dir der Lernstoff immer klarer."
+	},
+	"intro": {
+		"title": "Der Schein ist kein Stück Papier. Es ist der Sommer, in dem du<accent> ein Boot steuerst</accent>.",
+		"description": "Für den Skipper brauchst du kein Talent, nur ein bisschen Ordnung. Wir teilen den Lernstoff in kleine Teile, üben deine schwachen Stellen und simulieren die echte Prüfung. Der Rest ist Genuss auf dem Meer."
+	},
+	"categories": {
+		"title": "Zwei Kategorien, ein Meer",
+		"minAge": "ab {age, plural, one {# Jahr} other {# Jahren}}",
+		"footnote": "Nach dem Pravilnik o brodicama i jahtama (Verordnung über Boote und Yachten). Die Vorschriften können sich ändern. Zuletzt geprüft: {date}",
+		"a": {
+			"title": "Kategorie A",
+			"summary": "Grundstufe, kleines Boot nahe der Küste",
+			"detail": "Ab 15 Jahren. Boot (brodica) für den persönlichen Gebrauch bis 7 m und bis 15 kW, bis 6 NM von der Küste. Genug für einen ruhigen Sommer in Hafennähe."
+		},
+		"b": {
+			"title": "Kategorie B",
+			"summary": "Die übliche Wahl, deckt A ab und gibt viel mehr Freiheit",
+			"detail": "Ab 16 Jahren. Boote (brodice) bis 15 m und Yachten (jahte) bis 18 m für den persönlichen Gebrauch, bis 12 NM von der Küste. Einen Motor mit mehr als 15 kW erst ab 18 Jahren. Deckt alles aus Kategorie A ab und ist für die meisten Menschen die richtige Wahl."
+		}
+	},
+	"procedure": {
+		"title": "Acht Schritte bis zum Meer",
+		"weAreHere": "HIER SIND WIR",
+		"steps": {
+			"category": {
+				"title": "Kategorie wählen",
+				"detail": "A oder B, je nach Alter und Plänen."
+			},
+			"study": {
+				"title": "Lernen",
+				"detail": "Hier kommt eInstruktor ins Spiel. Fang gleich an, solange der Rest noch wartet."
+			},
+			"office": {
+				"title": "Wähle, wo du die Prüfung machst",
+				"detail": "Das Ministerium in Zagreb oder ein Hafenkapitanat (lučka kapetanija) an der Küste."
+			},
+			"date": {
+				"title": "Melde dich für einen Termin",
+				"detail": "Frag per E-Mail nach einem Prüfungstermin. Die Termine sind nicht in allen Städten gleich."
+			},
+			"documents": {
+				"title": "Unterlagen vorbereiten",
+				"detail": "Antrag, Kopie des Personalausweises, zwei Fotos 3 x 3,5 cm und eine Kopie des Führerscheins, falls du einen hast."
+			},
+			"fee": {
+				"title": "Gebühr einzahlen",
+				"detail": "Die Zahlungsdaten hängen von dem Amt ab, bei dem du die Prüfung machst."
+			},
+			"exam": {
+				"title": "Zur Prüfung gehen",
+				"detail": "Mündlich, vor einer dreiköpfigen Kommission. Eine Fahrt mit dem Boot gibt es nicht."
+			},
+			"result": {
+				"title": "Ergebnis und Durchsicht",
+				"detail": "Das Ergebnis kennst du sofort. Wenn du nicht bestehst, meldest du dich für einen neuen Termin an."
+			}
+		}
+	},
+	"areas": {
+		"title": "Was du alles wissen musst",
+		"count": "{count, plural, one {# Bereich} other {# Bereiche}} Lernstoff, 5 Prüfungsfächer für B"
+	},
+	"pillars": {
+		"title": "So führt dich eInstruktor",
+		"learn": {
+			"name": "Lernen",
+			"tagline": "Kurze visuelle Lektionen",
+			"detail": "Der Lernstoff in kleine, klare Teile zerlegt. Keine Textwand."
+		},
+		"practice": {
+			"name": "Übung",
+			"tagline": "Fragen nach Bereichen",
+			"detail": "Du übst nach Themen und mit mündlichen Karten, und der Fokus liegt auf deinen schwachen Stellen und auf Themen, die regelmäßig gefragt werden."
+		},
+		"exam": {
+			"name": "Prüfung",
+			"tagline": "Probeprüfung nach Fächern",
+			"detail": "Ohne sofort sichtbare Antworten, mit Ergebnis pro Fach und Durchsicht deiner Fehler."
+		}
+	},
+	"readiness": {
+		"eyebrow": "PRÜFUNGSREIFE",
+		"title": "Prüfungsreife",
+		"description": "Der Tacho der Prüfungsreife steigt, wenn du Bereiche meisterst. Er steigt, wenn du Bereiche meisterst, und die App holt dich zu den Themen zurück, bei denen du Fehler machst.",
+		"gaugeLabel": "PRÜFUNGSREIFE",
+		"gaugeValue": "{value} %",
+		"gaugeAria": "Prüfungsreife {value} Prozent",
+		"badges": {
+			"introDone": {
+				"name": "Einführung geschafft",
+				"detail": "Erste gemeisterte Lektion."
+			},
+			"firstMockExam": {
+				"name": "Erste Probeprüfung",
+				"detail": "Die erste Simulation ist abgegeben."
+			},
+			"allAreas": {
+				"name": "Alle Bereiche",
+				"detail": "Alle Bereiche des Lernstoffs sind für dich geöffnet."
+			}
+		}
+	},
+	"pricing": {
+		"title": "Alles ist kostenlos. Für immer.",
+		"description": "Die ganze App funktioniert ohne Registrierung. Mit der Anmeldung über Google speicherst du Fortschritt und schwache Themen auf allen Geräten, mit einem Klick und ohne Passwort.",
+		"noAds": "keine Werbung und keine Zahlungen",
+		"footnote": "Die Beträge sind ungefähre Werte und können sich ändern, besonders wenn die angekündigten neuen Regeln kommen. Zuletzt geprüft: {date}",
+		"approximate": "ca. {amount} EUR",
+		"approximateRange": "ca. {from} bis {to} EUR",
+		"costs": {
+			"examA": {
+				"label": "Prüfung A",
+				"note": "ungefähr"
+			},
+			"examB": {
+				"label": "Prüfung B",
+				"note": "ungefähr"
+			},
+			"course": {
+				"label": "Kurs (nicht verpflichtend)",
+				"note": "wenn du keine Erfahrung hast"
+			}
+		},
+		"harbours": {
+			"zagreb": "Zagreb / Ministerium",
+			"pula": "Pula",
+			"rijeka": "Rijeka",
+			"senj": "Senj",
+			"zadar": "Zadar",
+			"sibenik": "Šibenik",
+			"split": "Split",
+			"ploce": "Ploče",
+			"dubrovnik": "Dubrovnik"
+		}
+	},
+	"pwa": {
+		"title": "Die App immer griffbereit",
+		"perks": {
+			"home": {
+				"title": "Mit einem Tippen geöffnet",
+				"description": "Sie hat ein eigenes Symbol auf dem Startbildschirm und öffnet sich im Vollbild, ohne Adressleiste."
+			},
+			"offline": {
+				"title": "Funktioniert auch ohne Empfang",
+				"description": "Lektionen, Übung und Probeprüfung funktionieren auch ohne Internet. Anmeldung und Synchronisierung warten, bis du wieder online bist."
+			}
+		},
+		"mobileScreenshotAlt": "eInstruktor auf dem Smartphone",
+		"desktopScreenshotAlt": "eInstruktor auf dem Computer"
+	},
+	"quote": {
+		"text": "„Ein sicherer Hafen beginnt mit guter Vorbereitung.“",
+		"source": "ADRIATISCHE WEISHEIT"
+	},
+	"faq": {
+		"title": "Häufige Fragen",
+		"items": {
+			"languages": {
+				"question": "Kann ich die Prüfung auf Englisch oder Deutsch ablegen?",
+				"answer": "Das hängt vom Amt und vom Termin ab, besprich es also vorher, wenn du dich für einen Termin meldest."
+			},
+			"dates": {
+				"question": "Wann sind die Prüfungen?",
+				"answer": "Die Termine legt das Amt fest, bei dem du die Prüfung machst, und sie sind nicht in allen Städten gleich. Das Amt teilt dir Ort und Zeit vorher mit."
+			},
+			"duration": {
+				"question": "Wie lange dauert die Vorbereitung?",
+				"answer": "Das hängt von deinem Tempo und deinem Vorwissen ab. Der Lernstoff ist in kurze Lektionen geteilt, also lernst du Schritt für Schritt."
+			},
+			"free": {
+				"question": "Ist es wirklich kostenlos?",
+				"answer": "Ja. Die ganze App ist zu 100 % kostenlos, ohne versteckte Kosten."
+			}
+		}
+	},
+	"finalCta": {
+		"title": "Das Meer ruft dich. <accent>Dein Sommer beginnt.</accent>",
+		"description": "Fang heute Abend an, ohne Registrierung, und lerne in deinem Tempo."
+	}
+}

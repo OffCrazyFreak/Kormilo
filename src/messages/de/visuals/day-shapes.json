@@ -1,0 +1,63 @@
+{
+	"shapes": {
+		"ball": "Ball",
+		"cone-up": "Kegel, Spitze oben",
+		"cone-down": "Kegel, Spitze unten",
+		"diamond": "Rhombus",
+		"hourglass": "zwei Kegel Spitze an Spitze",
+		"cylinder": "Zylinder"
+	},
+	"states": {
+		"anchored": {
+			"name": "Fahrzeug vor Anker",
+			"note": "Ein schwarzer Ball im vorderen Teil des Fahrzeugs, wo er am besten zu sehen ist."
+		},
+		"not-under-command": {
+			"name": "Manövrierunfähig",
+			"note": "Zwei Bälle senkrecht übereinander, wie die zwei roten Lichter bei Nacht."
+		},
+		"aground": {
+			"name": "Fahrzeug auf Grund",
+			"note": "Drei Bälle senkrecht übereinander."
+		},
+		"restricted-manoeuvrability": {
+			"name": "Manövrierbehindert",
+			"note": "Ball, Rhombus (zwei Kegel Basis an Basis), Ball. Bei Nacht rot, weiß, rot."
+		},
+		"constrained-by-draught": {
+			"name": "Tiefgangbehindert",
+			"note": "Ein Zylinder."
+		},
+		"fishing": {
+			"name": "Fischendes Fahrzeug",
+			"note": "Zwei Kegel, Spitze an Spitze. Ein Fahrzeug unter 20 m darf stattdessen einen Korb zeigen."
+		},
+		"motor-sailing": {
+			"name": "Segelfahrzeug mit Maschine",
+			"note": "Kegel mit der Spitze nach unten, im Bug. Nach den Regeln ist das ein Maschinenfahrzeug."
+		},
+		"towing": {
+			"name": "Schlepper, Anhang über 200 m",
+			"note": "Rhombus (zwei Kegel Basis an Basis), am Schlepper und am geschleppten Objekt."
+		}
+	},
+	"hiddenMastLabel": "Signalkörper am Mast",
+	"quizMastLabel": "Signalkörper: {shapes}",
+	"stateMastLabel": "{name}: {shapes}",
+	"quizPrompt": "Was zeigt ein Fahrzeug mit diesem Signalkörper an?",
+	"stateGroup": "Zustand des Fahrzeugs",
+	"explanation": "Signalkörper sind schwarz und werden tagsüber gezeigt, wenn man Lichter nicht sieht.",
+	"builder": {
+		"mastLabel": "An der Leine: {shapes}",
+		"nothing": "nichts",
+		"prompt": "Setze den Signalkörper zusammen: <b>{name}</b>",
+		"add": "Hinzufügen: {shape}",
+		"undo": "Letzten entfernen",
+		"clear": "Leeren",
+		"check": "Prüfen",
+		"correct": "Richtig.",
+		"incorrect": "Noch nicht.",
+		"hint": "Achte auf die Reihenfolge von oben nach unten und auf die Anzahl der Körper.",
+		"next": "Nächster Signalkörper"
+	}
+}

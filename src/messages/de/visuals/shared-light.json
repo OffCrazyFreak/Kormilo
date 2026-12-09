@@ -1,0 +1,41 @@
+{
+	"rhythmLabel": "Kennung des Lichts {code}",
+	"rhythms": {
+		"fixed": "Festfeuer (F): leuchtet ohne Unterbrechung",
+		"flash": "Blitz (Fl, HHI Bl): Licht kürzer als die Dunkelheit",
+		"long-flash": "Blink (LFl, HHI DBl): ein Blitz von mindestens 2 s",
+		"occulting": "Unterbrochenes Feuer (Oc, HHI Pk): Licht länger als die Dunkelheit",
+		"isophase": "Gleichtaktfeuer (Iso, HHI Izo): Licht und Dunkelheit dauern gleich lang",
+		"quick": "Funkelfeuer (Q, HHI K): 50 bis 79 pro Minute",
+		"very-quick": "Sehr schnelles Funkelfeuer (VQ, HHI VK): 80 bis 159 pro Minute",
+		"ultra-quick": "Ultraschnelles Funkelfeuer (UQ, HHI UK): 160 und mehr pro Minute",
+		"morse": "Morsebuchstabe (Mo)",
+		"alternating": "wechselnd in mehreren Farben (Al)"
+	},
+	"colors": {
+		"white": "weiß",
+		"red": "rot",
+		"green": "grün",
+		"yellow": "gelb",
+		"blue": "blau"
+	},
+	"parts": {
+		"colorPair": "{first} und {second}",
+		"color": "Lichtfarbe: {colors}",
+		"alternatingColor": "Lichtfarbe wechselnd: {colors}",
+		"groupPair": "{first}, dann {second}",
+		"groups": "Gruppen von {groups} Blitzen",
+		"singleGroup": "{count} in einer Gruppe",
+		"morseLetter": "Buchstabe {letter}",
+		"plusLongFlash": "dann ein langer Blitz",
+		"invalidMorse": "Ein Morsezeichen wird als ein oder zwei Buchstaben oder Ziffern geschrieben, zum Beispiel Mo(A).",
+		"invalidGroups": "Eine Gruppe hat höchstens {flashes, plural, one {# Blitz} other {# Blitze}}, und ein Licht hat höchstens {groups, plural, one {# Gruppe} other {# Gruppen}}, zum Beispiel Fl(2+1).",
+		"period": "Wiederkehr: der ganze Zyklus dauert {value} s, dann wiederholt er sich",
+		"height": "Feuerhöhe: das Licht liegt {value} m über dem Meer",
+		"rangePair": "{first} bis {second}",
+		"range": "Tragweite: {miles} sm (sm ist die Seemeile)",
+		"rangeForColor": "{miles} sm für {color}",
+		"rangeByColor": "Tragweite: {ranges} (sm ist die Seemeile)",
+		"unknown": "diesen Teil erkennen wir nicht, prüfe die Schreibweise"
+	}
+}

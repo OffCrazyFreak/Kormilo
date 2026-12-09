@@ -1,0 +1,42 @@
+{
+	"close": "Schließen",
+	"action": {
+		"desktop": "App installieren",
+		"mobile": "Zum Home-Bildschirm hinzufügen"
+	},
+	"pitch": {
+		"desktop": "Installiere eInstruktor für schnelleren Zugriff.",
+		"mobile": "Füge eInstruktor zum Home-Bildschirm hinzu, für schnelleren Zugriff."
+	},
+	"unsupported": {
+		"title": "Dieser Browser unterstützt die Installation nicht",
+		"text": "Öffne eInstruktor in einem anderen Browser, z. B. Google Chrome, um die App auf deinem Gerät hinzuzufügen."
+	},
+	"perk": {
+		"title": "Als App installieren",
+		"text": {
+			"desktop": "Ohne Download aus einem App-Store: Installiere eInstruktor direkt aus dem Browser.",
+			"mobile": "Ohne Download aus einem App-Store: Füge eInstruktor direkt aus dem Browser zum Home-Bildschirm hinzu."
+		}
+	},
+	"sheetDescription": {
+		"desktop": "Installiere eInstruktor in ein paar Schritten auf deinem Computer.",
+		"mobile": "Füge eInstruktor in ein paar Schritten zum Home-Bildschirm hinzu."
+	},
+	"steps": {
+		"confirmAdd": "Bestätige mit <b>Hinzufügen</b>.",
+		"confirmInstall": "Bestätige mit <b>Installieren</b>.",
+		"iosShare": "Tippe neben der Adressleiste auf <more></more>, dann auf <share></share> <b>Teilen</b>. Auf älteren iPhones ist <b>Teilen</b> gleich in der Symbolleiste.",
+		"iosAdd": "Scrolle im Menü nach unten und wähle <add></add> <b>Zum Home-Bildschirm</b>.",
+		"macFileMenu": "Öffne das Menü <b>Ablage</b> in der Menüleiste oben am Bildschirm.",
+		"macDock": "Wähle <dock></dock> <b>Zum Dock hinzufügen</b>.",
+		"androidMenu": "Tippe auf <menu></menu> für das Browsermenü.",
+		"androidInstall": "Wähle <download></download> <b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b>, je nach Browser.",
+		"desktopAddressBar": "Klicke auf der rechten Seite der Adressleiste auf <monitor></monitor>.",
+		"desktopMenu": "Wenn dieses Symbol fehlt, öffne das Menü <menu></menu>, dann <b>Speichern und teilen</b> › <b>Seite als App installieren</b>."
+	},
+	"update": {
+		"message": "Eine neue Version der App eInstruktor ist verfügbar.",
+		"action": "Aktualisieren"
+	}
+}

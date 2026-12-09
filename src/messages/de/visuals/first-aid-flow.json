@@ -1,0 +1,58 @@
+{
+	"diagramHiddenLabel": "Diagramm: Die Person reagiert nicht. Die erste Frage ist, ob sie reagiert, die zweite, ob sie normal atmet, und jede Antwort führt zu genau einem Schlussschritt.",
+	"diagramLabel": "Erste-Hilfe-Diagramm: Reagiert die Person, 112 anrufen und Atmung prüfen, dann stabile Seitenlage oder Wiederbelebung.",
+	"nodes": {
+		"start": "Ist der Ort sicher? Sprich laut an\nund rüttle sanft an den Schultern.",
+		"responds": "Reagiert?",
+		"end-responds": "Reagiert",
+		"call": "Ruf 112 an (auf See 195). Kopf nach\nhinten, Kinn anheben, höchstens 10 s\nschauen, hören, fühlen.",
+		"breathes": "Atmet normal?",
+		"end-recovery": "Stabile\nSeitenlage",
+		"end-cpr": "Wiederbelebung\n30 : 2"
+	},
+	"yes": "Ja",
+	"no": "Nein",
+	"back": "Zurück",
+	"restart": "Von vorn",
+	"questions": {
+		"check-response": "Reagiert die Person auf Ansprechen und Rütteln?",
+		"check-breathing": "Atmet die Person normal?"
+	},
+	"casualtyGroup": "Wo sich die Person befindet",
+	"casualties": {
+		"adult": "An Land",
+		"drowned": "Aus dem Wasser geholt"
+	},
+	"cards": {
+		"check-response": {
+			"title": "Person prüfen",
+			"safety": "Prüfe, ob der Ort sicher ist.",
+			"shout": "Sprich die Person laut an und rüttle sanft an ihren Schultern."
+		},
+		"responds": {
+			"title": "Die Person reagiert",
+			"scope": "Dieser Ablauf gilt für eine Person, die nicht reagiert.",
+			"notNeeded": "Diese Person reagiert, deshalb brauchst du ihn nicht."
+		},
+		"check-breathing": {
+			"title": "Hilfe rufen und Atmung prüfen",
+			"call": "Ruf sofort 112 an (auf See 195) oder lass jemand anderen anrufen.",
+			"airway": "Neige der Person den Kopf nach hinten und hebe ihr Kinn an.",
+			"look": "Schau, hör und fühl höchstens 10 Sekunden lang, ob die Person normal atmet."
+		},
+		"recovery": {
+			"title": "Stabile Seitenlage",
+			"turn": "Dreh die Person in die stabile Seitenlage und beobachte sie ständig.",
+			"monitor": "Wenn sie nicht mehr normal atmet, beginne sofort mit der Wiederbelebung."
+		},
+		"cpr": {
+			"title": "Wiederbelebung einer erwachsenen Person",
+			"hands": "Hände auf die Mitte der Brust, Ellbogen gestreckt.",
+			"compressions": "30 Herzdruckmassagen, schnell und kräftig (etwa 100 bis 120 pro Minute, 5 bis 6 cm tief).",
+			"breaths": "2 Beatmungen von Mund zu Mund.",
+			"repeat": "Wiederhole 30 : 2, bis Hilfe eintrifft oder die Person wieder atmet."
+		}
+	},
+	"drowningFirst": "Einer Person, die aus dem Wasser geholt wurde, gibst du zuerst 5 Beatmungen, dann machst du mit 30 : 2 weiter.",
+	"aedNote": "Ist ein AED (automatisierter externer Defibrillator) in der Nähe, schalte ihn ein und folge den Sprachanweisungen."
+}

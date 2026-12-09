@@ -1,0 +1,28 @@
+{
+	"drawingLabel": "Seitenschnitt des Motorraums mit einem Benzinmotor und dem Bootsboden.",
+	"stepDrawingLabel": "Seitenschnitt des Motorraums, Schritt {number} von {total}: {step}",
+	"progress": "Schritt {number} von {total}",
+	"pickerLabel": "Schritte vor dem Starten des Motors",
+	"note": "Gilt für einen Benzinmotor in einem geschlossenen Raum.",
+	"drawing": {
+		"engine": "Motor",
+		"vapour": "Benzindämpfe",
+		"bilge": "Bilge (Boden)",
+		"spark": "Funke",
+		"blower": "Gebläse"
+	},
+	"steps": {
+		"vapour": {
+			"label": "Dämpfe unten",
+			"text": "Benzindämpfe sind schwerer als Luft und sammeln sich am Boden. Ein Funke beim Starten kann sie entzünden."
+		},
+		"blower": {
+			"label": "Gebläse läuft",
+			"text": "Lüfte den Raum mit dem Gebläse. Die Dämpfe vom Boden ziehen nach draußen ab."
+		},
+		"start": {
+			"label": "Motor starten",
+			"text": "Starte den Motor erst, wenn der Raum gelüftet ist. Die Anlage muss so gebaut sein, dass sich der Motor nicht vor dem Lüften starten lässt."
+		}
+	}
+}

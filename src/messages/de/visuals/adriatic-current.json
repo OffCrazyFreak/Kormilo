@@ -1,0 +1,28 @@
+{
+	"hiddenMapLabel": "Umriss der Adria mit Pfeilen der Meeresströmung.",
+	"mapLabel": "Adria mit Strömung, Schritt {step} von {total}: {text}",
+	"stepCounter": "Schritt {step} von {total}",
+	"stepOption": "{number}. {label}",
+	"stepGroup": "Abschnitte der Strömung",
+	"steps": {
+		"entry": {
+			"label": "Eintritt",
+			"text": "Die Strömung tritt durch die Straße von Otranto (Otrantska vrata) im Süden in die Adria ein."
+		},
+		"east": {
+			"label": "Ostküste",
+			"text": "Sie verläuft entlang der Ostküste (Albanien, Montenegro, Kroatien) nach Nordwesten."
+		},
+		"west": {
+			"label": "Italienische Küste",
+			"text": "Sie kehrt entlang der italienischen Küste zurück und verlässt so die Adria."
+		},
+		"loop": {
+			"label": "Ganzer Kreis",
+			"text": "Sie kreist gegen den Uhrzeigersinn. Meist ist sie schwach, in Kanälen und Meerengen stärker."
+		}
+	},
+	"croatia": "Kroatien",
+	"italy": "Italien",
+	"otranto": "Straße von Otranto"
+}

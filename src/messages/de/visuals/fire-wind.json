@@ -1,0 +1,28 @@
+{
+	"hiddenJetLabel": "Flammen an Deck und ein Feuerlöscher",
+	"hiddenPlanLabel": "Boot von oben mit einem Feuer am Heck, Personen und der Windrichtung",
+	"viewGroup": "Ansicht",
+	"views": {
+		"wind": "Boot drehen",
+		"jet": "Wohin zielen"
+	},
+	"planLabel": "Boot von oben, Bug im Winkel von {turn, plural, one {# Grad} other {# Grad}}. {smoky, select, yes {Der Rauch zieht zu den Personen.} other {Der Wind trägt den Rauch von den Personen weg.}}",
+	"turnLabel": "Boot drehen",
+	"smoky": "Der Wind trägt Rauch und Flammen zu den Personen.",
+	"clear": "Der Wind trägt Rauch und Flammen von den Personen weg.",
+	"sternNote": "Das Feuer ist am Heck. Brennt es am Bug, drehe das Heck in den Wind.",
+	"jetLabels": {
+		"base": "Der Strahl des Löschers geht auf den Fuß der Flammen",
+		"top": "Der Strahl des Löschers geht auf die Spitze der Flammen"
+	},
+	"aimGroup": "Wohin du den Strahl richtest",
+	"aims": {
+		"base": "Auf den Fuß",
+		"top": "Auf die Spitze"
+	},
+	"verdicts": {
+		"base": "Richte den Strahl auf den Fuß der Flammen.",
+		"top": "Nicht auf die Spitze der Flammen."
+	},
+	"wind": "Wind weht nach unten"
+}

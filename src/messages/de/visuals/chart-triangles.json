@@ -1,0 +1,39 @@
+{
+	"roseTrue": "rw",
+	"figure": {
+		"hiddenLabel": "Karte mit Kompassrose und Kurslinie von {from} nach {to}",
+		"label": "Karte mit Kompassrose, Kurslinie von {from} nach {to} und zwei Kursdreiecken. Schritt {number}: {title}"
+	},
+	"stepper": {
+		"progress": "SCHRITT {number} VON {total}",
+		"slider": "Schiebe das erste Kursdreieck zur Rose",
+		"throughCentre": "durch den Mittelpunkt",
+		"back": "Zurück",
+		"next": "Weiter",
+		"repeat": "Wiederholen",
+		"note": "Die Rose auf der Karte hat zwei Kreise: Der äußere ist rechtweisend (rw), der innere magnetisch. Den rechtweisenden Kurs (rwK; pravi kurs, Kp) liest du am äußeren Kreis ab."
+	},
+	"steps": {
+		"join": {
+			"title": "Verbinde zwei Punkte",
+			"text": "Zieh die Kurslinie vom Startpunkt {from} zum Zielpunkt {to}. Der Pfeil zeigt, wohin du fährst."
+		},
+		"first": {
+			"title": "Das erste Dreieck an die Linie",
+			"text": "Mit einem Dreieck deckst du die Kurslinie ab: Seine längste Seite liegt genau auf der Linie."
+		},
+		"second": {
+			"title": "Das zweite Dreieck an das erste",
+			"text": "Lege das zweite Dreieck an eine Kathete des ersten und halte es fest. Daran schiebst du entlang."
+		},
+		"slide": {
+			"title": "Schieben ohne Drehen",
+			"text": "Du schiebst das erste Dreieck am zweiten entlang, ohne zu drehen und ohne es zu lösen, bis die längste Seite durch den Mittelpunkt der nächsten Rose läuft. Sie bleibt parallel zur Kurslinie."
+		},
+		"read": {
+			"title": "Den Winkel am Rand der Rose ablesen",
+			"forward": "Stell dir den Bug im Mittelpunkt der Rose vor, er zeigt dorthin, wohin du fährst, also nach {to}. Auf dieser Seite schneidet die längste Seite den äußeren Kreis bei {reading}. Die Gegenseite, {opposite}, wäre ein Fehler um 180°.",
+			"reverse": "Zurück von B nach A fährst du den Gegenkurs: {sum}. Der Bug im Mittelpunkt der Rose zeigt nach A, also liest du {reading} ab und nicht {opposite}."
+		}
+	}
+}

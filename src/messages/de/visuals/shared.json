@@ -1,0 +1,15 @@
+{
+	"hazardRock": "Fels",
+	"play": "Starten",
+	"pause": "Anhalten",
+	"reset": "Zurücksetzen",
+	"quiz": {
+		"correct": "Richtig.",
+		"incorrect": "Falsch. Richtig ist: {answer}.",
+		"next": "Neue Frage"
+	},
+	"frame": {
+		"error": "Diese Ansicht konnte nicht geladen werden. Lade die Seite neu oder mach mit der Lektion weiter.",
+		"loading": "Ansicht wird geladen"
+	}
+}

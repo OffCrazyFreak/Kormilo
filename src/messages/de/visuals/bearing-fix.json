@@ -1,0 +1,31 @@
+{
+	"fix": {
+		"figureLabel": "Seekarte mit Küste, Leuchtturm und Kirchturm sowie Peilungslinien, die sich auf dem Meer kreuzen",
+		"lighthouse": "Leuchtturm",
+		"church": "Kirche",
+		"youAreHere": "hier",
+		"stepCounter": "SCHRITT {current} VON {total}",
+		"steps": {
+			"marks": "Auf der Karte sind ein Leuchtturm und ein Kirchturm eingezeichnet, und vom Boot aus siehst du beide.",
+			"lighthouse": "Im selben Moment misst du die Peilung (azimut) zum Leuchtturm: 040°. Du zeichnest vom Leuchtturm aus eine Linie aufs Meer, in die Gegenrichtung (220°). Irgendwo auf dieser Linie bist du.",
+			"church": "Du misst auch den Kirchturm: 310°. Du zeichnest die Linie vom Kirchturm aufs Meer, in Richtung 130°. Auch auf ihr bist du.",
+			"cross": "Auf beiden Linien bist du nur dort, wo sie sich kreuzen. Dort bist du."
+		},
+		"back": "Zurück",
+		"next": "Weiter",
+		"repeat": "Wiederholen",
+		"note": "Korrigiere eine Kompasspeilung zuerst um Deviation (devijacija) und Missweisung (varijacija), dann zeichne. Am besten ist es, wenn sich die Linien nahezu im rechten Winkel schneiden, wie hier."
+	},
+	"rule": {
+		"figureLabel": "Ein Boot fährt auf geradem Kurs an einem Leuchtturm vorbei. Die Seitenpeilung beträgt jetzt {angle}°.",
+		"course": "Kurs",
+		"distance": "{distance} NM",
+		"moveBoat": "Boot verschieben",
+		"ahead": "Der Leuchtturm liegt noch vor dem Bug. Fahr mit gleichem Kurs und gleicher Geschwindigkeit weiter, bis die Seitenpeilung (pramčani kut) 45° beträgt.",
+		"at45": "Um {time} Uhr liegt der Leuchtturm bei einer Seitenpeilung von 45°. Notiere die Zeit.",
+		"sailOn": "Fahr weiter, bis der Leuchtturm genau querab liegt (90°).",
+		"abeam": "Um {time} Uhr liegt er genau querab (90°). Du fährst {knots, plural, one {# Knoten} other {# Knoten}}.",
+		"arithmetic": "In {minutes, plural, one {# Minute} other {# Minuten}}, {example, select, lesson {einer Drittelstunde} other {einer halben Stunde}}, legst du {knots} x {fraction} = {distance} NM zurück. So weit ist der Leuchtturm von dir entfernt, wenn er querab liegt: <b>{distance} NM</b>.",
+		"footnote": "Die Seitenpeilung misst du vom Bug aus, nicht von Norden. Die Regel gilt, wenn Kurs und Geschwindigkeit gleich bleiben und es keine Strömung gibt. Die Striche auf dem Kurs sind Seemeilen."
+	}
+}

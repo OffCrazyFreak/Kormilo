@@ -1,0 +1,28 @@
+{
+	"hiddenDrawingLabel": "Boot von der Seite und von oben mit Pfeilen für die Maße",
+	"drawingLabel": "Boot von der Seite und von oben: Länge, Breite, Höhe und Tiefgang",
+	"dimensionGroup": "Maß des Bootes",
+	"dimensions": {
+		"duljina": {
+			"name": "Länge",
+			"meaning": "Vom vordersten bis zum hintersten Punkt des Rumpfes, ohne Ruder, Bugspriet und Heckplattformen."
+		},
+		"sirina": {
+			"name": "Breite",
+			"meaning": "Der größte Abstand zwischen den Bordwänden."
+		},
+		"visina": {
+			"name": "Höhe",
+			"meaning": "Vom Kiel bis zum Deck oder zur Oberkante der Bordwand."
+		},
+		"gaz": {
+			"name": "Tiefgang",
+			"meaning": "Vom Kiel bis zur Wasserlinie (gaz), also wie tief das Boot im Wasser liegt."
+		}
+	},
+	"overviewTitle": "Vier Maße des Bootes",
+	"overviewHint": "Tippe auf ein Maß, dann siehst du, was es genau misst.",
+	"drawingNote": "Die Zeichnung ist schematisch, damit du siehst, wo welches Maß genommen wird.",
+	"waterline": "Wasserlinie",
+	"keel": "Kiel"
+}

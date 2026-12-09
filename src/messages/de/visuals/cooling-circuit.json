@@ -1,0 +1,31 @@
+{
+	"modeLabel": "Art der Kühlung",
+	"play": "Wasserfluss starten",
+	"pause": "Wasserfluss stoppen",
+	"hiddenLabel": "Schema der Motorkühlung im Bootsrumpf mit Rohren und Flusspfeilen",
+	"sceneLabel": "{title}: {description}",
+	"modes": {
+		"direct": {
+			"label": "Direkt",
+			"title": "Direkte Seewasserkühlung",
+			"description": "Seewasser fließt durch den Motor und wieder hinaus. Günstiger und häufiger."
+		},
+		"indirect": {
+			"label": "Indirekt",
+			"title": "Indirekte Kühlung mit Frischwasser",
+			"description": "Frischwasser kreist durch den Motor und wird im Wärmetauscher vom Seewasser gekühlt. Der Motor ist vor Salz geschützt."
+		}
+	},
+	"valveNote": "Das Seewasser kommt durch das Seewasserventil am Rumpf herein. Öffne es vor dem Start, und nach dem Abstellen ist es ratsam, es zu schließen.",
+	"scene": {
+		"engine": "Motor",
+		"exchanger": "Kühler",
+		"valveFirstLine": "Seewasser",
+		"valveSecondLine": "Ventil",
+		"outlet": "Auslass"
+	},
+	"legend": {
+		"sea": "Seewasser",
+		"fresh": "Frischwasser"
+	}
+}
