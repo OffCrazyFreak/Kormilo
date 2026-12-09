@@ -93,7 +93,7 @@
 	"readiness": {
 		"eyebrow": "READINESS",
 		"title": "Exam readiness",
-		"description": "The readiness gauge rises as you master areas. It rises as you master areas, and the app brings you back to the topics where you make mistakes.",
+		"description": "The readiness gauge rises as you master areas, and the app brings you back to the topics where you make mistakes.",
 		"gaugeLabel": "READINESS",
 		"gaugeValue": "{value}%",
 		"gaugeAria": "Exam readiness {value} percent",

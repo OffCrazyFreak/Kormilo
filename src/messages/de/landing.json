@@ -93,7 +93,7 @@
 	"readiness": {
 		"eyebrow": "PRÜFUNGSREIFE",
 		"title": "Prüfungsreife",
-		"description": "Der Tacho der Prüfungsreife steigt, wenn du Bereiche meisterst. Er steigt, wenn du Bereiche meisterst, und die App holt dich zu den Themen zurück, bei denen du Fehler machst.",
+		"description": "Der Tacho der Prüfungsreife steigt, wenn du Bereiche meisterst, und die App holt dich zu den Themen zurück, bei denen du Fehler machst.",
 		"gaugeLabel": "PRÜFUNGSREIFE",
 		"gaugeValue": "{value} %",
 		"gaugeAria": "Prüfungsreife {value} Prozent",

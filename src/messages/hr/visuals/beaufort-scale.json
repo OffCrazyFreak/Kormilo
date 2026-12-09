@@ -15,7 +15,7 @@
 	"levels": {
 		"0": {
 			"name": "tišina",
-			"speed": "manje od 1 čvorova",
+			"speed": "manje od 1 čvora",
 			"sea": "More je glatko kao ogledalo."
 		},
 		"1": {

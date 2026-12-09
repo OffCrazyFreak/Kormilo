@@ -718,7 +718,7 @@ const questions: IQuestion[] = [
 			{ id: "a", text: "30 pritisaka na prsa, pa 2 upuha", correct: true },
 			{ id: "b", text: "5 pritisaka, pa 1 upuh", correct: false },
 			{ id: "c", text: "15 upuha, pa 2 pritiska", correct: false },
-			{ id: "d", text: "Samo upusi, bez pritisaka", correct: false },
+			{ id: "d", text: "Samo upuhi, bez pritisaka", correct: false },
 		],
 		explanation:
 			"Prema smjernicama za oživljavanje odraslih radiš 30 pritisaka na sredinu prsa, pa 2 upuha, i ponavljaš dok ne stigne pomoć.",
