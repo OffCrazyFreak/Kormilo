@@ -54,5 +54,12 @@
 		"whichCategory": "Za koju učiš?",
 		"openSection": "Otvori: {label}",
 		"closeSection": "Zatvori: {label}"
+	},
+	"theme": {
+		"title": "Izgled",
+		"hint": "Sustav prati postavku tvog uređaja.",
+		"light": "Svijetla",
+		"auto": "Sustav",
+		"dark": "Tamna"
 	}
 }

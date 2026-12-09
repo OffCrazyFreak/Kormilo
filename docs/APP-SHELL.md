@@ -46,3 +46,7 @@ Under `prefers-reduced-motion: reduce` the `motion-*` entrances only fade or sta
 ## Fixed bottom bars
 
 Mark every fixed bottom bar with `data-bottom-bar`, so the back to top button (`src/components/custom/layout/back-to-top-button.tsx`) sits above it.
+
+## Theme
+
+The app has a light and a dark palette; the landing is always light (`force-light`). `ThemeSwitch` (Svijetla, Sustav, Tamna) sits at the bottom of `LevelForm`, so it shows in the settings sheet and on Račun, also without sign-in. The choice is stored in `localStorage` under `theme` (`light`, `auto`, `dark`; missing means `auto`). The inline script in `__root.tsx` applies it before the first paint, `ThemeSync` follows a changed device theme while "Sustav" is chosen and sets the browser bar colour, and both share the colours in `src/lib/theme/theme-mode.ts`.
