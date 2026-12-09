@@ -12,7 +12,9 @@ import {
 } from "@/lib/practice/practice-pool";
 import type { IPracticeSearch } from "@/lib/practice/practice-search";
 import type { ISessionAnswer } from "@/lib/practice/practice-session";
+import { practiceSnapshotKey } from "@/lib/practice/practice-snapshot";
 import useProgress from "@/lib/progress/use-progress";
+import { clearSnapshot } from "@/lib/session/session-snapshot";
 
 interface IPracticeSetPageProps {
 	search: IPracticeSearch;
@@ -54,6 +56,9 @@ export default function PracticeSetPage({
 	const title = setTitle(search, t);
 
 	function handleAgain(answers: ISessionAnswer[]) {
+		// The new set has its own address; an older unfinished set saved there must not come back with the answers just given.
+		clearSnapshot(practiceSnapshotKey({ ...search, length: 10 }));
+		clearSnapshot(practiceSnapshotKey(search));
 		setExclusions(againExclusions(search.mode, answers));
 		setRun((current) => current + 1);
 		onLengthTen();

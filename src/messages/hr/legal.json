@@ -21,7 +21,7 @@
 			"profile": "odabrana kategorija (A ili B), datum ispita, ured gdje polažeš i imaš li vozačku dozvolu, ako to upišeš",
 			"answers": "odgovori na pitanja, završene lekcije i označena pitanja",
 			"exams": "probni ispiti, značke, dani učenja, oznaka da je ispit položen i zatvorene obavijesti",
-			"browserMemory": "U sessionStorage bilježimo samo je li ti se ponuda za prijavu već prikazala, da je ne vidiš više puta u istom posjetu. Dok si u računu, preglednik pamti i što je već spremljeno na račun, da šalje samo promjene. Pamti i tvoje ime i adresu Google slike, da se tvoj avatar prikaže odmah pri sljedećem otvaranju; to se briše kad se odjaviš ili obrišeš račun. Ako se sesija završi na drugom uređaju, ostaje do sljedećeg posjeta, pa avatar može nakratko prikazati staro ime i sliku.",
+			"browserMemory": "U sessionStorage bilježimo je li ti se ponuda za prijavu već prikazala, da je ne vidiš više puta u istom posjetu, i serije pitanja ili kartice koje si započeo, da ih nastaviš gdje si stao nakon povratka na stranicu. To nestaje kad zatvoriš karticu preglednika. Dok si u računu, preglednik pamti i što je već spremljeno na račun, da šalje samo promjene. Pamti i tvoje ime i adresu Google slike, da se tvoj avatar prikaže odmah pri sljedećem otvaranju; to se briše kad se odjaviš ili obrišeš račun. Ako se sesija završi na drugom uređaju, ostaje do sljedećeg posjeta, pa avatar može nakratko prikazati staro ime i sliku.",
 			"notSent": "Taj napredak ne šaljemo nikamo. Obrišeš ga tako da u pregledniku očistiš podatke ove stranice."
 		},
 		"signedIn": {

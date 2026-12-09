@@ -7,6 +7,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
+import isPlainClick from "@/lib/is-plain-click";
 import { cn } from "@/lib/utils";
 
 interface ISessionTopBarProps {
@@ -60,7 +61,11 @@ export default function SessionTopBar({
 									: undefined
 							}
 							aria-label={closeLabel}
-							onClick={onLeave}
+							onClick={(event) => {
+								if (isPlainClick(event)) {
+									onLeave?.();
+								}
+							}}
 						>
 							<X className={cn("size-6", ICON_COLOR)} aria-hidden="true" />
 						</Link>
