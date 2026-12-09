@@ -1,8 +1,12 @@
 {
 	"breadcrumbLabel": "Seitenpfad",
+	"close": "Schließen",
 	"done": "Fertig",
 	"homeLinkLabel": "eInstruktor, Startseite",
 	"mainNavigation": "Hauptnavigation",
+	"sidebarMenuDescription": "Hauptnavigation.",
+	"sidebarMenuTitle": "Menü",
 	"signIn": "Anmelden",
-	"signInWithGoogle": "Mit Google anmelden"
+	"signInWithGoogle": "Mit Google anmelden",
+	"toggleSidebar": "Seitenleiste öffnen oder schließen"
 }

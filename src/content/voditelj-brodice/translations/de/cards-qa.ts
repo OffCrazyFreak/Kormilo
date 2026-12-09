@@ -382,7 +382,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"Die Küstenfunkstellen (obalne radio postaje) Rijeka radio (Kanal 24, 04, 20 um 05:35, 14:35 und 19:35 Uhr), Split radio (Kanal 07, 21, 81, 23 um 05:45, 12:45 und 19:45 Uhr) und Dubrovnik radio (Kanal 04, 07 um 06:25, 13:20 und 21:20 Uhr) senden meteorologische und navigatorische Berichte und Warnungen aus, und diese Informationen bekommst du auch jederzeit bei den Hafenkapitanaten (lučke kapetanije).",
 		correction:
-			"Heute senden die Küstenstationen die Vorhersage (in UTC): Rijeka radio 05:30, 12:30 und 19:30, Split radio 05:45, 12:45 und 19:45, Dubrovnik radio 06:20, 13:20 und 20:20.",
+			"Heute senden die Küstenstationen die Vorhersage (in UTC): Rijeka radio 05:30, 12:30, 19:30 und 00:30, Split radio 05:45, 12:45, 19:45 und 00:45, Dubrovnik radio 06:20, 13:20, 20:20 und 01:20.",
 		ref: "III.5.4",
 		source: "qa-doc",
 	},

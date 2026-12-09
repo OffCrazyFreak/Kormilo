@@ -382,7 +382,7 @@ const studyCards: IStudyCard[] = [
 		answer:
 			"The coast radio stations Rijeka radio (channels 24, 04, 20 at 05:35, 14:35 and 19:35), Split radio (channels 07, 21, 81, 23 at 05:45, 12:45, 19:45) and Dubrovnik radio (channels 04, 07 at 06:25, 13:20, 21:20) broadcast meteorological and navigational reports and warnings, and this information can also be obtained at the harbour master's offices (lučke kapetanije) at any time.",
 		correction:
-			"Today the coast stations broadcast the forecast (in UTC): Rijeka radio 05:30, 12:30 and 19:30, Split radio 05:45, 12:45 and 19:45, Dubrovnik radio 06:20, 13:20 and 20:20.",
+			"Today the coast stations broadcast the forecast (in UTC): Rijeka radio 05:30, 12:30, 19:30 and 00:30, Split radio 05:45, 12:45, 19:45 and 00:45, Dubrovnik radio 06:20, 13:20, 20:20 and 01:20.",
 		ref: "III.5.4",
 		source: "qa-doc",
 	},
