@@ -236,7 +236,7 @@ const studyCards: IStudyCard[] = [
 			"Koje kanale koriste ORM, marine i lučke kapetanije i kad dežuraju?",
 		reworded: true,
 		answer:
-			"Obalne radijske postaje (Rijeka radio, Split radio, Dubrovnik radio) slušaju kanal 16 neprekidno. Split radio objavljuje radio oglase i prognozu na kanalima 07 i 21 četiri puta dnevno, u 05:45, 12:45, 19:45 i 00:45 UTC (po lokalnom vremenu zimi sat, a ljeti dva sata kasnije), a radni kanal mu je 23. Izvješće za srednji Jadran emitira se svakih desetak minuta na kanalu 67 (repetitor na Visu, nadzire ga Lučka kapetanija Split), na hrvatskom, engleskom, njemačkom i talijanskom.\nLučka kapetanija: kanal 10, neprekidno (24 h). Ispostava kapetanije: kanal 10, u radno vrijeme.\nMarine i lučice: kanal 17, neprekidno, snaga do 1 W.\nLučke uprave (lučki operativni centar): kanal 09, neprekidno. Peljari: kanal 12, dežurstvo.",
+			"Obalne radijske postaje (Rijeka radio, Split radio, Dubrovnik radio) slušaju kanal 16 neprekidno. Split radio objavljuje radio oglase i prognozu na kanalima 07 i 21 četiri puta dnevno, u 05:45, 12:45, 19:45 i 00:45 UTC (lokalno vrijeme je zimi sat vremena, a ljeti dva sata kasnije), a radni kanal mu je 23. Izvješće za srednji Jadran emitira se svakih desetak minuta na kanalu 67 (repetitor na Visu, nadzire ga Lučka kapetanija Split), na hrvatskom, engleskom, njemačkom i talijanskom.\nLučka kapetanija: kanal 10, neprekidno (24 h). Ispostava kapetanije: kanal 10, u radno vrijeme.\nMarine i lučice: kanal 17, neprekidno, snaga do 1 W.\nLučke uprave (lučki operativni centar): kanal 09, neprekidno. Peljari: kanal 12, dežurstvo.",
 		ref: "Vježba 22",
 		source: "qa-doc-question",
 	},
