@@ -28,7 +28,7 @@ Source codes. A code with a colon and a page name, for example `W:Seemeile`, mea
 | APP | Only the app's own text, no outside check | repo content files |
 | std | Standard textbook term, not checked against a page this session | none |
 
-Blocked source: the ITU Radio Regulations Appendix 14 PDF (https://life.itu.int/radioclub/rr/ap14.pdf) answered HTTP 503 to curl, WebFetch and the preview browser. The figure code in the radio section therefore rests on E:NATO_phonetic_alphabet and the IMO text, not on the ITU page itself.
+Checked 2026-12-09 against the ITU Radio Regulations Edition 2024, Vol. 2, Appendix 14 (https://www.itu.int/en/ITU-R/seminars/rrs/rrs-25-asia&pacific/Plenaries/5.%20ITU-R%20Regulatory%20Documents/1.%20Radio%20Regulations%20%202024%20and%20Rules%20of%20Procedure/Radio%20Regulations%20Ed%202024/RR_Ed-2024_Vol%202_E.pdf): all 26 letter words and 10 figure words match. The ITU also lists Decimal and Stop and gives the stress by underlining; the app writes every syllable in capitals and does not mark stress.
 
 ## Style rules (proposal)
 

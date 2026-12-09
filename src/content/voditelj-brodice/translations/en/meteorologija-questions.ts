@@ -977,7 +977,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "On VHF channel 16, continuously", correct: false },
 		],
 		explanation:
-			"Coast radio stations (Rijeka Radio, Split Radio, Dubrovnik Radio) broadcast the forecast on their VHF channels at the published times. For the central Adriatic the forecast is also repeated about every ten minutes on channel 67. Channel 16 is for calls and distress, not for long messages.",
+			"Coast radio stations (Rijeka Radio, Split Radio, Dubrovnik Radio) broadcast the forecast on their VHF channels at the published times. For the central Adriatic a recorded forecast is also repeated continuously on channel 67 (older handbooks say about every ten minutes). Channel 16 is for calls and distress, not for long messages.",
 		difficulty: 2,
 		source: "original",
 	},
