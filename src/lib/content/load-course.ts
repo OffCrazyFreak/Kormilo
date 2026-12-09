@@ -43,11 +43,19 @@ export function loadCourse(locale: Locale): Promise<ICourse> {
 		return known;
 	}
 
-	const started = buildCourse(locale).then((course) => {
-		courses.set(locale, course);
+	const started = buildCourse(locale).then(
+		(course) => {
+			courses.set(locale, course);
 
-		return course;
-	});
+			return course;
+		},
+		(error) => {
+			// A failed download is not kept, so the next try starts again.
+			pending.delete(locale);
+
+			throw error;
+		},
+	);
 
 	pending.set(locale, started);
 
@@ -84,6 +92,7 @@ export function loadAreas(locale: Locale): Promise<IArea[]> {
 	const known = areaLists.get(locale) ?? buildAreas(locale);
 
 	areaLists.set(locale, known);
+	known.catch(() => areaLists.delete(locale));
 
 	return known;
 }
