@@ -80,7 +80,8 @@ export default function HomeDashboard({
 			</div>
 
 			<div className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start">
-				<div className="motion-stagger space-y-4">
+				{/* Below lg the column dissolves into the grid, so the office card can drop to the very end, after readiness and weak areas. */}
+				<div className="motion-stagger space-y-4 max-lg:contents">
 					{inLastWeek && (
 						<ExamPlanCard
 							daysLeft={daysLeft}
@@ -135,7 +136,9 @@ export default function HomeDashboard({
 					/>
 
 					{office && office.notes.length > 0 && (
-						<OfficeNotesCard office={office} />
+						<div className="max-lg:order-last">
+							<OfficeNotesCard office={office} />
+						</div>
 					)}
 				</div>
 
