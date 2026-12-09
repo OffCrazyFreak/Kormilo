@@ -25,17 +25,17 @@ export default function BottomNav() {
 							{to !== CENTER && (
 								<span
 									aria-hidden="true"
-									className="absolute top-0 h-[3px] w-7 rounded-b-full bg-transparent group-data-[status=active]:bg-[#00aef3]"
+									className="absolute top-0 h-[3px] w-7 rounded-b-full bg-transparent group-data-[status=active]:bg-primary"
 								/>
 							)}
 
 							{to === CENTER ? (
-								<span className="grid size-10 place-items-center rounded-full border-2 border-border transition-colors group-data-[status=active]:border-[#00aef3] group-data-[status=active]:bg-tint group-data-[status=active]:text-[#00aef3] dark:group-data-[status=active]:bg-accent">
+								<span className="grid size-10 place-items-center rounded-full border-2 border-border transition-colors group-data-[status=active]:border-primary group-data-[status=active]:bg-tint group-data-[status=active]:text-primary dark:group-data-[status=active]:bg-accent">
 									<Icon className="size-5" aria-hidden="true" />
 								</span>
 							) : (
 								<Icon
-									className="size-5 group-data-[status=active]:text-[#00aef3]"
+									className="size-5 group-data-[status=active]:text-primary"
 									aria-hidden="true"
 								/>
 							)}
