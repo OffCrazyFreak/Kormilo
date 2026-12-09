@@ -21,6 +21,8 @@ function Toaster({ ...props }: ToasterProps) {
 			style={BRAND_COLORS}
 			toastOptions={{
 				classNames: {
+					closeButton:
+						"!border-primary-foreground/40 !bg-primary !text-primary-foreground hover:!bg-primary hover:!text-primary-foreground",
 					actionButton: "!bg-primary-foreground !text-primary",
 					cancelButton: "!bg-primary-foreground/15 !text-primary-foreground",
 				},
