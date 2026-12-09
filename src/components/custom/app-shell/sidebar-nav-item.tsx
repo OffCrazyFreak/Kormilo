@@ -7,8 +7,8 @@ import {
 	activeNavLink,
 	type IAppNavLink,
 } from "@/components/custom/app-shell/app-nav-links";
+import SidebarSubLink from "@/components/custom/app-shell/sidebar-sub-link";
 import useNavBadges from "@/components/custom/app-shell/use-nav-badges";
-import { Badge } from "@/components/ui/badge";
 import {
 	Collapsible,
 	CollapsibleContent,
@@ -19,7 +19,6 @@ import {
 	SidebarMenuButton,
 	SidebarMenuItem,
 	SidebarMenuSub,
-	SidebarMenuSubButton,
 	SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
 import useCourse from "@/lib/content/course-context";
@@ -128,28 +127,12 @@ export default function SidebarNavItem({
 
 							return (
 								<SidebarMenuSubItem key={entry.matchKey}>
-									<SidebarMenuSubButton
-										asChild
+									<SidebarSubLink
+										link={entry.link}
+										label={entryLabel}
+										badge={badge}
 										isActive={activeLink?.matchKey === entry.matchKey}
-									>
-										<Link
-											{...entry.link}
-											title={entryLabel}
-											className={LINK_COLOR}
-										>
-											<span className="min-w-0 flex-1 truncate">
-												{entryLabel}
-											</span>
-											{badge && (
-												<Badge
-													variant="secondary"
-													className="shrink-0 px-1.5 tabular-nums"
-												>
-													{badge}
-												</Badge>
-											)}
-										</Link>
-									</SidebarMenuSubButton>
+									/>
 								</SidebarMenuSubItem>
 							);
 						})}
