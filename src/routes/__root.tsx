@@ -8,6 +8,7 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { type ReactNode, useEffect } from "react";
 import { IntlProvider } from "use-intl";
+import ThemeSync from "@/components/custom/app-shell/theme-sync";
 import TanStackQueryDevtools from "@/components/custom/devtools/query-devtools-plugin";
 import BackToTopButton from "@/components/custom/layout/back-to-top-button";
 import RequestPersistentStorage from "@/components/custom/pwa/request-persistent-storage";
@@ -150,6 +151,7 @@ function RootDocument({ children }: IRootDocumentProps) {
 					<AuthStatusProvider>
 						<TooltipProvider>
 							<AnalyticsBridge />
+							<ThemeSync />
 							{children}
 							<BackToTopButton />
 							<ServiceWorkerRegistration />
