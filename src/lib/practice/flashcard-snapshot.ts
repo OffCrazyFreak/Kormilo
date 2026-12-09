@@ -17,7 +17,9 @@ const snapshotSchema = z
 		({ cardIds, state }) =>
 			[...state.queue, ...state.known, ...state.missed].every((id) =>
 				cardIds.includes(id),
-			) && state.index < Math.max(state.queue.length, 1),
+			) &&
+			state.queue.length > 0 &&
+			state.index < state.queue.length,
 	);
 
 type IFlashcardSnapshot = z.infer<typeof snapshotSchema>;
