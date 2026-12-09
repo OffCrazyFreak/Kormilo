@@ -20,7 +20,7 @@ const snapshotSchema = z
 			) && state.index < Math.max(state.queue.length, 1),
 	);
 
-export type IFlashcardSnapshot = z.infer<typeof snapshotSchema>;
+type IFlashcardSnapshot = z.infer<typeof snapshotSchema>;
 
 export function flashcardSnapshotKey(deck: string, asAskedOnly: boolean) {
 	return `oral:${deck}:${asAskedOnly}`;
