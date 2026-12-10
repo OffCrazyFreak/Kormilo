@@ -4,7 +4,7 @@ import {
 	syncProfileSchema,
 } from "@/features/account/utils/sync-schema";
 
-const SYNC_BASELINE_STORAGE_KEY = "einstruktor:sync-baseline:v1";
+const SYNC_BASELINE_STORAGE_KEY = "kormilo:sync-baseline:v1";
 
 // What the account held after the last sync from this browser; a difference from it is a change made here.
 const baselineSchema = z.object({

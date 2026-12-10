@@ -1,6 +1,6 @@
 import type { ZodType } from "zod";
 
-const KEY_PREFIX = "einstruktor:session:";
+const KEY_PREFIX = "kormilo:session:";
 
 function storage(): Storage | null {
 	try {

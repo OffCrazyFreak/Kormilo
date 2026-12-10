@@ -15,8 +15,8 @@ import {
 
 // The manifest of the default language; the others are written from it by `localizedManifests`.
 const BASE_MANIFEST = {
-	name: "eInstruktor: priprema za ispit za voditelja brodice",
-	short_name: "eInstruktor",
+	name: "Kormilo: priprema za ispit za voditelja brodice",
+	short_name: "Kormilo",
 	description:
 		"Besplatna priprema za ispit za voditelja brodice A i B kategorije: lekcije, vježba, probni ispit i usmeni ispit.",
 	id: "/",
@@ -148,7 +148,7 @@ const MANIFEST_TEXTS: Record<
 	}
 > = {
 	en: {
-		name: "eInstruktor: preparation for the boat skipper exam",
+		name: "Kormilo: preparation for the boat skipper exam",
 		description:
 			"Free preparation for the boat skipper exam, categories A and B: lessons, practice, mock exam and oral exam.",
 		screenshots: ["Lessons on a phone", "Lessons on a computer"],
@@ -159,7 +159,7 @@ const MANIFEST_TEXTS: Record<
 		],
 	},
 	de: {
-		name: "eInstruktor: Vorbereitung auf die Skipper-Prüfung",
+		name: "Kormilo: Vorbereitung auf die Skipper-Prüfung",
 		description:
 			"Kostenlose Vorbereitung auf die Skipper-Prüfung der Kategorien A und B: Lektionen, Übungen, Probeprüfung und mündliche Prüfung.",
 		screenshots: ["Lektionen auf dem Handy", "Lektionen am Computer"],

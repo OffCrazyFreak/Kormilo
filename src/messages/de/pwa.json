@@ -5,23 +5,23 @@
 		"mobile": "Zum Home-Bildschirm hinzufügen"
 	},
 	"pitch": {
-		"desktop": "Installiere eInstruktor für schnelleren Zugriff.",
-		"mobile": "Füge eInstruktor zum Home-Bildschirm hinzu, für schnelleren Zugriff."
+		"desktop": "Installiere Kormilo für schnelleren Zugriff.",
+		"mobile": "Füge Kormilo zum Home-Bildschirm hinzu, für schnelleren Zugriff."
 	},
 	"unsupported": {
 		"title": "Dieser Browser unterstützt die Installation nicht",
-		"text": "Öffne eInstruktor in einem anderen Browser, z. B. Google Chrome, um die App auf deinem Gerät hinzuzufügen."
+		"text": "Öffne Kormilo in einem anderen Browser, z. B. Google Chrome, um die App auf deinem Gerät hinzuzufügen."
 	},
 	"perk": {
 		"title": "Als App installieren",
 		"text": {
-			"desktop": "Ohne Download aus einem App-Store: Installiere eInstruktor direkt aus dem Browser.",
-			"mobile": "Ohne Download aus einem App-Store: Füge eInstruktor direkt aus dem Browser zum Home-Bildschirm hinzu."
+			"desktop": "Ohne Download aus einem App-Store: Installiere Kormilo direkt aus dem Browser.",
+			"mobile": "Ohne Download aus einem App-Store: Füge Kormilo direkt aus dem Browser zum Home-Bildschirm hinzu."
 		}
 	},
 	"sheetDescription": {
-		"desktop": "Installiere eInstruktor in ein paar Schritten auf deinem Computer.",
-		"mobile": "Füge eInstruktor in ein paar Schritten zum Home-Bildschirm hinzu."
+		"desktop": "Installiere Kormilo in ein paar Schritten auf deinem Computer.",
+		"mobile": "Füge Kormilo in ein paar Schritten zum Home-Bildschirm hinzu."
 	},
 	"steps": {
 		"confirmAdd": "Bestätige mit <b>Hinzufügen</b>.",
@@ -36,7 +36,7 @@
 		"desktopMenu": "Wenn dieses Symbol fehlt, öffne das Menü <menu></menu>, dann <b>Speichern und teilen</b> › <b>Seite als App installieren</b>."
 	},
 	"update": {
-		"message": "Eine neue Version der App eInstruktor ist verfügbar.",
+		"message": "Eine neue Version der App Kormilo ist verfügbar.",
 		"action": "Aktualisieren"
 	}
 }

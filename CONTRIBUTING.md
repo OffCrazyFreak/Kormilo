@@ -1,4 +1,4 @@
-# Contributing to e-instruktor
+# Contributing to Kormilo
 
 Contributions are welcome - bug reports, feature ideas, documentation, designs,
 or code. These guidelines keep the process smooth for everyone.
@@ -94,4 +94,4 @@ welcome - open an issue or PR just like for code.
 Be respectful and constructive. All participants are expected to follow the
 [Code of Conduct](./CODE_OF_CONDUCT.md).
 
-Thank you for helping improve e-instruktor!
+Thank you for helping improve Kormilo!

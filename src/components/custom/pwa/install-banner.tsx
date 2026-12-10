@@ -67,7 +67,7 @@ export default function InstallBanner({
 					<div className="flex items-center gap-3">
 						<img
 							src="/brand/icons/icon-192.png"
-							alt="eInstruktor"
+							alt="Kormilo"
 							width={48}
 							height={48}
 							className="size-12 shrink-0 rounded-lg"

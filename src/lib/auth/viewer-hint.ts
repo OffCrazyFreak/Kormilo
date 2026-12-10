@@ -3,7 +3,7 @@ export interface IViewerHint {
 	image: string | null;
 }
 
-const STORAGE_KEY = "einstruktor:viewer-hint";
+const STORAGE_KEY = "kormilo:viewer-hint";
 
 function store(): Storage | null {
 	try {

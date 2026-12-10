@@ -26,8 +26,8 @@ const CROATIAN_LETTER = /[čćžšđČĆŽŠĐ]/;
 const PLAIN_WORDS = /^[\p{L}.,;:!?()'"„“”–-]+$/u;
 // Names, symbols and HTML tokens that are the same in every language.
 const NAMES = new Set([
-	"eInstruktor",
-	"Instruktor",
+	"Kormilo",
+	"ormilo",
 	"Jakov",
 	"Jakovac",
 	"LinkedIn",

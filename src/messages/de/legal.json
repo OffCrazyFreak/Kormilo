@@ -13,7 +13,7 @@
 		},
 		"whoWeAre": {
 			"title": "Wer wir sind",
-			"body": "eInstruktor ist eine kostenlose App zur Vorbereitung auf die Skipper-Prüfung (voditelj brodice). Sie wird von der Person hinter dem Projekt geführt und gepflegt, und diese Person ist für die auf dieser Seite beschriebenen Daten verantwortlich."
+			"body": "Kormilo ist eine kostenlose App zur Vorbereitung auf die Skipper-Prüfung (voditelj brodice). Sie wird von der Person hinter dem Projekt geführt und gepflegt, und diese Person ist für die auf dieser Seite beschriebenen Daten verantwortlich."
 		},
 		"signedOut": {
 			"title": "Ohne Anmeldung: alles bleibt in deinem Browser",
@@ -67,13 +67,13 @@
 		"eyebrow": "NUTZUNGSBEDINGUNGEN",
 		"title": "Nutzungsbedingungen",
 		"summary": {
-			"unofficial": "eInstruktor ist ein kostenloses Lernhilfsmittel. Es ist keine offizielle App des Ministeriums oder eines Hafenkapitanats (lučka kapetanija).",
+			"unofficial": "Kormilo ist ein kostenloses Lernhilfsmittel. Es ist keine offizielle App des Ministeriums oder eines Hafenkapitanats (lučka kapetanija).",
 			"estimate": "Prüfungsreife und Probeprüfung sind eine Einschätzung, keine Garantie, dass du bestehst.",
 			"officialSources": "Wenn sich etwas in der App von den offiziellen Quellen unterscheidet, gelten die offiziellen Quellen."
 		},
 		"about": {
-			"title": "Was eInstruktor ist",
-			"body": "eInstruktor ist eine kostenlose App zur Vorbereitung auf die Skipper-Prüfung (voditelj brodice) der Kategorien A und B: kurze Lektionen, Übungsfragen und eine Probeprüfung. Du nutzt sie mit oder ohne Konto, ohne Bezahlung und ohne Werbung.",
+			"title": "Was Kormilo ist",
+			"body": "Kormilo ist eine kostenlose App zur Vorbereitung auf die Skipper-Prüfung (voditelj brodice) der Kategorien A und B: kurze Lektionen, Übungsfragen und eine Probeprüfung. Du nutzt sie mit oder ohne Konto, ohne Bezahlung und ohne Werbung.",
 			"unofficial": "Die App ist keine offizielle Quelle. Die Prüfung legst du vor einer Kommission des Ministeriums für Meer, Verkehr und Infrastruktur (Ministarstvo mora, prometa i infrastrukture) oder eines Hafenkapitanats (lučka kapetanija) ab, und nur diese entscheiden, ob sie bestanden ist."
 		},
 		"estimate": {

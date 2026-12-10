@@ -5,23 +5,23 @@
 		"mobile": "Add to home screen"
 	},
 	"pitch": {
-		"desktop": "Install eInstruktor for quicker access.",
-		"mobile": "Add eInstruktor to your home screen for quicker access."
+		"desktop": "Install Kormilo for quicker access.",
+		"mobile": "Add Kormilo to your home screen for quicker access."
 	},
 	"unsupported": {
 		"title": "This browser does not support installing",
-		"text": "Open eInstruktor in another browser, such as Google Chrome, to add it to your device."
+		"text": "Open Kormilo in another browser, such as Google Chrome, to add it to your device."
 	},
 	"perk": {
 		"title": "Install as an app",
 		"text": {
-			"desktop": "No download from an app store: install eInstruktor straight from your browser.",
-			"mobile": "No download from an app store: add eInstruktor to your home screen straight from your browser."
+			"desktop": "No download from an app store: install Kormilo straight from your browser.",
+			"mobile": "No download from an app store: add Kormilo to your home screen straight from your browser."
 		}
 	},
 	"sheetDescription": {
-		"desktop": "Install eInstruktor on your computer in a few steps.",
-		"mobile": "Add eInstruktor to your home screen in a few steps."
+		"desktop": "Install Kormilo on your computer in a few steps.",
+		"mobile": "Add Kormilo to your home screen in a few steps."
 	},
 	"steps": {
 		"confirmAdd": "Confirm with <b>Add</b>.",
@@ -36,7 +36,7 @@
 		"desktopMenu": "If that icon is missing, open the <menu></menu> menu, then <b>Save and share</b> › <b>Install page as app</b>."
 	},
 	"update": {
-		"message": "A new version of eInstruktor is available.",
+		"message": "A new version of Kormilo is available.",
 		"action": "Refresh"
 	}
 }

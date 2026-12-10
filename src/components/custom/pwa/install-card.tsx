@@ -69,7 +69,7 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 				<div className="flex items-center gap-3">
 					<img
 						src="/brand/icons/icon-192.png"
-						alt="eInstruktor"
+						alt="Kormilo"
 						width={permanent ? 48 : 40}
 						height={permanent ? 48 : 40}
 						className={cn(

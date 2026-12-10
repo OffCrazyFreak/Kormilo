@@ -4,8 +4,8 @@ import {
 	preferredLocale,
 } from "@/lib/i18n/locales";
 
-const CHOICE_KEY = "einstruktor:language";
-const DISMISSED_KEY = "einstruktor:language-suggestion-dismissed";
+const CHOICE_KEY = "kormilo:language";
+const DISMISSED_KEY = "kormilo:language-suggestion-dismissed";
 
 function read(key: string): string | null {
 	try {

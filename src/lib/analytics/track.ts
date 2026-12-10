@@ -6,7 +6,7 @@ import { canTrack, type ViewerStatus } from "@/lib/analytics/gate";
 import { isProductionRuntime } from "@/lib/is-production-runtime";
 import { SITE_ORIGIN } from "@/lib/seo/site";
 
-const ANALYTICS_OPT_OUT_KEY = "einstruktor:analytics-off";
+const ANALYTICS_OPT_OUT_KEY = "kormilo:analytics-off";
 
 type Sender = (name: string, props: object) => void;
 
