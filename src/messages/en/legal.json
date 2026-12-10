@@ -13,7 +13,7 @@
 		},
 		"whoWeAre": {
 			"title": "Who we are",
-			"body": "eInstruktor is a free app for preparing for the boat skipper exam. It is run and maintained by the author of the project, who is responsible for the data described on this page."
+			"body": "Kormilo is a free app for preparing for the boat skipper exam. It is run and maintained by the author of the project, who is responsible for the data described on this page."
 		},
 		"signedOut": {
 			"title": "Without signing in: everything is in your browser",
@@ -67,13 +67,13 @@
 		"eyebrow": "TERMS OF USE",
 		"title": "Terms of use",
 		"summary": {
-			"unofficial": "eInstruktor is a free study aid. It is not an official app of the Ministry or of a harbour master''s office (lučka kapetanija).",
+			"unofficial": "Kormilo is a free study aid. It is not an official app of the Ministry or of a harbour master''s office (lučka kapetanija).",
 			"estimate": "Readiness and the mock exam are an estimate, not a guarantee that you will pass.",
 			"officialSources": "Where something in the app differs from the official sources, the official sources apply."
 		},
 		"about": {
-			"title": "What eInstruktor is",
-			"body": "eInstruktor is a free app for preparing for the boat skipper exam, categories A and B: short lessons, practice questions and a mock exam. You use it with or without an account, with no payment and no ads.",
+			"title": "What Kormilo is",
+			"body": "Kormilo is a free app for preparing for the boat skipper exam, categories A and B: short lessons, practice questions and a mock exam. You use it with or without an account, with no payment and no ads.",
 			"unofficial": "The app is not an official source. You take the exam in front of a panel of the Ministry of the Sea, Transport and Infrastructure (Ministarstvo mora, prometa i infrastrukture) or of a harbour master''s office, and only they decide whether it is passed."
 		},
 		"estimate": {

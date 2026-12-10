@@ -4,7 +4,7 @@ Add a rule here only for a mistake agents repeat, cannot learn from the code, an
 
 ## Project
 
-- e-instruktor is a free web app for learning and exam prep through short visual lessons, practice and mock exams. The first course is the Croatian boat operator licence exam (voditelj brodice, categories A and B); the architecture should let more courses be added as data. `docs/README.md` indexes how each part works.
+- Kormilo is a free web app for learning and exam prep through short visual lessons, practice and mock exams. The first course is the Croatian boat operator licence exam (voditelj brodice, categories A and B); the architecture should let more courses be added as data. `docs/README.md` indexes how each part works.
 - Anonymous-first: everything works without an account; Google login only adds synced progress, mistake history, readiness and badges.
 
 ## Commands and checks

@@ -5,23 +5,23 @@
 		"mobile": "Dodaj na početni zaslon"
 	},
 	"pitch": {
-		"desktop": "Instaliraj eInstruktor za brži pristup.",
-		"mobile": "Dodaj eInstruktor na početni zaslon za brži pristup."
+		"desktop": "Instaliraj Kormilo za brži pristup.",
+		"mobile": "Dodaj Kormilo na početni zaslon za brži pristup."
 	},
 	"unsupported": {
 		"title": "Ovaj preglednik ne podržava instalaciju",
-		"text": "Otvori eInstruktor u drugom pregledniku, npr. Google Chromeu, da ga dodaš na uređaj."
+		"text": "Otvori Kormilo u drugom pregledniku, npr. Google Chromeu, da ga dodaš na uređaj."
 	},
 	"perk": {
 		"title": "Instaliraj kao aplikaciju",
 		"text": {
-			"desktop": "Bez preuzimanja iz trgovine aplikacija: instaliraj eInstruktor izravno iz preglednika.",
-			"mobile": "Bez preuzimanja iz trgovine aplikacija: dodaj eInstruktor na početni zaslon izravno iz preglednika."
+			"desktop": "Bez preuzimanja iz trgovine aplikacija: instaliraj Kormilo izravno iz preglednika.",
+			"mobile": "Bez preuzimanja iz trgovine aplikacija: dodaj Kormilo na početni zaslon izravno iz preglednika."
 		}
 	},
 	"sheetDescription": {
-		"desktop": "Instaliraj eInstruktor na računalo u nekoliko koraka.",
-		"mobile": "Dodaj eInstruktor na početni zaslon u nekoliko koraka."
+		"desktop": "Instaliraj Kormilo na računalo u nekoliko koraka.",
+		"mobile": "Dodaj Kormilo na početni zaslon u nekoliko koraka."
 	},
 	"steps": {
 		"confirmAdd": "Potvrdi s <b>Dodaj</b>.",
@@ -36,7 +36,7 @@
 		"desktopMenu": "Ako te ikone nema, otvori <menu></menu> izbornik pa <b>Spremi i podijeli</b> › <b>Instaliraj stranicu kao aplikaciju</b>."
 	},
 	"update": {
-		"message": "Dostupna je nova verzija aplikacije eInstruktor.",
+		"message": "Dostupna je nova verzija aplikacije Kormilo.",
 		"action": "Osvježi"
 	}
 }

@@ -1,6 +1,6 @@
 # Installable app (PWA)
 
-eInstruktor installs to the home screen or desktop and keeps working without signal. The setup follows the owner's other app: a manifest, a service worker, one shared install hook and the same install surfaces (`src/components/custom/pwa/`). The stack differs (TanStack Start on Vite, not Next.js), so the worker is built with vite-plugin-pwa and Workbox instead of Serwist.
+Kormilo installs to the home screen or desktop and keeps working without signal. The setup follows the owner's other app: a manifest, a service worker, one shared install hook and the same install surfaces (`src/components/custom/pwa/`). The stack differs (TanStack Start on Vite, not Next.js), so the worker is built with vite-plugin-pwa and Workbox instead of Serwist.
 
 ## Quick reference
 

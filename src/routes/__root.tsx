@@ -65,13 +65,13 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 				media: "(prefers-color-scheme: dark)",
 			},
 			{ name: "apple-mobile-web-app-capable", content: "yes" },
-			{ name: "apple-mobile-web-app-title", content: "eInstruktor" },
+			{ name: "apple-mobile-web-app-title", content: "Kormilo" },
 			{
 				name: "apple-mobile-web-app-status-bar-style",
 				content: "default",
 			},
 			{
-				title: "eInstruktor",
+				title: "Kormilo",
 			},
 		],
 		links: [

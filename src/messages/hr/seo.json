@@ -1,5 +1,5 @@
 {
-	"shareImageAlt": "eInstruktor: besplatna priprema za ispit za voditelja brodice",
+	"shareImageAlt": "Kormilo: besplatna priprema za ispit za voditelja brodice",
 	"landing": {
 		"title": "Besplatna priprema za ispit za voditelja brodice",
 		"description": "Kratke vizualne lekcije, pitanja po područjima i probni ispit za voditelja brodice kategorije A i B. Besplatno i bez registracije."
@@ -71,11 +71,11 @@
 	},
 	"privacy": {
 		"title": "Privatnost",
-		"description": "Što eInstruktor sprema u tvom pregledniku, što s Google prijavom u bazi podataka i kako obrisati račun."
+		"description": "Što Kormilo sprema u tvom pregledniku, što s Google prijavom u bazi podataka i kako obrisati račun."
 	},
 	"terms": {
 		"title": "Uvjeti korištenja",
-		"description": "eInstruktor je besplatno pomagalo za učenje: procjena spremnosti nije jamstvo, a službeni izvori uvijek imaju prednost."
+		"description": "Kormilo je besplatno pomagalo za učenje: procjena spremnosti nije jamstvo, a službeni izvori uvijek imaju prednost."
 	},
 	"visuals": {
 		"title": "Vizuali"
