@@ -9,7 +9,7 @@
 	"hero": {
 		"eyebrow": "SKIPPER / DEIN SOMMER AUF DEM MEER",
 		"title": "Segle ruhig los,<br></br><accent>komm bereit</accent> im Hafen an.",
-		"description": "eInstruktor führt dich durch die ganze Prüfung zum Skipper (voditelj brodice), ruhig und klar, vom hellen Morgen bis zur Sternennacht. Während die Sonne über den Himmel zieht, wird dir der Lernstoff immer klarer."
+		"description": "Kormilo führt dich durch die ganze Prüfung zum Skipper (voditelj brodice), ruhig und klar, vom hellen Morgen bis zur Sternennacht. Während die Sonne über den Himmel zieht, wird dir der Lernstoff immer klarer."
 	},
 	"intro": {
 		"title": "Der Schein ist kein Stück Papier. Es ist der Sommer, in dem du<accent> ein Boot steuerst</accent>.",
@@ -40,7 +40,7 @@
 			},
 			"study": {
 				"title": "Lernen",
-				"detail": "Hier kommt eInstruktor ins Spiel. Fang gleich an, solange der Rest noch wartet."
+				"detail": "Hier kommt Kormilo ins Spiel. Fang gleich an, solange der Rest noch wartet."
 			},
 			"office": {
 				"title": "Wähle, wo du die Prüfung machst",
@@ -73,7 +73,7 @@
 		"count": "{count, plural, one {# Bereich} other {# Bereiche}} Lernstoff, 5 Prüfungsfächer für B"
 	},
 	"pillars": {
-		"title": "So führt dich eInstruktor",
+		"title": "So führt dich Kormilo",
 		"learn": {
 			"name": "Lernen",
 			"tagline": "Kurze visuelle Lektionen",
@@ -151,8 +151,8 @@
 				"description": "Lektionen, Übung und Probeprüfung funktionieren auch ohne Internet. Anmeldung und Synchronisierung warten, bis du wieder online bist."
 			}
 		},
-		"mobileScreenshotAlt": "eInstruktor auf dem Smartphone",
-		"desktopScreenshotAlt": "eInstruktor auf dem Computer"
+		"mobileScreenshotAlt": "Kormilo auf dem Smartphone",
+		"desktopScreenshotAlt": "Kormilo auf dem Computer"
 	},
 	"quote": {
 		"text": "„Ein sicherer Hafen beginnt mit guter Vorbereitung.“",

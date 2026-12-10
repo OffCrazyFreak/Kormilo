@@ -9,7 +9,7 @@
 	"hero": {
 		"eyebrow": "VODITELJ BRODICE / TVOJE LJETO NA MORU",
 		"title": "Zaplovi mirno,<br></br><accent>stigni spremno</accent> u luku.",
-		"description": "eInstruktor te vodi kroz cijeli ispit za voditelja brodice, mirno i jasno, od vedrog jutra do zvjezdane noći. Dok sunce prelazi nebo, gradivo ti postaje sve jasnije."
+		"description": "Kormilo te vodi kroz cijeli ispit za voditelja brodice, mirno i jasno, od vedrog jutra do zvjezdane noći. Dok sunce prelazi nebo, gradivo ti postaje sve jasnije."
 	},
 	"intro": {
 		"title": "Dozvola nije papir. To je ljeto u kojem ti<accent> upravljaš</accent> brodom.",
@@ -40,7 +40,7 @@
 			},
 			"study": {
 				"title": "Uči",
-				"detail": "Ovdje ulazi eInstruktor. Kreni odmah, dok ostalo još čeka."
+				"detail": "Ovdje ulazi Kormilo. Kreni odmah, dok ostalo još čeka."
 			},
 			"office": {
 				"title": "Odaberi gdje polažeš",
@@ -73,7 +73,7 @@
 		"count": "{count, plural, one {# područje} few {# područja} other {# područja}} gradiva, 5 ispitnih predmeta za B"
 	},
 	"pillars": {
-		"title": "Kako te eInstruktor vodi",
+		"title": "Kako te Kormilo vodi",
 		"learn": {
 			"name": "Učenje",
 			"tagline": "Kratke vizualne lekcije",
@@ -151,8 +151,8 @@
 				"description": "Lekcije, vježba i probni ispit rade i bez interneta. Prijava i sinkronizacija čekaju da se vratiš na mrežu."
 			}
 		},
-		"mobileScreenshotAlt": "eInstruktor na mobitelu",
-		"desktopScreenshotAlt": "eInstruktor na računalu"
+		"mobileScreenshotAlt": "Kormilo na mobitelu",
+		"desktopScreenshotAlt": "Kormilo na računalu"
 	},
 	"quote": {
 		"text": "“Sigurna luka počinje dobrom pripremom.”",

@@ -13,7 +13,7 @@
 		},
 		"whoWeAre": {
 			"title": "Tko smo",
-			"body": "eInstruktor je besplatna aplikacija za pripremu ispita za voditelja brodice. Vodi je i održava autor projekta, koji je odgovoran za podatke opisane na ovoj stranici."
+			"body": "Kormilo je besplatna aplikacija za pripremu ispita za voditelja brodice. Vodi je i održava autor projekta, koji je odgovoran za podatke opisane na ovoj stranici."
 		},
 		"signedOut": {
 			"title": "Bez prijave: sve je u tvom pregledniku",
@@ -67,13 +67,13 @@
 		"eyebrow": "UVJETI KORIŠTENJA",
 		"title": "Uvjeti korištenja",
 		"summary": {
-			"unofficial": "eInstruktor je besplatno pomagalo za učenje. Nije službena aplikacija Ministarstva ni lučke kapetanije.",
+			"unofficial": "Kormilo je besplatno pomagalo za učenje. Nije službena aplikacija Ministarstva ni lučke kapetanije.",
 			"estimate": "Spremnost i probni ispit su procjena, ne jamstvo da ćeš položiti.",
 			"officialSources": "Kad se nešto u aplikaciji razlikuje od službenih izvora, vrijede službeni izvori."
 		},
 		"about": {
-			"title": "Što je eInstruktor",
-			"body": "eInstruktor je besplatna aplikacija za pripremu ispita za voditelja brodice kategorije A i B: kratke lekcije, pitanja za vježbu i probni ispit. Koristiš je s računom ili bez njega, bez plaćanja i bez oglasa.",
+			"title": "Što je Kormilo",
+			"body": "Kormilo je besplatna aplikacija za pripremu ispita za voditelja brodice kategorije A i B: kratke lekcije, pitanja za vježbu i probni ispit. Koristiš je s računom ili bez njega, bez plaćanja i bez oglasa.",
 			"unofficial": "Aplikacija nije službeni izvor. Ispit polažeš pred povjerenstvom Ministarstva mora, prometa i infrastrukture ili lučke kapetanije, i samo oni odlučuju je li položen."
 		},
 		"estimate": {

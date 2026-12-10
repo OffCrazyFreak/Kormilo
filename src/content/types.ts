@@ -1,4 +1,4 @@
-// Content schema for e-instruktor course data. Copied into the repo as src/content/types.ts by the content-model PR.
+// Content schema for Kormilo course data. Copied into the repo as src/content/types.ts by the content-model PR.
 
 export type Level = "A" | "B" | "common";
 

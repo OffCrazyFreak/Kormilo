@@ -13,8 +13,12 @@
 | --- | --- | --- | --- |
 | Local dev | `pnpm dev`, port 3000 | `local.db` | On with Google credentials in `.env.local` |
 | Local production build | `pnpm build`, then `pnpm preview`, port 3000 | `local.db` (`DB_MODE` defaults to `local` in the script) | Same as local dev; all four auth variables are required, as in production |
-| Netlify deploy preview | `deploy-preview-<PR>--einstruktor.netlify.app` | none | Off: Netlify sets the variables for production only, and Google accepts only exact redirect URIs, so a changing preview URL cannot sign in |
-| Production | https://einstruktor.netlify.app | Turso | On |
+| Netlify deploy preview | `deploy-preview-<PR>--<site>.netlify.app` | none | Off: Netlify sets the variables for production only, and Google accepts only exact redirect URIs, so a changing preview URL cannot sign in |
+| Production | https://kormilo.eu | Turso | On |
+
+## Domain
+
+`kormilo.eu` is the production address. Its DNS lives on Cloudflare with the records set to DNS only (no orange cloud), because Netlify must terminate TLS to issue the certificate: the apex is a flattened CNAME to `apex-loadbalancer.netlify.com` and `www` is a CNAME to the Netlify site address. `SITE_ORIGIN` in `src/lib/seo/site.ts`, `BETTER_AUTH_URL` on Netlify and the Google redirect URI `https://kormilo.eu/api/auth/callback/google` must all use the same origin; analytics only run on the host of `SITE_ORIGIN`.
 
 ## Database switch
 

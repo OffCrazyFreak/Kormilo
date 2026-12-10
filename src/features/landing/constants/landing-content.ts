@@ -27,13 +27,13 @@ type ProcedureStep = {
 		| "fee"
 		| "exam"
 		| "result";
-	/** The step where eInstruktor helps. Studying can start right away. */
+	/** The step where Kormilo helps. Studying can start right away. */
 	app?: boolean;
 };
 
 /**
  * Ordered steps to the licence. Studying is placed early on purpose: with
- * eInstruktor you can start the moment you pick a category, while the paperwork
+ * Kormilo you can start the moment you pick a category, while the paperwork
  * and the exam date are still ahead of you.
  */
 export const procedure: ProcedureStep[] = [

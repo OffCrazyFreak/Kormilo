@@ -90,7 +90,7 @@ export default function Header() {
 						</SheetTrigger>
 						<SheetContent side="right" className="w-72 bg-paper">
 							<SheetTitle className="px-5 pt-5 text-ink">
-								<span className="text-[#00aef3]">e</span>Instruktor
+								<span className="text-[#00aef3]">K</span>ormilo
 							</SheetTitle>
 							<nav
 								className="mt-4 flex flex-col px-3"
