@@ -1,8 +1,8 @@
-# e-instruktor (WIP)
+# Kormilo (WIP)
 
 ## Description
 
-e-instruktor je web aplikacija za ucenje i pripremu ispita kroz kratke, jasne i vizualno zanimljive lekcije te vjezbanje pitanja. Umjesto suhoparnog citanja skripte, gradivo je podijeljeno na manje cjeline, objasnjeno jednostavnim jezikom, uz vizuale, primjere i provjere znanja.
+Kormilo je web aplikacija za ucenje i pripremu ispita kroz kratke, jasne i vizualno zanimljive lekcije te vjezbanje pitanja. Umjesto suhoparnog citanja skripte, gradivo je podijeljeno na manje cjeline, objasnjeno jednostavnim jezikom, uz vizuale, primjere i provjere znanja.
 
 Prva verzija pokriva ispit za **Voditelja brodice A i B kategorije**. Arhitektura je zamisljena tako da se kasnije lako prosiri na druga podrucja (autoskola, matura, faks kolegiji, certifikati).
 
@@ -50,7 +50,7 @@ Exact versions are in `package.json`.
 
    It copies `.env.example` to `.env.local`, generates `BETTER_AUTH_SECRET`, applies the migrations to `local.db` (add `--demo` for a demo learner) and never overwrites a value you set. Run it again any time. The app works without anything else; only Google sign-in stays off until you add credentials:
 
-   - `BETTER_AUTH_URL` - keep `http://localhost:3000` for development; in production it is the site address, for example `https://einstruktor.netlify.app`
+   - `BETTER_AUTH_URL` - keep `http://localhost:3000` for development; in production it is the site address, for example `https://kormilo.eu`
    - `BETTER_AUTH_SECRET` - generate with `pnpm dlx @better-auth/cli secret`
    - `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` - from Google Cloud Console. Authorized redirect URI: `http://localhost:3000/api/auth/callback/google`
    - `DB_MODE` - leave it `local` (or unset) for development, which uses `file:local.db`. Turso is used only with `DB_MODE=turso`, even when `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` are filled in.

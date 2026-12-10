@@ -6,7 +6,7 @@ export type ThemeMode = (typeof THEME_MODES)[number];
 
 // The inline script in the root route reads this same key before the page is drawn.
 const STORAGE_KEY = "theme";
-const CHANGE_EVENT = "einstruktor:theme";
+const CHANGE_EVENT = "kormilo:theme";
 const THEME_COLORS = { light: "#f6fafe", dark: "#04122a" } as const;
 
 function isThemeMode(value: unknown): value is ThemeMode {

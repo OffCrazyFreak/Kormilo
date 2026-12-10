@@ -9,7 +9,7 @@
 	"hero": {
 		"eyebrow": "BOAT SKIPPER / YOUR SUMMER AT SEA",
 		"title": "Set sail calmly,<br></br><accent>arrive ready</accent> in port.",
-		"description": "eInstruktor guides you through the whole boat skipper exam, calm and clear, from a bright morning to a starry night. As the sun crosses the sky, the material gets clearer and clearer."
+		"description": "Kormilo guides you through the whole boat skipper exam, calm and clear, from a bright morning to a starry night. As the sun crosses the sky, the material gets clearer and clearer."
 	},
 	"intro": {
 		"title": "A licence is not a piece of paper. It is the summer in which you<accent> steer</accent> a boat.",
@@ -40,7 +40,7 @@
 			},
 			"study": {
 				"title": "Study",
-				"detail": "This is where eInstruktor comes in. Start right away, while the rest is still waiting."
+				"detail": "This is where Kormilo comes in. Start right away, while the rest is still waiting."
 			},
 			"office": {
 				"title": "Choose where you sit the exam",
@@ -73,7 +73,7 @@
 		"count": "{count, plural, one {# area} other {# areas}} of material, 5 exam subjects for B"
 	},
 	"pillars": {
-		"title": "How eInstruktor guides you",
+		"title": "How Kormilo guides you",
 		"learn": {
 			"name": "Learning",
 			"tagline": "Short visual lessons",
@@ -151,8 +151,8 @@
 				"description": "Lessons, practice and the mock exam work without internet. Sign-in and sync wait until you are back online."
 			}
 		},
-		"mobileScreenshotAlt": "eInstruktor on a phone",
-		"desktopScreenshotAlt": "eInstruktor on a computer"
+		"mobileScreenshotAlt": "Kormilo on a phone",
+		"desktopScreenshotAlt": "Kormilo on a computer"
 	},
 	"quote": {
 		"text": "“A safe harbour starts with good preparation.”",

@@ -1,5 +1,5 @@
 {
-	"shareImageAlt": "eInstruktor: free preparation for the boat skipper exam",
+	"shareImageAlt": "Kormilo: free preparation for the boat skipper exam",
 	"landing": {
 		"title": "Free preparation for the boat skipper exam",
 		"description": "Short visual lessons, questions by area and a mock exam for the boat skipper exam, categories A and B. Free, no registration."
@@ -71,11 +71,11 @@
 	},
 	"privacy": {
 		"title": "Privacy",
-		"description": "What eInstruktor saves in your browser, what it saves in the database with Google sign-in, and how to delete your account."
+		"description": "What Kormilo saves in your browser, what it saves in the database with Google sign-in, and how to delete your account."
 	},
 	"terms": {
 		"title": "Terms of use",
-		"description": "eInstruktor is a free study aid: the readiness estimate is no guarantee, and official sources always take precedence."
+		"description": "Kormilo is a free study aid: the readiness estimate is no guarantee, and official sources always take precedence."
 	},
 	"visuals": {
 		"title": "Visuals"

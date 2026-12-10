@@ -1,4 +1,4 @@
-const STORAGE_KEY = "einstruktor:install-banner-dismissed-at";
+const STORAGE_KEY = "kormilo:install-banner-dismissed-at";
 
 // How long to hide the "install app" banner after a dismissal.
 const SNOOZE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days

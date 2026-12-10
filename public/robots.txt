@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /api/
 
-Sitemap: https://einstruktor.netlify.app/sitemap.xml
+Sitemap: https://kormilo.eu/sitemap.xml

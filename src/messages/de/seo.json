@@ -1,5 +1,5 @@
 {
-	"shareImageAlt": "eInstruktor: kostenlose Vorbereitung auf die Skipper-Prüfung",
+	"shareImageAlt": "Kormilo: kostenlose Vorbereitung auf die Skipper-Prüfung",
 	"landing": {
 		"title": "Kostenlose Vorbereitung auf die Skipper-Prüfung (voditelj brodice)",
 		"description": "Kurze visuelle Lektionen, Fragen nach Bereichen und eine Probeprüfung für die Skipper-Prüfung der Kategorien A und B. Kostenlos und ohne Registrierung."
@@ -71,11 +71,11 @@
 	},
 	"privacy": {
 		"title": "Datenschutz",
-		"description": "Was eInstruktor in deinem Browser speichert, was bei der Google-Anmeldung in der Datenbank gespeichert wird und wie du dein Konto löschst."
+		"description": "Was Kormilo in deinem Browser speichert, was bei der Google-Anmeldung in der Datenbank gespeichert wird und wie du dein Konto löschst."
 	},
 	"terms": {
 		"title": "Nutzungsbedingungen",
-		"description": "eInstruktor ist ein kostenloses Lernhilfsmittel: Die Einschätzung der Prüfungsreife ist keine Garantie, und die offiziellen Quellen haben immer Vorrang."
+		"description": "Kormilo ist ein kostenloses Lernhilfsmittel: Die Einschätzung der Prüfungsreife ist keine Garantie, und die offiziellen Quellen haben immer Vorrang."
 	},
 	"visuals": {
 		"title": "Grafiken"

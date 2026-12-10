@@ -1,9 +1,9 @@
 # Contributor License Agreement (CLA)
 
-**Project:** e-instruktor
+**Project:** Kormilo
 **Owner / Licensor:** Jakov Jakovac (the "Owner")
 
-Thank you for contributing to e-instruktor. To keep the project sustainable and
+Thank you for contributing to Kormilo. To keep the project sustainable and
 to allow the Owner to license it (including commercially) in the future, every
 contributor must agree to this Contributor License Agreement.
 

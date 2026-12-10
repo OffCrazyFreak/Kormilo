@@ -21,7 +21,7 @@ export default function Footer() {
 			<FloatingDuck />
 			<div className="page-wrap relative z-10 flex items-center justify-between gap-4 text-xs text-muted-foreground">
 				<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-					<p>eInstruktor © Jakov Jakovac {year}</p>
+					<p>Kormilo © Jakov Jakovac {year}</p>
 					<nav aria-label={t("siteNav")} className="flex gap-3">
 						<Link
 							to="/pitanja"
@@ -64,7 +64,7 @@ export default function Footer() {
 						/>
 					</a>
 					<a
-						href="https://github.com/OffCrazyFreak/eInstruktor"
+						href="https://github.com/OffCrazyFreak/Kormilo"
 						target="_blank"
 						rel="noreferrer"
 						aria-label="GitHub"

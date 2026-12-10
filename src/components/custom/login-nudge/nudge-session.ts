@@ -1,6 +1,6 @@
 import type { LoginNudgeTrigger } from "@/components/custom/login-nudge/nudge-rules";
 
-const SHOWN_KEY = "einstruktor:login-nudge-shown";
+const SHOWN_KEY = "kormilo:login-nudge-shown";
 
 // Falls back to the page's memory where sessionStorage is blocked, which still keeps it to once per visit.
 let shownInMemory = false;
