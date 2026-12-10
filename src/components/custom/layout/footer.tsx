@@ -66,7 +66,7 @@ export default function Footer() {
 						/>
 					</a>
 					<a
-						href="https://github.com/OffCrazyFreak/Kormilo"
+						href="https://github.com/OffCrazyFreak/kormilo"
 						target="_blank"
 						rel="noreferrer"
 						aria-label="GitHub"
