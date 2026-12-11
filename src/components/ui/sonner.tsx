@@ -14,12 +14,15 @@ function Toaster({ ...props }: ToasterProps) {
 			position="top-center"
 			richColors
 			className={`toaster group ${TOAST_COLORS}`}
+			// Plain toasts only (no data-type): success, error, info and warning keep Sonner's own colours because `richColors` is on.
 			toastOptions={{
 				classNames: {
 					closeButton:
-						"!border-(--normal-border) !bg-(--normal-bg) !text-(--normal-text) hover:!bg-(--normal-bg) hover:!text-(--normal-text)",
-					description: "!text-(--normal-text)/80",
-					cancelButton: "!bg-(--normal-text)/15 !text-(--normal-text)",
+						"[[data-sonner-toast]:not([data-type])_&]:!border-(--normal-border) [[data-sonner-toast]:not([data-type])_&]:!bg-(--normal-bg) [[data-sonner-toast]:not([data-type])_&]:!text-(--normal-text) [[data-sonner-toast]:not([data-type])_&]:hover:!bg-(--normal-bg) [[data-sonner-toast]:not([data-type])_&]:hover:!text-(--normal-text)",
+					description:
+						"[[data-sonner-toast]:not([data-type])_&]:!text-(--normal-text)/80",
+					cancelButton:
+						"[[data-sonner-toast]:not([data-type])_&]:!bg-(--normal-text)/15 [[data-sonner-toast]:not([data-type])_&]:!text-(--normal-text)",
 				},
 			}}
 			{...props}
