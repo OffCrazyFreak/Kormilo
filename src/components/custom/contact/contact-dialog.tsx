@@ -16,6 +16,8 @@ interface IContactDialogProps {
 	children?: ReactNode;
 	open?: boolean;
 	onOpenChange?: (open: boolean) => void;
+	/** Where focus goes on close when there is no trigger button to return to. */
+	onCloseAutoFocus?: (event: Event) => void;
 	/** Set when the dialog reports a wrong question: the learner is asked to name it. */
 	questionId?: string;
 }
@@ -25,6 +27,7 @@ export default function ContactDialog({
 	children,
 	open,
 	onOpenChange,
+	onCloseAutoFocus,
 	questionId,
 }: IContactDialogProps) {
 	const t = useTranslations("contact");
@@ -34,6 +37,7 @@ export default function ContactDialog({
 			{children && <DialogTrigger asChild>{children}</DialogTrigger>}
 
 			<DialogContent
+				onCloseAutoFocus={onCloseAutoFocus}
 				// Focus lands on the dialog, not the copy button, so its tooltip does not pop open by itself.
 				onOpenAutoFocus={(event) => {
 					event.preventDefault();
