@@ -4,7 +4,7 @@
 
 # Kormilo
 
-**Free exam prep for the Croatian boat licence.** Kormilo teaches the voditelj brodice exam (categories A and B) through short visual lessons, practice questions and a timed mock exam, in Croatian, English and German, and it works without an account.
+**Free exam prep for the Croatian boat licence.** Kormilo teaches the voditelj brodice exam (categories A and B) through short visual lessons, practice questions and a timed mock exam, in Croatian, English, German and Italian, and it works without an account.
 
 [![Live](https://img.shields.io/badge/live-kormilo.eu-00aef3)](https://kormilo.eu) [![License: PolyForm NC 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](./LICENSE) ![TanStack Start](https://img.shields.io/badge/TanStack%20Start-black) ![React](https://img.shields.io/badge/React-149eca) ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6) ![Turso](https://img.shields.io/badge/Turso-4ff8d2)
 
@@ -25,7 +25,7 @@ The first course is the voditelj brodice exam. Course content is typed data in `
 - Timed mock exam (8 questions per subject in category B), and extended time for learners who need it
 - 116 study cards for the oral exam, with model answers
 - Readiness meter per subject and badges
-- Croatian, English and German, with the exam terms kept in Croatian
+- Croatian, English, German and Italian, with the exam terms kept in Croatian
 - Works without an account; optional Google sign-in syncs progress between devices
 - Installable PWA with an offline fallback, light and dark theme
 
@@ -40,7 +40,7 @@ The first course is the voditelj brodice exam. Course content is typed data in `
 
 - **Frontend:** TanStack Start and Router, React 19 with the React Compiler, TypeScript, Tailwind CSS 4, shadcn/ui on Radix, lucide-react, Motion, Sonner, TanStack Query, Zod
 - **Auth and data:** Better Auth (Google only), Drizzle ORM and Drizzle Kit, libSQL (a local SQLite file in development, Turso in production)
-- **Content:** typed course data in `src/content/` with English and German translations checked by scripts
+- **Content:** typed course data in `src/content/` with English, German and Italian translations checked by scripts
 - **PWA:** Workbox service worker built after the client build, offline fallback, install banner
 - **Tooling:** Vite, Biome, Fallow (dead code and code audit), pnpm
 - **Infra:** Netlify, Cloudflare DNS (DNS only, DNSSEC) and Email Routing, Sentry for error monitoring
@@ -49,14 +49,29 @@ Exact versions are in `package.json`. Deeper references live in [docs/](docs/REA
 
 ## Link
 
-Deployed and available on: _[kormilo.eu](https://kormilo.eu/)_ (also [English](https://kormilo.eu/en) and [German](https://kormilo.eu/de))
+Deployed and available on: _[kormilo.eu](https://kormilo.eu/)_ (also [English](https://kormilo.eu/en), [German](https://kormilo.eu/de) and [Italian](https://kormilo.eu/it))
 
 ## Visuals
 
+The English version, light theme, signed in as the local demo learner with a little progress. The four areas are Learn (lessons and visuals), Practice, Exam and Progress.
+
 <p align="center">
-  <img width="62%" src="public/screenshots/screenshot-wide.png" alt="Kormilo - the Learn screen with progress and lessons"/>
-  <img width="20%" src="public/screenshots/screenshot-narrow.png" alt="Kormilo - the Learn screen on a phone"/>
+  <img width="80%" src="docs/screenshots/learn-desktop.png" alt="Kormilo - the Learn screen on a desktop, with the sidebar, a continue card and the ten areas"/>
 </p>
+
+<p align="center">
+  <img width="30%" src="docs/screenshots/home-phone.png" alt="Kormilo - the home page with the hero and the continue button"/>
+  <img width="30%" src="docs/screenshots/learn-phone.png" alt="Kormilo - the Learn screen with a continue card and the area cards"/>
+  <img width="30%" src="docs/screenshots/lesson-phone.png" alt="Kormilo - a lesson with an interactive compass visual"/>
+</p>
+
+<p align="center">
+  <img width="30%" src="docs/screenshots/practice-phone.png" alt="Kormilo - a practice question answered correctly, with the explanation"/>
+  <img width="30%" src="docs/screenshots/exam-phone.png" alt="Kormilo - the mock exam with the timer and question 4 of 40"/>
+  <img width="30%" src="docs/screenshots/progress-phone.png" alt="Kormilo - the Progress screen with exam readiness per subject"/>
+</p>
+
+<p align="center">Top row: home, Learn and a lesson. Bottom row: Practice, Exam and Progress.</p>
 
 ## Attribution
 
@@ -91,7 +106,7 @@ pnpm dev
 
 | Feature | Needs | Without it |
 | --- | --- | --- |
-| Lessons, practice, mock exam, study cards, the three languages | Nothing | Works, progress stays in the browser |
+| Lessons, practice, mock exam, study cards, the four languages | Nothing | Works, progress stays in the browser |
 | Sign-in with Google and synced progress | `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` in `.env.local` | The sign-in buttons are off and the log says what is missing |
 | Error monitoring | `VITE_SENTRY_DSN` and `SENTRY_DSN` in `.env.local` | Sentry stays off and sends nothing (see [docs/SENTRY.md](./docs/SENTRY.md)) |
 | Production database | `DB_MODE=turso` with `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` | Development always uses `file:local.db`, even when the Turso values are filled in |
