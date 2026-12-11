@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
+import { NO_CAPTURE_CLASS } from "@/lib/analytics/posthog-config";
 import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 
@@ -80,6 +81,7 @@ export default function SidebarAccount() {
 				<DropdownMenuTrigger asChild>
 					<SidebarMenuButton
 						size="lg"
+						className={NO_CAPTURE_CLASS}
 						tooltip={t("accountMenu.triggerLabel", { name: user.name })}
 						aria-label={t("accountMenu.triggerLabel", { name: user.name })}
 					>
