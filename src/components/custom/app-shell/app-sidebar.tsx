@@ -7,6 +7,7 @@ import {
 } from "@/components/custom/app-shell/app-nav-items";
 import { APP_NAV_SECTIONS } from "@/components/custom/app-shell/app-nav-links";
 import SidebarAccount from "@/components/custom/app-shell/sidebar-account";
+import SidebarLanguageButton from "@/components/custom/app-shell/sidebar-language-button";
 import SidebarLevelButton from "@/components/custom/app-shell/sidebar-level-button";
 import SidebarNavItem from "@/components/custom/app-shell/sidebar-nav-item";
 import useCurrentNavKey from "@/components/custom/app-shell/use-current-nav-key";
@@ -32,7 +33,7 @@ function sectionOf(current: string): AppNavPath | null {
 	);
 }
 
-/** The left sidebar from lg: logo, name and trigger, the five sections, then category and account. On the icon rail the trigger sits under the logo. */
+/** The left sidebar from lg: logo, name and trigger, the five sections, then category, language and account. On the icon rail the trigger sits under the logo. */
 export default function AppSidebar() {
 	const contentRef = useRef<HTMLDivElement>(null);
 	const current = useCurrentNavKey();
@@ -102,6 +103,7 @@ export default function AppSidebar() {
 			<SidebarFooter>
 				<SidebarMenu>
 					<SidebarLevelButton />
+					<SidebarLanguageButton />
 					<SidebarAccount />
 				</SidebarMenu>
 			</SidebarFooter>
