@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { LogOut, UserRound } from "lucide-react";
 import { useTranslations } from "use-intl";
+import useIsLanding from "@/components/custom/layout/use-is-landing";
 import {
 	DropdownMenuContent,
 	DropdownMenuItem,
@@ -9,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import type { IViewer } from "@/lib/auth/auth-status-context";
 import useSignOut from "@/lib/auth/use-sign-out";
+import { cn } from "@/lib/utils";
 
 const MENU_ITEM = "min-h-11 cursor-pointer gap-3 px-3 text-[0.95rem]";
 
@@ -25,12 +27,14 @@ export default function AccountMenuContent({
 }: IAccountMenuContentProps) {
 	const signOut = useSignOut();
 	const t = useTranslations("appShell.accountMenu");
+	const isLanding = useIsLanding();
 
 	return (
 		<DropdownMenuContent
 			side={side}
 			align="end"
-			className="w-64 rounded-2xl p-1.5"
+			// The menu is drawn outside the landing's light wrapper, so it needs the class itself.
+			className={cn("w-64 rounded-2xl p-1.5", isLanding && "force-light")}
 		>
 			<DropdownMenuLabel className="px-3 py-2">
 				<span className="block truncate font-semibold">{user.name}</span>

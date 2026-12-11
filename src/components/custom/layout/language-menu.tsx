@@ -1,32 +1,30 @@
 import { Languages } from "lucide-react";
 import { useTranslations } from "use-intl";
+import HeaderCircle, {
+	HEADER_CIRCLE_TAP_AREA,
+} from "@/components/custom/app-shell/header-circle";
 import LanguageMenuContent from "@/components/custom/layout/language-menu-content";
-import { Button } from "@/components/ui/button";
 import {
 	DropdownMenu,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
+import { LOCALE_NAMES } from "@/lib/i18n/locales";
+import useAppLocale from "@/lib/i18n/use-app-locale";
 
-interface ILanguageMenuProps {
-	className?: string;
-}
-
-/** An icon in the site header and the phone top bar that opens the languages. */
-export default function LanguageMenu({ className }: ILanguageMenuProps) {
+/** A round icon in the site header and the phone top bar, drawn like the account and category buttons, that opens the languages. */
+export default function LanguageMenu() {
 	const t = useTranslations("languageSwitch");
+	const locale = useAppLocale();
 
 	return (
 		<DropdownMenu>
-			<DropdownMenuTrigger asChild>
-				<Button
-					variant="ghost"
-					size="icon"
-					aria-label={t("change")}
-					className={cn("rounded-full text-muted-foreground", className)}
-				>
-					<Languages aria-hidden="true" />
-				</Button>
+			<DropdownMenuTrigger
+				aria-label={t("changeCurrent", { language: LOCALE_NAMES[locale] })}
+				className={HEADER_CIRCLE_TAP_AREA}
+			>
+				<HeaderCircle>
+					<Languages aria-hidden="true" className="size-4" />
+				</HeaderCircle>
 			</DropdownMenuTrigger>
 
 			<LanguageMenuContent />
