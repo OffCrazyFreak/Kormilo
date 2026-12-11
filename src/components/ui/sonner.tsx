@@ -7,7 +7,6 @@ import { Toaster as Sonner, type ToasterProps } from "sonner";
 const TOAST_COLORS =
 	"[--normal-bg:var(--paper)]! [--normal-text:var(--ink)]! [--normal-border:var(--ink)]! dark:[--normal-bg:#002c78]! dark:[--normal-text:#ffffff]! dark:[--normal-border:rgb(255_255_255/0.35)]!";
 
-// The app has no theme switch yet; the theme script follows the system, so the toasts do too.
 function Toaster({ ...props }: ToasterProps) {
 	return (
 		<Sonner
@@ -19,6 +18,7 @@ function Toaster({ ...props }: ToasterProps) {
 				classNames: {
 					closeButton:
 						"!border-(--normal-border) !bg-(--normal-bg) !text-(--normal-text) hover:!bg-(--normal-bg) hover:!text-(--normal-text)",
+					description: "!text-(--normal-text)/80",
 					cancelButton: "!bg-(--normal-text)/15 !text-(--normal-text)",
 				},
 			}}
