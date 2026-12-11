@@ -35,6 +35,15 @@ export default function AnalyticsOptOut({ label }: IAnalyticsOptOutProps) {
 		}
 	}
 
+	function statusText() {
+		// A blank line until the browser is read keeps the height and never shows an opted-out visitor "on".
+		if (counting === null) return " ";
+
+		if (gpc) return t("gpc");
+
+		return counting ? t("on") : t("off");
+	}
+
 	return (
 		<div className="flex items-start gap-3 rounded-2xl border border-[#00aef3]/35 bg-tint p-4">
 			<Switch
@@ -46,9 +55,7 @@ export default function AnalyticsOptOut({ label }: IAnalyticsOptOutProps) {
 			/>
 			<label htmlFor={id} className="space-y-1">
 				<span className="block font-medium text-ink">{label}</span>
-				<span className="block text-[0.9rem] text-ink/70">
-					{gpc ? t("gpc") : counting === false ? t("off") : t("on")}
-				</span>
+				<span className="block text-[0.9rem] text-ink/70">{statusText()}</span>
 			</label>
 		</div>
 	);

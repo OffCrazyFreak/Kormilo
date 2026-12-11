@@ -60,11 +60,12 @@
 					"intro": "Damit wir wissen, welche Lektionen und Fragen helfen und wo es hakt, zählen wir auf kormilo.eu Besuche und Schritte in der App mit PostHog. Das geschieht ohne Cookies und ohne etwas in deinem Browser zu speichern, und wir erkennen niemanden, auch nicht, wenn du angemeldet bist. Wir senden:",
 					"list": {
 						"pages": "welche Seite du öffnest (ohne den Teil der Adresse nach dem Fragezeichen), die Sprache der Seite, den Namen der Website, von der du kommst, und ob du die installierte App nutzt",
+						"device": "die Art des Browsers, des Betriebssystems und des Geräts sowie die Bildschirmgröße",
 						"clicks": "was du anklickst und wo auf der Seite, für Klickkarten; Klicks und Text an Stellen mit deinem Namen oder deiner E-Mail-Adresse erfassen wir nicht",
 						"steps": "Schritte beim Lernen: eine abgeschlossene Lektion, ein Übungsergebnis, Start und Ergebnis einer Probeprüfung, den Beginn der Anmeldung und die Installation der App, mit der Angabe, ob du ein Konto nutzt (ja oder nein)",
 						"speed": "wie schnell die Seite geladen hat"
 					},
-					"server": "Der Server zählt außerdem neue Konten, Anmeldungen, gelöschte Konten und fehlgeschlagene Speicherungen des Fortschritts, ohne Verbindung zu dir oder deinem Konto.",
+					"server": "Der Server zählt außerdem neue Konten, Anmeldungen, gelöschte Konten und fehlgeschlagene Speicherungen des Fortschritts, ohne Verbindung zu dir oder deinem Konto. Diese Zählung folgt nicht dem Schalter unten, weil der Server eine im Browser gespeicherte Wahl nicht sieht.",
 					"hash": "PostHog berechnet aus IP-Adresse, Browsertyp und Tag einen Einweg-Hash, damit Besuche am selben Tag als ein Besucher zählen, und speichert die IP-Adresse nicht. Der Hash ändert sich jeden Tag, sodass er dich nicht von Tag zu Tag verfolgen kann.",
 					"where": "PostHog speichert die Besuchsdaten auf Servern in Frankfurt (EU), höchstens ein Jahr lang.",
 					"basis": "Rechtsgrundlage ist unser berechtigtes Interesse, zu sehen, was in der App hilft und wo es hakt, damit wir sie verbessern können (Artikel 6 Absatz 1 Buchstabe f DSGVO).",
@@ -80,7 +81,7 @@
 						"error": "die Art und Beschreibung des Fehlers und die Stelle im Code, an der er auftrat",
 						"page": "die Seitenadresse ohne den Teil nach dem Fragezeichen",
 						"browser": "den Browser- und Betriebssystemtyp",
-						"timing": "die App-Version und, bei einem von zehn Besuchen, wie lange das Laden der Seite und die Aktionen auf dem Server gedauert haben"
+						"timing": "die App-Version und, bei einem von zehn Besuchen, wie lange das Laden der Seite und die Aktionen auf dem Server gedauert haben, auch wenn kein Fehler passiert"
 					},
 					"notSent": "Wir senden nicht deine IP-Adresse, deinen Namen, deine E-Mail-Adresse, Cookies oder das, was du eingibst oder speicherst, und Sentry speichert keine IP-Adressen.",
 					"where": "Sentry speichert die Berichte 30 Tage lang auf Servern in Frankfurt (EU).",
@@ -335,7 +336,7 @@
 	},
 	"optOut": {
 		"on": "Ein: Wir zählen deine Besuche ohne Cookies und ohne dich zu erkennen.",
-		"off": "Aus: Aus diesem Browser zählen wir nichts.",
+		"off": "Aus: Aus diesem Browser zählen wir keine Besuche und keine Klicks.",
 		"gpc": "Aus, weil in deinem Browser Global Privacy Control eingeschaltet ist."
 	}
 }

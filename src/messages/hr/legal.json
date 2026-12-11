@@ -60,11 +60,12 @@
 					"intro": "Da znamo koje lekcije i pitanja pomažu, a gdje ljudi zapnu, na kormilo.eu brojimo posjete i korake u aplikaciji preko PostHoga. To radimo bez kolačića i bez ičega spremljenog u tvom pregledniku, i nikoga ne prepoznajemo, ni dok si u računu. Šaljemo:",
 					"list": {
 						"pages": "koju stranicu otvaraš (bez dijela adrese iza upitnika), jezik stranice, naziv web mjesta s kojeg dolaziš i koristiš li instaliranu aplikaciju",
+						"device": "vrstu preglednika, operacijskog sustava i uređaja te veličinu zaslona",
 						"clicks": "na što klikneš i gdje na stranici, za karte klikova; klikove i tekst na mjestima gdje piše tvoje ime ili e-mail ne bilježimo",
 						"steps": "korake u učenju: završenu lekciju, rezultat vježbe, početak i rezultat probnog ispita, početak prijave i instalaciju aplikacije, uz oznaku koristiš li račun (da ili ne)",
 						"speed": "koliko se brzo stranica učitala"
 					},
-					"server": "Server uz to broji otvaranje računa, prijave, brisanje računa i neuspjelo spremanje napretka, bez ikakve veze s tobom ili tvojim računom.",
+					"server": "Server uz to broji otvaranje računa, prijave, brisanje računa i neuspjelo spremanje napretka, bez ikakve veze s tobom ili tvojim računom. Taj broj ne ovisi o prekidaču ispod, jer server ne vidi izbor spremljen u pregledniku.",
 					"hash": "PostHog iz IP adrese, vrste preglednika i dana izračuna jednosmjerni sažetak, da posjete istog dana broji kao jednog posjetitelja, a IP adresu ne sprema. Sažetak se mijenja svaki dan, pa te ne može pratiti iz dana u dan.",
 					"where": "PostHog podatke o posjetima čuva na poslužiteljima u Frankfurtu (EU), najviše godinu dana.",
 					"basis": "Pravna osnova je naš legitimni interes da vidimo što u aplikaciji pomaže i što zapinje, kako bismo je popravljali (članak 6. stavak 1. točka (f) GDPR-a).",
@@ -80,7 +81,7 @@
 						"error": "vrstu i opis greške te mjesto u kodu gdje je nastala",
 						"page": "adresu stranice bez dijela iza upitnika",
 						"browser": "vrstu preglednika i operacijskog sustava",
-						"timing": "verziju aplikacije i, za desetinu posjeta, koliko su trajali učitavanje stranice i radnje na serveru"
+						"timing": "verziju aplikacije i, za desetinu posjeta, koliko su trajali učitavanje stranice i radnje na serveru, i kad se ne dogodi nikakva greška"
 					},
 					"notSent": "Ne šaljemo tvoju IP adresu, ime, e-mail, kolačiće ni ono što upisuješ ili spremaš, a Sentry IP adresu ne sprema.",
 					"where": "Sentry prijave čuva na poslužiteljima u Frankfurtu (EU) 30 dana.",
@@ -335,7 +336,7 @@
 	},
 	"optOut": {
 		"on": "Uključeno: brojimo tvoje posjete bez kolačića i bez prepoznavanja.",
-		"off": "Isključeno: iz ovog preglednika ništa ne brojimo.",
+		"off": "Isključeno: iz ovog preglednika ne brojimo posjete ni klikove.",
 		"gpc": "Isključeno jer je u pregledniku uključen Global Privacy Control."
 	}
 }

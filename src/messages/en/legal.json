@@ -60,11 +60,12 @@
 					"intro": "To learn which lessons and questions help and where people get stuck, we count visits and steps in the app on kormilo.eu with PostHog. We do it without cookies and without storing anything in your browser, and we recognise no one, also while you are signed in. We send:",
 					"list": {
 						"pages": "which page you open (without the part of the address after the question mark), the page language, the name of the site you came from and whether you use the installed app",
+						"device": "the type of browser, operating system and device and the screen size",
 						"clicks": "what you click and where on the page, for click maps; we do not record clicks or text where your name or email is shown",
 						"steps": "steps in learning: a finished lesson, a practice result, the start and result of a mock exam, starting to sign in and installing the app, with a mark for whether you use an account (yes or no)",
 						"speed": "how fast the page loaded"
 					},
-					"server": "The server also counts new accounts, sign-ins, deleted accounts and failed progress saves, with no link to you or your account.",
+					"server": "The server also counts new accounts, sign-ins, deleted accounts and failed progress saves, with no link to you or your account. This count does not follow the switch below, because the server cannot see a choice saved in your browser.",
 					"hash": "PostHog computes a one-way digest from the IP address, the browser type and the day, so it counts visits on the same day as one visitor, and it does not store the IP address. The digest changes every day, so it cannot follow you from one day to the next.",
 					"where": "PostHog keeps visit data on servers in Frankfurt (EU) for at most one year.",
 					"basis": "The legal basis is our legitimate interest in seeing what in the app helps and what gets stuck, so we can keep improving it (Article 6(1)(f) GDPR).",
@@ -80,7 +81,7 @@
 						"error": "the type and description of the error and the place in the code where it happened",
 						"page": "the page address without the part after the question mark",
 						"browser": "the type of browser and operating system",
-						"timing": "the app version and, for one visit in ten, how long the page load and the server actions took"
+						"timing": "the app version and, for one visit in ten, how long the page load and the server actions took, also when no error happens"
 					},
 					"notSent": "We do not send your IP address, name, email, cookies or anything you type or save, and Sentry does not store IP addresses.",
 					"where": "Sentry keeps reports on servers in Frankfurt (EU) for 30 days.",
@@ -335,7 +336,7 @@
 	},
 	"optOut": {
 		"on": "On: we count your visits without cookies and without recognising you.",
-		"off": "Off: we count nothing from this browser.",
+		"off": "Off: we count no visits or clicks from this browser.",
 		"gpc": "Off because Global Privacy Control is on in your browser."
 	}
 }
