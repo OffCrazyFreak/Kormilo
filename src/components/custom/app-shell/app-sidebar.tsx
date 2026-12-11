@@ -104,8 +104,8 @@ export default function AppSidebar() {
 			<SidebarFooter>
 				<SidebarMenu>
 					<SidebarSupportButton />
-					<SidebarLevelButton />
 					<SidebarLanguageButton />
+					<SidebarLevelButton />
 					<SidebarAccount />
 				</SidebarMenu>
 			</SidebarFooter>
