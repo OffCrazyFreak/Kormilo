@@ -830,7 +830,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Innerhalb welcher Frist musst du dem Hafenkapitanat (lučka kapetanija) einen Seebetriebsunfall (pomorska nezgoda) melden?",
+			"Innerhalb welcher Frist musst du dem Hafenkapitanat (lučka kapetanija) einen Vorfall (pomorska nezgoda) melden?",
 		options: [
 			{
 				id: "a",
@@ -854,7 +854,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Ein Seebetriebsunfall (pomorska nezgoda) wird innerhalb von höchstens 12 Stunden nach dem Ereignis gemeldet oder ab dem Zeitpunkt, zu dem du davon erfährst. Einen schwereren Seeunfall (pomorska nesreća) meldest du sofort.",
+			"Ein Vorfall (pomorska nezgoda) wird innerhalb von höchstens 12 Stunden nach dem Ereignis gemeldet oder ab dem Zeitpunkt, zu dem du davon erfährst. Einen schwereren Seeunfall (pomorska nesreća) meldest du sofort.",
 		ruleRef:
 			"Pravilnik o brodicama, čamcima i jahtama (Verordnung über Boote, kleine Fahrzeuge und Yachten), NN 13/20, Art. 7",
 		difficulty: 1,
@@ -1396,7 +1396,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Badegästen ist es verboten, weiter als 100 m vom Ufer eines natürlichen Badeplatzes zu schwimmen (NN 72/21, Art. 53 Abs. 2). Eine Ausnahme ist das Schwimmen neben dem eigenen sicher geankerten Fahrzeug, dessen Propeller steht.",
+			"Badegästen ist es verboten, weiter als 100 m vom Ufer eines natürlichen Badeplatzes zu schwimmen (NN 72/21, Art. 53 Abs. 2). Eine Ausnahme ist das Schwimmen neben dem eigenen sicher geankerten Fahrzeug, dessen Propeller still steht.",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama (Verordnung über die Bedingungen und die Art der Aufrechterhaltung der Ordnung in den Häfen), Art. 53 (NN 72/21)",
 		difficulty: 1,
@@ -1459,7 +1459,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Das Verbot gilt für alle Badegäste, egal wie gut sie schwimmen: Außerhalb des abgegrenzten Wasserbereichs eines eingerichteten Badeplatzes darf nicht geschwommen werden (NN 72/21, Art. 53 Abs. 1). Eine Ausnahme ist das Schwimmen neben dem eigenen sicher geankerten Fahrzeug, dessen Propeller steht.",
+			"Das Verbot gilt für alle Badegäste, egal wie gut sie schwimmen: Außerhalb des abgegrenzten Wasserbereichs eines eingerichteten Badeplatzes darf nicht geschwommen werden (NN 72/21, Art. 53 Abs. 1). Eine Ausnahme ist das Schwimmen neben dem eigenen sicher geankerten Fahrzeug, dessen Propeller still steht.",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama (Verordnung über die Bedingungen und die Art der Aufrechterhaltung der Ordnung in den Häfen), Art. 53 (NN 72/21)",
 		difficulty: 1,

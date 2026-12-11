@@ -626,7 +626,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"A vessel of 12 m and longer must have a whistle (zviždaljka, siren), from 20 m also a bell, and from 100 m also a gong. A vessel shorter than 12 m does not have to give the prescribed signals, but it must give some other efficient sound signal, at intervals of not more than 2 minutes.\n\nA manned tow signals with 1 prolonged and 3 short, right after the signal of the tug. A pilot vessel may give 4 short blasts as an identity signal in addition to its own signal.",
+					"A vessel of 12 m and longer must have a whistle (zviždaljka, sirena), from 20 m also a bell, and from 100 m also a gong. A vessel shorter than 12 m does not have to give the prescribed signals, but it must give some other efficient sound signal, at intervals of not more than 2 minutes.\n\nA manned tow signals with 1 prolonged and 3 short, right after the signal of the tug. A pilot vessel may give 4 short blasts as an identity signal in addition to its own signal.",
 			},
 			{
 				type: "check",

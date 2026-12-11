@@ -347,7 +347,7 @@ const lessons: ILesson[] = [
 		slug: "pregledi",
 		area: "propisi",
 		order: 5,
-		title: "Prüfungen des Bootes",
+		title: "Bootsuntersuchungen",
 		summary:
 			"Erstprüfung, regelmäßige und außerordentliche Prüfung: wann welche fällig ist und wer sie durchführt.",
 		level: "B",

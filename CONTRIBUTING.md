@@ -43,6 +43,7 @@ or code. These guidelines keep the process smooth for everyone.
 3. Before opening a PR, verify locally:
    - `pnpm check` (Biome and types)
    - `pnpm dead-code` (unused files, exports and dependencies; CI fails on them)
+   - `pnpm code-audit --base origin/dev` (what your change adds: complexity, duplication; CI runs it on pull requests)
    - `pnpm build` (app builds)
 4. Write concise, descriptive commit messages. The project uses this format:
 
@@ -62,7 +63,7 @@ or code. These guidelines keep the process smooth for everyone.
 
 ## Pull request checklist
 
-- [ ] `pnpm check` and `pnpm dead-code` pass (Biome, types, unused code).
+- [ ] `pnpm check`, `pnpm dead-code` and `pnpm code-audit --base origin/dev` pass (Biome, types, unused code, what the change adds).
 - [ ] App builds (`pnpm build`).
 - [ ] No secrets or sensitive data included; env vars added to both `.env` and
       `.env.example`.
