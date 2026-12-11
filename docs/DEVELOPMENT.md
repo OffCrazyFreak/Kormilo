@@ -2,7 +2,7 @@
 
 ## Setup
 
-1. Use Node and pnpm. Scripts need Node 22.18 or newer because that is the first Node 22 release that strips TypeScript types by default; the alias loader also needs `module.registerHooks` (22.15).
+1. Use Node 22.18 or newer and pnpm 12 (`.nvmrc` is 22; `packageManager` in `package.json` pins the exact pnpm). Scripts need Node 22.18 because that is the first Node 22 release that strips TypeScript types by default; the alias loader also needs `module.registerHooks` (22.15).
 2. Run `pnpm install`.
 3. Run `pnpm local:setup`. Every variable is optional for local work: without Google credentials the app runs and only sign-in is off (every sign-in button is hidden or replaced by a note, see [ACCOUNTS.md](./ACCOUNTS.md)).
 4. Run `pnpm dev` (http://localhost:3000). For sign-in, fill the Google values in `.env.local` and add `http://localhost:3000/api/auth/callback/google` to the Google OAuth client.
@@ -12,8 +12,8 @@
 | Where | Command or URL | Database | Sign-in |
 | --- | --- | --- | --- |
 | Local dev | `pnpm dev`, port 3000 | `local.db` | On with Google credentials in `.env.local` |
-| Local production build | `pnpm build`, then `pnpm preview`, port 3000 | `local.db` (`DB_MODE` defaults to `local` in the script) | Same as local dev; all four auth variables are required, as in production |
-| Netlify deploy preview | `deploy-preview-<PR>--<site>.netlify.app` | none | Off: Netlify sets the variables for production only, and Google accepts only exact redirect URIs, so a changing preview URL cannot sign in |
+| Local production build | `pnpm build`, then `pnpm preview`, port 3000 | `local.db` (`DB_MODE` defaults to `local` in the script) | Off until `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are all set in `.env.local`, because a production build requires all four (`src/lib/server-env.ts`) |
+| Netlify deploy preview | `deploy-preview-<PR>--<site>.netlify.app` | none | Off: the Netlify site settings hold the variables for the production context only (they are not in `netlify.toml`), and Google accepts only exact redirect URIs, so a changing preview URL cannot sign in |
 | Production | https://kormilo.eu | Turso | On |
 
 ## Domain
@@ -24,7 +24,7 @@
 
 `resolveDbConfig()` in `src/db/config.ts` picks the database for the app, `drizzle.config.ts` and scripts.
 
-Netlify sets `DB_MODE=turso`; `pnpm preview` sets `DB_MODE=local` itself unless you export another value.
+`DB_MODE=turso` is a Netlify site setting for the production context, not in `netlify.toml`; `pnpm preview` sets `DB_MODE=local` itself unless you export another value.
 
 Set `DB_MODE=turso` only in Netlify, or for a deliberate one-off command such as `DB_MODE=turso pnpm db:migrate`. A shell variable beats `.env.local`.
 
@@ -35,7 +35,7 @@ A production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLI
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Vite dev server on port 3000; it stops instead of moving to another port when 3000 is taken, because local sign-in expects that URL |
-| `pnpm check` | Biome, the type checks and `scripts/check-spacing.mjs`, which fails on a `gap`, `space-y`, `mt` or `mb` class that is not on the five spacing steps (see Spacing below); `pnpm check:spacing` runs only that one |
+| `pnpm check` | Biome, the type checks (app and service worker), the spacing check (`scripts/check-spacing.mjs`, which fails on a `gap`, `gap-x`, `gap-y`, `space-y`, `mt` or `mb` class that is not on the five spacing steps, see Spacing below), the messages index check, `check:i18n`, `check:messages` and the course translation check (`scripts/check-content-i18n.mjs`); `pnpm check:spacing`, `pnpm check:i18n` and `pnpm check:messages` run one each |
 | `pnpm dead-code` / `pnpm code-audit` | Fallow: unused files, exports, types and dependencies, and an audit of what a change adds (complexity, duplication). CI runs `pnpm dead-code` after `pnpm check` and fails the PR on unused code; on a pull request it also runs `pnpm code-audit --base origin/<target branch>`, which judges only the files the PR changes (the checkout is a full clone so the base exists), and locally you pass the same `--base origin/dev` or the audit compares nothing. `.fallowrc.json` skips the shadcn `src/components/ui` folder, the visuals' `fromVisualProps` convention, and adds the manual PWA asset script as an entry point |
 | `pnpm db:push` | Apply `src/db/schema/` to the selected database without a migration, for quick local experiments |
 | `pnpm db:generate` / `pnpm db:migrate` | Write a SQL migration and apply it; Turso gets it only with a deliberate `DB_MODE=turso pnpm db:migrate` |
@@ -62,11 +62,11 @@ Half steps and the 20 px, 24 px and 40 px values are not used, and the check scr
 
 ## Tests
 
-The repository has no automatic tests: the owner had them removed on 2026-12-07. `pnpm check` runs Biome and the type checks (the app, and the service worker with `tsc -p src/sw`), so check a change by running the app. Rules the old content test enforced (unique ids and slugs, one correct option per single or true-false question, a visible question behind every `check` block, no long dashes in copy) are now kept by hand, see [CONTENT.md](./CONTENT.md).
+The repository has no automatic tests: the owner had them removed on 2026-12-07. `pnpm check` runs Biome, the type checks (the app, and the service worker with `tsc -p src/sw`) and the spacing, messages and translation checks, so check a change by running the app. Rules the old content test enforced (unique ids and slugs, one correct option per single or true-false question, a visible question behind every `check` block, no long dashes in copy) are now kept by hand, see [CONTENT.md](./CONTENT.md).
 
 ## Git hooks
 
-Never skip the hooks in `.githooks/` with `--no-verify`.
+`pnpm install` runs the `prepare` script, which sets `core.hooksPath` to `.githooks/`. The `commit-msg` hook checks the commit subject (`type(scope): Summary`, at most 72 characters) and rejects long dashes. Never skip the hooks with `--no-verify`.
 
 ## Security headers
 
