@@ -22,7 +22,7 @@ interface ILanguageMenuProps {
 	className?: string;
 }
 
-/** An icon that opens the languages, each with its flag. The items are plain links, so the page loads again in the new language and works without scripts. */
+/** An icon that opens the languages, each with its flag. The items are plain links, so the page loads again in the new language, and the language is part of the address. */
 export default function LanguageMenu({ className }: ILanguageMenuProps) {
 	const current = useLocale();
 	const t = useTranslations("languageSwitch");
@@ -46,7 +46,12 @@ export default function LanguageMenu({ className }: ILanguageMenuProps) {
 					const active = locale === current;
 
 					return (
-						<DropdownMenuItem key={locale} asChild className={MENU_ITEM}>
+						<DropdownMenuItem
+							key={locale}
+							asChild
+							className={MENU_ITEM}
+							textValue={LOCALE_NAMES[locale]}
+						>
 							<a
 								href={hrefFor(locale)}
 								hrefLang={locale}
