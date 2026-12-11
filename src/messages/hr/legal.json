@@ -35,7 +35,7 @@
 					},
 					"browserMemory": "U sessionStorage bilježimo je li ti se ponuda za prijavu već prikazala, da je ne vidiš više puta u istom posjetu, i serije pitanja ili kartice u tijeku, da ih možeš nastaviti nakon povratka na stranicu. To nestaje kad zatvoriš karticu preglednika. Dok si u računu, preglednik pamti i što je već spremljeno na račun, da šalje samo promjene. Pamti i tvoje ime i adresu Google slike, da se tvoj avatar prikaže odmah pri sljedećem otvaranju; to se briše kad se odjaviš ili obrišeš račun. Ako se sesija završi na drugom uređaju, ostaje do sljedećeg posjeta, pa avatar može nakratko prikazati staro ime i sliku.",
 					"notSent": "Taj napredak ne šaljemo nikamo. Obrišeš ga tako da u pregledniku očistiš podatke ove stranice.",
-					"basis": "Te podatke preglednik sprema jer ih aplikacija treba da bi radila onako kako tražiš, pa za to ne treba privola (članak 43. stavak 4. Zakona o elektroničkim komunikacijama)."
+					"basis": "Preglednik sprema samo ono što aplikacija treba da radi onako kako tražiš i da pamti tvoje postavke, a ništa od toga ne služi praćenju, pa za to ne treba privola (članak 43. stavak 4. Zakona o elektroničkim komunikacijama)."
 				}
 			},
 			"signedIn": {
@@ -60,7 +60,7 @@
 					"intro": "Da znamo koje lekcije i pitanja pomažu, a gdje ljudi zapnu, na kormilo.eu brojimo posjete i korake u aplikaciji preko PostHoga. To radimo bez kolačića i bez ičega spremljenog u tvom pregledniku, i nikoga ne prepoznajemo, ni dok si u računu. Šaljemo:",
 					"list": {
 						"pages": "koju stranicu otvaraš (bez dijela adrese iza upitnika), jezik stranice, naziv web mjesta s kojeg dolaziš i koristiš li instaliranu aplikaciju",
-						"device": "vrstu preglednika, operacijskog sustava i uređaja te veličinu zaslona",
+						"device": "vrstu preglednika, operacijskog sustava i uređaja, veličinu zaslona i prozora te koliko si se pomaknuo po stranici",
 						"clicks": "na što klikneš i gdje na stranici, za karte klikova; klikove i tekst na mjestima gdje piše tvoje ime ili e-mail ne bilježimo",
 						"steps": "korake u učenju: završenu lekciju, rezultat vježbe, početak i rezultat probnog ispita, početak prijave i instalaciju aplikacije, uz oznaku koristiš li račun (da ili ne)",
 						"speed": "koliko se brzo stranica učitala"
@@ -91,7 +91,7 @@
 			"hosting": {
 				"title": "Hosting i tehnički zapisi",
 				"blocks": {
-					"body": "Aplikacija radi na Netlifyju. Kao kod svake web stranice, Netlify pri svakom posjetu vidi tvoju IP adresu i vrstu preglednika i kratko čuva tehničke zapise radi sigurnosti i rada servera, i kad nisi u računu. Pravna osnova je naš legitimni interes da stranica radi i bude zaštićena (članak 6. stavak 1. točka (f) GDPR-a).",
+					"body": "Aplikacija radi na Netlifyju. Kao kod svake web stranice, Netlify pri svakom posjetu bilježi tvoju IP adresu, vrstu preglednika, adresu stranice i stranicu s koje dolaziš, i kad nisi u računu. Zapise o prometu čuva do 30 dana, a arhivske kopije do 13 mjeseci; zapise o sigurnosti i zlouporabi čuva do godinu dana, a arhivu do 6 godina. Pravna osnova je naš legitimni interes da stranica radi i bude zaštićena (članak 6. stavak 1. točka (f) GDPR-a).",
 					"fonts": "Fontove i slike poslužujemo sami, pa tvoj preglednik ne kontaktira Google Fonts ni slične servise. Jedina iznimka je tvoja Google slika profila dok si u računu: nju preglednik učitava izravno s Googlea."
 				}
 			},
@@ -105,9 +105,9 @@
 			"processors": {
 				"title": "Tko još obrađuje podatke",
 				"blocks": {
-					"intro": "Ovi pružatelji usluga obrađuju podatke za nas, svaki samo za svoju svrhu:",
+					"intro": "S ovim pružateljima usluga radimo, svaki samo za svoju svrhu:",
 					"list": {
-						"google": "Google (SAD): prijava; od njega dobivamo ime, e-mail, sliku i ID računa",
+						"google": "Google (SAD): prijava; za prijavu je Google zaseban voditelj obrade, a od njega dobivamo ime, e-mail, sliku i ID računa",
 						"netlify": "Netlify (SAD): hosting aplikacije",
 						"turso": "Turso (SAD): baza podataka za račune i napredak, na poslužitelju u Irskoj (EU)",
 						"sentry": "Sentry (SAD): prijave grešaka, s podacima u Frankfurtu (EU)",
@@ -123,11 +123,11 @@
 				"blocks": {
 					"list": {
 						"browser": "podaci u pregledniku: dok ih ne obrišeš ili ne očistiš podatke stranice u pregledniku",
-						"account": "podaci računa: dok imaš račun; nakon brisanja ostaju samo odgovori bez veze s tobom",
+						"account": "podaci računa: dok imaš račun; nakon brisanja ostaju samo odgovori bez imena, e-maila i veze s Google računom. Sigurnosne kopije baze čuvaju se do jedan dan.",
 						"session": "kolačić sesije: 7 dana, produljuje se dok aplikaciju koristiš; potpisana kopija podataka sesije: 5 minuta",
 						"analytics": "podaci o posjetima: najviše godinu dana",
 						"errors": "prijave grešaka: 30 dana",
-						"hosting": "tehnički zapisi hostinga: kratko, koliko odredi Netlify",
+						"hosting": "zapisi hostinga (Netlify): zapisi o prometu do 30 dana, arhiva do 13 mjeseci; zapisi o sigurnosti do godinu dana, arhiva do 6 godina",
 						"messages": "poruke e-pošte: dok su potrebne za odgovor"
 					}
 				}
@@ -140,7 +140,7 @@
 						"unlinksGoogle": "uklanja vezu s Googleom: Googleov ID tvog računa i ključeve za prijavu (access, refresh i ID token)",
 						"removesSessions": "briše sve sesije, pa te odjavljuje na svim uređajima, i zahtjeve za potvrdu koji još čekaju",
 						"removesProfile": "briše kategoriju, datum ispita, ured, podatak o vozačkoj dozvoli i oznaku da je ispit položen",
-						"anonymises": "ime, e-mail i sliku trajno zamjenjuje anonimnim podacima, pa se više ne mogu vratiti"
+						"anonymises": "ime, e-mail i sliku zamjenjuje anonimnim podacima; iz sigurnosne kopije baze mogli bi se vratiti još najviše jedan dan, a nakon toga više nikako"
 					},
 					"whatStays": "Odgovori na pitanja, lekcije, probni ispiti, oznake, značke i dani učenja ostaju u bazi bez imena, e-maila i veze s Google računom, kao statistika o tome koja su pitanja teška. Napredak u ovom pregledniku brišemo samo ako to odabereš u istom koraku. Ako se poslije opet prijaviš istim Google računom, dobivaš novi, prazan račun.",
 					"noAccess": "Ako ne možeš ući u račun, brisanje zatraži na <contact>contact@kormilo.eu</contact>."
@@ -149,7 +149,7 @@
 			"storage": {
 				"title": "Kolačići i spremanje u pregledniku",
 				"blocks": {
-					"body": "Koristimo samo kolačiće nužne za prijavu, opisane gore, i spremanje u pregledniku za tvoj napredak i postavke. Kolačiće za praćenje i oglase nemamo, a PostHog i Sentry ništa ne spremaju u tvoj preglednik. Ako brojanje posjeta isključiš, taj izbor pamtimo u pregledniku."
+					"body": "Koristimo samo kolačiće nužne za prijavu, opisane gore, kratkotrajne kolačiće (do 10 minuta) dok traje prijava preko Googlea i spremanje u pregledniku za tvoj napredak i postavke. Kolačiće za praćenje i oglase nemamo, a PostHog i Sentry ništa ne spremaju u tvoj preglednik. Ako brojanje posjeta isključiš, taj izbor pamtimo u pregledniku."
 				}
 			},
 			"rights": {
@@ -164,7 +164,7 @@
 						"portability": "podatke s računa u strojno čitljivom obliku"
 					},
 					"objection": "<b>Pravo na prigovor:</b> obradi koja se temelji na našem legitimnom interesu (brojanje posjeta, prijave grešaka, tehnički zapisi, poruke) možeš se usprotiviti u svakom trenutku. Brojanje posjeta isključuješ sklopkom iznad, a za ostalo nam piši.",
-					"how": "Zahtjeve šalji na <contact>contact@kormilo.eu</contact>. Odgovaramo najkasnije u roku od mjesec dana. Možemo te zamoliti da potvrdiš da je račun tvoj, primjerice porukom s e-adrese računa.",
+					"how": "Zahtjeve šalji na <contact>contact@kormilo.eu</contact>. Odgovaramo bez nepotrebnog odgađanja, a najkasnije u roku od mjesec dana; u složenim slučajevima rok se može produljiti za još dva mjeseca, a tada ti javimo razlog. Možemo te zamoliti da potvrdiš da je račun tvoj, primjerice porukom s e-adrese računa.",
 					"complaint": "Ako misliš da podatke obrađujemo protivno propisima, možeš podnijeti pritužbu <azop>Agenciji za zaštitu osobnih podataka (AZOP)</azop>, Ulica Metela Ožegovića 16, 10000 Zagreb, ili nadzornom tijelu države u kojoj živiš."
 				}
 			},
@@ -315,13 +315,13 @@
 			"changes": {
 				"title": "Izmjene uvjeta",
 				"blocks": {
-					"body": "Uvjete mijenjamo kad se promijene propisi ili aplikacija, ili kad treba ispraviti grešku. Datum zadnje izmjene je na vrhu stranice. O važnim izmjenama obavijestit ćemo te u aplikaciji najmanje 14 dana prije nego počnu vrijediti, osim kad izmjenu traži zakon. Ako se s izmjenom ne slažeš, možeš prestati koristiti aplikaciju i obrisati račun."
+					"body": "Uvjete mijenjamo kad se promijene propisi ili aplikacija, ili kad treba ispraviti grešku. Datum zadnje izmjene je na vrhu stranice. O važnim izmjenama obavijestit ćemo te u aplikaciji, kad god je moguće najmanje 14 dana prije nego počnu vrijediti, osim kad izmjenu traži zakon. Ako se s izmjenom ne slažeš, možeš prestati koristiti aplikaciju i obrisati račun."
 				}
 			},
 			"law": {
 				"title": "Mjerodavno pravo i sporovi",
 				"blocks": {
-					"body": "Za ove uvjete vrijedi hrvatsko pravo. Spor rješava stvarno nadležni sud u Zagrebu, osim ako propisi o zaštiti potrošača određuju drukčije. Time ne gubiš zaštitu koju ti daju obvezni propisi države u kojoj živiš."
+					"body": "Za ove uvjete vrijedi hrvatsko pravo. Ako si potrošač, spor protiv tebe rješava sud u mjestu tvog prebivališta, a ti možeš tužiti i tamo ili u Zagrebu; u ostalim slučajevima nadležan je stvarno nadležni sud u Zagrebu. Time ne gubiš zaštitu koju ti daju obvezni propisi države u kojoj živiš."
 				}
 			},
 			"language": {

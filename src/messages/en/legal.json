@@ -35,7 +35,7 @@
 					},
 					"browserMemory": "In sessionStorage we note whether the sign-in offer has already been shown, so you do not see it several times in one visit, and any question sets or cards in progress, so you can continue after coming back to the page. This disappears when you close the browser tab. While you are signed in, the browser also remembers what has already been saved to the account, so it sends only changes. It also remembers your name and the address of your Google picture, so your avatar appears at once the next time you open the app; this is deleted when you sign out or delete your account. If the session ends on another device, it stays until your next visit, so the avatar may briefly show the old name and picture.",
 					"notSent": "We send this progress nowhere. You delete it by clearing this site's data in your browser.",
-					"basis": "Your browser stores this data because the app needs it to work the way you ask, so no consent is needed for it (Article 43(4) of the Croatian Electronic Communications Act)."
+					"basis": "Your browser stores only what the app needs to work the way you ask and to remember your settings, and none of it is used for tracking, so no consent is needed for it (Article 43(4) of the Croatian Electronic Communications Act)."
 				}
 			},
 			"signedIn": {
@@ -60,7 +60,7 @@
 					"intro": "To learn which lessons and questions help and where people get stuck, we count visits and steps in the app on kormilo.eu with PostHog. We do it without cookies and without storing anything in your browser, and we recognise no one, also while you are signed in. We send:",
 					"list": {
 						"pages": "which page you open (without the part of the address after the question mark), the page language, the name of the site you came from and whether you use the installed app",
-						"device": "the type of browser, operating system and device and the screen size",
+						"device": "the type of browser, operating system and device, the screen and window size and how far you scrolled down the page",
 						"clicks": "what you click and where on the page, for click maps; we do not record clicks or text where your name or email is shown",
 						"steps": "steps in learning: a finished lesson, a practice result, the start and result of a mock exam, starting to sign in and installing the app, with a mark for whether you use an account (yes or no)",
 						"speed": "how fast the page loaded"
@@ -91,7 +91,7 @@
 			"hosting": {
 				"title": "Hosting and technical logs",
 				"blocks": {
-					"body": "The app runs on Netlify. As with every website, Netlify sees your IP address and browser type at every visit and keeps technical logs for a short time for security and server operation, even when you are not signed in. The legal basis is our legitimate interest in the site working and being protected (Article 6(1)(f) GDPR).",
+					"body": "The app runs on Netlify. As with every website, Netlify records your IP address, browser type, the page address and the page you came from at every visit, even when you are not signed in. It keeps traffic logs for up to 30 days and archive copies for up to 13 months; security and abuse logs for up to one year and their archive for up to 6 years. The legal basis is our legitimate interest in the site working and being protected (Article 6(1)(f) GDPR).",
 					"fonts": "We serve fonts and images ourselves, so your browser does not contact Google Fonts or similar services. The only exception is your Google profile picture while you are signed in: your browser loads it directly from Google."
 				}
 			},
@@ -105,9 +105,9 @@
 			"processors": {
 				"title": "Who else processes data",
 				"blocks": {
-					"intro": "These providers process data for us, each only for its own purpose:",
+					"intro": "We work with these providers, each only for its own purpose:",
 					"list": {
-						"google": "Google (USA): sign-in; we receive the name, email, picture and account ID from it",
+						"google": "Google (USA): sign-in; for sign-in Google is a separate controller, and we receive the name, email, picture and account ID from it",
 						"netlify": "Netlify (USA): hosting of the app",
 						"turso": "Turso (USA): the database for accounts and progress, on a server in Ireland (EU)",
 						"sentry": "Sentry (USA): error reports, with data in Frankfurt (EU)",
@@ -123,11 +123,11 @@
 				"blocks": {
 					"list": {
 						"browser": "data in your browser: until you delete it or clear this site's data in your browser",
-						"account": "account data: as long as you have the account; after deletion only answers with no link to you remain",
+						"account": "account data: as long as you have the account; after deletion only answers without a name, email or link to a Google account remain. Database backups are kept for up to one day.",
 						"session": "session cookie: 7 days, extended while you use the app; the signed copy of the session data: 5 minutes",
 						"analytics": "visit data: at most one year",
 						"errors": "error reports: 30 days",
-						"hosting": "hosting's technical logs: a short time, as Netlify sets it",
+						"hosting": "hosting logs (Netlify): traffic logs up to 30 days, archive up to 13 months; security logs up to one year, archive up to 6 years",
 						"messages": "emails: as long as they are needed for the reply"
 					}
 				}
@@ -140,7 +140,7 @@
 						"unlinksGoogle": "removes the link to Google: your Google account ID and the sign-in tokens (access, refresh and ID token)",
 						"removesSessions": "deletes all sessions, so it signs you out on all devices, and any pending verification requests",
 						"removesProfile": "deletes the category, exam date, office, driving licence information and the mark that you passed the exam",
-						"anonymises": "permanently replaces the name, email and picture with anonymous data, so they cannot be restored"
+						"anonymises": "replaces the name, email and picture with anonymous data; a database backup could bring them back for at most one more day, and after that never"
 					},
 					"whatStays": "Answers to questions, lessons, mock exams, flags, badges and study days stay in the database without a name, email or link to a Google account, as statistics on which questions are hard. We delete the progress in this browser only if you choose that in the same step. If you later sign in again with the same Google account, you get a new, empty account.",
 					"noAccess": "If you cannot get into your account, ask for deletion at <contact>contact@kormilo.eu</contact>."
@@ -149,7 +149,7 @@
 			"storage": {
 				"title": "Cookies and browser storage",
 				"blocks": {
-					"body": "We use only the cookies needed for sign-in, described above, and browser storage for your progress and settings. We have no tracking or advertising cookies, and PostHog and Sentry store nothing in your browser. If you switch visit counting off, we remember that choice in your browser."
+					"body": "We use only the cookies needed for sign-in, described above, short-lived cookies (up to 10 minutes) while a sign-in with Google is in progress, and browser storage for your progress and settings. We have no tracking or advertising cookies, and PostHog and Sentry store nothing in your browser. If you switch visit counting off, we remember that choice in your browser."
 				}
 			},
 			"rights": {
@@ -164,7 +164,7 @@
 						"portability": "your account data in a machine-readable format"
 					},
 					"objection": "<b>Right to object:</b> you can object at any time to processing based on our legitimate interest (counting visits, error reports, technical logs, messages). You switch visit counting off with the switch above; for the rest, write to us.",
-					"how": "Send requests to <contact>contact@kormilo.eu</contact>. We reply within one month at the latest. We may ask you to confirm that the account is yours, for example with a message from the account's email address.",
+					"how": "Send requests to <contact>contact@kormilo.eu</contact>. We reply without undue delay and within one month at the latest; in complex cases this can be extended by two more months, and then we tell you why. We may ask you to confirm that the account is yours, for example with a message from the account's email address.",
 					"complaint": "If you think we process data against the rules, you can complain to the Croatian <azop>Personal Data Protection Agency (AZOP)</azop>, Ulica Metela Ožegovića 16, 10000 Zagreb, or to the supervisory authority of the country where you live."
 				}
 			},
@@ -315,13 +315,13 @@
 			"changes": {
 				"title": "Changes to these terms",
 				"blocks": {
-					"body": "We change the terms when the regulations or the app change, or when a mistake needs fixing. The date of the last change is at the top of the page. We will tell you about important changes in the app at least 14 days before they apply, unless the law requires the change. If you do not agree with a change, you can stop using the app and delete your account."
+					"body": "We change the terms when the regulations or the app change, or when a mistake needs fixing. The date of the last change is at the top of the page. We will tell you about important changes in the app, whenever possible at least 14 days before they apply, unless the law requires the change. If you do not agree with a change, you can stop using the app and delete your account."
 				}
 			},
 			"law": {
 				"title": "Governing law and disputes",
 				"blocks": {
-					"body": "Croatian law applies to these terms. Disputes are decided by the competent court in Zagreb, unless consumer protection rules say otherwise. You keep the protection that the mandatory rules of the country where you live give you."
+					"body": "Croatian law applies to these terms. If you are a consumer, a dispute against you is decided by the court where you live, and you can sue there or in Zagreb; in all other cases the competent court in Zagreb decides. You keep the protection that the mandatory rules of the country where you live give you."
 				}
 			},
 			"language": {

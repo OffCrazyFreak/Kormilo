@@ -35,7 +35,7 @@
 					},
 					"browserMemory": "Im sessionStorage merken wir uns, ob dir das Angebot zur Anmeldung schon gezeigt wurde, damit du es bei einem Besuch nicht mehrmals siehst, und laufende Fragenserien oder Karten, damit du nach der Rückkehr auf die Seite weitermachen kannst. Das verschwindet, wenn du den Browser-Tab schließt. Solange du angemeldet bist, merkt sich der Browser auch, was schon im Konto gespeichert ist, damit er nur Änderungen sendet. Er merkt sich auch deinen Namen und die Adresse deines Google-Bilds, damit dein Avatar beim nächsten Öffnen sofort erscheint; das wird gelöscht, wenn du dich abmeldest oder dein Konto löschst. Endet die Sitzung auf einem anderen Gerät, bleibt es bis zum nächsten Besuch erhalten, sodass der Avatar kurz den alten Namen und das alte Bild zeigen kann.",
 					"notSent": "Diesen Fortschritt senden wir nirgendwohin. Du löschst ihn, indem du im Browser die Daten dieser Website löschst.",
-					"basis": "Dein Browser speichert diese Daten, weil die App sie braucht, um so zu funktionieren, wie du es möchtest, daher ist dafür keine Einwilligung nötig (Artikel 43 Absatz 4 des kroatischen Gesetzes über elektronische Kommunikation)."
+					"basis": "Dein Browser speichert nur, was die App braucht, um so zu funktionieren, wie du es möchtest, und um sich deine Einstellungen zu merken, und nichts davon dient dem Tracking, daher ist dafür keine Einwilligung nötig (Artikel 43 Absatz 4 des kroatischen Gesetzes über elektronische Kommunikation)."
 				}
 			},
 			"signedIn": {
@@ -60,7 +60,7 @@
 					"intro": "Damit wir wissen, welche Lektionen und Fragen helfen und wo es hakt, zählen wir auf kormilo.eu Besuche und Schritte in der App mit PostHog. Das geschieht ohne Cookies und ohne etwas in deinem Browser zu speichern, und wir erkennen niemanden, auch nicht, wenn du angemeldet bist. Wir senden:",
 					"list": {
 						"pages": "welche Seite du öffnest (ohne den Teil der Adresse nach dem Fragezeichen), die Sprache der Seite, den Namen der Website, von der du kommst, und ob du die installierte App nutzt",
-						"device": "die Art des Browsers, des Betriebssystems und des Geräts sowie die Bildschirmgröße",
+						"device": "die Art des Browsers, des Betriebssystems und des Geräts, die Größe von Bildschirm und Fenster und wie weit du auf der Seite gescrollt hast",
 						"clicks": "was du anklickst und wo auf der Seite, für Klickkarten; Klicks und Text an Stellen mit deinem Namen oder deiner E-Mail-Adresse erfassen wir nicht",
 						"steps": "Schritte beim Lernen: eine abgeschlossene Lektion, ein Übungsergebnis, Start und Ergebnis einer Probeprüfung, den Beginn der Anmeldung und die Installation der App, mit der Angabe, ob du ein Konto nutzt (ja oder nein)",
 						"speed": "wie schnell die Seite geladen hat"
@@ -91,7 +91,7 @@
 			"hosting": {
 				"title": "Hosting und technische Protokolle",
 				"blocks": {
-					"body": "Die App läuft auf Netlify. Wie bei jeder Website sieht Netlify bei jedem Besuch deine IP-Adresse und deinen Browsertyp und speichert für kurze Zeit technische Protokolle für die Sicherheit und den Betrieb des Servers, auch wenn du nicht angemeldet bist. Rechtsgrundlage ist unser berechtigtes Interesse, dass die Website funktioniert und geschützt ist (Artikel 6 Absatz 1 Buchstabe f DSGVO).",
+					"body": "Die App läuft auf Netlify. Wie bei jeder Website erfasst Netlify bei jedem Besuch deine IP-Adresse, deinen Browsertyp, die Adresse der Seite und die Seite, von der du kommst, auch wenn du nicht angemeldet bist. Verkehrsprotokolle speichert Netlify bis zu 30 Tage und Archivkopien bis zu 13 Monate, Sicherheits- und Missbrauchsprotokolle bis zu einem Jahr und deren Archiv bis zu 6 Jahre. Rechtsgrundlage ist unser berechtigtes Interesse, dass die Website funktioniert und geschützt ist (Artikel 6 Absatz 1 Buchstabe f DSGVO).",
 					"fonts": "Schriften und Bilder liefern wir selbst aus, sodass dein Browser weder Google Fonts noch ähnliche Dienste kontaktiert. Die einzige Ausnahme ist dein Google-Profilbild, solange du angemeldet bist: Dein Browser lädt es direkt von Google."
 				}
 			},
@@ -105,9 +105,9 @@
 			"processors": {
 				"title": "Wer außerdem Daten verarbeitet",
 				"blocks": {
-					"intro": "Diese Anbieter verarbeiten Daten für uns, jeder nur für seinen eigenen Zweck:",
+					"intro": "Mit diesen Anbietern arbeiten wir zusammen, jeder nur für seinen eigenen Zweck:",
 					"list": {
-						"google": "Google (USA): Anmeldung; von Google erhalten wir Namen, E-Mail-Adresse, Bild und Konto-ID",
+						"google": "Google (USA): Anmeldung; für die Anmeldung ist Google ein eigener Verantwortlicher, und von Google erhalten wir Namen, E-Mail-Adresse, Bild und Konto-ID",
 						"netlify": "Netlify (USA): Hosting der App",
 						"turso": "Turso (USA): die Datenbank für Konten und Fortschritt, auf einem Server in Irland (EU)",
 						"sentry": "Sentry (USA): Fehlerberichte, mit Daten in Frankfurt (EU)",
@@ -123,11 +123,11 @@
 				"blocks": {
 					"list": {
 						"browser": "Daten in deinem Browser: bis du sie löschst oder die Daten dieser Website im Browser löschst",
-						"account": "Kontodaten: solange du das Konto hast; nach dem Löschen bleiben nur Antworten ohne Verbindung zu dir",
+						"account": "Kontodaten: solange du das Konto hast; nach dem Löschen bleiben nur Antworten ohne Namen, E-Mail-Adresse und Verbindung zu einem Google-Konto. Sicherungen der Datenbank werden bis zu einem Tag aufbewahrt.",
 						"session": "Sitzungs-Cookie: 7 Tage, verlängert sich, solange du die App nutzt; die signierte Kopie der Sitzungsdaten: 5 Minuten",
 						"analytics": "Besuchsdaten: höchstens ein Jahr",
 						"errors": "Fehlerberichte: 30 Tage",
-						"hosting": "technische Protokolle des Hostings: kurze Zeit, wie Netlify es festlegt",
+						"hosting": "Protokolle des Hostings (Netlify): Verkehrsprotokolle bis zu 30 Tage, Archiv bis zu 13 Monate; Sicherheitsprotokolle bis zu einem Jahr, Archiv bis zu 6 Jahre",
 						"messages": "E-Mails: solange sie für die Antwort nötig sind"
 					}
 				}
@@ -140,7 +140,7 @@
 						"unlinksGoogle": "Es entfernt die Verbindung zu Google: die ID deines Google-Kontos und die Anmeldetoken (Access-, Refresh- und ID-Token)",
 						"removesSessions": "Es löscht alle Sitzungen, sodass du auf allen Geräten abgemeldet wirst, sowie noch ausstehende Bestätigungsanfragen",
 						"removesProfile": "Es löscht Kategorie, Prüfungsdatum, Amt, die Angabe zum Führerschein und die Markierung, dass die Prüfung bestanden ist",
-						"anonymises": "Es ersetzt Namen, E-Mail-Adresse und Bild dauerhaft durch anonyme Daten, sodass sie nicht wiederhergestellt werden können"
+						"anonymises": "Es ersetzt Namen, E-Mail-Adresse und Bild durch anonyme Daten; aus einer Sicherung der Datenbank ließen sie sich höchstens noch einen Tag lang wiederherstellen, danach nie mehr"
 					},
 					"whatStays": "Antworten auf Fragen, Lektionen, Probeprüfungen, Markierungen, Abzeichen und Lerntage bleiben ohne Namen, E-Mail-Adresse und Verbindung zu einem Google-Konto in der Datenbank, als Statistik darüber, welche Fragen schwierig sind. Den Fortschritt in diesem Browser löschen wir nur, wenn du das im selben Schritt auswählst. Wenn du dich später erneut mit demselben Google-Konto anmeldest, erhältst du ein neues, leeres Konto.",
 					"noAccess": "Wenn du nicht in dein Konto kommst, bitte unter <contact>contact@kormilo.eu</contact> um die Löschung."
@@ -149,7 +149,7 @@
 			"storage": {
 				"title": "Cookies und Speicherung im Browser",
 				"blocks": {
-					"body": "Wir verwenden nur die für die Anmeldung nötigen Cookies, oben beschrieben, und Speicherung im Browser für deinen Fortschritt und deine Einstellungen. Tracking- oder Werbe-Cookies haben wir nicht, und PostHog und Sentry speichern nichts in deinem Browser. Wenn du das Zählen von Besuchen ausschaltest, merken wir uns diese Wahl in deinem Browser."
+					"body": "Wir verwenden nur die für die Anmeldung nötigen Cookies, oben beschrieben, kurzlebige Cookies (bis zu 10 Minuten), solange eine Anmeldung mit Google läuft, und Speicherung im Browser für deinen Fortschritt und deine Einstellungen. Tracking- oder Werbe-Cookies haben wir nicht, und PostHog und Sentry speichern nichts in deinem Browser. Wenn du das Zählen von Besuchen ausschaltest, merken wir uns diese Wahl in deinem Browser."
 				}
 			},
 			"rights": {
@@ -164,7 +164,7 @@
 						"portability": "deine Kontodaten in einem maschinenlesbaren Format"
 					},
 					"objection": "<b>Widerspruchsrecht:</b> Du kannst der Verarbeitung, die auf unserem berechtigten Interesse beruht (Zählen von Besuchen, Fehlerberichte, technische Protokolle, Nachrichten), jederzeit widersprechen. Das Zählen von Besuchen schaltest du mit dem Schalter oben aus; für alles andere schreib uns.",
-					"how": "Sende Anfragen an <contact>contact@kormilo.eu</contact>. Wir antworten spätestens innerhalb eines Monats. Wir können dich bitten zu bestätigen, dass das Konto dir gehört, zum Beispiel mit einer Nachricht von der E-Mail-Adresse des Kontos.",
+					"how": "Sende Anfragen an <contact>contact@kormilo.eu</contact>. Wir antworten ohne unnötige Verzögerung und spätestens innerhalb eines Monats; in schwierigen Fällen kann sich die Frist um zwei weitere Monate verlängern, und dann sagen wir dir, warum. Wir können dich bitten zu bestätigen, dass das Konto dir gehört, zum Beispiel mit einer Nachricht von der E-Mail-Adresse des Kontos.",
 					"complaint": "Wenn du meinst, dass wir Daten rechtswidrig verarbeiten, kannst du dich bei der kroatischen <azop>Agentur für den Schutz personenbezogener Daten (AZOP)</azop>, Ulica Metela Ožegovića 16, 10000 Zagreb, oder bei der Aufsichtsbehörde des Landes, in dem du lebst, beschweren."
 				}
 			},
@@ -315,13 +315,13 @@
 			"changes": {
 				"title": "Änderungen dieser Bedingungen",
 				"blocks": {
-					"body": "Wir ändern die Bedingungen, wenn sich die Vorschriften oder die App ändern oder wenn ein Fehler behoben werden muss. Das Datum der letzten Änderung steht oben auf der Seite. Über wichtige Änderungen informieren wir dich in der App mindestens 14 Tage, bevor sie gelten, außer wenn das Gesetz die Änderung verlangt. Wenn du mit einer Änderung nicht einverstanden bist, kannst du die App nicht mehr nutzen und dein Konto löschen."
+					"body": "Wir ändern die Bedingungen, wenn sich die Vorschriften oder die App ändern oder wenn ein Fehler behoben werden muss. Das Datum der letzten Änderung steht oben auf der Seite. Über wichtige Änderungen informieren wir dich in der App, wann immer möglich mindestens 14 Tage, bevor sie gelten, außer wenn das Gesetz die Änderung verlangt. Wenn du mit einer Änderung nicht einverstanden bist, kannst du die App nicht mehr nutzen und dein Konto löschen."
 				}
 			},
 			"law": {
 				"title": "Anwendbares Recht und Streitigkeiten",
 				"blocks": {
-					"body": "Für diese Bedingungen gilt kroatisches Recht. Über Streitigkeiten entscheidet das zuständige Gericht in Zagreb, sofern die Verbraucherschutzvorschriften nichts anderes bestimmen. Den Schutz, den dir die zwingenden Vorschriften des Landes geben, in dem du lebst, behältst du."
+					"body": "Für diese Bedingungen gilt kroatisches Recht. Wenn du Verbraucher bist, entscheidet über eine Klage gegen dich das Gericht an deinem Wohnsitz, und du kannst dort oder in Zagreb klagen; in allen anderen Fällen entscheidet das zuständige Gericht in Zagreb. Den Schutz, den dir die zwingenden Vorschriften des Landes geben, in dem du lebst, behältst du."
 				}
 			},
 			"language": {
