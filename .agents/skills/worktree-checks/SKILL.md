@@ -15,7 +15,7 @@ Give every worktree its own install, which takes seconds when the pnpm store is 
 pnpm install --frozen-lockfile
 ```
 
-Never link or symlink the main checkout's `node_modules` into a worktree. pnpm run there rewrites the shared links to point into the worktree, and the main checkout breaks once the worktree is deleted. Check the main checkout with `find node_modules -maxdepth 1 -type l -lname '*worktrees*'`; any output means it needs `rm -rf node_modules && pnpm install --frozen-lockfile`.
+Never link or symlink the main checkout's `node_modules` into a worktree. pnpm run there rewrites the shared links to point into the worktree, and the main checkout breaks once the worktree is deleted. In the main checkout every top-level link points into `.pnpm/`, so `find node_modules -maxdepth 1 -type l ! -lname '.pnpm/*'` prints nothing; any output means it needs `rm -rf node_modules && pnpm install --frozen-lockfile`.
 
 The install also sets `core.hooksPath` to `.githooks`, which holds the commit message check.
 
@@ -35,7 +35,7 @@ Without `--base`, the audit compares nothing and passes. Run `pnpm build` too wh
 
 `pnpm dev` takes port 3000 and stops when it is taken, because local sign-in expects `http://localhost:3000`. When the main checkout's server holds 3000 and the change needs no sign-in, run `./node_modules/.bin/vite dev --port 3001` instead.
 
-Copy `.env.local` from the main checkout when the change needs it, and delete the copy when done. Without it the app runs on `local.db` with sign-in off; `pnpm local:setup` creates that database and `.env.local`.
+A fresh worktree has no `.env.local` and no `local.db`. Run `pnpm local:setup` to create both (sign-in stays off), or copy `.env.local` from the main checkout when the change needs sign-in and delete the copy when done.
 
 Stop the server by its PID from `ss -ltnp`, never with `pkill -f`, whose pattern can match and kill your own shell. Stop it before switching branches too, because it rewrites `src/routeTree.gen.ts`.
 
@@ -52,4 +52,4 @@ For a new package, run `pnpm add <name>@<version>` first. Check that its licence
 
 ## Cleanup
 
-After the merge, remove the worktree with `git worktree remove` and delete its branch.
+After the merge, remove a worktree you created yourself with `git worktree remove` and delete its branch. A worktree that is a T3 thread's own folder stays: detach HEAD, delete the merged branch, `node_modules` and `dist`, and keep the folder, because T3 cannot open a thread whose folder is missing.

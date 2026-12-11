@@ -4,21 +4,12 @@
       "type": "http",
       "url": "https://mcp.context7.com/mcp"
     },
-    "chrome-devtools": {
-      "command": "npx",
-      "args": [
-        "--registry",
-        "https://registry.npmjs.org",
-        "chrome-devtools-mcp@1.16.0",
-        "--executablePath",
-        "/opt/helium/chrome",
-        "--headless",
-        "--isolated"
-      ]
-    },
     "netlify": {
       "command": "npx",
-      "args": ["-y", "@netlify/mcp@1.23.0"]
+      "args": [
+        "-y",
+        "@netlify/mcp@1.23.0"
+      ]
     },
     "cloudflare-api": {
       "type": "http",
@@ -34,7 +25,10 @@
     },
     "shadcn": {
       "command": "npx",
-      "args": ["shadcn@4.24.1", "mcp"]
+      "args": [
+        "shadcn@4.24.1",
+        "mcp"
+      ]
     }
   }
 }

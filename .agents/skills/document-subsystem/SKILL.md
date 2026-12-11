@@ -12,7 +12,7 @@ Write a reference doc for the part of the app named in the arguments (for exampl
 1. **Explore first, do not guess.** Read the actual code before writing anything: the routes in `src/routes/`, the feature folder in `src/features/<area>/`, shared code it uses, server functions, the database tables in `src/db/`, the course data in `src/content/`, env vars and messages. Follow imports until you understand the flow end to end.
 
 2. **Write `docs/<NAME>.md`** (uppercase kebab, such as `EXAM.md`) covering:
-   - What it is and how it works end to end, with a Mermaid diagram when the flow has more than three steps.
+   - What it is and how it works end to end, with a Mermaid diagram only where it is clearer than prose.
    - What is automatic and what needs manual work (a table).
    - Key files, only those whose role is not obvious from the name or that sit outside the feature folder (a table with paths and roles).
    - Config and env vars, each named as `.env.example` names it.
