@@ -1,6 +1,6 @@
 # Docs
 
-- [DEVELOPMENT.md](./DEVELOPMENT.md): local setup, the database switch, scripts, git hooks and the Netlify dev workaround.
+- [DEVELOPMENT.md](./DEVELOPMENT.md): local setup, the database switch, scripts, git hooks, the Netlify dev workaround and the coding agent setup (skills and MCP servers).
 - [CONTENT.md](./CONTENT.md): how course content is stored as typed data, the rules to keep by hand and the selectors that read it.
 - [DATABASE.md](./DATABASE.md): the user progress tables, migrations and the seed script.
 - [VISUALS.md](./VISUALS.md): the interactive visuals, the /vizuali gallery and their conventions.
