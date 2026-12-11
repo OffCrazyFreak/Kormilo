@@ -9,6 +9,7 @@ import { type ManifestOptions, VitePWA } from "vite-plugin-pwa";
 import {
 	DEFAULT_LOCALE,
 	ENABLED_LOCALES,
+	LOCALES,
 	type Locale,
 	withLocale,
 } from "./src/lib/i18n/locales";
@@ -239,15 +240,14 @@ const pwaPlugins = VitePWA({
 	// The app is rendered on the server, so there is no index.html to precache; the offline page is fetched when the worker installs.
 	injectManifest: {
 		globPatterns: ["assets/**/*.{js,css,woff2}", "favicon.*"],
-		// Croatian is precached; English, German and Italian chunks (messages, area names, course) are kept by the worker the first time a visitor loads them.
-		globIgnores: [
-			"assets/messages-en-*",
-			"assets/messages-de-*",
-			"assets/content-en-*",
-			"assets/content-de-*",
-			"assets/areas-en-*",
-			"assets/areas-de-*",
-		],
+		// Croatian is precached; the chunks of every other language (messages, area names, course) are kept by the worker the first time a visitor loads them.
+		globIgnores: LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap(
+			(locale) => [
+				`assets/messages-${locale}-*`,
+				`assets/content-${locale}-*`,
+				`assets/areas-${locale}-*`,
+			],
+		),
 		additionalManifestEntries: [
 			// The offline page of every language, so each visitor gets theirs.
 			...ENABLED_LOCALES.map((locale) => ({
