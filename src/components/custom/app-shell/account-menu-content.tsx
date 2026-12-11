@@ -59,7 +59,7 @@ export default function AccountMenuContent({
 			</DropdownMenuItem>
 
 			{withLanguages && (
-				<DropdownMenuGroup>
+				<DropdownMenuGroup aria-label={tLanguage("title")}>
 					<DropdownMenuSeparator />
 
 					<DropdownMenuLabel className="px-3 pt-2 pb-1 text-[0.82rem] font-normal text-muted-foreground">
