@@ -14,6 +14,13 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 	de: "Deutsch",
 };
 
+/** The flag shown beside each language in the language menu, to find it at a glance. */
+export const LOCALE_FLAGS: Record<Locale, string> = {
+	hr: "🇭🇷",
+	en: "🇬🇧",
+	de: "🇩🇪",
+};
+
 /** The Open Graph locale of each language, which link previews use. */
 export const OG_LOCALES: Record<Locale, string> = {
 	hr: "hr_HR",

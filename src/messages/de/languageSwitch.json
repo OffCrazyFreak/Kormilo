@@ -1,4 +1,5 @@
 {
-	"title": "Sprache",
-	"hint": "Die Seite wird in der gewählten Sprache neu geladen."
+	"change": "Sprache ändern",
+	"hint": "Die Seite wird in der gewählten Sprache neu geladen.",
+	"title": "Sprache"
 }

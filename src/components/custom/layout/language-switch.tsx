@@ -1,71 +1,20 @@
-import { useRouterState } from "@tanstack/react-router";
 import { useId } from "react";
 import { useLocale, useTranslations } from "use-intl";
+import useLocaleHref from "@/components/custom/layout/use-locale-href";
 import { saveLanguageChoice } from "@/lib/i18n/language-preference";
-import {
-	ENABLED_LOCALES,
-	LOCALE_NAMES,
-	type Locale,
-	withLocale,
-} from "@/lib/i18n/locales";
+import { ENABLED_LOCALES, LOCALE_NAMES } from "@/lib/i18n/locales";
 import { cn } from "@/lib/utils";
 
 interface ILanguageSwitchProps {
-	/** `tabs` is the settings control with a title; `inline` is the row of links in the footer. */
-	variant?: "tabs" | "inline";
 	className?: string;
 }
 
-/** Links to the same page in each language. They are plain links, so the page loads again in the new language and works without scripts. */
-export default function LanguageSwitch({
-	variant = "tabs",
-	className,
-}: ILanguageSwitchProps) {
+/** The settings control: links to the same page in each language. They are plain links, so the page loads again in the new language and works without scripts. */
+export default function LanguageSwitch({ className }: ILanguageSwitchProps) {
 	const current = useLocale();
 	const t = useTranslations("languageSwitch");
 	const labelId = useId();
-	// The router's address has no language prefix; the query is kept, the hash is not (it is only known in the browser).
-	const { pathname, searchStr } = useRouterState({ select: (s) => s.location });
-
-	function hrefFor(locale: Locale) {
-		return `${withLocale(pathname, locale)}${searchStr}`;
-	}
-
-	const links = ENABLED_LOCALES.map((locale) => {
-		const active = locale === current;
-
-		return (
-			<a
-				key={locale}
-				href={hrefFor(locale)}
-				hrefLang={locale}
-				lang={locale}
-				aria-current={active ? "true" : undefined}
-				onClick={() => saveLanguageChoice(locale)}
-				className={
-					variant === "tabs"
-						? cn(
-								"flex min-h-11 items-center justify-center rounded-full px-2 text-[0.9rem] font-semibold text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none",
-								active && "bg-primary text-primary-foreground",
-							)
-						: cn(
-								"-my-1 rounded-sm py-1 underline-offset-2 hover:text-foreground hover:underline",
-								active && "font-semibold text-foreground",
-							)
-				}
-			>
-				{LOCALE_NAMES[locale]}
-			</a>
-		);
-	});
-
-	if (variant === "inline") {
-		return (
-			<nav aria-label={t("title")} className={cn("flex gap-3", className)}>
-				{links}
-			</nav>
-		);
-	}
+	const hrefFor = useLocaleHref();
 
 	return (
 		<div className={className}>
@@ -77,7 +26,26 @@ export default function LanguageSwitch({
 				aria-labelledby={labelId}
 				className="mt-2 grid grid-cols-3 gap-1 rounded-full bg-muted p-1"
 			>
-				{links}
+				{ENABLED_LOCALES.map((locale) => {
+					const active = locale === current;
+
+					return (
+						<a
+							key={locale}
+							href={hrefFor(locale)}
+							hrefLang={locale}
+							lang={locale}
+							aria-current={active ? "true" : undefined}
+							onClick={() => saveLanguageChoice(locale)}
+							className={cn(
+								"flex min-h-11 items-center justify-center rounded-full px-2 text-[0.9rem] font-semibold text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none",
+								active && "bg-primary text-primary-foreground",
+							)}
+						>
+							{LOCALE_NAMES[locale]}
+						</a>
+					);
+				})}
 			</nav>
 		</div>
 	);

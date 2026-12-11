@@ -3,9 +3,7 @@
 **Project:** Kormilo
 **Owner / Licensor:** Jakov Jakovac (the "Owner")
 
-Thank you for contributing to Kormilo. To keep the project sustainable and
-to allow the Owner to license it (including commercially) in the future, every
-contributor must agree to this Contributor License Agreement.
+Thank you for contributing to Kormilo. To keep the project sustainable and to allow the Owner to license it (including commercially) in the future, every contributor must agree to this Contributor License Agreement.
 
 By submitting a contribution (a pull request, patch, code, documentation,
 designs, or any other material - a "Contribution") to this project, **you agree
