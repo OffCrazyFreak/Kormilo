@@ -9,7 +9,7 @@ Kormilo counts visits and learning steps with PostHog (EU Cloud, project id 3952
 3. PostHog records page views on its own (`capture_pageview: "history_change"`, once per path change), clicks (autocapture), heatmaps, dead clicks, page leaves and web vitals (page speed).
 4. Named events go through `track()` in `track.ts`, typed by `IAnalyticsEvents` in `events.ts`. Events fired before the SDK has loaded wait in a queue of 20.
 5. Every event passes `scrubEvent()` (`before_send`) before it leaves the browser: the query string and hash are cut from every address anywhere in the event (including heatmap data, web vitals and clicked link addresses), the referrer keeps only its origin, and it adds `path` (language prefix removed, UUIDs replaced by `:id`), `locale` (from the address), `signed_in` (true or false) and `display_mode` (`standalone` for the installed app, else `browser`).
-6. The server sends a few events of its own through `trackServerEvent()` with posthog-node, all under the fixed id `kormilo-server` and without a person profile.
+6. The server sends a few events of its own through `trackServerEvent()` with posthog-node, all under the fixed id `kormilo-server` and without a person profile, only on the real site and never for a request with the `Sec-GPC: 1` header. `before_send` checks `canTrackHere()` again on every event, so switching counting off or turning on Global Privacy Control stops sending without a reload.
 
 ## Events
 
@@ -56,12 +56,12 @@ No environment variables. The project token (`phc_...`) is public by design: it 
 ## Libraries
 
 - posthog-js: the browser SDK, loaded with a dynamic `import()` so pages that never measure skip it.
-- posthog-node: the server SDK; it is created on first use and flushes after each event, because a Netlify function can be frozen as soon as it answers.
+- posthog-node: the server SDK; it is created on first use and sends each event on its own with `captureImmediate` (at most 2 seconds, no retry), because a Netlify function can be frozen as soon as it answers.
 
 ## Traps
 
 - PostHog records a page view before React updates `<html lang>`, so the language must come from the address (`localeOfPath`), not the document.
-- posthog-js drops every event from an automated browser (its bot filter). To check events locally, import `/src/lib/analytics/start-posthog.ts` in a dev server console, replace `window.fetch` before `startPostHog()` so nothing is sent, and decode the gzip bodies; the gate blocks localhost, which is intended.
+- posthog-js drops every event from an automated browser (its bot filter). To check events locally, import `/src/lib/analytics/start-posthog.ts` in a dev server console, replace `window.fetch` and `navigator.sendBeacon` before `startPostHog()` so nothing is sent (closing the page flushes through `sendBeacon`), and decode the gzip bodies; the gate blocks localhost, which is intended.
 - A server event waits for its flush, at most 2 seconds, and never throws. Do not raise the timeout: sign-in and account deletion wait on it.
 - `getRequestHost()` decides whether the server is the real site. It works only inside a request; scripts such as `pnpm db:seed` send nothing, which is intended.
 - Turning on session replay or surveys does nothing in cookieless mode; they need a consent banner and `cookieless_mode: "on_reject"`.

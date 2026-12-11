@@ -82,7 +82,11 @@ export default function SidebarAccount() {
 					<SidebarMenuButton
 						size="lg"
 						className={NO_CAPTURE_CLASS}
-						tooltip={t("accountMenu.triggerLabel", { name: user.name })}
+						// The tooltip is drawn outside the button, so it needs the no-capture class of its own.
+						tooltip={{
+							children: t("accountMenu.triggerLabel", { name: user.name }),
+							className: NO_CAPTURE_CLASS,
+						}}
 						aria-label={t("accountMenu.triggerLabel", { name: user.name })}
 					>
 						<span className={AVATAR}>

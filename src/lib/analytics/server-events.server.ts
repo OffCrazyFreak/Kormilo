@@ -1,4 +1,4 @@
-import { getRequestHost } from "@tanstack/react-start/server";
+import { getRequestHeader, getRequestHost } from "@tanstack/react-start/server";
 import { PostHog } from "posthog-node";
 import {
 	POSTHOG_INGEST_HOST,
@@ -20,11 +20,9 @@ interface IServerEvents {
 let client: PostHog | undefined;
 
 function getClient(): PostHog {
-	// A function may be frozen as soon as it answers, so each event is sent at once and a slow PostHog is given up after 2 s.
+	// Each event is sent on its own (captureImmediate), and a slow PostHog is given up after 2 s with no retry.
 	client ??= new PostHog(POSTHOG_TOKEN, {
 		host: POSTHOG_INGEST_HOST,
-		flushAt: 1,
-		flushInterval: 0,
 		requestTimeout: 2000,
 		fetchRetryCount: 0,
 	});
@@ -32,9 +30,13 @@ function getClient(): PostHog {
 	return client;
 }
 
-function isRealSite(): boolean {
+/** Only the real site counts, and never a request whose browser sends Global Privacy Control. */
+function mayCount(): boolean {
 	try {
-		return getRequestHost() === new URL(SITE_ORIGIN).host;
+		return (
+			getRequestHost() === new URL(SITE_ORIGIN).host &&
+			getRequestHeader("sec-gpc") !== "1"
+		);
 	} catch {
 		return false;
 	}
@@ -45,20 +47,17 @@ export async function trackServerEvent<Name extends keyof IServerEvents>(
 	name: Name,
 	props: IServerEvents[Name],
 ): Promise<void> {
-	if (!isProductionRuntime() || !isRealSite()) {
+	if (!isProductionRuntime() || !mayCount()) {
 		return;
 	}
 
 	try {
-		const posthog = getClient();
-
-		posthog.capture({
+		// A function may be frozen as soon as it answers, so the event is sent before it does.
+		await getClient().captureImmediate({
 			distinctId: SERVER_DISTINCT_ID,
 			event: name,
 			properties: { ...props, $process_person_profile: false },
 		});
-
-		await posthog.flush();
 	} catch {
 		// Measurement is best effort.
 	}

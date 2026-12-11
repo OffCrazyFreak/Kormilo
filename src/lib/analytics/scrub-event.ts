@@ -37,15 +37,34 @@ function scrubUrls(value: unknown): unknown {
 	}
 
 	if (value && typeof value === "object") {
-		return Object.fromEntries(
-			Object.entries(value).map(([key, inner]) => [
-				scrubUrls(key) as string,
-				scrubUrls(inner),
-			]),
-		);
+		const cleaned: Record<string, unknown> = {};
+
+		for (const [key, inner] of Object.entries(value)) {
+			const cleanKey = scrubUrls(key) as string;
+			const cleanInner = scrubUrls(inner);
+			const earlier = cleaned[cleanKey];
+
+			// Two exam questions differ only by the query, so their heatmap samples land on one page.
+			cleaned[cleanKey] =
+				Array.isArray(earlier) && Array.isArray(cleanInner)
+					? [...earlier, ...cleanInner]
+					: cleanInner;
+		}
+
+		return cleaned;
 	}
 
 	return value;
+}
+
+function pagePathname(currentUrl: unknown): string {
+	try {
+		return typeof currentUrl === "string"
+			? new URL(currentUrl).pathname
+			: window.location.pathname;
+	} catch {
+		return window.location.pathname;
+	}
 }
 
 /** The page as a report should group it: one path for every language and every exam session. */
@@ -71,9 +90,11 @@ export function scrubEvent(event: CaptureResult, signedIn: boolean) {
 		props.$elements_chain = props.$elements_chain.replace(HREF_QUERY, '$1"');
 	}
 
-	// PostHog records a page change before React updates <html lang>, so the language comes from the address.
-	props.path = reportPath(window.location.pathname);
-	props.locale = localeOfPath(window.location.pathname);
+	// The event's own address wins, because web vitals can be sent after the visitor has moved on; the language comes from it too, since React updates <html lang> later.
+	const pathname = pagePathname(props.$current_url);
+
+	props.path = reportPath(pathname);
+	props.locale = localeOfPath(pathname);
 	props.signed_in = signedIn;
 	props.display_mode = window.matchMedia("(display-mode: standalone)").matches
 		? "standalone"

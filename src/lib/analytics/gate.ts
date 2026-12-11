@@ -24,12 +24,19 @@ function canTrack(input: IGateInput): boolean {
 	);
 }
 
-function optedOut(): boolean {
+function isAnalyticsOptedOut(): boolean {
 	try {
 		return window.localStorage.getItem(ANALYTICS_OPT_OUT_KEY) === "1";
 	} catch {
 		return false;
 	}
+}
+
+function hasGlobalPrivacyControl(): boolean {
+	return (
+		(navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl ===
+		true
+	);
 }
 
 export function canTrackHere(): boolean {
@@ -40,10 +47,7 @@ export function canTrackHere(): boolean {
 		isProduction: isProductionRuntime(),
 		host: isBrowser ? window.location.host : "",
 		siteHost: new URL(SITE_ORIGIN).host,
-		optedOut: isBrowser && optedOut(),
-		globalPrivacyControl:
-			isBrowser &&
-			(navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl ===
-				true,
+		optedOut: isBrowser && isAnalyticsOptedOut(),
+		globalPrivacyControl: isBrowser && hasGlobalPrivacyControl(),
 	});
 }

@@ -1,3 +1,4 @@
+import { canTrackHere } from "@/lib/analytics/gate";
 import {
 	POSTHOG_INGEST_HOST,
 	POSTHOG_TOKEN,
@@ -25,7 +26,11 @@ export async function startPostHog() {
 
 	started = true;
 
-	const { default: posthog } = await import("posthog-js");
+	const { default: posthog } = await import("posthog-js").catch((error) => {
+		// A blocked or dropped download may be retried on the next start.
+		started = false;
+		throw error;
+	});
 
 	posthog.init(POSTHOG_TOKEN, {
 		api_host: POSTHOG_INGEST_HOST,
@@ -43,7 +48,9 @@ export async function startPostHog() {
 		disable_session_recording: true,
 		disable_surveys: true,
 		advanced_disable_flags: true,
-		before_send: (event) => (event ? scrubEvent(event, signedIn) : null),
+		// Checked on every event, so an opt-out or Global Privacy Control stops sending without a reload.
+		before_send: (event) =>
+			event && canTrackHere() ? scrubEvent(event, signedIn) : null,
 	});
 
 	registerSender((name, props) => {
