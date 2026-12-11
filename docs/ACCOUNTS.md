@@ -39,7 +39,7 @@ The `/racun` guard is the only place that looks up the session on the server dur
 
 Attempts, exam sessions, lessons, flags, badges and study days stay as anonymous usage rows under the anonymized user. Signing in again with the same Google account creates a new account, because no `account` row links to the old one; progress still kept in the browser is uploaded into it, since attempt and exam ids are random UUIDs and each row's primary key pairs the id with the user id, so browser rows never collide with the old account's rows. The client then stops every running sync, so a response still on its way cannot bring progress back, clears the sync baseline, forgets the remembered viewer, clears local progress only when the opt-in switch "Obriši i napredak u ovom pregledniku" was on, and goes to `/napredak`. A failed deletion keeps the dialog open with "Brisanje nije uspjelo" and leaves the session intact so the learner can retry: the data is deleted first and the sign-out only clears the cookie afterwards. With the switch on, a failed deletion clears nothing in this browser either, so the learner can retry with their progress intact. A sync the server let in just before the deletion cannot recreate the profile ([SYNC.md](./SYNC.md)).
 
-The privacy page (`/privatnost`) describes exactly this; change both together.
+The privacy page (`/pravila-privatnosti`) describes exactly this; change both together.
 
 ## Server functions and guards
 
