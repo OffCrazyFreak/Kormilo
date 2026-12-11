@@ -24,7 +24,7 @@ function canTrack(input: IGateInput): boolean {
 	);
 }
 
-function isAnalyticsOptedOut(): boolean {
+export function isAnalyticsOptedOut(): boolean {
 	try {
 		return window.localStorage.getItem(ANALYTICS_OPT_OUT_KEY) === "1";
 	} catch {
@@ -32,7 +32,20 @@ function isAnalyticsOptedOut(): boolean {
 	}
 }
 
-function hasGlobalPrivacyControl(): boolean {
+/** The visitor's choice on the privacy page, remembered in this browser only. */
+export function setAnalyticsOptOut(optedOut: boolean) {
+	try {
+		if (optedOut) {
+			window.localStorage.setItem(ANALYTICS_OPT_OUT_KEY, "1");
+		} else {
+			window.localStorage.removeItem(ANALYTICS_OPT_OUT_KEY);
+		}
+	} catch {
+		// Without storage the choice cannot be kept, and the switch shows what is really saved.
+	}
+}
+
+export function hasGlobalPrivacyControl(): boolean {
 	return (
 		(navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl ===
 		true
