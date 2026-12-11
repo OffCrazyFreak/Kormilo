@@ -1,4 +1,4 @@
-// Sentry starts before the app code so the server's own libraries are instrumented; Netlify builds without Nitro, so the plugin does not load this file.
+// Sentry starts before the app code so it is ready for the first request; Netlify builds without Nitro, so the plugin does not load this file.
 import "./instrument.server";
 
 import { wrapFetchWithSentry } from "@sentry/tanstackstart-react";
