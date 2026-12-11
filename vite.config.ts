@@ -1,5 +1,6 @@
 import netlify from "@netlify/vite-plugin-tanstack-start";
 import babel from "@rolldown/plugin-babel";
+import { sentryTanstackStart } from "@sentry/tanstackstart-react/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
@@ -314,6 +315,13 @@ const config = defineConfig({
 		...pwaPlugins,
 		localizedManifests(),
 		buildServiceWorker(),
+		// Uploads source maps so production errors show real file names and lines; it skips the upload without a token. It must be the last plugin.
+		sentryTanstackStart({
+			org: "learning-apps-ry",
+			project: "kormilo",
+			authToken: process.env.SENTRY_AUTH_TOKEN,
+			telemetry: false,
+		}),
 	],
 });
 
