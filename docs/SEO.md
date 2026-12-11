@@ -24,7 +24,7 @@
 
 ## Legal pages
 
-- The last-changed date and the contact link are in `src/features/legal/constants/legal.ts`. Write it as `YYYY-MM-DD` and update it whenever the text changes; `formatWrittenDay` shows it as 11.12.2026. in Croatian, 11.12.2026 in German and 2026-12-11 in English.
+- The last-changed date and the contact link are in `src/features/legal/constants/legal.ts`. Write it as `YYYY-MM-DD` and update it whenever the text changes; `formatWrittenDay` shows it as 11.12.2026. in Croatian, 11.12.2026 in German, 11/12/2026 in Italian and 2026-12-11 in English.
 - Keep the privacy page in step with [ACCOUNTS.md](./ACCOUNTS.md).
 
 ## Landing facts

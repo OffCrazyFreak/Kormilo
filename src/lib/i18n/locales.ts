@@ -5,7 +5,7 @@ export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE = "hr" satisfies Locale;
 
 /** The languages visitors can reach. A language goes live by being added to it, once its texts and course are complete. */
-export const ENABLED_LOCALES: readonly Locale[] = ["hr", "en", "de"];
+export const ENABLED_LOCALES: readonly Locale[] = ["hr", "en", "de", "it"];
 
 /** Each language in its own language, so a visitor finds theirs whichever language the page is in. */
 export const LOCALE_NAMES: Record<Locale, string> = {
