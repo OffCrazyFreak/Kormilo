@@ -53,22 +53,25 @@ Deployed and available on: _[kormilo.eu](https://kormilo.eu/)_ (also [English](h
 
 ## Visuals
 
-The English version on a phone, signed out, with a little demo progress. Each of the four areas below has its own screen: Learn (lessons and visuals), Practice, Exam and Progress.
+The English version, light theme, signed in as the local demo learner with a little progress. The four areas are Learn (lessons and visuals), Practice, Exam and Progress.
 
 <p align="center">
-  <img width="80%" src="docs/screenshots/learn-desktop.png" alt="Kormilo - the Learn screen on a desktop, with the sidebar and the ten areas"/>
+  <img width="80%" src="docs/screenshots/learn-desktop.png" alt="Kormilo - the Learn screen on a desktop, with the sidebar, a continue card and the ten areas"/>
 </p>
 
 <p align="center">
-  <img width="15%" src="docs/screenshots/home-phone.png" alt="Kormilo - the home page with the hero and the start button"/>
-  <img width="15%" src="docs/screenshots/learn-phone.png" alt="Kormilo - the Learn screen with the area cards"/>
-  <img width="15%" src="docs/screenshots/lesson-phone.png" alt="Kormilo - a lesson with an interactive compass visual"/>
-  <img width="15%" src="docs/screenshots/practice-phone.png" alt="Kormilo - a practice question answered correctly, with the explanation"/>
-  <img width="15%" src="docs/screenshots/exam-phone.png" alt="Kormilo - the mock exam with the timer and question 4 of 40"/>
-  <img width="15%" src="docs/screenshots/progress-phone.png" alt="Kormilo - the Progress screen with exam readiness per subject"/>
+  <img width="30%" src="docs/screenshots/home-phone.png" alt="Kormilo - the home page with the hero and the continue button"/>
+  <img width="30%" src="docs/screenshots/learn-phone.png" alt="Kormilo - the Learn screen with a continue card and the area cards"/>
+  <img width="30%" src="docs/screenshots/lesson-phone.png" alt="Kormilo - a lesson with an interactive compass visual"/>
 </p>
 
-<p align="center">Home, Learn, a lesson, Practice, Exam and Progress.</p>
+<p align="center">
+  <img width="30%" src="docs/screenshots/practice-phone.png" alt="Kormilo - a practice question answered correctly, with the explanation"/>
+  <img width="30%" src="docs/screenshots/exam-phone.png" alt="Kormilo - the mock exam with the timer and question 4 of 40"/>
+  <img width="30%" src="docs/screenshots/progress-phone.png" alt="Kormilo - the Progress screen with exam readiness per subject"/>
+</p>
+
+<p align="center">Top row: home, Learn and a lesson. Bottom row: Practice, Exam and Progress.</p>
 
 ## Attribution
 
