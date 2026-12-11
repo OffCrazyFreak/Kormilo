@@ -149,7 +149,7 @@ const lessons: ILesson[] = [
 				items: [
 					"Das Funkgerät in Reichweite des Steuerstands.",
 					"Die Antenne (eine Stabantenne, sie sendet und empfängt in alle Richtungen) so hoch wie möglich.",
-					"Das Funkgerät geerdet, besonders auf einem Kunststoffboot.",
+					"Das Funkgerät ist geerdet, besonders auf einem Kunststoffboot.",
 					"Abstand zu Geräten, die Störungen verursachen.",
 					"Eine Funkprüfung wird nie auf Kanal 16 gemacht.",
 				],
@@ -541,7 +541,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "SECURITE: ein treibender Baumstamm",
 				markdown:
-					"**SECURITE** (gesprochen: SE-KÜ-RI-TEH) kündigst du auf Kanal 16 an und sagst sofort, auf welchem Arbeitskanal du die Information gibst. Die Information selbst gibst du auf diesem Kanal: was gesichtet wurde, wo und wann.\n\n*Kanal 16, Ankündigung:*\n\n„SECURITE, SECURITE, SECURITE.\n\nALL STATIONS, ALL STATIONS, ALL STATIONS.\n\nTHIS IS Galeb, Galeb, Galeb.\n\nNavigationswarnung folgt auf Kanal 72.\n\nOUT.“\n\n*Kanal 72, Information:*\n\n„SECURITE, SECURITE, SECURITE.\n\nALL STATIONS, THIS IS Galeb.\n\nUm 10:15 Uhr wurde ein treibender Baumstamm von etwa 5 Metern Länge gesichtet, auf der Position 43 Grad 25 Minuten Nord, 016 Grad 20 Minuten Ost, mitten im Splitski kanal. Gefahr für die Schifffahrt.\n\nOUT.“",
+					"**SECURITE** (gesprochen: SE-KÜ-RI-TEH) kündigst du auf Kanal 16 an und sagst sofort, auf welchem Arbeitskanal du die Information gibst. Die Information selbst gibst du auf diesem Kanal: was gesichtet wurde, wo und wann.\n\n*Kanal 16, Ankündigung:*\n\n„SECURITE, SECURITE, SECURITE.\n\nALL STATIONS, ALL STATIONS, ALL STATIONS.\n\nTHIS IS Galeb, Galeb, Galeb.\n\nNavigationswarnung folgt auf Kanal 72.\n\nOUT.“\n\n*Kanal 72, Information:*\n\n„SECURITE, SECURITE, SECURITE.\n\nALL STATIONS, THIS IS Galeb.\n\nUm 10:15 Uhr wurde ein treibender Baumstamm von etwa 5 Metern Länge gesichtet, auf der Position 43 Grad 25 Minuten Nord, 016 Grad 20 Minuten Ost, mitten im Splitski Kanal. Gefahr für die Schifffahrt.\n\nOUT.“",
 			},
 			{
 				type: "visual",

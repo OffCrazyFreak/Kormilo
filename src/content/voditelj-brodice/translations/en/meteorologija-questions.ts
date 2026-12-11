@@ -706,7 +706,7 @@ const questions: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "The weather getting worse and stronger wind",
+				text: "Worsening weather and stronger wind",
 				correct: true,
 			},
 			{ id: "b", text: "Calm, clear weather", correct: false },

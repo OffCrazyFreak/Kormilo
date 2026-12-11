@@ -291,7 +291,8 @@ const lessons: ILesson[] = [
 		slug: "svjetla-posebnih-plovila",
 		area: "svjetla-znakovi",
 		order: 4,
-		title: "Fischende Fahrzeuge, Schlepper, Anker und besondere Fahrzeuge",
+		title:
+			"Fischende Fahrzeuge, Schlepper, Fahrzeuge vor Anker und besondere Fahrzeuge",
 		summary:
 			"Rundumlichter übereinander, die dir sagen, was das Fahrzeug macht.",
 		level: "common",

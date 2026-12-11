@@ -87,7 +87,7 @@ const studyCards: IStudyCard[] = [
 		prompt:
 			"Which type of seabed is the best for anchoring, and which anchor do you use?",
 		answer:
-			"Mud and sand are the best seabed, because the anchor digs in well (sand holds well only in calm weather). Gravel holds less well, good only in calm weather. Rock is the worst: the anchor does not hold or it gets stuck. You see the type of seabed on the chart from the letters M, P, Š, K (mud, sand, gravel, stones).\nA Danforth is a flat anchor with two wide flukes, good in sand and mud. A Hall has movable flukes and goes on bigger ships. A grapnel (mačak) has four flukes and goes on small boats.\nPay out 3 to 4 times the depth in chain or rope in fair weather, more when it blows.",
+			"Mud and sand are the best seabed, because the anchor digs in well (sand holds well only in calm weather). Gravel holds less well, good only in calm weather. Rock is the worst: the anchor does not hold or it gets stuck. You see the type of seabed on the chart from the letters M, P, Š, K (mud, sand, gravel, rock).\nA Danforth is a flat anchor with two wide flukes, good in sand and mud. A Hall has movable flukes and goes on bigger ships. A grapnel (mačak) has four flukes and goes on small boats.\nPay out 3 to 4 times the depth in chain or rope in fair weather, more when it blows.",
 		ref: "Oral 8",
 		source: "qa-doc-question",
 	},

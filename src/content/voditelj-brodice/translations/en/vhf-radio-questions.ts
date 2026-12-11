@@ -370,7 +370,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Jadran", correct: false },
 		],
 		explanation:
-			"J is Juliett. Yankee is Y and Uniform is U, even though both begin with a y sound, the sound that Croatian writes as j.",
+			"J is Juliett. Yankee (Y) and Uniform (U) start with a sound that Croatian writes as j, but they are not the letter J.",
 		ruleRef: "ITU Radio Regulations, Appendix 14 (spelling table)",
 		difficulty: 2,
 		source: "original",
