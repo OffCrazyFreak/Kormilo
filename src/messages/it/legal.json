@@ -44,8 +44,9 @@
 			"google": "Google, per l'accesso (da lui riceviamo nome, e-mail, immagine e ID)",
 			"netlify": "Netlify, l'hosting su cui gira l'app",
 			"database": "il fornitore del database in cui si conservano i progressi legati all'account",
+			"sentry": "Sentry, per le segnalazioni di errori (quando qualcosa si rompe, vengono inviati l'indirizzo della pagina, il tipo di browser e i dettagli tecnici dell'errore, senza il tuo indirizzo IP né i dati dell'account)",
 			"hostingLogs": "A ogni visita l'hosting vede il tuo indirizzo IP e può conservare per poco tempo registri tecnici per la sicurezza e il funzionamento del server, anche se non hai fatto l'accesso.",
-			"outsideEu": "Google e Netlify sono aziende degli Stati Uniti, quindi i dati che trattano possono essere trattati anche fuori dall'Unione europea."
+			"outsideEu": "Google, Netlify e Sentry sono aziende degli Stati Uniti, quindi i dati che trattano possono essere trattati anche fuori dall'Unione europea."
 		},
 		"deletion": {
 			"title": "Eliminazione dell'account",
