@@ -8,7 +8,7 @@ interface IBrandMarkProps {
 	className?: string;
 }
 
-// The ship's wheel with a compass arrow: wood in the theme's tone, brass arrow.
+// The wood tones repeat WOOD and WOOD_LIGHT from brand-mark-shape.ts, because Tailwind needs literal class names.
 export default function BrandMark({ className = "size-8" }: IBrandMarkProps) {
 	return (
 		<svg
