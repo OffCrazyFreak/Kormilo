@@ -12,8 +12,10 @@ import {
 import { CONTACT_EMAIL } from "@/lib/contact";
 
 interface IContactDialogProps {
-	/** The button that opens the dialog. */
-	children: ReactNode;
+	/** The button that opens the dialog; leave it out and control `open` instead, for a dialog opened from a menu item. */
+	children?: ReactNode;
+	open?: boolean;
+	onOpenChange?: (open: boolean) => void;
 	/** Set when the dialog reports a wrong question: the learner is asked to name it. */
 	questionId?: string;
 }
@@ -21,13 +23,15 @@ interface IContactDialogProps {
 /** A small dialog with our e-mail address and a copy button; for a question it also shows the question's id. */
 export default function ContactDialog({
 	children,
+	open,
+	onOpenChange,
 	questionId,
 }: IContactDialogProps) {
 	const t = useTranslations("contact");
 
 	return (
-		<Dialog>
-			<DialogTrigger asChild>{children}</DialogTrigger>
+		<Dialog open={open} onOpenChange={onOpenChange}>
+			{children && <DialogTrigger asChild>{children}</DialogTrigger>}
 
 			<DialogContent
 				// Focus lands on the dialog, not the copy button, so its tooltip does not pop open by itself.
