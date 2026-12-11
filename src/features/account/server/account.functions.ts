@@ -5,6 +5,7 @@ import { getDb } from "@/db";
 import { deleteAccountData } from "@/features/account/server/delete-account.server";
 import { lookupRequestSession } from "@/features/account/server/request-session.server";
 import { requireUser } from "@/features/account/server/require-user";
+import { logServerEvent } from "@/lib/analytics/posthog-server";
 import { getAuth } from "@/lib/auth/auth";
 
 // The client must say so explicitly, so a stray or replayed empty call can never delete an account.
@@ -20,6 +21,9 @@ export const deleteAccount = createServerFn({ method: "POST" })
 			await deleteAccountData(getDb(), user.id);
 		} catch (error) {
 			console.error("deleteAccount failed", error);
+			await logServerEvent("error", "account deletion failed", {
+				error_name: error instanceof Error ? error.name : "unknown",
+			});
 
 			throw new Error("Brisanje nije uspjelo");
 		}
@@ -30,6 +34,8 @@ export const deleteAccount = createServerFn({ method: "POST" })
 		} catch {
 			// The cookie then expires on its own and no longer matches a session.
 		}
+
+		await logServerEvent("info", "account deleted");
 
 		return { deleted: true };
 	});

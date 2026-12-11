@@ -13,6 +13,7 @@ export interface IAnalyticsEvents {
 	practice_finished: { total: number; correct: number };
 	exam_started: { level: "A" | "B" };
 	exam_submitted: { ended_by_clock: boolean };
+	sign_in_started: { provider: "google" };
 }
 
 export type AnalyticsEventName = keyof IAnalyticsEvents;

@@ -1,3 +1,4 @@
+import { PostHogProvider } from "@posthog/react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { QueryClient } from "@tanstack/react-query";
 import {
@@ -41,6 +42,24 @@ const INSTALL_CAPTURE_SCRIPT = `window.addEventListener("beforeinstallprompt",fu
 
 // Netlify's live-site HTML processing inserts a comment and a line break at the start of <head>. React finds that stray text in <head>, throws error #418 and renders the whole page again in the browser, so the nodes are removed before hydration. Only whitespace and Netlify comments go, nothing React rendered.
 const HEAD_CLEANUP_SCRIPT = `(function(){var head=document.head;for(var node=head.firstChild,next;node;node=next){next=node.nextSibling;var isNetlifyComment=node.nodeType===8&&/netlify/i.test(node.nodeValue||'');var isBlankText=node.nodeType===3&&!(node.nodeValue||'').trim();if(isNetlifyComment||isBlankText){head.removeChild(node)}}})();`;
+
+const rawPosthogToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
+const posthogToken =
+	typeof rawPosthogToken === "string" && rawPosthogToken.trim()
+		? rawPosthogToken.trim()
+		: undefined;
+const rawPosthogHost = import.meta.env.VITE_PUBLIC_POSTHOG_HOST;
+const posthogHost =
+	typeof rawPosthogHost === "string" && rawPosthogHost.trim()
+		? rawPosthogHost.trim()
+		: "https://eu.i.posthog.com";
+
+// Only the browser raises this, and only in development; the server build must boot without PostHog keys.
+if (typeof window !== "undefined" && !posthogToken && import.meta.env.DEV) {
+	console.error(
+		"VITE_PUBLIC_POSTHOG_PROJECT_TOKEN variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once VITE_PUBLIC_POSTHOG_PROJECT_TOKEN is configured",
+	);
+}
 
 export const Route = createRootRouteWithContext<IRouterContext>()({
 	head: ({ loaderData }) => ({
@@ -142,6 +161,21 @@ function RootDocument({ children }: IRootDocumentProps) {
 	// A few Croatian texts are bundled for the error page that shows when the loader failed.
 	const messages = loaderData?.messages ?? fallbackMessages;
 
+	const app = (
+		<IntlProvider locale={locale} messages={messages} timeZone="Europe/Zagreb">
+			<AuthStatusProvider>
+				<TooltipProvider>
+					<AnalyticsBridge />
+					<ThemeSync />
+					{children}
+					<BackToTopButton />
+					<ServiceWorkerRegistration />
+					<RequestPersistentStorage />
+				</TooltipProvider>
+			</AuthStatusProvider>
+		</IntlProvider>
+	);
+
 	return (
 		<html lang={locale} suppressHydrationWarning>
 			<head>
@@ -154,22 +188,25 @@ function RootDocument({ children }: IRootDocumentProps) {
 				<HeadContent />
 			</head>
 			<body className="font-sans antialiased [overflow-wrap:anywhere] selection:bg-[rgba(0,174,243,0.22)]">
-				<IntlProvider
-					locale={locale}
-					messages={messages}
-					timeZone="Europe/Zagreb"
-				>
-					<AuthStatusProvider>
-						<TooltipProvider>
-							<AnalyticsBridge />
-							<ThemeSync />
-							{children}
-							<BackToTopButton />
-							<ServiceWorkerRegistration />
-							<RequestPersistentStorage />
-						</TooltipProvider>
-					</AuthStatusProvider>
-				</IntlProvider>
+				{/* Without a token the provider is skipped, so the SDK never starts with an empty key. */}
+				{posthogToken ? (
+					<PostHogProvider
+						apiKey={posthogToken}
+						options={{
+							api_host: posthogHost,
+							ui_host: posthogHost.includes("eu.")
+								? "https://eu.posthog.com"
+								: "https://us.posthog.com",
+							defaults: "2026-08-30",
+							capture_exceptions: true,
+							debug: import.meta.env.DEV,
+						}}
+					>
+						{app}
+					</PostHogProvider>
+				) : (
+					app
+				)}
 				<TanStackDevtools
 					config={{
 						position: "bottom-right",

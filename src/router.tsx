@@ -1,5 +1,6 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
+import posthog from "posthog-js";
 import ErrorPage from "@/components/custom/layout/error-page";
 import NotFoundPage from "@/components/custom/layout/not-found-page";
 import { createLocaleRewrite } from "@/lib/i18n/locale-rewrite";
@@ -19,7 +20,14 @@ export function getRouter() {
 		defaultPreloadStaleTime: 0,
 		defaultNotFoundComponent: NotFoundPage,
 		defaultErrorComponent: ErrorPage,
-		defaultOnCatch: (error) => console.error("Route error", error),
+		// Route boundaries swallow render errors, so they never reach window.onerror; this one handler reports them to PostHog. The provider in __root.tsx initializes the same posthog-js instance, and it only exists in the browser with a token.
+		defaultOnCatch: (error) => {
+			console.error("Route error", error);
+
+			if (typeof window !== "undefined" && posthog.__loaded) {
+				posthog.captureException(error);
+			}
+		},
 		// A page change cross-fades. Search-only changes (the exam moves between questions this way) and the reader, which hides the bars, stay still.
 		defaultViewTransition: {
 			types: ({ pathChanged }) => (pathChanged ? ["page"] : false),

@@ -101,4 +101,4 @@ const tracker = createTracker((viewerStatus) =>
 	}),
 );
 
-export const { setViewerStatus, track } = tracker;
+export const { registerSender, setViewerStatus, track } = tracker;
