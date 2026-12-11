@@ -321,6 +321,8 @@ const config = defineConfig({
 			project: "kormilo",
 			authToken: process.env.SENTRY_AUTH_TOKEN,
 			telemetry: false,
+			// A failed upload only warns; Sentry must never stop a deploy.
+			errorHandler: (error) => console.warn(error),
 		}),
 	],
 });
