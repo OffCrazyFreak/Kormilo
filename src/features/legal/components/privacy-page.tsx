@@ -65,6 +65,7 @@ export default function PrivacyPage() {
 					<li>{t("processors.google")}</li>
 					<li>{t("processors.netlify")}</li>
 					<li>{t("processors.database")}</li>
+					<li>{t("processors.sentry")}</li>
 				</ul>
 				<p>{t("processors.hostingLogs")}</p>
 				<p>{t("processors.outsideEu")}</p>

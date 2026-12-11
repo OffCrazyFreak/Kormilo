@@ -41,10 +41,11 @@ Without a DSN Sentry stays off and sends nothing, so a fresh clone and CI need n
 2. Add a temporary route whose server handler throws, and a button whose click handler throws. Open the page, click, and call the route.
 3. Both errors show in the project's Issues page within about 30 seconds, the browser one with `src/...` file names. Remove the temporary routes and resolve the test issues.
 
+The privacy page lists Sentry under "Who else processes data" in all three languages; error reports carry the page address, the browser type and the stack trace.
+
 An ad blocker can drop browser events; Sentry's tunnel option (`tunnel: true` plus `serveTunnelIntegration` on the server) sends them through our own address if that turns out to matter.
 
 ## Open points
 
 - A loader that fails after a server function error can be reported twice (once from the server, once when the browser shows the error page); the two events have different stacks, so Sentry does not merge them. Leave it until the monthly error count shows it matters.
 - The build also leaves `sw.js.map` in `dist/client` once a token is set; it is the service worker's own source.
-- The privacy page does not mention error reports yet; they carry the page address, the browser type and the stack trace.

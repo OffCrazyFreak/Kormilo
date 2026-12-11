@@ -44,8 +44,9 @@
 			"google": "Google, für die Anmeldung (von dort erhalten wir Name, E-Mail, Bild und ID)",
 			"netlify": "Netlify, das Hosting, auf dem die App läuft",
 			"database": "der Anbieter der Datenbank, in der der Fortschritt zum Konto gespeichert wird",
+			"sentry": "Sentry, für Fehlerberichte (wenn etwas kaputtgeht, werden die Seitenadresse, die Art des Browsers und die technischen Details des Fehlers gesendet, ohne deine IP-Adresse und Kontodaten)",
 			"hostingLogs": "Das Hosting sieht bei jedem Besuch deine IP-Adresse und kann kurz technische Protokolle für die Sicherheit und den Betrieb des Servers aufbewahren, auch wenn du nicht angemeldet bist.",
-			"outsideEu": "Google und Netlify sind Unternehmen aus den USA, daher können die Daten, die sie verarbeiten, auch außerhalb der Europäischen Union verarbeitet werden."
+			"outsideEu": "Google, Netlify und Sentry sind Unternehmen aus den USA, daher können die Daten, die sie verarbeiten, auch außerhalb der Europäischen Union verarbeitet werden."
 		},
 		"deletion": {
 			"title": "Konto löschen",

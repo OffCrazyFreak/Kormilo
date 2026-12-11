@@ -44,8 +44,9 @@
 			"google": "Google, za prijavu (od njega dobivamo ime, e-mail, sliku i ID)",
 			"netlify": "Netlify, hosting na kojem aplikacija radi",
 			"database": "pružatelj baze podataka u kojoj se čuva napredak s računom",
+			"sentry": "Sentry, za prijavu grešaka (kad nešto pukne, šalju se adresa stranice, vrsta preglednika i tehnički podaci o grešci, bez tvoje IP adrese i podataka o računu)",
 			"hostingLogs": "Hosting pri svakom posjetu vidi tvoju IP adresu i može kratko čuvati tehničke zapise radi sigurnosti i rada servera, i kad nisi u računu.",
-			"outsideEu": "Google i Netlify su tvrtke iz SAD-a, pa se podaci koje obrađuju mogu obrađivati i izvan Europske unije."
+			"outsideEu": "Google, Netlify i Sentry su tvrtke iz SAD-a, pa se podaci koje obrađuju mogu obrađivati i izvan Europske unije."
 		},
 		"deletion": {
 			"title": "Brisanje računa",
