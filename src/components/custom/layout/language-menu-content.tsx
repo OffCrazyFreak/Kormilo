@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { useLocale } from "use-intl";
+import useIsLanding from "@/components/custom/layout/use-is-landing";
 import useLocaleHref from "@/components/custom/layout/use-locale-href";
 import {
 	DropdownMenuContent,
@@ -11,6 +12,7 @@ import {
 	LOCALE_FLAGS,
 	LOCALE_NAMES,
 } from "@/lib/i18n/locales";
+import { cn } from "@/lib/utils";
 
 const MENU_ITEM = "min-h-11 cursor-pointer gap-3 px-3 text-[0.95rem]";
 
@@ -25,12 +27,14 @@ export default function LanguageMenuContent({
 }: ILanguageMenuContentProps) {
 	const current = useLocale();
 	const hrefFor = useLocaleHref();
+	const isLanding = useIsLanding();
 
 	return (
 		<DropdownMenuContent
 			side={side}
 			align="end"
-			className="min-w-44 rounded-2xl p-1.5"
+			// The menu is drawn outside the landing's light wrapper, so it needs the class itself.
+			className={cn("min-w-44 rounded-2xl p-1.5", isLanding && "force-light")}
 		>
 			{ENABLED_LOCALES.map((locale) => {
 				const active = locale === current;
