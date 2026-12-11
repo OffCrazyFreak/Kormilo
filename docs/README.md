@@ -12,4 +12,5 @@
 - [ACCOUNTS.md](./ACCOUNTS.md): Google sign-in, the remembered viewer and session cache, the login nudge, the account page guard, account deletion and the server function guards.
 - [PWA.md](./PWA.md): the manifest colours, the service worker and how to regenerate the icons.
 - [SYNC.md](./SYNC.md): how browser progress and the account are merged, what is sent, the conflict rules, the baseline and the limits.
+- [CONTACT.md](./CONTACT.md): the contact dialog, the support row in the sidebar and the report button on every question.
 - [I18N.md](./I18N.md): the languages, the `/en` and `/de` addresses, where the messages live and the traps.
