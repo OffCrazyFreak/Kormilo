@@ -3,16 +3,11 @@
 **Project:** Kormilo
 **Owner / Licensor:** Jakov Jakovac (the "Owner")
 
-The public source code of Kormilo is released under the
-[PolyForm Noncommercial License 1.0.0](./LICENSE), which permits **noncommercial
-use only**.
+The public source code of Kormilo is released under the [PolyForm Noncommercial License 1.0.0](./LICENSE), which permits **noncommercial use only**.
 
 ## What requires a commercial license
 
-Any **commercial use** of Kormilo or any part of its source code,
-configuration, or documentation (excluding third-party dependencies) is **not
-permitted** under the public license and requires a separate, written commercial
-license from the Owner. Commercial use includes, without limitation:
+Any **commercial use** of Kormilo or any part of its source code, configuration, or documentation (excluding third-party dependencies) is **not permitted** under the public license and requires a separate, written commercial license from the Owner. Commercial use includes, without limitation:
 
 - offering the software (or a derivative) as a paid or revenue-generating product
   or service (e.g. a paid app, SaaS, or paywalled content);
