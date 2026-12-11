@@ -320,7 +320,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Cos'è la stabilità di una barca?",
 		reworded: true,
 		answer:
-			"La stabilità è la proprietà di un'unità di opporsi all'inclinazione causata dai momenti sbandanti (vento, onde, forze sul timone in caso di accostata brusca, spostamenti del carico e delle persone) e di tornare nella posizione di equilibrio quando questi momenti cessano di agire. Nelle barche per sport e svago il pericolo maggiore sono le persone distribuite in modo scorretto nella barca, quindi fai attenzione a distribuirle in modo uniforme. Navigare con sbandamento (zatega), con assetto sbilanciato (pretega) o con il carico su un solo lato è pericoloso, scomodo e costoso, perché richiede un maggior consumo di carburante.",
+			"La stabilità è la proprietà di un'unità di opporsi all'inclinazione causata dai momenti sbandanti (vento, onde, forze sul timone in caso di accostata brusca, spostamenti del carico e delle persone) e di tornare nella posizione di equilibrio quando questi momenti cessano di agire. Nelle barche per sport e svago il pericolo maggiore sono le persone distribuite in modo scorretto nella barca, quindi fai attenzione a distribuirle in modo uniforme. Navigare con assetto appoppato (zatega), con assetto appruato (pretega) o con il carico su un solo lato è pericoloso, scomodo e costoso, perché richiede un maggior consumo di carburante.",
 		ref: "III.3",
 		source: "qa-doc",
 	},
@@ -483,7 +483,7 @@ const studyCards: IStudyCard[] = [
 			"Quali sono le fonti di lesioni sulla barca e cosa usi per il primo soccorso?",
 		reworded: true,
 		answer:
-			"Si riconosce la patente di guida. Sulla barca ci sono fonti di lesioni termiche (collettore di scarico del motore, incendio), meccaniche (cadute, urti contro parti dell'attrezzatura) e chimiche (acido della batteria, prodotti della combustione). Per prestare il primo soccorso si usa la cassetta o l'armadietto di pronto soccorso, che devono assolutamente trovarsi a bordo.",
+			"All'esame di primo soccorso si riconosce la patente di guida. Sulla barca ci sono fonti di lesioni termiche (collettore di scarico del motore, incendio), meccaniche (cadute, urti contro parti dell'attrezzatura) e chimiche (acido della batteria, prodotti della combustione). Per prestare il primo soccorso si usa la cassetta o l'armadietto di pronto soccorso, che devono assolutamente trovarsi a bordo.",
 		ref: "IV.8",
 		source: "qa-doc",
 	},
