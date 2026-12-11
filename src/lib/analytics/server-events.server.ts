@@ -70,15 +70,17 @@ export async function trackServerEvent<Name extends keyof IServerEvents>(
 		return;
 	}
 
-	const send = getClient()
-		.captureImmediate({
-			distinctId: SERVER_DISTINCT_ID,
-			event: name,
-			properties: { ...props, $process_person_profile: false },
-		})
-		.catch(() => {
+	const send = (async () => {
+		try {
+			await getClient().captureImmediate({
+				distinctId: SERVER_DISTINCT_ID,
+				event: name,
+				properties: { ...props, $process_person_profile: false },
+			});
+		} catch {
 			// Measurement is best effort.
-		});
+		}
+	})();
 
 	// Sign-in must not wait for PostHog: Netlify keeps the function alive until the event is sent after the response; elsewhere it is awaited, because a function may be frozen as soon as it answers.
 	const context = netlifyContext();
