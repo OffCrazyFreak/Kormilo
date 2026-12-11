@@ -58,8 +58,9 @@
 			"netlify": "Netlify, das Hosting, auf dem die App läuft",
 			"database": "der Anbieter der Datenbank, in der der Fortschritt zum Konto gespeichert wird",
 			"posthog": "PostHog, zum Zählen von Besuchen (die Daten liegen auf Servern in der Europäischen Union)",
+			"sentry": "Sentry, für Fehlerberichte (wenn etwas kaputtgeht, werden die Seitenadresse, die Art des Browsers und die technischen Details des Fehlers gesendet, ohne deine IP-Adresse und Kontodaten)",
 			"hostingLogs": "Das Hosting sieht bei jedem Besuch deine IP-Adresse und kann kurz technische Protokolle für die Sicherheit und den Betrieb des Servers aufbewahren, auch wenn du nicht angemeldet bist.",
-			"outsideEu": "Google, Netlify und PostHog sind Unternehmen aus den USA, daher können die Daten, die sie verarbeiten, auch außerhalb der Europäischen Union verarbeitet werden (PostHog speichert Besuchsdaten in der EU)."
+			"outsideEu": "Google, Netlify, Sentry und PostHog sind Unternehmen aus den USA, daher können die Daten, die sie verarbeiten, auch außerhalb der Europäischen Union verarbeitet werden (PostHog speichert Besuchsdaten in der EU)."
 		},
 		"deletion": {
 			"title": "Konto löschen",

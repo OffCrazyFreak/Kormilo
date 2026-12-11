@@ -44,9 +44,9 @@ The first course is the voditelj brodice exam. Course content is typed data in `
 - **PWA:** Workbox service worker built after the client build, offline fallback, install banner
 - **Tooling:** Vite, Biome, Fallow (dead code and code audit), pnpm
 - **Analytics:** PostHog EU in cookieless mode (posthog-js in the browser, posthog-node for a few server events)
-- **Infra:** Netlify, Cloudflare DNS (DNS only, DNSSEC) and Email Routing
+- **Infra:** Netlify, Cloudflare DNS (DNS only, DNSSEC) and Email Routing, Sentry for error monitoring
 
-Exact versions are in `package.json`. Deeper references live in [docs/](docs/README.md): [accounts](docs/ACCOUNTS.md), [analytics](docs/ANALYTICS.md), [app shell](docs/APP-SHELL.md), [content](docs/CONTENT.md), [database](docs/DATABASE.md), [development and domain](docs/DEVELOPMENT.md), [the exam](docs/EXAM.md), [translations](docs/I18N.md), [practice](docs/PRACTICE.md), [progress](docs/PROGRESS.md), [PWA](docs/PWA.md), [SEO](docs/SEO.md), [sync](docs/SYNC.md) and [visuals](docs/VISUALS.md).
+Exact versions are in `package.json`. Deeper references live in [docs/](docs/README.md): [accounts](docs/ACCOUNTS.md), [analytics](docs/ANALYTICS.md), [app shell](docs/APP-SHELL.md), [content](docs/CONTENT.md), [database](docs/DATABASE.md), [development and domain](docs/DEVELOPMENT.md), [the exam](docs/EXAM.md), [translations](docs/I18N.md), [practice](docs/PRACTICE.md), [progress](docs/PROGRESS.md), [PWA](docs/PWA.md), [SEO](docs/SEO.md), [Sentry](docs/SENTRY.md), [sync](docs/SYNC.md) and [visuals](docs/VISUALS.md).
 
 ## Link
 
@@ -109,6 +109,7 @@ pnpm dev
 | --- | --- | --- |
 | Lessons, practice, mock exam, study cards, the four languages | Nothing | Works, progress stays in the browser |
 | Sign-in with Google and synced progress | `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` in `.env.local` | The sign-in buttons are off and the log says what is missing |
+| Error monitoring | `VITE_SENTRY_DSN` and `SENTRY_DSN` in `.env.local` | Sentry stays off and sends nothing (see [docs/SENTRY.md](./docs/SENTRY.md)) |
 | Production database | `DB_MODE=turso` with `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` | Development always uses `file:local.db`, even when the Turso values are filled in |
 
 Env notes:

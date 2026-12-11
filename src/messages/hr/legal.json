@@ -58,8 +58,9 @@
 			"netlify": "Netlify, hosting na kojem aplikacija radi",
 			"database": "pružatelj baze podataka u kojoj se čuva napredak s računom",
 			"posthog": "PostHog, za mjerenje posjeta (podaci se čuvaju na poslužiteljima u Europskoj uniji)",
+			"sentry": "Sentry, za prijavu grešaka (kad nešto pukne, šalju se adresa stranice, vrsta preglednika i tehnički podaci o grešci, bez tvoje IP adrese i podataka o računu)",
 			"hostingLogs": "Hosting pri svakom posjetu vidi tvoju IP adresu i može kratko čuvati tehničke zapise radi sigurnosti i rada servera, i kad nisi u računu.",
-			"outsideEu": "Google, Netlify i PostHog su tvrtke iz SAD-a, pa se podaci koje obrađuju mogu obrađivati i izvan Europske unije (PostHog podatke o posjetima čuva u EU)."
+			"outsideEu": "Google, Netlify, Sentry i PostHog su tvrtke iz SAD-a, pa se podaci koje obrađuju mogu obrađivati i izvan Europske unije (PostHog podatke o posjetima čuva u EU)."
 		},
 		"deletion": {
 			"title": "Brisanje računa",
