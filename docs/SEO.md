@@ -7,7 +7,7 @@
 - Every indexed page names its own language version as canonical (the prefix is part of the address) and lists all language versions plus `x-default` (Croatian) as `hreflang` alternates; `og:locale` follows the page. Pages with `noindex` carry no alternates. The structured breadcrumb and `WebSite` data use the prefixed addresses and `inLanguage`.
 - The production domain is `https://kormilo.eu`. To change it, edit `SITE_ORIGIN` in `src/lib/seo/site.ts` and the `Sitemap:` line of `public/robots.txt`, which holds the full sitemap URL; the other steps are in the Domain section of `docs/DEVELOPMENT.md`.
 
-- Structured data (JSON-LD) goes in through `pageHead({ jsonLd })` with the helpers in `src/lib/seo/json-ld.ts`: `WebSite` on the landing, `BreadcrumbList` on area and lesson pages. The same trail is visible at the top of those pages (`Breadcrumbs`, `src/components/custom/layout/breadcrumbs.tsx`); the first step reads the same message as the learn screen title (`seo.breadcrumb.learn` equals `learn.title`), so keep the two in step. Google dropped FAQ, Practice problem and Course info rich results, so none of those are added.
+- Structured data (JSON-LD) goes in through `pageHead({ jsonLd })` with the helpers in `src/lib/seo/json-ld.ts`: `WebSite` on the landing, `BreadcrumbList` on area, lesson and sample pages. The same trail is visible at the top of those pages (`Breadcrumbs`, `src/components/custom/layout/breadcrumbs.tsx`); the first step reads the same message as the learn screen title (`seo.breadcrumb.learn` equals `learn.title`), so keep the two in step. The app emits no FAQ, Practice problem or Course info data, only `WebSite` and `BreadcrumbList`.
 - Area titles read "{area}: lekcije za ispit za voditelja brodice" and lesson titles "{lesson}: ispit za voditelja brodice" (`seo.json`), so the search title carries the topic.
 - Lesson block titles (`Zapamti`, `Primjer`, table captions) are `h2` under the lesson's `h1`, styled as before.
 
@@ -24,10 +24,10 @@
 
 ## Legal pages
 
-- The last-changed date and the contact link are in `src/features/legal/constants/legal.ts`. Update the date whenever the text changes.
+- The last-changed date and the contact link are in `src/features/legal/constants/legal.ts`. Write it as `YYYY-MM-DD` and update it whenever the text changes; `formatWrittenDay` shows it as 11.12.2026. in Croatian, 11.12.2026 in German and 2026-12-11 in English.
 - Keep the privacy page in step with [ACCOUNTS.md](./ACCOUNTS.md).
 
 ## Landing facts
 
 - Exam facts on the landing live in `src/features/landing/constants/landing-content.ts` and must match the intro lesson (`src/content/voditelj-brodice/lecture-0.ts`).
-- The area list on the landing reads `src/content/voditelj-brodice/areas-index.ts`, a second hand-kept list that keeps the bundle small (the sitemap, the app navigation and the area page read it too). Add a new area there as well as in the course's `index.ts`.
+- The area list on the landing comes from `use-areas`, which reads `src/content/voditelj-brodice/areas-index.ts` through `loadAreas` in `src/lib/content/load-course.ts`; the file is a second hand-kept list that keeps the bundle small (`load-course.ts`, `app-nav-links.ts` and the sitemap route import it directly). Add a new area there as well as in the course's `index.ts`.

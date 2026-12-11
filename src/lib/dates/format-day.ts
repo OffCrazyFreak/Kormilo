@@ -34,3 +34,8 @@ export function formatStudyDay(day: string, locale: Locale): string {
 export function formatDay(time: number, locale: Locale): string {
 	return formatStudyDay(toStudyDay(new Date(time)), locale);
 }
+
+/** A date written into a page or a document: ISO in English ("2026-11-23"), otherwise as `formatStudyDay`. */
+export function formatWrittenDay(day: string, locale: Locale): string {
+	return locale === "en" ? day : formatStudyDay(day, locale);
+}

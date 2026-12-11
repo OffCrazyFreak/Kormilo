@@ -64,7 +64,7 @@ export default function Header() {
 				</nav>
 
 				<div className="flex items-center gap-2">
-					<LanguageMenu className="text-ink" />
+					<LanguageMenu />
 
 					{showAccount && <AccountMenu />}
 

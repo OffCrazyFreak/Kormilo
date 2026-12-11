@@ -4,6 +4,8 @@ import {
 	CONTACT_URL,
 	LEGAL_UPDATED_ON,
 } from "@/features/legal/constants/legal";
+import { formatWrittenDay } from "@/lib/dates/format-day";
+import useAppLocale from "@/lib/i18n/use-app-locale";
 
 interface ILegalPageProps {
 	eyebrow: string;
@@ -19,6 +21,7 @@ export default function LegalPage({
 	children,
 }: ILegalPageProps) {
 	const t = useTranslations("legal");
+	const locale = useAppLocale();
 
 	return (
 		<main className="min-h-svh bg-background px-5 pt-28 pb-20 text-ink md:px-8 md:pt-32">
@@ -30,7 +33,9 @@ export default function LegalPage({
 					{title}
 				</h1>
 				<p className="mt-3 text-sm text-ink/65">
-					{t("updatedOn", { date: LEGAL_UPDATED_ON })}
+					{t("updatedOn", {
+						date: formatWrittenDay(LEGAL_UPDATED_ON, locale),
+					})}
 				</p>
 
 				<div className="mt-8 rounded-2xl border border-[#00aef3]/35 bg-tint p-4">
