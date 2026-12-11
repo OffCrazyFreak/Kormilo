@@ -33,7 +33,7 @@ Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-eve
 | What | How |
 | --- | --- |
 | Page views, clicks, heatmaps, web vitals | Automatic in posthog-js |
-| Language prefixes and exam ids in PostHog's own reports | Path cleaning rules in the project: `^/(en\|de)(/\|$)` to `/`, UUIDs to `<id>` |
+| Language prefixes and exam ids in PostHog's own reports | Path cleaning rules in the project: `^/(en\|de\|it)(/\|$)` to `/`, UUIDs to `<id>` |
 | Hiding names and emails from click capture | Manual: add `NO_CAPTURE_CLASS` (`ph-no-capture`) to any element that shows them; PostHog then skips clicks on it and its text |
 | Project settings (cookieless on, replay, console logs and surveys off, dead clicks on, time zone Europe/Zagreb) | Set once in PostHog, through the PostHog MCP or Settings |
 | Proxy `e.kormilo.eu` | Not set up yet, see Limits |
