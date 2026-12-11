@@ -20,6 +20,8 @@
 
 `kormilo.eu` is the production address. Its DNS lives on Cloudflare with the records set to DNS only (no orange cloud), because Netlify must terminate TLS to issue the certificate: the apex is a flattened CNAME to `apex-loadbalancer.netlify.com` and `www` is a CNAME to the Netlify site address. `SITE_ORIGIN` in `src/lib/seo/site.ts`, `BETTER_AUTH_URL` on Netlify and the Google redirect URI `https://kormilo.eu/api/auth/callback/google` must all use the same origin; analytics only run on the host of `SITE_ORIGIN`.
 
+The `www` host redirects to the apex address (Netlify). DNSSEC is on: Cloudflare signs the zone and the DS record is set at the registrar. Cloudflare Email Routing forwards `contact@`, `support@`, `info@` and `dmarc@kormilo.eu` to the owner's inbox; its MX, SPF, DKIM and DMARC records are in the same zone, and mail to any other address is rejected.
+
 ## Database switch
 
 `resolveDbConfig()` in `src/db/config.ts` picks the database for the app, `drizzle.config.ts` and scripts.

@@ -22,7 +22,7 @@ The first course is the voditelj brodice exam. Course content is typed data in `
 
 - 10 areas with 78 short lessons and 43 interactive visuals (lights, buoys, signals, anchoring, radio)
 - Practice by area or subject, with spaced repetition and a "wrong answers" set
-- Timed mock exam with 8 questions per subject, and extended time for learners who need it
+- Timed mock exam (8 questions per subject in category B), and extended time for learners who need it
 - 116 study cards for the oral exam, with model answers
 - Readiness meter per subject and badges
 - Croatian, English and German, with the exam terms kept in Croatian
@@ -139,7 +139,7 @@ pnpm 12 skips dependency build scripts by default, so the ones this project need
 
 ## Deployment
 
-Kormilo runs on Netlify (`@netlify/vite-plugin-tanstack-start`) at https://kormilo.eu. Cloudflare serves the DNS in DNS-only mode with DNSSEC, and Email Routing forwards the project addresses. The domain steps, the environment variables and the `www` redirect are in [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md#domain).
+Kormilo runs on Netlify (`@netlify/vite-plugin-tanstack-start`) at https://kormilo.eu. Cloudflare serves the DNS in DNS-only mode with DNSSEC, and Email Routing forwards the project addresses. The domain setup is described in [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md#domain).
 
 ## Contributing
 

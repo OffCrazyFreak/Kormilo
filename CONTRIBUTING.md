@@ -66,8 +66,7 @@ or code. These guidelines keep the process smooth for everyone.
 
 - [ ] `pnpm check`, `pnpm dead-code` and `pnpm code-audit --base origin/dev` pass (Biome, types, spacing, messages and translations, unused code, what the change adds).
 - [ ] App builds (`pnpm build`).
-- [ ] No secrets or sensitive data included; env vars added to `.env.example` (no values; your own
-      values go in `.env.local`, which is never committed).
+- [ ] No secrets or sensitive data included; env vars added to `.env.example` (no values; your own values go in `.env.local`, which is never committed).
 - [ ] You agree to the [CLA](./CLA.md).
 - [ ] CodeRabbit review addressed (see below).
 
