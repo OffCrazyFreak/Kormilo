@@ -3,6 +3,7 @@ import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu";
 import LevelChip from "@/components/custom/app-shell/level-chip";
 import BrandMark from "@/components/custom/layout/brand-mark";
+import LanguageMenu from "@/components/custom/layout/language-menu";
 import Wordmark from "@/components/custom/layout/wordmark";
 import useHideOnScroll from "@/lib/use-hide-on-scroll";
 
@@ -30,6 +31,8 @@ export default function AppTopBar() {
 
 				<div className="flex items-center gap-1">
 					<LevelChip />
+
+					<LanguageMenu />
 
 					<AccountMenu />
 				</div>
