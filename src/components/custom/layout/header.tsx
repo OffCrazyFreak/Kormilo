@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu";
 import GoogleIcon from "@/components/custom/icons/google-icon";
 import BrandMark from "@/components/custom/layout/brand-mark";
+import LanguageMenu from "@/components/custom/layout/language-menu";
 import Wordmark from "@/components/custom/layout/wordmark";
 import { Button } from "@/components/ui/button";
 import {
@@ -63,6 +64,8 @@ export default function Header() {
 				</nav>
 
 				<div className="flex items-center gap-2">
+					<LanguageMenu className="text-ink" />
+
 					{showAccount && <AccountMenu />}
 
 					{showSignIn && (

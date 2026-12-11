@@ -1,4 +1,5 @@
 {
-	"title": "Jezik",
-	"hint": "Stranica se ponovno učita na odabranom jeziku."
+	"change": "Promijeni jezik",
+	"hint": "Stranica se ponovno učita na odabranom jeziku.",
+	"title": "Jezik"
 }

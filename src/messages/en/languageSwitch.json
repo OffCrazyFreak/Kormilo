@@ -1,4 +1,5 @@
 {
-	"title": "Language",
-	"hint": "The page reloads in the language you choose."
+	"change": "Change language",
+	"hint": "The page reloads in the language you choose.",
+	"title": "Language"
 }
