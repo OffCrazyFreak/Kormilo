@@ -8,6 +8,13 @@ import { LOCALES, loadModules, ROOT, TEXT_KEYS } from "./lib-load-content.mjs";
 // A translation that is the same as its Croatian text is only suspicious above this length.
 const SAME_TEXT_LENGTH = 40;
 
+// Lists that read the same in every language (wind names, the ITU alphabet), so a copy is correct.
+const SAME_ON_PURPOSE = new Set([
+	"N tramontana, NE bura, E levanat, SE jugo.",
+	"S oštro, SW lebić, W ponente, NW maestral.",
+	"A Alfa, B Bravo, C Charlie, D Delta, E Echo ... Z Zulu.",
+]);
+
 const updateHashes = process.argv.includes("--update-hashes");
 const reportOnly = process.argv.includes("--report");
 
@@ -173,7 +180,11 @@ for (const locale of LOCALES) {
 			for (let index = 0; index < source.length; index += 1) {
 				const text = source[index];
 
-				if (text.length >= SAME_TEXT_LENGTH && text === target[index]) {
+				if (
+					text.length >= SAME_TEXT_LENGTH &&
+					text === target[index] &&
+					!SAME_ON_PURPOSE.has(text)
+				) {
 					sameAsCroatian.push(`${name}/${id}`);
 					if (process.argv.includes("--show-same")) {
 						console.log(`  same: ${name}/${id}: ${text.slice(0, 120)}`);
