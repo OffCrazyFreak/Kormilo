@@ -85,3 +85,24 @@ The Netlify plugin's local edge function emulator starts Deno with `--allow-scri
 ## Line endings
 
 `.gitattributes` keeps LF in the working copy. Without it, a checkout with `core.autocrlf=true` (common on Windows and on NTFS drives) writes CRLF files that Biome rejects.
+
+## Coding agents
+
+The setup works the same in Claude Code and Codex. `AGENTS.md` holds the rules, and `CLAUDE.md` only imports it.
+
+Skills live once in `.agents/skills/<name>/`, where Codex finds them; `.claude/skills/<name>` is a symlink to the same folder for Claude Code. To add a skill, put its folder in `.agents/skills/` and run `ln -s ../../.agents/skills/<name> .claude/skills/<name>`. Biome skips `.agents`, because the vendored skills carry their own scripts.
+
+| Skill | What it is for |
+| --- | --- |
+| `ui-handover` | Accessibility, browser check at 375 and 1440 wide and PR screenshots before a UI change is handed over |
+| `document-subsystem` | Writing or updating one `docs/<NAME>.md` |
+| `worktree-checks` | Install, checks, dev server and dependency changes inside a git worktree |
+| `frontend-design` | Visual direction for new or redesigned UI |
+| `shadcn` | Looking up shadcn/ui components; add them by hand as [UI components](#ui-components) says, never with `shadcn add`, which changes `package.json` |
+| `better-auth-best-practices` | Sign-in and session setup |
+| `zod` | Input validation in server functions |
+| `posthog-instrumentation` | Analytics events, once #28 (Analytics) lands |
+| `sentry-debug-issue` | Finding and fixing an error reported in Sentry |
+| `seo-audit` | Checking search visibility |
+
+MCP servers (connections that let an agent read a service directly) are listed twice with the same entries: `.mcp.json` for Claude Code and `.codex/config.toml` for Codex. Keep both files in step. They hold no keys: Sentry, PostHog, Cloudflare and Netlify ask each person to sign in on first use (`/mcp` in Claude Code, `codex mcp login <name>` in Codex, and `npx netlify-cli login` for Netlify). Sentry is scoped to the `kormilo` project. Claude Code asks you to approve the project's servers on first use, and Codex loads `.codex/config.toml` only after you trust the project. Browser tools such as `chrome-devtools` stay in each person's own user config, because the browser path differs per machine.
