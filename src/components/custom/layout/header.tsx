@@ -3,7 +3,6 @@ import { Menu } from "lucide-react";
 import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu";
 import GoogleIcon from "@/components/custom/icons/google-icon";
-import BrandMark from "@/components/custom/layout/brand-mark";
 import LanguageMenu from "@/components/custom/layout/language-menu";
 import Wordmark from "@/components/custom/layout/wordmark";
 import { Button } from "@/components/ui/button";
@@ -42,7 +41,6 @@ export default function Header() {
 					className="flex items-center gap-2"
 					aria-label={tCommon("homeLinkLabel")}
 				>
-					<BrandMark />
 					<Wordmark />
 				</Link>
 
@@ -91,8 +89,8 @@ export default function Header() {
 							</Button>
 						</SheetTrigger>
 						<SheetContent side="right" className="w-72 bg-paper">
-							<SheetTitle className="px-5 pt-5 text-ink">
-								<span className="text-[#00aef3]">K</span>ormilo
+							<SheetTitle className="px-5 pt-5">
+								<Wordmark />
 							</SheetTitle>
 							<nav
 								className="mt-4 flex flex-col px-3"

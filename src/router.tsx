@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/tanstackstart-react";
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
 import ErrorPage from "@/components/custom/layout/error-page";
@@ -19,7 +20,11 @@ export function getRouter() {
 		defaultPreloadStaleTime: 0,
 		defaultNotFoundComponent: NotFoundPage,
 		defaultErrorComponent: ErrorPage,
-		defaultOnCatch: (error) => console.error("Route error", error),
+		defaultOnCatch: (error) => {
+			console.error("Route error", error);
+			// The router shows the error page itself, so Sentry never sees these errors unless they are sent here.
+			Sentry.captureException(error);
+		},
 		// A page change cross-fades. Search-only changes (the exam moves between questions this way) and the reader, which hides the bars, stay still.
 		defaultViewTransition: {
 			types: ({ pathChanged }) => (pathChanged ? ["page"] : false),
@@ -30,6 +35,12 @@ export function getRouter() {
 	});
 
 	setupRouterSsrQueryIntegration({ router, queryClient: context.queryClient });
+
+	if (!router.isServer) {
+		Sentry.addIntegration(
+			Sentry.tanstackRouterBrowserTracingIntegration(router),
+		);
+	}
 
 	return router;
 }

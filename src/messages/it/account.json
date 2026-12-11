@@ -1,0 +1,37 @@
+{
+	"title": "Account",
+	"identity": {
+		"label": "Account collegato",
+		"description": "L'accesso avviene tramite Google. I tuoi progressi vengono salvati nel tuo account e li vedi su ogni dispositivo da cui accedi."
+	},
+	"signOut": {
+		"title": "Disconnessione",
+		"description": "I tuoi progressi restano nell'account e in questo browser.",
+		"button": "Esci"
+	},
+	"preparation": {
+		"title": "Preparazione",
+		"description": "Categoria, data dell'esame, patente di guida e ufficio vengono salvati nel tuo account."
+	},
+	"deletion": {
+		"title": "Eliminazione dell'account",
+		"description": "L'eliminazione rimuove il collegamento con Google e i tuoi dati personali. Cosa cancelliamo esattamente è scritto nella <link>informativa sulla privacy</link>."
+	},
+	"deleteDialog": {
+		"trigger": "Elimina account",
+		"title": "Eliminare l'account?",
+		"whatGoes": "Eliminiamo il collegamento con Google (ID dell'account e chiavi di accesso), tutte le tue sessioni sugli altri dispositivi, la categoria e la data dell'esame. Nome, e-mail e immagine li sostituiamo con dati anonimi. Non si può annullare.",
+		"whatStays": "Risposte, lezioni ed esami restano nel database senza alcun legame con te, come statistica su quali domande sono difficili.",
+		"clearBrowser": "Elimina anche i progressi in questo browser",
+		"failed": "Eliminazione non riuscita. Controlla la connessione e riprova.",
+		"cancel": "Annulla",
+		"confirm": "Elimina account",
+		"pending": "Stiamo eliminando l'account",
+		"deleted": "L'account è stato eliminato."
+	},
+	"sync": {
+		"firstMerge": "Abbiamo trasferito {count, plural, one {{count} risposta} other {{count} risposte}} nel tuo account.",
+		"failing": "Al momento i progressi non arrivano all'account",
+		"failingDescription": "Restano salvati in questo browser e li inviamo appena la connessione torna."
+	}
+}

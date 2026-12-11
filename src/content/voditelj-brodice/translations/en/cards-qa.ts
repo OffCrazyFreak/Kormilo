@@ -321,7 +321,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "What is the stability of a boat?",
 		reworded: true,
 		answer:
-			"Stability is the property of a vessel to resist the heeling caused by overturning moments (wind, waves, forces on the rudder in a sharp turn, shifts of cargo and passengers) and to return to its equilibrium position when those moments stop acting. In boats for sport and leisure the greatest danger is badly distributed people on board, so take care to spread them evenly. Sailing with a list, a trim or a load on one side is dangerous, uncomfortable and expensive, because it needs increased fuel consumption.",
+			"Stability is the property of a vessel to resist the heeling caused by overturning moments (wind, waves, forces on the rudder in a sharp turn, shifts of cargo and passengers) and to return to its equilibrium position when those moments stop acting. In boats for sport and leisure the greatest danger is badly distributed people on board, so take care to spread them evenly. Sailing trimmed by the stern (zatega), trimmed by the head (pretega) or with a load on one side is dangerous, uncomfortable and expensive, because it needs increased fuel consumption.",
 		ref: "III.3",
 		source: "qa-doc",
 	},
@@ -485,7 +485,7 @@ const studyCards: IStudyCard[] = [
 			"What are the sources of injuries on a boat and what do you use for first aid?",
 		reworded: true,
 		answer:
-			"A driving licence is accepted. On a boat there are thermal (engine exhaust manifold, fire), mechanical (falls, knocks against parts of the equipment) and chemical (battery acid, combustion products) sources of injury. For giving first aid a first-aid box or cabinet is used, which must be on the boat.",
+			"In the first aid part of the exam a driving licence is accepted. On a boat there are thermal (engine exhaust manifold, fire), mechanical (falls, knocks against parts of the equipment) and chemical (battery acid, combustion products) sources of injury. For giving first aid a first-aid box or cabinet is used, which must be on the boat.",
 		ref: "IV.8",
 		source: "qa-doc",
 	},

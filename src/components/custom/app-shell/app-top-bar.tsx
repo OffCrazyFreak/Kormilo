@@ -25,7 +25,9 @@ export default function AppTopBar() {
 					className="flex items-center gap-2 rounded-lg"
 					aria-label={t("homeLinkLabel")}
 				>
-					<BrandMark />
+					<span className="min-[400px]:hidden">
+						<BrandMark />
+					</span>
 					<span className="hidden min-[400px]:inline">
 						<Wordmark />
 					</span>
