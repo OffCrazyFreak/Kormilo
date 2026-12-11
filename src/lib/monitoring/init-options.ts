@@ -1,6 +1,22 @@
 import type { BrowserOptions } from "@sentry/tanstackstart-react";
 import { isProductionRuntime } from "@/lib/is-production-runtime";
 
+// Drizzle puts query values, such as a user id, after "params:" in a failed query's message.
+const QUERY_PARAMS = /params: [^\n]*/g;
+
+function redactQueryParams(text: string) {
+	return text.replace(QUERY_PARAMS, "params: [redacted]");
+}
+
+function redactArgument(argument: unknown) {
+	if (typeof argument === "string") return redactQueryParams(argument);
+
+	if (argument instanceof Error)
+		return redactQueryParams(`${argument.name}: ${argument.message}`);
+
+	return argument;
+}
+
 // The browser and the server start Sentry with the same settings; only the DSN source differs.
 export function sharedInitOptions() {
 	const isProduction = isProductionRuntime();
@@ -23,6 +39,25 @@ export function sharedInitOptions() {
 			genAI: { inputs: false, outputs: false },
 			mcp: { inputs: false, outputs: false },
 			stackFrameVariables: false,
+		},
+		beforeSend(event) {
+			for (const exception of event.exception?.values ?? []) {
+				if (exception.value)
+					exception.value = redactQueryParams(exception.value);
+			}
+
+			return event;
+		},
+		beforeBreadcrumb(breadcrumb) {
+			if (breadcrumb.message)
+				breadcrumb.message = redactQueryParams(breadcrumb.message);
+
+			if (Array.isArray(breadcrumb.data?.arguments)) {
+				breadcrumb.data.arguments =
+					breadcrumb.data.arguments.map(redactArgument);
+			}
+
+			return breadcrumb;
 		},
 		ignoreErrors: [
 			// A tap during a page transition rejects with this; the root route already treats it as harmless (TanStack/router#8776), but Sentry's own handler runs before that one.
