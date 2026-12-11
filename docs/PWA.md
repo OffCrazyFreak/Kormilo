@@ -6,7 +6,7 @@ Kormilo installs to the home screen or desktop and keeps working without signal.
 
 | Thing | Value |
 | --- | --- |
-| Colours | `background_color` and `theme_color` both `#04122a` (the dark app background, because an installed app takes the system bar colour from the manifest alone and cannot follow the theme; the generated iOS launch screens use the same `#04122a`, while the icons keep the brand navy `#002c78`; the page head still has a light and a dark `theme-color`). The bars along the screen edge (bottom tabs, exam and practice action bars) follow the theme, so in light mode an installed app can show a dark system bar under a light bottom bar; `ThemeSync` sets the page's `theme-color` to match the theme |
+| Colours | `background_color` and `theme_color` both `#04122a` (the dark app background, because an installed app takes the system bar colour from the manifest alone and cannot follow the theme; the generated iOS launch screens use the same `#04122a`, while the icons put the wood wheel on a cream `#fbf6ec` tile; the page head still has a light and a dark `theme-color`). The bars along the screen edge (bottom tabs, exam and practice action bars) follow the theme, so in light mode an installed app can show a dark system bar under a light bottom bar; `ThemeSync` sets the page's `theme-color` to match the theme |
 | Worker source | `src/sw/sw.ts`, type-checked on its own with `tsc -p src/sw` (the DOM and WebWorker types clash, so the root `tsconfig.json` excludes it) |
 
 ## How the worker is built
@@ -30,7 +30,7 @@ Caching headers are in `netlify.toml`: `must-revalidate` on `/sw.js` and the thr
 
 ## Regenerating the images
 
-`scripts/generate-pwa-assets.mjs` draws the icons, launch screens and shortcut tiles from the logo mark. sharp is not a dependency: install it in a throwaway folder (`npm i sharp`) and run `SHARP_FROM=/that/folder/ node scripts/generate-pwa-assets.mjs`. The iOS device list is `src/lib/pwa/ios-splash-screens.json`; the head tags come from `src/lib/pwa/ios-startup-images.ts`. Retake the two screenshots in `public/screenshots` from a production build when the Učenje screen changes.
+`scripts/generate-pwa-assets.mjs` draws the favicons (`public/favicon.svg` and `favicon.ico`), icons, launch screens and shortcut tiles from the logo mark, whose shapes live in `src/components/custom/layout/brand-mark-shape.ts` (a trace of the owner's ship's wheel concept, shared with `BrandMark`). sharp is not a dependency: install it in a throwaway folder (`npm i sharp`) and run `SHARP_FROM=/that/folder/ node scripts/generate-pwa-assets.mjs`. The iOS device list is `src/lib/pwa/ios-splash-screens.json`; the head tags come from `src/lib/pwa/ios-startup-images.ts`. Retake the two screenshots in `public/screenshots` from a production build when the Učenje screen changes.
 
 ## Left out on purpose
 

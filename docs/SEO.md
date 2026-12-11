@@ -2,7 +2,7 @@
 
 ## Page head
 
-- Set a route's head with `pageHead()` from `src/lib/seo/page-head.ts`; `/vizuali` is the exception and writes its own title and robots tag. To change the share image, replace `public/og-image.png` and keep it 1200 by 630.
+- Set a route's head with `pageHead()` from `src/lib/seo/page-head.ts`; `/vizuali` is the exception and writes its own title and robots tag. To change the share image, edit `scripts/og-image.html` and render it to `public/og-image.png` at 1200 by 630 with the headless Chrome command at the top of that file.
 - Pass `noindex: true` for app screens that should stay out of search; `/ucenje`, the area pages and every lesson, the intro lesson included, stay indexed.
 - Every indexed page names its own language version as canonical (the prefix is part of the address) and lists all language versions plus `x-default` (Croatian) as `hreflang` alternates; `og:locale` follows the page. Pages with `noindex` carry no alternates. The structured breadcrumb and `WebSite` data use the prefixed addresses and `inLanguage`.
 - The production domain is `https://kormilo.eu`. To change it, edit `SITE_ORIGIN` in `src/lib/seo/site.ts` and the `Sitemap:` line of `public/robots.txt`, which holds the full sitemap URL; the other steps are in the Domain section of `docs/DEVELOPMENT.md`.
