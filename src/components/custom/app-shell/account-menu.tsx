@@ -13,8 +13,15 @@ import {
 import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 
+interface IAccountMenuProps {
+	/** Inside the app the languages live in this menu instead of their own button. */
+	withLanguages?: boolean;
+}
+
 /** "Prijava" for an anonymous learner, a menu with Račun and Odjava once signed in; nothing while sign-in is off. */
-export default function AccountMenu() {
+export default function AccountMenu({
+	withLanguages = false,
+}: IAccountMenuProps) {
 	const { googleSignIn, viewer } = useAuthStatus();
 	const t = useTranslations("appShell.accountMenu");
 	const tCommon = useTranslations("common");
@@ -64,7 +71,7 @@ export default function AccountMenu() {
 				</HeaderCircle>
 			</DropdownMenuTrigger>
 
-			<AccountMenuContent user={user} />
+			<AccountMenuContent user={user} withLanguages={withLanguages} />
 		</DropdownMenu>
 	);
 }

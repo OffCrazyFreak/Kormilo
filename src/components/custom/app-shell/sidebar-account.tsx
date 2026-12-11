@@ -96,7 +96,7 @@ export default function SidebarAccount() {
 					</SidebarMenuButton>
 				</DropdownMenuTrigger>
 
-				<AccountMenuContent user={user} side="right" />
+				<AccountMenuContent user={user} side="right" withLanguages />
 			</DropdownMenu>
 		</SidebarMenuItem>
 	);
