@@ -13,7 +13,7 @@
 - The exam office picked in the level sheet only decides which candidate notes show, in the card at the bottom of the left column on Početna (hidden when that office has no notes); it changes nothing else.
 - The account menu has no Napredak entry, because Napredak is a tab already; see [ACCOUNTS.md](./ACCOUNTS.md).
 - `AppLayout` takes a `background` slot rendered inside the progress provider; the `_app` route mounts the account sync there ([SYNC.md](./SYNC.md)), so the shared layout never imports a feature.
-- Tap targets in the top bar, the bottom bar, the reader and the sheets are at least 44 px. In the top bar the category chip and the account button are 32 px circles with a 40 px tap area, so they match the compass, and the logo link is 32 px high. The sidebar uses the smaller shadcn sizes (28 px trigger and subpage rows, 32 px section rows).
+- Tap targets in the top bar, the bottom bar, the reader and the sheets are at least 44 px. In the top bar the category chip and the account button are 32 px circles with a 40 px tap area, so they match the logo, and the logo link is 32 px high: the ship's wheel alone below 400 px wide, the wordmark with the wheel as its first "o" above. The sidebar uses the smaller shadcn sizes (28 px trigger and subpage rows, 32 px section rows).
 
 ## Not found and loaders
 

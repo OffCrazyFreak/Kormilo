@@ -476,7 +476,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Koji su izvori ozljeda na brodici i što koristiš za prvu pomoć?",
 		reworded: true,
 		answer:
-			"Uvažava se vozačka dozvola. Na brodici postoje termički (ispušna grana motora, požar), mehanički (padovi, udarci u dijelove opreme) i kemijski (kiselina iz akumulatora, produkti izgaranja) izvori ozljeda.Za pružanje prve pomoći koristi se kutija ili ormarić prve pomoći koji se obavezno moraju nalaziti na brodici.",
+			"Na ispitu iz prve pomoći uvažava se vozačka dozvola. Na brodici postoje termički (ispušna grana motora, požar), mehanički (padovi, udarci u dijelove opreme) i kemijski (kiselina iz akumulatora, produkti izgaranja) izvori ozljeda.Za pružanje prve pomoći koristi se kutija ili ormarić prve pomoći koji se obavezno moraju nalaziti na brodici.",
 		ref: "IV.8",
 		source: "qa-doc",
 	},
