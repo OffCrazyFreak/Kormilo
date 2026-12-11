@@ -53,10 +53,22 @@ Deployed and available on: _[kormilo.eu](https://kormilo.eu/)_ (also [English](h
 
 ## Visuals
 
+The English version on a phone, signed out, with a little demo progress. Each of the four areas below has its own screen: Learn (lessons and visuals), Practice, Exam and Progress.
+
 <p align="center">
-  <img width="62%" src="public/screenshots/screenshot-wide.png" alt="Kormilo - the Learn screen with progress and lessons"/>
-  <img width="20%" src="public/screenshots/screenshot-narrow.png" alt="Kormilo - the Learn screen on a phone"/>
+  <img width="80%" src="docs/screenshots/learn-desktop.png" alt="Kormilo - the Learn screen on a desktop, with the sidebar and the ten areas"/>
 </p>
+
+<p align="center">
+  <img width="15%" src="docs/screenshots/home-phone.png" alt="Kormilo - the home page with the hero and the start button"/>
+  <img width="15%" src="docs/screenshots/learn-phone.png" alt="Kormilo - the Learn screen with the area cards"/>
+  <img width="15%" src="docs/screenshots/lesson-phone.png" alt="Kormilo - a lesson with an interactive compass visual"/>
+  <img width="15%" src="docs/screenshots/practice-phone.png" alt="Kormilo - a practice question answered correctly, with the explanation"/>
+  <img width="15%" src="docs/screenshots/exam-phone.png" alt="Kormilo - the mock exam with the timer and question 4 of 40"/>
+  <img width="15%" src="docs/screenshots/progress-phone.png" alt="Kormilo - the Progress screen with exam readiness per subject"/>
+</p>
+
+<p align="center">Home, Learn, a lesson, Practice, Exam and Progress.</p>
 
 ## Attribution
 
