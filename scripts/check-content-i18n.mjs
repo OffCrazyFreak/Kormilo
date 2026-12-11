@@ -8,11 +8,12 @@ import { LOCALES, loadModules, ROOT, TEXT_KEYS } from "./lib-load-content.mjs";
 // A translation that is the same as its Croatian text is only suspicious above this length.
 const SAME_TEXT_LENGTH = 40;
 
-// Lists that read the same in every language (wind names, the ITU alphabet), so a copy is correct.
+// Lists that read the same in every language (wind names, the ITU alphabet, the coast radio call signs), so a copy is correct.
 const SAME_ON_PURPOSE = new Set([
 	"N tramontana, NE bura, E levanat, SE jugo.",
 	"S oštro, SW lebić, W ponente, NW maestral.",
 	"A Alfa, B Bravo, C Charlie, D Delta, E Echo ... Z Zulu.",
+	"9AS Split radio, 9AR Rijeka radio, 9AD Dubrovnik radio",
 ]);
 
 const updateHashes = process.argv.includes("--update-hashes");

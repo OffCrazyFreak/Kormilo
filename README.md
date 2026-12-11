@@ -4,7 +4,7 @@
 
 # Kormilo
 
-**Free exam prep for the Croatian boat licence.** Kormilo teaches the voditelj brodice exam (categories A and B) through short visual lessons, practice questions and a timed mock exam, in Croatian, English and German, and it works without an account.
+**Free exam prep for the Croatian boat licence.** Kormilo teaches the voditelj brodice exam (categories A and B) through short visual lessons, practice questions and a timed mock exam, in Croatian, English, German and Italian, and it works without an account.
 
 [![Live](https://img.shields.io/badge/live-kormilo.eu-00aef3)](https://kormilo.eu) [![License: PolyForm NC 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](./LICENSE) ![TanStack Start](https://img.shields.io/badge/TanStack%20Start-black) ![React](https://img.shields.io/badge/React-149eca) ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6) ![Turso](https://img.shields.io/badge/Turso-4ff8d2)
 
@@ -25,7 +25,7 @@ The first course is the voditelj brodice exam. Course content is typed data in `
 - Timed mock exam (8 questions per subject in category B), and extended time for learners who need it
 - 116 study cards for the oral exam, with model answers
 - Readiness meter per subject and badges
-- Croatian, English and German, with the exam terms kept in Croatian
+- Croatian, English, German and Italian, with the exam terms kept in Croatian
 - Works without an account; optional Google sign-in syncs progress between devices
 - Installable PWA with an offline fallback, light and dark theme
 
@@ -40,7 +40,7 @@ The first course is the voditelj brodice exam. Course content is typed data in `
 
 - **Frontend:** TanStack Start and Router, React 19 with the React Compiler, TypeScript, Tailwind CSS 4, shadcn/ui on Radix, lucide-react, Motion, Sonner, TanStack Query, Zod
 - **Auth and data:** Better Auth (Google only), Drizzle ORM and Drizzle Kit, libSQL (a local SQLite file in development, Turso in production)
-- **Content:** typed course data in `src/content/` with English and German translations checked by scripts
+- **Content:** typed course data in `src/content/` with English, German and Italian translations checked by scripts
 - **PWA:** Workbox service worker built after the client build, offline fallback, install banner
 - **Tooling:** Vite, Biome, Fallow (dead code and code audit), pnpm
 - **Infra:** Netlify, Cloudflare DNS (DNS only, DNSSEC) and Email Routing
@@ -49,7 +49,7 @@ Exact versions are in `package.json`. Deeper references live in [docs/](docs/REA
 
 ## Link
 
-Deployed and available on: _[kormilo.eu](https://kormilo.eu/)_ (also [English](https://kormilo.eu/en) and [German](https://kormilo.eu/de))
+Deployed and available on: _[kormilo.eu](https://kormilo.eu/)_ (also [English](https://kormilo.eu/en), [German](https://kormilo.eu/de) and [Italian](https://kormilo.eu/it))
 
 ## Visuals
 
@@ -106,7 +106,7 @@ pnpm dev
 
 | Feature | Needs | Without it |
 | --- | --- | --- |
-| Lessons, practice, mock exam, study cards, the three languages | Nothing | Works, progress stays in the browser |
+| Lessons, practice, mock exam, study cards, the four languages | Nothing | Works, progress stays in the browser |
 | Sign-in with Google and synced progress | `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` in `.env.local` | The sign-in buttons are off and the log says what is missing |
 | Production database | `DB_MODE=turso` with `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` | Development always uses `file:local.db`, even when the Turso values are filled in |
 
