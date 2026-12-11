@@ -64,7 +64,7 @@ export default function AppSidebar() {
 						<span className="hidden group-data-[collapsible=icon]:inline">
 							<BrandMark />
 						</span>
-						<span className="truncate group-data-[collapsible=icon]:hidden">
+						<span className="overflow-hidden group-data-[collapsible=icon]:hidden">
 							<Wordmark />
 						</span>
 					</Link>
