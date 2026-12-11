@@ -169,6 +169,17 @@ const MANIFEST_TEXTS: Record<
 			["Prüfung", "Probeprüfung"],
 		],
 	},
+	it: {
+		name: "Kormilo: preparazione all'esame da skipper",
+		description:
+			"Preparazione gratuita all'esame da skipper (voditelj brodice), categorie A e B: lezioni, esercizi, simulazione d'esame ed esame orale.",
+		screenshots: ["Lezioni sul telefono", "Lezioni sul computer"],
+		shortcuts: [
+			["Impara", "Lezioni per argomento"],
+			["Esercitati", "Domande ed esame orale"],
+			["Esame", "Simulazione d'esame"],
+		],
+	},
 };
 
 function localizedManifest(locale: Exclude<Locale, typeof DEFAULT_LOCALE>) {
@@ -228,7 +239,7 @@ const pwaPlugins = VitePWA({
 	// The app is rendered on the server, so there is no index.html to precache; the offline page is fetched when the worker installs.
 	injectManifest: {
 		globPatterns: ["assets/**/*.{js,css,woff2}", "favicon.*"],
-		// Croatian is precached; English and German chunks (messages, area names, course) are kept by the worker the first time a visitor loads them.
+		// Croatian is precached; English, German and Italian chunks (messages, area names, course) are kept by the worker the first time a visitor loads them.
 		globIgnores: [
 			"assets/messages-en-*",
 			"assets/messages-de-*",
