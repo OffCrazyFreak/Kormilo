@@ -39,4 +39,4 @@ Never host screenshots on a branch, because GitHub can collect the commits behin
 
 ## After the merge
 
-Comment on the related issue with the screenshots of the changed screens on the deploy preview or `kormilo.eu` after the release, and close it when the owner confirms.
+Comment on the related issue with the screenshots of the changed screens on the deploy preview or `kormilo.eu` after the release, and close it.

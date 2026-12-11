@@ -3,10 +3,6 @@
 [mcp_servers.context7]
 url = "https://mcp.context7.com/mcp"
 
-[mcp_servers.chrome-devtools]
-command = "npx"
-args = ["--registry", "https://registry.npmjs.org", "chrome-devtools-mcp@1.16.0", "--executablePath", "/opt/helium/chrome", "--headless", "--isolated"]
-
 [mcp_servers.netlify]
 command = "npx"
 args = ["-y", "@netlify/mcp@1.23.0"]
