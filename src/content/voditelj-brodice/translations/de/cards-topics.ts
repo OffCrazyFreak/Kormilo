@@ -142,7 +142,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Welche Rettungsausrüstung hast du auf dem Boot (brodica)?",
 		reworded: true,
 		answer:
-			"Persönliche Ausrüstung: Rettungsweste, Rettungsring, Überlebensanzug, Wärmeschutz. Gemeinsame: Rettungsboot und Rettungsinsel.\nDie Rettungsweste muss von zugelassener Bauart und passender Größe sein, eine für jede Person an Bord. In den Fahrtgebieten (područja) II und I gehören auch eine Trillerpfeife und ein Licht dazu, und dasselbe gilt für ein Boot, das schneller als 20 kn ist und nachts fährt.\nEinen Rettungsring brauchst du ab Fahrtgebiet III und weiter hinaus.",
+			"Persönliche Ausrüstung: Rettungsweste, Rettungsring, Überlebensanzug, Wärmeschutz. Gemeinsame: Rettungsboot und Rettungsinsel.\nDie Rettungsweste muss von zugelassener Bauart und passender Größe sein, eine für jede Person an Bord. In den Fahrtgebieten (područja) II und I gehören auch eine Trillerpfeife und ein Licht dazu, und dasselbe gilt für ein Boot, das schneller als 20 kn ist und nachts fährt.\nEinen Rettungsring brauchst du ab Fahrtgebiet III.",
 		ref: "Thema 13",
 		source: "qa-doc-question",
 	},

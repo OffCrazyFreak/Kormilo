@@ -369,7 +369,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Was sind Flut und Ebbe?",
 		reworded: true,
 		answer:
-			"Das sind periodische, senkrechte Schwankungen des Meeresspiegels, die unter dem Einfluss der Anziehungskräfte von Sonne und Mond auf die Erde entstehen. Der Einfluss des Mondes ist größer als der der Sonne. Flut ist das Steigen des Meeresspiegels, Ebbe das Sinken. An einem Tag treten gewöhnlich zwei Fluten und zwei Ebben auf. Die Schwankungen in der Adria liegen zwischen etwa 20 bis 30 cm im Süden und etwa 30 bis 50 cm im Norden.",
+			"Das sind periodische, senkrechte Schwankungen des Meeresspiegels, die unter dem Einfluss der Anziehungskräfte von Sonne und Mond auf die Erde entstehen. Der Einfluss des Mondes ist größer als der der Sonne. Flut ist das Steigen des Meeresspiegels, Ebbe das Sinken. An einem Tag treten gewöhnlich zwei Fluten und zwei Ebben auf. Die Schwankungen in der Adria liegen im Süden bei etwa 20 bis 30 cm und im Norden bei etwa 30 bis 50 cm.",
 		ref: "III.5.3",
 		source: "qa-doc",
 	},
