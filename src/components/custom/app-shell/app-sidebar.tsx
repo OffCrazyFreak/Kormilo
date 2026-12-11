@@ -61,7 +61,9 @@ export default function AppSidebar() {
 						aria-label={t("homeLinkLabel")}
 						className="flex min-w-0 flex-1 items-center gap-2 rounded-lg p-1.5 outline-none focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/60 group-data-[collapsible=icon]:flex-none"
 					>
-						<BrandMark />
+						<span className="hidden group-data-[collapsible=icon]:inline">
+							<BrandMark />
+						</span>
 						<span className="truncate group-data-[collapsible=icon]:hidden">
 							<Wordmark />
 						</span>
