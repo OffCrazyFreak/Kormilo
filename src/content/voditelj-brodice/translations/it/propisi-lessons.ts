@@ -365,10 +365,7 @@ const lessons: ILesson[] = [
 				caption: "Tre tipi di visita",
 				columns: ["Visita", "Quando"],
 				rows: [
-					[
-						"Iniziale (osnovni pregled)",
-						"prima della prima iscrizione, dopo una ricostruzione e dopo un cambio di uso",
-					],
+					["Iniziale (osnovni pregled)", "prima dell'iscrizione"],
 					[
 						"Periodica (redovni pregled)",
 						"a intervalli prescritti, a seconda dell'uso, della lunghezza e dell'età della barca",
@@ -398,7 +395,7 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "propisi-026" },
 		],
 		cheatSheet: [
-			"Iniziale: prima dell'iscrizione, dopo una ricostruzione o un cambio di uso.",
+			"Iniziale: prima dell'iscrizione.",
 			"Periodica: barche per uso commerciale e pubbliche ogni 2 anni, barche per uso personale (più grandi di 7 m o 15 kW, con almeno una di queste cose: bagno, cucina chiusa con gas, allestimento per più giorni, motore sotto coperta, serbatoio di benzina fisso) ogni 5.",
 			"Barche con più di 20 anni: ogni visita periodica a secco.",
 			"Occasionale: dopo un sinistro, una modifica o un cambio di uso.",
