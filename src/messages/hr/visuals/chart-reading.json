@@ -85,7 +85,7 @@
 		},
 		"pipeline": {
 			"label": "Isprekidana crta s natpisom",
-			"meaning": "Isprekidana magenta crta s natpisom, na primjer Oil ili Gas, je podmorski cjevovod. Iznad njega se ne sidri."
+			"meaning": "Isprekidana magenta crta s natpisom, na primjer Oil (nafta) ili Gas (plin), je podmorski cjevovod. Iznad njega se ne sidri."
 		},
 		"prohibited": {
 			"label": "Prekriženo sidro",

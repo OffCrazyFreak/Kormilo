@@ -152,7 +152,7 @@ const lessons: ILesson[] = [
 				rows: [
 					["Geschlängelte purpurrote (magenta) Linie", "Unterwasserkabel"],
 					[
-						"Gestrichelte Magentalinie mit Aufschrift (z. B. Oil, Gas)",
+						"Gestrichelte Magentalinie mit Aufschrift (z. B. Oil = Öl, Gas)",
 						"Unterwasser-Rohrleitung",
 					],
 					[

@@ -151,7 +151,7 @@ const lessons: ILesson[] = [
 				rows: [
 					["Linea sinuosa rosso-violetta (magenta)", "Cavo sottomarino"],
 					[
-						"Linea magenta tratteggiata con una scritta (per es. Oil, Gas)",
+						"Linea magenta tratteggiata con una scritta (per es. Oil = petrolio, Gas)",
 						"Condotta sottomarina",
 					],
 					["Ancora barrata in un'area tratteggiata", "Ancoraggio vietato"],

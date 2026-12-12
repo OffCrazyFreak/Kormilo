@@ -22,7 +22,7 @@
 		"weak": {
 			"title": "Slaba područja",
 			"description": "Područja ispod 70 % točnih, s barem 5 odgovora.",
-			"empty": "Nijedno područje nije ispod 70 %. Ovdje se pojave kad ih bude."
+			"empty": "Nijedno područje s barem 5 odgovora nije ispod 70 %. Ovdje se pojave kad ih bude."
 		},
 		"flagged": {
 			"title": "Označena pitanja",
@@ -44,7 +44,7 @@
 	"quickStart": {
 		"eyebrow": "BRZI POČETAK",
 		"description": "Izmiješana pitanja iz svih područja, s objašnjenjem nakon svakog odgovora.",
-		"due": "Danas te čeka i {count} za ponoviti.",
+		"due": "Danas te čeka i {count, plural, one {{count} pitanje} few {{count} pitanja} other {{count} pitanja}} za ponoviti.",
 		"start": "Kreni"
 	},
 	"oralCard": {
