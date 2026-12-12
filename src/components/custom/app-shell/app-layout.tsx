@@ -17,6 +17,13 @@ import bottomBarHeight from "@/lib/bottom-bar-height";
 import ProgressProvider from "@/lib/progress/progress-provider";
 import { cn } from "@/lib/utils";
 
+// Without a bottom bar the toast clears the iPhone home indicator instead, like the back to top button.
+function toastBottom(barHeight: number, gap: number) {
+	return barHeight > 0
+		? barHeight + gap
+		: `calc(env(safe-area-inset-bottom) + ${gap}px)`;
+}
+
 interface IAppLayoutProps {
 	/** Invisible workers that need the progress store, such as the account sync the route mounts. */
 	background?: ReactNode;
@@ -82,8 +89,8 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 				<Toaster
 					position={search.isOpen ? "bottom-center" : "top-center"}
 					// Sonner's own gaps are 24 px, and 16 px below 600 px wide.
-					offset={{ bottom: barHeight + 24 }}
-					mobileOffset={{ bottom: barHeight + 16 }}
+					offset={{ bottom: toastBottom(barHeight, 24) }}
+					mobileOffset={{ bottom: toastBottom(barHeight, 16) }}
 				/>
 				<LanguageSuggestion />
 			</SidebarProvider>
