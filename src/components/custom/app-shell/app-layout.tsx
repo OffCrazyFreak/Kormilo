@@ -58,6 +58,8 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 					// The language suggestion, the only top-right toast, would cover the search field on a phone; hidden instead of dismissed, it comes back after.
 					search.isOpen &&
 						"[&_[data-sonner-toaster][data-x-position=right][data-y-position=top]]:invisible",
+					// The open dialog turns off taps on the whole page, toasts included.
+					search.isOpen && "[&_[data-sonner-toaster]]:pointer-events-auto",
 				)}
 			>
 				<RouteProgress />
