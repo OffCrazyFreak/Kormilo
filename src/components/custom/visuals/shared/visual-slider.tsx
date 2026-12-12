@@ -16,6 +16,7 @@ interface IVisualSliderProps
 	onValueChange: (value: number) => void;
 	"aria-label"?: string;
 	"aria-labelledby"?: string;
+	"aria-valuetext"?: string;
 }
 
 /**
@@ -28,6 +29,7 @@ export default function VisualSlider({
 	className,
 	"aria-label": ariaLabel,
 	"aria-labelledby": ariaLabelledby,
+	"aria-valuetext": ariaValuetext,
 	...props
 }: IVisualSliderProps) {
 	const ref = useRef<HTMLSpanElement>(null);
@@ -43,7 +45,11 @@ export default function VisualSlider({
 		if (ariaLabelledby) {
 			thumb?.setAttribute("aria-labelledby", ariaLabelledby);
 		}
-	}, [ariaLabel, ariaLabelledby]);
+
+		if (ariaValuetext) {
+			thumb?.setAttribute("aria-valuetext", ariaValuetext);
+		}
+	}, [ariaLabel, ariaLabelledby, ariaValuetext]);
 
 	return (
 		<Slider

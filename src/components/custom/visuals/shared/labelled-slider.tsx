@@ -35,6 +35,7 @@ export default function LabelledSlider({
 			</div>
 			<VisualSlider
 				aria-labelledby={labelId}
+				aria-valuetext={display}
 				value={value}
 				min={min}
 				max={max}
