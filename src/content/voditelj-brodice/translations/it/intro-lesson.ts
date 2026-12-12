@@ -54,6 +54,12 @@ const lesson: ILesson = {
 				"**Oggetto:** Iscrizione all'esame per skipper (voditelj brodice) di categoria B\n\nBuongiorno,\n\nvorrei iscrivermi all'esame per skipper (voditelj brodice) di categoria B.\n\nChiedo informazioni sulle prime date libere, sui documenti necessari e sui dati per il pagamento della tassa.\n\nCordiali saluti\nNome e cognome\nNumero di cellulare",
 		},
 		{
+			type: "text",
+			level: "common",
+			markdown:
+				"Gli uffici lavorano in croato. Se non parli croato, scrivi in inglese e chiedi nel messaggio in quale lingua puoi sostenere l'esame.",
+		},
+		{
 			type: "remember",
 			level: "common",
 			title: "Documenti che di solito vengono richiesti",

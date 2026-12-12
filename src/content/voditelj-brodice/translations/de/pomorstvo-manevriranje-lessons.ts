@@ -599,7 +599,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Das beste Unwetter ist das, das du im Hafen abwartest. Sieh vor dem Auslaufen in die Vorhersage, und wenn du Zeichen von Bora (bura, ein kalter, böiger Nordostwind vom Land) oder Nevera (ein kurzer, heftiger Sommergewittersturm) siehst, such sofort Schutz.\n\nWenn dich ein Unwetter doch erwischt:\n\n- alle ziehen **Rettungswesten** an;\n- verstaue und sichere alles, was sich bewegen kann;\n- schließe Öffnungen und Luken;\n- **verringere die Geschwindigkeit**.",
+					"Das beste Unwetter ist das, das du im Hafen abwartest. Sieh vor dem Auslaufen in die Vorhersage, und wenn du Zeichen von Bora (bura, ein kalter, böiger Nordostwind vom Land) oder Nevera siehst, such sofort Schutz.\n\nWenn dich ein Unwetter doch erwischt:\n\n- alle ziehen **Rettungswesten** an;\n- verstaue und sichere alles, was sich bewegen kann;\n- schließe Öffnungen und Luken;\n- **verringere die Geschwindigkeit**.",
 			},
 			{
 				type: "text",

@@ -193,7 +193,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"La **nevera** (violento groppo temporalesco estivo) è un temporale estivo breve e forte. Arriva all'improvviso, di solito da ovest (da NW a SW), con tuoni, acquazzone e forti raffiche. È difficile prevederla con precisione. Se vedi nubi alte e scure a ovest o senti i tuoni, vai nel porto o nella baia più vicina.",
+					"La **nevera** è un temporale estivo breve e forte. Arriva all'improvviso, di solito da ovest (da NW a SW), con tuoni, acquazzone e forti raffiche. È difficile prevederla con precisione. Se vedi nubi alte e scure a ovest o senti i tuoni, vai nel porto o nella baia più vicina.",
 			},
 			{
 				type: "table",
@@ -420,7 +420,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"Il **cumulonembo** si sviluppa molto in altezza, è scuro alla base e spesso ha la cima a forma di incudine. Porta tuoni, acquazzoni, a volte grandine e forti raffiche. È la nube della nevera (violento groppo temporalesco estivo).",
+					"Il **cumulonembo** si sviluppa molto in altezza, è scuro alla base e spesso ha la cima a forma di incudine. Porta tuoni, acquazzoni, a volte grandine e forti raffiche. È la nube della nevera.",
 			},
 			{
 				type: "text",

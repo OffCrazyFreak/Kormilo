@@ -134,7 +134,7 @@ export default function AccountPage({ viewer }: IAccountPageProps) {
 								{t.rich("deletion.description", {
 									link: (chunks) => (
 										<Link
-											to="/privatnost"
+											to="/pravila-privatnosti"
 											className="font-medium text-ocean underline underline-offset-2 dark:text-[#4cc2ff]"
 										>
 											{chunks}
