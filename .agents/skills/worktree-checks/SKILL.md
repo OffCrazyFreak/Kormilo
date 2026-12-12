@@ -48,7 +48,7 @@ rm -rf node_modules pnpm-lock.yaml dist
 pnpm install
 ```
 
-For a new package, run `pnpm add <name>@<version>` first. Check that its licence is MIT, Apache-2.0, ISC or BSD, and list the unrelated updates in the PR body.
+For a new package, run `pnpm add <name>@<version>` first, and list the unrelated updates in the PR body.
 
 ## Cleanup
 
