@@ -1,10 +1,6 @@
 import { Check } from "lucide-react";
 import { useTranslations } from "use-intl";
-import ThemeSwitch from "@/components/custom/app-shell/theme-switch";
-import DrivingLicenceField from "@/components/custom/exam-settings/driving-licence-field";
 import ExamDateField from "@/components/custom/exam-settings/exam-date-field";
-import ExamOfficeField from "@/components/custom/exam-settings/exam-office-field";
-import LanguageSwitch from "@/components/custom/layout/language-switch";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { ExamLevel } from "@/content/course-types";
 import { setTargetLevel } from "@/lib/progress/progress-actions";
@@ -17,7 +13,7 @@ interface ILevelFormProps {
 
 const LEVEL_CHOICES: ExamLevel[] = ["A", "B"];
 
-/** The A or B choice and the optional exam settings, saved to the progress store as they change. */
+/** The A or B choice and the exam date, saved to the progress store as they change. */
 export default function LevelForm({ className }: ILevelFormProps) {
 	const { progress, update } = useProgress();
 	const t = useTranslations("appShell");
@@ -88,14 +84,6 @@ export default function LevelForm({ className }: ILevelFormProps) {
 			</fieldset>
 
 			<ExamDateField className="mt-4" />
-
-			<DrivingLicenceField className="mt-4" />
-
-			<ExamOfficeField className="mt-4" />
-
-			<ThemeSwitch className="mt-4" />
-
-			<LanguageSwitch className="mt-4" />
 		</div>
 	);
 }
