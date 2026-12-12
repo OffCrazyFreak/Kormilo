@@ -8,9 +8,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "What are nautical charts and which types are there?",
 		reworded: true,
 		answer:
-			"At sea we use nautical charts in the Mercator projection. They can be general charts, sailing charts, coastal charts and harbour plans (karte planovi). Coastal charts are usually at scales of 1:50 000 to 1:250 000, and harbour plans most often 1:5000 to 1:25 000.",
+			"A nautical chart is a picture of the sea seen from above, with the coast, depths, dangers, lights and marks. In Croatia it is published by the Croatian Hydrographic Institute in Split, in the Mercator projection, so you draw a constant course as a straight line.\nBy scale, from the smallest to the largest, the charts are:\n1. general charts\n2. sailing (course) charts\n3. coastal charts\n4. harbour plans\nThe smaller the number in the scale, the smaller the area the chart covers, but in more detail. There are also electronic charts, shown on a screen.",
 		ref: "I.1",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-002",
@@ -19,9 +19,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "What do you do on a nautical chart?",
 		reworded: true,
 		answer:
-			"On the chart you do four things. 1. Course (kurs): the angle between north and the bow. You read it off the chart with the set squares, over the nearest compass rose. 2. Bearing (azimut) and relative bearing: the bearing is the angle between north and an object, and you measure the relative bearing from the bow towards the object. 3. Distance: with the dividers, carry the span over to the latitude scale (1 NM is 1 minute of latitude). 4. Coordinates: latitude first (N), then longitude (E).",
+			"On the chart I plan and follow the passage:\n1. I read depths, the type of seabed, lights, marks, dangers and anchoring bans\n2. I plot the boat's position, from coordinates or from bearings of objects ashore\n3. I draw the course from the starting point to the destination and read it with two set squares and the compass rose\n4. I measure distance with dividers and transfer it to the latitude scale\n5. from distance and speed I work out the passage time\n6. I read and draw bearings and relative bearings, and coordinates, latitude (N) first, then longitude (E)\nI also correct the chart from Notices to Mariners (Oglasi za pomorce), because an uncorrected chart is not reliable.",
 		ref: "I.2",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-003",
@@ -30,9 +30,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "How do you fix and plot your boat's position on the chart?",
 		reworded: true,
 		answer:
-			"You fix and plot the position in two ways. 1. Two simultaneous bearings on two objects ashore: the position is where the two lines cross. 2. Relative bearing: you measure the object at 45° from the bow, then again when it is exactly abeam (90°); the distance run between those two measurements equals the distance from the object when it is abeam. With radar, a bearing and a distance to one object give the position.",
+			"I can fix the boat's position in several ways:\n1. From two or three simultaneous bearings of objects shown on the chart. I first correct compass bearings for deviation and variation. The boat is where the lines cross, and with three bearings inside the small triangle.\n2. By radar, from the bearing and distance of one object.\n3. With the 45° and 90° rule: I sight the object at a relative bearing of 45°, then again when it is abeam (90°). The distance run between the two sightings equals the distance to the object when it is abeam.\n4. By GPS.\n5. By dead reckoning (zbrojena pozicija), from course, speed and time.\nWhen I have coordinates, I find the latitude on the side scale and the longitude on the top or bottom scale. The point is where the two lines cross.",
 		ref: "I.3",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-004",
@@ -41,9 +41,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "Which navigation publications do you have to know?",
 		reworded: true,
 		answer:
-			"They are the Sailing Directions (Peljar) and the List of Lights and Fog Signals (Popis svjetala i signala za maglu).\nSailing Directions are navigation handbooks, nautical guides, publications (books) that describe the coastline and islands in great detail, give depths in harbours and marinas, the direction of currents and winds, the look of lighthouses and everything specific to each part of the coast.\nThe List of Lights and Fog Signals is an official publication (book) that lists in order all marine lights (lighthouses on land, that is on the coast and islands, with their full characteristics, lightships and light buoys that float on the sea surface) and also all sound signals for fog.",
+			"The publications come from the Croatian Hydrographic Institute:\n1. Pilot book (Peljar): harbours, coves, channels and anchorages, with entry instructions, winds, currents and supplies.\n2. List of Lights and Fog Signals (Popis svjetala): for every light the position, height, colour, period, range, sectors and fog signal.\n3. Radio Services (Radio-služba): coast radio stations, channels and instructions for VHF traffic.\n4. Tide Tables (Tablice morskih mijena): times and heights of high and low water.\n5. Notices to Mariners (Oglasi za pomorce): monthly corrections to charts and publications.\nI choose the chart for my area from the Catalogue of nautical charts.",
 		ref: "I.4",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-005",
@@ -52,9 +52,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "What is a compass and which types are there?",
 		reworded: true,
 		answer:
-			"A compass is an instrument for measuring horizontal angles.\nIn navigation it is used to show the course and the bearing. There are magnetic compasses and gyrocompasses.",
+			"A compass is an instrument that shows direction, so you steer your course and take bearings by it. I distinguish the magnetic compass and the gyrocompass (zvrčni kompas). A boat has a magnetic one.\nIn a bowl of non-magnetic material, a card with magnetic needles floats in liquid. The bowl hangs in gimbals, the course is read at the lubber line, and it is lit for the night.\nThe magnetic compass has two errors: variation, from the Earth's magnetism, and deviation, from the iron and electrics on board. That is why I leave no phone, tools or loudspeakers near it.",
 		ref: "I.5",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-006",
@@ -64,9 +64,9 @@ const studyCards: IStudyCard[] = [
 			"Which electronic aids do you use on the boat and what are they for?",
 		reworded: true,
 		answer:
-			"6.1. Radar is an abbreviation formed from the English words Radio Detection and Ranging, which means detecting and determining distance by radio waves. It is an electronic device for detecting an object, for example a ship, for measuring its distance and speed, and for guiding it in darkness and in fog. It consists of a transmitter of a narrow beam of ultra-short radio waves and a receiver. When the emitted beam meets an object, it is reflected from it, makes the silhouette of the object appear on the cathode-ray screen of the receiver and gives an estimate of its distance.\n6.2. Depth sounders are either manual or electronic. The manual one is a rope with a lead weight at its end, and the electronic ones are devices that measure depth with a sound pulse.\nThe principle is that a sound pulse that is reflected from an obstacle (the seabed) is turned into an electric signal and shown on the screen of the device as a number or a picture.\n6.3. Speed logs are devices for measuring the speed of the boat. They are divided into those that measure the speed of the boat through the water (relative) and those that measure the speed of the boat over the ground (absolute).",
+			"1. Radar: sends radio waves and picks up the echo. It gives the bearing and distance of the coast and vessels, even in fog and at night.\n2. Echo sounder: measures the depth under the transducer with an ultrasonic pulse.\n3. Log: measures speed through the water.\n4. GPS: from satellite signals it gives position, time and speed over ground.\n5. Electronic chart: shows my position on the chart in real time and has to be kept up to date.\nElectronics can fail, so I always carry a paper chart and know how to fix my position without GPS.",
 		ref: "I.6",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-007",
@@ -76,11 +76,11 @@ const studyCards: IStudyCard[] = [
 			"What are fairways and buoyage (balisaža), and how does the IALA system work?",
 		reworded: true,
 		answer:
-			"A fairway is a strip of sea that is deep and wide enough, and marked where needed, for navigation to take place.\nBuoyage is the system for marking the maritime fairway, dangers and points important for orientation. The marks are lateral marks (lateralne oznake), which mark the left and right side of the fairway, cardinal marks (kardinalne oznake), which tell you on which side of a danger the safe fairway lies, and isolated danger marks (usamljena opasnost), safe water marks (sigurne vode) and special marks (posebne oznake). The world has two regions, IALA A and IALA B, which differ in the colour of the lateral marks.\nIALA is the international association of lighthouse services that laid down these systems.",
+			"Fairways are the channels, passages and harbour approaches that vessels use. Buoyage (balisaža) is the system of marks on them: buoys, beacons, lights and lighthouses. In Croatia Plovput sets them up, and IALA coordinates the rules. IALA has two regions that differ in the colours of the lateral marks: in region A (Europe, the Adriatic) red is to port and green to starboard, in region B (the Americas, Japan, Korea, the Philippines) it is the other way round.\n1. Lateral marks: coming from sea towards the harbour, red to port and green to starboard.\n2. Cardinal marks (black and yellow): the name N, E, S or W tells you which side to pass.\n3. Isolated danger: black with a red band and two black balls.\n4. Safe water: red and white vertical stripes and a red ball.\n5. Special mark: yellow, with a yellow X.\n6. New danger: blue and yellow stripes and a yellow upright cross.",
 		correction:
 			"Croatia is in IALA region A: when entering a harbour, the red mark is on the left (port) side and the green mark on the right (starboard) side.",
 		ref: "I.7",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-008",
@@ -89,9 +89,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "How are mechanical propulsion units divided?",
 		reworded: true,
 		answer:
-			"Engines are divided by operation (2-stroke and 4-stroke), by thermodynamic process (Otto and Diesel) and by the way they are installed (stationary, that is inboard, and outboard). In recent times there are more and more electric motors too.",
+			"I classify the internal combustion engines of a boat:\n1. by position: inboard (in the hull) and outboard (on the stern)\n2. by fuel: petrol (Otto) and diesel\n3. by working cycle: two-stroke and four-stroke\n4. by number of cylinders: single-cylinder and multi-cylinder\nThe power is usually transmitted by a propeller, while a personal watercraft has a jet pump. Electric motors are also more and more common.",
 		ref: "II.1",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-009",
@@ -101,9 +101,9 @@ const studyCards: IStudyCard[] = [
 			"How do the Diesel and the Otto engine work and how does ignition happen in them?",
 		reworded: true,
 		answer:
-			"Diesel engine: The piston moves fast inside the cylinder and compresses the air molecules in it, and so heats them. When the cylinder reaches a high enough temperature, fuel is let into the cylinder through the fuel injection pump. An explosion (expansion) follows.\nOtto engine: First you need to make a mixture of air and fuel, which is then let into the cylinder, where the spark plug ignites the fuel as it enters. No compression pressure is needed as with the Diesel. An explosion (expansion) follows.\nStrokes: 1. intake, 2. compression; 3. expansion (power stroke); 4. exhaust. For two-stroke engines: 1. intake and compression; 2. expansion and exhaust.\nGetting ready to run: If an inboard engine is in a closed housing, you must ventilate the housing before starting. Check the fuel supply lines and the battery connections. Check the oil level and the engine coolant level. Check the fuel level. Then start the engine. Until it reaches working temperature, do not run it under heavy load or at high rpm.",
+			"Otto engine: a carburettor or injection prepares a mixture of petrol and air, the piston compresses it, and a spark from the spark plug ignites it near top dead centre.\nA diesel engine draws in only air and compresses it so much that it gets very hot. The high-pressure pump then injects fuel through the injector, it ignites by itself, so no spark plug is needed.\nA four-stroke engine works in four strokes: intake, compression, power (expansion) and exhaust, over two crankshaft revolutions. A two-stroke does it all in one revolution (gas exchange and compression, then combustion and expansion) and has ports instead of valves. Only the power stroke produces power.",
 		ref: "II.2",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-010",
@@ -113,9 +113,9 @@ const studyCards: IStudyCard[] = [
 			"What are the ways of starting an engine, and how do lubrication and cooling work?",
 		reworded: true,
 		answer:
-			"Starting means getting the engine going. On smaller Otto outboard engines it is done by pulling a rope wound round the inductor, and on bigger ones with an electric starter. On smaller Diesel engines it is done with the decompression lever and by turning the flywheel, on bigger ones with an electric starter, and on very large ones with compressed air at very high pressure.\nLubrication is done with oil from the fuel (a mixture) in two-stroke engines, or with oil from a separate oil container (the crankcase) in four-stroke engines. Newer two-stroke engines also have an oil chamber from which oil is dosed into the fuel depending on the rpm. In four-stroke engines the oil from the crankcase, which is at the bottom of the engine, reaches the upper part of the engine by means of a pump (oil pump), and the engine has designed oil channels that lead to the parts that need lubricating.\nEngine cooling is done by air (air-cooled) and by liquid (water-cooled). In air cooling there is a fan that runs all the time and sucks in air, which flows around the engine and cools it. Usually there is also a built-in or purpose-built wind scoop, or several, on the vessel, whose role is to direct the air flow caused by the movement of the vessel or by the wind around the engine while under way. In liquid cooling the engine has a radiator, into which the liquid is put; a water pump makes it flow through the engine, and it enters the radiator (here it is possible, and often done, to cool the radiator additionally with seawater) and, cooled in this way, cools the engine again.",
+			"Before starting I check the fuel and fuel supply, oil, cooling, battery and that the propeller is clear. I start a petrol engine in an enclosed space only after ventilating it with the fan, because petrol vapour is heavier than air and a spark can ignite it.\nStarting: a small outboard by pulling the cord or with an electric starter, a small diesel also by hand with the decompressor, larger engines with an electric starter fed by the battery, and very large ones with compressed air. The gear lever must be in neutral.\nLubrication: a two-stroke engine gets oil mixed with the fuel or doses it from a tank. A four-stroke keeps oil in the sump and a pump drives it through the oil ways.\nCooling:\n1. air cooling, with a fan and fins\n2. direct water cooling, with seawater passing through the engine\n3. indirect water cooling, with fresh water that seawater cools in a heat exchanger",
 		ref: "II.3",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-011",
@@ -125,9 +125,9 @@ const studyCards: IStudyCard[] = [
 			"How do you monitor how the engine is running and which instruments help you with that?",
 		reworded: true,
 		answer:
-			"The running of the engine is monitored with instruments, and by sight and hearing. With the instruments we watch: the engine oil pressure (pressure gauge), the coolant temperature and the oil temperature (thermometer), the engine speed (rev counter), the electric voltage of the battery (voltmeter). The instruments are on the control panel, the console…",
+			"I watch the engine with the instruments and with my own senses.\n1. Pressure gauge: oil pressure.\n2. Thermometer: coolant temperature.\n3. Rev counter: revolutions per minute.\n4. Voltmeter: battery and charging voltage.\n5. Ammeter: charging or consumption current.\n6. Fuel gauge: amount of fuel.\nI listen for changes in sound, look at the smoke and the tell-tale water jet, and feel with my hand that the outlet water is not hot. If the oil pressure drops suddenly, I stop the engine at once.",
 		ref: "II.4",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-012",
@@ -136,9 +136,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "How do you recognise and fix engine faults?",
 		reworded: true,
 		answer:
-			"Faults are diagnosed with the instruments on the control panel, where a drop in voltage or engine speed, a rise in engine temperature or a drop in engine oil pressure tells you that something is wrong. On older petrol engines we can clear problems by checking and cleaning the spark plug, and on older diesel engines we can clean or wash the fuel and air filters.",
+			"A fault is announced by a drop in oil pressure, voltage or revs, rising temperature, the loss of the water jet, an unusual sound, vibration or smoke.\n1. A petrol engine does not start: I check the fuel, the fuel line, the spark plugs and the kill cord.\n2. A diesel does not start or stalls: I clean or replace the filters and check the battery.\n3. Overheating with no water jet: I throttle back, stop the engine and check the seacock, the intake and the impeller.\n4. Oil pressure drops: I stop the engine at once.\n5. Strong vibration: I stop the engine and inspect the propeller.\nI touch the propeller or engine only when it is stopped and the key or cord is pulled out.",
 		ref: "II.5",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-013",
@@ -148,11 +148,11 @@ const studyCards: IStudyCard[] = [
 			"What do you have to know about batteries and fuel, and which precautions apply when refuelling?",
 		reworded: true,
 		answer:
-			"Lead-acid batteries, which hold an acid (electrolyte) in which lead cells are immersed, are still widely used. They should be avoided, because the fumes from such a battery are explosive, the electrolyte evaporates, and if it is spilled it corrodes skin, clothes and the vessel. You should get dry batteries, nickel-cadmium or lithium-ion, which are more expensive but better because they need no maintenance. The fuels we use to power vessels are Diesel, petrol and heavy fuel oil, more rarely gas, kerosene and alcohol. When refuelling, there must be no passengers on the vessel. The vessel must be moored firmly so that it does not move, fire-fighting equipment must be ready, and static electricity must be discharged from the vessel. Only then do you start refuelling. If fuel is spilled, it must not be washed away with water; it must be wiped up with a dry cloth or covered with sawdust, which are then disposed of at specially marked places on the shore.",
+			"A battery supplies direct current. One cell has 2 V, so six cells give 12 V. A series connection adds up voltage, a parallel one capacity. I keep the electrolyte about 1 cm above the plates and top up with distilled water. Charging produces an explosive gas, so the space must be ventilated and free of sparks.\nPetrol vapour is heavier than air and collects at the bottom. I carry enough fuel, with a reserve.\nWhen refuelling: I moor the boat firmly, stop the engine, nobody smokes, the extinguisher is ready, I close the openings and discharge static electricity. Afterwards I ventilate and only then start the engine. It is good practice for passengers to get off meanwhile. I wipe up or soak up spilled fuel and never rinse it away with water.",
 		correction:
 			"Put the passengers ashore before refuelling: that is good practice, not a regulation.",
 		ref: "II.6",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-014",
@@ -161,9 +161,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "Which on-board installations are there and what are they for?",
 		reworded: true,
 		answer:
-			"They are electric lines or the electrical network, oil lines (hydraulic systems), the system for loading and supplying fuel, the piping to the ballast tanks and black-water tanks, the pipes for drinking and sanitary water, and so on.",
+			"The boat's systems are all the lines and pipes on board:\n1. electrical installation: distributes power to the starter, lights and devices\n2. fuel supply: from the tank to the engine\n3. oil lines, for example hydraulic steering\n4. engine cooling water\n5. drinking and sanitary water\n6. bilge and waste (black water) tank piping\nI keep them clean and in working order, and I wipe up any oil or fuel stain at once.",
 		ref: "II.7",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-015",
@@ -172,9 +172,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "Which fire-fighting means are there on a boat?",
 		reworded: true,
 		answer:
-			"They can be type-approved and improvised. The type-approved ones are built-in or portable fire-fighting devices that use powder or foam, depending on the type of fire. For small vessels the powder ones are best. Improvised means are sand and a blanket, which you use to cover the flames.",
+			"The extinguishing means are:\n1. portable extinguishers and fixed systems with powder, foam or CO2\n2. improvised means: sand, a blanket or a wet cloth to cover the flames\nFor a small boat a powder extinguisher is usually the best. A boat with living quarters must have a portable extinguisher of at least 1 kg of powder, 3 kg of CO2 or 1.8 l of foam. I aim the jet at the base of the flames. I never use water on burning fuel or on live electrical installations.",
 		ref: "II.8",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-016",
@@ -183,9 +183,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "How do you prevent oil from spilling into the sea?",
 		reworded: true,
 		answer:
-			"The systems in the engine that hold oil must always be in good order. You must watch the instruments that show the oil pressure in the engine and act in time if the pressure drops suddenly (switch the engine off). If oil is stored (supplies), it must be in a place from which it cannot spill into the sea if the packaging is damaged.",
+			"Oil and fuel must not get into the sea. I keep the engine, tank and pipes leak-free and watch the oil pressure.\n1. I put used oil and filters into the used-oil container and hand them in ashore.\n2. I do not pump oily bilge water into the sea; I soak up the oil and hand it in at the harbour.\n3. I store spare oil so that it cannot leak out even if the packaging is damaged.\n4. When refuelling I avoid spilling, and I wipe up any spill and never rinse it away.\nIf a spill happens anyway, I stop the source, fence in the slick, collect it with absorbents and at once inform the harbour master's office (lučka kapetanija) or call 195.",
 		ref: "II.9",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-017",
@@ -195,9 +195,9 @@ const studyCards: IStudyCard[] = [
 			"How do you dispose of waste water and household waste from the boat?",
 		reworded: true,
 		answer:
-			"There must be a tank for waste water, which is emptied in harbour. Household waste goes into a waste bin, which is emptied at a designated place on the shore. The MARPOL Convention.",
+			"I collect sanitary waste water (black water) in a tank and empty it at a pump-out unit in a harbour or marina. I do not open the waste tank valve at sea.\nI collect rubbish, plastic and glass in a bag or bin and dispose of them ashore.\nThe Ordinance on Boats, Small Craft and Yachts (NN 13/20) forbids discharging oil, sanitary water and rubbish at any distance from the coast. In the Mediterranean MARPOL allows only comminuted food waste 12 NM or farther out.",
 		ref: "II.10",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-018",
@@ -206,11 +206,11 @@ const studyCards: IStudyCard[] = [
 		prompt: "Which rules apply to navigation and to order in harbours?",
 		reworded: true,
 		answer:
-			"Planing 300 m from the shore, navigation for others 200 m from the shore. Do not come closer than 50 m to the buoys of a bathing area. Personal watercraft (skuteri) up to 300 m must go through a special corridor marked by buoys. In a harbour it is forbidden to swim, bathe, plane, touch the mooring lines of other vessels, light a fire on the vessel or on land, and use the radio.",
+			"The main rules are the Maritime Code (Pomorski zakonik), the Regulation on the safety of maritime navigation (NN 52/25 and 40/26), the Regulation on order in harbours (NN 72/21) and the collision regulations. The body managing the harbour keeps order there, and the harbour master's office (lučka kapetanija) supervises.\nIn a harbour you must not swim or dive, light a fire, touch other people's moorings or moor to aids to navigation.\nA vessel under 15 m keeps at least 50 m from the shore, one of 15 to 30 m 150 m, and one of 30 m or longer 300 m.\nWithin 300 m of the coast the limit is 8 knots, and planing is allowed only beyond 300 m. A boat entering a harbour must not hinder one leaving, but a vessel of up to 20 m within 1 NM of the entrance gives way to a larger one.",
 		correction:
 			"Vessels shorter than 15 m sail at least 50 m from the shore, from 15 to 30 m 150 m, longer than 30 m 300 m, and planing is allowed only beyond 300 m. The bans in a harbour are now laid down by the Official Gazette (Narodne novine) NN 72/21 (Art. 45 and 49): bathing, swimming and diving, fire, touching other people's berths; planing and radio traffic are not on that list.",
 		ref: "III.1",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-019",
@@ -220,11 +220,11 @@ const studyCards: IStudyCard[] = [
 			"What does the Ordinance on Boats and Yachts (Pravilnik o brodicama i jahtama) lay down?",
 		reworded: true,
 		answer:
-			"It is a by-law that regulates the conditions for navigation, placing on the market, the areas of navigation, and the conditions and supervision of the construction of yachts and boats; the entry of boats into the register of boats and their deletion from it; it determines the markings and names of boats, establishes the seaworthiness of yachts and boats, and sets the documents of boats and the crews of boats and yachts, the manner and conditions for obtaining certificates and diplomas of competence of boat skippers and yacht masters, the conditions and manner of authorising training institutions, and the supervision of the implementation of the provisions of the Ordinance.",
+			"Today the rules for boats are in two regulations.\nThe old Ordinance on Boats and Yachts (NN 27/05 with amendments) still governs the crew: categories A, B and C, the conditions and the exam syllabuses.\nThe technical rules moved to the Ordinance on Boats, Small Craft and Yachts (NN 13/20 and 52/20):\n1. construction and technical requirements\n2. navigation areas\n3. registration of boats\n4. surveys\n5. compulsory equipment\n6. prevention of pollution",
 		correction:
 			"Since 1 February 2020 the technical rules for boats are in the Pravilnik o brodicama, čamcima i jahtama (NN 13/20, Ordinance on Boats, Small Craft and Yachts). The old Ordinance on Boats and Yachts now applies only to crews and exams (categories A, B and C).",
 		ref: "III.1.1",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-020",
@@ -234,11 +234,11 @@ const studyCards: IStudyCard[] = [
 			"Which documents must you have on the boat and what does the navigation permit (dozvola za plovidbu) contain?",
 		reworded: true,
 		answer:
-			"The navigation permit is the basic document of every boat and must be on board while under way. It records the name of the body that issues the permit, the number, date and place of issue of the permit, the marking and name, if the boat has a name, the call sign and year of build, the purpose, the type and the building material, the hull number, if it has one, the length of the boat, the deadweight and the height of the load waterline for commercial boats, the number and power of the propulsion units, the first name, surname and address, or the name and registered office, of the owner, the maximum permitted number of persons, the minimum number of crew with their qualifications needed for safe navigation, the maximum permitted number of passengers for passenger boats, the area of navigation, and the date of the survey with its period of validity. The navigation permit of a boat is issued in Croatian and English.\nA boat longer than 2.5 metres, or with a total power of propulsion machinery of more than 5 kW, that is wholly owned by a natural or legal person resident or seated in the Republic of Croatia must be entered in the register of boats (očevidnik brodica).\nA boat longer than 2.5 metres, or with a total power of propulsion machinery of more than 5 kW, that is wholly or partly owned by a foreign natural or legal person, a stateless person or a citizen of the Republic of Croatia who has no residence in the Republic of Croatia may be entered in the register of boats if the boat stays mainly in the sea of the Republic of Croatia. The application for the first entry of a boat in the register of boats must be accompanied by: a document proving ownership of the boat and of its propulsion unit (sales contract, gift contract, decision on inheritance, invoice, building certificate, etc.), a document proving the gross tonnage and, for commercial boats, the deadweight, proof of registration for carrying out a commercial activity for commercial boats, a copy of the compulsory third-party liability insurance policy for non-material damage of the boat owner if the power of the propulsion unit of the boat exceeds 15 kW, a document proving that the boat was deleted from a foreign register of boats, if the boat had been entered in a foreign register of boats, proof of settled customs and tax obligations, proof of payment of the fee for entry in the Croatian register of boats, a building certificate issued by the competent body or a Declaration of Conformity issued in accordance with EU Directive 94/25 EC. If the owner of a boat for personal use entered in the register of boats intends to rent the boat out to a natural or legal person registered for the activity, they must apply for entry of the boat in the register of boats for commercial use, and, besides the documents from paragraph 1 of this article, attach to the application a certified rental contract, proof of registration of the commercial activity of the company with which the rental contract was concluded, and proof that the contract was reported to the competent tax administration.\nSurveys (pregledi) can be initial (at first entry), regular (commercial boats: passenger transport every year, commercial cargo transport, fishing etc. every second year, recreational boats every fifth year) and extraordinary (after structural work on the boat or after an accident).",
+			"A boat under way must carry the boat registration certificate (upisni list) and the skipper's certificate of competence. With a VHF set you also need the radio station licence, and a boat with an engine over 15 kW must have a valid compulsory third-party liability insurance policy.\nThe registration certificate states, among other things:\n1. the boat's mark and name\n2. the owner and the purpose\n3. length, engine and power\n4. the maximum number of persons\n5. the navigation area and restrictions\n6. until when the survey is valid",
 		correction:
 			"The document is now called the boat registration certificate (upisni list brodice), not the navigation permit. A regular survey is every 2 years for commercial and public boats, and every 5 years for boats for personal use that are longer than 7 m or more powerful than 15 kW, if they have at least one of the following: a toilet, an enclosed galley with a built-in gas appliance, a design for staying several days at sea, an engine installed below deck or a built-in petrol tank.",
 		ref: "III.1.2",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-021",
@@ -247,11 +247,11 @@ const studyCards: IStudyCard[] = [
 		prompt: "What qualification must the crew of a boat have?",
 		reworded: true,
 		answer:
-			"A person who operates a boat or commands a yacht must be qualified as a boat skipper (voditelj brodice) of category A, category B or category C. A certificate of competence for boat skipper category A is obtained by a person who is at least 15 years old and passes the exam. A certificate of competence for boat skipper category B is obtained by a person who is at least 16 years old and passes the exam. A certificate of competence for boat skipper category C is obtained by a person who is at least 18 years old, has completed primary school, meets the prescribed health requirements, especially of sight and hearing, completes training at a maritime school and passes the exam. A boat for personal use that sails in area of navigation I or II must have at least the following crew: a person operating the boat who is qualified as a boat skipper of category C and one crew member qualified as a boat skipper of category B. Boats for personal use in areas of navigation III and IV must have at least the following crew: a person operating the boat who is qualified as a boat skipper of category B. A boat for personal use up to 6 metres long and with propulsion power up to 8 kW in areas of navigation IIIa, IIIb, IIIc and IV must have at least the following crew: a person operating the boat who is qualified as a boat skipper of category A. A boat for personal use that is propelled by oars may be operated by a person older than 12.",
+			"A boat may be operated by a person holding a certificate of competence.\nA, from age 15: a boat for personal use up to 7 m and 15 kW, in areas IIIa to IV.\nB, from age 16: a boat for personal use in areas III and IV, and a yacht up to 18 m for personal use or chartered without crew. An engine over 15 kW may be used only from age 18.\nC, from age 18, with a medical certificate and compulsory training: navigation beyond 12 NM and some commercial boats.\nAnyone over 12 may operate a rowing boat for personal use. A personal watercraft is allowed only in area IIIc.",
 		correction:
 			"Today category A covers boats for personal use up to 7 m and 15 kW (not 6 m and 8 kW), in areas IIIa, IIIb, IIIc and IV.",
 		ref: "III.1.3",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-022",
@@ -261,9 +261,9 @@ const studyCards: IStudyCard[] = [
 			"What are the harbour master's offices (lučke kapetanije) responsible for with regard to the boat and the crew?",
 		reworded: true,
 		answer:
-			"Supervision of the implementation of the rules is carried out by navigation safety inspectors of the Ministry and of the harbour master's offices, and by other professional staff of the Ministry and the harbour master's offices under a special authorisation. Supervision of the construction of a boat for personal use that is built for the builder's own use is carried out by the harbour master's office or its branch office (ispostava). Harbour master's offices are competent by territory, by local jurisdiction.",
+			"The harbour master's office (lučka kapetanija) and its branch offices, as regards the boat and crew:\n1. register the boat and issue the registration certificate\n2. carry out initial, regular and extraordinary surveys\n3. you take the exam at the harbour master's office and collect the skipper's certificate there\n4. certify the radio log\n5. receive reports of accidents and incidents\n6. check the boat, equipment, documents and crew at sea\nAn inspector may set a deadline for fixing defects, forbid navigation and take away the registration certificate, and may remove a skipper under the influence of alcohol from command.",
 		ref: "III.1.4",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-023",
@@ -272,11 +272,11 @@ const studyCards: IStudyCard[] = [
 		prompt: "What are the categories of navigation?",
 		reworded: true,
 		answer:
-			"A boat or yacht, depending on its size, construction and other technical characteristics, may sail in the following areas of navigation (područja plovidbe):\n1. Area of navigation I: covers international navigation in all seas and waters accessible from the sea\n2. Area of navigation II: covers international navigation in the Adriatic Sea\n3. Area of navigation III: covers navigation in internal sea waters, the territorial waters of the Republic of Croatia and waters accessible from the sea.\nIn area of navigation III the following restrictions may apply:\nIIIa: up to 6 NM from the coast of the mainland or an island;\nIIIb: up to 3 NM from the coast of the mainland or an island\nIIIc: up to 1 NM from the coast of the mainland or an island\n4. Area of navigation IV, which covers navigation in harbours, bays and rivers of the Croatian Adriatic basin up to the borders to which they are navigable from the sea, and Lake Prokljan. In the areas of navigation from paragraph 1 of this article, the harbour master's office, a recognised organisation or an authorised body may restrict the navigation of a boat or yacht in certain weather conditions. The restriction must be stated in the navigation permit of the boat or in the certificate of seaworthiness of the yacht.",
+			"The navigation areas set how far you may go, measured from the nearest coast of the mainland or an island:\nI: all seas\nII: up to 20 NM\nIII: up to 12 NM\nIIIa: up to 6 NM\nIIIb: up to 3 NM\nIIIc: up to 1 NM\nIV: harbours, bays, river mouths and rivers as far as they are navigable from the sea\nThe boat's area is written in the registration certificate. The design categories A, B, C and D are something else: they describe how the craft is built.",
 		correction:
 			"Areas II and III are now defined by distance: II up to 20 NM and III up to 12 NM from the nearest coast of the mainland or an island (NN 13/20, Art. 37). The document is called the boat registration certificate (upisni list brodice).",
 		ref: "III.1.5",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-024",
@@ -286,9 +286,9 @@ const studyCards: IStudyCard[] = [
 			"Which kinds and types of boats (brodica) and yachts do you tell apart?",
 		reworded: true,
 		answer:
-			"Boats are divided by purpose (commercial, recreational, public), by type of propulsion (oars, sails, engine), by the material of the hull (rubber, wood, steel, plastic...), by area of navigation (sea, and rivers and lakes), by hull shape (displacement, planing, catamaran, hydrofoil) and by type (leut, pasara, gajeta, batana).",
+			"By purpose: boats for personal, commercial and public use. By propulsion: oars, sails and engine. By hull shape: displacement, planing and catamaran.\nWell-known types are the pasara, gajeta, guc, leut and batana, and there are also speedboats, personal watercraft, inflatables and sailing boats.\nThe most common materials are GRP and wood, and there are also rubber, aluminium and steel.\nA boat (brodica) is longer than 2.5 m (or has an engine over 5 kW), at most 15 m long and carries no more than 12 passengers. A yacht (jahta) is longer than 15 m, is used for sport and leisure and carries no more than 12 passengers besides the crew.",
 		ref: "III.2",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-025",
@@ -297,9 +297,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "How do traditional boats such as the gajeta and the leut differ?",
 		reworded: true,
 		answer:
-			"A gajeta is a wooden boat with a rounded hull. The smaller kind is 6 to 9 m long and decked over its front third; the larger kind, 9 to 12 m, is decked completely, with hatches (the larger ones in the middle, with covers). It is used for fishing with drag nets and fixed nets, and as a light-fishing boat (svjećarica). It can have a sail and an engine.\nA leut has a sharp-shaped hull, with a beak (rilo, skakalo) at the bow, and is 8 to 12 m long. The bow half and the stern quarter are decked. It can also have a sail, and a larger one an engine.\nA batana is a wooden boat with a flat bottom, straight and slanting sides, a sharp bow and a flat transom. It is 3 to 4.5 m long and about 1.5 m wide. It is rowed with oars on 2 or 4 rowlocks (parići). It is used for fishing close to the shore.\nA pasara is a wooden or plastic boat with a pointed bow and a flat transom, 3 to 6 m long, often with a decked bow. It is used for sport and leisure.",
+			"They differ mostly in the shape of the bow, stern and bottom.\n1. Gajeta: pointed bow and pointed stern, wide and stable, a fishing boat.\n2. Guc: similar to the gajeta but narrower.\n3. Leut: pointed bow and stern, with a prominent beak (rilo) at the bow.\n4. Pasara: pointed bow and a flat transom stern (zrcalo).\n5. Batana: flat bottom and flat stern.",
 		ref: "III.2.1",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-026",
@@ -308,11 +308,11 @@ const studyCards: IStudyCard[] = [
 		prompt: "What equipment must you have on the boat?",
 		reworded: true,
 		answer:
-			"It is divided into hull equipment, engine equipment, fire-fighting equipment, radio equipment, life-saving appliances, signalling equipment, navigation aids and equipment for preventing pollution. The equipment is listed in the rules for the statutory certification of boats and yachts. A boat must have: an anchor with a rope or chain of 25 to 100 m, bitts, 3 mooring ropes, 2 oars, 4 rowlocks or a spare engine, and a boat hook, a spare rudder blade, tools for maintaining the engine and spare parts for the engine, a fire axe, a first-aid kit (not required in IV and IIIc), a portable fire extinguisher, a lifejacket for each person on the boat, two boxes of matches or a lighter (waterproof), a container for collecting solid waste, a lifebuoy, a safety line (for sailing vessels), the prescribed lights, a sound signalling device (IIIa and IIIb), a waterproof torch, an information chart (chart 101-INFO), and, for area III, nautical charts for the area of navigation, a GNSS receiver, a compass and binoculars, equipment for chart work, the Sailing Directions for small craft (peljar za male brodove), the List of Lights and Fog Signals, a radar reflector, and, for vessels with a built-in propulsion engine, also a container for waste oil and a means of absorbing and separating oily residues.",
+			"The equipment depends on the purpose and the navigation area. For a boat for personal use:\nEverywhere: anchor with warp or chain and a spare line, bitts, 3 mooring lines, a towline, a torch, matches or a lighter, a bucket with bailer, a rubbish bin, navigation lights at night and a lifejacket for every person.\nFrom IIIc: first aid box.\nFrom IIIb: spare anchor and sound signalling device.\nFrom IIIa: emergency steering (sailing boat or a single inboard engine).\nFrom III: lifebuoy, GNSS, lit compass, binoculars, charts and plotting tools, pilot book and list of lights.\nIn II and I: liferaft or tender, VHF DSC, rockets, hand flares and smoke signal, and only in I also an EPIRB.\nA radar reflector is needed from IIIc if the boat is faster than 20 knots, and for a slower one in III, II and I. The extinguisher depends on living quarters and engine, and a used-oil container is needed with an inboard engine.",
 		correction:
 			"According to the equipment table in the Ordinance (NN 13/20), a first-aid kit is needed from area IIIc to III, and a sound signalling device from IIIb onwards.",
 		ref: "III.2.2",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-027",
@@ -321,9 +321,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "What is the stability of a boat?",
 		reworded: true,
 		answer:
-			"Stability is the property of a vessel to resist the heeling caused by overturning moments (wind, waves, forces on the rudder in a sharp turn, shifts of cargo and passengers) and to return to its equilibrium position when those moments stop acting. In boats for sport and leisure the greatest danger is badly distributed people on board, so take care to spread them evenly. Sailing trimmed by the stern (zatega), trimmed by the head (pretega) or with a load on one side is dangerous, uncomfortable and expensive, because it needs increased fuel consumption.",
+			"Stability is a boat's ability to return to the upright position by itself after a wave, wind or a sharp turn has heeled it.\nIt suffers most from people crowding on one side and from shifting cargo. That is why I put heavy things low and in the middle, spread the load evenly and secure it, place people so that the boat sits level and never load more than the registration certificate allows.",
 		ref: "III.3",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-028",
@@ -333,9 +333,9 @@ const studyCards: IStudyCard[] = [
 			"What do you have to know about ropes, anchors and knots, and what is a knot (uzao)?",
 		reworded: true,
 		answer:
-			"Today PVC ropes are used. They do not sink, they do not freeze, and they are cheap and strong. An anchor is a steel casting or forging that, by its mass and shape, dug into the seabed, holds the ship at the anchoring point through the anchor chain. The best-known anchors are the umbrella anchor, the grapnel, the Hall and the Danforth. A knot is a way of tying the ends of the same rope, the ends of two ropes, or the working end of a rope to an object, by set rules. The most important knots: the bowline (pašnjak) is a firm loop at the end of a rope that does not tighten, the reef knot (muški uzao) joins two ropes of the same thickness, the sheet bend (zastavni) two ropes of different thickness, the clove hitch (vrzni) is a quick tie to a post or fender, the anchor bend (sidreni) ties a rope to the anchor ring, and the figure-of-eight (osmica) is a thickening so that the rope does not slip through a hole.",
+			"Ropes are used for mooring, anchoring, towing and rescue. Today they are mostly made of synthetic fibres. I protect them from sun and sharp edges, rinse and dry them and replace them when strands break.\nAn anchor must dig in well, hold well and come out easily. Well-known types are the Danforth, Hall and grapnel, and the Regulation sets the minimum mass by hull length.\nA knot (uzao) is a way of tying a rope that holds under load but is easy to undo.\n1. Bowline: a loop that does not tighten.\n2. Reef knot: joins equal ropes.\n3. Sheet bend: joins ropes of different thickness.\n4. Clove hitch: a quick hitch on a post.\n5. Figure of eight: a stopper at the end.\n6. Anchor hitch: rope to anchor.",
 		ref: "III.4",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-029",
@@ -344,11 +344,11 @@ const studyCards: IStudyCard[] = [
 		prompt: "What do you have to know about meteorology?",
 		reworded: true,
 		answer:
-			"Meteorology is a branch of geophysics that studies the atmosphere, that is, the development of physical processes in the lowest layers of the atmosphere.\n5.1. Meteorological elements are air temperature, atmospheric pressure, humidity, air movements, clouds and precipitation. Temperature is the degree of heat of a substance. Air temperature is measured with a thermometer at a height of about 2 m, in a place protected from the sun. Atmospheric pressure is the pressure in the free atmosphere. It is measured with a barometer and a barograph. When the air pressure drops suddenly, we expect bad weather. Humidity is the mass of water vapour that the air holds per unit of volume. It is measured with a psychrometer. When the air temperature falls, humidity decreases, and the other way round. Air movements are called winds. They are horizontal movements of air. Wind speed is measured with an anemometer. A cloud is a visible mass of tiny particles of water or ice floating in the air. The basic cloud genera are cirrus, stratus, cumulus and cumulonimbus. Precipitation is water in the form of solid or liquid particles that falls from clouds onto the surface of the Earth. We call these phenomena rain, snow, hail... A cyclone is a barometric minimum, an air vortex of lowered air pressure. An anticyclone is a barometric maximum.",
+			"The weather is described by temperature, pressure, humidity, visibility, clouds, precipitation, wind and sea state. I measure them with a thermometer, barometer (hPa), hygrometer and anemometer.\nWind blows from higher to lower pressure. An anticyclone means high pressure and mostly fine weather, a cyclone low pressure, clouds and wind. A sharp fall in pressure announces bad weather.\nI have to know the Adriatic winds, especially bora, jugo and nevera, the signs that announce them, the Beaufort scale, fog, tides and currents, and where to get the forecast. I always check it before setting out.",
 		correction:
 			"When air cools, relative humidity rises (that is why dew and fog form), it does not fall.",
 		ref: "III.5",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-030",
@@ -357,9 +357,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "What do you have to know about winds, sea currents and waves?",
 		reworded: true,
 		answer:
-			"Jugo, bura and maestral stand for three typical kinds of weather on the Adriatic. Jugo (sirocco) is a warm and humid wind that blows from the south-east. It is less dangerous than the bura, because it builds up gradually. Jugo raises big waves, and it blows for up to 10 days in winter and up to 3 days in summer. Bura (bora) is a strong, sudden, gusty, cold wind, with speeds of up to 200 km/h. It blows from the north-east. With the bura the air temperature falls and the pressure rises. In winter it lasts 3 to 7 days, in summer up to 2 days. Maestral (the summer sea breeze) is a daytime wind that is typical of the summer season. Its direction is north-west. It goes with fine, stable weather. It starts to blow at about 10:00, reaches its peak at about 14:00 and stops suddenly before sunset. Its appearance in winter is a sign of bad weather. Tramontana is a form of bura that blows from the north, and levanat (an easterly) is one that blows from the east.\nFrom the Ionian Sea comes a branch of the Mediterranean current, which flows along the Croatian coast from south to north-west, circulates through the Adriatic and returns along the Italian coast to the Ionian Sea. This (main) current is affected by the currents of the tides, flood and ebb. In winter the flow is stronger along the Croatian coast, and in summer along the Italian coast. The speed of the current is 0.5 to 1 knot, and through channels, straits and so on up to 4 knots.\nWaves are a process of periodic movement of a body of water. They form under the influence of wind, currents, gravity or earthquakes.",
+			"A wind is named after the direction it blows from: N tramontana, NE bora, E levanter, SE jugo, S ostro, SW libeccio (lebić), W ponente, NW maestral. The bora is cold, dry and gusty, the most dangerous. The jugo is warm and humid and builds gradually. The maestral is a summer daytime wind, and the nevera a short, violent storm. Strength is given in knots or on the Beaufort scale from 0 to 12.\nThe Adriatic current enters along our coast towards the north-west and returns along the Italian one. It is usually weak, stronger in straits.\nA wave has height, length and period. A wind sea is raised by the wind that is blowing, a swell is long waves without wind.",
 		ref: "III.5.2",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-031",
@@ -368,9 +368,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "What are flood tide and ebb tide?",
 		reworded: true,
 		answer:
-			"They are periodic, vertical oscillations of the sea level, caused by the gravitational forces of the Sun and the Moon on the Earth. The influence of the Moon is greater than that of the Sun. Flood tide is the rising of the sea level, and ebb tide is the falling. Normally two flood tides and two ebb tides happen in one day. In the Adriatic the oscillations range from about 20 to 30 cm in the south to about 30 to 50 cm in the north.",
+			"High water (plima) is the periodic rise of the sea level and low water (oseka) its fall. They are caused by the pull of the Moon and the Sun, the Moon's being stronger.\nIn the Adriatic the tides are small and mixed: usually two high and two low waters a day, sometimes only one of each. The range is about 20 to 30 cm in the south and 30 to 50 cm in the north, at most about a metre.\nPressure and wind also affect the level: with jugo and low pressure the sea is higher, with bora and high pressure lower. I find the times and heights in the Tide Tables.",
 		ref: "III.5.3",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-032",
@@ -380,11 +380,11 @@ const studyCards: IStudyCard[] = [
 			"Which weather reports and warnings are there and where do you hear them?",
 		reworded: true,
 		answer:
-			"The coast radio stations Rijeka radio (channels 24, 04, 20 at 05:35, 14:35 and 19:35), Split radio (channels 07, 21, 81, 23 at 05:45, 12:45, 19:45) and Dubrovnik radio (channels 04, 07 at 06:25, 13:20, 21:20) broadcast meteorological and navigational reports and warnings, and this information can also be obtained at the harbour master's offices (lučke kapetanije) at any time.",
+			"The marine forecast with warnings of strong wind and storms is prepared by DHMZ, the Marine Meteorological Centre in Split.\nBefore setting out I read it on the notice board of the harbour master's office (lučka kapetanija) or on meteo.hr.\nAt sea, Rijeka Radio, Split Radio and Dubrovnik Radio broadcast it four times a day in Croatian and English on their VHF channels, at published times in UTC.\nFor the central Adriatic a recorded report repeats continuously on channel 67 in Croatian, English, German and Italian.\nVessels warn others of a danger, for example weather worse than forecast, with a SECURITE message.",
 		correction:
 			"Today the coast stations broadcast the forecast (in UTC): Rijeka radio 05:30, 12:30, 19:30 and 00:30, Split radio 05:45, 12:45, 19:45 and 00:45, Dubrovnik radio 06:20, 13:20, 20:20 and 01:20. Split radio broadcasts on channels 07, 21, 23, 28, 81 and 84.",
 		ref: "III.5.4",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-033",
@@ -393,11 +393,11 @@ const studyCards: IStudyCard[] = [
 		prompt: "Which rules are there for avoiding collisions at sea?",
 		reworded: true,
 		answer:
-			"The rules cover overtaking (pretjecanje): every ship that overtakes another ship must keep out of the way of that ship; crossing courses (križanje kurseva): a ship that has another ship coming from its starboard side must give way to that ship; and head-on courses (susret u protukursu): each ship turns to its own starboard (right) side by not less than 10 degrees.",
+			"Every vessel must keep a constant lookout, proceed at a safe speed and assess the risk of collision. The risk exists when the bearing of the other vessel does not change while the distance closes. Action must be taken in good time and clearly.\n1. Head-on: both power-driven vessels turn to starboard.\n2. Crossing power-driven vessels: the one with the other on her starboard side gives way.\n3. Overtaking: the overtaking vessel gives way.\n4. Sailing vessels: the one with the wind on the port side gives way, on the same tack the windward one.\n5. A power-driven vessel gives way to a sailing vessel, a vessel engaged in fishing and one not under command or restricted in manoeuvring.\nIn a narrow channel keep to the starboard edge. In fog nobody has priority: slow down and sound signals.",
 		correction:
 			"Today: there is no prescribed minimum number of degrees. A change of course must be large enough and made in good time, so that the other vessel clearly notices it.",
 		ref: "IV.1",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-034",
@@ -406,11 +406,11 @@ const studyCards: IStudyCard[] = [
 		prompt: "Which lights and day shapes do vessels show?",
 		reworded: true,
 		answer:
-			"On a ship: port side (lijevi bok), red, 112.5 degrees; starboard side (desni bok), green, 112.5 degrees; stern (krma), white, 135 degrees. If it is power-driven, at the bow (pramac) a white light, 225 degrees. If it is longer than 50 m, one more white light, 225 degrees, on the after mast, or in general the second white light must be placed abaft and above the forward one, and abaft the sidelights. A sailing vessel shorter than 20 m shows only the sidelights and the sternlight, and one longer than 20 m also, on the mast, a red light and below it a green light, 360 degrees. Day signals: cone, ball and cylinder, black in colour.",
+			"Lights are shown from sunset to sunrise and in poor visibility: white masthead light (225°), sidelights (112.5° each) green to starboard and red to port, white sternlight (135°).\nPower-driven: sidelights, sternlight and masthead light, from 50 m two masthead lights. Under 12 m sidelights and an all-round white light are enough.\nSailing: sidelights and sternlight, no masthead light.\nAll-round lights and black day shapes:\n1. at anchor: white (two from 50 m); ball\n2. not under command: two red; two balls\n3. aground: anchor lights and two red; three balls\n4. restricted in manoeuvring: red-white-red; ball, diamond, ball\n5. constrained by draught: three red; cylinder\n6. trawler green-white, other fishing red-white; two cones apexes together\n7. pilot: white-red; flag H\nA tug has two masthead lights (three if the tow exceeds 200 m) and a yellow light above the sternlight. A sailing boat under engine shows a cone apex down by day.",
 		correction:
 			"A sailing vessel of any length has sidelights and a sternlight (under 20 m they may be combined in one lantern at the top of the mast). If wanted, it may carry two all-round lights at the top of the mast, red above and green below, but not together with the combined lantern (COLREG Rule 25).",
 		ref: "IV.2",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-035",
@@ -420,11 +420,11 @@ const studyCards: IStudyCard[] = [
 			"How do you manoeuvre the boat when under way, berthing, anchoring and mooring?",
 		reworded: true,
 		answer:
-			"Sail so that the wind and waves hit the bow up to 30 degrees to the left or right, and do not let the wind and waves come from the beam. Berth with the bow into the wind, and if that is not possible, turn the boat at anchor and berth stern-first. When anchoring, stop the boat and give the anchor rope 3 times the depth we are anchoring in, taking care not to anchor in places where it is forbidden, above pipelines, cables and so on. The boat should be moored with three lines: a bow line (pramčani konop), a stern line (krmeni konop), and a stern or bow spring (špring, uzda). Before berthing, prepare the fenders and lines and approach slowly, if possible with the bow into the wind or current. The bow line holds the bow to the shore, the stern line holds the stern, and the spring stops the boat from sliding forward or back along the shore. In a stern-to mooring (četverovez) the stern is tied to the shore and the bow is on the anchor or a buoy.",
+			"Under way: I watch wind, current and waves; going astern the rudder has little effect, and a right-handed propeller then pulls the stern to port. I take waves on the bow at a small angle.\nComing alongside: I hang the fenders and get the lines ready in advance. I approach slowly, if possible bow into the wind or current.\nMooring: alongside with a bow line, stern line and spring, or stern-to, stern to the shore and bow on an anchor or mooring.\nAnchoring: I check depth, seabed and bans, approach into the wind, lower the anchor, pay out chain and go gently astern so it digs in. In fair weather I give 3 to 4 times the depth, more when it blows. Then I check against marks ashore that it holds.",
 		correction:
 			"For anchoring in fine weather use 3 to 4 times the depth, and when it blows, give more.",
 		ref: "IV.3",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-036",
@@ -434,11 +434,11 @@ const studyCards: IStudyCard[] = [
 			"How do you work with the search and rescue service (MRCC) in danger and in case of pollution?",
 		reworded: true,
 		answer:
-			"Maritime Rescue and Coordination Centre (MRCC). In the Republic of Croatia the MRCC is located in Rijeka. It is the national centre for coordinating search and rescue at sea, with the following tasks:\n- to coordinate search and rescue operations in the area of responsibility of the search and rescue service of the Republic of Croatia outside the internal sea waters and the territorial sea of the Republic of Croatia\n- to coordinate search and rescue operations directly with the national search and rescue coordination centres of other states\n- to call rescue units of other states for help\n- to allow rescue units of other states to enter the territorial sea and internal sea waters of the Republic of Croatia for rescue purposes, after obtaining approval for such action from the responsible person of the Ministry of the Interior of the Republic of Croatia\n- to approve (on the basis of a request from the national search and rescue coordination centre of another state and after obtaining approval for such action from the responsible person of the Ministry of the Interior of the Republic of Croatia) the departure of rescue units of the search and rescue service of the Republic of Croatia to help the units of another state\n- to report to other ministries and state services and to request the help of rescue units and other services under the competence of those ministries and state services\n- to call for help units in private ownership with whose owners appropriate contracts have been concluded\n- to cooperate with and assist the aeronautical search and rescue coordination centre and other state services\n- to prepare and carry out training and exercises in search and rescue, independently, in cooperation with sub-centres and in cooperation with the national search and rescue coordination centres of other states\n- to run the ship reporting service (Ship Reporting System).\n- to send reports and warnings to ships under way in line with internationally accepted principles and instructions\n- to inform the public about the details of individual operations\n- to give expert help to other services and activities whose work directly affects the level of safety of navigation, provided it does not in any way hinder the other tasks of the national search and rescue coordination centre\n- All participants in navigation should report all dangers and pollution they notice, with the exact position, to the service as soon as possible, by telephone on 195 and on VHF 16, and wait for instructions on how to proceed.",
+			"Search and rescue at sea is run by MRCC Rijeka, with the harbour master's offices and branch offices helping.\nIn distress I call it on 195 or 112, or send MAYDAY on VHF channel 16, with a DSC set first pressing the DISTRESS button. I say who I am, my exact position, what is happening, what help I need and how many we are. Then I stay on the radio and follow instructions.\nIf I hear someone else's distress call, I help as far as I can without endangering my own people and inform the centre.\nI report pollution as soon as possible, with the exact position, to the harbour master's office (lučka kapetanija) or on 195, and await instructions.",
 		correction:
 			"You call MRCC Rijeka on 195, as well as 112 and VHF channel 16 (the older number 9155 is no longer valid).",
 		ref: "IV.4",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-037",
@@ -447,11 +447,11 @@ const studyCards: IStudyCard[] = [
 		prompt: "Which distress signals (signali pogibelji) do you know?",
 		reworded: true,
 		answer:
-			"The distress signals are: firing a red rocket or parachute rockets, lighting a flare, firing guns at intervals of 1 minute, the signal S.O.S. by sound or light, smoke, fire, waving the arms from a position by the body to the horizontal, continuous sounding or whistling.\nBy radio on VHF 16: MAYDAY is the signal of DISTRESS when human lives are in danger; PAN-PAN (URGENCY) when the safety of a ship and of persons is in danger; SECURITE (SAFETY) when the safety of navigation is in danger.",
+			"Radio and electronics: MAYDAY by voice (channel 16), DSC alert, EPIRB and radar transponder (SART).\nVisual: red parachute flare or hand flare, rockets throwing red stars, orange smoke, flames on the boat, slowly raising and lowering outstretched arms, flags N and C, and a square flag with a ball or ball-like object above or below it.\nSound: continuous sounding of a horn and gunfire at intervals of about a minute.\nSOS (three short, three long, three short) by light or sound.\nFor identification from the air there is orange canvas with a black square and circle, and a dye marker in the water. I use these signals only in real distress.",
 		correction:
 			"Crossed oars are not on the international list of distress signals (COLREG, Annex IV), so they are left out of the answer.",
 		ref: "IV.5",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-038",
@@ -460,9 +460,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "How do you survive at sea?",
 		reworded: true,
 		answer:
-			"If you fall into the sea without a lifejacket on, and you have one at hand, put it on at once and pull the cord so that it fills with carbon dioxide. Every so often check that there is enough air and, if needed, blow into the opening, as with an air cushion. Look for anything you can float on. Although it seems illogical, if you have a lifejacket, do not take your clothes off. Throw your shoes away at once, because they pull you down.\nBecause below a water temperature of 25 degrees the body cannot keep its body temperature, it is not advisable to move, since in cold water the blood quickly pulls back from the vessel walls and goes to keep the vital organs alive. If a person moves, the blood cools faster. It is good to put a hat on your head, because that keeps body heat in.\nIf the temperature of the sea is zero, statistically speaking there are 90 minutes left until death caused by freezing.",
+			"In the sea I have to stay afloat and keep warm.\n1. I put on and inflate the lifejacket at once.\n2. In cold water I breathe slowly and do not panic.\n3. I keep my clothes on and cover my head if I can.\n4. I do not swim aimlessly, because it uses up strength and cools me.\n5. I stay with the boat if it floats and hold on to whatever floats.\n6. I draw my knees to my chest and cross my arms, and in a group we huddle together.\nHypothermia starts with shivering, then come confusion and drowsiness, so help must be called as soon as possible.",
 		ref: "IV.6",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-039",
@@ -471,11 +471,11 @@ const studyCards: IStudyCard[] = [
 		prompt: "Which life-saving appliances must be on a boat?",
 		reworded: true,
 		answer:
-			"Life-saving appliances are lifejackets (an approved-type lifejacket must be fitted with a whistle and a battery torch), lifebuoys, liferafts, boats. All must be of the prescribed and approved type.",
+			"The life-saving appliances depend on the purpose and the navigation area. On a boat for personal use:\n1. a lifejacket for every person, approved and of the right size, children included\n2. a lifebuoy from area III onwards\n3. a liferaft or tender in areas II and I\nIn II and I the lifejacket has a whistle and a self-igniting light, and the same applies to boats faster than 20 knots sailing at night.\nPersonal appliances are the lifejacket, lifebuoy, immersion suit and thermal protection, collective ones the lifeboat and liferaft.",
 		correction:
 			"According to the equipment table, a whistle and a self-igniting light on the lifejacket are mandatory in areas II and I and on boats faster than 20 kn that sail at night.",
 		ref: "IV.7",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-040",
@@ -485,9 +485,9 @@ const studyCards: IStudyCard[] = [
 			"What are the sources of injuries on a boat and what do you use for first aid?",
 		reworded: true,
 		answer:
-			"In the first aid part of the exam a driving licence is accepted. On a boat there are thermal (engine exhaust manifold, fire), mechanical (falls, knocks against parts of the equipment) and chemical (battery acid, combustion products) sources of injury. For giving first aid a first-aid box or cabinet is used, which must be on the boat.",
+			"Sources of injury:\n1. heat: hot exhaust manifold, fire, sun\n2. mechanical: a fall on a wet deck, a blow against equipment, fingers caught in a rope, the propeller\n3. chemical: battery acid, exhaust gases, fuel\nFor first aid I have a first aid box (a medical cabinet in I and II), kept dry, in a known place and with contents in date. I cool burns with water for a long time and cover them with clean gauze, rinse off acid with plenty of water and wrap a hypothermic person in blankets or a thermal foil. When needed I call 112 or 195, or use channel 16, and PAN PAN MEDICO for medical advice.",
 		ref: "IV.8",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 	{
 		id: "qa-041",
@@ -496,11 +496,11 @@ const studyCards: IStudyCard[] = [
 		prompt: "What is GMDSS and how does it work?",
 		reworded: true,
 		answer:
-			"The basic idea of the Global Maritime Distress and Safety System (GMDSS) is to enable the search and rescue service (Search and Rescue, SAR) to be urgently informed about ships in distress and to alert ships in the immediate vicinity of the ship in distress, so that they can take part in coordinated search and rescue actions. All SAR operations are led by the Maritime Rescue Coordination Centre (MRCC). In the Republic of Croatia the MRCC is located in Rijeka.\nThe system enables the urgent broadcasting of information from the field of maritime safety (Maritime Safety Information, MSI), which covers navigational and meteorological warnings. GMDSS is based on satellite and terrestrial communication links and services.\nIn GMDSS four sea areas are distinguished, marked A1, A2, A3 and A4:\nA1 the area within range of a VHF coast station with which continuous DSC alerting is possible\nA2 the area that excludes area A1 and is within range of an MF coast station with which continuous DSC alerting is possible\nA3 the area that excludes areas A1 and A2 and is within the coverage of the INMARSAT system with which continuous alerting is possible\nA4 the other areas outside areas A1, A2 and A3\nIn all areas the ability of continuous alerting is required. Depending on the area in which it sails, a ship must have the prescribed radio equipment defined by the SOLAS Convention (Chapter IV). The Republic of Croatia belongs to sea area A1.",
+			"GMDSS is the worldwide maritime distress and safety system, fully in force since 1999. It links terrestrial and satellite communications, so a distress call always reaches someone.\nDSC sends a digital message on VHF channel 70 with the MMSI number and position. After the DISTRESS button comes a voice MAYDAY on channel 16. An EPIRB reports distress via satellite, and a SART shows up on the rescuer's radar.\nThe sea areas:\nA1: range of a VHF coast station with DSC\nA2: beyond A1, range of an MF coast station\nA3: beyond A1 and A2, within the coverage of the satellite service the ship has\nA4: everything outside A1, A2 and A3\nCroatian waters are A1.",
 		correction:
 			"Today: A3 is the area outside A1 and A2 within the coverage of a recognised satellite service that the ship has (Inmarsat roughly from 70° north to 70° south), and A4 is everything outside A1, A2 and A3 (the polar areas above 70° N and S). A ship with a recognised satellite service that covers the polar area (e.g. Iridium) is in A3 there.",
 		ref: "D.1",
-		source: "qa-doc",
+		source: "qa-doc-question",
 	},
 ];
 
