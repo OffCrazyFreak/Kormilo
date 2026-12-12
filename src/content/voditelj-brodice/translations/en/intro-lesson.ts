@@ -51,7 +51,7 @@ const lesson: ILesson = {
 			level: "common",
 			title: "Email template for applying",
 			markdown:
-				"**Subject:** Application for the boat skipper exam, category B\n\nHello,\n\nI would like to apply for the boat skipper exam, category B.\n\nPlease let me know the first available dates, the documents required and the payment details for the fee.\n\nKind regards,\nFirst name and surname\nMobile number",
+				"**Subject:** Application for the boat skipper exam, category B\n\nHello,\n\nI would like to apply for the boat skipper exam, category B.\n\nPlease let me know the first available dates, the documents required and the payment details for the fee.\n\nKind regards,\nFirst name and surname\nMobile number\n\nOffices work in Croatian. If you do not speak Croatian, write in English and ask in your message in which language you can sit the exam.",
 		},
 		{
 			type: "remember",
