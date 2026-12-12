@@ -98,14 +98,14 @@
 		"gaugeValue": "{value} %",
 		"gaugeAria": "Prüfungsreife {value} Prozent",
 		"badges": {
-			"introDone": {
-				"name": "Einführung geschafft"
+			"uvod-gotov": {
+				"name": "Einführung fertig"
 			},
-			"firstMockExam": {
-				"name": "Erste Probeprüfung"
+			"prvi-polozen-ispit": {
+				"name": "Erste bestandene Probeprüfung"
 			},
-			"allAreas": {
-				"name": "Alle Bereiche"
+			"sve-lekcije": {
+				"name": "Alle Lektionen"
 			}
 		}
 	},

@@ -98,14 +98,14 @@
 		"gaugeValue": "{value}%",
 		"gaugeAria": "Spremnost za ispit {value} posto",
 		"badges": {
-			"introDone": {
+			"uvod-gotov": {
 				"name": "Uvod gotov"
 			},
-			"firstMockExam": {
-				"name": "Prvi probni ispit"
+			"prvi-polozen-ispit": {
+				"name": "Prvi položen probni ispit"
 			},
-			"allAreas": {
-				"name": "Sva područja"
+			"sve-lekcije": {
+				"name": "Sve lekcije"
 			}
 		}
 	},

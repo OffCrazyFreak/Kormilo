@@ -98,14 +98,14 @@
 		"gaugeValue": "{value}%",
 		"gaugeAria": "Preparazione all'esame {value} per cento",
 		"badges": {
-			"introDone": {
+			"uvod-gotov": {
 				"name": "Introduzione completata"
 			},
-			"firstMockExam": {
-				"name": "Prima simulazione d'esame"
+			"prvi-polozen-ispit": {
+				"name": "Prima simulazione superata"
 			},
-			"allAreas": {
-				"name": "Tutte le aree"
+			"sve-lekcije": {
+				"name": "Tutte le lezioni"
 			}
 		}
 	},
