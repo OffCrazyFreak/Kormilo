@@ -12,7 +12,7 @@ interface IBreadcrumbsProps {
 	items: IBreadcrumbItem[];
 }
 
-/** The trail from the learn screen down to the current page; the structured data of the same trail is in the route's head. */
+/** The trail from the learn screen down to the current page; each chevron follows its step, so a wrapped line never starts with one; the structured data of the same trail is in the route's head. */
 export default function Breadcrumbs({ items }: IBreadcrumbsProps) {
 	const t = useTranslations("common");
 
@@ -22,12 +22,6 @@ export default function Breadcrumbs({ items }: IBreadcrumbsProps) {
 				{items.map(({ label, link }, index) => (
 					// biome-ignore lint/suspicious/noArrayIndexKey: the trail is fixed for a page and its labels can repeat
 					<li key={index} className="flex min-w-0 items-center">
-						{index > 0 && (
-							<ChevronRight
-								className="mx-0.5 size-4 shrink-0 text-muted-foreground"
-								aria-hidden="true"
-							/>
-						)}
 						{link ? (
 							<Link
 								{...link}
@@ -42,6 +36,12 @@ export default function Breadcrumbs({ items }: IBreadcrumbsProps) {
 							>
 								{label}
 							</span>
+						)}
+						{index < items.length - 1 && (
+							<ChevronRight
+								className="mx-0.5 size-4 shrink-0 text-muted-foreground"
+								aria-hidden="true"
+							/>
 						)}
 					</li>
 				))}
