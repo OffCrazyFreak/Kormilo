@@ -4,6 +4,7 @@ import type { IArea } from "@/content/types";
 import AreaPage from "@/features/learn/components/area-page";
 import { loadAreas } from "@/lib/content/load-course";
 import useAreas from "@/lib/content/use-areas";
+import hasExtraSegments from "@/lib/has-extra-segments";
 import headTranslator from "@/lib/i18n/head-translator";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import pageHead from "@/lib/seo/page-head";
@@ -14,10 +15,10 @@ function findArea(areas: IArea[], slug: string) {
 }
 
 export const Route = createFileRoute("/_app/ucenje/$area/")({
-	loader: async ({ params, context }) => {
+	loader: async ({ params, context, location }) => {
 		const area = findArea(await loadAreas(context.getLocale()), params.area);
 
-		if (!area) {
+		if (!area || hasExtraSegments(location.pathname, 2)) {
 			throw notFound();
 		}
 

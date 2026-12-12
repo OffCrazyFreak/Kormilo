@@ -5,6 +5,7 @@ import LessonReader from "@/features/learn/components/reader/lesson-reader";
 import useCourse from "@/lib/content/course-context";
 import { getArea, getLesson } from "@/lib/content/course-selectors";
 import { loadCourse } from "@/lib/content/load-course";
+import hasExtraSegments from "@/lib/has-extra-segments";
 import headTranslator from "@/lib/i18n/head-translator";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import pageHead from "@/lib/seo/page-head";
@@ -22,12 +23,7 @@ export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 		const content = await loadCourse(context.getLocale());
 		const lesson = findLesson(content, params.area, params.lesson);
 
-		// Extra segments after the lesson still match this route (loosely), so the address has to be compared.
-		const exactPath =
-			location.pathname.replace(/\/$/, "") ===
-			`/ucenje/${params.area}/${params.lesson}`;
-
-		if (!lesson || !exactPath) {
+		if (!lesson || hasExtraSegments(location.pathname, 3)) {
 			throw notFound();
 		}
 
