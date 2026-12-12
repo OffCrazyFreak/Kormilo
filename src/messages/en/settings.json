@@ -32,7 +32,7 @@
 		"anonymousDescription": "Your progress lives only in this browser. Signing in saves it and brings it to your other devices.",
 		"clear": {
 			"title": "Delete progress from this device",
-			"description": "Deletes all data saved in the browser.",
+			"description": "Deletes the progress saved in this browser. Theme and language stay.",
 			"trigger": "Delete",
 			"dialog": {
 				"title": "Delete your progress?",

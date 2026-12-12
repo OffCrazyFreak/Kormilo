@@ -32,7 +32,7 @@
 		"anonymousDescription": "Napredak je samo u ovom pregledniku. Prijava ga sprema i prenosi na druge uređaje.",
 		"clear": {
 			"title": "Obriši napredak s ovog uređaja",
-			"description": "Briše sve podatke spremljene u pregledniku.",
+			"description": "Briše napredak spremljen u pregledniku. Tema i jezik ostaju.",
 			"trigger": "Obriši",
 			"dialog": {
 				"title": "Obrisati napredak?",

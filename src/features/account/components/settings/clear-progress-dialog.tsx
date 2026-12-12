@@ -12,6 +12,7 @@ import {
 	AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import DangerTrigger from "@/features/account/components/settings/danger-trigger";
+import { browserBaselineStorage } from "@/features/account/utils/sync-baseline";
 import { EMPTY_PROGRESS } from "@/lib/progress/progress-schema";
 import useProgress from "@/lib/progress/use-progress";
 
@@ -21,6 +22,8 @@ export default function ClearProgressDialog() {
 	const { update } = useProgress();
 
 	function handleConfirm() {
+		// The sync record of an earlier account goes too, so signing in again cannot push the emptied values over that account's.
+		browserBaselineStorage.clear();
 		update(() => EMPTY_PROGRESS);
 		toast.success(t("dialog.done"));
 	}

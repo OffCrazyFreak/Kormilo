@@ -32,7 +32,7 @@
 		"anonymousDescription": "Dein Fortschritt liegt nur in diesem Browser. Mit der Anmeldung wird er gespeichert und auf deine anderen Geräte übertragen.",
 		"clear": {
 			"title": "Fortschritt von diesem Gerät löschen",
-			"description": "Löscht alle im Browser gespeicherten Daten.",
+			"description": "Löscht den in diesem Browser gespeicherten Fortschritt. Design und Sprache bleiben.",
 			"trigger": "Löschen",
 			"dialog": {
 				"title": "Fortschritt löschen?",
