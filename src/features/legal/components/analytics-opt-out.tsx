@@ -2,12 +2,11 @@ import { useEffect, useId, useState } from "react";
 import { useTranslations } from "use-intl";
 import { Switch } from "@/components/ui/switch";
 import {
-	canTrackHere,
+	ANALYTICS_CHOICE_EVENT,
 	hasGlobalPrivacyControl,
 	isAnalyticsOptedOut,
 	setAnalyticsOptOut,
 } from "@/lib/analytics/gate";
-import { startPostHog } from "@/lib/analytics/start-posthog";
 
 interface IAnalyticsOptOutProps {
 	label: string;
@@ -29,19 +28,19 @@ export default function AnalyticsOptOut({ label }: IAnalyticsOptOutProps) {
 
 		readChoice();
 
-		// A choice made in another tab must show here too.
+		// A choice made in another tab, or in a second switch, must show here too.
 		window.addEventListener("storage", readChoice);
+		window.addEventListener(ANALYTICS_CHOICE_EVENT, readChoice);
 
-		return () => window.removeEventListener("storage", readChoice);
+		return () => {
+			window.removeEventListener("storage", readChoice);
+			window.removeEventListener(ANALYTICS_CHOICE_EVENT, readChoice);
+		};
 	}, []);
 
+	// AnalyticsBridge hears the change and starts PostHog once the session is known.
 	function handleChange(next: boolean) {
 		setAnalyticsOptOut(!next);
-		setCounting(!isAnalyticsOptedOut());
-
-		if (next && canTrackHere()) {
-			startPostHog().catch(() => undefined);
-		}
 	}
 
 	function statusText() {

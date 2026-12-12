@@ -3,6 +3,9 @@ import { SITE_ORIGIN } from "@/lib/seo/site";
 
 const ANALYTICS_OPT_OUT_KEY = "kormilo:analytics-off";
 
+/** Fired in this tab when the visitor changes the choice; other tabs hear the storage event instead. */
+export const ANALYTICS_CHOICE_EVENT = "kormilo:analytics-choice";
+
 interface IGateInput {
 	isBrowser: boolean;
 	isProduction: boolean;
@@ -43,6 +46,8 @@ export function setAnalyticsOptOut(optedOut: boolean) {
 	} catch {
 		// Without storage the choice cannot be kept, and the switch shows what is really saved.
 	}
+
+	window.dispatchEvent(new Event(ANALYTICS_CHOICE_EVENT));
 }
 
 export function hasGlobalPrivacyControl(): boolean {
