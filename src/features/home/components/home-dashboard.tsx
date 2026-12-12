@@ -2,13 +2,13 @@ import type { ExamLevel } from "@/content/course-types";
 import DashboardBand from "@/features/home/components/dashboard-band";
 import ExamBanner from "@/features/home/components/exam-banner";
 import OfficeNotes from "@/features/home/components/office-notes";
-import PlanLessonLink from "@/features/home/components/plan-lesson-link";
 import PlanSection from "@/features/home/components/plan-section";
 import PracticeFocusSection from "@/features/home/components/practice-focus-section";
 import ReadinessVerdictSection from "@/features/home/components/readiness-verdict-section";
 import WeekSection from "@/features/home/components/week-section";
 import useBandActions from "@/features/home/hooks/use-band-actions";
 import usePlanRows from "@/features/home/hooks/use-plan-rows";
+import { isExpired } from "@/features/home/utils/exam-expiry";
 import { lessonProgress } from "@/features/home/utils/lesson-progress";
 import { inOfficeNotesWindow } from "@/features/home/utils/office-notes-window";
 import { planTier } from "@/features/home/utils/plan-tier";
@@ -44,6 +44,9 @@ export default function HomeDashboard({
 		: null;
 	const tier = planTier(daysLeft, passed);
 	const running = activeExamSession(progress);
+	// An exam whose time is up keeps its banner ("Pogledaj rezultat") but no longer takes the band's filled button.
+	const examTakesButton =
+		running !== undefined && !isExpired(running, Date.now());
 
 	const groups = subjectGroups(course, level, { firstAidExempt });
 	const standing = readiness(groups, progress.attempts);
@@ -61,7 +64,7 @@ export default function HomeDashboard({
 	});
 	const learnerStreak = passed ? null : streak(progress.studyDays, today);
 
-	const actions = useBandActions(target, rows, daysLeft);
+	const actions = useBandActions(target, rows);
 
 	const office = getExamOffice(course, progress.examOffice);
 	const showOfficeNotes =
@@ -85,24 +88,13 @@ export default function HomeDashboard({
 				streak={learnerStreak}
 				primary={actions.primary}
 				secondary={actions.secondary}
-				demoted={running !== undefined}
+				demoted={examTakesButton}
 			/>
 
 			<div className="motion-stagger mt-4 lg:grid lg:grid-cols-[1.35fr_1fr] lg:items-start">
 				<div className="space-y-8 lg:pr-8">
 					{rows.length > 0 ? (
-						<PlanSection
-							rows={rows.slice(1)}
-							footer={
-								actions.lessonAsLink &&
-								target && (
-									<PlanLessonLink
-										lesson={target.lesson}
-										lessonsLeft={lessonsLeft}
-									/>
-								)
-							}
-						/>
+						<PlanSection rows={rows.slice(1)} />
 					) : (
 						<PracticeFocusSection
 							readiness={standing}

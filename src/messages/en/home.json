@@ -17,7 +17,6 @@
 		"doneEyebrow": "All lessons are done",
 		"doneTitle": "Now it is the questions' turn.",
 		"setDate": "When is your exam? Set the date",
-		"changeDate": "Change the date",
 		"countdown": "{days, plural, =0 {The exam is today} =1 {The exam is tomorrow} one {# day to go} other {# days to go}}",
 		"allLessonsDone": "All lessons are done. Now it is the questions' turn.",
 		"lessonsLeft": "{count, plural, one {# lesson left.} other {# lessons left.}}",
@@ -26,10 +25,9 @@
 		"nextStarted": "Next: {title}, {percent}% read.",
 		"read": "{percent}% read.",
 		"soonText": "Now it pays to practise your weakest subject and take a mock exam.",
-		"restText": "No new lessons: revise and rest.",
-		"repeatText": "Only revision pays off now. New lessons can wait.",
 		"finalText": "This is the most useful thing for the last days.",
-		"doneText": "Questions and a mock exam are waiting."
+		"doneText": "Questions and a mock exam are waiting.",
+		"examSettings": "Exam settings"
 	},
 	"chips": {
 		"goalMet": "Today: goal reached",
@@ -60,9 +58,7 @@
 		"mockExam": "One mock exam",
 		"mockDetail": "Questions with a timer",
 		"oralCards": "Oral cards",
-		"oralCardsDue": "{count, plural, one {# card} other {# cards}} due",
-		"lessonsLeft": "{count, plural, one {# lesson left.} other {# lessons left.}}",
-		"lessonLink": "Go to the lesson {title}"
+		"oralCardsDue": "{count, plural, one {# card} other {# cards}} due"
 	},
 	"focus": {
 		"title": "What to practise",
@@ -80,7 +76,6 @@
 	"week": {
 		"title": "This week",
 		"summary": "{count} of the last 7 days",
-		"run": "{count, plural, one {# day} other {# days}} in a row",
 		"lessons": "Lessons",
 		"lessonsValue": "{done} of {total}",
 		"allProgress": "All progress"

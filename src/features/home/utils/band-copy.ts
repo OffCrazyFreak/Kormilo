@@ -36,7 +36,7 @@ function writtenDay(day: string, locale: Locale): string {
 }
 
 function farText({ t, nextLesson, lessonsLeft, daysLeft }: IBandCopyFacts) {
-	if (nextLesson === null) {
+	if (nextLesson === null || lessonsLeft === 0) {
 		return t("allLessonsDone");
 	}
 
@@ -52,18 +52,10 @@ function farText({ t, nextLesson, lessonsLeft, daysLeft }: IBandCopyFacts) {
 	].join(" ");
 }
 
-function finalText({ t, daysLeft }: IBandCopyFacts) {
-	if (daysLeft <= 1) {
-		return t("restText");
-	}
-
-	return t(daysLeft <= 3 ? "repeatText" : "finalText");
-}
-
 const UPCOMING_TEXT: Record<PlanTier, (facts: IBandCopyFacts) => string> = {
 	far: farText,
 	soon: ({ t }) => t("soonText"),
-	final: finalText,
+	final: ({ t }) => t("finalText"),
 };
 
 function upcomingCopy(facts: IBandCopyFacts): IBandCopy {
@@ -93,7 +85,7 @@ function passedCopy({ t }: IBandCopyFacts): IBandCopy {
 }
 
 function undatedText({ t, nextLesson, lessonsLeft }: IBandCopyFacts): string {
-	if (nextLesson === null) {
+	if (nextLesson === null || lessonsLeft === 0) {
 		return t("doneText");
 	}
 

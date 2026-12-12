@@ -21,7 +21,7 @@ export default function BandLink({ link, variant, children }: IBandLinkProps) {
 		<Link
 			{...link}
 			className={cn(
-				"inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-[1rem] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-white/70 sm:w-auto",
+				"inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 py-2 text-center text-[1rem] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-white/70 sm:w-auto",
 				variant === "primary"
 					? "bg-[#00aef3] text-[#04122a] hover:bg-[#33c0f7] hover:text-[#04122a]"
 					: "border border-white/45 text-white hover:bg-white/10 hover:text-white",

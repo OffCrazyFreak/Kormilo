@@ -4,7 +4,7 @@ Početna (`/pocetna`) answers "what now?". The proof (every subject, exams, badg
 
 ## States
 
-`HomePage` shows the welcome (`FirstVisit`) until there is a first answer or a finished lesson. Choosing a category or an exam date does not end it, because that left a new learner with empty gauges. After that it shows `HomeDashboard`.
+`HomePage` shows the welcome (`FirstVisit`) until there is a first answer, a finished lesson, a running mock exam or a passed mark (`hasStarted`). Choosing a category or an exam date does not end it, because that left a new learner with empty gauges. After that it shows `HomeDashboard`.
 
 Without a chosen category the page is built for B (`useProgress` returns B). Every state names it: the band has "Kategorija B" with a "Promijeni" button that opens the settings sheet, and the header button and the sidebar show the letter B instead of a question mark.
 
@@ -12,11 +12,11 @@ Without a chosen category the page is built for B (`useProgress` returns B). Eve
 
 `DashboardBand` holds the exam date, the countdown, one sentence for the stage, the category, today's goal and the run of study days as plain facts, and the buttons. The first button is the primary one:
 
-1. A running mock exam (`activeExamSession`) shows the amber `ExamBanner` above the band with the time left (`useExamClock`, the same clock as the exam), the answered count and "Nastavi ispit". The band's own button then steps back to an outline.
-2. From 14 days before the exam on, the first plan row.
+1. A running mock exam (`activeExamSession`) shows the amber `ExamBanner` above the band with the time left (`useExamClock`, the same clock as the exam), the answered count and "Nastavi ispit". The band's own button then steps back to an outline. When the exam's time is up the banner offers "Pogledaj rezultat" and the band keeps its filled button (`isExpired`).
+2. From 14 days before the exam on, the first plan row, written with its subject ("Vježbaj najslabiji predmet: Pomorska plovidba").
 3. Otherwise the next lesson (`continueTarget`), or "Idi na vježbu" when every lesson is done.
 
-With no exam date the band shows the next lesson as its title and "Kad polažeš? Postavi datum", which opens the sheet. With a past date and no passed mark it asks how it went; once passed it congratulates and drops the streak.
+In the plan tiers the next lesson stays as a second outline button all the way to the exam day. With no exam date the band shows the next lesson as its title and "Kad polažeš? Postavi datum", which opens the sheet. With a past date and no passed mark it asks how it went and links to "Postavke ispita" (`/postavke#priprema`, a plain address because that route comes with the settings page); once passed it congratulates and drops the streak.
 
 ## Plan tiers
 
@@ -24,14 +24,14 @@ With no exam date the band shows the next lesson as its title and "Kad polažeš
 
 - More than 14 days (`far`): the band says how many lessons are left and, only with a date, the pace (lessons left divided by days left, rounded up). The left column is "Što vježbati".
 - 8 to 14 days (`soon`): the first row is practice of the weakest subject, then "Nakon toga" lists the first mock exam.
-- 7 days or fewer (`final`): `usePlanRows` gives due review (when something is due), the weakest subject, a mock exam and the oral cards. The first row is the band's button, the rest are numbered from 2 under "Nakon toga". From 4 to 7 days the lesson is a second outline button; in the last 3 days it is a text link under the list,, and on the last day the text says to rest.
+- 7 days or fewer (`final`): `PLAN_ROWS` gives due review (when something is due), the weakest subject, a mock exam and the oral cards. The first row is the band's button, the rest are numbered from 2 under "Nakon toga". The due counts are computed only in this tier.
 
 In the two plan tiers the weakest subject is already a plan row, so the left column does not repeat it and the right column shows "Spremnost" (the verdict sentence and a link to Napredak) above "Ovaj tjedan".
 
 ## Sections
 
-- "Što vježbati" (`PracticeFocusSection`): the overall label, the weakest subject as a shared `SubjectLinkRow`, an outline button that practises it, and under it the areas below 70 % with at least 5 answers (`weakGroups`, at most 3). The five-bar list is on Napredak only.
-- "Ovaj tjedan" (`WeekSection`): the seven dots (`StudyWeek`, shared with Napredak), the lessons count and a thin line for the share done. Counts leave out the intro lesson, as on Napredak.
+- "Što vježbati" (`PracticeFocusSection`): the overall label, the weakest subject as a shared `SubjectLinkRow`, an outline button that practises it, and under it the areas below 70 % with at least 5 answers (`weakGroups`, at most 3, across all subjects). The five-bar list is on Napredak only.
+- "Ovaj tjedan" (`WeekSection`): the seven dots (`StudyWeek`, shared with Napredak), the lessons count and a thin line for the share done. The counts include the intro lesson, so they match Napredak and /ucenje.
 - Office notes (`OfficeNotes`): only for a chosen office and only from 14 days before the exam to the exam day.
 
 ## Desktop

@@ -17,7 +17,6 @@
 		"doneEyebrow": "Alle Lektionen sind fertig",
 		"doneTitle": "Jetzt sind die Fragen dran.",
 		"setDate": "Wann ist deine Prüfung? Datum setzen",
-		"changeDate": "Datum ändern",
 		"countdown": "{days, plural, =0 {Die Prüfung ist heute} =1 {Die Prüfung ist morgen} one {Noch # Tag} other {Noch # Tage}}",
 		"allLessonsDone": "Alle Lektionen sind fertig. Jetzt sind die Fragen dran.",
 		"lessonsLeft": "{count, plural, one {Noch # Lektion offen.} other {Noch # Lektionen offen.}}",
@@ -26,10 +25,9 @@
 		"nextStarted": "Als Nächstes: {title}, {percent} % gelesen.",
 		"read": "{percent} % gelesen.",
 		"soonText": "Jetzt lohnt es sich, das schwächste Fach zu üben und eine Probeprüfung zu machen.",
-		"restText": "Keine neuen Lektionen: wiederholen und ausruhen.",
-		"repeatText": "Jetzt lohnt sich nur noch Wiederholen. Neue Lektionen können warten.",
 		"finalText": "Das ist für die letzten Tage am nützlichsten.",
-		"doneText": "Fragen und eine Probeprüfung warten auf dich."
+		"doneText": "Fragen und eine Probeprüfung warten auf dich.",
+		"examSettings": "Prüfungseinstellungen"
 	},
 	"chips": {
 		"goalMet": "Heute: Ziel erreicht",
@@ -60,9 +58,7 @@
 		"mockExam": "Eine Probeprüfung",
 		"mockDetail": "Fragen mit Zeitmesser",
 		"oralCards": "Karten zur mündlichen Prüfung",
-		"oralCardsDue": "{count, plural, one {# Karte} other {# Karten}} fällig",
-		"lessonsLeft": "{count, plural, one {Noch # Lektion offen.} other {Noch # Lektionen offen.}}",
-		"lessonLink": "Zur Lektion {title}"
+		"oralCardsDue": "{count, plural, one {# Karte} other {# Karten}} fällig"
 	},
 	"focus": {
 		"title": "Was üben",
@@ -80,7 +76,6 @@
 	"week": {
 		"title": "Diese Woche",
 		"summary": "{count} der letzten 7 Tage",
-		"run": "{count, plural, one {# Tag} other {# Tage}} in Folge",
 		"lessons": "Lektionen",
 		"lessonsValue": "{done} von {total}",
 		"allProgress": "Ganzer Fortschritt"

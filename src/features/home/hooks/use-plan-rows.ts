@@ -40,6 +40,6 @@ export default function usePlanRows({
 		subjectLabel,
 		weakest,
 		firstMock: finishedExamSessions(progress).length === 0,
-		...dueCounts(course, progress, level, today),
+		due: () => dueCounts(course, progress, level, today),
 	});
 }

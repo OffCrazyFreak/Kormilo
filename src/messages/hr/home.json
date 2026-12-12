@@ -17,7 +17,6 @@
 		"doneEyebrow": "Sve lekcije su gotove",
 		"doneTitle": "Sad je red na pitanja.",
 		"setDate": "Kad polažeš? Postavi datum",
-		"changeDate": "Promijeni datum",
 		"countdown": "{days, plural, =0 {Ispit je danas} =1 {Ispit je sutra} one {Još # dan} few {Još # dana} other {Još # dana}}",
 		"allLessonsDone": "Sve su lekcije gotove. Sad je red na pitanja.",
 		"lessonsLeft": "Do kraja {count, plural, one {ostaje # lekcija} few {ostaju # lekcije} other {ostaje # lekcija}}.",
@@ -26,10 +25,9 @@
 		"nextStarted": "Sljedeća: {title}, pročitano {percent} %.",
 		"read": "Pročitano {percent} %.",
 		"soonText": "Sad se isplati vježbati najslabiji predmet i riješiti probni ispit.",
-		"restText": "Bez novih lekcija: ponovi i odmori se.",
-		"repeatText": "Sada se isplati samo ponavljanje. Nove lekcije mogu pričekati.",
 		"finalText": "Ovo je najkorisnije za posljednje dane.",
-		"doneText": "Pitanja i probni ispit te čekaju."
+		"doneText": "Pitanja i probni ispit te čekaju.",
+		"examSettings": "Postavke ispita"
 	},
 	"chips": {
 		"goalMet": "Danas: cilj ispunjen",
@@ -60,9 +58,7 @@
 		"mockExam": "Jedan probni ispit",
 		"mockDetail": "Pitanja s mjeračem vremena",
 		"oralCards": "Usmene kartice",
-		"oralCardsDue": "{count, plural, one {# kartica} few {# kartice} other {# kartica}} na redu",
-		"lessonsLeft": "Do kraja {count, plural, one {ostaje # lekcija} few {ostaju # lekcije} other {ostaje # lekcija}}.",
-		"lessonLink": "Idi na lekciju {title}"
+		"oralCardsDue": "{count, plural, one {# kartica} few {# kartice} other {# kartica}} na redu"
 	},
 	"focus": {
 		"title": "Što vježbati",
@@ -80,7 +76,6 @@
 	"week": {
 		"title": "Ovaj tjedan",
 		"summary": "{count} od zadnjih 7 dana",
-		"run": "zaredom {count, plural, one {# dan} few {# dana} other {# dana}}",
 		"lessons": "Lekcije",
 		"lessonsValue": "{done} od {total}",
 		"allProgress": "Sav napredak"

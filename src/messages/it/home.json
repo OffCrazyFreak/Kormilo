@@ -17,7 +17,6 @@
 		"doneEyebrow": "Tutte le lezioni sono fatte",
 		"doneTitle": "Ora tocca alle domande.",
 		"setDate": "Quando hai l'esame? Imposta la data",
-		"changeDate": "Cambia la data",
 		"countdown": "{days, plural, =0 {L'esame è oggi} =1 {L'esame è domani} one {Ancora # giorno} other {Ancora # giorni}}",
 		"allLessonsDone": "Tutte le lezioni sono fatte. Ora tocca alle domande.",
 		"lessonsLeft": "{count, plural, one {Manca # lezione.} other {Mancano # lezioni.}}",
@@ -26,10 +25,9 @@
 		"nextStarted": "Prossima: {title}, letta al {percent}%.",
 		"read": "Letta al {percent}%.",
 		"soonText": "Ora conviene esercitarti sulla materia più debole e fare una simulazione d'esame.",
-		"restText": "Niente lezioni nuove: ripassa e riposati.",
-		"repeatText": "Ora conviene solo ripassare. Le lezioni nuove possono aspettare.",
 		"finalText": "Questo è ciò che serve di più negli ultimi giorni.",
-		"doneText": "Ti aspettano domande e una simulazione d'esame."
+		"doneText": "Ti aspettano domande e una simulazione d'esame.",
+		"examSettings": "Impostazioni dell'esame"
 	},
 	"chips": {
 		"goalMet": "Oggi: obiettivo raggiunto",
@@ -60,9 +58,7 @@
 		"mockExam": "Una simulazione d'esame",
 		"mockDetail": "Domande con il timer",
 		"oralCards": "Schede per l'orale",
-		"oralCardsDue": "{count, plural, one {# scheda} other {# schede}} in scadenza",
-		"lessonsLeft": "{count, plural, one {Manca # lezione.} other {Mancano # lezioni.}}",
-		"lessonLink": "Vai alla lezione {title}"
+		"oralCardsDue": "{count, plural, one {# scheda} other {# schede}} in scadenza"
 	},
 	"focus": {
 		"title": "Cosa esercitare",
@@ -80,7 +76,6 @@
 	"week": {
 		"title": "Questa settimana",
 		"summary": "{count} degli ultimi 7 giorni",
-		"run": "{count, plural, one {# giorno} other {# giorni}} di fila",
 		"lessons": "Lezioni",
 		"lessonsValue": "{done} di {total}",
 		"allProgress": "Tutti i progressi"

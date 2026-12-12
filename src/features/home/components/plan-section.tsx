@@ -1,18 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
-import type { ReactNode } from "react";
 import { useTranslations } from "use-intl";
 import type { IPlanRow } from "@/features/home/utils/plan-rows";
 
 interface IPlanSectionProps {
 	/** The rows after the one that is the band's button. */
 	rows: IPlanRow[];
-	/** A text link under the list, such as the lesson in the last days. */
-	footer?: ReactNode;
 }
 
 /** The rest of the plan as numbered rows on the page, the first of them being number 2 because the band holds number 1. */
-export default function PlanSection({ rows, footer }: IPlanSectionProps) {
+export default function PlanSection({ rows }: IPlanSectionProps) {
 	const t = useTranslations("home.plan");
 
 	return (
@@ -26,7 +23,7 @@ export default function PlanSection({ rows, footer }: IPlanSectionProps) {
 					<li key={row.id} className="border-b border-border">
 						<Link
 							{...row.link}
-							className="flex min-h-14 items-center gap-3 py-2 text-foreground hover:bg-accent/50 hover:text-foreground"
+							className="flex min-h-14 items-center gap-3 py-2 text-foreground outline-none hover:bg-accent/50 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-inset"
 						>
 							<span
 								aria-hidden="true"
@@ -52,10 +49,6 @@ export default function PlanSection({ rows, footer }: IPlanSectionProps) {
 					</li>
 				))}
 			</ol>
-
-			{footer && (
-				<p className="mt-3 text-[0.92rem] text-muted-foreground">{footer}</p>
-			)}
 		</section>
 	);
 }

@@ -3,7 +3,7 @@ import { courseLessonOrder } from "@/lib/content/lesson-order";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 
-/** Lessons finished and in all for the level; the intro lesson is counted apart, as on the progress page. */
+/** Lessons finished and in all for the level, the intro lesson included, as on the progress page and /ucenje. */
 export function lessonProgress(
 	course: ICourse,
 	progress: IProgressState,
@@ -11,7 +11,7 @@ export function lessonProgress(
 ): { done: number; total: number } {
 	const lessons = courseLessonOrder(course, level, {
 		firstAidExempt: isFirstAidExempt(progress, level),
-	}).filter((lesson) => lesson.slug !== course.introLessonSlug);
+	});
 
 	return {
 		done: lessons.filter(

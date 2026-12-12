@@ -1,8 +1,12 @@
+import { activeExamSession } from "@/lib/progress/exam-session-selectors";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 
-/** True once there is a first answer or a finished lesson; choosing a category or a date does not count. */
+/** True once the learner has done something: an answer, a finished lesson, a running mock exam or a passed mark. Choosing a category or a date does not count. */
 export function hasStarted(progress: IProgressState): boolean {
 	return (
-		progress.attempts.length > 0 || Object.keys(progress.lessonsDone).length > 0
+		progress.attempts.length > 0 ||
+		Object.keys(progress.lessonsDone).length > 0 ||
+		progress.passedAt !== null ||
+		activeExamSession(progress) !== undefined
 	);
 }

@@ -13,17 +13,22 @@ export interface IPlanRow {
 
 type PlanTranslator = ReturnType<typeof useTranslations<"home.plan">>;
 
+interface IDue {
+	dueQuestions: number;
+	dueCards: number;
+}
+
 interface IPlanFacts {
 	t: PlanTranslator;
 	subjectLabel: (id: string) => string;
 	weakest: ISubjectReadiness | null;
 	/** No finished mock exam yet. */
 	firstMock: boolean;
-	dueQuestions: number;
-	dueCards: number;
+	/** Read only by the last-week plan, so the other tiers never compute it. */
+	due: () => IDue;
 }
 
-function reviewRows({ t, dueQuestions }: IPlanFacts): IPlanRow[] {
+function reviewRows({ t }: IPlanFacts, { dueQuestions }: IDue): IPlanRow[] {
 	return dueQuestions > 0
 		? [
 				{
@@ -62,7 +67,7 @@ function mockRow({ t, firstMock }: IPlanFacts): IPlanRow {
 	};
 }
 
-function oralRow({ t, dueCards }: IPlanFacts): IPlanRow {
+function oralRow({ t }: IPlanFacts, { dueCards }: IDue): IPlanRow {
 	return {
 		id: "oral",
 		title: t("oralCards"),
@@ -76,10 +81,14 @@ export const PLAN_ROWS: Partial<
 	Record<PlanTier, (facts: IPlanFacts) => IPlanRow[]>
 > = {
 	soon: (facts) => [focusRow(facts), mockRow(facts)],
-	final: (facts) => [
-		...reviewRows(facts),
-		focusRow(facts),
-		mockRow(facts),
-		oralRow(facts),
-	],
+	final: (facts) => {
+		const due = facts.due();
+
+		return [
+			...reviewRows(facts, due),
+			focusRow(facts),
+			mockRow(facts),
+			oralRow(facts, due),
+		];
+	},
 };
