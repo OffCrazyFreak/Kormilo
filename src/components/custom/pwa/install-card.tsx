@@ -28,7 +28,7 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 	// The landing page promises installation, so it owes an explanation where it is not possible.
 	if (permanent && showUnsupportedNotice) {
 		return (
-			<div className="flex items-start gap-3 rounded-xl border bg-card p-4 text-card-foreground">
+			<div className="flex items-start gap-3 border-t border-border pt-4">
 				<CircleAlert
 					aria-hidden="true"
 					className="mt-1 size-5 shrink-0 text-primary"
@@ -60,12 +60,7 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 
 	return (
 		<>
-			<div
-				className={cn(
-					"flex flex-col gap-3 border bg-card p-3 text-card-foreground",
-					permanent ? "rounded-xl shadow-lg" : "rounded-lg",
-				)}
-			>
+			<div className="flex flex-col gap-3 border-t border-border pt-4">
 				<div className="flex items-center gap-3">
 					<img
 						src="/brand/icons/icon-192.png"
