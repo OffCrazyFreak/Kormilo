@@ -174,13 +174,13 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Pomorski VHF radi u području od **156 do 174 MHz**. Kanali su označeni brojevima od **1 do 26** i od **60 do 88** (kanale 27 i 28 ukinuli su 2019. godine, ali stariji priručnici ih još navode). Kanal **70** nije za govor, on služi za digitalno pozivanje (DSC).\n\n**Kanal 16 (156,8 MHz)** je međunarodni kanal za **pogibelj, sigurnost i pozivanje**. Obalne postaje ga slušaju neprekidno.",
+					"Pomorski VHF radi u području od **156 do 174 MHz**. Kanali su označeni brojevima od **1 do 26** i od **60 do 88** (kanale 27 i 28 ukinuli su 2019. godine, više o tome niže). Kanal **70** nije za govor, on služi za digitalno pozivanje (DSC).\n\n**Kanal 16 (156,8 MHz)** je međunarodni kanal za **pogibelj, sigurnost i pozivanje**. Obalne postaje ga slušaju neprekidno.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Simpleks i dupleks:**\n\n- **Simpleks**: slanje i prijem na istoj frekvenciji. Govori jedan pa drugi. Veza brod-brod je uvijek simpleks.\n- **Dupleks**: dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, npr. kanal 23 Split radio (157,150 / 161,750 MHz).\n\nPo ITU Dodatku 18 dupleks su kanali 1 do 5, 7, 18 do 26 (kanale 27 i 28 zamijenili su 2019. godine simpleks kanali 1027 i 1028), 60 do 66 i 78 do 86; kanali 6, 8 do 17, 67 do 77, 87 i 88 su simpleks. Obalne postaje poput Split radija ipak i dalje javljaju emisije na kanalu 28, prema HHI popisu Radioslužba za pomorce 2024, pa na njega možeš naići.",
+					"**Simpleks i dupleks:**\n\n- **Simpleks**: slanje i prijem na istoj frekvenciji. Govori jedan pa drugi. Veza brod-brod je uvijek simpleks.\n- **Dupleks**: dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, npr. kanal 23 Split radio (157,150 / 161,750 MHz).\n\nPo ITU Dodatku 18 dupleks su kanali 1 do 5, 7, 18 do 26 (kanale 27 i 28 zamijenili su 2019. godine simpleks kanali 1027 i 1028), 60 do 66 i 78 do 86; kanali 6, 8 do 17, 67 do 77, 87 i 88 su simpleks. Obalne postaje poput Split radija ipak i dalje najavljuju emisije na kanalu 28, prema HHI popisu Radioslužba za pomorce 2024.",
 			},
 			{
 				type: "visual",

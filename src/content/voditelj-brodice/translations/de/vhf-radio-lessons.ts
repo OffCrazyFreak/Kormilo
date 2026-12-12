@@ -180,13 +180,13 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Der UKW-Seefunk arbeitet im Bereich von **156 bis 174 MHz**. Die Kanäle sind mit **1 bis 26** und **60 bis 88** nummeriert (die Kanäle 27 und 28 wurden 2019 gestrichen, ältere Handbücher nennen sie aber noch). Kanal **70** ist nicht für Sprechfunk, er dient dem Digitalen Selektivruf (DSC).\n\n**Kanal 16 (156,8 MHz)** ist der internationale Kanal für **Seenot, Sicherheit und Anruf**. Küstenfunkstellen (obalne postaje) hören ihn ununterbrochen ab.",
+					"Der UKW-Seefunk arbeitet im Bereich von **156 bis 174 MHz**. Die Kanäle sind mit **1 bis 26** und **60 bis 88** nummeriert (die Kanäle 27 und 28 wurden 2019 gestrichen, mehr dazu unten). Kanal **70** ist nicht für Sprechfunk, er dient dem Digitalen Selektivruf (DSC).\n\n**Kanal 16 (156,8 MHz)** ist der internationale Kanal für **Seenot, Sicherheit und Anruf**. Küstenfunkstellen (obalne postaje) hören ihn ununterbrochen ab.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Simplex und Duplex:**\n\n- **Simplex**: Senden und Empfangen auf derselben Frequenz. Erst spricht die eine Seite, dann die andere. Die Verbindung Schiff-Schiff ist immer Simplex.\n- **Duplex**: zwei Frequenzen, du sprichst also wie am Telefon. Das dient der Verbindung mit einer Küstenfunkstelle, z. B. Kanal 23 Split Radio (157,150 / 161,750 MHz).\n\nNach ITU-Anhang 18 sind die Duplex-Kanäle 1 bis 5, 7, 18 bis 26 (die Kanäle 27 und 28 wurden 2019 durch die Simplex-Kanäle 1027 und 1028 ersetzt), 60 bis 66 und 78 bis 86; die Kanäle 6, 8 bis 17, 67 bis 77, 87 und 88 sind Simplex. Küstenfunkstellen wie Split Radio senden laut der HHI-Liste Radioslužba za pomorce 2024 trotzdem weiter auf Kanal 28, du kannst ihm also noch begegnen.",
+					"**Simplex und Duplex:**\n\n- **Simplex**: Senden und Empfangen auf derselben Frequenz. Erst spricht die eine Seite, dann die andere. Die Verbindung Schiff-Schiff ist immer Simplex.\n- **Duplex**: zwei Frequenzen, du sprichst also wie am Telefon. Das dient der Verbindung mit einer Küstenfunkstelle, z. B. Kanal 23 Split Radio (157,150 / 161,750 MHz).\n\nNach ITU-Anhang 18 sind die Duplex-Kanäle 1 bis 5, 7, 18 bis 26 (die Kanäle 27 und 28 wurden 2019 durch die Simplex-Kanäle 1027 und 1028 ersetzt), 60 bis 66 und 78 bis 86; die Kanäle 6, 8 bis 17, 67 bis 77, 87 und 88 sind Simplex. Küstenfunkstellen wie Split Radio melden laut der HHI-Liste Radioslužba za pomorce 2024 trotzdem weiter Sendungen auf Kanal 28 an.",
 			},
 			{
 				type: "visual",
