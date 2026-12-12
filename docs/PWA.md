@@ -34,4 +34,4 @@ Caching headers are in `netlify.toml`: `must-revalidate` on `/sw.js` and the thr
 
 ## Left out on purpose
 
-`share_target` (the app has no search to receive a shared link), push notifications and app badges.
+`share_target` (the app has no search to receive a shared link) and app badges. Push is used only for the daily study reminder, see [REMINDERS.md](./REMINDERS.md); the worker answers `push` and `notificationclick` in `src/sw/push.ts`.

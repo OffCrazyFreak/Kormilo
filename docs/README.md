@@ -10,6 +10,7 @@
 - [PRACTICE.md](./PRACTICE.md): practice sets, answer order and the oral cards.
 - [EXAM.md](./EXAM.md): the mock exam's first-aid exemption, the end-time timer and how sessions are stored and synced.
 - [ACCOUNTS.md](./ACCOUNTS.md): Google sign-in, the remembered viewer and session cache, the login nudge, the account page guard, account deletion and the server function guards.
+- [REMINDERS.md](./REMINDERS.md): the daily study reminder: Web Push, the scheduler, the two tables, the keys and the limits.
 - [PWA.md](./PWA.md): the manifest colours, the service worker and how to regenerate the icons.
 - [SYNC.md](./SYNC.md): how browser progress and the account are merged, what is sent, the conflict rules, the baseline and the limits.
 - [I18N.md](./I18N.md): the languages, the `/en` and `/de` addresses, where the messages live and the traps.
