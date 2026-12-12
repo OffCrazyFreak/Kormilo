@@ -1,57 +1,111 @@
 {
 	"title": "La tua preparazione",
 	"loading": "Carico i tuoi progressi",
-	"allLessonsDone": {
-		"eyebrow": "TUTTE LE LEZIONI SONO FATTE",
-		"title": "Ora tocca alle domande.",
-		"link": "Agli esercizi"
+	"category": {
+		"name": "Categoria {level}",
+		"change": "Cambia"
 	},
-	"dateChip": {
-		"upcoming": "Esame tra {days, plural, one {{days} giorno} other {{days} giorni}}",
-		"today": "L'esame è oggi",
-		"past": "L'esame era il {date}. Superato?",
-		"passed": "Esame superato"
+	"band": {
+		"examDay": "Esame: {date}",
+		"pastEyebrow": "L'esame era il {date}",
+		"pastTitle": "Com'è andata?",
+		"pastText": "Se l'hai superato, segnalo. Se no, imposta una nuova data.",
+		"passedEyebrow": "Esame superato",
+		"passedTitle": "Complimenti!",
+		"passedText": "Le lezioni e gli esercizi restano qui per il ripasso.",
+		"nextEyebrow": "Prossima lezione",
+		"doneEyebrow": "Tutte le lezioni sono fatte",
+		"doneTitle": "Ora tocca alle domande.",
+		"setDate": "Quando hai l'esame? Imposta la data",
+		"changeDate": "Cambia la data",
+		"countdown": "{days, plural, =0 {L'esame è oggi} =1 {L'esame è domani} one {Ancora # giorno} other {Ancora # giorni}}",
+		"allLessonsDone": "Tutte le lezioni sono fatte. Ora tocca alle domande.",
+		"lessonsLeft": "{count, plural, one {Manca # lezione.} other {Mancano # lezioni.}}",
+		"pace": "Con {count, plural, one {# lezione} other {# lezioni}} al giorno arrivi in tempo.",
+		"next": "Prossima: {title}.",
+		"nextStarted": "Prossima: {title}, letta al {percent}%.",
+		"read": "Letta al {percent}%.",
+		"soonText": "Ora conviene esercitarti sulla materia più debole e fare una simulazione d'esame.",
+		"restText": "Niente lezioni nuove: ripassa e riposati.",
+		"repeatText": "Ora conviene solo ripassare. Le lezioni nuove possono aspettare.",
+		"finalText": "Questo è ciò che serve di più negli ultimi giorni.",
+		"doneText": "Ti aspettano domande e una simulazione d'esame."
+	},
+	"chips": {
+		"goalMet": "Oggi: obiettivo raggiunto",
+		"goalMetByLesson": "Oggi: lezione fatta",
+		"goalProgress": "Oggi: {answered} di {goal} domande",
+		"run": "{count, plural, one {# giorno} other {# giorni}} di fila"
+	},
+	"actions": {
+		"continueLesson": "Continua la lezione",
+		"startLesson": "Inizia la lezione",
+		"goPractise": "Vai agli esercizi"
+	},
+	"examBanner": {
+		"title": "Una simulazione è in corso",
+		"timeUpTitle": "Il tempo della simulazione è scaduto",
+		"status": "Restano {time} · risposto a {answered} di {total}",
+		"statusNoTime": "Risposto a {answered} di {total}",
+		"resume": "Continua l'esame",
+		"viewResult": "Vedi il risultato"
 	},
 	"plan": {
-		"eyebrow": "FINO ALL'ESAME",
-		"title": "{days, plural, =0 {L'esame è oggi} =1 {L'esame è domani} one {Ancora {days} giorno all'esame} other {Ancora {days} giorni all'esame}}",
-		"restHint": "Niente lezioni nuove: ripassa e riposati.",
-		"lastDaysHint": "Questo è ciò che serve di più negli ultimi giorni.",
-		"reviewDue": "Ripassa ciò che è in scadenza ({count, plural, one {{count} domanda} other {{count} domande}})",
+		"title": "Dopo",
+		"reviewDue": "Ripassa {count, plural, one {# domanda} other {# domande}}",
 		"weakestSubject": "Esercitati sulla materia più debole",
 		"firstSubject": "Esercitati prima su una materia senza risultati",
 		"warmUp": "Dieci domande per scaldarti",
+		"firstMock": "La tua prima simulazione",
 		"mockExam": "Una simulazione d'esame",
+		"mockDetail": "Domande con il timer",
 		"oralCards": "Schede per l'orale",
-		"oralCardsDue": "Schede per l'orale ({count, plural, one {{count} scheda} other {{count} schede}} da ripassare)"
+		"oralCardsDue": "{count, plural, one {# scheda} other {# schede}} in scadenza",
+		"lessonsLeft": "{count, plural, one {Manca # lezione.} other {Mancano # lezioni.}}",
+		"lessonLink": "Vai alla lezione {title}"
+	},
+	"focus": {
+		"title": "Cosa esercitare",
+		"overall": "Preparazione: {label}",
+		"practiseWeakest": "Esercitati sui punti più deboli",
+		"practiseFirst": "Esercitati prima su questo",
+		"practiseAny": "Esercitati con dieci domande",
+		"areasTitle": "Aree sotto il 70%",
+		"areaStats": "{percent}% corrette su {answered} risposte"
+	},
+	"readiness": {
+		"title": "Preparazione",
+		"allSubjects": "Tutte le materie"
+	},
+	"week": {
+		"title": "Questa settimana",
+		"summary": "{count} degli ultimi 7 giorni",
+		"run": "{count, plural, one {# giorno} other {# giorni}} di fila",
+		"lessons": "Lezioni",
+		"lessonsValue": "{done} di {total}",
+		"allProgress": "Tutti i progressi"
 	},
 	"firstVisit": {
 		"eyebrow": "PER COMINCIARE",
 		"title": "Parti dalla prima lezione",
 		"description": "In {minutes, plural, one {# minuto} other {# minuti}} scopri quale categoria ti serve, dove iscriverti, cosa portare e com'è fatto l'esame orale.",
 		"start": "Inizia con la prima lezione",
-		"chooseLevel": "Scegli il livello",
-		"note": "Senza registrazione. I progressi restano in questo browser."
-	},
-	"readiness": {
-		"title": "Preparazione",
-		"overall": "Totale:",
-		"practiseWeakest": "Esercitati sui punti più deboli",
-		"practiseFirst": "Esercitati prima su questo"
-	},
-	"today": {
-		"title": "OGGI",
-		"goalMet": "Obiettivo raggiunto",
-		"goalMetByLesson": "Obiettivo raggiunto: lezione completata",
-		"progress": "{answered} domande su {goal}",
-		"rule": "Un giorno vale con {goal} domande o una lezione.",
-		"thisWeek": "{count} degli ultimi 7 giorni",
-		"run": "{count, plural, one {{count} giorno} other {{count} giorni}} di fila"
-	},
-	"weakAreas": {
-		"title": "Aree deboli",
-		"empty": "Qui compaiono le aree con meno del 70% di risposte corrette, quando in quell'area hai risposto ad almeno 5 domande. Per ora non ce n'è nessuna.",
-		"stats": "{percent}% corrette su {answered} risposte"
+		"setDate": "Quando hai l'esame? Imposta la data",
+		"note": "Senza registrazione. I progressi restano in questo browser.",
+		"steps": {
+			"learn": {
+				"title": "Studia",
+				"text": "{count, plural, one {# lezione} other {# lezioni}} e un'introduzione, con le schede."
+			},
+			"practise": {
+				"title": "Esercitati",
+				"text": "Domande con spiegazione, prima le più deboli."
+			},
+			"mock": {
+				"title": "Simulazione d'esame",
+				"text": "Domande con il timer, come all'esame vero."
+			}
+		}
 	},
 	"officeNotes": {
 		"title": "Cosa raccontano le persone che hanno fatto l'esame in questo ufficio",

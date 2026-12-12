@@ -21,11 +21,11 @@ The readiness thresholds are the owner's approved starting values, to be tuned w
 
 ## Last week before the exam
 
-The card Početna shows in the last week before the exam (`ExamPlanCard`) states no exam facts, only links into screens that already exist.
+Početna changes with the days left (the tiers are in [HOME.md](./HOME.md)). The plan rows state no exam facts, only links into screens that already exist.
 
 ## Exam date and passed mark
 
-`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the chip says "Ispit je položen" whatever the date is, and the last-week plan card is hidden. With a past date and no mark, the chip reads "Ispit je bio {date} Položen?" and opens the settings sheet. The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown under the form in the settings sheet and in the reminder card on the account page; both call `setPassed`. The progress page no longer has the switch. The exam date is chosen with `ExamDateField`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
+`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the band says "Ispit položen" whatever the date is, and no plan is shown. With a past date and no mark, the band asks "Kako je prošlo?" and offers "Promijeni datum", which opens the settings sheet. The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown under the form in the settings sheet and in the reminder card on the account page; both call `setPassed`. The progress page no longer has the switch. The exam date is chosen with `ExamDateField`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
 
 ## Badges
 

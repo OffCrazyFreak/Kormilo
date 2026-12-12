@@ -1,57 +1,111 @@
 {
 	"title": "Tvoja priprema",
 	"loading": "Učitavam tvoj napredak",
-	"allLessonsDone": {
-		"eyebrow": "SVE LEKCIJE SU GOTOVE",
-		"title": "Sad je red na pitanja.",
-		"link": "Idi na vježbu"
+	"category": {
+		"name": "Kategorija {level}",
+		"change": "Promijeni"
 	},
-	"dateChip": {
-		"upcoming": "Ispit za {days, plural, one {{days} dan} few {{days} dana} other {{days} dana}}",
-		"today": "Ispit je danas",
-		"past": "Ispit je bio {date} Položen?",
-		"passed": "Ispit je položen"
+	"band": {
+		"examDay": "Ispit: {date}",
+		"pastEyebrow": "Ispit je bio {date}",
+		"pastTitle": "Kako je prošlo?",
+		"pastText": "Ako je ispit položen, označi to. Ako nije, postavi novi datum.",
+		"passedEyebrow": "Ispit položen",
+		"passedTitle": "Čestitamo!",
+		"passedText": "Lekcije i vježba ostaju ti za ponavljanje.",
+		"nextEyebrow": "Sljedeća lekcija",
+		"doneEyebrow": "Sve lekcije su gotove",
+		"doneTitle": "Sad je red na pitanja.",
+		"setDate": "Kad polažeš? Postavi datum",
+		"changeDate": "Promijeni datum",
+		"countdown": "{days, plural, =0 {Ispit je danas} =1 {Ispit je sutra} one {Još # dan} few {Još # dana} other {Još # dana}}",
+		"allLessonsDone": "Sve su lekcije gotove. Sad je red na pitanja.",
+		"lessonsLeft": "Do kraja {count, plural, one {ostaje # lekcija} few {ostaju # lekcije} other {ostaje # lekcija}}.",
+		"pace": "Uz {count, plural, one {# lekciju} few {# lekcije} other {# lekcija}} dnevno stižeš na vrijeme.",
+		"next": "Sljedeća: {title}.",
+		"nextStarted": "Sljedeća: {title}, pročitano {percent} %.",
+		"read": "Pročitano {percent} %.",
+		"soonText": "Sad se isplati vježbati najslabiji predmet i riješiti probni ispit.",
+		"restText": "Bez novih lekcija: ponovi i odmori se.",
+		"repeatText": "Sada se isplati samo ponavljanje. Nove lekcije mogu pričekati.",
+		"finalText": "Ovo je najkorisnije za posljednje dane.",
+		"doneText": "Pitanja i probni ispit te čekaju."
+	},
+	"chips": {
+		"goalMet": "Danas: cilj ispunjen",
+		"goalMetByLesson": "Danas: lekcija gotova",
+		"goalProgress": "Danas: {answered} od {goal} pitanja",
+		"run": "Zaredom {count, plural, one {# dan} few {# dana} other {# dana}}"
+	},
+	"actions": {
+		"continueLesson": "Nastavi lekciju",
+		"startLesson": "Počni lekciju",
+		"goPractise": "Idi na vježbu"
+	},
+	"examBanner": {
+		"title": "Probni ispit je u tijeku",
+		"timeUpTitle": "Vrijeme za probni ispit je isteklo",
+		"status": "Preostalo {time} · odgovoreno {answered} od {total}",
+		"statusNoTime": "Odgovoreno {answered} od {total}",
+		"resume": "Nastavi ispit",
+		"viewResult": "Pogledaj rezultat"
 	},
 	"plan": {
-		"eyebrow": "DO ISPITA",
-		"title": "{days, plural, =0 {Ispit je danas} =1 {Ispit je sutra} one {Još {days} dana do ispita} few {Još {days} dana do ispita} other {Još {days} dana do ispita}}",
-		"restHint": "Bez novih lekcija: ponovi i odmori se.",
-		"lastDaysHint": "Ovo je najkorisnije za posljednje dane.",
-		"reviewDue": "Ponovi što je na redu ({count, plural, one {{count} pitanje} few {{count} pitanja} other {{count} pitanja}})",
+		"title": "Nakon toga",
+		"reviewDue": "Ponovi {count, plural, one {# pitanje} few {# pitanja} other {# pitanja}}",
 		"weakestSubject": "Vježbaj najslabiji predmet",
 		"firstSubject": "Najprije vježbaj predmet bez rezultata",
 		"warmUp": "Deset pitanja za zagrijavanje",
+		"firstMock": "Prvi probni ispit",
 		"mockExam": "Jedan probni ispit",
+		"mockDetail": "Pitanja s mjeračem vremena",
 		"oralCards": "Usmene kartice",
-		"oralCardsDue": "Usmene kartice ({count, plural, one {{count} kartica} few {{count} kartice} other {{count} kartica}} na redu)"
+		"oralCardsDue": "{count, plural, one {# kartica} few {# kartice} other {# kartica}} na redu",
+		"lessonsLeft": "Do kraja {count, plural, one {ostaje # lekcija} few {ostaju # lekcije} other {ostaje # lekcija}}.",
+		"lessonLink": "Idi na lekciju {title}"
+	},
+	"focus": {
+		"title": "Što vježbati",
+		"overall": "Spremnost: {label}",
+		"practiseWeakest": "Vježbaj najslabije",
+		"practiseFirst": "Vježbaj ovo prvo",
+		"practiseAny": "Vježbaj deset pitanja",
+		"areasTitle": "Područja ispod 70 %",
+		"areaStats": "{percent} % točnih od {answered} odgovora"
+	},
+	"readiness": {
+		"title": "Spremnost",
+		"allSubjects": "Svi predmeti"
+	},
+	"week": {
+		"title": "Ovaj tjedan",
+		"summary": "{count} od zadnjih 7 dana",
+		"run": "zaredom {count, plural, one {# dan} few {# dana} other {# dana}}",
+		"lessons": "Lekcije",
+		"lessonsValue": "{done} od {total}",
+		"allProgress": "Sav napredak"
 	},
 	"firstVisit": {
 		"eyebrow": "ZA POČETAK",
 		"title": "Kreni od prve lekcije",
 		"description": "Za {minutes, plural, one {# minutu} few {# minute} other {# minuta}} saznaš koja ti kategorija treba, gdje se prijaviti, što ponijeti i kako izgleda usmeni ispit.",
 		"start": "Počni s prvom lekcijom",
-		"chooseLevel": "Odaberi razinu",
-		"note": "Bez registracije. Napredak ostaje u ovom pregledniku."
-	},
-	"readiness": {
-		"title": "Spremnost",
-		"overall": "Ukupno:",
-		"practiseWeakest": "Vježbaj najslabije",
-		"practiseFirst": "Vježbaj ovo prvo"
-	},
-	"today": {
-		"title": "DANAS",
-		"goalMet": "Cilj ispunjen",
-		"goalMetByLesson": "Cilj ispunjen: lekcija gotova",
-		"progress": "{answered} od {goal} pitanja",
-		"rule": "Dan se broji s {goal} pitanja ili jednom lekcijom.",
-		"thisWeek": "{count} od zadnjih 7 dana",
-		"run": "Zaredom {count, plural, one {{count} dan} few {{count} dana} other {{count} dana}}"
-	},
-	"weakAreas": {
-		"title": "Slaba područja",
-		"empty": "Ovdje se pojave područja ispod 70 % točnih, kad u njima odgovoriš na barem 5 pitanja. Za sada nema nijednog.",
-		"stats": "{percent} % točnih od {answered} odgovora"
+		"setDate": "Kad polažeš? Postavi datum",
+		"note": "Bez registracije. Napredak ostaje u ovom pregledniku.",
+		"steps": {
+			"learn": {
+				"title": "Uči",
+				"text": "{count, plural, one {# lekcija} few {# lekcije} other {# lekcija}} i uvod, s karticama."
+			},
+			"practise": {
+				"title": "Vježbaj",
+				"text": "Pitanja s objašnjenjem, najslabije prvo."
+			},
+			"mock": {
+				"title": "Probni ispit",
+				"text": "Pitanja s mjeračem vremena, kao na pravom."
+			}
+		}
 	},
 	"officeNotes": {
 		"title": "Što kandidati javljaju iz tog ureda",
