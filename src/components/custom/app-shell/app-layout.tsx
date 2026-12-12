@@ -1,5 +1,5 @@
 import { Outlet, useMatches } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import AppSidebar from "@/components/custom/app-shell/app-sidebar";
 import AppTopBar from "@/components/custom/app-shell/app-top-bar";
 import BottomNav from "@/components/custom/app-shell/bottom-nav";
@@ -13,6 +13,7 @@ import WindowScrollFade from "@/components/custom/scroll-fade/window-scroll-fade
 import SearchHost from "@/components/custom/search/search-host";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
+import bottomBarHeight from "@/lib/bottom-bar-height";
 import ProgressProvider from "@/lib/progress/progress-provider";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +33,15 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 	});
 
 	const search = useAppSearch();
+
+	// A toast at the bottom, where the search box puts it, has to clear the tab bar and the install banner, whose height varies.
+	const [barHeight, setBarHeight] = useState(0);
+
+	useEffect(() => {
+		if (search.isOpen) {
+			setBarHeight(bottomBarHeight());
+		}
+	}, [search.isOpen]);
 
 	return (
 		<ProgressProvider>
@@ -62,7 +72,12 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 				{search.isOpen && <SearchHost onOpenChange={search.setIsOpen} />}
 
 				{/* Toasts are drawn over dialogs at the top of the screen, where the search box is, so they move to the bottom while it is open. */}
-				<Toaster position={search.isOpen ? "bottom-center" : "top-center"} />
+				<Toaster
+					position={search.isOpen ? "bottom-center" : "top-center"}
+					// Sonner's own gaps are 24 px, and 16 px below 600 px wide.
+					offset={{ bottom: barHeight + 24 }}
+					mobileOffset={{ bottom: barHeight + 16 }}
+				/>
 				<LanguageSuggestion />
 			</SidebarProvider>
 
