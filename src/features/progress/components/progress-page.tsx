@@ -3,6 +3,7 @@ import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import useReadinessVerdict from "@/components/custom/readiness/use-readiness-verdict";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import BadgesSection from "@/features/progress/components/badges-section";
 import ExamSection from "@/features/progress/components/exam-section";
 import ProgressSkeleton from "@/features/progress/components/progress-skeleton";
@@ -40,10 +41,7 @@ export default function ProgressPage() {
 	const measured = measuredAttempts(progress.attempts);
 	const today = toStudyDay(new Date());
 
-	// The intro lesson is counted apart ("78 + uvod"), as on the learn page.
-	const lessons = courseLessonOrder(course, level, { firstAidExempt }).filter(
-		(lesson) => lesson.slug !== course.introLessonSlug,
-	);
+	const lessons = courseLessonOrder(course, level, { firstAidExempt });
 
 	const standing = readiness(groups, progress.attempts);
 	const verdict = useReadinessVerdict(standing);
@@ -58,7 +56,7 @@ export default function ProgressPage() {
 
 			{!ready ? (
 				<>
-					<p className="mt-1 min-h-6" />
+					<Skeleton className="mt-2 h-5 w-3/4" />
 					<ProgressSkeleton />
 				</>
 			) : (
@@ -92,7 +90,7 @@ export default function ProgressPage() {
 						</section>
 					) : (
 						<div className="mt-8 lg:grid lg:grid-cols-2 lg:items-start">
-							<div className="lg:sticky lg:top-6 lg:pr-8">
+							<div className="lg:sticky lg:top-6 lg:max-h-[calc(100svh-3rem)] lg:overflow-y-auto lg:pr-8">
 								<ReadinessSection
 									readiness={standing}
 									questionTotals={Object.fromEntries(
@@ -131,17 +129,17 @@ export default function ProgressPage() {
 						</div>
 					)}
 
+					{viewer.status === "anonymous" && (
+						<div className="mt-8">
+							<SignInStrip />
+						</div>
+					)}
+
 					{!isNewLearner && (
 						<div className="mt-8 border-t border-border pt-8">
 							<BadgesSection
 								context={createBadgeContext(progress, course, level)}
 							/>
-						</div>
-					)}
-
-					{viewer.status === "anonymous" && (
-						<div className="mt-8">
-							<SignInStrip />
 						</div>
 					)}
 				</div>

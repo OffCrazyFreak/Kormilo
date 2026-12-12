@@ -14,12 +14,14 @@
 	"weakest": "La più debole.",
 	"startHere": "Inizia da qui.",
 	"seen": "Viste {seen} domande su {total} · {percent}%",
-	"needMore": "Per «Ci sei» ti mancano ancora {count, plural, one {# domanda vista} other {# domande viste}}.",
+	"needMore": "Per «Ci sei» ti servono ancora {count, plural, one {# domanda diversa} other {# domande diverse}}.",
 	"verdict": {
 		"ready": "Ci sei in tutte le materie.",
 		"gaps": "{count, plural, one {Manca # materia} other {Mancano # materie}} a «Ci sei». La più debole: {subject}.",
 		"startHere": "Per {subject} non abbiamo ancora abbastanza risposte. Parti da lì.",
 		"single": "Per «Ci sei» servono almeno {accuracy}% di risposte corrette e {coverage}% di domande viste.",
 		"measuring": "Rispondi ad altre domande e ti mostriamo la preparazione per materia."
-	}
+	},
+	"practiseCue": "Esercitati con 10 domande nella materia:",
+	"answersOf": "{answered} risposte su {min}"
 }

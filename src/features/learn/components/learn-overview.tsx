@@ -36,7 +36,9 @@ export default function LearnOverview() {
 				firstAidExempt,
 			).length,
 	);
-	const lessonCount = lessonCounts.reduce((sum, count) => sum + count, 0);
+	// The intro lesson counts too, so /ucenje, /napredak and the "Sve lekcije" badge show the same total.
+	const lessonCount =
+		lessonCounts.reduce((sum, count) => sum + count, 0) + (intro ? 1 : 0);
 	const areaCount = lessonCounts.filter((count) => count > 0).length;
 
 	return (

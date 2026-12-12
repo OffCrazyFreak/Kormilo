@@ -17,7 +17,7 @@
 		"answers": "Antworten",
 		"lessonsDone": "Lektionen fertig",
 		"percent": "{value} %",
-		"lessonsValue": "{done} von {total} + Einführung"
+		"lessonsValue": "{done} von {total}"
 	},
 	"studyDays": {
 		"title": "Lerntage",
