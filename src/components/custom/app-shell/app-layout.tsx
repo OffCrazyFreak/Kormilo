@@ -11,6 +11,7 @@ import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
 import WindowScrollFade from "@/components/custom/scroll-fade/window-scroll-fade";
 import type { ISearchDialogProps } from "@/components/custom/search/search-dialog";
+import SearchLoading from "@/components/custom/search/search-loading";
 import SearchUnavailable from "@/components/custom/search/search-unavailable";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
@@ -18,11 +19,18 @@ import ProgressProvider from "@/lib/progress/progress-provider";
 import { cn } from "@/lib/utils";
 
 // The search box is its own chunk, loaded the first time someone opens it.
-const SearchDialog = lazy<ComponentType<ISearchDialogProps>>(() =>
-	import("@/components/custom/search/search-dialog").catch(() => ({
-		default: SearchUnavailable,
-	})),
-);
+function createSearchDialog() {
+	return lazy<ComponentType<ISearchDialogProps>>(() =>
+		import("@/components/custom/search/search-dialog").catch(() => {
+			// `lazy` keeps the first result for good, so the next open gets a fresh one and tries the download again.
+			SearchDialog = createSearchDialog();
+
+			return { default: SearchUnavailable };
+		}),
+	);
+}
+
+let SearchDialog = createSearchDialog();
 
 interface IAppLayoutProps {
 	/** Invisible workers that need the progress store, such as the account sync the route mounts. */
@@ -67,14 +75,14 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 				{!immersive && <InstallBanner aboveTabBar />}
 				<AppUpdatePrompt />
 
-				<Suspense fallback={null}>
+				<Suspense fallback={<SearchLoading onOpenChange={search.setIsOpen} />}>
 					{search.isOpen && (
 						<SearchDialog open onOpenChange={search.setIsOpen} />
 					)}
 				</Suspense>
 
-				{/* Toasts are drawn over dialogs at the top of the screen, where the search box is. */}
-				<Toaster style={search.isOpen ? { visibility: "hidden" } : undefined} />
+				{/* Toasts are drawn over dialogs at the top of the screen, where the search box is, so they move to the bottom while it is open. */}
+				<Toaster position={search.isOpen ? "bottom-center" : "top-center"} />
 				<LanguageSuggestion />
 			</SidebarProvider>
 
