@@ -45,11 +45,16 @@
 	"badgeSection": {
 		"title": "Značke",
 		"count": "{count} od {total}",
-		"description": "Svaka značka znači nešto što znaš ili što ti je uspjelo."
+		"description": "Svaka značka znači nešto što znaš ili što ti je uspjelo.",
+		"earned": "Osvojeno",
+		"next": "Sljedeće",
+		"later": "Ostale značke"
 	},
 	"badgeMedal": {
 		"earnedOn": "Osvojeno {date}",
-		"notEarned": "Još nije osvojeno"
+		"notEarned": "Još nije osvojeno",
+		"count": "{current} od {goal}",
+		"percent": "{current} % od {goal} %"
 	},
 	"toast": {
 		"single": "Nova značka: {name}",

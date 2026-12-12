@@ -106,7 +106,7 @@ export default function ProgressPage() {
 					</div>
 
 					<div className="mt-8">
-						<BadgesSection earned={progress.badges} />
+						<BadgesSection context={{ progress, course, level }} />
 					</div>
 				</div>
 			)}

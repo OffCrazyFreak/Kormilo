@@ -45,11 +45,16 @@
 	"badgeSection": {
 		"title": "Abzeichen",
 		"count": "{count} von {total}",
-		"description": "Jedes Abzeichen steht für etwas, das du weißt oder geschafft hast."
+		"description": "Jedes Abzeichen steht für etwas, das du weißt oder geschafft hast.",
+		"earned": "Erhalten",
+		"next": "Als Nächstes",
+		"later": "Weitere Abzeichen"
 	},
 	"badgeMedal": {
 		"earnedOn": "Erhalten am {date}",
-		"notEarned": "Noch nicht erhalten"
+		"notEarned": "Noch nicht erhalten",
+		"count": "{current} von {goal}",
+		"percent": "{current} % von {goal} %"
 	},
 	"toast": {
 		"single": "Neues Abzeichen: {name}",

@@ -45,11 +45,16 @@
 	"badgeSection": {
 		"title": "Badges",
 		"count": "{count} of {total}",
-		"description": "Each badge means something you know or something you achieved."
+		"description": "Each badge means something you know or something you achieved.",
+		"earned": "Earned",
+		"next": "Next up",
+		"later": "Other badges"
 	},
 	"badgeMedal": {
 		"earnedOn": "Earned {date}",
-		"notEarned": "Not earned yet"
+		"notEarned": "Not earned yet",
+		"count": "{current} of {goal}",
+		"percent": "{current}% of {goal}%"
 	},
 	"toast": {
 		"single": "New badge: {name}",
