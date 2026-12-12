@@ -30,7 +30,7 @@ A running practice set and an oral card session are saved in the tab's session s
 
 ## Oral cards
 
-The 116 study cards (41 from pages 1 to 5 of the owner's document and 75 from the lists on pages 6 to 8) are grouped by the exam subject of their area; an A learner sees only common and A cards. The model answers of the first 41 come from the document, some of them corrected since the import, and we wrote the other 75. No card shows where it came from. "Znam" and "Ne znam" move a card between the three Leitner boxes. Card grades do not count towards the study day.
+The 116 study cards (41 from pages 1 to 5 of the owner's document and 75 from the lists on pages 6 to 8) are grouped by the exam subject of their area; an A learner sees only common and A cards. We wrote every model answer from our lessons and the rules in force; none is copied from the document. No card shows where it came from. "Znam" and "Ne znam" move a card between the three Leitner boxes. Card grades do not count towards the study day.
 
 Every card is in exactly one part of the deck stats (`deckStats`): `unknown` (last graded "Ne znam", box 1), `due` (box 2 or 3 and the wait is over), `waiting` (box 2 or 3 inside the wait) or `fresh` (never graded), so the parts add up to the deck size. The sidebar badge, the hub and the home dashboard show `toReview`, the unknown and due cards together.
 

@@ -24,8 +24,8 @@ export type AreaSlug =
 
 type ContentSource = "original" | "qa-doc";
 
-/** Study cards come from the owner's Q&A doc: "qa-doc" has its question and answer, "qa-doc-question" has its question and our answer. */
-type StudyCardSource = "qa-doc" | "qa-doc-question";
+/** Study cards follow the topics of the owner's Q&A doc; every answer is ours. */
+type StudyCardSource = "qa-doc-question";
 
 /** Interactive visuals rendered by the learn feature; props are visual-specific and validated there. */
 export type VisualId =
