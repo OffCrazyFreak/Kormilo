@@ -22,7 +22,7 @@ export default function ReminderHereNotice({
 	}
 
 	return (
-		<div className="rounded-2xl border border-border p-4">
+		<div className="py-3">
 			<p className="text-[0.95rem] leading-relaxed text-muted-foreground">
 				{t("notHere")}
 			</p>
@@ -31,7 +31,7 @@ export default function ReminderHereNotice({
 				variant="outline"
 				disabled={disabled}
 				onClick={onEnableHere}
-				className="mt-3 h-12 w-full rounded-full text-[0.98rem] font-semibold sm:w-auto sm:px-6"
+				className="mt-3 h-11 rounded-full px-4 font-semibold"
 			>
 				{t("enableHere")}
 			</Button>

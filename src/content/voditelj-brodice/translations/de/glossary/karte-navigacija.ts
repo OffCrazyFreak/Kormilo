@@ -119,8 +119,7 @@ const terms: IGlossaryTerm[] = [
 		id: "hrid",
 		area: "karte-navigacija",
 		term: "Klippe",
-		definition:
-			"Ein Fels, der aus dem Meer ragt. Auf kroatischen Karten mit Hr bezeichnet, aber keine Grundart.",
+		definition: "Ein Fels, der aus dem Meer ragt. Keine Grundart.",
 		lesson: "pomorska-karta",
 	},
 	{

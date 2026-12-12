@@ -16,7 +16,7 @@
 	"steps": {
 		"join": {
 			"title": "Verbinde zwei Punkte",
-			"text": "Zieh die Kurslinie vom Startpunkt {from} zum Zielpunkt {to}. Der Pfeil zeigt, wohin du fährst."
+			"text": "Die Kurslinie führt vom Startpunkt {from} zum Zielpunkt {to}. Der Pfeil zeigt, wohin du fährst."
 		},
 		"first": {
 			"title": "Das erste Dreieck an die Linie",

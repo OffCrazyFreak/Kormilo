@@ -119,7 +119,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Koji su radni kanali za radio-telefoniju?",
 		answer:
-			"Kanali su 1 do 28 i 60 do 88, a kanal 70 je samo DSC.\nKanal 16 (156,8 MHz): pogibelj, sigurnost i pozivanje, obalne postaje ga slušaju neprekidno.\nLučka kapetanija 10, marine 17 (snaga do 1 W), lučke uprave 09, peljari 12.\nRadni kanal dogovoriš pozivom na 16, a poziv na 16 smije trajati najviše jednu minutu.",
+			"Kanali su 1 do 26 i 60 do 88, a kanal 70 je samo DSC.\nKanal 16 (156,8 MHz): pogibelj, sigurnost i pozivanje, obalne postaje ga slušaju neprekidno.\nLučka kapetanija 10, marine 17 (snaga do 1 W), lučke uprave 09, peljari 12.\nRadni kanal dogovoriš pozivom na 16, a poziv na 16 smije trajati najviše jednu minutu.",
 		ref: "Usmeni 11",
 		source: "qa-doc-question",
 	},

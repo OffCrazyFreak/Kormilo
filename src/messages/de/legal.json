@@ -138,7 +138,7 @@
 			"deletion": {
 				"title": "Konto löschen",
 				"blocks": {
-					"intro": "Nach der Anmeldung löschst du dein Konto auf der Seite <account>Konto</account> mit der Schaltfläche \"Konto löschen\". Das Löschen bewirkt sofort Folgendes:",
+					"intro": "Nach der Anmeldung löschst du dein Konto auf der Seite <account>Einstellungen</account> mit der Schaltfläche \"Konto löschen\". Das Löschen bewirkt sofort Folgendes:",
 					"list": {
 						"unlinksGoogle": "Es entfernt die Verbindung zu Google: die ID deines Google-Kontos und die Anmeldetoken (Access-, Refresh- und ID-Token)",
 						"removesSessions": "Es löscht alle Sitzungen, sodass du auf allen Geräten abgemeldet wirst, sowie noch ausstehende Bestätigungsanfragen",
@@ -163,7 +163,7 @@
 					"list": {
 						"access": "Auskunft über die Daten, die wir über dich haben, und eine Kopie davon",
 						"rectification": "Berichtigung unrichtiger Daten",
-						"erasure": "Löschung deiner Daten (dein Konto kannst du auch auf der Seite <account>Konto</account> löschen)",
+						"erasure": "Löschung deiner Daten (dein Konto kannst du auch auf der Seite <account>Einstellungen</account> löschen)",
 						"restriction": "Einschränkung der Verarbeitung",
 						"portability": "deine Kontodaten in einem maschinenlesbaren Format"
 					},
@@ -262,7 +262,7 @@
 				"blocks": {
 					"list": {
 						"optional": "Ein Konto ist freiwillig, und du eröffnest es mit der Google-Anmeldung.",
-						"delete": "Dein Konto kannst du jederzeit auf der Seite <account>Konto</account> löschen.",
+						"delete": "Dein Konto kannst du jederzeit auf der Seite <account>Einstellungen</account> löschen.",
 						"suspend": "Wir können ein Konto sperren oder löschen, das für Missbrauch oder Angriffe auf die App genutzt wird. Wenn möglich, schreiben wir vorher an die E-Mail-Adresse des Kontos."
 					}
 				}

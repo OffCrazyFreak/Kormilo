@@ -199,6 +199,7 @@
 		"transmitIndicator": "TX",
 		"squelchShort": "SQL",
 		"squelch": "Squelch",
+		"squelchValue": "razina {value} od 10",
 		"talkKey": "Tipka za govor, drži dok govoriš"
 	},
 	"controls": {

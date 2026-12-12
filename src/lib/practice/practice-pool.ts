@@ -102,23 +102,33 @@ export function modeQuestionIds(
 			return dueIds(progress.questionBoxes, today, savedIds());
 
 		case "slabo": {
-			const groups = areaGroups(course, request.level, {
-				firstAidExempt: isFirstAidExempt(progress, request.level),
-			});
-			const weak = new Set(
-				weakGroups(groups, measuredAttempts(progress.attempts)).map(
-					(group) => group.id,
-				),
-			);
+			const weak = new Set(weakAreaSlugs(course, request.level, progress));
 
 			return onlyIn(
-				groups
+				areaGroups(course, request.level, {
+					firstAidExempt: isFirstAidExempt(progress, request.level),
+				})
 					.filter((group) => weak.has(group.id))
 					.flatMap((group) => group.questionIds),
 				allowed,
 			);
 		}
 	}
+}
+
+/** The areas under the weak-answers rule, weakest first: below 70 % over the last 20 first answers, with at least 5 answers. */
+export function weakAreaSlugs(
+	course: ICourse,
+	level: ExamLevel,
+	progress: IPracticeContext["progress"],
+): AreaSlug[] {
+	const groups = areaGroups(course, level, {
+		firstAidExempt: isFirstAidExempt(progress, level),
+	});
+
+	return weakGroups(groups, measuredAttempts(progress.attempts)).map(
+		(group) => group.id as AreaSlug,
+	);
 }
 
 export interface IPracticeExclusions {

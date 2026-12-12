@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import DangerTrigger from "@/features/account/components/settings/danger-trigger";
 
 interface IDeleteAccountDialogProps {
 	pending: boolean;
@@ -32,13 +33,7 @@ export default function DeleteAccountDialog({
 	return (
 		<AlertDialog>
 			<AlertDialogTrigger asChild>
-				<Button
-					type="button"
-					variant="outline"
-					className="h-12 w-full rounded-full border-destructive/40 text-[0.98rem] font-semibold text-destructive hover:bg-destructive/10 hover:text-destructive sm:w-auto sm:px-6"
-				>
-					{t("trigger")}
-				</Button>
+				<DangerTrigger>{t("trigger")}</DangerTrigger>
 			</AlertDialogTrigger>
 
 			<AlertDialogContent className="rounded-[0.9rem] p-4">

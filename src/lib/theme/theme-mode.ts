@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 
 export const THEME_MODES = ["light", "auto", "dark"] as const;
 
-export type ThemeMode = (typeof THEME_MODES)[number];
+type ThemeMode = (typeof THEME_MODES)[number];
 
 // The inline script in the root route reads this same key before the page is drawn.
 const STORAGE_KEY = "theme";

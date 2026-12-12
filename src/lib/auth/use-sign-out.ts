@@ -31,7 +31,7 @@ async function forgetThisBrowser() {
 	}
 }
 
-/** Signs out and leaves the account page, whose guard would otherwise bounce; local progress stays in this browser. */
+/** Signs out; local progress stays in this browser. */
 export default function useSignOut() {
 	const router = useRouter();
 	const queryClient = useQueryClient();
@@ -59,11 +59,7 @@ export default function useSignOut() {
 		// The next person to use this browser must not get this learner's reminder.
 		await unsubscribeFromPush().catch(() => undefined);
 
-		if (router.state.location.pathname.startsWith("/racun")) {
-			await router.navigate({ to: "/napredak" });
-		}
-
-		// Removed only after leaving the account page, so its card does not refetch as anonymous and flash an error.
+		// Removed after the session has ended, when the reminder controls are already gone, so nothing refetches as anonymous and flashes an error.
 		for (const queryKey of REMINDER_QUERY_KEYS) {
 			queryClient.removeQueries({ queryKey });
 		}

@@ -20,7 +20,7 @@ Each language links its own manifest from the page head (`manifestHref`): `manif
 ## What the worker does
 
 - Account sync and every other server call (`/_serverFn/`, `/api/`) go straight to the network and never touch Cache Storage, so private data stays out of it.
-- Page loads try the network first (4 seconds), keep the last answer in the `pages` cache (40 entries, 7 days) and use it when the network fails. `/racun` is never kept, because its HTML carries the signed-in learner's name and email. When a new worker activates, the `pages` cache is deleted, because cached pages point at the previous build's chunks.
+- Page loads try the network first (4 seconds), keep the last answer in the `pages` cache (40 entries, 7 days) and use it when the network fails.  No page is excluded: the app's HTML is the same for everyone and the name and e-mail load on the client. When a new worker activates, the `pages` cache is deleted, because cached pages point at the previous build's chunks.
 - A page that is neither online nor cached gets the precached `/offline` document. The browser hydrates it at the real address, React reports a hydration mismatch (the markup is the offline page, the route is another) and renders the right route in the browser. Every route is in the precached bundle, so lessons, practice and the mock exam work without signal this way. The console error is expected and harmless offline; do not "fix" it by caching more documents.
 - The English, German and Italian message, area and course chunks use cache-first (`language-chunks` cache, 24 entries, 30 days), so offline works for the languages that were opened.
 - Images and fonts use stale-while-revalidate (`static` cache, 80 entries, 30 days).

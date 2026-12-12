@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { LifeBuoy, LogOut, UserRound } from "lucide-react";
+import { LifeBuoy, LogOut, SlidersHorizontal } from "lucide-react";
 import { useRef } from "react";
 import { useTranslations } from "use-intl";
 import AccountMenuThemeRow from "@/components/custom/app-shell/account-menu-theme-row";
@@ -29,7 +29,7 @@ interface IAccountMenuContentProps {
 	onSupport?: () => void;
 }
 
-/** Name, Račun, the theme row and Odjava, shared by the top bar menu and the sidebar footer. */
+/** Name, Postavke, the theme row and Odjava, shared by the top bar menu and the sidebar footer. */
 export default function AccountMenuContent({
 	user,
 	side = "bottom",
@@ -41,7 +41,7 @@ export default function AccountMenuContent({
 	const tLanguage = useTranslations("languageSwitch");
 	const tContact = useTranslations("contact");
 	const isLanding = useIsLanding();
-	// Set by the Račun link, so closing the menu does not pull focus back to its trigger after the new page took it.
+	// Set by the Postavke link, so closing the menu does not pull focus back to its trigger after the new page took it.
 	const linkChosen = useRef(false);
 
 	return (
@@ -68,12 +68,12 @@ export default function AccountMenuContent({
 
 			<DropdownMenuItem asChild className={MENU_ITEM}>
 				<Link
-					to="/racun"
+					to="/postavke"
 					onClick={() => {
 						linkChosen.current = true;
 					}}
 				>
-					<UserRound aria-hidden="true" />
+					<SlidersHorizontal aria-hidden="true" />
 					{t("account")}
 				</Link>
 			</DropdownMenuItem>

@@ -301,7 +301,7 @@ const lessons: ILesson[] = [
 						"das Fahrzeug auf der Luvseite (privjetrina), näher am Wind",
 					],
 					[
-						"du siehst nicht, von welcher Seite das andere den Wind hat",
+						"das andere ist in Luv und du siehst nicht, von welcher Seite es den Wind hat",
 						"du, wenn du den Wind von Backbord hast",
 					],
 				],

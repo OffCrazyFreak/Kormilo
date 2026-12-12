@@ -1,9 +1,8 @@
-import { CalendarDays, X } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import { useId, useState } from "react";
-import { de, enGB, hr, it } from "react-day-picker/locale";
 import { useTranslations } from "use-intl";
+import ExamDateCalendar from "@/components/custom/exam-settings/exam-date-calendar";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
 import { Label } from "@/components/ui/label";
 import {
 	Popover,
@@ -11,32 +10,12 @@ import {
 	PopoverTrigger,
 } from "@/components/ui/popover";
 import { formatStudyDay } from "@/lib/dates/format-day";
-import type { Locale } from "@/lib/i18n/locales";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import { setExamDate } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 
 interface IExamDateFieldProps {
 	className?: string;
-}
-
-const CALENDAR_LOCALES = { hr, en: enGB, de, it } satisfies Record<
-	Locale,
-	unknown
->;
-
-// The progress stores the day as YYYY-MM-DD; the calendar works with local dates.
-function parseDay(day: string): Date {
-	const [year = 0, month = 1, dayOfMonth = 1] = day.split("-").map(Number);
-
-	return new Date(year, month - 1, dayOfMonth);
-}
-
-function toDay(date: Date): string {
-	const month = String(date.getMonth() + 1).padStart(2, "0");
-	const dayOfMonth = String(date.getDate()).padStart(2, "0");
-
-	return `${date.getFullYear()}-${month}-${dayOfMonth}`;
 }
 
 /** The optional exam date, which only drives the countdown on the home page. */
@@ -85,29 +64,7 @@ export default function ExamDateField({ className }: IExamDateFieldProps) {
 				</PopoverTrigger>
 
 				<PopoverContent className="w-auto p-0" align="start">
-					<Calendar
-						mode="single"
-						required
-						weekStartsOn={1}
-						locale={CALENDAR_LOCALES[locale]}
-						selected={day ? parseDay(day) : undefined}
-						defaultMonth={day ? parseDay(day) : undefined}
-						onSelect={(date) => saveDay(toDay(date))}
-					/>
-
-					{day && (
-						<div className="border-t border-border p-2">
-							<Button
-								type="button"
-								variant="ghost"
-								onClick={() => saveDay(null)}
-								className="h-10 w-full rounded-lg"
-							>
-								<X className="size-4" aria-hidden="true" />
-								{t("clear")}
-							</Button>
-						</div>
-					)}
+					<ExamDateCalendar day={day} onChange={saveDay} />
 				</PopoverContent>
 			</Popover>
 		</div>

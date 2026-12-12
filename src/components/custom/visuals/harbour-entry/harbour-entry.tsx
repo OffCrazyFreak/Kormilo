@@ -128,7 +128,9 @@ export default function HarbourEntry({
 							{t(`scenarios.${current.id}.rule`)}
 						</p>
 					</StatusBox>
-					<HarbourRules />
+					<HarbourRules
+						sizeApplies={current.vessels.some((vessel) => vessel.large)}
+					/>
 				</div>
 			</div>
 		</div>

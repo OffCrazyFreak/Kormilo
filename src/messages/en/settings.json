@@ -1,0 +1,46 @@
+{
+	"title": "Settings",
+	"sections": "Groups of settings",
+	"preparation": {
+		"title": "Preparation",
+		"syncedHint": "Syncs with your account",
+		"localHint": "Saved in this browser",
+		"examDateHint": "We count the days and plan up to the exam."
+	},
+	"category": {
+		"choose": "Choose"
+	},
+	"appearance": {
+		"title": "Appearance and language",
+		"hint": "This device only",
+		"theme": "Theme"
+	},
+	"notifications": {
+		"title": "Notifications",
+		"locked": "You need an account for the notification to reach you when the app is closed.",
+		"signIn": "Sign in",
+		"install": {
+			"title": "Install the app",
+			"description": "On iPhone, reminders only work once Kormilo is on your home screen.",
+			"how": "How",
+			"now": "Install"
+		}
+	},
+	"account": {
+		"title": "Account",
+		"anonymousTitle": "No account",
+		"anonymousDescription": "Your progress lives only in this browser. Signing in saves it and brings it to your other devices.",
+		"clear": {
+			"title": "Delete progress from this device",
+			"description": "Deletes the progress saved in this browser. Theme and language stay.",
+			"trigger": "Delete",
+			"dialog": {
+				"title": "Delete your progress?",
+				"description": "We delete every answer, lesson, mock exam, your category and your exam date saved in this browser. This cannot be undone.",
+				"cancel": "Cancel",
+				"confirm": "Delete progress",
+				"done": "Progress deleted."
+			}
+		}
+	}
+}

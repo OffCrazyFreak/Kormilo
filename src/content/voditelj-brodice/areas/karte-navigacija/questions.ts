@@ -96,7 +96,7 @@ const questions: IQuestion[] = [
 			{ id: "a", text: "M (mulj)", correct: true },
 			{ id: "b", text: "P (pijesak)", correct: true },
 			{ id: "c", text: "K (kamen)", correct: false },
-			{ id: "d", text: "Hr (hrid)", correct: false },
+			{ id: "d", text: "Hrid (stijena)", correct: false },
 		],
 		explanation:
 			"U mulj i pijesak se sidro dobro ukopa i drži. Na kamenu i hridi sidro klizi ili zapne pa ga teško izvadiš.",

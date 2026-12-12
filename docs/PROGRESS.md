@@ -13,7 +13,7 @@ A new field with its own fallback, like `badges` and `passedAt`, parses old save
 
 ## Derived values
 
-Readiness, the answer, run and subject badges, the hint on the exam start screen, the coverage, accuracy and answer count on the progress page and the weak areas count only practice and exam attempts (`measuredAttempts`), never the `check` attempts from lesson questions (they follow the explanation and are too easy).
+Readiness, the answer, run and subject badges, the coverage, accuracy and answer count on the progress page and the weak areas count only practice and exam attempts (`measuredAttempts`), never the `check` attempts from lesson questions (they follow the explanation and are too easy). The hint on the exam start screen counts practice answers only, because it compares with the practice target. The lesson total on the progress page leaves out Lekcija 0, like the lesson list and the sidebar.
 
 For a B learner with a driving licence (`isFirstAidExempt`) the first-aid lessons' questions are left out of the subjects (`subjectGroups(course, level, { firstAidExempt })`), so readiness, the progress page and the subject badges ignore them.
 
@@ -25,7 +25,7 @@ The card Početna shows in the last week before the exam (`ExamPlanCard`) states
 
 ## Exam date and passed mark
 
-`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the chip says "Ispit je položen" whatever the date is, and the last-week plan card is hidden. With a past date and no mark, the chip reads "Ispit je bio {date} Položen?" and opens the settings sheet. The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown under the form in the settings sheet and in the reminder card on the account page, and it also sits on the progress page; all of them call `setPassed`. The exam date is chosen with `ExamDateField`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
+`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the chip says "Ispit je položen" whatever the date is, and the last-week plan card is hidden. With a past date and no mark, the chip reads "Ispit je bio {date} Položen?" and links to `/postavke#priprema`. The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown next to the exam date in the Priprema group of Postavke (only once a date is set or the exam is marked passed), and it also sits on the progress page until PR #155 removes that copy; both call `setPassed`. The exam date is chosen with `ExamDateField` in the category sheet and `ExamDateRow` in Postavke, both with `ExamDateCalendar`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
 
 ## Badges
 

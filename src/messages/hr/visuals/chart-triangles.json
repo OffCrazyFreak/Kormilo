@@ -16,7 +16,7 @@
 	"steps": {
 		"join": {
 			"title": "Spoji dvije točke",
-			"text": "Povuci crtu kursa od polazne točke {from} do dolazne točke {to}. Strelica pokazuje kamo ploviš."
+			"text": "Crta kursa ide od polazne točke {from} do dolazne točke {to}. Strelica pokazuje kamo ploviš."
 		},
 		"first": {
 			"title": "Prvi trokut na crtu",

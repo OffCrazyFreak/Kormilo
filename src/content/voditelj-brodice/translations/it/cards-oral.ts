@@ -122,7 +122,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Quali sono i canali di lavoro per la radiotelefonia?",
 		answer:
-			"I canali sono da 1 a 28 e da 60 a 88, e il canale 70 è solo DSC.\nCanale 16 (156,8 MHz): pericolo, sicurezza e chiamata; le stazioni radio costiere lo ascoltano di continuo.\nCapitaneria di porto (lučka kapetanija) 10, marine 17 (potenza fino a 1 W), autorità portuali (lučke uprave) 09, piloti (peljari) 12.\nIl canale di lavoro lo concordi con una chiamata sul 16, e una chiamata sul 16 può durare al massimo un minuto.",
+			"I canali sono da 1 a 26 e da 60 a 88, e il canale 70 è solo DSC.\nCanale 16 (156,8 MHz): pericolo, sicurezza e chiamata; le stazioni radio costiere lo ascoltano di continuo.\nCapitaneria di porto (lučka kapetanija) 10, marine 17 (potenza fino a 1 W), autorità portuali (lučke uprave) 09, piloti (peljari) 12.\nIl canale di lavoro lo concordi con una chiamata sul 16, e una chiamata sul 16 può durare al massimo un minuto.",
 		ref: "Orale 11",
 		source: "qa-doc-question",
 	},

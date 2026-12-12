@@ -287,7 +287,7 @@ const lessons: ILesson[] = [
 					],
 					["vjetar u isti bok", "ona u privjetrini (bliže vjetru)"],
 					[
-						"ne vidiš s koje strane druga prima vjetar",
+						"druga je u privjetrini i ne vidiš s koje strane prima vjetar",
 						"ti, ako vjetar primaš s lijeve strane",
 					],
 				],

@@ -582,7 +582,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Za brodice vrijedi: Pravilnik o brodicama (NN 13/20, 4.1.15 do 4.1.18) zabranjuje ispuštanje ulja, sanitarnih otpadnih voda i smeća u more na bilo kojoj udaljenosti. MARPOL Prilog V (Sredozemno more je posebno područje) dopušta samo usitnjeni otpad od hrane na 12 NM ili dalje.",
+					"Za brodice vrijedi: Pravilnik o brodicama (NN 13/20, 4.1.15, 4.1.16 i 4.1.18) zabranjuje ispuštanje ulja, sanitarnih otpadnih voda i smeća u more na bilo kojoj udaljenosti. MARPOL Prilog V (Sredozemno more je posebno područje) dopušta samo usitnjeni otpad od hrane na 12 NM ili dalje.",
 			},
 			{ type: "check", level: "B", questionId: "motoristika-033" },
 			{ type: "check", level: "B", questionId: "motoristika-035" },

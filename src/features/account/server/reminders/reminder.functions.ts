@@ -4,12 +4,14 @@ import {
 	readEndpoints,
 	readReminder,
 	saveReminder,
+	saveReminderLocale,
 } from "@/features/account/server/reminders/reminder-store.server";
 import { getVapidConfig } from "@/features/account/server/reminders/vapid.server";
 import { lookupRequestSession } from "@/features/account/server/request-session.server";
 import { requireUser } from "@/features/account/server/require-user";
 import {
 	type IReminderSettings,
+	saveReminderLocaleSchema,
 	saveReminderSchema,
 } from "@/features/account/utils/reminder-schema";
 
@@ -40,6 +42,16 @@ export const saveReminderSettings = createServerFn({ method: "POST" })
 
 			throw new Error("Spremanje nije uspjelo");
 		}
+
+		return { saved: true };
+	});
+
+export const saveReminderLanguage = createServerFn({ method: "POST" })
+	.validator(saveReminderLocaleSchema)
+	.handler(async ({ data }) => {
+		const user = await requireUser(lookupRequestSession);
+
+		await saveReminderLocale(getDb(), user.id, data.locale);
 
 		return { saved: true };
 	});

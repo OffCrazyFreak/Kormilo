@@ -45,3 +45,16 @@ export function matchesState(
 		stack.every((shape, index) => shape === target[index])
 	);
 }
+
+/** Whether more shapes can still complete the state, so "not yet" is true. */
+export function canStillMatch(
+	stack: readonly Shape[],
+	state: DayState,
+): boolean {
+	const target = DAY_STATES[state].shapes;
+
+	return (
+		stack.length < target.length &&
+		stack.every((shape, index) => shape === target[index])
+	);
+}

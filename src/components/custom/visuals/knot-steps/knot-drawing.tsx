@@ -8,7 +8,8 @@ import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 interface IKnotDrawingProps {
 	knot: KnotId;
 	step: number;
-	label: string;
+	/** Leave out when the text beside the drawing already names it, so a screen reader does not read the name twice. */
+	label?: string;
 }
 
 /** One step of a knot: the rope stretches in order, the part that moves in this step in orange. */
@@ -20,8 +21,9 @@ export default function KnotDrawing({ knot, step, label }: IKnotDrawingProps) {
 		<svg
 			viewBox="0 0 240 200"
 			className="block w-full"
-			role="img"
+			role={label ? "img" : undefined}
 			aria-label={label}
+			aria-hidden={label ? undefined : true}
 		>
 			<rect width="240" height="200" rx="16" fill={PALETTE.light} />
 			{prop === "rail" && (

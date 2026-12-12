@@ -69,11 +69,6 @@
 			"letter": "T",
 			"name": "seagrass",
 			"look": "Seagrass grows upright from the bottom."
-		},
-		"reef": {
-			"letter": "Hr",
-			"name": "rock (rocky islet)",
-			"look": "A rock sticking up from the bottom."
 		}
 	},
 	"symbolGroup": "Chart symbol",
