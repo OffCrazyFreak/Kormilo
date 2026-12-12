@@ -7,7 +7,6 @@ import ExamTopBar from "@/features/exam/components/runner/exam-top-bar";
 import QuestionGridSheet from "@/features/exam/components/runner/question-grid-sheet";
 import SubjectHeader from "@/features/exam/components/runner/subject-header";
 import SubmitDialog from "@/features/exam/components/runner/submit-dialog";
-import useExamClock from "@/features/exam/hooks/use-exam-clock";
 import {
 	blockOfIndex,
 	blockQuestions,
@@ -15,6 +14,7 @@ import {
 } from "@/features/exam/utils/exam-blocks";
 import { submitExam } from "@/features/exam/utils/submit-exam";
 import { trackExamSubmitted } from "@/features/exam/utils/track-exam-submitted";
+import useExamClock from "@/hooks/use-exam-clock";
 import useCourse from "@/lib/content/course-context";
 import {
 	setExamAnswer,

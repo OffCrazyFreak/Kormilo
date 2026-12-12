@@ -21,11 +21,11 @@ The readiness thresholds are the owner's approved starting values, to be tuned w
 
 ## Last week before the exam
 
-The card Početna shows in the last week before the exam (`ExamPlanCard`) states no exam facts, only links into screens that already exist.
+Početna changes with the days left (the tiers are in [HOME.md](./HOME.md)). The plan rows state no exam facts, only links into screens that already exist.
 
 ## Exam date and passed mark
 
-`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the chip says "Ispit je položen" whatever the date is, and the last-week plan card is hidden. With a past date and no mark, the chip reads "Ispit je bio {date} Položen?" and links to `/postavke#priprema`. The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown next to the exam date in the Priprema group of Postavke (only once a date is set or the exam is marked passed) and nowhere else; it calls `setPassed`. The progress page has no switch. The exam date is chosen with `ExamDateField` in the category sheet and `ExamDateRow` in Postavke, both with `ExamDateCalendar`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
+`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the band says "Ispit položen" whatever the date is, and no plan is shown. With a past date and no mark, the band asks "Kako je prošlo?" and links to "Postavke ispita" (`/postavke#priprema`). The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown next to the exam date in the Priprema group of Postavke (only once a date is set or the exam is marked passed) and nowhere else; it calls `setPassed`. The progress page has no switch. The exam date is chosen with `ExamDateField` in the category sheet and `ExamDateRow` in Postavke, both with `ExamDateCalendar`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
 
 ## Badges
 

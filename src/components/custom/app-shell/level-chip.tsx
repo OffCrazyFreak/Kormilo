@@ -15,10 +15,9 @@ interface ILevelChipProps {
 	className?: string;
 }
 
-/** The learner's category as one letter in a round button; it opens the category sheet. */
+/** The learner's category as one letter in a round button, B until another is chosen; it opens the category sheet. */
 export default function LevelChip({ className }: ILevelChipProps) {
-	const { progress, ready, level } = useProgress();
-	const chosen = ready && progress.targetLevel !== null;
+	const { level } = useProgress();
 	const t = useTranslations("appShell.levelChip");
 
 	return (
@@ -33,7 +32,7 @@ export default function LevelChip({ className }: ILevelChipProps) {
 								event.preventDefault();
 							}
 						}}
-						aria-label={chosen ? t("change", { level }) : t("choose")}
+						aria-label={t("change", { level })}
 						className={cn(HEADER_CIRCLE_TAP_AREA, className)}
 					>
 						<HeaderCircle>
@@ -41,22 +40,14 @@ export default function LevelChip({ className }: ILevelChipProps) {
 								aria-hidden="true"
 								className="font-mono text-[0.9rem] leading-none font-semibold"
 							>
-								{chosen ? level : "?"}
+								{level}
 							</span>
-							{!chosen && (
-								<span
-									aria-hidden="true"
-									className="absolute top-1 right-1 size-1.5 rounded-full bg-[#ffb43c]"
-								/>
-							)}
 						</HeaderCircle>
 					</button>
 				</TooltipTrigger>
 			</LevelSheet>
 
-			<TooltipContent>
-				{chosen ? t("level", { level }) : t("choose")}
-			</TooltipContent>
+			<TooltipContent>{t("level", { level })}</TooltipContent>
 		</Tooltip>
 	);
 }
