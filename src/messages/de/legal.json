@@ -9,7 +9,8 @@
 			"local": "Ohne Anmeldung bleibt dein Fortschritt in deinem Browser, und wir senden ihn nirgendwohin. Das Hosting sieht, wie bei jeder Website, bei einem Besuch deine IP-Adresse.",
 			"google": "Mit der Google-Anmeldung speichern wir deinen Namen, deine E-Mail-Adresse, dein Profilbild, die Google-Konto-ID, Anmeldetoken und deinen Fortschritt, damit du sie auf jedem Gerät siehst.",
 			"deletion": "Nach der Anmeldung löschst du dein Konto auf der Seite Konto. Beim Löschen werden die Google-ID, die Anmeldetoken und alle Sitzungen entfernt, und Name, E-Mail-Adresse und Bild werden durch anonyme Daten ersetzt.",
-			"noTracking": "Wir haben keine Werbung und keine Tracking-Cookies."
+			"noTracking": "Wir haben keine Werbung und keine Tracking-Cookies.",
+			"analytics": "Wir zählen Besuche mit PostHog, ohne Cookies und ohne jemanden zu erkennen, auch wenn du angemeldet bist."
 		},
 		"whoWeAre": {
 			"title": "Wer wir sind",
@@ -34,9 +35,21 @@
 			"sync": "Wenn du dich anmeldest, übertragen wir den Fortschritt, der schon im Browser liegt, in dein Konto, und solange du angemeldet bist, wird jede Änderung einige Sekunden später auch im Konto gespeichert. So siehst du ihn auf jedem Gerät, auf dem du dich anmeldest.",
 			"cookies": "Das Sitzungs-Cookie ist nötig, damit die Anmeldung funktioniert. Daneben steht ein zweites Cookie mit einer signierten Kopie der Sitzungsdaten (Name, E-Mail, Bildadresse, IP-Adresse, Browserart und Sitzungskennung), die höchstens 5 Minuten gilt, damit die Seite nicht jedes Mal die Datenbank fragen muss. Ein Passwort speichern wir nicht, weil es keines gibt: Die Anmeldung läuft nur über Google."
 		},
+		"analytics": {
+			"title": "Besuche zählen",
+			"intro": "Damit wir wissen, welche Lektionen und Fragen helfen und wo es hakt, zählen wir auf kormilo.eu Besuche und Schritte in der App mit PostHog. Das geschieht ohne Cookies und ohne etwas in deinem Browser zu speichern, und wir erkennen niemanden, auch nicht, wenn du angemeldet bist. Wir senden:",
+			"pages": "welche Seite du öffnest (ohne den Teil der Adresse nach dem Fragezeichen), die Sprache der Seite, den Namen der Website, von der du kommst, und ob du die installierte App nutzt",
+			"clicks": "was du anklickst und wo auf der Seite, für Klickkarten; Klicks und Text an Stellen mit deinem Namen oder deiner E-Mail-Adresse erfassen wir nicht",
+			"steps": "Schritte beim Lernen: eine abgeschlossene Lektion, ein Übungsergebnis, Start und Ergebnis einer Probeprüfung, den Beginn der Anmeldung und die Installation der App, mit der Angabe, ob du angemeldet bist (ja oder nein)",
+			"speed": "wie schnell die Seite geladen hat",
+			"server": "Der Server zählt außerdem neue Konten, Anmeldungen, gelöschte Konten und fehlgeschlagene Speicherungen des Fortschritts, ohne Verbindung zu dir oder deinem Konto.",
+			"hash": "PostHog berechnet aus IP-Adresse, Browsertyp und Tag einen Einweg-Hash, damit Besuche am selben Tag als ein Besucher zählen, und speichert die IP-Adresse nicht. Der Hash ändert sich jeden Tag, sodass er dich nicht von Tag zu Tag verfolgen kann.",
+			"optOut": "Wenn du in deinem Browser Global Privacy Control einschaltest, messen wir nichts.",
+			"legalBasis": "Rechtsgrundlage ist unser berechtigtes Interesse, die App zu verbessern (Artikel 6 Absatz 1 Buchstabe f DSGVO). Besuchsdaten werden höchstens ein Jahr aufbewahrt."
+		},
 		"retention": {
 			"title": "Warum und wie lange",
-			"purpose": "Wir verwenden die Daten nur, damit die App für dich funktioniert: damit du deinen Fortschritt, deine schwachen Themen und deine Prüfungsreife siehst. Wir verkaufen sie nicht, geben sie nicht für Werbung weiter und nutzen keine Analysedienste von Drittanbietern.",
+			"purpose": "Wir verwenden die Daten nur, damit die App für dich funktioniert: damit du deinen Fortschritt, deine schwachen Themen und deine Prüfungsreife siehst. Wir verkaufen sie nicht und geben sie nicht für Werbung weiter. Besuche zählen wir so, wie es im Abschnitt \"Besuche zählen\" steht.",
 			"legalBasis": "Daten, die zu einem Konto gehören, werden aufbewahrt, solange du das Konto hast. Rechtsgrundlage ist die Leistung, die du bei der Anmeldung anfragst (Artikel 6 Absatz 1 Buchstabe b der Datenschutz-Grundverordnung, DSGVO)."
 		},
 		"processors": {
@@ -44,9 +57,10 @@
 			"google": "Google, für die Anmeldung (von dort erhalten wir Name, E-Mail, Bild und ID)",
 			"netlify": "Netlify, das Hosting, auf dem die App läuft",
 			"database": "der Anbieter der Datenbank, in der der Fortschritt zum Konto gespeichert wird",
+			"posthog": "PostHog, zum Zählen von Besuchen (die Daten liegen auf Servern in der Europäischen Union)",
 			"sentry": "Sentry, für Fehlerberichte (wenn etwas kaputtgeht, werden die Seitenadresse, die Art des Browsers und die technischen Details des Fehlers gesendet, ohne deine IP-Adresse und Kontodaten)",
 			"hostingLogs": "Das Hosting sieht bei jedem Besuch deine IP-Adresse und kann kurz technische Protokolle für die Sicherheit und den Betrieb des Servers aufbewahren, auch wenn du nicht angemeldet bist.",
-			"outsideEu": "Google, Netlify und Sentry sind Unternehmen aus den USA, daher können die Daten, die sie verarbeiten, auch außerhalb der Europäischen Union verarbeitet werden."
+			"outsideEu": "Google, Netlify, Sentry und PostHog sind Unternehmen aus den USA, daher können die Daten, die sie verarbeiten, auch außerhalb der Europäischen Union verarbeitet werden (PostHog speichert Besuchsdaten in der EU)."
 		},
 		"deletion": {
 			"title": "Konto löschen",
