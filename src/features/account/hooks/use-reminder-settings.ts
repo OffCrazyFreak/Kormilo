@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
 import {
@@ -7,7 +7,10 @@ import {
 	saveReminderSettings,
 } from "@/features/account/server/reminders/reminder.functions";
 import { subscribeToPush } from "@/features/account/utils/push-subscription";
-import type { SaveReminderInput } from "@/features/account/utils/reminder-schema";
+import type {
+	IReminderSettings,
+	SaveReminderInput,
+} from "@/features/account/utils/reminder-schema";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import { unsubscribeFromPush } from "@/lib/pwa/push-support";
 import {
@@ -136,10 +139,11 @@ export default function useReminderSettings() {
 		}
 	}
 
+	// Read from the cache, not from the render this ran in, so a time chosen while another save was running is judged against what is saved now.
 	async function changeTimeOfDay(timeOfDay: string) {
-		const current = settings.data;
+		const current = queryClient.getQueryData<IReminderSettings>(SETTINGS_KEY);
 
-		if (!current?.enabled) {
+		if (!current?.enabled || current.timeOfDay === timeOfDay) {
 			return;
 		}
 
@@ -156,13 +160,46 @@ export default function useReminderSettings() {
 			);
 	}
 
+	// Only the newest time matters: it waits for a save in flight instead of being dropped, and every caller waits until it is saved.
+	const waitingTime = useRef<string | null>(null);
+	const draining = useRef<Promise<void> | null>(null);
+
+	async function saveWaitingTimes() {
+		while (waitingTime.current !== null) {
+			while (busyRef.current) {
+				await new Promise((resolve) => setTimeout(resolve, 50));
+			}
+
+			const next = waitingTime.current;
+
+			waitingTime.current = null;
+
+			if (next !== null) {
+				await exclusively(() => changeTimeOfDay(next));
+			}
+		}
+	}
+
+	function setTimeOfDay(timeOfDay: string): Promise<void> {
+		waitingTime.current = timeOfDay;
+		draining.current ??= saveWaitingTimes().finally(() => {
+			draining.current = null;
+		});
+
+		return draining.current;
+	}
+
+	const cancelTimeChange = useCallback(() => {
+		waitingTime.current = null;
+	}, []);
+
 	return {
 		settings: settings.data,
 		loading: settings.isPending,
 		failed: settings.isError,
 		saving: busy || save.isPending,
 		setEnabled: (enabled: boolean) => exclusively(() => changeEnabled(enabled)),
-		setTimeOfDay: (timeOfDay: string) =>
-			exclusively(() => changeTimeOfDay(timeOfDay)),
+		setTimeOfDay,
+		cancelTimeChange,
 	};
 }

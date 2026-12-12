@@ -1,7 +1,12 @@
 import "@ncdai/react-wheel-picker/style.css";
 
 import * as WheelPickerPrimitive from "@ncdai/react-wheel-picker";
-import { type ComponentProps, useEffect, useRef } from "react";
+import {
+	type ComponentProps,
+	type KeyboardEvent,
+	useEffect,
+	useRef,
+} from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -33,26 +38,81 @@ type WheelPickerProps<T extends WheelPickerValue> =
 	WheelPickerPrimitive.WheelPickerProps<T> & {
 		/** The accessible name; the package gives its focusable element no role or name. */
 		label: string;
+		/** Blocks the keyboard too; the caller blocks the pointer. */
+		disabled?: boolean;
 	};
+
+// Keys this component sent itself, so its own handler lets them through.
+const SENT_KEYS = new WeakSet<Event>();
+
+const OPPOSITE_KEY: Record<string, string | undefined> = {
+	ArrowUp: "ArrowDown",
+	ArrowDown: "ArrowUp",
+};
 
 function WheelPicker<T extends WheelPickerValue = string>({
 	classNames,
 	label,
+	disabled = false,
 	...props
 }: WheelPickerProps<T>) {
 	const boxRef = useRef<HTMLDivElement>(null);
+	const index = props.options.findIndex(
+		(option) => option.value === props.value,
+	);
+	const valueText = String(props.options[index]?.label ?? props.value ?? "");
 
-	// The package renders no ARIA, so the focusable element becomes a spinbutton whose children are presentational.
+	// The package has no ARIA props, so its focusable element (`data-rwp`, the hook its own stylesheet uses) becomes a spinbutton whose children are presentational.
 	useEffect(() => {
 		const node = boxRef.current?.querySelector("[data-rwp]");
 
 		node?.setAttribute("role", "spinbutton");
 		node?.setAttribute("aria-label", label);
-		node?.setAttribute("aria-valuetext", String(props.value ?? ""));
-	}, [label, props.value]);
+		node?.setAttribute("aria-valuemin", "0");
+		node?.setAttribute("aria-valuemax", String(props.options.length - 1));
+		node?.setAttribute("aria-valuenow", String(Math.max(index, 0)));
+		node?.setAttribute("aria-valuetext", valueText);
+		node?.toggleAttribute("aria-disabled", disabled);
+	}, [label, props.options.length, index, valueText, disabled]);
+
+	// A spinbutton grows with ArrowUp, while the package moves the wheel to the item above, so the two vertical keys are swapped.
+	function handleKeyDownCapture(event: KeyboardEvent<HTMLDivElement>) {
+		if (SENT_KEYS.has(event.nativeEvent)) {
+			return;
+		}
+
+		if (disabled && event.key !== "Tab") {
+			event.preventDefault();
+			event.stopPropagation();
+
+			return;
+		}
+
+		const opposite = OPPOSITE_KEY[event.key];
+
+		if (!opposite) {
+			return;
+		}
+
+		event.preventDefault();
+		event.stopPropagation();
+
+		const sent = new KeyboardEvent("keydown", {
+			key: opposite,
+			bubbles: true,
+			cancelable: true,
+		});
+
+		SENT_KEYS.add(sent);
+		event.target.dispatchEvent(sent);
+	}
 
 	return (
-		<div ref={boxRef} className="contents">
+		<div
+			ref={boxRef}
+			className="contents"
+			onKeyDownCapture={handleKeyDownCapture}
+		>
 			<WheelPickerPrimitive.WheelPicker
 				classNames={{
 					optionItem: cn(

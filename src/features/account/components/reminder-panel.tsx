@@ -12,6 +12,7 @@ interface IReminderPanelProps {
 	saving: boolean;
 	onEnabledChange: (enabled: boolean) => void;
 	onTimeChange: (timeOfDay: string) => Promise<void>;
+	onTimeCancel: () => void;
 }
 
 export default function ReminderPanel({
@@ -19,6 +20,7 @@ export default function ReminderPanel({
 	saving,
 	onEnabledChange,
 	onTimeChange,
+	onTimeCancel,
 }: IReminderPanelProps) {
 	const t = useTranslations("account.reminders");
 	const { progress } = useProgress();
@@ -52,6 +54,7 @@ export default function ReminderPanel({
 					saving={saving}
 					onEnableHere={() => onEnabledChange(true)}
 					onTimeChange={onTimeChange}
+					onTimeCancel={onTimeCancel}
 				/>
 			)}
 		</div>

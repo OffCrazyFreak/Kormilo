@@ -23,6 +23,7 @@ export default function ReminderForm() {
 			saving={reminder.saving}
 			onEnabledChange={(enabled) => void reminder.setEnabled(enabled)}
 			onTimeChange={reminder.setTimeOfDay}
+			onTimeCancel={reminder.cancelTimeChange}
 		/>
 	);
 }

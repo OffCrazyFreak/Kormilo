@@ -1,12 +1,15 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import { WheelPicker, WheelPickerWrapper } from "@/components/ui/wheel-picker";
+import { cn } from "@/lib/utils";
 
 interface IReminderTimeFieldProps {
 	timeOfDay: string;
 	timeZone: string;
 	disabled: boolean;
 	onChange: (timeOfDay: string) => Promise<void>;
+	// Called when the field goes away, so a change still waiting is dropped.
+	onCancel: () => void;
 }
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => pad(hour));
@@ -34,14 +37,28 @@ export default function ReminderTimeField({
 	timeZone,
 	disabled,
 	onChange,
+	onCancel,
 }: IReminderTimeFieldProps) {
 	const t = useTranslations("account.reminders");
-	// What the wheels show while they move; null shows the saved time again, which also corrects a value that was not saved.
+	// What the wheels show until the save of that time has finished; null shows the saved time, which also corrects a value that was not saved.
 	const [draft, setDraft] = useState<string | null>(null);
+	const wanted = useRef<string | null>(null);
 	const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const [hours = "00", minutes = "00"] = (draft ?? timeOfDay).split(":");
 
+	// The reminder may be switched off or the exam marked passed while a change waits, and nothing must be saved then.
+	useEffect(() => {
+		return () => {
+			if (timer.current) {
+				clearTimeout(timer.current);
+			}
+
+			onCancel();
+		};
+	}, [onCancel]);
+
 	function handleChange(next: string) {
+		wanted.current = next;
 		setDraft(next);
 
 		if (timer.current) {
@@ -52,11 +69,13 @@ export default function ReminderTimeField({
 	}
 
 	async function settle(next: string) {
-		if (next !== timeOfDay) {
-			await onChange(next);
-		}
+		await onChange(next);
 
-		setDraft(null);
+		// A newer change keeps its own draft; only the last one hands the wheels back to the saved time.
+		if (wanted.current === next) {
+			wanted.current = null;
+			setDraft(null);
+		}
 	}
 
 	return (
@@ -66,16 +85,16 @@ export default function ReminderTimeField({
 			</legend>
 
 			<WheelPickerWrapper
-				className={
-					disabled
-						? "pointer-events-none mt-2 max-w-44 opacity-60"
-						: "mt-2 max-w-44"
-				}
+				className={cn(
+					"mt-2 w-full",
+					disabled && "pointer-events-none opacity-60",
+				)}
 			>
 				<WheelPicker
 					label={t("hoursLabel")}
 					options={HOUR_OPTIONS}
 					value={hours}
+					disabled={disabled}
 					onValueChange={(value) => handleChange(`${value}:${minutes}`)}
 					infinite
 					visibleCount={12}
@@ -85,6 +104,7 @@ export default function ReminderTimeField({
 					label={t("minutesLabel")}
 					options={MINUTE_OPTIONS}
 					value={minutes}
+					disabled={disabled}
 					onValueChange={(value) => handleChange(`${hours}:${value}`)}
 					infinite
 					visibleCount={12}
