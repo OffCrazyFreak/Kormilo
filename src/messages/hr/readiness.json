@@ -12,5 +12,14 @@
 	"accuracy": "{percent} %",
 	"target": "Cilj za Spremno",
 	"weakest": "Najslabije.",
-	"startHere": "Najprije ovo."
+	"startHere": "Najprije ovo.",
+	"seen": "Viđeno {seen} od {total} pitanja · {percent} %",
+	"needMore": "Za Spremno fali ti još {count, plural, one {# viđeno pitanje} few {# viđena pitanja} other {# viđenih pitanja}}.",
+	"verdict": {
+		"ready": "Spremno si u svim predmetima.",
+		"gaps": "{count, plural, one {Još # predmet do Spremno} few {Još # predmeta do Spremno} other {Još # predmeta do Spremno}}. Najslabije: {subject}.",
+		"startHere": "Za {subject} još nemamo dovoljno odgovora. Kreni od tog predmeta.",
+		"single": "Za Spremno trebaš barem {accuracy} % točnih odgovora i {coverage} % viđenih pitanja.",
+		"measuring": "Riješi još pitanja pa ti pokazujemo spremnost po predmetima."
+	}
 }
