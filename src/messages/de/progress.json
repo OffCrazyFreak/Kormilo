@@ -45,15 +45,21 @@
 	"badgeSection": {
 		"title": "Abzeichen",
 		"count": "{count} von {total}",
-		"description": "Jedes Abzeichen steht für etwas, das du weißt oder geschafft hast."
+		"description": "Jedes Abzeichen steht für etwas, das du weißt oder geschafft hast.",
+		"earned": "Erhalten",
+		"next": "Als Nächstes",
+		"later": "Weitere Abzeichen"
 	},
 	"badgeMedal": {
 		"earnedOn": "Erhalten am {date}",
-		"notEarned": "Noch nicht erhalten"
+		"notEarned": "Noch nicht erhalten",
+		"count": "{current} von {goal}",
+		"percent": "{current} % von {goal} %"
 	},
-	"celebration": {
-		"heading": "{count, plural, =1 {Neues Abzeichen} one {# neues Abzeichen} other {# neue Abzeichen}}",
-		"dismiss": "Hinweis zum Abzeichen schließen"
+	"toast": {
+		"single": "Neues Abzeichen: {name}",
+		"several": "{count, plural, one {# neues Abzeichen} other {# neue Abzeichen}}",
+		"view": "Ansehen"
 	},
 	"badges": {
 		"uvod-gotov": {
@@ -66,11 +72,11 @@
 		},
 		"sto-pitanja": {
 			"title": "Hundert Antworten",
-			"description": "Du hast 100 Fragen beantwortet."
+			"description": "Du hast 100 verschiedene Fragen beantwortet."
 		},
 		"serija-20": {
 			"title": "Serie von 20",
-			"description": "Du hast 20 richtige erste Antworten in Folge."
+			"description": "In einer Übung hast du 20 verschiedene Fragen in Folge richtig, jede im ersten Versuch."
 		},
 		"tjedan-ucenja": {
 			"title": "Du lernst regelmäßig",
@@ -78,7 +84,7 @@
 		},
 		"svi-predmeti-80": {
 			"title": "80 % in jedem Fach",
-			"description": "In jedem Prüfungsfach hast du mindestens 80 % richtig."
+			"description": "In jedem Prüfungsfach hast du mindestens 15 verschiedene Fragen beantwortet und 80 % richtig."
 		},
 		"prvi-polozen-ispit": {
 			"title": "Erste bestandene Probeprüfung",
@@ -87,6 +93,34 @@
 		"sve-lekcije": {
 			"title": "Alle Lektionen",
 			"description": "Alle Lektionen für deine Kategorie sind fertig."
+		},
+		"prvi-put-tocno": {
+			"title": "Auf Anhieb richtig",
+			"description": "25 Fragen hast du im ersten Versuch richtig beantwortet."
+		},
+		"ispravljene-greske": {
+			"title": "Fehler korrigiert",
+			"description": "20 Fragen, die du einmal falsch hattest, sind jetzt richtig."
+		},
+		"kutija-3": {
+			"title": "Gut gefestigt",
+			"description": "30 Fragen oder Karten wurden nach einer Pause von mindestens zwei Tagen erneut richtig beantwortet."
+		},
+		"gotovo-bez-greske": {
+			"title": "Fast fehlerfrei",
+			"description": "Eine Probeprüfung ist mit mindestens 90 % richtig bestanden."
+		},
+		"dva-polozena-ispita": {
+			"title": "Zwei Prüfungen bestanden",
+			"description": "Zwei Probeprüfungen sind bestanden."
+		},
+		"ispit-polozen": {
+			"title": "Echte Prüfung bestanden",
+			"description": "Die echte Prüfung ist als bestanden markiert."
+		},
+		"subjectMaster": {
+			"title": "Meister: {subject}",
+			"description": "In {subject} hast du mindestens 85 % der letzten 20 Antworten richtig, bei mindestens 15 verschiedenen Fragen."
 		}
 	}
 }

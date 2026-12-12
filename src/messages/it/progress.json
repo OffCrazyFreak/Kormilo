@@ -45,15 +45,21 @@
 	"badgeSection": {
 		"title": "Badge",
 		"count": "{count} su {total}",
-		"description": "Ogni badge indica qualcosa che sai o che ti è riuscito."
+		"description": "Ogni badge indica qualcosa che sai o che ti è riuscito.",
+		"earned": "Ottenuti",
+		"next": "Prossimi",
+		"later": "Altri badge"
 	},
 	"badgeMedal": {
 		"earnedOn": "Ottenuto il {date}",
-		"notEarned": "Non ancora ottenuto"
+		"notEarned": "Non ancora ottenuto",
+		"count": "{current} su {goal}",
+		"percent": "{current}% su {goal}%"
 	},
-	"celebration": {
-		"heading": "{count, plural, =1 {Nuovo badge} one {# nuovo badge} other {# nuovi badge}}",
-		"dismiss": "Chiudi la notifica del badge"
+	"toast": {
+		"single": "Nuovo badge: {name}",
+		"several": "{count, plural, one {# nuovo badge} other {# nuovi badge}}",
+		"view": "Vedi"
 	},
 	"badges": {
 		"uvod-gotov": {
@@ -66,11 +72,11 @@
 		},
 		"sto-pitanja": {
 			"title": "Cento risposte",
-			"description": "Hai alle spalle 100 domande con risposta."
+			"description": "Hai risposto a 100 domande diverse."
 		},
 		"serija-20": {
 			"title": "Serie da 20",
-			"description": "Hai 20 prime risposte corrette di fila."
+			"description": "In una sessione di esercizio hai 20 domande diverse corrette di fila, ognuna al primo tentativo."
 		},
 		"tjedan-ucenja": {
 			"title": "Studi con regolarità",
@@ -78,7 +84,7 @@
 		},
 		"svi-predmeti-80": {
 			"title": "80% in ogni materia",
-			"description": "In ogni materia d'esame hai almeno l'80% di risposte corrette."
+			"description": "In ogni materia d'esame hai risposto ad almeno 15 domande diverse e hai l'80% di risposte corrette."
 		},
 		"prvi-polozen-ispit": {
 			"title": "Prima simulazione superata",
@@ -87,6 +93,34 @@
 		"sve-lekcije": {
 			"title": "Tutte le lezioni",
 			"description": "Tutte le lezioni per la tua categoria sono completate."
+		},
+		"prvi-put-tocno": {
+			"title": "Al primo colpo",
+			"description": "Hai risposto correttamente a 25 domande al primo tentativo."
+		},
+		"ispravljene-greske": {
+			"title": "Errori corretti",
+			"description": "20 domande che avevi sbagliato ora sono corrette."
+		},
+		"kutija-3": {
+			"title": "Ben consolidato",
+			"description": "30 domande o schede hanno avuto di nuovo la risposta giusta dopo una pausa di almeno due giorni."
+		},
+		"gotovo-bez-greske": {
+			"title": "Quasi senza errori",
+			"description": "Una simulazione d'esame è superata con almeno il 90% di risposte corrette."
+		},
+		"dva-polozena-ispita": {
+			"title": "Due esami superati",
+			"description": "Due simulazioni d'esame sono superate."
+		},
+		"ispit-polozen": {
+			"title": "Esame vero superato",
+			"description": "L'esame vero è segnato come superato."
+		},
+		"subjectMaster": {
+			"title": "Esperto: {subject}",
+			"description": "In {subject} hai almeno l'85% di risposte corrette sulle ultime 20, con almeno 15 domande diverse."
 		}
 	}
 }

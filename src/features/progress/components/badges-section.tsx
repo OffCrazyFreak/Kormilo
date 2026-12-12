@@ -1,15 +1,42 @@
 import { useTranslations } from "use-intl";
-import BadgeMedal from "@/features/progress/components/badge-medal";
-import { BADGES, type BadgeId } from "@/features/progress/constants/badges";
+import BadgeGroup from "@/features/progress/components/badge-group";
+import { BADGES, isVisibleBadge } from "@/features/progress/constants/badges";
+import type { IBadgeContext } from "@/features/progress/utils/badge-types";
 
 interface IBadgesSectionProps {
-	earned: Record<string, number>;
-	fresh: readonly BadgeId[];
+	context: IBadgeContext;
 }
 
-export default function BadgesSection({ earned, fresh }: IBadgesSectionProps) {
+// How many locked badges get a full card as "Sljedeće"; the rest are listed smaller below.
+const NEXT_COUNT = 3;
+
+export default function BadgesSection({ context }: IBadgesSectionProps) {
 	const t = useTranslations("progress.badgeSection");
-	const count = BADGES.filter((badge) => earned[badge.id] !== undefined).length;
+	const earnedAt = context.progress.badges;
+
+	const visible = BADGES.filter((badge) =>
+		isVisibleBadge(badge, context.level, earnedAt[badge.id] !== undefined),
+	).map((badge) => ({
+		badge,
+		earnedAt: earnedAt[badge.id],
+		progress: badge.progress(context),
+	}));
+
+	const earned = visible
+		.filter((entry) => entry.earnedAt !== undefined)
+		.sort((first, second) => (second.earnedAt ?? 0) - (first.earnedAt ?? 0));
+
+	// Closest to its goal first; the sort is stable, so equal progress keeps the list order.
+	const locked = visible
+		.filter((entry) => entry.earnedAt === undefined)
+		.sort(
+			(first, second) =>
+				second.progress.current / second.progress.goal -
+				first.progress.current / first.progress.goal,
+		);
+
+	const next = locked.slice(0, NEXT_COUNT);
+	const rest = locked.slice(NEXT_COUNT);
 
 	return (
 		<section aria-labelledby="badges-title">
@@ -18,23 +45,16 @@ export default function BadgesSection({ earned, fresh }: IBadgesSectionProps) {
 					{t("title")}
 				</h2>
 				<span className="text-[0.85rem] text-muted-foreground">
-					{t("count", { count, total: BADGES.length })}
+					{t("count", { count: earned.length, total: visible.length })}
 				</span>
 			</div>
 			<p className="mt-1 text-[0.9rem] text-muted-foreground">
 				{t("description")}
 			</p>
 
-			<ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-				{BADGES.map((badge) => (
-					<BadgeMedal
-						key={badge.id}
-						badge={badge}
-						earnedAt={earned[badge.id]}
-						fresh={fresh.includes(badge.id)}
-					/>
-				))}
-			</ul>
+			<BadgeGroup title={t("earned")} entries={earned} />
+			<BadgeGroup title={t("next")} entries={next} />
+			<BadgeGroup title={t("later")} entries={rest} compact />
 		</section>
 	);
 }

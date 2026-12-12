@@ -13,9 +13,9 @@ A new field with its own fallback, like `badges` and `passedAt`, parses old save
 
 ## Derived values
 
-Readiness, the "80 % u svakom predmetu", "Sto odgovora" and correct-run badges, the hint on the exam start screen, the coverage, accuracy and answer count on the progress page and the weak areas count only practice and exam attempts (`measuredAttempts`), never the `check` attempts from lesson questions (they follow the explanation and are too easy).
+Readiness, the answer, run and subject badges, the hint on the exam start screen, the coverage, accuracy and answer count on the progress page and the weak areas count only practice and exam attempts (`measuredAttempts`), never the `check` attempts from lesson questions (they follow the explanation and are too easy).
 
-For a B learner with a driving licence (`isFirstAidExempt`) the first-aid lessons' questions are left out of the subjects (`subjectGroups(course, level, { firstAidExempt })`), so readiness, the progress page and the "80 % u svakom predmetu" badge ignore them.
+For a B learner with a driving licence (`isFirstAidExempt`) the first-aid lessons' questions are left out of the subjects (`subjectGroups(course, level, { firstAidExempt })`), so readiness, the progress page and the subject badges ignore them.
 
 The readiness thresholds are the owner's approved starting values, to be tuned with real data; the terms page says that readiness is an estimate, not a guarantee. They live in `src/lib/progress/readiness.ts`, per subject: accuracy is the share correct over the last 20 first answers. "Spremno" needs 85 % accuracy and 80 % coverage, "Na dobrom putu" 70 % accuracy, below that is "Za početak", and under 10 measured answers in the subject gives "Premalo podataka". The overall label is the weakest measured subject, because the real pass rule is per subject, but "Spremno" overall also needs every subject of the learner's level to be measured (at least 10 answers each); while one is not, a result that would be "Spremno" shows "Na dobrom putu" (`overallLabel`). A failing measured subject still shows its own lower label. While the label is held back, the mark, the button and the exam plan row point at the first unmeasured subject in course order and say "Najprije ovo", "Vježbaj ovo prvo" and "Najprije vježbaj predmet bez rezultata" instead of "Najslabije", "Vježbaj najslabije" and "Vježbaj najslabiji predmet", and a subject that is itself "Spremno" never carries the mark. The explainer takes the 10 from `MIN_ANSWERS`.
 
@@ -29,8 +29,38 @@ The card Početna shows in the last week before the exam (`ExamPlanCard`) states
 
 ## Badges
 
-All badges are tied to competence (UX research section 7). There are no time-spent or login badges and no leaderboards.
+All badges are tied to competence (UX research section 7). There are no time-spent or login badges and no leaderboards. A badge id is stored in `progress.badges` and in the `user_badge` table, so never rename one; `BADGE_IDS` (`src/lib/progress/badge-ids.ts`) lists them all and the sync accepts only these ([SYNC.md](./SYNC.md)).
 
-Badges are awarded only on the progress page, on each visit (`useBadgeAwards`), which stores them with `awardBadges` and celebrates them once with a banner and a ring around the new medal; with `prefers-reduced-motion` the ring is not rendered at all and the banner appears without animation.
+Each rule in `src/features/progress/utils/` returns `{ current, goal, unit }`, and a badge is earned when `current` reaches `goal`. The same value drives the bar and the "37 od 100" label on a locked badge. `BADGES` (`src/features/progress/constants/badges.ts`) lists them with their icon; the text is under `progress.badges.<id>` (the five subject badges and the one for A share `progress.badges.subjectMaster` and name their subject).
 
-The thresholds are in `src/features/progress/utils/badge-rules.ts`: "Sto odgovora" is 100 measured answers, "Serija od 20" is 20 correct first answers in a row, "Učiš redovito" is 7 study days within 14, and "80 % u svakom predmetu" is 80 % accuracy with at least 10 answers in every subject.
+### Timing
+
+`BadgeAwarder` sits in the app layout (next to the account sync) and `useBadgeAwards` checks every rule after each change to the progress store, on any screen; a check takes about 9 ms on a store of 4000 attempts (measured in Node), and the attempts are sorted and grouped once per check (`createBadgeContext`) and shared by the rules. Exam answers become attempts only when the exam is handed in, so an exam's badges arrive at the result screen, never during the exam.
+
+A badge is stored with the time of the newest recorded activity (`lastActivityAt`, capped at now). For a badge earned just now that is the finishing event itself; for one found later, such as after the account sync pulled history from another device or one earned before badges were awarded everywhere, it is the best known time. The notice (Sonner, 8 seconds, paused while hovered or focused) names one new badge or counts several, with a "Pogledaj" button to `/napredak`. It shows only when the newest activity is under 10 seconds old, or on the first check of a visit that finds progress in the store; badges a sync pull unlocks later are stored silently with their honest time. The first check waits for a store with progress, because hydration can show the empty store for one render. Only ids that were new inside the store write are announced, so a second tab never repeats a notice. Storing is idempotent (`awardBadges` ignores a held id) and a badge is never taken back. Sonner's stylesheet sets `transition: none` and `animation: none` under `prefers-reduced-motion`.
+
+### Rules
+
+| Id | Title | Rule |
+| --- | --- | --- |
+| `uvod-gotov` | Uvod gotov | Lesson "Kako do dozvole" is done |
+| `prvo-podrucje` | Prvo područje | Every lesson of one area is done (first-aid lessons dropped for a licence holder) |
+| `sve-lekcije` | Sve lekcije | Every lesson of the learner's category is done, same exemption; needs at least one lesson |
+| `sto-pitanja` | Sto odgovora | 100 different questions answered in practice or exams (lesson checks excluded) |
+| `prvi-put-tocno` | Iz prvog pokušaja | 25 questions whose very first answer was right |
+| `ispravljene-greske` | Ispravljene greške | 20 questions answered wrong once and right later in another set |
+| `serija-20` | Serija od 20 | 20 different questions right in a row, first try, inside one practice set |
+| `tjedan-ucenja` | Učiš redovito | 7 study days inside any 14 (no consecutive run, no login needed) |
+| `kutija-3` | Dobro uvježbano | 30 questions of the learner's category or oral cards in the last Leitner box (right again after at least 2 days); lesson-check answers move boxes too |
+| `svi-predmeti-80` | 80 % u svakom predmetu | In every subject of the category: 15 different questions answered and 80 % of the last 20 first answers right |
+| `majstor-<subject>` | Majstor: predmet | In one subject: 15 different questions answered and 85 % of the last 20 first answers right; `osnove-plovidbe` for A, the five exam subjects for B; a locked one shows only for its category |
+| `prvi-polozen-ispit` | Prvi položen probni ispit | A finished mock exam is passed |
+| `dva-polozena-ispita` | Dva položena ispita | Two finished mock exams are passed |
+| `gotovo-bez-greske` | Gotovo bez greške | A passed mock exam with at least 90 % of the questions right |
+| `ispit-polozen` | Pravi ispit položen | The learner marked the real exam as passed (`passedAt`) |
+
+Counting answers uses `measuredAttempts` (practice and exam, never `check`) and, for accuracy, first answers per set (`firstAttempts`). The stored attempts are the newest 4000, so after that "first ever answer" (`prvi-put-tocno`) and "wrong once, right later" (`ispravljene-greske`) can be credited from an older attempt that was dropped.
+
+### Progress page
+
+`BadgesSection` shows earned badges (newest first), then the three locked badges closest to their goal as "Sljedeće", then the rest as smaller cards, each locked one with its plain requirement and, when it has steps, a bar and "37 od 100" (or "72 % od 85 %").

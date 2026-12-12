@@ -45,15 +45,21 @@
 	"badgeSection": {
 		"title": "Značke",
 		"count": "{count} od {total}",
-		"description": "Svaka značka znači nešto što znaš ili što ti je uspjelo."
+		"description": "Svaka značka znači nešto što znaš ili što ti je uspjelo.",
+		"earned": "Osvojeno",
+		"next": "Sljedeće",
+		"later": "Ostale značke"
 	},
 	"badgeMedal": {
 		"earnedOn": "Osvojeno {date}",
-		"notEarned": "Još nije osvojeno"
+		"notEarned": "Još nije osvojeno",
+		"count": "{current} od {goal}",
+		"percent": "{current} % od {goal} %"
 	},
-	"celebration": {
-		"heading": "{count, plural, =1 {Nova značka} one {# nova značka} few {# nove značke} other {# novih znački}}",
-		"dismiss": "Zatvori obavijest o znački"
+	"toast": {
+		"single": "Nova značka: {name}",
+		"several": "{count, plural, one {# nova značka} few {# nove značke} other {# novih znački}}",
+		"view": "Pogledaj"
 	},
 	"badges": {
 		"uvod-gotov": {
@@ -66,11 +72,11 @@
 		},
 		"sto-pitanja": {
 			"title": "Sto odgovora",
-			"description": "Iza tebe je 100 odgovorenih pitanja."
+			"description": "Iza tebe je 100 različitih odgovorenih pitanja."
 		},
 		"serija-20": {
 			"title": "Serija od 20",
-			"description": "Imaš 20 točnih prvih odgovora zaredom."
+			"description": "U jednoj vježbi imaš 20 različitih pitanja zaredom točno, svako iz prvog pokušaja."
 		},
 		"tjedan-ucenja": {
 			"title": "Učiš redovito",
@@ -78,7 +84,7 @@
 		},
 		"svi-predmeti-80": {
 			"title": "80 % u svakom predmetu",
-			"description": "U svakom ispitnom predmetu imaš barem 80 % točnih."
+			"description": "U svakom ispitnom predmetu imaš barem 15 različitih pitanja i 80 % točnih."
 		},
 		"prvi-polozen-ispit": {
 			"title": "Prvi položen probni ispit",
@@ -87,6 +93,34 @@
 		"sve-lekcije": {
 			"title": "Sve lekcije",
 			"description": "Sve lekcije za tvoju kategoriju su gotove."
+		},
+		"prvi-put-tocno": {
+			"title": "Iz prvog pokušaja",
+			"description": "25 pitanja ti je točno iz prvog pokušaja."
+		},
+		"ispravljene-greske": {
+			"title": "Ispravljene greške",
+			"description": "20 pitanja koja su ti prije bila pogrešna sada su točna."
+		},
+		"kutija-3": {
+			"title": "Dobro uvježbano",
+			"description": "30 pitanja ili kartica opet je točno nakon pauze od barem dva dana."
+		},
+		"gotovo-bez-greske": {
+			"title": "Gotovo bez greške",
+			"description": "Probni ispit je položen s najmanje 90 % točnih odgovora."
+		},
+		"dva-polozena-ispita": {
+			"title": "Dva položena ispita",
+			"description": "Dva probna ispita su položena."
+		},
+		"ispit-polozen": {
+			"title": "Pravi ispit položen",
+			"description": "Pravi ispit je označen kao položen."
+		},
+		"subjectMaster": {
+			"title": "Majstor: {subject}",
+			"description": "U predmetu {subject} imaš barem 85 % točnih u zadnjih 20 odgovora, uz barem 15 različitih pitanja."
 		}
 	}
 }
