@@ -119,7 +119,7 @@
 			"description": "L'esame vero è segnato come superato."
 		},
 		"subjectMaster": {
-			"title": "Esperto: {subject}",
+			"title": "Padronanza: {subject}",
 			"description": "In {subject} hai almeno l'85% di risposte corrette sulle ultime 20, con almeno 15 domande diverse."
 		}
 	},

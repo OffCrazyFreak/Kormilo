@@ -119,7 +119,7 @@
 			"description": "Die echte Prüfung ist als bestanden markiert."
 		},
 		"subjectMaster": {
-			"title": "Meister: {subject}",
+			"title": "Sicher in {subject}",
 			"description": "In {subject} hast du mindestens 85 % der letzten 20 Antworten richtig, bei mindestens 15 verschiedenen Fragen."
 		}
 	},

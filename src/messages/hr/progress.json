@@ -119,7 +119,7 @@
 			"description": "Pravi ispit je označen kao položen."
 		},
 		"subjectMaster": {
-			"title": "Majstor: {subject}",
+			"title": "Svladano: {subject}",
 			"description": "U predmetu {subject} imaš barem 85 % točnih u zadnjih 20 odgovora, uz barem 15 različitih pitanja."
 		}
 	},

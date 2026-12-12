@@ -119,7 +119,7 @@
 			"description": "The real exam is marked as passed."
 		},
 		"subjectMaster": {
-			"title": "Master: {subject}",
+			"title": "{subject} mastered",
 			"description": "In {subject} you have at least 85% of your last 20 answers right, with at least 15 different questions answered."
 		}
 	},
