@@ -16,8 +16,12 @@ export interface IDeckStats {
 	total: number;
 	/** Cards last graded "Ne znam" (Leitner box 1). */
 	unknown: number;
-	/** Studied cards whose Leitner wait is over. */
+	/** Cards in box 2 or 3 whose Leitner wait is over. */
 	due: number;
+	/** Cards in box 2 or 3 still inside their wait. */
+	waiting: number;
+	/** Cards to study now: the unknown and the due ones. */
+	toReview: number;
 	/** Cards never graded. */
 	fresh: number;
 }
@@ -51,16 +55,29 @@ export function deckStats(
 	boxes: Readonly<Record<string, ILeitnerEntry>>,
 	today: string,
 ): IDeckStats {
-	return {
+	const stats = {
 		total: cards.length,
-		unknown: cards.filter((card) => boxes[card.id]?.box === 1).length,
-		due: cards.filter((card) => {
-			const entry = boxes[card.id];
-
-			return entry !== undefined && isDue(entry, today);
-		}).length,
-		fresh: cards.filter((card) => boxes[card.id] === undefined).length,
+		unknown: 0,
+		due: 0,
+		waiting: 0,
+		fresh: 0,
 	};
+
+	for (const card of cards) {
+		const entry = boxes[card.id];
+
+		if (entry === undefined) {
+			stats.fresh += 1;
+		} else if (entry.box === 1) {
+			stats.unknown += 1;
+		} else if (isDue(entry, today)) {
+			stats.due += 1;
+		} else {
+			stats.waiting += 1;
+		}
+	}
+
+	return { ...stats, toReview: stats.unknown + stats.due };
 }
 
 /** Due and new cards first, then the ones still waiting; inside each part the recurring cards come first, the rest in content order. */

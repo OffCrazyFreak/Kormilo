@@ -13,11 +13,11 @@ A new field with its own fallback, like `badges` and `passedAt`, parses old save
 
 ## Derived values
 
-Readiness, the "80 % u svakom predmetu", "Sto odgovora" and correct-run badges, the hint on the exam start screen, the coverage, accuracy and answer count on the progress page and the weak areas count only practice and exam attempts (`measuredAttempts`), never the `check` attempts from lesson questions (they follow the explanation and are too easy).
+Readiness, the "80 % u svakom predmetu", "Sto odgovora" and correct-run badges, the coverage, accuracy and answer count on the progress page and the weak areas count only practice and exam attempts (`measuredAttempts`), never the `check` attempts from lesson questions (they follow the explanation and are too easy). The hint on the exam start screen counts practice answers only, because it compares with the practice target. The lesson total on the progress page leaves out Lekcija 0, like the lesson list and the sidebar.
 
 For a B learner with a driving licence (`isFirstAidExempt`) the first-aid lessons' questions are left out of the subjects (`subjectGroups(course, level, { firstAidExempt })`), so readiness, the progress page and the "80 % u svakom predmetu" badge ignore them.
 
-The readiness thresholds are the owner's approved starting values, to be tuned with real data; the terms page says that readiness is an estimate, not a guarantee. They live in `src/lib/progress/readiness.ts`, per subject: accuracy is the share correct over the last 20 first answers. "Spremno" needs 85 % accuracy and 80 % coverage, "Na dobrom putu" 70 % accuracy, below that is "Za početak", and under 10 measured answers in the subject gives "Premalo podataka". The overall label is the weakest measured subject, because the real pass rule is per subject.
+The readiness thresholds are the owner's approved starting values, to be tuned with real data; the terms page says that readiness is an estimate, not a guarantee. They live in `src/lib/progress/readiness.ts`, per subject: accuracy is the share correct over the last 20 first answers. "Spremno" needs 85 % accuracy and 80 % coverage, "Na dobrom putu" 70 % accuracy, below that is "Za početak", and under 10 measured answers in the subject gives "Premalo podataka". The overall label is the weakest measured subject, because the real pass rule is per subject, but "Spremno" overall also needs every subject of the learner's level to be measured (at least 10 answers each); while one is not, a result that would be "Spremno" shows "Na dobrom putu" (`overallLabel`). A failing measured subject still shows its own lower label. While the label is held back, the mark, the button and the exam plan row point at the first unmeasured subject in course order and say "Najprije ovo", "Vježbaj ovo prvo" and "Najprije vježbaj predmet bez rezultata" instead of "Najslabije", "Vježbaj najslabije" and "Vježbaj najslabiji predmet", and a subject that is itself "Spremno" never carries the mark. The explainer takes the 10 from `MIN_ANSWERS`.
 
 ## Last week before the exam
 
@@ -25,7 +25,7 @@ The card Početna shows in the last week before the exam (`ExamPlanCard`) states
 
 ## Exam date and passed mark
 
-`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the chip says "Ispit je položen" whatever the date is, and the last-week plan card is hidden. With a past date and no mark, the chip reads "Ispit je bio {date} Položen?" and opens the settings sheet. The "Ispit je položen" switch sits in `LevelForm` (the sheet and the account page) and on the progress page; all of them call `setPassed`.
+`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the chip says "Ispit je položen" whatever the date is, and the last-week plan card is hidden. With a past date and no mark, the chip reads "Ispit je bio {date} Položen?" and opens the settings sheet. The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown under the form in the settings sheet and in the reminder card on the account page, and it also sits on the progress page; all of them call `setPassed`. The exam date is chosen with `ExamDateField`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
 
 ## Badges
 

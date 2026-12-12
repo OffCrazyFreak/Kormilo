@@ -39,6 +39,8 @@ export function sharedInitOptions() {
 			genAI: { inputs: false, outputs: false },
 			mcp: { inputs: false, outputs: false },
 			stackFrameVariables: false,
+			// The SDK's default, set so that no key is left to default; it adds 5 lines of our own source around each frame.
+			frameContextLines: 5,
 		},
 		beforeSend(event) {
 			for (const exception of event.exception?.values ?? []) {
@@ -62,8 +64,13 @@ export function sharedInitOptions() {
 		ignoreErrors: [
 			// A tap during a page transition rejects with this; the root route already treats it as harmless (TanStack/router#8776), but Sentry's own handler runs before that one.
 			/^AbortError/,
-			// A visitor whose session ended is a normal case that the screen already handles.
+			// A visitor whose session ended is a normal case that the screen already handles. A server function error reaches the browser as a plain Error with only its message, so the name alone is not enough.
 			/^UnauthorizedError/,
+			/^(Error: )?Prijava je potrebna$/,
+			// A tab opened before a deploy asks for code files that no longer exist (Chrome, Firefox, Safari wording); a plain "Failed to fetch" from our own API is not matched.
+			/Failed to fetch dynamically imported module/,
+			/error loading dynamically imported module/,
+			/Importing a module script failed/,
 		],
 	} satisfies BrowserOptions;
 }

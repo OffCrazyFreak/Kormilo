@@ -106,12 +106,12 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "multi",
 		prompt:
-			"Quali lettere della natura del fondo sulla carta indicano un buon fondo per ancorare? Scegli tutte le risposte corrette.",
+			"Quali lettere della natura del fondo sulla carta indicano un buon fondo per ancorare?",
 		options: [
 			{ id: "a", text: "M (fango)", correct: true },
 			{ id: "b", text: "P (sabbia)", correct: true },
 			{ id: "c", text: "K (pietre)", correct: false },
-			{ id: "d", text: "Hr (scoglio)", correct: false },
+			{ id: "d", text: "Hrid (scoglio)", correct: false },
 		],
 		explanation:
 			"Nel fango (mulj) e nella sabbia (pijesak) l'ancora si affonda bene e tiene. Su pietre e scogli l'ancora scivola o si incastra, e poi è difficile recuperarla.",
@@ -754,8 +754,7 @@ const questions: IQuestion[] = [
 		lesson: "magnetski-kompas",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Quali oggetti non devi lasciare vicino alla bussola magnetica? Scegli tutte le risposte corrette.",
+		prompt: "Quali oggetti non devi lasciare vicino alla bussola magnetica?",
 		options: [
 			{ id: "a", text: "Il cellulare", correct: true },
 			{

@@ -240,6 +240,8 @@ const pwaPlugins = VitePWA({
 	injectRegister: false,
 	// The app is rendered on the server, so there is no index.html to precache; the offline page is fetched when the worker installs.
 	injectManifest: {
+		// The worker has no Sentry and no source map comment, so its map is never uploaded or used; without this the build leaves it in dist/client, public.
+		sourcemap: false,
 		globPatterns: ["assets/**/*.{js,css,woff2}", "favicon.*"],
 		// Croatian is precached; the chunks of every other language (messages, area names, course) are kept by the worker the first time a visitor loads them.
 		globIgnores: LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).flatMap(

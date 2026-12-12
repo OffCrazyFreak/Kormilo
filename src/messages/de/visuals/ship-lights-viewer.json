@@ -28,7 +28,14 @@
 		"mastheadsHidden": "Von dieser Seite siehst du die Topplichter nicht, also kannst du die Länge des Anhangs nicht ablesen.",
 		"howMeasured": "Der Anhang wird vom Heck des Schleppers bis zum Heck des letzten geschleppten Objekts gemessen."
 	},
-	"sectorsNote": "Das Topplicht (jarbolno svjetlo) leuchtet 225° nach vorn, jedes Seitenlicht (bočno svjetlo) 112,5° und das Hecklicht (krmeno svjetlo) 135° nach hinten. Zusammen decken sie den ganzen Kreis ab.",
+	"sectorsNote": {
+		"masthead": "Das Topplicht (jarbolno svjetlo) leuchtet 225° nach vorn.",
+		"sides": "Jedes Seitenlicht (bočno svjetlo) leuchtet 112,5°.",
+		"stern": "Das Hecklicht (krmeno svjetlo) leuchtet 135° nach hinten.",
+		"towing": "Das gelbe Schlepplicht leuchtet 135° nach hinten, wie das Hecklicht.",
+		"allRound": "Ein Rundumlicht siehst du aus jeder Richtung, 360°.",
+		"together": "Die Seitenlichter und das Hecklicht zusammen decken den ganzen Kreis ab."
+	},
 	"nightView": {
 		"hiddenLabel": "Lichter des Fahrzeugs bei Nacht",
 		"noLights": "Von dieser Seite siehst du kein Licht."
@@ -67,7 +74,7 @@
 		},
 		"sailing-under-20m": {
 			"name": "Segelboot unter Segeln",
-			"note": "Seitenlichter und Hecklicht. Bis 20 m dürfen sie in einer Dreifarbenlaterne oben im Mast sitzen."
+			"note": "Seitenlichter und Hecklicht. Auf Segelfahrzeugen unter 20 m Länge dürfen sie in einer Dreifarbenlaterne oben im Mast sitzen."
 		},
 		"motor-sailing": {
 			"name": "Segelboot mit Segel und Motor",

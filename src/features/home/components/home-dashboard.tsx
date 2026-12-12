@@ -100,13 +100,14 @@ export default function HomeDashboard({
 									deckCards(course, level, ALL_DECKS),
 									progress.cardBoxes,
 									today,
-								).due
+								).toReview
 							}
 							weakestSubject={
 								readinessNow.weakest && isExamSubjectId(readinessNow.weakest.id)
 									? readinessNow.weakest.id
 									: undefined
 							}
+							startHere={readinessNow.weakest?.label === "premalo-podataka"}
 						/>
 					)}
 

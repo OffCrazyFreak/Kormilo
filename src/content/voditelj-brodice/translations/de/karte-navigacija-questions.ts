@@ -102,12 +102,12 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "multi",
 		prompt:
-			"Welche Zeichen für die Grundart auf der Karte weisen auf guten Ankergrund hin? Wähle alle richtigen aus.",
+			"Welche Zeichen für die Grundart auf der Karte weisen auf guten Ankergrund hin?",
 		options: [
 			{ id: "a", text: "M (Schlick)", correct: true },
 			{ id: "b", text: "P (Sand)", correct: true },
 			{ id: "c", text: "K (Steine)", correct: false },
-			{ id: "d", text: "Hr (Klippe)", correct: false },
+			{ id: "d", text: "Hrid (Klippe)", correct: false },
 		],
 		explanation:
 			"In Schlick (mulj) und Sand (pijesak) gräbt sich der Anker gut ein und hält. Auf Steinen und Klippen rutscht er oder verhakt sich, sodass er schwer einzuholen ist.",
@@ -736,7 +736,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Welche Gegenstände darfst du nicht neben dem Magnetkompass liegen lassen? Wähle alle richtigen aus.",
+			"Welche Gegenstände darfst du nicht neben dem Magnetkompass liegen lassen?",
 		options: [
 			{ id: "a", text: "Handy", correct: true },
 			{

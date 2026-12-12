@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { LifeBuoy, LogOut, UserRound } from "lucide-react";
+import { useRef } from "react";
 import { useTranslations } from "use-intl";
+import AccountMenuThemeRow from "@/components/custom/app-shell/account-menu-theme-row";
 import LanguageMenuItems from "@/components/custom/layout/language-menu-items";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
 import {
@@ -27,7 +29,7 @@ interface IAccountMenuContentProps {
 	onSupport?: () => void;
 }
 
-/** Name, Račun and Odjava, shared by the top bar menu and the sidebar footer. */
+/** Name, Račun, the theme row and Odjava, shared by the top bar menu and the sidebar footer. */
 export default function AccountMenuContent({
 	user,
 	side = "bottom",
@@ -39,13 +41,21 @@ export default function AccountMenuContent({
 	const tLanguage = useTranslations("languageSwitch");
 	const tContact = useTranslations("contact");
 	const isLanding = useIsLanding();
+	// Set by the Račun link, so closing the menu does not pull focus back to its trigger after the new page took it.
+	const linkChosen = useRef(false);
 
 	return (
 		<DropdownMenuContent
 			side={side}
 			align="end"
+			onCloseAutoFocus={(event) => {
+				if (linkChosen.current) {
+					event.preventDefault();
+					linkChosen.current = false;
+				}
+			}}
 			// The menu is drawn outside the landing's light wrapper, so it needs the class itself.
-			className={cn("w-64 rounded-2xl p-1.5", isLanding && "force-light")}
+			className={cn("w-72 rounded-2xl p-1.5", isLanding && "force-light")}
 		>
 			<DropdownMenuLabel className={cn("px-3 py-2", NO_CAPTURE_CLASS)}>
 				<span className="block truncate font-semibold">{user.name}</span>
@@ -57,7 +67,12 @@ export default function AccountMenuContent({
 			<DropdownMenuSeparator />
 
 			<DropdownMenuItem asChild className={MENU_ITEM}>
-				<Link to="/racun">
+				<Link
+					to="/racun"
+					onClick={() => {
+						linkChosen.current = true;
+					}}
+				>
 					<UserRound aria-hidden="true" />
 					{t("account")}
 				</Link>
@@ -74,6 +89,10 @@ export default function AccountMenuContent({
 					<LanguageMenuItems />
 				</DropdownMenuGroup>
 			)}
+
+			<DropdownMenuSeparator />
+
+			<AccountMenuThemeRow />
 
 			{onSupport && (
 				<>

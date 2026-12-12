@@ -6,7 +6,9 @@
 	"readiness": {
 		"title": "Spremnost za ispit",
 		"weakest": "Najslabije: <accent>{subject}</accent>",
-		"practiseWeakest": "Vježbaj najslabije"
+		"startHere": "Najprije ovo: <accent>{subject}</accent>",
+		"practiseWeakest": "Vježbaj najslabije",
+		"practiseFirst": "Vježbaj ovo prvo"
 	},
 	"stats": {
 		"title": "Pokrivenost i točnost",
@@ -24,14 +26,14 @@
 		"thisWeek": "{count} od zadnjih 7 dana",
 		"run": "Zaredom {count, plural, one {{count} dan} few {{count} dana} other {{count} dana}}.",
 		"total": "Ukupno {count, plural, one {{count} dan} few {{count} dana} other {{count} dana}}. Dan se broji s 5 pitanja ili jednom lekcijom.",
-		"congratulations": "Čestitamo! Ispit je označen kao položen {date}. Dane učenja više ne brojimo, a lekcije i vježba ostaju ti za ponavljanje.",
+		"congratulations": "Čestitamo! Ispit je označen kao položen {date} Dane učenja više ne brojimo, a lekcije i vježba ostaju ti za ponavljanje.",
 		"passedSwitch": "Ispit je položen",
 		"passedSwitchHint": "Završava praćenje dana učenja."
 	},
 	"exams": {
 		"title": "Probni ispiti",
 		"passedCount": "Položeno {passed} od {total}",
-		"latest": "Zadnji {date}: {result, select, passed {položeno} other {nije položeno}}, {score} od {total}",
+		"latest": "Zadnji ({date}): {result, select, passed {položeno} other {nije položeno}}, {score} od {total}",
 		"empty": "Još nema predanog probnog ispita. Kad ga predaš, ovdje vidiš kako ti ide.",
 		"history": "Povijest ispita",
 		"start": "Riješi probni ispit"

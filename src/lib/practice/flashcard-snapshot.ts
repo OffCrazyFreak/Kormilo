@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { clearSnapshot, readSnapshot } from "@/lib/session/session-snapshot";
+import { readSnapshot } from "@/lib/session/session-snapshot";
 
 const snapshotSchema = z
 	.object({
@@ -28,15 +28,7 @@ export function flashcardSnapshotKey(deck: string, asAskedOnly: boolean) {
 	return `oral:${deck}:${asAskedOnly}`;
 }
 
-/** The card order is saved with the round, because grading a card changes the order a new visit would build. */
+/** The card order is saved with the round, because grading a card changes the order a new visit would build. The round summary is kept too, so a reload does not restart the deck. */
 export function readFlashcardSnapshot(key: string): IFlashcardSnapshot | null {
-	const snapshot = readSnapshot(key, snapshotSchema);
-
-	if (snapshot?.state.phase === "summary") {
-		clearSnapshot(key);
-
-		return null;
-	}
-
-	return snapshot;
+	return readSnapshot(key, snapshotSchema);
 }

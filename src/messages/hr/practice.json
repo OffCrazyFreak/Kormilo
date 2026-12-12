@@ -22,7 +22,8 @@
 		"weak": {
 			"title": "Slaba područja",
 			"description": "Područja ispod 70 % točnih, s barem 5 odgovora.",
-			"empty": "Nijedno područje nije ispod 70 %. Ovdje se pojave kad ih bude."
+			"areas": "Slabo: {names}",
+			"empty": "Nijedno područje s barem 5 odgovora nije ispod 70 %. Ovdje se pojave kad ih bude."
 		},
 		"flagged": {
 			"title": "Označena pitanja",
@@ -37,14 +38,15 @@
 	},
 	"hub": {
 		"intro": "{count, plural, one {{count} pitanje} few {{count} pitanja} other {{count} pitanja}} za kategoriju {level}. Svaki odgovor ide u tvoju procjenu spremnosti.",
-		"areaCount": "{count} područja",
+		"areaCount": "{count, plural, one {# područje} few {# područja} other {# područja}}",
+		"weakAreaCount": "{count, plural, one {# područje} few {# područja} other {# područja}}",
 		"modesHeading": "NAČINI VJEŽBE",
 		"oralHeading": "USMENI ISPIT"
 	},
 	"quickStart": {
 		"eyebrow": "BRZI POČETAK",
 		"description": "Izmiješana pitanja iz svih područja, s objašnjenjem nakon svakog odgovora.",
-		"due": "Danas te čeka i {count} za ponoviti.",
+		"due": "Danas te čeka i {count, plural, one {{count} pitanje} few {{count} pitanja} other {{count} pitanja}} za ponoviti.",
 		"start": "Kreni"
 	},
 	"oralCard": {
@@ -110,7 +112,8 @@
 		"statsTotal": "{count, plural, one {{count} kartica} few {{count} kartice} other {{count} kartica}}",
 		"statsDue": "{count} za ponoviti",
 		"statsNew": "{count, plural, one {{count} nova} few {{count} nove} other {{count} novih}}",
-		"statsUnknown": "{count, plural, one {{count} nepoznata} few {{count} nepoznate} other {{count} nepoznatih}}"
+		"statsUnknown": "{count, plural, one {{count} nepoznata} few {{count} nepoznate} other {{count} nepoznatih}}",
+		"statsWaiting": "{count} čeka"
 	},
 	"cards": {
 		"levelCommon": "A i B",

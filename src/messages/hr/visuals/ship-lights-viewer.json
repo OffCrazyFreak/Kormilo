@@ -28,7 +28,14 @@
 		"mastheadsHidden": "S ove strane ne vidiš jarbolna svjetla, pa duljinu tegla ne možeš očitati.",
 		"howMeasured": "Tegalj se mjeri od krme tegljača do krme zadnjeg tegljenog objekta."
 	},
-	"sectorsNote": "Jarbolno svjetlo svijetli 225° prema naprijed, svako bočno 112,5°, a krmeno 135° prema natrag. Zajedno pokrivaju cijeli krug.",
+	"sectorsNote": {
+		"masthead": "Jarbolno svjetlo svijetli 225° prema naprijed.",
+		"sides": "Svako bočno svjetlo svijetli 112,5°.",
+		"stern": "Krmeno svjetlo svijetli 135° prema natrag.",
+		"towing": "Žuto svjetlo za tegljenje svijetli 135° prema natrag, kao krmeno.",
+		"allRound": "Kružno svjetlo vidi se iz svih smjerova, 360°.",
+		"together": "Bočna i krmeno svjetlo zajedno pokrivaju cijeli krug."
+	},
 	"nightView": {
 		"hiddenLabel": "Svjetla plovila noću",
 		"noLights": "S ove strane ne vidiš nijedno svjetlo."
@@ -67,14 +74,14 @@
 		},
 		"sailing-under-20m": {
 			"name": "Jedrilica pod jedrima",
-			"note": "Bočna i krmeno svjetlo. Do 20 m smiju biti u jednom trobojnom fenjeru na vrhu jarbola."
+			"note": "Bočna i krmeno svjetlo. Na jedrilici kraćoj od 20 m smiju biti u jednom trobojnom fenjeru na vrhu jarbola."
 		},
 		"motor-sailing": {
 			"name": "Jedrilica na jedra i motor",
 			"note": "Čim radi motor, to je motorno plovilo: nosi i jarbolno svjetlo."
 		},
 		"rowing": {
-			"name": "Brodica na vesla",
+			"name": "Čamac na vesla",
 			"note": "Ne mora imati stalna svjetla, ali mora imati pripremljenu svjetiljku s bijelim svjetlom."
 		},
 		"trawler": {

@@ -37,9 +37,9 @@
 			"simulationNote": "L'esame vero è orale, davanti a una commissione di tre membri, e ogni materia viene valutata a parte. Non esistono un elenco ufficiale né un numero ufficiale di domande, quindi questa è la nostra simulazione."
 		},
 		"practiceHint": {
-			"recommended": "Consigliata quando la tua percentuale di risposte corrette negli esercizi supera il {percent}%.",
-			"reached": "Sei al {percent}%, puoi iniziare.",
-			"current": "Ora sei al {percent}%."
+			"recommended": "Consigliata quando la tua percentuale di risposte corrette negli esercizi supera quota {percent}%.",
+			"reached": "Sei a quota {percent}%, puoi iniziare.",
+			"current": "Ora sei a quota {percent}%."
 		},
 		"resume": {
 			"eyebrow": "ESAME IN CORSO · CATEGORIA {level}",
@@ -104,7 +104,7 @@
 			"title": "Consegnare l'esame?",
 			"answered": "Risposte date: {answered} su {total}.",
 			"unanswered": "{unanswered, plural, one {# domanda è senza risposta} other {# domande sono senza risposta}}. Una domanda senza risposta conta come errata.",
-			"flagged": "{flagged, plural, one {# domanda è segnata} other {# domande sono segnate}}. Una domanda senza risposta conta come errata.",
+			"flagged": "{flagged, plural, one {# domanda è segnata} other {# domande sono segnate}}.",
 			"unansweredAndFlagged": "{unanswered, plural, one {# domanda è senza risposta} other {# domande sono senza risposta}}, e {flagged, plural, one {# domanda è segnata} other {# domande sono segnate}}. Una domanda senza risposta conta come errata.",
 			"final": "Dopo la consegna le risposte non si possono più cambiare.",
 			"cancel": "Continua l'esame",
@@ -182,7 +182,7 @@
 		"subjectStatus": "{subject}, {passed, select, yes {superata} other {non superata}}:",
 		"trend": {
 			"heading": "Andamento",
-			"range": "Ultime {count}, le più vecchie a sinistra",
+			"range": "{count, plural, one {Ultimo esame} other {Ultimi {count} esami, i più vecchi a sinistra}}",
 			"percent": "{value}%",
 			"summary": "Percentuale di risposte corrette dalla più vecchia alla più recente: {values}."
 		}

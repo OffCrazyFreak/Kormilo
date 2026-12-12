@@ -172,7 +172,7 @@
 		},
 		"routineReply": {
 			"title": "Marina odgovara",
-			"line": "{vessel}, primljeno. Vez na gatu B, mornar vas čeka na ulazu. Prijem."
+			"line": "{vessel}, primljeno. Vez na gatu B, mornar te čeka na ulazu. Prijem."
 		},
 		"routineConfirm": {
 			"title": "Potvrdi i završi",
@@ -199,6 +199,7 @@
 		"transmitIndicator": "TX",
 		"squelchShort": "SQL",
 		"squelch": "Squelch",
+		"squelchValue": "razina {value} od 10",
 		"talkKey": "Tipka za govor, drži dok govoriš"
 	},
 	"controls": {

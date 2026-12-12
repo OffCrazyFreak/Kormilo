@@ -4,6 +4,7 @@
 	"sectorName": "{color, select, red {Roter} other {Weißer}} Sektor",
 	"redSectorNote": "Das Licht ist rot: Du bist im Sektor über einer Untiefe. Ändere den Kurs, bis du wieder Weiß siehst.",
 	"whiteSectorNote": "Das Licht ist weiß: Du fährst im sicheren Sektor.",
+	"singleColorNote": "Dieses Licht hat nur eine Farbe, deshalb siehst du aus jeder Richtung dieselbe. Sektoren gibt es bei Lichtern mit mehreren Farben.",
 	"multiColorNote": "Mehrere Farben bedeuten Sektoren: Aus verschiedenen Richtungen siehst du eine andere Farbe. Der Rhythmus ist in jedem Sektor gleich.",
 	"lighthouseLabel": "Leuchtturm mit der Kennung {code}",
 	"sectorChart": {

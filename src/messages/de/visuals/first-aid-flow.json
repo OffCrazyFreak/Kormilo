@@ -31,8 +31,8 @@
 		},
 		"responds": {
 			"title": "Die Person reagiert",
-			"scope": "Dieser Ablauf gilt für eine Person, die nicht reagiert.",
-			"notNeeded": "Diese Person reagiert, deshalb brauchst du ihn nicht."
+			"watch": "Bleib bei ihr und behalte sie im Auge.",
+			"worsens": "Wenn es ihr schlechter geht, ruf sofort 112 an (auf See 195)."
 		},
 		"check-breathing": {
 			"title": "Hilfe rufen und Atmung prüfen",

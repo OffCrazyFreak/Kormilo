@@ -95,18 +95,10 @@ const lessons: ILesson[] = [
 					"According to the table in the Ordinance (NN 13/20), the equipment does not depend on the length of the boat but on the **area of navigation**.",
 			},
 			{
-				type: "remember",
+				type: "text",
 				level: "B",
-				title:
-					"Worth having on top of the mandatory items (good practice, not a rule)",
-				items: [
-					"A spare anchor in IV and IIIc too, where the rules do not require one.",
-					"2 oars or an auxiliary engine even when you have an engine.",
-					"A boat hook (mezomarinero).",
-					"A can of spare fuel.",
-					"Enough drinking water.",
-					"A helmet and a whistle.",
-				],
+				markdown:
+					"**Worth having on top of the mandatory items** (good practice, not a rule)\n\n- A spare anchor in IV and IIIc too, where the rules do not require one.\n- 2 oars or an auxiliary engine even when you have an engine.\n- A boat hook (mezomarinero).\n- A can of spare fuel.\n- Enough drinking water.\n- A helmet and a whistle.",
 			},
 			{
 				type: "remember",
@@ -288,7 +280,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**SAR** (Search and Rescue, traganje i spašavanje) is the search and rescue service at sea. In Croatia it is organised like this:\n\n- **Headquarters** (stožer) of the service, based in Zagreb;\n- **MRCC Rijeka**, the national centre that leads and coordinates all operations;\n- **sub-centres**: eight harbour master's offices (lučke kapetanije: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče, Dubrovnik);\n- **coastal observation units**: branch offices (ispostave) of the harbour master's offices;\n- rescue **units**: maritime, air and land.",
+					"**SAR** (Search and Rescue, traganje i spašavanje) is the search and rescue service at sea. In Croatia it is organised like this:\n\n- **MRCC Rijeka**, the national centre that leads and coordinates all operations;\n- **sub-centres**: eight harbour master's offices (lučke kapetanije: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče, Dubrovnik);\n- **coastal observation units**: branch offices (ispostave) of the harbour master's offices;\n- rescue **units**: maritime, air and land.",
 			},
 			{
 				type: "remember",

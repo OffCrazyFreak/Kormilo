@@ -4,9 +4,9 @@
 	"replay": "Replay",
 	"legend": "The dashed line is the track. Orange circle: the give-way vessel.",
 	"rules": {
-		"title": "Check in order",
+		"title": "What to check",
 		"size": "You are up to 20 m and a larger vessel is involved? You give way, even when you are leaving (Art. 46, para. 1).",
-		"direction": "Otherwise the vessel that is entering must not impede the one that is leaving (Art. 46, para. 2).",
+		"direction": "The vessel that is entering must not impede the one that is leaving (Art. 46, para. 2).",
 		"source": "Both rules are from the Pravilnik o sigurnosti pomorske plovidbe (Ordinance on the Safety of Maritime Navigation), not from COLREG."
 	},
 	"scene": {

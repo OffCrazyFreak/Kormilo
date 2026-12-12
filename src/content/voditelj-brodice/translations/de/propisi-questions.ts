@@ -474,7 +474,7 @@ const questions: IQuestion[] = [
 		level: "A",
 		type: "multi",
 		prompt:
-			"In welchen Gebieten darf ein Skipper (voditelj brodice) der Kategorie A fahren? Markiere alle richtigen Antworten.",
+			"In welchen Gebieten darf ein Skipper (voditelj brodice) der Kategorie A fahren?",
 		media: {
 			visual: "navigation-areas-map",
 			props: {
@@ -688,7 +688,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Welche Dokumente müssen auf einem Boot für den persönlichen Gebrauch (brodica za osobne potrebe) während der Fahrt an Bord sein? Markiere alle richtigen Antworten.",
+			"Welche Dokumente müssen auf einem Boot für den persönlichen Gebrauch (brodica za osobne potrebe) während der Fahrt an Bord sein?",
 		options: [
 			{
 				id: "a",
@@ -1213,7 +1213,7 @@ const questions: IQuestion[] = [
 		lesson: "red-u-lukama",
 		level: "B",
 		type: "multi",
-		prompt: "Was ist im Hafen verboten? Markiere alle richtigen Antworten.",
+		prompt: "Was ist im Hafen verboten?",
 		options: [
 			{
 				id: "a",

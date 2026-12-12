@@ -83,14 +83,13 @@ const lessons: ILesson[] = [
 					["Šk", "Muscheln (školjke)"],
 					["Kor", "Korallen (koralji)"],
 					["T", "Seegras (trava)"],
-					["Hr", "Klippe (hrid)"],
 				],
 			},
 			{
 				type: "source-note",
 				level: "common",
 				markdown:
-					"Wo genau das Blau endet, hängt von der Karte ab: meistens an der 10-m-Tiefenlinie, auf manchen Karten an der 20-m-Linie. Lies deshalb immer die Tiefenzahlen und nicht nur die Farbe.\n\nDie Buchstaben für die Grundart sind kroatisch. Auf internationalen Karten bedeutet P Kiesel, und Sand ist S. Hr ist eine Klippe, ein herausragender Fels, und keine Grundart.",
+					"Wo genau das Blau endet, hängt von der Karte ab: meistens an der 10-m-Tiefenlinie, auf manchen Karten an der 20-m-Linie. Lies deshalb immer die Tiefenzahlen und nicht nur die Farbe.\n\nDie Buchstaben für die Grundart sind kroatisch. Auf internationalen Karten bedeutet P Kiesel, und Sand ist S.",
 			},
 			{
 				type: "warning",
@@ -115,7 +114,7 @@ const lessons: ILesson[] = [
 			"Die Karten gibt der HHI Split heraus, Mercator-Projektion.",
 			"1:200 000 bedeutet 1 mm auf der Karte = 200 m in der Natur.",
 			"Blau flach, weiß tiefer, gepunkteter Kreis mit Kreuz gefährlicher Unterwasserfelsen.",
-			"M Schlick, P Sand, Š Kies, K Steine, Šk Muscheln, Hr Klippe.",
+			"M Schlick, P Sand, Š Kies, K Steine, Šk Muscheln.",
 			"Eine nicht berichtigte Karte ist nichts für die Navigation (Berichtigungen aus den OZP).",
 		],
 		source: "original",
@@ -152,7 +151,7 @@ const lessons: ILesson[] = [
 				rows: [
 					["Geschlängelte purpurrote (magenta) Linie", "Unterwasserkabel"],
 					[
-						"Gestrichelte Magentalinie mit Aufschrift (z. B. Oil, Gas)",
+						"Gestrichelte Magentalinie mit Aufschrift (z. B. Oil = Öl, Gas)",
 						"Unterwasser-Rohrleitung",
 					],
 					[

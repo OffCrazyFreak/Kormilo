@@ -121,8 +121,7 @@ const terms: IGlossaryTerm[] = [
 		id: "hrid",
 		area: "karte-navigacija",
 		term: "hrid",
-		definition:
-			"Stijena koja strši iz mora. Na karti je označena slovima Hr, ali nije vrsta dna.",
+		definition: "Stijena koja strši iz mora. Nije vrsta dna.",
 		lesson: "pomorska-karta",
 	},
 	{
@@ -204,7 +203,6 @@ const terms: IGlossaryTerm[] = [
 		id: "tipka-mob",
 		area: "karte-navigacija",
 		term: "tipka MOB",
-		aka: ["MOB"],
 		definition:
 			"Tipka na GPS-u (ako je uređaj ima) kojom označiš poziciju gdje je osoba pala u more. Pritisneš je u manevru čovjek u moru.",
 		lesson: "covjek-u-moru",

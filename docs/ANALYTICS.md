@@ -4,7 +4,7 @@ Kormilo counts visits and learning steps with PostHog (EU Cloud, project id 3952
 
 ## How it works
 
-1. `AnalyticsBridge` (rendered once in `__root.tsx`) waits until the session is known, so the `signed_in` flag is right from the first page view, then checks `canTrackHere()`. It passes only in a production build on the host of `SITE_ORIGIN` (`kormilo.eu`), so development, deploy previews and localhost never start the SDK, and never when the browser sends Global Privacy Control or `localStorage["kormilo:analytics-off"]` is `"1"`, which the switch in the privacy page's "Brojanje posjeta" section sets. The bridge also listens for that choice (the `kormilo:analytics-choice` event in this tab, the `storage` event from other tabs), so turning counting back on starts PostHog through the same session-aware path without a reload.
+1. `AnalyticsBridge` (rendered once in `__root.tsx`) waits until the session is known (a remembered learner whose session check failed counts as not known yet, so those page views are not sent rather than counted as signed out), so the `signed_in` flag is right from the first page view, then checks `canTrackHere()`. It passes only in a production build on the host of `SITE_ORIGIN` (`kormilo.eu`), so development, deploy previews and localhost never start the SDK, and never when the browser sends Global Privacy Control or `localStorage["kormilo:analytics-off"]` is `"1"`, which the switch in the privacy page's "Brojanje posjeta" section sets. The bridge also listens for that choice (the `kormilo:analytics-choice` event in this tab, the `storage` event from other tabs), so turning counting back on starts PostHog through the same session-aware path without a reload.
 2. `startPostHog()` loads posthog-js from its own chunk (the service worker precaches that chunk for every visitor, but nothing in it runs or sends until `startPostHog()` is called) and starts it with `cookieless_mode: "always"` and `person_profiles: "never"`. Cookieless means the SDK sends the fixed id `$posthog_cookieless` and PostHog's servers turn the IP address, browser type, host and day into a one-way hash that counts a visitor for that day only. The project setting "Cookieless tracking" (stateless) must stay on, or PostHog drops every event.
 3. PostHog records page views on its own (`capture_pageview: "history_change"`, once per path change), clicks (autocapture), heatmaps, dead clicks, page leaves and web vitals (page speed).
 4. Named events go through `track()` in `track.ts`, typed by `IAnalyticsEvents` in `events.ts`. `track()` drops an event when `canTrackHere()` fails, so nothing from an opted-out visit can wait for the switch to turn on; events fired before the SDK has loaded wait in a queue of 20.
@@ -36,7 +36,7 @@ Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-eve
 | Language prefixes and exam ids in PostHog's own reports | Path cleaning rules in the project: `^/(en\|de\|it)(/\|$)` to `/`, UUIDs to `<id>` |
 | Hiding names and emails from click capture | Manual: add `NO_CAPTURE_CLASS` (`ph-no-capture`) to any element that shows them; PostHog then skips clicks on it and its text |
 | Project settings (cookieless on, replay, console logs and surveys off, dead clicks on, time zone Europe/Zagreb) | Set once in PostHog, through the PostHog MCP or Settings |
-| Proxy `e.kormilo.eu` | Not set up yet, see Limits |
+| Proxy `e.kormilo.eu` | PostHog managed reverse proxy (free, DNS only CNAME on Cloudflare); browsers send events through it, server events go straight to `eu.i.posthog.com` |
 
 ## Key files
 
@@ -68,7 +68,8 @@ No environment variables. The project token (`phc_...`) is public by design: it 
 
 ## Limits
 
-- No managed proxy yet: visitors with ad blockers that block `eu.i.posthog.com` are not counted. Creating `e.kormilo.eu` needs the PostHog MCP to be authorized with the `organization:write` scope, then a CNAME on Cloudflare (DNS only), then `POSTHOG_INGEST_HOST` switched once `proxy-get` says `valid`.
+- If the proxy record stops being `valid` in PostHog (Settings, Proxy), browser events stop arriving; check `proxy-get` first. Most visitors with ad blockers are counted through `e.kormilo.eu`; a filter list can still block the proxy paths.
+- After a change to the proxy, check in PostHog that unique visitors and countries still look right and that `e.kormilo.eu/static/*` returns no 4xx, because the cookieless hash uses the visitor IP.
 - Do Not Track is not honoured; the switch and Global Privacy Control are. The server events cannot see the switch (it lives in the browser), so they follow only Global Privacy Control, which the privacy page's "we also count nothing" line covers.
 - Cookieless counting cannot follow anyone across days, so retention charts count a returning learner as new each day.
 - No identity: funnels work within a day and per event, not per person across devices.

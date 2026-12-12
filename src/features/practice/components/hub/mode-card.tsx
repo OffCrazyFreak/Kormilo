@@ -7,6 +7,8 @@ interface IModeCardProps {
 	info: IPracticeModeInfo;
 	/** What the count chip says, such as "12 pitanja"; null while progress is loading. */
 	countLabel: string | null;
+	/** A line after the description, such as the names of the weak areas. */
+	detail?: string;
 	empty: boolean;
 	onOpen: () => void;
 }
@@ -17,6 +19,7 @@ const CARD_CLASS =
 export default function ModeCard({
 	info,
 	countLabel,
+	detail,
 	empty,
 	onOpen,
 }: IModeCardProps) {
@@ -59,6 +62,11 @@ export default function ModeCard({
 						? t(`modes.${info.messageKey}.empty`)
 						: t(`modes.${info.messageKey}.description`)}
 				</span>
+				{!empty && detail && (
+					<span className="mt-1 block text-[0.88rem] leading-snug font-medium">
+						{detail}
+					</span>
+				)}
 			</span>
 
 			{!empty && (

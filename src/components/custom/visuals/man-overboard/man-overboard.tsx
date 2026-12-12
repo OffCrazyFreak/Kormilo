@@ -65,6 +65,7 @@ export default function ManOverboard({
 						}))}
 						value={side}
 						onChange={setSide}
+						disabled={index > 0}
 					/>
 				)}
 
