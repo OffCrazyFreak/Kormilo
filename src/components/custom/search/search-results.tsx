@@ -1,7 +1,8 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { BookA, XIcon } from "lucide-react";
-import { type KeyboardEvent, useRef } from "react";
+import { useRef } from "react";
 import { useTranslations } from "use-intl";
+import keepEnterFromResults from "@/components/custom/search/keep-enter-from-results";
 import SearchCommand from "@/components/custom/search/search-command";
 import SearchLessonItem from "@/components/custom/search/search-lesson-item";
 import SearchTermItem from "@/components/custom/search/search-term-item";
@@ -18,14 +19,7 @@ import { searchEntries } from "@/lib/search/text-search";
 const MAX_TERMS = 3;
 const MAX_LESSONS = 8;
 
-// cmdk reads every Enter inside its box as "open the selected result", also on a focused button or link.
-function keepEnterFromResults(event: KeyboardEvent) {
-	if (event.key === "Enter") {
-		event.stopPropagation();
-	}
-}
-
-export interface ISearchDialogProps {
+export interface ISearchResultsProps {
 	/** Held by the host, so what was typed while this code downloaded is not lost. */
 	query: string;
 	onQueryChange: (query: string) => void;
@@ -33,11 +27,11 @@ export interface ISearchDialogProps {
 }
 
 /** The content of the search box: finds glossary terms and lessons in the course the app already holds, so it also works without signal. */
-export default function SearchDialog({
+export default function SearchResults({
 	query,
 	onQueryChange,
 	onOpenChange,
-}: ISearchDialogProps) {
+}: ISearchResultsProps) {
 	const t = useTranslations("search");
 	const tCommon = useTranslations("common");
 	const course = useCourse();

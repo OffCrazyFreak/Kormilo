@@ -1,7 +1,7 @@
 import { type ComponentType, lazy, Suspense, useState } from "react";
 import { useTranslations } from "use-intl";
-import type { ISearchDialogProps } from "@/components/custom/search/search-dialog";
 import SearchLoading from "@/components/custom/search/search-loading";
+import type { ISearchResultsProps } from "@/components/custom/search/search-results";
 import SearchUnavailable from "@/components/custom/search/search-unavailable";
 import {
 	Dialog,
@@ -15,18 +15,18 @@ interface ISearchHostProps {
 }
 
 // The search box is its own chunk, loaded the first time someone opens it.
-function createSearchDialog() {
-	return lazy<ComponentType<ISearchDialogProps>>(() =>
-		import("@/components/custom/search/search-dialog").catch(() => {
+function createSearchResults() {
+	return lazy<ComponentType<ISearchResultsProps>>(() =>
+		import("@/components/custom/search/search-results").catch(() => {
 			// `lazy` keeps its first result for good, so the next open gets a fresh one and tries the download again.
-			SearchDialog = createSearchDialog();
+			SearchResults = createSearchResults();
 
 			return { default: SearchUnavailable };
 		}),
 	);
 }
 
-let SearchDialog = createSearchDialog();
+let SearchResults = createSearchResults();
 
 /** Mounted while the search is open: one dialog from the tap until the close, whose content swaps from the loading row to the loaded box. */
 export default function SearchHost({ onOpenChange }: ISearchHostProps) {
@@ -47,7 +47,7 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 				<Suspense
 					fallback={<SearchLoading query={query} onQueryChange={setQuery} />}
 				>
-					<SearchDialog
+					<SearchResults
 						query={query}
 						onQueryChange={setQuery}
 						onOpenChange={onOpenChange}
