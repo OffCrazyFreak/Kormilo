@@ -1,0 +1,104 @@
+{
+	"updatedOn": "Ultima modifica {date}",
+	"inShort": "In breve",
+	"contact": "Contatto: tramite il <link>repository GitHub</link>",
+	"privacy": {
+		"eyebrow": "INFORMATIVA SULLA PRIVACY",
+		"title": "Privacy",
+		"summary": {
+			"local": "Senza accesso i tuoi progressi restano nel tuo browser e non li inviamo da nessuna parte. L'hosting, come per ogni sito web, vede il tuo indirizzo IP quando lo visiti.",
+			"google": "Con l'accesso Google salviamo il tuo nome, l'e-mail, l'immagine del profilo, l'ID dell'account Google, i token di accesso e i tuoi progressi, così li vedi su ogni dispositivo.",
+			"deletion": "Dopo l'accesso, elimini l'account nella pagina Account. L'eliminazione rimuove l'ID Google, i token di accesso e tutte le sessioni, e sostituisce nome, e-mail e immagine con dati anonimi.",
+			"noTracking": "Non abbiamo pubblicità né cookie di tracciamento."
+		},
+		"whoWeAre": {
+			"title": "Chi siamo",
+			"body": "Kormilo è un'app gratuita per prepararsi all'esame da skipper (voditelj brodice). La gestisce e la cura la persona che ha creato il progetto, responsabile dei dati descritti in questa pagina."
+		},
+		"signedOut": {
+			"title": "Senza accesso: tutto resta nel tuo browser",
+			"intro": "Puoi usare l'app senza account. In quel caso i tuoi progressi vengono salvati solo nel <b>localStorage</b> del tuo browser, sul tuo dispositivo:",
+			"profile": "la categoria scelta (A o B), la data dell'esame, l'ufficio in cui sostieni l'esame e se hai la patente di guida, se li inserisci",
+			"answers": "le risposte alle domande, le lezioni completate e le domande segnate",
+			"exams": "le simulazioni d'esame, i badge, i giorni di studio, il segno che l'esame è superato e gli avvisi chiusi",
+			"browserMemory": "Nel sessionStorage annotiamo se la proposta di accesso ti è già stata mostrata, così non la vedi più volte nella stessa visita, e le serie di domande o le schede in corso, così puoi riprenderle quando torni sulla pagina. Questi dati spariscono quando chiudi la scheda del browser. Mentre l'accesso è attivo, il browser ricorda anche che cosa è già salvato nell'account, così invia solo le modifiche. Ricorda anche il tuo nome e l'indirizzo dell'immagine Google, così il tuo avatar compare subito alla prossima apertura; questi dati vengono cancellati quando esci o elimini l'account. Se la sessione termina su un altro dispositivo, restano fino alla visita successiva, quindi l'avatar può mostrare per poco il vecchio nome e la vecchia immagine.",
+			"notSent": "Questi progressi non li inviamo da nessuna parte. Li elimini cancellando nel browser i dati di questo sito."
+		},
+		"signedIn": {
+			"title": "Con l'accesso Google",
+			"intro": "L'accesso è volontario e serve solo a conservare i tuoi progressi e a portarli su altri dispositivi. Quando accedi con Google, salviamo nel nostro database:",
+			"identity": "il nome, l'indirizzo e-mail e l'immagine del profilo che ci invia Google",
+			"progress": "i progressi: risposte, lezioni, simulazioni d'esame, segni, badge, giorni di studio, categoria, data dell'esame, ufficio in cui sostieni l'esame, se hai la patente di guida e il giorno in cui l'esame è stato segnato come superato",
+			"tokens": "l'ID Google del tuo account e i token di accesso rilasciati da Google (access, refresh e ID token)",
+			"session": "i dati della sessione: il cookie di sessione, l'indirizzo IP e il tipo di browser da cui accedi",
+			"sync": "Quando accedi, trasferiamo nell'account i progressi che sono già nel browser e, mentre l'accesso è attivo, ogni modifica viene salvata anche nell'account qualche secondo dopo. Così li vedi su ogni dispositivo da cui accedi.",
+			"cookies": "Il cookie di sessione è necessario perché l'accesso funzioni. Insieme a questo c'è un secondo cookie con una copia firmata dei dati della sessione (nome, e-mail, indirizzo dell'immagine, indirizzo IP, tipo di browser e identificativo della sessione) valida al massimo 5 minuti, così la pagina non deve interrogare ogni volta il database. Non salviamo nessuna password perché non esiste: l'accesso avviene solo tramite Google."
+		},
+		"retention": {
+			"title": "Perché e per quanto tempo",
+			"purpose": "Usiamo i dati solo perché l'app funzioni per te: per mostrarti i progressi, gli argomenti deboli e la preparazione all'esame. Non li vendiamo, non li condividiamo per la pubblicità e non usiamo servizi di analisi di terzi.",
+			"legalBasis": "I dati legati a un account vengono conservati finché hai l'account. La base giuridica è il servizio che richiedi quando accedi (articolo 6, paragrafo 1, lettera b) del Regolamento generale sulla protezione dei dati, GDPR)."
+		},
+		"processors": {
+			"title": "Chi altro tratta i dati",
+			"google": "Google, per l'accesso (da lui riceviamo nome, e-mail, immagine e ID)",
+			"netlify": "Netlify, l'hosting su cui gira l'app",
+			"database": "il fornitore del database in cui si conservano i progressi legati all'account",
+			"sentry": "Sentry, per le segnalazioni di errori (quando qualcosa si rompe, vengono inviati l'indirizzo della pagina, il tipo di browser e i dettagli tecnici dell'errore, senza il tuo indirizzo IP né i dati dell'account)",
+			"hostingLogs": "A ogni visita l'hosting vede il tuo indirizzo IP e può conservare per poco tempo registri tecnici per la sicurezza e il funzionamento del server, anche se non hai fatto l'accesso.",
+			"outsideEu": "Google, Netlify e Sentry sono aziende degli Stati Uniti, quindi i dati che trattano possono essere trattati anche fuori dall'Unione europea."
+		},
+		"deletion": {
+			"title": "Eliminazione dell'account",
+			"intro": "Dopo l'accesso, elimini l'account nella pagina <link>Account</link> con il pulsante «Elimina account». L'eliminazione, subito:",
+			"unlinksGoogle": "rimuove il collegamento con Google: l'ID Google del tuo account e i token di accesso (access, refresh e ID token)",
+			"removesSessions": "cancella tutte le sessioni, quindi ti disconnette da tutti i dispositivi, e le richieste di conferma ancora in attesa",
+			"removesProfile": "cancella la categoria, la data dell'esame, l'ufficio, il dato sulla patente di guida e il segno che l'esame è superato",
+			"anonymises": "sostituisce in modo permanente nome, e-mail e immagine con dati anonimi, che non si possono più recuperare",
+			"whatStays": "Risposte alle domande, lezioni, simulazioni d'esame, segni, badge e giorni di studio restano nel database senza nome, e-mail e collegamento con un account Google, come statistica su quali domande sono difficili. I progressi in questo browser li cancelliamo solo se lo scegli nello stesso passaggio. Se in seguito accedi di nuovo con lo stesso account Google, ottieni un account nuovo e vuoto.",
+			"noAccess": "Se non riesci a entrare nell'account, chiedi l'eliminazione tramite il <link>repository GitHub</link>: apri una issue con il titolo «Richiesta di cancellazione» e non scriverci dati personali. Ti rispondiamo tramite il tuo account GitHub."
+		},
+		"rights": {
+			"title": "I tuoi diritti",
+			"body": "Puoi chiedere di accedere ai tuoi dati, di correggerli, di eliminarli o di limitarne il trattamento. Scrivici tramite il <link>repository GitHub</link>, come per l'eliminazione, senza dati personali nella issue stessa. Se pensi che trattiamo i dati in violazione delle norme, puoi rivolgerti all'Agenzia croata per la protezione dei dati personali (Agencija za zaštitu osobnih podataka, AZOP).",
+			"terms": "Le regole per usare l'app sono nelle <link>condizioni d'uso</link>."
+		}
+	},
+	"terms": {
+		"eyebrow": "CONDIZIONI D'USO",
+		"title": "Condizioni d'uso",
+		"summary": {
+			"unofficial": "Kormilo è un aiuto gratuito per lo studio. Non è l'app ufficiale del Ministero né di una capitaneria di porto (lučka kapetanija).",
+			"estimate": "La preparazione e la simulazione d'esame sono una stima, non la garanzia che supererai l'esame.",
+			"officialSources": "Quando qualcosa nell'app è diverso dalle fonti ufficiali, valgono le fonti ufficiali."
+		},
+		"about": {
+			"title": "Che cos'è Kormilo",
+			"body": "Kormilo è un'app gratuita per prepararsi all'esame da skipper (voditelj brodice) delle categorie A e B: lezioni brevi, domande per esercitarsi e una simulazione d'esame. La usi con o senza account, senza pagare e senza pubblicità.",
+			"unofficial": "L'app non è una fonte ufficiale. L'esame lo sostieni davanti a una commissione del Ministero del Mare, dei Trasporti e delle Infrastrutture della Croazia (Ministarstvo mora, prometa i infrastrukture) o di una capitaneria di porto (lučka kapetanija), e solo loro decidono se è superato."
+		},
+		"estimate": {
+			"title": "Una stima, non una garanzia",
+			"body": "La preparazione all'esame, gli argomenti deboli e il risultato della simulazione d'esame vengono calcolati dall'app in base alle tue risposte. Sono una <b>stima</b> e non la garanzia che supererai l'esame. L'esame vero è orale e non esistono né un elenco ufficiale di domande né un numero di domande prescritto, quindi la nostra simulazione d'esame è appunto una simulazione, non un formato ufficiale."
+		},
+		"sources": {
+			"title": "Da dove viene il contenuto",
+			"lessons": "Le lezioni e le domande per esercitarsi le abbiamo scritte noi, in base al regolamento sulle imbarcazioni e sugli yacht (Pravilnik o brodicama i jahtama, NN 27/05 e successive modifiche) e al regolamento su imbarcazioni, piccole barche e yacht (Pravilnik o brodicama, čamcima i jahtama, NN 13/20, 52/20).",
+			"oralCards": "Le domande e le risposte sulle schede per l'esame orale le abbiamo scritte noi, in base alle norme oggi in vigore (regolamento sulla sicurezza della navigazione marittima, Pravilnik o sigurnosti pomorske plovidbe, NN 52/25).",
+			"changes": "Le tasse, la procedura di iscrizione e le norme possono cambiare. Accanto ai fatti trovi la data dell'ultima verifica.",
+			"precedence": "Quando qualcosa nell'app è diverso dalla Gazzetta ufficiale croata (Narodne novine, NN), dal Ministero o da una capitaneria di porto (lučka kapetanija), <b>valgono le fonti ufficiali</b>."
+		},
+		"errors": {
+			"title": "Errori nel contenuto",
+			"body": "Ci impegniamo perché sia tutto corretto, ma gli errori sono possibili. Se trovi una risposta sbagliata o una regola superata, segnalacelo tramite il <link>repository GitHub</link>."
+		},
+		"usage": {
+			"title": "Uso e responsabilità",
+			"ownStudy": "Usa il contenuto per il tuo studio personale.",
+			"noAbuse": "Non cercare di disturbare il funzionamento dell'app né di accedere ai dati di altre persone.",
+			"asIs": "L'app viene offerta così com'è. Non rispondiamo dei danni che derivano dall'aver fatto affidamento sul suo contenuto, né all'esame né in mare.",
+			"changes": "Possiamo modificare l'app e queste condizioni. La data dell'ultima modifica è in cima alla pagina.",
+			"privacy": "Come trattiamo i tuoi dati lo trovi nella <link>informativa sulla privacy</link>."
+		}
+	}
+}

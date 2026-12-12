@@ -24,6 +24,7 @@ import {
 	SidebarMenu,
 	SidebarTrigger,
 } from "@/components/ui/sidebar";
+import useAuthStatus, { showsAccountMenu } from "@/lib/auth/use-auth-status";
 
 /** The section that holds the current page, if any. */
 function sectionOf(current: string): AppNavPath | null {
@@ -34,11 +35,12 @@ function sectionOf(current: string): AppNavPath | null {
 	);
 }
 
-/** The left sidebar from lg: logo, name and trigger, the five sections, then category, language and account. On the icon rail the trigger sits under the logo. */
+/** The left sidebar from lg: logo, name and trigger, the five sections, then category, language and account; signed in, the language moves into the account menu. On the icon rail the trigger sits under the logo. */
 export default function AppSidebar() {
 	const contentRef = useRef<HTMLDivElement>(null);
 	const current = useCurrentNavKey();
 	const t = useTranslations("common");
+	const accountMenu = showsAccountMenu(useAuthStatus());
 	const routeSection = sectionOf(current);
 	const [wasInSection, setWasInSection] = useState(routeSection);
 	// Until the learner opens or closes one, the open section is the one the page is in; entering or leaving a section hands it back to the route.
@@ -106,7 +108,7 @@ export default function AppSidebar() {
 			<SidebarFooter>
 				<SidebarMenu>
 					<SidebarSupportButton />
-					<SidebarLanguageButton />
+					{!accountMenu && <SidebarLanguageButton />}
 					<SidebarLevelButton />
 					<SidebarAccount />
 				</SidebarMenu>

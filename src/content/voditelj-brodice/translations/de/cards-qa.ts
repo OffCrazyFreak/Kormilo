@@ -322,7 +322,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Was ist die Stabilität eines Bootes?",
 		reworded: true,
 		answer:
-			"Stabilität ist die Eigenschaft eines Fahrzeugs, sich der Neigung zu widersetzen, die durch kenternde Momente entsteht (Wind, Wellen, Kräfte am Ruder bei einer plötzlichen Drehung, Verlagerung von Ladung und Personen), und in die Gleichgewichtslage zurückzukehren, sobald diese Momente nicht mehr wirken. Bei Booten für Sport und Freizeit ist die größte Gefahr, dass Personen im Boot falsch verteilt sind, achte deshalb darauf, sie gleichmäßig zu verteilen. Fahren mit Schlagseite, Übertrimm oder einseitiger Belastung ist gefährlich, unbequem und teuer, weil es einen höheren Kraftstoffverbrauch verlangt.",
+			"Stabilität ist die Eigenschaft eines Fahrzeugs, sich der Neigung zu widersetzen, die durch kenternde Momente entsteht (Wind, Wellen, Kräfte am Ruder bei einer plötzlichen Drehung, Verlagerung von Ladung und Personen), und in die Gleichgewichtslage zurückzukehren, sobald diese Momente nicht mehr wirken. Bei Booten für Sport und Freizeit ist die größte Gefahr, dass Personen im Boot falsch verteilt sind, achte deshalb darauf, sie gleichmäßig zu verteilen. Fahren mit Hecklastigkeit (zatega), Buglastigkeit (pretega) oder einseitiger Belastung ist gefährlich, unbequem und teuer, weil es einen höheren Kraftstoffverbrauch verlangt.",
 		ref: "III.3",
 		source: "qa-doc",
 	},
@@ -486,7 +486,7 @@ const studyCards: IStudyCard[] = [
 			"Welche Quellen für Verletzungen gibt es auf dem Boot und was nutzt du für die Erste Hilfe?",
 		reworded: true,
 		answer:
-			"Der Führerschein wird anerkannt. Auf dem Boot gibt es thermische (Auspuffkrümmer des Motors, Brand), mechanische (Stürze, Stöße gegen Ausrüstungsteile) und chemische (Säure aus der Batterie, Verbrennungsprodukte) Quellen für Verletzungen. Für die Erste Hilfe wird ein Erste-Hilfe-Kasten oder -Schrank verwendet, der sich unbedingt an Bord befinden muss.",
+			"In der Prüfung zur Ersten Hilfe wird der Führerschein anerkannt. Auf dem Boot gibt es thermische (Auspuffkrümmer des Motors, Brand), mechanische (Stürze, Stöße gegen Ausrüstungsteile) und chemische (Säure aus der Batterie, Verbrennungsprodukte) Quellen für Verletzungen. Für die Erste Hilfe wird ein Erste-Hilfe-Kasten oder -Schrank verwendet, der sich unbedingt an Bord befinden muss.",
 		ref: "IV.8",
 		source: "qa-doc",
 	},

@@ -1,9 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { LogOut, UserRound } from "lucide-react";
+import { LifeBuoy, LogOut, UserRound } from "lucide-react";
 import { useTranslations } from "use-intl";
+import LanguageMenuItems from "@/components/custom/layout/language-menu-items";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
 import {
 	DropdownMenuContent,
+	DropdownMenuGroup,
 	DropdownMenuItem,
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
@@ -18,15 +20,23 @@ interface IAccountMenuContentProps {
 	user: IViewer;
 	/** Where the menu opens from its trigger; the sidebar opens it to the side. */
 	side?: "bottom" | "right";
+	/** Inside the app the languages live in this menu instead of their own button. */
+	withLanguages?: boolean;
+	/** Adds a support item under the languages; the caller owns the contact dialog it opens. */
+	onSupport?: () => void;
 }
 
 /** Name, Račun and Odjava, shared by the top bar menu and the sidebar footer. */
 export default function AccountMenuContent({
 	user,
 	side = "bottom",
+	withLanguages = false,
+	onSupport,
 }: IAccountMenuContentProps) {
 	const signOut = useSignOut();
 	const t = useTranslations("appShell.accountMenu");
+	const tLanguage = useTranslations("languageSwitch");
+	const tContact = useTranslations("contact");
 	const isLanding = useIsLanding();
 
 	return (
@@ -51,6 +61,29 @@ export default function AccountMenuContent({
 					{t("account")}
 				</Link>
 			</DropdownMenuItem>
+
+			{withLanguages && (
+				<DropdownMenuGroup aria-label={tLanguage("title")}>
+					<DropdownMenuSeparator />
+
+					<DropdownMenuLabel className="px-3 pt-2 pb-1 text-[0.82rem] font-normal text-muted-foreground">
+						{tLanguage("title")}
+					</DropdownMenuLabel>
+
+					<LanguageMenuItems />
+				</DropdownMenuGroup>
+			)}
+
+			{onSupport && (
+				<>
+					<DropdownMenuSeparator />
+
+					<DropdownMenuItem className={MENU_ITEM} onSelect={onSupport}>
+						<LifeBuoy aria-hidden="true" />
+						{tContact("menuLabel")}
+					</DropdownMenuItem>
+				</>
+			)}
 
 			<DropdownMenuSeparator />
 
