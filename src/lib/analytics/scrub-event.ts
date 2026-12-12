@@ -3,6 +3,12 @@ import { localeOfPath, stripLocale } from "@/lib/i18n/locales";
 
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
 
+const REFERRER_KEYS = [
+	"$referrer",
+	"$session_entry_referrer",
+	"$initial_referrer",
+];
+
 const ABSOLUTE_URL = /^https?:\/\//i;
 
 // Autocapture writes clicked links as attr__href="..." inside one string, often as relative addresses.
@@ -20,9 +26,29 @@ function withoutQuery(url: string): string {
 
 function originOnly(url: string): string {
 	try {
-		return new URL(url).origin;
+		const { origin, protocol, host } = new URL(url);
+
+		// Apps such as android-app://package/path have no origin in the URL standard, so it comes out as "null".
+		return origin === "null" ? `${protocol}//${host}` : origin;
 	} catch {
 		return url;
+	}
+}
+
+/** posthog-js repeats the referrer under other names (session entry, first visit), all of which can carry a path and query. */
+function reduceReferrersToOrigin(bag: unknown) {
+	if (!bag || typeof bag !== "object") {
+		return;
+	}
+
+	const record = bag as Record<string, unknown>;
+
+	for (const key of REFERRER_KEYS) {
+		const value = record[key];
+
+		if (typeof value === "string") {
+			record[key] = originOnly(value);
+		}
 	}
 }
 
@@ -79,11 +105,8 @@ function reportPath(pathname: string): string {
 export function scrubEvent(event: CaptureResult, signedIn: boolean) {
 	const props = scrubUrls(event.properties) as CaptureResult["properties"];
 
-	if (
-		typeof props.$referrer === "string" &&
-		ABSOLUTE_URL.test(props.$referrer)
-	) {
-		props.$referrer = originOnly(props.$referrer);
+	for (const bag of [props, props.$set, props.$set_once]) {
+		reduceReferrersToOrigin(bag);
 	}
 
 	if (typeof props.$elements_chain === "string") {

@@ -9,7 +9,7 @@
 			"local": "Senza account i tuoi progressi restano nel tuo browser e non li inviamo da nessuna parte.",
 			"google": "Con l'accesso Google salviamo il tuo nome, l'e-mail, l'immagine del profilo e i progressi, così li vedi su ogni dispositivo. Puoi eliminare l'account quando vuoi.",
 			"analytics": "Contiamo le visite con PostHog, senza cookie e senza riconoscere nessuno, e puoi disattivare il conteggio.",
-			"errors": "Quando qualcosa si rompe, Sentry riceve una descrizione tecnica dell'errore, senza il tuo indirizzo IP né i dati dell'account.",
+			"errors": "Quando qualcosa si rompe, Sentry riceve una descrizione tecnica dell'errore, senza il tuo nome, la tua e-mail e i dati dell'account, e non conserviamo il tuo indirizzo IP.",
 			"noTracking": "Non abbiamo pubblicità, non vendiamo dati e non usiamo cookie di tracciamento."
 		},
 		"sections": {
@@ -84,7 +84,7 @@
 						"browser": "il tipo di browser e di sistema operativo",
 						"timing": "la versione dell'app e, per una visita su dieci, quanto sono durati il caricamento della pagina e le operazioni sul server, anche quando non si verifica nessun errore"
 					},
-					"notSent": "Non inviamo il tuo indirizzo IP, il nome, l'e-mail, i cookie né ciò che scrivi o salvi, e Sentry non conserva gli indirizzi IP.",
+					"notSent": "Le segnalazioni di errori non contengono il tuo indirizzo IP, e l'indirizzo che arriva con la connessione non viene conservato. Non inviamo il tuo nome, la tua e-mail, i cookie né ciò che scrivi o salvi.",
 					"where": "Sentry conserva le segnalazioni su server a Francoforte (UE) per 30 giorni.",
 					"basis": "La base giuridica è il nostro legittimo interesse a far funzionare l'app in modo sicuro e senza errori (articolo 6, paragrafo 1, lettera f) del GDPR)."
 				}
@@ -167,7 +167,7 @@
 						"restriction": "la limitazione del trattamento",
 						"portability": "i dati del tuo account in un formato leggibile da una macchina"
 					},
-					"objection": "<b>Diritto di opposizione:</b> puoi opporti in qualsiasi momento al trattamento basato sul nostro legittimo interesse (conteggio delle visite, segnalazioni di errori, registri tecnici, messaggi). Disattivi il conteggio delle visite con l'interruttore qui sopra; per il resto, scrivici.",
+					"objection": "<b>Diritto di opposizione:</b> puoi opporti in qualsiasi momento al trattamento basato sul nostro legittimo interesse (conteggio delle visite, segnalazioni di errori, registri tecnici, messaggi). Disattivi il conteggio delle visite con l'interruttore qui sopra; per il resto, scrivici. I conteggi di accessi, nuovi account ed eliminazioni di account sul server restano attivi anche allora, perché il server non vede la tua scelta, e non sono collegati a te.",
 					"how": "Invia le richieste a <contact>contact@kormilo.eu</contact>. Rispondiamo senza ingiustificato ritardo e al più tardi entro un mese; nei casi complessi il termine può essere prorogato di altri due mesi, e in quel caso ti diciamo perché. Possiamo chiederti di confermare che l'account è tuo, ad esempio con un messaggio dall'indirizzo e-mail dell'account.",
 					"complaint": "Se ritieni che trattiamo i dati in modo non conforme, puoi presentare reclamo all''<azop>Agenzia croata per la protezione dei dati personali (AZOP)</azop>, Ulica Metela Ožegovića 16, 10000 Zagabria, oppure all'autorità di controllo del paese in cui vivi."
 				}
