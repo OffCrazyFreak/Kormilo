@@ -11,5 +11,11 @@
 	"passed": {
 		"title": "Exam passed",
 		"description": "Ends the countdown to the exam, the tracking of study days and the reminders."
+	},
+	"examDate": {
+		"label": "Exam date",
+		"hint": "If you already know it, we count how many days are left.",
+		"placeholder": "Pick a date",
+		"clear": "Clear the date"
 	}
 }

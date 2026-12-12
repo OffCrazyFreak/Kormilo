@@ -11,5 +11,11 @@
 	"passed": {
 		"title": "Ispit je položen",
 		"description": "Završava odbrojavanje do ispita, praćenje dana učenja i podsjetnike."
+	},
+	"examDate": {
+		"label": "Datum ispita",
+		"hint": "Ako ga već znaš, računamo koliko je dana ostalo.",
+		"placeholder": "Odaberi datum",
+		"clear": "Makni datum"
 	}
 }

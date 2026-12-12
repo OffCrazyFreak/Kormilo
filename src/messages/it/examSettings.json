@@ -11,5 +11,11 @@
 	"passed": {
 		"title": "Esame superato",
 		"description": "Ferma il conto alla rovescia verso l'esame, il conteggio dei giorni di studio e i promemoria."
+	},
+	"examDate": {
+		"label": "Data dell'esame",
+		"hint": "Se la conosci già, contiamo quanti giorni mancano.",
+		"placeholder": "Scegli una data",
+		"clear": "Rimuovi la data"
 	}
 }
