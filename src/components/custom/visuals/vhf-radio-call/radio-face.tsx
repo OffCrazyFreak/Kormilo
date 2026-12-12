@@ -1,8 +1,8 @@
 import { ChevronDown, ChevronUp, Mic, Sun } from "lucide-react";
 import { useTranslations } from "use-intl";
+import VisualSlider from "@/components/custom/visuals/shared/visual-slider";
 import type { ControlId } from "@/components/custom/visuals/vhf-radio-call/radio-controls";
 import RadioKey from "@/components/custom/visuals/vhf-radio-call/radio-key";
-import { Slider } from "@/components/ui/slider";
 import { cn } from "@/lib/utils";
 
 export interface IRadioState {
@@ -170,7 +170,7 @@ export default function RadioFace({
 			>
 				<div className="flex flex-1 items-center gap-2 text-[0.75rem]">
 					<span>{t("squelchShort")}</span>
-					<Slider
+					<VisualSlider
 						aria-label={t("squelch")}
 						min={0}
 						max={10}

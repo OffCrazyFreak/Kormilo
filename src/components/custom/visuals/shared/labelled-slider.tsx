@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Slider } from "@/components/ui/slider";
+import VisualSlider from "@/components/custom/visuals/shared/visual-slider";
 
 interface ILabelledSliderProps {
 	label: string;
@@ -33,7 +33,7 @@ export default function LabelledSlider({
 				<span id={labelId}>{label}</span>
 				<span className="font-mono">{display}</span>
 			</div>
-			<Slider
+			<VisualSlider
 				aria-labelledby={labelId}
 				value={value}
 				min={min}

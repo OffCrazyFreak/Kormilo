@@ -11,7 +11,7 @@ import {
 	readOption,
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
-import { Slider } from "@/components/ui/slider";
+import VisualSlider from "@/components/custom/visuals/shared/visual-slider";
 
 const MODES = ["explore"] as const;
 
@@ -74,7 +74,7 @@ export default function BeaufortScale({
 				</div>
 				<p className="font-mono text-[0.95rem]">{t(`levels.${level}.speed`)}</p>
 
-				<Slider
+				<VisualSlider
 					aria-label={t("slider")}
 					min={0}
 					max={12}
