@@ -53,5 +53,7 @@ declare module "@tanstack/react-router" {
 	interface StaticDataRouteOption {
 		/** Full-screen app routes, such as the lesson reader, hide the app top bar and bottom tabs. */
 		immersive?: boolean;
+		/** No app search, because the learner must answer from memory (the mock exam). */
+		hidesSearch?: boolean;
 	}
 }

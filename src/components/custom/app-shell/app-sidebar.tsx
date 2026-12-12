@@ -10,6 +10,7 @@ import SidebarAccount from "@/components/custom/app-shell/sidebar-account";
 import SidebarLanguageButton from "@/components/custom/app-shell/sidebar-language-button";
 import SidebarLevelButton from "@/components/custom/app-shell/sidebar-level-button";
 import SidebarNavItem from "@/components/custom/app-shell/sidebar-nav-item";
+import SidebarSearchButton from "@/components/custom/app-shell/sidebar-search-button";
 import useCurrentNavKey from "@/components/custom/app-shell/use-current-nav-key";
 import BrandMark from "@/components/custom/layout/brand-mark";
 import Wordmark from "@/components/custom/layout/wordmark";
@@ -34,8 +35,12 @@ function sectionOf(current: string): AppNavPath | null {
 	);
 }
 
+interface IAppSidebarProps {
+	onSearch: (() => void) | undefined;
+}
+
 /** The left sidebar from lg: logo, name and trigger, the five sections, then category, language and account; signed in, the language moves into the account menu. On the icon rail the trigger sits under the logo. */
-export default function AppSidebar() {
+export default function AppSidebar({ onSearch }: IAppSidebarProps) {
 	const contentRef = useRef<HTMLDivElement>(null);
 	const current = useCurrentNavKey();
 	const t = useTranslations("common");
@@ -73,6 +78,8 @@ export default function AppSidebar() {
 
 					<SidebarTrigger className="shrink-0" />
 				</div>
+
+				{onSearch && <SidebarSearchButton onClick={onSearch} />}
 			</SidebarHeader>
 
 			<div className="relative flex min-h-0 flex-1 flex-col">
