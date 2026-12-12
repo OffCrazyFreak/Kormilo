@@ -5,12 +5,14 @@ import LevelChip from "@/components/custom/app-shell/level-chip";
 import BrandMark from "@/components/custom/layout/brand-mark";
 import LanguageMenu from "@/components/custom/layout/language-menu";
 import Wordmark from "@/components/custom/layout/wordmark";
+import useAuthStatus, { showsAccountMenu } from "@/lib/auth/use-auth-status";
 import useHideOnScroll from "@/lib/use-hide-on-scroll";
 
 /** Phones only: from lg the logo, category and account live in the left rail. It slides away while scrolling down. */
 export default function AppTopBar() {
 	const hidden = useHideOnScroll();
 	const t = useTranslations("common");
+	const accountMenu = showsAccountMenu(useAuthStatus());
 
 	return (
 		<header
@@ -34,9 +36,9 @@ export default function AppTopBar() {
 				<div className="flex items-center gap-1">
 					<LevelChip />
 
-					<LanguageMenu />
+					{!accountMenu && <LanguageMenu />}
 
-					<AccountMenu />
+					<AccountMenu withLanguages />
 				</div>
 			</div>
 		</header>
