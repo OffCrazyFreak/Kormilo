@@ -19,7 +19,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Što radiš na pomorskoj karti?",
 		reworded: true,
 		answer:
-			"Na karti pripremam i pratim plovidbu:\n1. čitam dubine, vrstu dna, svjetla, oznake, opasnosti i zabrane sidrenja\n2. ucrtavam poziciju broda, iz koordinata ili opažanjem objekata na obali\n3. crtam kurs od polazne do dolazne točke i očitavam ga s dva trokuta i ruže\n4. mjerim udaljenost šestarom i prenosim je na skalu širine\n5. iz udaljenosti i brzine računam vrijeme plovidbe\nKartu uz to ispravljam prema Oglasima za pomorce, jer neispravljena karta nije pouzdana.",
+			"Na karti pripremam i pratim plovidbu:\n1. čitam dubine, vrstu dna, svjetla, oznake, opasnosti i zabrane sidrenja\n2. ucrtavam poziciju broda, iz koordinata ili opažanjem objekata na obali\n3. crtam kurs od polazne do dolazne točke i očitavam ga na ruži kompasa pomoću dva trokuta\n4. mjerim udaljenost šestarom i prenosim je na skalu širine\n5. iz udaljenosti i brzine računam vrijeme plovidbe\n6. očitavam i crtam azimute i pramčane kutove te koordinate, prvo širinu (N), pa dužinu (E)\nKartu uz to ispravljam prema Oglasima za pomorce, jer neispravljena karta nije pouzdana.",
 		ref: "I.2",
 		source: "qa-doc-question",
 	},
@@ -30,7 +30,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Kako određuješ i ucrtavaš točku broda na karti?",
 		reworded: true,
 		answer:
-			"Točku broda određujem na više načina:\n1. Iz dva ili tri istovremena azimuta na objekte ucrtane na karti. Kompasne azimute prvo ispravim za devijaciju i varijaciju. Brod je u sjecištu crta, a kod tri azimuta u malom trokutu.\n2. Radarom, iz azimuta i udaljenosti do jednog objekta.\n3. Pravilom 45° i 90°: put prijeđen između ta dva opažanja jednak je udaljenosti objekta kad je po boku.\n4. GPS-om.\n5. Zbrojenom pozicijom, iz kursa, brzine i vremena.\nKad imam koordinate, širinu nađem na bočnoj skali, a dužinu na gornjoj ili donjoj. Točka je ondje gdje se te dvije crte sijeku.",
+			"Točku broda određujem na više načina:\n1. Iz dva ili tri istovremena azimuta na objekte ucrtane na karti. Kompasne azimute prvo ispravim za devijaciju i varijaciju. Brod je u sjecištu crta, a kod tri azimuta u malom trokutu.\n2. Radarom, iz azimuta i udaljenosti do jednog objekta.\n3. Pravilom 45° i 90°: objekt opazim pod pramčanim kutom 45°, pa opet kad je po boku (90°). Put prijeđen između ta dva opažanja jednak je udaljenosti objekta po boku.\n4. GPS-om.\n5. Zbrojenom pozicijom, iz kursa, brzine i vremena.\nKad imam koordinate, širinu nađem na bočnoj skali, a dužinu na gornjoj ili donjoj. Točka je ondje gdje se te dvije crte sijeku.",
 		ref: "I.3",
 		source: "qa-doc-question",
 	},
@@ -52,7 +52,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Što je kompas i koje vrste postoje?",
 		reworded: true,
 		answer:
-			"Kompas je instrument koji pokazuje smjer, pa po njemu držiš kurs. Razlikujem magnetski i zvrčni (žiro) kompas. Na brodici je magnetski.\nU kotlu od nemagnetskog materijala, u tekućini, pluta ruža s magnetskim štapićima. Kotao visi u kardanskom ovjesu, kurs se čita na pramčanici, a za noć ima rasvjetu.\nMagnetski kompas ima dvije pogreške: varijaciju, od Zemljina magnetizma, i devijaciju, od željeza i elektrike na brodu. Zato uz njega ne ostavljam mobitel, alat ni zvučnike.",
+			"Kompas je instrument koji pokazuje smjer, pa po njemu držiš kurs i uzimaš azimute. Razlikujem magnetski i zvrčni (žiro) kompas. Na brodici je magnetski.\nU kotlu od nemagnetskog materijala, u tekućini, pluta ruža s magnetskim štapićima. Kotao visi u kardanskom ovjesu, kurs se čita na pramčanici, a za noć ima rasvjetu.\nMagnetski kompas ima dvije pogreške: varijaciju, od Zemljina magnetizma, i devijaciju, od željeza i elektrike na brodu. Zato uz njega ne ostavljam mobitel, alat ni zvučnike.",
 		ref: "I.5",
 		source: "qa-doc-question",
 	},
@@ -74,7 +74,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Što su plovni putovi i balisaža, i kako radi IALA sustav?",
 		reworded: true,
 		answer:
-			"Plovni putovi su kanali, prolazi i prilazi lukama kojima se plovi. Balisaža je sustav oznaka na njima: plutače, stupovi, svjetla i svjetionici. U Hrvatskoj ih postavlja Plovput, a pravila usklađuje IALA. Jadran je u regiji A.\n1. Lateralne: s mora prema luci lijevo crvena, desno zelena.\n2. Kardinalne (crno-žute): ime N, E, S ili W kaže s koje strane prolaziš.\n3. Usamljena opasnost: crna s crvenim pojasom i dvije crne kugle.\n4. Sigurne vode: crveno-bijele okomite pruge i crvena kugla.\n5. Posebna: žuta, sa žutim X.\n6. Nova opasnost: plavo-žute pruge i žuti križ.",
+			"Plovni putovi su kanali, prolazi i prilazi lukama kojima se plovi. Balisaža je sustav oznaka na njima: plutače, stupovi, svjetla i svjetionici. U Hrvatskoj ih postavlja Plovput, a pravila usklađuje IALA. IALA ima dvije regije koje se razlikuju po bojama lateralnih oznaka: u regiji A (Europa, Jadran) lijevo je crveno, a desno zeleno, u regiji B (Amerike, Japan, Koreja, Filipini) obrnuto.\n1. Lateralne: s mora prema luci lijevo crvena, desno zelena.\n2. Kardinalne (crno-žute): ime N, E, S ili W kaže s koje strane prolaziš.\n3. Usamljena opasnost: crna s crvenim pojasom i dvije crne kugle.\n4. Sigurne vode: crveno-bijele okomite pruge i crvena kugla.\n5. Posebna: žuta, sa žutim X.\n6. Nova opasnost: plavo-žute pruge i žuti križ.",
 		correction:
 			"Hrvatska je u regiji IALA A: pri uplovljavanju u luku crvena oznaka je s lijeve, a zelena s desne strane.",
 		ref: "I.7",
@@ -98,7 +98,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Kako rade Diesel i Otto motor i kako u njima dolazi do paljenja?",
 		reworded: true,
 		answer:
-			"Otto motor: rasplinjač ili ubrizgavanje pripremi smjesu benzina i zraka, klip je sabije, a pali je iskra svjećice blizu gornje mrtve točke.\nDizelski motor usisava samo zrak i toliko ga sabije da se jako zagrije. Visokotlačna pumpa tada kroz rasprskač ubrizga gorivo, koje se samo zapali, pa svjećica ne treba.\nČetverotaktni motor radi u četiri takta: usis, kompresija, ekspanzija i ispuh, za dva okretaja vratila. Dvotaktni sve obavi u jednom okretaju i umjesto ventila ima kanale. Snagu daje samo ekspanzija.",
+			"Otto motor: rasplinjač ili ubrizgavanje pripremi smjesu benzina i zraka, klip je sabije, a pali je iskra svjećice blizu gornje mrtve točke.\nDizelski motor usisava samo zrak i toliko ga sabije da se jako zagrije. Visokotlačna pumpa tada kroz rasprskač ubrizga gorivo, koje se samo zapali, pa svjećica ne treba.\nČetverotaktni motor radi u četiri takta: usis, kompresija, ekspanzija i ispuh, za dva okretaja vratila. Dvotaktni sve obavi u jednom okretaju (izmjena medija i kompresija, pa izgaranje i ekspanzija) i umjesto ventila ima kanale. Snagu daje samo ekspanzija.",
 		ref: "II.2",
 		source: "qa-doc-question",
 	},
@@ -110,7 +110,7 @@ const studyCards: IStudyCard[] = [
 			"Koji su načini upućivanja motora i kako rade podmazivanje i hlađenje?",
 		reworded: true,
 		answer:
-			"Upućivanje: mali vanbrodski motor povlačenjem užeta ili elektropokretačem, mali dizel i ručno uz dekompresor, veći motori elektropokretačem iz akumulatora, a vrlo veliki komprimiranim zrakom. Ručica mjenjača mora biti u leru.\nPodmazivanje: dvotaktni motor dobiva ulje s gorivom kao mješavinu ili ga dozira iz spremnika. Četverotaktni ima ulje u karteru, a pumpa ga tjera kroz kanale.\nHlađenje:\n1. zračno, ventilatorom i rebrima\n2. vodeno izravno, morskom vodom kroz motor\n3. vodeno neizravno, slatkom vodom koju u hladnjaku hladi morska",
+			"Prije paljenja provjerim gorivo i dovod goriva, ulje, hlađenje, akumulator i je li vijak slobodan. Benzinski motor u zatvorenom prostoru palim tek kad prostor provjetrim ventilatorom, jer su benzinske pare teže od zraka i iskra ih može zapaliti.\nUpućivanje: mali vanbrodski motor povlačenjem užeta ili elektropokretačem, mali dizel i ručno uz dekompresor, veći motori elektropokretačem iz akumulatora, a vrlo veliki komprimiranim zrakom. Ručica mjenjača mora biti u leru.\nPodmazivanje: dvotaktni motor dobiva ulje s gorivom kao mješavinu ili ga dozira iz spremnika. Četverotaktni ima ulje u karteru, a pumpa ga tjera kroz kanale.\nHlađenje:\n1. zračno, ventilatorom i rebrima\n2. vodeno izravno, morskom vodom kroz motor\n3. vodeno neizravno, slatkom vodom koju u hladnjaku hladi morska",
 		ref: "II.3",
 		source: "qa-doc-question",
 	},
@@ -144,7 +144,7 @@ const studyCards: IStudyCard[] = [
 			"Što moraš znati o akumulatorima i gorivu, i koje mjere opreza vrijede pri krcanju goriva?",
 		reworded: true,
 		answer:
-			"Akumulator daje istosmjernu struju. Ćelija ima 2 V, pa šest ćelija daje 12 V. Serijski spoj zbraja napon, a paralelni kapacitet. Elektrolit držim oko 1 cm iznad ploča i dolijevam destiliranu vodu. Pri punjenju nastaje eksplozivni plin, zato prostor mora biti prozračen i bez iskri.\nBenzinske pare teže su od zraka i skupljaju se na dnu. Goriva nosim dovoljno, uz rezervu.\nPri točenju: brodicu čvrsto vežem, gasim motor, nitko ne puši, aparat je spreman, otvore zatvaram i odvodim statički elektricitet. Poslije provjetrim, pa tek onda palim motor. Dobra je praksa da putnici pritom siđu.",
+			"Akumulator daje istosmjernu struju. Ćelija ima 2 V, pa šest ćelija daje 12 V. Serijski spoj zbraja napon, a paralelni kapacitet. Elektrolit držim oko 1 cm iznad ploča i dolijevam destiliranu vodu. Pri punjenju nastaje eksplozivni plin, zato prostor mora biti prozračen i bez iskri.\nBenzinske pare teže su od zraka i skupljaju se na dnu. Goriva nosim dovoljno, uz rezervu.\nPri točenju: brodicu čvrsto vežem, gasim motor, nitko ne puši, aparat je spreman, otvore zatvaram i odvodim statički elektricitet. Poslije provjetrim, pa tek onda palim motor. Dobra je praksa da putnici pritom siđu. Proliveno gorivo obrišem ili upijem i nikad ga ne ispirem vodom.",
 		correction:
 			"Iskrcaj putnike prije točenja: to je dobra praksa, a ne propis.",
 		ref: "II.6",
@@ -179,7 +179,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Kako sprječavaš izljevanje ulja u more?",
 		reworded: true,
 		answer:
-			"Ulje i gorivo ne smiju u more.\n1. Otpadno ulje i filtere spremam u posudu za otpadno ulje i predajem na obali.\n2. Zauljenu vodu iz kaljuže ne pumpam u more, nego ulje upijem i predam u luci.\n3. Zalihe ulja držim tako da ne mogu iscuriti ni kad se ambalaža ošteti.\n4. Pri točenju pazim da se gorivo ne prolije, a proliveno obrišem i nikad ne ispirem.\nAko ipak dođe do izljeva, zaustavim izvor, ogradim mrlju, pokupim je upijačima i odmah javim lučkoj kapetaniji ili na 195.",
+			"Ulje i gorivo ne smiju u more. Motor, spremnik i cijevi držim nepropusnima i pratim tlak ulja.\n1. Otpadno ulje i filtere spremam u posudu za otpadno ulje i predajem na obali.\n2. Zauljenu vodu iz kaljuže ne pumpam u more, nego ulje upijem i predam u luci.\n3. Zalihe ulja držim tako da ne mogu iscuriti ni kad se ambalaža ošteti.\n4. Pri točenju pazim da se gorivo ne prolije, a proliveno obrišem i nikad ne ispirem.\nAko ipak dođe do izljeva, zaustavim izvor, ogradim mrlju, pokupim je upijačima i odmah javim lučkoj kapetaniji ili na 195.",
 		ref: "II.9",
 		source: "qa-doc-question",
 	},
@@ -190,7 +190,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Kako zbrinjavaš otpadne vode i kućni otpad s brodice?",
 		reworded: true,
 		answer:
-			"Sanitarne otpadne (crne) vode skupljam u tanku i praznim na uređaju u luci ili marini. Ventil otpadnog tanka na moru ne otvaram.\nSmeće, plastiku i staklo skupljam u vreću ili kantu i odlažem na obali.\nPravilnik o brodicama (NN 13/20) zabranjuje ispuštati ulje, sanitarne vode i smeće na bilo kojoj udaljenosti od obale. MARPOL za Sredozemlje dopušta samo usitnjene ostatke hrane na 12 NM ili dalje.",
+			"Sanitarne otpadne (crne) vode skupljam u tanku i praznim na uređaju u luci ili marini. Ventil otpadnog tanka na moru ne otvaram.\nSmeće, plastiku i staklo skupljam u vreću ili kantu i odlažem na obali.\nPravilnik o brodicama, čamcima i jahtama (NN 13/20) zabranjuje ispuštati ulje, sanitarne vode i smeće na bilo kojoj udaljenosti od obale. MARPOL za Sredozemlje dopušta samo usitnjene ostatke hrane na 12 NM ili dalje.",
 		ref: "II.10",
 		source: "qa-doc-question",
 	},
@@ -201,9 +201,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "Koji propisi vrijede o plovidbi i redu u lukama?",
 		reworded: true,
 		answer:
-			"Glavni propisi su Pomorski zakonik, Pravilnik o sigurnosti pomorske plovidbe (NN 52/25 i 40/26), Pravilnik o redu u lukama (NN 72/21) i pravila o izbjegavanju sudara. Red u luci provodi tijelo koje upravlja lukom, a nadzire lučka kapetanija.\nU luci se ne smije kupati ni roniti, ložiti vatru, dirati tuđe vezove ni vezati se za objekte sigurnosti plovidbe.\nUz obalu do 300 m plovi se najviše 8 čvorova, a glisira samo dalje od 300 m. Brodica koja ulazi u luku ne smije ometati onu koja izlazi, ali plovilo do 20 m unutar 1 NM od ulaza sklanja se većem.",
+			"Glavni propisi su Pomorski zakonik, Pravilnik o sigurnosti pomorske plovidbe (NN 52/25 i 40/26), Pravilnik o redu u lukama (NN 72/21) i pravila o izbjegavanju sudara. Red u luci provodi tijelo koje upravlja lukom, a nadzire lučka kapetanija.\nU luci se ne smije kupati ni roniti, ložiti vatru, dirati tuđe vezove ni vezati se za objekte sigurnosti plovidbe.\nOd obale se s plovilom kraćim od 15 m drži najmanje 50 m, od 15 do 30 m 150 m, a s 30 m i duljim 300 m.\nUz obalu do 300 m plovi se najviše 8 čvorova, a glisira samo dalje od 300 m. Brodica koja ulazi u luku ne smije ometati onu koja izlazi, ali plovilo do 20 m unutar 1 NM od ulaza sklanja se većem.",
 		correction:
-			"Plovila kraća od 15 m plove najmanje 50 m od obale, od 15 do 30 m 150 m, a od 30 m i dulja 300 m, i glisirati se smije samo dalje od 300 m. Među zabranama u luci po NN 72/21 (čl. 45. i 49.) su kupanje, plivanje i ronjenje, vatra i diranje tuđih vezova.",
+			"Plovila kraća od 15 m plove najmanje 50 m od obale, od 15 do 30 m 150 m, duža od 30 m 300 m, a glisirati se smije samo dalje od 300 m. Zabrane u luci danas propisuje NN 72/21 (čl. 45. i 49): kupanje, plivanje i ronjenje, vatra, diranje tuđih vezova, a glisiranje i radio promet nisu na tom popisu.",
 		ref: "III.1",
 		source: "qa-doc-question",
 	},
@@ -241,7 +241,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Kakvu osposobljenost mora imati posada brodice?",
 		reworded: true,
 		answer:
-			"Brodicom smije upravljati osoba s uvjerenjem o osposobljenosti.\nA, od 15 godina: brodica za osobne potrebe do 7 m i 15 kW, u područjima IIIa do IV.\nB, od 16 godina: brodica za osobne potrebe u područjima III i IV te jahta do 18 m za osobne potrebe ili iznajmljena bez posade. Motorom jačim od 15 kW smije se upravljati tek s 18 godina.\nC, od 18 godina, uz liječničku potvrdu i obaveznu izobrazbu: plovidba dalje od 12 NM i dio gospodarskih brodica.\nBrodicom na vesla za osobne potrebe smije upravljati svatko stariji od 12 godina. Skuter smije samo u području IIIc.",
+			"Brodicom smije upravljati osoba s uvjerenjem o osposobljenosti.\nA, od 15 godina: brodica za osobne potrebe do 7 m i 15 kW, u područjima IIIa do IV.\nB, od 16 godina: brodica za osobne potrebe u područjima III i IV te jahta do 18 m za osobne potrebe ili iznajmljena bez posade. Brodicom s motorom jačim od 15 kW smije se upravljati tek s 18 godina.\nC, od 18 godina, uz liječničku potvrdu i obaveznu izobrazbu: plovidba dalje od 12 NM i dio gospodarskih brodica.\nBrodicom na vesla za osobne potrebe smije upravljati svatko stariji od 12 godina. Skuter smije samo u području IIIc.",
 		correction:
 			"Danas kategorija A pokriva brodice za osobne potrebe do 7 m i 15 kW (ne 6 m i 8 kW), u područjima IIIa, IIIb, IIIc i IV.",
 		ref: "III.1.3",
@@ -279,7 +279,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Koje vrste i tipove brodica i jahti razlikuješ?",
 		reworded: true,
 		answer:
-			"Po namjeni: brodice za osobne, gospodarske i javne potrebe. Po pogonu: na vesla, jedra i motor. Po obliku trupa: deplasmanske, gliserske i katamarani.\nPoznati tipovi su pasara, gajeta, guc, leut i batana, a tu su i gliseri, skuteri, gumenjaci i jedrilice.\nBrodica je dulja od 2,5 m (ili ima motor jači od 5 kW), duga najviše 15 m i prevozi najviše 12 putnika. Jahta je dulja od 15 m, služi sportu i razonodi i uz posadu prima najviše 12 putnika.",
+			"Po namjeni: brodice za osobne, gospodarske i javne potrebe. Po pogonu: na vesla, jedra i motor. Po obliku trupa: deplasmanske, gliserske i katamarani.\nPoznati tipovi su pasara, gajeta, guc, leut i batana, a tu su i gliseri, skuteri, gumenjaci i jedrilice.\nNajčešći su materijali stakloplastika i drvo, a ima i gume, aluminija i čelika.\nBrodica je dulja od 2,5 m (ili ima motor jači od 5 kW), duga najviše 15 m i prevozi najviše 12 putnika. Jahta je dulja od 15 m, služi sportu i razonodi i uz posadu prima najviše 12 putnika.",
 		ref: "III.2",
 		source: "qa-doc-question",
 	},
@@ -302,7 +302,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Koju opremu moraš imati na brodici?",
 		reworded: true,
 		answer:
-			"Oprema ovisi o namjeni i području plovidbe. Za osobnu brodicu:\nSvugdje: sidro s užetom ili lancem i rezervno uže, bitve, 3 užeta za vez, uže za tegalj, svjetiljka, šibice ili upaljač, kablić s ispolcem, posuda za smeće, navigacijska svjetla noću i prsluk za svaku osobu.\nOd IIIc: kutija prve pomoći.\nOd IIIb: rezervno sidro i zvučno sredstvo.\nOd IIIa: kormilarenje u nuždi (jedrilica ili jedan ugrađeni motor).\nOd III: kolut, GNSS, osvijetljeni kompas, dalekozor, karte i pribor, Peljar i popis svjetala.\nU II i I: splav, VHF DSC, rakete, buktinje i dimni signal, a samo u I i EPIRB.\nRadarski reflektor, aparat za gašenje i posuda za otpadno ulje ovise o brzini i motoru.",
+			"Oprema ovisi o namjeni i području plovidbe. Za osobnu brodicu:\nSvugdje: sidro s užetom ili lancem i rezervno uže, bitve, 3 užeta za vez, uže za tegalj, svjetiljka, šibice ili upaljač, kablić s ispolcem, posuda za smeće, navigacijska svjetla noću i prsluk za svaku osobu.\nOd IIIc: kutija prve pomoći.\nOd IIIb: rezervno sidro i zvučno sredstvo.\nOd IIIa: kormilarenje u nuždi (jedrilica ili jedan ugrađeni motor).\nOd III: kolut, GNSS, osvijetljeni kompas, dalekozor, karte i pribor, Peljar i popis svjetala.\nU II i I: splav ili pomoćna brodica, VHF DSC, rakete, buktinje i dimni signal, a samo u I i EPIRB.\nRadarski reflektor treba od IIIc ako je brodica brža od 20 čvorova, a sporijoj u III, II i I. Aparat za gašenje ovisi o nastambi i motoru, a posuda za otpadno ulje treba uz ugrađeni motor.",
 		correction:
 			"Prema tablici opreme u Pravilniku (NN 13/20) kutija prve pomoći treba od područja IIIc do III, a sredstvo za zvučno oglašavanje od IIIb dalje.",
 		ref: "III.2.2",
@@ -350,7 +350,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Što moraš znati o vjetrovima, morskim strujama i valovima?",
 		reworded: true,
 		answer:
-			"Vjetar se zove po smjeru odakle puše: N tramontana, NE bura, E levanat, SE jugo, S oštro, SW lebić, W ponente, NW maestral. Bura je hladna, suha i na udare, najopasnija. Jugo je toplo i vlažno, jača postupno. Maestral je ljetni dnevni vjetar, a nevera kratka jaka oluja. Snaga se izražava u čvorovima ili Beaufortima, od 0 do 12.\nJadranska struja ulazi uz našu obalu prema sjeverozapadu i vraća se uz talijansku. Obično je slaba, jača u tjesnacima.\nVal ima visinu, dužinu i period. Živo more diže vjetar koji puše, a mrtvo more su dugi valovi bez vjetra.",
+			"Vjetar se zove po smjeru odakle puše: N tramontana, NE bura, E levanat, SE jugo, S oštro, SW lebić, W ponente, NW maestral. Bura je hladna, suha i na udare, najopasnija. Jugo je toplo i vlažno, jača postupno. Maestral je ljetni dnevni vjetar, a nevera kratka jaka oluja. Snaga se izražava u čvorovima ili po Beaufortovoj ljestvici od 0 do 12.\nJadranska struja ulazi uz našu obalu prema sjeverozapadu i vraća se uz talijansku. Obično je slaba, jača u tjesnacima.\nVal ima visinu, dužinu i period. Živo more diže vjetar koji puše, a mrtvo more su dugi valovi bez vjetra.",
 		ref: "III.5.2",
 		source: "qa-doc-question",
 	},
@@ -385,7 +385,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Koja su pravila o izbjegavanju sudara na moru?",
 		reworded: true,
 		answer:
-			"Svako plovilo mora stalno osmatrati, voziti sigurnom brzinom i procjenjivati rizik sudara. Rizik postoji kad se smjer prema drugom plovilu ne mijenja, a udaljenost pada. Manevar mora biti pravodoban i jasan.\n1. Protukurs: oba motorna skreću udesno.\n2. Križanje: uklanja se ono koje drugo ima s desne strane.\n3. Pretjecanje: uklanja se ono koje pretječe.\n4. Jedrilice: uklanja se ona s vjetrom slijeva, a na istom boku ona u privjetrini.\n5. Motorno se uklanja jedrilici, ribaru te nesposobnom ili ograničenom u manevru.\nU uskom kanalu drži se desnog ruba. U magli nitko nema prednost: usporiš i daješ signale.",
+			"Svako plovilo mora stalno osmatrati, voziti sigurnom brzinom i procjenjivati rizik sudara. Rizik postoji kad se smjer prema drugom plovilu ne mijenja, a udaljenost pada. Manevar mora biti pravodoban i jasan.\n1. Protukurs: oba motorna skreću udesno.\n2. Križanje motornih plovila: uklanja se ono koje drugo ima s desne strane.\n3. Pretjecanje: uklanja se ono koje pretječe.\n4. Jedrilice: uklanja se ona s vjetrom slijeva, a na istom boku ona u privjetrini.\n5. Motorno se uklanja jedrilici, ribaru koji lovi te nesposobnom ili ograničenom u manevru.\nU uskom kanalu drži se desnog ruba. U magli nitko nema prednost: usporiš i daješ signale.",
 		correction:
 			"Danas vrijedi: nema propisanog najmanjeg broja stupnjeva. Promjena kursa mora biti dovoljno velika i na vrijeme, da je drugo plovilo jasno primijeti.",
 		ref: "IV.1",
@@ -398,7 +398,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Koja svjetla i dnevne znakove nose plovila?",
 		reworded: true,
 		answer:
-			"Svjetla gore od zalaska do izlaska sunca i u slaboj vidljivosti: jarbolno bijelo (225°), bočna zeleno desno i crveno lijevo, krmeno bijelo (135°).\nMotorno: bočna, krmeno i jarbolno, a od 50 m dva jarbolna. Ispod 12 m smije bočna i bijelo kružno.\nJedrilica: bočna i krmeno, bez jarbolnog.\nKružna svjetla i danju znakovi:\n1. usidreno: bijelo (od 50 m dva); kugla\n2. nesposobno: dva crvena; dvije kugle\n3. nasukano: sidrena i dva crvena; tri kugle\n4. ograničeno manevriranjem: crveno-bijelo-crveno; kugla, dvostruki stožac, kugla\n5. ograničeno gazom: tri crvena; valjak\n6. koćar zeleno-bijelo, drugi ribar crveno-bijelo; dva stošca vrhovima zajedno\n7. peljar: bijelo-crveno; zastava H\nTegljač ima dva jarbolna (tri za tegalj dulji od 200 m) i žuto iznad krmenog. Jedrilica na motor danju ističe stožac vrhom dolje.",
+			"Svjetla gore od zalaska do izlaska sunca i u slaboj vidljivosti: jarbolno bijelo (225°), bočna (po 112,5°) zeleno desno i crveno lijevo, krmeno bijelo (135°).\nMotorno: bočna, krmeno i jarbolno, a od 50 m dva jarbolna. Ispod 12 m smije bočna i bijelo kružno.\nJedrilica: bočna i krmeno, bez jarbolnog.\nKružna svjetla i danju crni znakovi:\n1. usidreno: bijelo (od 50 m dva); kugla\n2. nesposobno: dva crvena; dvije kugle\n3. nasukano: sidrena i dva crvena; tri kugle\n4. ograničeno manevriranjem: crveno-bijelo-crveno; kugla, dvostruki stožac, kugla\n5. ograničeno gazom: tri crvena; valjak\n6. koćar zeleno-bijelo, drugi ribar crveno-bijelo; dva stošca vrhovima zajedno\n7. peljar: bijelo-crveno; zastava H\nTegljač ima dva jarbolna (tri za tegalj dulji od 200 m) i žuto iznad krmenog. Jedrilica na motor danju ističe stožac vrhom dolje.",
 		correction:
 			"Jedrenjak bilo koje duljine ima bočna i krmeno svjetlo (ispod 20 m smiju biti spojena u jedan fenjer na vrhu jarbola). Po želji smije na vrhu jarbola nositi dva kružna svjetla, gore crveno i dolje zeleno, ali ne uz spojeni fenjer (COLREG pravilo 25).",
 		ref: "IV.2",
@@ -412,7 +412,7 @@ const studyCards: IStudyCard[] = [
 			"Kako manevriraš brodicom pri plovidbi, pristajanju, sidrenju i vezivanju?",
 		reworded: true,
 		answer:
-			"Plovidba: pazim na vjetar, struju i valove. Pri vožnji krmom kormilo slabo djeluje, a desnokretni vijak zanosi krmu ulijevo. Val primam u pramac pod malim kutom.\nPristajanje: unaprijed objesim bokobrane i pripremim konope. Prilazim polako, po mogućnosti pramcem u vjetar ili struju.\nVezivanje: bokom s pramčanim, krmenim i špringom, ili u četverovez, krmom na obalu i pramcem na sidro ili muring.\nSidrenje: provjerim dubinu, dno i zabrane, priđem uz vjetar, sidro spustim, popustim lanac i zavozim krmom da se ukopa. Po lijepom vremenu dajem 3 do 4 dubine, a kad puše više. Zatim po obali provjeravam drži li.",
+			"Plovidba: pazim na vjetar, struju i valove. Pri vožnji krmom kormilo slabo djeluje, a desnokretni vijak zanosi krmu ulijevo. Val primam u pramac pod malim kutom.\nPristajanje: unaprijed objesim bokobrane i pripremim konope. Prilazim polako, po mogućnosti pramcem u vjetar ili struju.\nVezivanje: bokom s pramčanim, krmenim i špringom, ili u četverovez, krmom na obalu i pramcem na sidro ili mooring.\nSidrenje: provjerim dubinu, dno i zabrane, priđem uz vjetar, sidro spustim, popustim lanac i zavozim krmom da se ukopa. Po lijepom vremenu dajem 3 do 4 dubine, a kad puše, i više. Zatim po obali provjeravam drži li.",
 		correction:
 			"Za sidrenje po lijepom vremenu uzmi 3 do 4 puta dubinu, a kad puše, daj i više.",
 		ref: "IV.3",
@@ -463,7 +463,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Koja sredstva za spašavanje moraju postojati na brodici?",
 		reworded: true,
 		answer:
-			"Sredstva za spašavanje ovise o namjeni i području plovidbe. Na osobnoj brodici:\n1. prsluk za svaku osobu, odobren i prave veličine, i za djecu\n2. kolut za spašavanje od područja III dalje\n3. splav za spašavanje u područjima II i I\nU II i I prsluk ima zviždaljku i svjetlo koje se samo upali, a isto vrijedi za brodice brže od 20 čvorova koje plove noću.\nOsobna su sredstva prsluk, kolut, odijelo i termozaštita, a zajednička čamac i splav.",
+			"Sredstva za spašavanje ovise o namjeni i području plovidbe. Na osobnoj brodici:\n1. prsluk za svaku osobu, odobren i prave veličine, i za djecu\n2. kolut za spašavanje od područja III dalje\n3. splav za spašavanje ili pomoćna brodica u područjima II i I\nU II i I prsluk ima zviždaljku i svjetlo koje se samo upali, a isto vrijedi za brodice brže od 20 čvorova koje plove noću.\nOsobna su sredstva prsluk, kolut, odijelo i termozaštita, a zajednička čamac i splav.",
 		correction:
 			"Prema tablici opreme zviždaljka i samoupaljivo svjetlo na prsluku obavezni su u područjima II i I i na brodicama bržim od 20 čvorova koje plove noću.",
 		ref: "IV.7",
@@ -476,7 +476,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Koji su izvori ozljeda na brodici i što koristiš za prvu pomoć?",
 		reworded: true,
 		answer:
-			"Izvori ozljeda:\n1. toplinski: vruća ispušna grana, požar, sunce\n2. mehanički: pad na mokroj palubi, udarac o opremu, prsti u konopu, vijak\n3. kemijski: kiselina iz akumulatora, ispušni plinovi, gorivo\nZa prvu pomoć imam kutiju prve pomoći (u I i II ormarić), na suhom i poznatom mjestu, s valjanim rokovima. Opekline dugo hladim vodom i pokrivam čistom gazom, kiselinu ispirem s puno vode, a pothlađenog umatam u deke ili termo foliju. Kad treba, zovem 112 ili 195 i kanal 16, a za liječnički savjet PAN PAN MEDICO.",
+			"Izvori ozljeda:\n1. toplinski: vruća ispušna grana, požar, sunce\n2. mehanički: pad na mokroj palubi, udarac o opremu, prsti u konopu, vijak\n3. kemijski: kiselina iz akumulatora, ispušni plinovi, gorivo\nZa prvu pomoć imam kutiju prve pomoći (u I i II ormarić), na suhom i poznatom mjestu, s valjanim rokovima. Opekline dugo hladim vodom i pokrivam čistom gazom, kiselinu ispirem s puno vode, a pothlađenu osobu umatam u deke ili termo foliju. Kad treba, zovem 112 ili 195 ili se javljam na kanalu 16, a za liječnički savjet PAN PAN MEDICO.",
 		ref: "IV.8",
 		source: "qa-doc-question",
 	},

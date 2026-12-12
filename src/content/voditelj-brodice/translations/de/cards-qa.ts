@@ -19,7 +19,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Was machst du auf einer Seekarte?",
 		reworded: true,
 		answer:
-			"Auf der Karte plane und verfolge ich die Fahrt:\n1. Ich lese Tiefen, Grundart, Leuchtfeuer, Seezeichen, Gefahren und Ankerverbote\n2. Ich trage die Position des Bootes ein, aus Koordinaten oder aus Peilungen von Objekten an Land\n3. Ich zeichne den Kurs vom Start zum Ziel und lese ihn mit zwei Dreiecken an der Kompassrose ab\n4. Ich messe die Distanz mit dem Zirkel und übertrage sie auf die Breitenskala\n5. Aus Distanz und Geschwindigkeit berechne ich die Fahrtzeit\nAußerdem berichtige ich die Karte nach den Nachrichten für Seefahrer (Oglasi za pomorce), denn eine unberichtigte Karte ist nicht verlässlich.",
+			"Auf der Karte plane und verfolge ich die Fahrt:\n1. Ich lese Tiefen, Grundart, Leuchtfeuer, Seezeichen, Gefahren und Ankerverbote\n2. Ich trage die Position des Bootes ein, aus Koordinaten oder aus Peilungen von Objekten an Land\n3. Ich zeichne den Kurs vom Start zum Ziel und lese ihn mit zwei Dreiecken an der Kompassrose ab\n4. Ich messe die Distanz mit dem Zirkel und übertrage sie auf die Breitenskala\n5. Aus Distanz und Geschwindigkeit berechne ich die Fahrtzeit\n6. Ich lese und zeichne Peilungen und Seitenpeilungen sowie Koordinaten, zuerst die Breite (N), dann die Länge (E)\nAußerdem berichtige ich die Karte nach den Nachrichten für Seefahrer (Oglasi za pomorce), denn eine unberichtigte Karte ist nicht verlässlich.",
 		ref: "I.2",
 		source: "qa-doc-question",
 	},
@@ -31,7 +31,7 @@ const studyCards: IStudyCard[] = [
 			"Wie bestimmst du die Position deines Bootes auf der Karte und trägst sie ein?",
 		reworded: true,
 		answer:
-			"Den Standort des Bootes bestimme ich auf mehrere Arten:\n1. Aus zwei oder drei gleichzeitigen Peilungen von Objekten, die in der Karte stehen. Kompasspeilungen berichtige ich zuerst um Deviation und Missweisung. Das Boot ist am Schnittpunkt der Linien, bei drei Peilungen im kleinen Dreieck.\n2. Mit dem Radar, aus Peilung und Abstand zu einem Objekt.\n3. Mit der 45°- und 90°-Regel: Die zwischen beiden Peilungen zurückgelegte Strecke ist gleich dem Abstand zum Objekt, wenn es querab ist.\n4. Mit GPS.\n5. Durch Koppeln (zbrojena pozicija), aus Kurs, Geschwindigkeit und Zeit.\nHabe ich Koordinaten, suche ich die Breite auf der seitlichen Skala und die Länge oben oder unten. Der Punkt liegt, wo sich beide Linien schneiden.",
+			"Den Standort des Bootes bestimme ich auf mehrere Arten:\n1. Aus zwei oder drei gleichzeitigen Peilungen von Objekten, die in der Karte stehen. Kompasspeilungen berichtige ich zuerst um Deviation und Missweisung. Das Boot ist am Schnittpunkt der Linien, bei drei Peilungen im kleinen Dreieck.\n2. Mit dem Radar, aus Peilung und Abstand zu einem Objekt.\n3. Mit der 45°- und 90°-Regel: Ich peile das Objekt in einer Seitenpeilung von 45° und noch einmal, wenn es querab ist (90°). Die zwischen beiden Peilungen zurückgelegte Strecke ist gleich dem Abstand zum Objekt, wenn es querab ist.\n4. Mit GPS.\n5. Durch Koppeln (zbrojena pozicija), aus Kurs, Geschwindigkeit und Zeit.\nHabe ich Koordinaten, suche ich die Breite auf der seitlichen Skala und die Länge oben oder unten. Der Punkt liegt, wo sich beide Linien schneiden.",
 		ref: "I.3",
 		source: "qa-doc-question",
 	},
@@ -53,7 +53,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Was ist ein Kompass und welche Arten gibt es?",
 		reworded: true,
 		answer:
-			"Der Kompass ist ein Instrument, das die Richtung zeigt, damit du den Kurs halten kannst. Ich unterscheide den Magnetkompass und den Kreiselkompass (zvrčni kompas). Auf einem Boot (brodica) ist es der Magnetkompass.\nIn einem Kompasskessel aus nichtmagnetischem Material schwimmt in Flüssigkeit eine Rose mit Magnetnadeln. Der Kessel ist kardanisch aufgehängt, den Kurs liest du am Steuerstrich ab, und für die Nacht ist er beleuchtet.\nDer Magnetkompass hat zwei Fehler: die Missweisung durch den Erdmagnetismus und die Deviation durch Eisen und Elektrik an Bord. Deshalb lege ich kein Handy, Werkzeug oder Lautsprecher daneben.",
+			"Der Kompass ist ein Instrument, das die Richtung zeigt, damit du den Kurs halten und peilen kannst. Ich unterscheide den Magnetkompass und den Kreiselkompass (zvrčni kompas). Auf einem Boot (brodica) ist es der Magnetkompass.\nIn einem Kompasskessel aus nichtmagnetischem Material schwimmt in Flüssigkeit eine Rose mit Magnetnadeln. Der Kessel ist kardanisch aufgehängt, den Kurs liest du am Steuerstrich ab, und für die Nacht ist er beleuchtet.\nDer Magnetkompass hat zwei Fehler: die Missweisung durch den Erdmagnetismus und die Deviation durch Eisen und Elektrik an Bord. Deshalb lege ich kein Handy, Werkzeug oder Lautsprecher daneben.",
 		ref: "I.5",
 		source: "qa-doc-question",
 	},
@@ -77,7 +77,7 @@ const studyCards: IStudyCard[] = [
 			"Was sind Fahrwasser und Betonnung, und wie funktioniert das IALA-System?",
 		reworded: true,
 		answer:
-			"Fahrwasser (plovni putovi) sind die Kanäle, Durchfahrten und Hafenzufahrten, die befahren werden. Die Betonnung (balisaža) ist das System der Zeichen dort: Tonnen, Baken, Feuer und Leuchttürme. In Kroatien setzt sie Plovput, die Regeln stimmt die IALA ab. Die Adria liegt in Region A.\n1. Lateralzeichen: von See zum Hafen links rot, rechts grün.\n2. Kardinalzeichen (schwarz-gelb): Der Name N, E, S oder W sagt, auf welcher Seite du passierst.\n3. Einzelgefahr: schwarz mit rotem Band und zwei schwarzen Bällen.\n4. Sicheres Wasser: senkrechte rot-weiße Streifen und ein roter Ball.\n5. Sonderzeichen: gelb, mit gelbem X.\n6. Neue Gefahr: blau-gelbe Streifen und ein gelbes stehendes Kreuz.",
+			"Fahrwasser (plovni putovi) sind die Kanäle, Durchfahrten und Hafenzufahrten, die befahren werden. Die Betonnung (balisaža) ist das System der Zeichen dort: Tonnen, Baken, Feuer und Leuchttürme. In Kroatien setzt sie Plovput, die Regeln stimmt die IALA ab. Die IALA hat zwei Regionen, die sich in den Farben der Lateralzeichen unterscheiden: In Region A (Europa, Adria) ist links Rot und rechts Grün, in Region B (Amerika, Japan, Korea, Philippinen) umgekehrt.\n1. Lateralzeichen: von See zum Hafen links rot, rechts grün.\n2. Kardinalzeichen (schwarz-gelb): Der Name N, E, S oder W sagt, auf welcher Seite du passierst.\n3. Einzelgefahr: schwarz mit rotem Band und zwei schwarzen Bällen.\n4. Sicheres Wasser: senkrechte rot-weiße Streifen und ein roter Ball.\n5. Sonderzeichen: gelb, mit gelbem X.\n6. Neue Gefahr: blau-gelbe Streifen und ein gelbes stehendes Kreuz.",
 		correction:
 			"Kroatien liegt in der IALA-Region A: Beim Einlaufen in einen Hafen steht das rote Zeichen auf der linken und das grüne auf der rechten Seite.",
 		ref: "I.7",
@@ -102,7 +102,7 @@ const studyCards: IStudyCard[] = [
 			"Wie funktionieren Diesel- und Ottomotor und wie kommt es in ihnen zur Zündung?",
 		reworded: true,
 		answer:
-			"Ottomotor: Vergaser oder Einspritzung bereiten ein Gemisch aus Benzin und Luft, der Kolben verdichtet es, und nahe dem oberen Totpunkt zündet es der Funke der Zündkerze.\nDer Dieselmotor saugt nur Luft an und verdichtet sie so stark, dass sie sehr heiß wird. Dann spritzt die Hochdruckpumpe über die Einspritzdüse Kraftstoff ein, der sich selbst entzündet, deshalb braucht er keine Zündkerze.\nDer Viertakter arbeitet in vier Takten: Ansaugen, Verdichten, Arbeiten (Expansion) und Ausstoßen, in zwei Kurbelwellenumdrehungen. Der Zweitakter erledigt alles in einer Umdrehung und hat Kanäle statt Ventile. Kraft liefert nur der Arbeitstakt.",
+			"Ottomotor: Vergaser oder Einspritzung bereiten ein Gemisch aus Benzin und Luft, der Kolben verdichtet es, und nahe dem oberen Totpunkt zündet es der Funke der Zündkerze.\nDer Dieselmotor saugt nur Luft an und verdichtet sie so stark, dass sie sehr heiß wird. Dann spritzt die Hochdruckpumpe über die Einspritzdüse Kraftstoff ein, der sich selbst entzündet, deshalb braucht er keine Zündkerze.\nDer Viertakter arbeitet in vier Takten: Ansaugen, Verdichten, Arbeiten (Expansion) und Ausstoßen, in zwei Kurbelwellenumdrehungen. Der Zweitakter erledigt alles in einer Umdrehung (Ladungswechsel und Verdichtung, dann Verbrennung und Expansion) und hat Kanäle statt Ventile. Kraft liefert nur der Arbeitstakt.",
 		ref: "II.2",
 		source: "qa-doc-question",
 	},
@@ -114,7 +114,7 @@ const studyCards: IStudyCard[] = [
 			"Wie wird ein Motor angelassen und wie funktionieren Schmierung und Kühlung?",
 		reworded: true,
 		answer:
-			"Anlassen: einen kleinen Außenborder mit dem Startseil oder dem Elektrostarter, einen kleinen Diesel auch von Hand mit Dekompressor, größere Motoren mit dem Elektrostarter aus der Batterie und sehr große mit Druckluft. Der Schalthebel muss im Leerlauf stehen.\nSchmierung: Der Zweitakter bekommt das Öl als Gemisch mit dem Kraftstoff oder dosiert es aus einem Tank. Der Viertakter hat Öl in der Ölwanne, eine Pumpe drückt es durch die Kanäle.\nKühlung:\n1. Luftkühlung mit Gebläse und Rippen\n2. direkte Wasserkühlung, das Seewasser fließt durch den Motor\n3. indirekte Wasserkühlung, Süßwasser, das ein Wärmetauscher mit Seewasser kühlt",
+			"Vor dem Anlassen prüfe ich Kraftstoff und Kraftstoffzufuhr, Öl, Kühlung, Batterie und ob der Propeller frei ist. Einen Benzinmotor in einem geschlossenen Raum lasse ich erst an, nachdem ich den Raum mit dem Ventilator gelüftet habe, weil Benzindämpfe schwerer als Luft sind und ein Funke sie entzünden kann.\nAnlassen: einen kleinen Außenborder mit dem Startseil oder dem Elektrostarter, einen kleinen Diesel auch von Hand mit Dekompressor, größere Motoren mit dem Elektrostarter aus der Batterie und sehr große mit Druckluft. Der Schalthebel muss im Leerlauf stehen.\nSchmierung: Der Zweitakter bekommt das Öl als Gemisch mit dem Kraftstoff oder dosiert es aus einem Tank. Der Viertakter hat Öl in der Ölwanne, eine Pumpe drückt es durch die Kanäle.\nKühlung:\n1. Luftkühlung mit Gebläse und Rippen\n2. direkte Wasserkühlung, das Seewasser fließt durch den Motor\n3. indirekte Wasserkühlung, Süßwasser, das ein Wärmetauscher mit Seewasser kühlt",
 		ref: "II.3",
 		source: "qa-doc-question",
 	},
@@ -149,7 +149,7 @@ const studyCards: IStudyCard[] = [
 			"Was musst du über Batterien und Kraftstoff wissen, und welche Vorsichtsmaßnahmen gelten beim Tanken?",
 		reworded: true,
 		answer:
-			"Die Batterie (akumulator) liefert Gleichstrom. Eine Zelle hat 2 V, sechs Zellen geben also 12 V. Reihenschaltung addiert die Spannung, Parallelschaltung die Kapazität. Den Elektrolyten halte ich etwa 1 cm über den Platten und fülle destilliertes Wasser nach. Beim Laden entsteht explosives Gas, deshalb muss der Raum belüftet und funkenfrei sein.\nBenzindämpfe sind schwerer als Luft und sammeln sich unten. Ich nehme genug Kraftstoff mit, plus Reserve.\nBeim Tanken: Boot fest vertäuen, Motor abstellen, nicht rauchen, Löscher bereithalten, Öffnungen schließen und statische Elektrizität ableiten. Danach lüfte ich und starte erst dann den Motor. Gute Praxis ist, dass die Gäste dabei von Bord gehen.",
+			"Die Batterie (akumulator) liefert Gleichstrom. Eine Zelle hat 2 V, sechs Zellen geben also 12 V. Reihenschaltung addiert die Spannung, Parallelschaltung die Kapazität. Den Elektrolyten halte ich etwa 1 cm über den Platten und fülle destilliertes Wasser nach. Beim Laden entsteht explosives Gas, deshalb muss der Raum belüftet und funkenfrei sein.\nBenzindämpfe sind schwerer als Luft und sammeln sich unten. Ich nehme genug Kraftstoff mit, plus Reserve.\nBeim Tanken: Boot fest vertäuen, Motor abstellen, nicht rauchen, Löscher bereithalten, Öffnungen schließen und statische Elektrizität ableiten. Danach lüfte ich und starte erst dann den Motor. Gute Praxis ist, dass die Fahrgäste dabei von Bord gehen. Verschütteten Kraftstoff wische ich auf oder binde ihn und spüle ihn nie mit Wasser weg.",
 		correction:
 			"Lass die Fahrgäste vor dem Tanken aussteigen: Das ist gute Praxis, aber keine Vorschrift.",
 		ref: "II.6",
@@ -184,7 +184,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Wie verhinderst du, dass Öl ins Meer läuft?",
 		reworded: true,
 		answer:
-			"Öl und Kraftstoff dürfen nicht ins Meer.\n1. Altöl und Filter kommen in den Altölbehälter, ich gebe sie an Land ab.\n2. Öliges Bilgenwasser pumpe ich nicht ins Meer, sondern nehme das Öl auf und gebe es im Hafen ab.\n3. Ölvorräte lagere ich so, dass auch bei beschädigter Verpackung nichts auslaufen kann.\n4. Beim Tanken verschütte ich nichts, Verschüttetes wische ich auf und spüle es nie weg.\nKommt es doch zu einem Austritt, stoppe ich die Quelle, grenze den Fleck ein, nehme ihn mit Bindemitteln auf und melde ihn sofort dem Hafenkapitanat (lučka kapetanija) oder unter 195.",
+			"Öl und Kraftstoff dürfen nicht ins Meer. Motor, Tank und Leitungen halte ich dicht und beobachte den Öldruck.\n1. Altöl und Filter kommen in den Altölbehälter, ich gebe sie an Land ab.\n2. Öliges Bilgenwasser pumpe ich nicht ins Meer, sondern nehme das Öl auf und gebe es im Hafen ab.\n3. Ölvorräte lagere ich so, dass auch bei beschädigter Verpackung nichts auslaufen kann.\n4. Beim Tanken verschütte ich nichts, Verschüttetes wische ich auf und spüle es nie weg.\nKommt es doch zu einem Austritt, stoppe ich die Quelle, grenze den Fleck ein, nehme ihn mit Bindemitteln auf und melde ihn sofort dem Hafenkapitanat (lučka kapetanija) oder unter 195.",
 		ref: "II.9",
 		source: "qa-doc-question",
 	},
@@ -195,7 +195,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Wie entsorgst du Abwasser und Hausmüll vom Boot?",
 		reworded: true,
 		answer:
-			"Sanitäres Abwasser (Schwarzwasser) sammle ich in einem Tank und entleere ihn an einer Absauganlage im Hafen oder in der Marina. Das Ventil des Abwassertanks öffne ich auf See nicht.\nMüll, Plastik und Glas sammle ich in einem Sack oder Eimer und entsorge sie an Land.\nDie Verordnung über Boote (NN 13/20) verbietet, Öl, sanitäres Abwasser und Müll ins Meer zu leiten, egal in welchem Abstand zur Küste. MARPOL erlaubt im Mittelmeer nur zerkleinerte Speisereste ab 12 NM.",
+			"Sanitäres Abwasser (Schwarzwasser) sammle ich in einem Tank und entleere ihn an einer Absauganlage im Hafen oder in der Marina. Das Ventil des Abwassertanks öffne ich auf See nicht.\nMüll, Plastik und Glas sammle ich in einem Sack oder Eimer und entsorge sie an Land.\nDie Verordnung über Boote, kleine Fahrzeuge und Yachten (NN 13/20) verbietet, Öl, sanitäres Abwasser und Müll ins Meer zu leiten, egal in welchem Abstand zur Küste. MARPOL erlaubt im Mittelmeer nur zerkleinerte Speisereste ab 12 NM.",
 		ref: "II.10",
 		source: "qa-doc-question",
 	},
@@ -207,9 +207,9 @@ const studyCards: IStudyCard[] = [
 			"Welche Vorschriften gelten für die Schifffahrt und die Ordnung in Häfen?",
 		reworded: true,
 		answer:
-			"Die wichtigsten Vorschriften sind das Seegesetzbuch (Pomorski zakonik), die Verordnung über die Sicherheit der Seeschifffahrt (NN 52/25 und 40/26), die Hafenordnung (NN 72/21) und die Kollisionsverhütungsregeln. Für Ordnung im Hafen sorgt der Hafenbetreiber, die Aufsicht hat das Hafenkapitanat (lučka kapetanija).\nIm Hafen darfst du nicht baden oder tauchen, kein Feuer machen, keine fremden Leinen verändern und nicht an Seezeichen festmachen.\nBis 300 m von der Küste gelten höchstens 8 kn, gleiten darfst du erst weiter als 300 m. Wer in den Hafen einläuft, darf Auslaufende nicht behindern, aber ein Fahrzeug bis 20 m weicht innerhalb 1 NM vor der Einfahrt einem größeren aus.",
+			"Die wichtigsten Vorschriften sind das Seegesetzbuch (Pomorski zakonik), die Verordnung über die Sicherheit der Seeschifffahrt (NN 52/25 und 40/26), die Hafenordnung (NN 72/21) und die Kollisionsverhütungsregeln. Für Ordnung im Hafen sorgt der Hafenbetreiber, die Aufsicht hat das Hafenkapitanat (lučka kapetanija).\nIm Hafen darfst du nicht baden oder tauchen, kein Feuer machen, keine fremden Leinen verändern und nicht an Seezeichen festmachen.\nVom Ufer hält ein Fahrzeug unter 15 m mindestens 50 m Abstand, eines von 15 bis 30 m 150 m und eines ab 30 m 300 m.\nBis 300 m von der Küste gelten höchstens 8 kn, gleiten darfst du erst weiter als 300 m. Wer in den Hafen einläuft, darf Auslaufende nicht behindern, aber ein Fahrzeug bis 20 m weicht innerhalb 1 NM vor der Einfahrt einem größeren aus.",
 		correction:
-			"Fahrzeuge unter 15 m halten mindestens 50 m Abstand zur Küste, von 15 bis 30 m 150 m und ab 30 m 300 m, gleiten darfst du nur weiter als 300 m. Zu den Hafenverboten nach NN 72/21 (Art. 45 und 49) gehören Baden, Schwimmen und Tauchen, Feuer und das Verändern fremder Leinen.",
+			"Fahrzeuge unter 15 m fahren mindestens 50 m vom Ufer, von 15 bis 30 m 150 m, über 30 m 300 m, und gleiten darf man nur weiter als 300 m vom Ufer. Die Verbote im Hafen regelt heute NN 72/21 (Art. 45 und 49): Baden, Schwimmen und Tauchen, Feuer, Anfassen fremder Liegeplätze; Gleitfahrt und Funkverkehr stehen nicht auf dieser Liste.",
 		ref: "III.1",
 		source: "qa-doc-question",
 	},
@@ -221,7 +221,7 @@ const studyCards: IStudyCard[] = [
 			"Was legt die Verordnung über Boote und Yachten (Pravilnik o brodicama i jahtama) fest?",
 		reworded: true,
 		answer:
-			"Heute stehen die Regeln für Boote in zwei Verordnungen.\nDie alte Verordnung über Boote und Jachten (NN 27/05 mit Änderungen) regelt noch die Besatzung: die Kategorien A, B und C, die Voraussetzungen und die Prüfungsprogramme.\nDie technischen Regeln stehen jetzt in der Verordnung über Boote, Kähne und Jachten (NN 13/20 und 52/20):\n1. Bau und technische Anforderungen\n2. Fahrtgebiete\n3. Eintragung der Boote\n4. Prüfungen\n5. Pflichtausrüstung\n6. Verhütung von Verschmutzung",
+			"Heute stehen die Regeln für Boote in zwei Verordnungen.\nDie alte Verordnung über Boote und Yachten (NN 27/05 mit Änderungen) regelt noch die Besatzung: die Kategorien A, B und C, die Voraussetzungen und die Prüfungsprogramme.\nDie technischen Regeln stehen jetzt in der Verordnung über Boote, kleine Fahrzeuge und Yachten (NN 13/20 und 52/20):\n1. Bau und technische Anforderungen\n2. Fahrtgebiete\n3. Eintragung der Boote\n4. Prüfungen\n5. Pflichtausrüstung\n6. Verhütung von Verschmutzung",
 		correction:
 			"Seit dem 01.02.2020 stehen die technischen Regeln für Boote in der Verordnung über Boote, kleine Fahrzeuge und Yachten (Pravilnik o brodicama, čamcima i jahtama, NN 13/20). Die alte Verordnung über Boote und Yachten gilt nur noch für Besatzung und Prüfungen (Kategorien A, B und C).",
 		ref: "III.1.1",
@@ -248,7 +248,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Welche Befähigung muss die Besatzung eines Bootes haben?",
 		reworded: true,
 		answer:
-			"Ein Boot darf führen, wer einen Befähigungsnachweis hat.\nA, ab 15 Jahren: Boot für den persönlichen Gebrauch bis 7 m und 15 kW, in den Gebieten IIIa bis IV.\nB, ab 16 Jahren: Boot für den persönlichen Gebrauch in den Gebieten III und IV sowie Jacht bis 18 m für den persönlichen Gebrauch oder ohne Besatzung gechartert. Mit mehr als 15 kW darfst du erst ab 18 fahren.\nC, ab 18 Jahren, mit ärztlichem Attest und Pflichtausbildung: Fahrten weiter als 12 NM und ein Teil der gewerblichen Boote.\nEin Ruderboot für den persönlichen Gebrauch darf jeder über 12 führen. Ein Wassermotorrad darf nur im Gebiet IIIc fahren.",
+			"Ein Boot darf führen, wer einen Befähigungsnachweis hat.\nA, ab 15 Jahren: Boot für den persönlichen Gebrauch bis 7 m und 15 kW, in den Gebieten IIIa bis IV.\nB, ab 16 Jahren: Boot für den persönlichen Gebrauch in den Gebieten III und IV sowie Yacht bis 18 m für den persönlichen Gebrauch oder ohne Besatzung gechartert. Mit mehr als 15 kW darfst du erst ab 18 fahren.\nC, ab 18 Jahren, mit ärztlichem Attest und Pflichtausbildung: Fahrten weiter als 12 NM und ein Teil der gewerblichen Boote.\nEin Ruderboot für den persönlichen Gebrauch darf jeder über 12 führen. Ein Wassermotorrad darf nur im Gebiet IIIc fahren.",
 		correction:
 			"Heute deckt Kategorie A Boote für den persönlichen Gebrauch bis 7 m und 15 kW ab (nicht 6 m und 8 kW), in den Fahrtgebieten IIIa, IIIb, IIIc und IV.",
 		ref: "III.1.3",
@@ -286,7 +286,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Welche Arten und Typen von Booten und Yachten unterscheidest du?",
 		reworded: true,
 		answer:
-			"Nach dem Zweck: Boote für persönliche, gewerbliche und öffentliche Zwecke. Nach dem Antrieb: Ruder, Segel und Motor. Nach der Rumpfform: Verdränger, Gleiter und Katamarane.\nBekannte Typen sind Pasara, Gajeta, Guc, Leut und Batana, dazu kommen Gleitboote, Wassermotorräder, Schlauchboote und Segelboote.\nEin Boot (brodica) ist länger als 2,5 m (oder hat einen Motor über 5 kW), höchstens 15 m lang und befördert höchstens 12 Gäste. Eine Jacht (jahta) ist länger als 15 m, dient Sport und Erholung und nimmt neben der Besatzung höchstens 12 Gäste mit.",
+			"Nach dem Zweck: Boote für persönliche, gewerbliche und öffentliche Zwecke. Nach dem Antrieb: Ruder, Segel und Motor. Nach der Rumpfform: Verdränger, Gleiter und Katamarane.\nBekannte Typen sind Pasara, Gajeta, Guc, Leut und Batana, dazu kommen Gleitboote, Wassermotorräder, Schlauchboote und Segelboote.\nDie häufigsten Materialien sind GFK und Holz, außerdem Gummi, Aluminium und Stahl.\nEin Boot (brodica) ist länger als 2,5 m (oder hat einen Motor über 5 kW), höchstens 15 m lang und befördert höchstens 12 Fahrgäste. Eine Yacht (jahta) ist länger als 15 m, dient Sport und Erholung und nimmt neben der Besatzung höchstens 12 Fahrgäste mit.",
 		ref: "III.2",
 		source: "qa-doc-question",
 	},
@@ -309,7 +309,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Welche Ausrüstung musst du auf dem Boot haben?",
 		reworded: true,
 		answer:
-			"Die Ausrüstung hängt vom Zweck und vom Fahrtgebiet ab. Für ein Boot für den persönlichen Gebrauch:\nÜberall: Anker mit Leine oder Kette und Reserveleine, Poller, 3 Festmacherleinen, Schleppleine, Lampe, Streichhölzer oder Feuerzeug, Pütz mit Ösfass, Müllbehälter, nachts Navigationslichter und eine Rettungsweste für jede Person.\nAb IIIc: Verbandkasten.\nAb IIIb: Reserveanker und Schallsignalgerät.\nAb IIIa: Notsteuerung (Segelboot oder ein einzelner Innenbordmotor).\nAb III: Rettungsring, GNSS, beleuchteter Kompass, Fernglas, Karten und Kartenbesteck, Segelhandbuch und Leuchtfeuerverzeichnis.\nIn II und I: Rettungsinsel, UKW mit DSC, Raketen, Handfackeln und Rauchsignal, nur in I auch eine EPIRB.\nRadarreflektor, Feuerlöscher und Altölbehälter hängen von Geschwindigkeit und Motor ab.",
+			"Die Ausrüstung hängt vom Zweck und vom Fahrtgebiet ab. Für ein Boot für den persönlichen Gebrauch:\nÜberall: Anker mit Leine oder Kette und Reserveleine, Poller, 3 Festmacherleinen, Schleppleine, Lampe, Streichhölzer oder Feuerzeug, Pütz mit Ösfass, Müllbehälter, nachts Navigationslichter und eine Rettungsweste für jede Person.\nAb IIIc: Verbandkasten.\nAb IIIb: Reserveanker und Schallsignalgerät.\nAb IIIa: Notsteuerung (Segelboot oder ein einzelner Innenbordmotor).\nAb III: Rettungsring, GNSS, beleuchteter Kompass, Fernglas, Karten und Kartenbesteck, Segelhandbuch und Leuchtfeuerverzeichnis.\nIn II und I: Rettungsinsel oder Beiboot, UKW mit DSC, Raketen, Handfackeln und Rauchsignal, nur in I auch eine EPIRB.\nEin Radarreflektor ist ab IIIc nötig, wenn das Boot schneller als 20 kn ist, bei einem langsameren in III, II und I. Der Feuerlöscher hängt von Wohnraum und Motor ab, ein Altölbehälter ist bei einem Innenbordmotor nötig.",
 		correction:
 			"Nach der Ausrüstungstabelle in der Verordnung (NN 13/20) wird ein Erste-Hilfe-Kasten von Fahrtgebiet IIIc bis III verlangt und ein Mittel zur Schallsignalgebung ab IIIb.",
 		ref: "III.2.2",
@@ -358,7 +358,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Was musst du über Winde, Meeresströmungen und Wellen wissen?",
 		reworded: true,
 		answer:
-			"Ein Wind heißt nach der Richtung, aus der er weht: N Tramontana, NE Bora, E Levante, SE Jugo, S Ostro, SW Lebić (Libeccio), W Ponente, NW Maestral. Die Bora ist kalt, trocken und böig, der gefährlichste Wind. Der Jugo ist warm und feucht und nimmt allmählich zu. Der Maestral ist ein Tageswind im Sommer, die Nevera ein kurzer, heftiger Sturm. Die Stärke gibt man in Knoten oder Beaufort an, von 0 bis 12.\nDie Adriaströmung läuft entlang unserer Küste nach Nordwesten ein und an der italienischen zurück. Meist ist sie schwach, in Engstellen stärker.\nEine Welle hat Höhe, Länge und Periode. Die Windsee entsteht durch den wehenden Wind, die Dünung sind lange Wellen ohne Wind.",
+			"Ein Wind heißt nach der Richtung, aus der er weht: N Tramontana, NE Bora, E Levante, SE Jugo, S Ostro, SW Lebić (Libeccio), W Ponente, NW Maestral. Die Bora ist kalt, trocken und böig, der gefährlichste Wind. Der Jugo ist warm und feucht und nimmt allmählich zu. Der Maestral ist ein Tageswind im Sommer, die Nevera ein kurzer, heftiger Sturm. Die Stärke gibt man in Knoten oder auf der Beaufortskala von 0 bis 12 an.\nDie Adriaströmung läuft entlang unserer Küste nach Nordwesten ein und an der italienischen zurück. Meist ist sie schwach, in Engstellen stärker.\nEine Welle hat Höhe, Länge und Periode. Die Windsee entsteht durch den wehenden Wind, die Dünung sind lange Wellen ohne Wind.",
 		ref: "III.5.2",
 		source: "qa-doc-question",
 	},
@@ -394,7 +394,7 @@ const studyCards: IStudyCard[] = [
 			"Welche Regeln gelten für die Vermeidung von Zusammenstößen auf See?",
 		reworded: true,
 		answer:
-			"Jedes Fahrzeug muss ständig Ausguck halten, mit sicherer Geschwindigkeit fahren und die Gefahr eines Zusammenstoßes einschätzen. Sie besteht, wenn sich die Peilung zum anderen nicht ändert und der Abstand abnimmt. Das Manöver muss rechtzeitig und deutlich sein.\n1. Entgegengesetzte Kurse: Beide Maschinenfahrzeuge drehen nach Steuerbord.\n2. Kreuzende Kurse: Ausweichen muss, wer das andere an Steuerbord hat.\n3. Überholen: Der Überholende weicht aus.\n4. Segelfahrzeuge: Wer den Wind von Backbord hat, weicht aus, bei gleicher Seite das luvwärtige.\n5. Ein Maschinenfahrzeug weicht Segelfahrzeugen, Fischern sowie manövrierunfähigen oder manövrierbehinderten Fahrzeugen aus.\nIm engen Fahrwasser hältst du dich rechts. Im Nebel hat niemand Vorrang: langsamer werden und Signale geben.",
+			"Jedes Fahrzeug muss ständig Ausguck halten, mit sicherer Geschwindigkeit fahren und die Gefahr eines Zusammenstoßes einschätzen. Sie besteht, wenn sich die Peilung zum anderen nicht ändert und der Abstand abnimmt. Das Manöver muss rechtzeitig und deutlich sein.\n1. Entgegengesetzte Kurse: Beide Maschinenfahrzeuge drehen nach Steuerbord.\n2. Kreuzende Kurse von Maschinenfahrzeugen: Ausweichen muss, wer das andere an Steuerbord hat.\n3. Überholen: Der Überholende weicht aus.\n4. Segelfahrzeuge: Wer den Wind von Backbord hat, weicht aus, bei gleicher Seite das luvwärtige.\n5. Ein Maschinenfahrzeug weicht Segelfahrzeugen, fischenden Fahrzeugen sowie manövrierunfähigen oder manövrierbehinderten Fahrzeugen aus.\nIm engen Fahrwasser hältst du dich rechts. Im Nebel hat niemand Vorrang: langsamer werden und Signale geben.",
 		correction:
 			"Heute gilt: Es gibt keine vorgeschriebene Mindestzahl an Grad. Die Kursänderung muss groß genug sein und rechtzeitig erfolgen, damit das andere Fahrzeug sie deutlich bemerkt.",
 		ref: "IV.1",
@@ -407,7 +407,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Welche Lichter und Tagsignale führen Fahrzeuge?",
 		reworded: true,
 		answer:
-			"Lichter brennen von Sonnenuntergang bis Sonnenaufgang und bei schlechter Sicht: weißes Topplicht (225°), Seitenlichter rechts grün und links rot, weißes Hecklicht (135°).\nMaschinenfahrzeug: Seitenlichter, Hecklicht und Topplicht, ab 50 m zwei Topplichter. Unter 12 m genügen Seitenlichter und weißes Rundumlicht.\nSegelfahrzeug: Seitenlichter und Hecklicht, kein Topplicht.\nRundumlichter und Signalkörper:\n1. vor Anker: weiß (ab 50 m zwei); Ball\n2. manövrierunfähig: zweimal Rot; zwei Bälle\n3. auf Grund: Ankerlichter und zweimal Rot; drei Bälle\n4. manövrierbehindert: Rot-Weiß-Rot; Ball, Rhombus, Ball\n5. tiefgangbehindert: dreimal Rot; Zylinder\n6. Trawler Grün-Weiß, anderer Fischer Rot-Weiß; zwei Kegel, Spitzen zusammen\n7. Lotse: Weiß-Rot; Flagge H\nEin Schlepper hat zwei Topplichter (drei bei Anhang über 200 m) und ein gelbes Licht über dem Hecklicht. Ein Segelboot unter Motor zeigt tagsüber einen Kegel, Spitze unten.",
+			"Lichter brennen von Sonnenuntergang bis Sonnenaufgang und bei schlechter Sicht: weißes Topplicht (225°), Seitenlichter (je 112,5°) rechts grün und links rot, weißes Hecklicht (135°).\nMaschinenfahrzeug: Seitenlichter, Hecklicht und Topplicht, ab 50 m zwei Topplichter. Unter 12 m genügen Seitenlichter und weißes Rundumlicht.\nSegelfahrzeug: Seitenlichter und Hecklicht, kein Topplicht.\nRundumlichter und schwarze Signalkörper:\n1. vor Anker: weiß (ab 50 m zwei); Ball\n2. manövrierunfähig: zweimal Rot; zwei Bälle\n3. auf Grund: Ankerlichter und zweimal Rot; drei Bälle\n4. manövrierbehindert: Rot-Weiß-Rot; Ball, Rhombus, Ball\n5. tiefgangbehindert: dreimal Rot; Zylinder\n6. Trawler Grün-Weiß, anderer Fischer Rot-Weiß; zwei Kegel, Spitzen zusammen\n7. Lotse: Weiß-Rot; Flagge H\nEin Schlepper hat zwei Topplichter (drei bei Anhang über 200 m) und ein gelbes Licht über dem Hecklicht. Ein Segelboot unter Motor zeigt tagsüber einen Kegel, Spitze unten.",
 		correction:
 			"Ein Segelfahrzeug jeder Länge führt Seitenlichter und ein Hecklicht (unter 20 m dürfen sie in einer Laterne an der Mastspitze zusammengefasst sein). Wahlweise darf es an der Mastspitze zwei Rundumlichter führen, oben rot und unten grün, aber nicht zusammen mit der zusammengefassten Laterne (KVR (COLREG) Regel 25).",
 		ref: "IV.2",
@@ -421,7 +421,7 @@ const studyCards: IStudyCard[] = [
 			"Wie manövrierst du das Boot beim Fahren, Anlegen, Ankern (sidrenje) und Festmachen?",
 		reworded: true,
 		answer:
-			"Fahrt: Ich achte auf Wind, Strömung und Wellen; rückwärts wirkt das Ruder wenig, und ein rechtsdrehender Propeller zieht das Heck dann nach Backbord. Wellen nehme ich unter kleinem Winkel von vorn.\nAnlegen: Fender und Leinen bereite ich vorher vor. Ich fahre langsam an, möglichst mit dem Bug gegen Wind oder Strömung.\nFestmachen: längsseits mit Vorleine, Achterleine und Spring, oder mit dem Heck zum Kai und dem Bug am Anker oder an der Mooring.\nAnkern: Ich prüfe Tiefe, Grund und Verbote, fahre gegen den Wind an, lasse den Anker hinab, stecke Kette und gehe leicht zurück, damit er sich eingräbt. Bei gutem Wetter 3- bis 4-fache Wassertiefe, bei Wind mehr. Dann prüfe ich an Landmarken, ob er hält.",
+			"Fahrt: Ich achte auf Wind, Strömung und Wellen; rückwärts wirkt das Ruder wenig, und ein rechtsdrehender Propeller zieht das Heck dann nach Backbord. Wellen nehme ich unter kleinem Winkel von vorn.\nAnlegen: Fender und Leinen bereite ich vorher vor. Ich fahre langsam an, möglichst mit dem Bug gegen Wind oder Strömung.\nFestmachen: längsseits mit Vorleine, Achterleine und Spring, oder mit dem Heck zum Kai und dem Bug am Anker oder an der Muring.\nAnkern: Ich prüfe Tiefe, Grund und Verbote, fahre gegen den Wind an, lasse den Anker hinab, stecke Kette und gehe leicht zurück, damit er sich eingräbt. Bei gutem Wetter 3- bis 4-fache Wassertiefe, bei Wind mehr. Dann prüfe ich an Landmarken, ob er hält.",
 		correction:
 			"Rechne beim Ankern bei schönem Wetter mit dem 3- bis 4-Fachen der Tiefe, und wenn es weht, gib noch mehr aus.",
 		ref: "IV.3",
@@ -472,7 +472,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Welche Rettungsmittel müssen auf dem Boot vorhanden sein?",
 		reworded: true,
 		answer:
-			"Die Rettungsmittel hängen vom Zweck und vom Fahrtgebiet ab. Auf einem Boot für den persönlichen Gebrauch:\n1. eine Rettungsweste für jede Person, zugelassen und in passender Größe, auch für Kinder\n2. ein Rettungsring ab Gebiet III\n3. eine Rettungsinsel in den Gebieten II und I\nIn II und I hat die Weste eine Pfeife und ein selbstzündendes Licht, ebenso bei Booten, die schneller als 20 kn sind und nachts fahren.\nPersönliche Mittel sind Weste, Ring, Überlebensanzug und Kälteschutz, gemeinschaftliche das Rettungsboot und die Rettungsinsel.",
+			"Die Rettungsmittel hängen vom Zweck und vom Fahrtgebiet ab. Auf einem Boot für den persönlichen Gebrauch:\n1. eine Rettungsweste für jede Person, zugelassen und in passender Größe, auch für Kinder\n2. ein Rettungsring ab Gebiet III\n3. eine Rettungsinsel oder ein Beiboot in den Gebieten II und I\nIn II und I hat die Weste eine Pfeife und ein selbstzündendes Licht, ebenso bei Booten, die schneller als 20 kn sind und nachts fahren.\nPersönliche Mittel sind Weste, Ring, Überlebensanzug und Kälteschutz, gemeinschaftliche das Rettungsboot und die Rettungsinsel.",
 		correction:
 			"Nach der Ausrüstungstabelle sind Pfeife und selbstleuchtendes Licht an der Weste in den Fahrtgebieten (područja plovidbe) II und I und auf Booten Pflicht, die schneller als 20 kn sind und nachts fahren.",
 		ref: "IV.7",
@@ -486,7 +486,7 @@ const studyCards: IStudyCard[] = [
 			"Welche Quellen für Verletzungen gibt es auf dem Boot und was nutzt du für die Erste Hilfe?",
 		reworded: true,
 		answer:
-			"Ursachen von Verletzungen:\n1. durch Hitze: heißer Auspuffkrümmer, Feuer, Sonne\n2. mechanisch: Sturz auf nassem Deck, Stoß an der Ausrüstung, Finger in der Leine, Propeller\n3. chemisch: Batteriesäure, Abgase, Kraftstoff\nFür die Erste Hilfe habe ich den Verbandkasten (in I und II einen Apothekenschrank), trocken, an bekanntem Platz und mit gültigem Inhalt. Verbrennungen kühle ich lange mit Wasser und decke sie mit steriler Gaze ab, Säure spüle ich mit viel Wasser weg, Unterkühlte wickle ich in Decken oder Rettungsfolie. Wenn nötig, rufe ich 112 oder 195 und Kanal 16, für ärztlichen Rat PAN PAN MEDICO.",
+			"Ursachen von Verletzungen:\n1. durch Hitze: heißer Auspuffkrümmer, Feuer, Sonne\n2. mechanisch: Sturz auf nassem Deck, Stoß an der Ausrüstung, Finger in der Leine, Propeller\n3. chemisch: Batteriesäure, Abgase, Kraftstoff\nFür die Erste Hilfe habe ich den Verbandkasten (in I und II einen Apothekenschrank), trocken, an bekanntem Platz und mit gültigem Inhalt. Verbrennungen kühle ich lange mit Wasser und decke sie mit steriler Gaze ab, Säure spüle ich mit viel Wasser weg, Unterkühlte wickle ich in Decken oder Rettungsfolie. Wenn nötig, rufe ich 112 oder 195 oder melde mich auf Kanal 16, für ärztlichen Rat PAN PAN MEDICO.",
 		ref: "IV.8",
 		source: "qa-doc-question",
 	},

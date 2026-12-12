@@ -19,7 +19,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Cosa fai su una carta nautica?",
 		reworded: true,
 		answer:
-			"Sulla carta preparo e seguo la navigazione:\n1. leggo profondità, tipo di fondale, fari, segnali, pericoli e divieti di ancoraggio\n2. segno la posizione della barca, dalle coordinate o dai rilevamenti di oggetti a terra\n3. traccio la rotta dal punto di partenza a quello di arrivo e la leggo con due squadrette sulla rosa dei venti\n4. misuro la distanza con il compasso e la riporto sulla scala delle latitudini\n5. da distanza e velocità calcolo il tempo di navigazione\nInoltre correggo la carta con gli Avvisi ai naviganti (Oglasi za pomorce), perché una carta non corretta non è affidabile.",
+			"Sulla carta preparo e seguo la navigazione:\n1. leggo profondità, tipo di fondale, fari, segnali, pericoli e divieti di ancoraggio\n2. segno la posizione della barca, dalle coordinate o dai rilevamenti di oggetti a terra\n3. traccio la rotta dal punto di partenza a quello di arrivo e la leggo con due squadrette sulla rosa dei venti\n4. misuro la distanza con il compasso e la riporto sulla scala delle latitudini\n5. da distanza e velocità calcolo il tempo di navigazione\n6. leggo e traccio rilevamenti e rilevamenti polari, e le coordinate, prima la latitudine (N) poi la longitudine (E)\nInoltre correggo la carta con gli Avvisi ai naviganti (Oglasi za pomorce), perché una carta non corretta non è affidabile.",
 		ref: "I.2",
 		source: "qa-doc-question",
 	},
@@ -30,7 +30,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Come determini e riporti sulla carta il punto nave?",
 		reworded: true,
 		answer:
-			"Posso determinare il punto nave in diversi modi:\n1. Con due o tre rilevamenti contemporanei di oggetti riportati sulla carta. I rilevamenti bussola li correggo prima per deviazione e declinazione. La barca è nel punto in cui le linee si incrociano, con tre rilevamenti dentro il piccolo triangolo.\n2. Con il radar, da rilevamento e distanza di un solo oggetto.\n3. Con la regola dei 45° e 90°: la distanza percorsa tra le due osservazioni è uguale alla distanza dall'oggetto quando è al traverso.\n4. Con il GPS.\n5. Con il punto stimato (zbrojena pozicija), da rotta, velocità e tempo.\nSe ho le coordinate, cerco la latitudine sulla scala laterale e la longitudine su quella in alto o in basso. Il punto è dove le due linee si incrociano.",
+			"Posso determinare il punto nave in diversi modi:\n1. Con due o tre rilevamenti contemporanei di oggetti riportati sulla carta. I rilevamenti bussola li correggo prima per deviazione e declinazione. La barca è nel punto in cui le linee si incrociano, con tre rilevamenti dentro il piccolo triangolo.\n2. Con il radar, da rilevamento e distanza di un solo oggetto.\n3. Con la regola dei 45° e 90°: osservo l'oggetto a 45° dalla prua e di nuovo quando è al traverso (90°). La distanza percorsa tra le due osservazioni è uguale alla distanza dall'oggetto quando è al traverso.\n4. Con il GPS.\n5. Con il punto stimato (zbrojena pozicija), da rotta, velocità e tempo.\nSe ho le coordinate, cerco la latitudine sulla scala laterale e la longitudine su quella in alto o in basso. Il punto è dove le due linee si incrociano.",
 		ref: "I.3",
 		source: "qa-doc-question",
 	},
@@ -52,7 +52,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Cos'è la bussola e quali tipi esistono?",
 		reworded: true,
 		answer:
-			"La bussola è uno strumento che indica la direzione, così puoi mantenere la rotta. Distinguo la bussola magnetica e la girobussola (zvrčni kompas). Su una barca c'è quella magnetica.\nNel mortaio di materiale non magnetico una rosa con aghi magnetici galleggia in un liquido. Il mortaio è sospeso a sospensione cardanica, la rotta si legge alla linea di fede e di notte è illuminata.\nLa bussola magnetica ha due errori: la declinazione, dovuta al magnetismo terrestre, e la deviazione, dovuta al ferro e agli impianti elettrici di bordo. Per questo vicino non lascio telefono, attrezzi o altoparlanti.",
+			"La bussola è uno strumento che indica la direzione, così puoi mantenere la rotta e prendere rilevamenti. Distinguo la bussola magnetica e la girobussola (zvrčni kompas). Su una barca c'è quella magnetica.\nNel mortaio di materiale non magnetico una rosa con aghi magnetici galleggia in un liquido. Il mortaio è sospeso a sospensione cardanica, la rotta si legge alla linea di fede e di notte è illuminato.\nLa bussola magnetica ha due errori: la declinazione, dovuta al magnetismo terrestre, e la deviazione, dovuta al ferro e agli impianti elettrici di bordo. Per questo vicino non lascio telefono, attrezzi o altoparlanti.",
 		ref: "I.5",
 		source: "qa-doc-question",
 	},
@@ -75,7 +75,7 @@ const studyCards: IStudyCard[] = [
 			"Cosa sono il canale navigabile e il segnalamento (balisaža), e come funziona il sistema IALA?",
 		reworded: true,
 		answer:
-			"Le vie navigabili (plovni putovi) sono i canali, i passaggi e gli accessi ai porti che si percorrono. Il segnalamento (balisaža) è il sistema dei segnali su di esse: boe, mede, fanali e fari. In Croazia li installa Plovput e le regole le coordina la IALA. L'Adriatico è nella regione A.\n1. Segnali laterali: dal mare verso il porto, rosso a sinistra e verde a dritta.\n2. Segnali cardinali (neri e gialli): il nome N, E, S o W dice da quale lato passare.\n3. Pericolo isolato: nero con una fascia rossa e due sfere nere.\n4. Acque sicure: strisce verticali rosse e bianche e una sfera rossa.\n5. Segnale speciale: giallo, con una X gialla.\n6. Nuovo pericolo: strisce blu e gialle e una croce gialla diritta.",
+			"Le vie navigabili (plovni putovi) sono i canali, i passaggi e gli accessi ai porti che si percorrono. Il segnalamento (balisaža) è il sistema dei segnali su di esse: boe, mede, fanali e fari. In Croazia li installa Plovput e le regole le coordina la IALA. La IALA ha due regioni che si distinguono per i colori dei segnali laterali: nella regione A (Europa, Adriatico) il rosso è a sinistra e il verde a dritta, nella regione B (Americhe, Giappone, Corea, Filippine) è il contrario.\n1. Segnali laterali: dal mare verso il porto, rosso a sinistra e verde a dritta.\n2. Segnali cardinali (neri e gialli): il nome N, E, S o W dice da quale lato passare.\n3. Pericolo isolato: nero con una fascia rossa e due sfere nere.\n4. Acque sicure: strisce verticali rosse e bianche e una sfera rossa.\n5. Segnale speciale: giallo, con una X gialla.\n6. Nuovo pericolo: strisce blu e gialle e una croce gialla diritta.",
 		correction:
 			"La Croazia è nella regione IALA A: entrando in un porto il segnale rosso sta a sinistra e quello verde a dritta.",
 		ref: "I.7",
@@ -100,7 +100,7 @@ const studyCards: IStudyCard[] = [
 			"Come funzionano il motore Diesel e il motore Otto e come avviene l'accensione?",
 		reworded: true,
 		answer:
-			"Motore Otto: il carburatore o l'iniezione preparano una miscela di benzina e aria, il pistone la comprime e la accende la scintilla della candela vicino al punto morto superiore.\nIl motore diesel aspira solo aria e la comprime tanto da scaldarla molto. Poi la pompa ad alta pressione inietta il carburante attraverso l'iniettore e questo si accende da solo, quindi non serve la candela.\nIl quattro tempi lavora in quattro fasi: aspirazione, compressione, espansione e scarico, in due giri dell'albero. Il due tempi fa tutto in un giro e ha le luci al posto delle valvole. Dà potenza solo l'espansione.",
+			"Motore Otto: il carburatore o l'iniezione preparano una miscela di benzina e aria, il pistone la comprime e la accende la scintilla della candela vicino al punto morto superiore.\nIl motore diesel aspira solo aria e la comprime tanto da scaldarla molto. Poi la pompa ad alta pressione inietta il carburante attraverso l'iniettore e questo si accende da solo, quindi non serve la candela.\nIl quattro tempi lavora in quattro fasi: aspirazione, compressione, espansione e scarico, in due giri dell'albero. Il due tempi fa tutto in un giro (ricambio della carica e compressione, poi combustione ed espansione) e ha le luci al posto delle valvole. Dà potenza solo l'espansione.",
 		ref: "II.2",
 		source: "qa-doc-question",
 	},
@@ -112,7 +112,7 @@ const studyCards: IStudyCard[] = [
 			"Come si avvia un motore e come funzionano la lubrificazione e il raffreddamento?",
 		reworded: true,
 		answer:
-			"Avviamento: un piccolo fuoribordo con la cordicella o con il motorino elettrico, un piccolo diesel anche a mano con il decompressore, i motori più grandi con il motorino alimentato dalla batteria e quelli molto grandi con aria compressa. La leva del cambio deve essere in folle.\nLubrificazione: il due tempi riceve l'olio miscelato al carburante o lo dosa da un serbatoio. Il quattro tempi ha l'olio nella coppa e una pompa lo spinge nei condotti.\nRaffreddamento:\n1. ad aria, con ventola e alette\n2. ad acqua diretto, con acqua di mare che attraversa il motore\n3. ad acqua indiretto, con acqua dolce che uno scambiatore raffredda con l'acqua di mare",
+			"Prima di avviare controllo carburante e alimentazione, olio, raffreddamento, batteria e che l'elica sia libera. Un motore a benzina in un locale chiuso lo avvio solo dopo averlo arieggiato con il ventilatore, perché i vapori di benzina sono più pesanti dell'aria e una scintilla può incendiarli.\nAvviamento: un piccolo fuoribordo con la cordicella o con il motorino elettrico, un piccolo diesel anche a mano con il decompressore, i motori più grandi con il motorino alimentato dalla batteria e quelli molto grandi con aria compressa. La leva del cambio deve essere in folle.\nLubrificazione: il due tempi riceve l'olio miscelato al carburante o lo dosa da un serbatoio. Il quattro tempi ha l'olio nella coppa e una pompa lo spinge nei condotti.\nRaffreddamento:\n1. ad aria, con ventola e alette\n2. ad acqua diretto, con acqua di mare che attraversa il motore\n3. ad acqua indiretto, con acqua dolce che uno scambiatore raffredda con l'acqua di mare",
 		ref: "II.3",
 		source: "qa-doc-question",
 	},
@@ -147,7 +147,7 @@ const studyCards: IStudyCard[] = [
 			"Cosa devi sapere su batterie e carburante, e quali precauzioni valgono durante il rifornimento?",
 		reworded: true,
 		answer:
-			"La batteria (akumulator) fornisce corrente continua. Una cella ha 2 V, quindi sei celle danno 12 V. Il collegamento in serie somma la tensione, quello in parallelo la capacità. Tengo l'elettrolito circa 1 cm sopra le piastre e rabbocco con acqua distillata. Durante la carica si forma un gas esplosivo, perciò il locale deve essere ventilato e senza scintille.\nI vapori di benzina sono più pesanti dell'aria e si raccolgono sul fondo. Porto carburante a sufficienza, con una riserva.\nDurante il rifornimento: ormeggio bene la barca, spengo il motore, nessuno fuma, l'estintore è pronto, chiudo le aperture e scarico l'elettricità statica. Poi arieggio e solo dopo avvio il motore. È buona pratica far scendere i passeggeri.",
+			"La batteria (akumulator) fornisce corrente continua. Una cella ha 2 V, quindi sei celle danno 12 V. Il collegamento in serie somma la tensione, quello in parallelo la capacità. Tengo l'elettrolito circa 1 cm sopra le piastre e rabbocco con acqua distillata. Durante la carica si forma un gas esplosivo, perciò il locale deve essere ventilato e senza scintille.\nI vapori di benzina sono più pesanti dell'aria e si raccolgono sul fondo. Porto carburante a sufficienza, con una riserva.\nDurante il rifornimento: ormeggio bene la barca, spengo il motore, nessuno fuma, l'estintore è pronto, chiudo le aperture e scarico l'elettricità statica. Poi arieggio e solo dopo avvio il motore. È buona pratica far scendere i passeggeri. Il carburante versato lo asciugo o lo assorbo e non lo sciacquo mai via con l'acqua.",
 		correction:
 			"Fai scendere i passeggeri prima del rifornimento: è una buona pratica, non una norma.",
 		ref: "II.6",
@@ -182,7 +182,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Come eviti che l'olio finisca in mare?",
 		reworded: true,
 		answer:
-			"Olio e carburante non devono finire in mare.\n1. Metto l'olio esausto e i filtri nel contenitore per l'olio esausto e li consegno a terra.\n2. Non pompo in mare l'acqua oleosa di sentina: assorbo l'olio e lo consegno in porto.\n3. Conservo le scorte d'olio in modo che non possano perdere neanche se la confezione si danneggia.\n4. Durante il rifornimento evito di versare, e il carburante versato lo asciugo senza mai sciacquarlo via.\nSe c'è comunque uno sversamento, fermo la fonte, circoscrivo la macchia, la raccolgo con materiali assorbenti e avviso subito la capitaneria di porto (lučka kapetanija) o il 195.",
+			"Olio e carburante non devono finire in mare. Tengo motore, serbatoio e tubazioni senza perdite e controllo la pressione dell'olio.\n1. Metto l'olio esausto e i filtri nel contenitore per l'olio esausto e li consegno a terra.\n2. Non pompo in mare l'acqua oleosa di sentina: assorbo l'olio e lo consegno in porto.\n3. Conservo le scorte d'olio in modo che non possano perdere neanche se la confezione si danneggia.\n4. Durante il rifornimento evito di versare, e il carburante versato lo asciugo senza mai sciacquarlo via.\nSe c'è comunque uno sversamento, fermo la fonte, circoscrivo la macchia, la raccolgo con materiali assorbenti e avviso subito la capitaneria di porto (lučka kapetanija) o il 195.",
 		ref: "II.9",
 		source: "qa-doc-question",
 	},
@@ -194,7 +194,7 @@ const studyCards: IStudyCard[] = [
 			"Come smaltisci le acque di scarico e i rifiuti domestici della barca?",
 		reworded: true,
 		answer:
-			"Raccolgo le acque nere sanitarie in un serbatoio e lo svuoto con l'impianto di aspirazione in porto o in marina. In mare non apro la valvola del serbatoio.\nRaccolgo rifiuti, plastica e vetro in un sacco o in un bidone e li smaltisco a terra.\nIl regolamento sulle imbarcazioni (NN 13/20) vieta di scaricare olio, acque sanitarie e rifiuti a qualsiasi distanza dalla costa. Nel Mediterraneo la convenzione MARPOL consente solo residui di cibo triturati a 12 NM o oltre.",
+			"Raccolgo le acque nere sanitarie in un serbatoio e lo svuoto con l'impianto di aspirazione in porto o in marina. In mare non apro la valvola del serbatoio.\nRaccolgo rifiuti, plastica e vetro in un sacco o in un bidone e li smaltisco a terra.\nIl regolamento su imbarcazioni, piccole barche (čamci) e yacht (NN 13/20) vieta di scaricare olio, acque sanitarie e rifiuti a qualsiasi distanza dalla costa. Nel Mediterraneo la convenzione MARPOL consente solo residui di cibo triturati a 12 NM o oltre.",
 		ref: "II.10",
 		source: "qa-doc-question",
 	},
@@ -205,9 +205,9 @@ const studyCards: IStudyCard[] = [
 		prompt: "Quali norme valgono sulla navigazione e sull'ordine nei porti?",
 		reworded: true,
 		answer:
-			"Le norme principali sono il Codice marittimo (Pomorski zakonik), il regolamento sulla sicurezza della navigazione marittima (NN 52/25 e 40/26), il regolamento sull'ordine nei porti (NN 72/21) e le norme per prevenire gli abbordi. L'ordine nel porto è assicurato dall'ente che lo gestisce, con la vigilanza della capitaneria di porto (lučka kapetanija).\nIn porto non si fa il bagno né ci si immerge, non si accendono fuochi, non si toccano gli ormeggi altrui e non ci si ormeggia ai segnali di navigazione.\nEntro 300 m dalla costa si va al massimo a 8 nodi e si plana solo oltre i 300 m. Chi entra in porto non deve ostacolare chi esce, ma un'unità fino a 20 m entro 1 NM dall'imboccatura lascia libera la rotta a una più grande.",
+			"Le norme principali sono il Codice marittimo (Pomorski zakonik), il regolamento sulla sicurezza della navigazione marittima (NN 52/25 e 40/26), il regolamento sull'ordine nei porti (NN 72/21) e le norme per prevenire gli abbordi. L'ordine nel porto è assicurato dall'ente che lo gestisce, con la vigilanza della capitaneria di porto (lučka kapetanija).\nIn porto non si fa il bagno né ci si immerge, non si accendono fuochi, non si toccano gli ormeggi altrui e non ci si ormeggia ai segnali di navigazione.\nDalla costa un'unità sotto i 15 m tiene almeno 50 m, una da 15 a 30 m 150 m e una di 30 m o più 300 m.\nEntro 300 m dalla costa si va al massimo a 8 nodi e si plana solo oltre i 300 m. Chi entra in porto non deve ostacolare chi esce, ma un'unità fino a 20 m entro 1 NM dall'imboccatura lascia libera la rotta a una più grande.",
 		correction:
-			"Le unità più corte di 15 m stanno ad almeno 50 m dalla costa, quelle da 15 a 30 m a 150 m e quelle da 30 m in su a 300 m, e si plana solo oltre i 300 m. Tra i divieti in porto della NN 72/21 (art. 45 e 49) ci sono il bagno, il nuoto e le immersioni, il fuoco e toccare gli ormeggi altrui.",
+			"Le unità più corte di 15 m navigano ad almeno 50 m dalla riva, da 15 a 30 m a 150 m, quelle più lunghe di 30 m a 300 m, e in planata si può andare solo oltre i 300 m. I divieti in porto oggi sono stabiliti da NN 72/21 (art. 45 e 49): bagno, nuoto e immersioni, fuochi, toccare gli ormeggi altrui; la planata e il traffico radio non sono in quell'elenco.",
 		ref: "III.1",
 		source: "qa-doc-question",
 	},
@@ -219,7 +219,7 @@ const studyCards: IStudyCard[] = [
 			"Cosa stabilisce il Regolamento sulle imbarcazioni e sugli yacht (Pravilnik o brodicama i jahtama)?",
 		reworded: true,
 		answer:
-			"Oggi le regole per le barche si trovano in due regolamenti.\nIl vecchio regolamento sulle imbarcazioni e sugli yacht (NN 27/05 e modifiche) disciplina ancora l'equipaggio: le categorie A, B e C, i requisiti e i programmi d'esame.\nLe norme tecniche sono passate al regolamento su imbarcazioni, natanti e yacht (NN 13/20 e 52/20):\n1. costruzione e requisiti tecnici\n2. zone di navigazione\n3. iscrizione delle imbarcazioni\n4. visite\n5. dotazioni obbligatorie\n6. prevenzione dell'inquinamento",
+			"Oggi le regole per le barche si trovano in due regolamenti.\nIl vecchio regolamento sulle imbarcazioni e sugli yacht (NN 27/05 e modifiche) disciplina ancora l'equipaggio: le categorie A, B e C, i requisiti e i programmi d'esame.\nLe norme tecniche sono passate al regolamento su imbarcazioni, piccole barche (čamci) e yacht (NN 13/20 e 52/20):\n1. costruzione e requisiti tecnici\n2. zone di navigazione\n3. iscrizione delle imbarcazioni\n4. visite\n5. dotazioni obbligatorie\n6. prevenzione dell'inquinamento",
 		correction:
 			"Dal 01/02/2020 le regole tecniche per le barche sono nel Regolamento su imbarcazioni, piccole barche (čamci) e yacht (Pravilnik o brodicama, čamcima i jahtama, NN 13/20). Il vecchio Pravilnik o brodicama i jahtama vale ormai solo per l'equipaggio e gli esami (categorie A, B e C).",
 		ref: "III.1.1",
@@ -284,7 +284,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Quali tipi di barche e yacht distingui?",
 		reworded: true,
 		answer:
-			"Per destinazione: barche per uso personale, commerciale e pubblico. Per propulsione: a remi, a vela e a motore. Per forma dello scafo: dislocanti, plananti e catamarani.\nTipi noti sono pasara, gajeta, guc, leut e batana, e poi motoscafi, moto d'acqua, gommoni e barche a vela.\nL'imbarcazione (brodica) è più lunga di 2,5 m (o ha un motore oltre 5 kW), lunga al massimo 15 m e porta non più di 12 passeggeri. Lo yacht (jahta) è più lungo di 15 m, serve per sport e svago e oltre all'equipaggio porta al massimo 12 passeggeri.",
+			"Per destinazione: barche per uso personale, commerciale e pubblico. Per propulsione: a remi, a vela e a motore. Per forma dello scafo: dislocanti, plananti e catamarani.\nTipi noti sono pasara, gajeta, guc, leut e batana, e poi motoscafi, moto d'acqua, gommoni e barche a vela.\nI materiali più comuni sono vetroresina e legno, ma ci sono anche gomma, alluminio e acciaio.\nL'imbarcazione (brodica) è più lunga di 2,5 m (o ha un motore oltre 5 kW), lunga al massimo 15 m e porta non più di 12 passeggeri. Lo yacht (jahta) è più lungo di 15 m, serve per sport e svago e oltre all'equipaggio porta al massimo 12 passeggeri.",
 		ref: "III.2",
 		source: "qa-doc-question",
 	},
@@ -307,7 +307,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Quali dotazioni devi avere sulla barca?",
 		reworded: true,
 		answer:
-			"Le dotazioni dipendono dalla destinazione e dalla zona di navigazione. Per una barca per uso personale:\nOvunque: ancora con cima o catena e cima di riserva, bitte, 3 cime d'ormeggio, cima di rimorchio, torcia, fiammiferi o accendino, bugliolo con sassola, contenitore per i rifiuti, fanali di navigazione di notte e un giubbotto di salvataggio per persona.\nDa IIIc: cassetta di pronto soccorso.\nDa IIIb: ancora di riserva e dispositivo di segnalazione acustica.\nDa IIIa: timoneria di emergenza (barca a vela o un solo motore entrobordo).\nDa III: salvagente anulare, GNSS, bussola illuminata, binocolo, carte e strumenti per carteggiare, Portolano ed Elenco dei fari.\nIn II e I: zattera di salvataggio, VHF DSC, razzi, fuochi a mano e segnale fumogeno, solo in I anche un EPIRB.\nRiflettore radar, estintore e contenitore per l'olio esausto dipendono da velocità e motore.",
+			"Le dotazioni dipendono dalla destinazione e dalla zona di navigazione. Per una barca per uso personale:\nOvunque: ancora con cima o catena e cima di riserva, bitte, 3 cime d'ormeggio, cima di rimorchio, torcia, fiammiferi o accendino, bugliolo con sassola, contenitore per i rifiuti, fanali di navigazione di notte e un giubbotto di salvataggio per persona.\nDa IIIc: cassetta di pronto soccorso.\nDa IIIb: ancora di riserva e dispositivo di segnalazione acustica.\nDa IIIa: timoneria di emergenza (barca a vela o un solo motore entrobordo).\nDa III: salvagente anulare, GNSS, bussola illuminata, binocolo, carte e strumenti per carteggiare, Portolano ed Elenco dei fari.\nIn II e I: zattera o lancia di salvataggio, VHF DSC, razzi, fuochi a mano e segnale fumogeno, solo in I anche un EPIRB.\nIl riflettore radar serve da IIIc se la barca supera i 20 nodi, per una più lenta in III, II e I. L'estintore dipende dagli alloggi e dal motore, il contenitore per l'olio esausto serve con un motore entrobordo.",
 		correction:
 			"Secondo la tabella delle dotazioni del Pravilnik (NN 13/20) la cassetta di pronto soccorso serve dall'area IIIc fino alla III, e il mezzo per le segnalazioni sonore dalla IIIb in poi.",
 		ref: "III.2.2",
@@ -356,7 +356,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Cosa devi sapere su venti, correnti marine e onde?",
 		reworded: true,
 		answer:
-			"Il vento prende il nome dalla direzione da cui soffia: N tramontana, NE bora, E levante, SE scirocco (jugo), S ostro, SW libeccio (lebić), W ponente, NW maestrale. La bora è fredda, secca e a raffiche, la più pericolosa. Lo scirocco è caldo e umido e cresce gradualmente. Il maestrale è il vento diurno estivo, la nevera un temporale breve e violento. La forza si esprime in nodi o Beaufort, da 0 a 12.\nLa corrente adriatica entra lungo la nostra costa verso nord-ovest e torna lungo quella italiana. Di solito è debole, più forte negli stretti.\nL'onda ha altezza, lunghezza e periodo. Il mare di vento è sollevato dal vento che soffia, l'onda lunga è fatta di onde lunghe senza vento.",
+			"Il vento prende il nome dalla direzione da cui soffia: N tramontana, NE bora, E levante, SE scirocco (jugo), S ostro, SW libeccio (lebić), W ponente, NW maestrale. La bora è fredda, secca e a raffiche, la più pericolosa. Lo scirocco è caldo e umido e cresce gradualmente. Il maestrale è il vento diurno estivo, la nevera un temporale breve e violento. La forza si esprime in nodi o sulla scala Beaufort da 0 a 12.\nLa corrente adriatica entra lungo la nostra costa verso nord-ovest e torna lungo quella italiana. Di solito è debole, più forte negli stretti.\nL'onda ha altezza, lunghezza e periodo. Il mare di vento è sollevato dal vento che soffia, l'onda lunga è fatta di onde lunghe senza vento.",
 		ref: "III.5.2",
 		source: "qa-doc-question",
 	},
@@ -391,7 +391,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Quali sono le regole per evitare le collisioni in mare?",
 		reworded: true,
 		answer:
-			"Ogni unità deve mantenere una vigilanza continua, navigare a velocità di sicurezza e valutare il rischio di abbordo. Il rischio esiste se il rilevamento dell'altra unità non cambia mentre la distanza diminuisce. La manovra deve essere tempestiva e chiara.\n1. Rotte opposte: le due unità a motore accostano a dritta.\n2. Rotte incrociate: manovra chi ha l'altra sul proprio lato di dritta.\n3. Sorpasso: manovra chi sorpassa.\n4. Barche a vela: manovra quella con il vento da sinistra, sulle stesse mura quella sopravvento.\n5. L'unità a motore lascia libera la rotta alle barche a vela, a chi pesca e a chi non governa o ha manovrabilità limitata.\nIn un canale stretto si tiene il lato di dritta. Nella nebbia nessuno ha la precedenza: si rallenta e si emettono segnali.",
+			"Ogni unità deve mantenere una vigilanza continua, navigare a velocità di sicurezza e valutare il rischio di abbordo. Il rischio esiste se il rilevamento dell'altra unità non cambia mentre la distanza diminuisce. La manovra deve essere tempestiva e chiara.\n1. Rotte opposte: le due unità a motore accostano a dritta.\n2. Rotte incrociate tra unità a motore: manovra chi ha l'altra sul proprio lato di dritta.\n3. Sorpasso: manovra chi sorpassa.\n4. Barche a vela: manovra quella con il vento da sinistra, sulle stesse mura quella sopravvento.\n5. L'unità a motore lascia libera la rotta alle barche a vela, a chi sta pescando e a chi non governa o ha manovrabilità limitata.\nIn un canale stretto si tiene il lato di dritta. Nella nebbia nessuno ha la precedenza: si rallenta e si emettono segnali.",
 		correction:
 			"Oggi vale questo: non è prescritto un numero minimo di gradi. Il cambio di rotta deve essere abbastanza ampio e tempestivo, così che l'altra unità lo noti chiaramente.",
 		ref: "IV.1",
@@ -404,7 +404,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Quali luci e segnali diurni portano le unità?",
 		reworded: true,
 		answer:
-			"I fanali si accendono dal tramonto all'alba e con scarsa visibilità: fanale di testa d'albero bianco (225°), laterali verde a dritta e rosso a sinistra, fanale di poppa bianco (135°).\nUnità a motore: laterali, poppa e testa d'albero, da 50 m due fanali di testa d'albero. Sotto i 12 m bastano i laterali e un fanale bianco a 360°.\nBarca a vela: laterali e poppa, senza testa d'albero.\nFanali a 360° e segnali diurni:\n1. all'ancora: bianco (due da 50 m); pallone\n2. non governa: due rossi; due palloni\n3. incagliata: fanali di fonda e due rossi; tre palloni\n4. manovrabilità limitata: rosso-bianco-rosso; pallone, bicono, pallone\n5. condizionata dall'immersione: tre rossi; cilindro\n6. strascico verde-bianco, altra pesca rosso-bianco; due coni con le punte unite\n7. pilota: bianco-rosso; bandiera H\nIl rimorchiatore ha due fanali di testa d'albero (tre se il rimorchio supera 200 m) e uno giallo sopra quello di poppa. La barca a vela a motore di giorno mostra un cono con la punta in basso.",
+			"I fanali si accendono dal tramonto all'alba e con scarsa visibilità: fanale di testa d'albero bianco (225°), laterali (112,5° ciascuno) verde a dritta e rosso a sinistra, fanale di poppa bianco (135°).\nUnità a motore: laterali, poppa e testa d'albero, da 50 m due fanali di testa d'albero. Sotto i 12 m bastano i laterali e un fanale bianco a 360°.\nBarca a vela: laterali e poppa, senza testa d'albero.\nFanali a 360° e segnali diurni neri:\n1. all'ancora: bianco (due da 50 m); pallone\n2. non governa: due rossi; due palloni\n3. incagliata: fanali di fonda e due rossi; tre palloni\n4. manovrabilità limitata: rosso-bianco-rosso; pallone, bicono, pallone\n5. condizionata dall'immersione: tre rossi; cilindro\n6. strascico verde-bianco, altra pesca rosso-bianco; due coni con le punte unite\n7. pilota: bianco-rosso; bandiera H\nIl rimorchiatore ha due fanali di testa d'albero (tre se il rimorchio supera 200 m) e uno giallo sopra quello di poppa. La barca a vela a motore di giorno mostra un cono con la punta in basso.",
 		correction:
 			"Una barca a vela di qualsiasi lunghezza ha le luci laterali e quella di poppa (sotto i 20 m possono essere riunite in un unico fanale in testa d'albero). Se vuole, in testa d'albero può portare due luci visibili su tutto l'orizzonte, rossa sopra e verde sotto, ma non insieme al fanale combinato (COLREG, regola 25).",
 		ref: "IV.2",
@@ -418,7 +418,7 @@ const studyCards: IStudyCard[] = [
 			"Come manovri la barca durante la navigazione, l'accosto, l'ancoraggio e l'ormeggio?",
 		reworded: true,
 		answer:
-			"Navigazione: tengo d'occhio vento, corrente e onde; in retromarcia il timone agisce poco e un'elica destrorsa porta la poppa a sinistra. Prendo le onde di prua con un piccolo angolo.\nAccosto: preparo in anticipo parabordi e cime. Mi avvicino piano, possibilmente con la prua al vento o alla corrente.\nOrmeggio: di fianco con cima di prua, di poppa e spring, oppure di poppa alla banchina e con la prua sull'ancora o sul corpo morto.\nAncoraggio: controllo profondità, fondale e divieti, mi avvicino controvento, calo l'ancora, filo catena e do un po' di retromarcia perché faccia presa. Con bel tempo do 3 o 4 volte la profondità, con vento di più. Poi controllo con riferimenti a terra che tenga.",
+			"Navigazione: tengo d'occhio vento, corrente e onde; in retromarcia il timone agisce poco e un'elica destrorsa porta la poppa a sinistra. Prendo le onde di prua con un piccolo angolo.\nAccosto: preparo in anticipo parabordi e cime. Mi avvicino piano, possibilmente con la prua al vento o alla corrente.\nOrmeggio: di fianco con cima di prua, di poppa e spring, oppure di poppa alla banchina e con la prua sull'ancora o sulla trappa.\nAncoraggio: controllo profondità, fondale e divieti, mi avvicino controvento, calo l'ancora, filo catena e do un po' di retromarcia perché faccia presa. Con bel tempo do 3 o 4 volte la profondità, con vento di più. Poi controllo con riferimenti a terra che tenga.",
 		correction:
 			"Per ancorare con bel tempo dai da 3 a 4 volte la profondità, e quando soffia vento dai ancora di più.",
 		ref: "IV.3",
@@ -469,7 +469,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Quali mezzi di salvataggio devono esserci sulla barca?",
 		reworded: true,
 		answer:
-			"I mezzi di salvataggio dipendono dalla destinazione e dalla zona di navigazione. Su una barca per uso personale:\n1. un giubbotto di salvataggio per persona, omologato e della taglia giusta, anche per i bambini\n2. un salvagente anulare dalla zona III in poi\n3. una zattera di salvataggio nelle zone II e I\nIn II e I il giubbotto ha un fischietto e una luce ad accensione automatica, e lo stesso vale per le barche oltre i 20 nodi che navigano di notte.\nI mezzi individuali sono giubbotto, salvagente, tuta e protezione termica, quelli collettivi la scialuppa e la zattera.",
+			"I mezzi di salvataggio dipendono dalla destinazione e dalla zona di navigazione. Su una barca per uso personale:\n1. un giubbotto di salvataggio per persona, omologato e della taglia giusta, anche per i bambini\n2. un salvagente anulare dalla zona III in poi\n3. una zattera o una lancia di salvataggio nelle zone II e I\nIn II e I il giubbotto ha un fischietto e una luce ad accensione automatica, e lo stesso vale per le barche oltre i 20 nodi che navigano di notte.\nI mezzi individuali sono giubbotto, salvagente, tuta e protezione termica, quelli collettivi la scialuppa e la zattera.",
 		correction:
 			"Secondo la tabella delle dotazioni, il fischietto e la luce ad accensione automatica sul giubbotto sono obbligatori nelle aree II e I e sulle barche più veloci di 20 kn che navigano di notte.",
 		ref: "IV.7",
@@ -483,7 +483,7 @@ const studyCards: IStudyCard[] = [
 			"Quali sono le fonti di lesioni sulla barca e cosa usi per il primo soccorso?",
 		reworded: true,
 		answer:
-			"Fonti di infortunio:\n1. termiche: collettore di scarico caldo, incendio, sole\n2. meccaniche: caduta sul ponte bagnato, urto contro l'attrezzatura, dita nella cima, elica\n3. chimiche: acido della batteria, gas di scarico, carburante\nPer il primo soccorso ho la cassetta di pronto soccorso (in I e II l'armadietto), all'asciutto, in un posto noto e con contenuto non scaduto. Raffreddo a lungo le ustioni con acqua e le copro con garza pulita, sciacquo l'acido con molta acqua e avvolgo chi è ipotermico in coperte o in un telo termico. Se serve chiamo il 112, oppure il 195 e il canale 16, e per un consiglio medico PAN PAN MEDICO.",
+			"Fonti di infortunio:\n1. termiche: collettore di scarico caldo, incendio, sole\n2. meccaniche: caduta sul ponte bagnato, urto contro l'attrezzatura, dita nella cima, elica\n3. chimiche: acido della batteria, gas di scarico, carburante\nPer il primo soccorso ho la cassetta di pronto soccorso (in I e II l'armadietto), all'asciutto, in un posto noto e con contenuto non scaduto. Raffreddo a lungo le ustioni con acqua e le copro con garza pulita, sciacquo l'acido con molta acqua e avvolgo chi è ipotermico in coperte o in un telo termico. Se serve chiamo il 112 o il 195, oppure uso il canale 16, e per un consiglio medico PAN PAN MEDICO.",
 		ref: "IV.8",
 		source: "qa-doc-question",
 	},
