@@ -31,6 +31,7 @@ export default function SquelchSlider({
 			<VisualSlider
 				ref={sliderRef}
 				aria-label={t("squelch")}
+				aria-valuetext={t("squelchValue", { value })}
 				min={0}
 				max={10}
 				value={value}

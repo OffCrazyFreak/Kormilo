@@ -199,6 +199,7 @@
 		"transmitIndicator": "TX",
 		"squelchShort": "SQL",
 		"squelch": "Squelch",
+		"squelchValue": "Stufe {value} von 10",
 		"talkKey": "Sprechtaste, gedrückt halten, solange du sprichst"
 	},
 	"controls": {
