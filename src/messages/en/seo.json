@@ -70,12 +70,12 @@
 		"description": "The page the app shows when you are offline."
 	},
 	"privacy": {
-		"title": "Privacy",
-		"description": "What Kormilo saves in your browser, what it saves in the database with Google sign-in, and how to delete your account."
+		"title": "Privacy Policy",
+		"description": "Who is responsible for your data, what Kormilo saves in your browser and in an account, how it counts visits and reports errors, and what your rights are."
 	},
 	"terms": {
-		"title": "Terms of use",
-		"description": "Kormilo is a free study aid: the readiness estimate is no guarantee, and official sources always take precedence."
+		"title": "Terms of Use",
+		"description": "Kormilo is a free, unofficial study aid: the readiness estimate is no guarantee, official sources take precedence, and at sea you make the decisions."
 	},
 	"visuals": {
 		"title": "Visuals"

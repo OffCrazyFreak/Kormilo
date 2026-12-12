@@ -4,10 +4,10 @@ Kormilo counts visits and learning steps with PostHog (EU Cloud, project id 3952
 
 ## How it works
 
-1. `AnalyticsBridge` (rendered once in `__root.tsx`) waits until the session is known, so the `signed_in` flag is right from the first page view, then checks `canTrackHere()`. It passes only in a production build on the host of `SITE_ORIGIN` (`kormilo.eu`), so development, deploy previews and localhost never load the SDK, and never when the browser sends Global Privacy Control or `localStorage["kormilo:analytics-off"]` is `"1"`.
+1. `AnalyticsBridge` (rendered once in `__root.tsx`) waits until the session is known, so the `signed_in` flag is right from the first page view, then checks `canTrackHere()`. It passes only in a production build on the host of `SITE_ORIGIN` (`kormilo.eu`), so development, deploy previews and localhost never load the SDK, and never when the browser sends Global Privacy Control or `localStorage["kormilo:analytics-off"]` is `"1"`, which the switch in the privacy page's "Brojanje posjeta" section sets. The bridge also listens for that choice (the `kormilo:analytics-choice` event in this tab, the `storage` event from other tabs), so turning counting back on starts PostHog through the same session-aware path without a reload.
 2. `startPostHog()` downloads posthog-js as its own chunk and starts it with `cookieless_mode: "always"` and `person_profiles: "never"`. Cookieless means the SDK sends the fixed id `$posthog_cookieless` and PostHog's servers turn the IP address, browser type, host and day into a one-way hash that counts a visitor for that day only. The project setting "Cookieless tracking" (stateless) must stay on, or PostHog drops every event.
 3. PostHog records page views on its own (`capture_pageview: "history_change"`, once per path change), clicks (autocapture), heatmaps, dead clicks, page leaves and web vitals (page speed).
-4. Named events go through `track()` in `track.ts`, typed by `IAnalyticsEvents` in `events.ts`. Events fired before the SDK has loaded wait in a queue of 20.
+4. Named events go through `track()` in `track.ts`, typed by `IAnalyticsEvents` in `events.ts`. `track()` drops an event when `canTrackHere()` fails, so nothing from an opted-out visit can wait for the switch to turn on; events fired before the SDK has loaded wait in a queue of 20.
 5. Every event passes `scrubEvent()` (`before_send`) before it leaves the browser: the query string and hash are cut from every address anywhere in the event (including heatmap data, web vitals and clicked link addresses), the referrer keeps only its origin, and it adds `path` (language prefix removed, UUIDs replaced by `:id`), `locale` (from the address), `signed_in` (true or false) and `display_mode` (`standalone` for the installed app, else `browser`).
 6. The server sends a few events of its own through `trackServerEvent()` with posthog-node, all under the fixed id `kormilo-server` and without a person profile, only on the real site and never for a request with the `Sec-GPC: 1` header. `before_send` checks `canTrackHere()` again on every event, so switching counting off or turning on Global Privacy Control stops sending without a reload.
 
@@ -26,7 +26,7 @@ Kormilo counts visits and learning steps with PostHog (EU Cloud, project id 3952
 | `account_created`, `signed_in`, `account_deleted` | better-auth database hooks, account deletion (server) | none |
 | `progress_sync_failed` | sync server function (server) | `error_name` |
 
-Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-events.server.ts`), call `track()` or `trackServerEvent()`, and add a line to the "Mjerenje posjeta" section of the privacy page in all four languages when it sends a new kind of data.
+Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-events.server.ts`), call `track()` or `trackServerEvent()`, and add a line to the "Brojanje posjeta" section of the privacy page in all four languages when it sends a new kind of data.
 
 ## Automatic and manual
 

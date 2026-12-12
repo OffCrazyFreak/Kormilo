@@ -2,6 +2,7 @@ import type {
 	AnalyticsEventName,
 	IAnalyticsEvents,
 } from "@/lib/analytics/events";
+import { canTrackHere } from "@/lib/analytics/gate";
 
 type Sender = (name: string, props: object) => void;
 
@@ -31,6 +32,11 @@ export function track<Name extends AnalyticsEventName>(
 	name: Name,
 	props: IAnalyticsEvents[Name],
 ) {
+	// An event from a visit that may not be counted must not wait in the queue for the switch to turn on.
+	if (!canTrackHere()) {
+		return;
+	}
+
 	if (sender) {
 		sender(name, props);
 		return;
