@@ -1,0 +1,46 @@
+{
+	"title": "Postavke",
+	"sections": "Skupine postavki",
+	"preparation": {
+		"title": "Priprema",
+		"syncedHint": "Sinkronizira se s računom",
+		"localHint": "Sprema se u ovom pregledniku",
+		"examDateHint": "Računamo dane i plan do ispita."
+	},
+	"category": {
+		"choose": "Odaberi"
+	},
+	"appearance": {
+		"title": "Izgled i jezik",
+		"hint": "Samo ovaj uređaj",
+		"theme": "Tema"
+	},
+	"notifications": {
+		"title": "Obavijesti",
+		"locked": "Treba račun da ti obavijest stigne i kad je aplikacija zatvorena.",
+		"signIn": "Prijavi se",
+		"install": {
+			"title": "Instaliraj aplikaciju",
+			"description": "Na iPhoneu podsjetnici rade tek kad je Kormilo na početnom zaslonu.",
+			"how": "Kako",
+			"now": "Instaliraj"
+		}
+	},
+	"account": {
+		"title": "Račun",
+		"anonymousTitle": "Bez računa",
+		"anonymousDescription": "Napredak je samo u ovom pregledniku. Prijava ga sprema i prenosi na druge uređaje.",
+		"clear": {
+			"title": "Obriši napredak s ovog uređaja",
+			"description": "Briše sve podatke spremljene u pregledniku.",
+			"trigger": "Obriši",
+			"dialog": {
+				"title": "Obrisati napredak?",
+				"description": "Brišemo sve odgovore, lekcije, probne ispite, kategoriju i datum ispita spremljene u ovom pregledniku. To se ne može poništiti.",
+				"cancel": "Odustani",
+				"confirm": "Obriši napredak",
+				"done": "Napredak je obrisan."
+			}
+		}
+	}
+}

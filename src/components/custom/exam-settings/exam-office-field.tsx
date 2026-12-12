@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { useTranslations } from "use-intl";
-import { Label } from "@/components/ui/label";
+import SettingRow from "@/components/custom/settings-list/setting-row";
+import { SETTING_VALUE_CLASS } from "@/components/custom/settings-list/setting-value-class";
 import {
 	Select,
 	SelectContent,
@@ -13,21 +14,16 @@ import { getExamOffice } from "@/lib/content/course-selectors";
 import { setExamOffice } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 
-interface IExamOfficeFieldProps {
-	className?: string;
-}
-
 // Radix Select reserves the empty string for "no value", so the "not yet" choice needs a value of its own.
 const NO_OFFICE = "ne-znam";
 
 /** The office only unlocks its candidate notes; it changes nothing else in the app. */
-export default function ExamOfficeField({ className }: IExamOfficeFieldProps) {
+export default function ExamOfficeField() {
 	const course = useCourse();
 
 	const { progress, update } = useProgress();
 	const office = getExamOffice(course, progress.examOffice);
 	const id = useId();
-	const hintId = `${id}-hint`;
 	const t = useTranslations("examSettings.office");
 
 	function handleChange(value: string) {
@@ -37,27 +33,13 @@ export default function ExamOfficeField({ className }: IExamOfficeFieldProps) {
 	}
 
 	return (
-		<div className={className}>
-			<Label
-				htmlFor={id}
-				className="block text-[0.95rem] leading-6 font-semibold"
-			>
-				{t("label")}
-			</Label>
-			<p id={hintId} className="text-[0.85rem] text-muted-foreground">
-				{t("hint")}
-			</p>
-
+		<SettingRow title={t("label")} description={t("hint")} controlId={id}>
 			<Select value={office?.id ?? NO_OFFICE} onValueChange={handleChange}>
-				<SelectTrigger
-					id={id}
-					aria-describedby={hintId}
-					className="mt-2 w-full rounded-xl border-2 border-border bg-card px-3 text-[1rem] shadow-none data-[size=default]:h-12 dark:bg-card dark:hover:bg-card"
-				>
+				<SelectTrigger id={id} className={SETTING_VALUE_CLASS}>
 					<SelectValue>{office?.name ?? t("unknown")}</SelectValue>
 				</SelectTrigger>
 
-				<SelectContent>
+				<SelectContent align="end">
 					<SelectItem value={NO_OFFICE} className="min-h-11 text-[1rem]">
 						{t("unknown")}
 					</SelectItem>
@@ -72,6 +54,6 @@ export default function ExamOfficeField({ className }: IExamOfficeFieldProps) {
 					))}
 				</SelectContent>
 			</Select>
-		</div>
+		</SettingRow>
 	);
 }
