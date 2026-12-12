@@ -46,7 +46,8 @@
 						"identity": "the name, email address and profile picture that Google sends us",
 						"progress": "progress: answers, lessons, mock exams, flags, badges, study days, category, exam date, the office where you take the exam, whether you have a driving licence and the day the exam was marked as passed",
 						"tokens": "your Google account ID and the sign-in tokens Google issues (access, refresh and ID token)",
-						"session": "session data: the session cookie, the IP address and the type of browser you sign in from"
+						"session": "session data: the session cookie, the IP address and the type of browser you sign in from",
+						"reminder": "if you turn on the daily reminder: the chosen time, timezone and language, plus the address and keys of your browser's push service, so we can send you the notification (we delete the addresses when you switch the reminder off or delete your account)"
 					},
 					"sync": "When you sign in, the progress already in your browser is moved to your account, and while you are signed in every change is also saved to the account a few seconds later. That way you see it on every device where you sign in.",
 					"cookies": "The session cookie is needed for sign-in to work. It is valid for 7 days and is extended while you use the app. Next to it is a second cookie with a signed copy of the session data (name, email, picture address, IP address, browser type and session ID), valid for at most 5 minutes, so the site does not have to ask the database every time. We store no password because there is none: sign-in works only through Google.",
@@ -112,6 +113,7 @@
 						"turso": "Turso (USA): the database for accounts and progress, on a server in Ireland (EU)",
 						"sentry": "Sentry (USA): error reports, with data in Frankfurt (EU)",
 						"posthog": "PostHog (USA): counting visits, with data in Frankfurt (EU)",
+						"push": "your browser's push service (Google, Apple, Mozilla or Microsoft), only if you turn on the reminder: it passes the notification on to your device",
 						"cloudflare": "Cloudflare (USA): DNS and email forwarding"
 					},
 					"transfers": "These are all companies from the USA, so data may also be processed outside the European Union. Google, Netlify, Sentry, PostHog and Cloudflare are therefore part of the EU-U.S. Data Privacy Framework, for which the European Commission has decided that it ensures an adequate level of protection. Turso is not on that list, but it keeps the database on a server in the EU.",
@@ -125,6 +127,7 @@
 						"browser": "data in your browser: until you delete it or clear this site's data in your browser",
 						"account": "account data: as long as you have the account; after deletion only learning data (answers, lessons, mock exams, flags, badges and study days) without a name, email or link to a Google account remains. Database backups are kept for up to one day.",
 						"session": "session cookie: 7 days, extended while you use the app; the signed copy of the session data: 5 minutes",
+						"reminder": "study reminder settings: until you delete your account; notification addresses: until you switch the reminder off or delete your account",
 						"analytics": "visit data: at most one year",
 						"errors": "error reports: 30 days",
 						"hosting": "hosting logs (Netlify): traffic logs up to 30 days, archive up to 13 months; security logs up to one year, archive up to 6 years",
@@ -140,6 +143,7 @@
 						"unlinksGoogle": "removes the link to Google: your Google account ID and the sign-in tokens (access, refresh and ID token)",
 						"removesSessions": "deletes all sessions, so it signs you out on all devices, and any pending verification requests",
 						"removesProfile": "deletes the category, exam date, office, driving licence information and the mark that you passed the exam",
+						"removesReminder": "deletes the study reminder and the notification addresses",
 						"anonymises": "replaces the name, email and picture with anonymous data; a database backup could bring them back for at most one more day, and after that never"
 					},
 					"whatStays": "Answers to questions, lessons, mock exams, flags, badges and study days stay in the database without a name, email or link to a Google account, as statistics on which questions are hard. We delete the progress in this browser only if you choose that in the same step. If you later sign in again with the same Google account, you get a new account without the old data; any progress still in this browser is then moved into it.",

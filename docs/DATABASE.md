@@ -26,7 +26,7 @@ How the browser fills these tables, and the row caps and filters the server appl
 
 Turso gets the same migrations with a deliberate `DB_MODE=turso pnpm db:migrate`.
 
-There are two migrations: `0000_init.sql` and `0001_exam-licence-and-office.sql`, which added `has_driving_licence` and `exam_office` to `user_profile`.
+There are three migrations: `0000_init.sql`, `0001_exam-licence-and-office.sql`, which added `has_driving_licence` and `exam_office` to `user_profile`, and `0002_study-reminders.sql`, which added `study_reminder` and `push_subscription` (see [REMINDERS.md](./REMINDERS.md)).
 
 ## Seed
 

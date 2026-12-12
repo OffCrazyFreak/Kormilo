@@ -31,6 +31,7 @@ import { Route as AppVjezbaSerijaRouteImport } from './routes/_app/vjezba/serija
 import { Route as SitePitanjaIndexRouteImport } from './routes/_site/pitanja/index'
 import { Route as SitePitanjaAreaRouteImport } from './routes/_site/pitanja/$area'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiRemindersRunRouteImport } from './routes/api/reminders/run'
 import { Route as AppIspitRezultatSessionIdRouteImport } from './routes/_app/ispit/rezultat/$sessionId'
 import { Route as AppUcenjeAreaIndexRouteImport } from './routes/_app/ucenje/$area/index'
 import { Route as AppUcenjeAreaLessonRouteImport } from './routes/_app/ucenje/$area/$lesson'
@@ -144,6 +145,11 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiRemindersRunRoute = ApiRemindersRunRouteImport.update({
+  id: '/api/reminders/run',
+  path: '/api/reminders/run',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppIspitRezultatSessionIdRoute =
   AppIspitRezultatSessionIdRouteImport.update({
     id: '/ispit/rezultat/$sessionId',
@@ -187,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/pitanja/$area': typeof SitePitanjaAreaRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/reminders/run': typeof ApiRemindersRunRoute
   '/ispit/': typeof AppIspitIndexRoute
   '/ucenje/': typeof AppUcenjeIndexRoute
   '/vjezba/': typeof AppVjezbaIndexRoute
@@ -213,6 +220,7 @@ export interface FileRoutesByTo {
   '/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/pitanja/$area': typeof SitePitanjaAreaRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/reminders/run': typeof ApiRemindersRunRoute
   '/ispit': typeof AppIspitIndexRoute
   '/ucenje': typeof AppUcenjeIndexRoute
   '/vjezba': typeof AppVjezbaIndexRoute
@@ -243,6 +251,7 @@ export interface FileRoutesById {
   '/_app/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/_site/pitanja/$area': typeof SitePitanjaAreaRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/reminders/run': typeof ApiRemindersRunRoute
   '/_app/ispit/': typeof AppIspitIndexRoute
   '/_app/ucenje/': typeof AppUcenjeIndexRoute
   '/_app/vjezba/': typeof AppVjezbaIndexRoute
@@ -271,6 +280,7 @@ export interface FileRouteTypes {
     | '/vjezba/serija'
     | '/pitanja/$area'
     | '/api/auth/$'
+    | '/api/reminders/run'
     | '/ispit/'
     | '/ucenje/'
     | '/vjezba/'
@@ -297,6 +307,7 @@ export interface FileRouteTypes {
     | '/vjezba/serija'
     | '/pitanja/$area'
     | '/api/auth/$'
+    | '/api/reminders/run'
     | '/ispit'
     | '/ucenje'
     | '/vjezba'
@@ -326,6 +337,7 @@ export interface FileRouteTypes {
     | '/_app/vjezba/serija'
     | '/_site/pitanja/$area'
     | '/api/auth/$'
+    | '/api/reminders/run'
     | '/_app/ispit/'
     | '/_app/ucenje/'
     | '/_app/vjezba/'
@@ -343,6 +355,7 @@ export interface RootRouteChildren {
   OfflineRoute: typeof OfflineRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiRemindersRunRoute: typeof ApiRemindersRunRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -501,6 +514,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/reminders/run': {
+      id: '/api/reminders/run'
+      path: '/api/reminders/run'
+      fullPath: '/api/reminders/run'
+      preLoaderRoute: typeof ApiRemindersRunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_app/ispit/rezultat/$sessionId': {
       id: '/_app/ispit/rezultat/$sessionId'
       path: '/ispit/rezultat/$sessionId'
@@ -615,6 +635,7 @@ const rootRouteChildren: RootRouteChildren = {
   OfflineRoute: OfflineRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiRemindersRunRoute: ApiRemindersRunRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

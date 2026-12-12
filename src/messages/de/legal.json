@@ -46,7 +46,8 @@
 						"identity": "den Namen, die E-Mail-Adresse und das Profilbild, die Google uns sendet",
 						"progress": "Fortschritt: Antworten, Lektionen, Probeprüfungen, Markierungen, Abzeichen, Lerntage, Kategorie, Prüfungsdatum, das Amt, bei dem du die Prüfung ablegst, ob du einen Führerschein hast, und den Tag, an dem die Prüfung als bestanden markiert wurde",
 						"tokens": "die ID deines Google-Kontos und die Anmeldetoken, die Google ausstellt (Access-, Refresh- und ID-Token)",
-						"session": "Sitzungsdaten: das Sitzungs-Cookie, die IP-Adresse und den Browsertyp, mit dem du dich anmeldest"
+						"session": "Sitzungsdaten: das Sitzungs-Cookie, die IP-Adresse und den Browsertyp, mit dem du dich anmeldest",
+						"reminder": "wenn du die tägliche Erinnerung einschaltest: die gewählte Uhrzeit, Zeitzone und Sprache sowie die Adresse und die Schlüssel des Push-Dienstes deines Browsers, damit wir dir die Benachrichtigung schicken können (die Adressen löschen wir, wenn du die Erinnerung ausschaltest oder dein Konto löschst)"
 					},
 					"sync": "Wenn du dich anmeldest, übertragen wir den Fortschritt, der schon im Browser ist, in dein Konto, und solange du angemeldet bist, wird jede Änderung ein paar Sekunden später auch im Konto gespeichert. So siehst du ihn auf jedem Gerät, auf dem du dich anmeldest.",
 					"cookies": "Das Sitzungs-Cookie ist nötig, damit die Anmeldung funktioniert. Es gilt 7 Tage und verlängert sich, solange du die App nutzt. Daneben gibt es ein zweites Cookie mit einer signierten Kopie der Sitzungsdaten (Name, E-Mail-Adresse, Bildadresse, IP-Adresse, Browsertyp und Sitzungskennung), die höchstens 5 Minuten gilt, damit die Seite nicht jedes Mal die Datenbank fragen muss. Ein Passwort speichern wir nicht, weil es keines gibt: Die Anmeldung läuft nur über Google.",
@@ -112,6 +113,7 @@
 						"turso": "Turso (USA): die Datenbank für Konten und Fortschritt, auf einem Server in Irland (EU)",
 						"sentry": "Sentry (USA): Fehlerberichte, mit Daten in Frankfurt (EU)",
 						"posthog": "PostHog (USA): Zählen von Besuchen, mit Daten in Frankfurt (EU)",
+						"push": "der Push-Dienst deines Browsers (Google, Apple, Mozilla oder Microsoft), nur wenn du die Erinnerung einschaltest: er leitet die Benachrichtigung an dein Gerät weiter",
 						"cloudflare": "Cloudflare (USA): DNS und Weiterleitung von E-Mails"
 					},
 					"transfers": "Das sind alles Unternehmen aus den USA, daher können Daten auch außerhalb der Europäischen Union verarbeitet werden. Google, Netlify, Sentry, PostHog und Cloudflare sind deshalb Teil des EU-U.S. Data Privacy Framework, für das die Europäische Kommission festgestellt hat, dass es ein angemessenes Schutzniveau gewährleistet. Turso steht nicht auf dieser Liste, hält die Datenbank aber auf einem Server in der EU.",
@@ -125,6 +127,7 @@
 						"browser": "Daten in deinem Browser: bis du sie löschst oder die Daten dieser Website im Browser löschst",
 						"account": "Kontodaten: solange du das Konto hast; nach dem Löschen bleiben nur Lerndaten (Antworten, Lektionen, Probeprüfungen, Markierungen, Abzeichen und Lerntage) ohne Namen, E-Mail-Adresse und Verbindung zu einem Google-Konto. Sicherungen der Datenbank werden bis zu einem Tag aufbewahrt.",
 						"session": "Sitzungs-Cookie: 7 Tage, verlängert sich, solange du die App nutzt; die signierte Kopie der Sitzungsdaten: 5 Minuten",
+						"reminder": "Einstellungen der Lernerinnerung: bis du dein Konto löschst; Benachrichtigungsadressen: bis du die Erinnerung ausschaltest oder dein Konto löschst",
 						"analytics": "Besuchsdaten: höchstens ein Jahr",
 						"errors": "Fehlerberichte: 30 Tage",
 						"hosting": "Protokolle des Hostings (Netlify): Verkehrsprotokolle bis zu 30 Tage, Archiv bis zu 13 Monate; Sicherheitsprotokolle bis zu einem Jahr, Archiv bis zu 6 Jahre",
@@ -140,6 +143,7 @@
 						"unlinksGoogle": "Es entfernt die Verbindung zu Google: die ID deines Google-Kontos und die Anmeldetoken (Access-, Refresh- und ID-Token)",
 						"removesSessions": "Es löscht alle Sitzungen, sodass du auf allen Geräten abgemeldet wirst, sowie noch ausstehende Bestätigungsanfragen",
 						"removesProfile": "Es löscht Kategorie, Prüfungsdatum, Amt, die Angabe zum Führerschein und die Markierung, dass die Prüfung bestanden ist",
+						"removesReminder": "löscht die Lernerinnerung und die Benachrichtigungsadressen",
 						"anonymises": "Es ersetzt Namen, E-Mail-Adresse und Bild durch anonyme Daten; aus einer Sicherung der Datenbank ließen sie sich höchstens noch einen Tag lang wiederherstellen, danach nie mehr"
 					},
 					"whatStays": "Antworten auf Fragen, Lektionen, Probeprüfungen, Markierungen, Abzeichen und Lerntage bleiben ohne Namen, E-Mail-Adresse und Verbindung zu einem Google-Konto in der Datenbank, als Statistik darüber, welche Fragen schwierig sind. Den Fortschritt in diesem Browser löschen wir nur, wenn du das im selben Schritt auswählst. Wenn du dich später erneut mit demselben Google-Konto anmeldest, erhältst du ein neues Konto ohne die alten Daten; Fortschritt, der noch in diesem Browser ist, wird dann dorthin übertragen.",

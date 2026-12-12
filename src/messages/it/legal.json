@@ -46,7 +46,8 @@
 						"identity": "il nome, l'indirizzo e-mail e l'immagine del profilo che Google ci invia",
 						"progress": "i progressi: risposte, lezioni, simulazioni d'esame, contrassegni, badge, giorni di studio, categoria, data dell'esame, l'ufficio in cui sostieni l'esame, se hai la patente di guida e il giorno in cui l'esame è stato segnato come superato",
 						"tokens": "l'ID del tuo account Google e i token di accesso che Google rilascia (access, refresh e ID token)",
-						"session": "i dati della sessione: il cookie di sessione, l'indirizzo IP e il tipo di browser da cui accedi"
+						"session": "i dati della sessione: il cookie di sessione, l'indirizzo IP e il tipo di browser da cui accedi",
+						"reminder": "se attivi il promemoria giornaliero: l'ora scelta, il fuso orario e la lingua, più l'indirizzo e le chiavi del servizio push del tuo browser, così possiamo mandarti la notifica (cancelliamo gli indirizzi quando disattivi il promemoria o elimini l'account)"
 					},
 					"sync": "Quando accedi, i progressi già presenti nel tuo browser passano al tuo account, e mentre l'accesso è attivo ogni modifica viene salvata anche nell'account qualche secondo dopo. Così li vedi su ogni dispositivo su cui accedi.",
 					"cookies": "Il cookie di sessione serve a far funzionare l'accesso. Vale 7 giorni e si prolunga mentre usi l'app. Accanto c'è un secondo cookie con una copia firmata dei dati della sessione (nome, e-mail, indirizzo dell'immagine, indirizzo IP, tipo di browser e ID della sessione), valido al massimo 5 minuti, così il sito non deve interrogare il database ogni volta. Non salviamo nessuna password perché non esiste: l'accesso funziona solo tramite Google.",
@@ -112,6 +113,7 @@
 						"turso": "Turso (USA): il database per account e progressi, su un server in Irlanda (UE)",
 						"sentry": "Sentry (USA): segnalazioni di errori, con i dati a Francoforte (UE)",
 						"posthog": "PostHog (USA): conteggio delle visite, con i dati a Francoforte (UE)",
+						"push": "il servizio push del tuo browser (Google, Apple, Mozilla o Microsoft), solo se attivi il promemoria: inoltra la notifica al tuo dispositivo",
 						"cloudflare": "Cloudflare (USA): DNS e inoltro delle e-mail"
 					},
 					"transfers": "Sono tutte aziende degli Stati Uniti, quindi i dati possono essere trattati anche fuori dall'Unione europea. Google, Netlify, Sentry, PostHog e Cloudflare aderiscono perciò all'EU-U.S. Data Privacy Framework, per il quale la Commissione europea ha stabilito che garantisce un livello di protezione adeguato. Turso non è in quell'elenco, ma tiene il database su un server nell'UE.",
@@ -125,6 +127,7 @@
 						"browser": "dati nel tuo browser: finché non li elimini o non cancelli i dati di questo sito nel browser",
 						"account": "dati dell'account: finché hai l'account; dopo l'eliminazione restano solo i dati di studio (risposte, lezioni, simulazioni d'esame, contrassegni, badge e giorni di studio) senza nome, e-mail né collegamento a un account Google. I backup del database si conservano fino a un giorno.",
 						"session": "cookie di sessione: 7 giorni, prolungati mentre usi l'app; la copia firmata dei dati della sessione: 5 minuti",
+						"reminder": "impostazioni del promemoria di studio: finché non elimini l'account; indirizzi per le notifiche: finché non disattivi il promemoria o elimini l'account",
 						"analytics": "dati sulle visite: al massimo un anno",
 						"errors": "segnalazioni di errori: 30 giorni",
 						"hosting": "registri dell'hosting (Netlify): registri del traffico fino a 30 giorni, archivio fino a 13 mesi; registri di sicurezza fino a un anno, archivio fino a 6 anni",
@@ -140,6 +143,7 @@
 						"unlinksGoogle": "rimuove il collegamento con Google: l'ID del tuo account Google e i token di accesso (access, refresh e ID token)",
 						"removesSessions": "elimina tutte le sessioni, quindi ti disconnette su tutti i dispositivi, e le richieste di verifica in sospeso",
 						"removesProfile": "elimina la categoria, la data dell'esame, l'ufficio, l'informazione sulla patente di guida e l'indicazione che hai superato l'esame",
+						"removesReminder": "cancella il promemoria di studio e gli indirizzi per le notifiche",
 						"anonymises": "sostituisce nome, e-mail e immagine con dati anonimi; un backup del database potrebbe recuperarli al massimo per un altro giorno, e poi mai più"
 					},
 					"whatStays": "Le risposte alle domande, le lezioni, le simulazioni d'esame, i contrassegni, i badge e i giorni di studio restano nel database senza nome, e-mail né collegamento a un account Google, come statistica su quali domande sono difficili. Eliminiamo i progressi in questo browser solo se lo scegli nello stesso passaggio. Se in seguito accedi di nuovo con lo stesso account Google, ottieni un account nuovo senza i vecchi dati; i progressi rimasti in questo browser vengono allora trasferiti lì.",

@@ -46,7 +46,8 @@
 						"identity": "ime, e-mail adresu i sliku profila koje nam pošalje Google",
 						"progress": "napredak: odgovore, lekcije, probne ispite, oznake, značke, dane učenja, kategoriju, datum ispita, ured gdje polažeš, imaš li vozačku dozvolu i dan kad je ispit označen kao položen",
 						"tokens": "Googleov ID tvog računa i ključeve za prijavu koje Google izdaje (access, refresh i ID token)",
-						"session": "podatke o sesiji: kolačić sesije, IP adresu i vrstu preglednika s kojeg se prijavljuješ"
+						"session": "podatke o sesiji: kolačić sesije, IP adresu i vrstu preglednika s kojeg se prijavljuješ",
+						"reminder": "ako uključiš dnevni podsjetnik: odabrano vrijeme, vremensku zonu i jezik, te adresu i ključeve push usluge tvog preglednika, da ti možemo poslati obavijest (adrese brišemo kad isključiš podsjetnik ili obrišeš račun)"
 					},
 					"sync": "Kad se prijaviš, napredak koji je već u pregledniku prenosimo na račun, a dok si u računu, svaka promjena se nekoliko sekundi kasnije sprema i na račun. Tako ga vidiš na svakom uređaju na kojem se prijaviš.",
 					"cookies": "Kolačić sesije nužan je da bi prijava radila. Vrijedi 7 dana i produljuje se dok aplikaciju koristiš. Uz njega stoji drugi kolačić s potpisanom kopijom podataka sesije (ime, e-pošta, adresa slike, IP adresa, vrsta preglednika i oznaka sesije) koja vrijedi najviše 5 minuta, da stranica ne mora svaki put pitati bazu. Lozinku ne spremamo jer je nema: prijava ide samo preko Googlea.",
@@ -112,6 +113,7 @@
 						"turso": "Turso (SAD): baza podataka za račune i napredak, na poslužitelju u Irskoj (EU)",
 						"sentry": "Sentry (SAD): prijave grešaka, s podacima u Frankfurtu (EU)",
 						"posthog": "PostHog (SAD): brojanje posjeta, s podacima u Frankfurtu (EU)",
+						"push": "push usluga tvog preglednika (Google, Apple, Mozilla ili Microsoft), samo ako uključiš podsjetnik: ona prenosi obavijest na tvoj uređaj",
 						"cloudflare": "Cloudflare (SAD): DNS i prosljeđivanje e-pošte"
 					},
 					"transfers": "Sve su to tvrtke iz SAD-a, pa se podaci mogu obrađivati i izvan Europske unije. Google, Netlify, Sentry, PostHog i Cloudflare zato su uključeni u Okvir EU-SAD za privatnost podataka (EU-U.S. Data Privacy Framework), za koji je Europska komisija utvrdila da osigurava primjerenu razinu zaštite. Turso nije na tom popisu, ali bazu drži na poslužitelju u EU.",
@@ -125,6 +127,7 @@
 						"browser": "podaci u pregledniku: dok ih ne obrišeš ili ne očistiš podatke stranice u pregledniku",
 						"account": "podaci računa: dok imaš račun; nakon brisanja ostaju samo podaci o učenju (odgovori, lekcije, probni ispiti, oznake, značke i dani učenja) bez imena, e-maila i veze s Google računom. Sigurnosne kopije baze čuvaju se do jedan dan.",
 						"session": "kolačić sesije: 7 dana, produljuje se dok aplikaciju koristiš; potpisana kopija podataka sesije: 5 minuta",
+						"reminder": "podsjetnik za učenje: dok ne obrišeš račun; adrese za obavijesti: dok ne isključiš podsjetnik ili ne obrišeš račun",
 						"analytics": "podaci o posjetima: najviše godinu dana",
 						"errors": "prijave grešaka: 30 dana",
 						"hosting": "zapisi hostinga (Netlify): zapisi o prometu do 30 dana, arhiva do 13 mjeseci; zapisi o sigurnosti do godinu dana, arhiva do 6 godina",
@@ -140,6 +143,7 @@
 						"unlinksGoogle": "uklanja vezu s Googleom: Googleov ID tvog računa i ključeve za prijavu (access, refresh i ID token)",
 						"removesSessions": "briše sve sesije, pa te odjavljuje na svim uređajima, i zahtjeve za potvrdu koji još čekaju",
 						"removesProfile": "briše kategoriju, datum ispita, ured, podatak o vozačkoj dozvoli i oznaku da je ispit položen",
+						"removesReminder": "briše podsjetnik za učenje i adrese za obavijesti",
 						"anonymises": "ime, e-mail i sliku zamjenjuje anonimnim podacima; iz sigurnosne kopije baze mogli bi se vratiti još najviše jedan dan, a nakon toga više nikako"
 					},
 					"whatStays": "Odgovori na pitanja, lekcije, probni ispiti, oznake, značke i dani učenja ostaju u bazi bez imena, e-maila i veze s Google računom, kao statistika o tome koja su pitanja teška. Napredak u ovom pregledniku brišemo samo ako to odabereš u istom koraku. Ako se poslije opet prijaviš istim Google računom, dobivaš novi račun bez starih podataka; napredak koji je ostao u ovom pregledniku tada se prenosi u njega.",
