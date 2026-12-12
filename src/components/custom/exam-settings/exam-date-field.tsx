@@ -49,8 +49,8 @@ export default function ExamDateField({ className }: IExamDateFieldProps) {
 	const hintId = `${id}-hint`;
 	const day = progress.examDate;
 
-	function handleSelect(date: Date | undefined) {
-		update((current) => setExamDate(current, date ? toDay(date) : null));
+	function saveDay(next: string | null) {
+		update((current) => setExamDate(current, next));
 		setOpen(false);
 	}
 
@@ -87,11 +87,12 @@ export default function ExamDateField({ className }: IExamDateFieldProps) {
 				<PopoverContent className="w-auto p-0" align="start">
 					<Calendar
 						mode="single"
+						required
 						weekStartsOn={1}
 						locale={CALENDAR_LOCALES[locale]}
 						selected={day ? parseDay(day) : undefined}
 						defaultMonth={day ? parseDay(day) : undefined}
-						onSelect={handleSelect}
+						onSelect={(date) => saveDay(toDay(date))}
 					/>
 
 					{day && (
@@ -99,7 +100,7 @@ export default function ExamDateField({ className }: IExamDateFieldProps) {
 							<Button
 								type="button"
 								variant="ghost"
-								onClick={() => handleSelect(undefined)}
+								onClick={() => saveDay(null)}
 								className="h-10 w-full rounded-lg"
 							>
 								<X className="size-4" aria-hidden="true" />
