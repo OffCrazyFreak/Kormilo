@@ -680,7 +680,7 @@ const questions: IQuestion[] = [
 			{ id: "a", text: "Plavi, promjera najmanje 20 cm", correct: false },
 			{
 				id: "b",
-				text: "Narančasti ili crveni, promjera najmanje 30 cm",
+				text: "Žuti ili narančasti, promjera najmanje 30 cm",
 				correct: true,
 			},
 			{
@@ -691,7 +691,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Zeleni, promjera najmanje 50 cm", correct: false },
 		],
 		explanation:
-			"Podvodni ribolovac ili ronilac mora za sobom vući narančasti ili crveni balon promjera najmanje 30 cm (Pravilnik o obavljanju podvodnih aktivnosti, NN 47/99, čl. 4.). Kad ga vidiš, uspori i zaobiđi ga široko.",
+			"Osoba koja se bavi podvodnim ribolovom ili drugom aktivnošću pod morem mora za sobom po površini vući žutu ili narančastu plutaču promjera najmanje 30 cm (NN 72/21, čl. 51.). Kad je vidiš, uspori i zaobiđi je široko.",
 		difficulty: 2,
 		source: "original",
 	},

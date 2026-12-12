@@ -529,13 +529,13 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"**Chi si immerge** trascina in superficie una **boa di segnalazione arancione o rossa (balon)** con diametro di almeno 30 cm. Quando la vedi, rallenta e girale intorno in un ampio arco: la persona in immersione è da qualche parte sotto, non necessariamente proprio sotto la boa.",
+					"**Chi si immerge** trascina in superficie una **boa di segnalazione gialla o arancione (balon)** con diametro di almeno 30 cm (NN 72/21, art. 51). Quando la vedi, rallenta e girale intorno in un ampio arco: la persona in immersione è da qualche parte sotto, non necessariamente proprio sotto la boa.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Immersioni e bandiere:** chi si immerge per diporto segna il punto dell'immersione con una boa **arancione o rossa** di almeno 30 cm di diametro, oppure con una bandierina di immersione (un rettangolo arancione con una diagonale bianca o la bandiera **A** («Alfa») del Codice internazionale dei segnali). Di notte la boa ha una luce lampeggiante visibile ad almeno 300 m.\n\nDal segnale di immersione stai ad almeno **50 m** (NN 52/25, art. 49 comma 12). Una nave impegnata in lavori subacquei mostra una bandiera **A** rigida alta almeno 1 m (art. 30 comma 5).",
+					"**Immersioni e bandiere:** chi si immerge per diporto segna il punto dell'immersione con una boa **arancione o rossa** di almeno 30 cm di diametro, oppure con una bandierina di immersione (un rettangolo arancione con una diagonale bianca o la bandiera **A** («Alfa») del Codice internazionale dei segnali; NN 47/99, art. 4). Di notte la boa ha una luce lampeggiante visibile ad almeno 300 m.\n\nDal segnale di immersione stai ad almeno **50 m** (NN 52/25, art. 49 comma 12). Una nave impegnata in lavori subacquei mostra una bandiera **A** rigida alta almeno 1 m (art. 30 comma 5).",
 			},
 			{
 				type: "source-note",
@@ -551,7 +551,7 @@ const lessons: ILesson[] = [
 					"Unità più corta di 15 m: almeno 50 m dalla costa.",
 					"Planata solo oltre 300 m.",
 					"Fino a 300 m dalla costa al massimo 8 kn.",
-					"Boa di immersione: arancione o rossa, almeno 30 cm.",
+					"Boa di immersione: gialla o arancione, almeno 30 cm.",
 					"Da un segnale di immersione o dalla bandiera A stai ad almeno 50 m.",
 					"Bagnanti: dentro il recinto della zona di balneazione, e in una zona naturale fino a 100 m dalla costa.",
 					"Una zona di balneazione attrezzata non si attraversa in navigazione, tranne con il pedalò e la tavola da pagaia (SUP).",
@@ -570,7 +570,7 @@ const lessons: ILesson[] = [
 			"Zona di balneazione naturale: non ancorarti più vicino di 150 m dalla costa.",
 			"Planata solo oltre 300 m dalla costa.",
 			"Velocità: fino a 300 m dalla costa al massimo 8 kn.",
-			"Immersioni: boa arancione o rossa, almeno 30 cm.",
+			"Immersioni: boa gialla o arancione, almeno 30 cm.",
 			"Segnale di immersione o bandiera A: non più vicino di 50 m.",
 		],
 		source: "original",

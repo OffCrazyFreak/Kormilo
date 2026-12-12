@@ -204,7 +204,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Tauchboje",
 		aka: ["Taucherboje"],
 		definition:
-			"Orange oder rote Markierung an der Oberfläche, mindestens 30 cm groß, die zeigt, wo jemand taucht. Siehst du sie, fahr langsamer und umfahre sie in weitem Bogen, mindestens 50 m entfernt.",
+			"Gelbe oder orange Boje, mindestens 30 cm groß, die eine tauchende Person an der Oberfläche hinter sich herzieht und die zeigt, wo sie ist. Die Tauchstelle wird mit einer orangen oder roten Boje gekennzeichnet. Siehst du sie, fahr langsamer und umfahre sie in weitem Bogen, mindestens 50 m entfernt.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{

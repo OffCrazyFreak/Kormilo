@@ -500,7 +500,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Ein Ruderboot braucht keine festen Lichter, muss aber eine weiße Laterne bereithalten. Mach sie rechtzeitig an, damit es nicht zu einem Zusammenstoß kommt.",
+			"Ein Ruderboot darf die Lichter eines Segelfahrzeugs führen. Tut es das nicht, muss es eine weiße Laterne bereithalten. Mach sie rechtzeitig an, damit es nicht zu einem Zusammenstoß kommt.",
 		ruleRef: "KVR (COLREG), Regel 25",
 		difficulty: 1,
 		source: "original",

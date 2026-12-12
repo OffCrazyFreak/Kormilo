@@ -211,7 +211,7 @@ const terms: IGlossaryTerm[] = [
 		term: "ronilački balon",
 		aka: ["ronilačka oznaka", "ronilačka plutača"],
 		definition:
-			"Narančasta ili crvena oznaka na površini, promjera najmanje 30 cm, koja pokazuje gdje je ronilac. Kad je vidiš, uspori i zaobiđi je u širokom luku, najmanje 50 m od nje.",
+			"Žuta ili narančasta plutača promjera najmanje 30 cm koju ronilac vuče po površini i koja pokazuje gdje je. Mjesto ronjenja označava se narančastom ili crvenom plutačom. Kad ih vidiš, uspori i zaobiđi ih u širokom luku, najmanje 50 m.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{

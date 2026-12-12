@@ -528,13 +528,13 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"A **diver** on the surface tows an **orange or red marker balloon (balon)** with a diameter of at least 30 cm. When you see it, slow down and go around it in a wide arc: the diver is somewhere below, not necessarily right under the balloon.",
+					"A **diver** on the surface tows a **yellow or orange marker balloon (balon)** with a diameter of at least 30 cm (NN 72/21, Art. 51). When you see it, slow down and go around it in a wide arc: the diver is somewhere below, not necessarily right under the balloon.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Divers and flags:** a recreational diver marks the diving spot with a buoy of **orange or red** colour, with a diameter of at least 30 cm, or with a diving flag (an orange rectangle with a white diagonal, or flag **A** (zastava A) of the signal code). At night the buoy has a flashing light visible for at least 300 m.\n\nKeep at least **50 m** away from a diving mark (NN 52/25, Art. 49(12)). A vessel engaged in diving operations shows a rigid flag **A** at least 1 m high (Art. 30(5)).",
+					"**Divers and flags:** a recreational diver marks the diving spot with a buoy of **orange or red** colour, with a diameter of at least 30 cm, or with a diving flag (an orange rectangle with a white diagonal, or flag **A** (zastava A) of the signal code; NN 47/99, Art. 4). At night the buoy has a flashing light visible for at least 300 m.\n\nKeep at least **50 m** away from a diving mark (NN 52/25, Art. 49(12)). A vessel engaged in diving operations shows a rigid flag **A** at least 1 m high (Art. 30(5)).",
 			},
 			{
 				type: "source-note",
@@ -550,7 +550,7 @@ const lessons: ILesson[] = [
 					"Vessel shorter than 15 m: at least 50 m from the shore.",
 					"Planing only beyond 300 m.",
 					"Up to 300 m from the shore at most 8 knots.",
-					"Diver's balloon: orange or red, at least 30 cm.",
+					"Diver's balloon: yellow or orange, at least 30 cm.",
 					"Keep at least 50 m from a diving mark or flag A.",
 					"Swimmers: inside the bathing area fence, and in a natural bathing area up to 100 m from the shore.",
 					"You do not sail through a designated bathing area, except a pedal boat and a paddle board.",
@@ -569,7 +569,7 @@ const lessons: ILesson[] = [
 			"Natural bathing area: do not anchor closer than 150 m to the shore.",
 			"Planing only beyond 300 m from the shore.",
 			"Speed: up to 300 m from the shore at most 8 kn.",
-			"Diver: orange or red balloon, at least 30 cm.",
+			"Diver: yellow or orange balloon, at least 30 cm.",
 			"Diving mark or flag A: no closer than 50 m.",
 		],
 		source: "original",

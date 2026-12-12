@@ -551,7 +551,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Una barca a remi non deve avere fanali fissi, ma deve avere una lanterna bianca a portata di mano. Accendila in tempo per evitare una collisione.",
+			"Una barca a remi può portare i fanali di una barca a vela. Se non li ha, deve avere una lanterna bianca a portata di mano. Accendila in tempo per evitare una collisione.",
 		ruleRef: "COLREG (RIPAM), regola 25",
 		difficulty: 1,
 		source: "original",

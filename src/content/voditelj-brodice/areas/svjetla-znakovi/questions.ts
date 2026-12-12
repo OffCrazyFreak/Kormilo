@@ -456,7 +456,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Čamac na vesla ne mora imati stalna svjetla, ali mora imati spremnu bijelu svjetiljku. Upali je na vrijeme da spriječi sudar.",
+			"Čamac na vesla smije nositi svjetla jedrilice. Ako ih nema, mora imati spremnu bijelu svjetiljku. Upali je na vrijeme da spriječi sudar.",
 		ruleRef: "COLREG, pravilo 25",
 		difficulty: 1,
 		source: "original",

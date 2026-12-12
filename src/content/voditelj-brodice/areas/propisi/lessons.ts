@@ -523,13 +523,13 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"**Ronilac** na površini vuče **narančasti ili crveni balon** promjera najmanje 30 cm. Kad ga vidiš, uspori i zaobiđi ga u širokom luku: ronilac je negdje ispod, a ne nužno točno ispod balona.",
+					"**Ronilac** na površini vuče **žuti ili narančasti balon** promjera najmanje 30 cm (NN 72/21, čl. 51.). Kad ga vidiš, uspori i zaobiđi ga u širokom luku: ronilac je negdje ispod, a ne nužno točno ispod balona.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Ronioci i zastave:** ronilac rekreativac označava mjesto ronjenja plutačom **narančaste ili crvene** boje, promjera najmanje 30 cm, ili ronilačkom zastavicom (narančasti pravokutnik s bijelom dijagonalom ili zastava **A** signalnog kodeksa). Noću plutača ima bljeskalicu vidljivu najmanje 300 m.\n\nOd ronilačke oznake drži najmanje **50 m** (NN 52/25, čl. 49. st. 12). Brod zauzet ronilačkim radovima pokazuje krutu zastavu **A** visoku najmanje 1 m (čl. 30. st. 5).",
+					"**Ronioci i zastave:** ronilac rekreativac označava mjesto ronjenja plutačom **narančaste ili crvene** boje, promjera najmanje 30 cm, ili ronilačkom zastavicom (narančasti pravokutnik s bijelom dijagonalom ili zastava **A** signalnog kodeksa; NN 47/99, čl. 4.). Noću plutača ima bljeskalicu vidljivu najmanje 300 m.\n\nOd ronilačke oznake drži najmanje **50 m** (NN 52/25, čl. 49. st. 12). Brod zauzet ronilačkim radovima pokazuje krutu zastavu **A** visoku najmanje 1 m (čl. 30. st. 5).",
 			},
 			{
 				type: "source-note",
@@ -545,7 +545,7 @@ const lessons: ILesson[] = [
 					"Plovilo kraće od 15 m: najmanje 50 m od obale.",
 					"Glisiranje samo dalje od 300 m.",
 					"Do 300 m od obale najviše 8 čvorova.",
-					"Ronilački balon: narančasti ili crveni, najmanje 30 cm.",
+					"Ronilački balon: žuti ili narančasti, najmanje 30 cm.",
 					"Od ronilačke oznake ili zastave A drži najmanje 50 m.",
 					"Kupači: unutar ograde kupališta, a na prirodnom kupalištu do 100 m od obale.",
 					"Kroz uređeno kupalište ne ploviš, osim pedaline i daske za veslanje.",
@@ -564,7 +564,7 @@ const lessons: ILesson[] = [
 			"Prirodno kupalište: ne sidri bliže od 150 m od obale.",
 			"Glisiranje samo dalje od 300 m od obale.",
 			"Brzina: do 300 m od obale najviše 8 čv.",
-			"Ronilac: narančasti ili crveni balon, najmanje 30 cm.",
+			"Ronilac: žuti ili narančasti balon, najmanje 30 cm.",
 			"Ronilačka oznaka ili zastava A: ne bliže od 50 m.",
 		],
 		source: "original",

@@ -800,7 +800,7 @@ const questions: IQuestion[] = [
 			},
 			{
 				id: "b",
-				text: "Arancione o rossa, con diametro di almeno 30 cm",
+				text: "Gialla o arancione, con diametro di almeno 30 cm",
 				correct: true,
 			},
 			{
@@ -815,7 +815,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Chi fa pesca subacquea o si immerge deve trascinare dietro di sé una boa arancione o rossa con diametro di almeno 30 cm (norme sulle attività subacquee, NN 47/99, art. 4). Quando la vedi, rallenta e girale intorno al largo.",
+			"Chi fa pesca subacquea o un'altra attività sott'acqua deve trascinare in superficie una boa gialla o arancione con diametro di almeno 30 cm (NN 72/21, art. 51). Quando la vedi, rallenta e girale intorno al largo.",
 		difficulty: 2,
 		source: "original",
 	},

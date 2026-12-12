@@ -277,7 +277,7 @@ const lessons: ILesson[] = [
 					"Barca a vela che naviga a vela: nessun fanale bianco di testa d'albero.",
 					"Fanale combinato: solo fino a 20 m e senza gli altri fanali laterali e di poppa.",
 					"Barca a vela con il motore in funzione = unità a motore.",
-					"Barca a remi: lanterna bianca a portata di mano.",
+					"Barca a remi: fanali di barca a vela o lanterna bianca a portata di mano.",
 				],
 			},
 			{
@@ -290,7 +290,7 @@ const lessons: ILesson[] = [
 			"Barca a vela che naviga a vela: fanali laterali e di poppa, senza testa d'albero.",
 			"Sotto i 20 m può portare il fanale combinato in cima all'albero.",
 			"Con il motore: fanali di un'unità a motore e cono con il vertice in basso.",
-			"Remi e piccole barche a vela: lanterna bianca a portata di mano.",
+			"Remi e piccole barche a vela: fanali di barca a vela o lanterna bianca a portata di mano.",
 		],
 		source: "original",
 	},

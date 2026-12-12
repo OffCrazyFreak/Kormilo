@@ -764,7 +764,7 @@ const questions: IQuestion[] = [
 			},
 			{
 				id: "b",
-				text: "Orange or red, at least 30 cm in diameter",
+				text: "Yellow or orange, at least 30 cm in diameter",
 				correct: true,
 			},
 			{
@@ -779,7 +779,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"A spearfisher or diver must tow an orange or red marker buoy at least 30 cm in diameter (diving rules, NN 47/99, Art. 4). When you see one, slow down and give it a wide berth.",
+			"A person spearfishing or doing another activity under the sea must tow a yellow or orange buoy at least 30 cm in diameter on the surface (NN 72/21, Art. 51). When you see one, slow down and give it a wide berth.",
 		difficulty: 2,
 		source: "original",
 	},

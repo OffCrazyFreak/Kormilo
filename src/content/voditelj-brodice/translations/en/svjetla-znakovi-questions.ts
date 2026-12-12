@@ -518,7 +518,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"A rowing boat does not have to carry permanent lights, but it must have a white lantern ready. Light it in good time to prevent a collision.",
+			"A rowing boat may show the lights of a sailing vessel. If it does not, it must have a white lantern ready. Light it in good time to prevent a collision.",
 		ruleRef: "COLREG, Rule 25",
 		difficulty: 1,
 		source: "original",

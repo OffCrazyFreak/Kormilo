@@ -270,7 +270,7 @@ const lessons: ILesson[] = [
 					"Segelfahrzeug unter Segeln: kein weißes Topplicht.",
 					"Dreifarbenlaterne: nur bis 20 m und ohne die anderen Seitenlichter und das Hecklicht.",
 					"Segelfahrzeug mit laufender Maschine = Maschinenfahrzeug.",
-					"Ruderboot: weiße Laterne bereithalten.",
+					"Ruderboot: Lichter eines Segelfahrzeugs oder weiße Laterne bereithalten.",
 				],
 			},
 			{
@@ -283,7 +283,7 @@ const lessons: ILesson[] = [
 			"Segelfahrzeug unter Segeln: Seitenlichter und Hecklicht, kein Topplicht.",
 			"Unter 20 m darf es die Dreifarbenlaterne oben im Mast führen.",
 			"Mit Maschine: Lichter eines Maschinenfahrzeugs und Kegel mit der Spitze nach unten.",
-			"Ruderboote und kleine Segelfahrzeuge: weiße Laterne bereithalten.",
+			"Ruderboote und kleine Segelfahrzeuge: Lichter eines Segelfahrzeugs oder weiße Laterne bereithalten.",
 		],
 		source: "original",
 	},
