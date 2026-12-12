@@ -597,7 +597,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Il miglior maltempo è quello che aspetti in porto. Prima di uscire guarda le previsioni e, quando vedi i segni della bora (bura) o della nevera (un violento groppo temporalesco estivo), cerca subito riparo.\n\nSe il maltempo ti sorprende comunque:\n\n- tutti indossano i **giubbotti di salvataggio**;\n- riponi e fissa tutto ciò che può spostarsi;\n- chiudi aperture e boccaporti;\n- **riduci la velocità**.",
+					"Il miglior maltempo è quello che aspetti in porto. Prima di uscire guarda le previsioni e, quando vedi i segni della bora (bura) o della nevera, cerca subito riparo.\n\nSe il maltempo ti sorprende comunque:\n\n- tutti indossano i **giubbotti di salvataggio**;\n- riponi e fissa tutto ciò che può spostarsi;\n- chiudi aperture e boccaporti;\n- **riduci la velocità**.",
 			},
 			{
 				type: "text",
