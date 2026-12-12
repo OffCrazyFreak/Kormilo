@@ -7,6 +7,7 @@ import content from "./content.json";
 import errors from "./errors.json";
 import exam from "./exam.json";
 import examSettings from "./examSettings.json";
+import glossary from "./glossary.json";
 import home from "./home.json";
 import landing from "./landing.json";
 import languageSuggestion from "./languageSuggestion.json";
@@ -22,6 +23,7 @@ import pwaPage from "./pwaPage.json";
 import question from "./question.json";
 import readiness from "./readiness.json";
 import samples from "./samples.json";
+import search from "./search.json";
 import seo from "./seo.json";
 import visualGallery from "./visualGallery.json";
 import visuals_adriatic_current from "./visuals/adriatic-current.json";
@@ -80,6 +82,7 @@ export default {
 	"errors": errors,
 	"exam": exam,
 	"examSettings": examSettings,
+	"glossary": glossary,
 	"home": home,
 	"landing": landing,
 	"languageSuggestion": languageSuggestion,
@@ -95,6 +98,7 @@ export default {
 	"question": question,
 	"readiness": readiness,
 	"samples": samples,
+	"search": search,
 	"seo": seo,
 	"visualGallery": visualGallery,
 	"visuals": {

@@ -20,8 +20,13 @@
 		"title": "Lektionen für die Skipper-Prüfung",
 		"description": "Kurze visuelle Lektionen für die Skipper-Prüfung A und B: Seezeichen, Lichter, Kollisionsverhütung, Wetterkunde, UKW-Sprechfunk und mehr."
 	},
+	"glossary": {
+		"title": "Glossar für die kroatische Bootsführerscheinprüfung",
+		"description": "Seemännische Begriffe für die kroatische Bootsführerscheinprüfung, kurz erklärt und mit kroatischem Namen: Bootsteile, Seezeichen, Lichter, Winde, Knoten, Motor, Vorschriften und UKW-Funk."
+	},
 	"breadcrumb": {
-		"learn": "Lernen"
+		"learn": "Lernen",
+		"glossary": "Glossar"
 	},
 	"area": {
 		"title": "{area}: Lektionen für die Skipper-Prüfung",
