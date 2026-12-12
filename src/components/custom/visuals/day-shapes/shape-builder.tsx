@@ -90,7 +90,7 @@ export default function ShapeBuilder() {
 					<button
 						type="button"
 						onClick={() => setStack(stack.slice(0, -1))}
-						className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ink/20 px-3 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+						className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/20 px-3 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
 						<Undo2 className="size-4" aria-hidden />
 						{` ${t("builder.undo")}`}
@@ -98,7 +98,7 @@ export default function ShapeBuilder() {
 					<button
 						type="button"
 						onClick={() => setStack([])}
-						className="inline-flex min-h-10 items-center gap-2 rounded-full border border-ink/20 px-3 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+						className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/20 px-3 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
 						<Eraser className="size-4" aria-hidden />
 						{` ${t("builder.clear")}`}
@@ -106,7 +106,7 @@ export default function ShapeBuilder() {
 					<button
 						type="button"
 						onClick={() => setChecked(true)}
-						className="inline-flex min-h-10 items-center rounded-full bg-brand px-4 text-[0.85rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+						className="inline-flex min-h-11 items-center rounded-full bg-brand px-4 text-[0.85rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
 						{t("builder.check")}
 					</button>
@@ -125,7 +125,7 @@ export default function ShapeBuilder() {
 								<button
 									type="button"
 									onClick={nextTarget}
-									className="mt-2 inline-flex min-h-10 items-center rounded-full bg-[#ffb43c] px-4 text-[0.85rem] font-semibold text-[#04142e] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+									className="mt-2 inline-flex min-h-11 items-center rounded-full bg-[#ffb43c] px-4 text-[0.85rem] font-semibold text-[#04142e] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 								>
 									{t("builder.next")}
 								</button>

@@ -129,7 +129,7 @@ export default function SpellingDrill({ words }: ISpellingDrillProps) {
 						<button
 							type="button"
 							onClick={nextWord}
-							className="inline-flex min-h-10 items-center rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+							className="inline-flex min-h-11 items-center rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 						>
 							{words.length > 1 ? t("drill.nextIsland") : t("drill.repeat")}
 						</button>
