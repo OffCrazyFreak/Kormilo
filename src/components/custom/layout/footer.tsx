@@ -45,7 +45,7 @@ export default function Footer() {
 						</Link>
 					</nav>
 				</div>
-				<div className="-mr-2.5 ml-auto flex items-center gap-1">
+				<div className="-mr-2.5 ml-auto flex items-center">
 					<a
 						href="https://www.linkedin.com/in/jakov-jakovac/"
 						target="_blank"
