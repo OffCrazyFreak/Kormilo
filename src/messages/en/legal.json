@@ -59,7 +59,7 @@
 				"blocks": {
 					"intro": "To learn which lessons and questions help and where people get stuck, we count visits and steps in the app on kormilo.eu with PostHog. We do it without cookies and without storing anything in your browser, and we recognise no one, also while you are signed in. We send:",
 					"list": {
-						"pages": "which page you open (without the part of the address after the question mark), the page language, the name of the site you came from, the campaign tags of the link (utm_source, utm_medium, utm_campaign and similar) if it has any, and whether you use the installed app",
+						"pages": "which page you open (the address without the part after the question mark, except campaign tags such as utm_source, utm_medium and utm_campaign, which we keep if the link has them), the page language, the name of the site you came from and whether you use the installed app",
 						"device": "the type of browser, operating system and device, the screen and window size and how far you scrolled down the page",
 						"clicks": "what you click and where on the page, for click maps; we do not record clicks or text where your name or email is shown",
 						"steps": "steps in learning: a finished lesson, a practice result, the start and result of a mock exam, starting to sign in and installing the app, with a mark for whether you use an account (yes or no)",
