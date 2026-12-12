@@ -360,10 +360,7 @@ const lessons: ILesson[] = [
 				caption: "Tri vrste pregleda",
 				columns: ["Pregled", "Kada"],
 				rows: [
-					[
-						"Osnovni",
-						"prije prvog upisa, nakon obnove i nakon promjene namjene",
-					],
+					["Osnovni", "prije upisa u upisnik"],
 					[
 						"Redovni",
 						"u propisanim razmacima, ovisno o namjeni, duljini i starosti brodice",
@@ -393,7 +390,7 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "propisi-026" },
 		],
 		cheatSheet: [
-			"Osnovni: prije upisa, nakon obnove ili promjene namjene.",
+			"Osnovni: prije upisa.",
 			"Redovni: gospodarske i javne svake 2 godine, osobne (veće od 7 m ili 15 kW, s barem jednim od: zahod, zatvorena kuhinja s plinom, izvedba za više dana, motor u potpalublju, ugrađeni spremnik benzina) svakih 5.",
 			"Brodice starije od 20 godina: svaki redovni pregled na suhom.",
 			"Izvanredni: nakon nesreće, preinake ili promjene namjene.",

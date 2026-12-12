@@ -34,4 +34,4 @@ Caching headers are in `netlify.toml`: `must-revalidate` on `/sw.js` and every l
 
 ## Left out on purpose
 
-`share_target` (the app has no search to receive a shared link), push notifications and app badges.
+`share_target` (nothing in the app receives a shared link), push notifications and app badges.

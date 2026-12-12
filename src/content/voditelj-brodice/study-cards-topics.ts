@@ -92,7 +92,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Što znače dnevne oznake (kugle i stošci)?",
 		reworded: true,
 		answer:
-			"Svi dnevni znakovi su crni.\nKugle broje nevolju: jedna kugla je sidro, dvije kugle u okomici znače nesposoban za manevar, tri kugle nasukan.\nKugla, dvostruki stožac spojen bazama, kugla: ograničene sposobnosti manevriranja. Valjak: ograničen gazom.\nDva stošca spojena vrhovima: ribolov (ispod 20 m smije košara). Stožac vrhom prema dolje: jedrilica na motor.\nDvostruki stožac spojen bazama na tegljaču i teglju: tegalj dulji od 200 m. Tri kugle (na vrhu jarbola i dvije sa strane): brod čisti mine. Peljarski brod danju ističe zastavu H (bijelo-crvena), po hrvatskom pravilniku o peljarenju, a ne po COLREG-u.",
+			"Svi dnevni znakovi su crni.\nKugle broje nevolju: jedna kugla je sidro, dvije kugle u okomici znače nesposoban za manevar, tri kugle nasukan.\nKugla, dvostruki stožac spojen bazama, kugla: ograničene sposobnosti manevriranja. Valjak: ograničen gazom.\nDva stošca spojena vrhovima: ribolov. Stožac vrhom prema dolje: jedrilica na motor.\nDvostruki stožac spojen bazama na tegljaču i teglju: tegalj dulji od 200 m. Tri kugle (na vrhu jarbola i dvije sa strane): brod čisti mine. Peljarski brod danju ističe zastavu H (bijelo-crvena), po hrvatskom pravilniku o peljarenju, a ne po COLREG-u.",
 		ref: "Teme 9",
 		source: "qa-doc-question",
 	},

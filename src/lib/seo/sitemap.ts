@@ -10,6 +10,7 @@ import { absoluteUrl } from "@/lib/seo/site";
 const STATIC_PATHS = [
 	"/",
 	"/ucenje",
+	"/ucenje/pojmovnik",
 	"/pitanja",
 	"/pravila-privatnosti",
 	"/uvjeti-koristenja",

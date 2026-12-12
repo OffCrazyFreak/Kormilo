@@ -441,10 +441,7 @@ const lessons: ILesson[] = [
 						"pallone, segnale biconico (due coni uniti per le basi), pallone",
 					],
 					["Condizionata dalla sua immersione", "cilindro"],
-					[
-						"Pesca",
-						"due coni uniti per i vertici; sotto i 20 m è ammesso un cesto",
-					],
+					["Pesca", "due coni uniti per i vertici"],
 					[
 						"Barca a vela con il motore in funzione",
 						"cono con il vertice in basso",

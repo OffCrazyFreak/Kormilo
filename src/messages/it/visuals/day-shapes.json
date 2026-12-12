@@ -30,7 +30,7 @@
 		},
 		"fishing": {
 			"name": "Unità intenta alla pesca",
-			"note": "Due coni uniti per i vertici. Un'unità sotto i 20 m può mostrare invece un cesto."
+			"note": "Due coni uniti per i vertici."
 		},
 		"motor-sailing": {
 			"name": "Barca a vela con motore",

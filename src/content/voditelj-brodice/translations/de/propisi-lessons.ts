@@ -365,10 +365,7 @@ const lessons: ILesson[] = [
 				caption: "Drei Arten von Prüfungen",
 				columns: ["Prüfung", "Wann"],
 				rows: [
-					[
-						"Erstprüfung (osnovni pregled)",
-						"vor der ersten Eintragung, nach einem Umbau und nach einer Änderung des Zwecks",
-					],
+					["Erstprüfung (osnovni pregled)", "vor der Eintragung"],
 					[
 						"Regelmäßige Prüfung (redovni pregled)",
 						"in vorgeschriebenen Abständen, je nach Zweck, Länge und Alter des Bootes",
@@ -398,7 +395,7 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "propisi-026" },
 		],
 		cheatSheet: [
-			"Erstprüfung: vor der Eintragung, nach einem Umbau oder einer Änderung des Zwecks.",
+			"Erstprüfung: vor der Eintragung.",
 			"Regelmäßig: gewerbliche und öffentliche Boote alle 2 Jahre, Boote für den persönlichen Gebrauch (größer als 7 m oder 15 kW, mit mindestens einem von: Toilette, geschlossene Kombüse mit Gas, Ausführung für mehrere Tage, Motor unter Deck, fest eingebauter Benzintank) alle 5.",
 			"Boote älter als 20 Jahre: jede regelmäßige Prüfung an Land.",
 			"Außerordentlich: nach einem Unfall, einer Änderung oder einer Änderung des Zwecks.",

@@ -20,8 +20,13 @@
 		"title": "Lekcije za voditelja brodice",
 		"description": "Kratke vizualne lekcije za ispit za voditelja brodice A i B: plovne oznake, svjetla, izbjegavanje sudara, meteorologija, VHF radio i više."
 	},
+	"glossary": {
+		"title": "Pojmovnik za ispit za voditelja brodice",
+		"description": "Pomorski i nautički pojmovi za ispit za voditelja brodice, ukratko objašnjeni: dijelovi broda, oznake, svjetla, vjetrovi, uzlovi, motor, propisi i VHF radio."
+	},
 	"breadcrumb": {
-		"learn": "Učenje"
+		"learn": "Učenje",
+		"glossary": "Pojmovnik"
 	},
 	"area": {
 		"title": "{area}: lekcije za ispit za voditelja brodice",
