@@ -20,6 +20,7 @@ import {
 	readString,
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 const COLOR_KEYS = Object.keys(COLOR_CODES);
@@ -72,6 +73,7 @@ export default function LightCharacteristicReader({
 	const sector = SECTORS.find(
 		(item) => bearing >= item.from && bearing < item.to,
 	);
+	const sectorName = sector ? t("sectorName", { color: sector.color }) : "";
 	const lampColor: LightColor = showSectors
 		? (sector?.color ?? "white")
 		: (light.colors[0] ?? "white");
@@ -95,13 +97,13 @@ export default function LightCharacteristicReader({
 				<label htmlFor={inputId} className="text-[0.85rem] font-semibold">
 					{t("inputLabel")}
 				</label>
-				<input
+				<Input
 					id={inputId}
 					value={text}
 					onChange={(event) => setText(event.target.value)}
 					maxLength={MAX_INPUT_LENGTH}
 					spellCheck={false}
-					className="min-h-11 w-full rounded-xl border border-ink/20 bg-paper px-3 font-mono text-[0.95rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+					className="h-11 rounded-xl border-ink/20 bg-paper px-3 font-mono text-[0.95rem] shadow-none md:text-[0.95rem] dark:bg-paper"
 				/>
 				<div className="flex flex-wrap gap-2">
 					{PRESETS.map((preset) => (
@@ -140,7 +142,10 @@ export default function LightCharacteristicReader({
 								value={bearing}
 								min={96}
 								max={244}
-								display={sector ? t("sectorName", { color: sector.color }) : ""}
+								display={sectorName}
+								valueText={[`${bearing}°`, sectorName]
+									.filter(Boolean)
+									.join(", ")}
 								onChange={setBearing}
 								className="[--slider-accent:#ffb43c]"
 							/>

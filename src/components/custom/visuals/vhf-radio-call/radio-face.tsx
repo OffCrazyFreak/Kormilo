@@ -1,8 +1,8 @@
 import { ChevronDown, ChevronUp, Mic, Sun } from "lucide-react";
 import { useTranslations } from "use-intl";
-import VisualSlider from "@/components/custom/visuals/shared/visual-slider";
 import type { ControlId } from "@/components/custom/visuals/vhf-radio-call/radio-controls";
 import RadioKey from "@/components/custom/visuals/vhf-radio-call/radio-key";
+import SquelchSlider from "@/components/custom/visuals/vhf-radio-call/squelch-slider";
 import { cn } from "@/lib/utils";
 
 export interface IRadioState {
@@ -168,17 +168,10 @@ export default function RadioFace({
 					highlight === "squelch" && "ring-2 ring-[#ffb43c]",
 				)}
 			>
-				<div className="flex flex-1 items-center gap-2 text-[0.75rem]">
-					<span>{t("squelchShort")}</span>
-					<VisualSlider
-						aria-label={t("squelch")}
-						min={0}
-						max={10}
-						value={state.squelch}
-						onValueChange={(squelch) => set({ squelch }, "squelch")}
-						className="flex-1 [--slider-accent:#ffb43c]"
-					/>
-				</div>
+				<SquelchSlider
+					value={state.squelch}
+					onChange={(squelch) => set({ squelch }, "squelch")}
+				/>
 				<button
 					type="button"
 					onPointerDown={() => set({ transmitting: true }, "ptt")}

@@ -26,6 +26,7 @@ import {
 	VESSELS,
 	type VesselGroup,
 } from "@/components/custom/visuals/ship-lights-viewer/vessels";
+import { Label } from "@/components/ui/label";
 import {
 	Select,
 	SelectContent,
@@ -92,7 +93,7 @@ export default function ShipLightsViewer({
 	hideAnswer = false,
 }: IShipLightsViewerProps) {
 	const t = useTranslations("visuals.ship-lights-viewer");
-	const selectLabelId = useId();
+	const selectId = useId();
 	const startVessel = vessel ?? (tow ? "towing" : undefined);
 	const [vesselId, setVesselId] = useState<VesselId>(
 		startVessel ?? "power-12-50m",
@@ -144,15 +145,15 @@ export default function ShipLightsViewer({
 	return (
 		<div className="space-y-4">
 			<div className="flex flex-col gap-2">
-				<span id={selectLabelId} className="text-[0.82rem] font-semibold">
+				<Label htmlFor={selectId} className="text-[0.82rem] font-semibold">
 					{t("vesselLabel")}
-				</span>
+				</Label>
 				<Select
 					value={vesselId}
 					onValueChange={(next) => setVesselId(next as VesselId)}
 				>
 					<SelectTrigger
-						aria-labelledby={selectLabelId}
+						id={selectId}
 						className="min-h-11 w-full rounded-xl border-ink/20 bg-paper px-3 text-[0.92rem] shadow-none dark:bg-paper dark:hover:bg-paper"
 					>
 						<SelectValue />

@@ -19,6 +19,18 @@ interface IVisualSliderProps
 	"aria-valuetext"?: string;
 }
 
+function setOrRemove(
+	element: Element | null | undefined,
+	name: string,
+	value: string | undefined,
+) {
+	if (value) {
+		element?.setAttribute(name, value);
+	} else {
+		element?.removeAttribute(name);
+	}
+}
+
 /**
  * The shadcn slider for one number, with a 44 px thumb and the colour of `--slider-accent` (default: the primary colour; set `[--slider-accent:#ffb43c]` on a dark panel).
  * A touch that starts off the thumb is ignored and vertical panning stays on, so a swipe over the track scrolls the page instead of changing the value.
@@ -30,30 +42,31 @@ export default function VisualSlider({
 	"aria-label": ariaLabel,
 	"aria-labelledby": ariaLabelledby,
 	"aria-valuetext": ariaValuetext,
+	ref: forwardedRef,
 	...props
 }: IVisualSliderProps) {
-	const ref = useRef<HTMLSpanElement>(null);
+	const ref = useRef<HTMLSpanElement | null>(null);
 
 	// The shadcn slider cannot name its thumb, and the thumb is the element with role="slider".
 	useEffect(() => {
 		const thumb = ref.current?.querySelector("[role=slider]");
 
-		if (ariaLabel) {
-			thumb?.setAttribute("aria-label", ariaLabel);
-		}
-
-		if (ariaLabelledby) {
-			thumb?.setAttribute("aria-labelledby", ariaLabelledby);
-		}
-
-		if (ariaValuetext) {
-			thumb?.setAttribute("aria-valuetext", ariaValuetext);
-		}
+		setOrRemove(thumb, "aria-label", ariaLabel);
+		setOrRemove(thumb, "aria-labelledby", ariaLabelledby);
+		setOrRemove(thumb, "aria-valuetext", ariaValuetext);
 	}, [ariaLabel, ariaLabelledby, ariaValuetext]);
 
 	return (
 		<Slider
-			ref={ref}
+			ref={(node) => {
+				ref.current = node;
+
+				if (typeof forwardedRef === "function") {
+					forwardedRef(node);
+				} else if (forwardedRef) {
+					forwardedRef.current = node;
+				}
+			}}
 			value={[value]}
 			onValueChange={([next]) => onValueChange(next ?? value)}
 			onPointerDownCapture={(event) => {
