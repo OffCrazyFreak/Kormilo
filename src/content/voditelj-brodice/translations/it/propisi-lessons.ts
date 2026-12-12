@@ -380,7 +380,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Visita periodica** per barche fino a 20 anni di età:\n\n- barche per uso commerciale e pubbliche: **ogni 2 anni**, e a secco ogni 4 anni;\n- barche per uso personale più lunghe di **7 m** o con motore più potente di **15 kW**: **ogni 5 anni**, se hanno almeno una di queste cose: un bagno, una cucina chiusa con apparecchio a gas fisso, un allestimento per soggiornare più giorni in mare, un motore installato sotto coperta o un serbatoio di benzina fisso (NN 52/20, Allegato 12, punto 4.2.3).\n\nPer le barche con più di 20 anni ogni visita periodica si fa **a secco**.",
+					"**Visita periodica** per barche fino a 20 anni di età:\n\n- barche per uso commerciale e pubbliche: **ogni 2 anni**, e a secco ogni 4 anni;\n- barche per uso personale più lunghe di **7 m** o con motore più potente di **15 kW**: **ogni 5 anni**, se hanno almeno una di queste cose: un bagno, una cucina chiusa con apparecchio a gas fisso, un allestimento per soggiornare più giorni in mare, un motore installato sotto coperta o un serbatoio di benzina fisso (NN 52/20, Allegato 12, punto 4.2.3).\n\nLe barche per uso personale fino a 7 m con motore fino a 15 kW non hanno una visita periodica programmata, solo la visita di base prima dell'iscrizione e le visite straordinarie.\n\nPer le barche con più di 20 anni ogni visita periodica si fa **a secco**.",
 			},
 			{
 				type: "remember",

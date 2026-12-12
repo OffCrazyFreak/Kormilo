@@ -375,7 +375,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Redovni pregled** za brodice do 20 godina starosti:\n\n- gospodarske i javne brodice: **svake 2 godine**, a na suhom svake 4 godine;\n- brodice za osobne potrebe dulje od **7 m** ili s motorom jačim od **15 kW**: **svakih 5 godina**, ako imaju barem jedno od ovoga: zahod, zatvorenu kuhinju s ugrađenim plinskim uređajem, izvedbu za boravak više dana na moru, motor ugrađen u potpalublje ili ugrađeni spremnik benzina (NN 52/20, Dodatak 12, t. 4.2.3).\n\nKod brodica starijih od 20 godina svaki redovni pregled radi se **na suhom**.",
+					"**Redovni pregled** za brodice do 20 godina starosti:\n\n- gospodarske i javne brodice: **svake 2 godine**, a na suhom svake 4 godine;\n- brodice za osobne potrebe dulje od **7 m** ili s motorom jačim od **15 kW**: **svakih 5 godina**, ako imaju barem jedno od ovoga: zahod, zatvorenu kuhinju s ugrađenim plinskim uređajem, izvedbu za boravak više dana na moru, motor ugrađen u potpalublje ili ugrađeni spremnik benzina (NN 52/20, Dodatak 12, t. 4.2.3).\n\nOsobne brodice do 7 m i s motorom do 15 kW nemaju redovni pregled po rasporedu, imaju samo osnovni pregled prije upisa i izvanredne preglede.\n\nKod brodica starijih od 20 godina svaki redovni pregled radi se **na suhom**.",
 			},
 			{
 				type: "remember",
