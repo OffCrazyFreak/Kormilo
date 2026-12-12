@@ -9,7 +9,8 @@
 			"local": "Senza accesso i tuoi progressi restano nel tuo browser e non li inviamo da nessuna parte. L'hosting, come per ogni sito web, vede il tuo indirizzo IP quando lo visiti.",
 			"google": "Con l'accesso Google salviamo il tuo nome, l'e-mail, l'immagine del profilo, l'ID dell'account Google, i token di accesso e i tuoi progressi, così li vedi su ogni dispositivo.",
 			"deletion": "Dopo l'accesso, elimini l'account nella pagina Account. L'eliminazione rimuove l'ID Google, i token di accesso e tutte le sessioni, e sostituisce nome, e-mail e immagine con dati anonimi.",
-			"noTracking": "Non abbiamo pubblicità né cookie di tracciamento."
+			"noTracking": "Non abbiamo pubblicità né cookie di tracciamento.",
+			"analytics": "Contiamo le visite con PostHog, senza cookie e senza riconoscere nessuno, anche quando hai fatto l'accesso."
 		},
 		"whoWeAre": {
 			"title": "Chi siamo",
@@ -34,9 +35,21 @@
 			"sync": "Quando accedi, trasferiamo nell'account i progressi che sono già nel browser e, mentre l'accesso è attivo, ogni modifica viene salvata anche nell'account qualche secondo dopo. Così li vedi su ogni dispositivo da cui accedi.",
 			"cookies": "Il cookie di sessione è necessario perché l'accesso funzioni. Insieme a questo c'è un secondo cookie con una copia firmata dei dati della sessione (nome, e-mail, indirizzo dell'immagine, indirizzo IP, tipo di browser e identificativo della sessione) valida al massimo 5 minuti, così la pagina non deve interrogare ogni volta il database. Non salviamo nessuna password perché non esiste: l'accesso avviene solo tramite Google."
 		},
+		"analytics": {
+			"title": "Conteggio delle visite",
+			"intro": "Per capire quali lezioni e domande aiutano e dove le persone si bloccano, contiamo le visite e i passi nell'app su kormilo.eu con PostHog. Lo facciamo senza cookie e senza salvare nulla nel tuo browser, e non riconosciamo nessuno, anche quando hai fatto l'accesso. Inviamo:",
+			"pages": "quale pagina apri (senza la parte dell'indirizzo dopo il punto interrogativo), la lingua della pagina, il nome del sito da cui arrivi e se usi l'app installata",
+			"clicks": "cosa clicchi e dove sulla pagina, per le mappe dei clic; non registriamo clic né testo nei punti in cui compaiono il tuo nome o la tua e-mail",
+			"steps": "i passi nello studio: una lezione completata, il risultato di un esercizio, l'inizio e il risultato di una simulazione d'esame, l'inizio dell'accesso e l'installazione dell'app, con un'indicazione se hai fatto l'accesso (sì o no)",
+			"speed": "quanto velocemente si è caricata la pagina",
+			"server": "Il server conta inoltre i nuovi account, gli accessi, gli account eliminati e i salvataggi dei progressi non riusciti, senza alcun collegamento con te o con il tuo account.",
+			"hash": "PostHog calcola un riassunto a senso unico dall'indirizzo IP, dal tipo di browser e dal giorno, così conta le visite dello stesso giorno come un solo visitatore, e non salva l'indirizzo IP. Il riassunto cambia ogni giorno, quindi non può seguirti da un giorno all'altro.",
+			"optOut": "Se attivi Global Privacy Control nel tuo browser, non misuriamo nulla.",
+			"legalBasis": "La base giuridica è il nostro legittimo interesse a migliorare l'app (articolo 6, paragrafo 1, lettera f) del GDPR). I dati sulle visite si conservano al massimo per un anno."
+		},
 		"retention": {
 			"title": "Perché e per quanto tempo",
-			"purpose": "Usiamo i dati solo perché l'app funzioni per te: per mostrarti i progressi, gli argomenti deboli e la preparazione all'esame. Non li vendiamo, non li condividiamo per la pubblicità e non usiamo servizi di analisi di terzi.",
+			"purpose": "Usiamo i dati solo perché l'app funzioni per te: per mostrarti i progressi, gli argomenti deboli e la preparazione all'esame. Non li vendiamo e non li condividiamo per la pubblicità. Contiamo le visite come descritto nella sezione \"Conteggio delle visite\".",
 			"legalBasis": "I dati legati a un account vengono conservati finché hai l'account. La base giuridica è il servizio che richiedi quando accedi (articolo 6, paragrafo 1, lettera b) del Regolamento generale sulla protezione dei dati, GDPR)."
 		},
 		"processors": {
@@ -44,9 +57,10 @@
 			"google": "Google, per l'accesso (da lui riceviamo nome, e-mail, immagine e ID)",
 			"netlify": "Netlify, l'hosting su cui gira l'app",
 			"database": "il fornitore del database in cui si conservano i progressi legati all'account",
+			"posthog": "PostHog, per il conteggio delle visite (i dati si conservano su server nell'Unione europea)",
 			"sentry": "Sentry, per le segnalazioni di errori (quando qualcosa si rompe, vengono inviati l'indirizzo della pagina, il tipo di browser e i dettagli tecnici dell'errore, senza il tuo indirizzo IP né i dati dell'account)",
 			"hostingLogs": "A ogni visita l'hosting vede il tuo indirizzo IP e può conservare per poco tempo registri tecnici per la sicurezza e il funzionamento del server, anche se non hai fatto l'accesso.",
-			"outsideEu": "Google, Netlify e Sentry sono aziende degli Stati Uniti, quindi i dati che trattano possono essere trattati anche fuori dall'Unione europea."
+			"outsideEu": "Google, Netlify, Sentry e PostHog sono aziende degli Stati Uniti, quindi i dati che trattano possono essere trattati anche fuori dall'Unione europea (PostHog conserva i dati sulle visite nell'UE)."
 		},
 		"deletion": {
 			"title": "Eliminazione dell'account",

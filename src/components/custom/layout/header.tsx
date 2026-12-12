@@ -14,7 +14,10 @@ import {
 	SheetTrigger,
 } from "@/components/ui/sheet";
 import signInWithGoogle from "@/lib/auth/sign-in-with-google";
-import useAuthStatus, { canOfferSignIn } from "@/lib/auth/use-auth-status";
+import useAuthStatus, {
+	canOfferSignIn,
+	showsAccountMenu,
+} from "@/lib/auth/use-auth-status";
 
 // Real routes instead of landing anchors, so the links work on the legal pages and the gallery too.
 const NAV = [
@@ -27,11 +30,7 @@ export default function Header() {
 	const t = useTranslations("layout.header");
 	const tCommon = useTranslations("common");
 	const authStatus = useAuthStatus();
-	const { viewer } = authStatus;
-	// The remembered viewer already fills the spot while the session loads, as in the app header.
-	const showAccount =
-		viewer.status === "signed-in" ||
-		(viewer.status === "loading" && viewer.hint !== null);
+	const showAccount = showsAccountMenu(authStatus);
 	const showSignIn = !showAccount && canOfferSignIn(authStatus);
 
 	return (
