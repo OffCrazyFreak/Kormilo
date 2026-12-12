@@ -84,6 +84,15 @@ export default function OralRounds({
 		});
 	}, [snapshotKey, cards, state]);
 
+	// A reload keeps the summary because no cleanup runs; leaving it by any route or by "Ponovi" ends the saved round.
+	const onSummary = state.phase === "summary";
+
+	useEffect(() => {
+		if (onSummary) {
+			return () => clearSnapshot(snapshotKey);
+		}
+	}, [onSummary, snapshotKey]);
+
 	const revealedAt = useRef(0);
 	const cardRef = useRef<HTMLElement>(null);
 	const shownCard = useRef<string | null>(null);
@@ -155,7 +164,6 @@ export default function OralRounds({
 					known={state.known.length}
 					missed={state.missed.length}
 					onRepeat={() => dispatch({ type: "repeatMissed" })}
-					onLeave={() => clearSnapshot(snapshotKey)}
 				/>
 			) : (
 				<>

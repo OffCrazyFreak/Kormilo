@@ -38,7 +38,7 @@
 	},
 	"hub": {
 		"intro": "{count, plural, one {{count} domanda} other {{count} domande}} per la categoria {level}. Ogni risposta entra nella tua valutazione della preparazione.",
-		"areaCount": "{count} aree",
+		"areaCount": "{count, plural, one {{count} area} other {{count} aree}}",
 		"weakAreaCount": "{count, plural, one {# area} other {# aree}}",
 		"modesHeading": "MODALITÀ",
 		"oralHeading": "ESAME ORALE"

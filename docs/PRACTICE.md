@@ -34,7 +34,7 @@ The 116 study cards (41 from pages 1 to 5 of the owner's document and 75 from th
 
 Every card is in exactly one part of the deck stats (`deckStats`): `unknown` (last graded "Ne znam", box 1), `due` (box 2 or 3 and the wait is over), `waiting` (box 2 or 3 inside the wait) or `fresh` (never graded), so the parts add up to the deck size. The sidebar badge, the hub and the home dashboard show `toReview`, the unknown and due cards together.
 
-The round summary ("Kraj kruga") is saved with the round, so a reload keeps it. Leaving through the summary's own buttons or the close X ends the saved round.
+The round summary ("Kraj kruga") is saved with the round, so a reload keeps it. Leaving the summary by any route, the close X or "Ponovi" ends the saved round (a cleanup that a reload does not run).
 
 While questions or cards run, the top bar title is the page's h1; the end, empty and summary screens have their own.
 

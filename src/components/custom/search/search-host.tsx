@@ -62,6 +62,7 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 			? document.activeElement
 			: null,
 	);
+	const [openedAt] = useState(() => window.location.href);
 	const listRef = useRef<HTMLDivElement>(null);
 
 	function handleQueryChange(next: string) {
@@ -71,7 +72,11 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 
 	function handleCloseAutoFocus(event: Event) {
 		event.preventDefault();
-		opener?.focus();
+
+		// A chosen result has moved on to another page, whose own focus handling must stay.
+		if (window.location.href === openedAt) {
+			opener?.focus();
+		}
 	}
 
 	return (
