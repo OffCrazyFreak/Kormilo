@@ -1,16 +1,11 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { BookA, XIcon } from "lucide-react";
-import { useRef } from "react";
+import { BookA } from "lucide-react";
+import type { RefObject } from "react";
 import { useTranslations } from "use-intl";
 import keepEnterFromResults from "@/components/custom/search/keep-enter-from-results";
-import SearchCommand from "@/components/custom/search/search-command";
 import SearchLessonItem from "@/components/custom/search/search-lesson-item";
 import SearchTermItem from "@/components/custom/search/search-term-item";
-import {
-	CommandGroup,
-	CommandInput,
-	CommandList,
-} from "@/components/ui/command";
+import { CommandGroup, CommandList } from "@/components/ui/command";
 import useCourse from "@/lib/content/course-context";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import { courseIndex } from "@/lib/search/course-search";
@@ -20,24 +15,22 @@ const MAX_TERMS = 3;
 const MAX_LESSONS = 8;
 
 export interface ISearchResultsProps {
-	/** Held by the host, so what was typed while this code downloaded is not lost. */
 	query: string;
-	onQueryChange: (query: string) => void;
+	/** The host scrolls it back to the top when the query changes. */
+	listRef: RefObject<HTMLDivElement | null>;
 	onOpenChange: (open: boolean) => void;
 }
 
-/** The content of the search box: finds glossary terms and lessons in the course the app already holds, so it also works without signal. */
+/** The results under the search field: glossary terms and lessons from the course the app already holds, so it also works without signal. */
 export default function SearchResults({
 	query,
-	onQueryChange,
+	listRef,
 	onOpenChange,
 }: ISearchResultsProps) {
 	const t = useTranslations("search");
-	const tCommon = useTranslations("common");
 	const course = useCourse();
 	const locale = useAppLocale();
 	const navigate = useNavigate();
-	const listRef = useRef<HTMLDivElement>(null);
 
 	const index = courseIndex(course);
 	const terms = searchEntries(index.terms, query, locale).slice(0, MAX_TERMS);
@@ -49,37 +42,13 @@ export default function SearchResults({
 	const asked = query.trim() !== "";
 	const count = terms.length + lessons.length;
 
-	function handleQueryChange(next: string) {
-		onQueryChange(next);
-		listRef.current?.scrollTo({ top: 0 });
-	}
-
 	function leave(navigation: Promise<void>) {
 		onOpenChange(false);
 		void navigation;
 	}
 
 	return (
-		<SearchCommand label={t("title")}>
-			<CommandInput
-				value={query}
-				onValueChange={handleQueryChange}
-				placeholder={t("placeholder")}
-				// The loading box had the focus; the box that replaces it takes it over.
-				autoFocus
-				enterKeyHint="search"
-			>
-				<button
-					type="button"
-					onClick={() => onOpenChange(false)}
-					onKeyDown={keepEnterFromResults}
-					aria-label={tCommon("close")}
-					className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60"
-				>
-					<XIcon className="size-5" aria-hidden="true" />
-				</button>
-			</CommandInput>
-
+		<>
 			<output
 				className={
 					count === 0
@@ -147,6 +116,6 @@ export default function SearchResults({
 				<BookA className="size-5" aria-hidden="true" />
 				{t("allTerms")}
 			</Link>
-		</SearchCommand>
+		</>
 	);
 }

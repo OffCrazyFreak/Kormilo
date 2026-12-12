@@ -1,8 +1,11 @@
-import { type ComponentType, lazy, Suspense, useState } from "react";
+import { XIcon } from "lucide-react";
+import { type ComponentType, lazy, Suspense, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
-import SearchLoading from "@/components/custom/search/search-loading";
+import keepEnterFromResults from "@/components/custom/search/keep-enter-from-results";
+import SearchCommand from "@/components/custom/search/search-command";
 import type { ISearchResultsProps } from "@/components/custom/search/search-results";
 import SearchUnavailable from "@/components/custom/search/search-unavailable";
+import { CommandInput } from "@/components/ui/command";
 import {
 	Dialog,
 	DialogContent,
@@ -14,24 +17,27 @@ interface ISearchHostProps {
 	onOpenChange: (open: boolean) => void;
 }
 
-// The search box is its own chunk, loaded the first time someone opens it.
+// The results are their own chunk; a failed download gives a fresh `lazy` on the next open, because `lazy` keeps its first result for good.
 function createSearchResults() {
 	return lazy<ComponentType<ISearchResultsProps>>(() =>
-		import("@/components/custom/search/search-results").catch(() => {
-			// `lazy` keeps its first result for good, so the next open gets a fresh one and tries the download again.
-			SearchResults = createSearchResults();
-
-			return { default: SearchUnavailable };
-		}),
+		import("@/components/custom/search/search-results").catch(() => ({
+			default: SearchUnavailable,
+		})),
 	);
 }
 
-let SearchResults = createSearchResults();
-
-/** Mounted while the search is open: one dialog from the tap until the close, whose content swaps from the loading row to the loaded box. */
+/** Mounted while the search is open; the field stays the same element while the results download, so a phone keyboard stays up. */
 export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 	const t = useTranslations("search");
+	const tCommon = useTranslations("common");
 	const [query, setQuery] = useState("");
+	const [SearchResults] = useState(createSearchResults);
+	const listRef = useRef<HTMLDivElement>(null);
+
+	function handleQueryChange(next: string) {
+		setQuery(next);
+		listRef.current?.scrollTo({ top: 0 });
+	}
 
 	return (
 		<Dialog open onOpenChange={onOpenChange}>
@@ -44,15 +50,32 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 					{t("description")}
 				</DialogDescription>
 
-				<Suspense
-					fallback={<SearchLoading query={query} onQueryChange={setQuery} />}
-				>
-					<SearchResults
-						query={query}
-						onQueryChange={setQuery}
-						onOpenChange={onOpenChange}
-					/>
-				</Suspense>
+				<SearchCommand label={t("title")}>
+					<CommandInput
+						value={query}
+						onValueChange={handleQueryChange}
+						placeholder={t("placeholder")}
+						enterKeyHint="search"
+					>
+						<button
+							type="button"
+							onClick={() => onOpenChange(false)}
+							onKeyDown={keepEnterFromResults}
+							aria-label={tCommon("close")}
+							className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60"
+						>
+							<XIcon className="size-5" aria-hidden="true" />
+						</button>
+					</CommandInput>
+
+					<Suspense fallback={null}>
+						<SearchResults
+							query={query}
+							listRef={listRef}
+							onOpenChange={onOpenChange}
+						/>
+					</Suspense>
+				</SearchCommand>
 			</DialogContent>
 		</Dialog>
 	);
