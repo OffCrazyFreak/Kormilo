@@ -204,7 +204,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Tauchboje",
 		aka: ["Taucherboje"],
 		definition:
-			"Markierung an der Oberfläche, mindestens 30 cm groß, die zeigt, wo jemand taucht. Siehst du sie, fahr langsamer und umfahre sie in weitem Bogen, mindestens 50 m entfernt.",
+			"Orange oder rote Markierung an der Oberfläche, mindestens 30 cm groß, die zeigt, wo jemand taucht. Siehst du sie, fahr langsamer und umfahre sie in weitem Bogen, mindestens 50 m entfernt.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{

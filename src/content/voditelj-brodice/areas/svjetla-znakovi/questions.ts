@@ -456,7 +456,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Mali čamac na vesla ne mora imati stalna svjetla, ali mora imati spremnu bijelu svjetiljku. Upali je na vrijeme da spriječi sudar.",
+			"Čamac na vesla ne mora imati stalna svjetla, ali mora imati spremnu bijelu svjetiljku. Upali je na vrijeme da spriječi sudar.",
 		ruleRef: "COLREG, pravilo 25",
 		difficulty: 1,
 		source: "original",
@@ -587,7 +587,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Koćar nosi zeleno iznad bijelog. Kad se kreće kroz vodu, pali još bočna i krmeno svjetlo.",
-		ruleRef: "COLREG, pravilo 26",
+		ruleRef: "NN 52/25, čl. 29. st. 2. (COLREG, pravilo 26)",
 		difficulty: 2,
 		source: "original",
 	},
@@ -610,7 +610,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Crveno iznad bijelog nosi plovilo zauzeto ribolovom osim koćarenja, na primjer mrežama stajaćicama ili parangalom. Obrnuti redoslijed, bijelo iznad crvenog, ima peljar.",
-		ruleRef: "COLREG, pravilo 26",
+		ruleRef: "NN 52/25, čl. 29. st. 3. (COLREG, pravilo 26)",
 		difficulty: 2,
 		source: "original",
 	},
@@ -799,7 +799,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Stošci spojeni vrhovima (oblik pješčanog sata) znak su ribolova.",
-		ruleRef: "COLREG, pravilo 26",
+		ruleRef: "NN 52/25, čl. 29. st. 2. i 3. (COLREG, pravilo 26)",
 		difficulty: 2,
 		source: "original",
 	},

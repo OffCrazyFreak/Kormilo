@@ -298,7 +298,7 @@ Counts are approximate word-form counts across lessons, questions and study card
 | ronioci (plovilo s roniocima) | vessel engaged in diving operations | Fahrzeug bei Taucherarbeiten | no | high | K Regel 27e; German text uses the noun "Taucherarbeiten", which is neutral |
 | zastava A | flag A ("Alfa") | Flagge A | yes | high | K Regel 27e "Flagge A des Internationalen Signalbuchs" |
 | zastava H (peljarski brod) | flag H ("Hotel") | Flagge H | yes | medium | APP lesson quoting the Croatian pilotage rule (NN 52/25); not in COLREG |
-| ronilačka oznaka, balon (žuti ili narančasti, najmanje 30 cm) | diver's marker buoy (yellow or orange, at least 30 cm) | Tauchboje (gelb oder orange, mindestens 30 cm) | yes | low | APP Pravilnik rule; no outside check |
+| ronilačka oznaka, balon (narančasti ili crveni, najmanje 30 cm) | diver's marker buoy (orange or red, at least 30 cm) | Tauchboje (orange oder rot, mindestens 30 cm) | yes | high | NN 47/99, čl. 4 |
 | kugla | ball | Ball | yes | high | K Regel 27a; C Rule 27 |
 | stožac vrhom dolje, vrhom gore | cone, apex down, apex up | Kegel, Spitze unten, Spitze oben | yes | high | K Regel 25e, 26c; C Rule 25 |
 | valjak | cylinder | Zylinder | yes | high | K Regel 28; C Rule 28 |

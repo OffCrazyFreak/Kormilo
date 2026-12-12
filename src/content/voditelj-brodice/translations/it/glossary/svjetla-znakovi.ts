@@ -205,7 +205,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "boa di segnalazione subacquea",
 		definition:
-			"Segnale in superficie, largo almeno 30 cm, che indica dove si trova chi si immerge. Quando lo vedi, rallenta e passa al largo in un ampio arco, ad almeno 50 m.",
+			"Segnale arancione o rosso in superficie, largo almeno 30 cm, che indica dove si trova chi si immerge. Quando lo vedi, rallenta e passa al largo in un ampio arco, ad almeno 50 m.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{

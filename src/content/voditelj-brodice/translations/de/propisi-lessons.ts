@@ -528,7 +528,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"Eine **tauchende Person** schleppt an der Oberfläche eine **gelbe oder orangefarbene Tauchboje (balon)** mit mindestens 30 cm Durchmesser. Wenn du sie siehst, werde langsamer und umfahre sie in einem weiten Bogen: Die tauchende Person ist irgendwo darunter, nicht unbedingt genau unter der Boje.",
+					"Eine **tauchende Person** schleppt an der Oberfläche eine **orangefarbene oder rote Tauchboje (balon)** mit mindestens 30 cm Durchmesser. Wenn du sie siehst, werde langsamer und umfahre sie in einem weiten Bogen: Die tauchende Person ist irgendwo darunter, nicht unbedingt genau unter der Boje.",
 			},
 			{
 				type: "text",
@@ -550,7 +550,7 @@ const lessons: ILesson[] = [
 					"Fahrzeug kürzer als 15 m: mindestens 50 m vom Ufer.",
 					"Gleitfahrt nur weiter als 300 m.",
 					"Bis 300 m vom Ufer höchstens 8 Knoten.",
-					"Tauchboje: gelb oder orange, mindestens 30 cm.",
+					"Tauchboje: orange oder rot, mindestens 30 cm.",
 					"Von einer Tauchmarkierung oder Flagge A mindestens 50 m Abstand halten.",
 					"Badende: innerhalb des Zauns des Badebereichs, in einem natürlichen Badebereich bis 100 m vom Ufer.",
 					"Durch einen ausgewiesenen Badebereich fährst du nicht, außer mit Tretboot und Paddleboard.",
@@ -569,7 +569,7 @@ const lessons: ILesson[] = [
 			"Natürlicher Badebereich: nicht näher als 150 m vom Ufer ankern.",
 			"Gleitfahrt nur weiter als 300 m vom Ufer.",
 			"Geschwindigkeit: bis 300 m vom Ufer höchstens 8 kn.",
-			"Tauchende: gelbe oder orangefarbene Boje, mindestens 30 cm.",
+			"Tauchende: orangefarbene oder rote Boje, mindestens 30 cm.",
 			"Tauchmarkierung oder Flagge A: nicht näher als 50 m.",
 		],
 		source: "original",

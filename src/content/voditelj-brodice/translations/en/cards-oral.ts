@@ -54,7 +54,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "What does an orange or yellow buoy in the sea signal?",
 		answer:
-			"There is a diver below it, towing a yellow or orange marker buoy of at least 30 cm on the surface. The diving rules require a recreational diver to mark the dive site with an orange or red buoy of at least 30 cm, or with a diver's flag (an orange rectangle with a white diagonal, or flag A). At night the buoy has a flashing light visible from at least 300 m.\nSlow down and keep at least 50 m from the marker: the diver is somewhere below, not necessarily right under the buoy.",
+			"There is a diver below it, towing an orange or red marker buoy of at least 30 cm on the surface. The diving rules require a recreational diver to mark the dive site with an orange or red buoy of at least 30 cm, or with a diver's flag (an orange rectangle with a white diagonal, or flag A). At night the buoy has a flashing light visible from at least 300 m.\nSlow down and keep at least 50 m from the marker: the diver is somewhere below, not necessarily right under the buoy.",
 		ref: "Oral 5",
 		source: "qa-doc-question",
 	},

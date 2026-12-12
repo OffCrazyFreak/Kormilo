@@ -551,7 +551,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Una piccola barca a remi non deve avere fanali fissi, ma deve avere una lanterna bianca a portata di mano. Accendila in tempo per evitare una collisione.",
+			"Una barca a remi non deve avere fanali fissi, ma deve avere una lanterna bianca a portata di mano. Accendila in tempo per evitare una collisione.",
 		ruleRef: "COLREG (RIPAM), regola 25",
 		difficulty: 1,
 		source: "original",
@@ -711,7 +711,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Un peschereccio a strascico porta verde sopra bianco. Se ha abbrivo (si muove nell'acqua), accende anche i fanali laterali e quello di poppa.",
-		ruleRef: "COLREG (RIPAM), regola 26",
+		ruleRef: "NN 52/25, art. 29 comma 2 (COLREG/RIPAM, regola 26)",
 		difficulty: 2,
 		source: "original",
 	},
@@ -739,7 +739,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Rosso sopra bianco lo porta un'unità intenta alla pesca che non pesca a strascico, per esempio con reti da posta o palangari. L'ordine inverso, bianco sopra rosso, è dell'unità pilota.",
-		ruleRef: "COLREG (RIPAM), regola 26",
+		ruleRef: "NN 52/25, art. 29 comma 3 (COLREG/RIPAM, regola 26)",
 		difficulty: 2,
 		source: "original",
 	},
@@ -987,7 +987,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Coni uniti per i vertici (a forma di clessidra) sono il segnale della pesca.",
-		ruleRef: "COLREG (RIPAM), regola 26",
+		ruleRef: "NN 52/25, art. 29 commi 2 e 3 (COLREG/RIPAM, regola 26)",
 		difficulty: 2,
 		source: "original",
 	},

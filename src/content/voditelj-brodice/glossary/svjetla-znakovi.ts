@@ -211,7 +211,7 @@ const terms: IGlossaryTerm[] = [
 		term: "ronilački balon",
 		aka: ["ronilačka oznaka", "ronilačka plutača"],
 		definition:
-			"Oznaka na površini, promjera najmanje 30 cm, koja pokazuje gdje je ronilac. Kad je vidiš, uspori i zaobiđi je u širokom luku, najmanje 50 m od nje.",
+			"Narančasta ili crvena oznaka na površini, promjera najmanje 30 cm, koja pokazuje gdje je ronilac. Kad je vidiš, uspori i zaobiđi je u širokom luku, najmanje 50 m od nje.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{

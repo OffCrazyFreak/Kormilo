@@ -518,7 +518,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"A small rowing boat does not have to carry permanent lights, but it must have a white lantern ready. Light it in good time to prevent a collision.",
+			"A rowing boat does not have to carry permanent lights, but it must have a white lantern ready. Light it in good time to prevent a collision.",
 		ruleRef: "COLREG, Rule 25",
 		difficulty: 1,
 		source: "original",
@@ -662,7 +662,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"A trawler (koćar) shows green over white. When it is making way through the water, it also shows sidelights and a sternlight.",
-		ruleRef: "COLREG, Rule 26",
+		ruleRef: "NN 52/25, Art. 29, para. 2 (COLREG, Rule 26)",
 		difficulty: 2,
 		source: "original",
 	},
@@ -686,7 +686,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Red over white is shown by a vessel engaged in fishing other than trawling, for example with set nets or longlines. The reverse order, white over red, belongs to a pilot vessel.",
-		ruleRef: "COLREG, Rule 26",
+		ruleRef: "NN 52/25, Art. 29, para. 3 (COLREG, Rule 26)",
 		difficulty: 2,
 		source: "original",
 	},
@@ -921,7 +921,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Cones joined at their apexes (the shape of an hourglass) are the sign of fishing.",
-		ruleRef: "COLREG, Rule 26",
+		ruleRef: "NN 52/25, Art. 29, paras. 2 and 3 (COLREG, Rule 26)",
 		difficulty: 2,
 		source: "original",
 	},
