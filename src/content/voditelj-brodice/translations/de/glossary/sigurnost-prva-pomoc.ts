@@ -14,7 +14,7 @@ const terms: IGlossaryTerm[] = [
 		id: "prsluk-za-spasavanje",
 		area: "sigurnost-prva-pomoc",
 		term: "Rettungsweste",
-		aka: ["Schwimmweste"],
+		aka: ["Weste", "Schwimmweste"],
 		definition:
 			"Ein persönliches Rettungsmittel, das dich über Wasser hält. Sie muss zugelassen sein und zu deiner Größe passen, in den Fahrtgebieten II und I muss sie Pfeife und Licht haben.",
 		lesson: "sredstva-za-spasavanje",

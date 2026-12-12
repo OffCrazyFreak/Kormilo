@@ -1,16 +1,26 @@
 import type { Locale } from "@/lib/i18n/locales";
 import { foldedWords, stem } from "@/lib/search/search-text";
 
-interface ISearchField {
-	weight: number;
+interface ISearchText {
 	words: string[];
+	/** Croatian text in a course in another language, so Croatian endings count. */
+	croatian?: boolean;
+}
+
+interface ISearchField extends ISearchText {
+	weight: number;
 }
 
 export interface ISearchEntry<T> {
 	item: T;
 	/** What the item is called, each name as its words; the first one is the title. */
-	names: string[][];
+	names: ISearchText[];
 	fields: ISearchField[];
+}
+
+interface ISearchInput {
+	text: string;
+	croatian?: boolean;
 }
 
 interface IQueryWord {
@@ -23,24 +33,33 @@ const MIN_INSIDE = 4;
 
 const NAME_BONUS = 1000;
 
+// A pasted page of text would otherwise freeze a phone.
+const MAX_QUERY_WORDS = 10;
+
 /** Prepares an item once, so every key press only compares ready words. */
 export function searchEntry<T>(
 	item: T,
-	names: string[],
-	fields: { weight: number; text: string }[],
+	names: ISearchInput[],
+	fields: (ISearchInput & { weight: number })[],
 ): ISearchEntry<T> {
 	return {
 		item,
-		names: names.map(foldedWords),
-		fields: fields.map(({ weight, text }) => ({
+		names: names.map(({ text, croatian }) => ({
+			words: foldedWords(text),
+			croatian,
+		})),
+		fields: fields.map(({ weight, text, croatian }) => ({
 			weight,
 			words: foldedWords(text),
+			croatian,
 		})),
 	};
 }
 
 export function queryWords(query: string, locale: Locale): IQueryWord[] {
-	return foldedWords(query).map((word) => ({ word, stem: stem(word, locale) }));
+	return foldedWords(query)
+		.slice(0, MAX_QUERY_WORDS)
+		.map((word) => ({ word, stem: stem(word, locale) }));
 }
 
 /** How well one word of the query fits one word of a text: the same word, another form of it, or a part inside it (German compounds). */
@@ -81,6 +100,7 @@ export function searchEntries<T>(
 	locale: Locale,
 ): T[] {
 	const words = queryWords(query, locale);
+	const croatianWords = queryWords(query, "hr");
 
 	if (words.length === 0) {
 		return [];
@@ -88,11 +108,20 @@ export function searchEntries<T>(
 
 	return entries
 		.map((entry) => {
-			const scores = words.map((word) =>
-				Math.max(...entry.fields.map((field) => fieldScore(word, field))),
+			const scores = words.map((word, position) =>
+				Math.max(
+					...entry.fields.map((field) =>
+						fieldScore(
+							field.croatian ? (croatianWords[position] ?? word) : word,
+							field,
+						),
+					),
+				),
 			);
 			const found = scores.every((score) => score > 0);
-			const bonus = entry.names.some((name) => isName(words, name))
+			const bonus = entry.names.some((name) =>
+				isName(name.croatian ? croatianWords : words, name.words),
+			)
 				? NAME_BONUS
 				: 0;
 
@@ -105,8 +134,8 @@ export function searchEntries<T>(
 		.sort(
 			(first, second) =>
 				second.score - first.score ||
-				(first.entry.names[0]?.length ?? 0) -
-					(second.entry.names[0]?.length ?? 0),
+				(first.entry.names[0]?.words.length ?? 0) -
+					(second.entry.names[0]?.words.length ?? 0),
 		)
 		.map(({ entry }) => entry.item);
 }

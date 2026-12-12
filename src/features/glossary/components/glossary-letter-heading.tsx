@@ -8,7 +8,10 @@ interface IGlossaryLetterHeadingProps {
 export default function GlossaryLetterHeading({
 	letter,
 }: IGlossaryLetterHeadingProps) {
-	const codeWord = spell(letter)[0]?.word?.itu;
+	const [spelled] = spell(letter);
+	// Č, Š and the like have no code word of their own, and "0-9" is not a letter.
+	const codeWord =
+		letter.length === 1 && !spelled?.hasMark ? spelled?.word?.itu : undefined;
 
 	return (
 		<h2

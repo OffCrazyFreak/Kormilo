@@ -11,6 +11,10 @@ interface ITermGroup {
 function groupLetter(term: string, locale: Locale): string {
 	const first = term.charAt(0);
 
+	if (!/\p{L}/u.test(first)) {
+		return "0-9";
+	}
+
 	return (locale === "hr" ? first : fold(first).charAt(0)).toUpperCase();
 }
 

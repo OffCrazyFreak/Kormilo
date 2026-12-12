@@ -11,19 +11,25 @@ interface ICourseIndex {
 const indexes = new WeakMap<ICourse, ICourseIndex>();
 
 function termEntry(term: ICourseTerm) {
-	const names = [term.term, term.croatian ?? "", ...(term.aka ?? [])];
+	const croatian = { text: term.croatian ?? "", croatian: true };
+	const names = [term.term, ...(term.aka ?? [])].map((text) => ({ text }));
 
-	return searchEntry(term, names, [
-		{ weight: 10, text: `${term.term} ${term.croatian ?? ""}` },
-		{ weight: 8, text: term.aka?.join(" ") ?? "" },
-		{ weight: 1, text: term.definition },
-	]);
+	return searchEntry(
+		term,
+		[...names, croatian],
+		[
+			{ weight: 10, text: term.term },
+			{ weight: 10, ...croatian },
+			{ weight: 8, text: term.aka?.join(" ") ?? "" },
+			{ weight: 1, text: term.definition },
+		],
+	);
 }
 
 function lessonEntry(lesson: ILesson) {
 	return searchEntry(
 		lesson,
-		[lesson.title],
+		[{ text: lesson.title }],
 		[
 			{ weight: 10, text: lesson.title },
 			{ weight: 3, text: lesson.summary },

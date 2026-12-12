@@ -13,7 +13,7 @@ Learners look up a term or a lesson in the search box, or read the glossary page
 
 ## Glossary page
 
-`/ucenje/pojmovnik` (`src/features/glossary/`) is one indexed page per language, with every term in the HTML. There is no page per term, because pages with two sentences each would be thin. Each letter carries its ITU code word. The learn overview and the sidebar link to it.
+`/ucenje/pojmovnik` (`src/features/glossary/`) is one indexed page per language, with every term in the HTML. There is no page per term, because pages with two sentences each would be thin. Each letter that has an ITU code word shows it. The learn overview and the sidebar link to it.
 
 ## Search box
 

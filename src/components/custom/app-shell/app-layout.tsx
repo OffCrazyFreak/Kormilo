@@ -1,5 +1,5 @@
 import { Outlet, useMatches } from "@tanstack/react-router";
-import { lazy, type ReactNode, Suspense } from "react";
+import { type ComponentType, lazy, type ReactNode, Suspense } from "react";
 import AppSidebar from "@/components/custom/app-shell/app-sidebar";
 import AppTopBar from "@/components/custom/app-shell/app-top-bar";
 import BottomNav from "@/components/custom/app-shell/bottom-nav";
@@ -10,14 +10,18 @@ import RouteProgress from "@/components/custom/layout/route-progress";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
 import WindowScrollFade from "@/components/custom/scroll-fade/window-scroll-fade";
+import type { ISearchDialogProps } from "@/components/custom/search/search-dialog";
+import SearchUnavailable from "@/components/custom/search/search-unavailable";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
 import ProgressProvider from "@/lib/progress/progress-provider";
 import { cn } from "@/lib/utils";
 
 // The search box is its own chunk, loaded the first time someone opens it.
-const SearchDialog = lazy(
-	() => import("@/components/custom/search/search-dialog"),
+const SearchDialog = lazy<ComponentType<ISearchDialogProps>>(() =>
+	import("@/components/custom/search/search-dialog").catch(() => ({
+		default: SearchUnavailable,
+	})),
 );
 
 interface IAppLayoutProps {

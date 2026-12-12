@@ -12,7 +12,8 @@ export default function useSearchShortcut(
 
 		function handleKeyDown(event: KeyboardEvent) {
 			if (
-				event.key.toLowerCase() === "k" &&
+				// Chrome's autofill sends key events without a key.
+				event.key?.toLowerCase() === "k" &&
 				(event.ctrlKey || event.metaKey) &&
 				!event.altKey &&
 				!event.shiftKey

@@ -25,7 +25,7 @@ import { searchEntries } from "@/lib/search/text-search";
 const MAX_TERMS = 3;
 const MAX_LESSONS = 8;
 
-interface ISearchDialogProps {
+export interface ISearchDialogProps {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 }

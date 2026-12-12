@@ -34,7 +34,11 @@ export const Route = createFileRoute("/_app/ucenje/pojmovnik")({
 function GlossaryRoute() {
 	const hydrated = useHydrated();
 	const hash = useLocation({ select: (location) => location.hash });
+	const visit = useLocation({
+		select: (location) => location.state.__TSR_key ?? "",
+	});
 
-	// A term picked in the search must be on the page, so a new anchor clears the filter.
-	return <GlossaryPage key={hash} openedTerm={hydrated ? hash : undefined} />;
+	return (
+		<GlossaryPage openedTerm={hydrated ? hash : undefined} visit={visit} />
+	);
 }

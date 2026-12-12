@@ -10,10 +10,15 @@ export default function useAppSearch() {
 	});
 	const open = useCallback(() => setIsOpen(true), []);
 
+	// Closed for good, so it does not come back when the exam ends.
+	if (blocked && isOpen) {
+		setIsOpen(false);
+	}
+
 	useSearchShortcut(open, !blocked);
 
 	return {
-		isOpen: isOpen && !blocked,
+		isOpen,
 		setIsOpen,
 		openSearch: blocked ? undefined : open,
 	};

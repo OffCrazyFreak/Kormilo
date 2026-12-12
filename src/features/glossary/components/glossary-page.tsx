@@ -17,14 +17,26 @@ import { searchEntries } from "@/lib/search/text-search";
 interface IGlossaryPageProps {
 	/** Id of the term the address points to. */
 	openedTerm: string | undefined;
+	/** Changes with every navigation, also to the term that is open already. */
+	visit: string;
 }
 
-export default function GlossaryPage({ openedTerm }: IGlossaryPageProps) {
+export default function GlossaryPage({
+	openedTerm,
+	visit,
+}: IGlossaryPageProps) {
 	const t = useTranslations("glossary");
 	const tLearn = useTranslations("learn");
 	const course = useCourse();
 	const locale = useAppLocale();
 	const [query, setQuery] = useState("");
+	const [lastVisit, setLastVisit] = useState(visit);
+
+	// A term picked in the search must be on the page, so a navigation clears the filter.
+	if (lastVisit !== visit) {
+		setLastVisit(visit);
+		setQuery("");
+	}
 
 	const filtering = query.trim() !== "";
 	const found = filtering
