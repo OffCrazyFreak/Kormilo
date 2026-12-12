@@ -1,30 +1,33 @@
 import { SearchIcon } from "lucide-react";
 import { useTranslations } from "use-intl";
-import SearchDialogFrame from "@/components/custom/search/search-dialog-frame";
-import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 interface ISearchLoadingProps {
-	onOpenChange: (open: boolean) => void;
+	query: string;
+	onQueryChange: (query: string) => void;
 }
 
-/** The search box without its content, shown while the search code downloads. */
-export default function SearchLoading({ onOpenChange }: ISearchLoadingProps) {
+/** The input row of the search box while its code downloads; what is typed here carries over to the loaded box. */
+export default function SearchLoading({
+	query,
+	onQueryChange,
+}: ISearchLoadingProps) {
 	const t = useTranslations("search");
 
 	return (
-		<SearchDialogFrame open onOpenChange={onOpenChange}>
-			<DialogTitle className="sr-only">{t("title")}</DialogTitle>
-			<DialogDescription className="sr-only">
-				{t("description")}
-			</DialogDescription>
-
-			<div className="flex h-14 items-center gap-2 border-b pl-4">
-				<SearchIcon
-					className="size-5 shrink-0 text-muted-foreground"
-					aria-hidden="true"
-				/>
-				<p className="text-base text-muted-foreground">{t("placeholder")}</p>
-			</div>
-		</SearchDialogFrame>
+		<div className="flex h-14 items-center gap-2 border-b pr-1.5 pl-4">
+			<SearchIcon
+				className="size-5 shrink-0 text-muted-foreground"
+				aria-hidden="true"
+			/>
+			<input
+				value={query}
+				onChange={(event) => onQueryChange(event.target.value)}
+				placeholder={t("placeholder")}
+				aria-label={t("title")}
+				// 16 px, because iOS zooms the page into a field with smaller text.
+				className="h-full w-full min-w-0 bg-transparent text-base outline-hidden placeholder:text-muted-foreground"
+				enterKeyHint="search"
+			/>
+		</div>
 	);
 }

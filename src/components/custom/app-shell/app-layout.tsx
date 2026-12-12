@@ -1,5 +1,5 @@
 import { Outlet, useMatches } from "@tanstack/react-router";
-import { type ComponentType, lazy, type ReactNode, Suspense } from "react";
+import type { ReactNode } from "react";
 import AppSidebar from "@/components/custom/app-shell/app-sidebar";
 import AppTopBar from "@/components/custom/app-shell/app-top-bar";
 import BottomNav from "@/components/custom/app-shell/bottom-nav";
@@ -10,27 +10,11 @@ import RouteProgress from "@/components/custom/layout/route-progress";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
 import WindowScrollFade from "@/components/custom/scroll-fade/window-scroll-fade";
-import type { ISearchDialogProps } from "@/components/custom/search/search-dialog";
-import SearchLoading from "@/components/custom/search/search-loading";
-import SearchUnavailable from "@/components/custom/search/search-unavailable";
+import SearchHost from "@/components/custom/search/search-host";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
 import ProgressProvider from "@/lib/progress/progress-provider";
 import { cn } from "@/lib/utils";
-
-// The search box is its own chunk, loaded the first time someone opens it.
-function createSearchDialog() {
-	return lazy<ComponentType<ISearchDialogProps>>(() =>
-		import("@/components/custom/search/search-dialog").catch(() => {
-			// `lazy` keeps the first result for good, so the next open gets a fresh one and tries the download again.
-			SearchDialog = createSearchDialog();
-
-			return { default: SearchUnavailable };
-		}),
-	);
-}
-
-let SearchDialog = createSearchDialog();
 
 interface IAppLayoutProps {
 	/** Invisible workers that need the progress store, such as the account sync the route mounts. */
@@ -75,11 +59,7 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 				{!immersive && <InstallBanner aboveTabBar />}
 				<AppUpdatePrompt />
 
-				<Suspense fallback={<SearchLoading onOpenChange={search.setIsOpen} />}>
-					{search.isOpen && (
-						<SearchDialog open onOpenChange={search.setIsOpen} />
-					)}
-				</Suspense>
+				{search.isOpen && <SearchHost onOpenChange={search.setIsOpen} />}
 
 				{/* Toasts are drawn over dialogs at the top of the screen, where the search box is, so they move to the bottom while it is open. */}
 				<Toaster position={search.isOpen ? "bottom-center" : "top-center"} />
