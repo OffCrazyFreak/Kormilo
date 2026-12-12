@@ -29,7 +29,7 @@
 	"verdicts": {
 		"overtaking": {
 			"title": "Pretječeš",
-			"body": "Dolaziš više od 22,5° iza njegove poprečnice. {kind, select, sail {Uklanjaš se, iako si jedrilica.} other {Uklanjaš se ti.}} Noću odavde vidiš samo njegovo krmeno svjetlo, a jedno bijelo svjetlo ima i usidreno plovilo, zato prati udaljenost."
+			"body": "Dolaziš više od 22,5° iza njegove poprečnice. {kind, select, sail {Uklanjaš se, iako si jedrilica.} other {Uklanjaš se ti.}} Noću odavde vidiš samo njegovo krmeno svjetlo. Pazi: i usidreno plovilo pokazuje jedno bijelo svjetlo, zato prati udaljenost."
 		},
 		"edge": {
 			"title": "Na granici",
