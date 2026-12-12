@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import { pushSubscriptionSchema } from "@/features/account/utils/reminder-schema";
+import { isPushSupported } from "@/lib/pwa/push-support";
 
 type PushSubscriptionInput = z.infer<typeof pushSubscriptionSchema>;
 
@@ -7,14 +8,6 @@ type SubscribeResult =
 	| { status: "subscribed"; subscription: PushSubscriptionInput }
 	| { status: "denied" }
 	| { status: "failed" };
-
-export function isPushSupported(): boolean {
-	return (
-		"serviceWorker" in navigator &&
-		"PushManager" in window &&
-		"Notification" in window
-	);
-}
 
 export function isNotificationBlocked(): boolean {
 	return "Notification" in window && Notification.permission === "denied";
@@ -93,15 +86,4 @@ export async function subscribeToPush(
 	return subscription
 		? { status: "subscribed", subscription }
 		: { status: "failed" };
-}
-
-/** Drops this browser's subscription; the server forgets every address when the reminder is switched off. */
-export async function unsubscribeFromPush(): Promise<void> {
-	if (!isPushSupported()) {
-		return;
-	}
-
-	const registration = await navigator.serviceWorker.getRegistration();
-
-	await (await registration?.pushManager.getSubscription())?.unsubscribe();
 }

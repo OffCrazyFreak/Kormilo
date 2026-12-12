@@ -30,9 +30,9 @@ The notification text comes from `account.reminders.push` in each language's mes
 - Notification permission cannot be requested again once a browser blocked it; the card then asks the learner to unblock it in the browser settings.
 - The switch is account wide: turning it off on one device deletes the addresses of all devices, and turning it on in a second browser adds that browser.
 - A run sends at most 300 reminders; learners over that wait for the next half hour.
-- Signing out does not remove the browser's subscription, so on a shared device switch the reminder off first; the text is generic and holds no personal data. Signing in as another learner in the same browser moves the subscription to that learner.
+- Signing out or deleting the account unsubscribes this browser (`src/lib/pwa/push-support.ts`), so the next person who uses it gets no reminder. The server row stays until the push service answers that the address is gone at the next send, which then turns the switch off. Signing in as another learner in the same browser moves a subscription to that learner.
 - A learner keeps at most 5 browsers (the oldest go first), and only addresses of the browser makers' push services (Google, Mozilla, Apple, Microsoft) are accepted.
-- When every address of a learner is refused for good, or none is left, the switch is turned off, so the card does not claim a reminder that cannot arrive. The card shows the saved switch, not whether this browser is subscribed: after turning it on on a laptop, a phone shows it on but gets nothing until it is switched on there too.
+- When every address of a learner is refused for good, or none is left, the switch is turned off, so the card does not claim a reminder that cannot arrive. When the reminder is on for the account but this browser has no subscription (a second device, cleared site data), the card says so and offers "Uključi i ovdje".
 - Netlify scheduled functions run only on the published production deploy, never on previews, and have a 30 second limit. Locally the job does not run: call the route with the token, or call `sendDueReminders` from a script.
 - The run is untested against a real push service and the real scheduler until the first production deploy. Check the function log in Netlify after it.
 

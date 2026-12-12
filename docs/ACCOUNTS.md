@@ -12,7 +12,7 @@ Sign-in is tuned for the distance between the server and the database: the Netli
 
 The better-auth config turns on `session.cookieCache` (5 minutes), so the browser's session call skips the database, and a session revoked on another device keeps showing here for up to that long. The account routes that would trust and renew the cached cookie (`/update-user`, `/update-session`, `/link-social`, `/unlink-account`, `/list-accounts`, `/list-sessions`) are switched off with `disabledPaths`, because the app never calls them. `lookupRequestSession()` passes `disableCookieCache`, so the account and sync functions always read the database. `avatarPhotoUrl()` asks Google for the 96 px version of the photo.
 
-Local progress stays in the browser after sign-out. Nothing in production code can fake a viewer.
+Local progress stays in the browser after sign-out. Nothing in production code can fake a viewer. Signing out also unsubscribes this browser from push ([REMINDERS.md](./REMINDERS.md)).
 
 ## Without Google credentials
 

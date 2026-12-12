@@ -5,14 +5,15 @@ import {
 	getReminderSettings,
 	saveReminderSettings,
 } from "@/features/account/server/reminders/reminder.functions";
-import {
-	subscribeToPush,
-	unsubscribeFromPush,
-} from "@/features/account/utils/push-subscription";
+import { subscribeToPush } from "@/features/account/utils/push-subscription";
 import type { SaveReminderInput } from "@/features/account/utils/reminder-schema";
 import useAppLocale from "@/lib/i18n/use-app-locale";
+import { unsubscribeFromPush } from "@/lib/pwa/push-support";
 
 const SETTINGS_KEY = ["reminder-settings"];
+
+/** Whether this browser holds a push subscription; refreshed whenever the settings are saved. */
+export const SUBSCRIBED_HERE_KEY = ["push-subscribed-here"];
 
 type ReminderBase = Pick<
 	SaveReminderInput,
@@ -31,12 +32,18 @@ export default function useReminderSettings() {
 	const settings = useQuery({
 		queryKey: SETTINGS_KEY,
 		queryFn: () => getReminderSettings(),
+		// Dropped as soon as the card unmounts, so the next signed-in learner in this browser never sees the previous settings.
+		gcTime: 0,
 	});
 
 	const save = useMutation({
 		mutationFn: (input: SaveReminderInput) =>
 			saveReminderSettings({ data: input }),
-		onSuccess: () => queryClient.invalidateQueries({ queryKey: SETTINGS_KEY }),
+		onSuccess: () =>
+			Promise.all([
+				queryClient.invalidateQueries({ queryKey: SETTINGS_KEY }),
+				queryClient.invalidateQueries({ queryKey: SUBSCRIBED_HERE_KEY }),
+			]),
 		onError: () => toast.error(t("failed")),
 		retry: false,
 	});

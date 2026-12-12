@@ -1,7 +1,7 @@
 import { useTranslations } from "use-intl";
 import SwitchRow from "@/components/custom/form/switch-row";
 import ReminderNotice from "@/features/account/components/reminder-notice";
-import ReminderTimeField from "@/features/account/components/reminder-time-field";
+import ReminderSchedule from "@/features/account/components/reminder-schedule";
 import useBrowserPush from "@/features/account/hooks/use-browser-push";
 import { reminderBlocker } from "@/features/account/utils/reminder-blocker";
 import type { IReminderSettings } from "@/features/account/utils/reminder-schema";
@@ -40,11 +40,11 @@ export default function ReminderPanel({
 			/>
 
 			{settings.enabled && (
-				<ReminderTimeField
-					timeOfDay={settings.timeOfDay}
-					timeZone={settings.timeZone}
-					disabled={saving}
-					onChange={onTimeChange}
+				<ReminderSchedule
+					settings={settings}
+					saving={saving}
+					onEnableHere={() => onEnabledChange(true)}
+					onTimeChange={onTimeChange}
 				/>
 			)}
 		</div>

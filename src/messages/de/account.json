@@ -29,6 +29,8 @@
 		"disabled": "Erinnerung ist ausgeschaltet.",
 		"timeSaved": "Uhrzeit der Erinnerung gespeichert.",
 		"failed": "Speichern hat nicht geklappt. Prüfe deine Verbindung und versuche es erneut.",
+		"notHere": "Die Erinnerung ist für dein Konto eingeschaltet, aber nicht in diesem Browser, deshalb kommt hier nichts an.",
+		"enableHere": "Auch hier einschalten",
 		"push": {
 			"title": "Zeit zum Lernen",
 			"body": "Ein paar Fragen heute bringen dich der Prüfung näher. Öffne Kormilo."

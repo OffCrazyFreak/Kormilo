@@ -29,6 +29,8 @@
 		"disabled": "Promemoria disattivato.",
 		"timeSaved": "Ora del promemoria salvata.",
 		"failed": "Salvataggio non riuscito. Controlla la connessione e riprova.",
+		"notHere": "Il promemoria è attivo per il tuo account, ma non in questo browser, quindi qui non arriva nulla.",
+		"enableHere": "Attiva anche qui",
 		"push": {
 			"title": "È ora di studiare",
 			"body": "Qualche domanda oggi ti avvicina all'esame. Apri Kormilo."
