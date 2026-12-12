@@ -17,7 +17,10 @@ import {
 	type TimerChoice,
 	timerMinutes,
 } from "@/features/exam/utils/exam-timer";
-import { isExpired, submitIfExpired } from "@/features/exam/utils/submit-exam";
+import {
+	isExpired,
+	submitActiveIfExpired,
+} from "@/features/exam/utils/submit-exam";
 import { trackExamSubmitted } from "@/features/exam/utils/track-exam-submitted";
 import { track } from "@/lib/analytics/track";
 import useCourse from "@/lib/content/course-context";
@@ -111,26 +114,22 @@ export default function ExamStartPage() {
 		const startedAt = Date.now();
 
 		// Another tab may have submitted the expired exam already, so it is reported only when this update does it.
-		// The cast keeps TypeScript from narrowing it to undefined, because only the callback below sets it.
-		let submitted = undefined as IExamSession | undefined;
+		let submitted: IExamSession | undefined;
 
 		update((current) => {
-			const previous = activeExamSession(current);
-			const settled = previous
-				? submitIfExpired(course, current, previous.id, {
-						now: startedAt,
-						makeId: randomId,
-					})
-				: current;
+			const settled = submitActiveIfExpired(course, current, {
+				now: startedAt,
+				makeId: randomId,
+			});
 
-			submitted = previous && settled !== current ? previous : undefined;
+			submitted = settled.submitted;
 
-			return startExamSession(settled, {
+			return startExamSession(settled.progress, {
 				id,
 				level,
 				seed,
 				questionIds: questionsForExam(course, level, seed, {
-					firstAidExempt: isFirstAidExempt(settled, level),
+					firstAidExempt: isFirstAidExempt(settled.progress, level),
 				}).map((question) => question.id),
 				startedAt,
 				endsAt: examEndsAt(startedAt, timerMinutes(course, level, timer)),
