@@ -6,9 +6,9 @@ A signed-in learner can turn on one notification a day, at 08:30 by default, tha
 
 | Thing | Value |
 | --- | --- |
-| Who | Signed-in learners only, default off; the switch is a card on the account page |
+| Who | Signed-in learners only, default off; the switch is a row of the Obavijesti group on the Postavke page |
 | When | Every day at the chosen time (`:00`, `:15`, `:30` or `:45`, default 08:30) in the learner's own timezone, taken from the browser when they switch it on (changing the time keeps the saved zone); a late run still sends for up to 3 hours after the time, also across local midnight (a 23:30 reminder caught at 00:00 counts for the day before); saving never sends at once, the first message is the next occurrence of the time |
-| Stops | When the learner switches it off, or marks "Ispit je položen" (the profile's `passed_at`); the switch for it (`ExamPassedSwitch`) sits in the same card, and the card reads passed from the progress on this device (`useProgress`), so the controls hide and return at once while the server job learns it through the normal sync |
+| Stops | When the learner switches it off, or marks "Ispit je položen" (the profile's `passed_at`); the switch for it (`ExamPassedSwitch`) sits in the Priprema group of the same page, and the row reads passed from the progress on this device (`useProgress`), so the controls hide and return at once while the server job learns it through the normal sync |
 | Tables | `study_reminder` (one row per learner), `push_subscription` (one row per browser), both in `src/db/schema/reminders.ts`, migration `0002_study-reminders.sql` |
 | Sender | `web-push` 4.0.0 (MPL-2.0, accepted by the owner for this one library on 2026-12-12) |
 | Keys | `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`; without them the card says reminders are not available, except for a learner whose reminder is already on, who keeps the switch to turn it off |
@@ -22,7 +22,7 @@ A signed-in learner can turn on one notification a day, at 08:30 by default, tha
 3. `sendDueReminders` (`src/features/account/server/reminders/`) picks enabled learners without `passed_at`, asks `dueReminderDay` whether their local time has reached the chosen time and the day has not been sent, sends the push to each of their browsers and claims the local date in `last_sent_on` with a conditional update (only while the reminder is still on) before sending, so a crashed or overlapping run cannot send twice. A push service answer of 404 or 410 deletes that subscription. A failed send puts the previous value back, so the next run retries inside the three hour window.
 4. The service worker (`src/sw/push.ts`) always shows a notification, because Safari removes the subscription of a site that gets a push without one. A tap focuses an open window or opens `/pocetna` in the learner's language.
 
-The notification text comes from `account.reminders.push` in each language's messages and is chosen by the language the learner had open when they saved the settings.
+The notification text comes from `account.reminders.push` in each language's messages and is chosen by the language saved with the reminder. That language follows the learner: when the Postavke page loads in a language other than the saved one and the reminder is on, `useReminderSettings` saves the new language (`saveReminderLanguage`, which only updates an existing row and never switches a reminder on or touches the time).
 
 ## Limits
 

@@ -1,10 +1,10 @@
 {
 	"drivingLicence": {
-		"title": "Imaš vozačku dozvolu?",
+		"title": "Imam vozačku dozvolu",
 		"description": "Na ispitu B te oslobađa prve pomoći, pa je izostavljamo iz probnih ispita i procjene spremnosti."
 	},
 	"office": {
-		"label": "Gdje polažeš ispit?",
+		"label": "Ured za polaganje",
 		"hint": "Pokazat ćemo što kandidati javljaju iz tog ureda.",
 		"unknown": "Ne znam još"
 	},

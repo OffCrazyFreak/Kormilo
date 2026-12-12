@@ -138,7 +138,7 @@
 			"deletion": {
 				"title": "Deleting your account",
 				"blocks": {
-					"intro": "Once you have signed in, you delete your account on the <account>Account</account> page with the \"Delete account\" button. Deleting immediately:",
+					"intro": "Once you have signed in, you delete your account on the <account>Settings</account> page with the \"Delete account\" button. Deleting immediately:",
 					"list": {
 						"unlinksGoogle": "removes the link to Google: your Google account ID and the sign-in tokens (access, refresh and ID token)",
 						"removesSessions": "deletes all sessions, so it signs you out on all devices, and any pending verification requests",
@@ -163,7 +163,7 @@
 					"list": {
 						"access": "access to the data we hold about you and a copy of it",
 						"rectification": "correction of inaccurate data",
-						"erasure": "deletion of your data (you can also delete your account on the <account>Account</account> page)",
+						"erasure": "deletion of your data (you can also delete your account on the <account>Settings</account> page)",
 						"restriction": "restriction of processing",
 						"portability": "your account data in a machine-readable format"
 					},
@@ -262,7 +262,7 @@
 				"blocks": {
 					"list": {
 						"optional": "An account is optional, and you open it with Google sign-in.",
-						"delete": "You can delete your account whenever you want, on the <account>Account</account> page.",
+						"delete": "You can delete your account whenever you want, on the <account>Settings</account> page.",
 						"suspend": "We may lock or delete an account that is used for abuse or attacks on the app. When possible, we write to the account's email address first."
 					}
 				}

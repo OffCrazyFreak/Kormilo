@@ -8,10 +8,6 @@
 		"title": "Početna",
 		"description": "Tvoja priprema za ispit za voditelja brodice: sljedeća lekcija, današnji cilj i spremnost po predmetima."
 	},
-	"account": {
-		"title": "Račun",
-		"description": "Tvoj račun, kategorija, datum ispita, odjava i brisanje."
-	},
 	"progress": {
 		"title": "Napredak",
 		"description": "Spremnost po predmetima, točnost i dani učenja."
@@ -95,5 +91,9 @@
 		"description": "Primjeri pitanja iz područja „{area}“ s točnim odgovorom i objašnjenjem. Besplatna priprema za ispit za voditelja brodice.",
 		"fallbackTitle": "Primjeri pitanja",
 		"fallbackDescription": "Primjeri pitanja za ispit za voditelja brodice."
+	},
+	"settings": {
+		"title": "Postavke",
+		"description": "Kategorija, datum ispita, tema, jezik, podsjetnik i račun."
 	}
 }

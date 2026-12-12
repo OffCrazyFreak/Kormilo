@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { LOCALES } from "@/lib/i18n/locales";
+import { LOCALES, type Locale } from "@/lib/i18n/locales";
 
 export const DEFAULT_REMINDER_TIME = "08:30";
 
@@ -65,6 +65,8 @@ export const saveReminderSchema = z.object({
 	subscription: pushSubscriptionSchema.optional(),
 });
 
+export const saveReminderLocaleSchema = z.object({ locale: z.enum(LOCALES) });
+
 export type SaveReminderInput = z.infer<typeof saveReminderSchema>;
 
 export interface IReminderSettings {
@@ -73,6 +75,8 @@ export interface IReminderSettings {
 	timeZone: string;
 	// The server has no push keys, so the switch cannot work and the card says so.
 	available: boolean;
+	// The language the notification text is written in, as of the last save.
+	locale: Locale;
 	// The push addresses the server holds for this learner, so the card can tell whether this browser is among them.
 	registeredEndpoints: string[];
 	// The public key the browser needs to subscribe; null when the server has none.
