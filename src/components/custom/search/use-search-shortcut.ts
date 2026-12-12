@@ -1,6 +1,9 @@
 import { useEffect } from "react";
 
-/** Ctrl+K, or Cmd+K on a Mac, opens the search from anywhere in the app. */
+const OPEN_DIALOG =
+	':is([role="dialog"], [role="alertdialog"])[data-state="open"]';
+
+/** Ctrl+K, or Cmd+K on a Mac, opens the search from anywhere in the app, except on top of another dialog. */
 export default function useSearchShortcut(
 	onOpen: () => void,
 	enabled: boolean,
@@ -19,7 +22,10 @@ export default function useSearchShortcut(
 				!event.shiftKey
 			) {
 				event.preventDefault();
-				onOpen();
+
+				if (!document.querySelector(OPEN_DIALOG)) {
+					onOpen();
+				}
 			}
 		}
 
