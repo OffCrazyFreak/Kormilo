@@ -80,7 +80,7 @@ const terms: IGlossaryTerm[] = [
 		term: "verminderte Sicht",
 		aka: ["schlechte Sicht"],
 		definition:
-			"Bedingungen, bei denen sich Fahrzeuge wegen Nebel, starkem Regen oder Schnee schlecht sehen. Lichter brennen, Nebelsignale werden gegeben und kein Fahrzeug hat Vorrang.",
+			"Bedingungen, bei denen sich Fahrzeuge wegen Nebel, starkem Regen oder Schnee schlecht sehen. Lichter brennen, Nebelsignale werden gegeben. Solange sich Fahrzeuge nicht sehen, hat keines Vorrang.",
 		lesson: "plovidba-u-smanjenoj-vidljivosti",
 	},
 	{
@@ -104,7 +104,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "fischendes Fahrzeug",
 		definition:
-			"Ein Fahrzeug, das gerade fischt. Nachts zeigt es rot über weiß als Rundumlichter (ein Trawler grün über weiß), tagsüber zwei Kegel, Spitze an Spitze. Maschinen- und Segelfahrzeuge weichen ihm aus.",
+			"Ein Fahrzeug, dessen Fanggerät das Manövrieren einschränkt (Schleppangeln zählen nicht). Nachts Rot über Weiß (Trawler Grün über Weiß), tagsüber zwei Kegel, Spitze an Spitze. Motor- und Segelfahrzeuge weichen aus.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -246,15 +246,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Stundenglas",
 		aka: ["zwei Kegel Spitze an Spitze"],
 		definition:
-			"Schwarzer Tagkörper aus zwei Kegeln, Spitze an Spitze, den ein fischendes Fahrzeug führt. Unter 20 m ist stattdessen ein Korb erlaubt.",
-		lesson: "dnevni-znakovi",
-	},
-	{
-		id: "kosara",
-		area: "svjetla-znakovi",
-		term: "Korb",
-		definition:
-			"Tagkörper, den ein fischendes Fahrzeug unter 20 m statt zweier Kegel, Spitze an Spitze, zeigen darf.",
+			"Zwei schwarze Kegel übereinander, Spitze an Spitze. Das ist das Tagzeichen eines Fahrzeugs, das gerade fischt, egal wie lang es ist.",
 		lesson: "dnevni-znakovi",
 	},
 	{

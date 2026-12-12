@@ -80,7 +80,7 @@ const terms: IGlossaryTerm[] = [
 		term: "restricted visibility",
 		aka: ["poor visibility"],
 		definition:
-			"Conditions in which vessels cannot see each other well because of fog, heavy rain or snow. Lights are switched on, fog signals are given and no vessel has priority.",
+			"Conditions in which vessels see each other poorly because of fog, heavy rain or snow. Lights are on and fog signals are given. While vessels cannot see each other, none has priority.",
 		lesson: "plovidba-u-smanjenoj-vidljivosti",
 	},
 	{
@@ -104,7 +104,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "fishing vessel",
 		definition:
-			"A vessel that is fishing at that moment. At night it shows red over white all-round lights (a trawler green over white), by day two cones joined at the points. Power-driven and sailing vessels give way to it.",
+			"A vessel fishing with gear that restricts its manoeuvring (trolling lines do not). At night red over white (a trawler green over white), by day two cones joined at the points. Power-driven and sailing vessels give way to it.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -246,15 +246,7 @@ const terms: IGlossaryTerm[] = [
 		term: "hourglass",
 		aka: ["two cones apex to apex"],
 		definition:
-			"Black day shape of two cones joined at their points, shown by a fishing vessel. A fishing vessel under 20 m may show a basket instead.",
-		lesson: "dnevni-znakovi",
-	},
-	{
-		id: "kosara",
-		area: "svjetla-znakovi",
-		term: "basket",
-		definition:
-			"Day shape that a fishing vessel under 20 m may show instead of two cones joined at the points.",
+			"Two black cones joined at their points, one above the other. It is the day shape of a vessel that is fishing, whatever its length.",
 		lesson: "dnevni-znakovi",
 	},
 	{

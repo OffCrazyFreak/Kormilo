@@ -88,7 +88,6 @@ const terms: IGlossaryTerm[] = [
 		id: "vrsni-znak-valjak",
 		area: "plovne-oznake",
 		term: "Zylinder (Toppzeichen)",
-		aka: ["Stumpftonne"],
 		definition:
 			"Ein Toppzeichen in Form eines Zylinders. Ein roter Zylinder sitzt auf dem linken Lateralzeichen.",
 		lesson: "lateralne-oznake",
@@ -97,7 +96,6 @@ const terms: IGlossaryTerm[] = [
 		id: "vrsni-znak-stozac",
 		area: "plovne-oznake",
 		term: "Kegel (Toppzeichen)",
-		aka: ["Spitztonne"],
 		definition:
 			"Ein Toppzeichen in Form eines Kegels. Ein grüner Kegel mit der Spitze nach oben sitzt auf dem rechten Lateralzeichen, Kardinalzeichen tragen zwei schwarze Kegel.",
 		lesson: "lateralne-oznake",
@@ -346,7 +344,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "farbiger Sektor",
 		definition:
-			"Ein Teil des Horizonts, in dem ein Licht eine andere Farbe hat, meist Rot. Solche Sektoren decken Untiefen und Klippen ab, also fahre aus einem roten in den weißen.",
+			"Ein Teil des Kreises um ein Licht, in dem es eine andere Farbe hat, meist Rot. Ein roter Sektor deckt meist Untiefen und Klippen ab. Sieh auf der Karte nach, was darin liegt und wo der sichere Weg ist.",
 		lesson: "karakteristike-svjetla",
 	},
 	{
@@ -354,7 +352,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "weißer Sektor",
 		definition:
-			"Der Sektor, in dem das Licht weiß ist und in dem du fahren sollst. Wenn das Licht die Farbe wechselt, ändere den Kurs und fahre zurück ins Weiße.",
+			"Der Sektor, in dem das Licht weiß ist; meist zeigt er die sichere Ansteuerung. Wechselt das Licht die Farbe, verlässt du ihn: Prüf deine Position auf der Karte und fahr bei Bedarf zurück ins Weiße.",
 		lesson: "karakteristike-svjetla",
 	},
 	{

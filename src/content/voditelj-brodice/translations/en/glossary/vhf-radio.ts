@@ -7,7 +7,7 @@ const terms: IGlossaryTerm[] = [
 		term: "radiotelephony",
 		aka: ["radio communication", "voice radio"],
 		definition:
-			"Spoken communication by radio. Only someone with a category B or C boat skipper licence may operate a VHF station, which is why radiotelephony is a separate subject in the exam.",
+			"Spoken communication by radio. In the Croatian category B exam it is a separate subject, because categories B and C allow you to operate a VHF station and category A does not.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -124,7 +124,7 @@ const terms: IGlossaryTerm[] = [
 		term: "working channel",
 		aka: ["traffic channel"],
 		definition:
-			"The channel you switch to after a call on channel 16 and on which you hold the conversation. On 16 you only call; everything else goes on a working channel.",
+			"The channel on which you hold an ordinary conversation after calling on channel 16. Distress traffic stays on 16 unless the station in charge says otherwise.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -133,7 +133,7 @@ const terms: IGlossaryTerm[] = [
 		term: "one-minute rule",
 		aka: ["one minute on channel 16"],
 		definition:
-			"Calling on channel 16 may last one minute at most. As soon as contact is made, you switch to a working channel.",
+			"An ordinary call on channel 16 may last one minute at most, and as soon as contact is made you switch to a working channel. This does not apply to distress.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -196,7 +196,7 @@ const terms: IGlossaryTerm[] = [
 		term: "MMSI",
 		aka: ["maritime mobile service identity"],
 		definition:
-			"The nine-digit number of a station, needed for DSC. The first three digits show the country; for Croatia they are 238.",
+			"The nine-digit number of a station, needed for DSC. For a ship station the first three digits show the country; for Croatia they are 238.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -259,7 +259,7 @@ const terms: IGlossaryTerm[] = [
 		term: "GMDSS sea areas A2, A3 and A4",
 		aka: ["A2", "A3", "A4"],
 		definition:
-			"A2 is the range of an MF coast station outside A1, A3 the range of a recognised satellite service (Inmarsat), and A4 is everything else, the polar regions.",
+			"A2 is the range of an MF coast station outside A1. A3 is the range of the recognised satellite service the ship carries, outside A1 and A2. A4 is everything else, usually the polar regions.",
 		lesson: "dsc-i-gmdss",
 	},
 	{

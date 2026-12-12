@@ -116,7 +116,7 @@ const terms: IGlossaryTerm[] = [
 		area: "izbjegavanje-sudara",
 		term: "unità che dà strada",
 		definition:
-			"L'unità che deve evitare lo scontro. Agisce presto e in modo chiaro e non passa davanti alla prua dell'altra; nell'incrocio accosta a dritta e passa a poppa.",
+			"L'unità che deve evitare lo scontro. Agisce presto e in modo chiaro: accosta, rallenta o si ferma e non passa davanti alla prua dell'altra. Nell'incrocio di solito accosta a dritta e passa a poppa.",
 		lesson: "krizanje-kurseva",
 	},
 	{
@@ -124,7 +124,7 @@ const terms: IGlossaryTerm[] = [
 		area: "izbjegavanje-sudara",
 		term: "unità che mantiene rotta e velocità",
 		definition:
-			"L'unità che non deve manovrare: non cambia rotta né velocità, ma osserva che cosa fa l'altra. Se l'altra non reagisce, dà cinque suoni brevi.",
+			"L'unità che mantiene rotta e velocità e osserva l'altra. Se l'altra non cede il passo, dà cinque suoni brevi e può manovrare; quando l'altra da sola non può evitare lo scontro, deve farlo.",
 		lesson: "krizanje-kurseva",
 	},
 	{

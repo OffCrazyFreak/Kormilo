@@ -7,7 +7,7 @@ const terms: IGlossaryTerm[] = [
 		term: "radiotelefonija",
 		aka: ["radio-veza", "govorna radio-veza"],
 		definition:
-			"Govorna veza preko radija. VHF postajom smije rukovati samo voditelj brodice kategorije B ili C, zato je radiotelefonija poseban predmet na ispitu.",
+			"Govorna veza preko radija. U Hrvatskoj je na ispitu za kategoriju B poseban predmet, jer uz kategorije B i C smiješ rukovati VHF postajom, a uz A ne smiješ.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -122,7 +122,7 @@ const terms: IGlossaryTerm[] = [
 		term: "radni kanal",
 		aka: ["kanal za razgovor"],
 		definition:
-			"Kanal na koji prijeđeš nakon poziva na kanalu 16 i na kojem vodiš razgovor. Na 16 se samo pozoveš, a sve ostalo ide na radnom kanalu.",
+			"Kanal na kojem vodiš običan razgovor nakon poziva na kanalu 16. Promet u pogibelji ostaje na 16, osim ako postaja koja ga vodi ne odredi drukčije.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -131,7 +131,7 @@ const terms: IGlossaryTerm[] = [
 		term: "pravilo jedne minute",
 		aka: ["jedna minuta na kanalu 16"],
 		definition:
-			"Pozivanje na kanalu 16 smije trajati najviše jednu minutu. Čim se uspostavi veza, prelazi se na radni kanal.",
+			"Obično pozivanje na kanalu 16 smije trajati najviše jednu minutu, a čim se uspostavi veza, prelazi se na radni kanal. Za pogibelj to ne vrijedi.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -194,7 +194,7 @@ const terms: IGlossaryTerm[] = [
 		term: "MMSI",
 		aka: ["identifikacijski broj postaje"],
 		definition:
-			"Devetoznamenkasti broj postaje, potreban za DSC. Prve tri znamenke označavaju državu, a za Hrvatsku su 238.",
+			"Devetoznamenkasti broj postaje, potreban za DSC. Kod brodske postaje prve tri znamenke označavaju državu, a za Hrvatsku su 238.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -257,7 +257,7 @@ const terms: IGlossaryTerm[] = [
 		term: "GMDSS područja A2, A3 i A4",
 		aka: ["A2", "A3", "A4"],
 		definition:
-			"A2 je domet MF obalne postaje izvan A1, A3 domet priznate satelitske službe (Inmarsat), a A4 je sve ostalo, polarna područja.",
+			"A2 je domet MF obalne postaje izvan A1. A3 je domet priznate satelitske službe koju brod ima, izvan A1 i A2. A4 je sve ostalo, najčešće polarna područja.",
 		lesson: "dsc-i-gmdss",
 	},
 	{

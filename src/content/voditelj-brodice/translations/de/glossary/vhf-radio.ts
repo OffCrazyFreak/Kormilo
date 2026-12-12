@@ -7,7 +7,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Sprechfunk",
 		aka: ["Funkverkehr"],
 		definition:
-			"Gesprochene Verständigung per Funk. Eine UKW-Anlage darf nur bedienen, wer Skipper der Kategorie B oder C ist; deshalb ist Sprechfunk in der Prüfung ein eigenes Fach.",
+			"Gesprochene Verständigung per Funk. In der kroatischen Prüfung für Kategorie B ist sie ein eigenes Fach, denn mit B und C darfst du eine UKW-Anlage bedienen, mit A nicht.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -123,7 +123,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Arbeitskanal",
 		aka: ["Gesprächskanal"],
 		definition:
-			"Der Kanal, auf den du nach einem Anruf auf Kanal 16 wechselst und auf dem du das Gespräch führst. Auf 16 rufst du nur an, alles Weitere läuft auf einem Arbeitskanal.",
+			"Der Kanal, auf dem du nach dem Anruf auf Kanal 16 ein normales Gespräch führst. Notverkehr bleibt auf 16, außer die leitende Funkstelle bestimmt es anders.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -132,7 +132,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Einminutenregel",
 		aka: ["eine Minute auf Kanal 16"],
 		definition:
-			"Ein Anruf auf Kanal 16 darf höchstens eine Minute dauern. Sobald die Verbindung steht, wechselst du auf einen Arbeitskanal.",
+			"Ein normaler Anruf auf Kanal 16 darf höchstens eine Minute dauern, und sobald die Verbindung steht, wechselst du auf einen Arbeitskanal. Für Notfälle gilt das nicht.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -195,7 +195,7 @@ const terms: IGlossaryTerm[] = [
 		term: "MMSI",
 		aka: ["Rufnummer des mobilen Seefunkdienstes"],
 		definition:
-			"Die neunstellige Nummer einer Funkstelle, nötig für DSC. Die ersten drei Ziffern zeigen das Land an, für Kroatien 238.",
+			"Die neunstellige Nummer einer Funkstelle, nötig für DSC. Bei einer Schiffsfunkstelle zeigen die ersten drei Ziffern das Land an, für Kroatien 238.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -258,7 +258,7 @@ const terms: IGlossaryTerm[] = [
 		term: "GMDSS-Seegebiete A2, A3 und A4",
 		aka: ["A2", "A3", "A4"],
 		definition:
-			"A2 ist die Reichweite einer MF-Küstenfunkstelle außerhalb von A1, A3 die eines anerkannten Satellitendienstes (Inmarsat), A4 ist alles andere, die Polargebiete.",
+			"A2 ist die Reichweite einer MF-Küstenfunkstelle außerhalb von A1. A3 ist die des anerkannten Satellitendienstes an Bord, außerhalb von A1 und A2. A4 ist alles andere, meist die Polargebiete.",
 		lesson: "dsc-i-gmdss",
 	},
 	{

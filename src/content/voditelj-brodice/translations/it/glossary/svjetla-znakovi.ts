@@ -81,7 +81,7 @@ const terms: IGlossaryTerm[] = [
 		term: "visibilità ridotta",
 		aka: ["scarsa visibilità"],
 		definition:
-			"Condizioni in cui le unità si vedono male per nebbia, pioggia forte o neve. Si accendono i fanali, si danno segnali di nebbia e nessuna unità ha la precedenza.",
+			"Condizioni in cui le unità si vedono male per nebbia, pioggia forte o neve. Si accendono i fanali e si danno segnali di nebbia. Finché le unità non si vedono, nessuna ha la precedenza.",
 		lesson: "plovidba-u-smanjenoj-vidljivosti",
 	},
 	{
@@ -106,7 +106,7 @@ const terms: IGlossaryTerm[] = [
 		term: "unità intenta alla pesca",
 		aka: ["peschereccio"],
 		definition:
-			"Unità che sta pescando. Di notte mostra rosso sopra bianco, fanali visibili in ogni direzione (a strascico verde sopra bianco), di giorno due coni uniti per i vertici. Le cedono il passo unità a motore e a vela.",
+			"Unità che pesca con attrezzi che ne limitano la manovra (non le lenze trainate). Di notte rosso sopra bianco (a strascico verde sopra bianco), di giorno due coni uniti per i vertici. Motore e vela le cedono il passo.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -247,15 +247,7 @@ const terms: IGlossaryTerm[] = [
 		term: "due coni uniti per i vertici",
 		aka: ["clessidra"],
 		definition:
-			"Segnale diurno nero con due coni uniti per i vertici, mostrato da un'unità intenta alla pesca. Sotto i 20 m può mostrare un cesto al suo posto.",
-		lesson: "dnevni-znakovi",
-	},
-	{
-		id: "kosara",
-		area: "svjetla-znakovi",
-		term: "cesto",
-		definition:
-			"Segnale diurno che un'unità intenta alla pesca sotto i 20 m può mostrare al posto dei due coni uniti per i vertici.",
+			"Due coni neri uno sopra l'altro, uniti per i vertici. È il segnale diurno di un'unità che sta pescando, qualunque sia la sua lunghezza.",
 		lesson: "dnevni-znakovi",
 	},
 	{

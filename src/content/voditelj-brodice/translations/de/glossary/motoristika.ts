@@ -229,7 +229,7 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "Kontrollstrahl",
 		definition:
-			"Der Wasserstrahl seitlich am Außenbordmotor, der zeigt, dass die Kühlung funktioniert. Fehlt er, funktioniert die Kühlung nicht.",
+			"Der Wasserstrahl seitlich am Außenbordmotor zeigt, dass die Pumpe Wasser durch den Motor drückt. Fehlt er, nimm Gas weg und prüfe den Einlass. Achte auch auf die Temperatur, sie kann trotz Strahl zu hoch sein.",
 		lesson: "podmazivanje-i-hladenje",
 	},
 	{

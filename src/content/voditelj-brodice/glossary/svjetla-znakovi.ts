@@ -83,7 +83,7 @@ const terms: IGlossaryTerm[] = [
 		term: "smanjena vidljivost",
 		aka: ["slaba vidljivost"],
 		definition:
-			"Stanje kad se plovila slabo vide zbog magle, jake kiše ili snijega. Pale se svjetla, daju se zvučni signali za maglu, a nitko nema prednost.",
+			"Stanje kad se plovila slabo vide zbog magle, jake kiše ili snijega. Pale se svjetla i daju zvučni signali za maglu. Dok se plovila međusobno ne vide, nijedno nema prednost.",
 		lesson: "plovidba-u-smanjenoj-vidljivosti",
 	},
 	{
@@ -108,7 +108,7 @@ const terms: IGlossaryTerm[] = [
 		term: "ribarsko plovilo",
 		aka: ["ribar"],
 		definition:
-			"Plovilo koje upravo lovi ribu. Noću ima crveno iznad bijelog kružnog svjetla (koćar zeleno iznad bijelog), danju dva stošca spojena vrhovima. Motorno plovilo i jedrilica mu se uklanjaju.",
+			"Plovilo u ribolovu s priborom koji mu ograničava manevriranje (ne i povlačni povraz). Noću crveno iznad bijelog (koćar zeleno iznad bijelog), danju dva stošca spojena vrhovima. Motorna plovila i jedrilice mu se uklanjaju.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -253,15 +253,7 @@ const terms: IGlossaryTerm[] = [
 		term: "pješčani sat",
 		aka: ["dva stošca spojena vrhovima"],
 		definition:
-			"Dva stošca spojena vrhovima, crni dnevni znak ribara. Ribar kraći od 20 m smije umjesto njega istaknuti košaru.",
-		lesson: "dnevni-znakovi",
-	},
-	{
-		id: "kosara",
-		area: "svjetla-znakovi",
-		term: "košara",
-		definition:
-			"Dnevni znak koji ribar kraći od 20 m smije istaknuti umjesto dva stošca spojena vrhovima.",
+			"Dva crna stošca spojena vrhovima, jedan iznad drugog. To je dnevni znak plovila koje upravo lovi ribu, bez obzira na njegovu duljinu.",
 		lesson: "dnevni-znakovi",
 	},
 	{

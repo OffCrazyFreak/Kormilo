@@ -113,7 +113,7 @@ const terms: IGlossaryTerm[] = [
 		term: "ausweichpflichtiges Fahrzeug",
 		aka: ["Ausweichpflichtiger"],
 		definition:
-			"Das Fahrzeug, das einen Zusammenstoß vermeiden muss. Es handelt früh und deutlich und kreuzt nicht vor dem Bug des anderen; beim Kreuzen dreht es nach Steuerbord und fährt hinter dem Heck vorbei.",
+			"Das Fahrzeug, das einen Zusammenstoß vermeiden muss. Es handelt früh und deutlich: dreht, wird langsamer oder stoppt und kreuzt nicht vor dem Bug des anderen. Meist dreht es nach Steuerbord.",
 		lesson: "krizanje-kurseva",
 	},
 	{
@@ -121,7 +121,7 @@ const terms: IGlossaryTerm[] = [
 		area: "izbjegavanje-sudara",
 		term: "Kurshalter",
 		definition:
-			"Das Fahrzeug, das nicht ausweichen muss: Es hält Kurs und Geschwindigkeit, beobachtet aber, was das andere tut. Reagiert das andere nicht, gibt es fünf kurze Töne.",
+			"Das Fahrzeug, das Kurs und Geschwindigkeit hält und das andere beobachtet. Weicht das andere nicht aus, gibt es fünf kurze Töne und darf manövrieren; kann das andere allein den Zusammenstoß nicht verhindern, muss es.",
 		lesson: "krizanje-kurseva",
 	},
 	{

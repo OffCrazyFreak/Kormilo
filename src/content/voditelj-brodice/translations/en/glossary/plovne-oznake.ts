@@ -344,7 +344,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "coloured sector",
 		definition:
-			"A part of the horizon in which a light has a different colour, usually red. Such sectors cover shoals and rocks, so get out of a red one into the white.",
+			"A part of the circle around a light in which it has a different colour, usually red. A red sector usually covers shoals and rocks. Check on the chart what lies in it and where the safe way is.",
 		lesson: "karakteristike-svjetla",
 	},
 	{
@@ -352,7 +352,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "white sector",
 		definition:
-			"The sector in which the light is white and in which you should sail. If the light changes colour, change course and return to white.",
+			"The sector in which the light is white; it usually shows the safe approach. If the light changes colour, you are leaving it: check your position on the chart and return to white if needed.",
 		lesson: "karakteristike-svjetla",
 	},
 	{

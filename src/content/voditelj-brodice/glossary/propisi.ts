@@ -91,7 +91,7 @@ const terms: IGlossaryTerm[] = [
 		term: "jedrilica na motor",
 		aka: ["motorni jedrenjak"],
 		definition:
-			"Jedrilica kojoj radi motor. Smatra se motornim plovilom, pali jarbolno svjetlo, a danju ističe crni stožac vrhom prema dolje.",
+			"Jedrilica koju tjera motor, i kad su jedra podignuta. Smatra se motornim plovilom i pali jarbolno svjetlo. Danju uz podignuta jedra ističe crni stožac vrhom dolje.",
 		lesson: "svjetla-jedrilica-i-vesla",
 	},
 	{
@@ -181,7 +181,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "tegalj",
 		definition:
-			"Ono što tegljač vuče: tegljeno plovilo ili objekt. Nosi bočna i krmeno svjetlo, a ako je dulji od 200 m, danju i dvostruki stožac.",
+			"Ono što tegljač vuče. Nosi bočna i krmeno svjetlo, a danju i dvostruki stožac ako je od krme tegljača do kraja teglja više od 200 m.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{

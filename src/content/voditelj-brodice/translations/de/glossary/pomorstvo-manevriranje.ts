@@ -58,7 +58,7 @@ const terms: IGlossaryTerm[] = [
 		area: "pomorstvo-manevriranje",
 		term: "achterlicher als querab",
 		definition:
-			"Die Richtung von hinten, mehr als 22,5° achterlicher als querab des anderen Fahrzeugs. Wer sich von dort nähert, überholt und weicht immer aus; nachts siehst du dann nur das Hecklicht des anderen.",
+			"Alles, was weiter achtern liegt als querab. Wer aus mehr als 22,5° achterlicher als querab kommt, überholt und weicht aus; nachts sieht man von dort nur das Hecklicht.",
 		lesson: "pretjecanje",
 	},
 	{

@@ -90,7 +90,7 @@ const terms: IGlossaryTerm[] = [
 		term: "sailing vessel using its engine",
 		aka: ["motor-sailer"],
 		definition:
-			"Sailing vessel with its engine running. It counts as a power-driven vessel, shows a masthead light and by day a black cone pointing down.",
+			"Sailing vessel driven by its engine, even with the sails up. It counts as a power-driven vessel and shows a masthead light. By day, with sails up, it shows a black cone pointing down.",
 		lesson: "svjetla-jedrilica-i-vesla",
 	},
 	{
@@ -181,7 +181,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "tow",
 		definition:
-			"What a towing vessel pulls: the towed vessel or object. It shows sidelights and a sternlight, and by day a double cone if it is longer than 200 m.",
+			"What a towing vessel pulls. It shows sidelights and a sternlight, and by day a double cone if it is more than 200 m from the tug's stern to the end of the tow.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{

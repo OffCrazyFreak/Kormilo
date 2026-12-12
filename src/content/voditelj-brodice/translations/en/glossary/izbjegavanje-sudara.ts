@@ -113,7 +113,7 @@ const terms: IGlossaryTerm[] = [
 		area: "izbjegavanje-sudara",
 		term: "give-way vessel",
 		definition:
-			"The vessel that must avoid the collision. It acts early and clearly and does not cross ahead of the other vessel's bow; in a crossing it turns to starboard and passes astern.",
+			"The vessel that must avoid the collision. It acts early and clearly: it turns, slows down or stops, and does not cross ahead of the other. In a crossing it usually turns to starboard and passes astern.",
 		lesson: "krizanje-kurseva",
 	},
 	{
@@ -121,7 +121,7 @@ const terms: IGlossaryTerm[] = [
 		area: "izbjegavanje-sudara",
 		term: "stand-on vessel",
 		definition:
-			"The vessel that does not have to manoeuvre: it keeps its course and speed but watches what the other does. If the other does not react, it gives five short blasts.",
+			"The vessel that keeps its course and speed and watches the other. If the other does not give way, it gives five short blasts and may manoeuvre; when the other alone cannot avoid a collision, it must.",
 		lesson: "krizanje-kurseva",
 	},
 	{

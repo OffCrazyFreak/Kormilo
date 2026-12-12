@@ -89,7 +89,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Segelfahrzeug mit laufender Maschine",
 		aka: ["Motorsegler"],
 		definition:
-			"Segelboot, dessen Motor läuft. Es gilt als Maschinenfahrzeug, zeigt das Topplicht und tagsüber einen schwarzen Kegel mit der Spitze nach unten.",
+			"Segelboot, das der Motor antreibt, auch mit gesetzten Segeln. Es gilt als Maschinenfahrzeug und zeigt das Topplicht, tagsüber unter Segeln einen schwarzen Kegel mit der Spitze nach unten.",
 		lesson: "svjetla-jedrilica-i-vesla",
 	},
 	{
@@ -181,7 +181,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Anhang",
 		aka: ["Schleppzug"],
 		definition:
-			"Das, was ein Schlepper zieht: das geschleppte Fahrzeug oder Objekt. Es zeigt Seitenlichter und Hecklicht, bei über 200 m Länge tagsüber einen Doppelkegel.",
+			"Das, was ein Schlepper zieht. Es zeigt Seitenlichter und Hecklicht, tagsüber auch einen Doppelkegel, wenn es vom Heck des Schleppers bis zum Ende des Anhangs über 200 m sind.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{

@@ -218,7 +218,7 @@ const terms: IGlossaryTerm[] = [
 		term: "oživljavanje",
 		aka: ["reanimacija", "CPR", "RCP"],
 		definition:
-			"Postupak kad osoba ne diše normalno: 30 pritisaka na prsa, pa 2 upuha usta na usta, ponavljaj dok ne stigne pomoć. Kod utapanja počni s 5 upuha.",
+			"Postupak kad osoba ne reagira i ne diše normalno: zovi 112, pa 30 pritisaka na prsa i 2 upuha, ponavljaj dok ne stigne pomoć. Kod utapanja počni s 5 upuha.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{
@@ -245,7 +245,7 @@ const terms: IGlossaryTerm[] = [
 		term: "toplinski udar",
 		aka: ["sunčanica"],
 		definition:
-			"Opasno pregrijavanje tijela na vrućini. Premjesti osobu u hlad, rashladi je mokrim ručnicima ili morskom vodom i daj joj piti ako je pri svijesti; kod smetenosti hitno zovi pomoć.",
+			"Opasno pregrijavanje tijela na vrućini. Odmah zovi 112 (na moru i 195), premjesti osobu u hlad i hladi je mokrim ručnicima ili morskom vodom dok ne stigne pomoć.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{

@@ -229,7 +229,7 @@ const terms: IGlossaryTerm[] = [
 		term: "getto di controllo",
 		aka: ["spia"],
 		definition:
-			"Il getto d'acqua sul fianco del fuoribordo che mostra che il raffreddamento funziona. Se manca, il raffreddamento non funziona.",
+			"Il getto d'acqua sul fianco del fuoribordo mostra che la pompa spinge l'acqua nel motore. Se manca, riduci il gas e controlla la presa. Guarda anche la temperatura: può salire anche con il getto.",
 		lesson: "podmazivanje-i-hladenje",
 	},
 	{

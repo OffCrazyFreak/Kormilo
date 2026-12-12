@@ -232,7 +232,7 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "kontrolni mlaz",
 		definition:
-			"Mlaz vode sa strane kućišta vanbrodskog motora koji pokazuje da hlađenje radi. Ako ga nema, hlađenje ne radi.",
+			"Mlaz vode sa strane vanbrodskog motora koji pokazuje da pumpa tjera vodu kroz motor. Ako ga nema, smanji gas i provjeri usis. Prati i temperaturu, jer se motor može pregrijati i uz mlaz.",
 		lesson: "podmazivanje-i-hladenje",
 	},
 	{

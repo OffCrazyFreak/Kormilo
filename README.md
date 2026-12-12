@@ -24,7 +24,7 @@ The first course is the voditelj brodice exam. Course content is typed data in `
 - Practice by area or subject, with spaced repetition and a "wrong answers" set
 - Timed mock exam (8 questions per subject in category B), and extended time for learners who need it
 - 116 study cards for the oral exam, with model answers
-- Glossary of 505 terms and a search across terms and lessons that also works offline
+- Glossary of 504 terms and a search across terms and lessons that also works offline
 - Readiness meter per subject and badges
 - Croatian, English, German and Italian, with the exam terms kept in Croatian
 - Works without an account; optional Google sign-in syncs progress between devices

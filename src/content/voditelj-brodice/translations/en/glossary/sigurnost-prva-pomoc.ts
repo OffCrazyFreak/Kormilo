@@ -214,7 +214,7 @@ const terms: IGlossaryTerm[] = [
 		term: "resuscitation",
 		aka: ["CPR", "cardiopulmonary resuscitation"],
 		definition:
-			"What you do when a person is not breathing normally: 30 chest compressions, then 2 rescue breaths, repeated until help arrives. For drowning, start with 5 breaths.",
+			"What you do when a person does not respond and is not breathing normally: call 112, then give 30 chest compressions and 2 rescue breaths, repeated until help arrives. For drowning, start with 5 breaths.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{
@@ -241,7 +241,7 @@ const terms: IGlossaryTerm[] = [
 		term: "heat stroke",
 		aka: ["heatstroke", "sunstroke"],
 		definition:
-			"A dangerous overheating of the body in the heat. Move the person into the shade, cool them with wet towels or seawater and give them a drink if they are conscious; if they are confused, call for help at once.",
+			"A dangerous overheating of the body in the heat. Call 112 at once (at sea also 195), move the person into the shade and cool them with wet towels or seawater until help arrives.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{

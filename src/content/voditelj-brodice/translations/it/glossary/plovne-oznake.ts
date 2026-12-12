@@ -340,7 +340,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "settore colorato",
 		definition:
-			"Una parte dell'orizzonte in cui la luce ha un altro colore, di solito rosso. Questi settori coprono secche e scogli, quindi esci da quello rosso verso il bianco.",
+			"Una parte del cerchio attorno a una luce in cui essa ha un altro colore, di solito rosso. Il settore rosso in genere copre secche e scogli. Controlla sulla carta che cosa contiene e dov'è la via sicura.",
 		lesson: "karakteristike-svjetla",
 	},
 	{
@@ -348,7 +348,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "settore bianco",
 		definition:
-			"Il settore in cui la luce è bianca e in cui devi navigare. Se la luce cambia colore, cambia rotta e torna nel bianco.",
+			"Il settore in cui la luce è bianca; di solito indica l'avvicinamento sicuro. Se la luce cambia colore, ne stai uscendo: controlla la posizione sulla carta e, se serve, torna nel bianco.",
 		lesson: "karakteristike-svjetla",
 	},
 	{

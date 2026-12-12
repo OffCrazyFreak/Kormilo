@@ -214,7 +214,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Wiederbelebung",
 		aka: ["Reanimation", "HLW"],
 		definition:
-			"Das Vorgehen, wenn eine Person nicht normal atmet: 30 Herzdruckmassagen, dann 2 Beatmungen, im Wechsel bis Hilfe kommt. Bei Ertrinken beginne mit 5 Beatmungen.",
+			"Das Vorgehen, wenn eine Person nicht reagiert und nicht normal atmet: 112 rufen, dann 30 Herzdruckmassagen und 2 Beatmungen im Wechsel, bis Hilfe kommt. Bei Ertrinken beginne mit 5 Beatmungen.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{
@@ -241,7 +241,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Hitzschlag",
 		aka: ["Sonnenstich"],
 		definition:
-			"Gefährliche Überhitzung des Körpers. Bring die Person in den Schatten, kühle sie mit nassen Handtüchern oder Meerwasser, gib ihr zu trinken, wenn sie bei Bewusstsein ist; bei Verwirrtheit sofort Hilfe rufen.",
+			"Gefährliche Überhitzung des Körpers bei Hitze. Ruf sofort 112 (auf See auch 195), bring die Person in den Schatten und kühle sie mit nassen Handtüchern oder Meerwasser, bis Hilfe kommt.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{

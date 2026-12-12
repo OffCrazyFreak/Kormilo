@@ -85,7 +85,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "barca a vela con il motore in funzione",
 		definition:
-			"Barca a vela con il motore acceso. Vale come unità a motore, accende il fanale di testa d'albero e di giorno espone un cono nero con il vertice in basso.",
+			"Barca a vela spinta dal motore, anche con le vele alzate. Vale come unità a motore e accende il fanale di testa d'albero. Di giorno, a vele alzate, espone un cono nero con il vertice in basso.",
 		lesson: "svjetla-jedrilica-i-vesla",
 	},
 	{
@@ -174,7 +174,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "rimorchio",
 		definition:
-			"Ciò che il rimorchiatore trascina: l'unità o l'oggetto rimorchiato. Mostra i fanali laterali e di poppa, e oltre 200 m di giorno un doppio cono.",
+			"Ciò che il rimorchiatore trascina. Mostra i fanali laterali e di poppa e, di giorno, un doppio cono se dalla poppa del rimorchiatore alla fine del rimorchio ci sono più di 200 m.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{

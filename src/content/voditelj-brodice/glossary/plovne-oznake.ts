@@ -343,7 +343,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "obojeni sektor",
 		definition:
-			"Dio kruga oko svjetla u kojem ono ima drugu boju, najčešće crvenu. Takvi sektori pokrivaju plićine i hridi, pa iz crvenog izađi u bijeli.",
+			"Dio kruga oko svjetla u kojem ono ima drugu boju, najčešće crvenu. Crveni sektor obično pokriva plićine i hridi. Na karti provjeri što je u njemu i gdje je siguran put.",
 		lesson: "karakteristike-svjetla",
 	},
 	{
@@ -351,7 +351,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "bijeli sektor",
 		definition:
-			"Sektor u kojem je svjetlo bijelo i u kojem treba ploviti. Ako svjetlo promijeni boju, promijeni kurs i vrati se u bijelo.",
+			"Sektor u kojem je svjetlo bijelo; najčešće pokazuje siguran prilaz. Ako svjetlo promijeni boju, izlaziš iz njega: provjeri poziciju na karti i po potrebi se vrati u bijelo.",
 		lesson: "karakteristike-svjetla",
 	},
 	{

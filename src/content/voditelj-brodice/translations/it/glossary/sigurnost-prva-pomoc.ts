@@ -212,7 +212,7 @@ const terms: IGlossaryTerm[] = [
 		term: "rianimazione cardiopolmonare",
 		aka: ["RCP", "rianimazione", "CPR"],
 		definition:
-			"Ciò che fai quando una persona non respira normalmente: 30 compressioni sul torace, poi 2 ventilazioni, da ripetere finché arriva aiuto. In caso di annegamento comincia con 5 ventilazioni.",
+			"Ciò che fai quando una persona non reagisce e non respira normalmente: chiama il 112, poi 30 compressioni e 2 ventilazioni, finché arriva aiuto. In caso di annegamento comincia con 5 ventilazioni.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{
@@ -239,7 +239,7 @@ const terms: IGlossaryTerm[] = [
 		term: "colpo di calore",
 		aka: ["colpo di sole", "insolazione"],
 		definition:
-			"Pericoloso surriscaldamento del corpo con il caldo. Porta la persona all'ombra, raffreddala con asciugamani bagnati o acqua di mare e falle bere se è cosciente; se è confusa, chiama subito aiuto.",
+			"Pericoloso surriscaldamento del corpo con il caldo. Chiama subito il 112 (in mare anche il 195), porta la persona all'ombra e raffreddala con asciugamani bagnati o acqua di mare finché arriva aiuto.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{

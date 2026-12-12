@@ -57,7 +57,7 @@ const terms: IGlossaryTerm[] = [
 		area: "pomorstvo-manevriranje",
 		term: "abaft the beam",
 		definition:
-			"A direction from behind, more than 22.5° abaft another vessel's beam. A vessel coming up from there is overtaking and always keeps out of the way, and at night you see only the other vessel's stern light.",
+			"Anything further towards the stern than a vessel's beam. Whoever comes up from more than 22.5° abaft the beam is overtaking and keeps clear, and at night sees only the stern light.",
 		lesson: "pretjecanje",
 	},
 	{
@@ -216,7 +216,7 @@ const terms: IGlossaryTerm[] = [
 		term: "knot (rope)",
 		aka: ["rope knot"],
 		definition:
-			"A way of tying a rope. A good seaman's knot holds under load and is easy to untie once the load is off.",
+			"A way of tying a rope. A good knot holds under load and is easy to untie once the load is off.",
 		lesson: "uzlovi",
 	},
 	{
@@ -375,7 +375,6 @@ const terms: IGlossaryTerm[] = [
 		id: "mooring",
 		area: "pomorstvo-manevriranje",
 		term: "mooring buoy",
-		aka: ["lazy line"],
 		definition:
 			"A buoy with a line to which the bow is tied instead of an anchor in a stern-to berth. The stern is tied to the quay.",
 		lesson: "pristajanje-i-vez",
@@ -456,7 +455,6 @@ const terms: IGlossaryTerm[] = [
 		id: "zavlacno-sidro",
 		area: "pomorstvo-manevriranje",
 		term: "sea anchor",
-		aka: ["drogue"],
 		definition:
 			"A canvas device like a parachute that you throw from the bow when your engine fails. It keeps the bow facing the waves and slows drifting.",
 		lesson: "plovidba-po-nevremenu",

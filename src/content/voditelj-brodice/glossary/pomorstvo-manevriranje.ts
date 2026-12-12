@@ -56,7 +56,7 @@ const terms: IGlossaryTerm[] = [
 		area: "pomorstvo-manevriranje",
 		term: "iza poprečnice",
 		definition:
-			"Smjer straga, više od 22,5° iza poprečnice drugog plovila. Tko mu iz tog smjera prilazi, pretječe ga i uvijek se uklanja, a noću vidi samo njegovo krmeno svjetlo.",
+			"Sve što je više prema krmi od poprečnice plovila. Tko prilazi iz smjera više od 22,5° iza poprečnice, pretječe i uklanja se, a noću vidi samo krmeno svjetlo.",
 		lesson: "pretjecanje",
 	},
 	{

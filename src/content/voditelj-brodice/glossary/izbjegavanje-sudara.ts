@@ -116,7 +116,7 @@ const terms: IGlossaryTerm[] = [
 		term: "plovilo koje se uklanja",
 		aka: ["plovilo koje ustupa"],
 		definition:
-			"Plovilo koje mora izbjeći sudar. Djeluje rano i jasno i ne prelazi ispred pramca drugog; pri križanju skreće udesno i prolazi iza njegove krme.",
+			"Plovilo koje mora izbjeći sudar. Djeluje rano i jasno: skrene, uspori ili stane i ne prelazi ispred pramca drugog. Pri križanju najčešće skreće udesno i prolazi iza krme.",
 		lesson: "krizanje-kurseva",
 	},
 	{
@@ -125,7 +125,7 @@ const terms: IGlossaryTerm[] = [
 		term: "plovilo koje zadržava kurs i brzinu",
 		aka: ["plovilo s prednošću"],
 		definition:
-			"Plovilo koje ne mora manevrirati: ne mijenja kurs ni brzinu, ali pazi što drugo radi. Ako drugo ne reagira, daje pet kratkih signala.",
+			"Plovilo koje zadržava kurs i brzinu i prati drugo. Ako se ono ne uklanja, daje pet kratkih signala i smije manevrirati, a kad drugo samo ne može izbjeći sudar, mora.",
 		lesson: "krizanje-kurseva",
 	},
 	{

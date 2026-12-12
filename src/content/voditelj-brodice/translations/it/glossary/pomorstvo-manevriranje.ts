@@ -58,7 +58,7 @@ const terms: IGlossaryTerm[] = [
 		area: "pomorstvo-manevriranje",
 		term: "a poppavia del traverso",
 		definition:
-			"La direzione da poppa, più di 22,5° a poppavia del traverso dell'altra unità. Chi si avvicina da lì sorpassa e deve sempre lasciare libera la rotta; di notte vedi solo il fanale di poppa dell'altra unità.",
+			"Tutto ciò che sta più verso poppa del traverso. Chi arriva da più di 22,5° a poppavia del traverso sorpassa e lascia libera la rotta; di notte vede solo il fanale di poppa.",
 		lesson: "pretjecanje",
 	},
 	{

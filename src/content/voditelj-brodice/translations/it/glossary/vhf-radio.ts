@@ -7,7 +7,7 @@ const terms: IGlossaryTerm[] = [
 		term: "radiotelefonia",
 		aka: ["comunicazioni radio"],
 		definition:
-			"Comunicazione parlata via radio. Una stazione VHF può essere usata solo da chi è skipper di categoria B o C, per questo la radiotelefonia è una materia a parte all'esame.",
+			"Comunicazione parlata via radio. Nell'esame croato di categoria B è una materia a parte, perché con le categorie B e C puoi usare una stazione VHF e con la A no.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -123,7 +123,7 @@ const terms: IGlossaryTerm[] = [
 		term: "canale di lavoro",
 		aka: ["canale di conversazione"],
 		definition:
-			"Il canale su cui passi dopo la chiamata sul canale 16 e dove fai la conversazione. Sul 16 ti limiti a chiamare, tutto il resto va su un canale di lavoro.",
+			"Il canale su cui fai una normale conversazione dopo la chiamata sul canale 16. Il traffico di soccorso resta sul 16, a meno che la stazione che lo dirige non disponga altrimenti.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -132,7 +132,7 @@ const terms: IGlossaryTerm[] = [
 		term: "regola del minuto",
 		aka: ["un minuto sul canale 16"],
 		definition:
-			"Chiamare sul canale 16 può durare al massimo un minuto. Appena il contatto è stabilito, si passa a un canale di lavoro.",
+			"Una normale chiamata sul canale 16 può durare al massimo un minuto, e appena il contatto è stabilito si passa a un canale di lavoro. Per il soccorso non vale.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -195,7 +195,7 @@ const terms: IGlossaryTerm[] = [
 		term: "MMSI",
 		aka: ["numero di identificazione del servizio mobile marittimo"],
 		definition:
-			"Il numero di nove cifre di una stazione, necessario per il DSC. Le prime tre cifre indicano lo Stato; per la Croazia sono 238.",
+			"Il numero di nove cifre di una stazione, necessario per il DSC. Per una stazione di bordo le prime tre cifre indicano lo Stato; per la Croazia sono 238.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -258,7 +258,7 @@ const terms: IGlossaryTerm[] = [
 		term: "aree marittime A2, A3 e A4 (GMDSS)",
 		aka: ["A2", "A3", "A4"],
 		definition:
-			"A2 è il raggio di una stazione costiera MF fuori da A1, A3 quello di un servizio satellitare riconosciuto (Inmarsat), A4 è tutto il resto, le zone polari.",
+			"A2 è il raggio di una stazione costiera MF fuori da A1. A3 è quello del servizio satellitare riconosciuto di bordo, fuori da A1 e A2. A4 è tutto il resto, di solito le zone polari.",
 		lesson: "dsc-i-gmdss",
 	},
 	{

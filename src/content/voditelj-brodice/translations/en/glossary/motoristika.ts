@@ -230,7 +230,7 @@ const terms: IGlossaryTerm[] = [
 		term: "check jet",
 		aka: ["tell-tale"],
 		definition:
-			"The jet of water at the side of an outboard engine that shows the cooling is working. If there is none, the cooling is not working.",
+			"The jet of water at the side of an outboard that shows the pump is moving water through the engine. If there is none, reduce speed and check the intake. Watch the temperature too: an engine can overheat even with a jet.",
 		lesson: "podmazivanje-i-hladenje",
 	},
 	{
