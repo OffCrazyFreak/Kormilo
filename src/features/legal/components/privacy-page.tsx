@@ -5,7 +5,13 @@ import LegalPage from "@/features/legal/components/legal-page";
 import LegalSection from "@/features/legal/components/legal-section";
 import { CONTACT_URL } from "@/features/legal/constants/legal";
 
-const SUMMARY = ["local", "google", "deletion", "noTracking"] as const;
+const SUMMARY = [
+	"local",
+	"google",
+	"deletion",
+	"analytics",
+	"noTracking",
+] as const;
 
 function contactLink(chunks: ReactNode) {
 	return (
@@ -56,6 +62,20 @@ export default function PrivacyPage() {
 				<p>{t("signedIn.cookies")}</p>
 			</LegalSection>
 
+			<LegalSection title={t("analytics.title")}>
+				<p>{t("analytics.intro")}</p>
+				<ul>
+					<li>{t("analytics.pages")}</li>
+					<li>{t("analytics.clicks")}</li>
+					<li>{t("analytics.steps")}</li>
+					<li>{t("analytics.speed")}</li>
+				</ul>
+				<p>{t("analytics.server")}</p>
+				<p>{t("analytics.hash")}</p>
+				<p>{t("analytics.optOut")}</p>
+				<p>{t("analytics.legalBasis")}</p>
+			</LegalSection>
+
 			<LegalSection title={t("retention.title")}>
 				<p>{t("retention.purpose")}</p>
 				<p>{t("retention.legalBasis")}</p>
@@ -67,6 +87,8 @@ export default function PrivacyPage() {
 					<li>{t("processors.netlify")}</li>
 					<li>{t("processors.database")}</li>
 					<li>{t("processors.push")}</li>
+					<li>{t("processors.posthog")}</li>
+					<li>{t("processors.sentry")}</li>
 				</ul>
 				<p>{t("processors.hostingLogs")}</p>
 				<p>{t("processors.outsideEu")}</p>

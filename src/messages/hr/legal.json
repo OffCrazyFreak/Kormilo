@@ -9,7 +9,8 @@
 			"local": "Bez prijave napredak ostaje u tvom pregledniku i ne šaljemo ga nikamo. Hosting, kao kod svake web stranice, pri posjetu vidi tvoju IP adresu.",
 			"google": "S Google prijavom spremamo tvoje ime, e-mail, sliku profila, Googleov ID računa, ključeve za prijavu i napredak, da ih vidiš na svakom uređaju.",
 			"deletion": "Kad se prijaviš, račun brišeš na stranici Račun. Brisanje uklanja Googleov ID, ključeve za prijavu i sve sesije, a ime, e-mail i sliku zamjenjuje anonimnim podacima.",
-			"noTracking": "Nemamo oglase ni kolačiće za praćenje."
+			"noTracking": "Nemamo oglase ni kolačiće za praćenje.",
+			"analytics": "Posjete brojimo preko PostHoga, bez kolačića i bez prepoznavanja, i dok si u računu."
 		},
 		"whoWeAre": {
 			"title": "Tko smo",
@@ -35,9 +36,21 @@
 			"sync": "Kad se prijaviš, napredak koji je već u pregledniku prenosimo na račun, a dok si u računu, svaka promjena se nekoliko sekundi kasnije sprema i na račun. Tako ga vidiš na svakom uređaju na kojem se prijaviš.",
 			"cookies": "Kolačić sesije nužan je da bi prijava radila. Uz njega stoji drugi kolačić s potpisanom kopijom podataka sesije (ime, e-pošta, adresa slike, IP adresa, vrsta preglednika i oznaka sesije) koja vrijedi najviše 5 minuta, da stranica ne mora svaki put pitati bazu. Lozinku ne spremamo jer je nema: prijava ide samo preko Googlea."
 		},
+		"analytics": {
+			"title": "Mjerenje posjeta",
+			"intro": "Da znamo koje lekcije i pitanja pomažu, a gdje ljudi zapnu, na kormilo.eu brojimo posjete i korake u aplikaciji preko PostHoga. To radimo bez kolačića i bez ičega spremljenog u tvom pregledniku, i nikoga ne prepoznajemo, ni dok si u računu. Šaljemo:",
+			"pages": "koju stranicu otvaraš (bez dijela adrese iza upitnika), jezik stranice, naziv web mjesta s kojeg dolaziš i koristiš li instaliranu aplikaciju",
+			"clicks": "na što klikneš i gdje na stranici, za karte klikova; klikove i tekst na mjestima gdje piše tvoje ime ili e-mail ne bilježimo",
+			"steps": "korake u učenju: završenu lekciju, rezultat vježbe, početak i rezultat probnog ispita, početak prijave i instalaciju aplikacije, uz oznaku koristiš li račun (da ili ne)",
+			"speed": "koliko se brzo stranica učitala",
+			"server": "Server uz to broji otvaranje računa, prijave, brisanje računa i neuspjelo spremanje napretka, bez ikakve veze s tobom ili tvojim računom.",
+			"hash": "PostHog iz IP adrese, vrste preglednika i dana izračuna jednosmjerni sažetak, da posjete istog dana broji kao jednog posjetitelja, a IP adresu ne sprema. Sažetak se mijenja svaki dan, pa te ne može pratiti iz dana u dan.",
+			"optOut": "Ako u pregledniku uključiš Global Privacy Control, ništa ne mjerimo.",
+			"legalBasis": "Pravna osnova je naš legitimni interes da aplikaciju činimo boljom (članak 6. stavak 1. točka (f) GDPR-a). Podaci o posjetima čuvaju se najviše godinu dana."
+		},
 		"retention": {
 			"title": "Zašto i koliko dugo",
-			"purpose": "Podatke koristimo samo da bi ti aplikacija radila: da vidiš svoj napredak, slabe teme i spremnost za ispit. Ne prodajemo ih, ne dijelimo ih radi oglasa i ne koristimo analitiku trećih strana.",
+			"purpose": "Podatke koristimo samo da bi ti aplikacija radila: da vidiš svoj napredak, slabe teme i spremnost za ispit. Ne prodajemo ih i ne dijelimo ih radi oglasa. Posjete brojimo kako piše u odjeljku \"Mjerenje posjeta\".",
 			"legalBasis": "Podaci s računom čuvaju se dok imaš račun. Pravna osnova je usluga koju tražiš kad se prijaviš (članak 6. stavak 1. točka (b) Opće uredbe o zaštiti podataka, GDPR)."
 		},
 		"processors": {
@@ -46,8 +59,10 @@
 			"netlify": "Netlify, hosting na kojem aplikacija radi",
 			"database": "pružatelj baze podataka u kojoj se čuva napredak s računom",
 			"push": "push usluga tvog preglednika (Google, Apple ili Mozilla), samo ako uključiš podsjetnik: ona prenosi obavijest na tvoj uređaj",
+			"posthog": "PostHog, za mjerenje posjeta (podaci se čuvaju na poslužiteljima u Europskoj uniji)",
+			"sentry": "Sentry, za prijavu grešaka (kad nešto pukne, šalju se adresa stranice, vrsta preglednika i tehnički podaci o grešci, bez tvoje IP adrese i podataka o računu)",
 			"hostingLogs": "Hosting pri svakom posjetu vidi tvoju IP adresu i može kratko čuvati tehničke zapise radi sigurnosti i rada servera, i kad nisi u računu.",
-			"outsideEu": "Google i Netlify su tvrtke iz SAD-a, pa se podaci koje obrađuju mogu obrađivati i izvan Europske unije."
+			"outsideEu": "Google, Netlify, Sentry i PostHog su tvrtke iz SAD-a, pa se podaci koje obrađuju mogu obrađivati i izvan Europske unije (PostHog podatke o posjetima čuva u EU)."
 		},
 		"deletion": {
 			"title": "Brisanje računa",
