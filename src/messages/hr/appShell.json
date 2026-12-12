@@ -30,8 +30,8 @@
 	},
 	"categoryName": "Kategorija {level}",
 	"levelChip": {
-		"change": "Razina {level}, promijeni",
-		"level": "Razina {level}",
+		"change": "Kategorija {level}, promijeni",
+		"level": "Kategorija {level}",
 		"choose": "Odaberi razinu"
 	},
 	"levelForm": {

@@ -30,8 +30,8 @@
 	},
 	"categoryName": "Categoria {level}",
 	"levelChip": {
-		"change": "Livello {level}, cambia",
-		"level": "Livello {level}",
+		"change": "Categoria {level}, cambia",
+		"level": "Categoria {level}",
 		"choose": "Scegli il livello"
 	},
 	"levelForm": {
