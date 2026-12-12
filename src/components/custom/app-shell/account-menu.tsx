@@ -12,8 +12,10 @@ import {
 	DropdownMenu,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { NO_CAPTURE_CLASS } from "@/lib/analytics/posthog-config";
 import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus from "@/lib/auth/use-auth-status";
+import { cn } from "@/lib/utils";
 
 interface IAccountMenuProps {
 	/** Inside the app the languages live in this menu instead of their own button. */
@@ -74,7 +76,7 @@ export default function AccountMenu({
 				<DropdownMenuTrigger
 					ref={triggerRef}
 					aria-label={t("triggerLabel", { name: user.name })}
-					className={HEADER_CIRCLE_TAP_AREA}
+					className={cn(HEADER_CIRCLE_TAP_AREA, NO_CAPTURE_CLASS)}
 				>
 					<HeaderCircle>
 						<AccountAvatar user={user} />

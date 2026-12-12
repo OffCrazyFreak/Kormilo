@@ -10,6 +10,7 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
+import { NO_CAPTURE_CLASS } from "@/lib/analytics/posthog-config";
 import type { IViewer } from "@/lib/auth/auth-status-context";
 import useSignOut from "@/lib/auth/use-sign-out";
 import { cn } from "@/lib/utils";
@@ -46,7 +47,7 @@ export default function AccountMenuContent({
 			// The menu is drawn outside the landing's light wrapper, so it needs the class itself.
 			className={cn("w-64 rounded-2xl p-1.5", isLanding && "force-light")}
 		>
-			<DropdownMenuLabel className="px-3 py-2">
+			<DropdownMenuLabel className={cn("px-3 py-2", NO_CAPTURE_CLASS)}>
 				<span className="block truncate font-semibold">{user.name}</span>
 				<span className="block truncate text-[0.82rem] font-normal text-muted-foreground">
 					{user.email}

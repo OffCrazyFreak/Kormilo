@@ -9,7 +9,8 @@
 			"local": "Without signing in, your progress stays in your browser and we send it nowhere. Hosting, as with every website, sees your IP address when you visit.",
 			"google": "With Google sign-in we save your name, email, profile picture, Google account ID, sign-in tokens and progress, so you see them on every device.",
 			"deletion": "Once you have signed in, you delete your account on the Account page. Deleting removes the Google ID, the sign-in tokens and all sessions, and replaces the name, email and picture with anonymous data.",
-			"noTracking": "We have no ads and no tracking cookies."
+			"noTracking": "We have no ads and no tracking cookies.",
+			"analytics": "We count visits with PostHog, without cookies and without recognising anyone, also when you are signed in."
 		},
 		"whoWeAre": {
 			"title": "Who we are",
@@ -34,9 +35,21 @@
 			"sync": "When you sign in, we carry the progress that is already in your browser over to your account, and while you are signed in, every change is also saved to your account a few seconds later. This way you see it on every device where you sign in.",
 			"cookies": "The session cookie is necessary for signing in to work. Next to it is a second cookie with a signed copy of the session data (name, email, picture address, IP address, browser type and session ID) that is valid for at most 5 minutes, so the page does not have to ask the database every time. We do not save a password because there is none: signing in goes only through Google."
 		},
+		"analytics": {
+			"title": "Counting visits",
+			"intro": "To learn which lessons and questions help and where people get stuck, we count visits and steps in the app on kormilo.eu with PostHog. We do it without cookies and without storing anything in your browser, and we recognise no one, also when you are signed in. We send:",
+			"pages": "which page you open (without the part of the address after the question mark), the page language, the name of the site you came from and whether you use the installed app",
+			"clicks": "what you click and where on the page, for click maps; we do not record clicks or text where your name or email is shown",
+			"steps": "steps in learning: a finished lesson, a practice result, the start and result of a mock exam, starting to sign in and installing the app, with a mark for whether you are signed in (yes or no)",
+			"speed": "how fast the page loaded",
+			"server": "The server also counts new accounts, sign-ins, deleted accounts and failed progress saves, with no link to you or your account.",
+			"hash": "PostHog computes a one-way digest from the IP address, the browser type and the day, so it counts visits on the same day as one visitor, and it does not store the IP address. The digest changes every day, so it cannot follow you from one day to the next.",
+			"optOut": "If you turn on Global Privacy Control in your browser, we measure nothing.",
+			"legalBasis": "The legal basis is our legitimate interest in making the app better (Article 6(1)(f) GDPR). Visit data is kept for at most one year."
+		},
 		"retention": {
 			"title": "Why and for how long",
-			"purpose": "We use the data only to make the app work for you: so you see your progress, weak topics and exam readiness. We do not sell it, we do not share it for advertising and we do not use third-party analytics.",
+			"purpose": "We use the data only to make the app work for you: so you see your progress, weak topics and exam readiness. We do not sell it and we do not share it for advertising. We count visits as described in the section \"Counting visits\".",
 			"legalBasis": "Data that comes with an account is kept as long as you have the account. The legal basis is the service you ask for when you sign in (Article 6(1)(b) of the General Data Protection Regulation, GDPR)."
 		},
 		"processors": {
@@ -44,9 +57,10 @@
 			"google": "Google, for signing in (we receive the name, email, picture and ID from it)",
 			"netlify": "Netlify, the hosting on which the app runs",
 			"database": "the provider of the database in which the progress that comes with an account is kept",
+			"posthog": "PostHog, for counting visits (the data is kept on servers in the European Union)",
 			"sentry": "Sentry, for error reports (when something breaks, the page address, the type of browser and the technical details of the error are sent, without your IP address or account data)",
 			"hostingLogs": "At every visit the hosting sees your IP address and may keep technical logs for a short time for security and server operation, even when you are not signed in.",
-			"outsideEu": "Google, Netlify and Sentry are companies from the USA, so the data they process may also be processed outside the European Union."
+			"outsideEu": "Google, Netlify, Sentry and PostHog are companies from the USA, so the data they process may also be processed outside the European Union (PostHog keeps visit data in the EU)."
 		},
 		"deletion": {
 			"title": "Deleting your account",
