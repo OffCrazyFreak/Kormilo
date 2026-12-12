@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu";
 import GoogleIcon from "@/components/custom/icons/google-icon";
 import LanguageMenu from "@/components/custom/layout/language-menu";
+import MenuLanguageRow from "@/components/custom/layout/menu-language-row";
 import Wordmark from "@/components/custom/layout/wordmark";
 import { Button } from "@/components/ui/button";
 import {
@@ -61,7 +62,9 @@ export default function Header() {
 				</nav>
 
 				<div className="flex items-center gap-2">
-					<LanguageMenu />
+					<div className="hidden md:block">
+						<LanguageMenu />
+					</div>
 
 					{showAccount && <AccountMenu />}
 
@@ -70,7 +73,7 @@ export default function Header() {
 							type="button"
 							onClick={() => signInWithGoogle()}
 							variant="outline"
-							className="h-9 gap-2 rounded-full border-ocean bg-transparent px-3.5 text-ocean hover:bg-[#0a63b0]/5 hover:text-ocean md:px-4"
+							className="hidden h-9 gap-2 rounded-full border-ocean bg-transparent px-3.5 text-ocean hover:bg-[#0a63b0]/5 hover:text-ocean md:inline-flex md:px-4"
 						>
 							<GoogleIcon className="h-4 w-4" />
 							{tCommon("signIn")}
@@ -107,6 +110,9 @@ export default function Header() {
 									</SheetClose>
 								))}
 							</nav>
+							<div className="mt-1 px-3">
+								<MenuLanguageRow />
+							</div>
 							{showSignIn && (
 								<div className="mt-4 px-5">
 									<SheetClose asChild>
