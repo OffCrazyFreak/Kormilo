@@ -26,6 +26,8 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 						},
 					}
 				: {},
+		// The server sits far from the database, so each query costs a long round trip: the sign-in state rides in an encrypted cookie, and Google's tokens, which the app never uses, are not rewritten on every sign-in.
+		account: { storeStateStrategy: "cookie", updateAccountOnSignIn: false },
 		// A signed copy of the session in a cookie, so the page's "who is signed in" call skips the database; a session revoked elsewhere stays valid here for at most five minutes.
 		session: { cookieCache: { enabled: true, maxAge: 5 * 60 } },
 		databaseHooks: {
