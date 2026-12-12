@@ -25,7 +25,7 @@ The card Početna shows in the last week before the exam (`ExamPlanCard`) states
 
 ## Exam date and passed mark
 
-`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the chip says "Ispit je položen" whatever the date is, and the last-week plan card is hidden. With a past date and no mark, the chip reads "Ispit je bio {date} Položen?" and opens the settings sheet. The "Ispit je položen" switch sits in `LevelForm` (the sheet and the account page) and on the progress page; all of them call `setPassed`.
+`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the chip says "Ispit je položen" whatever the date is, and the last-week plan card is hidden. With a past date and no mark, the chip reads "Ispit je bio {date} Položen?" and opens the settings sheet. The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown under the form in the settings sheet and in the reminder card on the account page, and it also sits on the progress page; all of them call `setPassed`. The exam date is chosen with `ExamDateField`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
 
 ## Badges
 
