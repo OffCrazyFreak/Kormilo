@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
 import {
@@ -9,11 +10,10 @@ import { subscribeToPush } from "@/features/account/utils/push-subscription";
 import type { SaveReminderInput } from "@/features/account/utils/reminder-schema";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import { unsubscribeFromPush } from "@/lib/pwa/push-support";
-
-const SETTINGS_KEY = ["reminder-settings"];
-
-/** Whether this browser holds a push subscription; refreshed whenever the settings are saved. */
-export const SUBSCRIBED_HERE_KEY = ["push-subscribed-here"];
+import {
+	REMINDER_SETTINGS_KEY as SETTINGS_KEY,
+	SUBSCRIBED_HERE_KEY,
+} from "@/lib/query/reminder-query-keys";
 
 type ReminderBase = Pick<
 	SaveReminderInput,
@@ -48,12 +48,40 @@ export default function useReminderSettings() {
 		retry: false,
 	});
 
+	// One change at a time, from the first tap until the save has settled, so the controls stay locked while a subscription is being made.
+	const [busy, setBusy] = useState(false);
+	const busyRef = useRef(false);
+
+	async function exclusively(task: () => Promise<void>) {
+		if (busyRef.current) {
+			return;
+		}
+
+		busyRef.current = true;
+		setBusy(true);
+
+		try {
+			await task();
+		} finally {
+			busyRef.current = false;
+			setBusy(false);
+		}
+	}
+
 	async function turnOff(base: ReminderBase) {
-		await unsubscribeFromPush();
-		await save.mutateAsync({ ...base, enabled: false }).then(
-			() => toast.success(t("disabled")),
-			() => undefined,
+		const saved = await save.mutateAsync({ ...base, enabled: false }).then(
+			() => true,
+			() => false,
 		);
+
+		if (saved) {
+			toast.success(t("disabled"));
+
+			// Best effort: the reminder is already off, so a browser error must not undo that.
+			await unsubscribeFromPush().catch(() => undefined);
+		}
+
+		await queryClient.invalidateQueries({ queryKey: SUBSCRIBED_HERE_KEY });
 	}
 
 	async function turnOn(base: ReminderBase, publicKey: string) {
@@ -85,7 +113,7 @@ export default function useReminderSettings() {
 			);
 	}
 
-	async function setEnabled(enabled: boolean) {
+	async function changeEnabled(enabled: boolean) {
 		const current = settings.data;
 
 		if (!current) {
@@ -94,7 +122,8 @@ export default function useReminderSettings() {
 
 		const base = {
 			timeOfDay: current.timeOfDay,
-			timeZone: browserTimeZone(),
+			// A reminder that is already on keeps its zone; the browser's zone is read only when it is switched on.
+			timeZone: current.enabled ? current.timeZone : browserTimeZone(),
 			locale,
 		};
 
@@ -107,7 +136,7 @@ export default function useReminderSettings() {
 		}
 	}
 
-	async function setTimeOfDay(timeOfDay: string) {
+	async function changeTimeOfDay(timeOfDay: string) {
 		const current = settings.data;
 
 		if (!current?.enabled) {
@@ -118,7 +147,7 @@ export default function useReminderSettings() {
 			.mutateAsync({
 				enabled: true,
 				timeOfDay,
-				timeZone: browserTimeZone(),
+				timeZone: current.timeZone,
 				locale,
 			})
 			.then(
@@ -131,8 +160,9 @@ export default function useReminderSettings() {
 		settings: settings.data,
 		loading: settings.isPending,
 		failed: settings.isError,
-		saving: save.isPending,
-		setEnabled,
-		setTimeOfDay,
+		saving: busy || save.isPending,
+		setEnabled: (enabled: boolean) => exclusively(() => changeEnabled(enabled)),
+		setTimeOfDay: (timeOfDay: string) =>
+			exclusively(() => changeTimeOfDay(timeOfDay)),
 	};
 }

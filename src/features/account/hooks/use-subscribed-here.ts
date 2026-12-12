@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { SUBSCRIBED_HERE_KEY } from "@/features/account/hooks/use-reminder-settings";
 import { isPushSupported, localPushEndpoint } from "@/lib/pwa/push-support";
+import { SUBSCRIBED_HERE_KEY } from "@/lib/query/reminder-query-keys";
 
 /** True when the server holds this browser's push address, false when it does not, undefined while unknown or when the browser has no push. */
 export default function useSubscribedHere(
