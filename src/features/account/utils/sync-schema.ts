@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isBadgeId } from "@/lib/progress/badge-ids";
 import { MAX_STORED_EXAM_SESSIONS } from "@/lib/progress/exam-session-actions";
 import { MAX_STORED_ATTEMPTS } from "@/lib/progress/progress-actions";
 
@@ -11,7 +12,6 @@ export const SYNC_LIMITS = {
 	lessons: 500,
 	flagged: 2000,
 	studyDays: 1000,
-	badges: 50,
 } as const;
 
 const idSchema = z.string().min(1).max(120);
@@ -100,7 +100,14 @@ export const syncRequestSchema = z.object({
 	flaggedAdded: limitedRecord(timeSchema, SYNC_LIMITS.flagged),
 	flaggedRemoved: z.array(idSchema).max(SYNC_LIMITS.flagged),
 	studyDays: z.array(daySchema).max(SYNC_LIMITS.studyDays),
-	badges: limitedRecord(timeSchema, SYNC_LIMITS.badges),
+	// A badge id this server does not know, from a newer app version, is dropped instead of failing the whole sync.
+	badges: z
+		.record(z.string(), timeSchema)
+		.transform((record) =>
+			Object.fromEntries(
+				Object.entries(record).filter(([id]) => isBadgeId(id)),
+			),
+		),
 
 	/** "fill" on the first sync after sign-in (the account wins, local fills its blanks); "set" for later edits, with only the changed fields. */
 	profile: z.object({
