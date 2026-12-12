@@ -20,7 +20,8 @@ function settingsBlocker(settings: IReminderSettings): ReminderBlocker | null {
 		return "passed";
 	}
 
-	if (!settings.available) {
+	// A learner whose reminder is already on keeps the switch even when the server lost its keys, so they can turn it off.
+	if (!settings.available && !settings.enabled) {
 		return "unavailable";
 	}
 
