@@ -123,7 +123,7 @@
 				"blocks": {
 					"list": {
 						"browser": "dati nel tuo browser: finché non li elimini o non cancelli i dati di questo sito nel browser",
-						"account": "dati dell'account: finché hai l'account; dopo l'eliminazione restano solo risposte senza nome, e-mail né collegamento a un account Google. I backup del database si conservano fino a un giorno.",
+						"account": "dati dell'account: finché hai l'account; dopo l'eliminazione restano solo i dati di studio (risposte, lezioni, simulazioni d'esame, contrassegni, badge e giorni di studio) senza nome, e-mail né collegamento a un account Google. I backup del database si conservano fino a un giorno.",
 						"session": "cookie di sessione: 7 giorni, prolungati mentre usi l'app; la copia firmata dei dati della sessione: 5 minuti",
 						"analytics": "dati sulle visite: al massimo un anno",
 						"errors": "segnalazioni di errori: 30 giorni",
@@ -142,7 +142,7 @@
 						"removesProfile": "elimina la categoria, la data dell'esame, l'ufficio, l'informazione sulla patente di guida e l'indicazione che hai superato l'esame",
 						"anonymises": "sostituisce nome, e-mail e immagine con dati anonimi; un backup del database potrebbe recuperarli al massimo per un altro giorno, e poi mai più"
 					},
-					"whatStays": "Le risposte alle domande, le lezioni, le simulazioni d'esame, i contrassegni, i badge e i giorni di studio restano nel database senza nome, e-mail né collegamento a un account Google, come statistica su quali domande sono difficili. Eliminiamo i progressi in questo browser solo se lo scegli nello stesso passaggio. Se in seguito accedi di nuovo con lo stesso account Google, ottieni un account nuovo e vuoto.",
+					"whatStays": "Le risposte alle domande, le lezioni, le simulazioni d'esame, i contrassegni, i badge e i giorni di studio restano nel database senza nome, e-mail né collegamento a un account Google, come statistica su quali domande sono difficili. Eliminiamo i progressi in questo browser solo se lo scegli nello stesso passaggio. Se in seguito accedi di nuovo con lo stesso account Google, ottieni un account nuovo senza i vecchi dati; i progressi rimasti in questo browser vengono allora trasferiti lì.",
 					"noAccess": "Se non riesci a entrare nell'account, chiedi l'eliminazione a <contact>contact@kormilo.eu</contact>."
 				}
 			},
@@ -239,7 +239,7 @@
 				"title": "Sicurezza in mare",
 				"blocks": {
 					"body": "Kormilo è un aiuto allo studio, non un aiuto alla navigazione, e non devi usarlo per decisioni in mare. Quando sei in acqua, segui le previsioni del tempo, le istruzioni della capitaneria di porto, le carte nautiche e le norme, e non partire quando qualcosa non è sicuro.",
-					"skipper": "Della conduzione dell'unità, della sicurezza delle persone a bordo e del rispetto delle regole risponde il conduttore, non l'app."
+					"skipper": "Della conduzione dell'unità, della sicurezza delle persone a bordo e del rispetto delle regole risponde chi conduce l'unità, non l'app."
 				}
 			},
 			"yours": {
@@ -321,7 +321,7 @@
 			"law": {
 				"title": "Legge applicabile e controversie",
 				"blocks": {
-					"body": "A queste condizioni si applica il diritto croato. Se sei un consumatore, una causa contro di te è decisa dal giudice del luogo in cui vivi, e tu puoi agire lì oppure a Zagabria; in tutti gli altri casi decide il giudice competente di Zagabria. Mantieni la tutela che ti danno le norme inderogabili del paese in cui vivi."
+					"body": "A queste condizioni si applica il diritto croato. Se usi l'app per scopi personali, una causa contro di te è decisa dal giudice del luogo in cui vivi, e tu puoi agire lì oppure a Zagabria; in tutti gli altri casi decide il giudice competente di Zagabria. Mantieni la tutela che ti danno le norme inderogabili del paese in cui vivi."
 				}
 			},
 			"language": {

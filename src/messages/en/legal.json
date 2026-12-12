@@ -123,7 +123,7 @@
 				"blocks": {
 					"list": {
 						"browser": "data in your browser: until you delete it or clear this site's data in your browser",
-						"account": "account data: as long as you have the account; after deletion only answers without a name, email or link to a Google account remain. Database backups are kept for up to one day.",
+						"account": "account data: as long as you have the account; after deletion only learning data (answers, lessons, mock exams, flags, badges and study days) without a name, email or link to a Google account remains. Database backups are kept for up to one day.",
 						"session": "session cookie: 7 days, extended while you use the app; the signed copy of the session data: 5 minutes",
 						"analytics": "visit data: at most one year",
 						"errors": "error reports: 30 days",
@@ -142,7 +142,7 @@
 						"removesProfile": "deletes the category, exam date, office, driving licence information and the mark that you passed the exam",
 						"anonymises": "replaces the name, email and picture with anonymous data; a database backup could bring them back for at most one more day, and after that never"
 					},
-					"whatStays": "Answers to questions, lessons, mock exams, flags, badges and study days stay in the database without a name, email or link to a Google account, as statistics on which questions are hard. We delete the progress in this browser only if you choose that in the same step. If you later sign in again with the same Google account, you get a new, empty account.",
+					"whatStays": "Answers to questions, lessons, mock exams, flags, badges and study days stay in the database without a name, email or link to a Google account, as statistics on which questions are hard. We delete the progress in this browser only if you choose that in the same step. If you later sign in again with the same Google account, you get a new account without the old data; any progress still in this browser is then moved into it.",
 					"noAccess": "If you cannot get into your account, ask for deletion at <contact>contact@kormilo.eu</contact>."
 				}
 			},
@@ -321,7 +321,7 @@
 			"law": {
 				"title": "Governing law and disputes",
 				"blocks": {
-					"body": "Croatian law applies to these terms. If you are a consumer, a dispute against you is decided by the court where you live, and you can sue there or in Zagreb; in all other cases the competent court in Zagreb decides. You keep the protection that the mandatory rules of the country where you live give you."
+					"body": "Croatian law applies to these terms. If you use the app for personal purposes (as a consumer), a dispute against you is decided by the court where you live, and you can sue there or in Zagreb; in all other cases the competent court in Zagreb decides. You keep the protection that the mandatory rules of the country where you live give you."
 				}
 			},
 			"language": {

@@ -123,7 +123,7 @@
 				"blocks": {
 					"list": {
 						"browser": "Daten in deinem Browser: bis du sie löschst oder die Daten dieser Website im Browser löschst",
-						"account": "Kontodaten: solange du das Konto hast; nach dem Löschen bleiben nur Antworten ohne Namen, E-Mail-Adresse und Verbindung zu einem Google-Konto. Sicherungen der Datenbank werden bis zu einem Tag aufbewahrt.",
+						"account": "Kontodaten: solange du das Konto hast; nach dem Löschen bleiben nur Lerndaten (Antworten, Lektionen, Probeprüfungen, Markierungen, Abzeichen und Lerntage) ohne Namen, E-Mail-Adresse und Verbindung zu einem Google-Konto. Sicherungen der Datenbank werden bis zu einem Tag aufbewahrt.",
 						"session": "Sitzungs-Cookie: 7 Tage, verlängert sich, solange du die App nutzt; die signierte Kopie der Sitzungsdaten: 5 Minuten",
 						"analytics": "Besuchsdaten: höchstens ein Jahr",
 						"errors": "Fehlerberichte: 30 Tage",
@@ -142,7 +142,7 @@
 						"removesProfile": "Es löscht Kategorie, Prüfungsdatum, Amt, die Angabe zum Führerschein und die Markierung, dass die Prüfung bestanden ist",
 						"anonymises": "Es ersetzt Namen, E-Mail-Adresse und Bild durch anonyme Daten; aus einer Sicherung der Datenbank ließen sie sich höchstens noch einen Tag lang wiederherstellen, danach nie mehr"
 					},
-					"whatStays": "Antworten auf Fragen, Lektionen, Probeprüfungen, Markierungen, Abzeichen und Lerntage bleiben ohne Namen, E-Mail-Adresse und Verbindung zu einem Google-Konto in der Datenbank, als Statistik darüber, welche Fragen schwierig sind. Den Fortschritt in diesem Browser löschen wir nur, wenn du das im selben Schritt auswählst. Wenn du dich später erneut mit demselben Google-Konto anmeldest, erhältst du ein neues, leeres Konto.",
+					"whatStays": "Antworten auf Fragen, Lektionen, Probeprüfungen, Markierungen, Abzeichen und Lerntage bleiben ohne Namen, E-Mail-Adresse und Verbindung zu einem Google-Konto in der Datenbank, als Statistik darüber, welche Fragen schwierig sind. Den Fortschritt in diesem Browser löschen wir nur, wenn du das im selben Schritt auswählst. Wenn du dich später erneut mit demselben Google-Konto anmeldest, erhältst du ein neues Konto ohne die alten Daten; Fortschritt, der noch in diesem Browser ist, wird dann dorthin übertragen.",
 					"noAccess": "Wenn du nicht in dein Konto kommst, bitte unter <contact>contact@kormilo.eu</contact> um die Löschung."
 				}
 			},
@@ -239,7 +239,7 @@
 				"title": "Sicherheit auf See",
 				"blocks": {
 					"body": "Kormilo ist eine Lernhilfe, keine Navigationshilfe, und du solltest es nicht für Entscheidungen auf See nutzen. Wenn du unterwegs bist, beachte die Wettervorhersage, die Anweisungen der Hafenbehörde, Seekarten und die Vorschriften, und lauf nicht aus, wenn etwas nicht sicher ist.",
-					"skipper": "Für die Führung des Bootes, die Sicherheit der Menschen an Bord und die Einhaltung der Vorschriften ist die Bootsführerin oder der Bootsführer verantwortlich, nicht die App."
+					"skipper": "Für die Führung des Bootes, die Sicherheit der Menschen an Bord und die Einhaltung der Vorschriften ist die Person verantwortlich, die das Boot führt, nicht die App."
 				}
 			},
 			"yours": {
@@ -321,7 +321,7 @@
 			"law": {
 				"title": "Anwendbares Recht und Streitigkeiten",
 				"blocks": {
-					"body": "Für diese Bedingungen gilt kroatisches Recht. Wenn du Verbraucher bist, entscheidet über eine Klage gegen dich das Gericht an deinem Wohnsitz, und du kannst dort oder in Zagreb klagen; in allen anderen Fällen entscheidet das zuständige Gericht in Zagreb. Den Schutz, den dir die zwingenden Vorschriften des Landes geben, in dem du lebst, behältst du."
+					"body": "Für diese Bedingungen gilt kroatisches Recht. Wenn du die App für private Zwecke nutzt, entscheidet über eine Klage gegen dich das Gericht an deinem Wohnsitz, und du kannst dort oder in Zagreb klagen; in allen anderen Fällen entscheidet das zuständige Gericht in Zagreb. Den Schutz, den dir die zwingenden Vorschriften des Landes geben, in dem du lebst, behältst du."
 				}
 			},
 			"language": {
