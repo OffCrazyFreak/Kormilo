@@ -59,14 +59,27 @@ export default function SubjectLinkRow({
 				<span className="min-w-0 flex-1">
 					<span className="flex items-baseline justify-between gap-3">
 						<span className="min-w-0 font-semibold leading-snug">
+							<span className="sr-only">{t("practiseCue")} </span>
 							{subjectLabel(subject.id)}
 						</span>
 						<span className="shrink-0 font-semibold tabular-nums">
-							{measured
-								? t("accuracy", {
-										percent: Math.round((subject.accuracy ?? 0) * 100),
-									})
-								: `${subject.answered}/${MIN_ANSWERS}`}
+							{measured ? (
+								t("accuracy", {
+									percent: Math.round((subject.accuracy ?? 0) * 100),
+								})
+							) : (
+								<>
+									<span aria-hidden="true">
+										{subject.answered}/{MIN_ANSWERS}
+									</span>
+									<span className="sr-only">
+										{t("answersOf", {
+											answered: subject.answered,
+											min: MIN_ANSWERS,
+										})}
+									</span>
+								</>
+							)}
 						</span>
 					</span>
 
@@ -104,7 +117,8 @@ export default function SubjectLinkRow({
 							{t("seen", {
 								seen,
 								total: questionTotal,
-								percent: Math.round(subject.coverage * 100),
+								// Floor, so 199 of 200 never reads as 100 %.
+								percent: Math.floor(subject.coverage * 100),
 							})}
 						</span>
 					</span>

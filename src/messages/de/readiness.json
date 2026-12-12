@@ -14,12 +14,14 @@
 	"weakest": "Am schwächsten.",
 	"startHere": "Fang hier an.",
 	"seen": "Gesehen: {seen} von {total} Fragen · {percent} %",
-	"needMore": "Für „Bereit“ fehlen dir noch {count, plural, one {# gesehene Frage} other {# gesehene Fragen}}.",
+	"needMore": "Für „Bereit“ brauchst du noch {count, plural, one {# weitere andere Frage} other {# weitere andere Fragen}}.",
 	"verdict": {
 		"ready": "Du bist in allen Fächern bereit.",
 		"gaps": "{count, plural, one {Noch # Fach} other {Noch # Fächer}} bis „Bereit“. Am schwächsten: {subject}.",
 		"startHere": "Für {subject} haben wir noch zu wenige Antworten. Fang dort an.",
 		"single": "Für „Bereit“ brauchst du mindestens {accuracy} % richtige Antworten und {coverage} % gesehene Fragen.",
 		"measuring": "Beantworte noch ein paar Fragen, dann zeigen wir dir die Prüfungsreife je Fach."
-	}
+	},
+	"practiseCue": "10 Fragen üben im Fach:",
+	"answersOf": "{answered} von {min} Antworten"
 }
