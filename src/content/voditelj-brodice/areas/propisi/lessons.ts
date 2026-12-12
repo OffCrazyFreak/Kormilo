@@ -15,7 +15,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Pravila za plovidbu dolaze iz **Pomorskog zakonika** i pravilnika koji ga razrađuju.\n\nZa brodice su danas važna dva pravilnika:\n\n- **Pravilnik o brodicama, čamcima i jahtama** (NN 13/20, izmjena NN 52/20): od 01.02.2020. vrijedi za tehnička pravila, područja plovidbe, upis, preglede i opremu.\n- **Stari Pravilnik o brodicama i jahtama** (NN 27/05 i izmjene): iz njega i dalje vrijedi dio o posadi, dakle kategorije A, B i C, uvjeti i programi ispita. Taj dio vrijedi dok se ne donese novi propis o zvanjima.\n\nU nazivu prvog pravilnika **čamac** je plovilo samo za unutarnje vode, na primjer rijeke i jezera. Za more vrijede brodica i jahta.",
+					"Pravila za plovidbu dolaze iz **Pomorskog zakonika** i pravilnika koji ga razrađuju.\n\nZa brodice su danas važna dva pravilnika:\n\n- **Pravilnik o brodicama, čamcima i jahtama** (NN 13/20, izmjena NN 52/20): od 01.02.2020. vrijedi za tehnička pravila, područja plovidbe, upis, preglede i opremu.\n- **Stari Pravilnik o brodicama i jahtama** (NN 27/05 i izmjene): iz njega i dalje vrijedi dio o posadi, dakle kategorije A, B i C, uvjeti i programi ispita. Taj dio vrijedi dok se ne donese novi propis o zvanjima.\n\nU tom pravilniku je **čamac** upisano plovilo za unutarnje vode, na primjer rijeke i jezera (čl. 4.), a za more vrijede brodica i jahta. U svakodnevnom govoru i u pravilima o svjetlima čamcem zovemo i čamac na vesla ili brodski čamac.",
 			},
 			{
 				type: "text",

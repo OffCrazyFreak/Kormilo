@@ -15,7 +15,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"The rules for sailing come from the **Maritime Code (Pomorski zakonik)** and the ordinances that elaborate on it.\n\nTwo ordinances matter for boats today:\n\n- **Pravilnik o brodicama, čamcima i jahtama** (Ordinance on Boats, Small Craft and Yachts; NN 13/20, amended by NN 52/20): since 1 February 2020 it has applied to technical rules, areas of navigation (područja plovidbe), registration, surveys and equipment.\n- **The old Pravilnik o brodicama i jahtama** (Ordinance on Boats and Yachts; NN 27/05 and amendments): the part on crew still applies, that is categories A, B and C and the conditions and programmes of the exams. That part applies until a new regulation on qualifications is adopted.\n\nIn the name of the first ordinance, a **čamac** (small craft) is a vessel for inland waters only, for example rivers and lakes. At sea, boat (brodica) and yacht (jahta) apply.",
+					"The rules for sailing come from the **Maritime Code (Pomorski zakonik)** and the ordinances that elaborate on it.\n\nTwo ordinances matter for boats today:\n\n- **Pravilnik o brodicama, čamcima i jahtama** (Ordinance on Boats, Small Craft and Yachts; NN 13/20, amended by NN 52/20): since 1 February 2020 it has applied to technical rules, areas of navigation (područja plovidbe), registration, surveys and equipment.\n- **The old Pravilnik o brodicama i jahtama** (Ordinance on Boats and Yachts; NN 27/05 and amendments): the part on crew still applies, that is categories A, B and C and the conditions and programmes of the exams. That part applies until a new regulation on qualifications is adopted.\n\nIn that ordinance a **čamac** (small craft) is a registered vessel for inland waters, for example rivers and lakes (Art. 4), and at sea boat (brodica) and yacht (jahta) apply. In everyday speech and in the lights rules, čamac also means a rowing boat or a ship's boat.",
 			},
 			{
 				type: "text",
@@ -528,7 +528,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"A **diver** on the surface tows a **orange or red marker balloon (balon)** with a diameter of at least 30 cm. When you see it, slow down and go around it in a wide arc: the diver is somewhere below, not necessarily right under the balloon.",
+					"A **diver** on the surface tows an **orange or red marker balloon (balon)** with a diameter of at least 30 cm. When you see it, slow down and go around it in a wide arc: the diver is somewhere below, not necessarily right under the balloon.",
 			},
 			{
 				type: "text",
