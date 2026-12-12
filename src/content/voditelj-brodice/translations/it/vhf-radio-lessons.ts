@@ -180,13 +180,13 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Il VHF marittimo funziona nella banda **da 156 a 174 MHz**. I canali sono numerati **da 1 a 26** e **da 60 a 88** (i canali 27 e 28 sono stati eliminati nel 2019, ma i manuali più vecchi li citano ancora). Il canale **70** non è per la voce, serve per la chiamata digitale (DSC).\n\n**Il canale 16 (156,8 MHz)** è il canale internazionale per **soccorso, sicurezza e chiamata**. Le stazioni costiere (obalne postaje) lo ascoltano senza interruzione.",
+					"Il VHF marittimo funziona nella banda **da 156 a 174 MHz**. I canali sono numerati **da 1 a 26** e **da 60 a 88** (i canali 27 e 28 sono stati eliminati nel 2019, più avanti i dettagli). Il canale **70** non è per la voce, serve per la chiamata digitale (DSC).\n\n**Il canale 16 (156,8 MHz)** è il canale internazionale per **soccorso, sicurezza e chiamata**. Le stazioni costiere (obalne postaje) lo ascoltano senza interruzione.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Simplex e duplex:**\n\n- **Simplex**: trasmissione e ricezione sulla stessa frequenza. Parla una parte, poi l'altra. Il collegamento nave-nave è sempre simplex.\n- **Duplex**: due frequenze, quindi parli come al telefono. Serve per il collegamento con una stazione costiera, per esempio il canale 23 Split radio (157,150 / 161,750 MHz).\n\nSecondo l'Appendice 18 ITU i canali duplex sono da 1 a 5, 7, da 18 a 26 (nel 2019 i canali 27 e 28 sono stati sostituiti dai canali simplex 1027 e 1028), da 60 a 66 e da 78 a 86; i canali 6, da 8 a 17, da 67 a 77, 87 e 88 sono simplex.",
+					"**Simplex e duplex:**\n\n- **Simplex**: trasmissione e ricezione sulla stessa frequenza. Parla una parte, poi l'altra. Il collegamento nave-nave è sempre simplex.\n- **Duplex**: due frequenze, quindi parli come al telefono. Serve per il collegamento con una stazione costiera, per esempio il canale 23 Split radio (157,150 / 161,750 MHz).\n\nSecondo l'Appendice 18 ITU i canali duplex sono da 1 a 5, 7, da 18 a 26 (nel 2019 i canali 27 e 28 sono stati sostituiti dai canali simplex 1027 e 1028), da 60 a 66 e da 78 a 86; i canali 6, da 8 a 17, da 67 a 77, 87 e 88 sono simplex. Le stazioni costiere come Split Radio annunciano comunque ancora le trasmissioni sul canale 28 secondo l'elenco HHI Radioslužba za pomorce 2024.",
 			},
 			{
 				type: "visual",
