@@ -179,6 +179,13 @@
 			"line": "Ricevuto, molo B. Grazie, OUT."
 		}
 	},
+	"listen": {
+		"title": "Ascolta in inglese: {name}",
+		"play": "Riproduci la chiamata: {name}",
+		"stop": "Ferma",
+		"computerVoice": "Voce sintetica. Il nome della barca e la posizione sono esempi.",
+		"failed": "La registrazione non si è caricata. Controlla la connessione e riprova."
+	},
 	"tour": {
 		"position": "Comando {current} di {total}",
 		"squelchWarning": "Lo squelch è quasi al massimo: le chiamate di soccorso deboli non si sentono più.",

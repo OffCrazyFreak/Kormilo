@@ -179,6 +179,13 @@
 			"line": "Verstanden, Pier B. Danke, OUT."
 		}
 	},
+	"listen": {
+		"title": "Auf Englisch anhören: {name}",
+		"play": "Ruf abspielen: {name}",
+		"stop": "Anhalten",
+		"computerVoice": "Computerstimme. Bootsname und Position sind Beispiele.",
+		"failed": "Die Aufnahme wurde nicht geladen. Prüf deine Verbindung und versuch es noch einmal."
+	},
 	"tour": {
 		"position": "Bedienelement {current} von {total}",
 		"squelchWarning": "Squelch ist fast ganz aufgedreht: Schwache Seenotrufe sind dann nicht mehr zu hören.",

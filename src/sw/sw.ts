@@ -113,6 +113,18 @@ registerRoute(
 	}),
 );
 
+// A radio call that was played once plays again without signal.
+registerRoute(
+	({ url, sameOrigin }) => sameOrigin && url.pathname.endsWith(".mp3"),
+	new CacheFirst({
+		cacheName: "recordings",
+		plugins: [
+			new CacheableResponsePlugin({ statuses: [200] }),
+			new ExpirationPlugin({ maxEntries: 8 }),
+		],
+	}),
+);
+
 // A page that is neither online nor opened before gets the offline page.
 setCatchHandler(async ({ request }) => {
 	if (request.destination === "document") {

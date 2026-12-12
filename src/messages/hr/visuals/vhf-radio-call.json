@@ -179,6 +179,13 @@
 			"line": "Primljeno, gat B. Hvala, gotovo."
 		}
 	},
+	"listen": {
+		"title": "Poslušaj na engleskom: {name}",
+		"play": "Pusti poziv: {name}",
+		"stop": "Zaustavi",
+		"computerVoice": "Računalni glas. Ime brodice i pozicija su primjer.",
+		"failed": "Snimka se nije učitala. Provjeri vezu i pokušaj ponovno."
+	},
 	"tour": {
 		"position": "Kontrola {current} od {total}",
 		"squelchWarning": "Squelch je skoro do kraja: slabi pozivi u pogibelji se više ne čuju.",

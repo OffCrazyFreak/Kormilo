@@ -1,0 +1,124 @@
+{
+	"mayday": [
+		{
+			"start": 0.0,
+			"text": "MAYDAY, MAYDAY, MAYDAY."
+		},
+		{
+			"start": 2.48,
+			"text": "THIS IS Galeb, Galeb, Galeb, call sign Novenine, Alfa, Bissotwo, Oktoeight, Unaone, Setteseven."
+		},
+		{
+			"start": 11.29,
+			"text": "MAYDAY Galeb, call sign 9A2817."
+		},
+		{
+			"start": 18.8,
+			"text": "My position is 43 degrees 20 minutes north, 016 degrees 18 minutes east, south of Šolta."
+		},
+		{
+			"start": 28.45,
+			"text": "Fire in the engine compartment, we cannot put it out."
+		},
+		{
+			"start": 32.5,
+			"text": "We require immediate assistance, we are preparing to abandon the boat."
+		},
+		{
+			"start": 37.6,
+			"text": "Persons on board: four, all wearing lifejackets."
+		},
+		{
+			"start": 41.61,
+			"text": "OVER."
+		}
+	],
+	"pan-pan": [
+		{
+			"start": 0.0,
+			"text": "PAN PAN, PAN PAN, PAN PAN."
+		},
+		{
+			"start": 2.97,
+			"text": "ALL STATIONS, ALL STATIONS, ALL STATIONS."
+		},
+		{
+			"start": 6.51,
+			"text": "THIS IS Galeb, Galeb, Galeb, call sign 9A2817."
+		},
+		{
+			"start": 15.32,
+			"text": "My position is half a mile east of Rt Ploča."
+		},
+		{
+			"start": 19.44,
+			"text": "Engine failure, we are at anchor, no immediate danger."
+		},
+		{
+			"start": 23.69,
+			"text": "We require a tow to Rogoznica."
+		},
+		{
+			"start": 26.55,
+			"text": "Persons on board: three."
+		},
+		{
+			"start": 28.81,
+			"text": "OVER."
+		}
+	],
+	"securite": [
+		{
+			"start": 0.0,
+			"text": "SECURITE, SECURITE, SECURITE."
+		},
+		{
+			"start": 3.78,
+			"text": "ALL STATIONS, ALL STATIONS, ALL STATIONS."
+		},
+		{
+			"start": 7.32,
+			"text": "THIS IS Galeb, Galeb, Galeb."
+		},
+		{
+			"start": 9.97,
+			"text": "Listen for a navigational warning on channel 72. OUT."
+		},
+		{
+			"start": 14.75,
+			"text": "SECURITE, SECURITE, SECURITE. ALL STATIONS, THIS IS Galeb."
+		},
+		{
+			"start": 20.9,
+			"text": "Floating log about 5 metres long sighted at 10 hours 15 minutes, at position 43 degrees 25 minutes north, 016 degrees 20 minutes east, middle of the Split Channel. Danger to navigation."
+		},
+		{
+			"start": 38.24,
+			"text": "OUT."
+		}
+	],
+	"routine": [
+		{
+			"start": 0.0,
+			"text": "Marina Kaštela, Marina Kaštela, THIS IS Galeb, Galeb. OVER."
+		},
+		{
+			"start": 5.51,
+			"text": "Galeb, THIS IS Marina Kaštela. OVER.",
+			"reply": true
+		},
+		{
+			"start": 8.67,
+			"text": "We will arrive in about 20 minutes, our boat is 8 metres long, we need a berth for one night. OVER."
+		},
+		{
+			"start": 16.33,
+			"text": "Galeb, message received. Berth at pier B, a deckhand is waiting for you at the entrance. OVER.",
+			"reply": true
+		},
+		{
+			"start": 23.09,
+			"text": "Received, pier B. Thank you, OUT."
+		}
+	]
+}

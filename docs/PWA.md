@@ -24,6 +24,7 @@ Each language links its own manifest from the page head (`manifestHref`): `manif
 - A page that is neither online nor cached gets the precached `/offline` document. The browser hydrates it at the real address, React reports a hydration mismatch (the markup is the offline page, the route is another) and renders the right route in the browser. Every route is in the precached bundle, so lessons, practice and the mock exam work without signal this way. The console error is expected and harmless offline; do not "fix" it by caching more documents.
 - The English, German and Italian message, area and course chunks use cache-first (`language-chunks` cache, 24 entries, 30 days), so offline works for the languages that were opened.
 - Images and fonts use stale-while-revalidate (`static` cache, 80 entries, 30 days).
+- The recordings of the radio calls use cache-first (`recordings` cache, 8 entries), so a call that was played once plays offline; they are not precached, because the four files add about 560 KB.
 - `skipWaiting` is off, so a deploy waits for the learner's "Osvježi" and the old worker keeps serving the chunks that open tabs ask for.
 
 Caching headers are in `netlify.toml`: `must-revalidate` on `/sw.js` and every language's manifest, `immutable` on `/assets/*`. Change them together with the worker.

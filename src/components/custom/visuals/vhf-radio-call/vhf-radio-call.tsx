@@ -3,6 +3,7 @@ import {
 	readOption,
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
+import CallListen from "@/components/custom/visuals/vhf-radio-call/call-listen";
 import CallOrder from "@/components/custom/visuals/vhf-radio-call/call-order";
 import CallScript from "@/components/custom/visuals/vhf-radio-call/call-script";
 import {
@@ -11,12 +12,12 @@ import {
 } from "@/components/custom/visuals/vhf-radio-call/call-scripts";
 import ControlsTour from "@/components/custom/visuals/vhf-radio-call/controls-tour";
 
-const MODES = ["script", "order", "controls"] as const;
+const MODES = ["script", "order", "controls", "listen"] as const;
 
 interface IVhfRadioCallProps {
 	/** Which call to practise. */
 	call?: CallId;
-	/** "controls" tours the radio's controls; "order" asks for the parts of the call in order. */
+	/** "controls" tours the radio's controls; "order" asks for the parts of the call in order; "listen" reads the call aloud in English. */
 	mode?: (typeof MODES)[number];
 	/** Question media: order mode lists the parts without checking them. */
 	hideAnswer?: boolean;
@@ -43,6 +44,10 @@ export default function VhfRadioCall({
 
 	if (mode === "order") {
 		return <CallOrder call={call} hideAnswer={hideAnswer} />;
+	}
+
+	if (mode === "listen") {
+		return <CallListen key={call} call={call} />;
 	}
 
 	return <CallScript key={call} call={call} />;

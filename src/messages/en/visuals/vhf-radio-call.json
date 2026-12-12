@@ -179,6 +179,13 @@
 			"line": "Received, pier B. Thank you, OUT."
 		}
 	},
+	"listen": {
+		"title": "Listen in English: {name}",
+		"play": "Play the call: {name}",
+		"stop": "Stop",
+		"computerVoice": "Computer voice. The boat name and the position are examples.",
+		"failed": "The recording did not load. Check your connection and try again."
+	},
 	"tour": {
 		"position": "Control {current} of {total}",
 		"squelchWarning": "Squelch is nearly all the way up: weak distress calls can no longer be heard.",

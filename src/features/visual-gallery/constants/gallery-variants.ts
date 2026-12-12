@@ -131,6 +131,10 @@ const BASE_GALLERY: IGalleryVisual[] = [
 			{ call: "pan-pan" },
 			{ call: "securite" },
 			{ call: "routine" },
+			{ call: "mayday", mode: "listen" },
+			{ call: "pan-pan", mode: "listen" },
+			{ call: "securite", mode: "listen" },
+			{ call: "routine", mode: "listen" },
 		],
 	},
 	{
