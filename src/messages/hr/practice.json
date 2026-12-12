@@ -38,7 +38,7 @@
 	},
 	"hub": {
 		"intro": "{count, plural, one {{count} pitanje} few {{count} pitanja} other {{count} pitanja}} za kategoriju {level}. Svaki odgovor ide u tvoju procjenu spremnosti.",
-		"areaCount": "{count} područja",
+		"areaCount": "{count, plural, one {# područje} few {# područja} other {# područja}}",
 		"weakAreaCount": "{count, plural, one {# područje} few {# područja} other {# područja}}",
 		"modesHeading": "NAČINI VJEŽBE",
 		"oralHeading": "USMENI ISPIT"
