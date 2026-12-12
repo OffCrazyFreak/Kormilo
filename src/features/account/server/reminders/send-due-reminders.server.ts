@@ -1,4 +1,4 @@
-import { and, eq, inArray, isNull, notLike } from "drizzle-orm";
+import { and, eq, inArray, isNull, ne, notLike, or } from "drizzle-orm";
 import {
 	pushSubscription,
 	studyReminder,
@@ -32,6 +32,8 @@ interface IDueReminder {
 	userId: string;
 	locale: Locale;
 	day: string;
+	// What the row held before the claim, restored when the send fails so the next run can retry.
+	lastSentOn: string | null;
 }
 
 function toLocale(value: string): Locale {
@@ -80,7 +82,12 @@ async function findDueReminders(
 		const day = dueReminderDay(now, row);
 
 		if (day) {
-			due.push({ userId: row.userId, locale: toLocale(row.locale), day });
+			due.push({
+				userId: row.userId,
+				locale: toLocale(row.locale),
+				day,
+				lastSentOn: row.lastSentOn,
+			});
 		}
 	}
 
@@ -115,7 +122,8 @@ async function readSubscriptions(
 }
 
 // "dead" means every address was refused for good, and "none" that there was nothing to send to; neither can ever succeed.
-type Outcome = "sent" | "failed" | "dead" | "none";
+// "skipped" means another run already claimed the day.
+type Outcome = "sent" | "failed" | "dead" | "none" | "skipped";
 
 interface IAttempt {
 	endpoint: string;
@@ -159,13 +167,60 @@ async function dropGoneSubscriptions(db: AppDatabase, attempts: IAttempt[]) {
 	}
 }
 
+// The day is recorded before the send, so a run that crashes or overlaps another one cannot send twice; only one run changes the row.
+async function claimDay(
+	db: AppDatabase,
+	reminder: IDueReminder,
+): Promise<boolean> {
+	const claimed = await db
+		.update(studyReminder)
+		.set({ lastSentOn: reminder.day })
+		.where(
+			and(
+				eq(studyReminder.userId, reminder.userId),
+				or(
+					isNull(studyReminder.lastSentOn),
+					ne(studyReminder.lastSentOn, reminder.day),
+				),
+			),
+		)
+		.returning({ userId: studyReminder.userId });
+
+	return claimed.length > 0;
+}
+
+async function releaseDay(db: AppDatabase, reminder: IDueReminder) {
+	await db
+		.update(studyReminder)
+		.set({ lastSentOn: reminder.lastSentOn })
+		.where(
+			and(
+				eq(studyReminder.userId, reminder.userId),
+				eq(studyReminder.lastSentOn, reminder.day),
+			),
+		)
+		.catch((error) => console.error("releaseDay failed", error));
+}
+
 async function remindOne(
 	db: AppDatabase,
 	send: PushSender,
 	reminder: IDueReminder,
 	subscriptions: IStoredSubscription[],
 ): Promise<Outcome> {
-	const attempts = await deliver(send, subscriptions, reminder.locale);
+	if (!(await claimDay(db, reminder))) {
+		return "skipped";
+	}
+
+	let attempts: IAttempt[];
+
+	try {
+		attempts = await deliver(send, subscriptions, reminder.locale);
+	} catch (error) {
+		await releaseDay(db, reminder);
+
+		throw error;
+	}
 
 	// A cleanup error must not hide a delivery that happened, or the learner would get the reminder again.
 	await dropGoneSubscriptions(db, attempts).catch((error) =>
@@ -175,11 +230,8 @@ async function remindOne(
 	const outcome = summarize(attempts);
 
 	// Only a failed send is tried again inside the catch-up window; with no working address there is nothing to retry, and the card tells the learner to turn the reminder on in this browser again.
-	if (outcome !== "failed") {
-		await db
-			.update(studyReminder)
-			.set({ lastSentOn: reminder.day })
-			.where(eq(studyReminder.userId, reminder.userId));
+	if (outcome === "failed") {
+		await releaseDay(db, reminder);
 	}
 
 	return outcome;
@@ -191,9 +243,9 @@ export async function sendDueReminders(
 	send: PushSender,
 	now: Date = new Date(),
 ): Promise<IReminderRunResult> {
+	const deadline = Date.now() + RUN_BUDGET_MS;
 	const due = await findDueReminders(db, now);
 	const result: IReminderRunResult = { sent: 0, failed: 0 };
-	const deadline = Date.now() + RUN_BUDGET_MS;
 
 	for (
 		let start = 0;
