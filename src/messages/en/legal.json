@@ -9,7 +9,7 @@
 			"local": "Without an account, your progress stays in your browser and we send it nowhere.",
 			"google": "With Google sign-in we save your name, email, profile picture and progress, so you see them on every device. You can delete your account whenever you want.",
 			"analytics": "We count visits with PostHog, without cookies and without recognising anyone, and you can switch counting off.",
-			"errors": "When something breaks, Sentry gets a technical description of the error, without your IP address or account data.",
+			"errors": "When something breaks, Sentry gets a technical description of the error, without your name, email or account data, and we do not store your IP address.",
 			"noTracking": "We have no ads, we do not sell data and we have no tracking cookies."
 		},
 		"sections": {
@@ -84,7 +84,7 @@
 						"browser": "the type of browser and operating system",
 						"timing": "the app version and, for one visit in ten, how long the page load and the server actions took, also when no error happens"
 					},
-					"notSent": "We do not send your IP address, name, email, cookies or anything you type or save, and Sentry does not store IP addresses.",
+					"notSent": "Error reports do not include your IP address, and the address that comes with the connection is not stored. We do not send your name, email, cookies or anything you type or save.",
 					"where": "Sentry keeps reports on servers in Frankfurt (EU) for 30 days.",
 					"basis": "The legal basis is our legitimate interest in the app working safely and without errors (Article 6(1)(f) GDPR)."
 				}
@@ -167,7 +167,7 @@
 						"restriction": "restriction of processing",
 						"portability": "your account data in a machine-readable format"
 					},
-					"objection": "<b>Right to object:</b> you can object at any time to processing based on our legitimate interest (counting visits, error reports, technical logs, messages). You switch visit counting off with the switch above; for the rest, write to us.",
+					"objection": "<b>Right to object:</b> you can object at any time to processing based on our legitimate interest (counting visits, error reports, technical logs, messages). You switch visit counting off with the switch above; for the rest, write to us. The server's counts of sign-ins, new accounts and deleted accounts stay on even then, because the server cannot see your choice, and they are not linked to you.",
 					"how": "Send requests to <contact>contact@kormilo.eu</contact>. We reply without undue delay and within one month at the latest; in complex cases this can be extended by two more months, and then we tell you why. We may ask you to confirm that the account is yours, for example with a message from the account's email address.",
 					"complaint": "If you think we process data against the rules, you can complain to the Croatian <azop>Personal Data Protection Agency (AZOP)</azop>, Ulica Metela Ožegovića 16, 10000 Zagreb, or to the supervisory authority of the country where you live."
 				}

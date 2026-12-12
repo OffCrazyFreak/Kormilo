@@ -9,7 +9,7 @@
 			"local": "Bez računa napredak ostaje u tvom pregledniku i ne šaljemo ga nikamo.",
 			"google": "S Google prijavom spremamo tvoje ime, e-mail, sliku profila i napredak, da ih vidiš na svakom uređaju. Račun možeš obrisati kad god želiš.",
 			"analytics": "Posjete brojimo preko PostHoga, bez kolačića i bez prepoznavanja, a brojanje možeš isključiti.",
-			"errors": "Kad nešto pukne, Sentry dobije tehnički opis greške, bez tvoje IP adrese i podataka o računu.",
+			"errors": "Kad nešto pukne, Sentry dobije tehnički opis greške, bez tvog imena, e-maila i podataka o računu, a tvoju IP adresu ne spremamo.",
 			"noTracking": "Nemamo oglase, ne prodajemo podatke i nemamo kolačiće za praćenje."
 		},
 		"sections": {
@@ -84,7 +84,7 @@
 						"browser": "vrstu preglednika i operacijskog sustava",
 						"timing": "verziju aplikacije i, za desetinu posjeta, koliko su trajali učitavanje stranice i radnje na serveru, i kad se ne dogodi nikakva greška"
 					},
-					"notSent": "Ne šaljemo tvoju IP adresu, ime, e-mail, kolačiće ni ono što upisuješ ili spremaš, a Sentry IP adresu ne sprema.",
+					"notSent": "Prijave grešaka ne sadrže tvoju IP adresu, a adresu koja dolazi s vezom ne spremamo. Ne šaljemo tvoje ime, e-mail, kolačiće ni ono što upisuješ ili spremaš.",
 					"where": "Sentry prijave čuva na poslužiteljima u Frankfurtu (EU) 30 dana.",
 					"basis": "Pravna osnova je naš legitimni interes da aplikacija radi sigurno i bez grešaka (članak 6. stavak 1. točka (f) GDPR-a)."
 				}
@@ -167,7 +167,7 @@
 						"restriction": "ograničenje obrade",
 						"portability": "podatke s računa u strojno čitljivom obliku"
 					},
-					"objection": "<b>Pravo na prigovor:</b> obradi koja se temelji na našem legitimnom interesu (brojanje posjeta, prijave grešaka, tehnički zapisi, poruke) možeš se usprotiviti u svakom trenutku. Brojanje posjeta isključuješ sklopkom iznad, a za ostalo nam piši.",
+					"objection": "<b>Pravo na prigovor:</b> obradi koja se temelji na našem legitimnom interesu (brojanje posjeta, prijave grešaka, tehnički zapisi, poruke) možeš se usprotiviti u svakom trenutku. Brojanje posjeta isključuješ sklopkom iznad, a za ostalo nam piši. Brojanje prijava, novih računa i obrisanih računa na poslužitelju ostaje uključeno i tada, jer poslužitelj ne vidi tvoj izbor, a nije povezano s tobom.",
 					"how": "Zahtjeve šalji na <contact>contact@kormilo.eu</contact>. Odgovaramo bez nepotrebnog odgađanja, a najkasnije u roku od mjesec dana; u složenim slučajevima rok se može produljiti za još dva mjeseca, a tada ti javimo razlog. Možemo te zamoliti da potvrdiš da je račun tvoj, primjerice porukom s e-adrese računa.",
 					"complaint": "Ako misliš da podatke obrađujemo protivno propisima, možeš podnijeti pritužbu <azop>Agenciji za zaštitu osobnih podataka (AZOP)</azop>, Ulica Metela Ožegovića 16, 10000 Zagreb, ili nadzornom tijelu države u kojoj živiš."
 				}
