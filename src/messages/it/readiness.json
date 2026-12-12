@@ -11,5 +11,6 @@
 	},
 	"accuracy": "{percent}%",
 	"target": "Obiettivo per «Ci sei»",
-	"weakest": "La più debole."
+	"weakest": "La più debole.",
+	"startHere": "Inizia da qui."
 }

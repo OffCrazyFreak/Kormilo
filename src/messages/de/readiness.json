@@ -11,5 +11,6 @@
 	},
 	"accuracy": "{percent} %",
 	"target": "Ziel für „Bereit“",
-	"weakest": "Am schwächsten."
+	"weakest": "Am schwächsten.",
+	"startHere": "Fang hier an."
 }

@@ -11,5 +11,6 @@
 	},
 	"accuracy": "{percent}%",
 	"target": "Target for Ready",
-	"weakest": "Weakest."
+	"weakest": "Weakest.",
+	"startHere": "Start here."
 }

@@ -62,7 +62,9 @@ export default function SubjectRow({ subject, weakest }: ISubjectRowProps) {
 			<p className="mt-2 text-[0.8rem] text-muted-foreground">
 				{flagged && (
 					<span className="font-semibold text-[#a35f00] dark:text-[#ffd48a]">
-						{t("weakest")}{" "}
+						{t(
+							subject.label === "premalo-podataka" ? "startHere" : "weakest",
+						)}{" "}
 					</span>
 				)}
 				{t(`label.${subject.label}`)}

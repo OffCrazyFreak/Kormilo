@@ -10,6 +10,8 @@ interface IExamPlanCardProps {
 	dueCards: number;
 	/** The exam subject to work on next (see `IReadiness.weakest`), when there is one. */
 	weakestSubject?: ExamSubjectId;
+	/** True when that subject has too few answers, so it is a place to start, not a weak spot. */
+	startHere?: boolean;
 }
 
 const ROW_CLASS =
@@ -21,6 +23,7 @@ export default function ExamPlanCard({
 	dueQuestions,
 	dueCards,
 	weakestSubject,
+	startHere = false,
 }: IExamPlanCardProps) {
 	const t = useTranslations("home.plan");
 
@@ -60,7 +63,11 @@ export default function ExamPlanCard({
 						}}
 						className={ROW_CLASS}
 					>
-						<span>{weakestSubject ? t("weakestSubject") : t("warmUp")}</span>
+						<span>
+							{weakestSubject
+								? t(startHere ? "firstSubject" : "weakestSubject")
+								: t("warmUp")}
+						</span>
 						<ArrowRight className="size-4 shrink-0" aria-hidden="true" />
 					</Link>
 				</li>
