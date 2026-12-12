@@ -34,7 +34,6 @@ The first course is the voditelj brodice exam. Course content is typed data in `
 **Planned** (see the [open issues](https://github.com/OffCrazyFreak/kormilo/issues)):
 
 - Report a wrong question or lesson ([#29](https://github.com/OffCrazyFreak/kormilo/issues/29))
-- Audio for radio calls ([#34](https://github.com/OffCrazyFreak/kormilo/issues/34))
 - More question types and scenario questions ([#36](https://github.com/OffCrazyFreak/kormilo/issues/36))
 
 ## Tech stack
