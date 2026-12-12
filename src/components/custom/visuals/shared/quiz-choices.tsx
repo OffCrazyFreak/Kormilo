@@ -31,7 +31,10 @@ export default function QuizChoices({
 	const [picked, setPicked] = useState<string | null>(null);
 	const answered = picked !== null;
 	const correct = picked === answer;
-	const answerLabel = choices.find((choice) => choice.value === answer)?.label;
+	// The message adds the closing full stop, and some labels already end with one.
+	const answerLabel = choices
+		.find((choice) => choice.value === answer)
+		?.label.replace(/[.!?]+$/, "");
 
 	return (
 		<div className="space-y-3">
