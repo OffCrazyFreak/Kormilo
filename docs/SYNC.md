@@ -35,6 +35,6 @@ The baseline (`sync-baseline.ts`) is this browser's record of what the account h
 ## Limits
 
 - Request size, checked by `sync-schema.ts` per request: 5000 attempts, 150 exam sessions, 500 lessons, 2000 flags, 1000 study days. Badge ids the server does not know are dropped from the request instead of failing it, and an account stores at most one row per known badge (`BADGE_IDS`, `src/lib/progress/badge-ids.ts`). The client sends the newest study days first, so a longer history goes up over several syncs.
-- Per account, the server silently ignores new rows past 20000 attempts, 500 exam sessions, 3660 study days and 50 badges.
+- Per account, the server silently ignores new rows past 20000 attempts, 500 exam sessions, 3660 study days and one row per known badge.
 - The server also drops answers to questions that are not in the course, lesson slugs and flags the course does not know, and study days that are not a real calendar day between 2025-01-01 and tomorrow.
 - Retries after a failed request wait 5 s, 30 s and 120 s; then one warning toast shows per run. Nothing is sent while the browser is offline, and a sync starts again when it comes back.
