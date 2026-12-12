@@ -79,7 +79,7 @@ export default function ReminderTimeField({
 	}
 
 	return (
-		<fieldset className="min-w-0">
+		<fieldset className="min-w-0 py-3">
 			<legend className="text-[0.95rem] leading-6 font-semibold">
 				{t("timeLabel")}
 			</legend>

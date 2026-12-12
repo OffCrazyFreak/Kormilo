@@ -3,8 +3,8 @@ import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu";
 import LevelChip from "@/components/custom/app-shell/level-chip";
 import SearchButton from "@/components/custom/app-shell/search-button";
+import SettingsLink from "@/components/custom/app-shell/settings-link";
 import BrandMark from "@/components/custom/layout/brand-mark";
-import LanguageMenu from "@/components/custom/layout/language-menu";
 import Wordmark from "@/components/custom/layout/wordmark";
 import useAuthStatus, { showsAccountMenu } from "@/lib/auth/use-auth-status";
 import useHideOnScroll from "@/lib/use-hide-on-scroll";
@@ -40,7 +40,7 @@ export default function AppTopBar({ onSearch }: IAppTopBarProps) {
 
 				<div className="flex items-center gap-1">
 					{onSearch && <SearchButton onClick={onSearch} />}
-					{!accountMenu && <LanguageMenu withSupport />}
+					{!accountMenu && <SettingsLink />}
 
 					<LevelChip />
 

@@ -26,6 +26,7 @@ import readiness from "./readiness.json";
 import samples from "./samples.json";
 import search from "./search.json";
 import seo from "./seo.json";
+import settings from "./settings.json";
 import visualGallery from "./visualGallery.json";
 import visuals_adriatic_current from "./visuals/adriatic-current.json";
 import visuals_adriatic_winds from "./visuals/adriatic-winds.json";
@@ -102,6 +103,7 @@ export default {
 	"samples": samples,
 	"search": search,
 	"seo": seo,
+	"settings": settings,
 	"visualGallery": visualGallery,
 	"visuals": {
 		"adriatic-current": visuals_adriatic_current,

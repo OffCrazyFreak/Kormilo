@@ -8,10 +8,6 @@
 		"title": "Home",
 		"description": "La tua preparazione all'esame da skipper: prossima lezione, obiettivo di oggi e preparazione per materia."
 	},
-	"account": {
-		"title": "Account",
-		"description": "Il tuo account, la categoria, la data dell'esame, la disconnessione e l'eliminazione."
-	},
 	"progress": {
 		"title": "Progressi",
 		"description": "Preparazione per materia, percentuale di risposte corrette e giorni di studio."
@@ -95,5 +91,9 @@
 		"description": "Domande d'esempio dell'area «{area}» con risposta corretta e spiegazione. Preparazione gratuita all'esame da skipper.",
 		"fallbackTitle": "Domande d'esempio",
 		"fallbackDescription": "Domande d'esempio per l'esame da skipper."
+	},
+	"settings": {
+		"title": "Impostazioni",
+		"description": "Categoria, data dell'esame, tema, lingua, promemoria e account."
 	}
 }

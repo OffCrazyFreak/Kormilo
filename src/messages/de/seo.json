@@ -8,10 +8,6 @@
 		"title": "Start",
 		"description": "Deine Vorbereitung auf die Skipper-Prüfung: nächste Lektion, Ziel für heute und Prüfungsreife nach Fächern."
 	},
-	"account": {
-		"title": "Konto",
-		"description": "Dein Konto, Kategorie, Prüfungsdatum, Abmeldung und Löschung."
-	},
 	"progress": {
 		"title": "Fortschritt",
 		"description": "Prüfungsreife nach Fächern, Trefferquote und Lerntage."
@@ -95,5 +91,9 @@
 		"description": "Beispielfragen aus dem Bereich „{area}“ mit richtiger Antwort und Erklärung. Kostenlose Vorbereitung auf die Skipper-Prüfung.",
 		"fallbackTitle": "Beispielfragen",
 		"fallbackDescription": "Beispielfragen für die Skipper-Prüfung."
+	},
+	"settings": {
+		"title": "Einstellungen",
+		"description": "Kategorie, Prüfungsdatum, Design, Sprache, Erinnerung und Konto."
 	}
 }

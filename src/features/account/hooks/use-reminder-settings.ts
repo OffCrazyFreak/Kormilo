@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
 import {
 	getReminderSettings,
+	saveReminderLanguage,
 	saveReminderSettings,
 } from "@/features/account/server/reminders/reminder.functions";
 import { subscribeToPush } from "@/features/account/utils/push-subscription";
@@ -63,6 +64,24 @@ export default function useReminderSettings() {
 		onError: () => toast.error(t("failed")),
 		retry: false,
 	});
+
+	// The notification text follows the language the learner uses now, not the one they had when they switched the reminder on.
+	const staleLocale = settings.data?.enabled && settings.data.locale !== locale;
+	const languageSync = useMutation({
+		mutationFn: () => saveReminderLanguage({ data: { locale } }),
+		onSuccess: () =>
+			queryClient.setQueryData<IReminderSettings>(
+				SETTINGS_KEY,
+				(old) => old && { ...old, locale },
+			),
+		retry: false,
+	});
+
+	useEffect(() => {
+		if (staleLocale && languageSync.isIdle) {
+			languageSync.mutate();
+		}
+	}, [staleLocale, languageSync]);
 
 	// One change at a time, from the first tap until the save has settled, so the controls stay locked while a subscription is being made.
 	const [busy, setBusy] = useState(false);

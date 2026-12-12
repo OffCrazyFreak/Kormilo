@@ -35,7 +35,7 @@ export default function ReminderPanel({
 	}
 
 	return (
-		<div className="mt-4 space-y-4">
+		<>
 			<SwitchRow
 				title={t("switchLabel")}
 				description={
@@ -46,6 +46,7 @@ export default function ReminderPanel({
 				checked={settings.enabled}
 				onCheckedChange={onEnabledChange}
 				disabled={saving}
+				className="py-3"
 			/>
 
 			{settings.enabled && (
@@ -57,6 +58,6 @@ export default function ReminderPanel({
 					onTimeCancel={onTimeCancel}
 				/>
 			)}
-		</div>
+		</>
 	);
 }
