@@ -15,7 +15,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"The rules for sailing come from the **Maritime Code (Pomorski zakonik)** and the ordinances that elaborate on it.\n\nTwo ordinances matter for boats today:\n\n- **Pravilnik o brodicama, čamcima i jahtama** (Ordinance on Boats, Small Craft and Yachts; NN 13/20, amended by NN 52/20): since 1 February 2020 it has applied to technical rules, areas of navigation (područja plovidbe), registration, surveys and equipment.\n- **The old Pravilnik o brodicama i jahtama** (Ordinance on Boats and Yachts; NN 27/05 and amendments): the part on crew still applies, that is categories A, B and C and the conditions and programmes of the exams. That part applies until a new regulation on qualifications is adopted.",
+					"The rules for sailing come from the **Maritime Code (Pomorski zakonik)** and the ordinances that elaborate on it.\n\nTwo ordinances matter for boats today:\n\n- **Pravilnik o brodicama, čamcima i jahtama** (Ordinance on Boats, Small Craft and Yachts; NN 13/20, amended by NN 52/20): since 1 February 2020 it has applied to technical rules, areas of navigation (područja plovidbe), registration, surveys and equipment.\n- **The old Pravilnik o brodicama i jahtama** (Ordinance on Boats and Yachts; NN 27/05 and amendments): the part on crew still applies, that is categories A, B and C and the conditions and programmes of the exams. That part applies until a new regulation on qualifications is adopted.\n\nIn the name of the first ordinance, a **čamac** (small craft) is a vessel for inland waters only, for example rivers and lakes. At sea, boat (brodica) and yacht (jahta) apply.",
 			},
 			{
 				type: "text",

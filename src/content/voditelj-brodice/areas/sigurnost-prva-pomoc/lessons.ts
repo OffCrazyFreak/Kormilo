@@ -29,7 +29,7 @@ const lessons: ILesson[] = [
 					],
 					["Bitva na pramcu, a preko 6 m i bitva na krmi", "sva područja"],
 					[
-						"3 užeta za vez (duljine kao brodica, a ne manje od 5 m) i uže za tegalj (4 duljine brodice)",
+						"3 užeta za vez (duljine kao brodica, a ne manje od 5 m) i uže za tegljenje (4 duljine brodice)",
 						"sva područja",
 					],
 					[
@@ -125,7 +125,7 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Oprema ovisi o namjeni i području plovidbe.",
-			"Svugdje: sidro, 3 užeta za vez, uže za tegalj, svjetiljka, šibice, kablić, posuda za smeće.",
+			"Svugdje: sidro, 3 užeta za vez, uže za tegljenje, svjetiljka, šibice, kablić, posuda za smeće.",
 			"Rezervno sidro i zvučno sredstvo od IIIb; splav i VHF DSC u II i I (stare brodice prije 1. srpnja 2006. i obični VHF); EPIRB samo u I.",
 			"Prsluk za svaku osobu; kutija prve pomoći od IIIc.",
 			"Od III: kolut, GNSS, kompas, dalekozor, karte.",

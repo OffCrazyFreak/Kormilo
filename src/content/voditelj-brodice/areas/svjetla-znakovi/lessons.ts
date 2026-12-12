@@ -251,7 +251,7 @@ const lessons: ILesson[] = [
 					"Jedrilica na jedra: bez bijelog jarbolnog svjetla.",
 					"Trobojna svjetiljka: samo do 20 m i bez drugih bočnih i krmenog.",
 					"Jedrilica na motor = motorno plovilo.",
-					"Mali čamac na vesla: spremna bijela svjetiljka.",
+					"Čamac na vesla: spremna bijela svjetiljka.",
 				],
 			},
 			{

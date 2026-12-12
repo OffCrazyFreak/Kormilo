@@ -277,7 +277,7 @@ const lessons: ILesson[] = [
 					"Barca a vela che naviga a vela: nessun fanale bianco di testa d'albero.",
 					"Fanale combinato: solo fino a 20 m e senza gli altri fanali laterali e di poppa.",
 					"Barca a vela con il motore in funzione = unità a motore.",
-					"Piccola barca a remi: lanterna bianca a portata di mano.",
+					"Barca a remi: lanterna bianca a portata di mano.",
 				],
 			},
 			{

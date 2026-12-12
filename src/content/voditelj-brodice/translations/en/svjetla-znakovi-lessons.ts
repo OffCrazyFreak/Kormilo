@@ -261,7 +261,7 @@ const lessons: ILesson[] = [
 					"Sailing vessel under sail: no white masthead light.",
 					"Tricolour lantern: only up to 20 m and without separate sidelights and sternlight.",
 					"Sailing vessel under engine = power-driven vessel.",
-					"Small rowing boat: a white torch kept ready.",
+					"Rowing boat: a white torch kept ready.",
 				],
 			},
 			{
