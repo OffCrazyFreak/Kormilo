@@ -12,6 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { NO_CAPTURE_CLASS } from "@/lib/analytics/posthog-config";
 import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus from "@/lib/auth/use-auth-status";
+import { cn } from "@/lib/utils";
 
 const AVATAR =
 	"grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-sidebar-accent text-sidebar-accent-foreground";
@@ -34,7 +35,12 @@ export default function SidebarAccount() {
 						<span className={AVATAR}>
 							<AccountAvatar user={viewer.hint} />
 						</span>
-						<span className="min-w-0 flex-1 truncate font-semibold">
+						<span
+							className={cn(
+								"min-w-0 flex-1 truncate font-semibold",
+								NO_CAPTURE_CLASS,
+							)}
+						>
 							{viewer.hint.name}
 						</span>
 					</div>
