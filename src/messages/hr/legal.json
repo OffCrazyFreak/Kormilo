@@ -327,7 +327,7 @@
 			"language": {
 				"title": "Jezik i valjanost odredbi",
 				"blocks": {
-					"language": "Uvjete objavljujemo na hrvatskom, engleskom i njemačkom. Ako se verzije razlikuju, vrijedi hrvatska.",
+					"language": "Uvjete objavljujemo na hrvatskom, engleskom, njemačkom i talijanskom. Ako se verzije razlikuju, vrijedi hrvatska.",
 					"severability": "Ako se neka odredba pokaže nevaljanom, ostale i dalje vrijede.",
 					"privacy": "Kako postupamo s tvojim podacima, piše u <privacy>Pravilima privatnosti</privacy>."
 				}

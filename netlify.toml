@@ -26,6 +26,12 @@
   force = true
 
 [[redirects]]
+  from = "/it/privatnost"
+  to = "/it/pravila-privatnosti"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/uvjeti"
   to = "/uvjeti-koristenja"
   status = 301
@@ -40,6 +46,12 @@
 [[redirects]]
   from = "/de/uvjeti"
   to = "/de/uvjeti-koristenja"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/it/uvjeti"
+  to = "/it/uvjeti-koristenja"
   status = 301
   force = true
 
@@ -79,6 +91,12 @@
 
 [[headers]]
   for = "/manifest-de.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/manifest-it.webmanifest"
   [headers.values]
     Content-Type = "application/manifest+json"
     Cache-Control = "public, max-age=0, must-revalidate"
