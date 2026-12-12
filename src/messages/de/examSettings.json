@@ -1,10 +1,10 @@
 {
 	"drivingLicence": {
-		"title": "Hast du einen Führerschein?",
+		"title": "Ich habe einen Führerschein",
 		"description": "Bei der Prüfung B befreit dich das von Erster Hilfe, deshalb lassen wir sie in den Probeprüfungen und in der Einschätzung der Prüfungsreife weg."
 	},
 	"office": {
-		"label": "Wo legst du die Prüfung ab?",
+		"label": "Prüfungsamt",
 		"hint": "Wir zeigen dir, was Teilnehmende aus diesem Amt berichten.",
 		"unknown": "Weiß ich noch nicht"
 	},

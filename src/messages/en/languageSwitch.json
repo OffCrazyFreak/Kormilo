@@ -1,6 +1,5 @@
 {
 	"change": "Change language",
 	"changeCurrent": "Change language, currently {language}",
-	"hint": "The page reloads in the language you choose.",
 	"title": "Language"
 }

@@ -479,3 +479,9 @@ pre code {
     scroll-behavior: auto !important;
   }
 }
+
+/* The language suggestion toast sits top right and would cover the open category sheet; hidden, not dismissed, so it is still there after. */
+body:has([data-slot="sheet-content"][data-state="open"])
+  [data-sonner-toaster][data-x-position="right"][data-y-position="top"] {
+  visibility: hidden;
+}

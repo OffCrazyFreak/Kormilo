@@ -19,7 +19,7 @@
 		"oralExam": "Mündliche Prüfung"
 	},
 	"accountMenu": {
-		"account": "Konto",
+		"account": "Einstellungen",
 		"signOut": "Abmelden",
 		"triggerLabel": "Konto: {name}"
 	},
@@ -30,9 +30,9 @@
 	},
 	"categoryName": "Kategorie {level}",
 	"levelChip": {
-		"change": "Stufe {level}, ändern",
-		"level": "Stufe {level}",
-		"choose": "Stufe wählen"
+		"change": "Kategorie {level}, ändern",
+		"level": "Kategorie {level}",
+		"choose": "Kategorie wählen"
 	},
 	"levelForm": {
 		"category": "Kategorie",
@@ -43,8 +43,9 @@
 		}
 	},
 	"levelSheet": {
-		"title": "Für welche Kategorie lernst du?",
-		"description": "Lektionen, Fragen und die Einschätzung deiner Prüfungsreife richten sich nach der Kategorie, die du wählst. Du kannst sie jederzeit ändern."
+		"title": "Kategorie und Prüfungsdatum",
+		"description": "Lektionen, Fragen und die Einschätzung deiner Prüfungsreife richten sich nach der Kategorie, die du wählst. Du kannst sie jederzeit ändern.",
+		"settingsLink": "Design, Sprache, Führerschein und Prüfungsamt findest du in den <link>Einstellungen</link>."
 	},
 	"sidebar": {
 		"saveProgress": "Fortschritt im Konto speichern",
@@ -52,11 +53,11 @@
 		"changeCategory": "Kategorie ändern",
 		"whichCategory": "Für welche lernst du?",
 		"openSection": "Öffnen: {label}",
-		"closeSection": "Schließen: {label}"
+		"closeSection": "Schließen: {label}",
+		"settings": "Einstellungen"
 	},
 	"theme": {
 		"title": "Darstellung",
-		"hint": "System folgt der Einstellung deines Geräts.",
 		"light": "Hell",
 		"auto": "System",
 		"dark": "Dunkel"

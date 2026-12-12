@@ -13,14 +13,14 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as SiteRouteImport } from './routes/_site'
 import { Route as OfflineRouteImport } from './routes/offline'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as AppAuthedRouteImport } from './routes/_app/_authed'
 import { Route as AppNapredakRouteImport } from './routes/_app/napredak'
 import { Route as AppPocetnaRouteImport } from './routes/_app/pocetna'
+import { Route as AppPostavkeRouteImport } from './routes/_app/postavke'
+import { Route as AppRacunRouteImport } from './routes/_app/racun'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SitePravilaPrivatnostiRouteImport } from './routes/_site/pravila-privatnosti'
 import { Route as SiteUvjetiKoristenjaRouteImport } from './routes/_site/uvjeti-koristenja'
 import { Route as SiteVizualiRouteImport } from './routes/_site/vizuali'
-import { Route as AppAuthedRacunRouteImport } from './routes/_app/_authed/racun'
 import { Route as AppIspitIndexRouteImport } from './routes/_app/ispit/index'
 import { Route as AppIspitSessionIdRouteImport } from './routes/_app/ispit/$sessionId'
 import { Route as AppIspitPovijestRouteImport } from './routes/_app/ispit/povijest'
@@ -56,10 +56,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppAuthedRoute = AppAuthedRouteImport.update({
-  id: '/_authed',
-  getParentRoute: () => AppRoute,
-} as any)
 const AppNapredakRoute = AppNapredakRouteImport.update({
   id: '/napredak',
   path: '/napredak',
@@ -68,6 +64,16 @@ const AppNapredakRoute = AppNapredakRouteImport.update({
 const AppPocetnaRoute = AppPocetnaRouteImport.update({
   id: '/pocetna',
   path: '/pocetna',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPostavkeRoute = AppPostavkeRouteImport.update({
+  id: '/postavke',
+  path: '/postavke',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRacunRoute = AppRacunRouteImport.update({
+  id: '/racun',
+  path: '/racun',
   getParentRoute: () => AppRoute,
 } as any)
 const SiteIndexRoute = SiteIndexRouteImport.update({
@@ -89,11 +95,6 @@ const SiteVizualiRoute = SiteVizualiRouteImport.update({
   id: '/vizuali',
   path: '/vizuali',
   getParentRoute: () => SiteRoute,
-} as any)
-const AppAuthedRacunRoute = AppAuthedRacunRouteImport.update({
-  id: '/racun',
-  path: '/racun',
-  getParentRoute: () => AppAuthedRoute,
 } as any)
 const AppIspitIndexRoute = AppIspitIndexRouteImport.update({
   id: '/ispit/',
@@ -183,10 +184,11 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/napredak': typeof AppNapredakRoute
   '/pocetna': typeof AppPocetnaRoute
+  '/postavke': typeof AppPostavkeRoute
+  '/racun': typeof AppRacunRoute
   '/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
   '/vizuali': typeof SiteVizualiRoute
-  '/racun': typeof AppAuthedRacunRoute
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
   '/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
@@ -210,10 +212,11 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/napredak': typeof AppNapredakRoute
   '/pocetna': typeof AppPocetnaRoute
+  '/postavke': typeof AppPostavkeRoute
+  '/racun': typeof AppRacunRoute
   '/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
   '/vizuali': typeof SiteVizualiRoute
-  '/racun': typeof AppAuthedRacunRoute
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
   '/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
@@ -237,14 +240,14 @@ export interface FileRoutesById {
   '/_site': typeof SiteRouteWithChildren
   '/offline': typeof OfflineRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/_app/_authed': typeof AppAuthedRouteWithChildren
   '/_app/napredak': typeof AppNapredakRoute
   '/_app/pocetna': typeof AppPocetnaRoute
+  '/_app/postavke': typeof AppPostavkeRoute
+  '/_app/racun': typeof AppRacunRoute
   '/_site/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/_site/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
   '/_site/vizuali': typeof SiteVizualiRoute
   '/_site/': typeof SiteIndexRoute
-  '/_app/_authed/racun': typeof AppAuthedRacunRoute
   '/_app/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/_app/ispit/povijest': typeof AppIspitPovijestRoute
   '/_app/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
@@ -270,10 +273,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/napredak'
     | '/pocetna'
+    | '/postavke'
+    | '/racun'
     | '/pravila-privatnosti'
     | '/uvjeti-koristenja'
     | '/vizuali'
-    | '/racun'
     | '/ispit/$sessionId'
     | '/ispit/povijest'
     | '/ucenje/pojmovnik'
@@ -297,10 +301,11 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/napredak'
     | '/pocetna'
+    | '/postavke'
+    | '/racun'
     | '/pravila-privatnosti'
     | '/uvjeti-koristenja'
     | '/vizuali'
-    | '/racun'
     | '/ispit/$sessionId'
     | '/ispit/povijest'
     | '/ucenje/pojmovnik'
@@ -323,14 +328,14 @@ export interface FileRouteTypes {
     | '/_site'
     | '/offline'
     | '/sitemap.xml'
-    | '/_app/_authed'
     | '/_app/napredak'
     | '/_app/pocetna'
+    | '/_app/postavke'
+    | '/_app/racun'
     | '/_site/pravila-privatnosti'
     | '/_site/uvjeti-koristenja'
     | '/_site/vizuali'
     | '/_site/'
-    | '/_app/_authed/racun'
     | '/_app/ispit/$sessionId'
     | '/_app/ispit/povijest'
     | '/_app/ucenje/pojmovnik'
@@ -388,13 +393,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/_authed': {
-      id: '/_app/_authed'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof AppAuthedRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/_app/napredak': {
       id: '/_app/napredak'
       path: '/napredak'
@@ -407,6 +405,20 @@ declare module '@tanstack/react-router' {
       path: '/pocetna'
       fullPath: '/pocetna'
       preLoaderRoute: typeof AppPocetnaRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/postavke': {
+      id: '/_app/postavke'
+      path: '/postavke'
+      fullPath: '/postavke'
+      preLoaderRoute: typeof AppPostavkeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/racun': {
+      id: '/_app/racun'
+      path: '/racun'
+      fullPath: '/racun'
+      preLoaderRoute: typeof AppRacunRouteImport
       parentRoute: typeof AppRoute
     }
     '/_site/': {
@@ -436,13 +448,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/vizuali'
       preLoaderRoute: typeof SiteVizualiRouteImport
       parentRoute: typeof SiteRoute
-    }
-    '/_app/_authed/racun': {
-      id: '/_app/_authed/racun'
-      path: '/racun'
-      fullPath: '/racun'
-      preLoaderRoute: typeof AppAuthedRacunRouteImport
-      parentRoute: typeof AppAuthedRoute
     }
     '/_app/ispit/': {
       id: '/_app/ispit/'
@@ -559,22 +564,11 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface AppAuthedRouteChildren {
-  AppAuthedRacunRoute: typeof AppAuthedRacunRoute
-}
-
-const AppAuthedRouteChildren: AppAuthedRouteChildren = {
-  AppAuthedRacunRoute: AppAuthedRacunRoute,
-}
-
-const AppAuthedRouteWithChildren = AppAuthedRoute._addFileChildren(
-  AppAuthedRouteChildren,
-)
-
 interface AppRouteChildren {
-  AppAuthedRoute: typeof AppAuthedRouteWithChildren
   AppNapredakRoute: typeof AppNapredakRoute
   AppPocetnaRoute: typeof AppPocetnaRoute
+  AppPostavkeRoute: typeof AppPostavkeRoute
+  AppRacunRoute: typeof AppRacunRoute
   AppIspitSessionIdRoute: typeof AppIspitSessionIdRoute
   AppIspitPovijestRoute: typeof AppIspitPovijestRoute
   AppUcenjePojmovnikRoute: typeof AppUcenjePojmovnikRoute
@@ -590,9 +584,10 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
-  AppAuthedRoute: AppAuthedRouteWithChildren,
   AppNapredakRoute: AppNapredakRoute,
   AppPocetnaRoute: AppPocetnaRoute,
+  AppPostavkeRoute: AppPostavkeRoute,
+  AppRacunRoute: AppRacunRoute,
   AppIspitSessionIdRoute: AppIspitSessionIdRoute,
   AppIspitPovijestRoute: AppIspitPovijestRoute,
   AppUcenjePojmovnikRoute: AppUcenjePojmovnikRoute,

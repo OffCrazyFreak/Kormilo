@@ -24,7 +24,7 @@ interface IAccountMenuProps {
 	withSupport?: boolean;
 }
 
-/** "Prijava" for an anonymous learner, a menu with Račun and Odjava once signed in; nothing while sign-in is off. */
+/** "Prijava" for an anonymous learner, a menu with Postavke and Odjava once signed in; nothing while sign-in is off. */
 export default function AccountMenu({
 	withLanguages = false,
 	withSupport = false,

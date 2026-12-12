@@ -1,0 +1,46 @@
+{
+	"title": "Einstellungen",
+	"sections": "Gruppen der Einstellungen",
+	"preparation": {
+		"title": "Vorbereitung",
+		"syncedHint": "Wird mit deinem Konto synchronisiert",
+		"localHint": "Wird in diesem Browser gespeichert",
+		"examDateHint": "Wir zählen die Tage und planen bis zur Prüfung."
+	},
+	"category": {
+		"choose": "Wählen"
+	},
+	"appearance": {
+		"title": "Darstellung und Sprache",
+		"hint": "Nur dieses Gerät",
+		"theme": "Design"
+	},
+	"notifications": {
+		"title": "Benachrichtigungen",
+		"locked": "Du brauchst ein Konto, damit die Benachrichtigung dich auch erreicht, wenn die App geschlossen ist.",
+		"signIn": "Anmelden",
+		"install": {
+			"title": "App installieren",
+			"description": "Auf dem iPhone funktionieren Erinnerungen erst, wenn Kormilo auf dem Home-Bildschirm liegt.",
+			"how": "Wie",
+			"now": "Installieren"
+		}
+	},
+	"account": {
+		"title": "Konto",
+		"anonymousTitle": "Ohne Konto",
+		"anonymousDescription": "Dein Fortschritt liegt nur in diesem Browser. Mit der Anmeldung wird er gespeichert und auf deine anderen Geräte übertragen.",
+		"clear": {
+			"title": "Fortschritt von diesem Gerät löschen",
+			"description": "Löscht den in diesem Browser gespeicherten Fortschritt. Design und Sprache bleiben.",
+			"trigger": "Löschen",
+			"dialog": {
+				"title": "Fortschritt löschen?",
+				"description": "Wir löschen alle Antworten, Lektionen, Probeprüfungen, deine Kategorie und dein Prüfungsdatum, die in diesem Browser gespeichert sind. Das lässt sich nicht rückgängig machen.",
+				"cancel": "Abbrechen",
+				"confirm": "Fortschritt löschen",
+				"done": "Fortschritt gelöscht."
+			}
+		}
+	}
+}

@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { CalendarClock } from "lucide-react";
 import { useTranslations } from "use-intl";
 import LevelSheet from "@/components/custom/app-shell/level-sheet";
@@ -11,6 +12,9 @@ interface IExamDateChipProps {
 	today: string;
 	passed: boolean;
 }
+
+const CHIP_CLASS =
+	"h-11 gap-2 rounded-full bg-[#ffb43c]/20 px-3.5 has-[>svg]:px-3.5 text-[0.85rem] font-semibold text-[#7a4600] hover:bg-[#ffb43c]/30 hover:text-[#7a4600] focus-visible:ring-ring/60 dark:text-[#ffd48a] dark:hover:bg-[#ffb43c]/30 dark:hover:text-[#ffd48a]";
 
 export default function ExamDateChip({
 	examDate,
@@ -37,13 +41,24 @@ export default function ExamDateChip({
 			: t("past", { date: formatStudyDay(examDate, locale) });
 	}
 
+	// The category sheet has no passed switch, so a chip about a past or passed exam goes to where it is.
+	const needsPassedSwitch =
+		passed || examDate === null || daysBetween(today, examDate) < 0;
+
+	if (needsPassedSwitch) {
+		return (
+			<Button asChild variant="ghost" className={CHIP_CLASS}>
+				<Link to="/postavke" hash="priprema">
+					<CalendarClock aria-hidden="true" />
+					{chipText()}
+				</Link>
+			</Button>
+		);
+	}
+
 	return (
 		<LevelSheet>
-			<Button
-				type="button"
-				variant="ghost"
-				className="h-11 gap-2 rounded-full bg-[#ffb43c]/20 px-3.5 has-[>svg]:px-3.5 text-[0.85rem] font-semibold text-[#7a4600] hover:bg-[#ffb43c]/30 hover:text-[#7a4600] focus-visible:ring-ring/60 dark:text-[#ffd48a] dark:hover:bg-[#ffb43c]/30 dark:hover:text-[#ffd48a]"
-			>
+			<Button type="button" variant="ghost" className={CHIP_CLASS}>
 				<CalendarClock aria-hidden="true" />
 				{chipText()}
 			</Button>
