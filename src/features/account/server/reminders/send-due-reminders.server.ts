@@ -1,6 +1,12 @@
-import { and, eq, inArray, isNull } from "drizzle-orm";
-import { pushSubscription, studyReminder, userProfile } from "@/db/schema";
+import { and, eq, inArray, isNull, notLike } from "drizzle-orm";
+import {
+	pushSubscription,
+	studyReminder,
+	user,
+	userProfile,
+} from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
+import { DELETED_EMAIL_DOMAIN } from "@/features/account/server/delete-account.server";
 import { dueReminderDay } from "@/features/account/server/reminders/due-reminders";
 import type {
 	IStoredSubscription,
@@ -57,8 +63,16 @@ async function findDueReminders(
 			lastSentOn: studyReminder.lastSentOn,
 		})
 		.from(studyReminder)
+		.innerJoin(user, eq(user.id, studyReminder.userId))
 		.leftJoin(userProfile, eq(userProfile.userId, studyReminder.userId))
-		.where(and(eq(studyReminder.enabled, true), isNull(userProfile.passedAt)));
+		.where(
+			and(
+				eq(studyReminder.enabled, true),
+				isNull(userProfile.passedAt),
+				// A save that raced an account deletion can leave a reminder behind; a deleted account never gets one.
+				notLike(user.email, `%${DELETED_EMAIL_DOMAIN}`),
+			),
+		);
 
 	const due: IDueReminder[] = [];
 

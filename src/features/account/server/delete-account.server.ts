@@ -13,7 +13,7 @@ import randomId from "@/lib/random-id";
 
 const DELETED_USER_NAME = "Obrisani korisnik"; // A name written to the database for a deleted account, not shown in the interface. i18n-ignore
 
-const DELETED_EMAIL_DOMAIN = "@deleted.invalid";
+export const DELETED_EMAIL_DOMAIN = "@deleted.invalid";
 
 // RFC 2606 reserves .invalid, so the placeholder can never receive mail; the random part keeps the unique email index happy.
 function deletedEmailPlaceholder(): string {
