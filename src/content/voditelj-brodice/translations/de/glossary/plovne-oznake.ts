@@ -39,7 +39,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Seezeichen",
 		aka: ["Schifffahrtszeichen", "Zeichen"],
 		definition:
-			"Ein Zeichen auf See (Tonne, Bake, Licht), das das Fahrwasser, eine Gefahr oder einen Orientierungspunkt zeigt. Es gibt sechs Arten: Lateral, Kardinal, Einzelgefahr, Sicherwasser, Sonder und neue Gefahr.",
+			"Ein Zeichen auf See (Tonne, Bake, Licht), das das Fahrwasser, eine Gefahr oder einen Orientierungspunkt zeigt. Es gibt sechs Arten: Lateral-, Kardinal-, Einzelgefahren-, Sicherwasser- und Sonderzeichen sowie neue Gefahr.",
 		lesson: "balisaza-i-iala",
 	},
 	{
@@ -166,12 +166,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "usamljena-opasnost",
 		area: "plovne-oznake",
-		term: "Einzelgefahr",
-		aka: [
-			"Einzelgefahrenzeichen",
-			"Einzelgefahrzeichen",
-			"zwei schwarze Kugeln",
-		],
+		term: "Einzelgefahrenzeichen",
+		aka: ["Einzelgefahr", "Einzelgefahrzeichen", "zwei schwarze Kugeln"],
 		definition:
 			"Ein Zeichen auf einer kleinen Gefahr, umgeben von befahrbarem Wasser: schwarz mit roten Bändern und zwei schwarzen Kugeln oben. Das Licht ist weiß Fl(2). Fahre nicht dicht daran vorbei.",
 		lesson: "ostale-oznake",
@@ -226,7 +222,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Lichteintrag",
 		aka: ["Eintrag"],
 		definition:
-			"Der Eintrag neben einem Licht auf der Karte. B C Bl(2) 8s 14m 12-9M heißt: weiß und rot, Blitze in Zweiergruppen, alle 8 s, 14 m hoch, Tragweite 12 und 9 Seemeilen.",
+			"Eine Folge aus Buchstaben und Zahlen neben einem Licht auf der Karte. B C Bl(2) 8s 14m 12-9M heißt: weiß und rot, Blitze in Zweiergruppen, alle 8 s, 14 m hoch, Tragweite 12 und 9 Seemeilen.",
 		lesson: "karakteristike-svjetla",
 	},
 	{
@@ -375,7 +371,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Racon",
 		aka: ["Radarantwortbake"],
 		definition:
-			"Eine Radarantwortbake auf einem Zeichen: Trifft ein Radarsignal sie, zeigt sie ein Morsezeichen auf dem Radarschirm. Auf einer neuen Gefahr kann sie den Buchstaben D senden.",
+			"Eine Radarantwortbake auf einem Zeichen: Trifft ein Radarsignal sie, erscheint auf dem Radarschirm ein Morsezeichen. Auf einer neuen Gefahr kann es der Buchstabe D sein.",
 		lesson: "ostale-oznake",
 	},
 	{

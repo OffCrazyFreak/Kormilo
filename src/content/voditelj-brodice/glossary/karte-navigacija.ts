@@ -74,7 +74,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "vrsta dna",
 		definition:
-			"Od čega je morsko dno, npr. mulj, pijesak ili kamen. Na karti je pišu slova uz dubine. Za sidrenje su najbolji mulj i pijesak, najlošiji kamen.",
+			"Od čega je morsko dno, npr. mulj, pijesak ili kamen. Na karti je označena slovima uz dubine. Za sidrenje su najbolji mulj i pijesak, najlošiji kamen.",
 		lesson: "pomorska-karta",
 	},
 	{
@@ -206,7 +206,7 @@ const terms: IGlossaryTerm[] = [
 		term: "tipka MOB",
 		aka: ["MOB"],
 		definition:
-			"Tipka na GPS-u kojom označiš poziciju gdje je osoba pala u more. Pritisneš je u manevru čovjek u moru, ako je uređaj imaš.",
+			"Tipka na GPS-u (ako je uređaj ima) kojom označiš poziciju gdje je osoba pala u more. Pritisneš je u manevru čovjek u moru.",
 		lesson: "covjek-u-moru",
 	},
 	{
@@ -222,7 +222,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "dva trokuta",
 		definition:
-			"Dva pribora za očitavanje kursa s karte: jedan pokriva crtu kursa, drugi klizi bez okretanja do središta ruže, gdje očitaš kut.",
+			"Dva pribora za očitavanje kursa s karte: jedan pokriva crtu kursa, drugi klizi bez okretanja dok rub ne prođe kroz središte ruže. Kut očitaš na rubu ruže.",
 		lesson: "kurs-i-azimut",
 	},
 	{
@@ -308,7 +308,7 @@ const terms: IGlossaryTerm[] = [
 		term: "pravilo 45° i 90°",
 		aka: ["pramčani kut 45° pa 90°"],
 		definition:
-			"Objekt je pod pramčanim kutom 45°, a poslije točno po boku (90°). Udaljenost od objekta tada je jednaka putu koji si prešao između ta dva opažanja.",
+			"Kad je objekt prvo pod pramčanim kutom 45°, a poslije točno po boku (90°), tada je udaljenost od njega jednaka putu koji si prešao između ta dva opažanja.",
 		lesson: "odredivanje-pozicije",
 	},
 	{
@@ -332,7 +332,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "varijacija",
 		definition:
-			"Pogreška kompasa koja dolazi od Zemlje: magnetski i pravi sjever nisu na istom mjestu. Iznos piše uz ružu na karti. Istok je plus, zapad minus.",
+			"Pogreška kompasa koja dolazi od Zemlje: magnetski i pravi sjever nisu na istom mjestu. Iznos piše uz ružu na karti. Istočna je plus, zapadna minus.",
 		lesson: "magnetski-kompas",
 	},
 	{
@@ -340,7 +340,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "devijacija",
 		definition:
-			"Pogreška kompasa koja dolazi od same brodice: motor, željezo, elektrika. Mijenja se s kursom. Istok je plus, zapad minus.",
+			"Pogreška kompasa koja dolazi od same brodice: motor, željezo, elektrika. Mijenja se s kursom. Istočna je plus, zapadna minus.",
 		lesson: "magnetski-kompas",
 	},
 	{
@@ -348,7 +348,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "tablica devijacije",
 		definition:
-			"Tablica koju ima svaka brodica, jer se devijacija mijenja s kursom. Mobitel ili željezo uz kompas stvaraju devijaciju koju tablica ne zna.",
+			"Tablica koja pokazuje devijaciju brodice na pojedinom kursu, jer se devijacija mijenja s kursom. Mobitel ili željezo uz kompas stvaraju devijaciju koju tablica ne zna.",
 		lesson: "magnetski-kompas",
 	},
 	{
@@ -422,7 +422,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "znak zabrane sidrenja",
 		definition:
-			"Na karti prekriženo sidro u isprekidanom području. Na obali isto znači bijela ploča s crnim sidrom naopako, tamo gdje kabel ili cjevovod ulazi u more.",
+			"Na karti prekriženo sidro u isprekidanom području. Na obali to isto znači bijela ploča s crnim sidrom naopako, tamo gdje kabel ili cjevovod ulazi u more.",
 		lesson: "znakovi-na-karti",
 	},
 	{

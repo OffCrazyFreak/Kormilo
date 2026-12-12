@@ -218,7 +218,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "scheda della luce",
 		definition:
-			"La scritta accanto a una luce sulla carta. B C Bl(2) 8s 14m 12-9M significa: bianco e rosso, lampi a gruppi di due, ogni 8 s, alto 14 m, portata 12 e 9 miglia.",
+			"Una serie di lettere e numeri accanto a una luce sulla carta. B C Bl(2) 8s 14m 12-9M significa: bianco e rosso, lampi a gruppi di due, ogni 8 s, alto 14 m, portata 12 e 9 miglia.",
 		lesson: "karakteristike-svjetla",
 	},
 	{
@@ -364,7 +364,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "racon",
 		definition:
-			"Un risponditore radar su un segnale: quando lo colpisce un segnale radar, mostra un segnale Morse sullo schermo del radar. Su un nuovo pericolo può inviare la lettera D.",
+			"Un risponditore radar su un segnale: quando lo colpisce un segnale radar, sullo schermo del radar compare un segnale Morse. Su un nuovo pericolo può essere la lettera D.",
 		lesson: "ostale-oznake",
 	},
 	{

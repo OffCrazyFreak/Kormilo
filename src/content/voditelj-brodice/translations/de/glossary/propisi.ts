@@ -13,7 +13,7 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "brodica",
 		area: "propisi",
-		term: "Boot (Rechtsklasse)",
+		term: "Boot im Rechtssinn",
 		definition:
 			"Seefahrzeug für höchstens 12 Fahrgäste. Der Rumpf ist länger als 2,5 m und höchstens 15 m lang, oder die Motoren haben zusammen mehr als 5 kW.",
 		lesson: "pojmovi",
@@ -23,7 +23,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "Yacht",
 		definition:
-			"Fahrzeug für Sport und Freizeit, länger als 15 m, auch wenn es vermietet wird. Neben der Besatzung darf es höchstens 12 Fahrgäste befördern.",
+			"Fahrzeug für Sport und Freizeit, länger als 15 m und für längere Aufenthalte auf See gedacht, auch wenn es vermietet wird. Neben der Besatzung darf es höchstens 12 Fahrgäste befördern.",
 		lesson: "pojmovi",
 	},
 	{
@@ -31,7 +31,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "Schiff",
 		definition:
-			"Fahrzeug, länger als 15 m oder für mehr als 12 Fahrgäste zugelassen. In den Vorschriften ist ein Schiff alles, was weder Boot noch Yacht ist.",
+			"Fahrzeug, länger als 15 m oder für mehr als 12 Fahrgäste zugelassen, zum Beispiel ein Fahrgast-, Fracht- oder Fischereischiff. In den Vorschriften sind Boot und Yacht keine Schiffe.",
 		lesson: "pojmovi",
 	},
 	{
@@ -98,7 +98,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Ruderboot",
 		aka: ["Fahrzeug unter Rudern"],
 		definition:
-			"Boot, das mit Riemen gerudert wird. Es führt Lichter wie ein Segelfahrzeug, ein kleines darf auch nur eine bereitgehaltene weiße Lampe zeigen.",
+			"Boot, das mit Riemen gerudert wird. Es darf die Lichter eines Segelfahrzeugs führen; tut es das nicht, muss es eine weiße Lampe bereithalten und rechtzeitig zeigen.",
 		lesson: "svjetla-jedrilica-i-vesla",
 	},
 	{
@@ -114,7 +114,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "Gleitfahrt",
 		definition:
-			"Fahren, bei dem sich das Boot hebt und über das Meer gleitet. Das ist nur weiter als 300 m vom Ufer entfernt erlaubt.",
+			"Fahren, bei dem sich das Boot hebt und über das Meer gleitet. Motorboote und Wassermotorräder dürfen das nur weiter als 300 m vom Ufer entfernt und dort, wo es nicht verboten ist.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{
@@ -238,8 +238,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "hrvatski-hidrografski-institut",
 		area: "propisi",
-		term: "Hydrographisches Institut der Republik Kroatien",
-		aka: ["HHI"],
+		term: "Kroatisches Hydrographisches Institut",
+		aka: ["HHI", "Hydrographisches Institut der Republik Kroatien"],
 		definition:
 			"Institut in Split, das die kroatischen Seekarten und die Handbücher für die Schifffahrt herausgibt.",
 		lesson: "pomorska-karta",
@@ -281,7 +281,7 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "pravilnik-o-brodicama-i-jahtama",
 		area: "propisi",
-		term: "Verordnung über Boote und Yachten",
+		term: "Verordnung über Boote und Yachten (alt)",
 		definition:
 			"Die alte Verordnung (NN 27/05 mit Änderungen). Der Teil über die Besatzung gilt weiter: Kategorien A, B und C sowie Prüfungsbedingungen und -programme.",
 		lesson: "propisi-i-nadleznost",
@@ -289,7 +289,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "pravilnik-o-brodicama-camcima-i-jahtama",
 		area: "propisi",
-		term: "Verordnung über Boote, kleine Fahrzeuge und Yachten",
+		term: "Verordnung über Boote und Yachten (2020)",
+		aka: ["Verordnung über Boote, kleine Fahrzeuge und Yachten"],
 		definition:
 			"Die gültige Verordnung (NN 13/20, geändert durch NN 52/20) für technische Regeln, Fahrtgebiete, Eintragung, Prüfungen und Ausrüstung. Gilt seit 01.02.2020.",
 		lesson: "propisi-i-nadleznost",
@@ -297,7 +298,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "pravilnik-o-sustavu-obiljezavanja-plovnih-putova",
 		area: "propisi",
-		term: "Verordnung über das System der Kennzeichnung von Wasserstraßen",
+		term: "Wasserstraßen-Kennzeichnungsverordnung",
+		aka: ["Verordnung über das System der Kennzeichnung von Wasserstraßen"],
 		definition:
 			"Verordnung (NN 39/20), die regelt, wie Wasserstraßen gekennzeichnet werden. Daraus stammt zum Beispiel die Kennzeichnung von Brücken.",
 		lesson: "lateralne-oznake",
@@ -436,7 +438,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "Erstprüfung",
 		definition:
-			"Prüfung vor der ersten Eintragung eines Boots, nach einem Umbau und nach einer Änderung des Zwecks. Das Hafenkapitanat stellt so fest, ob das Boot fahrtauglich ist.",
+			"Prüfung an Land, bevor ein Boot ins Register eingetragen wird. Das Hafenkapitanat stellt so fest, ob das Boot fahrtauglich ist.",
 		lesson: "pregledi",
 	},
 	{
@@ -444,7 +446,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "regelmäßige Prüfung",
 		definition:
-			"Prüfung in festen Abständen. Bis 20 Jahre Alter: gewerbliche und öffentliche Boote alle 2 Jahre, größere private mit z. B. Toilette oder Gasherd alle 5.",
+			"Prüfung in festen Abständen. Bis 20 Jahre Alter: gewerbliche und öffentliche Boote alle 2 Jahre, private über 7 m oder über 15 kW mit z. B. Toilette oder Gasherd alle 5.",
 		lesson: "pregledi",
 	},
 	{

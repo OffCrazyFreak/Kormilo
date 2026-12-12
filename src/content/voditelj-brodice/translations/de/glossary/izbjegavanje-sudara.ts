@@ -72,7 +72,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Verkehrstrennungsgebiet",
 		aka: ["VTG"],
 		definition:
-			"Verkehrsspuren für große Schiffe, wie Autobahnen. Du fährst in Richtung der Spur und quert sie mit einem Kurs möglichst im rechten Winkel. Fahrzeuge unter 20 m und Segelfahrzeuge dürfen Schiffe nicht behindern.",
+			"Verkehrsspuren für große Schiffe, wie Autobahnen. Du fährst in Richtung der Spur und querst sie mit einem Kurs möglichst im rechten Winkel. Fahrzeuge unter 20 m und Segelfahrzeuge dürfen Schiffe nicht behindern.",
 		lesson: "uski-kanali-i-luke",
 	},
 	{
@@ -113,7 +113,7 @@ const terms: IGlossaryTerm[] = [
 		term: "ausweichpflichtiges Fahrzeug",
 		aka: ["Ausweichpflichtiger"],
 		definition:
-			"Das Fahrzeug, das einen Zusammenstoß vermeiden muss. Es handelt früh und deutlich, dreht nach Steuerbord und fährt hinter dem Heck des anderen vorbei, nie vor dessen Bug.",
+			"Das Fahrzeug, das einen Zusammenstoß vermeiden muss. Es handelt früh und deutlich und kreuzt nicht vor dem Bug des anderen; beim Kreuzen dreht es nach Steuerbord und fährt hinter dem Heck vorbei.",
 		lesson: "krizanje-kurseva",
 	},
 	{
@@ -170,7 +170,7 @@ const terms: IGlossaryTerm[] = [
 		area: "izbjegavanje-sudara",
 		term: "Radarkontakt",
 		definition:
-			"Ein Fahrzeug, das du bei Nebel nur auf dem Radar siehst. Vorlicher als querab dreh nicht nach Backbord, außer du überholst; querab oder achterlicher dreh nicht auf es zu.",
+			"Ein Fahrzeug, das du bei Nebel nur auf dem Radar siehst. Liegt es vorlicher als querab, dreh nicht nach Backbord (außer du überholst es); liegt es querab oder achterlicher, dreh nicht auf es zu.",
 		lesson: "plovidba-u-smanjenoj-vidljivosti",
 	},
 	{

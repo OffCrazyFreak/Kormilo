@@ -121,14 +121,14 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "Einspritzdüse",
 		definition:
-			"Das Teil des Diesels, durch das die Pumpe den Kraftstoff als feinen Nebel in den Zylinder einspritzt. Sie ersetzt die Zündkerze, die ein Diesel nicht hat.",
+			"Das Teil des Diesels, durch das die Pumpe den Kraftstoff als feinen Nebel in den Zylinder einspritzt. Ein Diesel hat keine Zündkerze, der Kraftstoff entzündet sich in der heißen Luft von selbst.",
 		lesson: "vrste-motora-i-taktovi",
 	},
 	{
 		id: "karter",
 		area: "motoristika",
-		term: "Kurbelgehäuse",
-		aka: ["Ölwanne"],
+		term: "Ölwanne",
+		aka: ["Kurbelgehäuse"],
 		definition:
 			"Der Raum am Boden eines Viertaktmotors, in dem das Öl steht und von der Ölpumpe durch Kanäle gedrückt wird. Den Ölstand prüfst du mit dem Ölmessstab.",
 		lesson: "podmazivanje-i-hladenje",
@@ -196,7 +196,7 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "Seewassereinlass",
 		definition:
-			"Die Öffnung im Rumpf, durch die Seewasser zur Kühlung eintritt. Verstopfen sie eine Tüte oder Algen, steigt die Temperatur und der Kontrollstrahl verschwindet.",
+			"Die Öffnung im Rumpf, durch die Seewasser zur Kühlung eintritt. Wird sie von einer Tüte oder Algen verstopft, steigt die Temperatur und der Kontrollstrahl bleibt aus.",
 		lesson: "podmazivanje-i-hladenje",
 	},
 	{
@@ -331,7 +331,7 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "Dekompressionshebel",
 		definition:
-			"Der Hebel an einem kleinen Diesel, der das Durchdrehen des Motors von Hand beim Start erleichtert. Er wird zusammen mit dem Schwungrad benutzt.",
+			"Der Hebel an einem kleinen Diesel, der die Kompression im Zylinder verringert, damit sich der Motor beim Start leichter von Hand durchdrehen lässt. Er wird zusammen mit dem Schwungrad benutzt.",
 		lesson: "priprema-upucivanje-i-nadzor",
 	},
 	{
@@ -366,7 +366,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Gebläse",
 		aka: ["Lüfter"],
 		definition:
-			"Der Lüfter, mit dem du vor dem Start eines Benzinmotors in einem geschlossenen Raum die Benzindämpfe ablüftest. Bei der Luftkühlung kühlt ein Lüfter den Motor.",
+			"Der Lüfter, mit dem du vor dem Start eines Benzinmotors in einem geschlossenen Raum die Benzindämpfe hinausbläst. Bei der Luftkühlung kühlt ein Lüfter den Motor.",
 		lesson: "priprema-upucivanje-i-nadzor",
 	},
 	{
@@ -375,7 +375,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Benzindämpfe",
 		aka: ["Kraftstoffdämpfe"],
 		definition:
-			"Benzindämpfe sind schwerer als Luft, sammeln sich am Boden, und ein Funke kann sie entzünden. Darum lüftest du vor dem Start eines Benzinmotors in einem geschlossenen Raum zuerst ab.",
+			"Benzindämpfe sind schwerer als Luft, sammeln sich am Boden, und ein Funke kann sie entzünden. Darum lüftest du vor dem Start eines Benzinmotors den geschlossenen Raum zuerst.",
 		lesson: "priprema-upucivanje-i-nadzor",
 	},
 	{

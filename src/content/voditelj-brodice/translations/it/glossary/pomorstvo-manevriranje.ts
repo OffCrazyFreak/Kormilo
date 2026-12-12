@@ -14,7 +14,7 @@ const terms: IGlossaryTerm[] = [
 		id: "desni-bok",
 		area: "pomorstvo-manevriranje",
 		term: "dritta",
-		aka: ["lato dritto"],
+		aka: ["lato di dritta", "lato destro"],
 		definition:
 			"Il lato destro della barca guardando verso prua. Su questo lato c'è il fanale laterale verde.",
 		lesson: "vrste-i-sektori-svjetala",
@@ -50,7 +50,7 @@ const terms: IGlossaryTerm[] = [
 		area: "pomorstvo-manevriranje",
 		term: "traverso",
 		definition:
-			"Una linea immaginaria perpendicolare all'asse longitudinale dell'unità, esattamente di lato. I fanali laterali si vedono fino a poco a poppavia di essa, e si sorpassa da più di 22,5° a poppavia.",
+			"Una linea immaginaria perpendicolare all'asse longitudinale dell'unità, esattamente di lato. I fanali laterali illuminano fino a 22,5° a poppavia di essa, e si sorpassa da più di 22,5° a poppavia.",
 		lesson: "vrste-i-sektori-svjetala",
 	},
 	{
@@ -494,7 +494,6 @@ const terms: IGlossaryTerm[] = [
 		id: "cik-cak",
 		area: "pomorstvo-manevriranje",
 		term: "zigzag",
-		aka: ["a zigzag"],
 		definition:
 			"Navigare su rotte oblique alternate invece che dritto. La usi quando l'ingresso del porto è di traverso alle onde, così le prendi sempre di sbieco.",
 		lesson: "plovidba-po-nevremenu",

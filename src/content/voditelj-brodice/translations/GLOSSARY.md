@@ -149,7 +149,7 @@ Counts are approximate word-form counts across lessons, questions and study card
 | brodica | boat (Croatian legal class: 2.5 to 15 m, or more than 5 kW) | Boot (Sportboot) | yes | medium | M "boats and yachts"; Pravilnik definition from APP lesson |
 | jahta | yacht (over 15 m, sport and leisure, max 12 passengers) | Yacht | yes | high | M "yacht" |
 | brod | ship (over 15 m or more than 12 passengers) | Schiff | yes | medium | APP lesson "Brod, jahta, brodica" |
-| čamac | small craft (shorter than 2.5 m) | kleines Boot (Beiboot) | yes | low | APP; Pravilnik title "brodicama, čamcima i jahtama"; no official English or German found |
+| čamac | small inland craft (over 2.5 m and up to 20 m, or over 5 kW) | Binnenboot | yes | low | Pravilnik NN 13/20, čl. 4(1) t. 9: only for inland waters; no official English or German found |
 | brodica za osobne potrebe | boat for personal use (pleasure boat) | Boot für den persönlichen Gebrauch (Sportboot) | yes | medium | APP; Pravilnik class |
 | brodica za gospodarske namjene | commercial boat | Boot für gewerbliche Zwecke | yes | medium | APP; Pravilnik class |
 | brodica za javne namjene | public-service boat | Boot für öffentliche Zwecke | yes | low | APP; Pravilnik class, no outside check |

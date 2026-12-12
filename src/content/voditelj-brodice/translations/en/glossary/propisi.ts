@@ -23,7 +23,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "yacht",
 		definition:
-			"Vessel for sport and leisure longer than 15 m, also when it is chartered. Apart from the crew it may carry at most 12 passengers.",
+			"Vessel for sport and leisure longer than 15 m and meant for longer stays at sea, also when it is chartered. Apart from the crew it may carry at most 12 passengers.",
 		lesson: "pojmovi",
 	},
 	{
@@ -31,7 +31,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "ship",
 		definition:
-			"Vessel longer than 15 m or allowed to carry more than 12 passengers. In the rules a ship is everything that is neither a boat nor a yacht.",
+			"Vessel longer than 15 m or allowed to carry more than 12 passengers, for example a passenger, cargo or fishing ship. In the rules a boat and a yacht are not ships.",
 		lesson: "pojmovi",
 	},
 	{
@@ -99,7 +99,7 @@ const terms: IGlossaryTerm[] = [
 		term: "rowing boat",
 		aka: ["vessel under oars"],
 		definition:
-			"Boat moved by oars. It carries lights like a sailing vessel, and a small one may carry just a white torch kept ready to show.",
+			"Boat moved by oars. It may show the lights of a sailing vessel; if it does not, it must have a white torch or lantern ready to show in good time.",
 		lesson: "svjetla-jedrilica-i-vesla",
 	},
 	{
@@ -115,7 +115,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "planing",
 		definition:
-			"Running with the boat lifted so that it skims over the sea. It is allowed only more than 300 m from the shore.",
+			"Running with the boat lifted so that it skims over the sea. Motor boats and jet skis may do it only more than 300 m from the shore and where it is not banned.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{
@@ -239,8 +239,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "hrvatski-hidrografski-institut",
 		area: "propisi",
-		term: "Hydrographic Institute of the Republic of Croatia",
-		aka: ["HHI"],
+		term: "Croatian Hydrographic Institute",
+		aka: ["HHI", "Hydrographic Institute of the Republic of Croatia"],
 		definition:
 			"Institute in Split that publishes the Croatian nautical charts and the handbooks for navigation.",
 		lesson: "pomorska-karta",
@@ -283,7 +283,7 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "pravilnik-o-brodicama-i-jahtama",
 		area: "propisi",
-		term: "Ordinance on Boats and Yachts",
+		term: "Ordinance on Boats and Yachts (old)",
 		definition:
 			"The old ordinance (NN 27/05 and amendments). The part on the crew still applies: categories A, B and C, and the exam requirements and syllabus.",
 		lesson: "propisi-i-nadleznost",
@@ -299,7 +299,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "pravilnik-o-sustavu-obiljezavanja-plovnih-putova",
 		area: "propisi",
-		term: "Ordinance on the System of Marking Navigable Waterways",
+		term: "Waterway Marking Ordinance",
+		aka: ["Ordinance on the System of Marking Navigable Waterways"],
 		definition:
 			"Ordinance (NN 39/20) that sets how navigable waterways are marked. For example, the marking of bridges comes from it.",
 		lesson: "lateralne-oznake",
@@ -439,7 +440,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "initial survey",
 		definition:
-			"Survey before a boat's first registration, after a rebuild and after a change of purpose. The harbour master's office uses it to check that the boat is fit to sail.",
+			"Survey on dry land before a boat is entered in the register. The harbour master's office uses it to check that the boat is fit to sail.",
 		lesson: "pregledi",
 	},
 	{
@@ -447,7 +448,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "regular survey",
 		definition:
-			"Survey at set intervals. Up to 20 years of age: commercial and public boats every 2 years, larger personal boats with e.g. a toilet or gas cooker every 5.",
+			"Survey at set intervals. Up to 20 years of age: commercial and public boats every 2 years, personal boats over 7 m or over 15 kW with e.g. a toilet or gas cooker every 5.",
 		lesson: "pregledi",
 	},
 	{

@@ -16,7 +16,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Rettungsweste",
 		aka: ["Schwimmweste"],
 		definition:
-			"Ein persönliches Rettungsmittel, das dich über Wasser hält. Sie muss zugelassen sein und zu deiner Größe passen, in den Fahrtgebieten II und I hat sie Pfeife und Licht.",
+			"Ein persönliches Rettungsmittel, das dich über Wasser hält. Sie muss zugelassen sein und zu deiner Größe passen, in den Fahrtgebieten II und I muss sie Pfeife und Licht haben.",
 		lesson: "sredstva-za-spasavanje",
 	},
 	{
@@ -43,7 +43,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Überlebensanzug",
 		aka: ["Rettungsanzug"],
 		definition:
-			"Ein persönliches Rettungsmittel, wie Rettungsweste, Rettungsring und Wärmeschutzmittel. Er hilft dir im Meer zu überleben, wo der Körper viel schneller auskühlt als an der Luft.",
+			"Ein persönliches Rettungsmittel, das dir hilft, im Meer zu überleben, wo der Körper viel schneller auskühlt als an der Luft.",
 		lesson: "sredstva-za-spasavanje",
 	},
 	{
@@ -151,7 +151,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Feuerlöscher",
 		aka: ["Löschgerät"],
 		definition:
-			"Ein tragbares Gerät zum Löschen eines Feuers; greif zuerst danach. Auf ihm steht, für welche Brandarten er gedacht ist und bis wann er gilt; ist das Datum abgelaufen, zur Wartung bringen.",
+			"Ein tragbares Gerät zum Löschen eines Feuers; greif zuerst danach. Auf ihm steht, für welche Brandarten er gedacht ist und bis wann er gilt; ist das Datum abgelaufen, bring ihn zur Wartung.",
 		lesson: "pozar",
 	},
 	{
@@ -241,7 +241,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Hitzschlag",
 		aka: ["Sonnenstich"],
 		definition:
-			"Eine gefährliche Überhitzung des Körpers in der Hitze. Bring die Person in den Schatten, kühle sie mit nassen Handtüchern oder Meerwasser und gib ihr zu trinken; bei Verwirrtheit sofort Hilfe rufen.",
+			"Gefährliche Überhitzung des Körpers. Bring die Person in den Schatten, kühle sie mit nassen Handtüchern oder Meerwasser, gib ihr zu trinken, wenn sie bei Bewusstsein ist; bei Verwirrtheit sofort Hilfe rufen.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{
@@ -284,9 +284,9 @@ const terms: IGlossaryTerm[] = [
 		id: "izljev-ulja",
 		area: "sigurnost-prva-pomoc",
 		term: "Ölaustritt",
-		aka: ["Ölunfall", "Meeresverschmutzung"],
+		aka: ["Ölunfall"],
 		definition:
-			"Öl oder Kraftstoff, das ins Meer gelangt. Stopp die Quelle, grenz den Ölfilm ein, nimm ihn mit Ölbindemittel auf und melde ihn sofort dem Hafenkapitanat oder ruf 195 an.",
+			"Öl oder Kraftstoff, das ins Meer gelangt. Stoppe die Quelle, grenze den Ölfilm ein, nimm ihn mit Ölbindemittel auf und melde ihn sofort dem Hafenkapitanat oder ruf 195 an.",
 		lesson: "zastita-mora",
 	},
 	{

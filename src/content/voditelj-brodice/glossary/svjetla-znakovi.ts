@@ -108,7 +108,7 @@ const terms: IGlossaryTerm[] = [
 		term: "ribarsko plovilo",
 		aka: ["ribar"],
 		definition:
-			"Plovilo koje upravo lovi ribu. Noću ima crveno iznad bijelog kružnog svjetla, a danju dva stošca spojena vrhovima. Jedrilica i motorno plovilo mu se uklanjaju.",
+			"Plovilo koje upravo lovi ribu. Noću ima crveno iznad bijelog kružnog svjetla (koćar zeleno iznad bijelog), danju dva stošca spojena vrhovima. Motorno plovilo i jedrilica mu se uklanjaju.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -133,7 +133,7 @@ const terms: IGlossaryTerm[] = [
 		term: "plovilo nesposobno za manevar",
 		aka: ["nesposobno za manevar"],
 		definition:
-			"Plovilo koje se ne može maknuti s puta. Noću ima dva crvena kružna svjetla u okomici, a danju dvije kugle. U magli daje jedan dugi i dva kratka signala.",
+			"Plovilo koje zbog kvara ili druge izvanredne okolnosti ne može manevrirati ni se maknuti s puta. Noću ima dva crvena kružna svjetla u okomici, a danju dvije kugle. U magli daje dugi i dva kratka.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -151,7 +151,7 @@ const terms: IGlossaryTerm[] = [
 		term: "plovilo ograničeno gazom",
 		aka: ["ograničeno gazom"],
 		definition:
-			"Plovilo kojem veliki gaz (dubina do koje je uronjeno) ograničava skretanje. Noću ima tri crvena kružna svjetla, a danju valjak. Ne smiješ ga ometati.",
+			"Plovilo kojem veliki gaz (dubina trupa pod vodom) ograničava skretanje. Noću ima tri crvena kružna svjetla, a danju valjak. Ne smiješ ga ometati.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -185,7 +185,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "plovilo s roniocima",
 		definition:
-			"Plovilo zauzeto ronilačkim radovima. Pokazuje zastavu A visoku najmanje 1 m, a i plovilo kraće od 12 m mora pokazati da ga treba zaobići.",
+			"Plovilo zauzeto ronilačkim radovima. Pokazuje krutu zastavu A visoku najmanje 1 m, a to mora i ako je kraće od 12 m.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -194,7 +194,7 @@ const terms: IGlossaryTerm[] = [
 		term: "zastava A",
 		aka: ["ronilačka zastavica"],
 		definition:
-			"Signalna zastava kojom brod zauzet ronilačkim radovima pokazuje da su ronioci u vodi. Od zastave A ili ronilačke oznake drži najmanje 50 m.",
+			"Bijelo-plava signalna zastava kojom plovilo zauzeto ronilačkim radovima pokazuje da su ronioci u vodi. Od zastave A ili druge ronilačke oznake drži najmanje 50 m.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{
@@ -244,7 +244,7 @@ const terms: IGlossaryTerm[] = [
 		term: "dvostruki stožac",
 		aka: ["dvostruki stožac spojen bazama"],
 		definition:
-			"Dva stošca spojena bazama, crni dnevni znak. Plovilo ograničeno u manevriranju ima ga između dvije kugle; tegljač i tegalj dulji od 200 m također.",
+			"Dva stošca spojena bazama, crni dnevni znak. Plovilo ograničeno u manevriranju ima ga između dvije kugle, a tegljač i tegalj kad je tegalj dulji od 200 m.",
 		lesson: "dnevni-znakovi",
 	},
 	{
@@ -308,7 +308,7 @@ const terms: IGlossaryTerm[] = [
 		id: "brodska-zvizdaljka",
 		area: "svjetla-znakovi",
 		term: "brodska zviždaljka",
-		aka: ["zviždaljka", "sirena"],
+		aka: ["sirena"],
 		definition:
 			"Uređaj kojim plovilo daje zvučne signale. Plovilo od 12 m i dulje mora je imati, od 20 m i zvono, a od 100 m i gong.",
 		lesson: "zvucni-signali-u-magli",
@@ -335,7 +335,7 @@ const terms: IGlossaryTerm[] = [
 		term: "jedan kratki signal",
 		aka: ["1 kratki"],
 		definition:
-			"Znači: mijenjam kurs udesno. Plovila ga daju sirenom ili zviždaljkom kad se vide.",
+			"Znači: mijenjam kurs udesno. Motorno plovilo ga daje sirenom ili zviždaljkom kad se plovila vide.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -344,7 +344,7 @@ const terms: IGlossaryTerm[] = [
 		term: "dva kratka signala",
 		aka: ["2 kratka"],
 		definition:
-			"Znače: mijenjam kurs ulijevo. Plovila ih daju sirenom ili zviždaljkom kad se vide.",
+			"Znače: mijenjam kurs ulijevo. Motorno plovilo ih daje sirenom ili zviždaljkom kad se plovila vide.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -353,7 +353,7 @@ const terms: IGlossaryTerm[] = [
 		term: "tri kratka signala",
 		aka: ["3 kratka"],
 		definition:
-			"Znače: vozim krmom. Plovila ih daju sirenom ili zviždaljkom kad se vide.",
+			"Znače: vozim krmom. Motorno plovilo ih daje sirenom ili zviždaljkom kad se plovila vide.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -362,7 +362,7 @@ const terms: IGlossaryTerm[] = [
 		term: "pet kratkih signala",
 		aka: ["5 kratkih", "pet kratkih i brzih"],
 		definition:
-			"Upozorenje: ne razumijem tvoju namjeru, pazi. Daješ ih i plovilu koje bi se moralo ukloniti, a ne reagira.",
+			"Upozorenje (pet ili više brzih zvukova): ne razumijem tvoju namjeru, pazi. Daješ ih i kad se plovilo koje se mora ukloniti ne uklanja.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -371,7 +371,7 @@ const terms: IGlossaryTerm[] = [
 		term: "jedan dugi signal pred zavojem",
 		aka: ["1 dugi"],
 		definition:
-			"Signal plovila koje dolazi iza zavoja ili rta iza kojeg se ne vidi. Plovilo s druge strane odgovara također jednim dugim signalom.",
+			"Signal koji daješ kad se približavaš zavoju ili rtu iza kojih ne vidiš druga plovila. Plovilo s druge strane odgovara također jednim dugim signalom.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -477,8 +477,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "crvena-padobranska-raketa",
 		area: "svjetla-znakovi",
-		term: "crvena padobranska raketa",
-		aka: ["crvena raketa"],
+		term: "crvena raketa s padobranom",
+		aka: ["crvena padobranska raketa", "crvena raketa"],
 		definition:
 			"Signal pogibelji: raketa koja se diže visoko i na padobranu polako pada, svijetleći crveno.",
 		lesson: "signali-pogibelji",
@@ -514,7 +514,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "kvadratna zastava s kuglom",
 		definition:
-			"Signal pogibelji iz međunarodnih pravila: četvrtasta zastava s kuglom iznad ili ispod nje.",
+			"Signal pogibelji iz COLREG-a: četvrtasta zastava, a iznad ili ispod nje kugla ili nešto što liči na kuglu.",
 	},
 	{
 		id: "vatra-na-brodici",

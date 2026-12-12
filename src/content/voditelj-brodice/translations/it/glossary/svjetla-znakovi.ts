@@ -106,7 +106,7 @@ const terms: IGlossaryTerm[] = [
 		term: "unità intenta alla pesca",
 		aka: ["peschereccio"],
 		definition:
-			"Unità che sta pescando in quel momento. Di notte mostra rosso sopra bianco con fanali visibili in ogni direzione, di giorno due coni uniti per i vertici. Le cedono il passo barche a vela e a motore.",
+			"Unità che sta pescando. Di notte mostra rosso sopra bianco, fanali visibili in ogni direzione (a strascico verde sopra bianco), di giorno due coni uniti per i vertici. Le cedono il passo unità a motore e a vela.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -132,7 +132,7 @@ const terms: IGlossaryTerm[] = [
 		term: "unità che non può governare",
 		aka: ["NUC"],
 		definition:
-			"Unità che non riesce a togliersi di mezzo. Di notte mostra due fanali rossi in colonna, di giorno due palloni. Con la nebbia dà un suono prolungato e due brevi.",
+			"Unità che per un guasto o un caso eccezionale non può manovrare né togliersi di mezzo. Di notte mostra due fanali rossi in colonna, di giorno due palloni. Con la nebbia dà un suono prolungato e due brevi.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -146,7 +146,7 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "plovilo-ograniceno-gazom",
 		area: "svjetla-znakovi",
-		term: "unità condizionata dalla propria immersione",
+		term: "unità condizionata dalla sua immersione",
 		definition:
 			"Unità il cui forte pescaggio (quanto affonda nell'acqua) limita la manovra. Di notte mostra tre fanali rossi in colonna, di giorno un cilindro. Non devi intralciarla.",
 		lesson: "svjetla-posebnih-plovila",
@@ -180,7 +180,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "unità impegnata in operazioni subacquee",
 		definition:
-			"Unità impegnata in lavori con subacquei. Issa una bandiera A rigida alta almeno 1 m e, anche sotto i 12 m, deve mostrare che gli altri devono passarle al largo.",
+			"Unità impegnata in lavori subacquei. Issa una bandiera A rigida alta almeno 1 m, e deve farlo anche se è lunga meno di 12 m.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -189,7 +189,7 @@ const terms: IGlossaryTerm[] = [
 		term: "bandiera A",
 		aka: ["bandiera subacquei"],
 		definition:
-			"Bandiera di segnalazione che indica subacquei in acqua. La issa l'unità impegnata in lavori subacquei. Resta ad almeno 50 m dalla bandiera A o da una boa di segnalazione subacquea.",
+			"Bandiera di segnalazione bianca e blu che indica persone in immersione. La issa l'unità impegnata in lavori subacquei. Resta ad almeno 50 m dalla bandiera A o da una boa di segnalazione subacquea.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{
@@ -205,7 +205,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "boa di segnalazione subacquea",
 		definition:
-			"Segnale in superficie, largo almeno 30 cm, che indica dov'è un subacqueo. Quando lo vedi, rallenta e passa al largo in un ampio arco, ad almeno 50 m.",
+			"Segnale in superficie, largo almeno 30 cm, che indica dove si trova chi si immerge. Quando lo vedi, rallenta e passa al largo in un ampio arco, ad almeno 50 m.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{
@@ -213,7 +213,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "pallone",
 		definition:
-			"Segnale diurno nero e rotondo. Uno indica all'ancora, due unità che non può governare, tre incagliata; anche l'unità che dragga mine ne mostra tre.",
+			"Segnale diurno nero e rotondo. Uno indica all'ancora, due unità che non può governare, tre incagliata; anche l'unità impegnata nel dragaggio di mine ne mostra tre.",
 		lesson: "dnevni-znakovi",
 	},
 	{
@@ -238,7 +238,7 @@ const terms: IGlossaryTerm[] = [
 		term: "segnale biconico",
 		aka: ["doppio cono"],
 		definition:
-			"Segnale diurno nero con due coni uniti per le basi. L'unità con manovrabilità limitata lo mostra tra due palloni; anche rimorchiatore e rimorchio oltre i 200 m.",
+			"Segnale diurno nero con due coni uniti per le basi. L'unità con manovrabilità limitata lo mostra tra due palloni; rimorchiatore e rimorchio lo mostrano quando il traino supera i 200 m.",
 		lesson: "dnevni-znakovi",
 	},
 	{
@@ -329,7 +329,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "un suono breve",
 		definition:
-			"Significa «sto accostando a dritta». Le unità lo danno quando si vedono.",
+			"Significa «sto accostando a dritta». Lo dà un'unità a motore quando le unità si vedono.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -337,7 +337,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "due suoni brevi",
 		definition:
-			"Significano «sto accostando a sinistra». Le unità li danno quando si vedono.",
+			"Significano «sto accostando a sinistra». Li dà un'unità a motore quando le unità si vedono.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -345,7 +345,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "tre suoni brevi",
 		definition:
-			"Significano «vado indietro con le macchine». Le unità li danno quando si vedono.",
+			"Significano «vado indietro con le macchine». Li dà un'unità a motore quando le unità si vedono.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -354,7 +354,7 @@ const terms: IGlossaryTerm[] = [
 		term: "cinque suoni brevi",
 		aka: ["5 suoni brevi"],
 		definition:
-			"Avvertimento: «non capisco le tue intenzioni, attenzione». Li dai anche a un'unità che dovrebbe dare strada e non reagisce.",
+			"Avvertimento (cinque o più suoni brevi e rapidi): «non capisco le tue intenzioni, attenzione». Li dai anche quando un'unità che deve dare strada non lo fa.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -363,7 +363,7 @@ const terms: IGlossaryTerm[] = [
 		term: "un suono prolungato prima di una curva",
 		aka: ["1 suono prolungato"],
 		definition:
-			"Segnale di un'unità che arriva da una curva o da un promontorio oltre cui non si vede. Un'unità dall'altra parte risponde con un suono prolungato.",
+			"Segnale che dai quando ti avvicini a una curva o a un promontorio oltre cui non vedi le altre unità. Un'unità dall'altra parte risponde con un suono prolungato.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -505,7 +505,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "bandiera quadrangolare con pallone",
 		definition:
-			"Segnale di pericolo delle regole internazionali: una bandiera quadrata con un pallone sopra o sotto.",
+			"Segnale di pericolo del COLREG: una bandiera quadrata con sopra o sotto un pallone o qualcosa che lo ricorda.",
 	},
 	{
 		id: "vatra-na-brodici",

@@ -23,7 +23,7 @@ const terms: IGlossaryTerm[] = [
 		term: "petrol engine",
 		aka: ["Otto engine"],
 		definition:
-			"An engine that ignites a mixture of air and fuel with a spark from the spark plug near top dead centre. A carburettor or injection mixes the mixture.",
+			"An engine that ignites a mixture of air and fuel with a spark from the spark plug near top dead centre. A carburettor or fuel injection prepares the mixture.",
 		lesson: "vrste-motora-i-taktovi",
 	},
 	{
@@ -40,7 +40,7 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "four-stroke engine",
 		definition:
-			"An engine that completes its cycle in four strokes: intake, compression, expansion and exhaust. The shaft turns twice in the process, and the engine has valves.",
+			"An engine that completes its cycle in four strokes: intake, compression, expansion and exhaust. The crankshaft turns twice in the process, and the engine has valves.",
 		lesson: "vrste-motora-i-taktovi",
 	},
 	{
@@ -123,7 +123,7 @@ const terms: IGlossaryTerm[] = [
 		term: "injector nozzle",
 		aka: ["injector"],
 		definition:
-			"The part of a diesel through which the pump injects fuel into the cylinder as a fine mist. It takes the place of the spark plug, which a diesel does not have.",
+			"The part of a diesel through which the pump injects fuel into the cylinder as a fine mist. A diesel has no spark plug: the fuel ignites by itself in the hot air.",
 		lesson: "vrste-motora-i-taktovi",
 	},
 	{
@@ -332,7 +332,7 @@ const terms: IGlossaryTerm[] = [
 		term: "decompression lever",
 		aka: ["decompressor"],
 		definition:
-			"The lever on a small diesel that makes it easier to turn the engine by hand when starting. It is used together with the flywheel.",
+			"The lever on a small diesel that reduces the compression in the cylinder, so the engine turns more easily by hand when starting. It is used together with the flywheel.",
 		lesson: "priprema-upucivanje-i-nadzor",
 	},
 	{
@@ -368,7 +368,7 @@ const terms: IGlossaryTerm[] = [
 		term: "blower",
 		aka: ["fan"],
 		definition:
-			"The fan with which you ventilate petrol vapour before starting a petrol engine in an enclosed space. With air cooling, a fan cools the engine.",
+			"The fan with which you blow petrol vapour out of an enclosed space before starting a petrol engine. With air cooling, a fan cools the engine.",
 		lesson: "priprema-upucivanje-i-nadzor",
 	},
 	{

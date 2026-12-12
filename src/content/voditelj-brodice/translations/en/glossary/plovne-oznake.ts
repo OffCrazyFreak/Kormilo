@@ -220,7 +220,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "light entry",
 		definition:
-			"The entry beside a light on the chart. B C Bl(2) 8s 14m 12-9M means: white and red, flashes in groups of two, every 8 s, 14 m high, range 12 and 9 miles.",
+			"A string of letters and numbers beside a light on the chart. B C Bl(2) 8s 14m 12-9M means: white and red, flashes in groups of two, every 8 s, 14 m high, range 12 and 9 miles.",
 		lesson: "karakteristike-svjetla",
 	},
 	{
@@ -369,7 +369,7 @@ const terms: IGlossaryTerm[] = [
 		term: "racon",
 		aka: ["radar beacon"],
 		definition:
-			"A radar transponder on a mark: when a radar signal hits it, it shows a Morse signal on the radar screen. On a new danger it can send the letter D.",
+			"A radar transponder on a mark: when a radar signal hits it, a Morse signal appears on the radar screen. On a new danger it can be the letter D.",
 		lesson: "ostale-oznake",
 	},
 	{

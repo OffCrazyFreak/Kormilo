@@ -13,9 +13,9 @@ const terms: IGlossaryTerm[] = [
 		id: "prsluk-za-spasavanje",
 		area: "sigurnost-prva-pomoc",
 		term: "giubbotto di salvataggio",
-		aka: ["giubbotto", "salvagente"],
+		aka: ["giubbotto"],
 		definition:
-			"Mezzo di salvataggio personale che ti tiene a galla. Deve essere di tipo approvato e della misura giusta; nelle aree II e I ha un fischietto e una luce.",
+			"Mezzo di salvataggio personale che ti tiene a galla. Deve essere di tipo approvato e della misura giusta; nelle aree II e I deve avere un fischietto e una luce.",
 		lesson: "sredstva-za-spasavanje",
 	},
 	{
@@ -42,7 +42,7 @@ const terms: IGlossaryTerm[] = [
 		term: "tuta di sopravvivenza",
 		aka: ["tuta di salvataggio"],
 		definition:
-			"Mezzo di salvataggio personale, come giubbotto, salvagente e mezzi di protezione termica. Ti aiuta a sopravvivere in mare, dove il corpo si raffredda molto più in fretta che all'aria.",
+			"Mezzo di salvataggio personale che ti aiuta a sopravvivere in mare, dove il corpo si raffredda molto più in fretta che all'aria.",
 		lesson: "sredstva-za-spasavanje",
 	},
 	{
@@ -85,7 +85,7 @@ const terms: IGlossaryTerm[] = [
 		id: "pogibelj",
 		area: "sigurnost-prva-pomoc",
 		term: "pericolo grave e imminente",
-		aka: ["stato di pericolo", "soccorso"],
+		aka: ["stato di pericolo"],
 		definition:
 			"Situazione in cui vite umane sono in grave pericolo: la barca affonda, brucia, è incagliata o qualcuno è caduto in mare. Allora si dà un segnale di soccorso.",
 		lesson: "signali-pogibelji",
@@ -184,7 +184,6 @@ const terms: IGlossaryTerm[] = [
 		id: "pomorska-nesreca",
 		area: "sigurnost-prva-pomoc",
 		term: "sinistro marittimo",
-		aka: ["incidente in mare"],
 		definition:
 			"Evento grave in mare, per esempio incendio, esplosione, collisione o incaglio. Segnalalo subito alla capitaneria di porto; prima di riprendere la navigazione serve un'ispezione straordinaria.",
 		lesson: "nezgode-i-nadzor",
@@ -240,7 +239,7 @@ const terms: IGlossaryTerm[] = [
 		term: "colpo di calore",
 		aka: ["colpo di sole", "insolazione"],
 		definition:
-			"Pericoloso surriscaldamento del corpo con il caldo. Porta la persona all'ombra, raffreddala con asciugamani bagnati o acqua di mare e falle bere; se è confusa, chiama subito aiuto.",
+			"Pericoloso surriscaldamento del corpo con il caldo. Porta la persona all'ombra, raffreddala con asciugamani bagnati o acqua di mare e falle bere se è cosciente; se è confusa, chiama subito aiuto.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{
@@ -283,7 +282,7 @@ const terms: IGlossaryTerm[] = [
 		id: "izljev-ulja",
 		area: "sigurnost-prva-pomoc",
 		term: "sversamento di idrocarburi",
-		aka: ["sversamento di olio", "inquinamento marino"],
+		aka: ["sversamento di olio"],
 		definition:
 			"Olio o carburante che finisce in mare. Ferma la fonte, circoscrivi la macchia, raccoglila con assorbenti e avvisa subito la capitaneria o chiama il 195.",
 		lesson: "zastita-mora",

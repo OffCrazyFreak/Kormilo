@@ -202,7 +202,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "MOB-Taste",
 		definition:
-			"Eine Taste am GPS, mit der du die Position markierst, an der eine Person ins Wasser gefallen ist. Du drückst sie im Manöver Person über Bord, wenn dein Gerät sie hat.",
+			"Eine Taste am GPS (wenn dein Gerät sie hat), mit der du die Position markierst, an der eine Person ins Wasser gefallen ist. Du drückst sie im Manöver Person über Bord.",
 		lesson: "covjek-u-moru",
 	},
 	{
@@ -218,7 +218,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "zwei Kursdreiecke",
 		definition:
-			"Zwei Werkzeuge, um einen Kurs von der Karte abzulesen: Eines deckt die Kurslinie ab, das andere wird ohne Drehen zum Mittelpunkt der Rose geschoben, wo du den Winkel abliest.",
+			"Zwei Werkzeuge, um einen Kurs von der Karte abzulesen: Eines deckt die Kurslinie ab, das andere wird ohne Drehen geschoben, bis seine Kante durch den Mittelpunkt der Rose geht. Den Winkel liest du am Rand der Rose ab.",
 		lesson: "kurs-i-azimut",
 	},
 	{
@@ -270,7 +270,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Kompasskurs",
 		aka: ["KK"],
 		definition:
-			"Der Kurs, den du am Kompass hältst: der missweisende Kurs ohne Deviation. Vom Kompass zur Karte addierst du: Kp = Kk + Deviation + Missweisung.",
+			"Der Kurs, den du am Kompass hältst: der missweisende Kurs ohne Deviation. Vom Kompass zur Karte addierst du: rechtweisender Kurs = Kompasskurs + Deviation + Missweisung.",
 		lesson: "magnetski-kompas",
 	},
 	{
@@ -303,7 +303,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "45°-und-90°-Regel",
 		definition:
-			"Ein Objekt liegt 45° zum Bug, später genau querab (90°). Dann ist seine Entfernung gleich der Strecke, die du zwischen den beiden Beobachtungen zurückgelegt hast.",
+			"Liegt ein Objekt zuerst 45° zum Bug und später genau querab (90°), ist seine Entfernung dann gleich der Strecke, die du zwischen den beiden Beobachtungen zurückgelegt hast.",
 		lesson: "odredivanje-pozicije",
 	},
 	{
@@ -345,7 +345,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "Deviationstabelle",
 		definition:
-			"Eine Tabelle, die jedes Boot hat, weil sich die Deviation mit dem Kurs ändert. Handy oder Eisen neben dem Kompass erzeugen eine Deviation, die die Tabelle nicht kennt.",
+			"Eine Tabelle, die die Deviation des Boots auf dem jeweiligen Kurs zeigt, weil sich die Deviation mit dem Kurs ändert. Handy oder Eisen neben dem Kompass erzeugen eine Deviation, die die Tabelle nicht kennt.",
 		lesson: "magnetski-kompas",
 	},
 	{

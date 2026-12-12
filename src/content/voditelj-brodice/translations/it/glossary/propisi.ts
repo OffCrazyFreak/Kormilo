@@ -22,7 +22,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "yacht",
 		definition:
-			"Unità per sport e svago lunga più di 15 m, anche se è noleggiata. Oltre all'equipaggio può portare al massimo 12 passeggeri.",
+			"Unità per sport e svago, più lunga di 15 m e pensata per soggiorni lunghi in mare, anche se è noleggiata. Oltre all'equipaggio può portare al massimo 12 passeggeri.",
 		lesson: "pojmovi",
 	},
 	{
@@ -30,7 +30,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "nave",
 		definition:
-			"Unità più lunga di 15 m o autorizzata a più di 12 passeggeri. Per la norma è nave tutto ciò che non è né barca né yacht.",
+			"Unità più lunga di 15 m o autorizzata a più di 12 passeggeri, ad esempio una nave passeggeri, da carico o da pesca. Per la norma barca e yacht non sono navi.",
 		lesson: "pojmovi",
 	},
 	{
@@ -93,7 +93,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "barca a remi",
 		definition:
-			"Barca spinta dai remi. Porta i fanali come una barca a vela, e quella piccola può avere solo una luce bianca tenuta pronta all'uso.",
+			"Barca spinta dai remi. Può portare i fanali di una barca a vela; se non lo fa, deve tenere pronta una luce bianca da mostrare in tempo.",
 		lesson: "svjetla-jedrilica-i-vesla",
 	},
 	{
@@ -109,7 +109,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "planata",
 		definition:
-			"Andatura in cui la barca si solleva e scivola sul mare. È consentita solo a più di 300 m dalla riva.",
+			"Andatura in cui la barca si solleva e scivola sul mare. Barche a motore e moto d'acqua possono farla solo a più di 300 m dalla riva e dove non è vietata.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{
@@ -180,8 +180,11 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "ministarstvo-mora-prometa-i-infrastrukture",
 		area: "propisi",
-		term: "Ministero del Mare, dei Trasporti e delle Infrastrutture della Croazia",
-		aka: ["MMPI"],
+		term: "Ministero del Mare croato",
+		aka: [
+			"MMPI",
+			"Ministero del Mare, dei Trasporti e delle Infrastrutture della Croazia",
+		],
 		definition:
 			"Organo statale che emana le norme e organizza gli esami. L'esame per skipper si può sostenere presso di esso a Zagreb (Zagabria).",
 		lesson: "propisi-i-nadleznost",
@@ -206,7 +209,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "inspektor-sigurnosti-plovidbe",
 		area: "propisi",
-		term: "controllo ispettivo per la sicurezza della navigazione",
+		term: "ispezione di sicurezza della navigazione",
+		aka: ["controllo ispettivo per la sicurezza della navigazione"],
 		definition:
 			"Personale ispettivo della capitaneria di porto che controlla le barche in mare. Può ispezionare barca, dotazioni, documenti ed equipaggio, dare un termine per i difetti e vietare la navigazione.",
 		lesson: "nezgode-i-nadzor",
@@ -274,7 +278,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "pravilnik-o-brodicama-i-jahtama",
 		area: "propisi",
-		term: "Regolamento sulle imbarcazioni e sugli yacht",
+		term: "Regolamento su barche e yacht (vecchio)",
+		aka: ["Regolamento sulle imbarcazioni e sugli yacht"],
 		definition:
 			"Il vecchio regolamento (NN 27/05 e modifiche). Vale ancora la parte sull'equipaggio: categorie A, B e C, requisiti e programmi d'esame.",
 		lesson: "propisi-i-nadleznost",
@@ -282,7 +287,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "pravilnik-o-brodicama-camcima-i-jahtama",
 		area: "propisi",
-		term: "Regolamento su imbarcazioni, piccole barche e yacht",
+		term: "Regolamento su barche e yacht (2020)",
+		aka: ["Regolamento su imbarcazioni, piccole barche e yacht"],
 		definition:
 			"Il regolamento attuale (NN 13/20, modificato da NN 52/20) per regole tecniche, aree di navigazione, iscrizione, visite e dotazioni. In vigore dal 01/02/2020.",
 		lesson: "propisi-i-nadleznost",
@@ -290,7 +296,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "pravilnik-o-sustavu-obiljezavanja-plovnih-putova",
 		area: "propisi",
-		term: "Regolamento sul sistema di segnalamento delle vie navigabili",
+		term: "Regolamento sul segnalamento delle vie navigabili",
+		aka: ["Regolamento sul sistema di segnalamento delle vie navigabili"],
 		definition:
 			"Regolamento (NN 39/20) che stabilisce come si segnalano le vie navigabili. Ne deriva ad esempio la segnalazione dei ponti.",
 		lesson: "lateralne-oznake",
@@ -382,8 +389,11 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "polica-obveznog-osiguranja-od-odgovornosti",
 		area: "propisi",
-		term: "polizza di assicurazione obbligatoria per la responsabilità civile",
-		aka: ["assicurazione RC"],
+		term: "polizza RC obbligatoria",
+		aka: [
+			"assicurazione RC",
+			"polizza di assicurazione obbligatoria per la responsabilità civile",
+		],
 		definition:
 			"Assicurazione che deve avere una barca con motore oltre 15 kW. Copre i danni che causi ad altri con la barca.",
 		lesson: "isprave-i-upis",
@@ -427,7 +437,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "visita iniziale",
 		definition:
-			"Visita prima della prima iscrizione di una barca, dopo un rifacimento e dopo un cambio di uso. La capitaneria verifica così che la barca sia idonea alla navigazione.",
+			"Visita a terra prima che una barca sia iscritta nel registro. La capitaneria verifica così che la barca sia idonea alla navigazione.",
 		lesson: "pregledi",
 	},
 	{
@@ -435,7 +445,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "visita periodica",
 		definition:
-			"Visita a intervalli stabiliti. Fino a 20 anni di età: barche commerciali e pubbliche ogni 2 anni, barche da diporto più grandi con ad es. WC o cucina a gas ogni 5.",
+			"Visita a intervalli stabiliti. Fino a 20 anni di età: barche commerciali e pubbliche ogni 2 anni, barche da diporto oltre 7 m o oltre 15 kW con ad es. WC o cucina a gas ogni 5.",
 		lesson: "pregledi",
 	},
 	{
@@ -491,7 +501,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "pravilnik-o-sigurnosti-pomorske-plovidbe",
 		area: "propisi",
-		term: "Regolamento sulla sicurezza della navigazione marittima",
+		term: "Regolamento sulla sicurezza della navigazione",
+		aka: ["Regolamento sulla sicurezza della navigazione marittima"],
 		definition:
 			"Regolamento (NN 52/25, modificato da NN 40/26) sulla navigazione nelle acque croate. Fissa le distanze dalla riva, il limite di 8 nodi e le regole per i subacquei.",
 		lesson: "plovidba-uz-obalu",

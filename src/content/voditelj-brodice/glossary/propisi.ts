@@ -23,7 +23,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "jahta",
 		definition:
-			"Plovilo za sport i razonodu dulje od 15 m, i kad se iznajmljuje. Osim posade smije prevoziti najviše 12 putnika.",
+			"Plovilo za sport i razonodu dulje od 15 m, za dulji boravak na moru, i kad se iznajmljuje. Osim posade smije prevoziti najviše 12 putnika.",
 		lesson: "pojmovi",
 	},
 	{
@@ -31,7 +31,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "brod",
 		definition:
-			"Plovilo dulje od 15 m ili ovlašteno za više od 12 putnika. U propisu je brod sve što nije brodica ni jahta.",
+			"Plovilo dulje od 15 m ili ovlašteno za više od 12 putnika, npr. putnički, teretni ili ribarski brod. Brodica i jahta u propisu nisu brodovi.",
 		lesson: "pojmovi",
 	},
 	{
@@ -100,7 +100,7 @@ const terms: IGlossaryTerm[] = [
 		term: "čamac na vesla",
 		aka: ["plovilo na vesla", "brodica na vesla"],
 		definition:
-			"Plovilo koje se pokreće veslima. Nosi svjetla kao jedrilica, a mali čamac smije imati samo spremnu bijelu svjetiljku.",
+			"Plovilo koje se pokreće veslima. Smije nositi svjetla kao jedrilica, a ako ih nema, mora imati spremnu bijelu svjetiljku da je pokaže na vrijeme.",
 		lesson: "svjetla-jedrilica-i-vesla",
 	},
 	{
@@ -116,7 +116,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "glisiranje",
 		definition:
-			"Vožnja u kojoj se brodica izdigne i klizi po moru. Smije se samo dalje od 300 m od obale.",
+			"Vožnja u kojoj se brodica izdigne i klizi po moru. Motorne brodice i skuteri smiju samo dalje od 300 m od obale i ondje gdje to nije zabranjeno.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{
@@ -301,6 +301,9 @@ const terms: IGlossaryTerm[] = [
 		id: "pravilnik-o-sustavu-obiljezavanja-plovnih-putova",
 		area: "propisi",
 		term: "Pravilnik o sustavu obilježavanja plovnih putova",
+		aka: [
+			"Pravilnik o sustavu obilježavanja plovnih putova i objektima sigurnosti plovidbe",
+		],
 		definition:
 			"Pravilnik (NN 39/20) koji propisuje kako se plovni putovi obilježavaju. Iz njega je npr. označavanje mostova.",
 		lesson: "lateralne-oznake",
@@ -438,7 +441,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "osnovni pregled",
 		definition:
-			"Pregled prije prvog upisa brodice, nakon obnove i nakon promjene namjene. Njime kapetanija utvrđuje je li brodica sposobna za plovidbu.",
+			"Pregled na suhom prije upisa brodice u upisnik. Njime kapetanija utvrđuje je li brodica sposobna za plovidbu.",
 		lesson: "pregledi",
 	},
 	{
@@ -446,7 +449,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "redovni pregled",
 		definition:
-			"Pregled u propisanim razmacima. Do 20 godina starosti: gospodarske i javne brodice svake 2 godine, veće osobne s npr. zahodom ili plinskom kuhinjom svakih 5.",
+			"Pregled u propisanim razmacima. Do 20 godina starosti: gospodarske i javne brodice svake 2 godine, osobne dulje od 7 m ili jače od 15 kW s npr. zahodom ili plinskom kuhinjom svakih 5.",
 		lesson: "pregledi",
 	},
 	{
@@ -511,6 +514,9 @@ const terms: IGlossaryTerm[] = [
 		id: "pravilnik-o-redu-u-lukama",
 		area: "propisi",
 		term: "Pravilnik o redu u lukama",
+		aka: [
+			"Pravilnik o uvjetima i načinu održavanja reda u lukama i na ostalim dijelovima unutarnjih morskih voda i teritorijalnog mora Republike Hrvatske",
+		],
 		definition:
 			"Pravilnik (NN 72/21) koji propisuje što je u luci zabranjeno, npr. kupanje, ronjenje, vatra i vezivanje za plovidbene oznake.",
 		lesson: "red-u-lukama",

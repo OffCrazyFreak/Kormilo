@@ -151,7 +151,7 @@ const terms: IGlossaryTerm[] = [
 		term: "južna kardinalna oznaka",
 		aka: ["južna oznaka"],
 		definition:
-			"Žuto iznad crnog, oba stošca vrhom dolje. Prolaziš južno od nje. Svjetlo je bijelo sa šest bljeskova i jednim dugim, kao 6 na satu.",
+			"Žuto iznad crnog, oba stošca vrhom dolje. Prolaziš južno od nje. Svjetlo je bijelo, šest bljeskova pa jedan dugi, kao 6 na satu.",
 		lesson: "kardinalne-oznake",
 	},
 	{
@@ -196,7 +196,7 @@ const terms: IGlossaryTerm[] = [
 		term: "nova opasnost",
 		aka: ["žuti uspravni križ"],
 		definition:
-			"Oznaka za opasnost kojoj još nema na kartama, često svježu podrtinu: plavo-žute okomite pruge i žuti uspravni križ na vrhu. Obiđi je u širokom luku.",
+			"Oznaka za opasnost koje još nema na kartama, često svježu podrtinu: plavo-žute okomite pruge i žuti uspravni križ na vrhu. Obiđi je u širokom luku.",
 		lesson: "ostale-oznake",
 	},
 	{
@@ -221,7 +221,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "zapis svjetla",
 		definition:
-			"Zapis uz svjetlo na karti. B C Bl(2) 8s 14m 12-9M znači: bijelo i crveno, bljeskovi u grupama od dva, svakih 8 s, 14 m visoko, domet 12 i 9 milja.",
+			"Niz slova i brojeva uz svjetlo na karti. B C Bl(2) 8s 14m 12-9M znači: bijelo i crveno, bljeskovi u grupama od dva, svakih 8 s, 14 m visoko, domet 12 i 9 milja.",
 		lesson: "karakteristike-svjetla",
 	},
 	{
@@ -248,7 +248,7 @@ const terms: IGlossaryTerm[] = [
 		term: "bljesak",
 		aka: ["Bl", "Fl"],
 		definition:
-			"Ritam u kojem je svjetlo kraće od tame, manje od 50 bljeskova u minuti. Na hrvatskim kartama Bl, međunarodno Fl, npr. Fl(4) je grupa od četiri bljeska.",
+			"Ritam u kojem svjetlo traje kraće od tame, uz manje od 50 bljeskova u minuti. Na hrvatskim kartama Bl, međunarodno Fl, npr. Fl(4) je grupa od četiri bljeska.",
 		lesson: "karakteristike-svjetla",
 	},
 	{
@@ -343,7 +343,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "obojeni sektor",
 		definition:
-			"Dio vidokruga u kojem svjetlo ima drugu boju, najčešće crvenu. Takvi sektori pokrivaju plićine i hridi, pa iz crvenog izađi u bijeli.",
+			"Dio kruga oko svjetla u kojem ono ima drugu boju, najčešće crvenu. Takvi sektori pokrivaju plićine i hridi, pa iz crvenog izađi u bijeli.",
 		lesson: "karakteristike-svjetla",
 	},
 	{
@@ -368,7 +368,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "racon",
 		definition:
-			"Radarski odzivnik na oznaci: kad ga pogodi signal radara, na zaslonu radara pokaže Morseov znak. Na novoj opasnosti može slati slovo D.",
+			"Radarski odzivnik na oznaci: kad ga pogodi signal radara, na zaslonu radara se pojavi Morseov znak. Na novoj opasnosti to može biti slovo D.",
 		lesson: "ostale-oznake",
 	},
 	{

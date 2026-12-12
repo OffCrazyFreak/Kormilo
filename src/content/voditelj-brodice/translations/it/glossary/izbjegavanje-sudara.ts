@@ -76,7 +76,7 @@ const terms: IGlossaryTerm[] = [
 		term: "schema di separazione del traffico",
 		aka: ["TSS"],
 		definition:
-			"Corsie di traffico per le navi grandi, come autostrade. Navighi nel senso della corsia e la attraversi con una rotta il più possibile ad angolo retto. Sotto i 20 m e a vela non si deve intralciare le navi.",
+			"Corsie di traffico per le navi grandi, come autostrade. Navighi nel senso della corsia e la attraversi con una rotta il più possibile ad angolo retto. Le unità sotto i 20 m e a vela non devono intralciare le navi.",
 		lesson: "uski-kanali-i-luke",
 	},
 	{
@@ -116,7 +116,7 @@ const terms: IGlossaryTerm[] = [
 		area: "izbjegavanje-sudara",
 		term: "unità che dà strada",
 		definition:
-			"L'unità che deve evitare lo scontro. Agisce presto e in modo chiaro, accosta a dritta e passa a poppa dell'altra, mai davanti alla sua prua.",
+			"L'unità che deve evitare lo scontro. Agisce presto e in modo chiaro e non passa davanti alla prua dell'altra; nell'incrocio accosta a dritta e passa a poppa.",
 		lesson: "krizanje-kurseva",
 	},
 	{

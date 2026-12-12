@@ -89,8 +89,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "kapa-oblaka",
 		area: "meteorologija",
-		term: "cap cloud",
-		aka: ["cap of cloud"],
+		term: "cap of cloud",
+		aka: ["cap cloud"],
 		definition:
 			"A white cloud sitting on the coastal mountains, a sign that the bora is coming. As soon as you see it, head for the nearest safe harbour or cove.",
 		lesson: "bura-i-jugo",
@@ -397,7 +397,7 @@ const terms: IGlossaryTerm[] = [
 		area: "meteorologija",
 		term: "precipitation",
 		definition:
-			"Rain, drizzle, snow and hail. Precipitation reduces visibility, so then you switch on your lights, slow down and give fog signals.",
+			"Rain, drizzle, snow and hail. Precipitation reduces visibility, so you switch on your lights, slow down and give fog signals.",
 		lesson: "oblaci-magla-oborine",
 	},
 	{

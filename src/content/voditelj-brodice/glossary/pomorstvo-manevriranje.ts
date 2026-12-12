@@ -48,7 +48,7 @@ const terms: IGlossaryTerm[] = [
 		area: "pomorstvo-manevriranje",
 		term: "poprečnica",
 		definition:
-			"Zamišljena crta okomita na uzdužnicu plovila, točno na boku. Bočna svjetla vide se do malo iza nje, a pretječe se tek iz smjera više od 22,5° iza nje.",
+			"Zamišljena crta okomita na uzdužnicu plovila, točno na boku. Bočna svjetla svijetle do 22,5° iza nje, a pretječe se tek iz smjera više od 22,5° iza nje.",
 		lesson: "vrste-i-sektori-svjetala",
 	},
 	{
@@ -213,7 +213,7 @@ const terms: IGlossaryTerm[] = [
 		id: "uzao",
 		area: "pomorstvo-manevriranje",
 		term: "uzao",
-		aka: ["čvor", "uzlovi"],
+		aka: ["uzlovi"],
 		definition:
 			"Način vezanja konopa. Dobar pomorski uzao drži pod opterećenjem, a lako se odveže kad ga rasteretiš.",
 		lesson: "uzlovi",
@@ -411,7 +411,7 @@ const terms: IGlossaryTerm[] = [
 		area: "pomorstvo-manevriranje",
 		term: "masa sidra",
 		definition:
-			"Najmanja težina sidra koju Pravilnik traži prema duljini trupa; za 7 m glavno sidro ima 9 kg, a pomoćno 4 kg.",
+			"Najmanja masa sidra koju Pravilnik traži prema duljini trupa; za 7 m glavno sidro ima 9 kg, a pomoćno 4 kg.",
 		lesson: "sidrenje",
 	},
 	{

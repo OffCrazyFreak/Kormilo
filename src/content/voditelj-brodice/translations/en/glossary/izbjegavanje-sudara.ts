@@ -113,7 +113,7 @@ const terms: IGlossaryTerm[] = [
 		area: "izbjegavanje-sudara",
 		term: "give-way vessel",
 		definition:
-			"The vessel that must avoid the collision. It acts early and clearly, turns to starboard and passes astern of the other vessel, never across its bow.",
+			"The vessel that must avoid the collision. It acts early and clearly and does not cross ahead of the other vessel's bow; in a crossing it turns to starboard and passes astern.",
 		lesson: "krizanje-kurseva",
 	},
 	{

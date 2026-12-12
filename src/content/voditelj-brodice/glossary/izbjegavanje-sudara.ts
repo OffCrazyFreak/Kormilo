@@ -99,7 +99,7 @@ const terms: IGlossaryTerm[] = [
 		area: "izbjegavanje-sudara",
 		term: "pretjecanje",
 		definition:
-			"Prilaziš drugom plovilu straga, iz smjera više od 22,5° iza njegove poprečnice. Plovilo koje pretječe uvijek se uklanja i ne presijeca pramac drugome.",
+			"Prilaziš drugom plovilu straga, iz smjera više od 22,5° iza njegove poprečnice. Plovilo koje pretječe uvijek se uklanja i ne prelazi ispred pramca drugog plovila.",
 		lesson: "pretjecanje",
 	},
 	{
@@ -116,7 +116,7 @@ const terms: IGlossaryTerm[] = [
 		term: "plovilo koje se uklanja",
 		aka: ["plovilo koje ustupa"],
 		definition:
-			"Plovilo koje mora izbjeći sudar. Djeluje rano i jasno, skreće udesno i prolazi iza krme drugog plovila, nikad ispred njegova pramca.",
+			"Plovilo koje mora izbjeći sudar. Djeluje rano i jasno i ne prelazi ispred pramca drugog; pri križanju skreće udesno i prolazi iza njegove krme.",
 		lesson: "krizanje-kurseva",
 	},
 	{
@@ -192,7 +192,7 @@ const terms: IGlossaryTerm[] = [
 		area: "izbjegavanje-sudara",
 		term: "najmanja brzina za upravljanje",
 		definition:
-			"Najmanja brzina uz koju plovilo još možeš kormilariti. Na nju usporavaš kad u magli čuješ signal ispred poprečnice, a po potrebi i staneš.",
+			"Najmanja brzina uz koju plovilom još možeš upravljati. Na nju usporavaš kad u magli čuješ signal ispred poprečnice, a po potrebi i staneš.",
 		lesson: "plovidba-u-smanjenoj-vidljivosti",
 	},
 	{
@@ -200,7 +200,7 @@ const terms: IGlossaryTerm[] = [
 		area: "izbjegavanje-sudara",
 		term: "redoslijed prednosti",
 		definition:
-			"Ljestvica tko se kome uklanja: nesposobno i ograničeno manevriranjem, ribar, jedrilica, motorno plovilo. Plovilo se uklanja onima iznad sebe.",
+			"Ljestvica tko se kome uklanja: nesposobno za manevar i ograničeno u manevriranju, ribar, jedrilica, motorno plovilo. Plovilo se uklanja onima iznad sebe.",
 		lesson: "redoslijed-prednosti",
 	},
 ];

@@ -203,7 +203,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "tasto MOB",
 		definition:
-			"Tasto del GPS con cui segni la posizione in cui una persona è caduta in mare. Lo premi durante la manovra di persona in mare, se il tuo apparecchio ce l'ha.",
+			"Tasto del GPS (se il tuo apparecchio ce l'ha) con cui segni la posizione in cui una persona è caduta in mare. Lo premi durante la manovra di persona in mare.",
 		lesson: "covjek-u-moru",
 	},
 	{
@@ -219,7 +219,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "due squadrette",
 		definition:
-			"Due strumenti per leggere la rotta sulla carta: uno copre la linea di rotta, l'altro scivola, senza ruotare, fino al centro della rosa, dove leggi l'angolo.",
+			"Due strumenti per leggere la rotta sulla carta: uno copre la linea di rotta, l'altro scivola, senza ruotare, finché il bordo passa per il centro della rosa. L'angolo lo leggi sul bordo della rosa.",
 		lesson: "kurs-i-azimut",
 	},
 	{
@@ -272,7 +272,7 @@ const terms: IGlossaryTerm[] = [
 		term: "prora bussola",
 		aka: ["Pb"],
 		definition:
-			"La rotta che tieni con la bussola: la prora magnetica senza la deviazione. Dalla bussola alla carta sommi: Kp = Kk + deviazione + declinazione.",
+			"La rotta che tieni con la bussola: la prora magnetica senza la deviazione. Dalla bussola alla carta sommi: prora vera = prora bussola + deviazione + declinazione.",
 		lesson: "magnetski-kompas",
 	},
 	{
@@ -305,7 +305,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "regola dei 45° e 90°",
 		definition:
-			"Un oggetto è a 45° sulla prua, poi esattamente al traverso (90°). La sua distanza è allora uguale al tratto che hai percorso tra le due osservazioni.",
+			"Quando un oggetto è prima a 45° sulla prua e poi esattamente al traverso (90°), la sua distanza è allora uguale al tratto che hai percorso tra le due osservazioni.",
 		lesson: "odredivanje-pozicije",
 	},
 	{
@@ -346,7 +346,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "tabella delle deviazioni",
 		definition:
-			"Tabella che ogni imbarcazione ha, perché la deviazione cambia con la rotta. Un cellulare o del ferro vicino alla bussola creano una deviazione che la tabella non conosce.",
+			"Tabella che mostra la deviazione dell'imbarcazione su ogni rotta, perché la deviazione cambia con la rotta. Un cellulare o del ferro vicino alla bussola creano una deviazione che la tabella non conosce.",
 		lesson: "magnetski-kompas",
 	},
 	{

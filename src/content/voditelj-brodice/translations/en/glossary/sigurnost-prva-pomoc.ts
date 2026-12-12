@@ -16,7 +16,7 @@ const terms: IGlossaryTerm[] = [
 		term: "lifejacket",
 		aka: ["life jacket", "life vest"],
 		definition:
-			"A personal life-saving appliance that keeps you afloat. It must be of an approved type and the right size, and in areas II and I it carries a whistle and a light.",
+			"A personal life-saving appliance that keeps you afloat. It must be of an approved type and the right size, and in areas II and I it must have a whistle and a light.",
 		lesson: "sredstva-za-spasavanje",
 	},
 	{
@@ -43,7 +43,7 @@ const terms: IGlossaryTerm[] = [
 		term: "survival suit",
 		aka: ["immersion suit"],
 		definition:
-			"A personal life-saving appliance, like the lifejacket, lifebuoy and thermal protective aids. It helps you survive in the sea, where the body cools much faster than in air.",
+			"A personal life-saving appliance that helps you survive in the sea, where the body cools much faster than in air.",
 		lesson: "sredstva-za-spasavanje",
 	},
 	{
@@ -193,8 +193,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "pomorska-nezgoda",
 		area: "sigurnost-prva-pomoc",
-		term: "marine incident",
-		aka: ["incident at sea"],
+		term: "maritime incident",
+		aka: ["marine incident", "incident at sea"],
 		definition:
 			"A less serious event at sea, for example a damaged propeller when the boat still reaches port by itself. Report it to the harbour master's office within 12 hours of the event or of learning of it.",
 		lesson: "nezgode-i-nadzor",
@@ -203,7 +203,7 @@ const terms: IGlossaryTerm[] = [
 		id: "pothladenost",
 		area: "sigurnost-prva-pomoc",
 		term: "hypothermia",
-		aka: ["exposure", "cold shock"],
+		aka: ["exposure"],
 		definition:
 			"A dangerous loss of body heat, especially in the sea: shivering, then confusion and drowsiness. In the water put on a lifejacket at once, keep your clothes on and cover your head.",
 		lesson: "prezivljavanje-u-moru",
@@ -238,10 +238,10 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "toplinski-udar",
 		area: "sigurnost-prva-pomoc",
-		term: "heatstroke",
-		aka: ["sunstroke", "heat stroke"],
+		term: "heat stroke",
+		aka: ["heatstroke", "sunstroke"],
 		definition:
-			"A dangerous overheating of the body in the heat. Move the person into the shade, cool them with wet towels or sea water and give them drink; confusion means call for help urgently.",
+			"A dangerous overheating of the body in the heat. Move the person into the shade, cool them with wet towels or seawater and give them a drink if they are conscious; if they are confused, call for help at once.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{
@@ -266,7 +266,7 @@ const terms: IGlossaryTerm[] = [
 		id: "otpadno-ulje",
 		area: "sigurnost-prva-pomoc",
 		term: "waste oil",
-		aka: ["used oil", "oily bilge water"],
+		aka: ["used oil"],
 		definition:
 			"Used oil from the engine, together with the filters. You collect it in a waste-oil container, which a boat with an installed engine must carry, and hand it in ashore.",
 		lesson: "zastita-mora",
@@ -284,7 +284,6 @@ const terms: IGlossaryTerm[] = [
 		id: "izljev-ulja",
 		area: "sigurnost-prva-pomoc",
 		term: "oil spill",
-		aka: ["pollution of the sea"],
 		definition:
 			"Oil or fuel leaking into the sea. Stop the source, contain the slick, pick it up with absorbents and tell the harbour master's office at once or call 195.",
 		lesson: "zastita-mora",
@@ -293,7 +292,7 @@ const terms: IGlossaryTerm[] = [
 		id: "alkohol-u-krvi",
 		area: "sigurnost-prva-pomoc",
 		term: "blood alcohol",
-		aka: ["alcohol limit", "drink driving"],
+		aka: ["alcohol limit"],
 		definition:
 			"The boat skipper, master and crew may have at most 0.5 g/kg of alcohol in the blood (Maritime Code, Art. 134). The skipper can be removed from operating the boat for up to 8 days.",
 		lesson: "nezgode-i-nadzor",

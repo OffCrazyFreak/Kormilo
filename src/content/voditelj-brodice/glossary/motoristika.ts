@@ -49,7 +49,7 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "dvotaktni motor",
 		definition:
-			"Motor koji sve obavi u dva takta, dakle u jednom okretaju. Nema ventile, nego kanale u cilindru, a benzinski se podmazuje mješavinom ulja i goriva.",
+			"Motor koji sve obavi u dva takta, dakle u jednom okretaju. Umjesto ventila ima kanale u cilindru, a benzinski se podmazuje mješavinom ulja i goriva.",
 		lesson: "vrste-motora-i-taktovi",
 	},
 	{
@@ -124,7 +124,7 @@ const terms: IGlossaryTerm[] = [
 		term: "rasprskač",
 		aka: ["brizgaljka"],
 		definition:
-			"Dio dizela kroz koji pumpa ubrizgava gorivo u cilindar kao sitnu maglu. Zamjenjuje svjećicu, koje dizel nema.",
+			"Dio dizela kroz koji pumpa ubrizgava gorivo u cilindar kao sitnu maglu. Dizel nema svjećicu, gorivo se samo zapali u vrućem zraku.",
 		lesson: "vrste-motora-i-taktovi",
 	},
 	{
@@ -199,7 +199,7 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "usis morske vode",
 		definition:
-			"Otvor u trupu kroz koji morska voda ulazi za hlađenje. Ako se začepi vrećicom ili algama, temperatura raste i nestaje kontrolnog mlaza.",
+			"Otvor u trupu kroz koji morska voda ulazi za hlađenje. Ako se začepi vrećicom ili algama, temperatura raste i nema kontrolnog mlaza.",
 		lesson: "podmazivanje-i-hladenje",
 	},
 	{
@@ -330,7 +330,7 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "dekompresor",
 		definition:
-			"Ručica na malom dizelu koja olakšava ručno okretanje motora pri paljenju. Koristi se uz zamašnjak.",
+			"Ručica na malom dizelu koja smanjuje kompresiju u cilindru, pa se motor lakše okreće rukom pri paljenju. Koristi se uz zamašnjak.",
 		lesson: "priprema-upucivanje-i-nadzor",
 	},
 	{
@@ -366,7 +366,7 @@ const terms: IGlossaryTerm[] = [
 		term: "ventilator",
 		aka: ["puhalo"],
 		definition:
-			"Puhalo kojim prije paljenja benzinskog motora u zatvorenom prostoru provjetriš benzinske pare. Kod zračnog hlađenja ventilator hladi motor.",
+			"Puhalo kojim prije paljenja benzinskog motora u zatvorenom prostoru izbaciš benzinske pare. Kod zračnog hlađenja ventilator hladi motor.",
 		lesson: "priprema-upucivanje-i-nadzor",
 	},
 	{
@@ -375,7 +375,7 @@ const terms: IGlossaryTerm[] = [
 		term: "benzinske pare",
 		aka: ["pare goriva"],
 		definition:
-			"Pare benzina teže su od zraka, skupljaju se na dnu i iskra ih može zapaliti. Zato benzinski motor u zatvorenom prostoru prvo provjetri.",
+			"Pare benzina teže su od zraka, skupljaju se na dnu i iskra ih može zapaliti. Zato prije paljenja benzinskog motora u zatvorenom prostoru prvo provjetri prostor.",
 		lesson: "priprema-upucivanje-i-nadzor",
 	},
 	{

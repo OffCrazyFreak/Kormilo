@@ -164,7 +164,7 @@ const terms: IGlossaryTerm[] = [
 		area: "meteorologija",
 		term: "žestoki vjetar",
 		definition:
-			"Stupanj 7 Beaufortove ljestvice: vjetar od 28 do 33 čvorova. Susjedni stupnjevi su jaki vjetar i olujni vjetar.",
+			"Stupanj 7 Beaufortove ljestvice: vjetar od 28 do 33 čvora. Susjedni stupnjevi su jaki vjetar i olujni vjetar.",
 		lesson: "beaufort-i-valovi",
 	},
 	{
@@ -196,7 +196,7 @@ const terms: IGlossaryTerm[] = [
 		area: "meteorologija",
 		term: "jaki orkanski vjetar",
 		definition:
-			"Stupanj 11 Beaufortove ljestvice: vjetar od 56 do 63 čvorova. Susjedni stupnjevi su orkanski vjetar i orkan.",
+			"Stupanj 11 Beaufortove ljestvice: vjetar od 56 do 63 čvora. Susjedni stupnjevi su orkanski vjetar i orkan.",
 		lesson: "beaufort-i-valovi",
 	},
 	{

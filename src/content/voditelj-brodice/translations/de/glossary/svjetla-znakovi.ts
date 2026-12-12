@@ -104,7 +104,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "fischendes Fahrzeug",
 		definition:
-			"Ein Fahrzeug, das gerade fischt. Nachts zeigt es rot über weiß als Rundumlichter, tagsüber zwei Kegel, Spitze an Spitze. Segel- und Maschinenfahrzeuge weichen ihm aus.",
+			"Ein Fahrzeug, das gerade fischt. Nachts zeigt es rot über weiß als Rundumlichter (ein Trawler grün über weiß), tagsüber zwei Kegel, Spitze an Spitze. Maschinen- und Segelfahrzeuge weichen ihm aus.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -128,7 +128,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "manövrierunfähiges Fahrzeug",
 		definition:
-			"Ein Fahrzeug, das nicht ausweichen kann. Nachts zeigt es zwei rote Rundumlichter übereinander, tagsüber zwei Bälle. Bei Nebel gibt es einen langen und zwei kurze Töne.",
+			"Ein Fahrzeug, das wegen eines Defekts oder Ausnahmefalls nicht manövrieren und nicht ausweichen kann. Nachts zeigt es zwei rote Rundumlichter übereinander, tagsüber zwei Bälle. Bei Nebel: ein langer, zwei kurze Töne.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -178,7 +178,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "Fahrzeug bei Taucherarbeiten",
 		definition:
-			"Ein Fahrzeug bei Taucherarbeiten. Es zeigt eine starre Flagge A von mindestens 1 m Höhe, und auch eines unter 12 m muss zeigen, dass du es umfahren musst.",
+			"Ein Fahrzeug bei Taucherarbeiten. Es zeigt eine starre Flagge A von mindestens 1 m Höhe, und das gilt auch unter 12 m.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -187,7 +187,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Flagge A",
 		aka: ["Taucherflagge"],
 		definition:
-			"Signalflagge, die zeigt, dass Taucher im Wasser sind. Ein Fahrzeug bei Taucherarbeiten setzt sie. Halte mindestens 50 m Abstand zur Flagge A oder zu einer Tauchboje.",
+			"Weiß-blaue Signalflagge, die zeigt, dass Tauchende im Wasser sind. Ein Fahrzeug bei Taucherarbeiten setzt sie. Halte mindestens 50 m Abstand zur Flagge A oder zu einer Tauchboje.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{
@@ -204,7 +204,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Tauchboje",
 		aka: ["Taucherboje"],
 		definition:
-			"Markierung an der Oberfläche, mindestens 30 cm groß, die zeigt, wo ein Taucher ist. Siehst du sie, fahr langsamer und umfahre sie in weitem Bogen, mindestens 50 m entfernt.",
+			"Markierung an der Oberfläche, mindestens 30 cm groß, die zeigt, wo jemand taucht. Siehst du sie, fahr langsamer und umfahre sie in weitem Bogen, mindestens 50 m entfernt.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{
@@ -237,7 +237,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Rhombus",
 		aka: ["Doppelkegel"],
 		definition:
-			"Schwarzer Tagkörper aus zwei Kegeln, Basis an Basis. Ein manövrierbehindertes Fahrzeug zeigt ihn zwischen zwei Bällen; auch Schlepper und Anhang über 200 m führen ihn.",
+			"Schwarzer Tagkörper aus zwei Kegeln, Basis an Basis. Ein manövrierbehindertes Fahrzeug zeigt ihn zwischen zwei Bällen; Schlepper und Anhang führen ihn, wenn der Schleppverband länger als 200 m ist.",
 		lesson: "dnevni-znakovi",
 	},
 	{
@@ -279,7 +279,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "Mindesttragweite der Lichter",
 		definition:
-			"Die Entfernung in Seemeilen, aus der ein Licht mindestens zu sehen sein muss. Größere Fahrzeuge haben mehr: Das Topplicht 2 sm unter 12 m und 6 sm ab 50 m.",
+			"Die Entfernung in Seemeilen, aus der ein Licht mindestens zu sehen sein muss. Je größer das Fahrzeug, desto weiter: Das Topplicht muss unter 12 m aus 2 NM zu sehen sein, ab 50 m aus 6 NM.",
 		lesson: "vrste-i-sektori-svjetala",
 	},
 	{
@@ -328,7 +328,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "ein kurzer Ton",
 		definition:
-			"Bedeutet „Ich ändere meinen Kurs nach Steuerbord“. Fahrzeuge geben ihn, wenn sie sich sehen.",
+			"Bedeutet „Ich ändere meinen Kurs nach Steuerbord“. Ein Maschinenfahrzeug gibt ihn, wenn sich die Fahrzeuge sehen.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -336,7 +336,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "zwei kurze Töne",
 		definition:
-			"Bedeuten „Ich ändere meinen Kurs nach Backbord“. Fahrzeuge geben sie, wenn sie sich sehen.",
+			"Bedeuten „Ich ändere meinen Kurs nach Backbord“. Ein Maschinenfahrzeug gibt sie, wenn sich die Fahrzeuge sehen.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -344,7 +344,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "drei kurze Töne",
 		definition:
-			"Bedeuten „Ich arbeite rückwärts“. Fahrzeuge geben sie, wenn sie sich sehen.",
+			"Bedeuten „Ich arbeite rückwärts“. Ein Maschinenfahrzeug gibt sie, wenn sich die Fahrzeuge sehen.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -353,7 +353,7 @@ const terms: IGlossaryTerm[] = [
 		term: "fünf kurze Töne",
 		aka: ["5 kurze Töne"],
 		definition:
-			"Warnung: „Ich verstehe deine Absicht nicht, Vorsicht“. Du gibst sie auch einem Fahrzeug, das ausweichen müsste, aber nicht reagiert.",
+			"Warnung (fünf oder mehr kurze, rasche Töne): „Ich verstehe deine Absicht nicht, Vorsicht“. Du gibst sie auch, wenn ein ausweichpflichtiges Fahrzeug nicht ausweicht.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -362,7 +362,7 @@ const terms: IGlossaryTerm[] = [
 		term: "ein langer Ton vor einer Krümmung",
 		aka: ["1 langer Ton"],
 		definition:
-			"Signal eines Fahrzeugs, das hinter einer Krümmung oder einem Kap hervorkommt, wo man nichts sieht. Ein Fahrzeug auf der anderen Seite antwortet ebenfalls mit einem langen Ton.",
+			"Signal, das du gibst, wenn du dich einer Krümmung oder einem Kap näherst, hinter denen du andere Fahrzeuge nicht siehst. Ein Fahrzeug auf der anderen Seite antwortet ebenfalls mit einem langen Ton.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -504,7 +504,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "viereckige Flagge mit Ball",
 		definition:
-			"Notzeichen aus den internationalen Regeln: eine viereckige Flagge mit einem Ball darüber oder darunter.",
+			"Notzeichen aus der KVR: eine viereckige Flagge mit einem Ball oder etwas Ballähnlichem darüber oder darunter.",
 	},
 	{
 		id: "vatra-na-brodici",

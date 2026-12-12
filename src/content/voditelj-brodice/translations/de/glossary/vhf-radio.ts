@@ -7,7 +7,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Sprechfunk",
 		aka: ["Funkverkehr"],
 		definition:
-			"Gesprochene Verständigung per Funk. Eine UKW-Anlage darf mindestens ein Skipper der Kategorie B bedienen, deshalb ist Sprechfunk in der Prüfung ein eigenes Fach.",
+			"Gesprochene Verständigung per Funk. Eine UKW-Anlage darf nur bedienen, wer Skipper der Kategorie B oder C ist; deshalb ist Sprechfunk in der Prüfung ein eigenes Fach.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -43,7 +43,7 @@ const terms: IGlossaryTerm[] = [
 		term: "UKW-Reichweite",
 		aka: ["Reichweite"],
 		definition:
-			"Die Reichweite hängt vor allem von der Höhe der Antenne ab. Für ein Boot werden meist 20 bis 30 NM genannt.",
+			"Die Entfernung, bis zu der eine UKW-Anlage reicht. Sie hängt vor allem von der Höhe der Antenne ab; für ein Boot werden meist 20 bis 30 NM genannt.",
 		lesson: "vhf-uredaj",
 	},
 	{
@@ -61,7 +61,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Rauschsperre",
 		aka: ["Squelch"],
 		definition:
-			"Der Regler, der das Rauschen unterdrückt. Dreh ihn nur so weit, bis das Rauschen verschwindet; auf Maximum lässt er schwache, weit entfernte Rufe nicht durch, vielleicht gerade Notrufe.",
+			"Der Regler, der das Rauschen unterdrückt. Dreh ihn nur so weit, bis das Rauschen verschwindet; auf Maximum lässt er schwache, weit entfernte Rufe nicht durch, und das können gerade Notrufe sein.",
 		lesson: "vhf-uredaj",
 	},
 	{
@@ -96,7 +96,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Duplex",
 		aka: ["Zweifrequenzbetrieb"],
 		definition:
-			"Zwei Frequenzen, du sprichst also wie am Telefon. Er dient der Verbindung mit einer Küstenfunkstelle, zum Beispiel Kanal 23 für Split Radio.",
+			"Senden und Empfangen auf zwei Frequenzen, du sprichst also wie am Telefon. Duplex dient der Verbindung mit einer Küstenfunkstelle, zum Beispiel Kanal 23 für Split Radio.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -157,9 +157,9 @@ const terms: IGlossaryTerm[] = [
 		id: "kanal-12",
 		area: "vhf-radio",
 		term: "Kanal 12",
-		aka: ["Lotsenkanal"],
+		aka: ["Kanal des Lotsendienstes"],
 		definition:
-			"Der UKW-Kanal der Lotsen, die ihn im Bereitschaftsdienst abhören. Das Hafenkapitanat nutzt Kanal 10, die Marinas Kanal 17.",
+			"Der UKW-Kanal des Lotsendienstes, der ihn im Bereitschaftsdienst abhört. Das Hafenkapitanat nutzt Kanal 10, die Marinas Kanal 17.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -249,7 +249,7 @@ const terms: IGlossaryTerm[] = [
 		term: "GMDSS-Seegebiet A1",
 		aka: ["Seegebiet A1", "A1"],
 		definition:
-			"Das Gebiet in Reichweite einer UKW-Küstenfunkstelle, die ununterbrochen den DSC-Kanal 70 abhört. Das kroatische Meer ist A1, UKW genügt dir also.",
+			"Das Gebiet in Reichweite einer UKW-Küstenfunkstelle, die ununterbrochen den DSC-Kanal 70 abhört. Das Meer vor Kroatien ist A1, UKW genügt dir also.",
 		lesson: "dsc-i-gmdss",
 	},
 	{
@@ -375,7 +375,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Funkzulassung",
 		aka: ["Genehmigung der Schiffsfunkstelle"],
 		definition:
-			"Das Dokument, das HAKOM ausstellt. Darin stehen Name und Kennzeichen des Fahrzeugs, Rufzeichen, Eigner und erlaubte Kanäle. Sie gilt bis zur Löschung; neue Eigner brauchen eine neue.",
+			"Das Dokument, das HAKOM (kroatische Regulierungsbehörde) ausstellt. Darin stehen Name und Kennzeichen des Fahrzeugs, Rufzeichen, Besitz und erlaubte Kanäle. Es gilt bis zur Abmeldung; wer übernimmt, braucht ein neues.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -393,7 +393,7 @@ const terms: IGlossaryTerm[] = [
 		term: "SART",
 		aka: ["Radartransponder"],
 		definition:
-			"Ein Radartransponder: Auf dem Radar der Retter zeigt er eine Punktreihe, die zu dir führt. So finden dich die Retter leichter.",
+			"Ein Radartransponder: Auf dem Radar der Rettungskräfte zeigt er eine Punktreihe, die zu dir führt. So finden dich die Rettungskräfte leichter.",
 		lesson: "dsc-i-gmdss",
 	},
 	{
@@ -411,7 +411,7 @@ const terms: IGlossaryTerm[] = [
 		term: "diakritisches Zeichen",
 		aka: ["Hatschek"],
 		definition:
-			"Ein Zeichen über oder durch einem Buchstaben (Č, Ć, Đ, Š, Ž). Die Buchstabiertafel hat diese Buchstaben nicht, du buchstabierst den Grundbuchstaben und sagst bei Bedarf, dass er ein Zeichen hat.",
+			"Ein Zeichen über einem Buchstaben oder durch ihn hindurch (Č, Ć, Đ, Š, Ž). Die Buchstabiertafel hat diese Buchstaben nicht, du buchstabierst den Grundbuchstaben und sagst bei Bedarf, dass er ein Zeichen hat.",
 		lesson: "sricanje",
 	},
 ];

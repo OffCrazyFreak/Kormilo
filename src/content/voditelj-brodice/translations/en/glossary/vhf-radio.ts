@@ -7,7 +7,7 @@ const terms: IGlossaryTerm[] = [
 		term: "radiotelephony",
 		aka: ["radio communication", "voice radio"],
 		definition:
-			"Spoken communication by radio. At least a category B boat skipper may operate a VHF station, which is why radiotelephony is a separate subject in the exam.",
+			"Spoken communication by radio. Only someone with a category B or C boat skipper licence may operate a VHF station, which is why radiotelephony is a separate subject in the exam.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -43,7 +43,7 @@ const terms: IGlossaryTerm[] = [
 		term: "VHF range",
 		aka: ["radio range"],
 		definition:
-			"The range depends mostly on the height of the antenna. For a boat it is usually given as 20 to 30 NM.",
+			"How far a VHF station reaches. It depends mostly on the height of the antenna; for a boat 20 to 30 NM is usually given.",
 		lesson: "vhf-uredaj",
 	},
 	{
@@ -97,7 +97,7 @@ const terms: IGlossaryTerm[] = [
 		term: "duplex",
 		aka: ["two frequencies"],
 		definition:
-			"Two frequencies, so you talk as on a telephone. It is used to reach a coast station, for example channel 23 for Split Radio.",
+			"Transmitting and receiving on two frequencies, so you talk as on a telephone. It is used to reach a coast station, for example channel 23 for Split Radio.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -376,7 +376,7 @@ const terms: IGlossaryTerm[] = [
 		term: "ship radio licence",
 		aka: ["radio licence", "station licence"],
 		definition:
-			"The document issued by HAKOM. It shows the vessel's name and marking, call sign, owner and permitted channels. It is valid until struck off; a new owner needs a new one.",
+			"The document issued by HAKOM, the Croatian network regulator. It shows the vessel's name and marking, call sign, owner and permitted channels. It is valid until struck off; a new owner needs a new one.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{

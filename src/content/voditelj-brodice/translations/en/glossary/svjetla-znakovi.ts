@@ -104,7 +104,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "fishing vessel",
 		definition:
-			"A vessel that is fishing at that moment. At night it shows red over white all-round lights, by day two cones joined at the points. Sailing and power-driven vessels give way to it.",
+			"A vessel that is fishing at that moment. At night it shows red over white all-round lights (a trawler green over white), by day two cones joined at the points. Power-driven and sailing vessels give way to it.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -129,7 +129,7 @@ const terms: IGlossaryTerm[] = [
 		term: "vessel not under command",
 		aka: ["NUC"],
 		definition:
-			"A vessel that cannot get out of the way. At night it shows two red all-round lights one above the other, by day two balls. In fog it gives one prolonged and two short blasts.",
+			"A vessel that cannot manoeuvre or get out of the way because of a breakdown or similar event. At night it shows two red all-round lights one above the other, by day two balls. In fog: one prolonged, two short blasts.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -178,7 +178,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "vessel engaged in diving operations",
 		definition:
-			"A vessel busy with diving work. It flies a rigid flag A at least 1 m high, and even one shorter than 12 m must show that others have to go around it.",
+			"A vessel engaged in diving work. It shows a rigid flag A at least 1 m high, and it must do so even if it is shorter than 12 m.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -187,7 +187,7 @@ const terms: IGlossaryTerm[] = [
 		term: "flag A",
 		aka: ["diver's flag"],
 		definition:
-			"Signal flag that shows divers are in the water. A vessel busy with diving work flies it. Keep at least 50 m away from flag A or from a diver's marker buoy.",
+			"White and blue signal flag that shows divers are in the water. A vessel busy with diving work flies it. Keep at least 50 m away from flag A or from a diver's marker buoy.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{
@@ -220,7 +220,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "cone (day shape)",
 		definition:
-			"Black cone-shaped day shape. With the point down it shows a sailing vessel that is also running its engine.",
+			"A black cone used as a day shape. With the point down it shows a sailing vessel that is also running its engine.",
 		lesson: "dnevni-znakovi",
 	},
 	{
@@ -228,7 +228,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "cylinder (day shape)",
 		definition:
-			"Black cylinder-shaped day shape. A vessel constrained by her draught shows it.",
+			"A black cylinder used as a day shape. A vessel constrained by her draught shows it.",
 		lesson: "dnevni-znakovi",
 	},
 	{
@@ -237,7 +237,7 @@ const terms: IGlossaryTerm[] = [
 		term: "diamond shape",
 		aka: ["double cone"],
 		definition:
-			"Black day shape of two cones joined base to base. A vessel restricted in ability to manoeuvre shows it between two balls; a tug and a tow longer than 200 m show it too.",
+			"Black day shape of two cones joined base to base. A vessel restricted in ability to manoeuvre shows it between two balls; a tug and its tow show it when the tow is longer than 200 m.",
 		lesson: "dnevni-znakovi",
 	},
 	{
@@ -328,7 +328,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "one short blast",
 		definition:
-			'Means "I am altering my course to starboard". Vessels give it when they can see each other.',
+			'Means "I am altering my course to starboard". A power-driven vessel gives it when vessels can see each other.',
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -336,7 +336,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "two short blasts",
 		definition:
-			'Mean "I am altering my course to port". Vessels give them when they can see each other.',
+			'Mean "I am altering my course to port". A power-driven vessel gives them when vessels can see each other.',
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -344,7 +344,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "three short blasts",
 		definition:
-			'Mean "I am operating astern propulsion". Vessels give them when they can see each other.',
+			'Mean "I am operating astern propulsion". A power-driven vessel gives them when vessels can see each other.',
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -353,7 +353,7 @@ const terms: IGlossaryTerm[] = [
 		term: "five short blasts",
 		aka: ["5 short blasts"],
 		definition:
-			'Warning: "I do not understand your intention, take care". You also give them to a vessel that should give way but does not react.',
+			'Warning (five or more short, rapid blasts): "I do not understand your intention, take care". You also give them when a vessel that should give way does not.',
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -362,7 +362,7 @@ const terms: IGlossaryTerm[] = [
 		term: "one prolonged blast at a bend",
 		aka: ["1 prolonged"],
 		definition:
-			"Signal from a vessel coming round a bend or headland where nothing can be seen beyond. A vessel on the other side answers with one prolonged blast too.",
+			"Signal you give when you near a bend or headland that hides other vessels from you. A vessel on the other side answers with one prolonged blast too.",
 		lesson: "zvucni-signali-u-manevru",
 	},
 	{
@@ -504,7 +504,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "square flag with a ball",
 		definition:
-			"Distress signal from the international rules: a square flag with a ball above or below it.",
+			"Distress signal from COLREG: a square flag with a ball, or anything that looks like a ball, above or below it.",
 	},
 	{
 		id: "vatra-na-brodici",

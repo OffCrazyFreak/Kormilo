@@ -16,7 +16,7 @@ const terms: IGlossaryTerm[] = [
 		term: "prsluk za spašavanje",
 		aka: ["prsluci"],
 		definition:
-			"Osobno sredstvo za spašavanje koje te drži na površini. Mora biti odobrenog tipa i prave veličine, a u područjima II i I ima zviždaljku i svjetlo.",
+			"Osobno sredstvo za spašavanje koje te drži na površini. Mora biti odobrenog tipa i prave veličine, a u područjima II i I mora imati zviždaljku i svjetlo.",
 		lesson: "sredstva-za-spasavanje",
 	},
 	{
@@ -43,7 +43,7 @@ const terms: IGlossaryTerm[] = [
 		term: "odijelo za spašavanje",
 		aka: ["odijelo za preživljavanje"],
 		definition:
-			"Osobno sredstvo za spašavanje, uz prsluk, kolut i termozaštitna sredstva. Pomaže ti da preživiš u moru, gdje se tijelo hladi puno brže nego na zraku.",
+			"Osobno sredstvo za spašavanje koje ti pomaže preživjeti u moru, gdje se tijelo hladi puno brže nego na zraku.",
 		lesson: "sredstva-za-spasavanje",
 	},
 	{
@@ -70,7 +70,7 @@ const terms: IGlossaryTerm[] = [
 		term: "splav za spašavanje",
 		aka: ["splav"],
 		definition:
-			"Zajedničko sredstvo za spašavanje, kruta ili na napuhavanje. Brodica za osobne potrebe treba splav ili pomoćnu brodicu u područjima II i I.",
+			"Zajedničko sredstvo za spašavanje; može biti kruta ili na napuhavanje. Brodica za osobne potrebe treba splav ili pomoćnu brodicu u područjima II i I.",
 		lesson: "sredstva-za-spasavanje",
 	},
 	{
@@ -164,7 +164,7 @@ const terms: IGlossaryTerm[] = [
 		term: "sredstva za gašenje",
 		aka: ["prah", "pjena", "CO2"],
 		definition:
-			"Tipska su prah, pjena i CO2 (za malu brodicu najčešće je najbolji prah), priručna su pijesak i deka. Gorivo i ulje koji gore ne gasi vodom.",
+			"Tipska sredstva su prah, pjena i CO2 (za malu brodicu najčešće je najbolji prah), a priručna su pijesak i deka. Zapaljeno gorivo i ulje ne gasi vodom.",
 		lesson: "pozar",
 	},
 	{
@@ -236,7 +236,7 @@ const terms: IGlossaryTerm[] = [
 		term: "bočni položaj",
 		aka: ["stabilni položaj", "bočni stabilni položaj"],
 		definition:
-			"Položaj u koji okreneš osobu koja ne reagira, ali diše normalno. Zatim je stalno pratiš; ako prestane normalno disati, počinješ oživljavanje.",
+			"Položaj u koji okreneš osobu koja ne reagira, ali diše normalno. Zatim je stalno prati; ako prestane normalno disati, počni oživljavanje.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{
@@ -245,7 +245,7 @@ const terms: IGlossaryTerm[] = [
 		term: "toplinski udar",
 		aka: ["sunčanica"],
 		definition:
-			"Opasno pregrijavanje tijela na vrućini. Premjesti osobu u hlad, rashladi je mokrim ručnicima ili morskom vodom i daj joj piti; smetenost znači hitno zovi pomoć.",
+			"Opasno pregrijavanje tijela na vrućini. Premjesti osobu u hlad, rashladi je mokrim ručnicima ili morskom vodom i daj joj piti ako je pri svijesti; kod smetenosti hitno zovi pomoć.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{
@@ -254,7 +254,7 @@ const terms: IGlossaryTerm[] = [
 		term: "opekline",
 		aka: ["opeklina"],
 		definition:
-			"Ozljeda od vrućine, na primjer od ispušne grane motora. Hladi ih dugo mlakom do hladnom vodom, ne ledom, i pokrij čistom gazom.",
+			"Ozljeda od vrućine, na primjer od ispušne grane motora. Hladi ih dugo mlakom ili hladnom vodom, ne ledom, i pokrij čistom gazom.",
 		lesson: "prva-pomoc-postupci",
 	},
 	{
@@ -270,7 +270,7 @@ const terms: IGlossaryTerm[] = [
 		id: "otpadno-ulje",
 		area: "sigurnost-prva-pomoc",
 		term: "otpadno ulje",
-		aka: ["iskorišteno ulje", "zauljena voda"],
+		aka: ["iskorišteno ulje"],
 		definition:
 			"Iskorišteno ulje iz motora, uz filtere. Skupljaš ga u posudu za otpadno ulje, koju brodica s ugrađenim motorom mora imati, i predaješ na obali.",
 		lesson: "zastita-mora",
@@ -288,7 +288,7 @@ const terms: IGlossaryTerm[] = [
 		id: "izljev-ulja",
 		area: "sigurnost-prva-pomoc",
 		term: "izljev ulja",
-		aka: ["curenje ulja", "onečišćenje mora"],
+		aka: ["curenje ulja"],
 		definition:
 			"Ulje ili gorivo koje procuri u more. Zaustavi izvor, ogradi mrlju, pokupi je upijačima i odmah javi lučkoj kapetaniji ili nazovi 195.",
 		lesson: "zastita-mora",

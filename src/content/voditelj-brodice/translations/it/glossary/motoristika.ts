@@ -121,7 +121,7 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "iniettore",
 		definition:
-			"Parte del diesel da cui la pompa inietta il gasolio nel cilindro come una nebbia sottile. Prende il posto della candela, che il diesel non ha.",
+			"Parte del diesel da cui la pompa inietta il gasolio nel cilindro come una nebbia sottile. Il diesel non ha la candela: il gasolio si accende da solo nell'aria calda.",
 		lesson: "vrste-motora-i-taktovi",
 	},
 	{
@@ -176,7 +176,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "izravno-vodeno-hladenje",
 		area: "motoristika",
-		term: "raffreddamento ad acqua a circuito aperto",
+		term: "raffreddamento a circuito aperto",
+		aka: ["raffreddamento ad acqua a circuito aperto"],
 		definition:
 			"L'acqua di mare passa attraverso il motore ed esce. Costa meno ed è più comune di quello a circuito chiuso, ma il motore non è protetto dal sale.",
 		lesson: "podmazivanje-i-hladenje",
@@ -184,7 +185,8 @@ const terms: IGlossaryTerm[] = [
 	{
 		id: "neizravno-vodeno-hladenje",
 		area: "motoristika",
-		term: "raffreddamento ad acqua a circuito chiuso",
+		term: "raffreddamento a circuito chiuso",
+		aka: ["raffreddamento ad acqua a circuito chiuso"],
 		definition:
 			"L'acqua dolce circola nel motore e viene raffreddata dall'acqua di mare in uno scambiatore. Il motore è protetto dal sale.",
 		lesson: "podmazivanje-i-hladenje",
@@ -327,7 +329,7 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "decompressore",
 		definition:
-			"La leva del piccolo diesel che rende più facile girare il motore a mano all'avviamento. Si usa insieme al volano.",
+			"La leva del piccolo diesel che riduce la compressione nel cilindro, così il motore si gira più facilmente a mano all'avviamento. Si usa insieme al volano.",
 		lesson: "priprema-upucivanje-i-nadzor",
 	},
 	{
@@ -369,7 +371,7 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "vapori di benzina",
 		definition:
-			"I vapori di benzina sono più pesanti dell'aria, si raccolgono sul fondo e una scintilla può accenderli. Per questo, prima di avviare un motore a benzina in un vano chiuso, ventili.",
+			"I vapori di benzina sono più pesanti dell'aria, si raccolgono sul fondo e una scintilla può accenderli. Per questo, prima di avviare un motore a benzina in un vano chiuso, ventila il vano.",
 		lesson: "priprema-upucivanje-i-nadzor",
 	},
 	{

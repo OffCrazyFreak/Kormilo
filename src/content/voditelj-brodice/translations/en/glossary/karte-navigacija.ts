@@ -206,7 +206,7 @@ const terms: IGlossaryTerm[] = [
 		term: "MOB button",
 		aka: ["person overboard button"],
 		definition:
-			"A button on the GPS that marks the position where a person fell into the sea. You press it during a person-overboard manoeuvre, if your device has one.",
+			"A button on the GPS (if your device has one) that marks the position where a person fell into the sea. You press it during a person-overboard manoeuvre.",
 		lesson: "covjek-u-moru",
 	},
 	{
@@ -222,7 +222,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "two set squares",
 		definition:
-			"Two tools for reading a course off the chart: one covers the course line, the other slides, without turning, to the centre of the rose, where you read the angle.",
+			"Two tools for reading a course off the chart: one covers the course line, the other slides, without turning, until its edge passes through the centre of the rose. You read the angle on the edge of the rose.",
 		lesson: "kurs-i-azimut",
 	},
 	{
@@ -274,7 +274,7 @@ const terms: IGlossaryTerm[] = [
 		term: "compass course",
 		aka: ["CC"],
 		definition:
-			"The course you hold on the compass: the magnetic course with the deviation taken off. From compass to chart you add: Kp = Kk + deviation + variation.",
+			"The course you hold on the compass: the magnetic course with the deviation taken off. From compass to chart you add: true course = compass course + deviation + variation.",
 		lesson: "magnetski-kompas",
 	},
 	{
@@ -308,7 +308,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "45° and 90° rule",
 		definition:
-			"An object is 45° on the bow, then exactly abeam (90°). Its distance from you then equals the distance you sailed between the two observations.",
+			"When an object is first 45° on the bow and later exactly abeam (90°), its distance from you then equals the distance you sailed between the two observations.",
 		lesson: "odredivanje-pozicije",
 	},
 	{
@@ -350,7 +350,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "deviation table",
 		definition:
-			"A table that each boat has, because deviation changes with the course. A phone or iron next to the compass creates a deviation the table does not know.",
+			"A table that shows the boat's deviation on each course, because deviation changes with the course. A phone or iron next to the compass creates a deviation the table does not know.",
 		lesson: "magnetski-kompas",
 	},
 	{

@@ -7,7 +7,7 @@ const terms: IGlossaryTerm[] = [
 		term: "radiotelefonia",
 		aka: ["comunicazioni radio"],
 		definition:
-			"Comunicazione parlata via radio. Una stazione VHF può essere usata almeno da uno skipper di categoria B, per questo la radiotelefonia è una materia a parte all'esame.",
+			"Comunicazione parlata via radio. Una stazione VHF può essere usata solo da chi è skipper di categoria B o C, per questo la radiotelefonia è una materia a parte all'esame.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -43,7 +43,7 @@ const terms: IGlossaryTerm[] = [
 		term: "portata VHF",
 		aka: ["portata radio"],
 		definition:
-			"La portata dipende soprattutto dall'altezza dell'antenna. Per una barca di solito si indicano 20-30 NM.",
+			"La distanza fino a cui arriva una stazione VHF. Dipende soprattutto dall'altezza dell'antenna; per una barca di solito si indicano da 20 a 30 NM.",
 		lesson: "vhf-uredaj",
 	},
 	{
@@ -96,7 +96,7 @@ const terms: IGlossaryTerm[] = [
 		term: "duplex",
 		aka: ["due frequenze"],
 		definition:
-			"Due frequenze, quindi parli come al telefono. Serve per collegarsi con una stazione costiera, per esempio il canale 23 per Split radio.",
+			"Trasmissione e ricezione su due frequenze, quindi parli come al telefono. Serve per collegarsi con una stazione costiera, per esempio il canale 23 per Split radio.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -157,9 +157,9 @@ const terms: IGlossaryTerm[] = [
 		id: "kanal-12",
 		area: "vhf-radio",
 		term: "canale 12",
-		aka: ["canale dei piloti"],
+		aka: ["canale del pilotaggio"],
 		definition:
-			"Il canale VHF dei piloti, che lo ascoltano durante il servizio di guardia. La capitaneria usa il canale 10, le marine il canale 17.",
+			"Il canale VHF del servizio di pilotaggio, che lo ascolta durante il servizio di guardia. La capitaneria usa il canale 10, le marine il canale 17.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -375,7 +375,7 @@ const terms: IGlossaryTerm[] = [
 		term: "licenza della stazione radio di bordo",
 		aka: ["licenza radio"],
 		definition:
-			"Il documento rilasciato da HAKOM. Riporta nome e contrassegno dell'unità, indicativo, proprietario e canali consentiti. Vale fino alla radiazione; un nuovo proprietario ne chiede una nuova.",
+			"Il documento rilasciato da HAKOM, l'autorità croata per le reti. Riporta nome e contrassegno dell'unità, indicativo, proprietà e canali consentiti. Vale fino alla radiazione; chi la acquista ne chiede una nuova.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -393,7 +393,7 @@ const terms: IGlossaryTerm[] = [
 		term: "SART",
 		aka: ["trasponditore radar"],
 		definition:
-			"Un trasponditore radar: sul radar dei soccorritori mostra una serie di punti che portano a te. Così chi soccorre ti trova più facilmente.",
+			"Un trasponditore radar: sul radar di chi soccorre mostra una serie di punti che portano a te. Così chi soccorre ti trova più facilmente.",
 		lesson: "dsc-i-gmdss",
 	},
 	{

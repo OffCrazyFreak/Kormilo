@@ -7,7 +7,7 @@ const terms: IGlossaryTerm[] = [
 		term: "radiotelefonija",
 		aka: ["radio-veza", "govorna radio-veza"],
 		definition:
-			"Govorna veza preko radija. VHF postajom smije rukovati najmanje voditelj brodice kategorije B, zato je radiotelefonija poseban predmet na ispitu.",
+			"Govorna veza preko radija. VHF postajom smije rukovati samo voditelj brodice kategorije B ili C, zato je radiotelefonija poseban predmet na ispitu.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{
@@ -43,7 +43,7 @@ const terms: IGlossaryTerm[] = [
 		term: "domet VHF postaje",
 		aka: ["domet radija"],
 		definition:
-			"Domet ovisi najviše o visini antene. Za brodicu se obično navodi 20 do 30 Nm.",
+			"Udaljenost do koje VHF postaja dopire. Ovisi najviše o visini antene; za brodicu se obično navodi 20 do 30 NM.",
 		lesson: "vhf-uredaj",
 	},
 	{
@@ -60,7 +60,7 @@ const terms: IGlossaryTerm[] = [
 		area: "vhf-radio",
 		term: "squelch",
 		definition:
-			"Gumb koji uklanja šum. Okreni ga samo toliko da šum nestane; na maksimumu ne propušta slabe i daleke pozive, možda baš pozive u pogibelji.",
+			"Gumb koji uklanja šum. Okreni ga samo toliko da šum nestane; na maksimumu ne propušta slabe i daleke pozive, a to mogu biti baš pozivi u pogibelji.",
 		lesson: "vhf-uredaj",
 	},
 	{
@@ -77,7 +77,7 @@ const terms: IGlossaryTerm[] = [
 		term: "snaga odašiljanja",
 		aka: ["1/25 W", "snaga postaje", "L/H"],
 		definition:
-			"Najveća snaga brodske postaje je 25 W, a mora moći prijeći na 1 W. Malu koristi za bliske razgovore, veliku za veće udaljenosti i za pogibelj, žurnost i sigurnost.",
+			"Najveća dopuštena snaga brodske postaje je 25 W, a mora moći prijeći na 1 W. Malu snagu biraj za bliske razgovore, veliku za veće udaljenosti i za pogibelj, žurnost i sigurnost.",
 		lesson: "vhf-uredaj",
 	},
 	{
@@ -95,7 +95,7 @@ const terms: IGlossaryTerm[] = [
 		term: "dupleks",
 		aka: ["duplex"],
 		definition:
-			"Dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, na primjer kanal 23 Split radio.",
+			"Slanje i prijem na dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, na primjer kanal 23 Split radio.",
 		lesson: "kanali-i-bdijenje",
 	},
 	{
@@ -374,7 +374,7 @@ const terms: IGlossaryTerm[] = [
 		term: "dozvola za radijsku postaju",
 		aka: ["dozvola za radijsku postaju na plovilu"],
 		definition:
-			"Isprava koju izdaje HAKOM. U njoj su ime i oznaka plovila, pozivni znak, vlasnik i dopušteni kanali. Vrijedi do otpisa; novi vlasnik traži novu.",
+			"Isprava koju izdaje HAKOM (agencija za mrežne djelatnosti). U njoj su ime i oznaka plovila, pozivni znak, vlasnik i dopušteni kanali. Vrijedi do otpisa; novi vlasnik traži novu.",
 		lesson: "dozvole-pozivni-znak-dnevnik",
 	},
 	{

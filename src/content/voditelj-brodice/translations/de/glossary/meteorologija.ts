@@ -397,7 +397,7 @@ const terms: IGlossaryTerm[] = [
 		area: "meteorologija",
 		term: "Niederschlag",
 		definition:
-			"Regen, Nieselregen, Schnee und Hagel. Niederschlag verringert die Sicht, dann schaltest du die Lichter ein, fährst langsamer und gibst Nebelsignale.",
+			"Regen, Nieselregen, Schnee und Hagel. Niederschlag verringert die Sicht, deshalb schaltest du die Lichter ein, fährst langsamer und gibst Nebelsignale.",
 		lesson: "oblaci-magla-oborine",
 	},
 	{

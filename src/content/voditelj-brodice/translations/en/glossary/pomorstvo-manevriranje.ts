@@ -49,7 +49,7 @@ const terms: IGlossaryTerm[] = [
 		term: "beam line",
 		aka: ["abeam"],
 		definition:
-			"An imaginary line at right angles to the fore-and-aft line of a vessel, straight out from its side. Side lights are seen to a little abaft it, and you overtake only from more than 22.5° abaft it.",
+			"An imaginary line at right angles to the fore-and-aft line of a vessel, straight out from its side. Side lights shine up to 22.5° abaft it, and you overtake only from more than 22.5° abaft it.",
 		lesson: "vrste-i-sektori-svjetala",
 	},
 	{

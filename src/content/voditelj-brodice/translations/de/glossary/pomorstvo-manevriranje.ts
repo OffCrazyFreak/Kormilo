@@ -50,7 +50,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Querab-Linie",
 		aka: ["Querlinie"],
 		definition:
-			"Eine gedachte Linie im rechten Winkel zur Längsachse des Fahrzeugs, genau seitlich. Die Seitenlichter sind bis etwas achterlich davon zu sehen, überholt wird ab mehr als 22,5° dahinter.",
+			"Eine gedachte Linie im rechten Winkel zur Längsachse des Fahrzeugs, genau seitlich. Die Seitenlichter scheinen bis 22,5° achterlich davon, überholt wird ab mehr als 22,5° dahinter.",
 		lesson: "vrste-i-sektori-svjetala",
 	},
 	{
