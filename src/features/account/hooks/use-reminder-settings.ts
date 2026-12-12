@@ -42,11 +42,24 @@ export default function useReminderSettings() {
 	const save = useMutation({
 		mutationFn: (input: SaveReminderInput) =>
 			saveReminderSettings({ data: input }),
-		onSuccess: () =>
-			Promise.all([
+		onSuccess: (_result, input) => {
+			// Kept even if the refetch below fails, so the next change is judged against what is saved.
+			queryClient.setQueryData<IReminderSettings>(
+				SETTINGS_KEY,
+				(old) =>
+					old && {
+						...old,
+						enabled: input.enabled,
+						timeOfDay: input.timeOfDay,
+						timeZone: input.timeZone,
+					},
+			);
+
+			return Promise.all([
 				queryClient.invalidateQueries({ queryKey: SETTINGS_KEY }),
 				queryClient.invalidateQueries({ queryKey: SUBSCRIBED_HERE_KEY }),
-			]),
+			]);
+		},
 		onError: () => toast.error(t("failed")),
 		retry: false,
 	});

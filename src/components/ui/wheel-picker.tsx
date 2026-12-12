@@ -45,6 +45,28 @@ type WheelPickerProps<T extends WheelPickerValue> =
 // Keys this component sent itself, so its own handler lets them through.
 const SENT_KEYS = new WeakSet<Event>();
 
+const NAVIGATION_KEYS = new Set([
+	"ArrowUp",
+	"ArrowDown",
+	"ArrowLeft",
+	"ArrowRight",
+	"Home",
+	"End",
+	"PageUp",
+	"PageDown",
+]);
+
+// The keys the package acts on: navigation and type-ahead characters. Escape, F5 and Ctrl or Meta combinations are not among them.
+function actsOnKey(event: KeyboardEvent): boolean {
+	if (NAVIGATION_KEYS.has(event.key)) {
+		return true;
+	}
+
+	return (
+		event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey
+	);
+}
+
 const OPPOSITE_KEY: Record<string, string | undefined> = {
 	ArrowUp: "ArrowDown",
 	ArrowDown: "ArrowUp",
@@ -72,7 +94,14 @@ function WheelPicker<T extends WheelPickerValue = string>({
 		node?.setAttribute("aria-valuemax", String(props.options.length - 1));
 		node?.setAttribute("aria-valuenow", String(Math.max(index, 0)));
 		node?.setAttribute("aria-valuetext", valueText);
-		node?.toggleAttribute("aria-disabled", disabled);
+		node?.setAttribute("aria-disabled", String(disabled));
+
+		// The lists repeat the options for the eye; the spinbutton already says the value.
+		node
+			?.querySelectorAll("[data-rwp-options], [data-rwp-highlight-list]")
+			.forEach((list) => {
+				list.setAttribute("aria-hidden", "true");
+			});
 	}, [label, props.options.length, index, valueText, disabled]);
 
 	// A spinbutton grows with ArrowUp, while the package moves the wheel to the item above, so the two vertical keys are swapped.
@@ -81,7 +110,7 @@ function WheelPicker<T extends WheelPickerValue = string>({
 			return;
 		}
 
-		if (disabled && event.key !== "Tab") {
+		if (disabled && actsOnKey(event)) {
 			event.preventDefault();
 			event.stopPropagation();
 
