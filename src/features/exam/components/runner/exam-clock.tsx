@@ -1,7 +1,7 @@
 import { Timer } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
-import { crossedMark, formatClock } from "@/features/exam/utils/exam-timer";
+import { crossedMark, formatClock } from "@/lib/exam/exam-timer";
 import { cn } from "@/lib/utils";
 
 interface IExamClockProps {

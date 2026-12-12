@@ -13,11 +13,6 @@ import NewExamDialog from "@/features/exam/components/start/new-exam-dialog";
 import PracticeHint from "@/features/exam/components/start/practice-hint";
 import ResumeCard from "@/features/exam/components/start/resume-card";
 import {
-	examEndsAt,
-	type TimerChoice,
-	timerMinutes,
-} from "@/features/exam/utils/exam-timer";
-import {
 	isExpired,
 	submitActiveIfExpired,
 } from "@/features/exam/utils/submit-exam";
@@ -26,6 +21,11 @@ import { track } from "@/lib/analytics/track";
 import useCourse from "@/lib/content/course-context";
 import { questionsForExam } from "@/lib/content/exam-questions";
 import randomSeed from "@/lib/content/random-seed";
+import {
+	examEndsAt,
+	type TimerChoice,
+	timerMinutes,
+} from "@/lib/exam/exam-timer";
 import { startExamSession } from "@/lib/progress/exam-session-actions";
 import {
 	activeExamSession,
