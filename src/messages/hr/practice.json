@@ -22,6 +22,7 @@
 		"weak": {
 			"title": "Slaba područja",
 			"description": "Područja ispod 70 % točnih, s barem 5 odgovora.",
+			"areas": "Slabo: {names}",
 			"empty": "Nijedno područje s barem 5 odgovora nije ispod 70 %. Ovdje se pojave kad ih bude."
 		},
 		"flagged": {
@@ -38,6 +39,7 @@
 	"hub": {
 		"intro": "{count, plural, one {{count} pitanje} few {{count} pitanja} other {{count} pitanja}} za kategoriju {level}. Svaki odgovor ide u tvoju procjenu spremnosti.",
 		"areaCount": "{count} područja",
+		"weakAreaCount": "{count, plural, one {# područje} few {# područja} other {# područja}}",
 		"modesHeading": "NAČINI VJEŽBE",
 		"oralHeading": "USMENI ISPIT"
 	},

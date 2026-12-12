@@ -10,6 +10,7 @@ import type { AreaSlug } from "@/content/types";
 import AreaChoiceList from "@/features/practice/components/hub/area-choice-list";
 import ChoiceChips from "@/features/practice/components/hub/choice-chips";
 import { PRACTICE_MODE_INFO } from "@/features/practice/constants/practice-modes";
+import { weakAreaNames } from "@/features/practice/utils/weak-area-names";
 import useCourse from "@/lib/content/course-context";
 import {
 	type IPracticeContext,
@@ -62,6 +63,8 @@ export default function ModeSheetBody({
 	const available = modeQuestionIds(course, { mode, level, area }, context);
 	const count =
 		length === "sve" ? available.length : Math.min(length, available.length);
+	const weakNames =
+		mode === "slabo" ? weakAreaNames(course, level, context.progress) : [];
 	const waitsForArea = needsArea && area === undefined;
 
 	const canStart = count > 0 && !waitsForArea;
@@ -74,6 +77,11 @@ export default function ModeSheetBody({
 			<SheetDescription className="mt-1">
 				{t(`modes.${info.messageKey}.description`)}
 			</SheetDescription>
+			{weakNames.length > 0 && (
+				<p className="mt-1 text-[0.9rem] font-medium">
+					{t("modes.weak.areas", { names: weakNames.join(", ") })}
+				</p>
+			)}
 
 			<div className="mt-4 space-y-4">
 				{needsArea && (
