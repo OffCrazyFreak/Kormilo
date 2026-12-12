@@ -41,7 +41,7 @@ Without a DSN Sentry stays off and sends nothing, so a fresh clone and CI need n
 2. Add a temporary route whose server handler throws, and a button whose click handler throws. Open the page, click, and call the route.
 3. Both errors show in the project's Issues page within about 30 seconds, the browser one with `src/...` file names. Remove the temporary routes and resolve the test issues.
 
-The privacy page lists Sentry under "Who else processes data" in all three languages; error reports carry the page address, the browser type and the stack trace.
+The privacy page lists Sentry under "Who else processes data" in all four languages; error reports carry the page address, the browser type and the stack trace.
 
 An ad blocker can drop browser events; Sentry's tunnel option (`tunnel: true` plus `serveTunnelIntegration` on the server) sends them through our own address if that turns out to matter.
 
