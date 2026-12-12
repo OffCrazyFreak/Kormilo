@@ -1,6 +1,6 @@
 <!doctype html>
-<!-- Source of public/og-image.png (1200 by 630). Render from the repo root after pnpm install:
-     chrome --headless --hide-scrollbars --window-size=1200,630 --screenshot=public/og-image.png "file://$PWD/scripts/og-image.html" -->
+<!-- Source of the share images public/og-image.png (hr) and og-image-en|de|it.png (1200 by 630). Pick the language with ?lang=hr|en|de|it. Render from the repo root after pnpm install:
+     chrome --headless --hide-scrollbars --window-size=1200,630 --screenshot=public/og-image-en.png "file://$PWD/scripts/og-image.html?lang=en" -->
 <html lang="hr">
 <head>
 <meta charset="utf-8">
@@ -36,9 +36,27 @@ p { margin: 84px 0 0; font-size: 32px; color: #24508f; }
 </svg>
 <div class="content">
 <div class="wordmark"><span style="color:#00aef3">K</span><img src="../public/brand/mark.svg" alt="">rmilo</div>
-<h1>Zaplovi mirno, <em>stigni<br>spremno</em> u luku.</h1>
-<p>Besplatna priprema za ispit za voditelja brodice</p>
-<div class="chips"><span>Lekcije</span><span>Vježba</span><span>Ispit</span></div>
+<h1 id="title"></h1>
+<p id="subtitle"></p>
+<div class="chips" id="chips"></div>
 </div>
+<script>
+// Copy matches src/messages/<lang>: landing.json hero.title, seo.json shareImageAlt (after "Kormilo: ") and layout.json nav labels.
+const COPY = {
+	hr: { html: "Zaplovi mirno, <em>stigni<br>spremno</em> u luku.", subtitle: "Besplatna priprema za ispit za voditelja brodice", chips: ["Lekcije", "Vježba", "Ispit"] },
+	en: { html: "Set sail calmly,<br><em>arrive ready</em> in port.", subtitle: "Free preparation for the boat skipper exam", chips: ["Lessons", "Practice", "Exam"] },
+	de: { size: 76, html: "Segle ruhig los,<br><em>komm bereit</em> im Hafen an.", subtitle: "Kostenlose Vorbereitung auf die Skipper-Prüfung", chips: ["Lektionen", "Übung", "Prüfung"] },
+	it: { size: 68, html: "Salpa con calma,<br>arriva in porto<br><em>con le idee chiare</em>.", subtitle: "Preparazione gratuita all'esame da skipper", chips: ["Lezioni", "Esercizi", "Esame"] },
+};
+const requested = new URLSearchParams(location.search).get("lang") ?? "hr";
+const lang = requested in COPY ? requested : "hr";
+const copy = COPY[lang];
+document.documentElement.lang = lang;
+const title = document.getElementById("title");
+title.innerHTML = copy.html;
+if (copy.size) title.style.fontSize = `${copy.size}px`;
+document.getElementById("subtitle").textContent = copy.subtitle;
+document.getElementById("chips").innerHTML = copy.chips.map((chip) => `<span>${chip}</span>`).join("");
+</script>
 </body>
 </html>
