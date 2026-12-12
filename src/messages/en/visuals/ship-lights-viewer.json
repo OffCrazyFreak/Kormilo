@@ -28,7 +28,14 @@
 		"mastheadsHidden": "From this side you cannot see the masthead lights, so you cannot read the length of the tow.",
 		"howMeasured": "The tow is measured from the stern of the tug to the stern of the last towed object."
 	},
-	"sectorsNote": "The masthead light shines 225° forward, each sidelight 112.5°, and the sternlight 135° aft. Together they cover the full circle.",
+	"sectorsNote": {
+		"masthead": "The masthead light shines 225° forward.",
+		"sides": "Each sidelight shines 112.5°.",
+		"stern": "The sternlight shines 135° aft.",
+		"towing": "The yellow towing light shines 135° aft, like the sternlight.",
+		"allRound": "An all-round light is seen from every direction, 360°.",
+		"together": "The sidelights and the sternlight together cover the full circle."
+	},
 	"nightView": {
 		"hiddenLabel": "Vessel lights at night",
 		"noLights": "From this side you cannot see any lights."

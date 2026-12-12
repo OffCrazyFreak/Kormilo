@@ -42,6 +42,13 @@ const VIEWS = ["bow", "starboard", "port", "stern", "beam"] as const;
 const MODES = ["explore", "quiz"] as const;
 
 type View = (typeof VIEWS)[number];
+type SectorNote =
+	| "masthead"
+	| "sides"
+	| "stern"
+	| "towing"
+	| "allRound"
+	| "together";
 
 interface IShipLightsViewerProps {
 	/** Limits the vessel list to one group; "sectors" keeps every vessel and opens on the arcs. */
@@ -136,6 +143,21 @@ export default function ShipLightsViewer({
 		(shipLight) =>
 			shipLight.kind === "masthead" && isVisibleFrom(shipLight, bearing),
 	);
+	const carried = new Set(
+		vesselLights(vesselId, towLength).map((shipLight) => shipLight.kind),
+	);
+	const sectorNotes: SectorNote[] = [
+		...(carried.has("masthead") ? (["masthead"] as const) : []),
+		...(carried.has("side-port") || carried.has("side-starboard")
+			? (["sides"] as const)
+			: []),
+		...(carried.has("stern") ? (["stern"] as const) : []),
+		...(carried.has("towing") ? (["towing"] as const) : []),
+		...(carried.has("all-round") ? (["allRound"] as const) : []),
+		...(carried.has("stern") && carried.has("side-port")
+			? (["together"] as const)
+			: []),
+	];
 	const viewLabel = t("viewLabel", {
 		name: t(`vessels.${vesselId}.name`),
 		tow: towing ? towLength : "none",
@@ -240,7 +262,9 @@ export default function ShipLightsViewer({
 					</>
 				)}
 				{focus === "sectors" && (
-					<p className="mt-1 text-ink/75">{t("sectorsNote")}</p>
+					<p className="mt-1 text-ink/75">
+						{sectorNotes.map((key) => t(`sectorsNote.${key}`)).join(" ")}
+					</p>
 				)}
 			</StatusBox>
 		</div>
