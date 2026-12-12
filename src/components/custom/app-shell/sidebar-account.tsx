@@ -28,7 +28,7 @@ export default function SidebarAccount() {
 			<SidebarMenuItem>
 				{viewer.hint ? (
 					<div
-						className="flex h-12 items-center gap-2 px-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
+						className={`flex h-12 items-center gap-2 px-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 ${NO_CAPTURE_CLASS}`}
 						aria-hidden="true"
 					>
 						<span className={AVATAR}>

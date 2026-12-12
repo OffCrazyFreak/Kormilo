@@ -17,7 +17,7 @@ export function setSignedIn(next: boolean) {
 
 /**
  * Loads PostHog in cookieless mode: nothing is stored in the browser and nobody is identified, so no cookie banner is needed.
- * The SDK is a separate chunk, so pages that never measure (development, previews) never download it.
+ * The SDK is a separate chunk that the service worker precaches for everyone; pages that never measure (development, previews) never run it.
  */
 export async function startPostHog() {
 	if (started) {
