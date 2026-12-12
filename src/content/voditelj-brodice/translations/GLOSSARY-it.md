@@ -44,6 +44,8 @@ Three findings that change the master's assumptions:
 
 ## Style rules for Italian
 
+- A translation adds no explanation that the Croatian text lacks: a term the Croatian leaves bare (nevera, pulenat, lebić) stays bare in every language (owner's decision, 2026-12-12). Where the Croatian itself explains a term, the translation explains it too.
+
 - Ungendered address, source 1: D'Achille, Accademia della Crusca, "Un asterisco sul genere" (https://accademiadellacrusca.it/it/consulenza/un-asterisco-sul-genere/4018). Italian can stay neutral by avoiding "articoli, aggettivi della I classe, participi passati"; "io" and "tu" show no gender. He calls this "onerosa", rejects the asterisk for public texts, and calls the schwa "ancora meno praticabile".
 - Ungendered address, source 2: Sabatini, "Raccomandazioni per un uso non sessista della lingua italiana" (1987), read on Wikisource pages 95, 101, 108 (printed pp. 104, 111, 118): https://it.wikisource.org/wiki/Indice:IlSessismoNellaLinguaItaliana.pdf. It prefers collective and abstract nouns ("il popolo romano", "l'infanzia", "le persone", "individuo") and dropping the article ("insegnanti, vigili, commercianti"). The pages I opened do not list the learner phrases below, so those are my proposals.
 - Replace "sei pronto?" with "Ci sei?", "Si parte?" or "Vuoi iniziare?". Avoid "pronti" too, it is a masculine plural.
@@ -440,7 +442,7 @@ Beaufort names are translated by force number. Italian scale names: calma, bava 
 | maestral (NW) | maestrale (NO) | yes | high | IT-W:Maestrale NW; yacht-charter-croatia 'Maestrale (Cro.: maestral)' daily thermal wind. Italian sources mostly mean a cold NW gale, so character differs |
 | burin | borino (brezza notturna da terra) | yes | low | yacht-charter-croatia 'Borino (Cro.: burin)' (machine translated); Italian 'borino' elsewhere may mean weak bora |
 | široko, šilok | scirocco (detto anche široko, šilok) | yes | medium | yacht-charter-croatia lists 'jugo, siroko or silok'; IT-W:Scirocco does not mention široko |
-| nevera | nevera (violento groppo temporalesco estivo) | yes | low | no Italian source found; keep 'nevera' with a descriptive Italian gloss |
+| nevera | nevera (no gloss; the meteorology lesson explains it) | yes | low | no Italian source found; keep 'nevera' bare as the Croatian does |
 | kapa oblaka (znak bure) | cappello di nubi sui monti (segno di bora) | no | low | simarine.net (English page) 'kape (caps)'; no Italian term found, descriptive |
 | Beaufortova ljestvica (UI: Bofori) | scala Beaufort | yes | high | MIT quiz 'la scala Beaufort'; IT-W:Scala_Beaufort |
 | 0 tišina | 0 calma | no | high | IT-W:Scala_Beaufort force 0 'Calma' |
