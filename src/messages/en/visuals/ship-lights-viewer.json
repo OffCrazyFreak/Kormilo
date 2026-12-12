@@ -67,7 +67,7 @@
 		},
 		"sailing-under-20m": {
 			"name": "Sailing vessel under sail",
-			"note": "Sidelights and sternlight. Up to 20 m they may be in one tricolour lantern at the top of the mast."
+			"note": "Sidelights and sternlight. On a vessel shorter than 20 m they may be in one tricolour lantern at the top of the mast."
 		},
 		"motor-sailing": {
 			"name": "Sailing vessel under sail and engine",
