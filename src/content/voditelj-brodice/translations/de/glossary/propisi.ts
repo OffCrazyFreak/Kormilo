@@ -454,7 +454,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "außerordentliche Prüfung",
 		definition:
-			"Prüfung außerhalb der Fristen: nach einem Unfall, einer größeren Reparatur, einem Umbau oder einer Zweckänderung und bei Zweifeln an der Sicherheit. Nach einem Unfall kommt sie vor der Weiterfahrt.",
+			"Prüfung außerhalb der Fristen: nach einem Unfall, einer größeren Reparatur, einem Umbau oder dem Wechsel zu gewerblicher Nutzung und bei Zweifeln an der Sicherheit. Nach einem Unfall kommt sie vor der Weiterfahrt.",
 		lesson: "pregledi",
 	},
 	{

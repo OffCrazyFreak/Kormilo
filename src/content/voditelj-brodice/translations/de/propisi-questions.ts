@@ -1121,7 +1121,7 @@ const questions: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "Eine rote mit einem Durchmesser von mindestens 20 cm",
+				text: "Eine blaue mit einem Durchmesser von mindestens 20 cm",
 				correct: false,
 			},
 			{
@@ -1141,7 +1141,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Wer unter Wasser fischt oder taucht, muss eine gelbe oder orange Tauchboje (balon) mit einem Durchmesser von mindestens 30 cm hinter sich herziehen. Wenn du sie siehst, fahr langsamer und umfahre sie in weitem Bogen.",
+			"Wer unter Wasser fischt oder eine andere Tätigkeit unter dem Meer ausübt, muss an der Oberfläche eine gelbe oder orange Tauchboje (balon) mit einem Durchmesser von mindestens 30 cm hinter sich herziehen (NN 72/21, Art. 51). Wenn du sie siehst, fahr langsamer und umfahre sie in weitem Bogen.",
 		difficulty: 2,
 		source: "original",
 	},

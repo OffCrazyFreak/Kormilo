@@ -456,7 +456,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "extraordinary survey",
 		definition:
-			"Survey outside the schedule: after an accident, a major repair, a conversion or a change of purpose, and when safety is in doubt. After an accident it comes before sailing on.",
+			"Survey outside the schedule: after an accident, a major repair, a conversion or a change to commercial use, and when safety is in doubt. After an accident it comes before sailing on.",
 		lesson: "pregledi",
 	},
 	{

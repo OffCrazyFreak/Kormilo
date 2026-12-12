@@ -261,7 +261,7 @@ const lessons: ILesson[] = [
 					"Sailing vessel under sail: no white masthead light.",
 					"Tricolour lantern: only up to 20 m and without separate sidelights and sternlight.",
 					"Sailing vessel under engine = power-driven vessel.",
-					"Small rowing boat: a white torch kept ready.",
+					"Rowing boat: sailing-vessel lights or a white torch kept ready.",
 				],
 			},
 			{
@@ -274,7 +274,7 @@ const lessons: ILesson[] = [
 			"Sailing vessel under sail: sidelights and sternlight, no masthead light.",
 			"Under 20 m it may show a tricolour at the masthead.",
 			"Under engine: lights of a power-driven vessel and a cone apex down.",
-			"Oars and small sailing vessels: a white torch kept ready.",
+			"Oars and small sailing vessels: sailing-vessel lights or a white torch kept ready.",
 		],
 		source: "original",
 	},

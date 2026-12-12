@@ -298,7 +298,8 @@ Three findings that change the master's assumptions:
 | ronioci (plovilo s roniocima) | unità impegnata in operazioni subacquee | no | high | C-IT Regola 3g ii "operazioni subacquee"; Regola 27e says "operazioni con palombari" (masculine), so use the first |
 | zastava A | bandiera A («Alfa») | yes | high | C-IT Regola 27e "bandiera «A» del Codice internazionale" |
 | zastava H (peljarski brod) | bandiera H (Hotel) | yes | low | std; Croatian pilotage rule, not in COLREG |
-| ronilačka oznaka, balon (žuti ili narančasti, najmanje 30 cm) | boa di segnalazione subacquea (gialla o arancione, almeno 30 cm) | yes | low | descriptive. Italy has a "segna sub" buoy and flag (title seen only in a search result); its colours differ, so check |
+| ronilačka oznaka, balon (žuti ili narančasti, najmanje 30 cm) | boa di segnalazione subacquea (gialla o arancione, almeno 30 cm) | yes | high | NN 72/21, čl. 51 |
+| plutača mjesta ronjenja (narančasta ili crvena, najmanje 30 cm) | boa del punto di immersione (arancione o rossa, almeno 30 cm) | yes | high | NN 47/99, čl. 4 |
 | kugla | pallone | yes | high | C-IT Regola 27a ii "due palloni", Regola 30a i "pallone"; see trap table |
 | stožac vrhom dolje, vrhom gore | cono con il vertice in basso, in alto | yes | high | C-IT Regola 25e "vertice basso", 26c ii "vertice in alto" |
 | valjak | cilindro | yes | high | C-IT Regola 28 "segnale a cilindro" |
