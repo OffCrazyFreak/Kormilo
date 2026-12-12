@@ -64,7 +64,7 @@ function Slider({
 				aria-label={ariaLabel}
 				aria-labelledby={ariaLabelledby}
 				aria-valuetext={ariaValuetext}
-				className="relative block size-5 shrink-0 touch-none rounded-full border-2 border-(--slider-accent,var(--primary)) bg-background shadow-sm ring-ring/50 transition-[box-shadow] outline-none after:absolute after:-inset-3 after:content-[''] hover:ring-4 focus-visible:ring-4 disabled:pointer-events-none"
+				className="relative block size-5 shrink-0 touch-none rounded-full border-2 border-(--slider-accent,var(--primary)) bg-background shadow-sm ring-ring/50 transition-[box-shadow] outline-none after:absolute after:-inset-3.5 after:content-[''] hover:ring-4 focus-visible:ring-4 disabled:pointer-events-none"
 			/>
 		</SliderPrimitive.Root>
 	);
