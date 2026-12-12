@@ -28,14 +28,14 @@ export default function LevelForm({ className }: ILevelFormProps) {
 
 	return (
 		<div className={className}>
-			<fieldset className="space-y-3">
+			<fieldset>
 				<legend className="sr-only">{t("levelForm.category")}</legend>
 
 				<RadioGroup
 					aria-label={t("levelForm.category")}
 					value={progress.targetLevel ?? ""}
 					onValueChange={handleLevelChange}
-					className="gap-3"
+					className="gap-0 divide-y divide-border border-y border-border"
 				>
 					{LEVEL_CHOICES.map((level) => {
 						const chosen = progress.targetLevel === level;
@@ -44,10 +44,7 @@ export default function LevelForm({ className }: ILevelFormProps) {
 							<label
 								key={level}
 								className={cn(
-									"flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border-2 bg-card p-4 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/60",
-									chosen
-										? "border-primary bg-tint dark:bg-accent"
-										: "border-border",
+									"flex min-h-14 cursor-pointer items-start gap-3 py-4 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/60",
 								)}
 							>
 								<RadioGroupItem value={level} className="sr-only" />
