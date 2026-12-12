@@ -26,7 +26,7 @@ Kormilo counts visits and learning steps with PostHog (EU Cloud, project id 3952
 | `account_created`, `signed_in`, `account_deleted` | better-auth database hooks, account deletion (server) | none |
 | `progress_sync_failed` | sync server function (server) | `error_name` |
 
-Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-events.server.ts`), call `track()` or `trackServerEvent()`, and add a line to the "Brojanje posjeta" section of the privacy page in all three languages when it sends a new kind of data.
+Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-events.server.ts`), call `track()` or `trackServerEvent()`, and add a line to the "Brojanje posjeta" section of the privacy page in all four languages when it sends a new kind of data.
 
 ## Automatic and manual
 
