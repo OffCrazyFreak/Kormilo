@@ -26,7 +26,10 @@ function withoutQuery(url: string): string {
 
 function originOnly(url: string): string {
 	try {
-		return new URL(url).origin;
+		const { origin, protocol, host } = new URL(url);
+
+		// Apps such as android-app://package/path have no origin in the URL standard, so it comes out as "null".
+		return origin === "null" ? `${protocol}//${host}` : origin;
 	} catch {
 		return url;
 	}
@@ -43,7 +46,7 @@ function reduceReferrersToOrigin(bag: unknown) {
 	for (const key of REFERRER_KEYS) {
 		const value = record[key];
 
-		if (typeof value === "string" && ABSOLUTE_URL.test(value)) {
+		if (typeof value === "string") {
 			record[key] = originOnly(value);
 		}
 	}
