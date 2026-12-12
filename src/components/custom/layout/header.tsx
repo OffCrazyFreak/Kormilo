@@ -36,7 +36,7 @@ export default function Header() {
 	const tCommon = useTranslations("common");
 	const authStatus = useAuthStatus();
 	const showAccount = showsAccountMenu(authStatus);
-	const showSignIn = !showAccount && canOfferSignIn(authStatus);
+	const showSignIn = canOfferSignIn(authStatus);
 	// Set by a menu link, so closing the menu does not pull focus back to its trigger after the new page took it.
 	const linkChosen = useRef(false);
 
