@@ -26,8 +26,17 @@ const PUSH_SERVICE_HOSTS = [
 	"notify.windows.com",
 ];
 
+// `URL.parse` is missing in Safari before 18 and Chrome and Firefox before 126, so the constructor is used.
+function parseUrl(value: string): URL | null {
+	try {
+		return new URL(value);
+	} catch {
+		return null;
+	}
+}
+
 function isPushServiceEndpoint(value: string): boolean {
-	const url = URL.parse(value);
+	const url = parseUrl(value);
 
 	return (
 		url?.protocol === "https:" &&
