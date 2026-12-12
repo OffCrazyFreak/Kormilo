@@ -56,6 +56,12 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 	const tCommon = useTranslations("common");
 	const [query, setQuery] = useState("");
 	const [SearchResults] = useState(searchResultsForOpen);
+	// Radix returns focus to a `Dialog.Trigger`, and this dialog has none, so the opener is remembered here.
+	const [opener] = useState(() =>
+		document.activeElement instanceof HTMLElement
+			? document.activeElement
+			: null,
+	);
 	const listRef = useRef<HTMLDivElement>(null);
 
 	function handleQueryChange(next: string) {
@@ -63,11 +69,17 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 		listRef.current?.scrollTo({ top: 0 });
 	}
 
+	function handleCloseAutoFocus(event: Event) {
+		event.preventDefault();
+		opener?.focus();
+	}
+
 	return (
 		<Dialog open onOpenChange={onOpenChange}>
 			<DialogContent
 				showCloseButton={false}
 				onInteractOutside={keepOpenOnToast}
+				onCloseAutoFocus={handleCloseAutoFocus}
 				className="top-3 translate-y-0 gap-0 overflow-hidden rounded-2xl p-0 sm:top-[12vh] sm:max-w-xl"
 			>
 				<DialogTitle className="sr-only">{t("title")}</DialogTitle>
