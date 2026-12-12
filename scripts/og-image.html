@@ -48,7 +48,8 @@ const COPY = {
 	de: { size: 76, html: "Segle ruhig los,<br><em>komm bereit</em> im Hafen an.", subtitle: "Kostenlose Vorbereitung auf die Skipper-Prüfung", chips: ["Lektionen", "Übung", "Prüfung"] },
 	it: { size: 68, html: "Salpa con calma,<br>arriva in porto<br><em>con le idee chiare</em>.", subtitle: "Preparazione gratuita all'esame da skipper", chips: ["Lezioni", "Esercizi", "Esame"] },
 };
-const lang = new URLSearchParams(location.search).get("lang") ?? "hr";
+const requested = new URLSearchParams(location.search).get("lang") ?? "hr";
+const lang = requested in COPY ? requested : "hr";
 const copy = COPY[lang];
 document.documentElement.lang = lang;
 const title = document.getElementById("title");
