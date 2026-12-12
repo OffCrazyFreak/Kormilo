@@ -10,6 +10,7 @@ import useCourse from "@/lib/content/course-context";
 import { discardExamSession } from "@/lib/progress/exam-session-actions";
 import { findExamSession } from "@/lib/progress/exam-session-selectors";
 import useProgress from "@/lib/progress/use-progress";
+import { SITE_NAME } from "@/lib/seo/site";
 
 interface IExamRunnerPageProps {
 	sessionId: string;
@@ -28,6 +29,8 @@ function MissingExam({ title, description, action }: IMissingExamProps) {
 
 	return (
 		<PageShell width="narrow">
+			{/* The route head says "in progress" because only the browser knows whether the exam exists. */}
+			<title>{`${title} | ${SITE_NAME}`}</title>
 			<h1 className="font-serif text-3xl leading-tight">{title}</h1>
 			<p className="mt-3 text-[1rem] leading-relaxed text-muted-foreground">
 				{description}

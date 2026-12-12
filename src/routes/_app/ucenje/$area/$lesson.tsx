@@ -18,11 +18,16 @@ function findLesson(content: ICourse, area: string, slug: string) {
 export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 	staticData: { immersive: true },
 	// Loaders are not code-split, so the course loads lazily here; only the head text goes into the page payload.
-	loader: async ({ params, context }) => {
+	loader: async ({ params, context, location }) => {
 		const content = await loadCourse(context.getLocale());
 		const lesson = findLesson(content, params.area, params.lesson);
 
-		if (!lesson) {
+		// Extra segments after the lesson still match this route (loosely), so the address has to be compared.
+		const exactPath =
+			location.pathname.replace(/\/$/, "") ===
+			`/ucenje/${params.area}/${params.lesson}`;
+
+		if (!lesson || !exactPath) {
 			throw notFound();
 		}
 
