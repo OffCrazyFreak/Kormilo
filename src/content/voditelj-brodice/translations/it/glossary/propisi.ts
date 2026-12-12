@@ -453,7 +453,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "visita occasionale",
 		definition:
-			"Visita fuori scadenza: dopo un incidente, una riparazione importante, una modifica o un cambio di uso, e quando c'è un dubbio sulla sicurezza. Dopo un incidente va fatta prima di riprendere la navigazione.",
+			"Visita fuori scadenza: dopo un incidente, una riparazione importante, una modifica o il passaggio all'uso commerciale, e quando c'è un dubbio sulla sicurezza. Dopo un incidente va fatta prima di riprendere la navigazione.",
 		lesson: "pregledi",
 	},
 	{

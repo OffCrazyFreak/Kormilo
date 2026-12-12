@@ -372,7 +372,7 @@ const lessons: ILesson[] = [
 					],
 					[
 						"Extraordinary survey (izvanredni pregled)",
-						"after an accident, a major repair or modification, a change of purpose or area, when a regular survey has been postponed or there is doubt about safety",
+						"after an accident, a major repair or modification, a change from personal to commercial use or of area, when a regular survey has been postponed or there is doubt about safety",
 					],
 				],
 			},
@@ -398,7 +398,7 @@ const lessons: ILesson[] = [
 			"Initial: before registration.",
 			"Regular: commercial and public boats every 2 years, personal boats (larger than 7 m or 15 kW, with at least one of: toilet, enclosed galley with gas, design for several days, engine below deck, built-in petrol tank) every 5.",
 			"Boats older than 20 years: every regular survey out of the water.",
-			"Extraordinary: after an accident, modification or change of purpose.",
+			"Extraordinary: after an accident, modification or a change to commercial use.",
 			"Yachts are surveyed by the HRB.",
 		],
 		source: "original",

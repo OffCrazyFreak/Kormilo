@@ -440,7 +440,8 @@ const questions: IQuestion[] = [
 		lesson: "svjetla-jedrilica-i-vesla",
 		level: "common",
 		type: "single",
-		prompt: "Što mora imati čamac na vesla dug 4 m kad je vani noću?",
+		prompt:
+			"Što mora imati čamac na vesla dug 4 m kad je vani noću i ne pokazuje svjetla jedrilice?",
 		options: [
 			{
 				id: "a",

@@ -484,7 +484,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Was muss ein 4 m langes Ruderboot haben, wenn es nachts auf dem Wasser ist?",
+			"Was muss ein 4 m langes Ruderboot haben, wenn es nachts auf dem Wasser ist und keine Lichter eines Segelfahrzeugs zeigt?",
 		options: [
 			{
 				id: "a",

@@ -372,7 +372,7 @@ const lessons: ILesson[] = [
 					],
 					[
 						"Außerordentliche Prüfung (izvanredni pregled)",
-						"nach einem Unfall, einer größeren Reparatur oder Änderung, einer Änderung von Zweck oder Fahrtgebiet, wenn eine regelmäßige Prüfung verschoben wurde oder Zweifel an der Sicherheit besteht",
+						"nach einem Unfall, einer größeren Reparatur oder Änderung, eines Wechsels von privater zu gewerblicher Nutzung oder einer Änderung des Fahrtgebiets, wenn eine regelmäßige Prüfung verschoben wurde oder Zweifel an der Sicherheit besteht",
 					],
 				],
 			},
@@ -398,7 +398,7 @@ const lessons: ILesson[] = [
 			"Erstprüfung: vor der Eintragung.",
 			"Regelmäßig: gewerbliche und öffentliche Boote alle 2 Jahre, Boote für den persönlichen Gebrauch (größer als 7 m oder 15 kW, mit mindestens einem von: Toilette, geschlossene Kombüse mit Gas, Ausführung für mehrere Tage, Motor unter Deck, fest eingebauter Benzintank) alle 5.",
 			"Boote älter als 20 Jahre: jede regelmäßige Prüfung an Land.",
-			"Außerordentlich: nach einem Unfall, einer Änderung oder einer Änderung des Zwecks.",
+			"Außerordentlich: nach einem Unfall, einer Änderung oder dem Wechsel zu gewerblicher Nutzung.",
 			"Yachten prüft das HRB.",
 		],
 		source: "original",

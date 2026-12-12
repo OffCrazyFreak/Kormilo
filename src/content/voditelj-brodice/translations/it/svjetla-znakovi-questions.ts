@@ -527,7 +527,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Che cosa deve avere una barca a remi lunga 4 m quando è in mare di notte?",
+			"Che cosa deve avere una barca a remi lunga 4 m quando è in mare di notte e non mostra i fanali di una barca a vela?",
 		options: [
 			{
 				id: "a",

@@ -498,7 +498,8 @@ const questions: IQuestion[] = [
 		lesson: "svjetla-jedrilica-i-vesla",
 		level: "common",
 		type: "single",
-		prompt: "What must a rowing boat 4 m long have when it is out at night?",
+		prompt:
+			"What must a rowing boat 4 m long have when it is out at night and does not show sailing-vessel lights?",
 		options: [
 			{
 				id: "a",

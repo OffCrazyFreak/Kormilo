@@ -372,7 +372,7 @@ const lessons: ILesson[] = [
 					],
 					[
 						"Occasionale (izvanredni pregled)",
-						"dopo un sinistro, una riparazione o modifica importante, un cambio di uso o di area di navigazione, quando una visita periodica è stata rinviata o c'è un dubbio sulla sicurezza",
+						"dopo un sinistro, una riparazione o modifica importante, il passaggio dall'uso personale a quello commerciale o un cambio di area di navigazione, quando una visita periodica è stata rinviata o c'è un dubbio sulla sicurezza",
 					],
 				],
 			},
@@ -398,7 +398,7 @@ const lessons: ILesson[] = [
 			"Iniziale: prima dell'iscrizione.",
 			"Periodica: barche per uso commerciale e pubbliche ogni 2 anni, barche per uso personale (più grandi di 7 m o 15 kW, con almeno una di queste cose: bagno, cucina chiusa con gas, allestimento per più giorni, motore sotto coperta, serbatoio di benzina fisso) ogni 5.",
 			"Barche con più di 20 anni: ogni visita periodica a secco.",
-			"Occasionale: dopo un sinistro, una modifica o un cambio di uso.",
+			"Occasionale: dopo un sinistro, una modifica o il passaggio all'uso commerciale.",
 			"Gli yacht li visita l'HRB.",
 		],
 		source: "original",

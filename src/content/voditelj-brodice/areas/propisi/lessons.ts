@@ -367,7 +367,7 @@ const lessons: ILesson[] = [
 					],
 					[
 						"Izvanredni",
-						"nakon nesreće, većeg popravka ili preinake, promjene namjene ili područja, kad je redovni odgođen ili postoji sumnja u sigurnost",
+						"nakon nesreće, većeg popravka ili preinake, prelaska s osobne na gospodarsku namjenu ili promjene područja, kad je redovni odgođen ili postoji sumnja u sigurnost",
 					],
 				],
 			},
@@ -393,7 +393,7 @@ const lessons: ILesson[] = [
 			"Osnovni: prije upisa.",
 			"Redovni: gospodarske i javne svake 2 godine, osobne (veće od 7 m ili 15 kW, s barem jednim od: zahod, zatvorena kuhinja s plinom, izvedba za više dana, motor u potpalublju, ugrađeni spremnik benzina) svakih 5.",
 			"Brodice starije od 20 godina: svaki redovni pregled na suhom.",
-			"Izvanredni: nakon nesreće, preinake ili promjene namjene.",
+			"Izvanredni: nakon nesreće, preinake ili prelaska na gospodarsku namjenu.",
 			"Jahte pregledava HRB.",
 		],
 		source: "original",

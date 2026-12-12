@@ -457,7 +457,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "izvanredni pregled",
 		definition:
-			"Pregled izvan roka: nakon nesreće, većeg popravka, preinake ili promjene namjene i kad postoji sumnja u sigurnost. Nakon nesreće ide prije nastavka plovidbe.",
+			"Pregled izvan roka: nakon nesreće, većeg popravka, preinake ili prelaska na gospodarsku namjenu i kad postoji sumnja u sigurnost. Nakon nesreće ide prije nastavka plovidbe.",
 		lesson: "pregledi",
 	},
 	{
