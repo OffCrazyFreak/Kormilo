@@ -30,6 +30,7 @@
 - Keep the privacy page in step with [ACCOUNTS.md](./ACCOUNTS.md), [ANALYTICS.md](./ANALYTICS.md) and the Sentry settings: every processor, what it receives, where it keeps data and for how long.
 - Why the texts say what they say (research of 2026-12-11): liability for intent or gross negligence cannot be excluded in advance (Zakon o obveznim odnosima, članak 345. stavak 1.), so the terms limit liability only "as far as the law allows" and lean on warnings; terms bind only when the user knew or should have known them (članak 295. stavak 5.), so the sign-in sheet and the progress card say that signing in accepts both pages; GDPR article 13 needs the controller's identity and contact, so the privacy page names the operator, Zagreb and contact@kormilo.eu.
 - Owner decisions of 2026-12-12: the privacy page names no transfer safeguard for Turso (not in the Data Privacy Framework; its DPA is signed only on paid plans), and the operator is named as "Jakov Jakovac, Zagreb" with no street address. Both were accepted as small gaps to keep the app free and the address private.
+
 ## Landing facts
 
 - Exam facts on the landing live in `src/features/landing/constants/landing-content.ts` and must match the intro lesson (`src/content/voditelj-brodice/lecture-0.ts`).

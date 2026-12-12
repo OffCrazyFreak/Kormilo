@@ -14,7 +14,7 @@
 		},
 		"sections": {
 			"controller": {
-				"title": "Chi è responsabile dei tuoi dati",
+				"title": "Chi è il titolare del trattamento dei tuoi dati",
 				"blocks": {
 					"intro": "Kormilo è un'app gratuita per prepararsi all'esame croato di conduttore di unità da diporto. La gestisce una sola persona, senza azienda, pubblicità o pagamenti. Il titolare del trattamento dei tuoi dati personali è:",
 					"who": {
@@ -33,7 +33,7 @@
 						"answers": "le risposte alle domande, le lezioni completate e le domande contrassegnate",
 						"exams": "le simulazioni d'esame, i badge, i giorni di studio, l'indicazione che hai superato l'esame e gli avvisi chiusi"
 					},
-					"browserMemory": "Nel sessionStorage annotiamo se l'invito ad accedere è già stato mostrato, così non lo vedi più volte nella stessa visita, e le serie di domande o le schede in corso, così puoi continuare quando torni sulla pagina. Questi dati spariscono quando chiudi la scheda del browser. Mentre hai fatto l'accesso, il browser ricorda anche cosa è già stato salvato nell'account, così invia solo le modifiche. Ricorda inoltre il tuo nome e l'indirizzo della tua immagine Google, così l'avatar compare subito la volta successiva che apri l'app; questi dati si cancellano quando esci o elimini l'account. Se la sessione termina su un altro dispositivo, restano fino alla tua visita successiva, quindi l'avatar può mostrare per poco il vecchio nome e la vecchia immagine.",
+					"browserMemory": "Nel sessionStorage annotiamo se l'invito ad accedere è già stato mostrato, così non lo vedi più volte nella stessa visita, e le serie di domande o le schede in corso, così puoi continuare quando torni sulla pagina. Questi dati spariscono quando chiudi la scheda del browser. Mentre l'accesso è attivo, il browser ricorda anche cosa è già stato salvato nell'account, così invia solo le modifiche. Ricorda inoltre il tuo nome e l'indirizzo della tua immagine Google, così l'avatar compare subito la volta successiva che apri l'app; questi dati si cancellano quando esci o elimini l'account. Se la sessione termina su un altro dispositivo, restano fino alla tua visita successiva, quindi l'avatar può mostrare per poco il vecchio nome e la vecchia immagine.",
 					"notSent": "Non inviamo questi progressi da nessuna parte. Li elimini cancellando i dati di questo sito nel browser.",
 					"basis": "Il tuo browser salva solo ciò che serve all'app per funzionare come chiedi e per ricordare le tue impostazioni, e nulla di questo serve al tracciamento, quindi non serve il consenso (articolo 43, comma 4, della legge croata sulle comunicazioni elettroniche)."
 				}
@@ -48,7 +48,7 @@
 						"tokens": "l'ID del tuo account Google e i token di accesso che Google rilascia (access, refresh e ID token)",
 						"session": "i dati della sessione: il cookie di sessione, l'indirizzo IP e il tipo di browser da cui accedi"
 					},
-					"sync": "Quando accedi, i progressi già presenti nel tuo browser passano al tuo account, e mentre hai fatto l'accesso ogni modifica viene salvata anche nell'account qualche secondo dopo. Così li vedi su ogni dispositivo su cui accedi.",
+					"sync": "Quando accedi, i progressi già presenti nel tuo browser passano al tuo account, e mentre l'accesso è attivo ogni modifica viene salvata anche nell'account qualche secondo dopo. Così li vedi su ogni dispositivo su cui accedi.",
 					"cookies": "Il cookie di sessione serve a far funzionare l'accesso. Vale 7 giorni e si prolunga mentre usi l'app. Accanto c'è un secondo cookie con una copia firmata dei dati della sessione (nome, e-mail, indirizzo dell'immagine, indirizzo IP, tipo di browser e ID della sessione), valido al massimo 5 minuti, così il sito non deve interrogare il database ogni volta. Non salviamo nessuna password perché non esiste: l'accesso funziona solo tramite Google.",
 					"basis": "La base giuridica è il servizio che chiedi quando accedi (articolo 6, paragrafo 1, lettera b) del Regolamento generale sulla protezione dei dati, GDPR).",
 					"optional": "L'accesso non è obbligatorio. Senza account puoi usare ogni lezione, ogni esercizio e la simulazione d'esame, solo senza salvare in un account e senza portare i progressi su altri dispositivi."
@@ -57,7 +57,7 @@
 			"analytics": {
 				"title": "Conteggio delle visite",
 				"blocks": {
-					"intro": "Per capire quali lezioni e domande aiutano e dove le persone si bloccano, contiamo le visite e i passi nell'app su kormilo.eu con PostHog. Lo facciamo senza cookie e senza salvare nulla nel tuo browser, e non riconosciamo nessuno, anche quando hai fatto l'accesso. Inviamo:",
+					"intro": "Per capire quali lezioni e domande aiutano e dove le persone si bloccano, contiamo le visite e i passi nell'app su kormilo.eu con PostHog. Lo facciamo senza cookie e senza salvare nulla nel tuo browser, e non riconosciamo nessuno, anche quando hai effettuato l'accesso. Inviamo:",
 					"list": {
 						"pages": "quale pagina apri (senza la parte dell'indirizzo dopo il punto interrogativo), la lingua della pagina, il nome del sito da cui arrivi e se usi l'app installata",
 						"device": "il tipo di browser, di sistema operativo e di dispositivo, la dimensione dello schermo e della finestra e quanto hai scorso la pagina",
@@ -92,7 +92,7 @@
 				"title": "Hosting e registri tecnici",
 				"blocks": {
 					"body": "L'app gira su Netlify. Come per ogni sito web, a ogni visita Netlify registra il tuo indirizzo IP, il tipo di browser, l'indirizzo della pagina e la pagina da cui arrivi, anche quando non hai fatto l'accesso. Conserva i registri del traffico fino a 30 giorni e le copie d'archivio fino a 13 mesi; i registri di sicurezza e di abuso fino a un anno e il loro archivio fino a 6 anni. La base giuridica è il nostro legittimo interesse a far funzionare e proteggere il sito (articolo 6, paragrafo 1, lettera f) del GDPR).",
-					"fonts": "Serviamo noi stessi i caratteri e le immagini, quindi il tuo browser non contatta Google Fonts o servizi simili. L'unica eccezione è la tua immagine del profilo Google mentre hai fatto l'accesso: il browser la carica direttamente da Google."
+					"fonts": "Serviamo noi stessi i caratteri e le immagini, quindi il tuo browser non contatta Google Fonts o servizi simili. L'unica eccezione è la tua immagine del profilo Google mentre l'accesso è attivo: il browser la carica direttamente da Google."
 				}
 			},
 			"messages": {
@@ -135,7 +135,7 @@
 			"deletion": {
 				"title": "Eliminare l'account",
 				"blocks": {
-					"intro": "Dopo aver fatto l'accesso, elimini l'account nella pagina <account>Account</account> con il pulsante \"Elimina account\". L'eliminazione subito:",
+					"intro": "Dopo aver effettuato l'accesso, elimini l'account nella pagina <account>Account</account> con il pulsante \"Elimina account\". L'eliminazione subito:",
 					"list": {
 						"unlinksGoogle": "rimuove il collegamento con Google: l'ID del tuo account Google e i token di accesso (access, refresh e ID token)",
 						"removesSessions": "elimina tutte le sessioni, quindi ti disconnette su tutti i dispositivi, e le richieste di verifica in sospeso",
