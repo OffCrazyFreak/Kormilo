@@ -15,7 +15,7 @@
 	},
 	"reminders": {
 		"title": "Study reminder",
-		"description": "Every morning we send you a notification to come back and study, until you pass the exam. You can switch it off any time.",
+		"description": "Every day we send you a notification to come back and study, until you pass the exam. You can change the time or switch it off any time.",
 		"switchLabel": "Daily reminder",
 		"timeLabel": "Reminder time",
 		"timeZone": "The time follows your timezone: {zone}.",

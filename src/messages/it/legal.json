@@ -32,7 +32,7 @@
 			"progress": "i progressi: risposte, lezioni, simulazioni d'esame, segni, badge, giorni di studio, categoria, data dell'esame, ufficio in cui sostieni l'esame, se hai la patente di guida e il giorno in cui l'esame è stato segnato come superato",
 			"tokens": "l'ID Google del tuo account e i token di accesso rilasciati da Google (access, refresh e ID token)",
 			"session": "i dati della sessione: il cookie di sessione, l'indirizzo IP e il tipo di browser da cui accedi",
-			"reminder": "se attivi il promemoria giornaliero: l'ora scelta, il fuso orario e la lingua, più l'indirizzo e le chiavi del servizio push del tuo browser, così possiamo mandarti la notifica (quando disattivi il promemoria, cancelliamo gli indirizzi)",
+			"reminder": "se attivi il promemoria giornaliero: l'ora scelta, il fuso orario e la lingua, più l'indirizzo e le chiavi del servizio push del tuo browser, così possiamo mandarti la notifica (cancelliamo gli indirizzi quando disattivi il promemoria o elimini l'account)",
 			"sync": "Quando accedi, trasferiamo nell'account i progressi che sono già nel browser e, mentre l'accesso è attivo, ogni modifica viene salvata anche nell'account qualche secondo dopo. Così li vedi su ogni dispositivo da cui accedi.",
 			"cookies": "Il cookie di sessione è necessario perché l'accesso funzioni. Insieme a questo c'è un secondo cookie con una copia firmata dei dati della sessione (nome, e-mail, indirizzo dell'immagine, indirizzo IP, tipo di browser e identificativo della sessione) valida al massimo 5 minuti, così la pagina non deve interrogare ogni volta il database. Non salviamo nessuna password perché non esiste: l'accesso avviene solo tramite Google."
 		},
@@ -58,7 +58,7 @@
 			"google": "Google, per l'accesso (da lui riceviamo nome, e-mail, immagine e ID)",
 			"netlify": "Netlify, l'hosting su cui gira l'app",
 			"database": "il fornitore del database in cui si conservano i progressi legati all'account",
-			"push": "il servizio push del tuo browser (Google, Apple o Mozilla), solo se attivi il promemoria: inoltra la notifica al tuo dispositivo",
+			"push": "il servizio push del tuo browser (Google, Apple, Mozilla o Microsoft), solo se attivi il promemoria: inoltra la notifica al tuo dispositivo",
 			"posthog": "PostHog, per il conteggio delle visite (i dati si conservano su server nell'Unione europea)",
 			"sentry": "Sentry, per le segnalazioni di errori (quando qualcosa si rompe, vengono inviati l'indirizzo della pagina, il tipo di browser e i dettagli tecnici dell'errore, senza il tuo indirizzo IP né i dati dell'account)",
 			"hostingLogs": "A ogni visita l'hosting vede il tuo indirizzo IP e può conservare per poco tempo registri tecnici per la sicurezza e il funzionamento del server, anche se non hai fatto l'accesso.",

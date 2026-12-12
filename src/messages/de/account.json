@@ -15,7 +15,7 @@
 	},
 	"reminders": {
 		"title": "Lernerinnerung",
-		"description": "Jeden Morgen schicken wir dir eine Benachrichtigung, damit du weiterlernst, bis du die Prüfung bestanden hast. Du kannst sie jederzeit ausschalten.",
+		"description": "Jeden Tag schicken wir dir eine Benachrichtigung, damit du weiterlernst, bis du die Prüfung bestanden hast. Du kannst die Uhrzeit ändern oder sie jederzeit ausschalten.",
 		"switchLabel": "Tägliche Erinnerung",
 		"timeLabel": "Uhrzeit der Erinnerung",
 		"timeZone": "Die Uhrzeit gilt in deiner Zeitzone: {zone}.",

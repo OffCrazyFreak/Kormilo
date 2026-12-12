@@ -84,7 +84,8 @@ async function readSubscriptions(
 	return byUser;
 }
 
-type Outcome = "sent" | "failed" | "none";
+// "dead" means every address was refused for good, and "none" that there was nothing to send to; neither can ever succeed.
+type Outcome = "sent" | "failed" | "dead" | "none";
 
 interface IAttempt {
 	endpoint: string;
@@ -109,7 +110,11 @@ function summarize(attempts: IAttempt[]): Outcome {
 		return "sent";
 	}
 
-	return attempts.some(({ result }) => result === "failed") ? "failed" : "none";
+	if (attempts.some(({ result }) => result === "failed")) {
+		return "failed";
+	}
+
+	return attempts.length > 0 ? "dead" : "none";
 }
 
 async function dropGoneSubscriptions(db: AppDatabase, attempts: IAttempt[]) {
@@ -144,6 +149,14 @@ async function remindOne(
 			.where(eq(studyReminder.userId, reminder.userId));
 	}
 
+	// With no working address the switch would stay on and do nothing, so it goes off and the card tells the truth.
+	if (outcome === "dead" || outcome === "none") {
+		await db
+			.update(studyReminder)
+			.set({ enabled: false })
+			.where(eq(studyReminder.userId, reminder.userId));
+	}
+
 	return outcome;
 }
 
@@ -165,7 +178,17 @@ export async function sendDueReminders(
 
 		const outcomes = await Promise.all(
 			batch.map((reminder) =>
-				remindOne(db, send, reminder, subscriptions.get(reminder.userId) ?? []),
+				remindOne(
+					db,
+					send,
+					reminder,
+					subscriptions.get(reminder.userId) ?? [],
+				).catch((error): Outcome => {
+					// One learner's database error must not stop the others.
+					console.error("remindOne failed", error);
+
+					return "failed";
+				}),
 			),
 		);
 

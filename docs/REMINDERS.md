@@ -7,7 +7,7 @@ A signed-in learner can turn on one notification a day, at 08:30 by default, tha
 | Thing | Value |
 | --- | --- |
 | Who | Signed-in learners only, default off; the switch is a card on the account page |
-| When | Every day at the chosen time (`:00` or `:30`, default 08:30) in the learner's own timezone, taken from the browser each time they save; a late run still sends for up to 3 hours after the time |
+| When | Every day at the chosen time (`:00` or `:30`, default 08:30) in the learner's own timezone, taken from the browser each time they save; a late run still sends for up to 3 hours after the time, never past local midnight; saving never sends at once, the first message is the next occurrence of the time |
 | Stops | When the learner switches it off, or marks "Ispit je položen" (the profile's `passed_at`) |
 | Tables | `study_reminder` (one row per learner), `push_subscription` (one row per browser), both in `src/db/schema/reminders.ts`, migration `0002_study-reminders.sql` |
 | Sender | `web-push` 4.0.0 (MPL-2.0, accepted by the owner for this one library on 2026-12-12) |
@@ -30,6 +30,9 @@ The notification text comes from `account.reminders.push` in each language's mes
 - Notification permission cannot be requested again once a browser blocked it; the card then asks the learner to unblock it in the browser settings.
 - The switch is account wide: turning it off on one device deletes the addresses of all devices, and turning it on in a second browser adds that browser.
 - A run sends at most 300 reminders; learners over that wait for the next half hour.
+- Signing out does not remove the browser's subscription, so on a shared device switch the reminder off first; the text is generic and holds no personal data. Signing in as another learner in the same browser moves the subscription to that learner.
+- A learner keeps at most 5 browsers (the oldest go first), and only addresses of the browser makers' push services (Google, Mozilla, Apple, Microsoft) are accepted.
+- When every address of a learner is refused for good, or none is left, the switch is turned off, so the card does not claim a reminder that cannot arrive. The card shows the saved switch, not whether this browser is subscribed: after turning it on on a laptop, a phone shows it on but gets nothing until it is switched on there too.
 - Netlify scheduled functions run only on the published production deploy, never on previews, and have a 30 second limit. Locally the job does not run: call the route with the token, or call `sendDueReminders` from a script.
 - The run is untested against a real push service and the real scheduler until the first production deploy. Check the function log in Netlify after it.
 

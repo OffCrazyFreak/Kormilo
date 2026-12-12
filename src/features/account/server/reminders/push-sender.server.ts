@@ -18,6 +18,9 @@ export type PushSender = (
 // A reminder is stale after a few hours, so the push service drops it instead of delivering it at noon.
 const TTL_SECONDS = 3 * 60 * 60;
 
+// A push service that never answers must not hold up the learners behind it.
+const REQUEST_TIMEOUT_MS = 5000;
+
 // The push service answers 404 or 410 once the browser has dropped the subscription.
 const GONE_STATUSES = [404, 410];
 
@@ -34,6 +37,7 @@ export function createPushSender(
 				JSON.stringify(message),
 				{
 					TTL: TTL_SECONDS,
+					timeout: REQUEST_TIMEOUT_MS,
 					urgency: "normal",
 					vapidDetails: {
 						subject: config.subject,

@@ -1,4 +1,4 @@
-import { eq, sql } from "drizzle-orm";
+import { and, desc, eq, notInArray, sql } from "drizzle-orm";
 import {
 	pushSubscription,
 	studyReminder,
@@ -6,6 +6,7 @@ import {
 	userProfile,
 } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
+import { dueReminderDay } from "@/features/account/server/reminders/due-reminders";
 import {
 	DEFAULT_REMINDER_TIME,
 	DEFAULT_TIME_ZONE,
@@ -38,7 +39,7 @@ export async function readReminder(
 		.limit(1);
 
 	if (!row) {
-		throw new Error("User not found");
+		throw new Error("User not found"); // A log line, never shown. i18n-ignore
 	}
 
 	return {
@@ -49,6 +50,77 @@ export async function readReminder(
 	};
 }
 
+// A learner never keeps more browsers than this; the oldest go first.
+const MAX_SUBSCRIPTIONS_PER_USER = 5;
+
+function reminderStatement(
+	db: AppDatabase,
+	userId: string,
+	input: SaveReminderInput,
+	now: Date,
+) {
+	const settings = {
+		enabled: input.enabled,
+		timeOfDay: input.timeOfDay,
+		timeZone: input.timeZone,
+		locale: input.locale,
+	};
+
+	// A save never fires a reminder at once: if today's time has already come, today counts as sent, and the first message is the next occurrence.
+	const skipToday = dueReminderDay(now, { ...input, lastSentOn: null });
+
+	return db
+		.insert(studyReminder)
+		.values({ userId, ...settings, lastSentOn: skipToday })
+		.onConflictDoUpdate({
+			target: studyReminder.userId,
+			set: {
+				...settings,
+				// The same time and zone keep the day of the last send, so switching off and on cannot send twice in a day.
+				lastSentOn: sql`case when ${studyReminder.timeOfDay} = ${input.timeOfDay} and ${studyReminder.timeZone} = ${input.timeZone} and ${studyReminder.lastSentOn} is not null then ${studyReminder.lastSentOn} else ${skipToday} end`, // SQL. i18n-ignore
+			},
+		});
+}
+
+function subscriptionStatements(
+	db: AppDatabase,
+	userId: string,
+	subscription: NonNullable<SaveReminderInput["subscription"]>,
+) {
+	const { endpoint, keys } = subscription;
+
+	return [
+		db
+			.insert(pushSubscription)
+			.values({ endpoint, userId, p256dh: keys.p256dh, auth: keys.auth })
+			.onConflictDoUpdate({
+				target: pushSubscription.endpoint,
+				set: {
+					userId,
+					p256dh: keys.p256dh,
+					auth: keys.auth,
+					createdAt: new Date(),
+				},
+			}),
+		db
+			.delete(pushSubscription)
+			.where(
+				and(
+					eq(pushSubscription.userId, userId),
+					notInArray(
+						pushSubscription.endpoint,
+						db
+							.select({ endpoint: pushSubscription.endpoint })
+							.from(pushSubscription)
+							.where(eq(pushSubscription.userId, userId))
+							.orderBy(desc(pushSubscription.createdAt))
+							.limit(MAX_SUBSCRIPTIONS_PER_USER),
+					),
+				),
+			),
+	];
+}
+
 /**
  * Saves the settings. Turning the reminder off removes every push address of the learner, so nothing keeps arriving
  * on a device they no longer see; turning it on adds the address of the browser they are using.
@@ -57,50 +129,23 @@ export async function saveReminder(
 	db: AppDatabase,
 	userId: string,
 	input: SaveReminderInput,
+	now: Date = new Date(),
 ): Promise<void> {
-	const settings = {
-		enabled: input.enabled,
-		timeOfDay: input.timeOfDay,
-		timeZone: input.timeZone,
-		locale: input.locale,
-	};
-
-	const statements = [
-		db
-			.insert(studyReminder)
-			.values({ userId, ...settings })
-			.onConflictDoUpdate({
-				target: studyReminder.userId,
-				// A new time must still fire today, so the day of the last send is cleared.
-				set: { ...settings, lastSentOn: null },
-			}),
-	] as const;
+	const reminder = reminderStatement(db, userId, input, now);
 
 	if (!input.enabled) {
 		await db.batch([
-			...statements,
+			reminder,
 			db.delete(pushSubscription).where(eq(pushSubscription.userId, userId)),
 		]);
 
 		return;
 	}
 
-	if (!input.subscription) {
-		await db.batch(statements);
-
-		return;
-	}
-
-	const { endpoint, keys } = input.subscription;
-
 	await db.batch([
-		...statements,
-		db
-			.insert(pushSubscription)
-			.values({ endpoint, userId, p256dh: keys.p256dh, auth: keys.auth })
-			.onConflictDoUpdate({
-				target: pushSubscription.endpoint,
-				set: { userId, p256dh: keys.p256dh, auth: keys.auth },
-			}),
+		reminder,
+		...(input.subscription
+			? subscriptionStatements(db, userId, input.subscription)
+			: []),
 	]);
 }

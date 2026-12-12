@@ -38,9 +38,9 @@ async function openOrFocus(url: string) {
 		includeUncontrolled: true,
 	});
 
+	// An open tab is only brought forward, because it may hold a mock exam in progress.
 	if (open) {
 		await open.focus();
-		await open.navigate(url);
 
 		return;
 	}

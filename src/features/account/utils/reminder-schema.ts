@@ -18,11 +18,32 @@ function isTimeZone(value: string): boolean {
 	}
 }
 
+// The push services of the browser makers; the server posts to the saved address, so it must not be any host a learner types.
+const PUSH_SERVICE_HOSTS = [
+	"fcm.googleapis.com",
+	"push.services.mozilla.com",
+	"push.apple.com",
+	"notify.windows.com",
+];
+
+function isPushServiceEndpoint(value: string): boolean {
+	const { protocol, hostname } = new URL(value);
+
+	return (
+		protocol === "https:" &&
+		PUSH_SERVICE_HOSTS.some(
+			(host) => hostname === host || hostname.endsWith(`.${host}`),
+		)
+	);
+}
+
+const BASE64_URL = /^[A-Za-z0-9_-]+$/;
+
 export const pushSubscriptionSchema = z.object({
-	endpoint: z.url().max(2048).startsWith("https://"),
+	endpoint: z.url().max(2048).refine(isPushServiceEndpoint),
 	keys: z.object({
-		p256dh: z.string().min(1).max(256),
-		auth: z.string().min(1).max(64),
+		p256dh: z.string().max(256).regex(BASE64_URL),
+		auth: z.string().max(64).regex(BASE64_URL),
 	}),
 });
 

@@ -32,7 +32,7 @@
 			"progress": "progress: answers, lessons, mock exams, flags, badges, study days, category, exam date, the office where you take the exam, whether you have a driving licence and the day the exam was marked as passed",
 			"tokens": "the Google ID of your account and the sign-in tokens that Google issues (access, refresh and ID token)",
 			"session": "session data: the session cookie, the IP address and the type of browser you sign in from",
-			"reminder": "if you turn on the daily reminder: the chosen time, timezone and language, plus the address and keys of your browser's push service, so we can send you the notification (when you switch the reminder off, we delete the addresses)",
+			"reminder": "if you turn on the daily reminder: the chosen time, timezone and language, plus the address and keys of your browser's push service, so we can send you the notification (we delete the addresses when you switch the reminder off or delete your account)",
 			"sync": "When you sign in, we carry the progress that is already in your browser over to your account, and while you are signed in, every change is also saved to your account a few seconds later. This way you see it on every device where you sign in.",
 			"cookies": "The session cookie is necessary for signing in to work. Next to it is a second cookie with a signed copy of the session data (name, email, picture address, IP address, browser type and session ID) that is valid for at most 5 minutes, so the page does not have to ask the database every time. We do not save a password because there is none: signing in goes only through Google."
 		},
@@ -58,7 +58,7 @@
 			"google": "Google, for signing in (we receive the name, email, picture and ID from it)",
 			"netlify": "Netlify, the hosting on which the app runs",
 			"database": "the provider of the database in which the progress that comes with an account is kept",
-			"push": "your browser's push service (Google, Apple or Mozilla), only if you turn on the reminder: it passes the notification on to your device",
+			"push": "your browser's push service (Google, Apple, Mozilla or Microsoft), only if you turn on the reminder: it passes the notification on to your device",
 			"posthog": "PostHog, for counting visits (the data is kept on servers in the European Union)",
 			"sentry": "Sentry, for error reports (when something breaks, the page address, the type of browser and the technical details of the error are sent, without your IP address or account data)",
 			"hostingLogs": "At every visit the hosting sees your IP address and may keep technical logs for a short time for security and server operation, even when you are not signed in.",

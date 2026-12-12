@@ -15,7 +15,7 @@
 	},
 	"reminders": {
 		"title": "Podsjetnik za učenje",
-		"description": "Svako jutro ti pošaljemo obavijest da se vratiš učenju, sve dok ne položiš ispit. Ugasiš je kad god želiš.",
+		"description": "Svaki dan ti pošaljemo obavijest da se vratiš učenju, sve dok ne položiš ispit. Vrijeme možeš promijeniti, a obavijest ugasiti kad god želiš.",
 		"switchLabel": "Dnevni podsjetnik",
 		"timeLabel": "Vrijeme podsjetnika",
 		"timeZone": "Vrijeme vrijedi u tvojoj vremenskoj zoni: {zone}.",
