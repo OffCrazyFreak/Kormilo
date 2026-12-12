@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
 import {
@@ -48,12 +49,34 @@ export default function useReminderSettings() {
 		retry: false,
 	});
 
+	// One change at a time, from the first tap until the save has settled, so the controls stay locked while a subscription is being made.
+	const [busy, setBusy] = useState(false);
+	const busyRef = useRef(false);
+
+	async function exclusively(task: () => Promise<void>) {
+		if (busyRef.current) {
+			return;
+		}
+
+		busyRef.current = true;
+		setBusy(true);
+
+		try {
+			await task();
+		} finally {
+			busyRef.current = false;
+			setBusy(false);
+		}
+	}
+
 	async function turnOff(base: ReminderBase) {
-		await unsubscribeFromPush();
+		// Cleaning up the browser is best effort, so a failure there never keeps the reminder on.
+		await unsubscribeFromPush().catch(() => undefined);
 		await save.mutateAsync({ ...base, enabled: false }).then(
 			() => toast.success(t("disabled")),
 			() => undefined,
 		);
+		await queryClient.invalidateQueries({ queryKey: SUBSCRIBED_HERE_KEY });
 	}
 
 	async function turnOn(base: ReminderBase, publicKey: string) {
@@ -85,7 +108,7 @@ export default function useReminderSettings() {
 			);
 	}
 
-	async function setEnabled(enabled: boolean) {
+	async function changeEnabled(enabled: boolean) {
 		const current = settings.data;
 
 		if (!current) {
@@ -94,7 +117,8 @@ export default function useReminderSettings() {
 
 		const base = {
 			timeOfDay: current.timeOfDay,
-			timeZone: browserTimeZone(),
+			// A reminder that is already on keeps its zone; the browser's zone is read only when it is switched on.
+			timeZone: current.enabled ? current.timeZone : browserTimeZone(),
 			locale,
 		};
 
@@ -107,7 +131,7 @@ export default function useReminderSettings() {
 		}
 	}
 
-	async function setTimeOfDay(timeOfDay: string) {
+	async function changeTimeOfDay(timeOfDay: string) {
 		const current = settings.data;
 
 		if (!current?.enabled) {
@@ -118,7 +142,7 @@ export default function useReminderSettings() {
 			.mutateAsync({
 				enabled: true,
 				timeOfDay,
-				timeZone: browserTimeZone(),
+				timeZone: current.timeZone,
 				locale,
 			})
 			.then(
@@ -131,8 +155,9 @@ export default function useReminderSettings() {
 		settings: settings.data,
 		loading: settings.isPending,
 		failed: settings.isError,
-		saving: save.isPending,
-		setEnabled,
-		setTimeOfDay,
+		saving: busy || save.isPending,
+		setEnabled: (enabled: boolean) => exclusively(() => changeEnabled(enabled)),
+		setTimeOfDay: (timeOfDay: string) =>
+			exclusively(() => changeTimeOfDay(timeOfDay)),
 	};
 }

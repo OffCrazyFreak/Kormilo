@@ -18,11 +18,13 @@ export default function ReminderSchedule({
 }: IReminderScheduleProps) {
 	return (
 		<>
-			<ReminderHereNotice
-				registeredEndpoints={settings.registeredEndpoints}
-				disabled={saving}
-				onEnableHere={onEnableHere}
-			/>
+			{settings.available && (
+				<ReminderHereNotice
+					registeredEndpoints={settings.registeredEndpoints}
+					disabled={saving}
+					onEnableHere={onEnableHere}
+				/>
+			)}
 
 			<ReminderTimeField
 				timeOfDay={settings.timeOfDay}
