@@ -6,7 +6,7 @@ interface IReminderScheduleProps {
 	settings: IReminderSettings;
 	saving: boolean;
 	onEnableHere: () => void;
-	onTimeChange: (timeOfDay: string) => void;
+	onTimeChange: (timeOfDay: string) => Promise<void>;
 }
 
 /** What the learner can adjust while the reminder is on: this browser's subscription and the time. */

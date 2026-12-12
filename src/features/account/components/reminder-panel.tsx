@@ -11,7 +11,7 @@ interface IReminderPanelProps {
 	settings: IReminderSettings;
 	saving: boolean;
 	onEnabledChange: (enabled: boolean) => void;
-	onTimeChange: (timeOfDay: string) => void;
+	onTimeChange: (timeOfDay: string) => Promise<void>;
 }
 
 export default function ReminderPanel({
