@@ -84,7 +84,7 @@
 						"browser": "il tipo di browser e di sistema operativo",
 						"timing": "la versione dell'app e, per una visita su dieci, quanto sono durati il caricamento della pagina e le operazioni sul server, anche quando non si verifica nessun errore"
 					},
-					"notSent": "Non inviamo il tuo indirizzo IP, il nome, l'e-mail, i cookie né ciò che scrivi o salvi, e non conserviamo il tuo indirizzo IP (arriva ai server di Sentry con ogni connessione a internet, ma non lo teniamo).",
+					"notSent": "Le segnalazioni di errori non contengono il tuo indirizzo IP, e l'indirizzo che arriva con la connessione non viene conservato. Non inviamo il tuo nome, la tua e-mail, i cookie né ciò che scrivi o salvi.",
 					"where": "Sentry conserva le segnalazioni su server a Francoforte (UE) per 30 giorni.",
 					"basis": "La base giuridica è il nostro legittimo interesse a far funzionare l'app in modo sicuro e senza errori (articolo 6, paragrafo 1, lettera f) del GDPR)."
 				}

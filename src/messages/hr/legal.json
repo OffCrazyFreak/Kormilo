@@ -84,7 +84,7 @@
 						"browser": "vrstu preglednika i operacijskog sustava",
 						"timing": "verziju aplikacije i, za desetinu posjeta, koliko su trajali učitavanje stranice i radnje na serveru, i kad se ne dogodi nikakva greška"
 					},
-					"notSent": "Ne šaljemo tvoju IP adresu, ime, e-mail, kolačiće ni ono što upisuješ ili spremaš, a tvoju IP adresu ne spremamo (do Sentryjevih poslužitelja stiže kao dio svake internetske veze, ali je ne čuvamo).",
+					"notSent": "Prijave grešaka ne sadrže tvoju IP adresu, a adresu koja dolazi s vezom ne spremamo. Ne šaljemo tvoje ime, e-mail, kolačiće ni ono što upisuješ ili spremaš.",
 					"where": "Sentry prijave čuva na poslužiteljima u Frankfurtu (EU) 30 dana.",
 					"basis": "Pravna osnova je naš legitimni interes da aplikacija radi sigurno i bez grešaka (članak 6. stavak 1. točka (f) GDPR-a)."
 				}

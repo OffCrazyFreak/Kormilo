@@ -84,7 +84,7 @@
 						"browser": "den Browser- und Betriebssystemtyp",
 						"timing": "die App-Version und, bei einem von zehn Besuchen, wie lange das Laden der Seite und die Aktionen auf dem Server gedauert haben, auch wenn kein Fehler passiert"
 					},
-					"notSent": "Wir senden nicht deine IP-Adresse, deinen Namen, deine E-Mail-Adresse, Cookies oder das, was du eingibst oder speicherst, und deine IP-Adresse speichern wir nicht (sie erreicht die Server von Sentry bei jeder Internetverbindung, wir behalten sie aber nicht).",
+					"notSent": "Fehlerberichte enthalten deine IP-Adresse nicht, und die Adresse, die mit der Verbindung kommt, speichern wir nicht. Wir senden nicht deinen Namen, deine E-Mail-Adresse, Cookies oder das, was du eingibst oder speicherst.",
 					"where": "Sentry speichert die Berichte 30 Tage lang auf Servern in Frankfurt (EU).",
 					"basis": "Rechtsgrundlage ist unser berechtigtes Interesse, dass die App sicher und fehlerfrei funktioniert (Artikel 6 Absatz 1 Buchstabe f DSGVO)."
 				}
