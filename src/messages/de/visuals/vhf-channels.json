@@ -4,8 +4,7 @@
 		"distress": "Kanal 16 (156,8 MHz): Seenot, Sicherheit und Anruf. Er ist Simplex, also spricht immer nur eine Seite.",
 		"dsc": "Kanal 70: nur für den digitalen Selektivruf (DSC). Nicht für Sprache.",
 		"duplex": "Kanal {channel}: Duplex. Zwei Frequenzen, du sprichst also wie am Telefon. Er dient der Verbindung zur Küstenfunkstelle.",
-		"simplex": "Kanal {channel}: Simplex. Senden und Empfangen laufen auf derselben Frequenz, es spricht immer nur eine Seite. Die Verbindung zwischen Schiffen ist immer Simplex.",
-		"withVariant": "{info} Seit 2019 gibt es auch die Simplex-Variante {variant} für Sprache."
+		"simplex": "Kanal {channel}: Simplex. Senden und Empfangen laufen auf derselben Frequenz, es spricht immer nur eine Seite. Die Verbindung zwischen Schiffen ist immer Simplex."
 	},
 	"legend": {
 		"duplex": "Duplex",
@@ -14,9 +13,9 @@
 		"dsc": "70: nur DSC"
 	},
 	"strip": {
-		"lower": "Kanäle 1 bis 28",
-		"gap": "Kanäle 29 bis 59 fehlen",
+		"lower": "Kanäle 1 bis 26",
+		"gap": "Kanäle 27 bis 59 fehlen",
 		"upper": "Kanäle 60 bis 88"
 	},
-	"footnote": "Die Kanäle 27 und 28 haben seit 2019 auch die Simplex-Varianten 1027 und 1028 für Sprache."
+	"footnote": "Die Kanäle 27 und 28 wurden 2019 gestrichen. An ihre Stelle traten die Simplex-Kanäle 1027 und 1028 für Sprache."
 }

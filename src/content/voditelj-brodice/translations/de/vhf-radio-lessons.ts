@@ -180,13 +180,13 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Der UKW-Seefunk arbeitet im Bereich von **156 bis 174 MHz**. Die Kanäle sind mit **1 bis 28** und **60 bis 88** nummeriert. Kanal **70** ist nicht für Sprechfunk, er dient dem Digitalen Selektivruf (DSC).\n\n**Kanal 16 (156,8 MHz)** ist der internationale Kanal für **Seenot, Sicherheit und Anruf**. Küstenfunkstellen (obalne postaje) hören ihn ununterbrochen ab.",
+					"Der UKW-Seefunk arbeitet im Bereich von **156 bis 174 MHz**. Die Kanäle sind mit **1 bis 26** und **60 bis 88** nummeriert (die Kanäle 27 und 28 wurden 2019 gestrichen, ältere Handbücher nennen sie aber noch). Kanal **70** ist nicht für Sprechfunk, er dient dem Digitalen Selektivruf (DSC).\n\n**Kanal 16 (156,8 MHz)** ist der internationale Kanal für **Seenot, Sicherheit und Anruf**. Küstenfunkstellen (obalne postaje) hören ihn ununterbrochen ab.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Simplex und Duplex:**\n\n- **Simplex**: Senden und Empfangen auf derselben Frequenz. Erst spricht die eine Seite, dann die andere. Die Verbindung Schiff-Schiff ist immer Simplex.\n- **Duplex**: zwei Frequenzen, du sprichst also wie am Telefon. Das dient der Verbindung mit einer Küstenfunkstelle, z. B. Kanal 23 Split Radio (157,150 / 161,750 MHz).\n\nNach ITU-Anhang 18 sind die Duplex-Kanäle 1 bis 5, 7, 18 bis 28 (die Kanäle 27 und 28 haben seit 2019 auch Simplex-Versionen 1027 und 1028 für Sprechfunk), 60 bis 66 und 78 bis 86; die Kanäle 6, 8 bis 17, 67 bis 77, 87 und 88 sind Simplex.",
+					"**Simplex und Duplex:**\n\n- **Simplex**: Senden und Empfangen auf derselben Frequenz. Erst spricht die eine Seite, dann die andere. Die Verbindung Schiff-Schiff ist immer Simplex.\n- **Duplex**: zwei Frequenzen, du sprichst also wie am Telefon. Das dient der Verbindung mit einer Küstenfunkstelle, z. B. Kanal 23 Split Radio (157,150 / 161,750 MHz).\n\nNach ITU-Anhang 18 sind die Duplex-Kanäle 1 bis 5, 7, 18 bis 26 (die Kanäle 27 und 28 wurden 2019 durch die Simplex-Kanäle 1027 und 1028 ersetzt), 60 bis 66 und 78 bis 86; die Kanäle 6, 8 bis 17, 67 bis 77, 87 und 88 sind Simplex.",
 			},
 			{
 				type: "visual",
@@ -250,7 +250,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"ITU-Anhang 18 hat 57 Kanalnummern (1 bis 28 und 60 bis 88). Ohne Kanal 70 (nur DSC) sind es 56 Sprechkanäle, ohne die Schutzkanäle 75 und 76 sind es 55, und ohne alle drei sind es 54. Darum kann die Gesamtzahl der Kanäle als 57, 56, 55 oder 54 gezählt werden. Für die Prüfung ist wichtig, die Bereiche 1 bis 28 und 60 bis 88 zu kennen und zu wissen, dass Kanal 70 nicht für Sprechfunk ist.",
+					"ITU-Anhang 18 hat 55 Kanalnummern (1 bis 26 und 60 bis 88). Ohne Kanal 70 (nur DSC) sind es 54 Sprechkanäle, ohne die Schutzkanäle 75 und 76 sind es 53, und ohne alle drei sind es 52. Darum kann die Gesamtzahl der Kanäle als 55, 54, 53 oder 52 gezählt werden. Ältere Handbücher und Prüfungsmaterial nennen noch 1 bis 28 (57, 56, 55 oder 54 Kanäle). Für die Prüfung ist wichtig, die Bereiche 1 bis 26 und 60 bis 88 zu kennen und zu wissen, dass Kanal 70 nicht für Sprechfunk ist.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-010" },
 			{ type: "check", level: "B", questionId: "vhf-radio-012" },
@@ -354,7 +354,7 @@ const lessons: ILesson[] = [
 				items: [
 					"Buchstabiere immer mit der internationalen Tafel, nie mit erfundenen Wörtern (Havana, Roma).",
 					"Die Insel Vis: Victor, India, Sierra.",
-					"Die Tafel hat keine Buchstaben Č, Ć, Đ, Š und Ž: Buchstabiere den Grundbuchstaben (für Š sagst du Sierra) und sag bei Bedarf, dass er ein diakritisches Zeichen hat.",
+					"Die Tafel hat keine Buchstaben Č, Ć, Đ, Š und Ž: Buchstabiere den Grundbuchstaben (für Š sagst du Sierra) und sag bei Bedarf, dass er ein diakritisches Zeichen hat. Das ist unsere eigene Lernregel und keine Vorschrift: Die ITU-Tafel hat nur 26 Buchstaben.",
 					"Sprich Ziffern mit ihrem Code-Wort, langsam und deutlich.",
 				],
 			},
