@@ -380,7 +380,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Regelmäßige Prüfung** für Boote bis 20 Jahre Alter:\n\n- gewerbliche und öffentliche Boote: **alle 2 Jahre**, an Land alle 4 Jahre;\n- Boote für den persönlichen Gebrauch, länger als **7 m** oder mit einem Motor stärker als **15 kW**: **alle 5 Jahre**, wenn sie mindestens eines davon haben: eine Toilette, eine geschlossene Kombüse mit fest eingebautem Gasgerät, eine Ausführung für mehrtägigen Aufenthalt auf See, einen Motor unter Deck oder einen fest eingebauten Benzintank (NN 52/20, Anhang 12, Punkt 4.2.3).\n\nPrivate Boote bis 7 m mit einem Motor bis 15 kW haben keine planmäßige regelmäßige Prüfung, nur die Grundprüfung vor der Eintragung und außerordentliche Prüfungen.\n\nBei Booten älter als 20 Jahre wird jede regelmäßige Prüfung **an Land** durchgeführt.",
+					"**Regelmäßige Prüfung** für Boote bis 20 Jahre Alter:\n\n- gewerbliche und öffentliche Boote: **alle 2 Jahre**, an Land alle 4 Jahre;\n- Boote für den persönlichen Gebrauch, länger als **7 m** oder mit einem Motor stärker als **15 kW**: **alle 5 Jahre**, wenn sie mindestens eines davon haben: eine Toilette, eine geschlossene Kombüse mit fest eingebautem Gasgerät, eine Ausführung für mehrtägigen Aufenthalt auf See, einen Motor unter Deck oder einen fest eingebauten Benzintank (NN 52/20, Anhang 12, Punkt 4.2.3).\n\nBei Booten älter als 20 Jahre wird jede regelmäßige Prüfung **an Land** durchgeführt.",
 			},
 			{
 				type: "remember",

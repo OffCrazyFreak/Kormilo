@@ -380,7 +380,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Regular survey** for boats up to 20 years old:\n\n- commercial and public boats: **every 2 years**, and every 4 years when out of the water;\n- boats for personal use longer than **7 m** or with an engine more powerful than **15 kW**: **every 5 years**, if they have at least one of these: a toilet, an enclosed galley with a built-in gas appliance, a design for staying several days at sea, an engine installed below deck or a built-in petrol tank (NN 52/20, Annex 12, point 4.2.3).\n\nPersonal boats up to 7 m with an engine up to 15 kW have no scheduled regular survey, only the basic survey before registration and extraordinary surveys.\n\nFor boats older than 20 years every regular survey is done **out of the water**.",
+					"**Regular survey** for boats up to 20 years old:\n\n- commercial and public boats: **every 2 years**, and every 4 years when out of the water;\n- boats for personal use longer than **7 m** or with an engine more powerful than **15 kW**: **every 5 years**, if they have at least one of these: a toilet, an enclosed galley with a built-in gas appliance, a design for staying several days at sea, an engine installed below deck or a built-in petrol tank (NN 52/20, Annex 12, point 4.2.3).\n\nFor boats older than 20 years every regular survey is done **out of the water**.",
 			},
 			{
 				type: "remember",
