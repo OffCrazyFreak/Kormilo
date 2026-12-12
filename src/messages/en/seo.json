@@ -20,8 +20,13 @@
 		"title": "Lessons for the boat skipper exam",
 		"description": "Short visual lessons for the boat skipper exam, A and B: navigation marks, lights, collision avoidance, weather, VHF radio and more."
 	},
+	"glossary": {
+		"title": "Glossary for the Croatian boat licence exam",
+		"description": "Nautical terms for the Croatian boat licence exam, briefly explained with their Croatian names: boat parts, marks, lights, winds, knots, engine, rules and VHF radio."
+	},
 	"breadcrumb": {
-		"learn": "Learn"
+		"learn": "Learn",
+		"glossary": "Glossary"
 	},
 	"area": {
 		"title": "{area}: lessons for the boat skipper exam",

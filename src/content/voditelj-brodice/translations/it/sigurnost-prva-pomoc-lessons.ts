@@ -608,7 +608,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Caldo:** in caso di colpo di sole e colpo di calore sposta la persona all'ombra, raffreddala con asciugamani bagnati o acqua di mare sulla pelle e dalle da bere se è cosciente. Confusione o perdita di coscienza significano: chiama subito aiuto.\n\n**Ustioni:** raffreddale a lungo con acqua da tiepida a fredda, non con il ghiaccio, e copri con garza pulita. **Acido della batteria** sulla pelle o negli occhi: sciacqua con molta acqua.",
+					"**Caldo:** in caso di colpo di sole e colpo di calore chiama subito il 112 (in mare anche il 195). Sposta la persona all'ombra e raffreddala con asciugamani bagnati o acqua di mare sulla pelle finché arriva aiuto.\n\n**Ustioni:** raffreddale a lungo con acqua da tiepida a fredda, non con il ghiaccio, e copri con garza pulita. **Acido della batteria** sulla pelle o negli occhi: sciacqua con molta acqua.",
 			},
 			{
 				type: "warning",
@@ -636,7 +636,7 @@ const lessons: ILesson[] = [
 			"Annegamento: prima 5 ventilazioni.",
 			"Respira ma è priva di sensi: posizione laterale di sicurezza.",
 			"Ipotermia: togli il bagnato, avvolgi, niente alcol.",
-			"Colpo di calore: ombra, raffreddamento, liquidi.",
+			"Colpo di calore: subito il 112, ombra, raffreddamento.",
 		],
 		source: "original",
 	},

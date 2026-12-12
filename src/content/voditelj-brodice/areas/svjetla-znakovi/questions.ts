@@ -798,7 +798,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Plovilo je usidreno", correct: false },
 		],
 		explanation:
-			"Stošci spojeni vrhovima (oblik pješčanog sata) znak su ribolova. Plovilo kraće od 20 m smije umjesto njih istaknuti košaru.",
+			"Stošci spojeni vrhovima (oblik pješčanog sata) znak su ribolova.",
 		ruleRef: "COLREG, pravilo 26",
 		difficulty: 2,
 		source: "original",

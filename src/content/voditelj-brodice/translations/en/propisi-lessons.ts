@@ -365,10 +365,7 @@ const lessons: ILesson[] = [
 				caption: "Three kinds of survey",
 				columns: ["Survey", "When"],
 				rows: [
-					[
-						"Initial survey (osnovni pregled)",
-						"before the first registration, after a rebuild and after a change of purpose",
-					],
+					["Initial survey (osnovni pregled)", "before registration"],
 					[
 						"Regular survey (redovni pregled)",
 						"at prescribed intervals, depending on the purpose, length and age of the boat",
@@ -398,7 +395,7 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "propisi-026" },
 		],
 		cheatSheet: [
-			"Initial: before registration, after a rebuild or a change of purpose.",
+			"Initial: before registration.",
 			"Regular: commercial and public boats every 2 years, personal boats (larger than 7 m or 15 kW, with at least one of: toilet, enclosed galley with gas, design for several days, engine below deck, built-in petrol tank) every 5.",
 			"Boats older than 20 years: every regular survey out of the water.",
 			"Extraordinary: after an accident, modification or change of purpose.",

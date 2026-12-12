@@ -425,10 +425,7 @@ const lessons: ILesson[] = [
 						"ball, diamond shape (two cones joined base to base), ball",
 					],
 					["Constrained by draught", "cylinder"],
-					[
-						"Fishing",
-						"two cones joined apex to apex; under 20 m a basket is allowed",
-					],
+					["Fishing", "two cones joined apex to apex"],
 					["Sailing vessel under engine", "cone with the apex down"],
 					[
 						"Towing, tow longer than 200 m",

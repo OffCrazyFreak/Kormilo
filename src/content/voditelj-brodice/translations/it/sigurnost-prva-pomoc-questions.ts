@@ -904,7 +904,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Le dai alcol per rilassarsi", correct: false },
 		],
 		explanation:
-			"Sono i segni di un colpo di calore. Bisogna raffreddarla al più presto, darle liquidi se è cosciente, e la confusione significa che serve un aiuto medico.",
+			"Sono i segni di un colpo di calore. Chiama subito il 112 (in mare anche il 195), portala all'ombra e raffreddala finché arriva aiuto.",
 		difficulty: 2,
 		source: "original",
 	},

@@ -920,7 +920,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "The vessel is at anchor", correct: false },
 		],
 		explanation:
-			"Cones joined at their apexes (the shape of an hourglass) are the sign of fishing. A vessel shorter than 20 m may show a basket instead.",
+			"Cones joined at their apexes (the shape of an hourglass) are the sign of fishing.",
 		ruleRef: "COLREG, Rule 26",
 		difficulty: 2,
 		source: "original",

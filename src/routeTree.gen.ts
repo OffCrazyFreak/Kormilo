@@ -25,6 +25,7 @@ import { Route as AppIspitIndexRouteImport } from './routes/_app/ispit/index'
 import { Route as AppIspitSessionIdRouteImport } from './routes/_app/ispit/$sessionId'
 import { Route as AppIspitPovijestRouteImport } from './routes/_app/ispit/povijest'
 import { Route as AppUcenjeIndexRouteImport } from './routes/_app/ucenje/index'
+import { Route as AppUcenjePojmovnikRouteImport } from './routes/_app/ucenje/pojmovnik'
 import { Route as AppVjezbaIndexRouteImport } from './routes/_app/vjezba/index'
 import { Route as AppVjezbaSerijaRouteImport } from './routes/_app/vjezba/serija'
 import { Route as SitePitanjaIndexRouteImport } from './routes/_site/pitanja/index'
@@ -114,6 +115,11 @@ const AppUcenjeIndexRoute = AppUcenjeIndexRouteImport.update({
   path: '/ucenje/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppUcenjePojmovnikRoute = AppUcenjePojmovnikRouteImport.update({
+  id: '/ucenje/pojmovnik',
+  path: '/ucenje/pojmovnik',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppVjezbaIndexRoute = AppVjezbaIndexRouteImport.update({
   id: '/vjezba/',
   path: '/vjezba/',
@@ -183,6 +189,7 @@ export interface FileRoutesByFullPath {
   '/racun': typeof AppAuthedRacunRoute
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
+  '/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
   '/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/pitanja/$area': typeof SitePitanjaAreaRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -209,6 +216,7 @@ export interface FileRoutesByTo {
   '/racun': typeof AppAuthedRacunRoute
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
+  '/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
   '/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/pitanja/$area': typeof SitePitanjaAreaRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -239,6 +247,7 @@ export interface FileRoutesById {
   '/_app/_authed/racun': typeof AppAuthedRacunRoute
   '/_app/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/_app/ispit/povijest': typeof AppIspitPovijestRoute
+  '/_app/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
   '/_app/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/_site/pitanja/$area': typeof SitePitanjaAreaRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -267,6 +276,7 @@ export interface FileRouteTypes {
     | '/racun'
     | '/ispit/$sessionId'
     | '/ispit/povijest'
+    | '/ucenje/pojmovnik'
     | '/vjezba/serija'
     | '/pitanja/$area'
     | '/api/auth/$'
@@ -293,6 +303,7 @@ export interface FileRouteTypes {
     | '/racun'
     | '/ispit/$sessionId'
     | '/ispit/povijest'
+    | '/ucenje/pojmovnik'
     | '/vjezba/serija'
     | '/pitanja/$area'
     | '/api/auth/$'
@@ -322,6 +333,7 @@ export interface FileRouteTypes {
     | '/_app/_authed/racun'
     | '/_app/ispit/$sessionId'
     | '/_app/ispit/povijest'
+    | '/_app/ucenje/pojmovnik'
     | '/_app/vjezba/serija'
     | '/_site/pitanja/$area'
     | '/api/auth/$'
@@ -460,6 +472,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppUcenjeIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/ucenje/pojmovnik': {
+      id: '/_app/ucenje/pojmovnik'
+      path: '/ucenje/pojmovnik'
+      fullPath: '/ucenje/pojmovnik'
+      preLoaderRoute: typeof AppUcenjePojmovnikRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/vjezba/': {
       id: '/_app/vjezba/'
       path: '/vjezba'
@@ -558,6 +577,7 @@ interface AppRouteChildren {
   AppPocetnaRoute: typeof AppPocetnaRoute
   AppIspitSessionIdRoute: typeof AppIspitSessionIdRoute
   AppIspitPovijestRoute: typeof AppIspitPovijestRoute
+  AppUcenjePojmovnikRoute: typeof AppUcenjePojmovnikRoute
   AppVjezbaSerijaRoute: typeof AppVjezbaSerijaRoute
   AppIspitIndexRoute: typeof AppIspitIndexRoute
   AppUcenjeIndexRoute: typeof AppUcenjeIndexRoute
@@ -575,6 +595,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPocetnaRoute: AppPocetnaRoute,
   AppIspitSessionIdRoute: AppIspitSessionIdRoute,
   AppIspitPovijestRoute: AppIspitPovijestRoute,
+  AppUcenjePojmovnikRoute: AppUcenjePojmovnikRoute,
   AppVjezbaSerijaRoute: AppVjezbaSerijaRoute,
   AppIspitIndexRoute: AppIspitIndexRoute,
   AppUcenjeIndexRoute: AppUcenjeIndexRoute,

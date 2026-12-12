@@ -432,10 +432,7 @@ const lessons: ILesson[] = [
 						"Ball, Rhombus (zwei Kegel, Basis an Basis), Ball",
 					],
 					["Tiefgangbehindert", "Zylinder"],
-					[
-						"Fischerei",
-						"zwei Kegel, Spitze an Spitze; unter 20 m ist ein Korb erlaubt",
-					],
+					["Fischerei", "zwei Kegel, Spitze an Spitze"],
 					[
 						"Segelfahrzeug mit laufender Maschine",
 						"Kegel mit der Spitze nach unten",

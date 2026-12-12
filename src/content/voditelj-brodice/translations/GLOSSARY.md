@@ -151,7 +151,7 @@ Counts are approximate word-form counts across lessons, questions and study card
 | brodica | boat (Croatian legal class: 2.5 to 15 m, or more than 5 kW) | Boot (Sportboot) | yes | medium | M "boats and yachts"; Pravilnik definition from APP lesson |
 | jahta | yacht (over 15 m, sport and leisure, max 12 passengers) | Yacht | yes | high | M "yacht" |
 | brod | ship (over 15 m or more than 12 passengers) | Schiff | yes | medium | APP lesson "Brod, jahta, brodica" |
-| čamac | small craft (shorter than 2.5 m) | kleines Boot (Beiboot) | yes | low | APP; Pravilnik title "brodicama, čamcima i jahtama"; no official English or German found |
+| čamac | small inland craft (over 2.5 m and up to 20 m, or over 5 kW) | Binnenboot | yes | low | Pravilnik NN 13/20, čl. 4(1) t. 9: only for inland waters; no official English or German found |
 | brodica za osobne potrebe | boat for personal use (pleasure boat) | Boot für den persönlichen Gebrauch (Sportboot) | yes | medium | APP; Pravilnik class |
 | brodica za gospodarske namjene | commercial boat | Boot für gewerbliche Zwecke | yes | medium | APP; Pravilnik class |
 | brodica za javne namjene | public-service boat | Boot für öffentliche Zwecke | yes | low | APP; Pravilnik class, no outside check |
@@ -304,7 +304,6 @@ Counts are approximate word-form counts across lessons, questions and study card
 | valjak | cylinder | Zylinder | yes | high | K Regel 28; C Rule 28 |
 | dvostruki stožac spojen bazama | diamond shape (two cones base to base) | Rhombus | yes | high | K Regel 27b "Rhombus"; C Rule 24 "diamond shape" |
 | dva stošca spojena vrhovima (ribolov) | two cones apex to apex (fishing) | zwei Kegel Spitze an Spitze (Stundenglas) | yes | high | C Rule 26; K Regel 26b "Stundenglas" |
-| košara (ribar do 20 m) | basket (fishing vessel under 20 m) | Korb | no | medium | C Rule 26 "basket"; the German word was not read in K |
 
 ## 6. Sound and distress signals
 

@@ -67,4 +67,9 @@ export const TEXT_KEYS = new Set([
 	"ref",
 	"when",
 	"name",
+	"term",
+	"definition",
 ]);
+
+// Texts that belong to one language alone (other names of a glossary term), so their number may differ from the Croatian.
+export const OWN_KEYS = new Set(["aka"]);

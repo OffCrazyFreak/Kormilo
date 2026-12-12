@@ -986,7 +986,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "L'unità è all'ancora", correct: false },
 		],
 		explanation:
-			"Coni uniti per i vertici (a forma di clessidra) sono il segnale della pesca. Un'unità più corta di 20 m può esporre al loro posto un cesto.",
+			"Coni uniti per i vertici (a forma di clessidra) sono il segnale della pesca.",
 		ruleRef: "COLREG (RIPAM), regola 26",
 		difficulty: 2,
 		source: "original",

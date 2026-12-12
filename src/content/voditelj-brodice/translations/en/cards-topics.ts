@@ -96,7 +96,7 @@ const studyCards: IStudyCard[] = [
 			"What do day shapes (dnevne oznake), balls (kugle) and cones (stošci) mean?",
 		reworded: true,
 		answer:
-			"All day shapes are black.\nBalls count the trouble: one ball is an anchor, two balls in a vertical line mean not under command, three balls mean aground.\nBall, diamond shape (two cones base to base), ball: restricted in ability to manoeuvre. Cylinder: constrained by draught.\nTwo cones point to point: fishing (under 20 m it may show a basket). Cone point down: sailing vessel under power.\nA diamond shape (two cones base to base) on the tug and on the tow: tow longer than 200 m. Three balls (at the top of the mast and two at the sides): the vessel is clearing mines. A pilot vessel flies flag H (white and red) by day, under the Croatian pilotage ordinance, not under COLREG.",
+			"All day shapes are black.\nBalls count the trouble: one ball is an anchor, two balls in a vertical line mean not under command, three balls mean aground.\nBall, diamond shape (two cones base to base), ball: restricted in ability to manoeuvre. Cylinder: constrained by draught.\nTwo cones point to point: fishing. Cone point down: sailing vessel under power.\nA diamond shape (two cones base to base) on the tug and on the tow: tow longer than 200 m. Three balls (at the top of the mast and two at the sides): the vessel is clearing mines. A pilot vessel flies flag H (white and red) by day, under the Croatian pilotage ordinance, not under COLREG.",
 		ref: "Topic 9",
 		source: "qa-doc-question",
 	},

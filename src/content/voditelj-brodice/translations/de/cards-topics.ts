@@ -94,7 +94,7 @@ const studyCards: IStudyCard[] = [
 			"Was bedeuten Signalkörper (dnevne oznake), Bälle (kugle) und Kegel (stošci)?",
 		reworded: true,
 		answer:
-			"Alle Signalkörper sind schwarz.\nBälle zählen die Not: ein Ball ist der Anker, zwei Bälle senkrecht übereinander bedeuten manövrierunfähig, drei Bälle auf Grund.\nBall, Rhombus (zwei Kegel Basis an Basis), Ball: manövrierbehindert. Zylinder (valjak): tiefgangbehindert.\nZwei Kegel Spitze an Spitze: Fischerei (unter 20 m darf ein Korb gezeigt werden). Kegel mit Spitze nach unten: Segelfahrzeug mit laufender Maschine.\nEin Rhombus (zwei Kegel Basis an Basis) auf dem Schlepper und auf dem Anhang: Anhang länger als 200 m. Drei Bälle (an der Mastspitze und zwei seitlich): Das Schiff räumt Minen. Ein Lotsenfahrzeug (peljarski brod) zeigt tagsüber die Flagge H (zastava H, weiß-rot), nach der kroatischen Lotsenverordnung, nicht nach der KVR.",
+			"Alle Signalkörper sind schwarz.\nBälle zählen die Not: ein Ball ist der Anker, zwei Bälle senkrecht übereinander bedeuten manövrierunfähig, drei Bälle auf Grund.\nBall, Rhombus (zwei Kegel Basis an Basis), Ball: manövrierbehindert. Zylinder (valjak): tiefgangbehindert.\nZwei Kegel Spitze an Spitze: Fischerei. Kegel mit Spitze nach unten: Segelfahrzeug mit laufender Maschine.\nEin Rhombus (zwei Kegel Basis an Basis) auf dem Schlepper und auf dem Anhang: Anhang länger als 200 m. Drei Bälle (an der Mastspitze und zwei seitlich): Das Schiff räumt Minen. Ein Lotsenfahrzeug (peljarski brod) zeigt tagsüber die Flagge H (zastava H, weiß-rot), nach der kroatischen Lotsenverordnung, nicht nach der KVR.",
 		ref: "Thema 9",
 		source: "qa-doc-question",
 	},

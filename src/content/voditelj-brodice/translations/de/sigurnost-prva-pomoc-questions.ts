@@ -940,7 +940,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Das sind Anzeichen eines Hitzschlags. Die Person muss so schnell wie möglich abgekühlt werden und bekommt Flüssigkeit, wenn sie bei Bewusstsein ist. Verwirrung bedeutet, dass ärztliche Hilfe nötig ist.",
+			"Das sind Anzeichen eines Hitzschlags. Ruf sofort 112 (auf See auch 195), bring die Person in den Schatten und kühle sie, bis Hilfe kommt.",
 		difficulty: 2,
 		source: "original",
 	},
