@@ -111,7 +111,8 @@ export default function ExamStartPage() {
 		const startedAt = Date.now();
 
 		// Another tab may have submitted the expired exam already, so it is reported only when this update does it.
-		const submitted: IExamSession[] = [];
+		// The cast keeps TypeScript from narrowing it to undefined, because only the callback below sets it.
+		let submitted = undefined as IExamSession | undefined;
 
 		update((current) => {
 			const previous = activeExamSession(current);
@@ -122,11 +123,7 @@ export default function ExamStartPage() {
 					})
 				: current;
 
-			submitted.length = 0;
-
-			if (previous && settled !== current) {
-				submitted.push(previous);
-			}
+			submitted = previous && settled !== current ? previous : undefined;
 
 			return startExamSession(settled, {
 				id,
@@ -140,8 +137,8 @@ export default function ExamStartPage() {
 			});
 		});
 
-		for (const session of submitted) {
-			trackExamSubmitted(course, session, session.endsAt ?? startedAt);
+		if (submitted) {
+			trackExamSubmitted(course, submitted, submitted.endsAt ?? startedAt);
 		}
 
 		track("exam_started", { level });
