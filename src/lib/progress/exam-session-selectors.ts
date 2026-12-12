@@ -48,3 +48,11 @@ export function endedByClock(session: IExamSession): boolean {
 		session.finishedAt >= session.endsAt
 	);
 }
+
+/** Questions in a finished exam, counted from its saved per-subject results. */
+export function totalQuestions(session: IExamSession): number {
+	return Object.values(session.perSubject ?? {}).reduce(
+		(sum, result) => sum + result.total,
+		0,
+	);
+}

@@ -1,14 +1,13 @@
 {
 	"title": "Fortschritt",
-	"subtitle": "Kategorie {level}. Prüfungsreife, Trefferquote, Lerntage und Abzeichen.",
-	"empty": "Hier sammelt sich alles, was du löst. Beginne mit der <link>Lektion So kommst du zum Befähigungsnachweis</link> oder beantworte ein paar Fragen in der Übung.",
 	"loading": "Dein Fortschritt wird geladen",
 	"readiness": {
 		"title": "Prüfungsreife",
 		"weakest": "Am schwächsten: <accent>{subject}</accent>",
 		"startHere": "Fang hier an: <accent>{subject}</accent>",
 		"practiseWeakest": "Das Schwächste üben",
-		"practiseFirst": "Übe das zuerst"
+		"practiseFirst": "Übe das zuerst",
+		"note": "Der Prozentsatz ist deine Trefferquote bei Fragen, die du schon gesehen hast. Je mehr du abdeckst, desto verlässlicher ist die Einschätzung."
 	},
 	"stats": {
 		"title": "Abdeckung und Trefferquote",
@@ -25,10 +24,11 @@
 		"passedTitle": "Prüfung bestanden",
 		"thisWeek": "{count} der letzten 7 Tage",
 		"run": "{count, plural, one {{count} Tag} other {{count} Tage}} in Folge.",
-		"total": "Insgesamt {count, plural, one {{count} Tag} other {{count} Tage}}. Ein Tag zählt mit 5 Fragen oder einer Lektion.",
+		"total": "Insgesamt {count, plural, one {{count} Tag} other {{count} Tage}}.",
 		"congratulations": "Glückwunsch! Die Prüfung ist am {date} als bestanden markiert. Lerntage zählen wir nicht mehr, und Lektionen und Übung bleiben dir zum Wiederholen.",
-		"passedSwitch": "Prüfung bestanden",
-		"passedSwitchHint": "Beendet die Erfassung der Lerntage."
+		"rule": "Ein Tag zählt mit 5 Fragen oder einer Lektion.",
+		"dayDone": "{day}: Lerntag",
+		"dayMissed": "{day}: kein Lerntag"
 	},
 	"exams": {
 		"title": "Probeprüfungen",
@@ -48,7 +48,7 @@
 		"description": "Jedes Abzeichen steht für etwas, das du weißt oder geschafft hast.",
 		"earned": "Erhalten",
 		"next": "Als Nächstes",
-		"later": "Weitere Abzeichen"
+		"all": "Alle Abzeichen ({count})"
 	},
 	"badgeMedal": {
 		"earnedOn": "Erhalten am {date}",
@@ -122,5 +122,11 @@
 			"title": "Meister: {subject}",
 			"description": "In {subject} hast du mindestens 85 % der letzten 20 Antworten richtig, bei mindestens 15 verschiedenen Fragen."
 		}
+	},
+	"emptyVerdict": "Hier siehst du, wie es dir geht, sobald du die ersten Fragen gelöst hast.",
+	"start": {
+		"title": "Fang mit zehn Fragen an",
+		"text": "Danach berechnen wir deine Prüfungsreife je Fach und zeigen dir, was du üben kannst.",
+		"cta": "Die ersten 10 Fragen lösen"
 	}
 }

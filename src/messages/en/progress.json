@@ -1,14 +1,13 @@
 {
 	"title": "Progress",
-	"subtitle": "Category {level}. Readiness, accuracy, study days and badges.",
-	"empty": "Everything you solve collects here. Start with the <link>lesson How to get a licence</link> or answer a few questions in practice.",
 	"loading": "Loading your progress",
 	"readiness": {
 		"title": "Exam readiness",
 		"weakest": "Weakest: <accent>{subject}</accent>",
 		"startHere": "Start here: <accent>{subject}</accent>",
 		"practiseWeakest": "Practise the weakest",
-		"practiseFirst": "Practise this first"
+		"practiseFirst": "Practise this first",
+		"note": "The percentage is your accuracy on questions you have already seen. The more you cover, the more reliable the estimate."
 	},
 	"stats": {
 		"title": "Coverage and accuracy",
@@ -25,10 +24,11 @@
 		"passedTitle": "Exam passed",
 		"thisWeek": "{count} of the last 7 days",
 		"run": "{count, plural, one {{count} day} other {{count} days}} in a row.",
-		"total": "{count, plural, one {{count} day} other {{count} days}} in total. A day counts with 5 questions or one lesson.",
+		"total": "{count, plural, one {{count} day} other {{count} days}} in total.",
 		"congratulations": "Congratulations! The exam is marked as passed on {date}. We no longer count study days, and the lessons and practice stay available for revision.",
-		"passedSwitch": "Exam passed",
-		"passedSwitchHint": "Stops the study day tracking."
+		"rule": "A day counts with 5 questions or one lesson.",
+		"dayDone": "{day}: study day",
+		"dayMissed": "{day}: no study"
 	},
 	"exams": {
 		"title": "Mock exams",
@@ -48,7 +48,7 @@
 		"description": "Each badge means something you know or something you achieved.",
 		"earned": "Earned",
 		"next": "Next up",
-		"later": "Other badges"
+		"all": "All badges ({count})"
 	},
 	"badgeMedal": {
 		"earnedOn": "Earned {date}",
@@ -122,5 +122,11 @@
 			"title": "Master: {subject}",
 			"description": "In {subject} you have at least 85% of your last 20 answers right, with at least 15 different questions answered."
 		}
+	},
+	"emptyVerdict": "Here you see how you are doing as soon as you solve your first questions.",
+	"start": {
+		"title": "Start with ten questions",
+		"text": "After them we work out your readiness by subject and show what to practise.",
+		"cta": "Answer the first 10 questions"
 	}
 }

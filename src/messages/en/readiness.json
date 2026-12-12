@@ -12,5 +12,16 @@
 	"accuracy": "{percent}%",
 	"target": "Target for Ready",
 	"weakest": "Weakest.",
-	"startHere": "Start here."
+	"startHere": "Start here.",
+	"seen": "Seen {seen} of {total} questions · {percent}%",
+	"needMore": "To be Ready you need {count, plural, one {# more different question} other {# more different questions}}.",
+	"verdict": {
+		"ready": "You are Ready in every subject.",
+		"gaps": "{count, plural, one {# subject} other {# subjects}} to go until Ready. Weakest: {subject}.",
+		"startHere": "We do not have enough answers for {subject} yet. Start there.",
+		"single": "To be Ready you need at least {accuracy}% correct and {coverage}% of questions seen.",
+		"measuring": "Answer a few more questions and we show your readiness by subject."
+	},
+	"practiseCue": "Practise 10 questions in the subject:",
+	"answersOf": "{answered} of {min} answers"
 }

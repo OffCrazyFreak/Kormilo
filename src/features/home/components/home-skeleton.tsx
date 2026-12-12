@@ -5,11 +5,11 @@ export default function HomeSkeleton() {
 	const t = useTranslations("home");
 
 	return (
-		<div aria-busy="true" className="space-y-4">
+		<div aria-busy="true" className="space-y-8">
 			<span className="sr-only">{t("loading")}</span>
-			<Skeleton className="h-9 w-56 rounded-xl" />
-			<Skeleton className="h-48 rounded-[1rem]" />
-			<Skeleton className="h-32 rounded-[0.9rem]" />
+			<Skeleton className="h-60 rounded-[1.1rem]" />
+			<Skeleton className="h-7 w-40 rounded-xl" />
+			<Skeleton className="h-24 rounded-xl" />
 		</div>
 	);
 }

@@ -1,14 +1,13 @@
 {
 	"title": "Napredak",
-	"subtitle": "Kategorija {level}. Spremnost, točnost, dani učenja i značke.",
-	"empty": "Ovdje se skuplja sve što riješiš. Kreni od <link>lekcije Kako do dozvole</link> ili odgovori na nekoliko pitanja u vježbi.",
 	"loading": "Učitavam tvoj napredak",
 	"readiness": {
 		"title": "Spremnost za ispit",
 		"weakest": "Najslabije: <accent>{subject}</accent>",
 		"startHere": "Najprije ovo: <accent>{subject}</accent>",
 		"practiseWeakest": "Vježbaj najslabije",
-		"practiseFirst": "Vježbaj ovo prvo"
+		"practiseFirst": "Vježbaj ovo prvo",
+		"note": "Postotak je točnost na pitanjima koja su ti se već pojavila. Što je veća pokrivenost, to je procjena pouzdanija."
 	},
 	"stats": {
 		"title": "Pokrivenost i točnost",
@@ -25,10 +24,11 @@
 		"passedTitle": "Ispit je položen",
 		"thisWeek": "{count} od zadnjih 7 dana",
 		"run": "Zaredom {count, plural, one {{count} dan} few {{count} dana} other {{count} dana}}.",
-		"total": "Ukupno {count, plural, one {{count} dan} few {{count} dana} other {{count} dana}}. Dan se broji s 5 pitanja ili jednom lekcijom.",
+		"total": "Ukupno {count, plural, one {{count} dan} few {{count} dana} other {{count} dana}}.",
 		"congratulations": "Čestitamo! Ispit je označen kao položen {date} Dane učenja više ne brojimo, a lekcije i vježba ostaju ti za ponavljanje.",
-		"passedSwitch": "Ispit je položen",
-		"passedSwitchHint": "Završava praćenje dana učenja."
+		"rule": "Dan se broji s 5 pitanja ili jednom lekcijom.",
+		"dayDone": "{day}: dan učenja",
+		"dayMissed": "{day}: bez učenja"
 	},
 	"exams": {
 		"title": "Probni ispiti",
@@ -48,7 +48,7 @@
 		"description": "Svaka značka znači nešto što znaš ili što ti je uspjelo.",
 		"earned": "Osvojeno",
 		"next": "Sljedeće",
-		"later": "Ostale značke"
+		"all": "Sve značke ({count})"
 	},
 	"badgeMedal": {
 		"earnedOn": "Osvojeno {date}",
@@ -122,5 +122,11 @@
 			"title": "Majstor: {subject}",
 			"description": "U predmetu {subject} imaš barem 85 % točnih u zadnjih 20 odgovora, uz barem 15 različitih pitanja."
 		}
+	},
+	"emptyVerdict": "Ovdje ćeš vidjeti kako ti ide čim riješiš prva pitanja.",
+	"start": {
+		"title": "Počni s deset pitanja",
+		"text": "Nakon njih računamo spremnost po predmetima i pokazujemo što vježbati.",
+		"cta": "Riješi prvih 10 pitanja"
 	}
 }

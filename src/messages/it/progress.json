@@ -1,14 +1,13 @@
 {
 	"title": "Progressi",
-	"subtitle": "Categoria {level}. Preparazione, risposte corrette, giorni di studio e badge.",
-	"empty": "Qui si raccoglie tutto quello che risolvi. Parti dalla <link>lezione Come ottenere il certificato di competenza</link> o rispondi ad alcune domande negli esercizi.",
 	"loading": "Carico i tuoi progressi",
 	"readiness": {
 		"title": "Preparazione all'esame",
 		"weakest": "La più debole: <accent>{subject}</accent>",
 		"startHere": "Inizia da qui: <accent>{subject}</accent>",
 		"practiseWeakest": "Esercitati sulla più debole",
-		"practiseFirst": "Esercitati prima su questo"
+		"practiseFirst": "Esercitati prima su questo",
+		"note": "La percentuale è la tua precisione sulle domande che hai già visto. Più ne copri, più la stima è affidabile."
 	},
 	"stats": {
 		"title": "Copertura e precisione",
@@ -25,10 +24,11 @@
 		"passedTitle": "Esame superato",
 		"thisWeek": "{count} degli ultimi 7 giorni",
 		"run": "Di fila: {count, plural, one {{count} giorno} other {{count} giorni}}.",
-		"total": "In tutto: {count, plural, one {{count} giorno} other {{count} giorni}}. Un giorno conta con 5 domande o una lezione.",
+		"total": "In tutto: {count, plural, one {{count} giorno} other {{count} giorni}}.",
 		"congratulations": "Complimenti! L'esame è segnato come superato il {date}. Non contiamo più i giorni di studio, e lezioni ed esercizi restano per il ripasso.",
-		"passedSwitch": "Esame superato",
-		"passedSwitchHint": "Chiude il conteggio dei giorni di studio."
+		"rule": "Un giorno conta con 5 domande o una lezione.",
+		"dayDone": "{day}: giorno di studio",
+		"dayMissed": "{day}: nessuno studio"
 	},
 	"exams": {
 		"title": "Simulazioni d'esame",
@@ -48,7 +48,7 @@
 		"description": "Ogni badge indica qualcosa che sai o che ti è riuscito.",
 		"earned": "Ottenuti",
 		"next": "Prossimi",
-		"later": "Altri badge"
+		"all": "Tutti i badge ({count})"
 	},
 	"badgeMedal": {
 		"earnedOn": "Ottenuto il {date}",
@@ -122,5 +122,11 @@
 			"title": "Esperto: {subject}",
 			"description": "In {subject} hai almeno l'85% di risposte corrette sulle ultime 20, con almeno 15 domande diverse."
 		}
+	},
+	"emptyVerdict": "Qui vedrai come ti va appena risolvi le prime domande.",
+	"start": {
+		"title": "Parti con dieci domande",
+		"text": "Dopo, calcoliamo la tua preparazione per materia e ti mostriamo cosa ripassare.",
+		"cta": "Rispondi alle prime 10 domande"
 	}
 }

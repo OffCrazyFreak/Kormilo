@@ -31,8 +31,7 @@
 	"categoryName": "Kategorija {level}",
 	"levelChip": {
 		"change": "Kategorija {level}, promijeni",
-		"level": "Kategorija {level}",
-		"choose": "Odaberi kategoriju"
+		"level": "Kategorija {level}"
 	},
 	"levelForm": {
 		"category": "Kategorija",
@@ -49,9 +48,7 @@
 	},
 	"sidebar": {
 		"saveProgress": "Spremi napredak na račun",
-		"chooseCategory": "Odaberi kategoriju",
 		"changeCategory": "Promijeni kategoriju",
-		"whichCategory": "Za koju učiš?",
 		"openSection": "Otvori: {label}",
 		"closeSection": "Zatvori: {label}",
 		"settings": "Postavke"

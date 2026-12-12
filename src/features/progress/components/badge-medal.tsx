@@ -4,47 +4,39 @@ import type { Badge } from "@/features/progress/constants/badges";
 import { badgeText } from "@/features/progress/utils/badge-text";
 import type { IBadgeProgress } from "@/features/progress/utils/badge-types";
 import useCourse from "@/lib/content/course-context";
-import { formatDay } from "@/lib/dates/format-day";
-import useAppLocale from "@/lib/i18n/use-app-locale";
 import { cn } from "@/lib/utils";
 
 interface IBadgeMedalProps {
 	badge: Badge;
-	earnedAt: number | undefined;
 	progress: IBadgeProgress;
-	/** A smaller card for badges that are not next in line. */
+	/** A smaller row for badges that are not next in line. */
 	compact?: boolean;
 }
 
+/** A locked badge as a flat row: its name, the plain requirement and, with steps, a progress bar. */
 export default function BadgeMedal({
 	badge,
-	earnedAt,
 	progress,
 	compact = false,
 }: IBadgeMedalProps) {
 	const t = useTranslations("progress");
 	const course = useCourse();
-	const locale = useAppLocale();
-	const earned = earnedAt !== undefined;
 	const Icon = badge.icon;
 
 	// A badge with one step has no progress to show, only the requirement.
-	const hasSteps = !earned && progress.goal > 1;
+	const hasSteps = progress.goal > 1;
 
 	return (
 		<li
 			className={cn(
-				"flex gap-3 rounded-[0.8rem] bg-card p-3 ring-1 ring-border",
+				"flex gap-3 border-t border-border py-3",
 				compact && "items-center",
 			)}
 		>
 			<span
 				className={cn(
-					"grid shrink-0 place-items-center rounded-full",
+					"grid shrink-0 place-items-center rounded-full border-2 border-dashed border-ink/30 text-ink/40 dark:border-white/25 dark:text-white/40",
 					compact ? "size-10" : "size-14",
-					earned
-						? "bg-brand text-[#ffb43c] shadow-[inset_0_0_0_3px_#ffb43c] dark:bg-[#0a63b0]"
-						: "border-2 border-dashed border-ink/30 text-ink/40 dark:border-white/25 dark:text-white/40",
 				)}
 			>
 				<Icon className={compact ? "size-5" : "size-6"} aria-hidden="true" />
@@ -62,9 +54,7 @@ export default function BadgeMedal({
 					<BadgeProgressBar progress={progress} />
 				) : (
 					<span className="mt-2 block text-[0.78rem] text-muted-foreground">
-						{earned
-							? t("badgeMedal.earnedOn", { date: formatDay(earnedAt, locale) })
-							: t("badgeMedal.notEarned")}
+						{t("badgeMedal.notEarned")}
 					</span>
 				)}
 			</span>
