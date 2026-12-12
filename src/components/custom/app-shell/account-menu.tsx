@@ -45,7 +45,7 @@ export default function AccountMenu({
 				</HeaderCircle>
 			</span>
 		) : (
-			<span className="size-10" aria-hidden="true" />
+			<span className="size-11" aria-hidden="true" />
 		);
 	}
 
