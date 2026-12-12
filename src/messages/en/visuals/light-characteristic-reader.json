@@ -4,6 +4,7 @@
 	"sectorName": "{color, select, red {red} other {white}} sector",
 	"redSectorNote": "The light is red: you are in the sector over the shallows. Change course until you see white again.",
 	"whiteSectorNote": "The light is white: you are sailing in the safe sector.",
+	"singleColorNote": "This light has only one colour, so you see the same colour from every direction. Sectors apply to lights with several colours.",
 	"multiColorNote": "Several colours mean sectors: from different directions you see a different colour. The rhythm is the same in every sector.",
 	"lighthouseLabel": "Lighthouse with characteristic {code}",
 	"sectorChart": {

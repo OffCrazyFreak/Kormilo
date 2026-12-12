@@ -4,6 +4,7 @@
 	"sectorName": "Settore {color, select, red {rosso} other {bianco}}",
 	"redSectorNote": "La luce è rossa: nel settore sei sopra una secca. Cambia rotta finché non vedi di nuovo il bianco.",
 	"whiteSectorNote": "La luce è bianca: navighi nel settore sicuro.",
+	"singleColorNote": "Questa luce ha un solo colore, quindi da ogni direzione vedi lo stesso. I settori valgono per le luci con più colori.",
 	"multiColorNote": "Più colori significano settori: da direzioni diverse vedi un altro colore. Il ritmo è lo stesso in ogni settore.",
 	"lighthouseLabel": "Faro con caratteristica {code}",
 	"sectorChart": {
