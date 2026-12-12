@@ -56,8 +56,12 @@
 		"clear": "Svuota",
 		"check": "Controlla",
 		"correct": "Giusto.",
-		"incorrect": "Non ancora.",
+		"notYet": "Non ancora.",
 		"hint": "Guarda l'ordine dall'alto in basso e il numero di forme.",
+		"wrong": "Non è giusto.",
+		"wrongHint": "Togli l'ultima o svuota la cima, poi guarda l'ordine dall'alto in basso e il numero di forme.",
+		"empty": "La cima è vuota.",
+		"emptyHint": "Aggiungi le forme dall'alto in basso.",
 		"next": "Segnale successivo"
 	}
 }

@@ -31,8 +31,8 @@
 		},
 		"responds": {
 			"title": "Osoba reagira",
-			"scope": "Ovaj slijed vrijedi za osobu koja ne reagira.",
-			"notNeeded": "Ova osoba reagira, pa ti ne treba."
+			"watch": "Ostani uz nju i nastavi je pratiti.",
+			"worsens": "Ako joj se stanje pogorša, odmah zovi 112 (na moru 195)."
 		},
 		"check-breathing": {
 			"title": "Zovi pomoć i provjeri disanje",

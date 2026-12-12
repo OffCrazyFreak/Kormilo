@@ -19,7 +19,7 @@
 		"oralExam": "Oral exam"
 	},
 	"accountMenu": {
-		"account": "Account",
+		"account": "Settings",
 		"signOut": "Sign out",
 		"triggerLabel": "Account: {name}"
 	},
@@ -31,8 +31,7 @@
 	"categoryName": "Category {level}",
 	"levelChip": {
 		"change": "Category {level}, change",
-		"level": "Category {level}",
-		"choose": "Choose level"
+		"level": "Category {level}"
 	},
 	"levelForm": {
 		"category": "Category",
@@ -43,20 +42,19 @@
 		}
 	},
 	"levelSheet": {
-		"title": "Which category are you studying for?",
-		"description": "Lessons, questions and the readiness estimate follow the category you choose. You can change it whenever you like."
+		"title": "Category and exam date",
+		"description": "Lessons, questions and the readiness estimate follow the category you choose. You can change it whenever you like.",
+		"settingsLink": "Theme, language, driving licence and office are in <link>Settings</link>."
 	},
 	"sidebar": {
 		"saveProgress": "Save progress to your account",
-		"chooseCategory": "Choose category",
 		"changeCategory": "Change category",
-		"whichCategory": "Which one are you studying for?",
 		"openSection": "Open: {label}",
-		"closeSection": "Close: {label}"
+		"closeSection": "Close: {label}",
+		"settings": "Settings"
 	},
 	"theme": {
 		"title": "Appearance",
-		"hint": "System follows your device setting.",
 		"light": "Light",
 		"auto": "System",
 		"dark": "Dark"

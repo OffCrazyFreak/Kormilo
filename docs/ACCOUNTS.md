@@ -28,9 +28,9 @@ The login nudge (`src/components/custom/login-nudge/`) is a bottom sheet that of
 
 The sheet promises only what is built. A dismissed trigger stays quiet for 7 days, the sheet opens at most 3 times in total (`nudge-rules.ts`) and at most once per browser tab session (`nudge-session.ts`).
 
-## Account page
+## Settings page
 
-The `/racun` guard is the only place that looks up the session on the server during navigation, so anonymous pages stay free of it. The guard is only UX: every account server function checks the session itself.
+`/postavke` is the account page for everyone; the viewer comes from the client session (`useAuthStatus`), not from a server guard, so no page looks up the session on the server during navigation and the page HTML never carries a name or e-mail. `/racun` redirects to it. Every account server function checks the session itself.
 
 ## Deleting an account
 
@@ -45,6 +45,6 @@ The privacy page (`/pravila-privatnosti`) describes exactly this; change both to
 
 ## Server functions and guards
 
-Every account and sync server function except `getSession` calls `requireUser(lookupRequestSession)`; nothing checks this automatically, so keep it by hand. The functions open the database through `getDb()` only after `requireUser` passes. Validate input with `.validator()`, because the installed TanStack Start has only `.validator()` and no `.inputValidator()`.
+Every account and sync server function calls `requireUser(lookupRequestSession)`; nothing checks this automatically, so keep it by hand. The functions open the database through `getDb()` only after `requireUser` passes. Validate input with `.validator()`, because the installed TanStack Start has only `.validator()` and no `.inputValidator()`.
 
 The client never sends a user id; the server takes it from the session.

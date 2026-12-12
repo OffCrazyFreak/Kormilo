@@ -16,7 +16,7 @@
 	"steps": {
 		"join": {
 			"title": "Join the two points",
-			"text": "Draw the course line from the start point {from} to the end point {to}. The arrow shows where you are heading."
+			"text": "The course line runs from the start point {from} to the end point {to}. The arrow shows where you are heading."
 		},
 		"first": {
 			"title": "First set square on the line",

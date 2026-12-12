@@ -124,20 +124,6 @@ function bed(seabed: Seabed) {
 					))}
 				</>
 			);
-
-		case "reef":
-			return (
-				<>
-					<rect x="0" y="34" width="96" height="26" fill="#9b8b73" />
-					<polygon
-						points="30,48 40,20 48,8 56,24 66,48"
-						fill="#6d727b"
-						stroke="#4a4f57"
-						strokeWidth="1.2"
-					/>
-					<polygon points="52,48 62,30 74,48" fill="#7d828b" />
-				</>
-			);
 	}
 }
 

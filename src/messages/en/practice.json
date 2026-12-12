@@ -22,6 +22,7 @@
 		"weak": {
 			"title": "Weak areas",
 			"description": "Areas under 70% correct, with at least 5 answers.",
+			"areas": "Weak: {names}",
 			"empty": "No area with at least 5 answers is under 70%. They show up here when there are some."
 		},
 		"flagged": {
@@ -38,6 +39,7 @@
 	"hub": {
 		"intro": "{count, plural, one {{count} question} other {{count} questions}} for category {level}. Every answer counts towards your readiness estimate.",
 		"areaCount": "{count, plural, one {{count} area} other {{count} areas}}",
+		"weakAreaCount": "{count, plural, one {# area} other {# areas}}",
 		"modesHeading": "PRACTICE MODES",
 		"oralHeading": "ORAL EXAM"
 	},
@@ -110,7 +112,8 @@
 		"statsTotal": "{count, plural, one {{count} card} other {{count} cards}}",
 		"statsDue": "{count} to review",
 		"statsNew": "{count} new",
-		"statsUnknown": "{count} unknown"
+		"statsUnknown": "{count} unknown",
+		"statsWaiting": "{count} waiting"
 	},
 	"cards": {
 		"levelCommon": "A and B",

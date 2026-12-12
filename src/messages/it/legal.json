@@ -138,7 +138,7 @@
 			"deletion": {
 				"title": "Eliminare l'account",
 				"blocks": {
-					"intro": "Dopo aver effettuato l'accesso, elimini l'account nella pagina <account>Account</account> con il pulsante \"Elimina account\". L'eliminazione subito:",
+					"intro": "Dopo aver effettuato l'accesso, elimini l'account nella pagina <account>Impostazioni</account> con il pulsante \"Elimina account\". L'eliminazione subito:",
 					"list": {
 						"unlinksGoogle": "rimuove il collegamento con Google: l'ID del tuo account Google e i token di accesso (access, refresh e ID token)",
 						"removesSessions": "elimina tutte le sessioni, quindi ti disconnette su tutti i dispositivi, e le richieste di verifica in sospeso",
@@ -163,7 +163,7 @@
 					"list": {
 						"access": "l'accesso ai dati che abbiamo su di te e una loro copia",
 						"rectification": "la correzione dei dati inesatti",
-						"erasure": "la cancellazione dei tuoi dati (puoi anche eliminare l'account nella pagina <account>Account</account>)",
+						"erasure": "la cancellazione dei tuoi dati (puoi anche eliminare l'account nella pagina <account>Impostazioni</account>)",
 						"restriction": "la limitazione del trattamento",
 						"portability": "i dati del tuo account in un formato leggibile da una macchina"
 					},
@@ -262,7 +262,7 @@
 				"blocks": {
 					"list": {
 						"optional": "L'account è facoltativo e lo apri con l'accesso Google.",
-						"delete": "Puoi eliminare l'account quando vuoi, nella pagina <account>Account</account>.",
+						"delete": "Puoi eliminare l'account quando vuoi, nella pagina <account>Impostazioni</account>.",
 						"suspend": "Possiamo bloccare o eliminare un account usato per abusi o attacchi all'app. Quando possibile, prima scriviamo all'indirizzo e-mail dell'account."
 					}
 				}

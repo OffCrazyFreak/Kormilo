@@ -16,7 +16,7 @@ Without a chosen category the page is built for B (`useProgress` returns B). Eve
 2. From 14 days before the exam on, the first plan row, written with its subject ("Vježbaj najslabiji predmet: Pomorska plovidba").
 3. Otherwise the next lesson (`continueTarget`), or "Idi na vježbu" when every lesson is done.
 
-In the plan tiers the next lesson stays as a second outline button all the way to the exam day. With no exam date the band shows the next lesson as its title and "Kad polažeš? Postavi datum", which opens the sheet. With a past date and no passed mark it asks how it went and links to "Postavke ispita" (`/postavke#priprema`, a plain address because that route comes with the settings page); once passed it congratulates and drops the streak.
+In the plan tiers the next lesson stays as a second outline button all the way to the exam day. With no exam date the band shows the next lesson as its title and "Kad polažeš? Postavi datum", which opens the sheet. With a past date and no passed mark it asks how it went and links to "Postavke ispita" (`/postavke#priprema`); once passed it congratulates and drops the streak.
 
 ## Plan tiers
 

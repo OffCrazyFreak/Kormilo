@@ -199,6 +199,7 @@
 		"transmitIndicator": "TX",
 		"squelchShort": "SQL",
 		"squelch": "Squelch",
+		"squelchValue": "level {value} of 10",
 		"talkKey": "Push-to-talk button, hold while you speak"
 	},
 	"controls": {

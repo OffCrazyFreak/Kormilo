@@ -19,7 +19,7 @@
 		"oralExam": "Esame orale"
 	},
 	"accountMenu": {
-		"account": "Account",
+		"account": "Impostazioni",
 		"signOut": "Esci",
 		"triggerLabel": "Account: {name}"
 	},
@@ -31,8 +31,7 @@
 	"categoryName": "Categoria {level}",
 	"levelChip": {
 		"change": "Categoria {level}, cambia",
-		"level": "Categoria {level}",
-		"choose": "Scegli il livello"
+		"level": "Categoria {level}"
 	},
 	"levelForm": {
 		"category": "Categoria",
@@ -43,20 +42,19 @@
 		}
 	},
 	"levelSheet": {
-		"title": "Per quale categoria studi?",
-		"description": "Lezioni, domande e valutazione della preparazione seguono la categoria che scegli. Puoi cambiarla quando vuoi."
+		"title": "Categoria e data dell'esame",
+		"description": "Lezioni, domande e valutazione della preparazione seguono la categoria che scegli. Puoi cambiarla quando vuoi.",
+		"settingsLink": "Tema, lingua, patente e ufficio sono nelle <link>Impostazioni</link>."
 	},
 	"sidebar": {
 		"saveProgress": "Salva i progressi nell'account",
-		"chooseCategory": "Scegli la categoria",
 		"changeCategory": "Cambia categoria",
-		"whichCategory": "Per quale studi?",
 		"openSection": "Apri: {label}",
-		"closeSection": "Chiudi: {label}"
+		"closeSection": "Chiudi: {label}",
+		"settings": "Impostazioni"
 	},
 	"theme": {
 		"title": "Aspetto",
-		"hint": "«Sistema» segue l'impostazione del tuo dispositivo.",
 		"light": "Chiaro",
 		"auto": "Sistema",
 		"dark": "Scuro"

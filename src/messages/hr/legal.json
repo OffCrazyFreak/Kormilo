@@ -138,7 +138,7 @@
 			"deletion": {
 				"title": "Brisanje računa",
 				"blocks": {
-					"intro": "Kad se prijaviš, račun brišeš na stranici <account>Račun</account> gumbom \"Obriši račun\". Brisanje odmah:",
+					"intro": "Kad se prijaviš, račun brišeš na stranici <account>Postavke</account> gumbom \"Obriši račun\". Brisanje odmah:",
 					"list": {
 						"unlinksGoogle": "uklanja vezu s Googleom: Googleov ID tvog računa i ključeve za prijavu (access, refresh i ID token)",
 						"removesSessions": "briše sve sesije, pa te odjavljuje na svim uređajima, i zahtjeve za potvrdu koji još čekaju",
@@ -163,7 +163,7 @@
 					"list": {
 						"access": "uvid u podatke koje o tebi imamo i njihovu kopiju",
 						"rectification": "ispravak netočnih podataka",
-						"erasure": "brisanje podataka (račun možeš obrisati i na stranici <account>Račun</account>)",
+						"erasure": "brisanje podataka (račun možeš obrisati i na stranici <account>Postavke</account>)",
 						"restriction": "ograničenje obrade",
 						"portability": "podatke s računa u strojno čitljivom obliku"
 					},
@@ -262,7 +262,7 @@
 				"blocks": {
 					"list": {
 						"optional": "Račun nije obvezan i otvaraš ga Google prijavom.",
-						"delete": "Račun možeš obrisati kad god želiš, na stranici <account>Račun</account>.",
+						"delete": "Račun možeš obrisati kad god želiš, na stranici <account>Postavke</account>.",
 						"suspend": "Račun možemo zaključati ili obrisati ako se koristi za zlouporabu ili napade na aplikaciju. Kad je moguće, prije toga ti pišemo na e-adresu računa."
 					}
 				}

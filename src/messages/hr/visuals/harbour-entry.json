@@ -4,9 +4,9 @@
 	"replay": "Ponovi",
 	"legend": "Isprekidana crta je put. Narančasti krug: plovilo koje se uklanja.",
 	"rules": {
-		"title": "Provjeri redom",
+		"title": "Što provjeriti",
 		"size": "Ti si do 20 m, a u igri je veće plovilo? Sklanjaš se, čak i kad izlaziš (čl. 46. st. 1).",
-		"direction": "Inače plovilo koje ulazi ne smije ometati ono koje izlazi (čl. 46. st. 2).",
+		"direction": "Plovilo koje ulazi ne smije ometati ono koje izlazi (čl. 46. st. 2).",
 		"source": "Oba pravila su iz Pravilnika o sigurnosti pomorske plovidbe, ne iz COLREG-a."
 	},
 	"scene": {

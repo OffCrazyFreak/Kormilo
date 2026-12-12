@@ -170,6 +170,6 @@ export const MARKS: Record<MarkId, IMark> = {
 		},
 		topmark: "cross",
 		topmarkColor: yellow,
-		light: "Al.Bu.Y",
+		light: "OcAlBY 3s",
 	},
 };

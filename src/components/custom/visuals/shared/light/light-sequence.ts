@@ -57,6 +57,12 @@ export function buildLightSequence(
 		return [lit(litTime, color), ...active];
 	}
 
+	if (light.rhythm === "alternating") {
+		const tail = (light.period ?? 0) - total(active);
+
+		return tail > 0 ? [...active, dark(tail, color)] : active;
+	}
+
 	const flashes = trimTrailingDark(active);
 	const tail = Math.max(
 		TIMING.minimumTail,

@@ -48,6 +48,7 @@ export default function PanPanScenarios({
 	const [score, setScore] = useState({ right: 0, total: 0 });
 	const currentId = seen.at(-1) ?? scenario;
 	const current = SCENARIOS[currentId];
+	const lastOne = seen.length === SCENARIO_IDS.length;
 
 	if (hideAnswer) {
 		return (
@@ -69,11 +70,21 @@ export default function PanPanScenarios({
 	}
 
 	function pick(signal: SignalId) {
+		if (picked !== null) {
+			return;
+		}
+
 		setPicked(signal);
 		setScore({
 			right: score.right + (signal === current.answer ? 1 : 0),
 			total: score.total + 1,
 		});
+	}
+
+	function restart() {
+		setSeen([scenario]);
+		setPicked(null);
+		setScore({ right: 0, total: 0 });
 	}
 
 	function next() {
@@ -97,14 +108,20 @@ export default function PanPanScenarios({
 			<SignalLadder answer={current.answer} picked={picked} onPick={pick} />
 			<ScenarioFeedback scenarioId={currentId} picked={picked} />
 
+			{picked !== null && lastOne && (
+				<p className="rounded-xl bg-tint px-3 py-2 font-serif text-[1.02rem]">
+					{t("finished", score)}
+				</p>
+			)}
+
 			{picked !== null && (
 				<button
 					type="button"
-					onClick={next}
+					onClick={lastOne ? restart : next}
 					className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 				>
 					<RotateCcw className="size-4" aria-hidden />
-					{t("next")}
+					{lastOne ? t("restart") : t("next")}
 				</button>
 			)}
 		</div>

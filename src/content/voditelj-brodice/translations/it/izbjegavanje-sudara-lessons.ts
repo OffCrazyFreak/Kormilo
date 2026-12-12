@@ -302,7 +302,7 @@ const lessons: ILesson[] = [
 						"quella sopravvento (privjetrina), più vicina al vento",
 					],
 					[
-						"non vedi da quale lato l'altra prende il vento",
+						"l'altra è sopravvento e non vedi da quale lato prende il vento",
 						"tu, se prendi il vento da sinistra",
 					],
 				],

@@ -581,7 +581,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Für Boote gilt: Die Verordnung über Boote (Pravilnik o brodicama, NN 13/20, 4.1.15 bis 4.1.18) verbietet das Einleiten von Öl, Sanitärabwasser und Müll ins Meer in jeder Entfernung. MARPOL Anlage V (das Mittelmeer ist ein Sondergebiet) erlaubt nur zerkleinerte Lebensmittelabfälle in 12 NM Entfernung oder weiter.",
+					"Für Boote gilt: Die Verordnung über Boote (Pravilnik o brodicama, NN 13/20, 4.1.15, 4.1.16 und 4.1.18) verbietet das Einleiten von Öl, Sanitärabwasser und Müll ins Meer in jeder Entfernung. MARPOL Anlage V (das Mittelmeer ist ein Sondergebiet) erlaubt nur zerkleinerte Lebensmittelabfälle in 12 NM Entfernung oder weiter.",
 			},
 			{ type: "check", level: "B", questionId: "motoristika-033" },
 			{ type: "check", level: "B", questionId: "motoristika-035" },

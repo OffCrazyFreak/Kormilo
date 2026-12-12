@@ -19,7 +19,7 @@
 		"oralExam": "Usmeni ispit"
 	},
 	"accountMenu": {
-		"account": "Račun",
+		"account": "Postavke",
 		"signOut": "Odjava",
 		"triggerLabel": "Račun: {name}"
 	},
@@ -31,8 +31,7 @@
 	"categoryName": "Kategorija {level}",
 	"levelChip": {
 		"change": "Kategorija {level}, promijeni",
-		"level": "Kategorija {level}",
-		"choose": "Odaberi razinu"
+		"level": "Kategorija {level}"
 	},
 	"levelForm": {
 		"category": "Kategorija",
@@ -43,20 +42,19 @@
 		}
 	},
 	"levelSheet": {
-		"title": "Za koju kategoriju učiš?",
-		"description": "Lekcije, pitanja i procjena spremnosti prate kategoriju koju odabereš. Možeš je promijeniti kad god želiš."
+		"title": "Kategorija i datum ispita",
+		"description": "Lekcije, pitanja i procjena spremnosti prate kategoriju koju odabereš. Možeš je promijeniti kad god želiš.",
+		"settingsLink": "Tema, jezik, vozačka dozvola i ured su u <link>Postavkama</link>."
 	},
 	"sidebar": {
 		"saveProgress": "Spremi napredak na račun",
-		"chooseCategory": "Odaberi kategoriju",
 		"changeCategory": "Promijeni kategoriju",
-		"whichCategory": "Za koju učiš?",
 		"openSection": "Otvori: {label}",
-		"closeSection": "Zatvori: {label}"
+		"closeSection": "Zatvori: {label}",
+		"settings": "Postavke"
 	},
 	"theme": {
 		"title": "Izgled",
-		"hint": "Sustav prati postavku tvog uređaja.",
 		"light": "Svijetla",
 		"auto": "Sustav",
 		"dark": "Tamna"

@@ -6,10 +6,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 import ChannelBlankStrip from "@/components/custom/visuals/vhf-channels/channel-blank-strip";
-import {
-	channelKind,
-	simplexVariant,
-} from "@/components/custom/visuals/vhf-channels/channel-data";
+import { channelKind } from "@/components/custom/visuals/vhf-channels/channel-data";
 import ChannelLegend from "@/components/custom/visuals/vhf-channels/channel-legend";
 import ChannelStrip from "@/components/custom/visuals/vhf-channels/channel-strip";
 
@@ -33,7 +30,6 @@ export default function VhfChannels({ hideAnswer = false }: IVhfChannelsProps) {
 	}
 
 	const info = t(`info.${channelKind(selected)}`, { channel: selected });
-	const variant = simplexVariant(selected);
 
 	return (
 		<div className="space-y-4">
@@ -41,9 +37,7 @@ export default function VhfChannels({ hideAnswer = false }: IVhfChannelsProps) {
 			<ChannelStrip selected={selected} onSelect={setSelected} />
 
 			<StatusBox aria-live="polite">
-				<p className="text-[0.92rem] leading-relaxed">
-					{variant ? t("info.withVariant", { info, variant }) : info}
-				</p>
+				<p className="text-[0.92rem] leading-relaxed">{info}</p>
 			</StatusBox>
 
 			<p className="text-[0.82rem] text-ink/75">{t("footnote")}</p>

@@ -69,11 +69,6 @@
 			"letter": "T",
 			"name": "trava",
 			"look": "Morska trava raste uspravno s dna."
-		},
-		"reef": {
-			"letter": "Hr",
-			"name": "hrid",
-			"look": "Stijena koja strši iz dna."
 		}
 	},
 	"symbolGroup": "Znak na karti",

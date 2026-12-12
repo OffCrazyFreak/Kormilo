@@ -3,6 +3,8 @@
 	"progress": "Scenario {number} di {total}",
 	"score": "Corrette: {right} su {total}",
 	"next": "Scenario successivo",
+	"finished": "Fatto: {right} corrette su {total}.",
+	"restart": "Ricomincia",
 	"feedback": {
 		"correct": "Giusto.",
 		"incorrect": "No. La risposta giusta è: {answer}.",

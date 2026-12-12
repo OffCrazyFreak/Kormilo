@@ -42,6 +42,10 @@ function statsLine(
 		parts.push(t("oral.statsUnknown", { count: stats.unknown }));
 	}
 
+	if (stats.waiting > 0) {
+		parts.push(t("oral.statsWaiting", { count: stats.waiting }));
+	}
+
 	return parts.join(", ");
 }
 

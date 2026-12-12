@@ -20,6 +20,6 @@ export function dueCounts(
 			deckCards(course, level, ALL_DECKS),
 			progress.cardBoxes,
 			today,
-		).due,
+		).toReview,
 	};
 }
