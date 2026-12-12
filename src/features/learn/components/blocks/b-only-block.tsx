@@ -26,8 +26,8 @@ export default function BOnlyBlock({
 	}
 
 	return (
-		<details className="group rounded-2xl border border-dashed border-ink/25 bg-card dark:border-white/20">
-			<summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
+		<details className="group border-y border-border">
+			<summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-lg px-1 py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
 				<span className="min-w-0 flex-1">
 					<BBadge />
 					<span className="mt-1 block text-[0.92rem] text-muted-foreground">
@@ -40,7 +40,7 @@ export default function BOnlyBlock({
 				/>
 			</summary>
 
-			<div className="px-4 pb-4">{children}</div>
+			<div className="pt-1 pb-4">{children}</div>
 		</details>
 	);
 }
