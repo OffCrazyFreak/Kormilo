@@ -189,14 +189,10 @@ export function applySyncResponse(
 		].slice(-MAX_BASELINE_EXAM_IDS),
 		lessons: Object.keys(response.lessonsDone),
 		flagged: Object.keys(response.flagged),
-		// Days and badges are never taken back, so what the server ignored (past its limits) is not sent again.
+		// Study days are never taken back, so what the server ignored (past its limit) is not sent again.
 		studyDays: [...new Set([...response.studyDays, ...request.studyDays])],
-		badges: [
-			...new Set([
-				...Object.keys(response.badges),
-				...Object.keys(request.badges),
-			]),
-		],
+		// Only badges the account holds count as synced: the server drops ids it does not know, and an update that learns them must still receive them.
+		badges: Object.keys(response.badges),
 		profile,
 	};
 
