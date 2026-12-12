@@ -29,6 +29,7 @@
 		"disabled": "Erinnerung ist ausgeschaltet.",
 		"timeSaved": "Uhrzeit der Erinnerung gespeichert.",
 		"failed": "Speichern hat nicht geklappt. Prüfe deine Verbindung und versuche es erneut.",
+		"loadFailed": "Die Erinnerung konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.",
 		"notHere": "Die Erinnerung ist für dein Konto eingeschaltet, aber nicht in diesem Browser, deshalb kommt hier nichts an.",
 		"enableHere": "Auch hier einschalten",
 		"push": {

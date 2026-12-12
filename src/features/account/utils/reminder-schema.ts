@@ -66,6 +66,8 @@ export interface IReminderSettings {
 	passed: boolean;
 	// The server has no push keys, so the switch cannot work and the card says so.
 	available: boolean;
+	// The push addresses the server holds for this learner, so the card can tell whether this browser is among them.
+	registeredEndpoints: string[];
 	// The public key the browser needs to subscribe; null when the server has none.
 	publicKey: string | null;
 }

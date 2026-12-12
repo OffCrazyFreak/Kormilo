@@ -14,7 +14,7 @@ export default function ReminderForm() {
 	}
 
 	if (!reminder.settings) {
-		return <ReminderNotice text={t("failed")} />;
+		return <ReminderNotice text={t("loadFailed")} />;
 	}
 
 	return (

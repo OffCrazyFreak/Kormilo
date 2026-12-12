@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getDb } from "@/db";
 import {
+	readEndpoints,
 	readReminder,
 	saveReminder,
 } from "@/features/account/server/reminders/reminder-store.server";
@@ -19,6 +20,7 @@ export const getReminderSettings = createServerFn({ method: "GET" }).handler(
 
 		return {
 			...(await readReminder(getDb(), user.id)),
+			registeredEndpoints: await readEndpoints(getDb(), user.id),
 			available: vapid !== null,
 			publicKey: vapid?.publicKey ?? null,
 		};

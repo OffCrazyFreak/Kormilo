@@ -21,6 +21,15 @@ export default async function sendStudyReminders(): Promise<Response> {
 		signal: AbortSignal.timeout(25_000),
 	});
 
+	// A failed run must show as failed in the Netlify function log, not as a success.
+	if (!response.ok) {
+		console.error(`Reminder run answered ${response.status}`);
+
+		return new Response(`Reminder run answered ${response.status}`, {
+			status: 502,
+		});
+	}
+
 	return new Response(`Reminder run answered ${response.status}`);
 }
 

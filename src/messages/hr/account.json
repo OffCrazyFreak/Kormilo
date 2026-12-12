@@ -29,6 +29,7 @@
 		"disabled": "Podsjetnik je isključen.",
 		"timeSaved": "Vrijeme podsjetnika je spremljeno.",
 		"failed": "Spremanje nije uspjelo. Provjeri vezu i pokušaj ponovno.",
+		"loadFailed": "Podsjetnik se trenutačno ne može učitati. Provjeri vezu i osvježi stranicu.",
 		"notHere": "Podsjetnik je uključen na računu, ali ne i u ovom pregledniku, pa ovdje ništa ne stiže.",
 		"enableHere": "Uključi i ovdje",
 		"push": {

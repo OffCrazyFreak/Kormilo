@@ -29,6 +29,7 @@
 		"disabled": "Promemoria disattivato.",
 		"timeSaved": "Ora del promemoria salvata.",
 		"failed": "Salvataggio non riuscito. Controlla la connessione e riprova.",
+		"loadFailed": "Non è stato possibile caricare il promemoria. Controlla la connessione e ricarica la pagina.",
 		"notHere": "Il promemoria è attivo per il tuo account, ma non in questo browser, quindi qui non arriva nulla.",
 		"enableHere": "Attiva anche qui",
 		"push": {

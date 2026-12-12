@@ -23,6 +23,19 @@ interface IStoredReminder {
 	passed: boolean;
 }
 
+/** The push addresses saved for the learner. */
+export async function readEndpoints(
+	db: AppDatabase,
+	userId: string,
+): Promise<string[]> {
+	const rows = await db
+		.select({ endpoint: pushSubscription.endpoint })
+		.from(pushSubscription)
+		.where(eq(pushSubscription.userId, userId));
+
+	return rows.map((row) => row.endpoint);
+}
+
 /** The saved settings, or the defaults for a learner who never opened the card; the passed flag comes from the profile. */
 export async function readReminder(
 	db: AppDatabase,
@@ -80,8 +93,8 @@ function reminderStatement(
 			target: studyReminder.userId,
 			set: {
 				...settings,
-				// A send that already happened today stays recorded for the same time and zone, so switching off and on cannot send twice in a day; an older day is stale.
-				lastSentOn: sql`case when ${studyReminder.timeOfDay} = ${input.timeOfDay} and ${studyReminder.timeZone} = ${input.timeZone} and ${studyReminder.lastSentOn} = ${today} then ${studyReminder.lastSentOn} else ${skipToday} end`, // SQL. i18n-ignore
+				// A send that already happened today stays recorded whatever else changes, so a new time cannot send a second reminder the same day; an older day is stale.
+				lastSentOn: sql`case when ${studyReminder.lastSentOn} = ${today} then ${studyReminder.lastSentOn} else ${skipToday} end`, // SQL. i18n-ignore
 			},
 		});
 }

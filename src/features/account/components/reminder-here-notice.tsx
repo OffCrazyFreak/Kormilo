@@ -3,17 +3,19 @@ import { Button } from "@/components/ui/button";
 import useSubscribedHere from "@/features/account/hooks/use-subscribed-here";
 
 interface IReminderHereNoticeProps {
+	registeredEndpoints: string[];
 	disabled: boolean;
 	onEnableHere: () => void;
 }
 
 /** The reminder is on for the account, but this browser has no subscription, so nothing would arrive here. */
 export default function ReminderHereNotice({
+	registeredEndpoints,
 	disabled,
 	onEnableHere,
 }: IReminderHereNoticeProps) {
 	const t = useTranslations("account.reminders");
-	const subscribedHere = useSubscribedHere();
+	const subscribedHere = useSubscribedHere(registeredEndpoints);
 
 	if (subscribedHere !== false) {
 		return null;

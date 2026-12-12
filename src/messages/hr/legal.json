@@ -127,7 +127,7 @@
 						"browser": "podaci u pregledniku: dok ih ne obrišeš ili ne očistiš podatke stranice u pregledniku",
 						"account": "podaci računa: dok imaš račun; nakon brisanja ostaju samo podaci o učenju (odgovori, lekcije, probni ispiti, oznake, značke i dani učenja) bez imena, e-maila i veze s Google računom. Sigurnosne kopije baze čuvaju se do jedan dan.",
 						"session": "kolačić sesije: 7 dana, produljuje se dok aplikaciju koristiš; potpisana kopija podataka sesije: 5 minuta",
-						"reminder": "podsjetnik za učenje i adrese za obavijesti: dok ne isključiš podsjetnik ili ne obrišeš račun",
+						"reminder": "podsjetnik za učenje: dok ne obrišeš račun; adrese za obavijesti: dok ne isključiš podsjetnik ili ne obrišeš račun",
 						"analytics": "podaci o posjetima: najviše godinu dana",
 						"errors": "prijave grešaka: 30 dana",
 						"hosting": "zapisi hostinga (Netlify): zapisi o prometu do 30 dana, arhiva do 13 mjeseci; zapisi o sigurnosti do godinu dana, arhiva do 6 godina",

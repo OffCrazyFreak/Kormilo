@@ -32,6 +32,18 @@ function toLocale(value: string): Locale {
 	return LOCALES.find((locale) => locale === value) ?? "hr";
 }
 
+function shuffle<T>(items: T[]): T[] {
+	const copy = [...items];
+
+	for (let index = copy.length - 1; index > 0; index--) {
+		const other = Math.floor(Math.random() * (index + 1));
+
+		[copy[index], copy[other]] = [copy[other] as T, copy[index] as T];
+	}
+
+	return copy;
+}
+
 async function findDueReminders(
 	db: AppDatabase,
 	now: Date,
@@ -58,7 +70,8 @@ async function findDueReminders(
 		}
 	}
 
-	return due.slice(0, MAX_PER_RUN);
+	// A random pick, so learners whose sends keep failing cannot take every slot of every run.
+	return shuffle(due).slice(0, MAX_PER_RUN);
 }
 
 async function readSubscriptions(
@@ -140,7 +153,10 @@ async function remindOne(
 ): Promise<Outcome> {
 	const attempts = await deliver(send, subscriptions, reminder.locale);
 
-	await dropGoneSubscriptions(db, attempts);
+	// A cleanup error must not hide a delivery that happened, or the learner would get the reminder again.
+	await dropGoneSubscriptions(db, attempts).catch((error) =>
+		console.error("dropGoneSubscriptions failed", error),
+	);
 
 	const outcome = summarize(attempts);
 

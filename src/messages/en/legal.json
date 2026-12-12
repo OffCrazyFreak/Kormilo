@@ -127,7 +127,7 @@
 						"browser": "data in your browser: until you delete it or clear this site's data in your browser",
 						"account": "account data: as long as you have the account; after deletion only learning data (answers, lessons, mock exams, flags, badges and study days) without a name, email or link to a Google account remains. Database backups are kept for up to one day.",
 						"session": "session cookie: 7 days, extended while you use the app; the signed copy of the session data: 5 minutes",
-						"reminder": "study reminder and notification addresses: until you switch the reminder off or delete your account",
+						"reminder": "study reminder settings: until you delete your account; notification addresses: until you switch the reminder off or delete your account",
 						"analytics": "visit data: at most one year",
 						"errors": "error reports: 30 days",
 						"hosting": "hosting logs (Netlify): traffic logs up to 30 days, archive up to 13 months; security logs up to one year, archive up to 6 years",

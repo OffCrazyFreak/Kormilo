@@ -127,7 +127,7 @@
 						"browser": "Daten in deinem Browser: bis du sie löschst oder die Daten dieser Website im Browser löschst",
 						"account": "Kontodaten: solange du das Konto hast; nach dem Löschen bleiben nur Lerndaten (Antworten, Lektionen, Probeprüfungen, Markierungen, Abzeichen und Lerntage) ohne Namen, E-Mail-Adresse und Verbindung zu einem Google-Konto. Sicherungen der Datenbank werden bis zu einem Tag aufbewahrt.",
 						"session": "Sitzungs-Cookie: 7 Tage, verlängert sich, solange du die App nutzt; die signierte Kopie der Sitzungsdaten: 5 Minuten",
-						"reminder": "Lernerinnerung und Benachrichtigungsadressen: bis du die Erinnerung ausschaltest oder dein Konto löschst",
+						"reminder": "Einstellungen der Lernerinnerung: bis du dein Konto löschst; Benachrichtigungsadressen: bis du die Erinnerung ausschaltest oder dein Konto löschst",
 						"analytics": "Besuchsdaten: höchstens ein Jahr",
 						"errors": "Fehlerberichte: 30 Tage",
 						"hosting": "Protokolle des Hostings (Netlify): Verkehrsprotokolle bis zu 30 Tage, Archiv bis zu 13 Monate; Sicherheitsprotokolle bis zu einem Jahr, Archiv bis zu 6 Jahre",

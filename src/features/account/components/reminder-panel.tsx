@@ -37,6 +37,7 @@ export default function ReminderPanel({
 				}
 				checked={settings.enabled}
 				onCheckedChange={onEnabledChange}
+				disabled={saving}
 			/>
 
 			{settings.enabled && (

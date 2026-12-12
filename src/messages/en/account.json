@@ -29,6 +29,7 @@
 		"disabled": "Reminder is off.",
 		"timeSaved": "Reminder time saved.",
 		"failed": "Saving failed. Check your connection and try again.",
+		"loadFailed": "The reminder could not be loaded. Check your connection and refresh the page.",
 		"notHere": "The reminder is on for your account, but not in this browser, so nothing arrives here.",
 		"enableHere": "Turn on here too",
 		"push": {
