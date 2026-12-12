@@ -41,9 +41,10 @@ export default function ProgressPage() {
 	});
 	const pool = groups.flatMap((group) => group.questionIds);
 	const measured = measuredAttempts(progress.attempts);
+	// Lekcija 0 is not counted, like in the lesson list and the sidebar, which count the area lessons.
 	const lessons = courseLessonOrder(course, level, {
 		firstAidExempt: isFirstAidExempt(progress, level),
-	});
+	}).filter((lesson) => lesson.slug !== course.introLessonSlug);
 	const today = toStudyDay(new Date());
 
 	return (

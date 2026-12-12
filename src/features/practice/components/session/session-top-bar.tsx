@@ -7,6 +7,7 @@ import {
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
+import SessionTitle from "@/features/practice/components/session/session-title";
 import isPlainClick from "@/lib/is-plain-click";
 import { cn } from "@/lib/utils";
 
@@ -72,9 +73,7 @@ export default function SessionTopBar({
 					</TopBarIconButton>
 				)}
 
-				<p className="min-w-0 flex-1 truncate text-[0.95rem] font-semibold">
-					{title}
-				</p>
+				<SessionTitle title={title} asHeading={position !== null} />
 
 				{position && (
 					<p className="shrink-0 font-mono text-[0.9rem] tabular-nums">

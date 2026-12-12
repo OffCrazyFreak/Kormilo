@@ -22,6 +22,7 @@
 		"weak": {
 			"title": "Aree deboli",
 			"description": "Aree sotto il 70% di risposte corrette, con almeno 5 risposte.",
+			"areas": "Debole: {names}",
 			"empty": "Nessuna area con almeno 5 risposte è sotto il 70%. Compaiono qui quando ce ne sono."
 		},
 		"flagged": {
@@ -37,7 +38,8 @@
 	},
 	"hub": {
 		"intro": "{count, plural, one {{count} domanda} other {{count} domande}} per la categoria {level}. Ogni risposta entra nella tua valutazione della preparazione.",
-		"areaCount": "{count} aree",
+		"areaCount": "{count, plural, one {{count} area} other {{count} aree}}",
+		"weakAreaCount": "{count, plural, one {# area} other {# aree}}",
 		"modesHeading": "MODALITÀ",
 		"oralHeading": "ESAME ORALE"
 	},
@@ -110,7 +112,8 @@
 		"statsTotal": "{count, plural, one {{count} scheda} other {{count} schede}}",
 		"statsDue": "{count} da ripassare",
 		"statsNew": "{count, plural, one {{count} nuova} other {{count} nuove}}",
-		"statsUnknown": "{count, plural, one {{count} non conosciuta} other {{count} non conosciute}}"
+		"statsUnknown": "{count, plural, one {{count} non conosciuta} other {{count} non conosciute}}",
+		"statsWaiting": "{count} in attesa"
 	},
 	"cards": {
 		"levelCommon": "A e B",

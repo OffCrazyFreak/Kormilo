@@ -22,6 +22,7 @@
 		"weak": {
 			"title": "Schwache Bereiche",
 			"description": "Bereiche unter 70 % richtig, mit mindestens 5 Antworten.",
+			"areas": "Schwach: {names}",
 			"empty": "Kein Bereich mit mindestens 5 Antworten liegt unter 70 %. Sie erscheinen hier, wenn es welche gibt."
 		},
 		"flagged": {
@@ -38,6 +39,7 @@
 	"hub": {
 		"intro": "{count, plural, one {{count} Frage} other {{count} Fragen}} für Kategorie {level}. Jede Antwort fließt in deine Einschätzung der Prüfungsreife ein.",
 		"areaCount": "{count, plural, one {{count} Bereich} other {{count} Bereiche}}",
+		"weakAreaCount": "{count, plural, one {# Bereich} other {# Bereiche}}",
 		"modesHeading": "ÜBUNGSARTEN",
 		"oralHeading": "MÜNDLICHE PRÜFUNG"
 	},
@@ -110,7 +112,8 @@
 		"statsTotal": "{count, plural, one {{count} Karte} other {{count} Karten}}",
 		"statsDue": "{count} zu wiederholen",
 		"statsNew": "{count} neu",
-		"statsUnknown": "{count} unbekannt"
+		"statsUnknown": "{count} unbekannt",
+		"statsWaiting": "{count} warten"
 	},
 	"cards": {
 		"levelCommon": "A und B",

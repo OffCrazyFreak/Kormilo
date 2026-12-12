@@ -10,6 +10,7 @@ import {
 	HUB_MODES,
 	PRACTICE_MODE_INFO,
 } from "@/features/practice/constants/practice-modes";
+import { weakAreaNames } from "@/features/practice/utils/weak-area-names";
 import useCourse from "@/lib/content/course-context";
 import { areaGroups } from "@/lib/content/question-groups";
 import { toStudyDay } from "@/lib/dates/study-day";
@@ -78,6 +79,7 @@ export default function PracticeHub() {
 	const openMode =
 		sheet && ready && (isAlwaysOpen(sheet) || counts[sheet] > 0) ? sheet : null;
 
+	const weakNames = weakAreaNames(course, level, progress);
 	const cards = deckCards(course, level, ALL_DECKS);
 	const cardStats = deckStats(cards, progress.cardBoxes, context.today);
 
@@ -116,8 +118,15 @@ export default function PracticeHub() {
 								info={PRACTICE_MODE_INFO[mode]}
 								countLabel={
 									ready || isAlwaysOpen(mode)
-										? countLabel(course, mode, counts[mode], level, t)
+										? mode === "slabo"
+											? t("hub.weakAreaCount", { count: weakNames.length })
+											: countLabel(course, mode, counts[mode], level, t)
 										: null
+								}
+								detail={
+									mode === "slabo" && weakNames.length > 0
+										? t("modes.weak.areas", { names: weakNames.join(", ") })
+										: undefined
 								}
 								empty={empty}
 								onOpen={() => setOpenMode(mode)}
@@ -134,7 +143,7 @@ export default function PracticeHub() {
 			<div className="mt-3">
 				<OralExamCard
 					total={cards.length}
-					dueCount={ready ? cardStats.due : null}
+					dueCount={ready ? cardStats.toReview : null}
 				/>
 			</div>
 

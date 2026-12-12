@@ -13,7 +13,7 @@ A new field with its own fallback, like `badges` and `passedAt`, parses old save
 
 ## Derived values
 
-Readiness, the "80 % u svakom predmetu", "Sto odgovora" and correct-run badges, the hint on the exam start screen, the coverage, accuracy and answer count on the progress page and the weak areas count only practice and exam attempts (`measuredAttempts`), never the `check` attempts from lesson questions (they follow the explanation and are too easy).
+Readiness, the "80 % u svakom predmetu", "Sto odgovora" and correct-run badges, the coverage, accuracy and answer count on the progress page and the weak areas count only practice and exam attempts (`measuredAttempts`), never the `check` attempts from lesson questions (they follow the explanation and are too easy). The hint on the exam start screen counts practice answers only, because it compares with the practice target. The lesson total on the progress page leaves out Lekcija 0, like the lesson list and the sidebar.
 
 For a B learner with a driving licence (`isFirstAidExempt`) the first-aid lessons' questions are left out of the subjects (`subjectGroups(course, level, { firstAidExempt })`), so readiness, the progress page and the "80 % u svakom predmetu" badge ignore them.
 
