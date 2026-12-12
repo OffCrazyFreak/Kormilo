@@ -3,6 +3,7 @@ import account from "./account.json";
 import appShell from "./appShell.json";
 import auth from "./auth.json";
 import common from "./common.json";
+import contact from "./contact.json";
 import content from "./content.json";
 import errors from "./errors.json";
 import exam from "./exam.json";
@@ -76,6 +77,7 @@ export default {
 	"appShell": appShell,
 	"auth": auth,
 	"common": common,
+	"contact": contact,
 	"content": content,
 	"errors": errors,
 	"exam": exam,

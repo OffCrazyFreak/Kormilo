@@ -13,5 +13,6 @@
 - [PWA.md](./PWA.md): the manifest colours, the service worker and how to regenerate the icons.
 - [SYNC.md](./SYNC.md): how browser progress and the account are merged, what is sent, the conflict rules, the baseline and the limits.
 - [SENTRY.md](./SENTRY.md): error monitoring in the browser and on the server, the variables, source maps and how to test it.
+- [CONTACT.md](./CONTACT.md): the contact dialog, the support row in the sidebar and the report button on every question.
 - [I18N.md](./I18N.md): the languages, the `/en`, `/de` and `/it` addresses, where the messages live and the traps.
 - [ANALYTICS.md](./ANALYTICS.md): cookieless PostHog, where it runs, the events and what is cut from them, the server events and the limits.

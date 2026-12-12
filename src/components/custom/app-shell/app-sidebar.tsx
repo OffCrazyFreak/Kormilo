@@ -10,6 +10,7 @@ import SidebarAccount from "@/components/custom/app-shell/sidebar-account";
 import SidebarLanguageButton from "@/components/custom/app-shell/sidebar-language-button";
 import SidebarLevelButton from "@/components/custom/app-shell/sidebar-level-button";
 import SidebarNavItem from "@/components/custom/app-shell/sidebar-nav-item";
+import SidebarSupportButton from "@/components/custom/app-shell/sidebar-support-button";
 import useCurrentNavKey from "@/components/custom/app-shell/use-current-nav-key";
 import BrandMark from "@/components/custom/layout/brand-mark";
 import Wordmark from "@/components/custom/layout/wordmark";
@@ -106,8 +107,9 @@ export default function AppSidebar() {
 
 			<SidebarFooter>
 				<SidebarMenu>
-					<SidebarLevelButton />
+					<SidebarSupportButton />
 					{!accountMenu && <SidebarLanguageButton />}
+					<SidebarLevelButton />
 					<SidebarAccount />
 				</SidebarMenu>
 			</SidebarFooter>

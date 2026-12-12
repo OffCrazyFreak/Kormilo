@@ -34,11 +34,11 @@ export default function AppTopBar() {
 				</Link>
 
 				<div className="flex items-center gap-1">
+					{!accountMenu && <LanguageMenu withSupport />}
+
 					<LevelChip />
 
-					{!accountMenu && <LanguageMenu />}
-
-					<AccountMenu withLanguages />
+					<AccountMenu withLanguages withSupport />
 				</div>
 			</div>
 		</header>
