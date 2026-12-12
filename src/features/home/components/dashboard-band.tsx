@@ -1,14 +1,13 @@
-import { useTranslations } from "use-intl";
 import type { ExamLevel } from "@/content/course-types";
 import type { ILesson } from "@/content/types";
-import BandLink, {
-	type IBandAction,
-} from "@/features/home/components/band-link";
+import BandActions from "@/features/home/components/band-actions";
+import BandDateLink from "@/features/home/components/band-date-link";
+import type { IBandAction } from "@/features/home/components/band-link";
 import CategoryButton from "@/features/home/components/category-button";
 import DailyChips from "@/features/home/components/daily-chips";
-import ExamDateLink from "@/features/home/components/exam-date-link";
 import HomeBand from "@/features/home/components/home-band";
 import useBandCopy from "@/features/home/hooks/use-band-copy";
+import { bandStage } from "@/features/home/utils/band-stage";
 import type { PlanTier } from "@/features/home/utils/plan-tier";
 import type { ITodayActivity } from "@/lib/progress/daily-goal";
 import type { IStreak } from "@/lib/progress/streak";
@@ -45,8 +44,6 @@ export default function DashboardBand({
 	secondary,
 	demoted,
 }: IDashboardBandProps) {
-	const t = useTranslations("home.band");
-
 	const copy = useBandCopy({
 		examDate,
 		daysLeft,
@@ -55,9 +52,6 @@ export default function DashboardBand({
 		nextLesson,
 		lessonsLeft,
 	});
-	const dateMissing = examDate === null && !passed;
-	const datePast =
-		!passed && examDate !== null && daysLeft !== null && daysLeft < 0;
 
 	return (
 		<HomeBand
@@ -68,24 +62,15 @@ export default function DashboardBand({
 				<>
 					<CategoryButton level={level} />
 					<DailyChips today={today} streak={streak} />
-					{dateMissing && <ExamDateLink>{t("setDate")}</ExamDateLink>}
-					{datePast && <ExamDateLink>{t("changeDate")}</ExamDateLink>}
+					<BandDateLink stage={bandStage(daysLeft, passed)} />
 				</>
 			}
 			actions={
-				<>
-					<BandLink
-						link={primary.link}
-						variant={demoted ? "outline" : "primary"}
-					>
-						{primary.label}
-					</BandLink>
-					{secondary && !demoted && (
-						<BandLink link={secondary.link} variant="outline">
-							{secondary.label}
-						</BandLink>
-					)}
-				</>
+				<BandActions
+					primary={primary}
+					secondary={secondary}
+					demoted={demoted}
+				/>
 			}
 		/>
 	);

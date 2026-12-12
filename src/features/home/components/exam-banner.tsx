@@ -1,9 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Timer } from "lucide-react";
 import { useTranslations } from "use-intl";
+import ExamBannerStatus from "@/features/home/components/exam-banner-status";
 import useExamClock from "@/hooks/use-exam-clock";
-import { formatClock } from "@/lib/exam/exam-timer";
-import { answeredCount } from "@/lib/progress/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 
 interface IExamBannerProps {
@@ -17,8 +16,6 @@ export default function ExamBanner({ session }: IExamBannerProps) {
 	const t = useTranslations("home.examBanner");
 	const remaining = useExamClock(session.endsAt ?? null, ignoreExpiry);
 	const timeUp = remaining === 0;
-	const answered = answeredCount(session);
-	const total = session.questionIds.length;
 
 	return (
 		<section
@@ -32,13 +29,9 @@ export default function ExamBanner({ session }: IExamBannerProps) {
 						id="exam-banner-title"
 						className="font-serif text-xl leading-tight"
 					>
-						{timeUp ? t("timeUpTitle") : t("title")}
+						{t(timeUp ? "timeUpTitle" : "title")}
 					</h2>
-					<p className="mt-1 text-[0.95rem]">
-						{remaining === null || timeUp
-							? t("statusNoTime", { answered, total })
-							: t("status", { time: formatClock(remaining), answered, total })}
-					</p>
+					<ExamBannerStatus session={session} remaining={remaining} />
 				</div>
 			</div>
 
@@ -47,7 +40,7 @@ export default function ExamBanner({ session }: IExamBannerProps) {
 				params={{ sessionId: session.id }}
 				className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#002c78] px-6 font-semibold text-white outline-none hover:bg-[#04122a] hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#002c78]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#ffb43c] sm:w-auto"
 			>
-				{timeUp ? t("viewResult") : t("resume")}
+				{t(timeUp ? "viewResult" : "resume")}
 			</Link>
 		</section>
 	);

@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslations } from "use-intl";
-import type { IPlanRow } from "@/features/home/hooks/use-plan-rows";
+import type { IPlanRow } from "@/features/home/utils/plan-rows";
 
 interface IPlanSectionProps {
 	/** The rows after the one that is the band's button. */
