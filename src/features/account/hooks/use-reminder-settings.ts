@@ -55,6 +55,9 @@ export default function useReminderSettings() {
 	const [busy, setBusy] = useState(false);
 	const busyRef = useRef(false);
 
+	// Every save, switch or time, joins this chain, so a time chosen meanwhile starts only after the one in flight has finished.
+	const lastSave = useRef<Promise<void>>(Promise.resolve());
+
 	async function exclusively(task: () => Promise<void>) {
 		if (busyRef.current) {
 			return;
@@ -63,12 +66,14 @@ export default function useReminderSettings() {
 		busyRef.current = true;
 		setBusy(true);
 
-		try {
-			await task();
-		} finally {
+		const running = task().finally(() => {
 			busyRef.current = false;
 			setBusy(false);
-		}
+		});
+
+		lastSave.current = running.catch(() => undefined);
+
+		await running;
 	}
 
 	async function turnOff(base: ReminderBase) {
@@ -160,37 +165,25 @@ export default function useReminderSettings() {
 			);
 	}
 
-	// Only the newest time matters: it waits for a save in flight instead of being dropped, and every caller waits until it is saved.
-	const waitingTime = useRef<string | null>(null);
-	const draining = useRef<Promise<void> | null>(null);
-
-	async function saveWaitingTimes() {
-		while (waitingTime.current !== null) {
-			while (busyRef.current) {
-				await new Promise((resolve) => setTimeout(resolve, 50));
-			}
-
-			const next = waitingTime.current;
-
-			waitingTime.current = null;
-
-			if (next !== null) {
-				await exclusively(() => changeTimeOfDay(next));
-			}
-		}
-	}
+	// Only the newest time is saved: older ones that are still waiting find a newer one and step aside, but every caller waits for its turn.
+	const newestTime = useRef<string | null>(null);
 
 	function setTimeOfDay(timeOfDay: string): Promise<void> {
-		waitingTime.current = timeOfDay;
-		draining.current ??= saveWaitingTimes().finally(() => {
-			draining.current = null;
-		});
+		newestTime.current = timeOfDay;
 
-		return draining.current;
+		return lastSave.current.then(() => {
+			if (newestTime.current !== timeOfDay) {
+				return;
+			}
+
+			newestTime.current = null;
+
+			return exclusively(() => changeTimeOfDay(timeOfDay));
+		});
 	}
 
 	const cancelTimeChange = useCallback(() => {
-		waitingTime.current = null;
+		newestTime.current = null;
 	}, []);
 
 	return {
