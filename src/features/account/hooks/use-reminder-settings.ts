@@ -10,11 +10,10 @@ import { subscribeToPush } from "@/features/account/utils/push-subscription";
 import type { SaveReminderInput } from "@/features/account/utils/reminder-schema";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import { unsubscribeFromPush } from "@/lib/pwa/push-support";
-
-const SETTINGS_KEY = ["reminder-settings"];
-
-/** Whether this browser holds a push subscription; refreshed whenever the settings are saved. */
-export const SUBSCRIBED_HERE_KEY = ["push-subscribed-here"];
+import {
+	REMINDER_SETTINGS_KEY as SETTINGS_KEY,
+	SUBSCRIBED_HERE_KEY,
+} from "@/lib/query/reminder-query-keys";
 
 type ReminderBase = Pick<
 	SaveReminderInput,
@@ -70,12 +69,18 @@ export default function useReminderSettings() {
 	}
 
 	async function turnOff(base: ReminderBase) {
-		// Cleaning up the browser is best effort, so a failure there never keeps the reminder on.
-		await unsubscribeFromPush().catch(() => undefined);
-		await save.mutateAsync({ ...base, enabled: false }).then(
-			() => toast.success(t("disabled")),
-			() => undefined,
+		const saved = await save.mutateAsync({ ...base, enabled: false }).then(
+			() => true,
+			() => false,
 		);
+
+		if (saved) {
+			toast.success(t("disabled"));
+
+			// Best effort: the reminder is already off, so a browser error must not undo that.
+			await unsubscribeFromPush().catch(() => undefined);
+		}
+
 		await queryClient.invalidateQueries({ queryKey: SUBSCRIBED_HERE_KEY });
 	}
 
