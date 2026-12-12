@@ -8,10 +8,6 @@
 		"title": "Home",
 		"description": "Your preparation for the boat skipper exam: next lesson, goal for today and readiness by subject."
 	},
-	"account": {
-		"title": "Account",
-		"description": "Your account, category, exam date, sign-out and deletion."
-	},
 	"progress": {
 		"title": "Progress",
 		"description": "Readiness by subject, accuracy and study days."
@@ -95,5 +91,9 @@
 		"description": "Sample questions from the area “{area}” with the right answer and an explanation. Free preparation for the boat skipper exam.",
 		"fallbackTitle": "Sample questions",
 		"fallbackDescription": "Sample questions for the boat skipper exam."
+	},
+	"settings": {
+		"title": "Settings",
+		"description": "Category, exam date, theme, language, reminder and account."
 	}
 }

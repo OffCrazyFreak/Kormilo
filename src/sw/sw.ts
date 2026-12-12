@@ -17,7 +17,6 @@ import {
 	DEFAULT_LOCALE,
 	LOCALES,
 	localeOfPath,
-	stripLocale,
 	withLocale,
 } from "../lib/i18n/locales";
 import "./push";
@@ -30,19 +29,10 @@ const OFFLINE_PAGE_PATH = "/offline";
 const DAY_SECONDS = 24 * 60 * 60;
 const PAGES_CACHE = "pages";
 
-// Signed-in pages carry the viewer's name and email in their HTML, so they are never kept, whatever the language prefix.
-const PRIVATE_PATHS = ["/racun"];
-
 // The message, area and course chunks of each language: only Croatian is precached, the others are kept the first time a visitor loads them, so offline works for the languages that were opened.
 const LANGUAGE_CHUNK = new RegExp(
 	`^/assets/(messages|content|areas)-(${LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).join("|")})-`,
 );
-
-function isPrivatePath(pathname: string): boolean {
-	const path = stripLocale(pathname, LOCALES);
-
-	return PRIVATE_PATHS.some((privatePath) => path.startsWith(privatePath));
-}
 
 // Off, so a deploy waits for the reload the app offers and the old worker keeps serving the chunks open tabs ask for.
 self.addEventListener("message", (event) => {
@@ -76,10 +66,6 @@ registerRoute(
 		cacheName: PAGES_CACHE,
 		networkTimeoutSeconds: 4,
 		plugins: [
-			{
-				cacheWillUpdate: async ({ request, response }) =>
-					isPrivatePath(new URL(request.url).pathname) ? null : response,
-			},
 			new CacheableResponsePlugin({ statuses: [200] }),
 			new ExpirationPlugin({ maxEntries: 40, maxAgeSeconds: 7 * DAY_SECONDS }),
 		],

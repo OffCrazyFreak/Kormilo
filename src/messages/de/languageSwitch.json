@@ -1,6 +1,5 @@
 {
 	"change": "Sprache ändern",
 	"changeCurrent": "Sprache ändern, aktuell {language}",
-	"hint": "Die Seite wird in der gewählten Sprache neu geladen.",
 	"title": "Sprache"
 }
