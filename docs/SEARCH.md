@@ -21,7 +21,7 @@ Learners look up a term or a lesson in the search box, or read the glossary page
 - A route with `staticData.hidesSearch` has no search. The mock exam sets it.
 - The result list is its own chunk (`search-results.tsx`), loaded on first use. `SearchHost` (`src/components/custom/search/search-host.tsx`) is mounted while the search is open and holds the dialog, the field, the close button and the typed text, so the field stays the same element while the list downloads and a phone keyboard stays up. A failed download is not remembered: each open makes a fresh loader, so after a toast the next open tries again. That helps after a dropped connection; after a release, an old tab asks for files that no longer exist, so the learner has to refresh the page. The box is shadcn's Command (cmdk) with cmdk's own filter off.
 - `useActiveOptionSync` keeps `aria-activedescendant` right, because cmdk 1.1.1 leaves it on an old row (dip/cmdk#413). Remove it when cmdk fixes that. The "no results" text sits outside the list for the same kind of reason (dip/cmdk#417).
-- While the box is open, toasts move to the bottom of the screen, because at the top they would cover its field. They sit above the highest bar marked `data-bottom-bar` (the tab bar or the install banner), measured by `src/lib/bottom-bar-height.ts` when the box opens.
+- While the box is open, toasts move to the bottom of the screen, because at the top they would cover its field. They sit above the highest bar marked `data-bottom-bar` (the tab bar or the install banner), measured by `src/lib/bottom-bar-height.ts` when the box opens. A tap on a toast, such as its action button, leaves the search open (`onInteractOutside` in `search-host.tsx`).
 
 ## Matching
 

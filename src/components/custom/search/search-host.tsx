@@ -26,6 +26,16 @@ function createSearchResults() {
 	);
 }
 
+// A tap on a toast, which sits outside the box, would otherwise close the search.
+function keepOpenOnToast(event: Event) {
+	if (
+		event.target instanceof Element &&
+		event.target.closest("[data-sonner-toaster]")
+	) {
+		event.preventDefault();
+	}
+}
+
 /** Mounted while the search is open; the field stays the same element while the results download, so a phone keyboard stays up. */
 export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 	const t = useTranslations("search");
@@ -43,6 +53,7 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 		<Dialog open onOpenChange={onOpenChange}>
 			<DialogContent
 				showCloseButton={false}
+				onInteractOutside={keepOpenOnToast}
 				className="top-3 translate-y-0 gap-0 overflow-hidden rounded-2xl p-0 sm:top-[12vh] sm:max-w-xl"
 			>
 				<DialogTitle className="sr-only">{t("title")}</DialogTitle>
