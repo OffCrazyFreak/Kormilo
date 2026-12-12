@@ -32,7 +32,8 @@ function useViewerState(): ViewerState {
 		}
 	}, [settled, signedInName, signedInImage]);
 
-	if (session.isPending) {
+	// A failed session check says nothing about sign-out either, so a remembered viewer keeps the account spot until a clean answer.
+	if (session.isPending || (session.error && hint !== null)) {
 		return { status: "loading", hint };
 	}
 
