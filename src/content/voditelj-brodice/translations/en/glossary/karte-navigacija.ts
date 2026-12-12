@@ -122,7 +122,7 @@ const terms: IGlossaryTerm[] = [
 		area: "karte-navigacija",
 		term: "rocky islet",
 		definition:
-			"A rock that sticks out of the sea. It is marked Hr on Croatian charts, but it is not a type of seabed.",
+			"A rock that sticks out of the sea. It is not a type of seabed.",
 		lesson: "pomorska-karta",
 	},
 	{

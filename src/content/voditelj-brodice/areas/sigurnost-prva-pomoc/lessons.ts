@@ -288,7 +288,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**SAR** (Search and Rescue) je služba traganja i spašavanja na moru. U Hrvatskoj je organizirana ovako:\n\n- **Stožer** službe sa sjedištem u Zagrebu;\n- **MRCC Rijeka**, nacionalna središnjica koja vodi i usklađuje sve akcije;\n- **pod-središnjice**: osam lučkih kapetanija (Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče, Dubrovnik);\n- **obalne promatračke jedinice**: ispostave kapetanija;\n- **jedinice** za spašavanje: pomorske, zračne i kopnene.",
+					"**SAR** (Search and Rescue) je služba traganja i spašavanja na moru. U Hrvatskoj je organizirana ovako:\n\n- **MRCC Rijeka**, nacionalna središnjica koja vodi i usklađuje sve akcije;\n- **pod-središnjice**: osam lučkih kapetanija (Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče, Dubrovnik);\n- **obalne promatračke jedinice**: ispostave kapetanija;\n- **jedinice** za spašavanje: pomorske, zračne i kopnene.",
 			},
 			{
 				type: "remember",

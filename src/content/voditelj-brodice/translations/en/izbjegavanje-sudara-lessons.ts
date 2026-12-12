@@ -297,7 +297,7 @@ const lessons: ILesson[] = [
 						"the one on the windward side (privjetrina, the one closer to the wind)",
 					],
 					[
-						"you cannot see which side the other has the wind on",
+						"the other is to windward and you cannot see which side it has the wind on",
 						"you, if you have the wind on your port side",
 					],
 				],

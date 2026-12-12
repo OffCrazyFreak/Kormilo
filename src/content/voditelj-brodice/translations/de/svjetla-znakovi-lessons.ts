@@ -268,7 +268,7 @@ const lessons: ILesson[] = [
 				level: "common",
 				items: [
 					"Segelfahrzeug unter Segeln: kein weißes Topplicht.",
-					"Dreifarbenlaterne: nur bis 20 m und ohne die anderen Seitenlichter und das Hecklicht.",
+					"Dreifarbenlaterne: nur auf einem Segelfahrzeug unter 20 m Länge und ohne die anderen Seitenlichter und das Hecklicht.",
 					"Segelfahrzeug mit laufender Maschine = Maschinenfahrzeug.",
 					"Ruderboot: Lichter eines Segelfahrzeugs oder weiße Laterne bereithalten.",
 				],

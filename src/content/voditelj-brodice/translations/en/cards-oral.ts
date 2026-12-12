@@ -122,7 +122,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Which are the working channels for radiotelephony?",
 		answer:
-			"The channels are 1 to 28 and 60 to 88, and channel 70 is DSC only.\nChannel 16 (156.8 MHz): distress, safety and calling; coast radio stations listen to it continuously.\nHarbour master's office (lučka kapetanija) 10, marinas 17 (power up to 1 W), port authorities 09, pilots 12.\nYou agree the working channel with a call on 16, and a call on 16 may last one minute at most.",
+			"The channels are 1 to 26 and 60 to 88, and channel 70 is DSC only.\nChannel 16 (156.8 MHz): distress, safety and calling; coast radio stations listen to it continuously.\nHarbour master's office (lučka kapetanija) 10, marinas 17 (power up to 1 W), port authorities 09, pilots 12.\nYou agree the working channel with a call on 16, and a call on 16 may last one minute at most.",
 		ref: "Oral 11",
 		source: "qa-doc-question",
 	},

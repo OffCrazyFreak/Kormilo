@@ -184,12 +184,11 @@ Counts are approximate word-form counts across lessons, questions and study card
 | Tablice morskih mijena | Tide Tables | Gezeitentafeln | yes | medium | H "Tide Tables"; German std |
 | Radio-služba (HHI) | Radio Services (HHI publication) | Nautischer Funkdienst (Radio-služba) | yes | low | APP title; no English or German title found |
 | vrsta dna | nature of the seabed | Grundart (Bodenbeschaffenheit) | no | medium | std |
-| M mulj | M = mud | Schlick | yes | medium | std; Croatian chart letters stay (M, P, Š, K, Šk, Hr) |
+| M mulj | M = mud | Schlick | yes | medium | std; Croatian chart letters stay (M, P, Š, K, Šk) |
 | P pijesak | P = sand | Sand | yes | medium | std |
 | Š šljunak | Š = gravel | Kies | yes | medium | std |
 | K kamen | K = stones | Steine | yes | medium | std |
 | Šk školjke | Šk = shells | Muscheln | yes | medium | std |
-| Hr hrid | Hr = rock (rocky islet) | Klippe (Felsen) | yes | medium | std |
 | opasna podvodna stijena (točkasti krug s križićem) | dangerous underwater rock (cross in a dotted circle) | gefährlicher Unterwasserfelsen (Kreuz im gepunkteten Kreis) | no | low | APP; check against INT 1 / BSH Karte 1 |
 | geografska širina, geografska dužina | latitude, longitude | geografische Breite, geografische Länge | no | high | W:Seemeile; std |
 | nautička milja (NM) | nautical mile (NM) | Seemeile (sm, NM) | yes | high | W:Seemeile "exakt 1852 m" |

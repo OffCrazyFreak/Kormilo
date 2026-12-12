@@ -121,7 +121,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Welche Arbeitskanäle gibt es für den Sprechfunk?",
 		answer:
-			"Die Kanäle sind 1 bis 28 und 60 bis 88, und Kanal 70 ist nur für DSC.\nKanal 16 (156,8 MHz): Not-, Sicherheits- und Anrufkanal; Küstenfunkstellen (obalne postaje) hören ihn ununterbrochen ab.\nHafenkapitanat (lučka kapetanija) 10, Marinas 17 (Sendeleistung bis 1 W), Hafenbehörden 09, Lotsen 12.\nDen Arbeitskanal vereinbarst du mit einem Anruf auf 16, und ein Anruf auf 16 darf höchstens eine Minute dauern.",
+			"Die Kanäle sind 1 bis 26 und 60 bis 88, und Kanal 70 ist nur für DSC.\nKanal 16 (156,8 MHz): Not-, Sicherheits- und Anrufkanal; Küstenfunkstellen (obalne postaje) hören ihn ununterbrochen ab.\nHafenkapitanat (lučka kapetanija) 10, Marinas 17 (Sendeleistung bis 1 W), Hafenbehörden 09, Lotsen 12.\nDen Arbeitskanal vereinbarst du mit einem Anruf auf 16, und ein Anruf auf 16 darf höchstens eine Minute dauern.",
 		ref: "Mündlich 11",
 		source: "qa-doc-question",
 	},
