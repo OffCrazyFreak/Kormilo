@@ -1,0 +1,46 @@
+{
+	"title": "Impostazioni",
+	"sections": "Gruppi di impostazioni",
+	"preparation": {
+		"title": "Preparazione",
+		"syncedHint": "Si sincronizza con il tuo account",
+		"localHint": "Salvato in questo browser",
+		"examDateHint": "Contiamo i giorni e pianifichiamo fino all'esame."
+	},
+	"category": {
+		"choose": "Scegli"
+	},
+	"appearance": {
+		"title": "Aspetto e lingua",
+		"hint": "Solo questo dispositivo",
+		"theme": "Tema"
+	},
+	"notifications": {
+		"title": "Notifiche",
+		"locked": "Serve un account perché la notifica ti arrivi anche quando l'app è chiusa.",
+		"signIn": "Accedi",
+		"install": {
+			"title": "Installa l'app",
+			"description": "Su iPhone i promemoria funzionano solo quando Kormilo è nella schermata Home.",
+			"how": "Come",
+			"now": "Installa"
+		}
+	},
+	"account": {
+		"title": "Account",
+		"anonymousTitle": "Senza account",
+		"anonymousDescription": "I tuoi progressi restano solo in questo browser. Accedendo li salviamo e li portiamo sugli altri dispositivi.",
+		"clear": {
+			"title": "Elimina i progressi da questo dispositivo",
+			"description": "Elimina i progressi salvati in questo browser. Tema e lingua restano.",
+			"trigger": "Elimina",
+			"dialog": {
+				"title": "Eliminare i progressi?",
+				"description": "Eliminiamo tutte le risposte, le lezioni, le simulazioni d'esame, la tua categoria e la data dell'esame salvate in questo browser. Non si può annullare.",
+				"cancel": "Annulla",
+				"confirm": "Elimina i progressi",
+				"done": "Progressi eliminati."
+			}
+		}
+	}
+}

@@ -16,7 +16,7 @@
 	"steps": {
 		"join": {
 			"title": "Unisci i due punti",
-			"text": "Traccia la linea di rotta dal punto di partenza {from} al punto di arrivo {to}. La freccia indica dove navighi."
+			"text": "La linea di rotta va dal punto di partenza {from} al punto di arrivo {to}. La freccia indica dove navighi."
 		},
 		"first": {
 			"title": "La prima squadretta sulla linea",

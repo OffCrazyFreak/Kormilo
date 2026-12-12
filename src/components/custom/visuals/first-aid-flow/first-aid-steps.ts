@@ -40,7 +40,7 @@ interface IStepCard {
 
 type CardLine =
 	| `cards.check-response.${"safety" | "shout"}`
-	| `cards.responds.${"scope" | "notNeeded"}`
+	| `cards.responds.${"watch" | "worsens"}`
 	| `cards.check-breathing.${"call" | "airway" | "look"}`
 	| `cards.recovery.${"turn" | "monitor"}`
 	| `cards.cpr.${"hands" | "compressions" | "breaths" | "repeat"}`;
@@ -50,7 +50,7 @@ export const CARDS: Record<FlowStep, IStepCard> = {
 		lines: ["cards.check-response.safety", "cards.check-response.shout"],
 	},
 	responds: {
-		lines: ["cards.responds.scope", "cards.responds.notNeeded"],
+		lines: ["cards.responds.watch", "cards.responds.worsens"],
 	},
 	"check-breathing": {
 		numbered: true,

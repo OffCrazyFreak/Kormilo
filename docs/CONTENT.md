@@ -42,6 +42,10 @@ A full explanation lives in one place. When a second lesson or chapter needs pra
 
 Letters and digits are written with the official ITU code words (Charlie, Nadazero, Novenine, ITU Radio Regulations Appendix 14) in every language, because the code is the same everywhere. The lessons and the phonetic-alphabet visual never respell a digit (no "Najn", "Ziro") and show no second copy of the same word; only the letters keep a Croatian pronunciation column. Exam questions write digits by their first half (nada, nove); the lesson says so once and the visual shows it as a labelled hint, so keep question texts as they are.
 
+## Exam facts that older material gets wrong
+
+VHF channels 27 and 28 were withdrawn by WRC-19 (ITU Radio Regulations Appendix 18); the lessons teach channels 1 to 26 and 60 to 88 and say once that older handbooks still list 1 to 28. "Hr" is not a seabed letter (INT 1 puts a hrid under rocks, K 10). The Stožer in Zagreb no longer exists in the SAR service (Uredba NN 28/24, čl. 4 and 13). The Š rule in the radio spelling is our own convention, since the ITU table has only 26 letters.
+
 ## Reading content
 
 The lesson reader, the only caller of `getVisibleBlocks`, always asks for level B, so an A learner still gets the B blocks, folded.

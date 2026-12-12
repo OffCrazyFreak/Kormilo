@@ -56,8 +56,12 @@
 		"clear": "Clear",
 		"check": "Check",
 		"correct": "Correct.",
-		"incorrect": "Not yet.",
+		"notYet": "Not yet.",
 		"hint": "Look at the order from top to bottom and the number of shapes.",
+		"wrong": "Not right.",
+		"wrongHint": "Remove the last one or clear the line, then check the order from top to bottom and the number of shapes.",
+		"empty": "The line is empty.",
+		"emptyHint": "Add the shapes from top to bottom.",
 		"next": "Next day shape"
 	}
 }

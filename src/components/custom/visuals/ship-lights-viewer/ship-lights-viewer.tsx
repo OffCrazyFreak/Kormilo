@@ -18,6 +18,7 @@ import {
 import TowLengthDiagram from "@/components/custom/visuals/ship-lights-viewer/tow-length-diagram";
 import {
 	isVisibleFrom,
+	sectorNotes,
 	VESSEL_IDS,
 	type VesselId,
 	vesselLights,
@@ -240,7 +241,11 @@ export default function ShipLightsViewer({
 					</>
 				)}
 				{focus === "sectors" && (
-					<p className="mt-1 text-ink/75">{t("sectorsNote")}</p>
+					<p className="mt-1 text-ink/75">
+						{sectorNotes(vesselId, towLength)
+							.map((key) => t(`sectorsNote.${key}`))
+							.join(" ")}
+					</p>
 				)}
 			</StatusBox>
 		</div>

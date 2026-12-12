@@ -52,7 +52,7 @@ function countText(key: NavBadgeKey, context: INavBadgeContext): string | null {
 		deckCards(course, level, ALL_DECKS),
 		progress.cardBoxes,
 		context.practice.today,
-	).due;
+	).toReview;
 
 	return due > 0 ? String(due) : null;
 }

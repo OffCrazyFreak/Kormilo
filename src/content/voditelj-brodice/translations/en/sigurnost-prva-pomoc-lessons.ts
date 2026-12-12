@@ -280,7 +280,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**SAR** (Search and Rescue, traganje i spašavanje) is the search and rescue service at sea. In Croatia it is organised like this:\n\n- **Headquarters** (stožer) of the service, based in Zagreb;\n- **MRCC Rijeka**, the national centre that leads and coordinates all operations;\n- **sub-centres**: eight harbour master's offices (lučke kapetanije: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče, Dubrovnik);\n- **coastal observation units**: branch offices (ispostave) of the harbour master's offices;\n- rescue **units**: maritime, air and land.",
+					"**SAR** (Search and Rescue, traganje i spašavanje) is the search and rescue service at sea. In Croatia it is organised like this:\n\n- **MRCC Rijeka**, the national centre that leads and coordinates all operations;\n- **sub-centres**: eight harbour master's offices (lučke kapetanije: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče, Dubrovnik);\n- **coastal observation units**: branch offices (ispostave) of the harbour master's offices;\n- rescue **units**: maritime, air and land.",
 			},
 			{
 				type: "remember",

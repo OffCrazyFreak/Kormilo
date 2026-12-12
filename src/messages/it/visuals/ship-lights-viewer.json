@@ -28,7 +28,14 @@
 		"mastheadsHidden": "Da questo lato non vedi i fanali di testa d'albero, quindi non puoi leggere la lunghezza del rimorchio.",
 		"howMeasured": "Il rimorchio si misura dalla poppa del rimorchiatore alla poppa dell'ultimo oggetto rimorchiato."
 	},
-	"sectorsNote": "Il fanale di testa d'albero (jarbolno svjetlo) illumina 225° verso prua, ogni fanale laterale (bočno svjetlo) 112,5° e il fanale di poppa (krmeno svjetlo) 135° verso poppa. Insieme coprono tutto il cerchio.",
+	"sectorsNote": {
+		"masthead": "Il fanale di testa d'albero (jarbolno svjetlo) illumina 225° verso prua.",
+		"sides": "Ogni fanale laterale (bočno svjetlo) illumina 112,5°.",
+		"stern": "Il fanale di poppa (krmeno svjetlo) illumina 135° verso poppa.",
+		"towing": "Il fanale giallo di rimorchio illumina 135° verso poppa, come quello di poppa.",
+		"allRound": "Un fanale a luce visibile su tutto l'orizzonte si vede da ogni direzione, 360°.",
+		"together": "I fanali laterali e quello di poppa insieme coprono tutto il cerchio."
+	},
 	"nightView": {
 		"hiddenLabel": "Fanali dell'unità di notte",
 		"noLights": "Da questo lato non vedi nessun fanale."
@@ -67,7 +74,7 @@
 		},
 		"sailing-under-20m": {
 			"name": "Barca a vela con le vele",
-			"note": "Fanali laterali e fanale di poppa. Fino a 20 m possono stare in un unico fanale tricolore in cima all'albero."
+			"note": "Fanali laterali e fanale di poppa. Su una barca a vela lunga meno di 20 m possono stare in un unico fanale tricolore in cima all'albero."
 		},
 		"motor-sailing": {
 			"name": "Barca a vela con vele e motore",

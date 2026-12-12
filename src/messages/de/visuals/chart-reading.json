@@ -69,11 +69,6 @@
 			"letter": "T",
 			"name": "Seegras",
 			"look": "Seegras wächst aufrecht vom Grund."
-		},
-		"reef": {
-			"letter": "Hr",
-			"name": "Klippe (Felsen)",
-			"look": "Ein Fels, der aus dem Grund ragt."
 		}
 	},
 	"symbolGroup": "Zeichen auf der Karte",

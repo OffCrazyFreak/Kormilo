@@ -17,6 +17,14 @@ export const MAX_INPUT_LENGTH = 60;
 const RHYTHM_PATTERN =
 	/^(?:Al\.?)?(LFl|DBl|Fl|Bl|Oc|Pk|Iso|Izo|UQ|UK|VQ|VK|Q|K|Mo|F)(?:\(([^)]*)\))?(?:\+(LFl|DBl))?$/;
 
+/** IALA E-110 writes the emergency wreck light as "OcAlBY": occulting alternating, blue then yellow ("B" is blue here, white in HHI notation). */
+const OCCULTING_ALTERNATING_PATTERN = /^OcAl([WRGBY]+)$/;
+
+const OCCULTING_ALTERNATING_COLORS: Record<string, LightColor> = {
+	...COLOR_CODES,
+	B: "blue",
+};
+
 /** Reads a light characteristic such as "Fl(3) W 10s 21m 15M" or "B C Bl(4) 10s 21m 15-10M". */
 export function parseLightCode(input: string): ILightCharacteristic {
 	const result: ILightCharacteristic = {
@@ -57,6 +65,22 @@ function readToken(token: string, result: ILightCharacteristic): ILightPart {
 	const alternating = token.startsWith("Al.");
 	const body = alternating ? token.slice(3) : token;
 	const rhythm = RHYTHM_PATTERN.exec(token);
+	const occultingAlternating = OCCULTING_ALTERNATING_PATTERN.exec(token);
+
+	if (occultingAlternating?.[1]) {
+		const colors = [...occultingAlternating[1]].map(
+			(code) => OCCULTING_ALTERNATING_COLORS[code] ?? "white",
+		);
+
+		result.colors.push(...colors);
+		result.rhythm = "alternating";
+
+		return {
+			text: token,
+			meaning: { kind: "colors", colors, alternating: true },
+			known: true,
+		};
+	}
 
 	if (rhythm?.[1]) {
 		return readRhythm(token, rhythm, alternating, result);

@@ -2,7 +2,7 @@ import { Lightbulb } from "lucide-react";
 import { useTranslations } from "use-intl";
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import { examPool } from "@/lib/content/exam-questions";
-import { measuredAttempts, recentAccuracy } from "@/lib/progress/accuracy";
+import { recentAccuracy } from "@/lib/progress/accuracy";
 import type { IAttempt } from "@/lib/progress/progress-schema";
 
 interface IPracticeHintProps {
@@ -22,8 +22,9 @@ export default function PracticeHint({
 	firstAidExempt,
 }: IPracticeHintProps) {
 	const t = useTranslations("exam.start.practiceHint");
+	// The hint compares with the practice target, so earlier mock exams do not count.
 	const { accuracy } = recentAccuracy(
-		measuredAttempts(attempts),
+		attempts.filter((attempt) => attempt.mode === "practice"),
 		examPool(course, level, { firstAidExempt }).map((question) => question.id),
 	);
 
