@@ -17,13 +17,27 @@ interface ISearchHostProps {
 	onOpenChange: (open: boolean) => void;
 }
 
-// The results are their own chunk; a failed download gives a fresh `lazy` on the next open, because `lazy` keeps its first result for good.
+// The results are their own chunk; `lazy` keeps its first result for good, so only a failed download gets a fresh loader, at the next open.
+let searchResults = createSearchResults();
+let downloadFailed = false;
+
 function createSearchResults() {
 	return lazy<ComponentType<ISearchResultsProps>>(() =>
-		import("@/components/custom/search/search-results").catch(() => ({
-			default: SearchUnavailable,
-		})),
+		import("@/components/custom/search/search-results").catch(() => {
+			downloadFailed = true;
+
+			return { default: SearchUnavailable };
+		}),
 	);
+}
+
+function searchResultsForOpen() {
+	if (downloadFailed) {
+		downloadFailed = false;
+		searchResults = createSearchResults();
+	}
+
+	return searchResults;
 }
 
 // A tap on a toast, which sits outside the box, would otherwise close the search.
@@ -41,7 +55,7 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 	const t = useTranslations("search");
 	const tCommon = useTranslations("common");
 	const [query, setQuery] = useState("");
-	const [SearchResults] = useState(createSearchResults);
+	const [SearchResults] = useState(searchResultsForOpen);
 	const listRef = useRef<HTMLDivElement>(null);
 
 	function handleQueryChange(next: string) {
