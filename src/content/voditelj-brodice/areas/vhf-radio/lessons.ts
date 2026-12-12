@@ -416,6 +416,13 @@ const lessons: ILesson[] = [
 					'*Kanal 16, snaga 25 W.*\n\n"MAYDAY, MAYDAY, MAYDAY.\n\nOvdje brodica Galeb, Galeb, Galeb, pozivni znak Novenine Alfa Bissotwo Oktoeight Unaone Setteseven.\n\nMAYDAY, brodica Galeb, pozivni znak 9A2817.\n\nPozicija: 43 stupnja 20 minuta sjever, 016 stupnjeva 18 minuta istok, južno od otoka Šolte.\n\nPožar u prostoru motora, ne možemo ga ugasiti.\n\nTrebamo hitnu pomoć, spremamo se napustiti brodicu.\n\nNa brodici su četiri osobe, svi imaju prsluke.\n\nPrijem."',
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "Isti poziv na engleskom.",
+				props: { call: "mayday", mode: "listen" },
+			},
+			{
 				type: "example",
 				level: "B",
 				title: "Ako primiš MAYDAY",
@@ -508,6 +515,13 @@ const lessons: ILesson[] = [
 					'*Kanal 16.*\n\n"PAN PAN, PAN PAN, PAN PAN.\n\nSvim postajama, svim postajama, svim postajama (ALL STATIONS).\n\nOvdje brodica Galeb, Galeb, Galeb, pozivni znak 9A2817.\n\nPozicija: pola milje istočno od rta Ploča.\n\nKvar motora, ne možemo ga upaliti. Usidreni smo, nema neposredne opasnosti.\n\nTrebamo tegalj do Rogoznice.\n\nNa brodici su tri osobe.\n\nPrijem."',
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "Isti poziv na engleskom.",
+				props: { call: "pan-pan", mode: "listen" },
+			},
+			{
 				type: "example",
 				level: "B",
 				title: "PAN PAN MEDICO: liječnički savjet",
@@ -527,6 +541,13 @@ const lessons: ILesson[] = [
 				title: "SECURITE: plutajući balvan",
 				markdown:
 					'**SECURITE** (izgovor: sekurite) najaviš na kanalu 16 i odmah kažeš na kojem radnom kanalu daješ obavijest. Samu obavijest daješ na tom kanalu: što je uočeno, gdje i kada.\n\n*Kanal 16, najava:*\n\n"SECURITE, SECURITE, SECURITE.\n\nSvim postajama, svim postajama, svim postajama.\n\nOvdje brodica Galeb, Galeb, Galeb.\n\nNavigacijsko upozorenje slijedi na kanalu 72.\n\nGotovo."\n\n*Kanal 72, obavijest:*\n\n"SECURITE, SECURITE, SECURITE.\n\nSvim postajama, ovdje brodica Galeb.\n\nU 10 sati i 15 minuta uočen plutajući balvan, dug oko 5 metara, na poziciji 43 stupnja 25 minuta sjever, 016 stupnjeva 20 minuta istok, na sredini Splitskog kanala. Opasnost za plovidbu.\n\nGotovo."',
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "Isti poziv na engleskom.",
+				props: { call: "securite", mode: "listen" },
 			},
 			{
 				type: "visual",
@@ -584,6 +605,13 @@ const lessons: ILesson[] = [
 				title: "Poziv marini (kanal 17, mala snaga)",
 				markdown:
 					'**Galeb:** "Marina Kaštela, Marina Kaštela, ovdje brodica Galeb, Galeb. Prijem."\n\n**Marina:** "Galeb, ovdje Marina Kaštela. Prijem."\n\n**Galeb:** "Stižemo za oko 20 minuta. Brodica je duga 8 metara, trebamo vez za jednu noć. Prijem."\n\n**Marina:** "Galeb, primljeno. Vez na gatu B, mornar čeka na ulazu. Prijem."\n\n**Galeb:** "Primljeno, gat B. Hvala, gotovo."',
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "Isti poziv na engleskom.",
+				props: { call: "routine", mode: "listen" },
 			},
 			{
 				type: "example",

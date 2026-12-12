@@ -431,6 +431,13 @@ const lessons: ILesson[] = [
 					"*Kanal 16, Sendeleistung 25 W.*\n\n„MAYDAY, MAYDAY, MAYDAY.\n\nTHIS IS Galeb, Galeb, Galeb, Rufzeichen Novenine Alfa Bissotwo Oktoeight Unaone Setteseven.\n\nMAYDAY, Galeb, Rufzeichen 9A2817.\n\nPosition: 43 Grad 20 Minuten Nord, 016 Grad 18 Minuten Ost, südlich der Insel Šolta.\n\nFeuer im Maschinenraum, wir können es nicht löschen.\n\nBenötigen sofortige Hilfe, bereiten uns darauf vor, das Boot zu verlassen.\n\nVier Personen an Bord, alle tragen Schwimmwesten.\n\nOVER.“",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "Derselbe Ruf auf Englisch.",
+				props: { call: "mayday", mode: "listen" },
+			},
+			{
 				type: "example",
 				level: "B",
 				title: "Wenn du einen MAYDAY-Ruf empfängst",
@@ -523,6 +530,13 @@ const lessons: ILesson[] = [
 					"*Kanal 16.*\n\n„PAN PAN, PAN PAN, PAN PAN.\n\nALL STATIONS, ALL STATIONS, ALL STATIONS.\n\nTHIS IS Galeb, Galeb, Galeb, Rufzeichen 9A2817.\n\nPosition: eine halbe Meile östlich von Kap Ploča.\n\nMotorausfall, wir können ihn nicht starten. Wir liegen vor Anker, keine unmittelbare Gefahr.\n\nBenötigen Schlepphilfe nach Rogoznica.\n\nDrei Personen an Bord.\n\nOVER.“",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "Derselbe Ruf auf Englisch.",
+				props: { call: "pan-pan", mode: "listen" },
+			},
+			{
 				type: "example",
 				level: "B",
 				title: "PAN PAN MEDICO: ärztlicher Funkrat",
@@ -542,6 +556,13 @@ const lessons: ILesson[] = [
 				title: "SECURITE: ein treibender Baumstamm",
 				markdown:
 					"**SECURITE** (gesprochen: SE-KÜ-RI-TEH) kündigst du auf Kanal 16 an und sagst sofort, auf welchem Arbeitskanal du die Information gibst. Die Information selbst gibst du auf diesem Kanal: was gesichtet wurde, wo und wann.\n\n*Kanal 16, Ankündigung:*\n\n„SECURITE, SECURITE, SECURITE.\n\nALL STATIONS, ALL STATIONS, ALL STATIONS.\n\nTHIS IS Galeb, Galeb, Galeb.\n\nNavigationswarnung folgt auf Kanal 72.\n\nOUT.“\n\n*Kanal 72, Information:*\n\n„SECURITE, SECURITE, SECURITE.\n\nALL STATIONS, THIS IS Galeb.\n\nUm 10:15 Uhr wurde ein treibender Baumstamm von etwa 5 Metern Länge gesichtet, auf der Position 43 Grad 25 Minuten Nord, 016 Grad 20 Minuten Ost, mitten im Splitski Kanal. Gefahr für die Schifffahrt.\n\nOUT.“",
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "Derselbe Ruf auf Englisch.",
+				props: { call: "securite", mode: "listen" },
 			},
 			{
 				type: "visual",
@@ -599,6 +620,13 @@ const lessons: ILesson[] = [
 				title: "Anruf bei einer Marina (Kanal 17, geringe Sendeleistung)",
 				markdown:
 					"**Galeb:** „Marina Kaštela, Marina Kaštela, THIS IS Galeb, Galeb. OVER.“\n\n**Marina:** „Galeb, THIS IS Marina Kaštela. OVER.“\n\n**Galeb:** „Wir kommen in etwa 20 Minuten an. Das Boot ist 8 Meter lang, wir brauchen einen Liegeplatz für eine Nacht. OVER.“\n\n**Marina:** „Galeb, RECEIVED. Liegeplatz am Steg B, jemand von der Marina wartet an der Einfahrt. OVER.“\n\n**Galeb:** „RECEIVED, Steg B. Danke. OUT.“",
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "Derselbe Ruf auf Englisch.",
+				props: { call: "routine", mode: "listen" },
 			},
 			{
 				type: "example",

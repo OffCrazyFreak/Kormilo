@@ -426,6 +426,13 @@ const lessons: ILesson[] = [
 					'*Channel 16, power 25 W.*\n\n"MAYDAY, MAYDAY, MAYDAY.\n\nTHIS IS Galeb, Galeb, Galeb, call sign Novenine Alfa Bissotwo Oktoeight Unaone Setteseven.\n\nMAYDAY, Galeb, call sign 9A2817.\n\nPosition: 43 degrees 20 minutes north, 016 degrees 18 minutes east, south of the island of Šolta.\n\nFire in the engine compartment, we cannot put it out.\n\nRequire immediate assistance, preparing to abandon the boat.\n\nFour persons on board, all wearing lifejackets.\n\nOVER."',
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "The same call, read aloud.",
+				props: { call: "mayday", mode: "listen" },
+			},
+			{
 				type: "example",
 				level: "B",
 				title: "If you receive a MAYDAY",
@@ -518,6 +525,13 @@ const lessons: ILesson[] = [
 					'*Channel 16.*\n\n"PAN PAN, PAN PAN, PAN PAN.\n\nALL STATIONS, ALL STATIONS, ALL STATIONS.\n\nTHIS IS Galeb, Galeb, Galeb, call sign 9A2817.\n\nPosition: half a mile east of Cape Ploča.\n\nEngine failure, we cannot start it. We are at anchor, no immediate danger.\n\nRequire a tow to Rogoznica.\n\nThree persons on board.\n\nOVER."',
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "The same call, read aloud.",
+				props: { call: "pan-pan", mode: "listen" },
+			},
+			{
 				type: "example",
 				level: "B",
 				title: "PAN PAN MEDICO: medical advice",
@@ -537,6 +551,13 @@ const lessons: ILesson[] = [
 				title: "SECURITE: a floating log",
 				markdown:
 					'You announce **SECURITE** (pronounced SAY-CURE-E-TAY) on channel 16 and say at once on which working channel you give the information. You give the information itself on that channel: what was sighted, where and when.\n\n*Channel 16, announcement:*\n\n"SECURITE, SECURITE, SECURITE.\n\nALL STATIONS, ALL STATIONS, ALL STATIONS.\n\nTHIS IS Galeb, Galeb, Galeb.\n\nNavigational warning to follow on channel 72.\n\nOUT."\n\n*Channel 72, information:*\n\n"SECURITE, SECURITE, SECURITE.\n\nALL STATIONS, THIS IS Galeb.\n\nAt 10:15 a floating log about 5 metres long was sighted in position 43 degrees 25 minutes north, 016 degrees 20 minutes east, in the middle of the Split Channel. Danger to navigation.\n\nOUT."',
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "The same call, read aloud.",
+				props: { call: "securite", mode: "listen" },
 			},
 			{
 				type: "visual",
@@ -594,6 +615,13 @@ const lessons: ILesson[] = [
 				title: "Calling a marina (channel 17, low power)",
 				markdown:
 					'**Galeb:** "Marina Kaštela, Marina Kaštela, THIS IS Galeb, Galeb. OVER."\n\n**Marina:** "Galeb, THIS IS Marina Kaštela. OVER."\n\n**Galeb:** "We will arrive in about 20 minutes. The boat is 8 metres long, we need a berth for one night. OVER."\n\n**Marina:** "Galeb, RECEIVED. Berth on pier B, a marina attendant is waiting at the entrance. OVER."\n\n**Galeb:** "RECEIVED, pier B. Thank you. OUT."',
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "The same call, read aloud.",
+				props: { call: "routine", mode: "listen" },
 			},
 			{
 				type: "example",

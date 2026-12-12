@@ -442,6 +442,13 @@ const lessons: ILesson[] = [
 					"*Canale 16, potenza 25 W.*\n\n«MAYDAY, MAYDAY, MAYDAY.\n\nTHIS IS Galeb, Galeb, Galeb, indicativo di chiamata Novenine Alfa Bissotwo Oktoeight Unaone Setteseven.\n\nMAYDAY, Galeb, indicativo di chiamata 9A2817.\n\nPosizione: 43 gradi 20 minuti nord, 016 gradi 18 minuti est, a sud dell'isola di Šolta (Solta).\n\nIncendio nel vano motore, non riusciamo a spegnerlo.\n\nAbbiamo bisogno di aiuto immediato, ci prepariamo ad abbandonare la barca.\n\nA bordo ci sono quattro persone, tutte con il giubbotto di salvataggio.\n\nOVER.»",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "La stessa chiamata in inglese.",
+				props: { call: "mayday", mode: "listen" },
+			},
+			{
 				type: "example",
 				level: "B",
 				title: "Se ricevi un MAYDAY",
@@ -534,6 +541,13 @@ const lessons: ILesson[] = [
 					"*Canale 16.*\n\n«PAN PAN, PAN PAN, PAN PAN.\n\nALL STATIONS, ALL STATIONS, ALL STATIONS.\n\nTHIS IS Galeb, Galeb, Galeb, indicativo di chiamata 9A2817.\n\nPosizione: mezzo miglio a est di capo Ploča (rt Ploča).\n\nAvaria del motore, non riusciamo ad avviarlo. Siamo all'ancora, nessun pericolo immediato.\n\nAbbiamo bisogno di un rimorchio fino a Rogoznica.\n\nA bordo ci sono tre persone.\n\nOVER.»",
 			},
 			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "La stessa chiamata in inglese.",
+				props: { call: "pan-pan", mode: "listen" },
+			},
+			{
 				type: "example",
 				level: "B",
 				title: "PAN PAN MEDICO: consulto medico",
@@ -553,6 +567,13 @@ const lessons: ILesson[] = [
 				title: "SECURITE: un tronco alla deriva",
 				markdown:
 					"**SECURITE** (si pronuncia: se-kiu-ri-te) lo annunci sul canale 16 e dici subito su quale canale di lavoro darai l'informazione. L'informazione vera e propria la dai su quel canale: cosa è stato avvistato, dove e quando.\n\n*Canale 16, annuncio:*\n\n«SECURITE, SECURITE, SECURITE.\n\nALL STATIONS, ALL STATIONS, ALL STATIONS.\n\nTHIS IS Galeb, Galeb, Galeb.\n\nSegue avviso alla navigazione sul canale 72.\n\nOUT.»\n\n*Canale 72, informazione:*\n\n«SECURITE, SECURITE, SECURITE.\n\nALL STATIONS, THIS IS Galeb.\n\nAlle 10:15 avvistato un tronco alla deriva, lungo circa 5 m, nella posizione 43 gradi 25 minuti nord, 016 gradi 20 minuti est, a metà dello Splitski kanal. Pericolo per la navigazione.\n\nOUT.»",
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "La stessa chiamata in inglese.",
+				props: { call: "securite", mode: "listen" },
 			},
 			{
 				type: "visual",
@@ -610,6 +631,13 @@ const lessons: ILesson[] = [
 				title: "Chiamata a una marina (canale 17, potenza bassa)",
 				markdown:
 					"**Galeb:** «Marina Kaštela, Marina Kaštela, THIS IS Galeb, Galeb. OVER.»\n\n**Marina:** «Galeb, THIS IS Marina Kaštela. OVER.»\n\n**Galeb:** «Arriviamo tra circa 20 minuti. La barca (brodica) è lunga 8 m, ci serve un ormeggio per una notte. OVER.»\n\n**Marina:** «Galeb, RECEIVED. Ormeggio al molo B, all'ingresso ti aspetta una persona del personale. OVER.»\n\n**Galeb:** «RECEIVED, molo B. Grazie, OUT.»",
+			},
+			{
+				type: "visual",
+				level: "B",
+				visual: "vhf-radio-call",
+				caption: "La stessa chiamata in inglese.",
+				props: { call: "routine", mode: "listen" },
 			},
 			{
 				type: "example",
