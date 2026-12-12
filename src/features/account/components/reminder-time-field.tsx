@@ -67,7 +67,9 @@ export default function ReminderTimeField({
 
 			<WheelPickerWrapper
 				className={
-					disabled ? "pointer-events-none mt-2 w-44 opacity-60" : "mt-2 w-44"
+					disabled
+						? "pointer-events-none mt-2 max-w-44 opacity-60"
+						: "mt-2 max-w-44"
 				}
 			>
 				<WheelPicker

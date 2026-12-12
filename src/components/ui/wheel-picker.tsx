@@ -48,7 +48,6 @@ function WheelPicker<T extends WheelPickerValue = string>({
 
 		node?.setAttribute("role", "spinbutton");
 		node?.setAttribute("aria-label", label);
-		node?.setAttribute("aria-valuenow", String(props.value ?? ""));
 		node?.setAttribute("aria-valuetext", String(props.value ?? ""));
 	}, [label, props.value]);
 
