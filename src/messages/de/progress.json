@@ -66,11 +66,11 @@
 		},
 		"sto-pitanja": {
 			"title": "Hundert Antworten",
-			"description": "Du hast 100 Fragen beantwortet."
+			"description": "Du hast 100 verschiedene Fragen beantwortet."
 		},
 		"serija-20": {
 			"title": "Serie von 20",
-			"description": "Du hast 20 richtige erste Antworten in Folge."
+			"description": "In einer Übung hast du 20 verschiedene Fragen in Folge richtig, jede im ersten Versuch."
 		},
 		"tjedan-ucenja": {
 			"title": "Du lernst regelmäßig",
@@ -78,7 +78,7 @@
 		},
 		"svi-predmeti-80": {
 			"title": "80 % in jedem Fach",
-			"description": "In jedem Prüfungsfach hast du mindestens 80 % richtig."
+			"description": "In jedem Prüfungsfach hast du mindestens 15 verschiedene Fragen beantwortet und 80 % richtig."
 		},
 		"prvi-polozen-ispit": {
 			"title": "Erste bestandene Probeprüfung",

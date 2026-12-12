@@ -66,11 +66,11 @@
 		},
 		"sto-pitanja": {
 			"title": "Cento risposte",
-			"description": "Hai alle spalle 100 domande con risposta."
+			"description": "Hai risposto a 100 domande diverse."
 		},
 		"serija-20": {
 			"title": "Serie da 20",
-			"description": "Hai 20 prime risposte corrette di fila."
+			"description": "In una sessione di esercizio hai 20 domande diverse corrette di fila, ognuna al primo tentativo."
 		},
 		"tjedan-ucenja": {
 			"title": "Studi con regolarità",
@@ -78,7 +78,7 @@
 		},
 		"svi-predmeti-80": {
 			"title": "80% in ogni materia",
-			"description": "In ogni materia d'esame hai almeno l'80% di risposte corrette."
+			"description": "In ogni materia d'esame hai risposto ad almeno 15 domande diverse e hai l'80% di risposte corrette."
 		},
 		"prvi-polozen-ispit": {
 			"title": "Prima simulazione superata",

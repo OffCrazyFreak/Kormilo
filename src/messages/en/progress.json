@@ -66,11 +66,11 @@
 		},
 		"sto-pitanja": {
 			"title": "One hundred answers",
-			"description": "You have answered 100 questions."
+			"description": "You have answered 100 different questions."
 		},
 		"serija-20": {
 			"title": "Streak of 20",
-			"description": "You have 20 correct first answers in a row."
+			"description": "In one practice set you got 20 different questions right in a row, each on the first try."
 		},
 		"tjedan-ucenja": {
 			"title": "You study regularly",
@@ -78,7 +78,7 @@
 		},
 		"svi-predmeti-80": {
 			"title": "80% in every subject",
-			"description": "You have at least 80% correct in every exam subject."
+			"description": "In every exam subject you have answered at least 15 different questions and have 80% correct."
 		},
 		"prvi-polozen-ispit": {
 			"title": "First mock exam passed",

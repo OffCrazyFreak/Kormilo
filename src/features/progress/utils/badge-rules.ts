@@ -3,21 +3,20 @@ import {
 	type IBadgeContext,
 	type IBadgeProgress,
 } from "@/features/progress/utils/badge-types";
+import { subjectStanding } from "@/features/progress/utils/subject-standing";
 import { getLessonsByArea } from "@/lib/content/course-selectors";
 import { learnableLessons } from "@/lib/content/learnable-lessons";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
 import { subjectGroups } from "@/lib/content/question-groups";
 import { addDays } from "@/lib/dates/study-day";
-import {
-	firstAttempts,
-	measuredAttempts,
-	recentAccuracy,
-} from "@/lib/progress/accuracy";
+import { firstAttempts, measuredAttempts } from "@/lib/progress/accuracy";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
-import type { IProgressState } from "@/lib/progress/progress-schema";
-import { MIN_ANSWERS } from "@/lib/progress/readiness";
+import type { IAttempt, IProgressState } from "@/lib/progress/progress-schema";
 
 const SUBJECT_ACCURACY_GOAL = 0.8;
+
+// Different questions a subject needs before its accuracy says anything, a little above the 10 readiness needs.
+const SUBJECT_MIN_QUESTIONS = 15;
 
 const CORRECT_RUN_GOAL = 20;
 
@@ -70,10 +69,11 @@ export function allLessonsDone({
 		(lesson) => progress.lessonsDone[lesson.slug] !== undefined,
 	).length;
 
-	return badgeProgress(done, lessons.length);
+	// Without a lesson to finish there is nothing to earn.
+	return badgeProgress(done, Math.max(lessons.length, 1));
 }
 
-// Each subject needs enough answers to be measured, the same floor readiness uses.
+// A subject counts with enough different questions answered, so a handful of easy ones cannot carry it.
 export function everySubjectAt80({
 	progress,
 	course,
@@ -86,16 +86,16 @@ export function everySubjectAt80({
 	const attempts = measuredAttempts(progress.attempts);
 
 	const reached = groups.filter((group) => {
-		const { answered, accuracy } = recentAccuracy(attempts, group.questionIds);
+		const { distinct, accuracy } = subjectStanding(attempts, group.questionIds);
 
 		return (
-			answered >= MIN_ANSWERS &&
+			distinct >= SUBJECT_MIN_QUESTIONS &&
 			accuracy !== null &&
 			accuracy >= SUBJECT_ACCURACY_GOAL
 		);
 	});
 
-	return badgeProgress(reached.length, groups.length);
+	return badgeProgress(reached.length, Math.max(groups.length, 1));
 }
 
 export function passedMockExam({ progress }: IBadgeContext): IBadgeProgress {
@@ -106,18 +106,30 @@ export function passedMockExam({ progress }: IBadgeContext): IBadgeProgress {
 	return badgeProgress(passed ? 1 : 0, 1);
 }
 
-// Only first answers count, so answering a question again right after its explanation cannot build the run.
+// A run lives inside one practice set and counts each question once, so repeating the same few questions in new sets cannot build it.
+function byTime(first: IAttempt, second: IAttempt) {
+	return first.answeredAt - second.answeredAt;
+}
+
 function longestCorrectRun(progress: IProgressState): number {
-	const ordered = firstAttempts(measuredAttempts(progress.attempts)).sort(
-		(first, second) => first.answeredAt - second.answeredAt,
+	const practice = progress.attempts.filter(
+		(attempt) => attempt.mode === "practice",
+	);
+
+	const sessions = Map.groupBy(
+		firstAttempts(practice),
+		(attempt) => attempt.sessionId,
 	);
 
 	let longest = 0;
-	let current = 0;
 
-	for (const attempt of ordered) {
-		current = attempt.correct ? current + 1 : 0;
-		longest = Math.max(longest, current);
+	for (const attempts of sessions.values()) {
+		let current = 0;
+
+		for (const attempt of attempts.sort(byTime)) {
+			current = attempt.correct ? current + 1 : 0;
+			longest = Math.max(longest, current);
+		}
 	}
 
 	return longest;
@@ -146,5 +158,9 @@ export function studiedSevenOfFourteen({ progress }: IBadgeContext) {
 }
 
 export function answeredHundred({ progress }: IBadgeContext): IBadgeProgress {
-	return badgeProgress(measuredAttempts(progress.attempts).length, ANSWER_GOAL);
+	const distinct = new Set(
+		measuredAttempts(progress.attempts).map((attempt) => attempt.questionId),
+	);
+
+	return badgeProgress(distinct.size, ANSWER_GOAL);
 }
