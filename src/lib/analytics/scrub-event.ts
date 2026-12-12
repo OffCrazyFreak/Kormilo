@@ -74,7 +74,7 @@ function reportPath(pathname: string): string {
 
 /**
  * Runs on every PostHog event before it leaves the browser.
- * Search strings (the exam moves between questions with one) and the full address of the page someone came from stay in the browser.
+ * Search strings (the exam moves between questions with one) and the full address of the page someone came from stay in the browser; posthog-js sends the campaign tags (utm_*) separately, on purpose.
  */
 export function scrubEvent(event: CaptureResult, signedIn: boolean) {
 	const props = scrubUrls(event.properties) as CaptureResult["properties"];
