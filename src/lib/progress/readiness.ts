@@ -35,7 +35,7 @@ export interface ISubjectReadiness {
 
 export interface IReadiness {
 	subjects: ISubjectReadiness[];
-	/** The weakest measured subject; the pass rule is per subject, so it is the overall answer. Null while no subject has enough answers. */
+	/** The weakest measured subject; the pass rule is per subject, so it drives the overall answer. Null while no subject has enough answers. */
 	weakest: ISubjectReadiness | null;
 	overall: ReadinessLabel;
 }
@@ -67,6 +67,24 @@ function isWeaker(first: ISubjectReadiness, second: ISubjectReadiness) {
 	return firstLabel === secondLabel
 		? firstAccuracy < secondAccuracy
 		: firstLabel < secondLabel;
+}
+
+// The exam covers every subject, so one strong subject cannot make the learner "spreman" while another has no answers yet.
+function overallLabel(
+	subjects: readonly ISubjectReadiness[],
+	weakest: ISubjectReadiness | null,
+): ReadinessLabel {
+	if (weakest === null) {
+		return "premalo-podataka";
+	}
+
+	const everySubjectMeasured = subjects.every(
+		(subject) => subject.label !== "premalo-podataka",
+	);
+
+	return weakest.label === "spreman" && !everySubjectMeasured
+		? "na-dobrom-putu"
+		: weakest.label;
 }
 
 export function readiness(
@@ -103,6 +121,6 @@ export function readiness(
 	return {
 		subjects: perSubject,
 		weakest,
-		overall: weakest?.label ?? "premalo-podataka",
+		overall: overallLabel(perSubject, weakest),
 	};
 }
