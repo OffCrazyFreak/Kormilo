@@ -97,17 +97,10 @@ const lessons: ILesson[] = [
 					"Prema tablici u Pravilniku (NN 13/20) oprema ne ovisi o duljini brodice, nego o **području plovidbe**.",
 			},
 			{
-				type: "remember",
+				type: "text",
 				level: "B",
-				title: "Poželjno povrh obaveznog (dobra praksa, nije propis)",
-				items: [
-					"Rezervno sidro i u IV i IIIc, gdje ga propis ne traži.",
-					"2 vesla ili pomoćni motor i kad imaš motor.",
-					"Čaklja (mezomarinero).",
-					"Kanta s rezervnim gorivom.",
-					"Dovoljno pitke vode.",
-					"Kaciga i zviždaljka.",
-				],
+				markdown:
+					"**Poželjno povrh obaveznog** (dobra praksa, nije propis)\n\n- Rezervno sidro i u IV i IIIc, gdje ga propis ne traži.\n- 2 vesla ili pomoćni motor i kad imaš motor.\n- Čaklja (mezomarinero).\n- Kanta s rezervnim gorivom.\n- Dovoljno pitke vode.\n- Kaciga i zviždaljka.",
 			},
 			{
 				type: "remember",
@@ -597,7 +590,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Vrućina:** kod sunčanice i toplinskog udara odmah zovi 112 (na moru i 195). Osobu premjesti u hlad i hladi je mokrim ručnicima ili morskom vodom po koži dok ne stigne pomoć.\n\n**Opekline:** hladi ih dugo mlakom do hladnom vodom, ne ledom, i pokrij čistom gazom. **Kiselina iz akumulatora** na koži ili u oku: ispiri s puno vode.",
+					"**Vrućina:** kod sunčanice i toplinskog udara odmah zovi 112 (na moru i 195). Osobu premjesti u hlad i hladi je mokrim ručnicima ili morskom vodom po koži dok ne stigne pomoć.\n\n**Opekline:** hladi ih dugo vodom od mlake do hladne, ne ledom, i pokrij čistom gazom. **Kiselina iz akumulatora** na koži ili u oku: ispiri s puno vode.",
 			},
 			{
 				type: "warning",

@@ -95,18 +95,10 @@ const lessons: ILesson[] = [
 					"According to the table in the Ordinance (NN 13/20), the equipment does not depend on the length of the boat but on the **area of navigation**.",
 			},
 			{
-				type: "remember",
+				type: "text",
 				level: "B",
-				title:
-					"Worth having on top of the mandatory items (good practice, not a rule)",
-				items: [
-					"A spare anchor in IV and IIIc too, where the rules do not require one.",
-					"2 oars or an auxiliary engine even when you have an engine.",
-					"A boat hook (mezomarinero).",
-					"A can of spare fuel.",
-					"Enough drinking water.",
-					"A helmet and a whistle.",
-				],
+				markdown:
+					"**Worth having on top of the mandatory items** (good practice, not a rule)\n\n- A spare anchor in IV and IIIc too, where the rules do not require one.\n- 2 oars or an auxiliary engine even when you have an engine.\n- A boat hook (mezomarinero).\n- A can of spare fuel.\n- Enough drinking water.\n- A helmet and a whistle.",
 			},
 			{
 				type: "remember",

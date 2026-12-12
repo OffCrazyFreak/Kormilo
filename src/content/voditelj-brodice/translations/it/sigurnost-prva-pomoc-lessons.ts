@@ -104,18 +104,10 @@ const lessons: ILesson[] = [
 					"Secondo la tabella del Regolamento (NN 13/20) le dotazioni non dipendono dalla lunghezza della barca, ma dall'**area di navigazione**.",
 			},
 			{
-				type: "remember",
+				type: "text",
 				level: "B",
-				title:
-					"Consigliato oltre all'obbligatorio (buona pratica, non è una norma)",
-				items: [
-					"Un'ancora di riserva anche in IV e IIIc, dove la norma non la richiede.",
-					"2 remi o un motore ausiliario anche quando hai già un motore.",
-					"Un mezzomarinaio (in croato čaklja).",
-					"Una tanica con carburante di riserva.",
-					"Acqua potabile a sufficienza.",
-					"Casco e fischietto.",
-				],
+				markdown:
+					"**Consigliato oltre all'obbligatorio** (buona pratica, non è una norma)\n\n- Un'ancora di riserva anche in IV e IIIc, dove la norma non la richiede.\n- 2 remi o un motore ausiliario anche quando hai già un motore.\n- Un mezzomarinaio (in croato čaklja).\n- Una tanica con carburante di riserva.\n- Acqua potabile a sufficienza.\n- Casco e fischietto.",
 			},
 			{
 				type: "remember",
