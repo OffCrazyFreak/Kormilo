@@ -9,15 +9,16 @@ export function gradeCard(
 	known: boolean,
 	now: number,
 ): IProgressState {
+	const current = progress.cardBoxes[cardId];
+
+	const next = nextLeitnerEntry(current, known, toStudyDay(new Date(now)));
+
 	return {
 		...progress,
 		cardBoxes: {
 			...progress.cardBoxes,
-			[cardId]: nextLeitnerEntry(
-				progress.cardBoxes[cardId],
-				known,
-				toStudyDay(new Date(now)),
-			),
+			// An unchanged entry was not answered in a way that counts, so it keeps its time.
+			[cardId]: next === current ? next : { ...next, reviewedAt: now },
 		},
 	};
 }

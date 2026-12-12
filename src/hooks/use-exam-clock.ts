@@ -1,5 +1,5 @@
 import { useEffect, useEffectEvent, useState } from "react";
-import { remainingMs } from "@/features/exam/utils/exam-timer";
+import { remainingMs } from "@/lib/exam/exam-timer";
 
 const TICK_MS = 1000;
 

@@ -31,8 +31,7 @@
 	"categoryName": "Category {level}",
 	"levelChip": {
 		"change": "Category {level}, change",
-		"level": "Category {level}",
-		"choose": "Choose category"
+		"level": "Category {level}"
 	},
 	"levelForm": {
 		"category": "Category",
@@ -49,9 +48,7 @@
 	},
 	"sidebar": {
 		"saveProgress": "Save progress to your account",
-		"chooseCategory": "Choose category",
 		"changeCategory": "Change category",
-		"whichCategory": "Which one are you studying for?",
 		"openSection": "Open: {label}",
 		"closeSection": "Close: {label}",
 		"settings": "Settings"

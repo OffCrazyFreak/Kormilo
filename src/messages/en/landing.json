@@ -98,14 +98,14 @@
 		"gaugeValue": "{value}%",
 		"gaugeAria": "Exam readiness {value} percent",
 		"badges": {
-			"introDone": {
+			"uvod-gotov": {
 				"name": "Intro done"
 			},
-			"firstMockExam": {
-				"name": "First mock exam"
+			"prvi-polozen-ispit": {
+				"name": "First mock exam passed"
 			},
-			"allAreas": {
-				"name": "All areas"
+			"sve-lekcije": {
+				"name": "All lessons"
 			}
 		}
 	},

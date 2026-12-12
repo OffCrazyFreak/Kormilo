@@ -5,7 +5,7 @@ import { EXAM_OFFICES_CHECKED_ON } from "@/content/voditelj-brodice/exam-offices
 import { formatWrittenDay } from "@/lib/dates/format-day";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 
-interface IOfficeNotesCardProps {
+interface IOfficeNotesProps {
 	office: IExamOffice;
 }
 
@@ -13,18 +13,16 @@ function sourceName(url: string): string {
 	return new URL(url).hostname.replace(/^www\./, "");
 }
 
-/** Candidate reports from one exam office, folded so it never pushes the learner's own plan aside. */
-export default function OfficeNotesCard({ office }: IOfficeNotesCardProps) {
+/** Candidate reports from the chosen exam office, folded, for the last two weeks before the exam. */
+export default function OfficeNotes({ office }: IOfficeNotesProps) {
 	const t = useTranslations("home.officeNotes");
 	const locale = useAppLocale();
 
 	return (
-		<details className="group rounded-2xl border border-border bg-card px-4">
+		<details className="group border-y border-border">
 			<summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-2 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
 				<span className="min-w-0">
-					<span className="block text-[0.95rem] font-semibold">
-						{t("title")}
-					</span>
+					<span className="block font-semibold">{t("title")}</span>
 					<span className="block text-[0.85rem] text-muted-foreground">
 						{office.name}
 					</span>

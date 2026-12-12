@@ -7,10 +7,10 @@ import {
 	roomLeft,
 	withoutStored,
 } from "@/features/account/server/push-rows.server";
+import { BADGE_IDS } from "@/lib/progress/badge-ids";
 
-// Past these counts new rows are ignored: ten years of daily study, and far more badges than the course has.
+// Past this count new study days are ignored: ten years of daily study.
 const MAX_STUDY_DAY_ROWS_PER_USER = 3660;
-const MAX_BADGE_ROWS_PER_USER = 50;
 
 export async function insertStudyDays(
 	db: AppDatabase,
@@ -79,7 +79,7 @@ export async function insertBadges(
 					.from(userBadge)
 					.where(eq(userBadge.userId, userId));
 
-	const badges = fresh.slice(0, roomLeft(MAX_BADGE_ROWS_PER_USER, stored));
+	const badges = fresh.slice(0, roomLeft(BADGE_IDS.length, stored));
 
 	for (const chunk of inChunks(badges)) {
 		await db

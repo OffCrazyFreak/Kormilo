@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Timer } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
-import useExamClock from "@/features/exam/hooks/use-exam-clock";
-import { formatClock } from "@/features/exam/utils/exam-timer";
+import useExamClock from "@/hooks/use-exam-clock";
+import { formatClock } from "@/lib/exam/exam-timer";
 import { answeredCount } from "@/lib/progress/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 
