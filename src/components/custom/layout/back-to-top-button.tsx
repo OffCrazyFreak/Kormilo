@@ -1,5 +1,5 @@
 import { ChevronsUp } from "lucide-react";
-import { type CSSProperties, useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,17 +14,54 @@ import { cn } from "@/lib/utils";
 /** Far enough down that the button answers a real problem instead of nagging. */
 const THRESHOLD_PX = 600;
 
+const INTERACTIVE =
+	"a[href], button, input, select, textarea, summary, [role='button']";
+
+/** The bottom bars sit under the button on purpose and toasts float above it, so neither counts. */
+const IGNORED = "[data-bottom-bar], [data-sonner-toaster], [inert]";
+
+/** True when the button would sit on top of a link, button or field of the page, which it would then block. */
+function coversInteractive(area: DOMRect, own: Element): boolean {
+	return [...document.querySelectorAll(INTERACTIVE)].some((element) => {
+		if (own.contains(element) || element.closest(IGNORED)) {
+			return false;
+		}
+
+		const box = element.getBoundingClientRect();
+
+		return (
+			box.width > 0 &&
+			box.height > 0 &&
+			box.left < area.right &&
+			box.right > area.left &&
+			box.top < area.bottom &&
+			box.bottom > area.top
+		);
+	});
+}
+
 /** Mounted once in the root, so every page has it; it only shows after a long scroll. */
 export default function BackToTopButton() {
 	const [visible, setVisible] = useState(false);
 	const [barHeight, setBarHeight] = useState(0);
+	const spot = useRef<HTMLDivElement>(null);
 	const t = useTranslations("layout");
 
 	useEffect(() => {
 		let frame = 0;
 
 		function update() {
-			setVisible(window.scrollY > THRESHOLD_PX);
+			// Hidden while it would cover a link or button, so nothing becomes untappable.
+			setVisible(
+				window.scrollY > THRESHOLD_PX &&
+					!(
+						spot.current &&
+						coversInteractive(
+							spot.current.getBoundingClientRect(),
+							spot.current,
+						)
+					),
+			);
 			setBarHeight(bottomBarHeight());
 		}
 
@@ -52,6 +89,7 @@ export default function BackToTopButton() {
 	return (
 		// Click-through, so the hidden button leaves no dead zone in the corner. Without a bottom bar it sits near the screen edge.
 		<div
+			ref={spot}
 			style={
 				{
 					"--bar":
