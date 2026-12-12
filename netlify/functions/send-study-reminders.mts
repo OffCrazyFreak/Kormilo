@@ -18,6 +18,7 @@ export default async function sendStudyReminders(): Promise<Response> {
 	const response = await fetch(new URL("/api/reminders/run", baseUrl), {
 		method: "POST",
 		headers: { authorization: `Bearer ${token}` },
+		signal: AbortSignal.timeout(25_000),
 	});
 
 	return new Response(`Reminder run answered ${response.status}`);

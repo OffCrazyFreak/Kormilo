@@ -51,7 +51,14 @@ export function createPushSender(
 		} catch (error) {
 			const status = (error as { statusCode?: number }).statusCode;
 
-			return status && GONE_STATUSES.includes(status) ? "gone" : "failed";
+			if (status && GONE_STATUSES.includes(status)) {
+				return "gone";
+			}
+
+			// Never the subscription: its address is a credential for that browser.
+			console.error("push send failed", status, (error as Error).message);
+
+			return "failed";
 		}
 	};
 }

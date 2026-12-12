@@ -39,6 +39,11 @@ function minutesOfDay(timeOfDay: string): number {
 	return (hours ?? 0) * 60 + (minutes ?? 0);
 }
 
+/** The learner's local calendar date (YYYY-MM-DD) in their timezone. */
+export function localDay(now: Date, timeZone: string): string {
+	return localClock(now, timeZone).day;
+}
+
 /** The learner's local date when a reminder is due now and not yet sent that day, otherwise null. */
 export function dueReminderDay(
 	now: Date,

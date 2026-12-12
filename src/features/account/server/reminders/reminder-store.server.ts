@@ -6,7 +6,10 @@ import {
 	userProfile,
 } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
-import { dueReminderDay } from "@/features/account/server/reminders/due-reminders";
+import {
+	dueReminderDay,
+	localDay,
+} from "@/features/account/server/reminders/due-reminders";
 import {
 	DEFAULT_REMINDER_TIME,
 	DEFAULT_TIME_ZONE,
@@ -68,6 +71,7 @@ function reminderStatement(
 
 	// A save never fires a reminder at once: if today's time has already come, today counts as sent, and the first message is the next occurrence.
 	const skipToday = dueReminderDay(now, { ...input, lastSentOn: null });
+	const today = localDay(now, input.timeZone);
 
 	return db
 		.insert(studyReminder)
@@ -76,8 +80,8 @@ function reminderStatement(
 			target: studyReminder.userId,
 			set: {
 				...settings,
-				// The same time and zone keep the day of the last send, so switching off and on cannot send twice in a day.
-				lastSentOn: sql`case when ${studyReminder.timeOfDay} = ${input.timeOfDay} and ${studyReminder.timeZone} = ${input.timeZone} and ${studyReminder.lastSentOn} is not null then ${studyReminder.lastSentOn} else ${skipToday} end`, // SQL. i18n-ignore
+				// A send that already happened today stays recorded for the same time and zone, so switching off and on cannot send twice in a day; an older day is stale.
+				lastSentOn: sql`case when ${studyReminder.timeOfDay} = ${input.timeOfDay} and ${studyReminder.timeZone} = ${input.timeZone} and ${studyReminder.lastSentOn} = ${today} then ${studyReminder.lastSentOn} else ${skipToday} end`, // SQL. i18n-ignore
 			},
 		});
 }

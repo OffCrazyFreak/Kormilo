@@ -60,7 +60,8 @@ export default function useReminderSettings() {
 		const result = await subscribeToPush(publicKey);
 
 		if (result.status === "denied") {
-			// The panel reads the permission again on render, so it shows the blocked notice.
+			// With the reminder already on there is no blocked notice, so the toast is the only answer to the tap.
+			toast.error(t("denied"));
 			await queryClient.invalidateQueries({ queryKey: SETTINGS_KEY });
 
 			return;

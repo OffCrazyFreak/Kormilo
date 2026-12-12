@@ -29,10 +29,11 @@ The notification text comes from `account.reminders.push` in each language's mes
 - iPhone and iPad deliver push only to an app added to the Home Screen (iOS 16.4 or later); in a browser tab the card says so.
 - Notification permission cannot be requested again once a browser blocked it; the card then asks the learner to unblock it in the browser settings.
 - The switch is account wide: turning it off on one device deletes the addresses of all devices, and turning it on in a second browser adds that browser.
-- A run sends at most 300 reminders; learners over that wait for the next half hour.
-- Signing out or deleting the account unsubscribes this browser (`src/lib/pwa/push-support.ts`), so the next person who uses it gets no reminder. The server row stays until the push service answers that the address is gone at the next send, which then turns the switch off. Signing in as another learner in the same browser moves a subscription to that learner.
+- A run sends at most 300 reminders and starts no new batch after 20 seconds; learners left over wait for the next half hour.
+- Signing out or deleting the account unsubscribes this browser (`src/lib/pwa/push-support.ts`), so the next person who uses it gets no reminder. The server row stays until the push service answers that the address is gone at the next send; the switch then stays on, and the card says the reminder is on for the account but not in this browser and offers "Uključi i ovdje". The same notice covers a second device and cleared site data. Signing in as another learner in the same browser moves a subscription to that learner.
 - A learner keeps at most 5 browsers (the oldest go first), and only addresses of the browser makers' push services (Google, Mozilla, Apple, Microsoft) are accepted.
-- When every address of a learner is refused for good, or none is left, the switch is turned off, so the card does not claim a reminder that cannot arrive. When the reminder is on for the account but this browser has no subscription (a second device, cleared site data), the card says so and offers "Uključi i ovdje".
+- A learner with no working address is marked as handled for the day, so the run does not try again; a send that fails for another reason is retried every half hour inside the three hour window and logged without the address.
+- The time field moves a typed time down to the half hour; the timezone is only refreshed when the learner saves, so it does not follow a trip until they open the card and save.
 - Netlify scheduled functions run only on the published production deploy, never on previews, and have a 30 second limit. Locally the job does not run: call the route with the token, or call `sendDueReminders` from a script.
 - The run is untested against a real push service and the real scheduler until the first production deploy. Check the function log in Netlify after it.
 

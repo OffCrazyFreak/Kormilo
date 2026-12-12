@@ -27,12 +27,12 @@ const PUSH_SERVICE_HOSTS = [
 ];
 
 function isPushServiceEndpoint(value: string): boolean {
-	const { protocol, hostname } = new URL(value);
+	const url = URL.parse(value);
 
 	return (
-		protocol === "https:" &&
+		url?.protocol === "https:" &&
 		PUSH_SERVICE_HOSTS.some(
-			(host) => hostname === host || hostname.endsWith(`.${host}`),
+			(host) => url.hostname === host || url.hostname.endsWith(`.${host}`),
 		)
 	);
 }

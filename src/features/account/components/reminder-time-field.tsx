@@ -1,4 +1,4 @@
-import { type ChangeEvent, useId } from "react";
+import { type ChangeEvent, useId, useState } from "react";
 import { useTranslations } from "use-intl";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,6 +11,13 @@ interface IReminderTimeFieldProps {
 	onChange: (timeOfDay: string) => void;
 }
 
+// The job runs every half hour, so a time between two runs is moved down to the half hour.
+function toHalfHour(value: string): string {
+	const [hours = "", minutes = ""] = value.split(":");
+
+	return `${hours}:${Number(minutes) >= 30 ? "30" : "00"}`;
+}
+
 export default function ReminderTimeField({
 	timeOfDay,
 	timeZone,
@@ -19,11 +26,14 @@ export default function ReminderTimeField({
 }: IReminderTimeFieldProps) {
 	const t = useTranslations("account.reminders");
 	const id = useId();
+	// What the learner is typing; null shows the saved time again, which also corrects a value that was not saved.
+	const [draft, setDraft] = useState<string | null>(null);
 
 	function handleChange(event: ChangeEvent<HTMLInputElement>) {
-		const value = event.target.value;
+		const value = toHalfHour(event.target.value);
 
-		// The job runs every half hour, so a time between two runs is not offered; an empty or odd value is ignored.
+		setDraft(event.target.value);
+
 		if (REMINDER_TIME_PATTERN.test(value)) {
 			onChange(value);
 		}
@@ -41,9 +51,10 @@ export default function ReminderTimeField({
 				id={id}
 				type="time"
 				step={1800}
-				defaultValue={timeOfDay}
+				value={draft ?? timeOfDay}
 				disabled={disabled}
 				onChange={handleChange}
+				onBlur={() => setDraft(null)}
 				className="mt-2 h-12 rounded-xl border-2 border-border bg-card text-[1rem] shadow-none md:text-[1rem] dark:bg-card"
 			/>
 			<p className="mt-2 text-[0.85rem] text-muted-foreground">

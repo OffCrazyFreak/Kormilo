@@ -31,16 +31,20 @@ function unsupportedBlocker(needsInstall: boolean): ReminderBlocker {
 	return needsInstall ? "needsInstall" : "unsupported";
 }
 
-// A learner who already has the reminder on keeps the switch, so they can turn it off after blocking notifications.
-function browserBlocker(
-	enabled: boolean,
-	browser: IBrowserPush,
-): ReminderBlocker | null {
+function offBlocker(browser: IBrowserPush): ReminderBlocker | null {
 	if (!browser.pushSupported) {
 		return unsupportedBlocker(browser.needsInstall);
 	}
 
-	return browser.blocked && !enabled ? "denied" : null;
+	return browser.blocked ? "denied" : null;
+}
+
+// A learner who already has the reminder on keeps the switch whatever this browser can do, so they can always turn it off.
+function browserBlocker(
+	enabled: boolean,
+	browser: IBrowserPush,
+): ReminderBlocker | null {
+	return enabled ? null : offBlocker(browser);
 }
 
 export function reminderBlocker(

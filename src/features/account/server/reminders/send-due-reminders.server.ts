@@ -14,6 +14,9 @@ import { LOCALES, type Locale } from "@/lib/i18n/locales";
 const MAX_PER_RUN = 300;
 const BATCH_SIZE = 25;
 
+// The scheduled function gives up after 30 seconds, so no new batch starts after this.
+const RUN_BUDGET_MS = 20_000;
+
 interface IReminderRunResult {
 	sent: number;
 	failed: number;
@@ -141,19 +144,11 @@ async function remindOne(
 
 	const outcome = summarize(attempts);
 
-	// A failed send leaves the day empty, so the next run tries again inside the catch-up window.
-	if (outcome === "sent") {
+	// Only a failed send is tried again inside the catch-up window; with no working address there is nothing to retry, and the card tells the learner to turn the reminder on in this browser again.
+	if (outcome !== "failed") {
 		await db
 			.update(studyReminder)
 			.set({ lastSentOn: reminder.day })
-			.where(eq(studyReminder.userId, reminder.userId));
-	}
-
-	// With no working address the switch would stay on and do nothing, so it goes off and the card tells the truth.
-	if (outcome === "dead" || outcome === "none") {
-		await db
-			.update(studyReminder)
-			.set({ enabled: false })
 			.where(eq(studyReminder.userId, reminder.userId));
 	}
 
@@ -168,8 +163,13 @@ export async function sendDueReminders(
 ): Promise<IReminderRunResult> {
 	const due = await findDueReminders(db, now);
 	const result: IReminderRunResult = { sent: 0, failed: 0 };
+	const deadline = Date.now() + RUN_BUDGET_MS;
 
-	for (let start = 0; start < due.length; start += BATCH_SIZE) {
+	for (
+		let start = 0;
+		start < due.length && Date.now() < deadline;
+		start += BATCH_SIZE
+	) {
 		const batch = due.slice(start, start + BATCH_SIZE);
 		const subscriptions = await readSubscriptions(
 			db,
