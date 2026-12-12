@@ -50,6 +50,11 @@ declare module "@tanstack/react-router" {
 		router: ReturnType<typeof getRouter>;
 	}
 
+	interface HistoryState {
+		/** When a term was picked in the search. The router ignores a visit to the address that is open already, unless its state differs. */
+		pickedAt?: number;
+	}
+
 	interface StaticDataRouteOption {
 		/** Full-screen app routes, such as the lesson reader, hide the app top bar and bottom tabs. */
 		immersive?: boolean;

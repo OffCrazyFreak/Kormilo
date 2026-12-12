@@ -1,4 +1,4 @@
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { BookA, XIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslations } from "use-intl";
@@ -8,7 +8,6 @@ import SearchTermItem from "@/components/custom/search/search-term-item";
 import {
 	CommandGroup,
 	CommandInput,
-	CommandItem,
 	CommandList,
 } from "@/components/ui/command";
 import {
@@ -120,7 +119,11 @@ export default function SearchDialog({
 										term={term}
 										onSelect={() =>
 											leave(
-												navigate({ to: "/ucenje/pojmovnik", hash: term.id }),
+												navigate({
+													to: "/ucenje/pojmovnik",
+													hash: term.id,
+													state: { pickedAt: Date.now() },
+												}),
 											)
 										}
 									/>
@@ -147,18 +150,17 @@ export default function SearchDialog({
 								))}
 							</CommandGroup>
 						)}
-
-						<CommandGroup>
-							<CommandItem
-								value="glossary"
-								onSelect={() => leave(navigate({ to: "/ucenje/pojmovnik" }))}
-								className="min-h-11 font-medium text-ocean dark:text-[#4cc2ff]"
-							>
-								<BookA className="size-5" aria-hidden="true" />
-								{t("allTerms")}
-							</CommandItem>
-						</CommandGroup>
 					</CommandList>
+
+					{/* Not a row of the list: cmdk would keep it selected while the first results come in and scroll down to it. */}
+					<Link
+						to="/ucenje/pojmovnik"
+						onClick={() => handleOpenChange(false)}
+						className="flex min-h-12 items-center gap-3 border-t px-4 text-sm font-medium text-ocean outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-inset dark:text-[#4cc2ff]"
+					>
+						<BookA className="size-5" aria-hidden="true" />
+						{t("allTerms")}
+					</Link>
 				</SearchCommand>
 			</DialogContent>
 		</Dialog>

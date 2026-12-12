@@ -34,11 +34,14 @@ export const Route = createFileRoute("/_app/ucenje/pojmovnik")({
 function GlossaryRoute() {
 	const hydrated = useHydrated();
 	const hash = useLocation({ select: (location) => location.hash });
-	const visit = useLocation({
-		select: (location) => location.state.__TSR_key ?? "",
+	const pickedAt = useLocation({
+		select: (location) => location.state.pickedAt,
 	});
 
 	return (
-		<GlossaryPage openedTerm={hydrated ? hash : undefined} visit={visit} />
+		<GlossaryPage
+			openedTerm={hydrated ? hash : undefined}
+			pickedAt={pickedAt}
+		/>
 	);
 }
