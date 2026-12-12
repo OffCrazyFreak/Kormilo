@@ -79,7 +79,10 @@ export default function SearchDialog({
 
 	return (
 		<Dialog open={open} onOpenChange={handleOpenChange}>
-			<DialogContent className="top-3 translate-y-0 gap-0 overflow-hidden rounded-2xl p-0 sm:top-[12vh] sm:max-w-xl">
+			<DialogContent
+				showCloseButton={false}
+				className="top-3 translate-y-0 gap-0 overflow-hidden rounded-2xl p-0 sm:top-[12vh] sm:max-w-xl"
+			>
 				<DialogTitle className="sr-only">{t("title")}</DialogTitle>
 				<DialogDescription className="sr-only">
 					{t("description")}

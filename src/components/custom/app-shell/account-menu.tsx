@@ -1,9 +1,11 @@
+import { useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import AccountAvatar from "@/components/custom/app-shell/account-avatar";
 import AccountMenuContent from "@/components/custom/app-shell/account-menu-content";
 import HeaderCircle, {
 	HEADER_CIRCLE_TAP_AREA,
 } from "@/components/custom/app-shell/header-circle";
+import ContactDialog from "@/components/custom/contact/contact-dialog";
 import GoogleIcon from "@/components/custom/icons/google-icon";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,13 +20,19 @@ import { cn } from "@/lib/utils";
 interface IAccountMenuProps {
 	/** Inside the app the languages live in this menu instead of their own button. */
 	withLanguages?: boolean;
+	/** Adds a support item that opens the contact dialog. */
+	withSupport?: boolean;
 }
 
 /** "Prijava" for an anonymous learner, a menu with Račun and Odjava once signed in; nothing while sign-in is off. */
 export default function AccountMenu({
 	withLanguages = false,
+	withSupport = false,
 }: IAccountMenuProps) {
 	const { googleSignIn, viewer } = useAuthStatus();
+	// The dialog lives here, not in the menu, because the menu content unmounts when it closes.
+	const [contactOpen, setContactOpen] = useState(false);
+	const triggerRef = useRef<HTMLButtonElement>(null);
 	const t = useTranslations("appShell.accountMenu");
 	const tCommon = useTranslations("common");
 
@@ -63,17 +71,35 @@ export default function AccountMenu({
 	const { user } = viewer;
 
 	return (
-		<DropdownMenu>
-			<DropdownMenuTrigger
-				aria-label={t("triggerLabel", { name: user.name })}
-				className={cn(HEADER_CIRCLE_TAP_AREA, NO_CAPTURE_CLASS)}
-			>
-				<HeaderCircle>
-					<AccountAvatar user={user} />
-				</HeaderCircle>
-			</DropdownMenuTrigger>
+		<>
+			<DropdownMenu>
+				<DropdownMenuTrigger
+					ref={triggerRef}
+					aria-label={t("triggerLabel", { name: user.name })}
+					className={cn(HEADER_CIRCLE_TAP_AREA, NO_CAPTURE_CLASS)}
+				>
+					<HeaderCircle>
+						<AccountAvatar user={user} />
+					</HeaderCircle>
+				</DropdownMenuTrigger>
 
-			<AccountMenuContent user={user} withLanguages={withLanguages} />
-		</DropdownMenu>
+				<AccountMenuContent
+					user={user}
+					withLanguages={withLanguages}
+					onSupport={withSupport ? () => setContactOpen(true) : undefined}
+				/>
+			</DropdownMenu>
+
+			{withSupport && (
+				<ContactDialog
+					open={contactOpen}
+					onOpenChange={setContactOpen}
+					onCloseAutoFocus={(event) => {
+						event.preventDefault();
+						triggerRef.current?.focus();
+					}}
+				/>
+			)}
+		</>
 	);
 }

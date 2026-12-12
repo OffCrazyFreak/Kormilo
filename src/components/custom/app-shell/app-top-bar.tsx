@@ -40,12 +40,11 @@ export default function AppTopBar({ onSearch }: IAppTopBarProps) {
 
 				<div className="flex items-center gap-1">
 					{onSearch && <SearchButton onClick={onSearch} />}
+					{!accountMenu && <LanguageMenu withSupport />}
 
 					<LevelChip />
 
-					{!accountMenu && <LanguageMenu />}
-
-					<AccountMenu withLanguages />
+					<AccountMenu withLanguages withSupport />
 				</div>
 			</div>
 		</header>
