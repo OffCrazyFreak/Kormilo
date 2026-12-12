@@ -55,7 +55,13 @@ export function deckStats(
 	boxes: Readonly<Record<string, ILeitnerEntry>>,
 	today: string,
 ): IDeckStats {
-	const stats = { total: cards.length, unknown: 0, due: 0, waiting: 0, fresh: 0 };
+	const stats = {
+		total: cards.length,
+		unknown: 0,
+		due: 0,
+		waiting: 0,
+		fresh: 0,
+	};
 
 	for (const card of cards) {
 		const entry = boxes[card.id];
