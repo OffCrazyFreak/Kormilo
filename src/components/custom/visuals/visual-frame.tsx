@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { useTranslations } from "use-intl";
+import { useIsFlatSurface } from "@/components/custom/surface/flat-surface";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import type { VisualProps } from "@/components/custom/visuals/shared/visual-props";
 import VisualErrorBoundary from "@/components/custom/visuals/visual-error-boundary";
@@ -18,7 +19,7 @@ interface IVisualFrameProps {
 }
 
 /**
- * Card around one interactive visual: same padding everywhere, a caption, and a calm fallback if it fails.
+ * The one container around an interactive visual, without its card inside a `FlatSurface`: same padding everywhere, a caption, and a calm fallback if it fails.
  * Visuals seed their state from props once, so the frame remounts when the id or props change.
  * Two questions can share the same props, so a consumer that swaps questions in place should also pass `key={question.id}`.
  */
@@ -30,6 +31,7 @@ export default function VisualFrame({
 	className,
 }: IVisualFrameProps) {
 	const t = useTranslations("visuals.shared.frame");
+	const flat = useIsFlatSurface();
 	const Visual = VISUALS[visual];
 	const shownProps = hideAnswer ? { ...props, hideAnswer: true } : props;
 	const instance = `${visual}:${JSON.stringify(shownProps ?? {})}`;
@@ -37,7 +39,9 @@ export default function VisualFrame({
 	return (
 		<figure
 			className={cn(
-				"min-w-0 rounded-[0.9rem] border border-ink/12 bg-white/85 p-3 text-ink shadow-[0_10px_30px_-18px_rgba(0,44,120,0.45)] dark:bg-card dark:shadow-none sm:p-4",
+				"min-w-0 text-ink",
+				!flat &&
+					"rounded-[0.9rem] border border-ink/12 bg-white/85 p-3 shadow-[0_10px_30px_-18px_rgba(0,44,120,0.45)] dark:bg-card dark:shadow-none sm:p-4",
 				className,
 			)}
 		>

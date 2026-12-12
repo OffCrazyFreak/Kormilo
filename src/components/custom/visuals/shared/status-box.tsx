@@ -6,13 +6,13 @@ interface IStatusBoxProps extends HTMLAttributes<HTMLElement> {
 	as?: "div" | "p" | "dl" | "details";
 }
 
-/** The tinted box under a visual that says what the learner is looking at. */
+/** The note under a visual that says what the learner is looking at: plain text under a hairline, because the frame is already the container. */
 export default function StatusBox({
 	as: Tag = "div",
 	className,
 	...props
 }: IStatusBoxProps) {
 	return (
-		<Tag className={cn("rounded-2xl bg-tint p-3", className)} {...props} />
+		<Tag className={cn("border-t border-ink/12 pt-3", className)} {...props} />
 	);
 }
