@@ -6,6 +6,7 @@ import LevelForm from "@/components/custom/app-shell/level-form";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import DeleteAccountDialog from "@/features/account/components/delete-account-dialog";
+import ReminderForm from "@/features/account/components/reminder-form";
 import useDeleteAccount from "@/features/account/hooks/use-delete-account";
 import type { IViewer } from "@/lib/auth/auth-status-context";
 import useSignOut from "@/lib/auth/use-sign-out";
@@ -76,6 +77,17 @@ export default function AccountPage({ viewer }: IAccountPageProps) {
 							{t("identity.description")}
 						</p>
 					</section>
+
+					{section(
+						"podsjetnik",
+						t("reminders.title"),
+						<>
+							<p className="mt-1 text-[0.95rem] leading-relaxed text-muted-foreground">
+								{t("reminders.description")}
+							</p>
+							<ReminderForm />
+						</>,
+					)}
 
 					{section(
 						"odjava",
