@@ -36,7 +36,7 @@ Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-eve
 | Language prefixes and exam ids in PostHog's own reports | Path cleaning rules in the project: `^/(en\|de\|it)(/\|$)` to `/`, UUIDs to `<id>` |
 | Hiding names and emails from click capture | Manual: add `NO_CAPTURE_CLASS` (`ph-no-capture`) to any element that shows them; PostHog then skips clicks on it and its text |
 | Project settings (cookieless on, replay, console logs and surveys off, dead clicks on, time zone Europe/Zagreb) | Set once in PostHog, through the PostHog MCP or Settings |
-| Proxy `e.kormilo.eu` | Not set up yet, see Limits |
+| Proxy `e.kormilo.eu` | PostHog managed reverse proxy (free, DNS only CNAME on Cloudflare); browsers send events through it, server events go straight to `eu.i.posthog.com` |
 
 ## Key files
 
@@ -68,7 +68,8 @@ No environment variables. The project token (`phc_...`) is public by design: it 
 
 ## Limits
 
-- No managed proxy yet: visitors with ad blockers that block `eu.i.posthog.com` are not counted. Creating `e.kormilo.eu` needs the PostHog MCP to be authorized with the `organization:write` scope, then a CNAME on Cloudflare (DNS only), then `POSTHOG_INGEST_HOST` switched once `proxy-get` says `valid`.
+- If the proxy record stops being `valid` in PostHog (Settings, Proxy), browser events stop arriving; check `proxy-get` first. Most visitors with ad blockers are counted through `e.kormilo.eu`; a filter list can still block the proxy paths.
+- After a change to the proxy, check in PostHog that unique visitors and countries still look right and that `e.kormilo.eu/static/*` returns no 4xx, because the cookieless hash uses the visitor IP.
 - Do Not Track is not honoured; the switch and Global Privacy Control are. The server events cannot see the switch (it lives in the browser), so they follow only Global Privacy Control, which the privacy page's "we also count nothing" line covers.
 - Cookieless counting cannot follow anyone across days, so retention charts count a returning learner as new each day.
 - No identity: funnels work within a day and per event, not per person across devices.
