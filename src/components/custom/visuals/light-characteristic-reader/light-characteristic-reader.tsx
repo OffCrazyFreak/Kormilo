@@ -174,8 +174,10 @@ export default function LightCharacteristicReader({
 							<li
 								key={part.id}
 								className={cn(
-									"flex gap-3 rounded-xl p-3",
-									part.known ? "bg-tint" : "bg-[#e0322b]/10",
+									"flex gap-3 py-2",
+									part.known
+										? "border-t border-ink/12"
+										: "border-l-4 border-[#e0322b] pl-3",
 								)}
 							>
 								<code className="shrink-0 self-start border-0 bg-paper px-2 py-0.5 font-mono text-[0.85rem] font-semibold">
@@ -187,7 +189,7 @@ export default function LightCharacteristicReader({
 							</li>
 						))}
 					{light.colors.length > 1 && light.rhythm !== "alternating" && (
-						<li className="rounded-xl bg-[#ffe89a]/50 p-3 text-[0.88rem] leading-snug dark:bg-amber-400/15 dark:text-amber-200">
+						<li className="border-l-4 border-[#ffb43c] pl-3 text-[0.88rem] leading-snug dark:text-amber-200">
 							{t("multiColorNote")}
 						</li>
 					)}

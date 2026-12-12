@@ -31,7 +31,7 @@ export default function SignalRow({
 	const t = useTranslations("visuals.sound-signal-player");
 
 	return (
-		<div className="flex items-start gap-3 rounded-2xl border border-ink/10 bg-paper p-3">
+		<div className="flex items-start gap-3 border-t border-ink/12 pt-3">
 			<button
 				type="button"
 				onClick={playing ? onStop : onPlay}

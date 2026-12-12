@@ -32,7 +32,7 @@ export default function ScenarioFeedback({
 							: t("feedback.incorrect", { answer: level.name })}
 					</p>
 					<p>{t(`scenarios.${scenarioId}.reason`)}</p>
-					<p className="rounded-xl bg-tint px-3 py-2 text-[0.84rem]">
+					<p className="border-l-4 border-[#00aef3] pl-3 text-[0.84rem]">
 						{t("feedback.opening", {
 							opening: level.opening,
 							channel: level.channel,

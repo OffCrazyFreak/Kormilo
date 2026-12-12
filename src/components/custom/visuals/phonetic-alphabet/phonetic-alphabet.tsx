@@ -41,7 +41,7 @@ export default function PhoneticAlphabet({
 
 	if (hideAnswer) {
 		return (
-			<div className="rounded-2xl bg-tint px-4 py-3 text-ink">
+			<div className="border-l-4 border-[#00aef3] pl-3 text-ink">
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
 					{t("spellTitle")}
 				</p>

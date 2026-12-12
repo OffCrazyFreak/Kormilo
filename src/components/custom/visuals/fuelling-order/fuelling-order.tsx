@@ -68,11 +68,14 @@ export default function FuellingOrder({
 		<div className="space-y-4">
 			<FuellingBoard placed={placed} />
 
-			<ol className="grid list-none gap-2 p-0" aria-label={t("placedLabel")}>
+			<ol
+				className="list-none divide-y divide-ink/12 p-0"
+				aria-label={t("placedLabel")}
+			>
 				{FUELLING_STEPS.slice(0, placed).map((step, index) => (
 					<li
 						key={step}
-						className="flex gap-2 rounded-2xl bg-tint px-3 py-2 text-[0.92rem] leading-snug"
+						className="flex gap-2 py-2 text-[0.92rem] leading-snug"
 					>
 						<span className="min-w-7 shrink-0 whitespace-nowrap font-mono font-semibold text-ocean">
 							{index + 1}.
@@ -84,7 +87,7 @@ export default function FuellingOrder({
 
 			<div aria-live="polite">
 				{miss && wrongStep && (
-					<p className="rounded-2xl border border-[#e0322b]/40 bg-[#e0322b]/8 p-3 text-[0.9rem] leading-relaxed">
+					<p className="border-l-4 border-[#e0322b] pl-3 text-[0.9rem] leading-relaxed">
 						{t.rich("miss", {
 							number: placed + 1,
 							step: t(`steps.${wrongStep}.text`),

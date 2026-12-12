@@ -109,7 +109,7 @@ export default function PanPanScenarios({
 			<ScenarioFeedback scenarioId={currentId} picked={picked} />
 
 			{picked !== null && lastOne && (
-				<p className="rounded-xl bg-tint px-3 py-2 font-serif text-[1.02rem]">
+				<p className="border-l-4 border-[#00aef3] pl-3 font-serif text-[1.02rem]">
 					{t("finished", score)}
 				</p>
 			)}
