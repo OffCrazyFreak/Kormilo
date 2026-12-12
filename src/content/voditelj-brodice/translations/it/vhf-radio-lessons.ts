@@ -180,20 +180,20 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Il VHF marittimo funziona nella banda **da 156 a 174 MHz**. I canali sono numerati **da 1 a 28** e **da 60 a 88**. Il canale **70** non è per la voce, serve per la chiamata digitale (DSC).\n\n**Il canale 16 (156,8 MHz)** è il canale internazionale per **soccorso, sicurezza e chiamata**. Le stazioni costiere (obalne postaje) lo ascoltano senza interruzione.",
+					"Il VHF marittimo funziona nella banda **da 156 a 174 MHz**. I canali sono numerati **da 1 a 26** e **da 60 a 88** (i canali 27 e 28 sono stati eliminati nel 2019, ma i manuali più vecchi li citano ancora). Il canale **70** non è per la voce, serve per la chiamata digitale (DSC).\n\n**Il canale 16 (156,8 MHz)** è il canale internazionale per **soccorso, sicurezza e chiamata**. Le stazioni costiere (obalne postaje) lo ascoltano senza interruzione.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Simplex e duplex:**\n\n- **Simplex**: trasmissione e ricezione sulla stessa frequenza. Parla una parte, poi l'altra. Il collegamento nave-nave è sempre simplex.\n- **Duplex**: due frequenze, quindi parli come al telefono. Serve per il collegamento con una stazione costiera, per esempio il canale 23 Split radio (157,150 / 161,750 MHz).\n\nSecondo l'Appendice 18 ITU i canali duplex sono da 1 a 5, 7, da 18 a 28 (i canali 27 e 28 hanno dal 2019 anche le versioni simplex 1027 e 1028 per la voce), da 60 a 66 e da 78 a 86; i canali 6, da 8 a 17, da 67 a 77, 87 e 88 sono simplex.",
+					"**Simplex e duplex:**\n\n- **Simplex**: trasmissione e ricezione sulla stessa frequenza. Parla una parte, poi l'altra. Il collegamento nave-nave è sempre simplex.\n- **Duplex**: due frequenze, quindi parli come al telefono. Serve per il collegamento con una stazione costiera, per esempio il canale 23 Split radio (157,150 / 161,750 MHz).\n\nSecondo l'Appendice 18 ITU i canali duplex sono da 1 a 5, 7, da 18 a 26 (nel 2019 i canali 27 e 28 sono stati sostituiti dai canali simplex 1027 e 1028), da 60 a 66 e da 78 a 86; i canali 6, da 8 a 17, da 67 a 77, 87 e 88 sono simplex.",
 			},
 			{
 				type: "visual",
 				level: "B",
 				visual: "vhf-channels",
 				caption:
-					"Barra dei canali: la banda, il vuoto da 29 a 59, i canali 16 e 70, duplex e simplex.",
+					"Barra dei canali: la banda, il vuoto da 27 a 59, i canali 16 e 70, duplex e simplex.",
 			},
 			{
 				type: "table",
@@ -262,7 +262,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"L'Appendice 18 ITU ha 57 numeri di canale (da 1 a 28 e da 60 a 88). Senza il canale 70 (solo DSC) i canali per la voce sono 56, senza i canali di guardia 75 e 76 sono 55, e senza tutti e tre sono 54. Per questo il numero totale dei canali si può contare come 57, 56, 55 o 54. Per l'esame è importante conoscere le fasce da 1 a 28 e da 60 a 88 e sapere che il canale 70 non è per la voce.",
+					"L'Appendice 18 ITU ha 55 numeri di canale (da 1 a 26 e da 60 a 88). Senza il canale 70 (solo DSC) i canali per la voce sono 54, senza i canali di guardia 75 e 76 sono 53, e senza tutti e tre sono 52. Per questo il numero totale dei canali si può contare come 55, 54, 53 o 52. I manuali e i materiali d'esame più vecchi riportano ancora da 1 a 28 (57, 56, 55 o 54 canali). Per l'esame è importante conoscere le fasce da 1 a 26 e da 60 a 88 e sapere che il canale 70 non è per la voce.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-010" },
 			{ type: "check", level: "B", questionId: "vhf-radio-012" },
@@ -365,7 +365,7 @@ const lessons: ILesson[] = [
 				items: [
 					"Compita sempre con l'alfabeto internazionale, mai con parole inventate (Havana, Roma).",
 					"L'isola di Vis: Victor, India, Sierra.",
-					"La tabella non ha le lettere Č, Ć, Đ, Š e Ž: compita la lettera di base (per la Š dici Sierra) e, se serve, di' che ha il segno diacritico.",
+					"La tabella non ha le lettere Č, Ć, Đ, Š e Ž: compita la lettera di base (per la Š dici Sierra) e, se serve, di' che ha il segno diacritico. È una nostra convenzione per imparare, non una regola: la tabella ITU ha solo 26 lettere.",
 					"Pronuncia le cifre con la loro parola in codice, piano e in modo chiaro.",
 				],
 			},

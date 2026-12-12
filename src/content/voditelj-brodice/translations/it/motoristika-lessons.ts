@@ -593,7 +593,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Per le barche vale: il regolamento sulle imbarcazioni (Pravilnik o brodicama, NN 13/20, da 4.1.15 a 4.1.18) vieta di scaricare in mare olio, acque reflue sanitarie e rifiuti a qualsiasi distanza. L'Allegato V di MARPOL (il Mar Mediterraneo è un'area speciale) consente solo rifiuti alimentari triturati a 12 NM o più.",
+					"Per le barche vale: il regolamento sulle imbarcazioni (Pravilnik o brodicama, NN 13/20, 4.1.15, 4.1.16 e 4.1.18) vieta di scaricare in mare olio, acque reflue sanitarie e rifiuti a qualsiasi distanza. L'Allegato V di MARPOL (il Mar Mediterraneo è un'area speciale) consente solo rifiuti alimentari triturati a 12 NM o più.",
 			},
 			{ type: "check", level: "B", questionId: "motoristika-033" },
 			{ type: "check", level: "B", questionId: "motoristika-035" },

@@ -174,20 +174,20 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Pomorski VHF radi u području od **156 do 174 MHz**. Kanali su označeni brojevima od **1 do 28** i od **60 do 88**. Kanal **70** nije za govor, on služi za digitalno pozivanje (DSC).\n\n**Kanal 16 (156,8 MHz)** je međunarodni kanal za **pogibelj, sigurnost i pozivanje**. Obalne postaje ga slušaju neprekidno.",
+					"Pomorski VHF radi u području od **156 do 174 MHz**. Kanali su označeni brojevima od **1 do 26** i od **60 do 88** (kanale 27 i 28 ukinuli su 2019. godine, ali stariji priručnici ih još navode). Kanal **70** nije za govor, on služi za digitalno pozivanje (DSC).\n\n**Kanal 16 (156,8 MHz)** je međunarodni kanal za **pogibelj, sigurnost i pozivanje**. Obalne postaje ga slušaju neprekidno.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Simpleks i dupleks:**\n\n- **Simpleks**: slanje i prijem na istoj frekvenciji. Govori jedan pa drugi. Veza brod-brod je uvijek simpleks.\n- **Dupleks**: dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, npr. kanal 23 Split radio (157,150 / 161,750 MHz).\n\nPo ITU Dodatku 18 dupleks su kanali 1 do 5, 7, 18 do 28 (kanali 27 i 28 imaju od 2019. godine i simpleks inačice 1027 i 1028 za govor), 60 do 66 i 78 do 86; kanali 6, 8 do 17, 67 do 77, 87 i 88 su simpleks.",
+					"**Simpleks i dupleks:**\n\n- **Simpleks**: slanje i prijem na istoj frekvenciji. Govori jedan pa drugi. Veza brod-brod je uvijek simpleks.\n- **Dupleks**: dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, npr. kanal 23 Split radio (157,150 / 161,750 MHz).\n\nPo ITU Dodatku 18 dupleks su kanali 1 do 5, 7, 18 do 26 (kanale 27 i 28 zamijenili su 2019. godine simpleks kanali 1027 i 1028), 60 do 66 i 78 do 86; kanali 6, 8 do 17, 67 do 77, 87 i 88 su simpleks.",
 			},
 			{
 				type: "visual",
 				level: "B",
 				visual: "vhf-channels",
 				caption:
-					"Traka kanala: raspon, praznina od 29 do 59, kanali 16 i 70, dupleks i simpleks.",
+					"Traka kanala: raspon, praznina od 27 do 59, kanali 16 i 70, dupleks i simpleks.",
 			},
 			{
 				type: "table",
@@ -236,7 +236,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"ITU Dodatak 18 ima 57 brojeva kanala (1 do 28 i 60 do 88). Bez kanala 70 (samo DSC) je 56 govornih kanala, bez zaštitnih kanala 75 i 76 je 55, a bez sva tri 54. Zato se ukupan broj kanala može brojati kao 57, 56, 55 ili 54. Za ispit je važno znati raspone 1 do 28 i 60 do 88 i da kanal 70 nije za govor.",
+					"ITU Dodatak 18 ima 55 brojeva kanala (1 do 26 i 60 do 88). Bez kanala 70 (samo DSC) je 54 govorna kanala, bez zaštitnih kanala 75 i 76 je 53, a bez sva tri 52. Zato se ukupan broj kanala može brojati kao 55, 54, 53 ili 52. Stariji priručnici i ispitni materijali još navode 1 do 28 (57, 56, 55 ili 54 kanala). Za ispit je važno znati raspone 1 do 26 i 60 do 88 i da kanal 70 nije za govor.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-010" },
 			{ type: "check", level: "B", questionId: "vhf-radio-012" },
@@ -339,7 +339,7 @@ const lessons: ILesson[] = [
 				items: [
 					"Sriči uvijek po međunarodnoj tablici, nikad izmišljenim riječima (Havana, Roma).",
 					"Otok Vis: Victor, India, Sierra.",
-					"Tablica nema slova Č, Ć, Đ, Š i Ž: sriči osnovno slovo (za Š kažeš Sierra) i po potrebi reci da ima kvačicu.",
+					"Tablica nema slova Č, Ć, Đ, Š i Ž: sriči osnovno slovo (za Š kažeš Sierra) i po potrebi reci da ima kvačicu. To je naš dogovor za učenje, a ne propis: ITU tablica ima samo 26 slova.",
 					"Brojke izgovori kodnom riječi, polako i jasno.",
 				],
 			},

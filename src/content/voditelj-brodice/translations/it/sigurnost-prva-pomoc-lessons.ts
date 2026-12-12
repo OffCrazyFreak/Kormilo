@@ -298,7 +298,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**SAR** (Search and Rescue, traganje i spašavanje) è il servizio di ricerca e soccorso in mare. In Croazia è organizzato così:\n\n- **Stato maggiore** (stožer) del servizio con sede a Zagreb (Zagabria);\n- **MRCC Rijeka**, la centrale nazionale che dirige e coordina tutte le operazioni;\n- **centrali secondarie**: otto capitanerie di porto (lučke kapetanije: Pula (Pola), Rijeka (Fiume), Senj (Segna), Zadar (Zara), Šibenik (Sebenico), Split (Spalato), Ploče, Dubrovnik (Ragusa));\n- **unità costiere di osservazione**: sedi distaccate (ispostave) delle capitanerie;\n- **unità** di soccorso: marittime, aeree e terrestri.",
+					"**SAR** (Search and Rescue, traganje i spašavanje) è il servizio di ricerca e soccorso in mare. In Croazia è organizzato così:\n\n- **MRCC Rijeka**, la centrale nazionale che dirige e coordina tutte le operazioni;\n- **centrali secondarie**: otto capitanerie di porto (lučke kapetanije: Pula (Pola), Rijeka (Fiume), Senj (Segna), Zadar (Zara), Šibenik (Sebenico), Split (Spalato), Ploče, Dubrovnik (Ragusa));\n- **unità costiere di osservazione**: sedi distaccate (ispostave) delle capitanerie;\n- **unità** di soccorso: marittime, aeree e terrestri.",
 			},
 			{
 				type: "remember",

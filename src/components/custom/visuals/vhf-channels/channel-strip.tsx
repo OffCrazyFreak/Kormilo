@@ -33,7 +33,7 @@ function Rows({
 	);
 }
 
-/** The labelled strip: channels 1 to 28, the empty stretch, channels 60 to 88. */
+/** The labelled strip: channels 1 to 26, the empty stretch, channels 60 to 88. */
 export default function ChannelStrip({
 	selected,
 	onSelect,

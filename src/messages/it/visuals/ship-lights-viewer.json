@@ -74,7 +74,7 @@
 		},
 		"sailing-under-20m": {
 			"name": "Barca a vela con le vele",
-			"note": "Fanali laterali e fanale di poppa. Fino a 20 m possono stare in un unico fanale tricolore in cima all'albero."
+			"note": "Fanali laterali e fanale di poppa. Su una barca a vela lunga meno di 20 m possono stare in un unico fanale tricolore in cima all'albero."
 		},
 		"motor-sailing": {
 			"name": "Barca a vela con vele e motore",
