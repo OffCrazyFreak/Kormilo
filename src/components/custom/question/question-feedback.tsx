@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, CircleCheck, CircleX } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslations } from "use-intl";
+import { useIsFlatSurface } from "@/components/custom/surface/flat-surface";
 import type { IQuestion } from "@/content/types";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +23,7 @@ export default function QuestionFeedback({
 }: IQuestionFeedbackProps) {
 	const panelRef = useRef<HTMLDivElement>(null);
 	const t = useTranslations("question");
+	const flat = useIsFlatSurface();
 
 	// Screen reader and keyboard users land on the result right after checking.
 	useEffect(() => {
@@ -35,7 +37,8 @@ export default function QuestionFeedback({
 			ref={panelRef}
 			tabIndex={-1}
 			className={cn(
-				"motion-rise-in rounded-2xl border-l-4 bg-card p-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60",
+				"motion-rise-in border-l-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60",
+				flat ? "py-1 pl-4" : "rounded-2xl bg-card p-4",
 				correct === null
 					? "border-border"
 					: correct
