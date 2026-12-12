@@ -8,6 +8,18 @@ export const BADGE_IDS = [
 	"svi-predmeti-80",
 	"prvi-polozen-ispit",
 	"sve-lekcije",
+	"prvi-put-tocno",
+	"ispravljene-greske",
+	"kutija-3",
+	"gotovo-bez-greske",
+	"dva-polozena-ispita",
+	"ispit-polozen",
+	"majstor-osnove-plovidbe",
+	"majstor-pomorska-plovidba",
+	"majstor-motoristika",
+	"majstor-pomorstvo-propisi-meteorologija",
+	"majstor-manevriranje-sigurnost-prva-pomoc",
+	"majstor-radiotelefonija",
 ] as const;
 
 export type BadgeId = (typeof BADGE_IDS)[number];

@@ -1,16 +1,19 @@
 import { useTranslations } from "use-intl";
-import type { BADGES } from "@/features/progress/constants/badges";
+import type { Badge } from "@/features/progress/constants/badges";
+import { badgeText } from "@/features/progress/utils/badge-text";
+import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import { cn } from "@/lib/utils";
 
 interface IBadgeMedalProps {
-	badge: (typeof BADGES)[number];
+	badge: Badge;
 	earnedAt: number | undefined;
 }
 
 export default function BadgeMedal({ badge, earnedAt }: IBadgeMedalProps) {
 	const t = useTranslations("progress");
+	const course = useCourse();
 	const locale = useAppLocale();
 	const earned = earnedAt !== undefined;
 	const Icon = badge.icon;
@@ -37,10 +40,10 @@ export default function BadgeMedal({ badge, earnedAt }: IBadgeMedalProps) {
 
 			<span className="min-w-0">
 				<span className="block font-semibold leading-snug">
-					{t(`badges.${badge.id}.title`)}
+					{badgeText(t, course, badge, "title")}
 				</span>
 				<span className="mt-1 block text-[0.85rem] leading-snug text-muted-foreground">
-					{t(`badges.${badge.id}.description`)}
+					{badgeText(t, course, badge, "description")}
 				</span>
 				<span className="mt-2 block text-[0.78rem] text-muted-foreground">
 					{earned

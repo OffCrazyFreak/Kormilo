@@ -2,28 +2,33 @@ import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
+import type { ICourse } from "@/content/course-types";
 import {
+	BADGES,
 	type BadgeId,
 	newlyEarnedBadges,
 } from "@/features/progress/constants/badges";
+import {
+	type BadgeTranslator,
+	badgeText,
+} from "@/features/progress/utils/badge-text";
 import { lastActivityAt } from "@/features/progress/utils/last-activity";
 import useCourse from "@/lib/content/course-context";
 import { awardBadges } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 
-type BadgeTranslator = ReturnType<typeof useTranslations<"progress">>;
-
 function announce(
 	t: BadgeTranslator,
+	course: ICourse,
 	ids: readonly BadgeId[],
 	openBadges: () => void,
 ) {
-	const [only] = ids;
+	const only = BADGES.find((badge) => badge.id === ids[0]);
 
 	// One notice however many badges arrive at once, such as the first run for a learner who earned several before badges were awarded everywhere.
 	const message =
 		ids.length === 1 && only
-			? t("toast.single", { name: t(`badges.${only}.title`) })
+			? t("toast.single", { name: badgeText(t, course, only, "title") })
 			: t("toast.several", { count: ids.length });
 
 	toast(message, {
@@ -65,6 +70,8 @@ export default function useBadgeAwards() {
 
 		update((current) => awardBadges(current, earned, Math.min(earnedAt, now)));
 
-		announce(translate.current, earned, () => navigate({ to: "/napredak" }));
+		announce(translate.current, course, earned, () =>
+			navigate({ to: "/napredak" }),
+		);
 	}, [ready, progress, level, update, course, navigate]);
 }

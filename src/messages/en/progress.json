@@ -88,6 +88,34 @@
 		"sve-lekcije": {
 			"title": "All lessons",
 			"description": "All lessons for your category are done."
+		},
+		"prvi-put-tocno": {
+			"title": "First try",
+			"description": "You got 25 questions right on the first try."
+		},
+		"ispravljene-greske": {
+			"title": "Mistakes fixed",
+			"description": "20 questions you once got wrong are now right."
+		},
+		"kutija-3": {
+			"title": "Well rehearsed",
+			"description": "30 questions or cards were answered right again after a break of at least two days."
+		},
+		"gotovo-bez-greske": {
+			"title": "Almost no mistakes",
+			"description": "A mock exam is passed with at least 90% correct."
+		},
+		"dva-polozena-ispita": {
+			"title": "Two exams passed",
+			"description": "Two mock exams are passed."
+		},
+		"ispit-polozen": {
+			"title": "Real exam passed",
+			"description": "The real exam is marked as passed."
+		},
+		"subjectMaster": {
+			"title": "Master: {subject}",
+			"description": "In {subject} you have at least 85% of your last 20 answers right, with at least 15 different questions answered."
 		}
 	}
 }

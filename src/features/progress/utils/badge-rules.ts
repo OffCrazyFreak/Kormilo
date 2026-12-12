@@ -98,14 +98,6 @@ export function everySubjectAt80({
 	return badgeProgress(reached.length, Math.max(groups.length, 1));
 }
 
-export function passedMockExam({ progress }: IBadgeContext): IBadgeProgress {
-	const passed = progress.examSessions.some(
-		(session) => session.finishedAt !== null && session.passed === true,
-	);
-
-	return badgeProgress(passed ? 1 : 0, 1);
-}
-
 // A run lives inside one practice set and counts each question once, so repeating the same few questions in new sets cannot build it.
 function byTime(first: IAttempt, second: IAttempt) {
 	return first.answeredAt - second.answeredAt;
