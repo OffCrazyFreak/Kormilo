@@ -30,6 +30,7 @@ import {
 	finishedExamSessions,
 } from "@/lib/progress/exam-session-selectors";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
+import type { IExamSession } from "@/lib/progress/progress-schema";
 import useProgress from "@/lib/progress/use-progress";
 import randomId from "@/lib/random-id";
 
@@ -109,10 +110,8 @@ export default function ExamStartPage() {
 		const seed = randomSeed();
 		const startedAt = Date.now();
 
-		// The reducer below may run twice in development, so the expired exam is reported here, once.
-		if (running && isExpired(running, startedAt)) {
-			trackExamSubmitted(course, running, running.endsAt ?? startedAt);
-		}
+		// Another tab may have submitted the expired exam already, so it is reported only when this update does it.
+		const submitted: IExamSession[] = [];
 
 		update((current) => {
 			const previous = activeExamSession(current);
@@ -122,6 +121,12 @@ export default function ExamStartPage() {
 						makeId: randomId,
 					})
 				: current;
+
+			submitted.length = 0;
+
+			if (previous && settled !== current) {
+				submitted.push(previous);
+			}
 
 			return startExamSession(settled, {
 				id,
@@ -134,6 +139,10 @@ export default function ExamStartPage() {
 				endsAt: examEndsAt(startedAt, timerMinutes(course, level, timer)),
 			});
 		});
+
+		for (const session of submitted) {
+			trackExamSubmitted(course, session, session.endsAt ?? startedAt);
+		}
 
 		track("exam_started", { level });
 		void navigate({ to: "/ispit/$sessionId", params: { sessionId: id } });
