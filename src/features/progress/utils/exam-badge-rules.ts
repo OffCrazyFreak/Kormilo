@@ -3,6 +3,7 @@ import {
 	type IBadgeContext,
 	type IBadgeProgress,
 } from "@/features/progress/utils/badge-types";
+import { totalQuestions } from "@/lib/progress/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 
 const NEAR_PERFECT_PERCENT = 90;
@@ -29,14 +30,14 @@ export function passedTwoMockExams({ progress }: IBadgeContext) {
 	);
 }
 
-// Only a passed exam counts, because 90 % overall can still hide one failed subject.
+// Only a passed exam counts, because 90 % overall can still hide one failed subject; the saved total skips questions removed since, like the score does.
 export function nearlyPerfectExam({ progress }: IBadgeContext) {
 	const best = Math.max(
 		0,
 		...passedSessions(progress.examSessions).map((session) =>
-			session.score === null || session.questionIds.length === 0
+			session.score === null || totalQuestions(session) === 0
 				? 0
-				: Math.floor((session.score / session.questionIds.length) * 100 + 1e-9),
+				: Math.floor((session.score / totalQuestions(session)) * 100 + 1e-9),
 		),
 	);
 

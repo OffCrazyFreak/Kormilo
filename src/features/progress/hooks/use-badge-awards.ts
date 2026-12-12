@@ -13,10 +13,12 @@ import {
 	badgeText,
 } from "@/features/progress/utils/badge-text";
 import { createBadgeContext } from "@/features/progress/utils/badge-types";
-import { lastActivityAt } from "@/features/progress/utils/last-activity";
+import {
+	hasBadgeInputs,
+	lastActivityAt,
+} from "@/features/progress/utils/last-activity";
 import useCourse from "@/lib/content/course-context";
 import { awardBadges } from "@/lib/progress/progress-actions";
-import { hasAnyProgress } from "@/lib/progress/progress-schema";
 import useProgress from "@/lib/progress/use-progress";
 
 const NOTICE_DURATION_MS = 8000;
@@ -63,8 +65,8 @@ export default function useBadgeAwards() {
 	const checked = useRef(false);
 
 	useEffect(() => {
-		// Hydration can show the empty store for a render, which must not count as the first check.
-		if (!ready || !hasAnyProgress(progress)) {
+		// Hydration can show the empty store for a render, which must not count as the first check; a store holding only the passed mark can still earn a badge.
+		if (!ready || !hasBadgeInputs(progress)) {
 			return;
 		}
 

@@ -18,6 +18,8 @@ const attemptSchema = z.object({
 const leitnerEntrySchema = z.object({
 	box: z.union([z.literal(1), z.literal(2), z.literal(3)]),
 	reviewedOn: studyDaySchema,
+	/** When the item was last answered; boxes saved before it parse without it. */
+	reviewedAt: z.number().optional().catch(undefined),
 });
 
 const examSubjectResultSchema = z.object({
