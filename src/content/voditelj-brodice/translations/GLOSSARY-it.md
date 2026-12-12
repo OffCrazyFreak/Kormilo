@@ -304,7 +304,6 @@ Three findings that change the master's assumptions:
 | valjak | cilindro | yes | high | C-IT Regola 28 "segnale a cilindro" |
 | dvostruki stožac spojen bazama | segnale biconico | yes | high | C-IT Regola 24a v, 27b ii "biconico" |
 | dva stošca spojena vrhovima (ribolov) | due coni sovrapposti con i vertici uniti | yes | high | C-IT Regola 26b i |
-| košara (ribar do 20 m) | cesto (unità di meno di 20 m) | no | high | C-IT Regola 26b i "può mostrare un cesto" |
 
 ---
 

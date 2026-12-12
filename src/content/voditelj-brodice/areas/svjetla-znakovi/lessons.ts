@@ -402,7 +402,7 @@ const lessons: ILesson[] = [
 						"kugla, dvostruki stožac spojen bazama, kugla",
 					],
 					["Ograničeno gazom", "valjak"],
-					["Ribolov", "dva stošca spojena vrhovima; ispod 20 m smije košara"],
+					["Ribolov", "dva stošca spojena vrhovima"],
 					["Jedrilica na motor", "stožac vrhom prema dolje"],
 					[
 						"Tegljenje, tegalj dulji od 200 m",

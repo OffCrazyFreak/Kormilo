@@ -889,7 +889,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Das Fahrzeug liegt vor Anker", correct: false },
 		],
 		explanation:
-			"Zwei Kegel (stošci), Spitze an Spitze (die Form eines Stundenglases, pješčani sat), sind das Zeichen für Fischerei. Ein Fahrzeug unter 20 m darf stattdessen einen Korb zeigen.",
+			"Zwei Kegel (stošci), Spitze an Spitze (die Form eines Stundenglases, pješčani sat), sind das Zeichen für Fischerei.",
 		ruleRef: "KVR (COLREG), Regel 26",
 		difficulty: 2,
 		source: "original",
