@@ -56,10 +56,10 @@ export default function Header() {
 						<Link
 							key={n.to}
 							to={n.to}
-							className="group relative text-sm font-medium text-ink data-[status=active]:text-[#00aef3]"
+							className="group relative text-sm font-medium text-ink data-[status=active]:text-ocean"
 						>
 							{t(`nav.${n.labelKey}`)}
-							<span className="absolute -bottom-1.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-[#00aef3] transition-transform duration-300 ease-out group-hover:scale-x-100 group-data-[status=active]:scale-x-100" />
+							<span className="absolute -bottom-1.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-ocean transition-transform duration-300 ease-out group-hover:scale-x-100 group-data-[status=active]:scale-x-100" />
 						</Link>
 					))}
 				</nav>
