@@ -3,6 +3,7 @@ import { useTranslations } from "use-intl";
 import LightPlayer from "@/components/custom/visuals/light-characteristic-reader/light-player";
 import { SECTORS } from "@/components/custom/visuals/light-characteristic-reader/light-sectors";
 import SectorChart from "@/components/custom/visuals/light-characteristic-reader/sector-chart";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 import {
 	COLOR_CODES,
 	type LightColor,
@@ -64,7 +65,6 @@ export default function LightCharacteristicReader({
 	const t = useTranslations("visuals.light-characteristic-reader");
 	const describe = useLightMeaning();
 	const inputId = useId();
-	const sliderId = useId();
 	const [text, setText] = useState(color ? `${code} ${color}` : (code ?? ""));
 	const [bearing, setBearing] = useState(170);
 	const [playing, setPlaying] = useAutoplay();
@@ -135,23 +135,14 @@ export default function LightCharacteristicReader({
 					{showSectors && (
 						<div className="space-y-2">
 							<SectorChart bearing={bearing} />
-							<label
-								htmlFor={sliderId}
-								className="flex justify-between text-[0.82rem]"
-							>
-								<span>{t("boatPosition")}</span>
-								<span>
-									{sector ? t("sectorName", { color: sector.color }) : ""}
-								</span>
-							</label>
-							<input
-								id={sliderId}
-								type="range"
+							<LabelledSlider
+								label={t("boatPosition")}
+								value={bearing}
 								min={96}
 								max={244}
-								value={bearing}
-								onChange={(event) => setBearing(Number(event.target.value))}
-								className="w-full accent-[#ffb43c]"
+								display={sector ? t("sectorName", { color: sector.color }) : ""}
+								onChange={setBearing}
+								className="[--slider-accent:#ffb43c]"
 							/>
 							<p className="text-[0.85rem] leading-relaxed" aria-live="polite">
 								{sector?.color === "red"

@@ -1,4 +1,5 @@
 import { useId } from "react";
+import { Slider } from "@/components/ui/slider";
 
 interface ILabelledSliderProps {
 	label: string;
@@ -9,6 +10,7 @@ interface ILabelledSliderProps {
 	/** Text shown beside the label, usually the formatted value. */
 	display: string;
 	onChange: (value: number) => void;
+	/** Set `[--slider-accent:<colour>]` here to recolour the slider, for example on a dark panel. */
 	className?: string;
 }
 
@@ -23,26 +25,21 @@ export default function LabelledSlider({
 	onChange,
 	className,
 }: ILabelledSliderProps) {
-	const id = useId();
+	const labelId = useId();
 
 	return (
 		<div className={className}>
-			<label
-				htmlFor={id}
-				className="flex justify-between gap-2 text-[0.85rem] font-medium"
-			>
-				<span>{label}</span>
+			<div className="flex justify-between gap-2 text-[0.85rem] font-medium">
+				<span id={labelId}>{label}</span>
 				<span className="font-mono">{display}</span>
-			</label>
-			<input
-				id={id}
-				type="range"
+			</div>
+			<Slider
+				aria-labelledby={labelId}
+				value={value}
 				min={min}
 				max={max}
 				step={step}
-				value={value}
-				onChange={(event) => onChange(Number(event.target.value))}
-				className="mt-1 min-h-11 w-full accent-ink"
+				onValueChange={onChange}
 			/>
 		</div>
 	);
