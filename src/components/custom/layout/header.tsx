@@ -35,7 +35,7 @@ export default function Header() {
 	const tCommon = useTranslations("common");
 	const authStatus = useAuthStatus();
 	const showAccount = showsAccountMenu(authStatus);
-	const showSignIn = !showAccount && canOfferSignIn(authStatus);
+	const showSignIn = canOfferSignIn(authStatus);
 
 	return (
 		<header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/70 backdrop-blur-md [view-transition-name:site-header]">
