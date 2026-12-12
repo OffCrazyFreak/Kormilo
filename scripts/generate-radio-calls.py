@@ -23,7 +23,7 @@ CALLS = {
   ("PAN PAN, PAN PAN, PAN PAN.", "Pahn, pahn. Pahn, pahn. Pahn, pahn."),
   ("ALL STATIONS, ALL STATIONS, ALL STATIONS.", "All stations. All stations. All stations."),
   ("THIS IS Galeb, Galeb, Galeb, call sign 9A2817.", f"This is {G}, {G}, {G}. Call sign: {SIGN}."),
-  ("My position is half a mile east of Rt Ploča.", "My position is: half a mile east of Cape Plocha."),
+  ("My position is half a mile east of Cape Ploča.", "My position is: half a mile east of Cape Plocha."),
   ("Engine failure, we are at anchor, no immediate danger.", "Engine failure. We are at anchor. No immediate danger."),
   ("We require a tow to Rogoznica.", "We require a tow to Rogoznitsa."),
   ("Persons on board: three.", "Persons on board: three."),

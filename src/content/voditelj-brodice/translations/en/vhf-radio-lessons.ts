@@ -429,7 +429,7 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "B",
 				visual: "vhf-radio-call",
-				caption: "The same call, read aloud.",
+				caption: "A call like this one, read aloud.",
 				props: { call: "mayday", mode: "listen" },
 			},
 			{
@@ -528,7 +528,7 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "B",
 				visual: "vhf-radio-call",
-				caption: "The same call, read aloud.",
+				caption: "A call like this one, read aloud.",
 				props: { call: "pan-pan", mode: "listen" },
 			},
 			{
@@ -556,7 +556,7 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "B",
 				visual: "vhf-radio-call",
-				caption: "The same call, read aloud.",
+				caption: "A call like this one, read aloud.",
 				props: { call: "securite", mode: "listen" },
 			},
 			{
@@ -620,7 +620,7 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "B",
 				visual: "vhf-radio-call",
-				caption: "The same call, read aloud.",
+				caption: "A call like this one, read aloud.",
 				props: { call: "routine", mode: "listen" },
 			},
 			{

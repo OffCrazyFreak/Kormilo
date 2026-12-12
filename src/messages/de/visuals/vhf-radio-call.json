@@ -184,7 +184,7 @@
 		"play": "Ruf abspielen: {name}",
 		"stop": "Anhalten",
 		"computerVoice": "Computerstimme. Bootsname und Position sind Beispiele.",
-		"failed": "Die Aufnahme wurde nicht geladen. Prüf deine Verbindung und versuch es noch einmal."
+		"failed": "Die Aufnahme lässt sich nicht abspielen. Prüf deine Verbindung und versuch es noch einmal."
 	},
 	"tour": {
 		"position": "Bedienelement {current} von {total}",

@@ -419,7 +419,7 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "B",
 				visual: "vhf-radio-call",
-				caption: "Isti poziv na engleskom.",
+				caption: "Takav poziv na engleskom.",
 				props: { call: "mayday", mode: "listen" },
 			},
 			{
@@ -518,7 +518,7 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "B",
 				visual: "vhf-radio-call",
-				caption: "Isti poziv na engleskom.",
+				caption: "Takav poziv na engleskom.",
 				props: { call: "pan-pan", mode: "listen" },
 			},
 			{
@@ -546,7 +546,7 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "B",
 				visual: "vhf-radio-call",
-				caption: "Isti poziv na engleskom.",
+				caption: "Takav poziv na engleskom.",
 				props: { call: "securite", mode: "listen" },
 			},
 			{
@@ -610,7 +610,7 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "B",
 				visual: "vhf-radio-call",
-				caption: "Isti poziv na engleskom.",
+				caption: "Takav poziv na engleskom.",
 				props: { call: "routine", mode: "listen" },
 			},
 			{

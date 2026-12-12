@@ -183,8 +183,8 @@
 		"title": "Poslušaj na engleskom: {name}",
 		"play": "Pusti poziv: {name}",
 		"stop": "Zaustavi",
-		"computerVoice": "Računalni glas. Ime brodice i pozicija su primjer.",
-		"failed": "Snimka se nije učitala. Provjeri vezu i pokušaj ponovno."
+		"computerVoice": "Računalni glas. Ime brodice i pozicija su primjeri.",
+		"failed": "Snimka se ne može pustiti. Provjeri vezu i pokušaj ponovno."
 	},
 	"tour": {
 		"position": "Kontrola {current} od {total}",

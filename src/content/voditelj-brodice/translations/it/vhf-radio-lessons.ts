@@ -445,7 +445,7 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "B",
 				visual: "vhf-radio-call",
-				caption: "La stessa chiamata in inglese.",
+				caption: "Una chiamata di questo tipo in inglese.",
 				props: { call: "mayday", mode: "listen" },
 			},
 			{
@@ -544,7 +544,7 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "B",
 				visual: "vhf-radio-call",
-				caption: "La stessa chiamata in inglese.",
+				caption: "Una chiamata di questo tipo in inglese.",
 				props: { call: "pan-pan", mode: "listen" },
 			},
 			{
@@ -572,7 +572,7 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "B",
 				visual: "vhf-radio-call",
-				caption: "La stessa chiamata in inglese.",
+				caption: "Una chiamata di questo tipo in inglese.",
 				props: { call: "securite", mode: "listen" },
 			},
 			{
@@ -636,7 +636,7 @@ const lessons: ILesson[] = [
 				type: "visual",
 				level: "B",
 				visual: "vhf-radio-call",
-				caption: "La stessa chiamata in inglese.",
+				caption: "Una chiamata di questo tipo in inglese.",
 				props: { call: "routine", mode: "listen" },
 			},
 			{

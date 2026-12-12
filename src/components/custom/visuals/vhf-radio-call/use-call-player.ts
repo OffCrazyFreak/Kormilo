@@ -1,6 +1,7 @@
 import { useAnimationFrame } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { getAudioContext } from "@/components/custom/visuals/shared/audio-context";
+import { takeOverSound } from "@/components/custom/visuals/shared/current-sound";
 
 type PlayerStatus = "idle" | "loading" | "playing" | "failed";
 
@@ -26,6 +27,7 @@ export function useCallPlayer(src: string) {
 	}
 
 	async function play() {
+		takeOverSound(stop);
 		silence();
 
 		const current = attempt.current;
@@ -38,9 +40,10 @@ export function useCallPlayer(src: string) {
 		}
 
 		setStatus("loading");
-		void context.resume();
 
 		try {
+			// Started here, inside the tap, because iPhones unlock sound only then.
+			const unlocked = context.resume();
 			const response = await fetch(src);
 
 			if (!response.ok) {
@@ -50,6 +53,8 @@ export function useCallPlayer(src: string) {
 			const buffer = await context.decodeAudioData(
 				await response.arrayBuffer(),
 			);
+
+			await unlocked;
 
 			if (attempt.current !== current) {
 				return;

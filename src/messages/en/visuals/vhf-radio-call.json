@@ -184,7 +184,7 @@
 		"play": "Play the call: {name}",
 		"stop": "Stop",
 		"computerVoice": "Computer voice. The boat name and the position are examples.",
-		"failed": "The recording did not load. Check your connection and try again."
+		"failed": "The recording cannot be played. Check your connection and try again."
 	},
 	"tour": {
 		"position": "Control {current} of {total}",
