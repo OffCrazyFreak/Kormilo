@@ -1,3 +1,4 @@
+import { useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
@@ -10,23 +11,36 @@ import { stripLocale, withLocale } from "@/lib/i18n/locales";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 
 const SUGGESTION_DELAY_MS = 1500;
+const SUGGESTION_ID = "language-suggestion";
 
-/** Offers the browser's language when the page is in another one: a toast the visitor can accept or dismiss, never a redirect. It renders nothing itself. */
+/** Only the landing page and the lesson list: the places where a visitor picks what to read, never inside a lesson, practice or the exam. */
+const SUGGESTION_PATHS: readonly string[] = ["/", "/ucenje"];
+
+/** Offers the browser's language when the page is in another one and is one of `SUGGESTION_PATHS`: a toast the visitor can accept or dismiss, never a redirect. It renders nothing itself. */
 export default function LanguageSuggestion() {
 	const locale = useAppLocale();
 	const t = useTranslations("languageSuggestion");
+	const allowedHere = useRouterState({
+		select: (state) =>
+			SUGGESTION_PATHS.includes(
+				stripLocale(state.location.pathname).replace(/(.)\/$/, "$1"),
+			),
+	});
 
 	useEffect(() => {
 		const target = suggestedLocale(locale);
 
-		if (!target) {
+		if (!target || !allowedHere) {
 			return;
 		}
+
+		// Leaving the page takes the toast away without counting as a "No thanks".
+		let leaving = false;
 
 		// The page settles first; a toast that appears with it would hide behind the loading screen.
 		const timer = window.setTimeout(() => {
 			toast(t(`${target}.text`), {
-				id: "language-suggestion",
+				id: SUGGESTION_ID,
 				// Top right, so it stays clear of the breadcrumb and the install banner.
 				position: "top-right",
 				duration: Number.POSITIVE_INFINITY,
@@ -46,12 +60,20 @@ export default function LanguageSuggestion() {
 					label: t(`${target}.dismiss`),
 					onClick: dismissLanguageSuggestion,
 				},
-				onDismiss: dismissLanguageSuggestion,
+				onDismiss: () => {
+					if (!leaving) {
+						dismissLanguageSuggestion();
+					}
+				},
 			});
 		}, SUGGESTION_DELAY_MS);
 
-		return () => window.clearTimeout(timer);
-	}, [locale, t]);
+		return () => {
+			window.clearTimeout(timer);
+			leaving = true;
+			toast.dismiss(SUGGESTION_ID);
+		};
+	}, [locale, t, allowedHere]);
 
 	return null;
 }
