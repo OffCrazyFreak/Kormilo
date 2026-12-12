@@ -91,7 +91,7 @@ registerRoute(
 		cacheName: "language-chunks",
 		plugins: [
 			new CacheableResponsePlugin({ statuses: [200] }),
-			// Three chunks per language, twice over, so a deploy that renames them does not evict a language the visitor opened.
+			// Room for the chunks of every language across two deploys, so renamed files do not evict a language the visitor opened.
 			new ExpirationPlugin({ maxEntries: 24, maxAgeSeconds: 30 * DAY_SECONDS }),
 		],
 	}),
