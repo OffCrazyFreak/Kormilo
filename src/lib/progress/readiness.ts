@@ -35,7 +35,7 @@ export interface ISubjectReadiness {
 
 export interface IReadiness {
 	subjects: ISubjectReadiness[];
-	/** The weakest measured subject; the pass rule is per subject, so it drives the overall answer. Null while no subject has enough answers. */
+	/** The subject to work on next: the weakest measured one, or the first unmeasured one (course order) while a strong result is held back by it. Null while no subject has enough answers. */
 	weakest: ISubjectReadiness | null;
 	overall: ReadinessLabel;
 }
@@ -69,24 +69,6 @@ function isWeaker(first: ISubjectReadiness, second: ISubjectReadiness) {
 		: firstLabel < secondLabel;
 }
 
-// The exam covers every subject, so one strong subject cannot make the learner "spreman" while another has no answers yet.
-function overallLabel(
-	subjects: readonly ISubjectReadiness[],
-	weakest: ISubjectReadiness | null,
-): ReadinessLabel {
-	if (weakest === null) {
-		return "premalo-podataka";
-	}
-
-	const everySubjectMeasured = subjects.every(
-		(subject) => subject.label !== "premalo-podataka",
-	);
-
-	return weakest.label === "spreman" && !everySubjectMeasured
-		? "na-dobrom-putu"
-		: weakest.label;
-}
-
 export function readiness(
 	subjects: readonly IQuestionGroup[],
 	attempts: readonly IAttempt[],
@@ -110,7 +92,7 @@ export function readiness(
 	});
 
 	// A subject without enough answers says nothing yet, so it must not hide a measured subject that is failing.
-	const weakest = perSubject
+	const weakestMeasured = perSubject
 		.filter((subject) => subject.label !== "premalo-podataka")
 		.reduce<ISubjectReadiness | null>(
 			(current, subject) =>
@@ -118,9 +100,22 @@ export function readiness(
 			null,
 		);
 
+	const unmeasured = perSubject.find(
+		(subject) => subject.label === "premalo-podataka",
+	);
+
+	// The exam covers every subject, so "spreman" is held at "na-dobrom-putu" while one has too few answers, and that subject is the one to work on.
+	if (weakestMeasured?.label === "spreman" && unmeasured) {
+		return {
+			subjects: perSubject,
+			weakest: unmeasured,
+			overall: "na-dobrom-putu",
+		};
+	}
+
 	return {
 		subjects: perSubject,
-		weakest,
-		overall: overallLabel(perSubject, weakest),
+		weakest: weakestMeasured,
+		overall: weakestMeasured?.label ?? "premalo-podataka",
 	};
 }

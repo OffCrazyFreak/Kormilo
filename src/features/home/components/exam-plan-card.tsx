@@ -8,7 +8,7 @@ interface IExamPlanCardProps {
 	daysLeft: number;
 	dueQuestions: number;
 	dueCards: number;
-	/** An exam subject id when one subject has enough answers to be the weakest. */
+	/** The exam subject to work on next (see `IReadiness.weakest`), when there is one. */
 	weakestSubject?: ExamSubjectId;
 }
 
