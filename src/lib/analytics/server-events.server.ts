@@ -17,6 +17,17 @@ interface IServerEvents {
 	progress_sync_failed: { error_name: string };
 }
 
+interface INetlifyContextStore {
+	getStore():
+		| { context?: { waitUntil?: (work: Promise<unknown>) => void } }
+		| undefined;
+}
+
+// Netlify's function runtime keeps each request's context in this shared store, the same one getContext() from @netlify/functions reads.
+const NETLIFY_CONTEXT_STORE = Symbol.for(
+	"@netlify/functions/request-context-store",
+);
+
 let client: PostHog | undefined;
 
 function getClient(): PostHog {
@@ -42,6 +53,14 @@ function mayCount(): boolean {
 	}
 }
 
+function netlifyContext() {
+	const store = (
+		globalThis as Record<symbol, INetlifyContextStore | undefined>
+	)[NETLIFY_CONTEXT_STORE];
+
+	return store?.getStore()?.context;
+}
+
 /** Counts something that only the server sees. It never throws, so a PostHog outage cannot fail the request it describes. */
 export async function trackServerEvent<Name extends keyof IServerEvents>(
 	name: Name,
@@ -51,14 +70,26 @@ export async function trackServerEvent<Name extends keyof IServerEvents>(
 		return;
 	}
 
-	try {
-		// A function may be frozen as soon as it answers, so the event is sent before it does.
-		await getClient().captureImmediate({
-			distinctId: SERVER_DISTINCT_ID,
-			event: name,
-			properties: { ...props, $process_person_profile: false },
-		});
-	} catch {
-		// Measurement is best effort.
+	const send = (async () => {
+		try {
+			await getClient().captureImmediate({
+				distinctId: SERVER_DISTINCT_ID,
+				event: name,
+				properties: { ...props, $process_person_profile: false },
+			});
+		} catch {
+			// Measurement is best effort.
+		}
+	})();
+
+	// Sign-in must not wait for PostHog: Netlify keeps the function alive until the event is sent after the response; elsewhere it is awaited, because a function may be frozen as soon as it answers.
+	const context = netlifyContext();
+
+	if (context?.waitUntil) {
+		context.waitUntil(send);
+
+		return;
 	}
+
+	await send;
 }

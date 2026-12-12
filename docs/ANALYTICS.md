@@ -33,7 +33,7 @@ Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-eve
 | What | How |
 | --- | --- |
 | Page views, clicks, heatmaps, web vitals | Automatic in posthog-js |
-| Language prefixes and exam ids in PostHog's own reports | Path cleaning rules in the project: `^/(en\|de)(/\|$)` to `/`, UUIDs to `<id>` |
+| Language prefixes and exam ids in PostHog's own reports | Path cleaning rules in the project: `^/(en\|de\|it)(/\|$)` to `/`, UUIDs to `<id>` |
 | Hiding names and emails from click capture | Manual: add `NO_CAPTURE_CLASS` (`ph-no-capture`) to any element that shows them; PostHog then skips clicks on it and its text |
 | Project settings (cookieless on, replay, console logs and surveys off, dead clicks on, time zone Europe/Zagreb) | Set once in PostHog, through the PostHog MCP or Settings |
 | Proxy `e.kormilo.eu` | Not set up yet, see Limits |
@@ -56,13 +56,13 @@ No environment variables. The project token (`phc_...`) is public by design: it 
 ## Libraries
 
 - posthog-js: the browser SDK, loaded with a dynamic `import()` so pages that never measure skip it.
-- posthog-node: the server SDK; it is created on first use and sends each event on its own with `captureImmediate` (at most 2 seconds, no retry), because a Netlify function can be frozen as soon as it answers.
+- posthog-node: the server SDK; it is created on first use and sends each event on its own with `captureImmediate` (at most 2 seconds, no retry). On Netlify the send goes to the request context's `waitUntil` (read from the runtime's shared context store, so no `@netlify/functions` dependency), which keeps the function alive after the response; elsewhere it is awaited, because a function can be frozen as soon as it answers.
 
 ## Traps
 
 - PostHog records a page view before React updates `<html lang>`, so the language must come from the address (`localeOfPath`), not the document.
 - posthog-js drops every event from an automated browser (its bot filter). To check events locally, import `/src/lib/analytics/start-posthog.ts` in a dev server console, replace `window.fetch` and `navigator.sendBeacon` before `startPostHog()` so nothing is sent (closing the page flushes through `sendBeacon`), and decode the gzip bodies; the gate blocks localhost, which is intended.
-- A server event waits for its flush, at most 2 seconds, and never throws. Do not raise the timeout: sign-in and account deletion wait on it.
+- A server event never throws and never delays the response on Netlify. If Netlify renames its context store, the events fall back to being awaited (at most 2 seconds), so sign-in slows down instead of losing events; keep the timeout low for that case.
 - `getRequestHost()` decides whether the server is the real site. It works only inside a request; scripts such as `pnpm db:seed` send nothing, which is intended.
 - Turning on session replay or surveys does nothing in cookieless mode; they need a consent banner and `cookieless_mode: "on_reject"`.
 
