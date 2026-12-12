@@ -1,4 +1,4 @@
-// The job runs every half hour; a run that is late or skipped still catches the reminder for a few hours.
+// The job runs every half hour; a run that is late or skipped still catches the reminder for a few hours, also across local midnight.
 const CATCH_UP_MINUTES = 180;
 
 interface IReminderSchedule {
@@ -44,17 +44,29 @@ export function localDay(now: Date, timeZone: string): string {
 	return localClock(now, timeZone).day;
 }
 
-/** The learner's local date when a reminder is due now and not yet sent that day, otherwise null. */
+function previousDay(day: string): string {
+	const date = new Date(`${day}T00:00:00Z`);
+
+	date.setUTCDate(date.getUTCDate() - 1);
+
+	return date.toISOString().slice(0, 10);
+}
+
+/** The local date the reminder belongs to when it is due now and not yet sent for that date, otherwise null; just after midnight a late 23:30 reminder still belongs to the day before. */
 export function dueReminderDay(
 	now: Date,
 	schedule: IReminderSchedule,
 ): string | null {
 	const clock = localClock(now, schedule.timeZone);
 	const sinceTime = clock.minutes - minutesOfDay(schedule.timeOfDay);
+	const crossedMidnight = sinceTime < 0;
+	const minutesLate = crossedMidnight ? sinceTime + 24 * 60 : sinceTime;
 
-	if (sinceTime < 0 || sinceTime >= CATCH_UP_MINUTES) {
+	if (minutesLate >= CATCH_UP_MINUTES) {
 		return null;
 	}
 
-	return clock.day === schedule.lastSentOn ? null : clock.day;
+	const day = crossedMidnight ? previousDay(clock.day) : clock.day;
+
+	return day === schedule.lastSentOn ? null : day;
 }
