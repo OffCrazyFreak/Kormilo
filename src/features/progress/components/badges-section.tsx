@@ -1,5 +1,5 @@
 import { useTranslations } from "use-intl";
-import BadgeMedal from "@/features/progress/components/badge-medal";
+import BadgeGroup from "@/features/progress/components/badge-group";
 import { BADGES, isVisibleBadge } from "@/features/progress/constants/badges";
 import type { IBadgeContext } from "@/features/progress/utils/badge-types";
 
@@ -9,8 +9,6 @@ interface IBadgesSectionProps {
 
 // How many locked badges get a full card as "Sljedeće"; the rest are listed smaller below.
 const NEXT_COUNT = 3;
-
-const LIST_CLASS = "mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3";
 
 export default function BadgesSection({ context }: IBadgesSectionProps) {
 	const t = useTranslations("progress.badgeSection");
@@ -54,38 +52,9 @@ export default function BadgesSection({ context }: IBadgesSectionProps) {
 				{t("description")}
 			</p>
 
-			{earned.length > 0 && (
-				<>
-					<h3 className="mt-4 text-[0.9rem] font-semibold">{t("earned")}</h3>
-					<ul className={LIST_CLASS}>
-						{earned.map((entry) => (
-							<BadgeMedal key={entry.badge.id} {...entry} />
-						))}
-					</ul>
-				</>
-			)}
-
-			{next.length > 0 && (
-				<>
-					<h3 className="mt-4 text-[0.9rem] font-semibold">{t("next")}</h3>
-					<ul className={LIST_CLASS}>
-						{next.map((entry) => (
-							<BadgeMedal key={entry.badge.id} {...entry} />
-						))}
-					</ul>
-				</>
-			)}
-
-			{rest.length > 0 && (
-				<>
-					<h3 className="mt-4 text-[0.9rem] font-semibold">{t("later")}</h3>
-					<ul className={LIST_CLASS}>
-						{rest.map((entry) => (
-							<BadgeMedal key={entry.badge.id} {...entry} compact />
-						))}
-					</ul>
-				</>
-			)}
+			<BadgeGroup title={t("earned")} entries={earned} />
+			<BadgeGroup title={t("next")} entries={next} />
+			<BadgeGroup title={t("later")} entries={rest} compact />
 		</section>
 	);
 }

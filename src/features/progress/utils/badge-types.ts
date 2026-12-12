@@ -8,7 +8,7 @@ export interface IBadgeContext {
 }
 
 /** How a progress value is written: "37 od 100" for a count, "72 % od 85 %" for a share. */
-export type BadgeUnit = "count" | "percent";
+type BadgeUnit = "count" | "percent";
 
 export interface IBadgeProgress {
 	current: number;

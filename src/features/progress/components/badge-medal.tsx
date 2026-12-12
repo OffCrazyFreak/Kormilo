@@ -1,4 +1,5 @@
 import { useTranslations } from "use-intl";
+import BadgeProgressBar from "@/features/progress/components/badge-progress-bar";
 import type { Badge } from "@/features/progress/constants/badges";
 import { badgeText } from "@/features/progress/utils/badge-text";
 import type { IBadgeProgress } from "@/features/progress/utils/badge-types";
@@ -58,25 +59,7 @@ export default function BadgeMedal({
 				</span>
 
 				{hasSteps ? (
-					<span className="mt-2 block">
-						<span
-							aria-hidden="true"
-							className="block h-1.5 overflow-hidden rounded-full bg-border"
-						>
-							<span
-								className="block h-full rounded-full bg-brand dark:bg-[#4cc2ff]"
-								style={{
-									width: `${(progress.current / progress.goal) * 100}%`,
-								}}
-							/>
-						</span>
-						<span className="mt-1 block text-[0.78rem] text-muted-foreground">
-							{t(`badgeMedal.${progress.unit}`, {
-								current: progress.current,
-								goal: progress.goal,
-							})}
-						</span>
-					</span>
+					<BadgeProgressBar progress={progress} />
 				) : (
 					<span className="mt-2 block text-[0.78rem] text-muted-foreground">
 						{earned
