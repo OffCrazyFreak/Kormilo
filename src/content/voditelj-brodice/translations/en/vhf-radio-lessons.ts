@@ -176,13 +176,13 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Marine VHF works in the band from **156 to 174 MHz**. Channels are numbered **1 to 26** and **60 to 88** (channels 27 and 28 were withdrawn in 2019, but older handbooks still list them). Channel **70** is not for speech, it is used for digital selective calling (DSC).\n\n**Channel 16 (156.8 MHz)** is the international channel for **distress, safety and calling**. Coast stations listen to it continuously.",
+					"Marine VHF works in the band from **156 to 174 MHz**. Channels are numbered **1 to 26** and **60 to 88** (channels 27 and 28 were withdrawn in 2019, more on that below). Channel **70** is not for speech, it is used for digital selective calling (DSC).\n\n**Channel 16 (156.8 MHz)** is the international channel for **distress, safety and calling**. Coast stations listen to it continuously.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Simplex and duplex:**\n\n- **Simplex**: transmitting and receiving on the same frequency. One side speaks, then the other. Ship-to-ship is always simplex.\n- **Duplex**: two frequencies, so you talk as on a telephone. It is used for contact with a coast station, e.g. channel 23 Split Radio (157.150 / 161.750 MHz).\n\nAccording to ITU Appendix 18, the duplex channels are 1 to 5, 7, 18 to 26 (in 2019 channels 27 and 28 were replaced by the simplex channels 1027 and 1028), 60 to 66 and 78 to 86; channels 6, 8 to 17, 67 to 77, 87 and 88 are simplex.",
+					"**Simplex and duplex:**\n\n- **Simplex**: transmitting and receiving on the same frequency. One side speaks, then the other. Ship-to-ship is always simplex.\n- **Duplex**: two frequencies, so you talk as on a telephone. It is used for contact with a coast station, e.g. channel 23 Split Radio (157.150 / 161.750 MHz).\n\nAccording to ITU Appendix 18, the duplex channels are 1 to 5, 7, 18 to 26 (in 2019 channels 27 and 28 were replaced by the simplex channels 1027 and 1028), 60 to 66 and 78 to 86; channels 6, 8 to 17, 67 to 77, 87 and 88 are simplex. Coast stations such as Split Radio still announce on channel 28 according to the HHI list Radioslužba za pomorce 2024.",
 			},
 			{
 				type: "visual",

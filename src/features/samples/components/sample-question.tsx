@@ -24,6 +24,7 @@ export default function SampleQuestion({
 	question,
 }: ISampleQuestionProps) {
 	const t = useTranslations("samples.question");
+	const tNote = useTranslations("question.note");
 
 	return (
 		<article className="rounded-2xl border border-ink/10 bg-card p-5">
@@ -44,7 +45,7 @@ export default function SampleQuestion({
 						className={cn(
 							"flex items-start gap-3 rounded-xl border px-3 py-2.5 text-[0.98rem]",
 							option.correct
-								? "border-[#00aef3]/60 bg-tint font-medium"
+								? "border-emerald-600 bg-emerald-50 font-medium dark:bg-emerald-950/40"
 								: "border-ink/10",
 						)}
 					>
@@ -56,9 +57,9 @@ export default function SampleQuestion({
 						</span>
 						<span className="min-w-0 flex-1">{option.text}</span>
 						{option.correct && (
-							<span className="inline-flex shrink-0 items-center gap-1 text-[0.85rem] font-semibold text-ocean">
+							<span className="inline-flex shrink-0 items-center gap-1 text-[0.85rem] font-semibold text-emerald-700 dark:text-emerald-400">
 								<Check className="size-4" aria-hidden="true" />
-								{t("correct")}
+								{tNote("correctMissed")}
 							</span>
 						)}
 					</li>

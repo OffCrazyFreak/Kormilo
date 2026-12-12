@@ -34,7 +34,7 @@ const PRESETS = [
 	"Oc R 5s",
 	"Fl(2+1) R 10s",
 	"Mo(A) 8s",
-	"Al.Bu.Y",
+	"OcAlBY 3s",
 ];
 
 interface ILightCharacteristicReaderProps {

@@ -13,7 +13,6 @@
 	"question": {
 		"number": "Pitanje {number}",
 		"multipleCorrect": "Ima više točnih odgovora.",
-		"correct": "Točno",
 		"explanation": "Objašnjenje:"
 	},
 	"cta": {
