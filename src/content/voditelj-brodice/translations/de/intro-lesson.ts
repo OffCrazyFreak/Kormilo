@@ -57,7 +57,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"Die Ämter arbeiten auf Kroatisch. Wenn du kein Kroatisch sprichst, schreib auf Englisch und frag in deiner Nachricht, in welcher Sprache du die Prüfung ablegen kannst.",
+				"Wenn du kein Kroatisch sprichst, schreib auf Englisch und frag in deiner Nachricht, in welcher Sprache du die Prüfung ablegen kannst.",
 		},
 		{
 			type: "remember",

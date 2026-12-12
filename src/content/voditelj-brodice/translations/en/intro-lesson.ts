@@ -57,7 +57,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"Offices work in Croatian. If you do not speak Croatian, write in English and ask in your message in which language you can sit the exam.",
+				"If you do not speak Croatian, write in English and ask in your message in which language you can sit the exam.",
 		},
 		{
 			type: "remember",
