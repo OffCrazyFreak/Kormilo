@@ -15,7 +15,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Le regole per la navigazione vengono dal **Codice marittimo croato (Pomorski zakonik)** e dai regolamenti che lo applicano.\n\nPer le barche (brodice) oggi contano due regolamenti:\n\n- **Pravilnik o brodicama, čamcima i jahtama** (regolamento su imbarcazioni, piccole barche e yacht; NN 13/20, modificato da NN 52/20; NN sta per Narodne novine, la gazzetta ufficiale croata): vale dal 01/02/2020 per le regole tecniche, le aree di navigazione (područja plovidbe), l'iscrizione, le visite (pregledi) e le dotazioni.\n- **Il vecchio Pravilnik o brodicama i jahtama** (regolamento su imbarcazioni e yacht; NN 27/05 e modifiche): della parte sull'equipaggio vale ancora tutto, cioè le categorie A, B e C, le condizioni e i programmi degli esami. Questa parte vale finché non viene emanata una nuova norma sulle qualifiche.",
+					"Le regole per la navigazione vengono dal **Codice marittimo croato (Pomorski zakonik)** e dai regolamenti che lo applicano.\n\nPer le barche (brodice) oggi contano due regolamenti:\n\n- **Pravilnik o brodicama, čamcima i jahtama** (regolamento su imbarcazioni, piccole barche e yacht; NN 13/20, modificato da NN 52/20; NN sta per Narodne novine, la gazzetta ufficiale croata): vale dal 01/02/2020 per le regole tecniche, le aree di navigazione (područja plovidbe), l'iscrizione, le visite (pregledi) e le dotazioni.\n- **Il vecchio Pravilnik o brodicama i jahtama** (regolamento su imbarcazioni e yacht; NN 27/05 e modifiche): della parte sull'equipaggio vale ancora tutto, cioè le categorie A, B e C, le condizioni e i programmi degli esami. Questa parte vale finché non viene emanata una nuova norma sulle qualifiche.\n\nIn quell'ordinanza un **čamac** (natante) è un'unità iscritta per le acque interne, per esempio fiumi e laghi (art. 4), e in mare valgono la barca (brodica) e lo yacht (jahta). Nel linguaggio di tutti i giorni e nelle regole sui fanali, čamac indica anche una barca a remi o una barca di servizio della nave.",
 			},
 			{
 				type: "text",
@@ -372,7 +372,7 @@ const lessons: ILesson[] = [
 					],
 					[
 						"Occasionale (izvanredni pregled)",
-						"dopo un sinistro, una riparazione o modifica importante, un cambio di uso o di area di navigazione, quando una visita periodica è stata rinviata o c'è un dubbio sulla sicurezza",
+						"dopo un sinistro, una riparazione o modifica importante, il passaggio dall'uso personale a quello commerciale o un cambio di area di navigazione, quando una visita periodica è stata rinviata o c'è un dubbio sulla sicurezza",
 					],
 				],
 			},
@@ -398,7 +398,7 @@ const lessons: ILesson[] = [
 			"Iniziale: prima dell'iscrizione.",
 			"Periodica: barche per uso commerciale e pubbliche ogni 2 anni, barche per uso personale (più grandi di 7 m o 15 kW, con almeno una di queste cose: bagno, cucina chiusa con gas, allestimento per più giorni, motore sotto coperta, serbatoio di benzina fisso) ogni 5.",
 			"Barche con più di 20 anni: ogni visita periodica a secco.",
-			"Occasionale: dopo un sinistro, una modifica o un cambio di uso.",
+			"Occasionale: dopo un sinistro, una modifica o il passaggio all'uso commerciale.",
 			"Gli yacht li visita l'HRB.",
 		],
 		source: "original",
@@ -529,13 +529,13 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"**Chi si immerge** trascina in superficie una **boa di segnalazione gialla o arancione (balon)** con diametro di almeno 30 cm. Quando la vedi, rallenta e girale intorno in un ampio arco: la persona in immersione è da qualche parte sotto, non necessariamente proprio sotto la boa.",
+					"**Chi si immerge** trascina in superficie una **boa di segnalazione gialla o arancione (balon)** con diametro di almeno 30 cm (NN 72/21, art. 51). Quando la vedi, rallenta e girale intorno in un ampio arco: la persona in immersione è da qualche parte sotto, non necessariamente proprio sotto la boa.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Immersioni e bandiere:** chi si immerge per diporto segna il punto dell'immersione con una boa **arancione o rossa** di almeno 30 cm di diametro, oppure con una bandierina di immersione (un rettangolo arancione con una diagonale bianca o la bandiera **A** («Alfa») del Codice internazionale dei segnali). Di notte la boa ha una luce lampeggiante visibile ad almeno 300 m.\n\nDal segnale di immersione stai ad almeno **50 m** (NN 52/25, art. 49 comma 12). Una nave impegnata in lavori subacquei mostra una bandiera **A** rigida alta almeno 1 m (art. 30 comma 5).",
+					"**Immersioni e bandiere:** chi si immerge per diporto segna il punto dell'immersione con una boa **arancione o rossa** di almeno 30 cm di diametro, oppure con una bandierina di immersione (un rettangolo arancione con una diagonale bianca o la bandiera **A** («Alfa») del Codice internazionale dei segnali; NN 47/99, art. 4). Di notte la boa ha una luce lampeggiante visibile ad almeno 300 m.\n\nDal segnale di immersione stai ad almeno **50 m** (NN 52/25, art. 49 comma 12). Una nave impegnata in lavori subacquei mostra una bandiera **A** rigida alta almeno 1 m (art. 30 comma 5).",
 			},
 			{
 				type: "source-note",

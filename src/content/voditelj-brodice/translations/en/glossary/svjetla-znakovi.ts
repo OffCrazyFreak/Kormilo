@@ -204,7 +204,7 @@ const terms: IGlossaryTerm[] = [
 		term: "diver's marker buoy",
 		aka: ["diver's marker"],
 		definition:
-			"Marker on the surface, at least 30 cm across, that shows where a diver is. When you see it, slow down and pass in a wide arc, at least 50 m away.",
+			"Yellow or orange buoy, at least 30 cm across, that a diver tows on the surface and that shows where the diver is. A dive site is marked with an orange or red buoy. When you see them, slow down and pass in a wide arc, at least 50 m away.",
 		lesson: "plovidba-uz-obalu",
 	},
 	{

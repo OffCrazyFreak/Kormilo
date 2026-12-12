@@ -595,7 +595,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Prima di premere il tasto, **ascolta** se il canale è libero. Parla piano, in modo chiaro e breve. Con la parola **OVER** passi la parola all'altra parte e aspetti la risposta (il collegamento è simplex, vedi la lezione Canali e servizio di ascolto), e la conversazione la chiudi solo con **OUT**.",
+					"Prima di premere il tasto, **ascolta** se il canale è libero. Parla piano, in modo chiaro e breve. Con la parola **OVER (prijem)** passi la parola all'altra parte e aspetti la risposta (il collegamento è simplex, vedi la lezione Canali e servizio di ascolto), e la conversazione la chiudi solo con **OUT (gotovo)**.",
 			},
 			{
 				type: "visual",
@@ -622,10 +622,10 @@ const lessons: ILesson[] = [
 				type: "remember",
 				level: "B",
 				items: [
-					"Il nome della stazione chiamata fino a tre volte, poi «THIS IS» e il tuo nome.",
+					"Il nome della stazione chiamata fino a tre volte, poi «THIS IS» (ovdje) e il tuo nome.",
 					"Sul 16 ti limiti a chiamare, la conversazione si svolge su un canale di lavoro.",
-					"OVER: il tuo turno è finito, parla l'altra parte.",
-					"OUT: la conversazione è conclusa.",
+					"OVER (prijem): il tuo turno è finito, parla l'altra parte.",
+					"OUT (gotovo): la conversazione è conclusa.",
 					"Per le stazioni vicine usa la potenza bassa (1 W).",
 				],
 			},
@@ -635,7 +635,7 @@ const lessons: ILesson[] = [
 		cheatSheet: [
 			"Prima ascolta, poi chiama.",
 			"Chiamata sul 16 al massimo un minuto, conversazione su un canale di lavoro.",
-			"OVER passa la parola, OUT chiude.",
+			"OVER (prijem) passa la parola, OUT (gotovo) chiude.",
 			"Marina: canale 17, potenza bassa.",
 		],
 		source: "original",

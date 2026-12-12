@@ -54,7 +54,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Che cosa segnala una boa arancione o gialla in mare?",
 		answer:
-			"Sotto c'è un subacqueo, e in superficie trascina un pallone giallo o arancione di almeno 30 cm. Le regole sulle immersioni chiedono che il subacqueo ricreativo segnali il punto dell'immersione con una boa arancione o rossa di almeno 30 cm, oppure con la bandiera dei subacquei (un rettangolo arancione con una diagonale bianca, o la bandiera A). Di notte la boa ha una luce lampeggiante visibile da almeno 300 m.\nRallenta e tieni almeno 50 m di distanza dal segnale: il subacqueo è da qualche parte lì sotto, non per forza proprio sotto il pallone.",
+			"Sotto c'è un subacqueo, e in superficie trascina una boa gialla o arancione di almeno 30 cm (NN 72/21, art. 51). Il subacqueo ricreativo segnala il punto dell'immersione con una boa arancione o rossa di almeno 30 cm, oppure con la bandiera dei subacquei (un rettangolo arancione con una diagonale bianca, o la bandiera A; NN 47/99, art. 4). Di notte la boa ha una luce lampeggiante visibile da almeno 300 m.\nRallenta e tieni almeno 50 m di distanza dal segnale: il subacqueo è da qualche parte lì sotto, non per forza proprio sotto la boa.",
 		ref: "Orale 5",
 		source: "qa-doc-question",
 	},

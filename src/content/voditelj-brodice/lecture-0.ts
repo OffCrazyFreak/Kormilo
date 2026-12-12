@@ -57,7 +57,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"Uredi rade na hrvatskom. Ako ne znaš hrvatski, piši na engleskom i u poruci pitaj na kojem jeziku možeš polagati.",
+				"Ako ne znaš hrvatski, piši na engleskom i u poruci pitaj na kojem jeziku možeš polagati.",
 		},
 		{
 			type: "remember",

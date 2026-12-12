@@ -584,7 +584,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Bevor du die Taste drückst, **hör** nach, ob der Kanal frei ist. Sprich langsam, deutlich und kurz. Mit dem Wort **OVER** gibst du das Wort an die Gegenseite ab und wartest auf die Antwort (die Verbindung ist Simplex, siehe Lektion Kanäle und Hörwache), und das Gespräch beendest du nur mit **OUT**.",
+					"Bevor du die Taste drückst, **hör** nach, ob der Kanal frei ist. Sprich langsam, deutlich und kurz. Mit dem Wort **OVER (prijem)** gibst du das Wort an die Gegenseite ab und wartest auf die Antwort (die Verbindung ist Simplex, siehe Lektion Kanäle und Hörwache), und das Gespräch beendest du nur mit **OUT (gotovo)**.",
 			},
 			{
 				type: "visual",
@@ -611,10 +611,10 @@ const lessons: ILesson[] = [
 				type: "remember",
 				level: "B",
 				items: [
-					"Der Name der angerufenen Funkstelle bis zu dreimal, dann „THIS IS“ und dein eigener Name.",
+					"Der Name der angerufenen Funkstelle bis zu dreimal, dann „THIS IS“ (ovdje) und dein eigener Name.",
 					"Auf 16 rufst du nur an, das Gespräch läuft auf einem Arbeitskanal.",
-					"OVER: Dein Teil ist zu Ende, die Gegenseite spricht.",
-					"OUT: Das Gespräch ist beendet.",
+					"OVER (prijem): Dein Teil ist zu Ende, die Gegenseite spricht.",
+					"OUT (gotovo): Das Gespräch ist beendet.",
 					"Für nahe Funkstellen nutze geringe Sendeleistung (1 W).",
 				],
 			},
@@ -624,7 +624,7 @@ const lessons: ILesson[] = [
 		cheatSheet: [
 			"Erst hören, dann rufen.",
 			"Anruf auf 16 höchstens eine Minute, Gespräch auf einem Arbeitskanal.",
-			"OVER gibt das Wort ab, OUT beendet das Gespräch.",
+			"OVER (prijem) gibt das Wort ab, OUT (gotovo) beendet das Gespräch.",
 			"Marina: Kanal 17, geringe Sendeleistung.",
 		],
 		source: "original",
