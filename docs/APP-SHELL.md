@@ -32,7 +32,7 @@ A 404 under `_app` renders `AppNotFoundPage` inside the shell (never immersive) 
 `src/components/custom/question/question-view.tsx` is the one question view for learn, practice and exam.
 
 - Single and true-false questions are a `radiogroup` of native radios named by the prompt, so arrow keys work; multi questions are checkboxes in a fieldset. With `readOnly` (the exam review) the options are a plain list without inputs.
-- With `revealed`, every option shows whether it was right (icon and text, never colour alone), and the feedback panel shows "Točno" or "Netočno", the explanation, the rule and a "Pročitaj lekciju" link. Focus moves to the panel and a polite live region announces it, but only when the answer is revealed after mount; a question shown already answered leaves focus alone.
+- With `revealed`, every option shows whether it was right (icon and text, never colour alone), and the feedback panel shows "Točno" or "Netočno", the explanation, the rule and a "Pročitaj lekciju" link. Focus moves to the panel and a polite live region announces it, but only when the answer is revealed after mount; a question shown already answered leaves focus alone. One wording rule covers every place that marks answers, the public sample pages included: green with a check for a correct option, "Tvoj odgovor, točno" when the learner picked it, "Točan odgovor" when they did not, and bare "Točno" or "Netočno" only as the verdict on the whole question.
 
 ## SSR and hydration
 
