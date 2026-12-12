@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";
-import BadgeCelebration from "@/features/progress/components/badge-celebration";
 import BadgesSection from "@/features/progress/components/badges-section";
 import ExamSummaryCard from "@/features/progress/components/exam-summary-card";
 import LocalOnlyCard from "@/features/progress/components/local-only-card";
@@ -10,7 +9,6 @@ import PracticeStatsCard from "@/features/progress/components/practice-stats-car
 import ProgressSkeleton from "@/features/progress/components/progress-skeleton";
 import ReadinessPanel from "@/features/progress/components/readiness-panel";
 import StudyDaysCard from "@/features/progress/components/study-days-card";
-import useBadgeAwards from "@/features/progress/hooks/use-badge-awards";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 import useCourse from "@/lib/content/course-context";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
@@ -34,7 +32,6 @@ export default function ProgressPage() {
 	const t = useTranslations("progress");
 	const { progress, ready, level, update } = useProgress();
 	const { viewer } = useAuthStatus();
-	const awards = useBadgeAwards();
 
 	const groups = subjectGroups(course, level, {
 		firstAidExempt: isFirstAidExempt(progress, level),
@@ -57,15 +54,6 @@ export default function ProgressPage() {
 				<ProgressSkeleton />
 			) : (
 				<div className="motion-fade-in">
-					{awards.fresh.length > 0 && (
-						<div className="mt-8">
-							<BadgeCelebration
-								badgeIds={awards.fresh}
-								onDismiss={awards.dismiss}
-							/>
-						</div>
-					)}
-
 					{!hasAnyProgress(progress) && (
 						<p className="mt-8 rounded-[0.9rem] bg-tint p-4 text-[0.95rem] leading-relaxed dark:bg-accent">
 							{t.rich("empty", {
@@ -118,7 +106,7 @@ export default function ProgressPage() {
 					</div>
 
 					<div className="mt-8">
-						<BadgesSection earned={progress.badges} fresh={awards.fresh} />
+						<BadgesSection earned={progress.badges} />
 					</div>
 				</div>
 			)}

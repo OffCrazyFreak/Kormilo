@@ -51,9 +51,10 @@
 		"earnedOn": "Erhalten am {date}",
 		"notEarned": "Noch nicht erhalten"
 	},
-	"celebration": {
-		"heading": "{count, plural, =1 {Neues Abzeichen} one {# neues Abzeichen} other {# neue Abzeichen}}",
-		"dismiss": "Hinweis zum Abzeichen schließen"
+	"toast": {
+		"single": "Neues Abzeichen: {name}",
+		"several": "{count, plural, one {# neues Abzeichen} other {# neue Abzeichen}}",
+		"view": "Ansehen"
 	},
 	"badges": {
 		"uvod-gotov": {

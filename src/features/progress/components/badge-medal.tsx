@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "use-intl";
 import type { BADGES } from "@/features/progress/constants/badges";
 import { formatDay } from "@/lib/dates/format-day";
@@ -8,18 +7,11 @@ import { cn } from "@/lib/utils";
 interface IBadgeMedalProps {
 	badge: (typeof BADGES)[number];
 	earnedAt: number | undefined;
-	/** Just earned on this visit; it gets one ring of light unless the learner asked for less motion. */
-	fresh: boolean;
 }
 
-export default function BadgeMedal({
-	badge,
-	earnedAt,
-	fresh,
-}: IBadgeMedalProps) {
+export default function BadgeMedal({ badge, earnedAt }: IBadgeMedalProps) {
 	const t = useTranslations("progress");
 	const locale = useAppLocale();
-	const reduceMotion = useReducedMotion();
 	const earned = earnedAt !== undefined;
 	const Icon = badge.icon;
 
@@ -31,15 +23,6 @@ export default function BadgeMedal({
 			)}
 		>
 			<span className="relative grid size-14 shrink-0 place-items-center">
-				{fresh && !reduceMotion && (
-					<motion.span
-						aria-hidden="true"
-						className="absolute inset-0 rounded-full ring-4 ring-[#ffb43c]"
-						initial={{ scale: 0.8, opacity: 0.9 }}
-						animate={{ scale: 1.6, opacity: 0 }}
-						transition={{ duration: 1.2, repeat: 2, ease: "easeOut" }}
-					/>
-				)}
 				<span
 					className={cn(
 						"grid size-14 place-items-center rounded-full",

@@ -51,9 +51,10 @@
 		"earnedOn": "Ottenuto il {date}",
 		"notEarned": "Non ancora ottenuto"
 	},
-	"celebration": {
-		"heading": "{count, plural, =1 {Nuovo badge} one {# nuovo badge} other {# nuovi badge}}",
-		"dismiss": "Chiudi la notifica del badge"
+	"toast": {
+		"single": "Nuovo badge: {name}",
+		"several": "{count, plural, one {# nuovo badge} other {# nuovi badge}}",
+		"view": "Vedi"
 	},
 	"badges": {
 		"uvod-gotov": {

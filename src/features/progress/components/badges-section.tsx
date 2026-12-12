@@ -1,13 +1,12 @@
 import { useTranslations } from "use-intl";
 import BadgeMedal from "@/features/progress/components/badge-medal";
-import { BADGES, type BadgeId } from "@/features/progress/constants/badges";
+import { BADGES } from "@/features/progress/constants/badges";
 
 interface IBadgesSectionProps {
 	earned: Record<string, number>;
-	fresh: readonly BadgeId[];
 }
 
-export default function BadgesSection({ earned, fresh }: IBadgesSectionProps) {
+export default function BadgesSection({ earned }: IBadgesSectionProps) {
 	const t = useTranslations("progress.badgeSection");
 	const count = BADGES.filter((badge) => earned[badge.id] !== undefined).length;
 
@@ -31,7 +30,6 @@ export default function BadgesSection({ earned, fresh }: IBadgesSectionProps) {
 						key={badge.id}
 						badge={badge}
 						earnedAt={earned[badge.id]}
-						fresh={fresh.includes(badge.id)}
 					/>
 				))}
 			</ul>

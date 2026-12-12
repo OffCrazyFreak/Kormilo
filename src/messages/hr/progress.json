@@ -51,9 +51,10 @@
 		"earnedOn": "Osvojeno {date}",
 		"notEarned": "Još nije osvojeno"
 	},
-	"celebration": {
-		"heading": "{count, plural, =1 {Nova značka} one {# nova značka} few {# nove značke} other {# novih znački}}",
-		"dismiss": "Zatvori obavijest o znački"
+	"toast": {
+		"single": "Nova značka: {name}",
+		"several": "{count, plural, one {# nova značka} few {# nove značke} other {# novih znački}}",
+		"view": "Pogledaj"
 	},
 	"badges": {
 		"uvod-gotov": {

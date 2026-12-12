@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import AppLayout from "@/components/custom/app-shell/app-layout";
 import AppNotFoundPage from "@/components/custom/app-shell/app-not-found-page";
 import ProgressSync from "@/features/account/components/progress-sync";
+import BadgeAwarder from "@/features/progress/components/badge-awarder";
 import { CourseProvider } from "@/lib/content/course-context";
 import { loadCourse, loadedCourse } from "@/lib/content/load-course";
 
@@ -17,7 +18,14 @@ function AppRoute() {
 
 	return (
 		<CourseProvider course={loadedCourse(getLocale())}>
-			<AppLayout background={<ProgressSync />} />
+			<AppLayout
+				background={
+					<>
+						<ProgressSync />
+						<BadgeAwarder />
+					</>
+				}
+			/>
 		</CourseProvider>
 	);
 }
