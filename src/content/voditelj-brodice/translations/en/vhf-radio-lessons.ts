@@ -246,7 +246,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"ITU Appendix 18 has 57 channel numbers (1 to 28 and 60 to 88). Without channel 70 (DSC only) there are 56 speech channels, and without the guard channels 75 and 76 there are 55. So the total number of channels can be counted as 57, 56 or 55. For the exam, it is important to know the ranges 1 to 28 and 60 to 88 and that channel 70 is not for speech.",
+					"ITU Appendix 18 has 57 channel numbers (1 to 28 and 60 to 88). Without channel 70 (DSC only) there are 56 speech channels, without the guard channels 75 and 76 there are 55, and without all three there are 54. So the total number of channels can be counted as 57, 56, 55 or 54. For the exam, it is important to know the ranges 1 to 28 and 60 to 88 and that channel 70 is not for speech.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-010" },
 			{ type: "check", level: "B", questionId: "vhf-radio-012" },

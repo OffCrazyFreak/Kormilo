@@ -161,7 +161,7 @@ const questions: IQuestion[] = [
 		lesson: "vrste-motora-i-taktovi",
 		level: "B",
 		type: "multi",
-		prompt: "Which parts belong to a diesel engine? Mark all correct answers.",
+		prompt: "Which parts belong to a diesel engine?",
 		options: [
 			{ id: "a", text: "High-pressure fuel pump", correct: true },
 			{ id: "b", text: "Injector", correct: true },
@@ -310,8 +310,7 @@ const questions: IQuestion[] = [
 		lesson: "priprema-upucivanje-i-nadzor",
 		level: "B",
 		type: "multi",
-		prompt:
-			"What do you check before starting the engine? Mark all correct answers.",
+		prompt: "What do you check before starting the engine?",
 		options: [
 			{
 				id: "a",
@@ -446,7 +445,7 @@ const questions: IQuestion[] = [
 		lesson: "kvarovi-i-dijagnostika",
 		level: "B",
 		type: "multi",
-		prompt: "Which signs point to an engine fault? Mark all correct answers.",
+		prompt: "Which signs point to an engine fault?",
 		options: [
 			{ id: "a", text: "A sudden drop in oil pressure", correct: true },
 			{ id: "b", text: "A steady rise in temperature", correct: true },
@@ -714,7 +713,7 @@ const questions: IQuestion[] = [
 		lesson: "tocenje-goriva",
 		level: "B",
 		type: "multi",
-		prompt: "What must you do before refuelling? Mark all correct answers.",
+		prompt: "What must you do before refuelling?",
 		options: [
 			{ id: "a", text: "Stop the engine", correct: true },
 			{ id: "b", text: "Have the extinguisher ready", correct: true },

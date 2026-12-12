@@ -22,7 +22,7 @@
 		"weak": {
 			"title": "Aree deboli",
 			"description": "Aree sotto il 70% di risposte corrette, con almeno 5 risposte.",
-			"empty": "Nessuna area è sotto il 70%. Compaiono qui quando ce ne sono."
+			"empty": "Nessuna area con almeno 5 risposte è sotto il 70%. Compaiono qui quando ce ne sono."
 		},
 		"flagged": {
 			"title": "Domande segnate",
@@ -44,7 +44,7 @@
 	"quickStart": {
 		"eyebrow": "AVVIO RAPIDO",
 		"description": "Domande mescolate di tutte le aree, con la spiegazione dopo ogni risposta.",
-		"due": "Oggi hai anche {count} da ripassare.",
+		"due": "Oggi hai anche {count, plural, one {{count} domanda} other {{count} domande}} da ripassare.",
 		"start": "Inizia"
 	},
 	"oralCard": {

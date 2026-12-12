@@ -85,7 +85,7 @@
 		},
 		"pipeline": {
 			"label": "Gestrichelte Linie mit Text",
-			"meaning": "Eine gestrichelte magentafarbene Linie mit Beschriftung, zum Beispiel Oil oder Gas, ist eine Unterwasserleitung (Pipeline). Über ihr wird nicht geankert."
+			"meaning": "Eine gestrichelte magentafarbene Linie mit Beschriftung, zum Beispiel Oil (Öl) oder Gas, ist eine Unterwasserleitung (Pipeline). Über ihr wird nicht geankert."
 		},
 		"prohibited": {
 			"label": "Anker durchgestrichen",

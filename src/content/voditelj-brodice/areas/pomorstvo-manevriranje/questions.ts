@@ -332,8 +332,7 @@ const questions: IQuestion[] = [
 		lesson: "sile-vijak-kormilo",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Koje sile ubrajamo u vanjske sile koje djeluju na brodicu? Označi sve točne.",
+		prompt: "Koje sile ubrajamo u vanjske sile koje djeluju na brodicu?",
 		options: [
 			{ id: "a", text: "Vjetar", correct: true },
 			{ id: "b", text: "Morska struja", correct: true },
@@ -581,8 +580,7 @@ const questions: IQuestion[] = [
 		lesson: "covjek-u-moru",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Što radiš u prvim trenucima kad netko padne u more? Označi sve točne.",
+		prompt: "Što radiš u prvim trenucima kad netko padne u more?",
 		options: [
 			{ id: "a", text: "Baciš mu kolut ili nešto što pluta", correct: true },
 			{

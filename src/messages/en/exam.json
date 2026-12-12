@@ -182,7 +182,7 @@
 		"subjectStatus": "{subject}, {passed, select, yes {passed} other {not passed}}:",
 		"trend": {
 			"heading": "Trend",
-			"range": "Last {count}, older on the left",
+			"range": "{count, plural, one {Last exam} other {Last {count} exams, older on the left}}",
 			"percent": "{value}%",
 			"summary": "Accuracy from older to newer: {values}."
 		}

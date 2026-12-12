@@ -149,7 +149,7 @@ const lessons: ILesson[] = [
 				rows: [
 					["Vijugava ljubičastocrvena (magenta) crta", "Podmorski kabel"],
 					[
-						"Isprekidana magenta crta s natpisom (npr. Oil, Gas)",
+						"Isprekidana magenta crta s natpisom (npr. Oil = nafta, Gas = plin)",
 						"Podmorski cjevovod",
 					],
 					["Prekriženo sidro u isprekidanom području", "Zabranjeno sidrenje"],

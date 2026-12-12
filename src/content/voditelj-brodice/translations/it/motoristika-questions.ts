@@ -162,8 +162,7 @@ const questions: IQuestion[] = [
 		lesson: "vrste-motora-i-taktovi",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Quali parti appartengono al motore diesel? Seleziona tutte le risposte corrette.",
+		prompt: "Quali parti appartengono al motore diesel?",
 		options: [
 			{
 				id: "a",
@@ -330,8 +329,7 @@ const questions: IQuestion[] = [
 		lesson: "priprema-upucivanje-i-nadzor",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Cosa controlli prima dell'avviamento del motore? Seleziona tutte le risposte corrette.",
+		prompt: "Cosa controlli prima dell'avviamento del motore?",
 		options: [
 			{
 				id: "a",
@@ -487,8 +485,7 @@ const questions: IQuestion[] = [
 		lesson: "kvarovi-i-dijagnostika",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Quali segnali indicano un guasto al motore? Seleziona tutte le risposte corrette.",
+		prompt: "Quali segnali indicano un guasto al motore?",
 		options: [
 			{
 				id: "a",
@@ -780,8 +777,7 @@ const questions: IQuestion[] = [
 		lesson: "tocenje-goriva",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Cosa devi fare prima del rifornimento? Seleziona tutte le risposte corrette.",
+		prompt: "Cosa devi fare prima del rifornimento?",
 		options: [
 			{ id: "a", text: "Spegnere il motore", correct: true },
 			{ id: "b", text: "Preparare l'estintore", correct: true },

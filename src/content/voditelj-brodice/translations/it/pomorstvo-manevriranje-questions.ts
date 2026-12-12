@@ -360,7 +360,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Quali forze rientrano tra quelle esterne che agiscono sulla barca? Segna tutte le risposte giuste.",
+			"Quali forze rientrano tra quelle esterne che agiscono sulla barca?",
 		options: [
 			{ id: "a", text: "Vento", correct: true },
 			{ id: "b", text: "Corrente marina", correct: true },
@@ -643,8 +643,7 @@ const questions: IQuestion[] = [
 		lesson: "covjek-u-moru",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Cosa fai nei primi istanti quando qualcuno cade in mare? Segna tutte le risposte giuste.",
+		prompt: "Cosa fai nei primi istanti quando qualcuno cade in mare?",
 		options: [
 			{
 				id: "a",

@@ -180,7 +180,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Simpleks i dupleks:**\n\n- **Simpleks**: slanje i prijem na istoj frekvenciji. Govori jedan pa drugi. Veza brod-brod je uvijek simpleks.\n- **Dupleks**: dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, npr. kanal 23 Split radio (157,150 / 161,750 MHz).\n\nPo ITU Dodatku 18 dupleks su kanali 1 do 5, 7, 18 do 28 (kanali 27 i 28 imaju od 2019. i simpleks inačice 1027 i 1028 za govor), 60 do 66 i 78 do 86; kanali 6, 8 do 17, 67 do 77, 87 i 88 su simpleks.",
+					"**Simpleks i dupleks:**\n\n- **Simpleks**: slanje i prijem na istoj frekvenciji. Govori jedan pa drugi. Veza brod-brod je uvijek simpleks.\n- **Dupleks**: dvije frekvencije, pa razgovaraš kao telefonom. Služi za vezu s obalnom postajom, npr. kanal 23 Split radio (157,150 / 161,750 MHz).\n\nPo ITU Dodatku 18 dupleks su kanali 1 do 5, 7, 18 do 28 (kanali 27 i 28 imaju od 2019. godine i simpleks inačice 1027 i 1028 za govor), 60 do 66 i 78 do 86; kanali 6, 8 do 17, 67 do 77, 87 i 88 su simpleks.",
 			},
 			{
 				type: "visual",
@@ -236,7 +236,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"ITU Dodatak 18 ima 57 brojeva kanala (1 do 28 i 60 do 88). Bez kanala 70 (samo DSC) je 56 govornih kanala, a bez zaštitnih kanala 75 i 76 ostaje 55. Zato se ukupan broj kanala može brojati kao 57, 56 ili 55. Za ispit je važno znati raspone 1 do 28 i 60 do 88 i da kanal 70 nije za govor.",
+					"ITU Dodatak 18 ima 57 brojeva kanala (1 do 28 i 60 do 88). Bez kanala 70 (samo DSC) je 56 govornih kanala, bez zaštitnih kanala 75 i 76 je 55, a bez sva tri 54. Zato se ukupan broj kanala može brojati kao 57, 56, 55 ili 54. Za ispit je važno znati raspone 1 do 28 i 60 do 88 i da kanal 70 nije za govor.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-010" },
 			{ type: "check", level: "B", questionId: "vhf-radio-012" },

@@ -101,8 +101,7 @@ const questions: IQuestion[] = [
 		lesson: "pomorska-karta",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Which seabed marks on the chart show a good seabed for anchoring? Select all the correct answers.",
+		prompt: "Which seabed marks on the chart show a good seabed for anchoring?",
 		options: [
 			{ id: "a", text: "M (mud)", correct: true },
 			{ id: "b", text: "P (sand)", correct: true },
@@ -746,8 +745,7 @@ const questions: IQuestion[] = [
 		lesson: "magnetski-kompas",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Which objects must you not leave near the magnetic compass? Select all the correct answers.",
+		prompt: "Which objects must you not leave near the magnetic compass?",
 		options: [
 			{ id: "a", text: "A mobile phone", correct: true },
 			{ id: "b", text: "Steel tools (spanner, screwdriver)", correct: true },

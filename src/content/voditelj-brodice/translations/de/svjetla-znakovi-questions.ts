@@ -369,7 +369,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "multi",
 		prompt:
-			"Ein 80 m langes Motorschiff kommt dir genau entgegen. Welche seiner Lichter siehst du? (Wähle alle richtigen Antworten.)",
+			"Ein 80 m langes Motorschiff kommt dir genau entgegen. Welche seiner Lichter siehst du?",
 		media: {
 			visual: "ship-lights-viewer",
 			props: { vessel: "power-over-50m", view: "bow" },
@@ -1296,7 +1296,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "multi",
 		prompt:
-			"Wer gibt bei verminderter Sicht einen langen und zwei kurze Töne ab? (Wähle alle richtigen Antworten.)",
+			"Wer gibt bei verminderter Sicht einen langen und zwei kurze Töne ab?",
 		media: {
 			visual: "sound-signal-player",
 			props: { pattern: "fog-long-short-short" },

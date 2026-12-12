@@ -165,8 +165,7 @@ const questions: IQuestion[] = [
 		lesson: "vrste-motora-i-taktovi",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Welche Teile gehören zu einem Dieselmotor? Wähle alle richtigen aus.",
+		prompt: "Welche Teile gehören zu einem Dieselmotor?",
 		options: [
 			{ id: "a", text: "Kraftstoff-Hochdruckpumpe", correct: true },
 			{ id: "b", text: "Einspritzdüse", correct: true },
@@ -324,8 +323,7 @@ const questions: IQuestion[] = [
 		lesson: "priprema-upucivanje-i-nadzor",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Was prüfst du vor dem Starten des Motors? Wähle alle richtigen aus.",
+		prompt: "Was prüfst du vor dem Starten des Motors?",
 		options: [
 			{
 				id: "a",
@@ -468,8 +466,7 @@ const questions: IQuestion[] = [
 		lesson: "kvarovi-i-dijagnostika",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Welche Anzeichen deuten auf eine Störung am Motor hin? Wähle alle richtigen aus.",
+		prompt: "Welche Anzeichen deuten auf eine Störung am Motor hin?",
 		options: [
 			{ id: "a", text: "Plötzlicher Abfall des Öldrucks", correct: true },
 			{ id: "b", text: "Stetiger Anstieg der Temperatur", correct: true },
@@ -749,7 +746,7 @@ const questions: IQuestion[] = [
 		lesson: "tocenje-goriva",
 		level: "B",
 		type: "multi",
-		prompt: "Was musst du vor dem Tanken tun? Wähle alle richtigen aus.",
+		prompt: "Was musst du vor dem Tanken tun?",
 		options: [
 			{ id: "a", text: "Den Motor abstellen", correct: true },
 			{ id: "b", text: "Den Feuerlöscher bereithalten", correct: true },

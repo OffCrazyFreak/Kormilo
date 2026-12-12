@@ -172,7 +172,7 @@
 		},
 		"routineReply": {
 			"title": "Marina odgovara",
-			"line": "{vessel}, primljeno. Vez na gatu B, mornar vas čeka na ulazu. Prijem."
+			"line": "{vessel}, primljeno. Vez na gatu B, mornar te čeka na ulazu. Prijem."
 		},
 		"routineConfirm": {
 			"title": "Potvrdi i završi",

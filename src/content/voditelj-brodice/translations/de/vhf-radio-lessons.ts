@@ -250,7 +250,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"ITU-Anhang 18 hat 57 Kanalnummern (1 bis 28 und 60 bis 88). Ohne Kanal 70 (nur DSC) sind es 56 Sprechkanäle, und ohne die Schutzkanäle 75 und 76 bleiben 55. Darum kann die Gesamtzahl der Kanäle als 57, 56 oder 55 gezählt werden. Für die Prüfung ist wichtig, die Bereiche 1 bis 28 und 60 bis 88 zu kennen und zu wissen, dass Kanal 70 nicht für Sprechfunk ist.",
+					"ITU-Anhang 18 hat 57 Kanalnummern (1 bis 28 und 60 bis 88). Ohne Kanal 70 (nur DSC) sind es 56 Sprechkanäle, ohne die Schutzkanäle 75 und 76 sind es 55, und ohne alle drei sind es 54. Darum kann die Gesamtzahl der Kanäle als 57, 56, 55 oder 54 gezählt werden. Für die Prüfung ist wichtig, die Bereiche 1 bis 28 und 60 bis 88 zu kennen und zu wissen, dass Kanal 70 nicht für Sprechfunk ist.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-010" },
 			{ type: "check", level: "B", questionId: "vhf-radio-012" },

@@ -380,7 +380,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "multi",
 		prompt:
-			"A power-driven ship 80 m long is coming straight at you. Which of its lights do you see? (Mark all correct answers.)",
+			"A power-driven ship 80 m long is coming straight at you. Which of its lights do you see?",
 		media: {
 			visual: "ship-lights-viewer",
 			props: { vessel: "power-over-50m", view: "bow" },
@@ -1332,8 +1332,7 @@ const questions: IQuestion[] = [
 		lesson: "zvucni-signali-u-magli",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Who gives one prolonged and two short signals in fog? (Mark all correct answers.)",
+		prompt: "Who gives one prolonged and two short signals in fog?",
 		media: {
 			visual: "sound-signal-player",
 			props: { pattern: "fog-long-short-short" },

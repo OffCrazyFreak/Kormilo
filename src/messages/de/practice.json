@@ -22,7 +22,7 @@
 		"weak": {
 			"title": "Schwache Bereiche",
 			"description": "Bereiche unter 70 % richtig, mit mindestens 5 Antworten.",
-			"empty": "Kein Bereich liegt unter 70 %. Sie erscheinen hier, wenn es welche gibt."
+			"empty": "Kein Bereich mit mindestens 5 Antworten liegt unter 70 %. Sie erscheinen hier, wenn es welche gibt."
 		},
 		"flagged": {
 			"title": "Markierte Fragen",
@@ -44,7 +44,7 @@
 	"quickStart": {
 		"eyebrow": "SCHNELLSTART",
 		"description": "Gemischte Fragen aus allen Bereichen, mit einer Erklärung nach jeder Antwort.",
-		"due": "Heute warten auch {count} zum Wiederholen auf dich.",
+		"due": "Heute warten auch {count, plural, one {{count} Frage} other {{count} Fragen}} zum Wiederholen auf dich.",
 		"start": "Los"
 	},
 	"oralCard": {
@@ -93,7 +93,7 @@
 		"verdictReview": "Sieh dir die Fehler an und lies dann die Lektionen, die sie erklären.",
 		"hideMistakes": "Fehler ausblenden",
 		"showMistakes": "Fehler ansehen ({count})",
-		"again": "Noch 10",
+		"again": "Weitere 10",
 		"byArea": "NACH BEREICHEN",
 		"mistakesLabel": "Fehler aus der Serie",
 		"mistakePosition": "FEHLER {current} VON {total}"

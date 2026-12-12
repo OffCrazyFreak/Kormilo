@@ -68,7 +68,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"The boat has a VHF station. Which documents must be on board when under way? (Select all that are correct.)",
+			"The boat has a VHF station. Which documents must be on board when under way?",
 		options: [
 			{
 				id: "a",
@@ -400,8 +400,7 @@ const questions: IQuestion[] = [
 		lesson: "sricanje",
 		level: "B",
 		type: "multi",
-		prompt:
-			"When is spelling out letters necessary? (Select all that are correct.)",
+		prompt: "When is spelling out letters necessary?",
 		options: [
 			{ id: "a", text: "When reception is poor", correct: true },
 			{
@@ -498,8 +497,7 @@ const questions: IQuestion[] = [
 		lesson: "mayday",
 		level: "B",
 		type: "multi",
-		prompt:
-			"What must a distress message contain? (Select all that are correct.)",
+		prompt: "What must a distress message contain?",
 		options: [
 			{ id: "a", text: "The name or call sign of the vessel", correct: true },
 			{ id: "b", text: "The position", correct: true },

@@ -666,7 +666,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Welche Lichter kann ein Kardinalzeichen West (W, zapadna kardinalna oznaka) haben? Wähle alle richtigen.",
+			"Welche Lichter kann ein Kardinalzeichen West (W, zapadna kardinalna oznaka) haben?",
 		options: [
 			{ id: "a", text: "VQ(9) 10s", correct: true },
 			{ id: "b", text: "Q(9) 15s", correct: true },

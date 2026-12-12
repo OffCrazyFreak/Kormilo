@@ -113,8 +113,7 @@ const questions: IQuestion[] = [
 		lesson: "osmatranje-i-rizik-sudara",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Wovon hängt die sichere Geschwindigkeit ab? (Wähle alle richtigen Antworten aus.)",
+		prompt: "Wovon hängt die sichere Geschwindigkeit ab?",
 		options: [
 			{ id: "a", text: "Von der Sicht", correct: true },
 			{ id: "b", text: "Von der Verkehrsdichte", correct: true },
@@ -476,7 +475,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "multi",
 		prompt:
-			"Ein Fahrzeug mit Vorrang sieht, dass das andere nicht ausweicht. Was ist richtig? (Wähle alle richtigen Antworten aus.)",
+			"Ein Fahrzeug mit Vorrang sieht, dass das andere nicht ausweicht. Was ist richtig?",
 		options: [
 			{
 				id: "a",
