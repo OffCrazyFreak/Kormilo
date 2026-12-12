@@ -5,6 +5,7 @@ import AccountMenu from "@/components/custom/app-shell/account-menu";
 import GoogleIcon from "@/components/custom/icons/google-icon";
 import LanguageMenu from "@/components/custom/layout/language-menu";
 import MenuLanguageRow from "@/components/custom/layout/menu-language-row";
+import useIsLanding from "@/components/custom/layout/use-is-landing";
 import Wordmark from "@/components/custom/layout/wordmark";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,6 +20,7 @@ import useAuthStatus, {
 	canOfferSignIn,
 	showsAccountMenu,
 } from "@/lib/auth/use-auth-status";
+import { cn } from "@/lib/utils";
 
 // Real routes instead of landing anchors, so the links work on the legal pages and the gallery too.
 const NAV = [
@@ -28,6 +30,7 @@ const NAV = [
 ] as const;
 
 export default function Header() {
+	const isLanding = useIsLanding();
 	const t = useTranslations("layout.header");
 	const tCommon = useTranslations("common");
 	const authStatus = useAuthStatus();
@@ -91,7 +94,10 @@ export default function Header() {
 								<Menu className="h-5 w-5" />
 							</Button>
 						</SheetTrigger>
-						<SheetContent side="right" className="w-72 bg-paper">
+						<SheetContent
+							side="right"
+							className={cn("w-72 bg-paper", isLanding && "force-light")}
+						>
 							<SheetTitle className="px-5 pt-5">
 								<Wordmark />
 							</SheetTitle>
