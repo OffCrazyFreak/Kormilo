@@ -31,6 +31,7 @@
 			"progress": "den Fortschritt: Antworten, Lektionen, Probeprüfungen, Markierungen, Abzeichen, Lerntage, Kategorie, Prüfungsdatum, das Amt, bei dem du die Prüfung ablegst, ob du einen Führerschein hast, und den Tag, an dem die Prüfung als bestanden markiert wurde",
 			"tokens": "die Google-ID deines Kontos und die Anmeldetoken, die Google ausstellt (Access-, Refresh- und ID-Token)",
 			"session": "Sitzungsdaten: das Sitzungs-Cookie, die IP-Adresse und die Browserart, mit der du dich anmeldest",
+			"reminder": "wenn du die tägliche Erinnerung einschaltest: die gewählte Uhrzeit, Zeitzone und Sprache sowie die Adresse und die Schlüssel des Push-Dienstes deines Browsers, damit wir dir die Benachrichtigung schicken können (schaltest du die Erinnerung aus, löschen wir die Adressen)",
 			"sync": "Wenn du dich anmeldest, übertragen wir den Fortschritt, der schon im Browser liegt, in dein Konto, und solange du angemeldet bist, wird jede Änderung einige Sekunden später auch im Konto gespeichert. So siehst du ihn auf jedem Gerät, auf dem du dich anmeldest.",
 			"cookies": "Das Sitzungs-Cookie ist nötig, damit die Anmeldung funktioniert. Daneben steht ein zweites Cookie mit einer signierten Kopie der Sitzungsdaten (Name, E-Mail, Bildadresse, IP-Adresse, Browserart und Sitzungskennung), die höchstens 5 Minuten gilt, damit die Seite nicht jedes Mal die Datenbank fragen muss. Ein Passwort speichern wir nicht, weil es keines gibt: Die Anmeldung läuft nur über Google."
 		},
@@ -44,6 +45,7 @@
 			"google": "Google, für die Anmeldung (von dort erhalten wir Name, E-Mail, Bild und ID)",
 			"netlify": "Netlify, das Hosting, auf dem die App läuft",
 			"database": "der Anbieter der Datenbank, in der der Fortschritt zum Konto gespeichert wird",
+			"push": "der Push-Dienst deines Browsers (Google, Apple oder Mozilla), nur wenn du die Erinnerung einschaltest: er leitet die Benachrichtigung an dein Gerät weiter",
 			"hostingLogs": "Das Hosting sieht bei jedem Besuch deine IP-Adresse und kann kurz technische Protokolle für die Sicherheit und den Betrieb des Servers aufbewahren, auch wenn du nicht angemeldet bist.",
 			"outsideEu": "Google und Netlify sind Unternehmen aus den USA, daher können die Daten, die sie verarbeiten, auch außerhalb der Europäischen Union verarbeitet werden."
 		},
@@ -53,6 +55,7 @@
 			"unlinksGoogle": "Die Verbindung zu Google wird entfernt: die Google-ID deines Kontos und die Anmeldetoken (Access-, Refresh- und ID-Token)",
 			"removesSessions": "Alle Sitzungen werden gelöscht, du wirst also auf allen Geräten abgemeldet, ebenso noch wartende Bestätigungsanfragen",
 			"removesProfile": "Kategorie, Prüfungsdatum, Amt, die Angabe zum Führerschein und die Markierung, dass die Prüfung bestanden ist, werden gelöscht",
+			"removesReminder": "löscht die Lernerinnerung und die Benachrichtigungsadressen",
 			"anonymises": "Name, E-Mail-Adresse und Bild werden dauerhaft durch anonyme Daten ersetzt und können nicht wiederhergestellt werden",
 			"whatStays": "Antworten auf Fragen, Lektionen, Probeprüfungen, Markierungen, Abzeichen und Lerntage bleiben ohne Namen, E-Mail-Adresse und Verbindung zu einem Google-Konto in der Datenbank, als Statistik darüber, welche Fragen schwer sind. Den Fortschritt in diesem Browser löschen wir nur, wenn du das im selben Schritt wählst. Wenn du dich später wieder mit demselben Google-Konto anmeldest, bekommst du ein neues, leeres Konto.",
 			"noAccess": "Wenn du nicht in dein Konto kommst, bitte über das <link>GitHub-Repository</link> um die Löschung: Öffne ein Issue mit dem Titel „Löschanfrage“ und gib darin keine personenbezogenen Daten an. Wir melden uns über dein GitHub-Konto bei dir."

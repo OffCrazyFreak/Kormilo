@@ -31,6 +31,7 @@
 			"progress": "napredak: odgovore, lekcije, probne ispite, oznake, značke, dane učenja, kategoriju, datum ispita, ured gdje polažeš, imaš li vozačku dozvolu i dan kad je ispit označen kao položen",
 			"tokens": "Googleov ID tvog računa i ključeve za prijavu koje Google izdaje (access, refresh i ID token)",
 			"session": "podatke o sesiji: kolačić sesije, IP adresu i vrstu preglednika s kojeg se prijavljuješ",
+			"reminder": "ako uključiš dnevni podsjetnik: odabrano vrijeme, vremensku zonu i jezik, te adresu i ključeve push usluge tvog preglednika, da ti možemo poslati obavijest (kad isključiš podsjetnik, adrese brišemo)",
 			"sync": "Kad se prijaviš, napredak koji je već u pregledniku prenosimo na račun, a dok si u računu, svaka promjena se nekoliko sekundi kasnije sprema i na račun. Tako ga vidiš na svakom uređaju na kojem se prijaviš.",
 			"cookies": "Kolačić sesije nužan je da bi prijava radila. Uz njega stoji drugi kolačić s potpisanom kopijom podataka sesije (ime, e-pošta, adresa slike, IP adresa, vrsta preglednika i oznaka sesije) koja vrijedi najviše 5 minuta, da stranica ne mora svaki put pitati bazu. Lozinku ne spremamo jer je nema: prijava ide samo preko Googlea."
 		},
@@ -44,6 +45,7 @@
 			"google": "Google, za prijavu (od njega dobivamo ime, e-mail, sliku i ID)",
 			"netlify": "Netlify, hosting na kojem aplikacija radi",
 			"database": "pružatelj baze podataka u kojoj se čuva napredak s računom",
+			"push": "push usluga tvog preglednika (Google, Apple ili Mozilla), samo ako uključiš podsjetnik: ona prenosi obavijest na tvoj uređaj",
 			"hostingLogs": "Hosting pri svakom posjetu vidi tvoju IP adresu i može kratko čuvati tehničke zapise radi sigurnosti i rada servera, i kad nisi u računu.",
 			"outsideEu": "Google i Netlify su tvrtke iz SAD-a, pa se podaci koje obrađuju mogu obrađivati i izvan Europske unije."
 		},
@@ -53,6 +55,7 @@
 			"unlinksGoogle": "uklanja vezu s Googleom: Googleov ID tvog računa i ključeve za prijavu (access, refresh i ID token)",
 			"removesSessions": "briše sve sesije, pa te odjavljuje na svim uređajima, i zahtjeve za potvrdu koji još čekaju",
 			"removesProfile": "briše kategoriju, datum ispita, ured, podatak o vozačkoj dozvoli i oznaku da je ispit položen",
+			"removesReminder": "briše podsjetnik za učenje i adrese za obavijesti",
 			"anonymises": "ime, e-mail i sliku trajno zamjenjuje anonimnim podacima, pa se više ne mogu vratiti",
 			"whatStays": "Odgovori na pitanja, lekcije, probni ispiti, oznake, značke i dani učenja ostaju u bazi bez imena, e-maila i veze s Google računom, kao statistika o tome koja su pitanja teška. Napredak u ovom pregledniku brišemo samo ako to odabereš u istom koraku. Ako se poslije opet prijaviš istim Google računom, dobivaš novi, prazan račun.",
 			"noAccess": "Ako ne možeš ući u račun, brisanje zatraži preko <link>GitHub repozitorija</link>: otvori issue s naslovom \"Zahtjev za brisanje\" i u njega ne upisuj osobne podatke. Javit ćemo ti se preko tvog GitHub računa."

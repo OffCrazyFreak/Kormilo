@@ -50,6 +50,7 @@ export default function PrivacyPage() {
 					<li>{t("signedIn.progress")}</li>
 					<li>{t("signedIn.tokens")}</li>
 					<li>{t("signedIn.session")}</li>
+					<li>{t("signedIn.reminder")}</li>
 				</ul>
 				<p>{t("signedIn.sync")}</p>
 				<p>{t("signedIn.cookies")}</p>
@@ -65,6 +66,7 @@ export default function PrivacyPage() {
 					<li>{t("processors.google")}</li>
 					<li>{t("processors.netlify")}</li>
 					<li>{t("processors.database")}</li>
+					<li>{t("processors.push")}</li>
 				</ul>
 				<p>{t("processors.hostingLogs")}</p>
 				<p>{t("processors.outsideEu")}</p>
@@ -80,6 +82,7 @@ export default function PrivacyPage() {
 					<li>{t("deletion.unlinksGoogle")}</li>
 					<li>{t("deletion.removesSessions")}</li>
 					<li>{t("deletion.removesProfile")}</li>
+					<li>{t("deletion.removesReminder")}</li>
 					<li>{t("deletion.anonymises")}</li>
 				</ul>
 				<p>{t("deletion.whatStays")}</p>
