@@ -5,9 +5,10 @@ import type { Locale } from "@/lib/i18n/locales";
 const NUMERIC_DAY_LOCALES: Record<Exclude<Locale, "hr">, string> = {
 	en: "en-GB",
 	de: "de-DE",
+	it: "it-IT",
 };
 
-/** "2026-11-23" as "23.11.2026." in Croatian, "23/11/2026" in English and "23.11.2026" in German. */
+/** "2026-11-23" as "23.11.2026." in Croatian, "23/11/2026" in English and Italian and "23.11.2026" in German. */
 export function formatStudyDay(day: string, locale: Locale): string {
 	if (locale === "hr") {
 		const [year, month, dayOfMonth] = day.split("-");
