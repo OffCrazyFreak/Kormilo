@@ -48,7 +48,7 @@ export default function AccountMenuThemeRow() {
 		<DropdownMenuGroup
 			aria-label={t("title")}
 			onKeyDown={stepWithArrows}
-			className="flex min-h-[52px] items-center justify-between gap-2 px-3 py-1"
+			className="flex min-h-14 items-center justify-between gap-2 px-3 py-1"
 		>
 			<span className="flex items-center gap-3 text-[0.95rem] whitespace-nowrap">
 				<CurrentIcon
@@ -69,6 +69,7 @@ export default function AccountMenuThemeRow() {
 							role="menuitemradio"
 							aria-checked={selected}
 							aria-label={t(choice)}
+							textValue={t(choice)}
 							title={t(choice)}
 							// The menu stays open, so the change is seen where it is made.
 							onSelect={(event) => {
@@ -76,7 +77,7 @@ export default function AccountMenuThemeRow() {
 								saveThemeMode(choice);
 							}}
 							className={cn(
-								"size-10 cursor-pointer justify-center rounded-full p-0 text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60",
+								"size-11 cursor-pointer justify-center rounded-full p-0 text-muted-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60",
 								selected &&
 									"bg-primary text-primary-foreground focus:bg-primary focus:text-primary-foreground",
 							)}
