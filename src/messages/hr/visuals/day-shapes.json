@@ -56,8 +56,12 @@
 		"clear": "Očisti",
 		"check": "Provjeri",
 		"correct": "Točno.",
-		"incorrect": "Nije još.",
+		"notYet": "Nije još.",
 		"hint": "Pogledaj redoslijed odozgo prema dolje i broj znakova.",
+		"wrong": "Nije točno.",
+		"wrongHint": "Makni zadnji ili očisti, pa pogledaj redoslijed odozgo prema dolje i broj znakova.",
+		"empty": "Užet je prazan.",
+		"emptyHint": "Dodaj znakove odozgo prema dolje.",
 		"next": "Sljedeći znak"
 	}
 }
