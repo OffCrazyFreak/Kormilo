@@ -24,8 +24,12 @@
 
 ## Legal pages
 
-- The last-changed date and the contact link are in `src/features/legal/constants/legal.ts`. Write it as `YYYY-MM-DD` and update it whenever the text changes; `formatWrittenDay` shows it as 11.12.2026. in Croatian, 11.12.2026 in German, 11/12/2026 in Italian and 2026-12-11 in English.
-- Keep the privacy page in step with [ACCOUNTS.md](./ACCOUNTS.md).
+- The pages are `/pravila-privatnosti` (Pravila privatnosti, Privacy Policy, Datenschutzerklärung) and `/uvjeti-koristenja` (Uvjeti korištenja, Terms of Use, Nutzungsbedingungen), with the same slug in every language. The old `/privatnost` and `/uvjeti` addresses, with their `/en`, `/de` and `/it` versions, answer with a 301 from `netlify.toml`; keep those rules for at least a year.
+- The text is data: `legal.privacy.sections` and `legal.terms.sections` in `src/messages/<locale>/legal.json` hold ordered sections, each with a `title` and ordered `blocks`. `LegalSections` draws a string block as a paragraph and an object block as a list, so a new section or paragraph needs no code. The block key `optOutSwitch` draws the visit counting switch with its text as the label. Links and bold use the tags from `useLegalTags` (`<contact>`, `<issues>`, `<privacy>`, `<terms>`, `<account>`, `<azop>`, `<license>`, `<gpc>`, `<b>`).
+- The last-changed date, the contact email and the outside links are in `src/features/legal/constants/legal.ts`. Write the date as `YYYY-MM-DD` and update it whenever the text changes; `formatWrittenDay` shows it as 12.12.2026. in Croatian, 12.12.2026 in German, 12/12/2026 in Italian and 2026-12-12 in English.
+- Keep the privacy page in step with [ACCOUNTS.md](./ACCOUNTS.md), [ANALYTICS.md](./ANALYTICS.md) and the Sentry settings: every processor, what it receives, where it keeps data and for how long.
+- Why the texts say what they say (research of 2026-12-11): liability for intent or gross negligence cannot be excluded in advance (Zakon o obveznim odnosima, članak 345. stavak 1.), so the terms limit liability only "as far as the law allows" and lean on warnings; terms bind only when the user knew or should have known them (članak 295. stavak 5.), so the sign-in sheet and the progress card say that signing in accepts both pages; GDPR article 13 needs the controller's identity and contact, so the privacy page names the operator, Zagreb and contact@kormilo.eu.
+- Owner decisions of 2026-12-12: the privacy page names no transfer safeguard for Turso (not in the Data Privacy Framework; its DPA is signed only on paid plans), and the operator is named as "Jakov Jakovac, Zagreb" with no street address. Both were accepted as small gaps to keep the app free and the address private. The consent line stays only in the sign-in sheet and the progress card; the header, sidebar, account menu and landing buttons start Google sign-in without it, by the owner's choice ("Leave as is").
 
 ## Landing facts
 

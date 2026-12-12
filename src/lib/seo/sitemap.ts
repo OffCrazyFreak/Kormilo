@@ -12,8 +12,8 @@ const STATIC_PATHS = [
 	"/ucenje",
 	"/ucenje/pojmovnik",
 	"/pitanja",
-	"/privatnost",
-	"/uvjeti",
+	"/pravila-privatnosti",
+	"/uvjeti-koristenja",
 ];
 
 interface ISitemapContent {

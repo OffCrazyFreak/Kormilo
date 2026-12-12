@@ -75,12 +75,12 @@
 		"description": "La pagina che l'app mostra senza internet."
 	},
 	"privacy": {
-		"title": "Privacy",
-		"description": "Cosa salva Kormilo nel tuo browser, cosa salva nel database con l'accesso Google e come eliminare l'account."
+		"title": "Informativa sulla privacy",
+		"description": "Chi è il titolare dei tuoi dati, cosa salva Kormilo nel tuo browser e in un account, come conta le visite e segnala gli errori, e quali sono i tuoi diritti."
 	},
 	"terms": {
 		"title": "Condizioni d'uso",
-		"description": "Kormilo è un aiuto gratuito per lo studio: la stima della preparazione non è una garanzia e le fonti ufficiali hanno sempre la precedenza."
+		"description": "Kormilo è un aiuto allo studio gratuito e non ufficiale: la stima della preparazione non è una garanzia, le fonti ufficiali hanno la precedenza e in mare decidi tu."
 	},
 	"visuals": {
 		"title": "Illustrazioni"
