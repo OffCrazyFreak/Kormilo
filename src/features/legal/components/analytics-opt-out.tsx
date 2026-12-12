@@ -22,8 +22,17 @@ export default function AnalyticsOptOut({ label }: IAnalyticsOptOutProps) {
 	const [gpc, setGpc] = useState(false);
 
 	useEffect(() => {
-		setGpc(hasGlobalPrivacyControl());
-		setCounting(!isAnalyticsOptedOut() && !hasGlobalPrivacyControl());
+		function readChoice() {
+			setGpc(hasGlobalPrivacyControl());
+			setCounting(!isAnalyticsOptedOut() && !hasGlobalPrivacyControl());
+		}
+
+		readChoice();
+
+		// A choice made in another tab must show here too.
+		window.addEventListener("storage", readChoice);
+
+		return () => window.removeEventListener("storage", readChoice);
 	}, []);
 
 	function handleChange(next: boolean) {
