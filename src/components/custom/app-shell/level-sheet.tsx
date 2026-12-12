@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useTranslations } from "use-intl";
 import LevelForm from "@/components/custom/app-shell/level-form";
+import ExamPassedSwitch from "@/components/custom/exam-settings/exam-passed-switch";
 import SheetScrollBody from "@/components/custom/scroll-fade/sheet-scroll-body";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,6 +37,8 @@ export default function LevelSheet({ children }: ILevelSheetProps) {
 					</SheetDescription>
 
 					<LevelForm className="mt-4" />
+
+					<ExamPassedSwitch className="mt-4" />
 
 					<SheetClose asChild>
 						<Button className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold">

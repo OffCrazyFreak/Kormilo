@@ -8,13 +8,8 @@ import LanguageSwitch from "@/components/custom/layout/language-switch";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Switch } from "@/components/ui/switch";
 import type { ExamLevel } from "@/content/course-types";
-import {
-	setExamDate,
-	setPassed,
-	setTargetLevel,
-} from "@/lib/progress/progress-actions";
+import { setExamDate, setTargetLevel } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +24,6 @@ export default function LevelForm({ className }: ILevelFormProps) {
 	const { progress, update } = useProgress();
 	const dateId = useId();
 	const dateHintId = `${dateId}-hint`;
-	const passedId = `${dateId}-passed`;
 	const t = useTranslations("appShell");
 
 	function handleDateChange(event: ChangeEvent<HTMLInputElement>) {
@@ -120,22 +114,6 @@ export default function LevelForm({ className }: ILevelFormProps) {
 					value={progress.examDate ?? ""}
 					onChange={handleDateChange}
 					className="mt-2 h-12 rounded-xl border-2 border-border bg-card text-[1rem] shadow-none md:text-[1rem] dark:bg-card"
-				/>
-			</div>
-
-			<div className="mt-4 flex min-h-12 items-center justify-between gap-4">
-				<label htmlFor={passedId} className="min-w-0">
-					<span className="block font-semibold">{t("levelForm.passed")}</span>
-					<span className="block text-[0.85rem] text-muted-foreground">
-						{t("levelForm.passedHint")}
-					</span>
-				</label>
-				<Switch
-					id={passedId}
-					checked={progress.passedAt !== null}
-					onCheckedChange={(passed) =>
-						update((current) => setPassed(current, passed, Date.now()))
-					}
 				/>
 			</div>
 

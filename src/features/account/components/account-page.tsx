@@ -3,6 +3,7 @@ import { Cloud, LogOut } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslations } from "use-intl";
 import LevelForm from "@/components/custom/app-shell/level-form";
+import ExamPassedSwitch from "@/components/custom/exam-settings/exam-passed-switch";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import DeleteAccountDialog from "@/features/account/components/delete-account-dialog";
@@ -90,6 +91,7 @@ export default function AccountPage({ viewer }: IAccountPageProps) {
 							<p className="mt-1 text-[0.95rem] leading-relaxed text-muted-foreground">
 								{t("reminders.description")}
 							</p>
+							<ExamPassedSwitch className="mt-4" />
 							<ReminderForm />
 						</>,
 					)}

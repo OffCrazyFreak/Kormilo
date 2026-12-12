@@ -42,9 +42,7 @@
 			"B": "Ab 16 Jahren. Boote bis 15 m und Yachten bis 18 m, bis 12 NM. Deckt auch alles aus A ab."
 		},
 		"examDate": "Prüfungsdatum",
-		"examDateHint": "Wenn du es schon kennst, zählen wir, wie viele Tage noch bleiben.",
-		"passed": "Prüfung bestanden",
-		"passedHint": "Beendet den Countdown bis zur Prüfung und die Erfassung der Lerntage."
+		"examDateHint": "Wenn du es schon kennst, zählen wir, wie viele Tage noch bleiben."
 	},
 	"levelSheet": {
 		"title": "Für welche Kategorie lernst du?",

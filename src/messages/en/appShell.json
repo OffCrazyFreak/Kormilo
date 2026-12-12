@@ -42,9 +42,7 @@
 			"B": "From age 16. Boats up to 15 m and yachts up to 18 m, up to 12 NM. Also covers everything in A."
 		},
 		"examDate": "Exam date",
-		"examDateHint": "If you already know it, we count how many days are left.",
-		"passed": "Exam passed",
-		"passedHint": "Ends the countdown to the exam and the tracking of study days."
+		"examDateHint": "If you already know it, we count how many days are left."
 	},
 	"levelSheet": {
 		"title": "Which category are you studying for?",
