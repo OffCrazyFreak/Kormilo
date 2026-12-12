@@ -82,14 +82,13 @@ const lessons: ILesson[] = [
 					["Šk", "conchiglie (školjke)"],
 					["Kor", "coralli (koralji)"],
 					["T", "erba marina (trava)"],
-					["Hr", "scoglio (hrid)"],
 				],
 			},
 			{
 				type: "source-note",
 				level: "common",
 				markdown:
-					"Dove finisce esattamente il blu dipende dalla carta: di solito è l'isobata dei 10 m, su alcune carte quella dei 20 m. Per questo leggi sempre i numeri delle profondità, non solo il colore.\n\nLe lettere della natura del fondo sono croate. Sulle carte internazionali P significa ciottoli e la sabbia è S. Hr è lo scoglio (hrid), una roccia che sporge dall'acqua, e non una natura del fondo.",
+					"Dove finisce esattamente il blu dipende dalla carta: di solito è l'isobata dei 10 m, su alcune carte quella dei 20 m. Per questo leggi sempre i numeri delle profondità, non solo il colore.\n\nLe lettere della natura del fondo sono croate. Sulle carte internazionali P significa ciottoli e la sabbia è S.",
 			},
 			{
 				type: "warning",
@@ -114,7 +113,7 @@ const lessons: ILesson[] = [
 			"Le carte sono pubblicate dall'HHI Split, proiezione di Mercatore.",
 			"1:200 000 significa 1 mm sulla carta = 200 m nella realtà.",
 			"Blu poco profondo, bianco più profondo, cerchio punteggiato con una crocetta: scoglio sommerso pericoloso.",
-			"M fango, P sabbia, Š ghiaia, K pietre, Šk conchiglie, Hr scoglio.",
+			"M fango, P sabbia, Š ghiaia, K pietre, Šk conchiglie.",
 			"Una carta non corretta non va usata per navigare (correzioni dagli OZP).",
 		],
 		source: "original",

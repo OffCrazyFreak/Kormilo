@@ -121,8 +121,7 @@ const terms: IGlossaryTerm[] = [
 		id: "hrid",
 		area: "karte-navigacija",
 		term: "hrid",
-		definition:
-			"Stijena koja strši iz mora. Na karti je označena slovima Hr, ali nije vrsta dna.",
+		definition: "Stijena koja strši iz mora. Nije vrsta dna.",
 		lesson: "pomorska-karta",
 	},
 	{

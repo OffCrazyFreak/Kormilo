@@ -106,7 +106,7 @@ const questions: IQuestion[] = [
 			{ id: "a", text: "M (mud)", correct: true },
 			{ id: "b", text: "P (sand)", correct: true },
 			{ id: "c", text: "K (stones)", correct: false },
-			{ id: "d", text: "Hr (rock)", correct: false },
+			{ id: "d", text: "Hrid (rock)", correct: false },
 		],
 		explanation:
 			"An anchor digs well into mud (mulj) and sand (pijesak) and holds. On stones and rock it slides or snags, so it is hard to pull up.",

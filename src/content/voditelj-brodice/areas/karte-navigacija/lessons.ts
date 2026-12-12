@@ -81,14 +81,13 @@ const lessons: ILesson[] = [
 					["Šk", "školjke"],
 					["Kor", "koralji"],
 					["T", "trava"],
-					["Hr", "hrid"],
 				],
 			},
 			{
 				type: "source-note",
 				level: "common",
 				markdown:
-					"Gdje točno staje plava boja, ovisi o karti: najčešće je to izobata od 10 m, na nekim kartama 20 m. Zato uvijek čitaj brojeve dubina, ne samo boju.\n\nSlova vrste dna su hrvatska. Na međunarodnim kartama P znači valutice, a pijesak je S. Hr je hrid, stijena koja strši, a ne vrsta dna.",
+					"Gdje točno staje plava boja, ovisi o karti: najčešće je to izobata od 10 m, na nekim kartama 20 m. Zato uvijek čitaj brojeve dubina, ne samo boju.\n\nSlova vrste dna su hrvatska. Na međunarodnim kartama P znači valutice, a pijesak je S.",
 			},
 			{
 				type: "warning",
@@ -113,7 +112,7 @@ const lessons: ILesson[] = [
 			"Karte izdaje HHI Split, Merkatorova projekcija.",
 			"1:200 000 znači 1 mm na karti = 200 m u prirodi.",
 			"Plavo plitko, bijelo dublje, točkasti krug s križićem opasna podvodna stijena.",
-			"M mulj, P pijesak, Š šljunak, K kamen, Šk školjke, Hr hrid.",
+			"M mulj, P pijesak, Š šljunak, K kamen, Šk školjke.",
 			"Neispravljena karta nije za plovidbu (ispravci iz OZP).",
 		],
 		source: "original",

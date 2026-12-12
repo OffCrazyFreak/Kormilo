@@ -259,7 +259,7 @@ const lessons: ILesson[] = [
 				level: "common",
 				items: [
 					"Sailing vessel under sail: no white masthead light.",
-					"Tricolour lantern: only up to 20 m and without separate sidelights and sternlight.",
+					"Tricolour lantern: only on a sailing vessel shorter than 20 m and without separate sidelights and sternlight.",
 					"Sailing vessel under engine = power-driven vessel.",
 					"Rowing boat: sailing-vessel lights or a white torch kept ready.",
 				],

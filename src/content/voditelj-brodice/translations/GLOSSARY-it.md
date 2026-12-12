@@ -189,7 +189,6 @@ Three findings that change the master's assumptions:
 | Š šljunak | ghiaia (G) | yes | medium | PRAC-P "G (ghiaia)" |
 | K kamen | pietre (p, internazionale St) | yes | medium | PRAC-P "St/p (pietre)" |
 | Šk školjke | conchiglie (cn, internazionale Sh) | yes | medium | PRAC-P "Sh/Cn (conchiglie)" |
-| Hr hrid | scoglio (hrid) | yes | low | std; PRAC-P gives "R (roccia)" only |
 | opasna podvodna stijena (točkasti krug s križićem) | scoglio sommerso pericoloso (croce in un cerchio punteggiato) | no | low | std; check against IIM 1111 INT 1, which I could not open |
 | geografska širina, geografska dužina | latitudine, longitudine | no | medium | IT-W:Carta_nautica "longitudine e latitudine"; see trap table |
 | nautička milja (NM) | miglio nautico (NM) | yes | high | IT-W:Miglio_nautico "M, NM", "1852 m"; PRAC-N "Miglio (nautico) M" |

@@ -107,7 +107,7 @@ const questions: IQuestion[] = [
 			{ id: "a", text: "M (Schlick)", correct: true },
 			{ id: "b", text: "P (Sand)", correct: true },
 			{ id: "c", text: "K (Steine)", correct: false },
-			{ id: "d", text: "Hr (Klippe)", correct: false },
+			{ id: "d", text: "Hrid (Klippe)", correct: false },
 		],
 		explanation:
 			"In Schlick (mulj) und Sand (pijesak) gräbt sich der Anker gut ein und hält. Auf Steinen und Klippen rutscht er oder verhakt sich, sodass er schwer einzuholen ist.",
