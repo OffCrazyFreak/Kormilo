@@ -1,6 +1,6 @@
 import { canTrackHere } from "@/lib/analytics/gate";
 import {
-	POSTHOG_INGEST_HOST,
+	POSTHOG_BROWSER_HOST,
 	POSTHOG_TOKEN,
 	POSTHOG_UI_HOST,
 } from "@/lib/analytics/posthog-config";
@@ -33,7 +33,7 @@ export async function startPostHog() {
 	});
 
 	posthog.init(POSTHOG_TOKEN, {
-		api_host: POSTHOG_INGEST_HOST,
+		api_host: POSTHOG_BROWSER_HOST,
 		ui_host: POSTHOG_UI_HOST,
 		defaults: "2026-08-30",
 		cookieless_mode: "always",

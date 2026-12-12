@@ -22,12 +22,12 @@
 		"a": {
 			"title": "Category A",
 			"summary": "Basic, a small boat close to the coast",
-			"detail": "From age 15. A boat for personal use up to 7 m and up to 15 kW, up to 6 NM from the coast. Enough for a calm summer near the harbour."
+			"detail": "From age 15. A boat for personal use up to 7 m and up to 15 kW, up to 6 NM from the coast. Enough for a calm summer near the harbour."
 		},
 		"b": {
 			"title": "Category B",
 			"summary": "The usual choice, covers A and gives much more freedom",
-			"detail": "From age 16. Boats up to 15 m and yachts up to 18 m for personal use, up to 12 NM from the coast. An engine more powerful than 15 kW only from age 18. Covers everything in category A and is the right choice for most people."
+			"detail": "From age 16. Boats up to 15 m and yachts up to 18 m for personal use, up to 12 NM from the coast. An engine more powerful than 15 kW only from age 18. Covers everything in category A and is the right choice for most people."
 		}
 	},
 	"procedure": {

@@ -37,9 +37,9 @@
 			"simulationNote": "L'esame vero è orale, davanti a una commissione di tre membri, e ogni materia viene valutata a parte. Non esistono un elenco ufficiale né un numero ufficiale di domande, quindi questa è la nostra simulazione."
 		},
 		"practiceHint": {
-			"recommended": "Consigliata quando la tua percentuale di risposte corrette negli esercizi supera il {percent}%.",
-			"reached": "Sei al {percent}%, puoi iniziare.",
-			"current": "Ora sei al {percent}%."
+			"recommended": "Consigliata quando la tua percentuale di risposte corrette negli esercizi supera quota {percent}%.",
+			"reached": "Sei a quota {percent}%, puoi iniziare.",
+			"current": "Ora sei a quota {percent}%."
 		},
 		"resume": {
 			"eyebrow": "ESAME IN CORSO · CATEGORIA {level}",
@@ -182,7 +182,7 @@
 		"subjectStatus": "{subject}, {passed, select, yes {superata} other {non superata}}:",
 		"trend": {
 			"heading": "Andamento",
-			"range": "Ultime {count}, le più vecchie a sinistra",
+			"range": "{count, plural, one {Ultimo esame} other {Ultimi {count} esami, i più vecchi a sinistra}}",
 			"percent": "{value}%",
 			"summary": "Percentuale di risposte corrette dalla più vecchia alla più recente: {values}."
 		}

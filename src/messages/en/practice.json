@@ -22,7 +22,7 @@
 		"weak": {
 			"title": "Weak areas",
 			"description": "Areas under 70% correct, with at least 5 answers.",
-			"empty": "No area is under 70%. They show up here when there are some."
+			"empty": "No area with at least 5 answers is under 70%. They show up here when there are some."
 		},
 		"flagged": {
 			"title": "Flagged questions",
@@ -44,7 +44,7 @@
 	"quickStart": {
 		"eyebrow": "QUICK START",
 		"description": "Shuffled questions from all areas, with an explanation after every answer.",
-		"due": "Also due for review today: {count}.",
+		"due": "Also due for review today: {count, plural, one {{count} question} other {{count} questions}}.",
 		"start": "Start"
 	},
 	"oralCard": {

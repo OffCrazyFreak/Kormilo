@@ -91,8 +91,7 @@ const questions: IQuestion[] = [
 		lesson: "pomorska-karta",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Koje oznake vrste dna na karti upućuju na dobro dno za sidrenje? Odaberi sve točne.",
+		prompt: "Koje oznake vrste dna na karti upućuju na dobro dno za sidrenje?",
 		options: [
 			{ id: "a", text: "M (mulj)", correct: true },
 			{ id: "b", text: "P (pijesak)", correct: true },
@@ -689,8 +688,7 @@ const questions: IQuestion[] = [
 		lesson: "magnetski-kompas",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Koje predmete ne smiješ ostaviti uz magnetski kompas? Odaberi sve točne.",
+		prompt: "Koje predmete ne smiješ ostaviti uz magnetski kompas?",
 		options: [
 			{ id: "a", text: "Mobitel", correct: true },
 			{ id: "b", text: "Čelični alat (ključ, odvijač)", correct: true },

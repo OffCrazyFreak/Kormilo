@@ -262,7 +262,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"L'Appendice 18 ITU ha 57 numeri di canale (da 1 a 28 e da 60 a 88). Senza il canale 70 (solo DSC) i canali per la voce sono 56, e senza i canali di guardia 75 e 76 ne restano 55. Per questo il numero totale dei canali si può contare come 57, 56 o 55. Per l'esame è importante conoscere le fasce da 1 a 28 e da 60 a 88 e sapere che il canale 70 non è per la voce.",
+					"L'Appendice 18 ITU ha 57 numeri di canale (da 1 a 28 e da 60 a 88). Senza il canale 70 (solo DSC) i canali per la voce sono 56, senza i canali di guardia 75 e 76 sono 55, e senza tutti e tre sono 54. Per questo il numero totale dei canali si può contare come 57, 56, 55 o 54. Per l'esame è importante conoscere le fasce da 1 a 28 e da 60 a 88 e sapere che il canale 70 non è per la voce.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-010" },
 			{ type: "check", level: "B", questionId: "vhf-radio-012" },

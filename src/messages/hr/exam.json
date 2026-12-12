@@ -182,7 +182,7 @@
 		"subjectStatus": "{subject}, {passed, select, yes {zadovoljeno} other {nije zadovoljeno}}:",
 		"trend": {
 			"heading": "Kretanje",
-			"range": "Zadnjih {count}, starije lijevo",
+			"range": "{count, plural, one {Zadnji ispit} few {Zadnja {count} ispita, starije lijevo} other {Zadnjih {count} ispita, starije lijevo}}",
 			"percent": "{value} %",
 			"summary": "Točnost od starijeg prema novijem: {values}."
 		}

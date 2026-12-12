@@ -85,7 +85,7 @@
 		},
 		"pipeline": {
 			"label": "Linea tratteggiata con scritta",
-			"meaning": "Una linea magenta tratteggiata con una scritta, per esempio Oil o Gas, è una condotta sottomarina. Sopra di essa non si getta l'ancora."
+			"meaning": "Una linea magenta tratteggiata con una scritta, per esempio Oil (petrolio) o Gas, è una condotta sottomarina. Sopra di essa non si getta l'ancora."
 		},
 		"prohibited": {
 			"label": "Ancora barrata",

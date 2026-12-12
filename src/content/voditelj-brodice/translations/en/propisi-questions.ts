@@ -326,8 +326,7 @@ const questions: IQuestion[] = [
 		lesson: "podrucja-i-ovlasti",
 		level: "A",
 		type: "multi",
-		prompt:
-			"In which areas may a boat skipper of category A navigate? Select all correct answers.",
+		prompt: "In which areas may a boat skipper of category A navigate?",
 		media: {
 			visual: "navigation-areas-map",
 			props: { certificate: "A" },
@@ -458,7 +457,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Which documents must be on board a boat for personal use while it is under way? Select all correct answers.",
+			"Which documents must be on board a boat for personal use while it is under way?",
 		options: [
 			{ id: "a", text: "The boat's registration certificate", correct: true },
 			{
@@ -843,7 +842,7 @@ const questions: IQuestion[] = [
 		lesson: "red-u-lukama",
 		level: "B",
 		type: "multi",
-		prompt: "What is prohibited in a harbour? Select all correct answers.",
+		prompt: "What is prohibited in a harbour?",
 		options: [
 			{
 				id: "a",

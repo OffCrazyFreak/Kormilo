@@ -182,7 +182,7 @@
 		"subjectStatus": "{subject}, {passed, select, yes {erfüllt} other {nicht erfüllt}}:",
 		"trend": {
 			"heading": "Entwicklung",
-			"range": "Die letzten {count}, ältere links",
+			"range": "{count, plural, one {Letzte Prüfung} other {Die letzten {count} Prüfungen, ältere links}}",
 			"percent": "{value} %",
 			"summary": "Trefferquote von älter zu neuer: {values}."
 		}
