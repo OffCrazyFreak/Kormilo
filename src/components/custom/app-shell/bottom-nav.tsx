@@ -34,10 +34,12 @@ export default function BottomNav() {
 									<Icon className="size-5" aria-hidden="true" />
 								</span>
 							) : (
-								<Icon
-									className="size-5 group-data-[status=active]:text-primary"
-									aria-hidden="true"
-								/>
+								<span className="grid size-10 place-items-center">
+									<Icon
+										className="size-5 group-data-[status=active]:text-primary"
+										aria-hidden="true"
+									/>
+								</span>
 							)}
 							{t(labelKey)}
 						</Link>

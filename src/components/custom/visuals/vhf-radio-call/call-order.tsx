@@ -109,7 +109,7 @@ export default function CallOrder({
 						<button
 							type="button"
 							onClick={() => setPicked([])}
-							className="min-h-10 rounded-full border border-ink/20 px-4 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+							className="min-h-11 rounded-full border border-ink/20 px-4 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 						>
 							{t("order.repeat")}
 						</button>

@@ -5,6 +5,7 @@ import LessonReader from "@/features/learn/components/reader/lesson-reader";
 import useCourse from "@/lib/content/course-context";
 import { getArea, getLesson } from "@/lib/content/course-selectors";
 import { loadCourse } from "@/lib/content/load-course";
+import hasExtraSegments from "@/lib/has-extra-segments";
 import headTranslator from "@/lib/i18n/head-translator";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import pageHead from "@/lib/seo/page-head";
@@ -18,11 +19,11 @@ function findLesson(content: ICourse, area: string, slug: string) {
 export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 	staticData: { immersive: true },
 	// Loaders are not code-split, so the course loads lazily here; only the head text goes into the page payload.
-	loader: async ({ params, context }) => {
+	loader: async ({ params, context, location }) => {
 		const content = await loadCourse(context.getLocale());
 		const lesson = findLesson(content, params.area, params.lesson);
 
-		if (!lesson) {
+		if (!lesson || hasExtraSegments(location.pathname, 3)) {
 			throw notFound();
 		}
 

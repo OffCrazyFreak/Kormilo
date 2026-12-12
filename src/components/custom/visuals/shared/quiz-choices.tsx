@@ -98,7 +98,7 @@ export default function QuizChoices({
 					type="button"
 					onClick={onNext}
 					className={cn(
-						"inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[0.88rem] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+						"inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[0.88rem] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 						tone === "day"
 							? "bg-brand text-white hover:bg-[#0a63b0]"
 							: "bg-[#ffb43c] text-[#04142e] hover:bg-[#ffe89a]",

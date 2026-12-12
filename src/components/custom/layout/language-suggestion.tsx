@@ -41,7 +41,7 @@ export default function LanguageSuggestion() {
 		const timer = window.setTimeout(() => {
 			toast(t(`${target}.text`), {
 				id: SUGGESTION_ID,
-				// Top right, so it stays clear of the breadcrumb and the install banner.
+				// Top right, below the header (see the Toaster), so it stays clear of the header buttons, the breadcrumb and the install banner.
 				position: "top-right",
 				duration: Number.POSITIVE_INFINITY,
 				action: {

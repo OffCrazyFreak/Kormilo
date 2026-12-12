@@ -1,5 +1,5 @@
 import { ChevronsUp } from "lucide-react";
-import { type CSSProperties, useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,18 +14,76 @@ import { cn } from "@/lib/utils";
 /** Far enough down that the button answers a real problem instead of nagging. */
 const THRESHOLD_PX = 600;
 
+const INTERACTIVE =
+	"a[href], button, input, select, textarea, summary, [role='button']";
+
+/** The bottom bars sit under the button on purpose and toasts float above it, so neither counts. */
+const IGNORED =
+	"[data-bottom-bar], [data-sonner-toaster], [inert], [aria-hidden='true']";
+
+/** A corner over a larger link, such as a whole card, leaves the rest of it tappable, so only targets up to this height count. */
+const SMALL_TARGET_PX = 96;
+
+/** How long the page has to stand still before the button checks what is under it. */
+const SETTLE_MS = 150;
+
+/** True when a small link, button or field is under the middle or a corner of the area, so the button would block it. Only the top element at five points is read, which is cheap enough to run when a scroll ends. */
+function coversInteractive(area: DOMRect, own: Element): boolean {
+	const inset = 4;
+	const points = [
+		{ x: area.left + area.width / 2, y: area.top + area.height / 2 },
+		{ x: area.left + inset, y: area.top + inset },
+		{ x: area.right - inset, y: area.top + inset },
+		{ x: area.left + inset, y: area.bottom - inset },
+		{ x: area.right - inset, y: area.bottom - inset },
+	];
+
+	return points.some(({ x, y }) => {
+		const top = document
+			.elementsFromPoint(x, y)
+			.find((element) => !own.contains(element));
+
+		if (top === undefined || top.closest(IGNORED)) {
+			return false;
+		}
+
+		const target = top.closest(INTERACTIVE);
+
+		return (
+			target !== null &&
+			getComputedStyle(target).opacity !== "0" &&
+			target.getBoundingClientRect().height <= SMALL_TARGET_PX
+		);
+	});
+}
+
 /** Mounted once in the root, so every page has it; it only shows after a long scroll. */
 export default function BackToTopButton() {
-	const [visible, setVisible] = useState(false);
+	const [scrolled, setScrolled] = useState(false);
+	const [covering, setCovering] = useState(false);
 	const [barHeight, setBarHeight] = useState(0);
+	const spot = useRef<HTMLDivElement>(null);
+	const visible = scrolled && !covering;
 	const t = useTranslations("layout");
 
 	useEffect(() => {
 		let frame = 0;
+		let settle = 0;
+
+		function checkCovering() {
+			const area = spot.current;
+
+			setCovering(
+				area !== null && coversInteractive(area.getBoundingClientRect(), area),
+			);
+		}
 
 		function update() {
-			setVisible(window.scrollY > THRESHOLD_PX);
+			setScrolled(window.scrollY > THRESHOLD_PX);
 			setBarHeight(bottomBarHeight());
+
+			window.clearTimeout(settle);
+			settle = window.setTimeout(checkCovering, SETTLE_MS);
 		}
 
 		function onScroll() {
@@ -44,6 +102,7 @@ export default function BackToTopButton() {
 		return () => {
 			observer.disconnect();
 			cancelAnimationFrame(frame);
+			window.clearTimeout(settle);
 			window.removeEventListener("scroll", onScroll);
 			window.removeEventListener("resize", onScroll);
 		};
@@ -52,6 +111,7 @@ export default function BackToTopButton() {
 	return (
 		// Click-through, so the hidden button leaves no dead zone in the corner. Without a bottom bar it sits near the screen edge.
 		<div
+			ref={spot}
 			style={
 				{
 					"--bar":

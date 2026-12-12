@@ -89,12 +89,13 @@ export default function Header() {
 					<Sheet>
 						<SheetTrigger asChild>
 							<Button
-								variant="outline"
-								size="icon"
-								className="rounded-full border-ink/20 bg-transparent text-ink md:hidden"
+								variant="ghost"
+								className="group size-11 rounded-full p-0 text-ink hover:bg-transparent md:hidden"
 								aria-label={t("openMenu")}
 							>
-								<Menu className="h-5 w-5" />
+								<span className="grid size-9 place-items-center rounded-full border border-ink/20 group-hover:bg-accent">
+									<Menu className="size-5" aria-hidden="true" />
+								</span>
 							</Button>
 						</SheetTrigger>
 						<SheetContent

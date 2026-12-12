@@ -2,17 +2,18 @@ import { createFileRoute, notFound } from "@tanstack/react-router";
 import NotFoundPage from "@/components/custom/layout/not-found-page";
 import SampleAreaPage from "@/features/samples/components/sample-area-page";
 import { getSampleQuestions } from "@/features/samples/server/sample-questions.functions";
+import hasExtraSegments from "@/lib/has-extra-segments";
 import headTranslator from "@/lib/i18n/head-translator";
 import { breadcrumbJsonLd } from "@/lib/seo/json-ld";
 import pageHead from "@/lib/seo/page-head";
 
 export const Route = createFileRoute("/_site/pitanja/$area")({
-	loader: async ({ params, context }) => {
+	loader: async ({ params, context, location }) => {
 		const samples = await getSampleQuestions({
 			data: { locale: context.getLocale(), area: params.area },
 		});
 
-		if (!samples) {
+		if (!samples || hasExtraSegments(location.pathname, 2)) {
 			throw notFound();
 		}
 

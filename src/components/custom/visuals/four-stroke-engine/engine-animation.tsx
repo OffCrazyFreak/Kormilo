@@ -92,7 +92,7 @@ export default function EngineAnimation({
 								}}
 								aria-pressed={revealed && position === index}
 								className={cn(
-									"w-full rounded-xl border px-3 py-2 text-left text-[0.88rem] font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+									"min-h-11 w-full rounded-xl border px-3 py-2 text-left text-[0.88rem] font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 									revealed && position === index
 										? "border-ink bg-brand text-white"
 										: "border-ink/15 bg-paper",

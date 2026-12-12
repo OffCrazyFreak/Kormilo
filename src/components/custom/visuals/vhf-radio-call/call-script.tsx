@@ -65,7 +65,7 @@ export default function CallScript({ call }: ICallScriptProps) {
 								onChange={(event) =>
 									setFields({ ...fields, [field]: event.target.value })
 								}
-								className="mt-1 h-10 rounded-lg border-ink/20 bg-paper px-2 text-[0.88rem] shadow-none md:text-[0.88rem] dark:bg-paper"
+								className="mt-1 h-11 rounded-lg border-ink/20 bg-paper px-2 text-[0.88rem] shadow-none md:text-[0.88rem] dark:bg-paper"
 							/>
 						</label>
 					))}
@@ -115,7 +115,7 @@ export default function CallScript({ call }: ICallScriptProps) {
 					<button
 						type="button"
 						onClick={() => setShown(shown + 1)}
-						className="min-h-10 rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+						className="min-h-11 rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
 						{t("script.nextStep")}
 					</button>
