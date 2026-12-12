@@ -19,6 +19,7 @@ import {
 	stripLocale,
 	withLocale,
 } from "../lib/i18n/locales";
+import "./push";
 
 declare const self: ServiceWorkerGlobalScope & {
 	__WB_MANIFEST: { url: string; revision: string | null }[];
