@@ -37,6 +37,16 @@ A 404 under `_app` renders `AppNotFoundPage` inside the shell (never immersive) 
 
 Progress lives in localStorage, so the server and the first client render show the empty state (`ready` is false). See [PROGRESS.md](./PROGRESS.md).
 
+## Focus after a page change
+
+`RouteFocus` (`src/components/custom/layout/route-focus.tsx`, mounted in `__root.tsx`) subscribes to the router's `onResolved` event. When the path changed, it gives `main h1` (or `main` when the page has no heading) `tabindex="-1"` and focuses it without scrolling, so a screen reader announces the new page after a client-side navigation. It does nothing when only the search or hash changed, when the page has no `main`, and while the focus is in a text field, textarea or editable element. A cold load is untouched, because the event only moves focus after a navigation. `data-route-focus` marks the element, and a rule in `src/styles.css` removes its outline, since a ring on a heading the learner did not tab to looks like a bug.
+
+A menu that closes after a link was chosen would pull focus back to its trigger after the new page took it, so the phone menu sheet in `header.tsx` and `AccountMenuContent` set a ref on the link click and cancel Radix's `onCloseAutoFocus` once. Other menus either select without navigating or change the language with a full page load.
+
+## Site header
+
+The active link in the site header uses the `ocean` colour for its text and underline (6:1 on the paper header; the dark theme value is a lighter blue), instead of `#00aef3`, which was about 2.5:1. The header links `/ucenje`, `/vjezba` and `/ispit` live in the app layout, so on the public pages they only show this state if a public route is added under them.
+
 ## Motion
 
 All motion comes from tokens and a few classes in `src/styles.css`.
