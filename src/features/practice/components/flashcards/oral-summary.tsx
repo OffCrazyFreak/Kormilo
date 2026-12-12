@@ -11,6 +11,7 @@ interface IOralSummaryProps {
 	known: number;
 	missed: number;
 	onRepeat: () => void;
+	onLeave: () => void;
 }
 
 export default function OralSummary({
@@ -18,6 +19,7 @@ export default function OralSummary({
 	known,
 	missed,
 	onRepeat,
+	onLeave,
 }: IOralSummaryProps) {
 	const t = useTranslations("practice");
 	const allKnown = missed === 0;
@@ -75,7 +77,11 @@ export default function OralSummary({
 					variant="outline"
 					className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
 				>
-					<Link to="/vjezba/usmeno" search={(previous) => previous}>
+					<Link
+						to="/vjezba/usmeno"
+						search={(previous) => previous}
+						onClick={onLeave}
+					>
 						{t("cards.back")}
 					</Link>
 				</Button>
@@ -94,7 +100,7 @@ export default function OralSummary({
 						asChild
 						className="order-first h-12 rounded-full text-[1rem] font-semibold sm:order-none sm:flex-1"
 					>
-						<Link to="/vjezba">
+						<Link to="/vjezba" onClick={onLeave}>
 							<CircleCheck className="size-4" aria-hidden="true" />
 							{t("summary.toQuestions")}
 						</Link>

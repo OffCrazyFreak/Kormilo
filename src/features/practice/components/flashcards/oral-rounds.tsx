@@ -155,6 +155,7 @@ export default function OralRounds({
 					known={state.known.length}
 					missed={state.missed.length}
 					onRepeat={() => dispatch({ type: "repeatMissed" })}
+					onLeave={() => clearSnapshot(snapshotKey)}
 				/>
 			) : (
 				<>
