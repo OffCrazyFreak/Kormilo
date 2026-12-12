@@ -178,6 +178,8 @@ async function claimDay(
 		.where(
 			and(
 				eq(studyReminder.userId, reminder.userId),
+				// Turned off while the run was going, so nothing is sent.
+				eq(studyReminder.enabled, true),
 				or(
 					isNull(studyReminder.lastSentOn),
 					ne(studyReminder.lastSentOn, reminder.day),
