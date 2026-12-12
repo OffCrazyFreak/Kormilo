@@ -9,6 +9,7 @@ import PracticeStatsCard from "@/features/progress/components/practice-stats-car
 import ProgressSkeleton from "@/features/progress/components/progress-skeleton";
 import ReadinessPanel from "@/features/progress/components/readiness-panel";
 import StudyDaysCard from "@/features/progress/components/study-days-card";
+import { createBadgeContext } from "@/features/progress/utils/badge-types";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 import useCourse from "@/lib/content/course-context";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
@@ -106,7 +107,9 @@ export default function ProgressPage() {
 					</div>
 
 					<div className="mt-8">
-						<BadgesSection context={{ progress, course, level }} />
+						<BadgesSection
+							context={createBadgeContext(progress, course, level)}
+						/>
 					</div>
 				</div>
 			)}

@@ -35,7 +35,9 @@ Each rule in `src/features/progress/utils/` returns `{ current, goal, unit }`, a
 
 ### Timing
 
-`BadgeAwarder` sits in the app layout (next to the account sync) and `useBadgeAwards` checks every rule after each change to the progress store, on any screen. A finished answer, lesson, exam or card therefore awards at once, stamped with that moment, and a small Sonner notice names the badge (or counts several) with a "Pogledaj" button to `/napredak`. The first check of a visit finds what was earned before badges were awarded everywhere or arrived through the sync: those get the time of the learner's last recorded activity (`lastActivityAt`) and one notice, however many there are. Storing is idempotent (`awardBadges` ignores a held id), and a badge is never taken back. The toast draws no motion for a learner who asked for less.
+`BadgeAwarder` sits in the app layout (next to the account sync) and `useBadgeAwards` checks every rule after each change to the progress store, on any screen; a check takes about 9 ms on a store of 4000 attempts (measured in Node), and the attempts are sorted and grouped once per check (`createBadgeContext`) and shared by the rules. Exam answers become attempts only when the exam is handed in, so an exam's badges arrive at the result screen, never during the exam.
+
+A badge is stored with the time of the newest recorded activity (`lastActivityAt`, capped at now). For a badge earned just now that is the finishing event itself; for one found later, such as after the account sync pulled history from another device or one earned before badges were awarded everywhere, it is the best known time. The notice (Sonner, 8 seconds, paused while hovered or focused) names one new badge or counts several, with a "Pogledaj" button to `/napredak`. It shows only when the newest activity is under 10 seconds old, or on the first check of a visit that finds progress in the store; badges a sync pull unlocks later are stored silently with their honest time. The first check waits for a store with progress, because hydration can show the empty store for one render. Only ids that were new inside the store write are announced, so a second tab never repeats a notice. Storing is idempotent (`awardBadges` ignores a held id) and a badge is never taken back. Sonner's stylesheet sets `transition: none` and `animation: none` under `prefers-reduced-motion`.
 
 ### Rules
 
@@ -49,7 +51,7 @@ Each rule in `src/features/progress/utils/` returns `{ current, goal, unit }`, a
 | `ispravljene-greske` | Ispravljene greške | 20 questions answered wrong once and right later in another set |
 | `serija-20` | Serija od 20 | 20 different questions right in a row, first try, inside one practice set |
 | `tjedan-ucenja` | Učiš redovito | 7 study days inside any 14 (no consecutive run, no login needed) |
-| `kutija-3` | Dobro uvježbano | 30 questions or oral cards in the last Leitner box (right again after at least 2 days) |
+| `kutija-3` | Dobro uvježbano | 30 questions of the learner's category or oral cards in the last Leitner box (right again after at least 2 days); lesson-check answers move boxes too |
 | `svi-predmeti-80` | 80 % u svakom predmetu | In every subject of the category: 15 different questions answered and 80 % of the last 20 first answers right |
 | `majstor-<subject>` | Majstor: predmet | In one subject: 15 different questions answered and 85 % of the last 20 first answers right; `osnove-plovidbe` for A, the five exam subjects for B; a locked one shows only for its category |
 | `prvi-polozen-ispit` | Prvi položen probni ispit | A finished mock exam is passed |
@@ -57,7 +59,7 @@ Each rule in `src/features/progress/utils/` returns `{ current, goal, unit }`, a
 | `gotovo-bez-greske` | Gotovo bez greške | A passed mock exam with at least 90 % of the questions right |
 | `ispit-polozen` | Pravi ispit položen | The learner marked the real exam as passed (`passedAt`) |
 
-Counting answers uses `measuredAttempts` (practice and exam, never `check`) and, for accuracy, first answers per set (`firstAttempts`). The stored attempts are the newest 4000, so "first ever" is exact until a learner passes that.
+Counting answers uses `measuredAttempts` (practice and exam, never `check`) and, for accuracy, first answers per set (`firstAttempts`). The stored attempts are the newest 4000, so after that "first ever answer" (`prvi-put-tocno`) and "wrong once, right later" (`ispravljene-greske`) can be credited from an older attempt that was dropped.
 
 ### Progress page
 

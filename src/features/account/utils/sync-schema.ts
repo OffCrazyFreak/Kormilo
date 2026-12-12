@@ -14,6 +14,9 @@ export const SYNC_LIMITS = {
 	studyDays: 1000,
 } as const;
 
+// Far above the badges there are, so a newer app sending more never fails; it only bounds the work on a bad request.
+const MAX_SENT_BADGES = 200;
+
 const idSchema = z.string().min(1).max(120);
 
 const timeSchema = z.number().int().nonnegative().max(8.64e15);
@@ -102,7 +105,10 @@ export const syncRequestSchema = z.object({
 	studyDays: z.array(daySchema).max(SYNC_LIMITS.studyDays),
 	// A badge id this server does not know, from a newer app version, is dropped instead of failing the whole sync.
 	badges: z
-		.record(z.string(), timeSchema)
+		.record(idSchema, timeSchema)
+		.refine((record) => Object.keys(record).length <= MAX_SENT_BADGES, {
+			message: `At most ${MAX_SENT_BADGES} entries`, // A validation message for developers. i18n-ignore
+		})
 		.transform((record) =>
 			Object.fromEntries(
 				Object.entries(record).filter(([id]) => isBadgeId(id)),

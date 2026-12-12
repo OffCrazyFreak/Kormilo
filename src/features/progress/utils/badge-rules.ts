@@ -9,9 +9,8 @@ import { learnableLessons } from "@/lib/content/learnable-lessons";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
 import { subjectGroups } from "@/lib/content/question-groups";
 import { addDays } from "@/lib/dates/study-day";
-import { firstAttempts, measuredAttempts } from "@/lib/progress/accuracy";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
-import type { IAttempt, IProgressState } from "@/lib/progress/progress-schema";
+import type { IAttempt } from "@/lib/progress/progress-schema";
 
 const SUBJECT_ACCURACY_GOAL = 0.8;
 
@@ -78,15 +77,19 @@ export function everySubjectAt80({
 	progress,
 	course,
 	level,
+	measured,
+	firstMeasured,
 }: IBadgeContext): IBadgeProgress {
 	const groups = subjectGroups(course, level, {
 		firstAidExempt: isFirstAidExempt(progress, level),
 	});
 
-	const attempts = measuredAttempts(progress.attempts);
-
 	const reached = groups.filter((group) => {
-		const { distinct, accuracy } = subjectStanding(attempts, group.questionIds);
+		const { distinct, accuracy } = subjectStanding(
+			measured,
+			firstMeasured,
+			group.questionIds,
+		);
 
 		return (
 			distinct >= SUBJECT_MIN_QUESTIONS &&
@@ -99,17 +102,9 @@ export function everySubjectAt80({
 }
 
 // A run lives inside one practice set and counts each question once, so repeating the same few questions in new sets cannot build it.
-function byTime(first: IAttempt, second: IAttempt) {
-	return first.answeredAt - second.answeredAt;
-}
-
-function longestCorrectRun(progress: IProgressState): number {
-	const practice = progress.attempts.filter(
-		(attempt) => attempt.mode === "practice",
-	);
-
+function longestCorrectRun(firstMeasured: readonly IAttempt[]): number {
 	const sessions = Map.groupBy(
-		firstAttempts(practice),
+		firstMeasured.filter((attempt) => attempt.mode === "practice"),
 		(attempt) => attempt.sessionId,
 	);
 
@@ -118,7 +113,7 @@ function longestCorrectRun(progress: IProgressState): number {
 	for (const attempts of sessions.values()) {
 		let current = 0;
 
-		for (const attempt of attempts.sort(byTime)) {
+		for (const attempt of attempts) {
 			current = attempt.correct ? current + 1 : 0;
 			longest = Math.max(longest, current);
 		}
@@ -127,19 +122,29 @@ function longestCorrectRun(progress: IProgressState): number {
 	return longest;
 }
 
-export function correctRunReached({ progress }: IBadgeContext) {
-	return badgeProgress(longestCorrectRun(progress), CORRECT_RUN_GOAL);
+export function correctRunReached({ firstMeasured }: IBadgeContext) {
+	return badgeProgress(longestCorrectRun(firstMeasured), CORRECT_RUN_GOAL);
 }
 
 function mostStudyDaysInWindow(studyDays: readonly string[]): number {
 	const days = [...new Set(studyDays)].sort();
 
-	return days.reduce((best, start, index) => {
-		const end = addDays(start, STUDY_WINDOW_DAYS - 1);
-		const inWindow = days.slice(index).filter((day) => day <= end).length;
+	let best = 0;
+	let end = 0;
 
-		return Math.max(best, inWindow);
-	}, 0);
+	days.forEach((start, index) => {
+		const last = addDays(start, STUDY_WINDOW_DAYS - 1);
+
+		end = Math.max(end, index);
+
+		while (end < days.length && (days[end] ?? "") <= last) {
+			end += 1;
+		}
+
+		best = Math.max(best, end - index);
+	});
+
+	return best;
 }
 
 export function studiedSevenOfFourteen({ progress }: IBadgeContext) {
@@ -149,10 +154,8 @@ export function studiedSevenOfFourteen({ progress }: IBadgeContext) {
 	);
 }
 
-export function answeredHundred({ progress }: IBadgeContext): IBadgeProgress {
-	const distinct = new Set(
-		measuredAttempts(progress.attempts).map((attempt) => attempt.questionId),
-	);
+export function answeredHundred({ measured }: IBadgeContext): IBadgeProgress {
+	const distinct = new Set(measured.map((attempt) => attempt.questionId));
 
 	return badgeProgress(distinct.size, ANSWER_GOAL);
 }

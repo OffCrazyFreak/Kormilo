@@ -1,10 +1,33 @@
 import type { ExamLevel, ICourse } from "@/content/course-types";
-import type { IProgressState } from "@/lib/progress/progress-schema";
+import { firstAttempts, measuredAttempts } from "@/lib/progress/accuracy";
+import type { IAttempt, IProgressState } from "@/lib/progress/progress-schema";
 
 export interface IBadgeContext {
 	progress: IProgressState;
 	course: ICourse;
 	level: ExamLevel;
+	/** Practice and exam attempts, oldest first; worked out once so the rules do not each repeat it. */
+	measured: IAttempt[];
+	/** The first answer to each question per set, oldest first. */
+	firstMeasured: IAttempt[];
+}
+
+export function createBadgeContext(
+	progress: IProgressState,
+	course: ICourse,
+	level: ExamLevel,
+): IBadgeContext {
+	const measured = measuredAttempts(progress.attempts).sort(
+		(first, second) => first.answeredAt - second.answeredAt,
+	);
+
+	return {
+		progress,
+		course,
+		level,
+		measured,
+		firstMeasured: firstAttempts(measured),
+	};
 }
 
 /** How a progress value is written: "37 od 100" for a count, "72 % od 85 %" for a share. */

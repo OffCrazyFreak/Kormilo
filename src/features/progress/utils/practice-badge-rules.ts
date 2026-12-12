@@ -5,10 +5,10 @@ import {
 	type IBadgeProgress,
 } from "@/features/progress/utils/badge-types";
 import { subjectStanding } from "@/features/progress/utils/subject-standing";
+import { examPool } from "@/lib/content/exam-questions";
 import { subjectGroups } from "@/lib/content/question-groups";
-import { measuredAttempts } from "@/lib/progress/accuracy";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
-import type { IAttempt, IProgressState } from "@/lib/progress/progress-schema";
+import type { IAttempt } from "@/lib/progress/progress-schema";
 
 const FIRST_TRY_GOAL = 25;
 
@@ -20,17 +20,11 @@ const MASTER_MIN_QUESTIONS = 15;
 
 const MASTER_ACCURACY_GOAL = 85;
 
-function oldestFirst(attempts: readonly IAttempt[]): IAttempt[] {
-	return [...attempts].sort(
-		(first, second) => first.answeredAt - second.answeredAt,
-	);
-}
-
 /** Questions whose very first measured answer was right; a lesson check follows the explanation, so it does not count. */
-export function firstTryCorrect({ progress }: IBadgeContext): IBadgeProgress {
+export function firstTryCorrect({ measured }: IBadgeContext): IBadgeProgress {
 	const first = new Map<string, boolean>();
 
-	for (const attempt of oldestFirst(measuredAttempts(progress.attempts))) {
+	for (const attempt of measured) {
 		if (!first.has(attempt.questionId)) {
 			first.set(attempt.questionId, attempt.correct);
 		}
@@ -42,11 +36,8 @@ export function firstTryCorrect({ progress }: IBadgeContext): IBadgeProgress {
 }
 
 // The right answer has to come in a later set than the mistake, because a repeat right after the explanation proves little.
-function fixedMistakes(progress: IProgressState): number {
-	const byQuestion = Map.groupBy(
-		oldestFirst(measuredAttempts(progress.attempts)),
-		(attempt) => attempt.questionId,
-	);
+function fixedMistakes(measured: readonly IAttempt[]): number {
+	const byQuestion = Map.groupBy(measured, (attempt) => attempt.questionId);
 
 	let fixed = 0;
 
@@ -71,16 +62,26 @@ function fixedMistakes(progress: IProgressState): number {
 	return fixed;
 }
 
-export function mistakesFixed({ progress }: IBadgeContext): IBadgeProgress {
-	return badgeProgress(fixedMistakes(progress), FIXED_MISTAKES_GOAL);
+export function mistakesFixed({ measured }: IBadgeContext): IBadgeProgress {
+	return badgeProgress(fixedMistakes(measured), FIXED_MISTAKES_GOAL);
 }
 
 // Box 3 is the last Leitner box; an item gets there only by two right answers on different days.
-export function topBoxItems({ progress }: IBadgeContext): IBadgeProgress {
+export function topBoxItems({
+	progress,
+	course,
+	level,
+}: IBadgeContext): IBadgeProgress {
+	// Boxes keep ids of questions and cards that left the course or belong to the other category, which must not count.
+	const known = new Set([
+		...examPool(course, level).map((question) => question.id),
+		...course.studyCards.map((card) => card.id),
+	]);
+
 	const inTopBox = [
-		...Object.values(progress.questionBoxes),
-		...Object.values(progress.cardBoxes),
-	].filter((entry) => entry.box === 3).length;
+		...Object.entries(progress.questionBoxes),
+		...Object.entries(progress.cardBoxes),
+	].filter(([id, entry]) => entry.box === 3 && known.has(id)).length;
 
 	return badgeProgress(inTopBox, TOP_BOX_GOAL);
 }
@@ -91,13 +92,16 @@ export function subjectMaster(subject: ReadinessSubjectId) {
 		progress,
 		course,
 		level,
+		measured,
+		firstMeasured,
 	}: IBadgeContext): IBadgeProgress {
 		const group = subjectGroups(course, level, {
 			firstAidExempt: isFirstAidExempt(progress, level),
 		}).find((candidate) => candidate.id === subject);
 
 		const { distinct, accuracy } = subjectStanding(
-			measuredAttempts(progress.attempts),
+			measured,
+			firstMeasured,
 			group?.questionIds ?? [],
 		);
 
