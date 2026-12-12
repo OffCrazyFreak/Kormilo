@@ -17,7 +17,7 @@
 		"answers": "Odgovora",
 		"lessonsDone": "Lekcija gotovo",
 		"percent": "{value} %",
-		"lessonsValue": "{done} od {total} + uvod"
+		"lessonsValue": "{done} od {total}"
 	},
 	"studyDays": {
 		"title": "Dani učenja",

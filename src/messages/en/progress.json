@@ -17,7 +17,7 @@
 		"answers": "Answers",
 		"lessonsDone": "Lessons done",
 		"percent": "{value}%",
-		"lessonsValue": "{done} of {total} + intro"
+		"lessonsValue": "{done} of {total}"
 	},
 	"studyDays": {
 		"title": "Study days",
