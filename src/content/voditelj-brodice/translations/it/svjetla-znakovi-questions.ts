@@ -388,7 +388,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "multi",
 		prompt:
-			"Una nave a motore lunga 80 m ti viene incontro esattamente di prua. Quali dei suoi fanali vedi? (Seleziona tutte le risposte corrette.)",
+			"Una nave a motore lunga 80 m ti viene incontro esattamente di prua. Quali dei suoi fanali vedi?",
 		media: {
 			visual: "ship-lights-viewer",
 			props: { vessel: "power-over-50m", view: "bow" },
@@ -1397,8 +1397,7 @@ const questions: IQuestion[] = [
 		lesson: "zvucni-signali-u-magli",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Chi dà con la nebbia un suono prolungato e due brevi? (Seleziona tutte le risposte corrette.)",
+		prompt: "Chi dà con la nebbia un suono prolungato e due brevi?",
 		media: {
 			visual: "sound-signal-player",
 			props: { pattern: "fog-long-short-short" },

@@ -658,7 +658,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Which lights can a west (W) cardinal mark (zapadna kardinalna oznaka) have? Select all that are correct.",
+			"Which lights can a west (W) cardinal mark (zapadna kardinalna oznaka) have?",
 		options: [
 			{ id: "a", text: "VQ(9) 10s", correct: true },
 			{ id: "b", text: "Q(9) 15s", correct: true },

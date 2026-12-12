@@ -353,7 +353,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Welche Kräfte zählen zu den äußeren Kräften, die auf ein Boot (brodica) wirken? Wähle alle richtigen aus.",
+			"Welche Kräfte zählen zu den äußeren Kräften, die auf ein Boot (brodica) wirken?",
 		options: [
 			{ id: "a", text: "Wind", correct: true },
 			{ id: "b", text: "Meeresströmung", correct: true },
@@ -632,8 +632,7 @@ const questions: IQuestion[] = [
 		lesson: "covjek-u-moru",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Was tust du in den ersten Momenten, wenn jemand ins Wasser fällt? Wähle alle richtigen aus.",
+		prompt: "Was tust du in den ersten Momenten, wenn jemand ins Wasser fällt?",
 		options: [
 			{
 				id: "a",

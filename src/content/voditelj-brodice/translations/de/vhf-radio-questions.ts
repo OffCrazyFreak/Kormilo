@@ -69,7 +69,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Das Boot hat eine UKW-Seefunkanlage. Welche Papiere müssen während der Fahrt an Bord sein? Wähle alle richtigen aus.",
+			"Das Boot hat eine UKW-Seefunkanlage. Welche Papiere müssen während der Fahrt an Bord sein?",
 		options: [
 			{
 				id: "a",
@@ -422,7 +422,7 @@ const questions: IQuestion[] = [
 		lesson: "sricanje",
 		level: "B",
 		type: "multi",
-		prompt: "Wann ist das Buchstabieren nötig? Wähle alle richtigen aus.",
+		prompt: "Wann ist das Buchstabieren nötig?",
 		options: [
 			{ id: "a", text: "Wenn der Empfang schlecht ist", correct: true },
 			{
@@ -523,7 +523,7 @@ const questions: IQuestion[] = [
 		lesson: "mayday",
 		level: "B",
 		type: "multi",
-		prompt: "Was muss eine Seenotmeldung enthalten? Wähle alle richtigen aus.",
+		prompt: "Was muss eine Seenotmeldung enthalten?",
 		options: [
 			{
 				id: "a",

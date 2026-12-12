@@ -73,7 +73,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"La barca (brodica) ha una stazione VHF. Quali documenti devono essere a bordo durante la navigazione? Seleziona tutte le risposte corrette.",
+			"La barca (brodica) ha una stazione VHF. Quali documenti devono essere a bordo durante la navigazione?",
 		options: [
 			{
 				id: "a",
@@ -455,7 +455,7 @@ const questions: IQuestion[] = [
 		lesson: "sricanje",
 		level: "B",
 		type: "multi",
-		prompt: "Quando serve compitare? Seleziona tutte le risposte corrette.",
+		prompt: "Quando serve compitare?",
 		options: [
 			{ id: "a", text: "Quando la ricezione è scarsa", correct: true },
 			{
@@ -556,8 +556,7 @@ const questions: IQuestion[] = [
 		lesson: "mayday",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Cosa deve contenere un messaggio di soccorso? Seleziona tutte le risposte corrette.",
+		prompt: "Cosa deve contenere un messaggio di soccorso?",
 		options: [
 			{
 				id: "a",

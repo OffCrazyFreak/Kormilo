@@ -102,7 +102,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "multi",
 		prompt:
-			"Welche Zeichen für die Grundart auf der Karte weisen auf guten Ankergrund hin? Wähle alle richtigen aus.",
+			"Welche Zeichen für die Grundart auf der Karte weisen auf guten Ankergrund hin?",
 		options: [
 			{ id: "a", text: "M (Schlick)", correct: true },
 			{ id: "b", text: "P (Sand)", correct: true },
@@ -736,7 +736,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Welche Gegenstände darfst du nicht neben dem Magnetkompass liegen lassen? Wähle alle richtigen aus.",
+			"Welche Gegenstände darfst du nicht neben dem Magnetkompass liegen lassen?",
 		options: [
 			{ id: "a", text: "Handy", correct: true },
 			{

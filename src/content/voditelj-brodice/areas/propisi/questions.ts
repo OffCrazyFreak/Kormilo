@@ -289,8 +289,7 @@ const questions: IQuestion[] = [
 		lesson: "podrucja-i-ovlasti",
 		level: "A",
 		type: "multi",
-		prompt:
-			"U kojim područjima smije ploviti voditelj brodice kategorije A? Označi sve točne.",
+		prompt: "U kojim područjima smije ploviti voditelj brodice kategorije A?",
 		media: {
 			visual: "navigation-areas-map",
 			props: { certificate: "A" },
@@ -415,8 +414,7 @@ const questions: IQuestion[] = [
 		lesson: "isprave-i-upis",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Koje isprave moraju biti na brodici za osobne potrebe dok plovi? Označi sve točne.",
+		prompt: "Koje isprave moraju biti na brodici za osobne potrebe dok plovi?",
 		options: [
 			{ id: "a", text: "Upisni list brodice", correct: true },
 			{
@@ -747,7 +745,7 @@ const questions: IQuestion[] = [
 		lesson: "red-u-lukama",
 		level: "B",
 		type: "multi",
-		prompt: "Što je zabranjeno u luci? Označi sve točne.",
+		prompt: "Što je zabranjeno u luci?",
 		options: [
 			{ id: "a", text: "Vezati brodicu za plovidbenu oznaku", correct: true },
 			{ id: "b", text: "Kupati se ili roniti", correct: true },

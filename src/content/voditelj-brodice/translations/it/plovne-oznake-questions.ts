@@ -586,8 +586,7 @@ const questions: IQuestion[] = [
 		lesson: "kardinalne-oznake",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Quali luci può avere il segnale cardinale ovest (W)? Scegli tutte le risposte giuste.",
+		prompt: "Quali luci può avere il segnale cardinale ovest (W)?",
 		options: [
 			{ id: "a", text: "VQ(9) 10s", correct: true },
 			{ id: "b", text: "Q(9) 15s", correct: true },

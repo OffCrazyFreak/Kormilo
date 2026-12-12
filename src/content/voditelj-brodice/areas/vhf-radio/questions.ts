@@ -49,7 +49,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Brodica ima VHF postaju. Koje isprave moraju biti na njoj u plovidbi? Označi sve točne.",
+			"Brodica ima VHF postaju. Koje isprave moraju biti na njoj u plovidbi?",
 		options: [
 			{ id: "a", text: "Upisni list brodice", correct: true },
 			{
@@ -347,7 +347,7 @@ const questions: IQuestion[] = [
 		lesson: "sricanje",
 		level: "B",
 		type: "multi",
-		prompt: "Kada je sricanje potrebno? Označi sve točne.",
+		prompt: "Kada je sricanje potrebno?",
 		options: [
 			{ id: "a", text: "Kad je čujnost loša", correct: true },
 			{
@@ -424,7 +424,7 @@ const questions: IQuestion[] = [
 		lesson: "mayday",
 		level: "B",
 		type: "multi",
-		prompt: "Što mora sadržavati poruka pogibelji? Označi sve točne.",
+		prompt: "Što mora sadržavati poruka pogibelji?",
 		options: [
 			{ id: "a", text: "Ime ili pozivni znak plovila", correct: true },
 			{ id: "b", text: "Poziciju", correct: true },

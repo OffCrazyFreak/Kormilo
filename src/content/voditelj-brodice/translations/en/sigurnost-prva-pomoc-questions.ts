@@ -124,8 +124,7 @@ const questions: IQuestion[] = [
 		lesson: "oprema-brodice",
 		level: "B",
 		type: "multi",
-		prompt:
-			"What must the people riding a personal watercraft wear? (Select all that are correct.)",
+		prompt: "What must the people riding a personal watercraft wear?",
 		options: [
 			{ id: "a", text: "A lifejacket", correct: true },
 			{ id: "b", text: "A safety helmet", correct: true },
@@ -312,8 +311,7 @@ const questions: IQuestion[] = [
 		lesson: "signali-pogibelji",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Which of these signals are distress signals? (Select all that are correct.)",
+		prompt: "Which of these signals are distress signals?",
 		options: [
 			{ id: "a", text: "A red hand flare", correct: true },
 			{ id: "b", text: "Continuous sounding of the siren", correct: true },
@@ -415,8 +413,7 @@ const questions: IQuestion[] = [
 		lesson: "sar-sluzba",
 		level: "B",
 		type: "multi",
-		prompt:
-			"How can you call the search and rescue service at sea? (Select all that are correct.)",
+		prompt: "How can you call the search and rescue service at sea?",
 		options: [
 			{ id: "a", text: "By phone on 195", correct: true },
 			{ id: "b", text: "By phone on 112", correct: true },
@@ -563,8 +560,7 @@ const questions: IQuestion[] = [
 		lesson: "prodor-nasukavanje-sudar",
 		level: "B",
 		type: "multi",
-		prompt:
-			"The boat has run aground. What do you establish first? (Select all that are correct.)",
+		prompt: "The boat has run aground. What do you establish first?",
 		options: [
 			{ id: "a", text: "What the bottom is like", correct: true },
 			{
@@ -827,8 +823,7 @@ const questions: IQuestion[] = [
 		lesson: "prva-pomoc-postupci",
 		level: "B",
 		type: "multi",
-		prompt:
-			"What do you do with a hypothermic person who is conscious? (Select all that are correct.)",
+		prompt: "What do you do with a hypothermic person who is conscious?",
 		options: [
 			{
 				id: "a",
