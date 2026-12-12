@@ -59,7 +59,7 @@
 				"blocks": {
 					"intro": "Damit wir wissen, welche Lektionen und Fragen helfen und wo es hakt, zählen wir auf kormilo.eu Besuche und Schritte in der App mit PostHog. Das geschieht ohne Cookies und ohne etwas in deinem Browser zu speichern, und wir erkennen niemanden, auch nicht, wenn du angemeldet bist. Wir senden:",
 					"list": {
-						"pages": "welche Seite du öffnest (ohne den Teil der Adresse nach dem Fragezeichen), die Sprache der Seite, den Namen der Website, von der du kommst, und ob du die installierte App nutzt",
+						"pages": "welche Seite du öffnest (ohne den Teil der Adresse nach dem Fragezeichen), die Sprache der Seite, den Namen der Website, von der du kommst, die Kampagnen-Markierungen des Links (utm_source, utm_medium, utm_campaign und ähnliche), falls er welche hat, und ob du die installierte App nutzt",
 						"device": "die Art des Browsers, des Betriebssystems und des Geräts, die Größe von Bildschirm und Fenster und wie weit du auf der Seite gescrollt hast",
 						"clicks": "was du anklickst und wo auf der Seite, für Klickkarten; Klicks und Text an Stellen mit deinem Namen oder deiner E-Mail-Adresse erfassen wir nicht",
 						"steps": "Schritte beim Lernen: eine abgeschlossene Lektion, ein Übungsergebnis, Start und Ergebnis einer Probeprüfung, den Beginn der Anmeldung und die Installation der App, mit der Angabe, ob du ein Konto nutzt (ja oder nein)",
