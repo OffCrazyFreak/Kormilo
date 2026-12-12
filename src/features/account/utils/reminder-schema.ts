@@ -71,8 +71,6 @@ export interface IReminderSettings {
 	enabled: boolean;
 	timeOfDay: string;
 	timeZone: string;
-	// The learner marked the exam as passed, so reminders have stopped for good.
-	passed: boolean;
 	// The server has no push keys, so the switch cannot work and the card says so.
 	available: boolean;
 	// The push addresses the server holds for this learner, so the card can tell whether this browser is among them.
