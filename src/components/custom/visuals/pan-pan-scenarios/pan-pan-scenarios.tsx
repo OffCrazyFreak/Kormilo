@@ -70,6 +70,10 @@ export default function PanPanScenarios({
 	}
 
 	function pick(signal: SignalId) {
+		if (picked !== null) {
+			return;
+		}
+
 		setPicked(signal);
 		setScore({
 			right: score.right + (signal === current.answer ? 1 : 0),

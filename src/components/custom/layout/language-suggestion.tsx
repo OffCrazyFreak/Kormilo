@@ -16,15 +16,18 @@ const SUGGESTION_ID = "language-suggestion";
 /** Only the landing page and the lesson list: the places where a visitor picks what to read, never inside a lesson, practice or the exam. */
 const SUGGESTION_PATHS: readonly string[] = ["/", "/ucenje"];
 
+function isSuggestionPath(pathname: string): boolean {
+	return SUGGESTION_PATHS.includes(
+		stripLocale(pathname).replace(/(.)\/$/, "$1"),
+	);
+}
+
 /** Offers the browser's language when the page is in another one and is one of `SUGGESTION_PATHS`: a toast the visitor can accept or dismiss, never a redirect. It renders nothing itself. */
 export default function LanguageSuggestion() {
 	const locale = useAppLocale();
 	const t = useTranslations("languageSuggestion");
 	const allowedHere = useRouterState({
-		select: (state) =>
-			SUGGESTION_PATHS.includes(
-				stripLocale(state.location.pathname).replace(/(.)\/$/, "$1"),
-			),
+		select: (state) => isSuggestionPath(state.location.pathname),
 	});
 
 	useEffect(() => {
@@ -33,9 +36,6 @@ export default function LanguageSuggestion() {
 		if (!target || !allowedHere) {
 			return;
 		}
-
-		// Leaving the page takes the toast away without counting as a "No thanks".
-		let leaving = false;
 
 		// The page settles first; a toast that appears with it would hide behind the loading screen.
 		const timer = window.setTimeout(() => {
@@ -60,8 +60,9 @@ export default function LanguageSuggestion() {
 					label: t(`${target}.dismiss`),
 					onClick: dismissLanguageSuggestion,
 				},
+				// Taken away because the visitor left these pages, which is not a "No thanks".
 				onDismiss: () => {
-					if (!leaving) {
+					if (isSuggestionPath(window.location.pathname)) {
 						dismissLanguageSuggestion();
 					}
 				},
@@ -70,8 +71,11 @@ export default function LanguageSuggestion() {
 
 		return () => {
 			window.clearTimeout(timer);
-			leaving = true;
-			toast.dismiss(SUGGESTION_ID);
+
+			// Between the landing page and the lesson list the layout changes and this component remounts; the toast stays up so it does not flicker.
+			if (!isSuggestionPath(window.location.pathname)) {
+				toast.dismiss(SUGGESTION_ID);
+			}
 		};
 	}, [locale, t, allowedHere]);
 

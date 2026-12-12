@@ -5,7 +5,7 @@ interface IHarbourRulesProps {
 	sizeApplies: boolean;
 }
 
-/** The two-step check at a harbour mouth; the size rule comes first, so the outgoing boat does not always win. */
+/** The rules that apply at a harbour mouth: the size rule first when a larger vessel is involved, so the outgoing boat does not always win, then the rule for entering and leaving. */
 export default function HarbourRules({ sizeApplies }: IHarbourRulesProps) {
 	const t = useTranslations("visuals.harbour-entry.rules");
 
