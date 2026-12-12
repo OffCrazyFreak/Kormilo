@@ -292,7 +292,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**SAR** (Search and Rescue, traganje i spašavanje) ist der Such- und Rettungsdienst auf See. In Kroatien ist er so aufgebaut:\n\n- **Stab** (stožer) des Dienstes mit Sitz in Zagreb;\n- **MRCC Rijeka** (Seenotleitung Rijeka), die nationale Zentrale, die alle Einsätze leitet und abstimmt;\n- **Unterzentralen**: acht Hafenkapitanate (lučke kapetanije: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče, Dubrovnik);\n- **Küstenbeobachtungseinheiten**: Außenstellen (ispostave) der Hafenkapitanate;\n- **Einheiten** für die Rettung: See-, Luft- und Landeinheiten.",
+					"**SAR** (Search and Rescue, traganje i spašavanje) ist der Such- und Rettungsdienst auf See. In Kroatien ist er so aufgebaut:\n\n- **MRCC Rijeka** (Seenotleitung Rijeka), die nationale Zentrale, die alle Einsätze leitet und abstimmt;\n- **Unterzentralen**: acht Hafenkapitanate (lučke kapetanije: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče, Dubrovnik);\n- **Küstenbeobachtungseinheiten**: Außenstellen (ispostave) der Hafenkapitanate;\n- **Einheiten** für die Rettung: See-, Luft- und Landeinheiten.",
 			},
 			{
 				type: "remember",
