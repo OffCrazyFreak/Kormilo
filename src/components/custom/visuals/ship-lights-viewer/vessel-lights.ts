@@ -190,3 +190,28 @@ export function lightSignature(
 		)
 		.join(" | ");
 }
+
+type SectorNote =
+	| "masthead"
+	| "sides"
+	| "stern"
+	| "towing"
+	| "allRound"
+	| "together";
+
+/** Which arc facts apply to the lights this vessel carries, in reading order; the texts are `sectorsNote.<key>`. */
+export function sectorNotes(vessel: VesselId, tow?: TowLength): SectorNote[] {
+	const kinds = new Set(
+		vesselLights(vessel, tow).map((shipLight) => shipLight.kind),
+	);
+	const hasSides = kinds.has("side-port") || kinds.has("side-starboard");
+
+	return [
+		kinds.has("masthead") && "masthead",
+		hasSides && "sides",
+		kinds.has("stern") && "stern",
+		kinds.has("towing") && "towing",
+		kinds.has("all-round") && "allRound",
+		hasSides && kinds.has("stern") && "together",
+	].filter((note): note is SectorNote => note !== false);
+}

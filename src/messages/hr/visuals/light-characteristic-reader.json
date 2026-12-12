@@ -4,6 +4,7 @@
 	"sectorName": "{color, select, red {crveni} other {bijeli}} sektor",
 	"redSectorNote": "Svjetlo je crveno: u sektoru si nad plićinom. Promijeni kurs dok opet ne vidiš bijelo.",
 	"whiteSectorNote": "Svjetlo je bijelo: ploviš u sigurnom sektoru.",
+	"singleColorNote": "Ovo svjetlo ima samo jednu boju, pa je vidiš istu iz svih smjerova. Sektori vrijede za svjetla s više boja.",
 	"multiColorNote": "Više boja znači sektore: iz različitih smjerova vidiš drugu boju. Ritam je isti u svakom sektoru.",
 	"lighthouseLabel": "Svjetionik s karakteristikom {code}",
 	"sectorChart": {

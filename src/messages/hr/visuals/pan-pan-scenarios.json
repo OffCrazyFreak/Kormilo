@@ -3,6 +3,8 @@
 	"progress": "Scenarij {number} od {total}",
 	"score": "Točno: {right} od {total}",
 	"next": "Sljedeći scenarij",
+	"finished": "Gotovo: točno {right} od {total}.",
+	"restart": "Počni ispočetka",
 	"feedback": {
 		"correct": "Točno.",
 		"incorrect": "Nije. Točno je: {answer}.",

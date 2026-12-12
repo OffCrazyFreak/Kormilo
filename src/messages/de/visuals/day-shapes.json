@@ -56,8 +56,12 @@
 		"clear": "Leeren",
 		"check": "Prüfen",
 		"correct": "Richtig.",
-		"incorrect": "Noch nicht.",
+		"notYet": "Noch nicht.",
 		"hint": "Achte auf die Reihenfolge von oben nach unten und auf die Anzahl der Körper.",
+		"wrong": "Nicht richtig.",
+		"wrongHint": "Nimm den letzten weg oder leere die Leine und achte dann auf die Reihenfolge von oben nach unten und auf die Anzahl der Körper.",
+		"empty": "Die Leine ist leer.",
+		"emptyHint": "Häng die Körper von oben nach unten auf.",
 		"next": "Nächster Signalkörper"
 	}
 }

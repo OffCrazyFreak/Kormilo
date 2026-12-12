@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { useId } from "react";
 import { useTranslations } from "use-intl";
 import GlassPanel from "@/features/landing/components/glass-panel";
 import { procedure } from "@/features/landing/constants/landing-content";
@@ -11,12 +12,18 @@ interface IProcedureSectionProps {
 
 export default function ProcedureSection({ reduce }: IProcedureSectionProps) {
 	const t = useTranslations("landing.procedure");
+	const titleId = useId();
 
 	return (
 		<section className="relative px-5 py-12 md:px-12">
 			<div className="mx-auto max-w-6xl">
-				<h2 className="font-serif text-3xl md:text-4xl">{t("title")}</h2>
-				<div className="mt-8 flex gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-4 md:overflow-visible">
+				<h2 id={titleId} className="font-serif text-3xl md:text-4xl">
+					{t("title")}
+				</h2>
+				<section
+					aria-labelledby={titleId}
+					className="mt-8 flex gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-4 md:overflow-visible"
+				>
 					{procedure.map((s) => (
 						<motion.div
 							key={s.n}
@@ -52,7 +59,7 @@ export default function ProcedureSection({ reduce }: IProcedureSectionProps) {
 							</GlassPanel>
 						</motion.div>
 					))}
-				</div>
+				</section>
 			</div>
 		</section>
 	);

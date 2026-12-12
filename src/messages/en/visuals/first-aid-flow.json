@@ -31,8 +31,8 @@
 		},
 		"responds": {
 			"title": "The person responds",
-			"scope": "This sequence is for a person who does not respond.",
-			"notNeeded": "This person responds, so you do not need it."
+			"watch": "Stay with them and keep watching them.",
+			"worsens": "If they get worse, call 112 (at sea 195) straight away."
 		},
 		"check-breathing": {
 			"title": "Call for help and check breathing",

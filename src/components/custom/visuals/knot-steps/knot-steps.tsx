@@ -61,11 +61,7 @@ export default function KnotSteps({
 								: "border-ink/12 hover:border-[#00aef3]",
 						)}
 					>
-						<KnotDrawing
-							knot={id}
-							step={KNOTS[id].steps.length - 1}
-							label={t(`names.${id}`)}
-						/>
+						<KnotDrawing knot={id} step={KNOTS[id].steps.length - 1} />
 						<span className="mt-1 block font-serif text-[1rem]">
 							{t(`names.${id}`)}
 						</span>

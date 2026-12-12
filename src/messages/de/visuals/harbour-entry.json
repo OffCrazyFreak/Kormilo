@@ -4,9 +4,9 @@
 	"replay": "Wiederholen",
 	"legend": "Die gestrichelte Linie ist der Weg. Oranger Kreis: das ausweichpflichtige Fahrzeug.",
 	"rules": {
-		"title": "Prüfe der Reihe nach",
+		"title": "Das ist zu prüfen",
 		"size": "Du bist bis 20 m lang und ein größeres Fahrzeug ist beteiligt? Du weichst aus, auch wenn du ausläufst (Art. 46 Abs. 1).",
-		"direction": "Sonst darf das einlaufende Fahrzeug das auslaufende nicht behindern (Art. 46 Abs. 2).",
+		"direction": "Das einlaufende Fahrzeug darf das auslaufende nicht behindern (Art. 46 Abs. 2).",
 		"source": "Beide Regeln stammen aus dem Pravilnik o sigurnosti pomorske plovidbe (Verordnung über die Sicherheit der Seeschifffahrt), nicht aus der KVR (COLREG)."
 	},
 	"scene": {

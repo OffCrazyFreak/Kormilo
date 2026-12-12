@@ -74,7 +74,9 @@ export default function LightCharacteristicReader({
 		(item) => bearing >= item.from && bearing < item.to,
 	);
 	const sectorName = sector ? t("sectorName", { color: sector.color }) : "";
-	const lampColor: LightColor = showSectors
+	// A light with one colour shows it in every direction; only a light with no colour or several follows the sector.
+	const sectorDriven = showSectors && light.colors.length !== 1;
+	const lampColor: LightColor = sectorDriven
 		? (sector?.color ?? "white")
 		: (light.colors[0] ?? "white");
 
@@ -150,9 +152,13 @@ export default function LightCharacteristicReader({
 								className="[--slider-accent:#ffb43c]"
 							/>
 							<p className="text-[0.85rem] leading-relaxed" aria-live="polite">
-								{sector?.color === "red"
-									? t("redSectorNote")
-									: t("whiteSectorNote")}
+								{sectorDriven
+									? t(
+											sector?.color === "red"
+												? "redSectorNote"
+												: "whiteSectorNote",
+										)
+									: t("singleColorNote")}
 							</p>
 						</div>
 					)}
