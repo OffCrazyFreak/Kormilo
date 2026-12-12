@@ -25,7 +25,7 @@ The card Početna shows in the last week before the exam (`ExamPlanCard`) states
 
 ## Exam date and passed mark
 
-`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the chip says "Ispit je položen" whatever the date is, and the last-week plan card is hidden. With a past date and no mark, the chip reads "Ispit je bio {date} Položen?" and opens the settings sheet. The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown under the form in the settings sheet and in the reminder card on the account page, and it also sits on the progress page; all of them call `setPassed`. The exam date is chosen with `ExamDateField`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
+`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the chip says "Ispit je položen" whatever the date is, and the last-week plan card is hidden. With a past date and no mark, the chip reads "Ispit je bio {date} Položen?" and opens the settings sheet. The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown under the form in the settings sheet and in the reminder card on the account page; both call `setPassed`. The progress page no longer has the switch. The exam date is chosen with `ExamDateField`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
 
 ## Badges
 
@@ -61,6 +61,17 @@ A badge is stored with the time of the newest recorded activity (`lastActivityAt
 
 Counting answers uses `measuredAttempts` (practice and exam, never `check`) and, for accuracy, first answers per set (`firstAttempts`). The stored attempts are the newest 4000, so after that "first ever answer" (`prvi-put-tocno`) and "wrong once, right later" (`ispravljene-greske`) can be credited from an older attempt that was dropped.
 
-### Progress page
+### Badges on the progress page
 
-`BadgesSection` shows earned badges (newest first), then the three locked badges closest to their goal as "Sljedeće", then the rest as smaller cards, each locked one with its plain requirement and, when it has steps, a bar and "37 od 100" (or "72 % od 85 %").
+`BadgesSection` shows earned badges (newest first) as medals with their name and date, then the three locked badges closest to their goal as "Sljedeće", each as a flat row with its plain requirement and, when it has steps, a bar and "37 od 100" (or "72 % od 85 %"). Every other locked badge sits in a `details` fold, "Sve značke (N)", with the same rows in a smaller size.
+
+## Progress page
+
+`/napredak` is a flat column of sections on the page background, divided by hairlines, with no card inside a card. The order is the title, one verdict sentence, readiness, mock exams, study days and numbers, badges, and the sign-in strip for anonymous learners. From 1024 px wide the readiness section is a sticky left column, split from exams, study days and numbers by a vertical hairline; badges and the strip run full width below.
+
+- The verdict sentence comes from `useReadinessVerdict` (`src/components/custom/readiness/`): "Spremno si u svim predmetima", "Još N predmeta do Spremno. Najslabije: X", a start hint for a subject without enough answers, the rule for a one-subject category (A), or "Riješi još pitanja" while nothing is measured.
+- Each subject is a `SubjectLinkRow` (shared, so Početna can reuse it) that opens a mixed practice set for that subject (`/vjezba/serija`, `isExamSubjectId`). It shows accuracy, the target tick at 85 %, the label, and "Viđeno 24 od 120 pitanja · 20 %". When accuracy meets the target but coverage is under 80 %, it says how many more questions have to be seen, so "90 % but Na dobrom putu" is explained. The seen count is the coverage share times the subject's question count.
+- A learner with no practice or exam answers and no finished lesson (`attempts` and `lessonsDone` both empty; choosing a category alone does not count) sees only the intro, one button into a practice set of ten and the sign-in strip.
+- Mock exams show "Položeno N od M", the latest result and `ExamTrend` (`src/components/custom/exam/`, shared with the exam history), the last ten results with passed and failed bars. There is no pass mark line: the real exam is oral and has no official numeric pass rule that this app could quote (see [EXAM.md](./EXAM.md)), and the 6 of 8 per subject and 70 % for A that the mock uses are the app's own simulation, so they are not presented as the official limit. The mock rule is checked in `score-exam.ts`; nothing here was checked against Narodne novine.
+- Study days show the last seven days as dots, the run when it is above 1, and the total only when it differs from the run.
+- The lesson figure counts the lessons of the category without the intro and writes "11 od 78 + uvod", the same count as `/ucenje`. The "Sve lekcije" badge still counts the intro, so its figure is one higher.

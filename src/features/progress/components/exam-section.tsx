@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, CircleCheck, CircleX } from "lucide-react";
 import { useTranslations } from "use-intl";
+import ExamTrend from "@/components/custom/exam/exam-trend";
 import { formatDay } from "@/lib/dates/format-day";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import type { IExamSession } from "@/lib/progress/progress-schema";
@@ -18,10 +19,7 @@ export default function ExamSection({ sessions }: IExamSectionProps) {
 	const passed = sessions.filter((session) => session.passed).length;
 
 	return (
-		<section
-			aria-labelledby="exam-summary-title"
-			className="rounded-[0.9rem] border border-border bg-card p-4"
-		>
+		<section aria-labelledby="exam-summary-title">
 			<h2 id="exam-summary-title" className="font-serif text-xl">
 				{t("title")}
 			</h2>
@@ -51,6 +49,8 @@ export default function ExamSection({ sessions }: IExamSectionProps) {
 							total: latest.questionIds.length,
 						})}
 					</p>
+
+					<ExamTrend sessions={sessions} />
 				</>
 			) : (
 				<p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">

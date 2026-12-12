@@ -37,20 +37,14 @@ export default function StatsSection({
 	] as const;
 
 	return (
-		<section
-			aria-labelledby="stats-title"
-			className="rounded-[0.9rem] border border-border bg-card p-4"
-		>
+		<section aria-labelledby="stats-title">
 			<h2 id="stats-title" className="font-serif text-xl">
 				{t("title")}
 			</h2>
 
-			<dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
+			<dl className="mt-3 grid grid-cols-2 gap-x-4">
 				{figures.map((figure) => (
-					<div
-						key={figure.id}
-						className="rounded-xl bg-tint px-3 py-2.5 dark:bg-accent"
-					>
+					<div key={figure.id} className="border-t border-border py-3">
 						<dt className="text-[0.8rem] text-muted-foreground">
 							{t(figure.id)}
 						</dt>

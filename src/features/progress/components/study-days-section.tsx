@@ -1,52 +1,92 @@
-import { Anchor, CalendarDays } from "lucide-react";
-import { useId } from "react";
+import { Anchor, Check } from "lucide-react";
 import { useTranslations } from "use-intl";
-import { Switch } from "@/components/ui/switch";
 import { formatDay } from "@/lib/dates/format-day";
+import { addDays } from "@/lib/dates/study-day";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import type { IStreak } from "@/lib/progress/streak";
+import { cn } from "@/lib/utils";
 
 interface IStudyDaysSectionProps {
 	streak: IStreak;
-	totalDays: number;
+	studyDays: readonly string[];
+	today: string;
 	passedAt: number | null;
-	onPassedChange: (passed: boolean) => void;
+}
+
+const WEEK = 7;
+
+function weekdayAt(day: string, locale: string, width: "narrow" | "long") {
+	return new Intl.DateTimeFormat(locale, {
+		weekday: width,
+		timeZone: "UTC",
+	}).format(new Date(`${day}T12:00:00Z`));
 }
 
 // The audience learns for one exam, so once it is passed the streak has done its job and disappears (UX research section 7).
 export default function StudyDaysSection({
 	streak,
-	totalDays,
+	studyDays,
+	today,
 	passedAt,
-	onPassedChange,
 }: IStudyDaysSectionProps) {
 	const t = useTranslations("progress.studyDays");
 	const locale = useAppLocale();
-	const switchId = useId();
+
+	const week = Array.from({ length: WEEK }, (_, index) =>
+		addDays(today, index - (WEEK - 1)),
+	);
 
 	return (
-		<section
-			aria-labelledby="study-days-title"
-			className="rounded-[0.9rem] border border-border bg-card p-4"
-		>
+		<section aria-labelledby="study-days-title">
 			<h2 id="study-days-title" className="font-serif text-xl">
 				{passedAt === null ? t("title") : t("passedTitle")}
 			</h2>
 
 			{passedAt === null ? (
-				<div className="mt-2 space-y-1">
-					<p className="inline-flex items-center gap-2 text-[1.05rem] font-semibold">
-						<CalendarDays
-							className="size-5 text-ocean dark:text-[#4cc2ff]"
-							aria-hidden="true"
-						/>
+				<>
+					<p className="mt-2 font-semibold">
 						{t("thisWeek", { count: streak.daysThisWeek })}
 					</p>
-					<p className="text-[0.9rem] text-muted-foreground">
+
+					<ul className="mt-3 flex justify-between gap-1">
+						{week.map((day) => {
+							const studied = studyDays.includes(day);
+
+							return (
+								<li key={day} className="flex flex-col items-center gap-1">
+									<span
+										className={cn(
+											"grid size-8 place-items-center rounded-full",
+											studied
+												? "bg-[#0a63b0] text-white dark:bg-[#4cc2ff] dark:text-[#04142e]"
+												: "bg-tint dark:bg-accent",
+										)}
+									>
+										{studied && <Check className="size-4" aria-hidden="true" />}
+									</span>
+									<span
+										aria-hidden="true"
+										className="text-[0.75rem] text-muted-foreground uppercase"
+									>
+										{weekdayAt(day, locale, "narrow")}
+									</span>
+									<span className="sr-only">
+										{t(studied ? "dayDone" : "dayMissed", {
+											day: weekdayAt(day, locale, "long"),
+										})}
+									</span>
+								</li>
+							);
+						})}
+					</ul>
+
+					<p className="mt-3 text-[0.9rem] text-muted-foreground">
 						{streak.run > 1 && `${t("run", { count: streak.run })} `}
-						{t("total", { count: totalDays })}
+						{studyDays.length !== streak.run &&
+							`${t("total", { count: studyDays.length })} `}
+						{t("rule")}
 					</p>
-				</div>
+				</>
 			) : (
 				<p className="mt-2 flex gap-2 text-[0.95rem] leading-relaxed">
 					<Anchor
@@ -56,20 +96,6 @@ export default function StudyDaysSection({
 					{t("congratulations", { date: formatDay(passedAt, locale) })}
 				</p>
 			)}
-
-			<div className="mt-4 flex min-h-12 items-center justify-between gap-4 border-t border-border pt-3">
-				<label htmlFor={switchId} className="min-w-0">
-					<span className="block font-semibold">{t("passedSwitch")}</span>
-					<span className="block text-[0.85rem] text-muted-foreground">
-						{t("passedSwitchHint")}
-					</span>
-				</label>
-				<Switch
-					id={switchId}
-					checked={passedAt !== null}
-					onCheckedChange={onPassedChange}
-				/>
-			</div>
 		</section>
 	);
 }
