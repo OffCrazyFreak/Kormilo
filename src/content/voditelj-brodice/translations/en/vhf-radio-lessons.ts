@@ -189,7 +189,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				visual: "vhf-channels",
 				caption:
-					"Channel strip: the range, the gap from 29 to 59, channels 16 and 70, duplex and simplex.",
+					"Channel strip: the range, the gap from 27 to 59, channels 16 and 70, duplex and simplex.",
 			},
 			{
 				type: "table",

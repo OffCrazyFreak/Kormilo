@@ -193,7 +193,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				visual: "vhf-channels",
 				caption:
-					"Barra dei canali: la banda, il vuoto da 29 a 59, i canali 16 e 70, duplex e simplex.",
+					"Barra dei canali: la banda, il vuoto da 27 a 59, i canali 16 e 70, duplex e simplex.",
 			},
 			{
 				type: "table",

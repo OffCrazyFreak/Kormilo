@@ -187,7 +187,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				visual: "vhf-channels",
 				caption:
-					"Traka kanala: raspon, praznina od 29 do 59, kanali 16 i 70, dupleks i simpleks.",
+					"Traka kanala: raspon, praznina od 27 do 59, kanali 16 i 70, dupleks i simpleks.",
 			},
 			{
 				type: "table",

@@ -193,7 +193,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				visual: "vhf-channels",
 				caption:
-					"Kanalleiste: der Bereich, die Lücke von 29 bis 59, die Kanäle 16 und 70, Duplex und Simplex.",
+					"Kanalleiste: der Bereich, die Lücke von 27 bis 59, die Kanäle 16 und 70, Duplex und Simplex.",
 			},
 			{
 				type: "table",
