@@ -36,7 +36,11 @@ export default function SettingsPage() {
 				/>
 
 				<div className="space-y-8">
-					<PreparationSection synced={viewer.status === "signed-in"} />
+					<PreparationSection
+						synced={
+							viewer.status === "loading" ? null : viewer.status === "signed-in"
+						}
+					/>
 					<AppearanceSection />
 					<NotificationsSection />
 					<AccountSection />

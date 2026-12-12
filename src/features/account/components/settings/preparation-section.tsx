@@ -8,8 +8,8 @@ import SettingsSection from "@/components/custom/settings-list/settings-section"
 import useProgress from "@/lib/progress/use-progress";
 
 interface IPreparationSectionProps {
-	/** Whether the choices follow the learner to other devices. */
-	synced: boolean;
+	/** Whether the choices follow the learner to other devices; null while that is not known yet, so no hint shows. */
+	synced: boolean | null;
 }
 
 export default function PreparationSection({
@@ -24,7 +24,9 @@ export default function PreparationSection({
 		<SettingsSection
 			id="priprema"
 			title={t("title")}
-			hint={synced ? t("syncedHint") : t("localHint")}
+			hint={
+				synced === null ? undefined : t(synced ? "syncedHint" : "localHint")
+			}
 		>
 			<CategoryRow />
 			<ExamDateRow />
