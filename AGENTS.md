@@ -18,7 +18,6 @@ Add a rule here only for a mistake agents repeat, cannot learn from the code, an
 ## Boundaries
 
 - Ask before adding anything that can bill; services, plans and CI should stay free, hard-capped, or as cheap as possible, up to 100k users.
-- Every third-party library must be free for commercial use (MIT, Apache-2.0, ISC, BSD); no GPL, AGPL or non-commercial licences.
 - Use Netlify, Turso and `gh` on dev and production without asking, verifying each step against official docs.
 
 ## Tech stack
