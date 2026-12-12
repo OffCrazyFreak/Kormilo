@@ -111,7 +111,7 @@ const questions: IQuestion[] = [
 			{ id: "a", text: "M (fango)", correct: true },
 			{ id: "b", text: "P (sabbia)", correct: true },
 			{ id: "c", text: "K (pietre)", correct: false },
-			{ id: "d", text: "Hr (scoglio)", correct: false },
+			{ id: "d", text: "Hrid (scoglio)", correct: false },
 		],
 		explanation:
 			"Nel fango (mulj) e nella sabbia (pijesak) l'ancora si affonda bene e tiene. Su pietre e scogli l'ancora scivola o si incastra, e poi è difficile recuperarla.",
