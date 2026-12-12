@@ -110,7 +110,8 @@
 		"statsTotal": "{count, plural, one {{count} card} other {{count} cards}}",
 		"statsDue": "{count} to review",
 		"statsNew": "{count} new",
-		"statsUnknown": "{count} unknown"
+		"statsUnknown": "{count} unknown",
+		"statsWaiting": "{count} waiting"
 	},
 	"cards": {
 		"levelCommon": "A and B",

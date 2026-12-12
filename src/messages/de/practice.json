@@ -110,7 +110,8 @@
 		"statsTotal": "{count, plural, one {{count} Karte} other {{count} Karten}}",
 		"statsDue": "{count} zu wiederholen",
 		"statsNew": "{count} neu",
-		"statsUnknown": "{count} unbekannt"
+		"statsUnknown": "{count} unbekannt",
+		"statsWaiting": "{count} warten"
 	},
 	"cards": {
 		"levelCommon": "A und B",

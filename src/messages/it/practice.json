@@ -110,7 +110,8 @@
 		"statsTotal": "{count, plural, one {{count} scheda} other {{count} schede}}",
 		"statsDue": "{count} da ripassare",
 		"statsNew": "{count, plural, one {{count} nuova} other {{count} nuove}}",
-		"statsUnknown": "{count, plural, one {{count} non conosciuta} other {{count} non conosciute}}"
+		"statsUnknown": "{count, plural, one {{count} non conosciuta} other {{count} non conosciute}}",
+		"statsWaiting": "{count} in attesa"
 	},
 	"cards": {
 		"levelCommon": "A e B",
