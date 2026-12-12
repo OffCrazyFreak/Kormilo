@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { BookA, XIcon } from "lucide-react";
-import { useRef, useState } from "react";
+import { type KeyboardEvent, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import SearchCommand from "@/components/custom/search/search-command";
 import SearchLessonItem from "@/components/custom/search/search-lesson-item";
@@ -23,6 +23,13 @@ import { searchEntries } from "@/lib/search/text-search";
 
 const MAX_TERMS = 3;
 const MAX_LESSONS = 8;
+
+// cmdk reads every Enter inside its box as "open the selected result", also on a focused button or link.
+function keepEnterFromResults(event: KeyboardEvent) {
+	if (event.key === "Enter") {
+		event.stopPropagation();
+	}
+}
 
 export interface ISearchDialogProps {
 	open: boolean;
@@ -88,6 +95,7 @@ export default function SearchDialog({
 						<button
 							type="button"
 							onClick={() => handleOpenChange(false)}
+							onKeyDown={keepEnterFromResults}
 							aria-label={tCommon("close")}
 							className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60"
 						>
@@ -156,6 +164,7 @@ export default function SearchDialog({
 					<Link
 						to="/ucenje/pojmovnik"
 						onClick={() => handleOpenChange(false)}
+						onKeyDown={keepEnterFromResults}
 						className="flex min-h-12 items-center gap-3 border-t px-4 text-sm font-medium text-ocean outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-inset dark:text-[#4cc2ff]"
 					>
 						<BookA className="size-5" aria-hidden="true" />
