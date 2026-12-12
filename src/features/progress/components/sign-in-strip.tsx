@@ -4,7 +4,7 @@ import GoogleSignInButton from "@/components/custom/auth/google-sign-in-button";
 import SignInConsent from "@/components/custom/auth/sign-in-consent";
 
 /** The quiet note for anonymous learners; it promises only what sign-in does today. */
-export default function LocalOnlyCard() {
+export default function SignInStrip() {
 	const t = useTranslations("progress.localOnly");
 
 	return (

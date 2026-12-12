@@ -6,12 +6,12 @@ import useAppLocale from "@/lib/i18n/use-app-locale";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
 
-interface IExamSummaryCardProps {
+interface IExamSectionProps {
 	/** Finished exams, newest first. */
 	sessions: IExamSession[];
 }
 
-export default function ExamSummaryCard({ sessions }: IExamSummaryCardProps) {
+export default function ExamSection({ sessions }: IExamSectionProps) {
 	const t = useTranslations("progress.exams");
 	const locale = useAppLocale();
 	const latest = sessions[0];

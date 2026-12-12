@@ -6,7 +6,7 @@ import { formatDay } from "@/lib/dates/format-day";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import type { IStreak } from "@/lib/progress/streak";
 
-interface IStudyDaysCardProps {
+interface IStudyDaysSectionProps {
 	streak: IStreak;
 	totalDays: number;
 	passedAt: number | null;
@@ -14,12 +14,12 @@ interface IStudyDaysCardProps {
 }
 
 // The audience learns for one exam, so once it is passed the streak has done its job and disappears (UX research section 7).
-export default function StudyDaysCard({
+export default function StudyDaysSection({
 	streak,
 	totalDays,
 	passedAt,
 	onPassedChange,
-}: IStudyDaysCardProps) {
+}: IStudyDaysSectionProps) {
 	const t = useTranslations("progress.studyDays");
 	const locale = useAppLocale();
 	const switchId = useId();

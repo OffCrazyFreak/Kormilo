@@ -1,6 +1,6 @@
 import { useTranslations } from "use-intl";
 
-interface IPracticeStatsCardProps {
+interface IStatsSectionProps {
 	/** Share of the level's exam questions answered at least once. */
 	coverage: number;
 	/** Share right over the last 20 first answers, or null with none yet. */
@@ -10,13 +10,13 @@ interface IPracticeStatsCardProps {
 	lessonsTotal: number;
 }
 
-export default function PracticeStatsCard({
+export default function StatsSection({
 	coverage,
 	accuracy,
 	answers,
 	lessonsDone,
 	lessonsTotal,
-}: IPracticeStatsCardProps) {
+}: IStatsSectionProps) {
 	const t = useTranslations("progress.stats");
 
 	function percent(share: number): string {

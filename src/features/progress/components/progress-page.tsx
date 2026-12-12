@@ -3,12 +3,12 @@ import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";
 import BadgesSection from "@/features/progress/components/badges-section";
-import ExamSummaryCard from "@/features/progress/components/exam-summary-card";
-import LocalOnlyCard from "@/features/progress/components/local-only-card";
-import PracticeStatsCard from "@/features/progress/components/practice-stats-card";
+import ExamSection from "@/features/progress/components/exam-section";
 import ProgressSkeleton from "@/features/progress/components/progress-skeleton";
-import ReadinessPanel from "@/features/progress/components/readiness-panel";
-import StudyDaysCard from "@/features/progress/components/study-days-card";
+import ReadinessSection from "@/features/progress/components/readiness-section";
+import SignInStrip from "@/features/progress/components/sign-in-strip";
+import StatsSection from "@/features/progress/components/stats-section";
+import StudyDaysSection from "@/features/progress/components/study-days-section";
 import { createBadgeContext } from "@/features/progress/utils/badge-types";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 import useCourse from "@/lib/content/course-context";
@@ -76,10 +76,10 @@ export default function ProgressPage() {
 
 					<div className="mt-8 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:items-start">
 						<div className="space-y-4">
-							<ReadinessPanel
+							<ReadinessSection
 								readiness={readiness(groups, progress.attempts)}
 							/>
-							<PracticeStatsCard
+							<StatsSection
 								coverage={coverage(measured, pool)}
 								accuracy={recentAccuracy(measured, pool).accuracy}
 								answers={measured.length}
@@ -93,7 +93,7 @@ export default function ProgressPage() {
 						</div>
 
 						<div className="space-y-4">
-							<StudyDaysCard
+							<StudyDaysSection
 								streak={streak(progress.studyDays, today)}
 								totalDays={progress.studyDays.length}
 								passedAt={progress.passedAt}
@@ -101,8 +101,8 @@ export default function ProgressPage() {
 									update((current) => setPassed(current, passed, Date.now()))
 								}
 							/>
-							<ExamSummaryCard sessions={finishedExamSessions(progress)} />
-							{viewer.status === "anonymous" && <LocalOnlyCard />}
+							<ExamSection sessions={finishedExamSessions(progress)} />
+							{viewer.status === "anonymous" && <SignInStrip />}
 						</div>
 					</div>
 

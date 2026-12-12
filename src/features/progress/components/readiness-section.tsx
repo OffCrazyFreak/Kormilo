@@ -10,11 +10,13 @@ import {
 import useCourse from "@/lib/content/course-context";
 import type { IReadiness } from "@/lib/progress/readiness";
 
-interface IReadinessPanelProps {
+interface IReadinessSectionProps {
 	readiness: IReadiness;
 }
 
-export default function ReadinessPanel({ readiness }: IReadinessPanelProps) {
+export default function ReadinessSection({
+	readiness,
+}: IReadinessSectionProps) {
 	const course = useCourse();
 	const t = useTranslations("progress.readiness");
 	const labelText = useTranslations("readiness.label");
