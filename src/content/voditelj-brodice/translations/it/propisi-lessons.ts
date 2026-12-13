@@ -571,7 +571,7 @@ const lessons: ILesson[] = [
 			"Zona di balneazione naturale: non ancorarti più vicino di 150 m dalla costa.",
 			"Planata solo oltre 300 m dalla costa.",
 			"Velocità: fino a 300 m dalla costa al massimo 8 kn.",
-			"Immersioni: boa gialla o arancione, almeno 30 cm.",
+			"Boa che chi si immerge trascina: gialla o arancione, almeno 30 cm. Boa del punto di immersione: arancione o rossa, almeno 30 cm.",
 			"Segnale di immersione o bandiera A: non più vicino di 50 m.",
 		],
 		source: "original",

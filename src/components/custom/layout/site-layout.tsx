@@ -1,6 +1,6 @@
 import { Outlet } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import useAppSearch from "@/components/custom/app-shell/use-app-search";
+import useAppSearch from "@/components/custom/app-shell/header/use-app-search";
 import Footer from "@/components/custom/layout/footer";
 import Header from "@/components/custom/layout/header";
 import LanguageSuggestion from "@/components/custom/layout/language-suggestion";

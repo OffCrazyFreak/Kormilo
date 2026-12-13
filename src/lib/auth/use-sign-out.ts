@@ -4,7 +4,12 @@ import { getGlobalBroadcastChannel } from "better-auth/client";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
 import { authClient } from "@/lib/auth/auth-client";
-import { isSigningOut, setSigningOut } from "@/lib/auth/sign-out-state";
+import {
+	beginSignOut,
+	finishSignOut,
+	isSigningOut,
+	wasSignOutAbandoned,
+} from "@/lib/auth/sign-out-state";
 import {
 	clearViewerHint,
 	readViewerHintRaw,
@@ -21,7 +26,17 @@ import { REMINDER_SETTINGS_KEY } from "@/lib/query/reminder-query-keys";
 const SIGN_OUT_TIMEOUT_MS = 10_000;
 
 /** One request deletes this browser's push row and ends the session, in that order; keepalive lets it finish when the tab closes meanwhile. */
-async function endSessionOnServer(): Promise<boolean> {
+async function endSessionOnServer(cancel: AbortSignal): Promise<boolean> {
+	// One controller for both the timeout and the sign-in's cancel; AbortSignal.any is missing on Safari before 17.4.
+	const controller = new AbortController();
+	const timer = setTimeout(() => controller.abort(), SIGN_OUT_TIMEOUT_MS);
+
+	if (cancel.aborted) {
+		controller.abort();
+	}
+
+	cancel.addEventListener("abort", () => controller.abort(), { once: true });
+
 	try {
 		const endpoint = await localPushEndpoint().catch(() => null);
 
@@ -31,12 +46,14 @@ async function endSessionOnServer(): Promise<boolean> {
 			body: JSON.stringify({ endpoint }),
 			credentials: "same-origin",
 			keepalive: true,
-			signal: AbortSignal.timeout(SIGN_OUT_TIMEOUT_MS),
+			signal: controller.signal,
 		});
 
 		return response.ok;
 	} catch {
 		return false;
+	} finally {
+		clearTimeout(timer);
 	}
 }
 
@@ -89,7 +106,7 @@ export default function useSignOut() {
 	const t = useTranslations("errors");
 
 	function restoreSession(hintBefore: string | null) {
-		setSigningOut(false);
+		finishSignOut();
 
 		if (hintBefore) {
 			restoreViewerHintRaw(hintBefore);
@@ -109,14 +126,17 @@ export default function useSignOut() {
 
 		const hintBefore = readViewerHintRaw();
 
-		setSigningOut(true);
+		const cancel = beginSignOut();
 		clearViewerHint();
 
 		// A reply still on its way for this learner must not land in the next learner's card.
 		await cancelReminderQueries(queryClient);
 
-		if (!(await endSessionOnServer())) {
-			restoreSession(hintBefore);
+		if (!(await endSessionOnServer(cancel))) {
+			// A sign-in took over and the page is on its way to Google, so there is nothing to restore.
+			if (!wasSignOutAbandoned()) {
+				restoreSession(hintBefore);
+			}
 
 			return;
 		}
@@ -131,7 +151,7 @@ export default function useSignOut() {
 		});
 
 		await sessionSettledSignedOut();
-		setSigningOut(false);
+		finishSignOut();
 
 		// Removed after the session has ended, when the reminder controls are already gone, so nothing refetches as anonymous and flashes an error.
 		removeReminderQueries(queryClient);

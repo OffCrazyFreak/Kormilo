@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useTranslations } from "use-intl";
-import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar-offset";
+import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar/sidebar-offset";
 import useScrollPercent from "@/features/learn/hooks/use-scroll-percent";
 import { cn } from "@/lib/utils";
 

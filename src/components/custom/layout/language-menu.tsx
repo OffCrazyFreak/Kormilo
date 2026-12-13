@@ -2,7 +2,7 @@ import { Languages } from "lucide-react";
 import { useTranslations } from "use-intl";
 import HeaderCircle, {
 	HEADER_CIRCLE_TAP_AREA,
-} from "@/components/custom/app-shell/header-circle";
+} from "@/components/custom/app-shell/header/header-circle";
 import LanguageMenuContent from "@/components/custom/layout/language-menu-content";
 import {
 	DropdownMenu,

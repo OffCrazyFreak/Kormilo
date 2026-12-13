@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { LogOut, Settings, SlidersHorizontal } from "lucide-react";
 import { useRef } from "react";
 import { useTranslations } from "use-intl";
-import AccountMenuThemeRow from "@/components/custom/app-shell/account-menu-theme-row";
+import AccountMenuThemeRow from "@/components/custom/app-shell/account-menu/account-menu-theme-row";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
 import {
 	DropdownMenuContent,

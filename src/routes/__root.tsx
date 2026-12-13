@@ -8,7 +8,7 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { type ReactNode, useEffect } from "react";
 import { IntlProvider } from "use-intl";
-import ThemeSync from "@/components/custom/app-shell/theme-sync";
+import ThemeSync from "@/components/custom/app-shell/account-menu/theme-sync";
 import TanStackQueryDevtools from "@/components/custom/devtools/query-devtools-plugin";
 import BackToTopButton from "@/components/custom/layout/back-to-top-button";
 import RouteFocus from "@/components/custom/layout/route-focus";

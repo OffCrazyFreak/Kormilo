@@ -1,6 +1,6 @@
 import { SlidersHorizontal } from "lucide-react";
 import { useTranslations } from "use-intl";
-import IconLink from "@/components/custom/app-shell/icon-link";
+import IconLink from "@/components/custom/app-shell/header/icon-link";
 
 interface IPreferenceLinkProps {
 	tooltipSide?: "right" | "bottom";

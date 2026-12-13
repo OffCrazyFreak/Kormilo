@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 import { useTranslations } from "use-intl";
 import HeaderCircle, {
 	HEADER_CIRCLE_TAP_AREA,
-} from "@/components/custom/app-shell/header-circle";
+} from "@/components/custom/app-shell/header/header-circle";
 
 interface ISearchButtonProps {
 	onClick: () => void;

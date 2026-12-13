@@ -570,7 +570,7 @@ const lessons: ILesson[] = [
 			"Natural bathing area: do not anchor closer than 150 m to the shore.",
 			"Planing only beyond 300 m from the shore.",
 			"Speed: up to 300 m from the shore at most 8 kn.",
-			"Diver: yellow or orange balloon, at least 30 cm.",
+			"Balloon a diver tows: yellow or orange, at least 30 cm. Dive-site buoy: orange or red, at least 30 cm.",
 			"Diving mark or flag A: no closer than 50 m.",
 		],
 		source: "original",

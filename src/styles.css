@@ -41,6 +41,7 @@
   --popover-foreground: #002c78;
   --primary: #002c78;
   --primary-foreground: #f4f9ff;
+  --switch-on: var(--primary);
   --emphasis: var(--primary);
   --mark: var(--primary);
   --mark-foreground: var(--primary-foreground);
@@ -123,6 +124,7 @@
   --popover-foreground: #dbe9fb;
   --primary: #1f6fd1;
   --primary-foreground: #ffffff;
+  --switch-on: #2f82e8;
   --emphasis: #00aef3;
   --mark: #12335f;
   --mark-foreground: #9fdcff;
@@ -188,6 +190,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-switch-on: var(--switch-on);
   --color-emphasis: var(--emphasis);
   --color-mark: var(--mark);
   --color-mark-foreground: var(--mark-foreground);

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
-import { BOTTOM_NAV_ITEMS } from "@/components/custom/app-shell/app-nav-items";
+import { BOTTOM_NAV_ITEMS } from "@/components/custom/app-shell/navigation/app-nav-items";
 
 const CENTER = "/pocetna";
 
