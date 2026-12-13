@@ -1,6 +1,13 @@
 {
 	"title": "Settings",
-	"sections": "Groups of settings",
+	"lede": "Look, language and app on this device.",
+	"tabs": {
+		"label": "Preferences and settings"
+	},
+	"preference": {
+		"title": "Preferences",
+		"lede": "What you study and when you take the exam."
+	},
 	"preparation": {
 		"title": "Preparation",
 		"syncedHint": "Syncs with your account",
@@ -11,25 +18,29 @@
 		"choose": "Choose"
 	},
 	"appearance": {
-		"title": "Appearance and language",
+		"title": "Appearance",
 		"hint": "This device only",
 		"theme": "Theme"
 	},
 	"notifications": {
 		"title": "Notifications",
-		"locked": "You need an account for the notification to reach you when the app is closed.",
-		"signIn": "Sign in",
+		"locked": "You need an account for the notification to reach you when the app is closed."
+	},
+	"app": {
+		"title": "App",
 		"install": {
 			"title": "Install the app",
 			"description": "On iPhone, reminders only work once Kormilo is on your home screen.",
 			"how": "How",
 			"now": "Install"
+		},
+		"support": {
+			"description": "A question, a bug or an idea? Write to us.",
+			"action": "Write to us"
 		}
 	},
-	"account": {
-		"title": "Account",
-		"anonymousTitle": "No account",
-		"anonymousDescription": "Your progress lives only in this browser. Signing in saves it and brings it to your other devices.",
+	"data": {
+		"title": "Data",
 		"clear": {
 			"title": "Delete progress from this device",
 			"description": "Deletes the progress saved in this browser. Theme and language stay.",

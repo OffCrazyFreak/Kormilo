@@ -234,7 +234,7 @@
 					"list": {
 						"lessons": "Lekcije i pitanja za vježbu napisali smo sami, prema Pravilniku o brodicama i jahtama (NN 27/05 i izmjene) i Pravilniku o brodicama, čamcima i jahtama (NN 13/20, 52/20).",
 						"oralCards": "Pitanja i odgovore na karticama za usmeni ispit napisali smo sami prema propisima koji danas vrijede (Pravilnik o sigurnosti pomorske plovidbe, NN 52/25).",
-						"changes": "Pristojbe, postupak prijave i propisi mogu se promijeniti. Uz činjenice piše kad smo ih zadnji put provjerili."
+						"changes": "Naknade, postupak prijave i propisi mogu se promijeniti. Uz činjenice piše kad smo ih zadnji put provjerili."
 					},
 					"precedence": "Ako se nešto u aplikaciji razlikuje od Narodnih novina, Ministarstva ili lučke kapetanije, <b>vrijede službeni izvori</b>."
 				}
@@ -251,7 +251,7 @@
 				"blocks": {
 					"list": {
 						"decisions": "Odluke koje donosiš na temelju sadržaja aplikacije, na ispitu i na moru, tvoja su odgovornost.",
-						"check": "Prije ispita provjeri pravila, pristojbe i postupak kod lučke kapetanije ili Ministarstva.",
+						"check": "Prije ispita provjeri pravila, naknade i postupak kod lučke kapetanije ili Ministarstva.",
 						"device": "Pazi na svoj uređaj i Google račun: tko ima pristup njima, ima pristup i tvom napretku u Kormilu.",
 						"browser": "Napredak bez računa postoji samo u tvom pregledniku. Ako očistiš podatke preglednika ili promijeniš uređaj, nestaje."
 					}

@@ -33,7 +33,7 @@ The first course is the voditelj brodice exam. Course content is typed data in `
 
 **Planned** (see the [open issues](https://github.com/OffCrazyFreak/kormilo/issues)):
 
-- Report a wrong question or lesson ([#29](https://github.com/OffCrazyFreak/kormilo/issues/29))
+- Report a wrong question or lesson ([#117](https://github.com/OffCrazyFreak/kormilo/issues/117))
 - More question types and scenario questions ([#36](https://github.com/OffCrazyFreak/kormilo/issues/36))
 
 ## Tech stack
@@ -54,7 +54,7 @@ Deployed and available on: _[kormilo.eu](https://kormilo.eu/)_ (also [English](h
 
 ## Visuals
 
-The English version, light theme, with demo progress: a learner mid-course with the exam about three weeks away. The areas are Home, Learn (lessons and visuals), Practice, Exam, Progress and Settings.
+The English version, light theme, signed in as the demo learner: a few lessons in, with the exam about a month away. The areas are Home, Learn (lessons and visuals), Practice, Exam, Progress and Preferences.
 
 <p align="center">
   <img width="80%" src="docs/screenshots/learn-desktop.png" alt="Kormilo - the Learn screen on a desktop, with the sidebar, a continue card and the area cards"/>
@@ -70,10 +70,10 @@ The English version, light theme, with demo progress: a learner mid-course with 
 <p align="center">
   <img width="24%" src="docs/screenshots/exam-phone.png" alt="Kormilo - the mock exam with the timer and question 4 of 40"/>
   <img width="24%" src="docs/screenshots/progress-phone.png" alt="Kormilo - the Progress screen with exam readiness per subject"/>
-  <img width="24%" src="docs/screenshots/settings-phone.png" alt="Kormilo - the Settings screen with category, exam date and preparation options"/>
+  <img width="24%" src="docs/screenshots/preference-phone.png" alt="Kormilo - the Preferences page with category, exam date and preparation options"/>
 </p>
 
-<p align="center">Top row: home, Learn, a lesson and Practice. Bottom row: Exam, Progress and Settings.</p>
+<p align="center">Top row: home, Learn, a lesson and Practice. Bottom row: Exam, Progress and Preferences.</p>
 
 ## Attribution
 

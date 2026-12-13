@@ -19,7 +19,6 @@
 		"oralExam": "Esame orale"
 	},
 	"accountMenu": {
-		"account": "Impostazioni",
 		"signOut": "Esci",
 		"triggerLabel": "Account: {name}"
 	},
@@ -29,29 +28,12 @@
 		"lessonsLink": "Vai alle lezioni"
 	},
 	"categoryName": "Categoria {level}",
-	"levelChip": {
-		"change": "Categoria {level}, cambia",
-		"level": "Categoria {level}"
-	},
 	"levelForm": {
-		"category": "Categoria",
-		"recommended": "CONSIGLIATA",
-		"detail": {
-			"A": "Da 15 anni. Barca fino a 7 m e 15 kW, fino a 6 NM dalla costa.",
-			"B": "Da 16 anni. Barche fino a 15 m e yacht fino a 18 m, fino a 12 NM. Comprende anche tutto ciò che è in A."
-		}
-	},
-	"levelSheet": {
-		"title": "Categoria e data dell'esame",
-		"description": "Lezioni, domande e valutazione della preparazione seguono la categoria che scegli. Puoi cambiarla quando vuoi.",
-		"settingsLink": "Tema, lingua, patente e ufficio sono nelle <link>Impostazioni</link>."
+		"category": "Categoria"
 	},
 	"sidebar": {
-		"saveProgress": "Salva i progressi nell'account",
-		"changeCategory": "Cambia categoria",
 		"openSection": "Apri: {label}",
-		"closeSection": "Chiudi: {label}",
-		"settings": "Impostazioni"
+		"closeSection": "Chiudi: {label}"
 	},
 	"theme": {
 		"title": "Aspetto",

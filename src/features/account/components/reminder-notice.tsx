@@ -1,5 +1,7 @@
+import type { ReactNode } from "react";
+
 interface IReminderNoticeProps {
-	text: string;
+	text: ReactNode;
 }
 
 export default function ReminderNotice({ text }: IReminderNoticeProps) {

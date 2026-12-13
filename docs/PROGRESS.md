@@ -11,6 +11,10 @@ A new field with its own fallback, like `badges` and `passedAt`, parses old save
 - `createProgressStore(getStorage, { onWriteError })` keeps the state in memory, writes every change to storage and follows changes from other tabs. It re-reads storage before each `update` and on the first subscribe, so a change from another tab is never overwritten. When a write fails it keeps working in memory for the visit and calls `onWriteError` once; the browser store shows the toast "Napredak se ne može spremiti u ovom pregledniku".
 - The server and the hydration render get the empty state from `useProgress()` with `ready` false, so the markup never mismatches; show progress-dependent UI only when `ready`.
 
+## Reading position
+
+`lastLesson.percent` is what "Nastavi" resumes from. The lesson reader (`LessonReader`) renders only when the reading step (5 percent) changes (`useReadingStep`); the bar at the top paints itself from the scroll position through refs (`ReadingProgress`), so scrolling renders nothing in React. `useSaveReadingPosition` writes the step to the store 1.5 seconds after the learner pauses, when the page is hidden (`visibilitychange`, `pagehide`) and when the reader closes, so a lesson read in one go costs one write instead of one per step. Closing the tab can lose only the step reached in the last second and a half or less; finishing a lesson still writes `lessonsDone` at once through the end card. A write rewrites the whole stored state (about 600 KB at 4000 attempts) and wakes every screen that reads progress, so keep writes out of per-frame code.
+
 ## Derived values
 
 Readiness, the answer, run and subject badges, the coverage, accuracy and answer count on the progress page and the weak areas count only practice and exam attempts (`measuredAttempts`), never the `check` attempts from lesson questions (they follow the explanation and are too easy). The hint on the exam start screen counts practice answers only, because it compares with the practice target. The lesson total on the progress page counts Lekcija 0 (the intro), like the learn headline and the "Sve lekcije" badge.
@@ -25,7 +29,7 @@ Početna changes with the days left (the tiers are in [HOME.md](./HOME.md)). The
 
 ## Exam date and passed mark
 
-`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the band says "Ispit položen" whatever the date is, and no plan is shown. With a past date and no mark, the band asks "Kako je prošlo?" and links to "Postavke ispita" (`/postavke#priprema`). The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown next to the exam date in the Priprema group of Postavke (only once a date is set or the exam is marked passed) and nowhere else; it calls `setPassed`. The progress page has no switch. The exam date is chosen with `ExamDateField` in the category sheet and `ExamDateRow` in Postavke, both with `ExamDateCalendar`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
+`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the band says "Ispit položen" whatever the date is, and no plan is shown. With a past date and no mark, the band asks "Kako je prošlo?" and links to "Postavke ispita" (`/preference`). The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown next to the exam date in the Priprema group of Preference (only once a date is set or the exam is marked passed) and nowhere else; it calls `setPassed`. The progress page has no switch. The exam date is chosen with `ExamDateRow` in Preference, with `ExamDateCalendar`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
 
 ## Badges
 

@@ -5,12 +5,12 @@ interface ISettingsSectionProps {
 	title: string;
 	hint?: string;
 	/** Rows of the section; the hairlines between them come from here. */
-	children: ReactNode;
+	children?: ReactNode;
 	/** Sits under the rows, outside the hairlines, such as the danger row. */
 	footer?: ReactNode;
 }
 
-/** A heading with divided rows on the page background: no card around them. */
+/** A heading with divided rows on the page background: no card around them. A section may hold only its footer. */
 export default function SettingsSection({
 	id,
 	title,
@@ -30,11 +30,13 @@ export default function SettingsSection({
 				<p className="mt-1 text-[0.85rem] text-muted-foreground">{hint}</p>
 			)}
 
-			<div className="mt-3 divide-y divide-border border-y border-border">
-				{children}
-			</div>
+			{children && (
+				<div className="mt-3 divide-y divide-border border-y border-border">
+					{children}
+				</div>
+			)}
 
-			{footer && <div className="mt-4">{footer}</div>}
+			{footer && <div className={children ? "mt-4" : "mt-3"}>{footer}</div>}
 		</section>
 	);
 }

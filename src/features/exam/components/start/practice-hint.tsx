@@ -28,7 +28,7 @@ export default function PracticeHint({
 		examPool(course, level, { firstAidExempt }).map((question) => question.id),
 	);
 
-	const percent = accuracy === null ? null : Math.round(accuracy * 100);
+	const percent = accuracy === null ? null : Math.floor(accuracy * 100 + 1e-9);
 	const reached = accuracy !== null && accuracy >= SUGGESTED_ACCURACY;
 
 	return (

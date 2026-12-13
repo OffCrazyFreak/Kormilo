@@ -16,11 +16,13 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AppNapredakRouteImport } from './routes/_app/napredak'
 import { Route as AppPocetnaRouteImport } from './routes/_app/pocetna'
 import { Route as AppPostavkeRouteImport } from './routes/_app/postavke'
+import { Route as AppPreferenceRouteImport } from './routes/_app/preference'
 import { Route as AppRacunRouteImport } from './routes/_app/racun'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SitePravilaPrivatnostiRouteImport } from './routes/_site/pravila-privatnosti'
 import { Route as SiteUvjetiKoristenjaRouteImport } from './routes/_site/uvjeti-koristenja'
 import { Route as SiteVizualiRouteImport } from './routes/_site/vizuali'
+import { Route as ApiSignOutRouteImport } from './routes/api/sign-out'
 import { Route as AppIspitIndexRouteImport } from './routes/_app/ispit/index'
 import { Route as AppIspitSessionIdRouteImport } from './routes/_app/ispit/$sessionId'
 import { Route as AppIspitPovijestRouteImport } from './routes/_app/ispit/povijest'
@@ -71,6 +73,11 @@ const AppPostavkeRoute = AppPostavkeRouteImport.update({
   path: '/postavke',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPreferenceRoute = AppPreferenceRouteImport.update({
+  id: '/preference',
+  path: '/preference',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppRacunRoute = AppRacunRouteImport.update({
   id: '/racun',
   path: '/racun',
@@ -95,6 +102,11 @@ const SiteVizualiRoute = SiteVizualiRouteImport.update({
   id: '/vizuali',
   path: '/vizuali',
   getParentRoute: () => SiteRoute,
+} as any)
+const ApiSignOutRoute = ApiSignOutRouteImport.update({
+  id: '/api/sign-out',
+  path: '/api/sign-out',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AppIspitIndexRoute = AppIspitIndexRouteImport.update({
   id: '/ispit/',
@@ -185,10 +197,12 @@ export interface FileRoutesByFullPath {
   '/napredak': typeof AppNapredakRoute
   '/pocetna': typeof AppPocetnaRoute
   '/postavke': typeof AppPostavkeRoute
+  '/preference': typeof AppPreferenceRoute
   '/racun': typeof AppRacunRoute
   '/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
   '/vizuali': typeof SiteVizualiRoute
+  '/api/sign-out': typeof ApiSignOutRoute
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
   '/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
@@ -213,10 +227,12 @@ export interface FileRoutesByTo {
   '/napredak': typeof AppNapredakRoute
   '/pocetna': typeof AppPocetnaRoute
   '/postavke': typeof AppPostavkeRoute
+  '/preference': typeof AppPreferenceRoute
   '/racun': typeof AppRacunRoute
   '/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
   '/vizuali': typeof SiteVizualiRoute
+  '/api/sign-out': typeof ApiSignOutRoute
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
   '/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
@@ -243,10 +259,12 @@ export interface FileRoutesById {
   '/_app/napredak': typeof AppNapredakRoute
   '/_app/pocetna': typeof AppPocetnaRoute
   '/_app/postavke': typeof AppPostavkeRoute
+  '/_app/preference': typeof AppPreferenceRoute
   '/_app/racun': typeof AppRacunRoute
   '/_site/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/_site/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
   '/_site/vizuali': typeof SiteVizualiRoute
+  '/api/sign-out': typeof ApiSignOutRoute
   '/_site/': typeof SiteIndexRoute
   '/_app/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/_app/ispit/povijest': typeof AppIspitPovijestRoute
@@ -274,10 +292,12 @@ export interface FileRouteTypes {
     | '/napredak'
     | '/pocetna'
     | '/postavke'
+    | '/preference'
     | '/racun'
     | '/pravila-privatnosti'
     | '/uvjeti-koristenja'
     | '/vizuali'
+    | '/api/sign-out'
     | '/ispit/$sessionId'
     | '/ispit/povijest'
     | '/ucenje/pojmovnik'
@@ -302,10 +322,12 @@ export interface FileRouteTypes {
     | '/napredak'
     | '/pocetna'
     | '/postavke'
+    | '/preference'
     | '/racun'
     | '/pravila-privatnosti'
     | '/uvjeti-koristenja'
     | '/vizuali'
+    | '/api/sign-out'
     | '/ispit/$sessionId'
     | '/ispit/povijest'
     | '/ucenje/pojmovnik'
@@ -331,10 +353,12 @@ export interface FileRouteTypes {
     | '/_app/napredak'
     | '/_app/pocetna'
     | '/_app/postavke'
+    | '/_app/preference'
     | '/_app/racun'
     | '/_site/pravila-privatnosti'
     | '/_site/uvjeti-koristenja'
     | '/_site/vizuali'
+    | '/api/sign-out'
     | '/_site/'
     | '/_app/ispit/$sessionId'
     | '/_app/ispit/povijest'
@@ -359,6 +383,7 @@ export interface RootRouteChildren {
   SiteRoute: typeof SiteRouteWithChildren
   OfflineRoute: typeof OfflineRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiSignOutRoute: typeof ApiSignOutRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiRemindersRunRoute: typeof ApiRemindersRunRoute
 }
@@ -414,6 +439,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPostavkeRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/preference': {
+      id: '/_app/preference'
+      path: '/preference'
+      fullPath: '/preference'
+      preLoaderRoute: typeof AppPreferenceRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/racun': {
       id: '/_app/racun'
       path: '/racun'
@@ -448,6 +480,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/vizuali'
       preLoaderRoute: typeof SiteVizualiRouteImport
       parentRoute: typeof SiteRoute
+    }
+    '/api/sign-out': {
+      id: '/api/sign-out'
+      path: '/api/sign-out'
+      fullPath: '/api/sign-out'
+      preLoaderRoute: typeof ApiSignOutRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_app/ispit/': {
       id: '/_app/ispit/'
@@ -568,6 +607,7 @@ interface AppRouteChildren {
   AppNapredakRoute: typeof AppNapredakRoute
   AppPocetnaRoute: typeof AppPocetnaRoute
   AppPostavkeRoute: typeof AppPostavkeRoute
+  AppPreferenceRoute: typeof AppPreferenceRoute
   AppRacunRoute: typeof AppRacunRoute
   AppIspitSessionIdRoute: typeof AppIspitSessionIdRoute
   AppIspitPovijestRoute: typeof AppIspitPovijestRoute
@@ -587,6 +627,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppNapredakRoute: AppNapredakRoute,
   AppPocetnaRoute: AppPocetnaRoute,
   AppPostavkeRoute: AppPostavkeRoute,
+  AppPreferenceRoute: AppPreferenceRoute,
   AppRacunRoute: AppRacunRoute,
   AppIspitSessionIdRoute: AppIspitSessionIdRoute,
   AppIspitPovijestRoute: AppIspitPovijestRoute,
@@ -629,6 +670,7 @@ const rootRouteChildren: RootRouteChildren = {
   SiteRoute: SiteRouteWithChildren,
   OfflineRoute: OfflineRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiSignOutRoute: ApiSignOutRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiRemindersRunRoute: ApiRemindersRunRoute,
 }

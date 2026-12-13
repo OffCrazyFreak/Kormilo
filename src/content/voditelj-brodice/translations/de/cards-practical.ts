@@ -239,7 +239,7 @@ const studyCards: IStudyCard[] = [
 		area: "vhf-radio",
 		level: "B",
 		prompt:
-			"Welche Kanäle nutzen ORM, Marinas und Hafenkapitanate, und wann sind sie besetzt?",
+			"Welche Kanäle nutzen ORP, Marinas und Hafenkapitanate, und wann sind sie besetzt?",
 		reworded: true,
 		answer:
 			"Küstenfunkstellen (Rijeka Radio, Split Radio, Dubrovnik Radio) hören Kanal 16 ununterbrochen ab. Split Radio sendet Funkmitteilungen (radio oglasi) und die Wettervorhersage auf den Kanälen 07, 21, 23, 28, 81 und 84 viermal täglich, um 05:45, 12:45, 19:45 und 00:45 Uhr UTC (die Ortszeit ist im Winter eine Stunde und im Sommer zwei Stunden später). Eine Bandansage für die mittlere Adria wird auf Kanal 67 laufend wiederholt, auf Kroatisch, Englisch, Deutsch und Italienisch (ältere Lehrbücher nennen etwa alle zehn Minuten).\nHafenkapitanat (lučka kapetanija): Kanal 10, ununterbrochen (24 h). Außenstelle des Hafenkapitanats (ispostava): Kanal 10, zu den Dienstzeiten.\nMarinas und kleine Häfen: Kanal 17, ununterbrochen, Sendeleistung bis 1 W.\nHafenbehörden (lučki operativni centar): Kanal 09, ununterbrochen. Lotsendienst: Kanal 12, Bereitschaft.",

@@ -3,7 +3,9 @@ import { Menu } from "lucide-react";
 import { useRef } from "react";
 import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu";
-import GoogleIcon from "@/components/custom/icons/google-icon";
+import SearchButton from "@/components/custom/app-shell/search-button";
+import SignInButton from "@/components/custom/auth/sign-in-button";
+import HeaderSearchField from "@/components/custom/layout/header-search-field";
 import LanguageMenu from "@/components/custom/layout/language-menu";
 import MenuLanguageRow from "@/components/custom/layout/menu-language-row";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
@@ -16,7 +18,6 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from "@/components/ui/sheet";
-import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus, {
 	canOfferSignIn,
 	showsAccountMenu,
@@ -30,7 +31,12 @@ const NAV = [
 	{ labelKey: "exam", to: "/ispit" },
 ] as const;
 
-export default function Header() {
+interface IHeaderProps {
+	/** Undefined where the search is switched off. */
+	onSearch?: () => void;
+}
+
+export default function Header({ onSearch }: IHeaderProps) {
 	const isLanding = useIsLanding();
 	const t = useTranslations("layout.header");
 	const tCommon = useTranslations("common");
@@ -42,7 +48,7 @@ export default function Header() {
 
 	return (
 		<header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/70 backdrop-blur-md [view-transition-name:site-header]">
-			<div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
+			<div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-5 md:px-8">
 				<Link
 					to="/"
 					className="flex items-center gap-2"
@@ -52,7 +58,7 @@ export default function Header() {
 				</Link>
 
 				<nav
-					className="hidden items-center gap-8 md:flex"
+					className="hidden items-center gap-4 md:flex lg:gap-8"
 					aria-label={tCommon("mainNavigation")}
 				>
 					{NAV.map((n) => (
@@ -67,7 +73,17 @@ export default function Header() {
 					))}
 				</nav>
 
-				<div className="flex items-center gap-2">
+				<div className="ml-auto flex items-center gap-2">
+					{onSearch && (
+						<>
+							<HeaderSearchField onClick={onSearch} />
+
+							<div className="md:hidden">
+								<SearchButton onClick={onSearch} />
+							</div>
+						</>
+					)}
+
 					<div className="hidden md:block">
 						<LanguageMenu />
 					</div>
@@ -75,15 +91,7 @@ export default function Header() {
 					{showAccount && <AccountMenu />}
 
 					{showSignIn && (
-						<Button
-							type="button"
-							onClick={() => signInWithGoogle()}
-							variant="outline"
-							className="hidden h-9 gap-2 rounded-full border-ocean bg-transparent px-3.5 text-ocean hover:bg-[#0a63b0]/5 hover:text-ocean md:inline-flex md:px-4"
-						>
-							<GoogleIcon className="h-4 w-4" />
-							{tCommon("signIn")}
-						</Button>
+						<SignInButton variant="pill" className="hidden md:inline-flex" />
 					)}
 
 					<Sheet>
@@ -135,14 +143,7 @@ export default function Header() {
 							{showSignIn && (
 								<div className="mt-4 px-5">
 									<SheetClose asChild>
-										<Button
-											type="button"
-											onClick={() => signInWithGoogle()}
-											className="w-full gap-2 rounded-full"
-										>
-											<GoogleIcon className="h-4 w-4" />
-											{tCommon("signInWithGoogle")}
-										</Button>
+										<SignInButton variant="row" />
 									</SheetClose>
 								</div>
 							)}

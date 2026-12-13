@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 import SwitchRow from "@/components/custom/form/switch-row";
 import ReminderNotice from "@/features/account/components/reminder-notice";
@@ -9,18 +10,16 @@ import useProgress from "@/lib/progress/use-progress";
 
 interface IReminderPanelProps {
 	settings: IReminderSettings;
-	saving: boolean;
+	subscribing: boolean;
 	onEnabledChange: (enabled: boolean) => void;
 	onTimeChange: (timeOfDay: string) => Promise<void>;
-	onTimeCancel: () => void;
 }
 
 export default function ReminderPanel({
 	settings,
-	saving,
+	subscribing,
 	onEnabledChange,
 	onTimeChange,
-	onTimeCancel,
 }: IReminderPanelProps) {
 	const t = useTranslations("account.reminders");
 	const { progress } = useProgress();
@@ -31,7 +30,22 @@ export default function ReminderPanel({
 	);
 
 	if (blocker) {
-		return <ReminderNotice text={t(blocker)} />;
+		return (
+			<ReminderNotice
+				text={t.rich(blocker, {
+					// Only the iPhone message has a link: the install row of Postavke explains adding to the Home Screen.
+					link: (chunks) => (
+						<Link
+							to="/postavke"
+							hash="aplikacija"
+							className="font-medium text-ocean underline underline-offset-2 dark:text-[#4cc2ff]"
+						>
+							{chunks}
+						</Link>
+					),
+				})}
+			/>
+		);
 	}
 
 	return (
@@ -45,17 +59,16 @@ export default function ReminderPanel({
 				}
 				checked={settings.enabled}
 				onCheckedChange={onEnabledChange}
-				disabled={saving}
+				disabled={subscribing}
 				className="py-3"
 			/>
 
 			{settings.enabled && (
 				<ReminderSchedule
 					settings={settings}
-					saving={saving}
+					subscribing={subscribing}
 					onEnableHere={() => onEnabledChange(true)}
 					onTimeChange={onTimeChange}
-					onTimeCancel={onTimeCancel}
 				/>
 			)}
 		</>

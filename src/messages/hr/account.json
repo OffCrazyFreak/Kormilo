@@ -7,7 +7,7 @@
 		"timeZone": "Vrijeme vrijedi u tvojoj vremenskoj zoni: {zone}.",
 		"on": "Podsjetnik stiže svaki dan u {time}.",
 		"unsupported": "Ovaj preglednik ne podržava obavijesti.",
-		"needsInstall": "Na iPhoneu i iPadu obavijesti stižu samo u aplikaciji dodanoj na početni zaslon.",
+		"needsInstall": "Na iPhoneu i iPadu obavijesti stižu samo u aplikaciji dodanoj na početni zaslon. <link>Kako se dodaje, vidi u Postavkama.</link>",
 		"denied": "Obavijesti su blokirane za ovu stranicu. Uključi ih u postavkama preglednika pa pokušaj ponovno.",
 		"unavailable": "Podsjetnici trenutačno nisu dostupni.",
 		"passed": "Ispit je označen kao položen, pa podsjetnici više ne stižu. Čestitamo!",

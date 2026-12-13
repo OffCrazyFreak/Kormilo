@@ -2,7 +2,8 @@ import { ChevronsUpDown } from "lucide-react";
 import { useTranslations } from "use-intl";
 import AccountAvatar from "@/components/custom/app-shell/account-avatar";
 import AccountMenuContent from "@/components/custom/app-shell/account-menu-content";
-import GoogleIcon from "@/components/custom/icons/google-icon";
+import SidebarSignedOutAccount from "@/components/custom/app-shell/sidebar-signed-out-account";
+import usePreloadPreference from "@/components/custom/app-shell/use-preload-preference";
 import {
 	DropdownMenu,
 	DropdownMenuTrigger,
@@ -10,17 +11,16 @@ import {
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
 import { NO_CAPTURE_CLASS } from "@/lib/analytics/posthog-config";
-import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 
 const AVATAR =
 	"grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-sidebar-accent text-sidebar-accent-foreground";
 
-/** Sign-in for an anonymous learner, the account menu once signed in; nothing while sign-in is off. */
+/** Sign-in and a Preference link for an anonymous learner, the account menu once signed in; with sign-in off both page links stay. */
 export default function SidebarAccount() {
-	const { googleSignIn, viewer } = useAuthStatus();
+	const { viewer } = useAuthStatus();
 	const t = useTranslations("appShell");
-	const tCommon = useTranslations("common");
+	const preloadPreference = usePreloadPreference();
 
 	if (viewer.status === "loading") {
 		// The remembered name and photo fill the row while the session loads; only the email is still missing.
@@ -46,29 +46,9 @@ export default function SidebarAccount() {
 	}
 
 	if (viewer.status === "anonymous") {
-		if (!googleSignIn) {
-			return null;
-		}
-
 		return (
 			<SidebarMenuItem>
-				<SidebarMenuButton
-					size="lg"
-					tooltip={tCommon("signInWithGoogle")}
-					onClick={() => signInWithGoogle()}
-				>
-					<span className="grid size-8 shrink-0 place-items-center rounded-full border border-sidebar-border bg-white">
-						<GoogleIcon className="size-4" />
-					</span>
-					<span className="grid flex-1 text-left leading-tight">
-						<span className="truncate font-semibold">
-							{tCommon("signInWithGoogle")}
-						</span>
-						<span className="truncate text-xs text-sidebar-foreground/70">
-							{t("sidebar.saveProgress")}
-						</span>
-					</span>
-				</SidebarMenuButton>
+				<SidebarSignedOutAccount />
 			</SidebarMenuItem>
 		);
 	}
@@ -88,6 +68,7 @@ export default function SidebarAccount() {
 							className: NO_CAPTURE_CLASS,
 						}}
 						aria-label={t("accountMenu.triggerLabel", { name: user.name })}
+						{...preloadPreference}
 					>
 						<span className={AVATAR}>
 							<AccountAvatar user={user} />
@@ -102,7 +83,7 @@ export default function SidebarAccount() {
 					</SidebarMenuButton>
 				</DropdownMenuTrigger>
 
-				<AccountMenuContent user={user} side="right" withLanguages />
+				<AccountMenuContent user={user} side="right" />
 			</DropdownMenu>
 		</SidebarMenuItem>
 	);

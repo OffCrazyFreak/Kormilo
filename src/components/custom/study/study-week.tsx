@@ -43,7 +43,7 @@ export default function StudyWeek({
 							className={cn(
 								"grid size-8 place-items-center rounded-full",
 								studied
-									? "bg-[#0a63b0] text-white dark:bg-[#4cc2ff] dark:text-[#04142e]"
+									? "bg-[#0a63b0] text-white dark:border dark:border-mark-border dark:bg-mark dark:text-mark-foreground"
 									: "bg-tint dark:bg-accent",
 							)}
 						>

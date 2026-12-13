@@ -534,7 +534,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Tauchende und Flaggen:** Freizeittauchende markieren die Tauchstelle mit einer Boje in **Orange oder Rot** mit mindestens 30 cm Durchmesser oder mit einer Tauchflagge (ein oranges Rechteck mit weißer Diagonale oder Flagge **A** (zastava A) des Signalbuchs; NN 47/99, Art. 4). Nachts hat die Boje ein Blitzlicht, das mindestens 300 m weit sichtbar ist.\n\nHalte von einer Tauchmarkierung mindestens **50 m** Abstand (NN 52/25, Art. 49 Abs. 12). Ein Schiff bei Taucherarbeiten zeigt eine starre Flagge **A**, mindestens 1 m hoch (Art. 30 Abs. 5).",
+					"**Tauchende und Flaggen:** Die Boje der Tauchstelle ist nicht die Boje, die eine tauchende Person hinter sich herzieht. Die Tauchstelle wird in der Mitte des Gebiets mit einer Boje in **Orange oder Rot** mit mindestens 30 cm Durchmesser markiert oder mit einer Tauchflagge (ein oranges Rechteck mit weißer Diagonale oder Flagge **A** (zastava A) des Signalbuchs; NN 47/99, Art. 4). Nachts hat die Boje ein Blitzlicht, das mindestens 300 m weit sichtbar ist.\n\nHalte von einer Tauchmarkierung mindestens **50 m** Abstand (NN 52/25, Art. 49 Abs. 12). Ein Schiff bei Taucherarbeiten zeigt eine starre Flagge **A**, mindestens 1 m hoch (Art. 30 Abs. 5).",
 			},
 			{
 				type: "source-note",
@@ -550,7 +550,8 @@ const lessons: ILesson[] = [
 					"Fahrzeug kürzer als 15 m: mindestens 50 m vom Ufer.",
 					"Gleitfahrt nur weiter als 300 m.",
 					"Bis 300 m vom Ufer höchstens 8 Knoten.",
-					"Tauchboje: gelb oder orange, mindestens 30 cm.",
+					"Boje, die eine tauchende Person zieht: gelb oder orange, mindestens 30 cm.",
+					"Boje der Tauchstelle: orange oder rot, mindestens 30 cm.",
 					"Von einer Tauchmarkierung oder Flagge A mindestens 50 m Abstand halten.",
 					"Badende: innerhalb des Zauns des Badebereichs, in einem natürlichen Badebereich bis 100 m vom Ufer.",
 					"Durch einen ausgewiesenen Badebereich fährst du nicht, außer mit Tretboot und Paddleboard.",

@@ -31,7 +31,7 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 			<div className="flex items-start gap-3 rounded-xl border bg-card p-4 text-card-foreground">
 				<CircleAlert
 					aria-hidden="true"
-					className="mt-1 size-5 shrink-0 text-primary"
+					className="mt-1 size-5 shrink-0 text-emphasis"
 				/>
 				<div className="space-y-1">
 					<p className="font-semibold">{t("unsupported.title")}</p>

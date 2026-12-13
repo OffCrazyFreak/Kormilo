@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
@@ -10,10 +10,15 @@ import { clearViewerHint } from "@/lib/auth/viewer-hint";
 import { EMPTY_PROGRESS } from "@/lib/progress/progress-schema";
 import useProgress from "@/lib/progress/use-progress";
 import { unsubscribeFromPush } from "@/lib/pwa/push-support";
+import {
+	cancelReminderQueries,
+	removeReminderQueries,
+} from "@/lib/query/clear-reminder-cache";
 
 export default function useDeleteAccount() {
 	const t = useTranslations("account.deleteDialog");
 	const navigate = useNavigate();
+	const queryClient = useQueryClient();
 	const { update } = useProgress();
 
 	const mutation = useMutation({
@@ -40,6 +45,10 @@ export default function useDeleteAccount() {
 		}
 
 		leaveAccount(clearBrowser);
+
+		// The cached reminder settings belong to the deleted account.
+		await cancelReminderQueries(queryClient);
+		removeReminderQueries(queryClient);
 
 		// The server already ended every session; this only tells the client, so it may fail without harm.
 		await authClient.signOut().catch(() => undefined);

@@ -29,10 +29,10 @@ export default function PreparationSection({
 			}
 		>
 			<CategoryRow />
-			<ExamDateRow />
-			{showPassed && <ExamPassedSwitch className="py-3" />}
 			<DrivingLicenceField className="py-3" />
+			<ExamDateRow />
 			<ExamOfficeField />
+			{showPassed && <ExamPassedSwitch className="py-3" />}
 		</SettingsSection>
 	);
 }

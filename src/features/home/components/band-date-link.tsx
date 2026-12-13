@@ -10,7 +10,7 @@ interface IBandDateLinkProps {
 	stage: BandStage;
 }
 
-/** Without a date: the date sheet. With a date gone by: the settings page, where the exam is marked passed or the date changed. Nothing otherwise. */
+/** Without a date or with one gone by: Preference, where the exam is marked passed or the date changed. Nothing otherwise. */
 export default function BandDateLink({ stage }: IBandDateLinkProps) {
 	const t = useTranslations("home.band");
 
@@ -20,7 +20,7 @@ export default function BandDateLink({ stage }: IBandDateLinkProps) {
 
 	if (stage === "past") {
 		return (
-			<Link to="/postavke" hash="priprema" className={BAND_TEXT_BUTTON}>
+			<Link to="/preference" className={BAND_TEXT_BUTTON}>
 				<CalendarDays className="size-4" aria-hidden="true" />
 				{t("examSettings")}
 			</Link>
