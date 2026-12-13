@@ -1,6 +1,6 @@
 # Sentry
 
-Sentry shows errors from real visitors, in the browser and on the server, with the real file and line. The project is `kormilo` in the "Learning apps" organization (the free Developer plan: 5,000 errors and 5M spans a month, pay-as-you-go is off, so it cannot bill).
+Sentry shows errors from real visitors, in the browser and on the server, with the real file and line. The project is `kormilo` in the `kormilo` organization (slug renamed from `learning-apps-ry` on 2026-12-13) (the free Developer plan: 5,000 errors and 5M spans a month, pay-as-you-go is off, so it cannot bill).
 
 ## What is on
 
