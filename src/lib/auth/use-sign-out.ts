@@ -3,7 +3,6 @@ import { useRouter } from "@tanstack/react-router";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
 import { authClient } from "@/lib/auth/auth-client";
-import { forgetPushSubscription } from "@/lib/auth/forget-push-subscription.functions";
 import { isSigningOut, setSigningOut } from "@/lib/auth/sign-out-state";
 import { clearViewerHint } from "@/lib/auth/viewer-hint";
 import { localPushEndpoint, unsubscribeFromPush } from "@/lib/pwa/push-support";
@@ -13,21 +12,26 @@ import {
 } from "@/lib/query/clear-reminder-cache";
 import { REMINDER_SETTINGS_KEY } from "@/lib/query/reminder-query-keys";
 
-// A slow network must not stall sign-out.
-const FORGET_TIMEOUT_MS = 1500;
+// A request that hangs must not keep the learner on a signed-out screen for ever.
+const SIGN_OUT_TIMEOUT_MS = 10_000;
 
-async function forgetThisBrowser() {
+/** One request deletes this browser's push row and ends the session, in that order; keepalive lets it finish when the tab closes meanwhile. */
+async function endSessionOnServer(): Promise<boolean> {
 	try {
-		const endpoint = await localPushEndpoint();
+		const endpoint = await localPushEndpoint().catch(() => null);
 
-		if (endpoint) {
-			await Promise.race([
-				forgetPushSubscription({ data: { endpoint } }),
-				new Promise((resolve) => setTimeout(resolve, FORGET_TIMEOUT_MS)),
-			]);
-		}
+		const response = await fetch("/api/sign-out", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ endpoint }),
+			credentials: "same-origin",
+			keepalive: true,
+			signal: AbortSignal.timeout(SIGN_OUT_TIMEOUT_MS),
+		});
+
+		return response.ok;
 	} catch {
-		// The browser unsubscribes after sign-out, and the push service reports the address gone at the next send.
+		return false;
 	}
 }
 
@@ -100,16 +104,14 @@ export default function useSignOut() {
 		// A reply still on its way for this learner must not land in the next learner's card.
 		await cancelReminderQueries(queryClient);
 
-		// The server forgets this browser while the session is still valid, so the session must not end before this has finished or timed out.
-		await forgetThisBrowser();
-
-		const result = await authClient.signOut().catch(() => ({ error: true }));
-
-		if (result.error) {
+		if (!(await endSessionOnServer())) {
 			restoreSession();
 
 			return;
 		}
+
+		// The client library learns of the sign-out from its own call, which is not used here, so it is told and asks for the session again.
+		authClient.$store.notify("$sessionSignal");
 
 		await sessionSettledSignedOut();
 		setSigningOut(false);

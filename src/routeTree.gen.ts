@@ -22,6 +22,7 @@ import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SitePravilaPrivatnostiRouteImport } from './routes/_site/pravila-privatnosti'
 import { Route as SiteUvjetiKoristenjaRouteImport } from './routes/_site/uvjeti-koristenja'
 import { Route as SiteVizualiRouteImport } from './routes/_site/vizuali'
+import { Route as ApiSignOutRouteImport } from './routes/api/sign-out'
 import { Route as AppIspitIndexRouteImport } from './routes/_app/ispit/index'
 import { Route as AppIspitSessionIdRouteImport } from './routes/_app/ispit/$sessionId'
 import { Route as AppIspitPovijestRouteImport } from './routes/_app/ispit/povijest'
@@ -101,6 +102,11 @@ const SiteVizualiRoute = SiteVizualiRouteImport.update({
   id: '/vizuali',
   path: '/vizuali',
   getParentRoute: () => SiteRoute,
+} as any)
+const ApiSignOutRoute = ApiSignOutRouteImport.update({
+  id: '/api/sign-out',
+  path: '/api/sign-out',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AppIspitIndexRoute = AppIspitIndexRouteImport.update({
   id: '/ispit/',
@@ -196,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
   '/vizuali': typeof SiteVizualiRoute
+  '/api/sign-out': typeof ApiSignOutRoute
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
   '/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
@@ -225,6 +232,7 @@ export interface FileRoutesByTo {
   '/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
   '/vizuali': typeof SiteVizualiRoute
+  '/api/sign-out': typeof ApiSignOutRoute
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
   '/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
@@ -256,6 +264,7 @@ export interface FileRoutesById {
   '/_site/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/_site/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
   '/_site/vizuali': typeof SiteVizualiRoute
+  '/api/sign-out': typeof ApiSignOutRoute
   '/_site/': typeof SiteIndexRoute
   '/_app/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/_app/ispit/povijest': typeof AppIspitPovijestRoute
@@ -288,6 +297,7 @@ export interface FileRouteTypes {
     | '/pravila-privatnosti'
     | '/uvjeti-koristenja'
     | '/vizuali'
+    | '/api/sign-out'
     | '/ispit/$sessionId'
     | '/ispit/povijest'
     | '/ucenje/pojmovnik'
@@ -317,6 +327,7 @@ export interface FileRouteTypes {
     | '/pravila-privatnosti'
     | '/uvjeti-koristenja'
     | '/vizuali'
+    | '/api/sign-out'
     | '/ispit/$sessionId'
     | '/ispit/povijest'
     | '/ucenje/pojmovnik'
@@ -347,6 +358,7 @@ export interface FileRouteTypes {
     | '/_site/pravila-privatnosti'
     | '/_site/uvjeti-koristenja'
     | '/_site/vizuali'
+    | '/api/sign-out'
     | '/_site/'
     | '/_app/ispit/$sessionId'
     | '/_app/ispit/povijest'
@@ -371,6 +383,7 @@ export interface RootRouteChildren {
   SiteRoute: typeof SiteRouteWithChildren
   OfflineRoute: typeof OfflineRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiSignOutRoute: typeof ApiSignOutRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiRemindersRunRoute: typeof ApiRemindersRunRoute
 }
@@ -467,6 +480,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/vizuali'
       preLoaderRoute: typeof SiteVizualiRouteImport
       parentRoute: typeof SiteRoute
+    }
+    '/api/sign-out': {
+      id: '/api/sign-out'
+      path: '/api/sign-out'
+      fullPath: '/api/sign-out'
+      preLoaderRoute: typeof ApiSignOutRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_app/ispit/': {
       id: '/_app/ispit/'
@@ -650,6 +670,7 @@ const rootRouteChildren: RootRouteChildren = {
   SiteRoute: SiteRouteWithChildren,
   OfflineRoute: OfflineRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiSignOutRoute: ApiSignOutRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiRemindersRunRoute: ApiRemindersRunRoute,
 }
