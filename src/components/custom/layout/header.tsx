@@ -3,7 +3,7 @@ import { Menu } from "lucide-react";
 import { useRef } from "react";
 import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu";
-import GoogleIcon from "@/components/custom/icons/google-icon";
+import SignInButton from "@/components/custom/auth/sign-in-button";
 import LanguageMenu from "@/components/custom/layout/language-menu";
 import MenuLanguageRow from "@/components/custom/layout/menu-language-row";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
@@ -16,7 +16,6 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from "@/components/ui/sheet";
-import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus, {
 	canOfferSignIn,
 	showsAccountMenu,
@@ -75,15 +74,7 @@ export default function Header() {
 					{showAccount && <AccountMenu />}
 
 					{showSignIn && (
-						<Button
-							type="button"
-							onClick={() => signInWithGoogle()}
-							variant="outline"
-							className="hidden h-9 gap-2 rounded-full border-ocean bg-transparent px-3.5 text-ocean hover:bg-[#0a63b0]/5 hover:text-ocean md:inline-flex md:px-4"
-						>
-							<GoogleIcon className="h-4 w-4" />
-							{tCommon("signIn")}
-						</Button>
+						<SignInButton variant="pill" className="hidden md:inline-flex" />
 					)}
 
 					<Sheet>
@@ -135,14 +126,7 @@ export default function Header() {
 							{showSignIn && (
 								<div className="mt-4 px-5">
 									<SheetClose asChild>
-										<Button
-											type="button"
-											onClick={() => signInWithGoogle()}
-											className="w-full gap-2 rounded-full"
-										>
-											<GoogleIcon className="h-4 w-4" />
-											{tCommon("signInWithGoogle")}
-										</Button>
+										<SignInButton variant="row" />
 									</SheetClose>
 								</div>
 							)}
