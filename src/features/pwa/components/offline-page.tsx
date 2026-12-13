@@ -20,16 +20,18 @@ export default function OfflinePage() {
 
 			<div className="mt-8 flex flex-col gap-2 sm:flex-row">
 				<Button
+					size="primary"
 					type="button"
 					onClick={() => window.location.reload()}
-					className="h-12 rounded-full px-6 text-[1rem] font-semibold"
+					className="text-[1rem] px-6"
 				>
 					{t("retry")}
 				</Button>
 				<Button
+					size="primary"
 					asChild
 					variant="ghost"
-					className="h-12 rounded-full px-6 text-[1rem] font-semibold"
+					className="text-[1rem] px-6"
 				>
 					<Link to="/pocetna">{t("home")}</Link>
 				</Button>

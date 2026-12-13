@@ -60,13 +60,10 @@ export default function SubmitDialog({
 				</AlertDialogHeader>
 
 				<AlertDialogFooter className="mt-2">
-					<AlertDialogCancel className="h-12 rounded-full text-[0.95rem] font-semibold">
+					<AlertDialogCancel className="text-[0.95rem]">
 						{t("cancel")}
 					</AlertDialogCancel>
-					<AlertDialogAction
-						onClick={onConfirm}
-						className="h-12 rounded-full text-[0.95rem] font-semibold"
-					>
+					<AlertDialogAction onClick={onConfirm} className="text-[0.95rem]">
 						{t("confirm")}
 					</AlertDialogAction>
 				</AlertDialogFooter>

@@ -31,7 +31,7 @@ export default function ReminderHereNotice({
 				variant="outline"
 				disabled={disabled}
 				onClick={onEnableHere}
-				className="mt-3 h-11 rounded-full px-4 font-semibold"
+				className="mt-3 px-4"
 			>
 				{t("enableHere")}
 			</Button>

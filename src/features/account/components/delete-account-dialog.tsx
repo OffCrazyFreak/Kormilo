@@ -68,18 +68,16 @@ export default function DeleteAccountDialog({
 				)}
 
 				<AlertDialogFooter className="mt-2">
-					<AlertDialogCancel
-						disabled={pending}
-						className="h-12 rounded-full text-[0.95rem] font-semibold"
-					>
+					<AlertDialogCancel disabled={pending} className="text-[0.95rem]">
 						{t("cancel")}
 					</AlertDialogCancel>
 					<Button
+						size="primary"
 						type="button"
 						variant="destructive"
 						disabled={pending}
 						onClick={() => onConfirm(clearBrowser)}
-						className="h-12 rounded-full text-[0.95rem] font-semibold"
+						className="text-[0.95rem]"
 					>
 						{pending ? t("pending") : t("confirm")}
 					</Button>

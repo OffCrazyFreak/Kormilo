@@ -54,6 +54,7 @@ export default function ExamDateCalendar({
 			{day && (
 				<div className="border-t border-border p-2">
 					<Button
+						size="compact"
 						type="button"
 						variant="ghost"
 						onClick={() => onChange(null)}

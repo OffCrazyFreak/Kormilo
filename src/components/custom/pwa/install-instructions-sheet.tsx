@@ -85,7 +85,7 @@ export default function InstallInstructionsSheet({
 					</ol>
 
 					<SheetClose asChild>
-						<Button className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold">
+						<Button size="primary" className="text-[1rem] mt-4 w-full">
 							{tCommon("done")}
 						</Button>
 					</SheetClose>

@@ -31,8 +31,9 @@ export default function QuickStartCard({ dueCount }: IQuickStartCardProps) {
 			</p>
 
 			<Button
+				size="primary"
 				asChild
-				className="mt-4 h-12 rounded-full bg-[#00aef3] px-6 text-[1rem] font-semibold text-[#002c78] hover:bg-[#4cc2ff] dark:border dark:border-[#4cc2ff]/40 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90 dark:hover:text-primary-foreground"
+				className="text-[1rem] mt-4 bg-[#00aef3] px-6 text-[#002c78] hover:bg-[#4cc2ff] dark:border dark:border-[#4cc2ff]/40 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90 dark:hover:text-primary-foreground"
 			>
 				<Link to="/vjezba/serija" search={{ mode: "mjesovito", length: 10 }}>
 					{t("quickStart.start")}

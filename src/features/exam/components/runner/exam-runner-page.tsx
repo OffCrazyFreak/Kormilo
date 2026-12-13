@@ -37,10 +37,7 @@ function MissingExam({ title, description, action }: IMissingExamProps) {
 			</p>
 
 			<div className="mt-8 flex flex-wrap gap-2">
-				<Button
-					asChild
-					className="h-12 rounded-full px-6 text-[1rem] font-semibold"
-				>
+				<Button size="primary" asChild className="text-[1rem] px-6">
 					<Link to="/ispit">{t("backToStart")}</Link>
 				</Button>
 				{action}
@@ -100,13 +97,14 @@ export default function ExamRunnerPage({
 				description={t("outdated.description")}
 				action={
 					<Button
+						size="primary"
 						type="button"
 						variant="outline"
 						onClick={() => {
 							update((current) => discardExamSession(current, sessionId));
 							void navigate({ to: "/ispit" });
 						}}
-						className="h-12 rounded-full px-6 text-[1rem] font-semibold"
+						className="text-[1rem] px-6"
 					>
 						{t("outdated.discard")}
 					</Button>

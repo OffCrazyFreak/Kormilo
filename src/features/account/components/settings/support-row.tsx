@@ -16,7 +16,7 @@ export default function SupportRow() {
 				type="button"
 				variant="outline"
 				onClick={() => setOpen(true)}
-				className="h-11 rounded-full px-4 font-semibold"
+				className="px-4"
 			>
 				{t("action")}
 			</Button>
