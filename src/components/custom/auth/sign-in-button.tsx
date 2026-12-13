@@ -1,5 +1,9 @@
 import type { ComponentProps } from "react";
 import { useTranslations } from "use-intl";
+import {
+	HEADER_CONTROL_SURFACE,
+	HEADER_ICON,
+} from "@/components/custom/app-shell/header/header-control";
 import GoogleIcon from "@/components/custom/icons/google-icon";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics/track";
@@ -48,13 +52,14 @@ export default function SignInButton({
 			}}
 			aria-label={variant === "icon" ? t("signIn") : undefined}
 			className={cn(
-				"rounded-full border-ink/20 bg-card font-semibold text-emphasis dark:border-white/20",
+				HEADER_CONTROL_SURFACE,
+				"font-semibold",
 				VARIANT_CLASS[variant],
 				className,
 			)}
 			{...props}
 		>
-			<GoogleIcon className="size-4" />
+			<GoogleIcon className={HEADER_ICON} />
 			{variant !== "icon" && t("signIn")}
 		</Button>
 	);

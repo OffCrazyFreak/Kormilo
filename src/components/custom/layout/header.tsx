@@ -3,14 +3,18 @@ import { Menu } from "lucide-react";
 import { useRef } from "react";
 import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu/account-menu";
+import {
+	HEADER_CIRCLE,
+	HEADER_ICON,
+} from "@/components/custom/app-shell/header/header-control";
 import SearchButton from "@/components/custom/app-shell/header/search-button";
 import SignInButton from "@/components/custom/auth/sign-in-button";
 import HeaderSearchField from "@/components/custom/layout/header-search-field";
 import LanguageMenu from "@/components/custom/layout/language-menu";
+import Logo from "@/components/custom/layout/logo";
 import MenuLanguageRow from "@/components/custom/layout/menu-language-row";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
 import Wordmark from "@/components/custom/layout/wordmark";
-import { Button } from "@/components/ui/button";
 import {
 	Sheet,
 	SheetClose,
@@ -48,27 +52,27 @@ export default function Header({ onSearch }: IHeaderProps) {
 
 	return (
 		<header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/70 backdrop-blur-md [view-transition-name:site-header]">
-			<div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-5 md:px-8">
+			<div className="mx-auto flex h-16 lg:h-20 max-w-6xl items-center gap-4 px-5 md:gap-8 md:px-8">
 				<Link
 					to="/"
 					className="flex items-center gap-2"
 					aria-label={tCommon("homeLinkLabel")}
 				>
-					<Wordmark />
+					<Logo wordmarkFrom={360} />
 				</Link>
 
 				<nav
-					className="hidden items-center gap-4 md:flex lg:gap-8"
+					className="hidden items-center gap-8 md:flex"
 					aria-label={tCommon("mainNavigation")}
 				>
 					{NAV.map((n) => (
 						<Link
 							key={n.to}
 							to={n.to}
-							className="group relative text-sm font-medium text-ink data-[status=active]:text-ocean"
+							className="group relative flex h-11 items-center text-base font-semibold text-ink data-[status=active]:text-ocean"
 						>
 							{t(`nav.${n.labelKey}`)}
-							<span className="absolute -bottom-1.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-ocean transition-transform duration-300 ease-out group-hover:scale-x-100 group-data-[status=active]:scale-x-100" />
+							<span className="absolute bottom-1.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-ocean transition-transform duration-300 ease-out group-hover:scale-x-100 group-data-[status=active]:scale-x-100" />
 						</Link>
 					))}
 				</nav>
@@ -78,7 +82,7 @@ export default function Header({ onSearch }: IHeaderProps) {
 						<>
 							<HeaderSearchField onClick={onSearch} />
 
-							<div className="md:hidden">
+							<div className="lg:hidden">
 								<SearchButton onClick={onSearch} />
 							</div>
 						</>
@@ -96,15 +100,13 @@ export default function Header({ onSearch }: IHeaderProps) {
 
 					<Sheet>
 						<SheetTrigger asChild>
-							<Button
-								variant="ghost"
-								className="group size-11 rounded-full p-0 text-ink hover:bg-transparent md:hidden"
+							<button
+								type="button"
+								className={cn(HEADER_CIRCLE, "md:hidden")}
 								aria-label={t("openMenu")}
 							>
-								<span className="grid size-9 place-items-center rounded-full border border-ink/20 group-hover:bg-accent">
-									<Menu className="size-5" aria-hidden="true" />
-								</span>
-							</Button>
+								<Menu className={HEADER_ICON} aria-hidden="true" />
+							</button>
 						</SheetTrigger>
 						<SheetContent
 							side="right"

@@ -126,7 +126,7 @@ export default function useSignOut() {
 
 		const hintBefore = readViewerHintRaw();
 
-		const cancel = beginSignOut();
+		const cancel = beginSignOut(hintBefore);
 		clearViewerHint();
 
 		// A reply still on its way for this learner must not land in the next learner's card.

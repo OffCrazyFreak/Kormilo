@@ -1,8 +1,11 @@
+import { restoreViewerHintRaw } from "@/lib/auth/viewer-hint";
+
 const listeners = new Set<() => void>();
 
 let signingOut = false;
 let requestController: AbortController | null = null;
 let abandoned = false;
+let abandonedHint: string | null = null;
 
 /** True from the tap on Odjava until the sign-out has finished, so the app shows the signed-out state at once. */
 export function isSigningOut(): boolean {
@@ -17,10 +20,11 @@ function setSigningOut(value: boolean): void {
 	}
 }
 
-/** Marks the sign-out as running and returns the signal that cancels its request. */
-export function beginSignOut(): AbortSignal {
+/** Marks the sign-out as running and returns the signal that cancels its request; `hintBefore` is the remembered avatar it cleared. */
+export function beginSignOut(hintBefore: string | null): AbortSignal {
 	requestController = new AbortController();
 	abandoned = false;
+	abandonedHint = hintBefore;
 	setSigningOut(true);
 
 	return requestController.signal;
@@ -30,15 +34,25 @@ export function finishSignOut(): void {
 	setSigningOut(false);
 }
 
-/** Gives up on a running sign-out so a sign-in can start: cancelling the request drops its answer, whose Set-Cookie headers would otherwise clear the new session. */
-export function abandonSignOut(): void {
+/** Gives up on a running sign-out so a sign-in can start: cancelling the request drops its answer, whose Set-Cookie headers would otherwise clear the new session. Returns whether one was running. */
+export function abandonSignOut(): boolean {
 	if (!signingOut) {
-		return;
+		return false;
 	}
 
 	abandoned = true;
 	requestController?.abort();
 	setSigningOut(false);
+
+	return true;
+}
+
+/** Puts back the avatar hint an abandoned sign-out cleared, once; the next session answer clears it again when the session did end. */
+export function restoreAbandonedViewerHint(): void {
+	if (abandonedHint) {
+		restoreViewerHintRaw(abandonedHint);
+		abandonedHint = null;
+	}
 }
 
 /** True when a sign-in cut the last sign-out short, which is neither a failure nor worth a toast. */

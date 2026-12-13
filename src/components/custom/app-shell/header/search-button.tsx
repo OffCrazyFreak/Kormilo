@@ -1,8 +1,9 @@
 import { Search } from "lucide-react";
 import { useTranslations } from "use-intl";
-import HeaderCircle, {
-	HEADER_CIRCLE_TAP_AREA,
-} from "@/components/custom/app-shell/header/header-circle";
+import {
+	HEADER_CIRCLE,
+	HEADER_ICON,
+} from "@/components/custom/app-shell/header/header-control";
 
 interface ISearchButtonProps {
 	onClick: () => void;
@@ -18,11 +19,9 @@ export default function SearchButton({ onClick }: ISearchButtonProps) {
 			onClick={onClick}
 			aria-label={t("title")}
 			aria-haspopup="dialog"
-			className={HEADER_CIRCLE_TAP_AREA}
+			className={HEADER_CIRCLE}
 		>
-			<HeaderCircle>
-				<Search className="size-4" aria-hidden="true" />
-			</HeaderCircle>
+			<Search className={HEADER_ICON} aria-hidden="true" />
 		</button>
 	);
 }
