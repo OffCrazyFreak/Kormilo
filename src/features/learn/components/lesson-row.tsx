@@ -52,7 +52,7 @@ export default function LessonRow({
 				<span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.82rem] text-muted-foreground">
 					{t("minutes", { minutes: lesson.minutes })}
 					{lesson.level === "B" && (
-						<span className="rounded-full bg-mark px-2 py-px font-mono text-[0.68rem] font-semibold text-mark-foreground">
+						<span className="rounded-full bg-mark px-2 py-px font-mono text-[0.68rem] font-semibold text-mark-foreground dark:border dark:border-mark-border">
 							B
 						</span>
 					)}

@@ -81,7 +81,7 @@ export default function LessonEndCard({
 				<Button
 					asChild
 					variant="secondary"
-					className="h-12 rounded-full text-[0.95rem] font-semibold dark:bg-[#00aef3] dark:text-[#04142e] dark:hover:bg-[#4cc2ff]"
+					className="h-12 rounded-full text-[0.95rem] font-semibold dark:border dark:border-[#4cc2ff]/40 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90"
 				>
 					<Link
 						to="/vjezba/serija"
