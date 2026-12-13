@@ -50,7 +50,7 @@ export default function SessionTopBar({
 						aria-label={closeLabel}
 						aria-haspopup="dialog"
 					>
-						<X className={cn("size-6", ICON_COLOR)} aria-hidden="true" />
+						<X className={cn("size-5", ICON_COLOR)} aria-hidden="true" />
 					</TopBarIconButton>
 				) : (
 					<TopBarIconButton asChild>
@@ -68,7 +68,7 @@ export default function SessionTopBar({
 								}
 							}}
 						>
-							<X className={cn("size-6", ICON_COLOR)} aria-hidden="true" />
+							<X className={cn("size-5", ICON_COLOR)} aria-hidden="true" />
 						</Link>
 					</TopBarIconButton>
 				)}

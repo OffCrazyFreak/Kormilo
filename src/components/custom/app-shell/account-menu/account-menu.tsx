@@ -28,7 +28,7 @@ export default function AccountMenu() {
 				<AccountAvatar user={viewer.hint} />
 			</span>
 		) : (
-			<span className="size-11" aria-hidden="true" />
+			<span className="size-8 md:size-9" aria-hidden="true" />
 		);
 	}
 

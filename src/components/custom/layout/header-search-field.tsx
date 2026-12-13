@@ -20,7 +20,7 @@ export default function HeaderSearchField({
 			onClick={onClick}
 			aria-haspopup="dialog"
 			aria-keyshortcuts="Control+K Meta+K"
-			className="hidden h-11 w-60 items-center gap-2 rounded-full border border-ink/20 bg-card px-4 text-sm text-ink/70 hover:bg-accent focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60 lg:flex dark:border-white/20"
+			className="hidden h-9 w-60 items-center gap-2 rounded-full border border-ink/20 bg-card px-4 text-sm text-ink/70 hover:bg-accent focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60 lg:flex dark:border-white/20"
 		>
 			<Search className={`${HEADER_ICON} shrink-0`} aria-hidden="true" />
 			<span className="truncate">{t("title")}</span>

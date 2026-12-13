@@ -25,7 +25,7 @@ export default function AppTopBar({ onSearch }: IAppTopBarProps) {
 			<div className="flex h-14 items-center justify-between gap-3 px-4">
 				<Link
 					to="/"
-					className="flex items-center gap-2 rounded-lg"
+					className="relative flex items-center gap-2 rounded-lg before:absolute before:-inset-2 before:content-['']"
 					aria-label={t("homeLinkLabel")}
 				>
 					<Logo wordmarkFrom={400} />

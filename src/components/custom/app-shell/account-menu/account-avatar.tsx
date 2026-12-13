@@ -17,7 +17,7 @@ export default function AccountAvatar({ user }: IAccountAvatarProps) {
 				decoding="async"
 				fetchPriority="high"
 				referrerPolicy="no-referrer"
-				className="size-full object-cover"
+				className="size-full rounded-full object-cover"
 			/>
 		);
 	}

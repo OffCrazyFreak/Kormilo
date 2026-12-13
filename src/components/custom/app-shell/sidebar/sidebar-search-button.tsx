@@ -23,7 +23,7 @@ export default function SidebarSearchButton({
 			<SidebarMenuItem>
 				<SidebarMenuButton
 					variant="outline"
-					className="h-11 rounded-full border border-ink/20 px-4 shadow-none hover:shadow-none dark:border-white/20 [&>svg]:size-5 group-data-[collapsible=icon]:[&>svg]:size-4"
+					className="h-9 rounded-full border border-ink/20 px-4 shadow-none hover:shadow-none dark:border-white/20 [&>svg]:size-[18px] group-data-[collapsible=icon]:[&>svg]:size-4"
 					tooltip={t("title")}
 					onClick={onClick}
 					aria-haspopup="dialog"
