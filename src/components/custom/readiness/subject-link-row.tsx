@@ -65,7 +65,8 @@ export default function SubjectLinkRow({
 						<span className="shrink-0 font-semibold tabular-nums">
 							{measured ? (
 								t("accuracy", {
-									percent: Math.round((subject.accuracy ?? 0) * 100),
+									// Floor (with a float margin), so 11 of 13 (84.6 %) never reads 85 % next to a verdict below the goal.
+									percent: Math.floor((subject.accuracy ?? 0) * 100 + 1e-9),
 								})
 							) : (
 								<>
