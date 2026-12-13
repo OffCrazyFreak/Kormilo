@@ -92,8 +92,12 @@
 		"fallbackTitle": "Primjeri pitanja",
 		"fallbackDescription": "Primjeri pitanja za ispit za voditelja brodice."
 	},
+	"preference": {
+		"title": "Preference",
+		"description": "Kategorija, datum ispita, ured za polaganje, vozačka dozvola i podsjetnik."
+	},
 	"settings": {
 		"title": "Postavke",
-		"description": "Kategorija, datum ispita, tema, jezik, podsjetnik i račun."
+		"description": "Tema, jezik, instalacija aplikacije, podrška i brisanje podataka."
 	}
 }

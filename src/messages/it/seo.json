@@ -92,8 +92,12 @@
 		"fallbackTitle": "Domande d'esempio",
 		"fallbackDescription": "Domande d'esempio per l'esame da skipper."
 	},
+	"preference": {
+		"title": "Preferenze",
+		"description": "Categoria, data dell'esame, sede d'esame, patente e promemoria."
+	},
 	"settings": {
 		"title": "Impostazioni",
-		"description": "Categoria, data dell'esame, tema, lingua, promemoria e account."
+		"description": "Tema, lingua, installazione dell'app, assistenza e eliminazione dei dati."
 	}
 }

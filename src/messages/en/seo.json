@@ -92,8 +92,12 @@
 		"fallbackTitle": "Sample questions",
 		"fallbackDescription": "Sample questions for the boat skipper exam."
 	},
+	"preference": {
+		"title": "Preferences",
+		"description": "Category, exam date, exam office, driving licence and reminder."
+	},
 	"settings": {
 		"title": "Settings",
-		"description": "Category, exam date, theme, language, reminder and account."
+		"description": "Theme, language, installing the app, support and deleting your data."
 	}
 }

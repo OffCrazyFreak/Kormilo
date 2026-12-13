@@ -1,6 +1,13 @@
 {
 	"title": "Einstellungen",
-	"sections": "Gruppen der Einstellungen",
+	"lede": "Darstellung, Sprache und App auf diesem Gerät.",
+	"tabs": {
+		"label": "Lernplan und Einstellungen"
+	},
+	"preference": {
+		"title": "Mein Lernplan",
+		"lede": "Was du lernst und wann du die Prüfung machst."
+	},
 	"preparation": {
 		"title": "Vorbereitung",
 		"syncedHint": "Wird mit deinem Konto synchronisiert",
@@ -11,25 +18,29 @@
 		"choose": "Wählen"
 	},
 	"appearance": {
-		"title": "Darstellung und Sprache",
+		"title": "Darstellung",
 		"hint": "Nur dieses Gerät",
 		"theme": "Design"
 	},
 	"notifications": {
 		"title": "Benachrichtigungen",
-		"locked": "Du brauchst ein Konto, damit die Benachrichtigung dich auch erreicht, wenn die App geschlossen ist.",
-		"signIn": "Anmelden",
+		"locked": "Du brauchst ein Konto, damit die Benachrichtigung dich auch erreicht, wenn die App geschlossen ist."
+	},
+	"app": {
+		"title": "App",
 		"install": {
 			"title": "App installieren",
 			"description": "Auf dem iPhone funktionieren Erinnerungen erst, wenn Kormilo auf dem Home-Bildschirm liegt.",
 			"how": "Wie",
 			"now": "Installieren"
+		},
+		"support": {
+			"description": "Eine Frage, ein Fehler oder eine Idee? Schreib uns.",
+			"action": "Schreib uns"
 		}
 	},
-	"account": {
-		"title": "Konto",
-		"anonymousTitle": "Ohne Konto",
-		"anonymousDescription": "Dein Fortschritt liegt nur in diesem Browser. Mit der Anmeldung wird er gespeichert und auf deine anderen Geräte übertragen.",
+	"data": {
+		"title": "Daten",
 		"clear": {
 			"title": "Fortschritt von diesem Gerät löschen",
 			"description": "Löscht den in diesem Browser gespeicherten Fortschritt. Design und Sprache bleiben.",
