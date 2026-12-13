@@ -1,0 +1,29 @@
+import { queryOptions } from "@tanstack/react-query";
+import { getReminderSettings } from "@/features/account/server/reminders/reminder.functions";
+import { localPushEndpoint } from "@/lib/pwa/push-support";
+import {
+	REMINDER_SETTINGS_KEY,
+	SUBSCRIBED_HERE_KEY,
+} from "@/lib/query/reminder-query-keys";
+
+// Long enough for a prefetch to meet the page that opens next. Sign-out and account deletion remove the entries at once (clear-reminder-cache.ts), and signing in as another learner reloads the page, which empties the cache.
+const KEEP_AFTER_UNMOUNT_MS = 60_000;
+
+// A second hover in this time reuses the answer instead of asking the server again.
+export const PREFETCH_FRESH_MS = 30_000;
+
+export function reminderSettingsQueryOptions() {
+	return queryOptions({
+		queryKey: REMINDER_SETTINGS_KEY,
+		queryFn: () => getReminderSettings(),
+		gcTime: KEEP_AFTER_UNMOUNT_MS,
+	});
+}
+
+export function subscribedHereQueryOptions() {
+	return queryOptions({
+		queryKey: SUBSCRIBED_HERE_KEY,
+		queryFn: localPushEndpoint,
+		gcTime: KEEP_AFTER_UNMOUNT_MS,
+	});
+}

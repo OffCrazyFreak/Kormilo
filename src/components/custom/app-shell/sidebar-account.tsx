@@ -3,6 +3,7 @@ import { useTranslations } from "use-intl";
 import AccountAvatar from "@/components/custom/app-shell/account-avatar";
 import AccountMenuContent from "@/components/custom/app-shell/account-menu-content";
 import SidebarSignedOutAccount from "@/components/custom/app-shell/sidebar-signed-out-account";
+import usePreloadPreference from "@/components/custom/app-shell/use-preload-preference";
 import {
 	DropdownMenu,
 	DropdownMenuTrigger,
@@ -19,6 +20,7 @@ const AVATAR =
 export default function SidebarAccount() {
 	const { viewer } = useAuthStatus();
 	const t = useTranslations("appShell");
+	const preloadPreference = usePreloadPreference();
 
 	if (viewer.status === "loading") {
 		// The remembered name and photo fill the row while the session loads; only the email is still missing.
@@ -66,6 +68,7 @@ export default function SidebarAccount() {
 							className: NO_CAPTURE_CLASS,
 						}}
 						aria-label={t("accountMenu.triggerLabel", { name: user.name })}
+						{...preloadPreference}
 					>
 						<span className={AVATAR}>
 							<AccountAvatar user={user} />
