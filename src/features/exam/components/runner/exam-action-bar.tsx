@@ -30,7 +30,7 @@ export default function ExamActionBar({
 				SIDEBAR_OFFSET_CLASS,
 			)}
 		>
-			<div className="mx-auto flex max-w-4xl items-center gap-1.5 min-[360px]:gap-2 px-3 py-3 min-[360px]:px-4">
+			<div className="mx-auto flex max-w-4xl items-center gap-1 min-[360px]:gap-2 px-3 py-3 min-[360px]:px-4">
 				<Button
 					type="button"
 					variant="outline"
