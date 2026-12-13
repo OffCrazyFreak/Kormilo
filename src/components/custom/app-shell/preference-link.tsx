@@ -1,23 +1,21 @@
-import { Link } from "@tanstack/react-router";
 import { SlidersHorizontal } from "lucide-react";
 import { useTranslations } from "use-intl";
-import HeaderCircle, {
-	HEADER_CIRCLE_TAP_AREA,
-} from "@/components/custom/app-shell/header-circle";
+import IconLink from "@/components/custom/app-shell/icon-link";
 
-/** A learner without an account has no avatar menu, so Preference gets its own round button in the phone top bar. */
-export default function PreferenceLink() {
+/** The Preference icon link of a learner without an account, the same in the phone top bar and the sidebar. */
+export default function PreferenceLink({
+	tooltipSide,
+}: {
+	tooltipSide?: "right" | "bottom";
+}) {
 	const t = useTranslations("settings");
 
 	return (
-		<Link
+		<IconLink
 			to="/preference"
-			aria-label={t("preference.title")}
-			className={HEADER_CIRCLE_TAP_AREA}
-		>
-			<HeaderCircle>
-				<SlidersHorizontal className="size-4" aria-hidden="true" />
-			</HeaderCircle>
-		</Link>
+			icon={SlidersHorizontal}
+			label={t("preference.title")}
+			tooltipSide={tooltipSide}
+		/>
 	);
 }
