@@ -12,14 +12,14 @@ interface ILogoProps {
 	wordmarkFrom: keyof typeof SWITCH_CLASSES;
 }
 
-/** The logo of a header, 32 px high in both forms: the ship's wheel alone on a narrow phone, the wordmark above. */
+/** The logo of a header, 32 px high in both forms (40 px from lg): the ship's wheel alone on a narrow phone, the wordmark above. */
 export default function Logo({ wordmarkFrom }: ILogoProps) {
 	const [markClass, wordmarkClass] = SWITCH_CLASSES[wordmarkFrom];
 
 	return (
 		<>
 			<span className={markClass}>
-				<BrandMark />
+				<BrandMark className="size-8 lg:size-10" />
 			</span>
 
 			<span className={wordmarkClass}>
