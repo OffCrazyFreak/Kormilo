@@ -1,17 +1,14 @@
-import { Lock } from "lucide-react";
 import { useTranslations } from "use-intl";
+import SignInButton from "@/components/custom/auth/sign-in-button";
 import SettingRow from "@/components/custom/settings-list/setting-row";
 import SettingsSection from "@/components/custom/settings-list/settings-section";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import ReminderForm from "@/features/account/components/reminder-form";
-import InstallRow from "@/features/account/components/settings/install-row";
-import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 
 /** The daily reminder needs an account, so an anonymous learner sees it locked with the way in. */
 export default function NotificationsSection() {
-	const { googleSignIn, viewer } = useAuthStatus();
+	const { viewer } = useAuthStatus();
 	const t = useTranslations("settings.notifications");
 	const tReminder = useTranslations("account.reminders");
 
@@ -25,20 +22,9 @@ export default function NotificationsSection() {
 
 			{viewer.status === "anonymous" && (
 				<SettingRow title={tReminder("switchLabel")} description={t("locked")}>
-					{googleSignIn && (
-						<Button
-							type="button"
-							onClick={() => signInWithGoogle()}
-							className="h-11 rounded-full px-4 font-semibold"
-						>
-							<Lock className="size-4" aria-hidden="true" />
-							{t("signIn")}
-						</Button>
-					)}
+					<SignInButton variant="row" />
 				</SettingRow>
 			)}
-
-			<InstallRow />
 		</SettingsSection>
 	);
 }

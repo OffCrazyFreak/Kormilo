@@ -1,13 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { LifeBuoy, LogOut, SlidersHorizontal } from "lucide-react";
+import { LogOut, Settings, SlidersHorizontal } from "lucide-react";
 import { useRef } from "react";
 import { useTranslations } from "use-intl";
 import AccountMenuThemeRow from "@/components/custom/app-shell/account-menu-theme-row";
-import LanguageMenuItems from "@/components/custom/layout/language-menu-items";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
 import {
 	DropdownMenuContent,
-	DropdownMenuGroup,
 	DropdownMenuItem,
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
@@ -19,29 +17,27 @@ import { cn } from "@/lib/utils";
 
 const MENU_ITEM = "min-h-11 cursor-pointer gap-3 px-3 text-[0.95rem]";
 
+const PAGE_LINKS = [
+	{ to: "/preference", Icon: SlidersHorizontal, label: "preference.title" },
+	{ to: "/postavke", Icon: Settings, label: "title" },
+] as const;
+
 interface IAccountMenuContentProps {
 	user: IViewer;
 	/** Where the menu opens from its trigger; the sidebar opens it to the side. */
 	side?: "bottom" | "right";
-	/** Inside the app the languages live in this menu instead of their own button. */
-	withLanguages?: boolean;
-	/** Adds a support item under the languages; the caller owns the contact dialog it opens. */
-	onSupport?: () => void;
 }
 
-/** Name, Postavke, the theme row and Odjava, shared by the top bar menu and the sidebar footer. */
+/** Name, Preference, Postavke, the theme row and Odjava, the same in the app, on the landing and in the sidebar footer. */
 export default function AccountMenuContent({
 	user,
 	side = "bottom",
-	withLanguages = false,
-	onSupport,
 }: IAccountMenuContentProps) {
 	const signOut = useSignOut();
 	const t = useTranslations("appShell.accountMenu");
-	const tLanguage = useTranslations("languageSwitch");
-	const tContact = useTranslations("contact");
+	const tSettings = useTranslations("settings");
 	const isLanding = useIsLanding();
-	// Set by the Postavke link, so closing the menu does not pull focus back to its trigger after the new page took it.
+	// Set by a page link, so closing the menu does not pull focus back to its trigger after the new page took it.
 	const linkChosen = useRef(false);
 
 	return (
@@ -66,44 +62,27 @@ export default function AccountMenuContent({
 
 			<DropdownMenuSeparator />
 
-			<DropdownMenuItem asChild className={MENU_ITEM}>
-				<Link
-					to="/postavke"
-					onClick={() => {
-						linkChosen.current = true;
-					}}
+			{PAGE_LINKS.map(({ to, Icon, label }) => (
+				<DropdownMenuItem
+					key={to}
+					asChild
+					className={cn(MENU_ITEM, "text-foreground")}
 				>
-					<SlidersHorizontal aria-hidden="true" />
-					{t("account")}
-				</Link>
-			</DropdownMenuItem>
-
-			{withLanguages && (
-				<DropdownMenuGroup aria-label={tLanguage("title")}>
-					<DropdownMenuSeparator />
-
-					<DropdownMenuLabel className="px-3 pt-2 pb-1 text-[0.82rem] font-normal text-muted-foreground">
-						{tLanguage("title")}
-					</DropdownMenuLabel>
-
-					<LanguageMenuItems />
-				</DropdownMenuGroup>
-			)}
+					<Link
+						to={to}
+						onClick={() => {
+							linkChosen.current = true;
+						}}
+					>
+						<Icon aria-hidden="true" />
+						{tSettings(label)}
+					</Link>
+				</DropdownMenuItem>
+			))}
 
 			<DropdownMenuSeparator />
 
 			<AccountMenuThemeRow />
-
-			{onSupport && (
-				<>
-					<DropdownMenuSeparator />
-
-					<DropdownMenuItem className={MENU_ITEM} onSelect={onSupport}>
-						<LifeBuoy aria-hidden="true" />
-						{tContact("menuLabel")}
-					</DropdownMenuItem>
-				</>
-			)}
 
 			<DropdownMenuSeparator />
 

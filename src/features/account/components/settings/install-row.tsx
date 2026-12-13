@@ -10,7 +10,7 @@ export default function InstallRow() {
 	const { canPromoteInstall, canInstall, platform, promptInstall } =
 		useInstallPrompt();
 	const [instructionsOpen, setInstructionsOpen] = useState(false);
-	const t = useTranslations("settings.notifications.install");
+	const t = useTranslations("settings.app.install");
 
 	if (!canPromoteInstall) {
 		return null;

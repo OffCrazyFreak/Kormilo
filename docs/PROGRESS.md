@@ -25,7 +25,7 @@ Početna changes with the days left (the tiers are in [HOME.md](./HOME.md)). The
 
 ## Exam date and passed mark
 
-`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the band says "Ispit položen" whatever the date is, and no plan is shown. With a past date and no mark, the band asks "Kako je prošlo?" and links to "Postavke ispita" (`/postavke#priprema`). The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown next to the exam date in the Priprema group of Postavke (only once a date is set or the exam is marked passed) and nowhere else; it calls `setPassed`. The progress page has no switch. The exam date is chosen with `ExamDateField` in the category sheet and `ExamDateRow` in Postavke, both with `ExamDateCalendar`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
+`examDate` and `passedAt` are read together on Početna. Once `passedAt` is set, the band says "Ispit položen" whatever the date is, and no plan is shown. With a past date and no mark, the band asks "Kako je prošlo?" and links to "Postavke ispita" (`/preference`). The "Ispit je položen" switch is `ExamPassedSwitch` (`src/components/custom/exam-settings/`), shown next to the exam date in the Priprema group of Preference (only once a date is set or the exam is marked passed) and nowhere else; it calls `setPassed`. The progress page has no switch. The exam date is chosen with `ExamDateRow` in Preference, with `ExamDateCalendar`, a shadcn calendar in a popover (Monday first, written in the active language, with a button to clear it).
 
 ## Badges
 

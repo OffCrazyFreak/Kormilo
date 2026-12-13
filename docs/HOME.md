@@ -6,7 +6,7 @@ Početna (`/pocetna`) answers "what now?". The proof (every subject, exams, badg
 
 `HomePage` shows the welcome (`FirstVisit`) until there is a first answer, a finished lesson, a running mock exam or a passed mark (`hasStarted`). Choosing a category or an exam date does not end it, because that left a new learner with empty gauges. After that it shows `HomeDashboard`.
 
-Without a chosen category the page is built for B (`useProgress` returns B). Every state names it: the band has "Kategorija B" with a "Promijeni" button that opens the settings sheet, and the header button and the sidebar show the letter B instead of a question mark.
+Without a chosen category the page is built for B (`useProgress` returns B). Every state names it: the band has "Kategorija B" with a "Promijeni" link to Preference.
 
 ## The band
 
@@ -16,7 +16,7 @@ Without a chosen category the page is built for B (`useProgress` returns B). Eve
 2. From 14 days before the exam on, the first plan row, written with its subject ("Vježbaj najslabiji predmet: Pomorska plovidba").
 3. Otherwise the next lesson (`continueTarget`), or "Idi na vježbu" when every lesson is done.
 
-In the plan tiers the next lesson stays as a second outline button all the way to the exam day. With no exam date the band shows the next lesson as its title and "Kad polažeš? Postavi datum", which opens the sheet. With a past date and no passed mark it asks how it went and links to "Postavke ispita" (`/postavke#priprema`); once passed it congratulates and drops the streak.
+In the plan tiers the next lesson stays as a second outline button all the way to the exam day. With no exam date the band shows the next lesson as its title and "Kad polažeš? Postavi datum", which links to Preference. With a past date and no passed mark it asks how it went and links to "Postavke ispita" (`/preference`); once passed it congratulates and drops the streak.
 
 ## Plan tiers
 

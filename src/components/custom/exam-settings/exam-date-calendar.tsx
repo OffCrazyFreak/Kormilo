@@ -31,7 +31,7 @@ function toDay(date: Date): string {
 	return `${date.getFullYear()}-${month}-${dayOfMonth}`;
 }
 
-/** The calendar and the "clear" button inside the exam date popover, shared by the category sheet and the settings page. */
+/** The calendar and the "clear" button inside the exam date popover, used by the exam date row of Preference. */
 export default function ExamDateCalendar({
 	day,
 	onChange,

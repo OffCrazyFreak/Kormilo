@@ -5,14 +5,14 @@ import HeaderCircle, {
 	HEADER_CIRCLE_TAP_AREA,
 } from "@/components/custom/app-shell/header-circle";
 
-/** A learner without an account has no avatar menu, so Postavke gets its own round button in the phone top bar. */
-export default function SettingsLink() {
+/** A learner without an account has no avatar menu, so Preference gets its own round button in the phone top bar. */
+export default function PreferenceLink() {
 	const t = useTranslations("settings");
 
 	return (
 		<Link
-			to="/postavke"
-			aria-label={t("title")}
+			to="/preference"
+			aria-label={t("preference.title")}
 			className={HEADER_CIRCLE_TAP_AREA}
 		>
 			<HeaderCircle>

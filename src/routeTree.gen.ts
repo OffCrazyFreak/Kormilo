@@ -16,6 +16,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as AppNapredakRouteImport } from './routes/_app/napredak'
 import { Route as AppPocetnaRouteImport } from './routes/_app/pocetna'
 import { Route as AppPostavkeRouteImport } from './routes/_app/postavke'
+import { Route as AppPreferenceRouteImport } from './routes/_app/preference'
 import { Route as AppRacunRouteImport } from './routes/_app/racun'
 import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SitePravilaPrivatnostiRouteImport } from './routes/_site/pravila-privatnosti'
@@ -69,6 +70,11 @@ const AppPocetnaRoute = AppPocetnaRouteImport.update({
 const AppPostavkeRoute = AppPostavkeRouteImport.update({
   id: '/postavke',
   path: '/postavke',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPreferenceRoute = AppPreferenceRouteImport.update({
+  id: '/preference',
+  path: '/preference',
   getParentRoute: () => AppRoute,
 } as any)
 const AppRacunRoute = AppRacunRouteImport.update({
@@ -185,6 +191,7 @@ export interface FileRoutesByFullPath {
   '/napredak': typeof AppNapredakRoute
   '/pocetna': typeof AppPocetnaRoute
   '/postavke': typeof AppPostavkeRoute
+  '/preference': typeof AppPreferenceRoute
   '/racun': typeof AppRacunRoute
   '/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
@@ -213,6 +220,7 @@ export interface FileRoutesByTo {
   '/napredak': typeof AppNapredakRoute
   '/pocetna': typeof AppPocetnaRoute
   '/postavke': typeof AppPostavkeRoute
+  '/preference': typeof AppPreferenceRoute
   '/racun': typeof AppRacunRoute
   '/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
@@ -243,6 +251,7 @@ export interface FileRoutesById {
   '/_app/napredak': typeof AppNapredakRoute
   '/_app/pocetna': typeof AppPocetnaRoute
   '/_app/postavke': typeof AppPostavkeRoute
+  '/_app/preference': typeof AppPreferenceRoute
   '/_app/racun': typeof AppRacunRoute
   '/_site/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/_site/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
@@ -274,6 +283,7 @@ export interface FileRouteTypes {
     | '/napredak'
     | '/pocetna'
     | '/postavke'
+    | '/preference'
     | '/racun'
     | '/pravila-privatnosti'
     | '/uvjeti-koristenja'
@@ -302,6 +312,7 @@ export interface FileRouteTypes {
     | '/napredak'
     | '/pocetna'
     | '/postavke'
+    | '/preference'
     | '/racun'
     | '/pravila-privatnosti'
     | '/uvjeti-koristenja'
@@ -331,6 +342,7 @@ export interface FileRouteTypes {
     | '/_app/napredak'
     | '/_app/pocetna'
     | '/_app/postavke'
+    | '/_app/preference'
     | '/_app/racun'
     | '/_site/pravila-privatnosti'
     | '/_site/uvjeti-koristenja'
@@ -412,6 +424,13 @@ declare module '@tanstack/react-router' {
       path: '/postavke'
       fullPath: '/postavke'
       preLoaderRoute: typeof AppPostavkeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/preference': {
+      id: '/_app/preference'
+      path: '/preference'
+      fullPath: '/preference'
+      preLoaderRoute: typeof AppPreferenceRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/racun': {
@@ -568,6 +587,7 @@ interface AppRouteChildren {
   AppNapredakRoute: typeof AppNapredakRoute
   AppPocetnaRoute: typeof AppPocetnaRoute
   AppPostavkeRoute: typeof AppPostavkeRoute
+  AppPreferenceRoute: typeof AppPreferenceRoute
   AppRacunRoute: typeof AppRacunRoute
   AppIspitSessionIdRoute: typeof AppIspitSessionIdRoute
   AppIspitPovijestRoute: typeof AppIspitPovijestRoute
@@ -587,6 +607,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppNapredakRoute: AppNapredakRoute,
   AppPocetnaRoute: AppPocetnaRoute,
   AppPostavkeRoute: AppPostavkeRoute,
+  AppPreferenceRoute: AppPreferenceRoute,
   AppRacunRoute: AppRacunRoute,
   AppIspitSessionIdRoute: AppIspitSessionIdRoute,
   AppIspitPovijestRoute: AppIspitPovijestRoute,

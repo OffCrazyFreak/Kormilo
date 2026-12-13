@@ -1,27 +1,27 @@
-import { LifeBuoy } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "use-intl";
 import ContactDialog from "@/components/custom/contact/contact-dialog";
+import SettingRow from "@/components/custom/settings-list/setting-row";
 import { Button } from "@/components/ui/button";
 
-/** Phones only: the sidebar carries support from lg, and an anonymous learner has no account menu to hold it. */
+/** Podrška as a settings row; the button opens the contact dialog. */
 export default function SupportRow() {
 	const [open, setOpen] = useState(false);
-	const t = useTranslations("contact");
+	const t = useTranslations("settings.app.support");
+	const tContact = useTranslations("contact");
 
 	return (
-		<div className="lg:hidden">
+		<SettingRow title={tContact("menuLabel")} description={t("description")}>
 			<Button
 				type="button"
-				variant="ghost"
+				variant="outline"
 				onClick={() => setOpen(true)}
-				className="h-11 gap-2 px-1 text-[0.95rem] font-semibold text-muted-foreground"
+				className="h-11 rounded-full px-4 font-semibold"
 			>
-				<LifeBuoy className="size-4" aria-hidden="true" />
-				{t("menuLabel")}
+				{t("action")}
 			</Button>
 
 			<ContactDialog open={open} onOpenChange={setOpen} />
-		</div>
+		</SettingRow>
 	);
 }

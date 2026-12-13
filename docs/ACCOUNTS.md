@@ -28,9 +28,9 @@ The login nudge (`src/components/custom/login-nudge/`) is a bottom sheet that of
 
 The sheet promises only what is built. A dismissed trigger stays quiet for 7 days, the sheet opens at most 3 times in total (`nudge-rules.ts`) and at most once per browser tab session (`nudge-session.ts`).
 
-## Settings page
+## Preference and Postavke
 
-`/postavke` is the account page for everyone; the viewer comes from the client session (`useAuthStatus`), not from a server guard, so no page looks up the session on the server during navigation and the page HTML never carries a name or e-mail. `/racun` redirects to it. Every account server function checks the session itself.
+`/preference` and `/postavke` are the settings pages for everyone; the viewer comes from the client session (`useAuthStatus`), not from a server guard, so no page looks up the session on the server during navigation and the page HTML never carries a name or e-mail. `/racun` redirects to `/postavke`, where the account deletion lives; sign-in and sign-out are in the account menu. Every account server function checks the session itself.
 
 ## Deleting an account
 

@@ -1,6 +1,13 @@
 {
 	"title": "Impostazioni",
-	"sections": "Gruppi di impostazioni",
+	"lede": "Aspetto, lingua e app su questo dispositivo.",
+	"tabs": {
+		"label": "Preferenze e impostazioni"
+	},
+	"preference": {
+		"title": "Preferenze",
+		"lede": "Cosa studi e quando fai l'esame."
+	},
 	"preparation": {
 		"title": "Preparazione",
 		"syncedHint": "Si sincronizza con il tuo account",
@@ -11,25 +18,29 @@
 		"choose": "Scegli"
 	},
 	"appearance": {
-		"title": "Aspetto e lingua",
+		"title": "Aspetto",
 		"hint": "Solo questo dispositivo",
 		"theme": "Tema"
 	},
 	"notifications": {
 		"title": "Notifiche",
-		"locked": "Serve un account perché la notifica ti arrivi anche quando l'app è chiusa.",
-		"signIn": "Accedi",
+		"locked": "Serve un account perché la notifica ti arrivi anche quando l'app è chiusa."
+	},
+	"app": {
+		"title": "App",
 		"install": {
 			"title": "Installa l'app",
 			"description": "Su iPhone i promemoria funzionano solo quando Kormilo è nella schermata Home.",
 			"how": "Come",
 			"now": "Installa"
+		},
+		"support": {
+			"description": "Una domanda, un errore o un'idea? Scrivici.",
+			"action": "Scrivici"
 		}
 	},
-	"account": {
-		"title": "Account",
-		"anonymousTitle": "Senza account",
-		"anonymousDescription": "I tuoi progressi restano solo in questo browser. Accedendo li salviamo e li portiamo sugli altri dispositivi.",
+	"data": {
+		"title": "Dati",
 		"clear": {
 			"title": "Elimina i progressi da questo dispositivo",
 			"description": "Elimina i progressi salvati in questo browser. Tema e lingua restano.",

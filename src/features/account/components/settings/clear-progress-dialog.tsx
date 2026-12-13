@@ -18,7 +18,7 @@ import useProgress from "@/lib/progress/use-progress";
 
 /** Wipes the progress kept in this browser, for a learner without an account. */
 export default function ClearProgressDialog() {
-	const t = useTranslations("settings.account.clear");
+	const t = useTranslations("settings.data.clear");
 	const { update } = useProgress();
 
 	function handleConfirm() {

@@ -14,7 +14,6 @@
 	},
 	"examDate": {
 		"label": "Data dell'esame",
-		"hint": "Se la conosci già, contiamo quanti giorni mancano.",
 		"placeholder": "Scegli una data",
 		"clear": "Rimuovi la data"
 	}

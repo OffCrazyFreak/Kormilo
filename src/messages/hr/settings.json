@@ -1,6 +1,13 @@
 {
 	"title": "Postavke",
-	"sections": "Skupine postavki",
+	"lede": "Izgled, jezik i aplikacija na ovom uređaju.",
+	"tabs": {
+		"label": "Preference i postavke"
+	},
+	"preference": {
+		"title": "Preference",
+		"lede": "Što učiš i kada polažeš."
+	},
 	"preparation": {
 		"title": "Priprema",
 		"syncedHint": "Sinkronizira se s računom",
@@ -11,25 +18,29 @@
 		"choose": "Odaberi"
 	},
 	"appearance": {
-		"title": "Izgled i jezik",
+		"title": "Izgled",
 		"hint": "Samo ovaj uređaj",
 		"theme": "Tema"
 	},
 	"notifications": {
 		"title": "Obavijesti",
-		"locked": "Treba račun da ti obavijest stigne i kad je aplikacija zatvorena.",
-		"signIn": "Prijavi se",
+		"locked": "Treba račun da ti obavijest stigne i kad je aplikacija zatvorena."
+	},
+	"app": {
+		"title": "Aplikacija",
 		"install": {
 			"title": "Instaliraj aplikaciju",
 			"description": "Na iPhoneu podsjetnici rade tek kad je Kormilo na početnom zaslonu.",
 			"how": "Kako",
 			"now": "Instaliraj"
+		},
+		"support": {
+			"description": "Pitanje, greška ili prijedlog? Piši nam.",
+			"action": "Piši nam"
 		}
 	},
-	"account": {
-		"title": "Račun",
-		"anonymousTitle": "Bez računa",
-		"anonymousDescription": "Napredak je samo u ovom pregledniku. Prijava ga sprema i prenosi na druge uređaje.",
+	"data": {
+		"title": "Podaci",
 		"clear": {
 			"title": "Obriši napredak s ovog uređaja",
 			"description": "Briše napredak spremljen u pregledniku. Tema i jezik ostaju.",

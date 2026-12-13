@@ -19,7 +19,6 @@
 		"oralExam": "Mündliche Prüfung"
 	},
 	"accountMenu": {
-		"account": "Einstellungen",
 		"signOut": "Abmelden",
 		"triggerLabel": "Konto: {name}"
 	},
@@ -29,29 +28,12 @@
 		"lessonsLink": "Zu den Lektionen"
 	},
 	"categoryName": "Kategorie {level}",
-	"levelChip": {
-		"change": "Kategorie {level}, ändern",
-		"level": "Kategorie {level}"
-	},
 	"levelForm": {
-		"category": "Kategorie",
-		"recommended": "EMPFOHLEN",
-		"detail": {
-			"A": "Ab 15 Jahren. Boot bis 7 m und 15 kW, bis 6 NM von der Küste.",
-			"B": "Ab 16 Jahren. Boote bis 15 m und Yachten bis 18 m, bis 12 NM. Deckt auch alles aus A ab."
-		}
-	},
-	"levelSheet": {
-		"title": "Kategorie und Prüfungsdatum",
-		"description": "Lektionen, Fragen und die Einschätzung deiner Prüfungsreife richten sich nach der Kategorie, die du wählst. Du kannst sie jederzeit ändern.",
-		"settingsLink": "Design, Sprache, Führerschein und Prüfungsamt findest du in den <link>Einstellungen</link>."
+		"category": "Kategorie"
 	},
 	"sidebar": {
-		"saveProgress": "Fortschritt im Konto speichern",
-		"changeCategory": "Kategorie ändern",
 		"openSection": "Öffnen: {label}",
-		"closeSection": "Schließen: {label}",
-		"settings": "Einstellungen"
+		"closeSection": "Schließen: {label}"
 	},
 	"theme": {
 		"title": "Darstellung",

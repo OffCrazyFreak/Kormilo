@@ -92,8 +92,12 @@
 		"fallbackTitle": "Beispielfragen",
 		"fallbackDescription": "Beispielfragen für die Skipper-Prüfung."
 	},
+	"preference": {
+		"title": "Mein Lernplan",
+		"description": "Kategorie, Prüfungsdatum, Prüfungsort, Führerschein und Erinnerung."
+	},
 	"settings": {
 		"title": "Einstellungen",
-		"description": "Kategorie, Prüfungsdatum, Design, Sprache, Erinnerung und Konto."
+		"description": "Design, Sprache, App installieren, Support und Daten löschen."
 	}
 }
