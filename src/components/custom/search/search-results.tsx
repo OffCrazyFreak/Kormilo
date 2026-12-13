@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { BookA } from "lucide-react";
-import type { RefObject } from "react";
+import { type RefObject, useDeferredValue } from "react";
 import { useTranslations } from "use-intl";
 import keepEnterFromResults from "@/components/custom/search/keep-enter-from-results";
 import SearchLessonItem from "@/components/custom/search/search-lesson-item";
@@ -23,7 +23,7 @@ export interface ISearchResultsProps {
 
 /** The results under the search field: glossary terms and lessons from the course the app already holds, so it also works without signal. */
 export default function SearchResults({
-	query,
+	query: typedQuery,
 	listRef,
 	onOpenChange,
 }: ISearchResultsProps) {
@@ -31,6 +31,8 @@ export default function SearchResults({
 	const course = useCourse();
 	const locale = useAppLocale();
 	const navigate = useNavigate();
+	// The field answers each key at once; the list catches up when the browser has time.
+	const query = useDeferredValue(typedQuery);
 
 	const index = courseIndex(course);
 	const terms = searchEntries(index.terms, query, locale).slice(0, MAX_TERMS);
