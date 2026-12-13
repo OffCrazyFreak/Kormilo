@@ -33,7 +33,7 @@ export default function InstallRow() {
 					type="button"
 					variant="outline"
 					onClick={handleInstall}
-					className="h-11 rounded-full px-4 font-semibold"
+					className="px-4"
 				>
 					{canInstall ? t("now") : t("how")}
 				</Button>

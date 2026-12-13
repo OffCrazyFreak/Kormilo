@@ -71,10 +71,7 @@ export default function ExamResultPage({
 							? t("missing.descriptionSignedIn")
 							: t("missing.descriptionSignedOut")}
 				</p>
-				<Button
-					asChild
-					className="mt-8 h-12 rounded-full px-6 text-[1rem] font-semibold"
-				>
+				<Button size="primary" asChild className="text-[1rem] mt-8 px-6">
 					{session ? (
 						<Link to="/ispit/$sessionId" params={{ sessionId }}>
 							{t("running.continue")}
@@ -106,10 +103,7 @@ export default function ExamResultPage({
 					<VerdictCard session={session} total={totalQuestions(session)} />
 
 					<div className="grid gap-2 sm:grid-cols-2">
-						<Button
-							asChild
-							className="h-12 rounded-full text-[0.98rem] font-semibold"
-						>
+						<Button size="primary" asChild className="text-[0.98rem]">
 							<Link
 								to="/ispit/rezultat/$sessionId"
 								params={{ sessionId }}
@@ -123,9 +117,10 @@ export default function ExamResultPage({
 						</Button>
 
 						<Button
+							size="primary"
 							asChild
 							variant="outline"
-							className="h-12 rounded-full text-[0.98rem] font-semibold"
+							className="text-[0.98rem]"
 						>
 							{/* Practice modes land with the practice screens; then this opens the weak subjects directly. */}
 							<Link to="/vjezba">
@@ -135,9 +130,10 @@ export default function ExamResultPage({
 						</Button>
 
 						<Button
+							size="primary"
 							asChild
 							variant="outline"
-							className="h-12 rounded-full text-[0.98rem] font-semibold"
+							className="text-[0.98rem]"
 						>
 							<Link to="/ispit">
 								<RotateCcw className="size-4" aria-hidden="true" />
@@ -146,9 +142,10 @@ export default function ExamResultPage({
 						</Button>
 
 						<Button
+							size="primary"
 							asChild
 							variant="ghost"
-							className="h-12 rounded-full text-[0.98rem] font-semibold"
+							className="text-[0.98rem]"
 						>
 							<Link to="/ispit/povijest">
 								<History className="size-4" aria-hidden="true" />

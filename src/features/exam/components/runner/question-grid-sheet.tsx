@@ -152,9 +152,10 @@ export default function QuestionGridSheet({
 					</div>
 
 					<Button
+						size="primary"
 						type="button"
 						onClick={onSubmit}
-						className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold"
+						className="text-[1rem] mt-4 w-full"
 					>
 						<Send className="size-4" aria-hidden="true" />
 						{t("submit")}

@@ -21,10 +21,7 @@ export default function AppNotFoundPage() {
 				{t("description")}
 			</p>
 
-			<Button
-				asChild
-				className="mt-8 h-12 rounded-full px-6 text-[1rem] font-semibold"
-			>
+			<Button size="primary" asChild className="text-[1rem] mt-8 px-6">
 				<Link to="/ucenje">{t("lessonsLink")}</Link>
 			</Button>
 		</PageShell>

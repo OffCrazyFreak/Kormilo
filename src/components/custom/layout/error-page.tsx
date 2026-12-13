@@ -29,6 +29,7 @@ export default function ErrorPage({ reset }: IErrorPageProps) {
 				</p>
 				<div className="mt-4 flex items-center justify-center gap-4 text-sm">
 					<Button
+						size="compact"
 						type="button"
 						variant="link"
 						onClick={handleRetry}

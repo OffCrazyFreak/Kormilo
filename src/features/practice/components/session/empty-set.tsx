@@ -45,7 +45,7 @@ export default function EmptySet({
 				</p>
 
 				<div className="mt-8 flex flex-col gap-2 self-stretch sm:flex-row sm:self-auto">
-					<Button asChild className="h-12 rounded-full px-6 font-semibold">
+					<Button size="primary" asChild className="px-6">
 						<Link
 							to="/vjezba/serija"
 							search={{ mode: "mjesovito", length: 10 }}
@@ -53,11 +53,7 @@ export default function EmptySet({
 							{t("quickSet")}
 						</Link>
 					</Button>
-					<Button
-						asChild
-						variant="outline"
-						className="h-12 rounded-full px-6 font-semibold"
-					>
+					<Button size="primary" asChild variant="outline" className="px-6">
 						<Link
 							to={back.to}
 							search={
