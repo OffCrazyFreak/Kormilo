@@ -8,8 +8,6 @@ interface IReminderTimeFieldProps {
 	timeZone: string;
 	disabled: boolean;
 	onChange: (timeOfDay: string) => Promise<void>;
-	// Called when the field goes away, so a change still waiting is dropped.
-	onCancel: () => void;
 }
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => pad(hour));
@@ -37,25 +35,29 @@ export default function ReminderTimeField({
 	timeZone,
 	disabled,
 	onChange,
-	onCancel,
 }: IReminderTimeFieldProps) {
 	const t = useTranslations("account.reminders");
-	// What the wheels show until the save of that time has finished; null shows the saved time, which also corrects a value that was not saved.
+	// What the wheels show until the save of that time has finished; null shows the cached time, which is the saved one again if the save failed.
 	const [draft, setDraft] = useState<string | null>(null);
 	const wanted = useRef<string | null>(null);
 	const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const [hours = "00", minutes = "00"] = (draft ?? timeOfDay).split(":");
 
-	// The reminder may be switched off or the exam marked passed while a change waits, and nothing must be saved then.
+	// A time still resting is saved when the field goes away; the save itself skips it if the reminder was switched off or the exam marked passed.
+	const latestOnChange = useRef(onChange);
+
+	useEffect(() => {
+		latestOnChange.current = onChange;
+	}, [onChange]);
+
 	useEffect(() => {
 		return () => {
-			if (timer.current) {
+			if (timer.current && wanted.current) {
 				clearTimeout(timer.current);
+				void latestOnChange.current(wanted.current);
 			}
-
-			onCancel();
 		};
-	}, [onCancel]);
+	}, []);
 
 	function handleChange(next: string) {
 		wanted.current = next;
@@ -65,7 +67,10 @@ export default function ReminderTimeField({
 			clearTimeout(timer.current);
 		}
 
-		timer.current = setTimeout(() => void settle(next), SETTLE_MS);
+		timer.current = setTimeout(() => {
+			timer.current = null;
+			void settle(next);
+		}, SETTLE_MS);
 	}
 
 	async function settle(next: string) {
