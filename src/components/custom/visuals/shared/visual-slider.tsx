@@ -81,8 +81,8 @@ export default function VisualSlider({
 			className={cn(
 				"min-h-11 touch-pan-y",
 				"[&_[data-slot=slider-track]]:bg-current/20",
-				"[&_[data-slot=slider-range]]:bg-(--slider-accent,var(--primary))",
-				"[&_[data-slot=slider-thumb]]:relative [&_[data-slot=slider-thumb]]:size-5 [&_[data-slot=slider-thumb]]:touch-none [&_[data-slot=slider-thumb]]:border-2 [&_[data-slot=slider-thumb]]:border-(--slider-accent,var(--primary)) [&_[data-slot=slider-thumb]]:bg-background",
+				"[&_[data-slot=slider-range]]:bg-(--slider-accent,var(--emphasis))",
+				"[&_[data-slot=slider-thumb]]:relative [&_[data-slot=slider-thumb]]:size-5 [&_[data-slot=slider-thumb]]:touch-none [&_[data-slot=slider-thumb]]:border-2 [&_[data-slot=slider-thumb]]:border-(--slider-accent,var(--emphasis)) [&_[data-slot=slider-thumb]]:bg-background",
 				"[&_[data-slot=slider-thumb]]:after:absolute [&_[data-slot=slider-thumb]]:after:-inset-3.5 [&_[data-slot=slider-thumb]]:after:content-['']",
 				className,
 			)}

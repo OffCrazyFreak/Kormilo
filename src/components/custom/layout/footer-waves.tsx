@@ -7,7 +7,7 @@ export default function FooterWaves() {
 		<motion.svg
 			viewBox="0 0 1440 60"
 			preserveAspectRatio="none"
-			className="pointer-events-none absolute bottom-0 -left-[15%] z-0 h-5 w-[130%] text-primary"
+			className="pointer-events-none absolute bottom-0 -left-[15%] z-0 h-5 w-[130%] text-emphasis"
 			aria-hidden="true"
 			animate={reduceMotion ? undefined : { x: [0, -30, 0] }}
 			transition={{

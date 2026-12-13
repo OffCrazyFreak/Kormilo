@@ -41,6 +41,10 @@
   --popover-foreground: #002c78;
   --primary: #002c78;
   --primary-foreground: #f4f9ff;
+  --emphasis: var(--primary);
+  --mark: var(--primary);
+  --mark-foreground: var(--primary-foreground);
+  --mark-border: var(--primary);
   --secondary: #00aef3;
   --secondary-foreground: #002c78;
   --muted: #eaf3fc;
@@ -119,6 +123,10 @@
   --popover-foreground: #dbe9fb;
   --primary: #00aef3;
   --primary-foreground: #04142e;
+  --emphasis: #00aef3;
+  --mark: #00aef3;
+  --mark-foreground: #04142e;
+  --mark-border: #00aef3;
   --secondary: #10305e;
   --secondary-foreground: #dbe9fb;
   --muted: #0c2247;
@@ -180,6 +188,10 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-emphasis: var(--emphasis);
+  --color-mark: var(--mark);
+  --color-mark-foreground: var(--mark-foreground);
+  --color-mark-border: var(--mark-border);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);

@@ -36,7 +36,7 @@ export default function PwaSection({ reduce }: IPwaSectionProps) {
 
 									{PERKS.map(({ id, icon: Icon }) => (
 										<div key={id} className="flex items-center gap-4">
-											<div className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary md:size-16">
+											<div className="grid size-11 shrink-0 place-items-center rounded-xl bg-emphasis/10 text-emphasis md:size-16">
 												<Icon aria-hidden="true" className="size-6 md:size-8" />
 											</div>
 											<div className="space-y-1">
