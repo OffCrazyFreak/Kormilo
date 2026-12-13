@@ -1,5 +1,5 @@
 import type { LinkProps } from "@tanstack/react-router";
-import type { AppNavPath } from "@/components/custom/app-shell/app-nav-items";
+import type { AppNavPath } from "@/components/custom/app-shell/navigation/app-nav-items";
 import type { AreaSlug } from "@/content/types";
 import areasIndex from "@/content/voditelj-brodice/areas-index";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";

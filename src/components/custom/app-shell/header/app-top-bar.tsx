@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
-import AccountMenu from "@/components/custom/app-shell/account-menu";
-import PreferenceLink from "@/components/custom/app-shell/preference-link";
-import SearchButton from "@/components/custom/app-shell/search-button";
+import AccountMenu from "@/components/custom/app-shell/account-menu/account-menu";
+import PreferenceLink from "@/components/custom/app-shell/header/preference-link";
+import SearchButton from "@/components/custom/app-shell/header/search-button";
 import BrandMark from "@/components/custom/layout/brand-mark";
 import Wordmark from "@/components/custom/layout/wordmark";
 import useAuthStatus, { showsAccountMenu } from "@/lib/auth/use-auth-status";

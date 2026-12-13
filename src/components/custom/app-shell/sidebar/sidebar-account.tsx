@@ -1,9 +1,9 @@
 import { ChevronsUpDown } from "lucide-react";
 import { useTranslations } from "use-intl";
-import AccountAvatar from "@/components/custom/app-shell/account-avatar";
-import AccountMenuContent from "@/components/custom/app-shell/account-menu-content";
-import SidebarSignedOutAccount from "@/components/custom/app-shell/sidebar-signed-out-account";
-import usePreloadPreference from "@/components/custom/app-shell/use-preload-preference";
+import AccountAvatar from "@/components/custom/app-shell/account-menu/account-avatar";
+import AccountMenuContent from "@/components/custom/app-shell/account-menu/account-menu-content";
+import usePreloadPreference from "@/components/custom/app-shell/account-menu/use-preload-preference";
+import SidebarSignedOutAccount from "@/components/custom/app-shell/sidebar/sidebar-signed-out-account";
 import {
 	DropdownMenu,
 	DropdownMenuTrigger,

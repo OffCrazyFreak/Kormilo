@@ -1,10 +1,10 @@
 import { Outlet, useMatches } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useState } from "react";
-import AppSidebar from "@/components/custom/app-shell/app-sidebar";
-import AppTopBar from "@/components/custom/app-shell/app-top-bar";
-import BottomNav from "@/components/custom/app-shell/bottom-nav";
-import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar-offset";
-import useAppSearch from "@/components/custom/app-shell/use-app-search";
+import AppTopBar from "@/components/custom/app-shell/header/app-top-bar";
+import useAppSearch from "@/components/custom/app-shell/header/use-app-search";
+import BottomNav from "@/components/custom/app-shell/navigation/bottom-nav";
+import AppSidebar from "@/components/custom/app-shell/sidebar/app-sidebar";
+import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar/sidebar-offset";
 import LanguageSuggestion from "@/components/custom/layout/language-suggestion";
 import RouteProgress from "@/components/custom/layout/route-progress";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";

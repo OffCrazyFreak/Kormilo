@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, LayoutGrid, Send } from "lucide-react";
 import { useTranslations } from "use-intl";
-import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar-offset";
+import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar/sidebar-offset";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 

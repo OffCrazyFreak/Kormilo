@@ -1,7 +1,7 @@
 import { Settings } from "lucide-react";
 import { useTranslations } from "use-intl";
-import IconLink from "@/components/custom/app-shell/icon-link";
-import PreferenceLink from "@/components/custom/app-shell/preference-link";
+import IconLink from "@/components/custom/app-shell/header/icon-link";
+import PreferenceLink from "@/components/custom/app-shell/header/preference-link";
 import SignInButton from "@/components/custom/auth/sign-in-button";
 import {
 	Tooltip,

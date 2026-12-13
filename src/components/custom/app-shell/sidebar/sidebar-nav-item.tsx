@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { useTranslations } from "use-intl";
-import type { IAppNavItem } from "@/components/custom/app-shell/app-nav-items";
+import type { IAppNavItem } from "@/components/custom/app-shell/navigation/app-nav-items";
 import {
 	APP_NAV_SECTIONS,
 	activeNavLink,
 	type IAppNavLink,
-} from "@/components/custom/app-shell/app-nav-links";
-import SidebarSubLink from "@/components/custom/app-shell/sidebar-sub-link";
-import useNavBadges from "@/components/custom/app-shell/use-nav-badges";
+} from "@/components/custom/app-shell/navigation/app-nav-links";
+import useNavBadges from "@/components/custom/app-shell/navigation/use-nav-badges";
+import SidebarSubLink from "@/components/custom/app-shell/sidebar/sidebar-sub-link";
 import {
 	Collapsible,
 	CollapsibleContent,
