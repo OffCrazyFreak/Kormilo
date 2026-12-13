@@ -33,7 +33,7 @@ export default function WeakAreaList({ areas }: IWeakAreaListProps) {
 								</span>
 								<span className="block text-[0.82rem] text-muted-foreground">
 									{t("areaStats", {
-										percent: Math.round(accuracy * 100),
+										percent: Math.floor(accuracy * 100 + 1e-9),
 										answered,
 									})}
 								</span>
