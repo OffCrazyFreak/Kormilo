@@ -1,9 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu";
-import LevelChip from "@/components/custom/app-shell/level-chip";
+import PreferenceLink from "@/components/custom/app-shell/preference-link";
 import SearchButton from "@/components/custom/app-shell/search-button";
-import SettingsLink from "@/components/custom/app-shell/settings-link";
 import BrandMark from "@/components/custom/layout/brand-mark";
 import Wordmark from "@/components/custom/layout/wordmark";
 import useAuthStatus, { showsAccountMenu } from "@/lib/auth/use-auth-status";
@@ -13,7 +12,7 @@ interface IAppTopBarProps {
 	onSearch: (() => void) | undefined;
 }
 
-/** Phones only: from lg the logo, category and account live in the left rail. It slides away while scrolling down. */
+/** Phones only: from lg the logo and account live in the left rail. It slides away while scrolling down. */
 export default function AppTopBar({ onSearch }: IAppTopBarProps) {
 	const hidden = useHideOnScroll();
 	const t = useTranslations("common");
@@ -40,11 +39,9 @@ export default function AppTopBar({ onSearch }: IAppTopBarProps) {
 
 				<div className="flex items-center gap-1">
 					{onSearch && <SearchButton onClick={onSearch} />}
-					{!accountMenu && <SettingsLink />}
+					{!accountMenu && <PreferenceLink />}
 
-					<LevelChip />
-
-					<AccountMenu withLanguages withSupport />
+					<AccountMenu />
 				</div>
 			</div>
 		</header>
