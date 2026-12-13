@@ -44,8 +44,11 @@ const canonicalSearchMiddleware = createMiddleware().server(
 );
 
 // Start adds this check by itself only while src/start.ts defines no middleware, so it is listed here to keep it.
+// /api/sign-out also needs it: a cross-site form post would otherwise clear the session cookies, which SameSite does not prevent.
 const csrfMiddleware = createCsrfMiddleware({
-	filter: (ctx) => ctx.handlerType === "serverFn",
+	filter: (ctx) =>
+		ctx.handlerType === "serverFn" ||
+		new URL(ctx.request.url).pathname === "/api/sign-out",
 });
 
 // Sentry goes first so it sees every error; headers follow so they also reach the 403 that the CSRF check returns.

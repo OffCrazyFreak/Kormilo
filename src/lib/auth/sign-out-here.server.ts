@@ -6,6 +6,31 @@ import { getAuth } from "@/lib/auth/auth";
 
 const bodySchema = z.object({ endpoint: z.url().max(2048).nullable() });
 
+type Auth = NonNullable<ReturnType<typeof getAuth>>;
+
+// Best effort: a failed lookup or delete must not keep the learner signed in, and the push service reports the address gone at the next send.
+async function forgetPushRow(auth: Auth, request: Request, endpoint: string) {
+	try {
+		const session = await auth.api.getSession({
+			headers: request.headers,
+			query: { disableCookieCache: true },
+		});
+
+		if (session) {
+			await getDb()
+				.delete(pushSubscription)
+				.where(
+					and(
+						eq(pushSubscription.endpoint, endpoint),
+						eq(pushSubscription.userId, session.user.id),
+					),
+				);
+		}
+	} catch {
+		// Skipped on purpose, see above.
+	}
+}
+
 /** Deletes this browser's push address and ends the session in one request, in that order, so a closing tab cannot leave one without the other. */
 export async function handleSignOutHere(request: Request): Promise<Response> {
 	const auth = getAuth();
@@ -22,23 +47,7 @@ export async function handleSignOutHere(request: Request): Promise<Response> {
 	const { endpoint } = body.data;
 
 	if (endpoint) {
-		const session = await auth.api.getSession({
-			headers: request.headers,
-			query: { disableCookieCache: true },
-		});
-
-		if (session) {
-			// Best effort: the push service reports the address gone at the next send, and a failure here must not keep the learner signed in.
-			await getDb()
-				.delete(pushSubscription)
-				.where(
-					and(
-						eq(pushSubscription.endpoint, endpoint),
-						eq(pushSubscription.userId, session.user.id),
-					),
-				)
-				.catch(() => undefined);
-		}
+		await forgetPushRow(auth, request, endpoint);
 	}
 
 	// The response carries the Set-Cookie headers that clear the session cookies.

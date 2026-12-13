@@ -1,5 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
+import { getGlobalBroadcastChannel } from "better-auth/client";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
 import { authClient } from "@/lib/auth/auth-client";
@@ -112,6 +113,12 @@ export default function useSignOut() {
 
 		// The client library learns of the sign-out from its own call, which is not used here, so it is told and asks for the session again.
 		authClient.$store.notify("$sessionSignal");
+		// What authClient.signOut() used to tell the other open tabs, so they flip without waiting for a focus refetch.
+		getGlobalBroadcastChannel().post({
+			event: "session",
+			data: { trigger: "signout" },
+			clientId: Math.random().toString(36).slice(2),
+		});
 
 		await sessionSettledSignedOut();
 		setSigningOut(false);

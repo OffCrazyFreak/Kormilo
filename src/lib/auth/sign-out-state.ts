@@ -20,3 +20,19 @@ export function subscribeSigningOut(listener: () => void): () => void {
 
 	return () => listeners.delete(listener);
 }
+
+/** Resolves at once, or when the running sign-out has finished; a sign-in that started earlier could be undone by the late cookie-clearing answer. */
+export function whenSignOutDone(): Promise<void> {
+	if (!signingOut) {
+		return Promise.resolve();
+	}
+
+	return new Promise((resolve) => {
+		const unsubscribe = subscribeSigningOut(() => {
+			if (!signingOut) {
+				unsubscribe();
+				resolve();
+			}
+		});
+	});
+}
