@@ -3,6 +3,7 @@ import { useTranslations } from "use-intl";
 import {
 	HEADER_CONTROL_SURFACE,
 	HEADER_ICON,
+	HEADER_PILL_HIT_AREA,
 } from "@/components/custom/app-shell/header/header-control";
 import GoogleIcon from "@/components/custom/icons/google-icon";
 import { Button } from "@/components/ui/button";
@@ -13,8 +14,8 @@ import { cn } from "@/lib/utils";
 
 const VARIANT_CLASS = {
 	row: "h-11 w-full gap-2 px-4",
-	pill: "h-11 gap-2 px-4",
-	icon: "size-11 p-0",
+	pill: `h-8 gap-2 px-4 md:h-9 ${HEADER_PILL_HIT_AREA}`,
+	icon: "size-8 p-0",
 } as const;
 
 interface ISignInButtonProps

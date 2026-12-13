@@ -52,7 +52,7 @@ export default function Header({ onSearch }: IHeaderProps) {
 
 	return (
 		<header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/70 backdrop-blur-md [view-transition-name:site-header]">
-			<div className="mx-auto flex h-16 lg:h-20 max-w-6xl items-center gap-4 px-5 md:gap-8 md:px-8">
+			<div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 md:gap-8 md:px-8">
 				<Link
 					to="/"
 					className="flex items-center gap-2"
@@ -69,7 +69,7 @@ export default function Header({ onSearch }: IHeaderProps) {
 						<Link
 							key={n.to}
 							to={n.to}
-							className="group relative flex h-11 items-center text-base font-semibold text-ink data-[status=active]:text-ocean"
+							className="group relative flex h-11 items-center text-[15px] font-semibold text-ink data-[status=active]:text-ocean"
 						>
 							{t(`nav.${n.labelKey}`)}
 							<span className="absolute bottom-1.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-ocean transition-transform duration-300 ease-out group-hover:scale-x-100 group-data-[status=active]:scale-x-100" />
@@ -77,7 +77,7 @@ export default function Header({ onSearch }: IHeaderProps) {
 					))}
 				</nav>
 
-				<div className="ml-auto flex items-center gap-2">
+				<div className="ml-auto flex items-center gap-1.5 md:gap-2">
 					{onSearch && (
 						<>
 							<HeaderSearchField onClick={onSearch} />
