@@ -23,7 +23,7 @@ export default function PillarsSection({ reduce }: IPillarsSectionProps) {
 						<motion.div
 							key={p.id}
 							id={p.id}
-							className="scroll-mt-20"
+							className="scroll-mt-24"
 							{...reveal(reduce)}
 						>
 							<GlassPanel className="h-full">

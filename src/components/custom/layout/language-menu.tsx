@@ -1,8 +1,9 @@
 import { Languages } from "lucide-react";
 import { useTranslations } from "use-intl";
-import HeaderCircle, {
-	HEADER_CIRCLE_TAP_AREA,
-} from "@/components/custom/app-shell/header/header-circle";
+import {
+	HEADER_CIRCLE,
+	HEADER_ICON,
+} from "@/components/custom/app-shell/header/header-control";
 import LanguageMenuContent from "@/components/custom/layout/language-menu-content";
 import {
 	DropdownMenu,
@@ -20,11 +21,9 @@ export default function LanguageMenu() {
 		<DropdownMenu>
 			<DropdownMenuTrigger
 				aria-label={t("changeCurrent", { language: LOCALE_NAMES[locale] })}
-				className={HEADER_CIRCLE_TAP_AREA}
+				className={HEADER_CIRCLE}
 			>
-				<HeaderCircle>
-					<Languages aria-hidden="true" className="size-4" />
-				</HeaderCircle>
+				<Languages aria-hidden="true" className={HEADER_ICON} />
 			</DropdownMenuTrigger>
 
 			<LanguageMenuContent />
