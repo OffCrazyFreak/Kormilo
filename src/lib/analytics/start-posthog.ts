@@ -46,6 +46,7 @@ export async function startPostHog() {
 				".ph-no-deadclick",
 				".ph-no-capture",
 				'[data-slot="slider"]',
+				".cursor-grab",
 				'[style*="cursor: grab"]',
 			],
 		},
