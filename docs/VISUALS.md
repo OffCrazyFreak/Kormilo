@@ -16,6 +16,7 @@ Depth is the page background, then one surface, then at most one tint-only inset
 - A tint-only inset or callout inside a surface is allowed: a muted background with no border, ring or shadow, a smaller radius than its parent (`rounded-xl` inside the `VisualFrame`), one level only, and nothing boxed inside it except controls. Where a tinted box would hold another box, the innermost becomes plain text, optionally with a coloured rule on its left (the advice line in the Adriatic wind card, the drowning note in first aid).
 - Rows divided by hairlines (`border-t border-ink/12`, `divide-y`) are always fine.
 - A sheet or dialog restarts the count, one overlay at a time.
+- `pnpm check` warns about the first rule with `scripts/check-nested-surfaces.mjs`; what it can and cannot see is in [DEVELOPMENT.md](./DEVELOPMENT.md#nested-surface-check).
 - `VisualFrame` is the one surface around a figure. Inside a `FlatSurface` (`src/components/custom/surface/flat-surface.ts`), as in a lesson check block or a review item, it drops its border, shadow and padding, and the question feedback keeps only its green or red left rule.
 
 ## Conventions
