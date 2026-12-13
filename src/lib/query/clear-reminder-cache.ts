@@ -23,3 +23,14 @@ export function removeReminderQueries(queryClient: QueryClient): void {
 		queryClient.removeQueries({ queryKey });
 	}
 }
+
+/** The signed-in learner changed (for example in another tab), so what is cached belongs to someone else: empty it and let a mounted card load the new learner's. */
+export async function resetReminderQueries(
+	queryClient: QueryClient,
+): Promise<void> {
+	await Promise.all(
+		REMINDER_QUERY_KEYS.map((queryKey) =>
+			queryClient.resetQueries({ queryKey }),
+		),
+	);
+}

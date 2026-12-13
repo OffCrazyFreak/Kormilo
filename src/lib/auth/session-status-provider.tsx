@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect, useSyncExternalStore } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { type ReactNode, useEffect, useRef, useSyncExternalStore } from "react";
 import { authClient } from "@/lib/auth/auth-client";
 import {
 	AuthStatusContext,
@@ -7,6 +8,7 @@ import {
 import { isSigningOut, subscribeSigningOut } from "@/lib/auth/sign-out-state";
 import useViewerHint from "@/lib/auth/use-viewer-hint";
 import { clearViewerHint, saveViewerHint } from "@/lib/auth/viewer-hint";
+import { resetReminderQueries } from "@/lib/query/clear-reminder-cache";
 
 const RETRY_DELAYS_MS = [2_000, 6_000, 15_000];
 
@@ -24,6 +26,21 @@ function useViewerState(): ViewerState {
 		() => false,
 	);
 	const user = signingOut ? undefined : session.data?.user;
+	const queryClient = useQueryClient();
+	const sessionUserId = session.data?.user?.id ?? null;
+	const previousUserId = useRef<string | null>(null);
+
+	// Another tab can sign in as someone else; the reminder settings cached for the previous learner must not show for the new one.
+	useEffect(() => {
+		if (
+			previousUserId.current !== null &&
+			previousUserId.current !== sessionUserId
+		) {
+			void resetReminderQueries(queryClient);
+		}
+
+		previousUserId.current = sessionUserId;
+	}, [sessionUserId, queryClient]);
 	const signedInName = user?.name;
 	const signedInImage = user?.image ?? null;
 	// A failed probe says nothing about sign-out, so only a clean answer may clear the remembered viewer.
