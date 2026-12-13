@@ -104,7 +104,7 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 							onClick={() => onOpenChange(false)}
 							onKeyDown={keepEnterFromResults}
 							aria-label={tCommon("close")}
-							className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60"
+							className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60"
 						>
 							<XIcon className="size-5" aria-hidden="true" />
 						</button>

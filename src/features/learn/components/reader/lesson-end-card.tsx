@@ -24,7 +24,7 @@ interface ILessonEndCardProps {
 }
 
 const FORWARD_LINK_CLASS =
-	"mt-4 flex items-center gap-3 rounded-2xl bg-white/10 p-4 text-white outline-none hover:bg-white/15 hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#00aef3]";
+	"mt-4 flex items-center gap-3 rounded-2xl bg-white/10 p-4 text-white outline-hidden hover:bg-white/15 hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#00aef3]";
 
 export default function LessonEndCard({
 	lesson,

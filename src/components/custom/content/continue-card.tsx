@@ -23,7 +23,7 @@ export default function ContinueCard({
 		<Link
 			to="/ucenje/$area/$lesson"
 			params={{ area: lesson.area, lesson: lesson.slug }}
-			className="group relative block overflow-hidden rounded-[1rem] bg-brand dark:ring-1 dark:ring-white/15 p-4 text-[#eaf3ff] outline-none hover:text-[#eaf3ff] focus-visible:ring-[3px] focus-visible:ring-ring"
+			className="group relative block overflow-hidden rounded-[1rem] bg-brand dark:ring-1 dark:ring-white/15 p-4 text-[#eaf3ff] outline-hidden hover:text-[#eaf3ff] focus-visible:ring-[3px] focus-visible:ring-ring"
 		>
 			<span
 				aria-hidden="true"

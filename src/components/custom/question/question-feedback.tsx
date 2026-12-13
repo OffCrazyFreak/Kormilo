@@ -37,7 +37,7 @@ export default function QuestionFeedback({
 			ref={panelRef}
 			tabIndex={-1}
 			className={cn(
-				"motion-rise-in border-l-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60",
+				"motion-rise-in border-l-4 outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60",
 				flat ? "py-1 pl-4" : "rounded-2xl bg-card p-4",
 				correct === null
 					? "border-border"
