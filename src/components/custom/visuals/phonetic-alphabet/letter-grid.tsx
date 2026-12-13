@@ -74,7 +74,7 @@ function SymbolButtons({
 						})}
 						onClick={() => onSelect(word)}
 						className={cn(
-							"min-h-11 w-full rounded-xl border px-2 py-1 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+							"min-h-11 w-full rounded-xl border px-2 py-1 text-left outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 							word.symbol === selected.symbol
 								? "border-ink bg-brand text-white"
 								: "border-ink/10 bg-paper hover:border-[#00aef3]",

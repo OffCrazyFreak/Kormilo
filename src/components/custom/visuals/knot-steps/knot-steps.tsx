@@ -55,7 +55,7 @@ export default function KnotSteps({
 						aria-pressed={id === selected}
 						onClick={() => setSelected(id)}
 						className={cn(
-							"rounded-2xl border p-2 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+							"rounded-2xl border p-2 text-left outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 							id === selected
 								? "border-ink ring-2 ring-ink/20"
 								: "border-ink/12 hover:border-[#00aef3]",

@@ -86,7 +86,7 @@ export default function CallOrder({
 								type="button"
 								onClick={() => pick(step.id)}
 								className={cn(
-									"min-h-11 rounded-2xl border px-3 text-[0.88rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+									"min-h-11 rounded-2xl border px-3 text-[0.88rem] outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 									wrong === step.id
 										? "border-[#e0322b] bg-[#e0322b]/10"
 										: "border-ink/15 bg-paper hover:border-[#00aef3]",
@@ -109,7 +109,7 @@ export default function CallOrder({
 						<button
 							type="button"
 							onClick={() => setPicked([])}
-							className="min-h-11 rounded-full border border-ink/20 px-4 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+							className="min-h-11 rounded-full border border-ink/20 px-4 text-[0.85rem] outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 						>
 							{t("order.repeat")}
 						</button>

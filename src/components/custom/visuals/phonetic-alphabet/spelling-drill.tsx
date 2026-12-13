@@ -106,7 +106,7 @@ export default function SpellingDrill({ words }: ISpellingDrillProps) {
 									type="button"
 									onClick={() => answer(choice)}
 									className={cn(
-										"min-h-11 rounded-2xl border px-4 text-[0.92rem] font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+										"min-h-11 rounded-2xl border px-4 text-[0.92rem] font-medium outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 										wrong === choice
 											? "border-[#e0322b] bg-[#e0322b]/10"
 											: "border-ink/15 bg-paper hover:border-[#00aef3]",
@@ -129,7 +129,7 @@ export default function SpellingDrill({ words }: ISpellingDrillProps) {
 						<button
 							type="button"
 							onClick={nextWord}
-							className="inline-flex min-h-11 items-center rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+							className="inline-flex min-h-11 items-center rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-hidden hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 						>
 							{words.length > 1 ? t("drill.nextIsland") : t("drill.repeat")}
 						</button>

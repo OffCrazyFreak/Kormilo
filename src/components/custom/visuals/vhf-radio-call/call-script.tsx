@@ -48,7 +48,7 @@ export default function CallScript({ call }: ICallScriptProps) {
 			</div>
 
 			<StatusBox as="details">
-				<summary className="min-h-11 cursor-pointer rounded-lg py-2.5 text-[0.88rem] leading-6 font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60">
+				<summary className="min-h-11 cursor-pointer rounded-lg py-2.5 text-[0.88rem] leading-6 font-semibold outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60">
 					{t("script.yourDetails")}
 				</summary>
 				<div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -115,7 +115,7 @@ export default function CallScript({ call }: ICallScriptProps) {
 					<button
 						type="button"
 						onClick={() => setShown(shown + 1)}
-						className="min-h-11 rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+						className="min-h-11 rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-hidden hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
 						{t("script.nextStep")}
 					</button>

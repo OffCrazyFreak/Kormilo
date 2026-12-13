@@ -185,7 +185,7 @@ export default function RadioFace({
 					onKeyUp={() => onChange({ ...state, transmitting: false })}
 					aria-label={t("talkKey")}
 					className={cn(
-						"inline-flex size-12 items-center justify-center rounded-full bg-[#3a4253] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+						"inline-flex size-12 items-center justify-center rounded-full bg-[#3a4253] outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 						highlight === "ptt" && "ring-2 ring-[#ffb43c]",
 						state.transmitting && "bg-[#e0322b]",
 					)}

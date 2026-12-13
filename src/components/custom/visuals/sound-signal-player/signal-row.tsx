@@ -40,7 +40,7 @@ export default function SignalRow({
 					named: label ? "yes" : "no",
 					label: label ?? "",
 				})}
-				className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+				className="inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-brand text-white outline-hidden hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 			>
 				{playing ? (
 					<Square className="size-4" aria-hidden />

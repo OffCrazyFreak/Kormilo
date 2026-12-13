@@ -63,7 +63,7 @@ export default function ControlsTour() {
 								] ?? "volume",
 							)
 						}
-						className="min-h-11 rounded-full border border-ink/20 px-4 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+						className="min-h-11 rounded-full border border-ink/20 px-4 text-[0.85rem] outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
 						{t("tour.previous")}
 					</button>
@@ -74,7 +74,7 @@ export default function ControlsTour() {
 								CONTROL_IDS[(index + 1) % CONTROL_IDS.length] ?? "volume",
 							)
 						}
-						className="min-h-11 rounded-full bg-brand px-4 text-[0.85rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+						className="min-h-11 rounded-full bg-brand px-4 text-[0.85rem] font-semibold text-white outline-hidden hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
 						{t("tour.next")}
 					</button>
