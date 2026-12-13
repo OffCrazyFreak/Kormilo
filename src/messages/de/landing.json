@@ -113,7 +113,8 @@
 		"title": "Alles ist kostenlos. Für immer.",
 		"description": "Die ganze App funktioniert ohne Registrierung. Mit der Anmeldung über Google speicherst du Fortschritt und schwache Themen auf allen Geräten, mit einem Klick und ohne Passwort.",
 		"noAds": "keine Werbung und keine Zahlungen",
-		"footnote": "Die Beträge sind ungefähre Werte und können sich ändern, besonders wenn die angekündigten neuen Regeln kommen. Zuletzt geprüft: {date}",
+		"footnote": "Der Betrag für die Prüfung B steht auf dem Formular des Ministeriums; der Betrag für die Prüfung A und der Kurspreis stammen von Webseiten von Schulen, lass sie dir also beim Hafenkapitanat bestätigen. Die Beträge können sich ändern, besonders wenn die angekündigten neuen Regeln kommen. Zuletzt geprüft: {date}",
+		"exact": "{amount} EUR",
 		"approximate": "ca. {amount} EUR",
 		"approximateRange": "ca. {from} bis {to} EUR",
 		"costs": {

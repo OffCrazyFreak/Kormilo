@@ -113,7 +113,8 @@
 		"title": "Tutto è gratis. Per sempre.",
 		"description": "L'intera app funziona senza registrazione. Accedendo con Google conservi progressi e argomenti deboli su tutti i dispositivi, con un clic e senza password.",
 		"noAds": "senza pubblicità e senza pagamenti",
-		"footnote": "Gli importi sono indicativi e possono cambiare, soprattutto quando arriveranno le nuove regole annunciate. Ultima verifica: {date}",
+		"footnote": "L'importo dell'esame B è quello del modulo del Ministero; l'importo dell'esame A e il prezzo del corso vengono dai siti delle scuole, quindi fattelo confermare dalla capitaneria di porto. Gli importi possono cambiare, soprattutto quando arriveranno le nuove regole annunciate. Ultima verifica: {date}",
+		"exact": "{amount} EUR",
 		"approximate": "circa {amount} EUR",
 		"approximateRange": "da circa {from} a {to} EUR",
 		"costs": {

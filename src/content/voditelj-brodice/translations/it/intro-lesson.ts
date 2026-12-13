@@ -23,7 +23,7 @@ const lesson: ILesson = {
 			columns: ["", "Categoria A", "Categoria B"],
 			rows: [
 				["Esame", "1 materia: nozioni di base di navigazione", "5 materie"],
-				["Tassa d'esame", "ca. 23 EUR", "ca. 58 EUR"],
+				["Tassa d'esame", "ca. 23 EUR", "58,40 EUR"],
 				["Corso", "non obbligatorio", "non obbligatorio"],
 				["Validità", "non stabilita", "non stabilita"],
 			],
@@ -38,7 +38,7 @@ const lesson: ILesson = {
 			type: "warning",
 			level: "common",
 			markdown:
-				"**I prezzi sono indicativi:** esame A ca. 23 EUR, esame B ca. 58 EUR, corso di preparazione (se lo vuoi) da 150 a 350 EUR circa. Gli importi possono cambiare, soprattutto quando arriveranno le nuove regole annunciate.\n\nNon pagare a caso: **il numero di riferimento del pagamento (poziv na broj) cambia da ufficio a ufficio**, e importo e dati per il pagamento te li comunica l'ufficio insieme alla data.",
+				"**Controlla gli importi:** la tassa per l'esame B è di 58,40 EUR (l'importo del modulo del Ministero). Per l'esame A indichiamo ca. 23 EUR, ma lo troviamo solo sui siti delle scuole, quindi fattelo confermare dalla capitaneria di porto. Il corso è privato e non obbligatorio; le scuole chiedono da 100 a 350 EUR circa, a seconda della scuola. Gli importi possono cambiare, soprattutto quando arriveranno le nuove regole annunciate.\n\nNon pagare a caso: **il numero di riferimento del pagamento (poziv na broj) cambia da ufficio a ufficio**, e importo e dati per il pagamento te li comunica l'ufficio insieme alla data.",
 		},
 		{
 			type: "text",
@@ -75,7 +75,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"**Com'è fatto l'esame?** L'esame è **orale**, davanti a una **commissione di tre persone**. Per la A sostieni una materia (nozioni di base di navigazione), per la B cinque: navigazione marittima; motori; marineria, normativa e meteorologia; manovre, sicurezza e primo soccorso; radiotelefonia. Spesso ricevi un breve compito sulla carta (rotta, distanza, posizione) e fai un nodo. Non c'è nessuna prova in barca.\n\nPer ogni materia ricevi la valutazione «superata» o «non superata», e l'esame è superato solo quando lo sono tutte le materie. Non esiste un elenco ufficiale di domande né un numero stabilito: chi ha fatto l'esame racconta da sei o sette fino a una trentina di domande, e l'esame dura, attese comprese, da una quindicina di minuti a un'ora. La commissione apprezza quando spieghi una situazione con parole tue. Se non lo superi, ti iscrivi a una nuova data e di regola paghi di nuovo la tassa. Sostenere l'esame in una lingua straniera dipende dall'ufficio e dalla data, quindi mettiti d'accordo in anticipo.\n\n*Ultima verifica: 23/11/2026.*",
+				"**Com'è fatto l'esame?** L'esame è **orale**, davanti a una **commissione di tre persone**. Per la A sostieni una materia (nozioni di base di navigazione), per la B cinque: navigazione marittima; motori; marineria, normativa e meteorologia; manovre, sicurezza e primo soccorso; radiotelefonia. Spesso ricevi un breve compito sulla carta (rotta, distanza, posizione) e fai un nodo. Non c'è nessuna prova in barca.\n\nPer ogni materia ricevi la valutazione «superata» o «non superata», e l'esame è superato solo quando lo sono tutte le materie. Non esiste un elenco ufficiale di domande né un numero stabilito: chi ha fatto l'esame racconta da sei o sette fino a una trentina di domande, e l'esame dura, attese comprese, da una quindicina di minuti a un'ora. La commissione apprezza quando spieghi una situazione con parole tue. Se non lo superi, ti iscrivi a una nuova data e di regola paghi di nuovo la tassa. Sostenere l'esame in una lingua straniera dipende dall'ufficio e dalla data, quindi mettiti d'accordo in anticipo.\n\n*Ultima verifica: 23/11/2026. Tasse verificate il 13/12/2026. La tassa per la B è quella del modulo del Ministero; la tassa per la A e il prezzo del corso vengono dai siti delle scuole e non sono dati ufficiali.*",
 		},
 		{ type: "check", level: "common", questionId: "propisi-038" },
 		{ type: "check", level: "common", questionId: "propisi-039" },
@@ -85,7 +85,7 @@ const lesson: ILesson = {
 		"Il corso non è obbligatorio per la A e la B.",
 		"Iscrizione: il Ministero a Zagreb o una capitaneria di porto.",
 		"Documenti: domanda, copia della carta d'identità, due fotografie, ricevuta del pagamento e, se ce l'hai, copia della patente di guida.",
-		"Tassa ca. 23 EUR (A) e ca. 58 EUR (B); il numero di riferimento del pagamento è quello del modulo dell'ufficio.",
+		"Tassa ca. 23 EUR (A) e 58,40 EUR (B); il numero di riferimento del pagamento è quello del modulo dell'ufficio.",
 		"L'esame è orale, davanti a una commissione di tre persone.",
 	],
 	source: "original",

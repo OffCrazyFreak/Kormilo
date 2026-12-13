@@ -55,7 +55,7 @@
 				"detail": "Molba, preslika osobne, dvije fotografije 3 x 3,5 cm i preslika vozačke, ako je imaš."
 			},
 			"fee": {
-				"title": "Uplati pristojbu",
+				"title": "Uplati naknadu",
 				"detail": "Podaci za uplatu ovise o uredu u kojem polažeš."
 			},
 			"exam": {
@@ -113,7 +113,8 @@
 		"title": "Sve je besplatno. Zauvijek.",
 		"description": "Cijela aplikacija radi bez registracije. Prijavom Googleom čuvaš napredak i slabe teme na svim uređajima, jednim klikom i bez lozinke.",
 		"noAds": "bez oglasa i bez plaćanja",
-		"footnote": "Iznosi su okvirni i mogu se promijeniti, posebno kad stignu najavljena nova pravila. Zadnje provjereno {date}",
+		"footnote": "Iznos za ispit B je s obrasca Ministarstva; iznos za ispit A i cijena tečaja su sa stranica škola, pa ih potvrdi u lučkoj kapetaniji. Iznosi se mogu promijeniti, posebno kad stignu najavljena nova pravila. Zadnje provjereno {date}",
+		"exact": "{amount} EUR",
 		"approximate": "cca {amount} EUR",
 		"approximateRange": "cca {from} do {to} EUR",
 		"costs": {
