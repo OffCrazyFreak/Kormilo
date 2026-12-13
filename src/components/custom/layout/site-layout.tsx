@@ -43,7 +43,10 @@ export default function SiteLayout() {
 			<AppUpdatePrompt />
 			{search.isOpen && (
 				<Suspense fallback={null}>
-					<SiteSearchHost onOpenChange={search.setIsOpen} />
+					<SiteSearchHost
+						onOpenChange={search.setIsOpen}
+						isLanding={isLanding}
+					/>
 				</Suspense>
 			)}
 			<Toaster position={search.isOpen ? "bottom-center" : "top-center"} />

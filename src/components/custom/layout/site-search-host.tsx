@@ -7,10 +7,15 @@ import useAppLocale from "@/lib/i18n/use-app-locale";
 
 interface ISiteSearchHostProps {
 	onOpenChange: (open: boolean) => void;
+	/** The landing keeps its light palette in every theme, so its box does too. */
+	isLanding: boolean;
 }
 
 /** The search box on a site page, which has no course in memory (only the app screens preload it): the box opens once the course has loaded. */
-export default function SiteSearchHost({ onOpenChange }: ISiteSearchHostProps) {
+export default function SiteSearchHost({
+	onOpenChange,
+	isLanding,
+}: ISiteSearchHostProps) {
 	const locale = useAppLocale();
 	const { data: course, isError } = useQuery({
 		queryKey: ["course", locale],
@@ -30,7 +35,10 @@ export default function SiteSearchHost({ onOpenChange }: ISiteSearchHostProps) {
 
 	return (
 		<CourseProvider course={course}>
-			<SearchHost onOpenChange={onOpenChange} />
+			<SearchHost
+				onOpenChange={onOpenChange}
+				className={isLanding ? "force-light" : undefined}
+			/>
 		</CourseProvider>
 	);
 }
