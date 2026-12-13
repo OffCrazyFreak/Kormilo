@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 import SwitchRow from "@/components/custom/form/switch-row";
 import ReminderNotice from "@/features/account/components/reminder-notice";
@@ -29,7 +30,22 @@ export default function ReminderPanel({
 	);
 
 	if (blocker) {
-		return <ReminderNotice text={t(blocker)} />;
+		return (
+			<ReminderNotice
+				text={t.rich(blocker, {
+					// Only the iPhone message has a link: the install row of Postavke explains adding to the Home Screen.
+					link: (chunks) => (
+						<Link
+							to="/postavke"
+							hash="aplikacija"
+							className="font-medium text-ocean underline underline-offset-2 dark:text-[#4cc2ff]"
+						>
+							{chunks}
+						</Link>
+					),
+				})}
+			/>
+		);
 	}
 
 	return (

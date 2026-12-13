@@ -7,7 +7,7 @@
 		"timeZone": "L'ora vale nel tuo fuso orario: {zone}.",
 		"on": "Il promemoria arriva ogni giorno alle {time}.",
 		"unsupported": "Questo browser non supporta le notifiche.",
-		"needsInstall": "Su iPhone e iPad le notifiche arrivano solo in un'app aggiunta alla schermata Home.",
+		"needsInstall": "Su iPhone e iPad le notifiche arrivano solo in un'app aggiunta alla schermata Home. <link>Vedi come nelle Impostazioni.</link>",
 		"denied": "Le notifiche sono bloccate per questo sito. Attivale nelle impostazioni del browser e riprova.",
 		"unavailable": "I promemoria al momento non sono disponibili.",
 		"passed": "L'esame è segnato come superato, quindi i promemoria non arrivano più. Complimenti!",
