@@ -100,19 +100,21 @@ export default function CheckBlock({
 
 			{revealed ? (
 				<Button
+					size="primary"
 					type="button"
 					variant="outline"
 					onClick={() => setAnswer({ selected: [], revealed: false })}
-					className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold sm:w-auto sm:px-8"
+					className="text-[1rem] mt-4 w-full sm:w-auto sm:px-8"
 				>
 					{t("check.again")}
 				</Button>
 			) : (
 				<Button
+					size="primary"
 					type="button"
 					onClick={handleCheck}
 					disabled={selected.length === 0}
-					className="mt-4 h-12 w-full rounded-full text-[1rem] font-semibold sm:w-auto sm:px-8"
+					className="text-[1rem] mt-4 w-full sm:w-auto sm:px-8"
 				>
 					{t("check.submit")}
 				</Button>

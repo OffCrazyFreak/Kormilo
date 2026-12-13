@@ -16,7 +16,7 @@ export default function SamplePracticeCta({ total }: ISamplePracticeCtaProps) {
 				{total === undefined ? t("titleAll") : t("title", { total })}
 			</h2>
 			<p className="mt-2 text-[0.98rem] text-ink/80">{t("body")}</p>
-			<Button asChild className="mt-4 min-h-11 rounded-full px-6">
+			<Button asChild className="mt-4 px-6 font-medium">
 				<Link to="/vjezba">{t("button")}</Link>
 			</Button>
 		</section>

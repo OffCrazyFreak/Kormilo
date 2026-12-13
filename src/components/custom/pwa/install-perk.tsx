@@ -49,6 +49,7 @@ export default function InstallPerk() {
 	return (
 		<>
 			<Button
+				size="compact"
 				type="button"
 				variant="ghost"
 				className="h-auto w-full justify-start gap-4 p-0 text-left whitespace-normal"

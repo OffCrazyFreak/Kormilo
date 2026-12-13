@@ -79,9 +79,10 @@ export default function LessonEndCard({
 
 			<div className="mt-3 flex flex-col gap-2 sm:flex-row">
 				<Button
+					size="primary"
 					asChild
 					variant="secondary"
-					className="h-12 rounded-full text-[0.95rem] font-semibold dark:border dark:border-[#4cc2ff]/40 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90"
+					className="text-[0.95rem] dark:border dark:border-[#4cc2ff]/40 dark:bg-primary dark:text-primary-foreground dark:hover:bg-primary/90"
 				>
 					<Link
 						to="/vjezba/serija"
@@ -99,9 +100,10 @@ export default function LessonEndCard({
 
 				{cheatSheetArea && (
 					<Button
+						size="primary"
 						asChild
 						variant="ghost"
-						className="h-12 rounded-full text-[0.95rem] font-semibold text-[#eaf3ff] hover:bg-white/10 hover:text-white"
+						className="text-[0.95rem] text-[#eaf3ff] hover:bg-white/10 hover:text-white"
 					>
 						<Link
 							to="/ucenje/$area"
@@ -116,10 +118,11 @@ export default function LessonEndCard({
 
 				{done && (
 					<Button
+						size="primary"
 						type="button"
 						variant="ghost"
 						onClick={onUnread}
-						className="h-12 rounded-full text-[0.95rem] font-semibold text-[#eaf3ff] hover:bg-white/10 hover:text-white"
+						className="text-[0.95rem] text-[#eaf3ff] hover:bg-white/10 hover:text-white"
 					>
 						<RotateCcw className="size-4" aria-hidden="true" />
 						{t("endCard.markUnread")}

@@ -42,14 +42,15 @@ export default function LeaveSetSheet({
 
 				<div className="mt-4 flex flex-col gap-2 sm:flex-row-reverse">
 					<SheetClose asChild>
-						<Button className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1">
+						<Button size="primary" className="text-[1rem] sm:flex-1">
 							{t("leaveSheet.stay")}
 						</Button>
 					</SheetClose>
 					<Button
+						size="primary"
 						asChild
 						variant="outline"
-						className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
+						className="text-[1rem] sm:flex-1"
 					>
 						<Link
 							to="/vjezba"

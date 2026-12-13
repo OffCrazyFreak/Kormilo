@@ -50,9 +50,10 @@ export default function LoginSheet({
 
 					<SheetClose asChild>
 						<Button
+							size="primary"
 							type="button"
 							variant="ghost"
-							className="mt-2 h-12 w-full rounded-full text-[1rem] font-semibold"
+							className="text-[1rem] mt-2 w-full"
 						>
 							{t("notNow")}
 						</Button>

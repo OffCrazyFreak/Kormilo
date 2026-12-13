@@ -30,6 +30,7 @@ export default function LandingCtas({ onDark, centered }: ILandingCtasProps) {
 			)}
 		>
 			<Button
+				size="compact"
 				asChild
 				className="h-auto rounded-full bg-[#002c78] px-7 py-3.5 text-[0.98rem] font-semibold text-white shadow-[0_10px_30px_rgba(0,44,120,0.28)] transition-transform hover:-translate-y-0.5 hover:bg-[#002c78]"
 			>

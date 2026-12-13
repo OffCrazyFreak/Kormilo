@@ -41,9 +41,10 @@ export default function PracticeFocusSection({
 			<FocusSubject readiness={readiness} questionTotals={questionTotals} />
 
 			<Button
+				size="primary"
 				asChild
 				variant="outline"
-				className="mt-3 h-12 w-full rounded-full font-semibold sm:w-auto sm:px-8"
+				className="mt-3 w-full sm:w-auto sm:px-8"
 			>
 				<Link {...subjectPracticeLink(readiness.weakest?.id)}>
 					{t(buttonKey(readiness.weakest))}

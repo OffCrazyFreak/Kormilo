@@ -89,7 +89,8 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 				</div>
 
 				<Button
-					className="h-12 w-full rounded-full text-[0.95rem] font-semibold"
+					size="primary"
+					className="w-full text-[0.95rem]"
 					onClick={handleInstall}
 				>
 					<Plus aria-hidden="true" className="size-4" />
