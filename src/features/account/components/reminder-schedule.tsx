@@ -9,7 +9,7 @@ interface IReminderScheduleProps {
 	onTimeChange: (timeOfDay: string) => Promise<void>;
 }
 
-/** What the learner can adjust while the reminder is on: this browser's subscription and the time. */
+/** What the learner can adjust while the reminder is on: the time and this browser's subscription. */
 export default function ReminderSchedule({
 	settings,
 	subscribing,
@@ -18,6 +18,14 @@ export default function ReminderSchedule({
 }: IReminderScheduleProps) {
 	return (
 		<>
+			<ReminderTimeField
+				timeOfDay={settings.timeOfDay}
+				timeZone={settings.timeZone}
+				disabled={subscribing}
+				onChange={onTimeChange}
+			/>
+
+			{/* Last, because it appears once the service worker answers and must not push the time field down. */}
 			{settings.available && (
 				<ReminderHereNotice
 					registeredEndpoints={settings.registeredEndpoints}
@@ -25,13 +33,6 @@ export default function ReminderSchedule({
 					onEnableHere={onEnableHere}
 				/>
 			)}
-
-			<ReminderTimeField
-				timeOfDay={settings.timeOfDay}
-				timeZone={settings.timeZone}
-				disabled={subscribing}
-				onChange={onTimeChange}
-			/>
 		</>
 	);
 }
