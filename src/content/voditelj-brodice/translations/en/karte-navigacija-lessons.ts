@@ -81,14 +81,13 @@ const lessons: ILesson[] = [
 					["Šk", "shells"],
 					["Kor", "corals"],
 					["T", "grass"],
-					["Hr", "rocky islet"],
 				],
 			},
 			{
 				type: "source-note",
 				level: "common",
 				markdown:
-					"Exactly where the blue colour stops depends on the chart: most often it is the 10 m depth contour, on some charts 20 m. So always read the depth numbers, not just the colour.\n\nThe seabed letters are Croatian. On international charts P means pebbles, and sand is S. Hr is a rocky islet, a rock that sticks out, not a type of seabed.",
+					"Exactly where the blue colour stops depends on the chart: most often it is the 10 m depth contour, on some charts 20 m. So always read the depth numbers, not just the colour.\n\nThe seabed letters are Croatian. On international charts P means pebbles, and sand is S.",
 			},
 			{
 				type: "warning",
@@ -113,7 +112,7 @@ const lessons: ILesson[] = [
 			"Charts are published by the HHI in Split, Mercator projection.",
 			"1:200 000 means 1 mm on the chart = 200 m in reality.",
 			"Blue shallow, white deeper, dotted circle with a small cross dangerous underwater rock.",
-			"M mud, P sand, Š gravel, K stones, Šk shells, Hr rocky islet.",
+			"M mud, P sand, Š gravel, K stones, Šk shells.",
 			"An uncorrected chart is not for navigation (corrections from the OZP).",
 		],
 		source: "original",

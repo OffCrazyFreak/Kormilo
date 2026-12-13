@@ -9,7 +9,7 @@ import type { IAttempt } from "@/lib/progress/progress-schema";
 // Owner-approved thresholds (UX research section 7): a margin above the 75 percent mock pass rule, tuned once real data exists.
 export const READY_ACCURACY = 0.85;
 
-const READY_COVERAGE = 0.8;
+export const READY_COVERAGE = 0.8;
 
 const ON_TRACK_ACCURACY = 0.7;
 
@@ -35,7 +35,7 @@ export interface ISubjectReadiness {
 
 export interface IReadiness {
 	subjects: ISubjectReadiness[];
-	/** The weakest measured subject; the pass rule is per subject, so it is the overall answer. Null while no subject has enough answers. */
+	/** The subject to work on next: the weakest measured one, or the first unmeasured one (course order) while a strong result is held back by it. Null while no subject has enough answers. */
 	weakest: ISubjectReadiness | null;
 	overall: ReadinessLabel;
 }
@@ -92,7 +92,7 @@ export function readiness(
 	});
 
 	// A subject without enough answers says nothing yet, so it must not hide a measured subject that is failing.
-	const weakest = perSubject
+	const weakestMeasured = perSubject
 		.filter((subject) => subject.label !== "premalo-podataka")
 		.reduce<ISubjectReadiness | null>(
 			(current, subject) =>
@@ -100,9 +100,22 @@ export function readiness(
 			null,
 		);
 
+	const unmeasured = perSubject.find(
+		(subject) => subject.label === "premalo-podataka",
+	);
+
+	// The exam covers every subject, so "spreman" is held at "na-dobrom-putu" while one has too few answers, and that subject is the one to work on.
+	if (weakestMeasured?.label === "spreman" && unmeasured) {
+		return {
+			subjects: perSubject,
+			weakest: unmeasured,
+			overall: "na-dobrom-putu",
+		};
+	}
+
 	return {
 		subjects: perSubject,
-		weakest,
-		overall: weakest?.label ?? "premalo-podataka",
+		weakest: weakestMeasured,
+		overall: weakestMeasured?.label ?? "premalo-podataka",
 	};
 }

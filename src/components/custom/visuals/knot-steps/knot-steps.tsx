@@ -55,17 +55,13 @@ export default function KnotSteps({
 						aria-pressed={id === selected}
 						onClick={() => setSelected(id)}
 						className={cn(
-							"rounded-2xl border p-2 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+							"rounded-2xl border p-2 text-left focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 							id === selected
 								? "border-ink ring-2 ring-ink/20"
 								: "border-ink/12 hover:border-[#00aef3]",
 						)}
 					>
-						<KnotDrawing
-							knot={id}
-							step={KNOTS[id].steps.length - 1}
-							label={t(`names.${id}`)}
-						/>
+						<KnotDrawing knot={id} step={KNOTS[id].steps.length - 1} />
 						<span className="mt-1 block font-serif text-[1rem]">
 							{t(`names.${id}`)}
 						</span>

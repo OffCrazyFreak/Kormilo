@@ -1,23 +1,9 @@
 {
-	"title": "Account",
-	"identity": {
-		"label": "Account collegato",
-		"description": "L'accesso avviene tramite Google. I tuoi progressi vengono salvati nel tuo account e li vedi su ogni dispositivo da cui accedi."
-	},
-	"signOut": {
-		"title": "Disconnessione",
-		"description": "I tuoi progressi restano nell'account e in questo browser.",
-		"button": "Esci"
-	},
-	"preparation": {
-		"title": "Preparazione",
-		"description": "Categoria, data dell'esame, patente di guida e ufficio vengono salvati nel tuo account."
-	},
 	"reminders": {
-		"title": "Promemoria di studio",
-		"description": "Ogni giorno ti mandiamo una notifica per tornare a studiare, finché non superi l'esame. Puoi cambiare l'ora o spegnerla quando vuoi.",
 		"switchLabel": "Promemoria giornaliero",
 		"timeLabel": "Ora del promemoria",
+		"hoursLabel": "Ore",
+		"minutesLabel": "Minuti",
 		"timeZone": "L'ora vale nel tuo fuso orario: {zone}.",
 		"on": "Il promemoria arriva ogni giorno alle {time}.",
 		"unsupported": "Questo browser non supporta le notifiche.",
@@ -42,7 +28,7 @@
 		"description": "L'eliminazione rimuove il collegamento con Google e i tuoi dati personali. Cosa cancelliamo esattamente è scritto nella <link>informativa sulla privacy</link>."
 	},
 	"deleteDialog": {
-		"trigger": "Elimina account",
+		"trigger": "Elimina",
 		"title": "Eliminare l'account?",
 		"whatGoes": "Eliminiamo il collegamento con Google (ID dell'account e chiavi di accesso), tutte le tue sessioni sugli altri dispositivi, la categoria e la data dell'esame. Nome, e-mail e immagine li sostituiamo con dati anonimi. Non si può annullare.",
 		"whatStays": "Risposte, lezioni ed esami restano nel database senza alcun legame con te, come statistica su quali domande sono difficili.",

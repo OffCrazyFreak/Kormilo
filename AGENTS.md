@@ -108,7 +108,7 @@ Add a rule here only for a mistake agents repeat, cannot learn from the code, an
 
 ### Replies
 
-- Write the finished reply (what changed and why, what is left, what waits on me - I am still learning, so the explanation and understanding is the point.)
+- Write the finished reply (what changed and why, what is left - I am still learning, so the explanation and understanding is the point.)
 - Before a question card, send that reply through your message tool (`send_to_user` in T3), or earlier text may be hidden.
 - Reply in plain words, in at most 25 lines unless I ask for the full version. Say what each technical term, nickname or issue number means where you first use it; on a card, say how it works today and what changes for a user.
 - Answer a question in a few sentences, never a bare verdict.
@@ -143,9 +143,10 @@ Add a rule here only for a mistake agents repeat, cannot learn from the code, an
 
 ### Question cards
 
-- Use the question card for what blocks the next step and only I can settle (product behaviour or look, scope, cost, a destructive or irreversible step, input only I have), for anything under Ask first, and where another rule here says to ask me; never leave such a question only as text in chat. Decide everything else, small reversible calls included, and name it in the reply; a change to behaviour, scope, cost or look always goes to me.
-- Look up what you can, finish independent work, then ask once; ask nothing settled, routine or "what next".
-- When nothing blocks, end with the plain reply; when I ask for a question round, ask everything.
+- Before you finish, ask me everything you need from me in question cards, one precise question per item, never as text: decisions, manual steps, unfixed problems and suggestions.
+- While working, stop to ask only when you are blocked or a rule here says to ask first.
+- Decide small, reversible things yourself and never ask what is settled or what you can look up; a change to behaviour, scope, cost or look always goes to me.
+- When an option adds work beyond my request, state its rough size.
 - In an unattended run, do not ask; state the open question in the final message.
 
 - Make every question readable alone: what you found, the items by name and what each option does, never "above".
@@ -165,7 +166,7 @@ Add a rule here only for a mistake agents repeat, cannot learn from the code, an
 
 ## Scope and end of task
 
-- At the end, name extras (features, tests, files, refactors or small improvements) with a one-line recommendation each, and list out-of-task findings once, with file:line and one sentence each.
+- At the end, bring extras (features, tests, files, refactors or small improvements) and out-of-task findings to me in question cards, each with a recommendation, and findings with file:line.
 - When I call work a test or throwaway, build the least that runs it, do one review round, and write other findings down.
 - Prefer the better long-term solution over a quick fix; when it needs a bigger change, propose it with the `big-change` skill in a card and build nothing until I approve.
 - Propose one too when the requested change would copy a pattern you judge wrong, or when a bigger change would remove a cause seen three or more times or make the requested change easy.
@@ -254,8 +255,7 @@ Notes:
 ### Review
 
 - Give every PR one Sonnet `reviewer` before opening it.
-- Run the CodeRabbit CLI locally on every change of 5,000+ changed lines, or on auth, security, personal data or migrations, alongside the Sonnet reviewer.
-- For a release into `main`, run one Sonnet high `reviewer` per app area plus the CodeRabbit CLI one folder at a time with `--dir`, wait for all of them, and report any part left unreviewed.
+- For a release into `main`, run one Sonnet high `reviewer` per app area, wait for all of them, and report any part left unreviewed.
 
 ### Merging
 
@@ -267,7 +267,7 @@ Notes:
 
 ### Models
 
-- Run the orchestrator and `coder` on Opus medium, `reviewer` and `researcher` on Sonnet high, and `search` on Sonnet medium.
+- Run the orchestrator on Opus medium; every delegated agent runs on Sonnet or Haiku, never Opus: `coder`, `reviewer` and `researcher` on Sonnet high (pass `model: sonnet`, since the `coder` type defaults to Opus), `search` on Sonnet medium, and light read-only audits on Haiku.
 - In Codex, use the default model at medium effort for every role.
 - Keep Fast Mode off for every agent.
 

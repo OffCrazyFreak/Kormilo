@@ -1,12 +1,13 @@
 {
 	"title": "Progress",
-	"subtitle": "Category {level}. Readiness, accuracy, study days and badges.",
-	"empty": "Everything you solve collects here. Start with the <link>lesson How to get a licence</link> or answer a few questions in practice.",
 	"loading": "Loading your progress",
 	"readiness": {
 		"title": "Exam readiness",
 		"weakest": "Weakest: <accent>{subject}</accent>",
-		"practiseWeakest": "Practise the weakest"
+		"startHere": "Start here: <accent>{subject}</accent>",
+		"practiseWeakest": "Practise the weakest",
+		"practiseFirst": "Practise this first",
+		"note": "The percentage is your accuracy on questions you have already seen. The more you cover, the more reliable the estimate."
 	},
 	"stats": {
 		"title": "Coverage and accuracy",
@@ -23,10 +24,11 @@
 		"passedTitle": "Exam passed",
 		"thisWeek": "{count} of the last 7 days",
 		"run": "{count, plural, one {{count} day} other {{count} days}} in a row.",
-		"total": "{count, plural, one {{count} day} other {{count} days}} in total. A day counts with 5 questions or one lesson.",
+		"total": "{count, plural, one {{count} day} other {{count} days}} in total.",
 		"congratulations": "Congratulations! The exam is marked as passed on {date}. We no longer count study days, and the lessons and practice stay available for revision.",
-		"passedSwitch": "Exam passed",
-		"passedSwitchHint": "Stops the study day tracking."
+		"rule": "A day counts with 5 questions or one lesson.",
+		"dayDone": "{day}: study day",
+		"dayMissed": "{day}: no study"
 	},
 	"exams": {
 		"title": "Mock exams",
@@ -43,15 +45,21 @@
 	"badgeSection": {
 		"title": "Badges",
 		"count": "{count} of {total}",
-		"description": "Each badge means something you know or something you achieved."
+		"description": "Each badge means something you know or something you achieved.",
+		"earned": "Earned",
+		"next": "Next up",
+		"all": "All badges ({count})"
 	},
 	"badgeMedal": {
 		"earnedOn": "Earned {date}",
-		"notEarned": "Not earned yet"
+		"notEarned": "Not earned yet",
+		"count": "{current} of {goal}",
+		"percent": "{current}% of {goal}%"
 	},
-	"celebration": {
-		"heading": "{count, plural, =1 {New badge} one {# new badge} other {# new badges}}",
-		"dismiss": "Close the badge notice"
+	"toast": {
+		"single": "New badge: {name}",
+		"several": "{count, plural, one {# new badge} other {# new badges}}",
+		"view": "View"
 	},
 	"badges": {
 		"uvod-gotov": {
@@ -64,11 +72,11 @@
 		},
 		"sto-pitanja": {
 			"title": "One hundred answers",
-			"description": "You have answered 100 questions."
+			"description": "You have answered 100 different questions."
 		},
 		"serija-20": {
 			"title": "Streak of 20",
-			"description": "You have 20 correct first answers in a row."
+			"description": "In one practice set you got 20 different questions right in a row, each on the first try."
 		},
 		"tjedan-ucenja": {
 			"title": "You study regularly",
@@ -76,7 +84,7 @@
 		},
 		"svi-predmeti-80": {
 			"title": "80% in every subject",
-			"description": "You have at least 80% correct in every exam subject."
+			"description": "In every exam subject you have answered at least 15 different questions and have 80% correct."
 		},
 		"prvi-polozen-ispit": {
 			"title": "First mock exam passed",
@@ -85,6 +93,40 @@
 		"sve-lekcije": {
 			"title": "All lessons",
 			"description": "All lessons for your category are done."
+		},
+		"prvi-put-tocno": {
+			"title": "First try",
+			"description": "You got 25 questions right on the first try."
+		},
+		"ispravljene-greske": {
+			"title": "Mistakes fixed",
+			"description": "20 questions you once got wrong are now right."
+		},
+		"kutija-3": {
+			"title": "Well rehearsed",
+			"description": "30 questions or cards were answered right again after a break of at least two days."
+		},
+		"gotovo-bez-greske": {
+			"title": "Almost no mistakes",
+			"description": "A mock exam is passed with at least 90% correct."
+		},
+		"dva-polozena-ispita": {
+			"title": "Two exams passed",
+			"description": "Two mock exams are passed."
+		},
+		"ispit-polozen": {
+			"title": "Real exam passed",
+			"description": "The real exam is marked as passed."
+		},
+		"subjectMaster": {
+			"title": "{subject} mastered",
+			"description": "In {subject} you have at least 85% of your last 20 answers right, with at least 15 different questions answered."
 		}
+	},
+	"emptyVerdict": "Here you see how you are doing as soon as you solve your first questions.",
+	"start": {
+		"title": "Start with ten questions",
+		"text": "After them we work out your readiness by subject and show what to practise.",
+		"cta": "Answer the first 10 questions"
 	}
 }

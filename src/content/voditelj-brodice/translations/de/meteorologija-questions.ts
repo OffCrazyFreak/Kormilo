@@ -310,8 +310,7 @@ const questions: IQuestion[] = [
 		lesson: "bura-i-jugo",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Woran erkennst du, dass die Bora (bura) kommt? (Markiere alle richtigen Antworten.)",
+		prompt: "Woran erkennst du, dass die Bora (bura) kommt?",
 		options: [
 			{
 				id: "a",

@@ -103,7 +103,8 @@ export const pillars: Pillar[] = [
 /** Readiness and light gamification. */
 export const readiness = {
 	sampleValue: 78,
-	badges: ["introDone", "firstMockExam", "allAreas"],
+	// The names of real badges, written the same as on the progress page.
+	badges: ["uvod-gotov", "prvi-polozen-ispit", "sve-lekcije"],
 } as const;
 
 export const faqs = ["languages", "dates", "duration", "free"] as const;

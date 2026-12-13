@@ -31,7 +31,7 @@ export default function DirectionPicker({
 							aria-pressed={selected}
 							onClick={() => onChange(direction)}
 							className={cn(
-								"min-h-11 rounded-full border text-[0.9rem] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+								"min-h-11 rounded-full border text-[0.9rem] font-semibold focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 								selected
 									? "border-ink bg-brand text-white"
 									: "border-ink/15 bg-paper text-ink hover:border-[#00aef3] hover:bg-tint",

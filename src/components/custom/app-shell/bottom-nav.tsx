@@ -20,7 +20,7 @@ export default function BottomNav() {
 					<li key={to}>
 						<Link
 							to={to}
-							className="group relative flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl text-[0.72rem] font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 data-[status=active]:font-semibold data-[status=active]:text-foreground"
+							className="group relative flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl text-[0.72rem] font-medium text-muted-foreground focus-visible:outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 data-[status=active]:font-semibold data-[status=active]:text-foreground"
 						>
 							{to !== CENTER && (
 								<span
@@ -34,10 +34,12 @@ export default function BottomNav() {
 									<Icon className="size-5" aria-hidden="true" />
 								</span>
 							) : (
-								<Icon
-									className="size-5 group-data-[status=active]:text-primary"
-									aria-hidden="true"
-								/>
+								<span className="grid size-10 place-items-center">
+									<Icon
+										className="size-5 group-data-[status=active]:text-primary"
+										aria-hidden="true"
+									/>
+								</span>
 							)}
 							{t(labelKey)}
 						</Link>

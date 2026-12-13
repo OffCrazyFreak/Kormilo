@@ -115,8 +115,7 @@ const questions: IQuestion[] = [
 		lesson: "oprema-brodice",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Što moraju imati na sebi osobe koje se voze na skuteru? Označi sve točne.",
+		prompt: "Što moraju imati na sebi osobe koje se voze na skuteru?",
 		options: [
 			{ id: "a", text: "Prsluk za spašavanje", correct: true },
 			{ id: "b", text: "Sigurnosnu kacigu", correct: true },
@@ -290,7 +289,7 @@ const questions: IQuestion[] = [
 		lesson: "signali-pogibelji",
 		level: "common",
 		type: "multi",
-		prompt: "Koji su od ovih signala signali pogibelji? Označi sve točne.",
+		prompt: "Koji su od ovih signala signali pogibelji?",
 		options: [
 			{ id: "a", text: "Crvena ručna buktinja", correct: true },
 			{ id: "b", text: "Neprekidno trubljenje sirenom", correct: true },
@@ -390,8 +389,7 @@ const questions: IQuestion[] = [
 		lesson: "sar-sluzba",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Kako na moru možeš pozvati službu traganja i spašavanja? Označi sve točne.",
+		prompt: "Kako na moru možeš pozvati službu traganja i spašavanja?",
 		options: [
 			{ id: "a", text: "Telefonom na 195", correct: true },
 			{ id: "b", text: "Telefonom na 112", correct: true },
@@ -525,7 +523,7 @@ const questions: IQuestion[] = [
 		lesson: "prodor-nasukavanje-sudar",
 		level: "B",
 		type: "multi",
-		prompt: "Brodica se nasukala. Što prvo utvrđuješ? Označi sve točne.",
+		prompt: "Brodica se nasukala. Što prvo utvrđuješ?",
 		options: [
 			{ id: "a", text: "Kakvo je dno", correct: true },
 			{ id: "b", text: "Prodire li voda u brodicu", correct: true },
@@ -755,8 +753,7 @@ const questions: IQuestion[] = [
 		lesson: "prva-pomoc-postupci",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Što radiš s pothlađenom osobom koja je pri svijesti? Označi sve točne.",
+		prompt: "Što radiš s pothlađenom osobom koja je pri svijesti?",
 		options: [
 			{
 				id: "a",

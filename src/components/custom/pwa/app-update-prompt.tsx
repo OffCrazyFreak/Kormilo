@@ -18,6 +18,8 @@ export default function AppUpdatePrompt() {
 
 		toast(t("message"), {
 			id: APP_UPDATE_TOAST_ID,
+			// The top right list sits below the header, and shares it with the language suggestion.
+			position: "top-right",
 			duration: Number.POSITIVE_INFINITY,
 			closeButton: true,
 			action: { label: t("action"), onClick: () => void applyUpdate() },

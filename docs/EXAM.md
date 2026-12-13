@@ -17,4 +17,6 @@ The real exam is oral and has no official question count, so the mock exam is th
 
 The exam lives in the local progress store (see [PROGRESS.md](./PROGRESS.md)). Finishing records each answered question as an attempt with mode `exam` and the session id, so readiness and coverage include exam answers. An unanswered question scores as wrong and is not recorded as an attempt (`scoreExam`). Exam answers do not move Leitner boxes.
 
+The hint on the start page ("Preporučeno kad ti točnost u vježbi prijeđe 80 %") compares with practice answers only (`mode: "practice"`); readiness, by contrast, counts practice and exam answers.
+
 A stored session matches `exam_session` and `question_attempt.exam_session_id` in the database. While signed in, finished exams sync to the account with their answers and grades, so the result and the review open on another device; a running exam and its flags stay on the device ([SYNC.md](./SYNC.md)).

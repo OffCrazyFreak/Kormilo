@@ -129,7 +129,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Che cosa devono indossare le persone che viaggiano su una moto d'acqua (skuter)? Seleziona tutte le risposte corrette.",
+			"Che cosa devono indossare le persone che viaggiano su una moto d'acqua (skuter)?",
 		options: [
 			{ id: "a", text: "Giubbotto di salvataggio", correct: true },
 			{ id: "b", text: "Casco di sicurezza", correct: true },
@@ -320,8 +320,7 @@ const questions: IQuestion[] = [
 		lesson: "signali-pogibelji",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Quali di questi sono segnali di soccorso? Seleziona tutte le risposte corrette.",
+		prompt: "Quali di questi sono segnali di soccorso?",
 		options: [
 			{ id: "a", text: "Fuoco a mano rosso", correct: true },
 			{ id: "b", text: "Suono continuo con la sirena", correct: true },
@@ -422,8 +421,7 @@ const questions: IQuestion[] = [
 		lesson: "sar-sluzba",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Come puoi chiamare in mare il servizio di ricerca e soccorso? Seleziona tutte le risposte corrette.",
+		prompt: "Come puoi chiamare in mare il servizio di ricerca e soccorso?",
 		options: [
 			{ id: "a", text: "Per telefono al 195", correct: true },
 			{ id: "b", text: "Per telefono al 112", correct: true },
@@ -576,8 +574,7 @@ const questions: IQuestion[] = [
 		lesson: "prodor-nasukavanje-sudar",
 		level: "B",
 		type: "multi",
-		prompt:
-			"La barca si è incagliata. Che cosa accerti per prima cosa? Seleziona tutte le risposte corrette.",
+		prompt: "La barca si è incagliata. Che cosa accerti per prima cosa?",
 		options: [
 			{ id: "a", text: "Com'è il fondo", correct: true },
 			{ id: "b", text: "Se entra acqua nella barca", correct: true },
@@ -856,8 +853,7 @@ const questions: IQuestion[] = [
 		lesson: "prva-pomoc-postupci",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Che cosa fai con una persona in ipotermia che è cosciente? Seleziona tutte le risposte corrette.",
+		prompt: "Che cosa fai con una persona in ipotermia che è cosciente?",
 		options: [
 			{
 				id: "a",

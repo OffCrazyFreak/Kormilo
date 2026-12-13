@@ -584,7 +584,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"For boats the following applies: the Ordinance on Boats (Pravilnik o brodicama, NN 13/20, 4.1.15 to 4.1.18) bans discharging oil, sanitary waste water and rubbish into the sea at any distance. MARPOL Annex V (the Mediterranean Sea is a special area) allows only comminuted food waste at 12 NM or further.",
+					"For boats the following applies: the Ordinance on Boats (Pravilnik o brodicama, NN 13/20, 4.1.15, 4.1.16 and 4.1.18) bans discharging oil, sanitary waste water and rubbish into the sea at any distance. MARPOL Annex V (the Mediterranean Sea is a special area) allows only comminuted food waste at 12 NM or further.",
 			},
 			{ type: "check", level: "B", questionId: "motoristika-033" },
 			{ type: "check", level: "B", questionId: "motoristika-035" },

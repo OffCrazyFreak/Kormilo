@@ -1,10 +1,5 @@
 import { and, desc, eq, notInArray, sql } from "drizzle-orm";
-import {
-	pushSubscription,
-	studyReminder,
-	user,
-	userProfile,
-} from "@/db/schema";
+import { pushSubscription, studyReminder, user } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import {
 	dueReminderDay,
@@ -15,12 +10,13 @@ import {
 	DEFAULT_TIME_ZONE,
 	type SaveReminderInput,
 } from "@/features/account/utils/reminder-schema";
+import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/locales";
 
 interface IStoredReminder {
 	enabled: boolean;
 	timeOfDay: string;
 	timeZone: string;
-	passed: boolean;
+	locale: Locale;
 }
 
 /** The push addresses saved for the learner. */
@@ -36,7 +32,7 @@ export async function readEndpoints(
 	return rows.map((row) => row.endpoint);
 }
 
-/** The saved settings, or the defaults for a learner who never opened the card; the passed flag comes from the profile. */
+/** The saved settings, or the defaults for a learner who never opened the card. */
 export async function readReminder(
 	db: AppDatabase,
 	userId: string,
@@ -46,11 +42,10 @@ export async function readReminder(
 			enabled: sql<number>`coalesce(${studyReminder.enabled}, 0)`,
 			timeOfDay: sql<string>`coalesce(${studyReminder.timeOfDay}, ${DEFAULT_REMINDER_TIME})`,
 			timeZone: sql<string>`coalesce(${studyReminder.timeZone}, ${DEFAULT_TIME_ZONE})`,
-			passedAt: userProfile.passedAt,
+			locale: sql<string>`coalesce(${studyReminder.locale}, ${DEFAULT_LOCALE})`,
 		})
 		.from(user)
 		.leftJoin(studyReminder, eq(studyReminder.userId, user.id))
-		.leftJoin(userProfile, eq(userProfile.userId, user.id))
 		.where(eq(user.id, userId))
 		.limit(1);
 
@@ -62,8 +57,20 @@ export async function readReminder(
 		enabled: Boolean(row.enabled),
 		timeOfDay: row.timeOfDay,
 		timeZone: row.timeZone,
-		passed: Boolean(row.passedAt),
+		locale: LOCALES.find((locale) => locale === row.locale) ?? DEFAULT_LOCALE,
 	};
+}
+
+/** Follows the learner's language, which they may change after saving the reminder; it only touches an existing row, so it never switches a reminder on. */
+export async function saveReminderLocale(
+	db: AppDatabase,
+	userId: string,
+	locale: Locale,
+): Promise<void> {
+	await db
+		.update(studyReminder)
+		.set({ locale })
+		.where(eq(studyReminder.userId, userId));
 }
 
 // A learner never keeps more browsers than this; the oldest go first.

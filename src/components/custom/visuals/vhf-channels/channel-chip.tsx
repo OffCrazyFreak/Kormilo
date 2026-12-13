@@ -32,7 +32,7 @@ export default function ChannelChip({
 			aria-label={t("chipLabel", { channel })}
 			onClick={() => onSelect(channel)}
 			className={cn(
-				"min-h-11 min-w-0 rounded-lg border font-mono text-[0.8rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+				"min-h-11 min-w-0 rounded-lg border font-mono text-[0.8rem] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 				KIND_STYLE[channelKind(channel)],
 				selected && "ring-[3px] ring-[#00aef3]",
 			)}

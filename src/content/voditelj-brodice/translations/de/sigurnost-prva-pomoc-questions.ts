@@ -129,7 +129,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Was müssen Personen am Körper tragen, die auf einem Wassermotorrad (skuter) mitfahren? Wähle alle richtigen Antworten aus.",
+			"Was müssen Personen am Körper tragen, die auf einem Wassermotorrad (skuter) mitfahren?",
 		options: [
 			{ id: "a", text: "Eine Rettungsweste", correct: true },
 			{ id: "b", text: "Einen Schutzhelm", correct: true },
@@ -324,8 +324,7 @@ const questions: IQuestion[] = [
 		lesson: "signali-pogibelji",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Welche dieser Signale sind Notsignale? Wähle alle richtigen Antworten aus.",
+		prompt: "Welche dieser Signale sind Notsignale?",
 		options: [
 			{ id: "a", text: "Rote Handfackel", correct: true },
 			{
@@ -430,8 +429,7 @@ const questions: IQuestion[] = [
 		lesson: "sar-sluzba",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Wie kannst du auf See den Such- und Rettungsdienst rufen? Wähle alle richtigen Antworten aus.",
+		prompt: "Wie kannst du auf See den Such- und Rettungsdienst rufen?",
 		options: [
 			{ id: "a", text: "Per Telefon unter 195", correct: true },
 			{ id: "b", text: "Per Telefon unter 112", correct: true },
@@ -588,8 +586,7 @@ const questions: IQuestion[] = [
 		lesson: "prodor-nasukavanje-sudar",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Das Boot ist aufgelaufen. Was stellst du zuerst fest? Wähle alle richtigen Antworten aus.",
+		prompt: "Das Boot ist aufgelaufen. Was stellst du zuerst fest?",
 		options: [
 			{ id: "a", text: "Wie der Grund beschaffen ist", correct: true },
 			{ id: "b", text: "Ob Wasser ins Boot eindringt", correct: true },
@@ -881,7 +878,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Was tust du mit einer unterkühlten Person, die bei Bewusstsein ist? Wähle alle richtigen Antworten aus.",
+			"Was tust du mit einer unterkühlten Person, die bei Bewusstsein ist?",
 		options: [
 			{
 				id: "a",

@@ -104,18 +104,10 @@ const lessons: ILesson[] = [
 					"Secondo la tabella del Regolamento (NN 13/20) le dotazioni non dipendono dalla lunghezza della barca, ma dall'**area di navigazione**.",
 			},
 			{
-				type: "remember",
+				type: "text",
 				level: "B",
-				title:
-					"Consigliato oltre all'obbligatorio (buona pratica, non è una norma)",
-				items: [
-					"Un'ancora di riserva anche in IV e IIIc, dove la norma non la richiede.",
-					"2 remi o un motore ausiliario anche quando hai già un motore.",
-					"Un mezzomarinaio (in croato čaklja).",
-					"Una tanica con carburante di riserva.",
-					"Acqua potabile a sufficienza.",
-					"Casco e fischietto.",
-				],
+				markdown:
+					"**Consigliato oltre all'obbligatorio** (buona pratica, non è una norma)\n\n- Un'ancora di riserva anche in IV e IIIc, dove la norma non la richiede.\n- 2 remi o un motore ausiliario anche quando hai già un motore.\n- Un mezzomarinaio (in croato čaklja).\n- Una tanica con carburante di riserva.\n- Acqua potabile a sufficienza.\n- Casco e fischietto.",
 			},
 			{
 				type: "remember",
@@ -306,7 +298,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**SAR** (Search and Rescue, traganje i spašavanje) è il servizio di ricerca e soccorso in mare. In Croazia è organizzato così:\n\n- **Stato maggiore** (stožer) del servizio con sede a Zagreb (Zagabria);\n- **MRCC Rijeka**, la centrale nazionale che dirige e coordina tutte le operazioni;\n- **centrali secondarie**: otto capitanerie di porto (lučke kapetanije: Pula (Pola), Rijeka (Fiume), Senj (Segna), Zadar (Zara), Šibenik (Sebenico), Split (Spalato), Ploče, Dubrovnik (Ragusa));\n- **unità costiere di osservazione**: sedi distaccate (ispostave) delle capitanerie;\n- **unità** di soccorso: marittime, aeree e terrestri.",
+					"**SAR** (Search and Rescue, traganje i spašavanje) è il servizio di ricerca e soccorso in mare. In Croazia è organizzato così:\n\n- **MRCC Rijeka**, la centrale nazionale che dirige e coordina tutte le operazioni;\n- **centrali secondarie**: otto capitanerie di porto (lučke kapetanije: Pula (Pola), Rijeka (Fiume), Senj (Segna), Zadar (Zara), Šibenik (Sebenico), Split (Spalato), Ploče, Dubrovnik (Ragusa));\n- **unità costiere di osservazione**: sedi distaccate (ispostave) delle capitanerie;\n- **unità** di soccorso: marittime, aeree e terrestri.",
 			},
 			{
 				type: "remember",

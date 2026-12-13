@@ -47,7 +47,7 @@ export default function SignalLadder({
 						}}
 						style={{ borderLeftColor: level.color }}
 						className={cn(
-							"flex min-h-11 w-full items-center justify-between gap-3 rounded-2xl border border-l-8 border-ink/15 bg-paper px-4 py-2 text-left text-ink outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 aria-disabled:cursor-default aria-[disabled=false]:hover:border-r-[#00aef3] aria-[disabled=false]:hover:border-y-[#00aef3]",
+							"flex min-h-11 w-full items-center justify-between gap-3 rounded-2xl border border-l-8 border-ink/15 bg-paper px-4 py-2 text-left text-ink focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 aria-disabled:cursor-default aria-[disabled=false]:hover:border-r-[#00aef3] aria-[disabled=false]:hover:border-y-[#00aef3]",
 							answered && isAnswer && "bg-[#14a05a]/12",
 							answered && isPicked && !isAnswer && "bg-[#e0322b]/10",
 						)}

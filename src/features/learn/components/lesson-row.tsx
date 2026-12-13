@@ -28,7 +28,7 @@ export default function LessonRow({
 			to="/ucenje/$area/$lesson"
 			params={{ area: lesson.area, lesson: lesson.slug }}
 			className={cn(
-				"flex min-h-16 items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 text-foreground outline-none hover:border-ocean/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50",
+				"flex min-h-16 items-center gap-3 rounded-lg px-1 py-3 text-foreground focus-visible:outline-hidden hover:bg-muted/60 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60",
 				exempt && "opacity-60 hover:opacity-100 focus-visible:opacity-100",
 			)}
 		>

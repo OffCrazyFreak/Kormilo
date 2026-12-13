@@ -34,7 +34,7 @@ export default function ResetButton({
 					disabled={disabled}
 					aria-label={text}
 					className={cn(
-						"inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-paper text-ink outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 enabled:hover:border-[#00aef3] disabled:opacity-40",
+						"inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-paper text-ink focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 enabled:hover:border-[#00aef3] disabled:opacity-40",
 						className,
 					)}
 				>

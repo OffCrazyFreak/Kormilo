@@ -2,6 +2,7 @@ import { ChevronDown, ChevronUp, Mic, Sun } from "lucide-react";
 import { useTranslations } from "use-intl";
 import type { ControlId } from "@/components/custom/visuals/vhf-radio-call/radio-controls";
 import RadioKey from "@/components/custom/visuals/vhf-radio-call/radio-key";
+import SquelchSlider from "@/components/custom/visuals/vhf-radio-call/squelch-slider";
 import { cn } from "@/lib/utils";
 
 export interface IRadioState {
@@ -167,20 +168,10 @@ export default function RadioFace({
 					highlight === "squelch" && "ring-2 ring-[#ffb43c]",
 				)}
 			>
-				<label className="flex flex-1 items-center gap-2 text-[0.75rem]">
-					<span>{t("squelchShort")}</span>
-					<input
-						type="range"
-						min={0}
-						max={10}
-						value={state.squelch}
-						onChange={(event) =>
-							set({ squelch: Number(event.target.value) }, "squelch")
-						}
-						className="flex-1 accent-[#ffb43c]"
-						aria-label={t("squelch")}
-					/>
-				</label>
+				<SquelchSlider
+					value={state.squelch}
+					onChange={(squelch) => set({ squelch }, "squelch")}
+				/>
 				<button
 					type="button"
 					onPointerDown={() => set({ transmitting: true }, "ptt")}
@@ -194,7 +185,7 @@ export default function RadioFace({
 					onKeyUp={() => onChange({ ...state, transmitting: false })}
 					aria-label={t("talkKey")}
 					className={cn(
-						"inline-flex size-12 items-center justify-center rounded-full bg-[#3a4253] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+						"inline-flex size-12 items-center justify-center rounded-full bg-[#3a4253] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 						highlight === "ptt" && "ring-2 ring-[#ffb43c]",
 						state.transmitting && "bg-[#e0322b]",
 					)}

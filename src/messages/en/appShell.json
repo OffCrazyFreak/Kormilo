@@ -19,7 +19,7 @@
 		"oralExam": "Oral exam"
 	},
 	"accountMenu": {
-		"account": "Account",
+		"account": "Settings",
 		"signOut": "Sign out",
 		"triggerLabel": "Account: {name}"
 	},
@@ -30,37 +30,31 @@
 	},
 	"categoryName": "Category {level}",
 	"levelChip": {
-		"change": "Level {level}, change",
-		"level": "Level {level}",
-		"choose": "Choose level"
+		"change": "Category {level}, change",
+		"level": "Category {level}"
 	},
 	"levelForm": {
 		"category": "Category",
 		"recommended": "RECOMMENDED",
 		"detail": {
-			"A": "From age 15. Boat up to 7 m and 15 kW, up to 6 NM from the coast.",
-			"B": "From age 16. Boats up to 15 m and yachts up to 18 m, up to 12 NM. Also covers everything in A."
-		},
-		"examDate": "Exam date",
-		"examDateHint": "If you already know it, we count how many days are left.",
-		"passed": "Exam passed",
-		"passedHint": "Ends the countdown to the exam and the tracking of study days."
+			"A": "From age 15. Boat up to 7 m and 15 kW, up to 6 NM from the coast.",
+			"B": "From age 16. Boats up to 15 m and yachts up to 18 m, up to 12 NM. Also covers everything in A."
+		}
 	},
 	"levelSheet": {
-		"title": "Which category are you studying for?",
-		"description": "Lessons, questions and the readiness estimate follow the category you choose. You can change it whenever you like."
+		"title": "Category and exam date",
+		"description": "Lessons, questions and the readiness estimate follow the category you choose. You can change it whenever you like.",
+		"settingsLink": "Theme, language, driving licence and office are in <link>Settings</link>."
 	},
 	"sidebar": {
 		"saveProgress": "Save progress to your account",
-		"chooseCategory": "Choose category",
 		"changeCategory": "Change category",
-		"whichCategory": "Which one are you studying for?",
 		"openSection": "Open: {label}",
-		"closeSection": "Close: {label}"
+		"closeSection": "Close: {label}",
+		"settings": "Settings"
 	},
 	"theme": {
 		"title": "Appearance",
-		"hint": "System follows your device setting.",
 		"light": "Light",
 		"auto": "System",
 		"dark": "Dark"

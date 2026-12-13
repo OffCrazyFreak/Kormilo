@@ -1,11 +1,21 @@
 {
 	"drivingLicence": {
-		"title": "Do you have a driving licence?",
+		"title": "I have a driving licence",
 		"description": "In the B exam it exempts you from first aid, so we leave it out of mock exams and the readiness estimate."
 	},
 	"office": {
-		"label": "Where are you taking the exam?",
+		"label": "Exam office",
 		"hint": "We will show what candidates report from that office.",
 		"unknown": "Not sure yet"
+	},
+	"passed": {
+		"title": "Exam passed",
+		"description": "Ends the countdown to the exam, the tracking of study days and the reminders."
+	},
+	"examDate": {
+		"label": "Exam date",
+		"hint": "If you already know it, we count how many days are left.",
+		"placeholder": "Pick a date",
+		"clear": "Clear the date"
 	}
 }

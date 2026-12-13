@@ -56,6 +56,13 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 	const tCommon = useTranslations("common");
 	const [query, setQuery] = useState("");
 	const [SearchResults] = useState(searchResultsForOpen);
+	// Radix returns focus to a `Dialog.Trigger`, and this dialog has none, so the opener is remembered here.
+	const [opener] = useState(() =>
+		document.activeElement instanceof HTMLElement
+			? document.activeElement
+			: null,
+	);
+	const [openedAt] = useState(() => window.location.href);
 	const listRef = useRef<HTMLDivElement>(null);
 
 	function handleQueryChange(next: string) {
@@ -63,11 +70,21 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 		listRef.current?.scrollTo({ top: 0 });
 	}
 
+	function handleCloseAutoFocus(event: Event) {
+		event.preventDefault();
+
+		// A chosen result has moved on to another page, whose own focus handling must stay.
+		if (window.location.href === openedAt) {
+			opener?.focus();
+		}
+	}
+
 	return (
 		<Dialog open onOpenChange={onOpenChange}>
 			<DialogContent
 				showCloseButton={false}
 				onInteractOutside={keepOpenOnToast}
+				onCloseAutoFocus={handleCloseAutoFocus}
 				className="top-3 translate-y-0 gap-0 overflow-hidden rounded-2xl p-0 sm:top-[12vh] sm:max-w-xl"
 			>
 				<DialogTitle className="sr-only">{t("title")}</DialogTitle>
@@ -87,7 +104,7 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 							onClick={() => onOpenChange(false)}
 							onKeyDown={keepEnterFromResults}
 							aria-label={tCommon("close")}
-							className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground outline-none hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60"
+							className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground focus-visible:outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60"
 						>
 							<XIcon className="size-5" aria-hidden="true" />
 						</button>

@@ -19,7 +19,7 @@
 		"oralExam": "Esame orale"
 	},
 	"accountMenu": {
-		"account": "Account",
+		"account": "Impostazioni",
 		"signOut": "Esci",
 		"triggerLabel": "Account: {name}"
 	},
@@ -30,9 +30,8 @@
 	},
 	"categoryName": "Categoria {level}",
 	"levelChip": {
-		"change": "Livello {level}, cambia",
-		"level": "Livello {level}",
-		"choose": "Scegli il livello"
+		"change": "Categoria {level}, cambia",
+		"level": "Categoria {level}"
 	},
 	"levelForm": {
 		"category": "Categoria",
@@ -40,27 +39,22 @@
 		"detail": {
 			"A": "Da 15 anni. Barca fino a 7 m e 15 kW, fino a 6 NM dalla costa.",
 			"B": "Da 16 anni. Barche fino a 15 m e yacht fino a 18 m, fino a 12 NM. Comprende anche tutto ciò che è in A."
-		},
-		"examDate": "Data dell'esame",
-		"examDateHint": "Se la conosci già, contiamo quanti giorni mancano.",
-		"passed": "Esame superato",
-		"passedHint": "Ferma il conto alla rovescia verso l'esame e il conteggio dei giorni di studio."
+		}
 	},
 	"levelSheet": {
-		"title": "Per quale categoria studi?",
-		"description": "Lezioni, domande e valutazione della preparazione seguono la categoria che scegli. Puoi cambiarla quando vuoi."
+		"title": "Categoria e data dell'esame",
+		"description": "Lezioni, domande e valutazione della preparazione seguono la categoria che scegli. Puoi cambiarla quando vuoi.",
+		"settingsLink": "Tema, lingua, patente e ufficio sono nelle <link>Impostazioni</link>."
 	},
 	"sidebar": {
 		"saveProgress": "Salva i progressi nell'account",
-		"chooseCategory": "Scegli la categoria",
 		"changeCategory": "Cambia categoria",
-		"whichCategory": "Per quale studi?",
 		"openSection": "Apri: {label}",
-		"closeSection": "Chiudi: {label}"
+		"closeSection": "Chiudi: {label}",
+		"settings": "Impostazioni"
 	},
 	"theme": {
 		"title": "Aspetto",
-		"hint": "«Sistema» segue l'impostazione del tuo dispositivo.",
 		"light": "Chiaro",
 		"auto": "Sistema",
 		"dark": "Scuro"

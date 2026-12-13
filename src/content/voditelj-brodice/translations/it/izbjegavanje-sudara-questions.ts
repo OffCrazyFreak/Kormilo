@@ -113,8 +113,7 @@ const questions: IQuestion[] = [
 		lesson: "osmatranje-i-rizik-sudara",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Da che cosa dipende la velocità di sicurezza? (Seleziona tutte le risposte corrette.)",
+		prompt: "Da che cosa dipende la velocità di sicurezza?",
 		options: [
 			{ id: "a", text: "Dalla visibilità", correct: true },
 			{ id: "b", text: "Dalla densità del traffico", correct: true },
@@ -459,7 +458,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "multi",
 		prompt:
-			"L'unità con la precedenza vede che l'altra non lascia libera la rotta. Che cosa è corretto? (Seleziona tutte le risposte corrette.)",
+			"L'unità con la precedenza vede che l'altra non lascia libera la rotta. Che cosa è corretto?",
 		options: [
 			{
 				id: "a",

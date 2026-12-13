@@ -350,8 +350,7 @@ const questions: IQuestion[] = [
 		lesson: "sile-vijak-kormilo",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Which forces do we count as external forces acting on a boat? Select all that are correct.",
+		prompt: "Which forces do we count as external forces acting on a boat?",
 		options: [
 			{ id: "a", text: "Wind", correct: true },
 			{ id: "b", text: "Sea current", correct: true },
@@ -632,7 +631,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"What do you do in the first moments when someone falls into the sea? Select all that are correct.",
+			"What do you do in the first moments when someone falls into the sea?",
 		options: [
 			{
 				id: "a",

@@ -7,10 +7,10 @@ import {
 } from "@/components/custom/app-shell/app-nav-items";
 import { APP_NAV_SECTIONS } from "@/components/custom/app-shell/app-nav-links";
 import SidebarAccount from "@/components/custom/app-shell/sidebar-account";
-import SidebarLanguageButton from "@/components/custom/app-shell/sidebar-language-button";
 import SidebarLevelButton from "@/components/custom/app-shell/sidebar-level-button";
 import SidebarNavItem from "@/components/custom/app-shell/sidebar-nav-item";
 import SidebarSearchButton from "@/components/custom/app-shell/sidebar-search-button";
+import SidebarSettingsButton from "@/components/custom/app-shell/sidebar-settings-button";
 import SidebarSupportButton from "@/components/custom/app-shell/sidebar-support-button";
 import useCurrentNavKey from "@/components/custom/app-shell/use-current-nav-key";
 import BrandMark from "@/components/custom/layout/brand-mark";
@@ -25,7 +25,6 @@ import {
 	SidebarMenu,
 	SidebarTrigger,
 } from "@/components/ui/sidebar";
-import useAuthStatus, { showsAccountMenu } from "@/lib/auth/use-auth-status";
 
 /** The section that holds the current page, if any. */
 function sectionOf(current: string): AppNavPath | null {
@@ -40,12 +39,11 @@ interface IAppSidebarProps {
 	onSearch: (() => void) | undefined;
 }
 
-/** The left sidebar from lg: logo, name and trigger, the five sections, then category, language and account; signed in, the language moves into the account menu. On the icon rail the trigger sits under the logo. */
+/** The left sidebar from lg: logo, name and trigger, the five sections, then Postavke, support, category and account; the language lives in Postavke and, signed in, in the account menu. On the icon rail the trigger sits under the logo. */
 export default function AppSidebar({ onSearch }: IAppSidebarProps) {
 	const contentRef = useRef<HTMLDivElement>(null);
 	const current = useCurrentNavKey();
 	const t = useTranslations("common");
-	const accountMenu = showsAccountMenu(useAuthStatus());
 	const routeSection = sectionOf(current);
 	const [wasInSection, setWasInSection] = useState(routeSection);
 	// Until the learner opens or closes one, the open section is the one the page is in; entering or leaving a section hands it back to the route.
@@ -67,7 +65,7 @@ export default function AppSidebar({ onSearch }: IAppSidebarProps) {
 					<Link
 						to="/"
 						aria-label={t("homeLinkLabel")}
-						className="flex min-w-0 flex-1 items-center gap-2 rounded-lg p-1.5 outline-none focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/60 group-data-[collapsible=icon]:flex-none"
+						className="flex min-w-0 flex-1 items-center gap-2 rounded-lg p-1.5 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/60 group-data-[collapsible=icon]:flex-none"
 					>
 						<span className="hidden group-data-[collapsible=icon]:inline">
 							<BrandMark />
@@ -114,8 +112,8 @@ export default function AppSidebar({ onSearch }: IAppSidebarProps) {
 
 			<SidebarFooter>
 				<SidebarMenu>
+					<SidebarSettingsButton />
 					<SidebarSupportButton />
-					{!accountMenu && <SidebarLanguageButton />}
 					<SidebarLevelButton />
 					<SidebarAccount />
 				</SidebarMenu>

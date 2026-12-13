@@ -6,9 +6,9 @@ Course content is typed data in `src/content/`, so adding a topic needs no new U
 
 - `types.ts`: Biome formatting is switched off for this file in `biome.json`, because it started as a copy of the shared schema.
 - `voditelj-brodice/`: the first course. Each of its ten areas is a folder `areas/<slug>/` with `area.ts`, `lessons.ts` and `questions.ts`. Next to them: `lecture-0.ts` (the common intro lesson, in the `propisi` area), `subjects.ts` (the exam subjects), `areas-index.ts` (area data without lessons or questions, for small pages), `recurring-topics.ts`, `exam-offices.ts`, `localize.ts` (swaps in a translation, see [I18N.md](./I18N.md)) and `index.ts` (builds the whole course).
-- `voditelj-brodice/study-cards*.ts`: the study cards come from the owner's question and answer document. `study-cards.ts` holds pages 1 to 5: the answers come from the document, some corrected since the import, we reworded every prompt, and `correction` says where the old wording is wrong. The other `study-cards-*.ts` files hold the lists on pages 6 to 8: each prompt is the document's own question or one we wrote from its heading, the answers are ours, written from our lessons, with `correction` where the document is out of date. The closing tip of the document (advice on which script to study from) is not in the app, on the owner's decision.
+- `voditelj-brodice/study-cards*.ts`: the study cards follow the topics of the owner's question and answer document, but every answer is ours, written from our lessons and the rules in force. `study-cards.ts` holds pages 1 to 5, where we reworded every prompt; the other `study-cards-*.ts` files hold the lists on pages 6 to 8, where each prompt is the document's own question or one we wrote from its heading. `correction` says where the document and older scripts are out of date. The closing tip of the document (advice on which script to study from) is not in the app, on the owner's decision.
 
-Every lesson, block and question has a `level` (`A`, `B` or `common`), and every lesson and question also has a `source` (`original` or `qa-doc`), so imported material can be found and removed later. A study card has a `source` of `qa-doc` (the answer comes from the document) or `qa-doc-question` (the answer is ours). A card with `reworded: true` has a question we wrote from a topic heading in the document, and every prompt we write must end with a question mark. The learner never sees the source: no screen shows a badge or a note saying where a question or card came from, because the app must hold everything the learner needs.
+Every lesson, block and question has a `level` (`A`, `B` or `common`), and every lesson and question also has a `source` (`original` or `qa-doc`), so imported material can be found and removed later. A study card has a `source` of `qa-doc-question` (the topic comes from the document, the answer is ours). A card with `reworded: true` has a question we wrote from a topic heading in the document, and every prompt we write must end with a question mark. The learner never sees the source: no screen shows a badge or a note saying where a question or card came from, because the app must hold everything the learner needs.
 
 The glossary terms are described in [SEARCH.md](./SEARCH.md).
 
@@ -41,6 +41,10 @@ A full explanation lives in one place. When a second lesson or chapter needs pra
 ## Spelling letters and digits on the radio
 
 Letters and digits are written with the official ITU code words (Charlie, Nadazero, Novenine, ITU Radio Regulations Appendix 14) in every language, because the code is the same everywhere. The lessons and the phonetic-alphabet visual never respell a digit (no "Najn", "Ziro") and show no second copy of the same word; only the letters keep a Croatian pronunciation column. Exam questions write digits by their first half (nada, nove); the lesson says so once and the visual shows it as a labelled hint, so keep question texts as they are.
+
+## Exam facts that older material gets wrong
+
+VHF channels 27 and 28 were withdrawn by WRC-19 (ITU Radio Regulations Appendix 18); the lessons teach channels 1 to 26 and 60 to 88 and say once that older handbooks still list 1 to 28. "Hr" is not a seabed letter (INT 1 puts a hrid under rocks, K 10). The Stožer in Zagreb no longer exists in the SAR service (Uredba NN 28/24, čl. 4 and 13). The Š rule in the radio spelling is our own convention, since the ITU table has only 26 letters.
 
 ## Reading content
 

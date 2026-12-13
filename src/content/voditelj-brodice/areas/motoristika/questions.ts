@@ -138,7 +138,7 @@ const questions: IQuestion[] = [
 		lesson: "vrste-motora-i-taktovi",
 		level: "B",
 		type: "multi",
-		prompt: "Koji dijelovi pripadaju dizelskom motoru? Označi sve točne.",
+		prompt: "Koji dijelovi pripadaju dizelskom motoru?",
 		options: [
 			{ id: "a", text: "Visokotlačna pumpa goriva", correct: true },
 			{ id: "b", text: "Rasprskač", correct: true },
@@ -278,7 +278,7 @@ const questions: IQuestion[] = [
 		lesson: "priprema-upucivanje-i-nadzor",
 		level: "B",
 		type: "multi",
-		prompt: "Što provjeravaš prije paljenja motora? Označi sve točne.",
+		prompt: "Što provjeravaš prije paljenja motora?",
 		options: [
 			{
 				id: "a",
@@ -404,7 +404,7 @@ const questions: IQuestion[] = [
 		lesson: "kvarovi-i-dijagnostika",
 		level: "B",
 		type: "multi",
-		prompt: "Koji znakovi upućuju na kvar motora? Označi sve točne.",
+		prompt: "Koji znakovi upućuju na kvar motora?",
 		options: [
 			{ id: "a", text: "Nagli pad tlaka ulja", correct: true },
 			{ id: "b", text: "Stalan porast temperature", correct: true },
@@ -652,7 +652,7 @@ const questions: IQuestion[] = [
 		lesson: "tocenje-goriva",
 		level: "B",
 		type: "multi",
-		prompt: "Što moraš napraviti prije točenja goriva? Označi sve točne.",
+		prompt: "Što moraš napraviti prije točenja goriva?",
 		options: [
 			{ id: "a", text: "Ugasiti motor", correct: true },
 			{ id: "b", text: "Pripremiti aparat za gašenje", correct: true },

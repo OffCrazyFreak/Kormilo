@@ -9,7 +9,7 @@ const STEPS = ["marks", "lighthouse", "church", "cross"] as const;
 const LAST_STEP = STEPS.length - 1;
 
 const BUTTON =
-	"min-h-11 rounded-full px-4 text-[0.9rem] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60";
+	"min-h-11 rounded-full px-4 text-[0.9rem] font-semibold focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60";
 
 /** Simultaneous bearings: draw one line per object, the position is where they cross. */
 export default function FixMode() {

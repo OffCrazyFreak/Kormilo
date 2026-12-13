@@ -1,7 +1,7 @@
 import { useTranslations } from "use-intl";
 import { SLIDE } from "@/components/custom/visuals/chart-triangles/triangles-geometry";
 import type { ITrianglesStep } from "@/components/custom/visuals/chart-triangles/triangles-steps";
-import CourseSlider from "@/components/custom/visuals/compass-course-calculator/course-slider";
+import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 
@@ -14,7 +14,7 @@ interface ITrianglesStepperProps {
 }
 
 const BUTTON =
-	"min-h-11 rounded-full px-5 text-[0.9rem] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60";
+	"min-h-11 rounded-full px-5 text-[0.9rem] font-semibold focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60";
 
 export default function TrianglesStepper({
 	steps,
@@ -43,7 +43,7 @@ export default function TrianglesStepper({
 			</div>
 
 			{step === 3 && (
-				<CourseSlider
+				<LabelledSlider
 					label={t("slider")}
 					value={share}
 					min={0}

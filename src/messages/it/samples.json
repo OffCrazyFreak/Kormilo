@@ -13,7 +13,6 @@
 	"question": {
 		"number": "Domanda {number}",
 		"multipleCorrect": "Più di una risposta è corretta.",
-		"correct": "Corretta",
 		"explanation": "Spiegazione:"
 	},
 	"cta": {

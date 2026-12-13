@@ -91,20 +91,20 @@ export default function AreaPage({ area }: IAreaPageProps) {
 			</div>
 
 			<h2 className="sr-only">{t("areaPage.lessons")}</h2>
-			<ol className="mt-8 space-y-3">
+			<ol className="mt-8 divide-y divide-border border-y border-border">
 				{lessons.map((lesson, index) => row(lesson, index + 1))}
 			</ol>
 
 			{bOnly.length > 0 && (
-				<details className="group mt-4 rounded-2xl border border-dashed border-ink/25 dark:border-white/20">
-					<summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 text-[0.95rem] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
+				<details className="group mt-4 border-y border-border">
+					<summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-1 text-[0.95rem] font-semibold focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
 						{t("areaPage.bOnlyLessons", { count: bOnly.length })}
 						<ChevronDown
 							className="size-5 text-muted-foreground transition-transform group-open:rotate-180"
 							aria-hidden="true"
 						/>
 					</summary>
-					<ul className="space-y-3 px-3 pb-3">
+					<ul className="divide-y divide-border border-t border-border">
 						{bOnly.map((lesson, index) =>
 							row(lesson, lessons.length + index + 1),
 						)}

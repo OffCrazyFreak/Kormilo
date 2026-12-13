@@ -10,7 +10,7 @@ export default function ReminderForm() {
 	const reminder = useReminderSettings();
 
 	if (reminder.loading) {
-		return <Skeleton className="mt-4 h-20 w-full rounded-2xl" />;
+		return <Skeleton className="my-3 h-14 w-full rounded-xl" />;
 	}
 
 	if (!reminder.settings) {
@@ -22,7 +22,8 @@ export default function ReminderForm() {
 			settings={reminder.settings}
 			saving={reminder.saving}
 			onEnabledChange={(enabled) => void reminder.setEnabled(enabled)}
-			onTimeChange={(timeOfDay) => void reminder.setTimeOfDay(timeOfDay)}
+			onTimeChange={reminder.setTimeOfDay}
+			onTimeCancel={reminder.cancelTimeChange}
 		/>
 	);
 }

@@ -12,6 +12,14 @@ const TOAST_COLORS =
 const FOCUS_RING =
 	"[[data-sonner-toast]:not([data-type=success],[data-type=error],[data-type=info],[data-type=warning])_&]:focus-visible:[box-shadow:0_0_0_2px_var(--normal-bg),0_0_0_4px_var(--normal-text)]!";
 
+// Same two rings on the toast card itself, for a keyboard user who tabs to it.
+const CARD_FOCUS_RING =
+	"[&:not([data-type=success],[data-type=error],[data-type=info],[data-type=warning])]:focus-visible:[box-shadow:0_0_0_2px_var(--normal-bg),0_0_0_4px_var(--normal-text)]!";
+
+// A toast at the top right sits below the 64 px site header and the 56 px phone top bar instead of over their buttons. Sonner sets the font on the list itself, so it has to be overridden there.
+const TOASTER_LIST =
+	"font-sans! data-[y-position=top]:data-[x-position=right]:top-[calc(4.5rem+env(safe-area-inset-top))]!";
+
 // Sonner's own colours (the rich types, the spinner, loading toasts) follow this theme. It is always "light" or "dark", never "system", because Sonner keeps a device listener once it has seen "system".
 function Toaster({ ...props }: ToasterProps) {
 	const theme = useResolvedTheme();
@@ -21,10 +29,11 @@ function Toaster({ ...props }: ToasterProps) {
 			theme={theme}
 			position="top-center"
 			richColors
-			className={`toaster group ${TOAST_COLORS}`}
+			className={`toaster group ${TOAST_COLORS} ${TOASTER_LIST}`}
 			// Every toast except success, error, info and warning, which keep Sonner's own colours because `richColors` is on.
 			toastOptions={{
 				classNames: {
+					toast: CARD_FOCUS_RING,
 					closeButton: `[[data-sonner-toast]:not([data-type=success],[data-type=error],[data-type=info],[data-type=warning])_&]:!border-(--normal-border) [[data-sonner-toast]:not([data-type=success],[data-type=error],[data-type=info],[data-type=warning])_&]:!bg-(--normal-bg) [[data-sonner-toast]:not([data-type=success],[data-type=error],[data-type=info],[data-type=warning])_&]:!text-(--normal-text) [[data-sonner-toast]:not([data-type=success],[data-type=error],[data-type=info],[data-type=warning])_&]:hover:!bg-(--normal-bg) [[data-sonner-toast]:not([data-type=success],[data-type=error],[data-type=info],[data-type=warning])_&]:hover:!text-(--normal-text) ${FOCUS_RING}`,
 					actionButton: FOCUS_RING,
 					description:

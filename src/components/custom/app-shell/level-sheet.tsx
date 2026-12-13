@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useTranslations } from "use-intl";
 import LevelForm from "@/components/custom/app-shell/level-form";
@@ -30,10 +31,13 @@ export default function LevelSheet({ children }: ILevelSheetProps) {
 				className="mx-auto max-h-[90svh] max-w-xl gap-0 overflow-hidden rounded-t-[1.6rem] p-0"
 			>
 				<SheetScrollBody>
-					<SheetTitle className="font-serif text-xl">{t("title")}</SheetTitle>
-					<SheetDescription className="mt-1">
-						{t("description")}
-					</SheetDescription>
+					{/* Leaves room on the right for the close button, so a long title never runs under it. */}
+					<div className="pr-12">
+						<SheetTitle className="font-serif text-xl">{t("title")}</SheetTitle>
+						<SheetDescription className="mt-1">
+							{t("description")}
+						</SheetDescription>
+					</div>
 
 					<LevelForm className="mt-4" />
 
@@ -42,6 +46,21 @@ export default function LevelSheet({ children }: ILevelSheetProps) {
 							{tCommon("done")}
 						</Button>
 					</SheetClose>
+
+					<p className="mt-4 text-center text-[0.85rem] text-muted-foreground">
+						{t.rich("settingsLink", {
+							link: (chunks) => (
+								<SheetClose asChild>
+									<Link
+										to="/postavke"
+										className="font-semibold text-ocean underline underline-offset-2 dark:text-[#4cc2ff]"
+									>
+										{chunks}
+									</Link>
+								</SheetClose>
+							),
+						})}
+					</p>
 				</SheetScrollBody>
 			</SheetContent>
 		</Sheet>

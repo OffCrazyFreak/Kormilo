@@ -1,7 +1,7 @@
 {
 	"explainer": {
 		"title": "Kako računamo?",
-		"text": "Za svaki predmet gledamo tvojih zadnjih 20 prvih odgovora iz vježbe i probnog ispita (pitanja unutar lekcija ne broje) i koliko je pitanja već viđeno. Ocjena je Spremno uz barem 85 % točnih i 80 % viđenih pitanja, a ispit se polaže po predmetima, pa ukupna procjena prati najslabiji."
+		"text": "Za svaki predmet gledamo tvojih zadnjih 20 prvih odgovora iz vježbe i probnog ispita (pitanja unutar lekcija ne broje) i koliko je pitanja već viđeno. Ocjena je Spremno uz barem 85 % točnih i 80 % viđenih pitanja. Ispit se polaže po predmetima, pa ukupna procjena prati najslabiji i postaje Spremno tek kad je svaki predmet izmjeren, s barem {min} odgovora."
 	},
 	"label": {
 		"premalo-podataka": "Premalo podataka",
@@ -11,5 +11,17 @@
 	},
 	"accuracy": "{percent} %",
 	"target": "Cilj za Spremno",
-	"weakest": "Najslabije."
+	"weakest": "Najslabije.",
+	"startHere": "Najprije ovo.",
+	"seen": "Viđeno {seen} od {total} pitanja · {percent} %",
+	"needMore": "Za Spremno treba ti još {count, plural, one {# različito pitanje} few {# različita pitanja} other {# različitih pitanja}}.",
+	"verdict": {
+		"ready": "Spremno si u svim predmetima.",
+		"gaps": "{count, plural, one {Još # predmet do Spremno} few {Još # predmeta do Spremno} other {Još # predmeta do Spremno}}. Najslabije: {subject}.",
+		"startHere": "Predmet {subject}: još nemamo dovoljno odgovora. Kreni od tog predmeta.",
+		"single": "Za Spremno trebaš barem {accuracy} % točnih odgovora i {coverage} % viđenih pitanja.",
+		"measuring": "Riješi još pitanja pa ti pokazujemo spremnost po predmetima."
+	},
+	"practiseCue": "Vježbaj 10 pitanja iz predmeta:",
+	"answersOf": "{answered} od {min} odgovora"
 }

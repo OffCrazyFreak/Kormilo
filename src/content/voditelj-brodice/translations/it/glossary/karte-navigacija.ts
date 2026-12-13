@@ -119,8 +119,7 @@ const terms: IGlossaryTerm[] = [
 		id: "hrid",
 		area: "karte-navigacija",
 		term: "scoglio",
-		definition:
-			"Roccia che sporge dal mare. Sulle carte croate è indicata con Hr, ma non è un tipo di fondo.",
+		definition: "Roccia che sporge dal mare. Non è un tipo di fondo.",
 		lesson: "pomorska-karta",
 	},
 	{

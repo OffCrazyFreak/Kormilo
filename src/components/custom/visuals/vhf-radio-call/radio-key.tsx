@@ -25,7 +25,7 @@ export default function RadioKey({
 			aria-pressed={pressed}
 			onClick={onClick}
 			className={cn(
-				"flex h-11 items-center justify-center rounded-xl bg-[#3a4253] font-mono text-[0.8rem] font-bold outline-none hover:brightness-110 focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+				"flex h-11 items-center justify-center rounded-xl bg-[#3a4253] font-mono text-[0.8rem] font-bold focus-visible:outline-hidden hover:brightness-110 focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 				pressed && "bg-[#0a63b0]",
 				active && "ring-2 ring-[#ffb43c]",
 				className,

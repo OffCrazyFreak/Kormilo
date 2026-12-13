@@ -91,13 +91,12 @@ const questions: IQuestion[] = [
 		lesson: "pomorska-karta",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Koje oznake vrste dna na karti upućuju na dobro dno za sidrenje? Odaberi sve točne.",
+		prompt: "Koje oznake vrste dna na karti upućuju na dobro dno za sidrenje?",
 		options: [
 			{ id: "a", text: "M (mulj)", correct: true },
 			{ id: "b", text: "P (pijesak)", correct: true },
 			{ id: "c", text: "K (kamen)", correct: false },
-			{ id: "d", text: "Hr (hrid)", correct: false },
+			{ id: "d", text: "Hrid (stijena)", correct: false },
 		],
 		explanation:
 			"U mulj i pijesak se sidro dobro ukopa i drži. Na kamenu i hridi sidro klizi ili zapne pa ga teško izvadiš.",
@@ -689,8 +688,7 @@ const questions: IQuestion[] = [
 		lesson: "magnetski-kompas",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Koje predmete ne smiješ ostaviti uz magnetski kompas? Odaberi sve točne.",
+		prompt: "Koje predmete ne smiješ ostaviti uz magnetski kompas?",
 		options: [
 			{ id: "a", text: "Mobitel", correct: true },
 			{ id: "b", text: "Čelični alat (ključ, odvijač)", correct: true },

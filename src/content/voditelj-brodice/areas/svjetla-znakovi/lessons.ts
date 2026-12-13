@@ -249,7 +249,7 @@ const lessons: ILesson[] = [
 				level: "common",
 				items: [
 					"Jedrilica na jedra: bez bijelog jarbolnog svjetla.",
-					"Trobojna svjetiljka: samo do 20 m i bez drugih bočnih i krmenog.",
+					"Trobojna svjetiljka: samo na jedrilici kraćoj od 20 m i bez drugih bočnih i krmenog.",
 					"Jedrilica na motor = motorno plovilo.",
 					"Čamac na vesla: svjetla jedrilice ili spremna bijela svjetiljka.",
 				],

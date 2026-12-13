@@ -329,8 +329,7 @@ const questions: IQuestion[] = [
 		lesson: "podrucja-i-ovlasti",
 		level: "A",
 		type: "multi",
-		prompt:
-			"In quali aree può navigare chi ha la categoria A? Seleziona tutte le risposte corrette.",
+		prompt: "In quali aree può navigare chi ha la categoria A?",
 		media: {
 			visual: "navigation-areas-map",
 			props: { certificate: "A" },
@@ -462,7 +461,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "multi",
 		prompt:
-			"Quali documenti devono essere a bordo di una barca (brodica) per uso personale mentre naviga? Seleziona tutte le risposte corrette.",
+			"Quali documenti devono essere a bordo di una barca (brodica) per uso personale mentre naviga?",
 		options: [
 			{
 				id: "a",
@@ -879,7 +878,7 @@ const questions: IQuestion[] = [
 		lesson: "red-u-lukama",
 		level: "B",
 		type: "multi",
-		prompt: "Cosa è vietato in porto? Seleziona tutte le risposte corrette.",
+		prompt: "Cosa è vietato in porto?",
 		options: [
 			{
 				id: "a",

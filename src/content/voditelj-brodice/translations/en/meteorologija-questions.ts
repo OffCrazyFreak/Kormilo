@@ -317,8 +317,7 @@ const questions: IQuestion[] = [
 		lesson: "bura-i-jugo",
 		level: "common",
 		type: "multi",
-		prompt:
-			"What are the signs that the bura is coming? (Select all that apply.)",
+		prompt: "What are the signs that the bura is coming?",
 		options: [
 			{
 				id: "a",

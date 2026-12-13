@@ -65,6 +65,7 @@ export default function ManOverboard({
 						}))}
 						value={side}
 						onChange={setSide}
+						disabled={index > 0}
 					/>
 				)}
 
@@ -89,7 +90,7 @@ export default function ManOverboard({
 						type="button"
 						onClick={() => setIndex(index - 1)}
 						disabled={index === 0}
-						className="inline-flex min-h-11 items-center gap-1 rounded-full border border-ink/20 px-3 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:opacity-40"
+						className="inline-flex min-h-11 items-center gap-1 rounded-full border border-ink/20 px-3 text-[0.85rem] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:opacity-40"
 					>
 						<ChevronLeft className="size-4" aria-hidden /> {t("back")}
 					</button>
@@ -97,7 +98,7 @@ export default function ManOverboard({
 						type="button"
 						onClick={() => setIndex(index + 1)}
 						disabled={index === STEP_COUNT - 1}
-						className="inline-flex min-h-11 items-center gap-1 rounded-full bg-brand px-4 text-[0.85rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:opacity-40"
+						className="inline-flex min-h-11 items-center gap-1 rounded-full bg-brand px-4 text-[0.85rem] font-semibold text-white focus-visible:outline-hidden hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:opacity-40"
 					>
 						{t("next")} <ChevronRight className="size-4" aria-hidden />
 					</button>

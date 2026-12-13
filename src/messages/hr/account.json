@@ -1,23 +1,9 @@
 {
-	"title": "Račun",
-	"identity": {
-		"label": "Prijavljeni račun",
-		"description": "Prijava je preko Googlea. Napredak se sprema na tvoj račun i vidiš ga na svakom uređaju na kojem se prijaviš."
-	},
-	"signOut": {
-		"title": "Odjava",
-		"description": "Napredak ostaje na računu i u ovom pregledniku.",
-		"button": "Odjavi se"
-	},
-	"preparation": {
-		"title": "Priprema",
-		"description": "Kategorija, datum ispita, vozačka dozvola i ured spremaju se na račun."
-	},
 	"reminders": {
-		"title": "Podsjetnik za učenje",
-		"description": "Svaki dan ti pošaljemo obavijest da se vratiš učenju, sve dok ne položiš ispit. Vrijeme možeš promijeniti, a obavijest ugasiti kad god želiš.",
 		"switchLabel": "Dnevni podsjetnik",
 		"timeLabel": "Vrijeme podsjetnika",
+		"hoursLabel": "Sati",
+		"minutesLabel": "Minute",
 		"timeZone": "Vrijeme vrijedi u tvojoj vremenskoj zoni: {zone}.",
 		"on": "Podsjetnik stiže svaki dan u {time}.",
 		"unsupported": "Ovaj preglednik ne podržava obavijesti.",
@@ -42,7 +28,7 @@
 		"description": "Brisanje uklanja vezu s Googleom i tvoje osobne podatke. Što točno brišemo piše u <link>pravilima privatnosti</link>."
 	},
 	"deleteDialog": {
-		"trigger": "Obriši račun",
+		"trigger": "Obriši",
 		"title": "Obrisati račun?",
 		"whatGoes": "Brišemo vezu s Googleom (ID računa i ključeve za prijavu), sve tvoje prijave na drugim uređajima, kategoriju i datum ispita. Ime, e-mail i sliku zamjenjujemo anonimnim podacima. To se ne može poništiti.",
 		"whatStays": "Odgovori, lekcije i ispiti ostaju u bazi bez veze s tobom, kao statistika o tome koja su pitanja teška.",

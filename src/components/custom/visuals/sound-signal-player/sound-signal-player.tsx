@@ -89,7 +89,7 @@ export default function SoundSignalPlayer({
 							<button
 								type="button"
 								onClick={() => setRevealed(true)}
-								className="text-[0.85rem] font-semibold text-ocean underline underline-offset-2 outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+								className="text-[0.85rem] font-semibold text-ocean underline underline-offset-2 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 							>
 								{t("reveal")}
 							</button>

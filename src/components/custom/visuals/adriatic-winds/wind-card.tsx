@@ -39,7 +39,7 @@ export default function WindCard({ wind: id, showSigns }: IWindCardProps) {
 				<button
 					type="button"
 					onClick={() => setSignsOpen(true)}
-					className="text-[0.85rem] font-semibold text-ocean underline underline-offset-2 outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+					className="text-[0.85rem] font-semibold text-ocean underline underline-offset-2 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 				>
 					{t("card.showSigns")}
 				</button>
@@ -55,7 +55,7 @@ export default function WindCard({ wind: id, showSigns }: IWindCardProps) {
 				</div>
 			)}
 			{wind.advice && (
-				<p className="rounded-xl bg-[#ffe89a]/60 p-2 font-medium dark:bg-amber-400/15 dark:text-amber-200">
+				<p className="border-l-4 border-[#ffb43c] pl-3 font-medium dark:text-amber-200">
 					{t(`advice.${wind.advice}`)}
 				</p>
 			)}

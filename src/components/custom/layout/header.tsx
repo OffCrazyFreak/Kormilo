@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
+import { useRef } from "react";
 import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu";
 import GoogleIcon from "@/components/custom/icons/google-icon";
@@ -35,7 +36,9 @@ export default function Header() {
 	const tCommon = useTranslations("common");
 	const authStatus = useAuthStatus();
 	const showAccount = showsAccountMenu(authStatus);
-	const showSignIn = !showAccount && canOfferSignIn(authStatus);
+	const showSignIn = canOfferSignIn(authStatus);
+	// Set by a menu link, so closing the menu does not pull focus back to its trigger after the new page took it.
+	const linkChosen = useRef(false);
 
 	return (
 		<header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/70 backdrop-blur-md [view-transition-name:site-header]">
@@ -56,10 +59,10 @@ export default function Header() {
 						<Link
 							key={n.to}
 							to={n.to}
-							className="group relative text-sm font-medium text-ink data-[status=active]:text-[#00aef3]"
+							className="group relative text-sm font-medium text-ink data-[status=active]:text-ocean"
 						>
 							{t(`nav.${n.labelKey}`)}
-							<span className="absolute -bottom-1.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-[#00aef3] transition-transform duration-300 ease-out group-hover:scale-x-100 group-data-[status=active]:scale-x-100" />
+							<span className="absolute -bottom-1.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-ocean transition-transform duration-300 ease-out group-hover:scale-x-100 group-data-[status=active]:scale-x-100" />
 						</Link>
 					))}
 				</nav>
@@ -86,16 +89,23 @@ export default function Header() {
 					<Sheet>
 						<SheetTrigger asChild>
 							<Button
-								variant="outline"
-								size="icon"
-								className="rounded-full border-ink/20 bg-transparent text-ink md:hidden"
+								variant="ghost"
+								className="group size-11 rounded-full p-0 text-ink hover:bg-transparent md:hidden"
 								aria-label={t("openMenu")}
 							>
-								<Menu className="h-5 w-5" />
+								<span className="grid size-9 place-items-center rounded-full border border-ink/20 group-hover:bg-accent">
+									<Menu className="size-5" aria-hidden="true" />
+								</span>
 							</Button>
 						</SheetTrigger>
 						<SheetContent
 							side="right"
+							onCloseAutoFocus={(event) => {
+								if (linkChosen.current) {
+									event.preventDefault();
+									linkChosen.current = false;
+								}
+							}}
 							className={cn("w-72 bg-paper", isLanding && "force-light")}
 						>
 							<SheetTitle className="px-5 pt-5">
@@ -109,6 +119,9 @@ export default function Header() {
 									<SheetClose asChild key={n.to}>
 										<Link
 											to={n.to}
+											onClick={() => {
+												linkChosen.current = true;
+											}}
 											className="rounded-lg px-3 py-3 text-base font-medium text-ink/80 transition-colors hover:bg-tint hover:text-ink"
 										>
 											{t(`nav.${n.labelKey}`)}

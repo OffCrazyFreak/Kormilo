@@ -31,7 +31,10 @@ export default function QuizChoices({
 	const [picked, setPicked] = useState<string | null>(null);
 	const answered = picked !== null;
 	const correct = picked === answer;
-	const answerLabel = choices.find((choice) => choice.value === answer)?.label;
+	// The message adds the closing full stop, and some labels already end with one.
+	const answerLabel = choices
+		.find((choice) => choice.value === answer)
+		?.label.replace(/[.!?]+$/, "");
 
 	return (
 		<div className="space-y-3">
@@ -54,7 +57,7 @@ export default function QuizChoices({
 								}
 							}}
 							className={cn(
-								"flex min-h-11 items-center justify-between gap-2 rounded-2xl border px-4 py-2 text-left text-[0.9rem] font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 aria-disabled:cursor-default",
+								"flex min-h-11 items-center justify-between gap-2 rounded-2xl border px-4 py-2 text-left text-[0.9rem] font-medium focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 aria-disabled:cursor-default",
 								tone === "day"
 									? "border-ink/15 bg-paper text-ink aria-[disabled=false]:hover:border-[#00aef3]"
 									: "border-white/20 bg-white/5 text-[#eaf3ff] aria-[disabled=false]:hover:border-[#ffb43c]",
@@ -95,7 +98,7 @@ export default function QuizChoices({
 					type="button"
 					onClick={onNext}
 					className={cn(
-						"inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-[0.88rem] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+						"inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[0.88rem] font-semibold focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 						tone === "day"
 							? "bg-brand text-white hover:bg-[#0a63b0]"
 							: "bg-[#ffb43c] text-[#04142e] hover:bg-[#ffe89a]",

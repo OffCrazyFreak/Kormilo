@@ -19,7 +19,7 @@
 		"oralExam": "Mündliche Prüfung"
 	},
 	"accountMenu": {
-		"account": "Konto",
+		"account": "Einstellungen",
 		"signOut": "Abmelden",
 		"triggerLabel": "Konto: {name}"
 	},
@@ -30,37 +30,31 @@
 	},
 	"categoryName": "Kategorie {level}",
 	"levelChip": {
-		"change": "Stufe {level}, ändern",
-		"level": "Stufe {level}",
-		"choose": "Stufe wählen"
+		"change": "Kategorie {level}, ändern",
+		"level": "Kategorie {level}"
 	},
 	"levelForm": {
 		"category": "Kategorie",
 		"recommended": "EMPFOHLEN",
 		"detail": {
-			"A": "Ab 15 Jahren. Boot bis 7 m und 15 kW, bis 6 NM von der Küste.",
-			"B": "Ab 16 Jahren. Boote bis 15 m und Yachten bis 18 m, bis 12 NM. Deckt auch alles aus A ab."
-		},
-		"examDate": "Prüfungsdatum",
-		"examDateHint": "Wenn du es schon kennst, zählen wir, wie viele Tage noch bleiben.",
-		"passed": "Prüfung bestanden",
-		"passedHint": "Beendet den Countdown bis zur Prüfung und die Erfassung der Lerntage."
+			"A": "Ab 15 Jahren. Boot bis 7 m und 15 kW, bis 6 NM von der Küste.",
+			"B": "Ab 16 Jahren. Boote bis 15 m und Yachten bis 18 m, bis 12 NM. Deckt auch alles aus A ab."
+		}
 	},
 	"levelSheet": {
-		"title": "Für welche Kategorie lernst du?",
-		"description": "Lektionen, Fragen und die Einschätzung deiner Prüfungsreife richten sich nach der Kategorie, die du wählst. Du kannst sie jederzeit ändern."
+		"title": "Kategorie und Prüfungsdatum",
+		"description": "Lektionen, Fragen und die Einschätzung deiner Prüfungsreife richten sich nach der Kategorie, die du wählst. Du kannst sie jederzeit ändern.",
+		"settingsLink": "Design, Sprache, Führerschein und Prüfungsamt findest du in den <link>Einstellungen</link>."
 	},
 	"sidebar": {
 		"saveProgress": "Fortschritt im Konto speichern",
-		"chooseCategory": "Kategorie wählen",
 		"changeCategory": "Kategorie ändern",
-		"whichCategory": "Für welche lernst du?",
 		"openSection": "Öffnen: {label}",
-		"closeSection": "Schließen: {label}"
+		"closeSection": "Schließen: {label}",
+		"settings": "Einstellungen"
 	},
 	"theme": {
 		"title": "Darstellung",
-		"hint": "System folgt der Einstellung deines Geräts.",
 		"light": "Hell",
 		"auto": "System",
 		"dark": "Dunkel"

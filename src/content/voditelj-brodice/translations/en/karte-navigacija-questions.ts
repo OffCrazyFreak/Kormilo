@@ -101,13 +101,12 @@ const questions: IQuestion[] = [
 		lesson: "pomorska-karta",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Which seabed marks on the chart show a good seabed for anchoring? Select all the correct answers.",
+		prompt: "Which seabed marks on the chart show a good seabed for anchoring?",
 		options: [
 			{ id: "a", text: "M (mud)", correct: true },
 			{ id: "b", text: "P (sand)", correct: true },
 			{ id: "c", text: "K (stones)", correct: false },
-			{ id: "d", text: "Hr (rock)", correct: false },
+			{ id: "d", text: "Hrid (rock)", correct: false },
 		],
 		explanation:
 			"An anchor digs well into mud (mulj) and sand (pijesak) and holds. On stones and rock it slides or snags, so it is hard to pull up.",
@@ -746,8 +745,7 @@ const questions: IQuestion[] = [
 		lesson: "magnetski-kompas",
 		level: "B",
 		type: "multi",
-		prompt:
-			"Which objects must you not leave near the magnetic compass? Select all the correct answers.",
+		prompt: "Which objects must you not leave near the magnetic compass?",
 		options: [
 			{ id: "a", text: "A mobile phone", correct: true },
 			{ id: "b", text: "Steel tools (spanner, screwdriver)", correct: true },

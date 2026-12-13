@@ -69,11 +69,6 @@
 			"letter": "T",
 			"name": "Seegras",
 			"look": "Seegras wächst aufrecht vom Grund."
-		},
-		"reef": {
-			"letter": "Hr",
-			"name": "Klippe (Felsen)",
-			"look": "Ein Fels, der aus dem Grund ragt."
 		}
 	},
 	"symbolGroup": "Zeichen auf der Karte",
@@ -85,7 +80,7 @@
 		},
 		"pipeline": {
 			"label": "Gestrichelte Linie mit Text",
-			"meaning": "Eine gestrichelte magentafarbene Linie mit Beschriftung, zum Beispiel Oil oder Gas, ist eine Unterwasserleitung (Pipeline). Über ihr wird nicht geankert."
+			"meaning": "Eine gestrichelte magentafarbene Linie mit Beschriftung, zum Beispiel Oil (Öl) oder Gas, ist eine Unterwasserleitung (Pipeline). Über ihr wird nicht geankert."
 		},
 		"prohibited": {
 			"label": "Anker durchgestrichen",

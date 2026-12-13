@@ -1,13 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronRight, CircleCheck, CircleX } from "lucide-react";
 import { useFormatter, useTranslations } from "use-intl";
-import {
-	storedSubjectScores,
-	totalQuestions,
-} from "@/features/exam/utils/stored-subject-scores";
+import { storedSubjectScores } from "@/features/exam/utils/stored-subject-scores";
 import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
 import useAppLocale from "@/lib/i18n/use-app-locale";
+import { totalQuestions } from "@/lib/progress/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +27,7 @@ export default function HistoryItem({ session }: IHistoryItemProps) {
 			<Link
 				to="/ispit/rezultat/$sessionId"
 				params={{ sessionId: session.id }}
-				className="flex items-center gap-3 rounded-[0.8rem] border border-border bg-card p-4 outline-none hover:border-ocean/45 focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50"
+				className="flex items-center gap-3 rounded-[0.8rem] border border-border bg-card p-4 focus-visible:outline-hidden hover:border-ocean/45 focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50"
 			>
 				<div className="min-w-0 flex-1">
 					<div className="flex flex-wrap items-center gap-x-3 gap-y-1">

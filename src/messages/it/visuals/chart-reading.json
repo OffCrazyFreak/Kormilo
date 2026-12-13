@@ -69,11 +69,6 @@
 			"letter": "T",
 			"name": "erba marina",
 			"look": "L'erba marina cresce dritta dal fondo."
-		},
-		"reef": {
-			"letter": "Hr",
-			"name": "scoglio (hrid)",
-			"look": "Una roccia che sporge dal fondo."
 		}
 	},
 	"symbolGroup": "Simbolo sulla carta",
@@ -85,7 +80,7 @@
 		},
 		"pipeline": {
 			"label": "Linea tratteggiata con scritta",
-			"meaning": "Una linea magenta tratteggiata con una scritta, per esempio Oil o Gas, è una condotta sottomarina. Sopra di essa non si getta l'ancora."
+			"meaning": "Una linea magenta tratteggiata con una scritta, per esempio Oil (petrolio) o Gas, è una condotta sottomarina. Sopra di essa non si getta l'ancora."
 		},
 		"prohibited": {
 			"label": "Ancora barrata",

@@ -35,6 +35,6 @@ export default function useLegalTags() {
 			<Link to="/pravila-privatnosti">{chunks}</Link>
 		),
 		terms: (chunks: Chunks) => <Link to="/uvjeti-koristenja">{chunks}</Link>,
-		account: (chunks: Chunks) => <Link to="/racun">{chunks}</Link>,
+		account: (chunks: Chunks) => <Link to="/postavke">{chunks}</Link>,
 	};
 }

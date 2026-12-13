@@ -10,6 +10,7 @@ import {
 	type ICallFields,
 } from "@/components/custom/visuals/vhf-radio-call/call-scripts";
 import RadioFace from "@/components/custom/visuals/vhf-radio-call/radio-face";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 interface ICallScriptProps {
@@ -47,7 +48,7 @@ export default function CallScript({ call }: ICallScriptProps) {
 			</div>
 
 			<StatusBox as="details">
-				<summary className="cursor-pointer text-[0.88rem] font-semibold">
+				<summary className="min-h-11 cursor-pointer rounded-lg py-2.5 text-[0.88rem] leading-6 font-semibold focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60">
 					{t("script.yourDetails")}
 				</summary>
 				<div className="mt-2 grid gap-2 sm:grid-cols-2">
@@ -58,13 +59,13 @@ export default function CallScript({ call }: ICallScriptProps) {
 							className="text-[0.8rem]"
 						>
 							{fieldLabel(field)}
-							<input
+							<Input
 								id={`${formId}-${field}`}
 								value={fields[field]}
 								onChange={(event) =>
 									setFields({ ...fields, [field]: event.target.value })
 								}
-								className="mt-1 min-h-10 w-full rounded-lg border border-ink/20 bg-paper px-2 text-[0.88rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+								className="mt-1 h-11 rounded-lg border-ink/20 bg-paper px-2 text-[0.88rem] shadow-none md:text-[0.88rem] dark:bg-paper"
 							/>
 						</label>
 					))}
@@ -114,7 +115,7 @@ export default function CallScript({ call }: ICallScriptProps) {
 					<button
 						type="button"
 						onClick={() => setShown(shown + 1)}
-						className="min-h-10 rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+						className="min-h-11 rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white focus-visible:outline-hidden hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
 						{t("script.nextStep")}
 					</button>

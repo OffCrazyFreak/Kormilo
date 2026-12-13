@@ -98,18 +98,10 @@ const lessons: ILesson[] = [
 					"Laut der Tabelle in der Verordnung (NN 13/20) hängt die Ausrüstung nicht von der Länge des Bootes ab, sondern vom **Fahrtgebiet**.",
 			},
 			{
-				type: "remember",
+				type: "text",
 				level: "B",
-				title:
-					"Empfehlenswert zusätzlich zur Pflicht (gute Praxis, keine Vorschrift)",
-				items: [
-					"Ein Reserveanker auch in IV und IIIc, wo die Vorschrift keinen verlangt.",
-					"2 Riemen oder ein Hilfsmotor auch dann, wenn du einen Motor hast.",
-					"Ein Bootshaken (čaklja, mezomarinero).",
-					"Ein Kanister mit Reservekraftstoff.",
-					"Genug Trinkwasser.",
-					"Helm und Trillerpfeife.",
-				],
+				markdown:
+					"**Empfehlenswert zusätzlich zur Pflicht** (gute Praxis, keine Vorschrift)\n\n- Ein Reserveanker auch in IV und IIIc, wo die Vorschrift keinen verlangt.\n- 2 Riemen oder ein Hilfsmotor auch dann, wenn du einen Motor hast.\n- Ein Bootshaken (čaklja, mezomarinero).\n- Ein Kanister mit Reservekraftstoff.\n- Genug Trinkwasser.\n- Helm und Trillerpfeife.",
 			},
 			{
 				type: "remember",
@@ -300,7 +292,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**SAR** (Search and Rescue, traganje i spašavanje) ist der Such- und Rettungsdienst auf See. In Kroatien ist er so aufgebaut:\n\n- **Stab** (stožer) des Dienstes mit Sitz in Zagreb;\n- **MRCC Rijeka** (Seenotleitung Rijeka), die nationale Zentrale, die alle Einsätze leitet und abstimmt;\n- **Unterzentralen**: acht Hafenkapitanate (lučke kapetanije: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče, Dubrovnik);\n- **Küstenbeobachtungseinheiten**: Außenstellen (ispostave) der Hafenkapitanate;\n- **Einheiten** für die Rettung: See-, Luft- und Landeinheiten.",
+					"**SAR** (Search and Rescue, traganje i spašavanje) ist der Such- und Rettungsdienst auf See. In Kroatien ist er so aufgebaut:\n\n- **MRCC Rijeka** (Seenotleitung Rijeka), die nationale Zentrale, die alle Einsätze leitet und abstimmt;\n- **Unterzentralen**: acht Hafenkapitanate (lučke kapetanije: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče, Dubrovnik);\n- **Küstenbeobachtungseinheiten**: Außenstellen (ispostave) der Hafenkapitanate;\n- **Einheiten** für die Rettung: See-, Luft- und Landeinheiten.",
 			},
 			{
 				type: "remember",

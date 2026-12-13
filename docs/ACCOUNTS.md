@@ -6,7 +6,7 @@ Everything works without an account. Google sign-in only adds progress kept on t
 
 Sign-in is Google only, through better-auth (`src/lib/auth/`); `useAuthStatus()` gives an anonymous, loading or signed-in viewer. The sign-in call passes `additionalParams: { hl }` so Google's screen speaks the page's language.
 
-While the viewer from `useAuthStatus()` is `loading` it carries a `hint` (name and photo address) kept in localStorage (`viewer-hint.ts`), so the app's top bar and sidebar show the avatar before the session answers. The hint is saved when the session answers signed in and cleared on sign-out, on account deletion and on a clean anonymous answer; a failed session request keeps it, because it says nothing about sign-out. The server render never has it (`useViewerHint()` gives a null server snapshot), so the client switches after hydration.
+While the viewer from `useAuthStatus()` is `loading` it carries a `hint` (name and photo address) kept in localStorage (`viewer-hint.ts`), so the app's top bar and sidebar show the avatar before the session answers. The hint is saved when the session answers signed in and cleared on sign-out, on account deletion and on a clean anonymous answer; a failed session request keeps it, because it says nothing about sign-out. When that request fails before any answer, a learner with a hint stays `loading` (avatar shown, no sign-in button) and the session is asked again after 2, 6 and 15 seconds; a learner without a hint is treated as anonymous. The header and the landing calls to action share one rule: `canOfferSignIn()` offers Google sign-in only when `showsAccountMenu()` is false. The server render never has it (`useViewerHint()` gives a null server snapshot), so the client switches after hydration.
 
 Sign-in is tuned for the distance between the server and the database: the Netlify functions run in us-east-2 (Ohio, the only region on the free plan) and Turso runs in aws-eu-west-1 (Ireland), so every query is a transatlantic round trip. `account.storeStateStrategy: "cookie"` keeps the OAuth state in an encrypted cookie instead of a `verification` row, which removes one write when sign-in starts and a read and a delete on the Google callback. `account.updateAccountOnSignIn: false` stops rewriting the Google tokens on every sign-in; the app never calls Google with them. A returning learner's callback then makes three queries: the account, its user and the new session.
 
@@ -28,9 +28,9 @@ The login nudge (`src/components/custom/login-nudge/`) is a bottom sheet that of
 
 The sheet promises only what is built. A dismissed trigger stays quiet for 7 days, the sheet opens at most 3 times in total (`nudge-rules.ts`) and at most once per browser tab session (`nudge-session.ts`).
 
-## Account page
+## Settings page
 
-The `/racun` guard is the only place that looks up the session on the server during navigation, so anonymous pages stay free of it. The guard is only UX: every account server function checks the session itself.
+`/postavke` is the account page for everyone; the viewer comes from the client session (`useAuthStatus`), not from a server guard, so no page looks up the session on the server during navigation and the page HTML never carries a name or e-mail. `/racun` redirects to it. Every account server function checks the session itself.
 
 ## Deleting an account
 
@@ -45,6 +45,6 @@ The privacy page (`/pravila-privatnosti`) describes exactly this; change both to
 
 ## Server functions and guards
 
-Every account and sync server function except `getSession` calls `requireUser(lookupRequestSession)`; nothing checks this automatically, so keep it by hand. The functions open the database through `getDb()` only after `requireUser` passes. Validate input with `.validator()`, because the installed TanStack Start has only `.validator()` and no `.inputValidator()`.
+Every account and sync server function calls `requireUser(lookupRequestSession)`; nothing checks this automatically, so keep it by hand. The functions open the database through `getDb()` only after `requireUser` passes. Validate input with `.validator()`, because the installed TanStack Start has only `.validator()` and no `.inputValidator()`.
 
 The client never sends a user id; the server takes it from the session.

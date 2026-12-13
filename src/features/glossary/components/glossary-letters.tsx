@@ -15,7 +15,7 @@ export default function GlossaryLetters({ letters }: IGlossaryLettersProps) {
 					<li key={letter}>
 						<a
 							href={`#slovo-${letter}`}
-							className="grid size-11 place-items-center rounded-lg font-mono text-[0.95rem] font-semibold text-ocean outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:text-[#4cc2ff]"
+							className="grid size-11 place-items-center rounded-lg font-mono text-[0.95rem] font-semibold text-ocean focus-visible:outline-hidden hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:text-[#4cc2ff]"
 						>
 							{letter}
 						</a>

@@ -1,20 +1,9 @@
 import { Check } from "lucide-react";
-import { type ChangeEvent, useId } from "react";
 import { useTranslations } from "use-intl";
-import ThemeSwitch from "@/components/custom/app-shell/theme-switch";
-import DrivingLicenceField from "@/components/custom/exam-settings/driving-licence-field";
-import ExamOfficeField from "@/components/custom/exam-settings/exam-office-field";
-import LanguageSwitch from "@/components/custom/layout/language-switch";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import ExamDateField from "@/components/custom/exam-settings/exam-date-field";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Switch } from "@/components/ui/switch";
 import type { ExamLevel } from "@/content/course-types";
-import {
-	setExamDate,
-	setPassed,
-	setTargetLevel,
-} from "@/lib/progress/progress-actions";
+import { setTargetLevel } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 import { cn } from "@/lib/utils";
 
@@ -24,19 +13,10 @@ interface ILevelFormProps {
 
 const LEVEL_CHOICES: ExamLevel[] = ["A", "B"];
 
-/** The A or B choice and the optional exam settings, saved to the progress store as they change. */
+/** The A or B choice and the exam date, saved to the progress store as they change. */
 export default function LevelForm({ className }: ILevelFormProps) {
 	const { progress, update } = useProgress();
-	const dateId = useId();
-	const dateHintId = `${dateId}-hint`;
-	const passedId = `${dateId}-passed`;
 	const t = useTranslations("appShell");
-
-	function handleDateChange(event: ChangeEvent<HTMLInputElement>) {
-		const value = event.target.value;
-
-		update((current) => setExamDate(current, value === "" ? null : value));
-	}
 
 	function handleLevelChange(value: string) {
 		const choice = LEVEL_CHOICES.find((level) => level === value);
@@ -48,14 +28,14 @@ export default function LevelForm({ className }: ILevelFormProps) {
 
 	return (
 		<div className={className}>
-			<fieldset className="space-y-3">
+			<fieldset>
 				<legend className="sr-only">{t("levelForm.category")}</legend>
 
 				<RadioGroup
 					aria-label={t("levelForm.category")}
 					value={progress.targetLevel ?? ""}
 					onValueChange={handleLevelChange}
-					className="gap-3"
+					className="gap-0 divide-y divide-border border-y border-border"
 				>
 					{LEVEL_CHOICES.map((level) => {
 						const chosen = progress.targetLevel === level;
@@ -64,10 +44,7 @@ export default function LevelForm({ className }: ILevelFormProps) {
 							<label
 								key={level}
 								className={cn(
-									"flex min-h-14 cursor-pointer items-start gap-3 rounded-2xl border-2 bg-card p-4 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/60",
-									chosen
-										? "border-primary bg-tint dark:bg-accent"
-										: "border-border",
+									"flex min-h-14 cursor-pointer items-start gap-3 py-4 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/60",
 								)}
 							>
 								<RadioGroupItem value={level} className="sr-only" />
@@ -103,49 +80,7 @@ export default function LevelForm({ className }: ILevelFormProps) {
 				</RadioGroup>
 			</fieldset>
 
-			<div className="mt-4">
-				<Label
-					htmlFor={dateId}
-					className="block text-[0.95rem] leading-6 font-semibold"
-				>
-					{t("levelForm.examDate")}
-				</Label>
-				<p id={dateHintId} className="text-[0.85rem] text-muted-foreground">
-					{t("levelForm.examDateHint")}
-				</p>
-				<Input
-					id={dateId}
-					type="date"
-					aria-describedby={dateHintId}
-					value={progress.examDate ?? ""}
-					onChange={handleDateChange}
-					className="mt-2 h-12 rounded-xl border-2 border-border bg-card text-[1rem] shadow-none md:text-[1rem] dark:bg-card"
-				/>
-			</div>
-
-			<div className="mt-4 flex min-h-12 items-center justify-between gap-4">
-				<label htmlFor={passedId} className="min-w-0">
-					<span className="block font-semibold">{t("levelForm.passed")}</span>
-					<span className="block text-[0.85rem] text-muted-foreground">
-						{t("levelForm.passedHint")}
-					</span>
-				</label>
-				<Switch
-					id={passedId}
-					checked={progress.passedAt !== null}
-					onCheckedChange={(passed) =>
-						update((current) => setPassed(current, passed, Date.now()))
-					}
-				/>
-			</div>
-
-			<DrivingLicenceField className="mt-4" />
-
-			<ExamOfficeField className="mt-4" />
-
-			<ThemeSwitch className="mt-4" />
-
-			<LanguageSwitch className="mt-4" />
+			<ExamDateField className="mt-4" />
 		</div>
 	);
 }

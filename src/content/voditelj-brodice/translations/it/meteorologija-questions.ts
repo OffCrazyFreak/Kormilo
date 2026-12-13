@@ -325,8 +325,7 @@ const questions: IQuestion[] = [
 		lesson: "bura-i-jugo",
 		level: "common",
 		type: "multi",
-		prompt:
-			"Quali sono i segni che sta arrivando la bora (bura)? (Segna tutte le risposte corrette.)",
+		prompt: "Quali sono i segni che sta arrivando la bora (bura)?",
 		options: [
 			{
 				id: "a",

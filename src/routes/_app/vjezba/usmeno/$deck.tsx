@@ -5,6 +5,7 @@ import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
 import OralSession from "@/features/practice/components/flashcards/oral-session";
 import { deckTitle } from "@/features/practice/utils/deck-title";
 import { loadCourse } from "@/lib/content/load-course";
+import hasExtraSegments from "@/lib/has-extra-segments";
 import headTranslator from "@/lib/i18n/head-translator";
 import {
 	ALL_DECKS,
@@ -28,8 +29,8 @@ export const Route = createFileRoute("/_app/vjezba/usmeno/$deck")({
 	validateSearch: z.object({
 		izvorna: z.boolean().default(false).catch(false),
 	}),
-	beforeLoad: ({ params }) => {
-		if (!isDeckId(params.deck)) {
+	beforeLoad: ({ params, location }) => {
+		if (!isDeckId(params.deck) || hasExtraSegments(location.pathname, 3)) {
 			throw notFound();
 		}
 	},

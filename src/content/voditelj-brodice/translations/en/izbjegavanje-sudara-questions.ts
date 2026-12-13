@@ -109,7 +109,7 @@ const questions: IQuestion[] = [
 		lesson: "osmatranje-i-rizik-sudara",
 		level: "common",
 		type: "multi",
-		prompt: "What does a safe speed depend on? (Select all that are correct.)",
+		prompt: "What does a safe speed depend on?",
 		options: [
 			{ id: "a", text: "Visibility", correct: true },
 			{ id: "b", text: "Traffic density", correct: true },
@@ -450,7 +450,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "multi",
 		prompt:
-			"A stand-on vessel sees that the other one is not giving way. What is correct? (Select all that are correct.)",
+			"A stand-on vessel sees that the other one is not giving way. What is correct?",
 		options: [
 			{
 				id: "a",

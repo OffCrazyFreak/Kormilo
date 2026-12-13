@@ -42,6 +42,10 @@ function statsLine(
 		parts.push(t("oral.statsUnknown", { count: stats.unknown }));
 	}
 
+	if (stats.waiting > 0) {
+		parts.push(t("oral.statsWaiting", { count: stats.waiting }));
+	}
+
 	return parts.join(", ");
 }
 
@@ -80,7 +84,7 @@ export default function OralDecks() {
 				{t("oral.intro")}
 			</p>
 
-			<div className="mt-8">
+			<div className="mt-8 rounded-2xl border border-border p-4">
 				<SwitchRow
 					title={t("oral.asAskedTitle")}
 					description={t("oral.asAskedDescription")}
@@ -102,7 +106,7 @@ export default function OralDecks() {
 							to="/vjezba/usmeno/$deck"
 							params={{ deck }}
 							search={{ izvorna: izvorna || undefined }}
-							className="flex min-h-16 items-center gap-3 rounded-[0.8rem] border border-border bg-card p-4 text-foreground outline-none hover:border-ocean/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50"
+							className="flex min-h-16 items-center gap-3 rounded-[0.8rem] border border-border bg-card p-4 text-foreground focus-visible:outline-hidden hover:border-ocean/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50"
 						>
 							<span className="grid size-10 shrink-0 place-items-center rounded-xl bg-tint text-ocean dark:bg-accent dark:text-[#4cc2ff]">
 								<Layers className="size-5" aria-hidden="true" />

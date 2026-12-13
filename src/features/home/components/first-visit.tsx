@@ -1,68 +1,89 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { linkOptions } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
-import LevelSheet from "@/components/custom/app-shell/level-sheet";
-import { Button } from "@/components/ui/button";
+import type { ExamLevel } from "@/content/course-types";
 import type { ILesson } from "@/content/types";
+import BandLink from "@/features/home/components/band-link";
+import CategoryButton from "@/features/home/components/category-button";
+import ExamDateLink from "@/features/home/components/exam-date-link";
+import HomeBand from "@/features/home/components/home-band";
+import useCourse from "@/lib/content/course-context";
+import { courseLessonOrder } from "@/lib/content/lesson-order";
+import { isFirstAidExempt } from "@/lib/progress/progress-actions";
+import type { IProgressState } from "@/lib/progress/progress-schema";
 
 interface IFirstVisitProps {
 	intro: ILesson;
+	progress: IProgressState;
+	level: ExamLevel;
 }
 
-export default function FirstVisit({ intro }: IFirstVisitProps) {
+const STEPS = ["learn", "practise", "mock"] as const;
+
+/** Until a first answer or a finished lesson: one way in, and the three steps of the app. */
+export default function FirstVisit({
+	intro,
+	progress,
+	level,
+}: IFirstVisitProps) {
+	const course = useCourse();
 	const t = useTranslations("home.firstVisit");
 
+	const lessonCount = courseLessonOrder(course, level, {
+		firstAidExempt: isFirstAidExempt(progress, level),
+	}).filter((lesson) => lesson.slug !== course.introLessonSlug).length;
+
 	return (
-		<section
-			aria-labelledby="first-visit-title"
-			className="relative overflow-hidden rounded-[1.1rem] bg-brand dark:ring-1 dark:ring-white/15 px-5 pt-8 pb-6 text-[#eaf3ff] sm:px-8 sm:pt-10"
-		>
-			<span
-				aria-hidden="true"
-				className="absolute -top-16 -right-10 size-56 rounded-full bg-[#ffb43c]/35 blur-3xl"
-			/>
-
-			<p className="relative font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
-				{t("eyebrow")}
-			</p>
-			<h1
-				id="first-visit-title"
-				className="relative mt-3 max-w-md font-serif text-[2rem] leading-tight text-white sm:text-4xl"
-			>
-				{t("title")}
-			</h1>
-			<p className="relative mt-3 max-w-md text-[1rem] leading-relaxed text-[#eaf3ff]/85">
-				{t("description", { minutes: intro.minutes })}
-			</p>
-
-			<div className="relative mt-4 flex flex-col gap-2 sm:flex-row">
-				<Button
-					asChild
-					className="h-12 rounded-full bg-white px-6 text-[1rem] font-semibold text-[#002c78] hover:bg-[#eaf3ff]"
-				>
-					<Link
-						to="/ucenje/$area/$lesson"
-						params={{ area: intro.area, lesson: intro.slug }}
+		<>
+			<HomeBand
+				eyebrow={t("eyebrow")}
+				title={t("title")}
+				text={t("description", { minutes: intro.minutes })}
+				meta={
+					<>
+						<CategoryButton level={level} />
+						{progress.examDate === null && (
+							<ExamDateLink>{t("setDate")}</ExamDateLink>
+						)}
+					</>
+				}
+				actions={
+					<BandLink
+						variant="primary"
+						link={linkOptions({
+							to: "/ucenje/$area/$lesson",
+							params: { area: intro.area, lesson: intro.slug },
+						})}
 					>
 						{t("start")}
-						<ArrowRight className="size-4" aria-hidden="true" />
-					</Link>
-				</Button>
+					</BandLink>
+				}
+			/>
 
-				<LevelSheet>
-					<Button
-						type="button"
-						variant="ghost"
-						className="h-12 rounded-full px-6 text-[1rem] font-semibold text-white hover:bg-white/10 hover:text-white"
+			<ol className="mt-8 border-t border-border">
+				{STEPS.map((step, index) => (
+					<li
+						key={step}
+						className="flex items-start gap-3 border-b border-border py-4"
 					>
-						{t("chooseLevel")}
-					</Button>
-				</LevelSheet>
-			</div>
+						<span
+							aria-hidden="true"
+							className="grid size-8 shrink-0 place-items-center rounded-full bg-tint text-[0.9rem] font-semibold text-brand dark:bg-accent dark:text-foreground"
+						>
+							{index + 1}
+						</span>
+						<span>
+							<span className="block font-semibold">
+								{t(`steps.${step}.title`)}
+							</span>
+							<span className="block text-[0.92rem] text-muted-foreground">
+								{t(`steps.${step}.text`, { count: lessonCount })}
+							</span>
+						</span>
+					</li>
+				))}
+			</ol>
 
-			<p className="relative mt-4 text-[0.85rem] text-[#eaf3ff]/70">
-				{t("note")}
-			</p>
-		</section>
+			<p className="mt-4 text-[0.85rem] text-muted-foreground">{t("note")}</p>
+		</>
 	);
 }

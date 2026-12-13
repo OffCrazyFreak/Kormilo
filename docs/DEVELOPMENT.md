@@ -18,7 +18,7 @@
 
 ## Domain
 
-`kormilo.eu` is the production address. Its DNS lives on Cloudflare with the records set to DNS only (no orange cloud), because Netlify must terminate TLS to issue the certificate: the apex is a flattened CNAME to `apex-loadbalancer.netlify.com` and `www` is a CNAME to the Netlify site address. `SITE_ORIGIN` in `src/lib/seo/site.ts`, `BETTER_AUTH_URL` on Netlify and the Google redirect URI `https://kormilo.eu/api/auth/callback/google` must all use the same origin; analytics only run on the host of `SITE_ORIGIN`.
+`kormilo.eu` is the production address. Its DNS lives on Cloudflare with the records set to DNS only (no orange cloud), because Netlify must terminate TLS to issue the certificate: the apex is a flattened CNAME to `apex-loadbalancer.netlify.com` and `www` is a CNAME to the Netlify site address, and `e` is a CNAME to the PostHog managed proxy (`*.europehog.com`, see `docs/ANALYTICS.md`). `SITE_ORIGIN` in `src/lib/seo/site.ts`, `BETTER_AUTH_URL` on Netlify and the Google redirect URI `https://kormilo.eu/api/auth/callback/google` must all use the same origin; analytics only run on the host of `SITE_ORIGIN`.
 
 The `www` host redirects to the apex address (Netlify). DNSSEC is on: Cloudflare signs the zone and the DS record is set at the registrar. Cloudflare Email Routing forwards `contact@`, `support@`, `info@` and `dmarc@kormilo.eu` to the owner's inbox; its MX, SPF, DKIM and DMARC records are in the same zone, and mail to any other address is rejected.
 
@@ -37,7 +37,7 @@ A production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLI
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Vite dev server on port 3000; it stops instead of moving to another port when 3000 is taken, because local sign-in expects that URL |
-| `pnpm check` | Biome, the type checks (app and service worker), the spacing check (`scripts/check-spacing.mjs`, which fails on a `gap`, `gap-x`, `gap-y`, `space-y`, `mt` or `mb` class that is not on the five spacing steps, see Spacing below), the messages index check, `check:i18n`, `check:messages` and the course translation check (`scripts/check-content-i18n.mjs`); `pnpm check:spacing`, `pnpm check:i18n` and `pnpm check:messages` run one each |
+| `pnpm check` | Biome, the type checks (app and service worker), the spacing check (`scripts/check-spacing.mjs`, which fails on a `gap`, `gap-x`, `gap-y`, `space-y`, `mt` or `mb` class that is not on the five spacing steps, see Spacing below), the nested surface check (`scripts/check-nested-surfaces.mjs`, warnings only, see Nested surface check below), the messages index check, `check:i18n`, `check:messages` and the course translation check (`scripts/check-content-i18n.mjs`); `pnpm check:spacing`, `pnpm check:surfaces`, `pnpm check:i18n` and `pnpm check:messages` run one each |
 | `pnpm dead-code` / `pnpm code-audit` | Fallow: unused files, exports, types and dependencies, and an audit of what a change adds (complexity, duplication). CI runs `pnpm dead-code` after `pnpm check` and fails the PR on unused code; on a pull request it also runs `pnpm code-audit --base origin/<target branch>`, which judges only the files the PR changes (the checkout is a full clone so the base exists), and locally you pass the same `--base origin/dev` or the audit compares nothing. `.fallowrc.json` skips the shadcn `src/components/ui` folder, the visuals' `fromVisualProps` convention, and adds the manual PWA asset script as an entry point |
 | `pnpm db:push` | Apply `src/db/schema/` to the selected database without a migration, for quick local experiments |
 | `pnpm db:generate` / `pnpm db:migrate` | Write a SQL migration and apply it; Turso gets it only with a deliberate `DB_MODE=turso pnpm db:migrate` |
@@ -46,7 +46,13 @@ TypeScript scripts in `scripts/` run with plain Node through `scripts/alias-load
 
 ## UI components
 
-Use the shadcn component from `src/components/ui/` wherever one exists (Button, Tooltip, Select, RadioGroup, Progress, Skeleton, Label, Input, Sheet, Dropdown Menu, Alert Dialog, Switch, Sidebar, Toaster) instead of a hand-styled element; restyle it with `className` at the call site, and add a missing one by hand in the style of the existing files, importing from `radix-ui`, without changing `package.json`. A label around a `RadioGroupItem` passes Biome's label rule (`biome.json` lists it as an input). Native elements stay where the docs say so: the quiz answers are native radios and checkboxes ([APP-SHELL.md](./APP-SHELL.md)), folds are native `details`, and fixed or segmented bars animated with `scaleX` (reading progress, practice and exam top bars, readiness bars) stay plain divs.
+Use the shadcn component from `src/components/ui/` wherever one exists (Button, Tooltip, Select, RadioGroup, Progress, Skeleton, Label, Input, Sheet, Dropdown Menu, Alert Dialog, Switch, Sidebar, Toaster, Calendar, Popover, Wheel Picker) instead of a hand-styled element; restyle it with `className` at the call site, and add a missing one with `pnpm dlx shadcn@latest add <name>` (ask before it adds a package, then rebuild the lockfile as the dependency rules say, and answer no when it offers to overwrite an existing file) or by hand in the style of the existing files, importing from `radix-ui`. Time and date are never native `input type="time"` or `"date"`: the reminder time is the two-wheel `WheelPicker` and the exam date a `Calendar` in a `Popover`. The vendored `WheelPicker` sets `role="spinbutton"` and a name on the package's focusable element, because the package renders no ARIA. A label around a `RadioGroupItem` passes Biome's label rule (`biome.json` lists it as an input). Native elements stay where the docs say so: the quiz answers are native radios and checkboxes ([APP-SHELL.md](./APP-SHELL.md)), folds are native `details`, and fixed or segmented bars animated with `scaleX` (reading progress, practice and exam top bars, readiness bars) stay plain divs.
+
+Focus: a control that hides the browser outline uses `focus-visible:outline-hidden` (it draws a 2px outline in forced-colors mode, Windows high contrast) together with a `focus-visible` ring; an inset ring gets `focus-visible:-outline-offset-2` too. Containers that only take programmatic focus (`tabIndex={-1}`, and the dialog content in `src/components/ui/dialog.tsx`) keep `outline-none`. The vendored Button, Input, Select, Switch, Radio Group and Accordion follow the same rule.
+
+## Browser baseline
+
+The app supports iOS 16.4 and later (Safari 16.4, the first iPhone version with web push, [REMINDERS.md](./REMINDERS.md)). Vite 8 builds for its default target `baseline-widely-available` (Chrome 111, Edge 111, Firefox 114, Safari 16.4, iOS 16.4), which rewrites new syntax but adds no missing APIs. Use no API or CSS feature newer than iOS 16.4 without a fallback, in client code and in shared code that runs in the browser. Known traps: `Map.groupBy` and `Object.groupBy` (Safari 17.4, use `groupBy` from `src/lib/group-by.ts`), `Promise.withResolvers` (17.4), and the Set methods `union` and `intersection` (17). `toSorted`, `toSpliced`, `with`, `findLast`, `at`, `replaceAll`, `Object.hasOwn`, `structuredClone`, `:has`, `@container`, `color-mix` and the `svh`, `dvh` units work in Safari 16.4 or earlier. The last sweep of `src` found only the two `Map.groupBy` calls, now replaced.
 
 ## Spacing
 
@@ -61,6 +67,20 @@ Vertical space between things in `gap-*`, `space-y-*`, `mt-*`, `mb-*` and card `
 | 8 | 32 px | between page sections, including a page header to its first block (`mt-8`, `space-y-8`, `gap-8`) |
 
 Half steps and the 20 px, 24 px and 40 px values are not used, and the check script keeps it so for `gap-*`, `space-y-*`, `mt-*` and `mb-*` (padding is not checked). Layout values that are not a step stay as they are: the page shell (`px-4 sm:px-6 pt-6 lg:pt-10 pb-8`), safe-area calculations, the inside of controls (`px-3 py-1` on a chip) and everything in `src/components/ui/`.
+
+## Nested surface check
+
+`scripts/check-nested-surfaces.mjs` (`pnpm check:surfaces`, part of `pnpm check`) looks for a break of the first rule of [VISUALS.md](./VISUALS.md#containers): a bordered, ringed or shadowed surface inside another surface. It only warns: it prints `file:line` for each finding and exits 0, so `pnpm check` does not fail on a finding (it still prints a warning if a file cannot be read).
+
+What it detects, read from literal class strings in `.tsx` files under `src/` (not `src/components/ui/`):
+
+- A surface is a `Card`, a `GlassPanel`, or an element whose own `className` has a large radius (`rounded-lg`, `-xl`, `-2xl`, `-3xl` or a `rem` value), padding of `p-3`, `p-4`, `p-5`, `p-6` or `p-8` (other paddings such as `p-2` or `px-4` do not count), and an edge: `border`, `border-<n>`, `ring`, `ring-<n>` or a plain `shadow` or `shadow-<size>`. `border-0`, `ring-0` and `shadow-none` are no edge, and a coloured shadow such as `shadow-ink/10` is not recognised.
+- It warns when a surface is rendered inside another one in the same file, or when a component whose returned root element is a surface (matched by name, one level deep, across all files) is rendered inside a surface.
+- Buttons, inputs, textareas, selects and `summary` are controls and never count. A dialog, alert dialog, sheet or popover content restarts the count. Tint-only insets are allowed and not looked at.
+
+Limits: it cannot see classes that come from props, `cva` variants or computed names, and it cannot see that `VisualFrame` drops its own border inside a `FlatSurface`, because that is decided at render time. Variant classes (`sm:`, `dark:`, `hover:`) are ignored. A class inside a `cn()` branch counts as always on. Two components with the same name in different files are treated as one. Inset media frames, quiz options and dark device or scene screens that the rule allows are not detected as such.
+
+A legitimate finding goes into the `ALLOWED` list at the top of the script: one file per entry (not one line), with a one-line reason. The script warns when an entry no longer has a finding, so a stale entry is removed. Today the list holds the landing page's install card in its glass panel (`pwa-section.tsx`, an owner decision of 2026-12-13).
 
 ## Tests
 
