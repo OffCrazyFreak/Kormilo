@@ -90,7 +90,7 @@ export default function SubjectLinkRow({
 					>
 						{measured && (
 							<span
-								className="motion-bar-grow block h-full rounded-full bg-[#0a63b0] dark:bg-[#4cc2ff]"
+								className="motion-bar-grow block h-full rounded-full bg-ocean"
 								style={{ width: `${(subject.accuracy ?? 0) * 100}%` }}
 							/>
 						)}
