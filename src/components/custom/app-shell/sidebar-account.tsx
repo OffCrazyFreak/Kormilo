@@ -15,9 +15,9 @@ import useAuthStatus from "@/lib/auth/use-auth-status";
 const AVATAR =
 	"grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-sidebar-accent text-sidebar-accent-foreground";
 
-/** Sign-in and the two page links for an anonymous learner, the account menu once signed in; nothing while sign-in is off. */
+/** Sign-in and the two page links for an anonymous learner, the account menu once signed in; with sign-in off only the page links stay. */
 export default function SidebarAccount() {
-	const { googleSignIn, viewer } = useAuthStatus();
+	const { viewer } = useAuthStatus();
 	const t = useTranslations("appShell");
 
 	if (viewer.status === "loading") {
@@ -44,10 +44,6 @@ export default function SidebarAccount() {
 	}
 
 	if (viewer.status === "anonymous") {
-		if (!googleSignIn) {
-			return null;
-		}
-
 		return (
 			<SidebarMenuItem>
 				<SidebarSignedOutAccount />
