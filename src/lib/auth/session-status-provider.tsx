@@ -1,14 +1,13 @@
-import { useQueryClient } from "@tanstack/react-query";
-import { type ReactNode, useEffect, useRef, useSyncExternalStore } from "react";
+import { type ReactNode, useEffect } from "react";
 import { authClient } from "@/lib/auth/auth-client";
 import {
 	AuthStatusContext,
 	type ViewerState,
 } from "@/lib/auth/auth-status-context";
-import { isSigningOut, subscribeSigningOut } from "@/lib/auth/sign-out-state";
+import useResetRemindersOnUserChange from "@/lib/auth/use-reset-reminders-on-user-change";
+import useSigningOut from "@/lib/auth/use-signing-out";
 import useViewerHint from "@/lib/auth/use-viewer-hint";
 import { clearViewerHint, saveViewerHint } from "@/lib/auth/viewer-hint";
-import { resetReminderQueries } from "@/lib/query/clear-reminder-cache";
 
 const RETRY_DELAYS_MS = [2_000, 6_000, 15_000];
 
@@ -19,28 +18,7 @@ interface ISessionStatusProviderProps {
 function useViewerState(): ViewerState {
 	const session = authClient.useSession();
 	const hint = useViewerHint();
-	// From the tap on Odjava the learner is signed out on screen, while the session itself ends a moment later.
-	const signingOut = useSyncExternalStore(
-		subscribeSigningOut,
-		isSigningOut,
-		() => false,
-	);
-	const user = signingOut ? undefined : session.data?.user;
-	const queryClient = useQueryClient();
-	const sessionUserId = session.data?.user?.id ?? null;
-	const previousUserId = useRef<string | null>(null);
-
-	// Another tab can sign in as someone else; the reminder settings cached for the previous learner must not show for the new one.
-	useEffect(() => {
-		if (
-			previousUserId.current !== null &&
-			previousUserId.current !== sessionUserId
-		) {
-			void resetReminderQueries(queryClient);
-		}
-
-		previousUserId.current = sessionUserId;
-	}, [sessionUserId, queryClient]);
+	const user = session.data?.user;
 	const signedInName = user?.name;
 	const signedInImage = user?.image ?? null;
 	// A failed probe says nothing about sign-out, so only a clean answer may clear the remembered viewer.
@@ -78,10 +56,6 @@ function useViewerState(): ViewerState {
 		};
 	}, [unanswered, refetch]);
 
-	if (signingOut) {
-		return { status: "anonymous" };
-	}
-
 	// Meanwhile a remembered viewer keeps the account spot instead of being shown as signed out.
 	if (session.isPending || (unanswered && hint !== null)) {
 		return { status: "loading", hint };
@@ -105,9 +79,20 @@ export default function SessionStatusProvider({
 	children,
 }: ISessionStatusProviderProps) {
 	const viewer = useViewerState();
+	// From the tap on Odjava the learner is signed out on screen, while the session itself ends a moment later.
+	const signingOut = useSigningOut();
+
+	useResetRemindersOnUserChange(
+		viewer.status === "signed-in" ? viewer.user.id : null,
+	);
 
 	return (
-		<AuthStatusContext value={{ googleSignIn: true, viewer }}>
+		<AuthStatusContext
+			value={{
+				googleSignIn: true,
+				viewer: signingOut ? { status: "anonymous" } : viewer,
+			}}
+		>
 			{children}
 		</AuthStatusContext>
 	);

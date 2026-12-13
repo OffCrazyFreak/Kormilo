@@ -5,7 +5,11 @@ import { toast } from "sonner";
 import { useTranslations } from "use-intl";
 import { authClient } from "@/lib/auth/auth-client";
 import { isSigningOut, setSigningOut } from "@/lib/auth/sign-out-state";
-import { clearViewerHint } from "@/lib/auth/viewer-hint";
+import {
+	clearViewerHint,
+	readViewerHintRaw,
+	restoreViewerHintRaw,
+} from "@/lib/auth/viewer-hint";
 import { localPushEndpoint, unsubscribeFromPush } from "@/lib/pwa/push-support";
 import {
 	cancelReminderQueries,
@@ -84,9 +88,13 @@ export default function useSignOut() {
 	const queryClient = useQueryClient();
 	const t = useTranslations("errors");
 
-	function restoreSession() {
+	function restoreSession(hintBefore: string | null) {
 		setSigningOut(false);
-		// The viewer hint comes back by itself when the session answers signed in again.
+
+		if (hintBefore) {
+			restoreViewerHintRaw(hintBefore);
+		}
+
 		authClient.$store.notify("$sessionSignal");
 		// The push row of this browser is gone, so the card must not keep showing it as registered.
 		void queryClient.invalidateQueries({ queryKey: REMINDER_SETTINGS_KEY });
@@ -99,6 +107,8 @@ export default function useSignOut() {
 			return;
 		}
 
+		const hintBefore = readViewerHintRaw();
+
 		setSigningOut(true);
 		clearViewerHint();
 
@@ -106,7 +116,7 @@ export default function useSignOut() {
 		await cancelReminderQueries(queryClient);
 
 		if (!(await endSessionOnServer())) {
-			restoreSession();
+			restoreSession(hintBefore);
 
 			return;
 		}
