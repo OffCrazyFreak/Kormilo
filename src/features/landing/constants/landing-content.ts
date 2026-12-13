@@ -85,8 +85,11 @@ export const costs: CostItem[] = [
 	{ id: "course", from: 100, to: 350 },
 ];
 
-/** The day the facts on this page were last checked (the A fee and the course price are school figures, not official ones). */
-export const factsCheckedOn = "2026-12-13";
+/** The day the facts on this page were last checked. */
+export const factsCheckedOn = "2026-11-23";
+
+/** The day the fees and the course price were last checked (the A fee and the course price are school figures, not official ones). */
+export const feesCheckedOn = "2026-12-13";
 
 type Pillar = {
 	id: "ucenje" | "vjezbanje" | "ispit";

@@ -4,7 +4,7 @@ import FreeChip from "@/features/landing/components/free-chip";
 import GlassPanel from "@/features/landing/components/glass-panel";
 import {
 	costs,
-	factsCheckedOn,
+	feesCheckedOn,
 	harbours,
 } from "@/features/landing/constants/landing-content";
 import { MUTE, NAVY, OCEAN } from "@/features/landing/constants/palette";
@@ -76,7 +76,7 @@ export default function FreeSection({ reduce }: IFreeSectionProps) {
 									style={{ color: "rgba(0,44,120,0.6)" }}
 								>
 									{t("footnote", {
-										date: formatWrittenDay(factsCheckedOn, locale),
+										date: formatWrittenDay(feesCheckedOn, locale),
 									})}
 								</li>
 							</ul>
