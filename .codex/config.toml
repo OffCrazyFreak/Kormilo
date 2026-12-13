@@ -11,7 +11,7 @@ args = ["-y", "@netlify/mcp@1.23.0"]
 url = "https://mcp.cloudflare.com/mcp"
 
 [mcp_servers.sentry]
-url = "https://mcp.sentry.dev/mcp/learning-apps-ry/kormilo"
+url = "https://mcp.sentry.dev/mcp/kormilo/kormilo"
 
 [mcp_servers.posthog]
 url = "https://mcp.posthog.com/mcp"

@@ -330,7 +330,7 @@ const config = defineConfig({
 		buildServiceWorker(),
 		// Uploads source maps so production errors show real file names and lines; it skips the upload without a token. It must be the last plugin.
 		sentryTanstackStart({
-			org: "learning-apps-ry",
+			org: "kormilo",
 			project: "kormilo",
 			authToken: process.env.SENTRY_AUTH_TOKEN,
 			telemetry: false,
