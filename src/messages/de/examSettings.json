@@ -14,7 +14,6 @@
 	},
 	"examDate": {
 		"label": "Prüfungsdatum",
-		"hint": "Wenn du es schon kennst, zählen wir, wie viele Tage noch bleiben.",
 		"placeholder": "Datum wählen",
 		"clear": "Datum entfernen"
 	}
