@@ -64,11 +64,17 @@ Half steps and the 20 px, 24 px and 40 px values are not used, and the check scr
 
 ## Nested surface check
 
-`scripts/check-nested-surfaces.mjs` (`pnpm check:surfaces`, part of `pnpm check`) enforces the first rule of [VISUALS.md](./VISUALS.md#containers): a bordered, ringed or shadowed surface does not sit inside another surface. It prints `file:line` warnings and always exits 0, so `pnpm check` does not fail on it.
+`scripts/check-nested-surfaces.mjs` (`pnpm check:surfaces`, part of `pnpm check`) looks for a break of the first rule of [VISUALS.md](./VISUALS.md#containers): a bordered, ringed or shadowed surface inside another surface. It only warns: it prints `file:line` for each finding and exits 0, so `pnpm check` does not fail on a finding (it still prints a warning if a file cannot be read).
 
-A surface is a `Card`, a `GlassPanel`, or an element whose own `className` has a large radius (`rounded-lg` to `rounded-3xl` or a `rem` value), padding (`p-3` to `p-8`) and a border, ring or shadow. It warns when one is rendered inside another in the same file, or when a component whose root element is a surface (found by name, one level deep, in any file) is rendered inside a surface. Buttons, inputs, textareas, selects and `summary` are controls and never count, and a dialog, alert dialog, sheet or popover content restarts the count. Tint-only insets (no border, ring or shadow) are allowed and not looked at. Everything in `src/components/ui/` is skipped.
+What it detects, read from literal class strings in `.tsx` files under `src/` (not `src/components/ui/`):
 
-Limits: it reads literal class strings and top-level string constants only. It cannot see classes that come from props, `cva` variants or computed names, and it cannot see that `VisualFrame` drops its own border inside a `FlatSurface`, because that is decided when the page renders. Variant classes (`sm:`, `dark:`, `hover:`) are ignored, and two components with the same name in different files are treated as one. Inset media frames, quiz options and dark device or scene screens that the rule allows are not detected separately, so a legitimate one that trips the check goes into the `ALLOWED` list at the top of the script, one file per entry with a one-line reason; the script also warns about an entry whose file is gone.
+- A surface is a `Card`, a `GlassPanel`, or an element whose own `className` has a large radius (`rounded-lg`, `-xl`, `-2xl`, `-3xl` or a `rem` value), padding of `p-3`, `p-4`, `p-5`, `p-6` or `p-8` (other paddings such as `p-2` or `px-4` do not count), and an edge: `border`, `border-<n>`, `ring`, `ring-<n>` or a plain `shadow` or `shadow-<size>`. `border-0`, `ring-0` and `shadow-none` are no edge, and a coloured shadow such as `shadow-ink/10` is not recognised.
+- It warns when a surface is rendered inside another one in the same file, or when a component whose returned root element is a surface (matched by name, one level deep, across all files) is rendered inside a surface.
+- Buttons, inputs, textareas, selects and `summary` are controls and never count. A dialog, alert dialog, sheet or popover content restarts the count. Tint-only insets are allowed and not looked at.
+
+Limits: it cannot see classes that come from props, `cva` variants or computed names, and it cannot see that `VisualFrame` drops its own border inside a `FlatSurface`, because that is decided at render time. Variant classes (`sm:`, `dark:`, `hover:`) are ignored. A class inside a `cn()` branch counts as always on. Two components with the same name in different files are treated as one. Inset media frames, quiz options and dark device or scene screens that the rule allows are not detected as such.
+
+A legitimate finding goes into the `ALLOWED` list at the top of the script: one file per entry (not one line), with a one-line reason. The script warns when an entry no longer has a finding, so a stale entry is removed. Today the list holds the landing page's install card in its glass panel (`pwa-section.tsx`, an owner decision of 2026-12-13).
 
 ## Tests
 

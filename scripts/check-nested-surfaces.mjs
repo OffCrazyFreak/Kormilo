@@ -1,4 +1,4 @@
-// Warns about a bordered, ringed or shadowed surface inside another one (docs/VISUALS.md, "Containers"). Never fails the check.
+// Warns about a bordered, ringed or shadowed surface inside another one (docs/VISUALS.md, "Containers"). Never fails on a finding: it prints warnings and exits 0.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript";
@@ -22,8 +22,9 @@ const CONTROL_TAGS = new Set([
 
 const RADIUS =
 	/^rounded-(?:lg|xl|2xl|3xl|\[(?:\d*\.?\d+rem|var\(--radius\))\])$/;
+// border-0, ring-0 and shadow-none are no edge.
 const EDGE =
-	/^(?:border(?:-\d+|-\[\d+px\])?|ring(?:-\d+)?|shadow(?:-(?!none)\w+)?)$/;
+	/^(?:border(?:-[1-9]\d*|-\[[1-9]\d*px\])?|ring(?:-[1-9]\d*)?|shadow(?:-(?!none$)\w+)?)$/;
 const PADDING = /^p-(?:3|4|5|6|8)$/;
 
 /** One file per entry, each with the reason it may hold a nested surface. */
@@ -34,7 +35,7 @@ const ALLOWED = {
 
 function sourceFiles(dir) {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-		const path = join(dir, entry.name);
+		const path = join(dir, entry.name).replaceAll("\\", "/");
 
 		if (SKIPPED.includes(path)) {
 			return [];
@@ -130,37 +131,72 @@ function isSurface(opening, constants) {
 	);
 }
 
-function enclosingFunctionName(node) {
-	for (let parent = node.parent; parent; parent = parent.parent) {
-		if (ts.isFunctionDeclaration(parent) && parent.name) {
-			return parent.name.text;
-		}
-
-		if (ts.isVariableDeclaration(parent) && ts.isIdentifier(parent.name)) {
-			return parent.name.text;
-		}
-	}
-
-	return undefined;
+function isFunctionLike(node) {
+	return (
+		ts.isFunctionDeclaration(node) ||
+		ts.isFunctionExpression(node) ||
+		ts.isArrowFunction(node)
+	);
 }
 
-function isReturnedRoot(node) {
+// The component a surface is the root of: the element is what the nearest function returns, and that function is a named declaration or a variable initializer.
+function componentNameOfRoot(node) {
+	let child = node;
 	let parent = node.parent;
 
 	while (
 		ts.isParenthesizedExpression(parent) ||
-		ts.isConditionalExpression(parent)
+		ts.isConditionalExpression(parent) ||
+		(ts.isBinaryExpression(parent) &&
+			[
+				ts.SyntaxKind.AmpersandAmpersandToken,
+				ts.SyntaxKind.BarBarToken,
+				ts.SyntaxKind.QuestionQuestionToken,
+			].includes(parent.operatorToken.kind))
 	) {
+		child = parent;
 		parent = parent.parent;
 	}
 
-	return ts.isReturnStatement(parent) || ts.isArrowFunction(parent);
+	let fn;
+
+	if (ts.isArrowFunction(parent) && parent.body === child) {
+		fn = parent;
+	} else if (ts.isReturnStatement(parent)) {
+		fn = parent.parent;
+
+		while (fn && !isFunctionLike(fn)) {
+			fn = fn.parent;
+		}
+	}
+
+	if (!fn) {
+		return undefined;
+	}
+
+	if (ts.isFunctionDeclaration(fn)) {
+		return fn.name?.text;
+	}
+
+	return ts.isVariableDeclaration(fn.parent) && ts.isIdentifier(fn.parent.name)
+		? fn.parent.name.text
+		: undefined;
 }
 
 function readFile(file) {
+	let text;
+
+	try {
+		text = readFileSync(file, "utf8");
+	} catch (error) {
+		console.warn(`  ${file}  could not be read, skipped (${error.message})`);
+
+		return { nested: [], usages: [], surfaceComponents: [] };
+	}
+
 	const sourceFile = ts.createSourceFile(
 		file,
-		readFileSync(file, "utf8"),
+		text,
 		ts.ScriptTarget.Latest,
 		true,
 		ts.ScriptKind.TSX,
@@ -189,8 +225,12 @@ function readFile(file) {
 					found.nested.push(lineOf(node));
 				}
 
-				if (!SURFACE_TAGS.has(name) && isReturnedRoot(node)) {
-					found.surfaceComponents.push(enclosingFunctionName(node));
+				const component = SURFACE_TAGS.has(name)
+					? undefined
+					: componentNameOfRoot(node);
+
+				if (component) {
+					found.surfaceComponents.push(component);
 				}
 
 				inside = true;
@@ -218,6 +258,7 @@ for (const { surfaceComponents: names } of files.values()) {
 
 const real = [];
 const allowed = [];
+const allowedFiles = new Set();
 
 for (const [file, { nested, usages }] of files) {
 	const lines = [
@@ -231,7 +272,12 @@ for (const [file, { nested, usages }] of files) {
 	];
 
 	for (const line of [...new Set(lines)].sort((a, b) => a - b)) {
-		(ALLOWED[file] ? allowed : real).push(`${file}:${line}`);
+		if (ALLOWED[file]) {
+			allowed.push(`${file}:${line}`);
+			allowedFiles.add(file);
+		} else {
+			real.push(`${file}:${line}`);
+		}
 	}
 }
 
@@ -244,9 +290,9 @@ for (const entry of real) {
 }
 
 for (const [file, reason] of Object.entries(ALLOWED)) {
-	if (!files.has(file)) {
+	if (!allowedFiles.has(file)) {
 		console.warn(
-			`  ${file}  is on the allowlist but the file is gone, remove it (${reason})`,
+			`  ${file}  is on the allowlist but has no nested surface any more, remove it (${reason})`,
 		);
 	}
 }
