@@ -151,7 +151,7 @@ export default function BackToTopButton() {
 						// inert also clears the tab order and the accessibility tree, which opacity alone leaves behind.
 						inert={!visible}
 						className={cn(
-							"pointer-events-auto size-12 rounded-full shadow-lg md:size-14 [&_svg]:size-6! md:[&_svg]:size-7!",
+							"pointer-events-auto size-11 rounded-full shadow-lg md:size-12 [&_svg]:size-5! md:[&_svg]:size-6!",
 							"transition duration-300 motion-reduce:transition-none",
 							visible ? "scale-100 opacity-100" : "scale-75 opacity-0",
 						)}

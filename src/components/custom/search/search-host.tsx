@@ -131,9 +131,9 @@ export default function SearchHost({
 							onClick={() => onOpenChange(false)}
 							onKeyDown={keepEnterFromResults}
 							aria-label={tCommon("close")}
-							className="grid size-11 shrink-0 place-items-center rounded-full text-muted-foreground focus-visible:outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60"
+							className="relative grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground before:absolute before:-inset-[7px] before:content-[''] md:size-9 md:before:-inset-[5px] focus-visible:outline-hidden hover:bg-accent hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60"
 						>
-							<XIcon className="size-5" aria-hidden="true" />
+							<XIcon className="size-4 md:size-[18px]" aria-hidden="true" />
 						</button>
 					</CommandInput>
 

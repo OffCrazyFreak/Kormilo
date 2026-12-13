@@ -55,7 +55,7 @@ export default function Header({ onSearch }: IHeaderProps) {
 			<div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 md:gap-8 md:px-8">
 				<Link
 					to="/"
-					className="flex items-center gap-2"
+					className="relative flex items-center gap-2 before:absolute before:-inset-2 before:content-['']"
 					aria-label={tCommon("homeLinkLabel")}
 				>
 					<Logo wordmarkFrom={360} />
@@ -77,7 +77,7 @@ export default function Header({ onSearch }: IHeaderProps) {
 					))}
 				</nav>
 
-				<div className="ml-auto flex items-center gap-1.5 md:gap-2">
+				<div className="ml-auto flex items-center gap-2">
 					{onSearch && (
 						<>
 							<HeaderSearchField onClick={onSearch} />

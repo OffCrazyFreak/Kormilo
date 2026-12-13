@@ -7,7 +7,7 @@ type ITopBarIconButtonProps = Omit<
 	"variant" | "size"
 >;
 
-/** The round 44 px icon button of the session and exam top bars; colour the icon itself, since a ghost button recolours its text on hover. */
+/** The round icon button of the session and exam top bars, 32 px on a phone and 36 px from md like the header controls, with a 44 px tap area; colour the icon itself, since a ghost button recolours its text on hover. */
 export default function TopBarIconButton({
 	className,
 	...props
@@ -17,7 +17,7 @@ export default function TopBarIconButton({
 			variant="ghost"
 			size="icon"
 			className={cn(
-				"size-11 rounded-full focus-visible:ring-ring/60 dark:hover:bg-accent",
+				"relative size-8 rounded-full before:absolute before:-inset-[7px] before:content-[''] focus-visible:ring-ring/60 md:size-9 md:before:-inset-[5px] dark:hover:bg-accent",
 				className,
 			)}
 			{...props}
