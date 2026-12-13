@@ -51,7 +51,7 @@ async function endSessionWithoutCookies(
 	const cookie = parseCookies(request.headers.get("cookie") ?? "").get(
 		context.authCookies.sessionToken.name,
 	);
-	const value = cookie ? decodeURIComponent(cookie) : "";
+	const value = cookie ?? "";
 	const separator = value.lastIndexOf(".");
 	const token = value.slice(0, separator);
 	const expected = Buffer.from(

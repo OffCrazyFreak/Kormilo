@@ -18,15 +18,19 @@ function currentPath(): string {
 // A sign-out that has not answered by now is cancelled, so Prijava never waits for the slow request.
 const SIGN_OUT_GRACE_MS = 1500;
 
-function restoreAfterAbandonedSignOut() {
-	restoreAbandonedViewerHint();
-	// An abandoned sign-out left the session unknown, so the app asks for it again; a clean anonymous answer clears the hint again.
+function askSessionAgain() {
+	// An abandoned sign-out left the session unknown, so the app asks for it again.
 	authClient.$store.notify("$sessionSignal");
 }
 
-function failSignIn() {
+function failSignIn(signOutAbandoned: boolean) {
 	toastError("signInFailed");
-	restoreAfterAbandonedSignOut();
+
+	if (signOutAbandoned) {
+		restoreAbandonedViewerHint();
+	}
+
+	askSessionAgain();
 }
 
 // Back from Google can bring this page back from the back-forward cache with its state, so no sign-in answer ever arrives.
@@ -34,7 +38,8 @@ function restoreOnReturnFromCache() {
 	function onPageShow(event: PageTransitionEvent) {
 		if (event.persisted) {
 			window.removeEventListener("pageshow", onPageShow);
-			restoreAfterAbandonedSignOut();
+			restoreAbandonedViewerHint();
+			askSessionAgain();
 		}
 	}
 
@@ -50,7 +55,9 @@ export default async function signInWithGoogle(
 	// A quick sign-out gets its answer first; a slow one is cancelled, because its cookie-clearing answer must not land on the new session.
 	await whenSignOutDone(SIGN_OUT_GRACE_MS);
 
-	if (abandonSignOut()) {
+	const signOutAbandoned = abandonSignOut();
+
+	if (signOutAbandoned) {
 		restoreOnReturnFromCache();
 		await endAbandonedSignOut();
 	}
@@ -65,9 +72,9 @@ export default async function signInWithGoogle(
 		});
 
 		if (error) {
-			failSignIn();
+			failSignIn(signOutAbandoned);
 		}
 	} catch {
-		failSignIn();
+		failSignIn(signOutAbandoned);
 	}
 }
