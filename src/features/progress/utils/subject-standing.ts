@@ -16,7 +16,7 @@ function newestInSubject(
 ): IAttempt[] {
 	const recent: IAttempt[] = [];
 
-	for (const attempt of firstMeasured.toReversed()) {
+	for (const attempt of firstMeasured.slice().reverse()) {
 		if (recent.length === RECENT_ANSWER_COUNT) {
 			break;
 		}
