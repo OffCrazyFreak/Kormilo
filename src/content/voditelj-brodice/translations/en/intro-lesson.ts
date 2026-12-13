@@ -23,7 +23,7 @@ const lesson: ILesson = {
 			columns: ["", "Category A", "Category B"],
 			rows: [
 				["Exam", "1 subject: basics of navigation", "5 subjects"],
-				["Exam fee", "about 23 EUR", "about 58 EUR"],
+				["Exam fee", "about 23 EUR", "58.40 EUR"],
 				["Course", "not compulsory", "not compulsory"],
 				["Validity", "not specified", "not specified"],
 			],
@@ -38,7 +38,7 @@ const lesson: ILesson = {
 			type: "warning",
 			level: "common",
 			markdown:
-				"**Prices are approximate:** the A exam about 23 EUR, the B exam about 58 EUR, a preparation course (if you want one) about 150 to 350 EUR. Amounts may change, especially when the announced new rules arrive.\n\nDo not pay on a guess: **the payment reference number (poziv na broj) differs from office to office**, and the office tells you the amount and the payment details when it gives you a date.",
+				"**Check the amounts:** the fee for the B exam is 58.40 EUR (the amount on the Ministry's form). For the A exam we give about 23 EUR, but we only find that amount on school websites, so confirm it with the harbour master's office. A course is private and not compulsory; schools charge about 100 to 350 EUR, depending on the school. Amounts may change, especially when the announced new rules arrive.\n\nDo not pay on a guess: **the payment reference number (poziv na broj) differs from office to office**, and the office tells you the amount and the payment details when it gives you a date.",
 		},
 		{
 			type: "text",
@@ -75,7 +75,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"**What does the exam look like?** The exam is **oral**, in front of a **three-member examining board**. For A you sit one subject (basics of navigation), and for B five: marine navigation; engines; seamanship, regulations and weather; manoeuvring, safety and first aid; radiotelephony. You often get a short task on the chart (course, distance, position) and tie a knot. There is no driving of a boat.\n\nFor each subject you get the grade “passed” or “not passed”, and the exam is passed only when all subjects are passed. There is no official list of questions and no prescribed number: candidates describe anything from six or seven to about thirty questions, and the exam, waiting included, lasts from about fifteen minutes to an hour. Examiners appreciate it when you explain a situation in your own words. If you do not pass, you apply for a new date and, as a rule, pay the fee again. Sitting the exam in a foreign language depends on the office and the date, so arrange it in advance.\n\n*Last checked 23 November 2026.*",
+				"**What does the exam look like?** The exam is **oral**, in front of a **three-member examining board**. For A you sit one subject (basics of navigation), and for B five: marine navigation; engines; seamanship, regulations and weather; manoeuvring, safety and first aid; radiotelephony. You often get a short task on the chart (course, distance, position) and tie a knot. There is no driving of a boat.\n\nFor each subject you get the grade “passed” or “not passed”, and the exam is passed only when all subjects are passed. There is no official list of questions and no prescribed number: candidates describe anything from six or seven to about thirty questions, and the exam, waiting included, lasts from about fifteen minutes to an hour. Examiners appreciate it when you explain a situation in your own words. If you do not pass, you apply for a new date and, as a rule, pay the fee again. Sitting the exam in a foreign language depends on the office and the date, so arrange it in advance.\n\n*Last checked 2026-12-13. The fee for B is from the Ministry's form; the fee for A and the course price come from school websites and are not official figures.*",
 		},
 		{ type: "check", level: "common", questionId: "propisi-038" },
 		{ type: "check", level: "common", questionId: "propisi-039" },
@@ -85,7 +85,7 @@ const lesson: ILesson = {
 		"A course is not compulsory for A and B.",
 		"Applying: the Ministry in Zagreb or a harbour master's office.",
 		"Documents: application, copy of your ID card, two photographs, payment and a copy of your driving licence, if you have one.",
-		"Fee about 23 EUR (A) and about 58 EUR (B); the payment reference number comes from the office's form.",
+		"Fee about 23 EUR (A) and 58.40 EUR (B); the payment reference number comes from the office's form.",
 		"The exam is oral, in front of a three-member board.",
 	],
 	source: "original",

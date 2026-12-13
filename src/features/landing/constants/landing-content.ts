@@ -75,18 +75,18 @@ export const harbours: Harbour[] = [
 ];
 
 type CostItem =
-	| { id: "examA" | "examB"; amount: number }
+	| { id: "examA" | "examB"; amount: number; exact?: true }
 	| { id: "course"; from: number; to: number };
 
-/** Approximate, changeable costs in EUR, matching the lesson "Kako do dozvole" (lecture-0.ts). */
+/** Changeable costs in EUR (the B fee is the Ministry's own figure, the rest approximate), matching the lesson "Kako do dozvole" (lecture-0.ts). */
 export const costs: CostItem[] = [
 	{ id: "examA", amount: 23 },
-	{ id: "examB", amount: 58 },
-	{ id: "course", from: 150, to: 350 },
+	{ id: "examB", amount: 58.4, exact: true },
+	{ id: "course", from: 100, to: 350 },
 ];
 
-/** The day the facts on this page were last compared with official sources. */
-export const factsCheckedOn = "2026-11-23";
+/** The day the facts on this page were last checked (the A fee and the course price are school figures, not official ones). */
+export const factsCheckedOn = "2026-12-13";
 
 type Pillar = {
 	id: "ucenje" | "vjezbanje" | "ispit";

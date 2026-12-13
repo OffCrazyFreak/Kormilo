@@ -19,11 +19,11 @@ const lesson: ILesson = {
 		{
 			type: "table",
 			level: "common",
-			caption: "A ili B: ispit, pristojba, tečaj i rok valjanosti",
+			caption: "A ili B: ispit, naknada, tečaj i rok valjanosti",
 			columns: ["", "Kategorija A", "Kategorija B"],
 			rows: [
 				["Ispit", "1 predmet: osnove plovidbe", "5 predmeta"],
-				["Pristojba za ispit", "cca 23 EUR", "cca 58 EUR"],
+				["Naknada za ispit", "cca 23 EUR", "58,40 EUR"],
 				["Tečaj", "nije obavezan", "nije obavezan"],
 				["Rok valjanosti", "nije propisan", "nije propisan"],
 			],
@@ -38,13 +38,13 @@ const lesson: ILesson = {
 			type: "warning",
 			level: "common",
 			markdown:
-				"**Cijene su okvirne:** ispit A cca 23 EUR, ispit B cca 58 EUR, pripremni tečaj (ako ga želiš) cca 150 do 350 EUR. Iznosi se mogu promijeniti, posebno kad stignu najavljena nova pravila.\n\nNe uplaćuj napamet: **poziv na broj razlikuje se od ureda do ureda**, a iznos i podatke za uplatu ti ured javi uz termin.",
+				"**Provjeri iznose:** naknada za ispit B je 58,40 EUR (iznos s obrasca Ministarstva). Za ispit A navodimo cca 23 EUR, ali taj iznos nalazimo samo na stranicama škola, pa ga potvrdi u lučkoj kapetaniji. Tečaj je privatan i nije obavezan; škole ga naplaćuju cca 100 do 350 EUR, ovisno o školi. Iznosi se mogu promijeniti, posebno kad stignu najavljena nova pravila.\n\nNe uplaćuj napamet: **poziv na broj razlikuje se od ureda do ureda**, a iznos i podatke za uplatu ti ured javi uz termin.",
 		},
 		{
 			type: "text",
 			level: "common",
 			markdown:
-				"**Postupak u 8 koraka**\n\n1. **Odaberi kategoriju.** Ako ti nije jasno koju trebaš, uzmi B.\n2. **Odaberi gdje polažeš:** Ministarstvo mora, prometa i infrastrukture u Zagrebu (voditelj.brodice@pomorstvo.hr, tel. 01 6169 198 ili 01 6169 250) ili lučka kapetanija na obali: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče ili Dubrovnik.\n3. **Pošalji upit za termin** (predložak je ispod). Termini nisu isti u svim gradovima.\n4. **Pripremi dokumente** (popis ispod).\n5. **Uplati pristojbu** tek kad od ureda dobiš obrazac i podatke za uplatu.\n6. **Uči gradivo:** prođi lekcije, pitanja i probni ispit u aplikaciji.\n7. **Dođi na ispit** u dogovoreno vrijeme, s osobnom iskaznicom. Ured ti javlja mjesto i vrijeme unaprijed.\n8. **Rezultat:** povjerenstvo ga kaže odmah nakon ispita, a uvjerenje (na hrvatskom i engleskom) preuzimaš u uredu.",
+				"**Postupak u 8 koraka**\n\n1. **Odaberi kategoriju.** Ako ti nije jasno koju trebaš, uzmi B.\n2. **Odaberi gdje polažeš:** Ministarstvo mora, prometa i infrastrukture u Zagrebu (voditelj.brodice@pomorstvo.hr, tel. 01 6169 198 ili 01 6169 250) ili lučka kapetanija na obali: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče ili Dubrovnik.\n3. **Pošalji upit za termin** (predložak je ispod). Termini nisu isti u svim gradovima.\n4. **Pripremi dokumente** (popis ispod).\n5. **Uplati naknadu** tek kad od ureda dobiš obrazac i podatke za uplatu.\n6. **Uči gradivo:** prođi lekcije, pitanja i probni ispit u aplikaciji.\n7. **Dođi na ispit** u dogovoreno vrijeme, s osobnom iskaznicom. Ured ti javlja mjesto i vrijeme unaprijed.\n8. **Rezultat:** povjerenstvo ga kaže odmah nakon ispita, a uvjerenje (na hrvatskom i engleskom) preuzimaš u uredu.",
 		},
 		{
 			type: "example",
@@ -68,14 +68,14 @@ const lesson: ILesson = {
 				"Preslika osobne iskaznice",
 				"Preslika vozačke dozvole, kao dokaz o položenoj prvoj pomoći (ako je nemaš, ured ti kaže što još prihvaća)",
 				"Dvije fotografije 3 x 3,5 cm",
-				"Potvrda o uplati pristojbe",
+				"Potvrda o uplati naknade",
 			],
 		},
 		{
 			type: "text",
 			level: "common",
 			markdown:
-				'**Kako izgleda ispit?** Ispit je **usmeni**, pred **tročlanim povjerenstvom**. Za A polažeš jedan predmet (osnove plovidbe), a za B pet: pomorsku plovidbu; motoristiku; pomorstvo, propise i meteorologiju; manevriranje, sigurnost i prvu pomoć; radiotelefoniju. Često dobiješ kratki zadatak na karti (kurs, udaljenost, pozicija) i zavežeš uzao. Vožnje brodicom nema.\n\nZa svaki predmet dobiješ ocjenu "zadovoljio" ili "nije zadovoljio", a ispit je položen samo kad su zadovoljeni svi predmeti. Službenog popisa pitanja ni propisanog broja nema: kandidati opisuju od šest-sedam do tridesetak pitanja, a ispit s čekanjem traje od petnaestak minuta do sat vremena. Ispitivači cijene kad situaciju objasniš svojim riječima. Ako ne položiš, prijavljuješ novi termin i u pravilu ponovno plaćaš pristojbu. Polaganje na stranom jeziku ovisi o uredu i terminu, pa ga dogovori unaprijed.\n\n*Zadnje provjereno 23.11.2026.*',
+				'**Kako izgleda ispit?** Ispit je **usmeni**, pred **tročlanim povjerenstvom**. Za A polažeš jedan predmet (osnove plovidbe), a za B pet: pomorsku plovidbu; motoristiku; pomorstvo, propise i meteorologiju; manevriranje, sigurnost i prvu pomoć; radiotelefoniju. Često dobiješ kratki zadatak na karti (kurs, udaljenost, pozicija) i zavežeš uzao. Vožnje brodicom nema.\n\nZa svaki predmet dobiješ ocjenu "zadovoljio" ili "nije zadovoljio", a ispit je položen samo kad su zadovoljeni svi predmeti. Službenog popisa pitanja ni propisanog broja nema: kandidati opisuju od šest-sedam do tridesetak pitanja, a ispit s čekanjem traje od petnaestak minuta do sat vremena. Ispitivači cijene kad situaciju objasniš svojim riječima. Ako ne položiš, prijavljuješ novi termin i u pravilu ponovno plaćaš naknadu. Polaganje na stranom jeziku ovisi o uredu i terminu, pa ga dogovori unaprijed.\n\n*Zadnje provjereno 13.12.2026. Naknada za B je s obrasca Ministarstva; naknada za A i cijena tečaja su sa stranica škola i nisu službeni podaci.*',
 		},
 		{ type: "check", level: "common", questionId: "propisi-038" },
 		{ type: "check", level: "common", questionId: "propisi-039" },
@@ -85,7 +85,7 @@ const lesson: ILesson = {
 		"Tečaj za A i B nije obavezan.",
 		"Prijava: Ministarstvo u Zagrebu ili lučka kapetanija.",
 		"Dokumenti: molba, preslika osobne, dvije fotografije, uplata i preslika vozačke, ako je imaš.",
-		"Pristojba cca 23 EUR (A) i cca 58 EUR (B); poziv na broj s obrasca ureda.",
+		"Naknada cca 23 EUR (A) i 58,40 EUR (B); poziv na broj s obrasca ureda.",
 		"Ispit je usmeni, pred tročlanim povjerenstvom.",
 	],
 	source: "original",

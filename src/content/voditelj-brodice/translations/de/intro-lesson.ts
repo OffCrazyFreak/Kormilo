@@ -23,7 +23,7 @@ const lesson: ILesson = {
 			columns: ["", "Kategorie A", "Kategorie B"],
 			rows: [
 				["Prüfung", "1 Fach: Grundlagen der Navigation", "5 Fächer"],
-				["Prüfungsgebühr", "ca. 23 EUR", "ca. 58 EUR"],
+				["Prüfungsgebühr", "ca. 23 EUR", "58,40 EUR"],
 				["Kurs", "nicht verpflichtend", "nicht verpflichtend"],
 				["Gültigkeit", "nicht festgelegt", "nicht festgelegt"],
 			],
@@ -38,7 +38,7 @@ const lesson: ILesson = {
 			type: "warning",
 			level: "common",
 			markdown:
-				"**Die Preise sind Richtwerte:** Prüfung A ca. 23 EUR, Prüfung B ca. 58 EUR, ein Vorbereitungskurs (falls du einen möchtest) ca. 150 bis 350 EUR. Die Beträge können sich ändern, besonders wenn die angekündigten neuen Regeln kommen.\n\nZahle nicht auf gut Glück: **Die Zahlungsreferenz (poziv na broj) ist von Amt zu Amt verschieden**, und den Betrag und die Zahlungsdaten teilt dir das Amt mit dem Termin mit.",
+				"**Prüfe die Beträge:** Die Gebühr für die Prüfung B beträgt 58,40 EUR (der Betrag auf dem Formular des Ministeriums). Für die Prüfung A nennen wir ca. 23 EUR, diesen Betrag finden wir aber nur auf Webseiten von Schulen, also lass ihn dir beim Hafenkapitanat bestätigen. Ein Kurs ist privat und nicht verpflichtend; die Schulen verlangen ca. 100 bis 350 EUR, je nach Schule. Die Beträge können sich ändern, besonders wenn die angekündigten neuen Regeln kommen.\n\nZahle nicht auf gut Glück: **Die Zahlungsreferenz (poziv na broj) ist von Amt zu Amt verschieden**, und den Betrag und die Zahlungsdaten teilt dir das Amt mit dem Termin mit.",
 		},
 		{
 			type: "text",
@@ -75,7 +75,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"**Wie läuft die Prüfung ab?** Die Prüfung ist **mündlich**, vor einer **dreiköpfigen Prüfungskommission**. Für A legst du ein Fach ab (Grundlagen der Navigation), für B fünf: Seeschifffahrt (Navigation); Motorkunde; Seemannschaft, Vorschriften und Wetterkunde; Manövrieren, Sicherheit und Erste Hilfe; Sprechfunk. Oft bekommst du eine kurze Aufgabe auf der Seekarte (Kurs, Entfernung, Position) und knüpfst einen Knoten. Mit dem Boot gefahren wird nicht.\n\nFür jedes Fach bekommst du die Bewertung „bestanden“ oder „nicht bestanden“, und die Prüfung ist nur bestanden, wenn alle Fächer bestanden sind. Eine offizielle Liste der Fragen und eine vorgeschriebene Anzahl gibt es nicht: Teilnehmende berichten von sechs oder sieben bis zu etwa dreißig Fragen, und die Prüfung dauert mit Warten von etwa fünfzehn Minuten bis zu einer Stunde. Prüfende schätzen es, wenn du eine Situation mit eigenen Worten erklärst. Wenn du nicht bestehst, meldest du dich für einen neuen Termin an und zahlst in der Regel die Gebühr erneut. Ob du die Prüfung in einer Fremdsprache ablegen kannst, hängt vom Amt und vom Termin ab, also vereinbare das im Voraus.\n\n*Zuletzt geprüft am 23. November 2026.*",
+				"**Wie läuft die Prüfung ab?** Die Prüfung ist **mündlich**, vor einer **dreiköpfigen Prüfungskommission**. Für A legst du ein Fach ab (Grundlagen der Navigation), für B fünf: Seeschifffahrt (Navigation); Motorkunde; Seemannschaft, Vorschriften und Wetterkunde; Manövrieren, Sicherheit und Erste Hilfe; Sprechfunk. Oft bekommst du eine kurze Aufgabe auf der Seekarte (Kurs, Entfernung, Position) und knüpfst einen Knoten. Mit dem Boot gefahren wird nicht.\n\nFür jedes Fach bekommst du die Bewertung „bestanden“ oder „nicht bestanden“, und die Prüfung ist nur bestanden, wenn alle Fächer bestanden sind. Eine offizielle Liste der Fragen und eine vorgeschriebene Anzahl gibt es nicht: Teilnehmende berichten von sechs oder sieben bis zu etwa dreißig Fragen, und die Prüfung dauert mit Warten von etwa fünfzehn Minuten bis zu einer Stunde. Prüfende schätzen es, wenn du eine Situation mit eigenen Worten erklärst. Wenn du nicht bestehst, meldest du dich für einen neuen Termin an und zahlst in der Regel die Gebühr erneut. Ob du die Prüfung in einer Fremdsprache ablegen kannst, hängt vom Amt und vom Termin ab, also vereinbare das im Voraus.\n\n*Zuletzt geprüft am 13. Dezember 2026. Die Gebühr für B steht auf dem Formular des Ministeriums; die Gebühr für A und der Kurspreis stammen von Webseiten von Schulen und sind keine amtlichen Angaben.*",
 		},
 		{ type: "check", level: "common", questionId: "propisi-038" },
 		{ type: "check", level: "common", questionId: "propisi-039" },
@@ -85,7 +85,7 @@ const lesson: ILesson = {
 		"Ein Kurs ist für A und B nicht verpflichtend.",
 		"Anmeldung: das Ministerium in Zagreb oder ein Hafenkapitanat.",
 		"Unterlagen: Antrag, Kopie des Personalausweises, zwei Fotos, Zahlungsnachweis und, falls du einen hast, eine Kopie des Führerscheins.",
-		"Gebühr ca. 23 EUR (A) und ca. 58 EUR (B); die Zahlungsreferenz steht auf dem Formular des Amtes.",
+		"Gebühr ca. 23 EUR (A) und 58,40 EUR (B); die Zahlungsreferenz steht auf dem Formular des Amtes.",
 		"Die Prüfung ist mündlich, vor einer dreiköpfigen Kommission.",
 	],
 	source: "original",

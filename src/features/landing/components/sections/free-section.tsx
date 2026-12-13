@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { useTranslations } from "use-intl";
+import { useFormatter, useTranslations } from "use-intl";
 import FreeChip from "@/features/landing/components/free-chip";
 import GlassPanel from "@/features/landing/components/glass-panel";
 import {
@@ -19,6 +19,7 @@ interface IFreeSectionProps {
 export default function FreeSection({ reduce }: IFreeSectionProps) {
 	const t = useTranslations("landing.pricing");
 	const locale = useAppLocale();
+	const format = useFormatter();
 
 	return (
 		<section className="relative px-5 py-12 md:px-12">
@@ -60,7 +61,13 @@ export default function FreeSection({ reduce }: IFreeSectionProps) {
 										>
 											{c.id === "course"
 												? t("approximateRange", { from: c.from, to: c.to })
-												: t("approximate", { amount: c.amount })}
+												: c.exact
+													? t("exact", {
+															amount: format.number(c.amount, {
+																minimumFractionDigits: 2,
+															}),
+														})
+													: t("approximate", { amount: c.amount })}
 										</span>
 									</li>
 								))}
