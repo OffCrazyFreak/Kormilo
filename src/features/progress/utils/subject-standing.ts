@@ -9,6 +9,37 @@ interface ISubjectStanding {
 	accuracy: number | null;
 }
 
+// Walks back from the newest first answer and stops at 20, so a long history is not scanned in full.
+function newestInSubject(
+	firstMeasured: readonly IAttempt[],
+	inSubject: ReadonlySet<string>,
+): IAttempt[] {
+	const recent: IAttempt[] = [];
+
+	for (const attempt of firstMeasured.slice().reverse()) {
+		if (recent.length === RECENT_ANSWER_COUNT) {
+			break;
+		}
+
+		if (inSubject.has(attempt.questionId)) {
+			recent.push(attempt);
+		}
+	}
+
+	return recent;
+}
+
+function recentShareCorrect(
+	firstMeasured: readonly IAttempt[],
+	inSubject: ReadonlySet<string>,
+): number | null {
+	const recent = newestInSubject(firstMeasured, inSubject);
+
+	return recent.length === 0
+		? null
+		: recent.filter((attempt) => attempt.correct).length / recent.length;
+}
+
 /** Expects the context's attempts, measured and oldest first, so lesson checks never count. */
 export function subjectStanding(
 	measured: readonly IAttempt[],
@@ -17,21 +48,16 @@ export function subjectStanding(
 ): ISubjectStanding {
 	const inSubject = new Set(questionIds);
 
-	const distinct = new Set(
-		measured
-			.filter((attempt) => inSubject.has(attempt.questionId))
-			.map((attempt) => attempt.questionId),
-	);
+	const distinct = new Set<string>();
 
-	const recent = firstMeasured
-		.filter((attempt) => inSubject.has(attempt.questionId))
-		.slice(-RECENT_ANSWER_COUNT);
+	for (const attempt of measured) {
+		if (inSubject.has(attempt.questionId)) {
+			distinct.add(attempt.questionId);
+		}
+	}
 
 	return {
 		distinct: distinct.size,
-		accuracy:
-			recent.length === 0
-				? null
-				: recent.filter((attempt) => attempt.correct).length / recent.length,
+		accuracy: recentShareCorrect(firstMeasured, inSubject),
 	};
 }
