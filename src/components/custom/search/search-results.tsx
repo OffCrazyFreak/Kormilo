@@ -44,7 +44,16 @@ export default function SearchResults({
 	const asked = query.trim() !== "";
 	const count = terms.length + lessons.length;
 
-	function leave(navigation: Promise<void>) {
+	// Until the list has caught up with the field, its first row belongs to the previous text, so Enter must not open it.
+	const catchingUp = query !== typedQuery;
+
+	function leave(go: () => Promise<void>) {
+		if (catchingUp) {
+			return;
+		}
+
+		const navigation = go();
+
 		onOpenChange(false);
 		void navigation;
 	}
@@ -74,7 +83,7 @@ export default function SearchResults({
 								key={term.id}
 								term={term}
 								onSelect={() =>
-									leave(
+									leave(() =>
 										navigate({
 											to: "/ucenje/pojmovnik",
 											hash: term.id,
@@ -95,7 +104,7 @@ export default function SearchResults({
 								lesson={lesson}
 								query={query}
 								onSelect={() =>
-									leave(
+									leave(() =>
 										navigate({
 											to: "/ucenje/$area/$lesson",
 											params: { area: lesson.area, lesson: lesson.slug },
