@@ -3,11 +3,9 @@ import { useContext, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
 import useReminderSave from "@/features/account/hooks/use-reminder-save";
-import {
-	getReminderSettings,
-	saveReminderLanguage,
-} from "@/features/account/server/reminders/reminder.functions";
+import { saveReminderLanguage } from "@/features/account/server/reminders/reminder.functions";
 import { subscribeToPush } from "@/features/account/utils/push-subscription";
+import { reminderSettingsQueryOptions } from "@/features/account/utils/reminder-queries";
 import type {
 	IReminderSettings,
 	SaveReminderInput,
@@ -32,12 +30,7 @@ export default function useReminderSettings() {
 	const queryClient = useQueryClient();
 	const progressStore = useContext(ProgressContext);
 
-	const settings = useQuery({
-		queryKey: SETTINGS_KEY,
-		queryFn: () => getReminderSettings(),
-		// Dropped as soon as the card unmounts, so the next signed-in learner in this browser never sees the previous settings.
-		gcTime: 0,
-	});
+	const settings = useQuery(reminderSettingsQueryOptions());
 
 	const { request, refreshAfterSwitch } = useReminderSave();
 

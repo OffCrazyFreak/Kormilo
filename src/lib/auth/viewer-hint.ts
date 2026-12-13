@@ -62,3 +62,12 @@ export function parseViewerHint(raw: string | null): IViewerHint | null {
 
 	return null;
 }
+
+/** Puts back a hint read with readViewerHintRaw, when a sign-out that cleared it failed. */
+export function restoreViewerHintRaw(raw: string): void {
+	try {
+		store()?.setItem(STORAGE_KEY, raw);
+	} catch {
+		// Storage full or blocked: the avatar then simply waits for the session.
+	}
+}

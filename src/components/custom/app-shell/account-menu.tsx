@@ -4,6 +4,7 @@ import AccountMenuContent from "@/components/custom/app-shell/account-menu-conte
 import HeaderCircle, {
 	HEADER_CIRCLE_TAP_AREA,
 } from "@/components/custom/app-shell/header-circle";
+import usePreloadPreference from "@/components/custom/app-shell/use-preload-preference";
 import SignInButton from "@/components/custom/auth/sign-in-button";
 import {
 	DropdownMenu,
@@ -17,6 +18,7 @@ import { cn } from "@/lib/utils";
 export default function AccountMenu() {
 	const { viewer } = useAuthStatus();
 	const t = useTranslations("appShell.accountMenu");
+	const preloadPreference = usePreloadPreference();
 
 	if (viewer.status === "loading") {
 		// The remembered viewer fills the spot while the session loads; it is not clickable until the real session arrives.
@@ -42,6 +44,7 @@ export default function AccountMenu() {
 			<DropdownMenuTrigger
 				aria-label={t("triggerLabel", { name: user.name })}
 				className={cn(HEADER_CIRCLE_TAP_AREA, NO_CAPTURE_CLASS)}
+				{...preloadPreference}
 			>
 				<HeaderCircle>
 					<AccountAvatar user={user} />

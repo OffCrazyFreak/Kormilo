@@ -4,6 +4,8 @@ import {
 	AuthStatusContext,
 	type ViewerState,
 } from "@/lib/auth/auth-status-context";
+import useResetRemindersOnUserChange from "@/lib/auth/use-reset-reminders-on-user-change";
+import useSigningOut from "@/lib/auth/use-signing-out";
 import useViewerHint from "@/lib/auth/use-viewer-hint";
 import { clearViewerHint, saveViewerHint } from "@/lib/auth/viewer-hint";
 
@@ -77,9 +79,20 @@ export default function SessionStatusProvider({
 	children,
 }: ISessionStatusProviderProps) {
 	const viewer = useViewerState();
+	// From the tap on Odjava the learner is signed out on screen, while the session itself ends a moment later.
+	const signingOut = useSigningOut();
+
+	useResetRemindersOnUserChange(
+		viewer.status === "signed-in" ? viewer.user.id : null,
+	);
 
 	return (
-		<AuthStatusContext value={{ googleSignIn: true, viewer }}>
+		<AuthStatusContext
+			value={{
+				googleSignIn: true,
+				viewer: signingOut ? { status: "anonymous" } : viewer,
+			}}
+		>
 			{children}
 		</AuthStatusContext>
 	);

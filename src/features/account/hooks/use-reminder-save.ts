@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
 import { saveReminderSettings } from "@/features/account/server/reminders/reminder.functions";
@@ -7,6 +7,7 @@ import type {
 	IReminderSettings,
 	SaveReminderInput,
 } from "@/features/account/utils/reminder-schema";
+import useAuthStatus from "@/lib/auth/use-auth-status";
 import {
 	REMINDER_SETTINGS_KEY as SETTINGS_KEY,
 	SUBSCRIBED_HERE_KEY,
@@ -20,6 +21,8 @@ type ISavedFields = Pick<
 interface ISaveRequest {
 	input: SaveReminderInput;
 	id: number;
+	/** The learner the save was asked for; a save whose learner has changed meanwhile is dropped. */
+	userId: string | null;
 }
 
 // A save that only moves the time: on, with no new subscription.
@@ -31,6 +34,14 @@ function isTimeOnly(input: SaveReminderInput): boolean {
 export default function useReminderSave() {
 	const t = useTranslations("account.reminders");
 	const queryClient = useQueryClient();
+	const { viewer } = useAuthStatus();
+	const viewerId = viewer.status === "signed-in" ? viewer.user.id : null;
+
+	const currentUserId = useRef(viewerId);
+
+	useEffect(() => {
+		currentUserId.current = viewerId;
+	}, [viewerId]);
 
 	// Number of the newest save asked for; an older time-only save still waiting finds this and steps aside.
 	const newestRequest = useRef(0);
@@ -43,7 +54,12 @@ export default function useReminderSave() {
 	const save = useMutation({
 		// One save at a time and in order, so the newest choice is the one the server ends with.
 		scope: { id: "reminder-save" },
-		mutationFn: async ({ input, id }: ISaveRequest) => {
+		mutationFn: async ({ input, id, userId }: ISaveRequest) => {
+			// Another learner is signed in now (another tab), and this save would write to their account.
+			if (userId !== currentUserId.current) {
+				throw new Error("The signed-in learner changed");
+			}
+
 			if (isTimeOnly(input) && isSuperseded(id)) {
 				return { skipped: true };
 			}
@@ -52,7 +68,7 @@ export default function useReminderSave() {
 
 			return { skipped: false };
 		},
-		onMutate: async ({ input }) => {
+		onMutate: async ({ input, userId }) => {
 			if (pendingSaves.current === 0) {
 				confirmed.current =
 					queryClient.getQueryData<IReminderSettings>(SETTINGS_KEY) ?? null;
@@ -62,18 +78,25 @@ export default function useReminderSave() {
 
 			// A fetch that started earlier would land after the optimistic value and undo it.
 			await queryClient.cancelQueries({ queryKey: SETTINGS_KEY });
-			applySavedFields(input);
+
+			if (userId === currentUserId.current) {
+				applySavedFields(input);
+			}
 		},
 		onSuccess: ({ skipped }, { input }) => {
 			if (!skipped) {
 				confirmed.current = input;
 			}
 		},
-		onError: (_error, { id }) => {
+		onError: (_error, { id, userId }) => {
 			toast.error(t("failed"));
 
 			// A newer save is still queued and will set the cache itself.
-			if (id === newestRequest.current && confirmed.current) {
+			if (
+				id === newestRequest.current &&
+				confirmed.current &&
+				userId === currentUserId.current
+			) {
 				applySavedFields(confirmed.current);
 			}
 		},
@@ -109,7 +132,11 @@ export default function useReminderSave() {
 	function request(input: SaveReminderInput) {
 		newestRequest.current += 1;
 
-		return save.mutateAsync({ input, id: newestRequest.current });
+		return save.mutateAsync({
+			input,
+			id: newestRequest.current,
+			userId: currentUserId.current,
+		});
 	}
 
 	// Runs once no save is left, because a fetch beside a queued save can bring back the old state.
