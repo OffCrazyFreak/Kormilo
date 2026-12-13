@@ -24,7 +24,7 @@ export default function useSaveReadingPosition(slug: string, percent: number) {
 			return;
 		}
 
-		unsaved.current = percent;
+		unsaved.current = Math.max(unsaved.current, percent);
 
 		const timer = setTimeout(save, SAVE_DELAY_MS);
 
