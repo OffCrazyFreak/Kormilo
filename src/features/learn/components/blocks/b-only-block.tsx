@@ -16,7 +16,7 @@ export default function BOnlyBlock({
 }: IBOnlyBlockProps) {
 	if (!collapsed) {
 		return (
-			<div className="border-l-2 border-primary/30 pl-3 sm:pl-4">
+			<div className="border-l-2 border-emphasis/30 pl-3 sm:pl-4">
 				<p className="mb-2">
 					<BBadge />
 				</p>

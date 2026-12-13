@@ -68,7 +68,7 @@ export default function QuestionGridSheet({
 						<li className="inline-flex items-center gap-2">
 							<span
 								aria-hidden="true"
-								className="size-4 rounded-[0.3rem] bg-[#0a63b0] dark:bg-[#4cc2ff]"
+								className="size-4 rounded-[0.3rem] bg-[#0a63b0] dark:border dark:border-mark-border dark:bg-mark"
 							/>
 							{t("answered")}
 						</li>
@@ -127,7 +127,7 @@ export default function QuestionGridSheet({
 														className={cn(
 															"relative grid h-12 w-full place-items-center rounded-[0.8rem] border-2 font-mono text-[0.95rem] font-semibold tabular-nums focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60",
 															done
-																? "border-ocean bg-[#0a63b0] text-white dark:border-[#4cc2ff] dark:bg-[#4cc2ff] dark:text-[#04142e]"
+																? "border-ocean bg-[#0a63b0] text-white dark:border-mark-border dark:bg-mark dark:text-mark-foreground"
 																: "border-dashed border-ink/30 bg-card text-foreground dark:border-white/30",
 															index === current &&
 																"ring-[3px] ring-[#00aef3] ring-offset-2 ring-offset-background",

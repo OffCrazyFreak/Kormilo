@@ -20,7 +20,7 @@ export default function InstallPerk() {
 
 	const content = (
 		<>
-			<span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary md:size-16">
+			<span className="grid size-11 shrink-0 place-items-center rounded-xl bg-emphasis/10 text-emphasis md:size-16">
 				<MonitorSmartphone aria-hidden="true" className="size-6 md:size-8" />
 			</span>
 

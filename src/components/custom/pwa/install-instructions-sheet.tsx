@@ -27,7 +27,7 @@ interface IInstallInstructionsSheetProps {
 	platform: InstallPlatform;
 }
 
-const ICON_CLASS = "inline size-5 text-primary";
+const ICON_CLASS = "inline size-5 text-emphasis";
 
 // The tags used inside the step messages: <b> marks the name of a button, the empty ones stand for its icon.
 const STEP_TAGS = {
@@ -76,7 +76,7 @@ export default function InstallInstructionsSheet({
 					<ol className="mt-4 flex flex-col gap-4">
 						{steps.map((step, index) => (
 							<li key={step} className="flex items-center gap-3">
-								<span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 font-semibold text-primary">
+								<span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-emphasis/10 font-semibold text-emphasis">
 									{index + 1}
 								</span>
 								<span>{t.rich(`steps.${step}`, STEP_TAGS)}</span>

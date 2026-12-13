@@ -25,7 +25,7 @@ export default function Breadcrumbs({ items }: IBreadcrumbsProps) {
 						{link ? (
 							<Link
 								{...link}
-								className="inline-flex min-h-11 items-center rounded-lg px-1 font-semibold text-ocean hover:text-primary dark:text-[#4cc2ff]"
+								className="inline-flex min-h-11 items-center rounded-lg px-1 font-semibold text-ocean hover:text-emphasis dark:text-[#4cc2ff]"
 							>
 								{label}
 							</Link>

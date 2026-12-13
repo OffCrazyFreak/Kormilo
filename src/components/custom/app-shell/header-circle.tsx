@@ -11,7 +11,7 @@ interface IHeaderCircleProps {
 /** A round header control as large as the compass in the logo (32 px). */
 export default function HeaderCircle({ children }: IHeaderCircleProps) {
 	return (
-		<span className="relative grid size-8 place-items-center overflow-hidden rounded-full border border-ink/20 bg-card text-primary group-hover:bg-accent dark:border-white/20">
+		<span className="relative grid size-8 place-items-center overflow-hidden rounded-full border border-ink/20 bg-card text-emphasis group-hover:bg-accent dark:border-white/20">
 			{children}
 		</span>
 	);
