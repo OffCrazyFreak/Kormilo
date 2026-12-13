@@ -1,10 +1,10 @@
 import { useTranslations } from "use-intl";
-import AccountAvatar from "@/components/custom/app-shell/account-avatar";
-import AccountMenuContent from "@/components/custom/app-shell/account-menu-content";
+import AccountAvatar from "@/components/custom/app-shell/account-menu/account-avatar";
+import AccountMenuContent from "@/components/custom/app-shell/account-menu/account-menu-content";
+import usePreloadPreference from "@/components/custom/app-shell/account-menu/use-preload-preference";
 import HeaderCircle, {
 	HEADER_CIRCLE_TAP_AREA,
-} from "@/components/custom/app-shell/header-circle";
-import usePreloadPreference from "@/components/custom/app-shell/use-preload-preference";
+} from "@/components/custom/app-shell/header/header-circle";
 import SignInButton from "@/components/custom/auth/sign-in-button";
 import {
 	DropdownMenu,

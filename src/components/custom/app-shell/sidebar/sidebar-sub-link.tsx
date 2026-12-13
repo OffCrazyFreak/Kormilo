@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import type { IAppNavLink } from "@/components/custom/app-shell/app-nav-links";
+import type { IAppNavLink } from "@/components/custom/app-shell/navigation/app-nav-links";
 import { Badge } from "@/components/ui/badge";
 import { SidebarMenuSubButton } from "@/components/ui/sidebar";
 import {

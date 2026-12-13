@@ -4,13 +4,13 @@ import { useTranslations } from "use-intl";
 import {
 	APP_NAV_ITEMS,
 	type AppNavPath,
-} from "@/components/custom/app-shell/app-nav-items";
-import { APP_NAV_SECTIONS } from "@/components/custom/app-shell/app-nav-links";
-import SidebarAccount from "@/components/custom/app-shell/sidebar-account";
-import SidebarNavItem from "@/components/custom/app-shell/sidebar-nav-item";
-import SidebarSearchButton from "@/components/custom/app-shell/sidebar-search-button";
-import SidebarSupportButton from "@/components/custom/app-shell/sidebar-support-button";
-import useCurrentNavKey from "@/components/custom/app-shell/use-current-nav-key";
+} from "@/components/custom/app-shell/navigation/app-nav-items";
+import { APP_NAV_SECTIONS } from "@/components/custom/app-shell/navigation/app-nav-links";
+import useCurrentNavKey from "@/components/custom/app-shell/navigation/use-current-nav-key";
+import SidebarAccount from "@/components/custom/app-shell/sidebar/sidebar-account";
+import SidebarNavItem from "@/components/custom/app-shell/sidebar/sidebar-nav-item";
+import SidebarSearchButton from "@/components/custom/app-shell/sidebar/sidebar-search-button";
+import SidebarSupportButton from "@/components/custom/app-shell/sidebar/sidebar-support-button";
 import BrandMark from "@/components/custom/layout/brand-mark";
 import Wordmark from "@/components/custom/layout/wordmark";
 import ScrollFade from "@/components/custom/scroll-fade/scroll-fade";

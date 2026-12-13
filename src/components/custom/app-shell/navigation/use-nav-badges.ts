@@ -1,7 +1,7 @@
 import type {
 	IAppNavLink,
 	NavBadgeKey,
-} from "@/components/custom/app-shell/app-nav-links";
+} from "@/components/custom/app-shell/navigation/app-nav-links";
 import type { ICourse } from "@/content/course-types";
 import useCourse from "@/lib/content/course-context";
 import { getLessonsByArea } from "@/lib/content/course-selectors";

@@ -1,5 +1,5 @@
 import { useTranslations } from "use-intl";
-import ThemeSwitch from "@/components/custom/app-shell/theme-switch";
+import ThemeSwitch from "@/components/custom/app-shell/account-menu/theme-switch";
 import SettingRow from "@/components/custom/settings-list/setting-row";
 import SettingsSection from "@/components/custom/settings-list/settings-section";
 import LanguageRow from "@/features/account/components/settings/language-row";
