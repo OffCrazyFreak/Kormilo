@@ -1,6 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import type { LucideIcon } from "lucide-react";
 import {
+	HEADER_CIRCLE,
+	HEADER_ICON,
+} from "@/components/custom/app-shell/header/header-control";
+import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
@@ -25,12 +29,8 @@ export default function IconLink({
 	return (
 		<Tooltip>
 			<TooltipTrigger asChild>
-				<Link
-					to={to}
-					aria-label={label}
-					className="grid size-11 shrink-0 place-items-center rounded-full border border-ink/20 bg-card text-emphasis hover:bg-accent focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/60 dark:border-white/20"
-				>
-					<Icon className="size-4" aria-hidden="true" />
+				<Link to={to} aria-label={label} className={HEADER_CIRCLE}>
+					<Icon className={HEADER_ICON} aria-hidden="true" />
 				</Link>
 			</TooltipTrigger>
 

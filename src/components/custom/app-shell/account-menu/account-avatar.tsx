@@ -23,7 +23,7 @@ export default function AccountAvatar({ user }: IAccountAvatarProps) {
 	}
 
 	return (
-		<span className="font-semibold" aria-hidden="true">
+		<span className="text-base font-semibold" aria-hidden="true">
 			{user.name.trim().charAt(0).toUpperCase() || "?"}
 		</span>
 	);

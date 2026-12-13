@@ -3,8 +3,7 @@ import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu/account-menu";
 import PreferenceLink from "@/components/custom/app-shell/header/preference-link";
 import SearchButton from "@/components/custom/app-shell/header/search-button";
-import BrandMark from "@/components/custom/layout/brand-mark";
-import Wordmark from "@/components/custom/layout/wordmark";
+import Logo from "@/components/custom/layout/logo";
 import useAuthStatus, { showsAccountMenu } from "@/lib/auth/use-auth-status";
 import useHideOnScroll from "@/lib/use-hide-on-scroll";
 
@@ -29,15 +28,10 @@ export default function AppTopBar({ onSearch }: IAppTopBarProps) {
 					className="flex items-center gap-2 rounded-lg"
 					aria-label={t("homeLinkLabel")}
 				>
-					<span className="min-[400px]:hidden">
-						<BrandMark />
-					</span>
-					<span className="hidden min-[400px]:inline">
-						<Wordmark />
-					</span>
+					<Logo wordmarkFrom={400} />
 				</Link>
 
-				<div className="flex items-center gap-1">
+				<div className="flex items-center gap-2">
 					{onSearch && <SearchButton onClick={onSearch} />}
 					{!accountMenu && <PreferenceLink tooltipSide="bottom" />}
 
