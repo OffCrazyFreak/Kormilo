@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent } from "react";
 
 function readPercent(): number {
 	const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -6,16 +6,16 @@ function readPercent(): number {
 	return scrollable <= 0 ? 1 : Math.min(window.scrollY / scrollable, 1);
 }
 
-/** How far the page is scrolled, 0 to 1, updated at most once a frame; 0 on the server. */
-export default function useReadingPercent(): number {
-	const [percent, setPercent] = useState(0);
+/** Calls `onPercent` with how far the page is scrolled, 0 to 1, at most once a frame and again on resize; nothing renders unless the callback sets state. */
+export default function useScrollPercent(onPercent: (percent: number) => void) {
+	const report = useEffectEvent(onPercent);
 
 	useEffect(() => {
 		let frame = 0;
 
 		function onScroll() {
 			cancelAnimationFrame(frame);
-			frame = requestAnimationFrame(() => setPercent(readPercent()));
+			frame = requestAnimationFrame(() => report(readPercent()));
 		}
 
 		onScroll();
@@ -28,6 +28,4 @@ export default function useReadingPercent(): number {
 			window.removeEventListener("resize", onScroll);
 		};
 	}, []);
-
-	return percent;
 }

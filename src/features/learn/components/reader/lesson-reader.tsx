@@ -16,8 +16,9 @@ import ExemptLessonNote from "@/features/learn/components/exempt-lesson-note";
 import LessonEndCard from "@/features/learn/components/reader/lesson-end-card";
 import ReadingProgress from "@/features/learn/components/reader/reading-progress";
 import RecurringLessonBadge from "@/features/learn/components/recurring-lesson-badge";
-import useReadingPercent from "@/features/learn/hooks/use-reading-percent";
+import useReadingStep from "@/features/learn/hooks/use-reading-step";
 import useResumeReading from "@/features/learn/hooks/use-resume-reading";
+import useSaveReadingPosition from "@/features/learn/hooks/use-save-reading-position";
 import { blockSummary } from "@/features/learn/utils/block-summary";
 import { track } from "@/lib/analytics/track";
 import useCourse from "@/lib/content/course-context";
@@ -29,7 +30,6 @@ import {
 	markLessonDone,
 	markLessonUnread,
 	openLesson,
-	setLessonPercent,
 } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 import randomId from "@/lib/random-id";
@@ -38,9 +38,6 @@ interface ILessonReaderProps {
 	lesson: ILesson;
 }
 
-// Saving every scroll frame would rewrite localStorage constantly; steps of 5 percent are enough for "Nastavi".
-const PERCENT_STEP = 0.05;
-
 export default function LessonReader({ lesson }: ILessonReaderProps) {
 	const course = useCourse();
 
@@ -48,7 +45,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 	const t = useTranslations("learn");
 	const tBlocks = useTranslations("learn.blocks");
 	const [sessionId] = useState(() => randomId());
-	const percent = useReadingPercent();
+	const readStep = useReadingStep();
 
 	const isIntro = lesson.slug === course.introLessonSlug;
 	const isBLesson = lesson.level === "B";
@@ -59,7 +56,6 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 	// The intro lesson sits in "propisi" but leads on to the first lesson of the course; after the last lesson of any other area the learner goes back to the learn screen.
 	const next = isIntro || upcoming?.area === lesson.area ? upcoming : undefined;
 	const done = ready && progress.lessonsDone[lesson.slug] !== undefined;
-	const savedPercent = Math.floor(percent / PERCENT_STEP) * PERCENT_STEP;
 	const stoppedAt =
 		!done && progress.lastLesson?.slug === lesson.slug
 			? progress.lastLesson.percent
@@ -92,9 +88,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 		update((current) => openLesson(current, lesson.slug, Date.now()));
 	}, [lesson.slug, update]);
 
-	useEffect(() => {
-		update((current) => setLessonPercent(current, lesson.slug, savedPercent));
-	}, [lesson.slug, savedPercent, update]);
+	useSaveReadingPosition(lesson.slug, readStep);
 
 	// The forward link on the end card is the only way on, so following it marks the lesson done.
 	function finishLesson() {
@@ -114,7 +108,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 
 	return (
 		<>
-			<ReadingProgress percent={percent} />
+			<ReadingProgress />
 
 			<PageShell
 				width="reading"
