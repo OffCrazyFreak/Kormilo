@@ -51,7 +51,7 @@ export default function AreaChoiceList({
 							className={cn(
 								"flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2 has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/60",
 								chosen
-									? "border-primary bg-tint dark:bg-accent"
+									? "border-emphasis bg-tint dark:bg-accent"
 									: "border-border bg-card hover:border-ocean/45 dark:hover:border-[#4cc2ff]/50",
 							)}
 						>

@@ -26,7 +26,7 @@ interface ISessionTopBarProps {
 	flag?: { flagged: boolean; onToggle: () => void };
 }
 
-const ICON_COLOR = "text-primary dark:text-foreground";
+const ICON_COLOR = "text-emphasis dark:text-foreground";
 
 export default function SessionTopBar({
 	title,

@@ -28,7 +28,7 @@ export default function IconLink({
 				<Link
 					to={to}
 					aria-label={label}
-					className="grid size-11 shrink-0 place-items-center rounded-full border border-ink/20 bg-card text-primary hover:bg-accent focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/60 dark:border-white/20"
+					className="grid size-11 shrink-0 place-items-center rounded-full border border-ink/20 bg-card text-emphasis hover:bg-accent focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-sidebar-ring/60 dark:border-white/20"
 				>
 					<Icon className="size-4" aria-hidden="true" />
 				</Link>

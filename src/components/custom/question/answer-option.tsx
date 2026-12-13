@@ -55,7 +55,9 @@ export default function AnswerOption({
 				feedback === null &&
 					!checked &&
 					"border-border hover:border-ocean/45 hover:bg-tint/60 dark:hover:bg-accent dark:hover:border-[#4cc2ff]/50",
-				feedback === null && checked && "border-primary bg-tint dark:bg-accent",
+				feedback === null &&
+					checked &&
+					"border-emphasis bg-tint dark:bg-accent",
 				feedback !== null && "cursor-default",
 				feedback === "neutral" && "border-border opacity-75",
 				isRight && "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40",
@@ -80,7 +82,7 @@ export default function AnswerOption({
 					"grid size-8 shrink-0 place-items-center border-2 font-mono text-[0.8rem] font-semibold",
 					multiple ? "rounded-lg" : "rounded-full",
 					checked
-						? "border-primary bg-primary text-primary-foreground"
+						? "border-mark-border bg-mark text-mark-foreground"
 						: "border-ink/25 text-ocean dark:text-[#4cc2ff] dark:border-white/20",
 					isRight &&
 						"border-emerald-600 bg-emerald-600 text-white dark:border-emerald-600 dark:text-white",

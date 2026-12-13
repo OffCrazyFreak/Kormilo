@@ -48,7 +48,7 @@ export default function SignInButton({
 			}}
 			aria-label={variant === "icon" ? t("signIn") : undefined}
 			className={cn(
-				"rounded-full border-ink/20 bg-card font-semibold text-primary dark:border-white/20",
+				"rounded-full border-ink/20 bg-card font-semibold text-emphasis dark:border-white/20",
 				VARIANT_CLASS[variant],
 				className,
 			)}
