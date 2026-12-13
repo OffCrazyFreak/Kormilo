@@ -71,9 +71,10 @@ export default function OralSummary({
 
 			<SessionActionBar>
 				<Button
+					size="primary"
 					asChild
 					variant="outline"
-					className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
+					className="text-[1rem] sm:flex-1"
 				>
 					<Link to="/vjezba/usmeno" search={(previous) => previous}>
 						{t("cards.back")}
@@ -81,9 +82,10 @@ export default function OralSummary({
 				</Button>
 				{allKnown ? null : (
 					<Button
+						size="primary"
 						type="button"
 						onClick={onRepeat}
-						className="order-first h-12 rounded-full text-[1rem] font-semibold sm:order-none sm:flex-1"
+						className="text-[1rem] order-first sm:order-none sm:flex-1"
 					>
 						<RotateCcw className="size-4" aria-hidden="true" />
 						{t("summary.repeat", { count: missed })}
@@ -91,8 +93,9 @@ export default function OralSummary({
 				)}
 				{allKnown && (
 					<Button
+						size="primary"
 						asChild
-						className="order-first h-12 rounded-full text-[1rem] font-semibold sm:order-none sm:flex-1"
+						className="text-[1rem] order-first sm:order-none sm:flex-1"
 					>
 						<Link to="/vjezba">
 							<CircleCheck className="size-4" aria-hidden="true" />

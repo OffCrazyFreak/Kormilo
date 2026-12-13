@@ -193,29 +193,32 @@ export default function OralRounds({
 					<SessionActionBar>
 						{state.phase === "front" ? (
 							<Button
+								size="primary"
 								key="reveal"
 								type="button"
 								onClick={handleReveal}
-								className="h-12 w-full rounded-full text-[1rem] font-semibold"
+								className="text-[1rem] w-full"
 							>
 								{t("cards.reveal")}
 							</Button>
 						) : (
 							<>
 								<Button
+									size="primary"
 									key="known"
 									type="button"
 									onClick={() => handleGrade(true)}
-									className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
+									className="text-[1rem] sm:flex-1"
 								>
 									{t("cards.known")}
 								</Button>
 								<Button
+									size="primary"
 									key="missed"
 									type="button"
 									variant="outline"
 									onClick={() => handleGrade(false)}
-									className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
+									className="text-[1rem] sm:flex-1"
 								>
 									{t("cards.unknown")}
 								</Button>

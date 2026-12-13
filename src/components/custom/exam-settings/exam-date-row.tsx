@@ -42,6 +42,7 @@ export default function ExamDateRow() {
 						id={id}
 						type="button"
 						variant="ghost"
+						size="compact"
 						className={SETTING_VALUE_CLASS}
 					>
 						<CalendarDays className="size-4" aria-hidden="true" />

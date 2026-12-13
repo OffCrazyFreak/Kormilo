@@ -92,11 +92,12 @@ export default function SessionEnd({
 
 				{mistakes > 0 && (
 					<Button
+						size="primary"
 						type="button"
 						variant="outline"
 						aria-expanded={showMistakes}
 						onClick={() => setShowMistakes((open) => !open)}
-						className="mt-8 h-12 w-full rounded-full text-[0.98rem] font-semibold"
+						className="mt-8 w-full text-[0.98rem]"
 					>
 						<ListRestart className="size-4" aria-hidden="true" />
 						{showMistakes
@@ -114,16 +115,18 @@ export default function SessionEnd({
 
 			<SessionActionBar>
 				<Button
+					size="primary"
 					asChild
 					variant="outline"
-					className="h-12 rounded-full text-[1rem] font-semibold sm:flex-1"
+					className="text-[1rem] sm:flex-1"
 				>
 					<Link to="/vjezba">{t("backToPractice")}</Link>
 				</Button>
 				<Button
+					size="primary"
 					type="button"
 					onClick={() => onAgain(answers)}
-					className="order-first h-12 rounded-full text-[1rem] font-semibold sm:order-none sm:flex-1"
+					className="text-[1rem] order-first sm:order-none sm:flex-1"
 				>
 					<RotateCcw className="size-4" aria-hidden="true" />
 					{t("end.again")}

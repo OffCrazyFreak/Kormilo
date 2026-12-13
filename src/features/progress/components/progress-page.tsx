@@ -79,8 +79,9 @@ export default function ProgressPage() {
 								{t("start.text")}
 							</p>
 							<Button
+								size="primary"
 								asChild
-								className="mt-4 h-12 w-full rounded-full font-semibold sm:w-auto sm:px-8"
+								className="mt-4 w-full sm:w-auto sm:px-8"
 							>
 								<Link
 									to="/vjezba/serija"

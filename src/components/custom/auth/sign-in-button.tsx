@@ -43,6 +43,7 @@ export default function SignInButton({
 
 	return (
 		<Button
+			size="compact"
 			type="button"
 			variant="outline"
 			onClick={(event) => {

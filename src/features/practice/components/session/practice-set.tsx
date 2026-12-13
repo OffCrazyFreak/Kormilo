@@ -196,7 +196,7 @@ export default function PracticeSet({
 						variant="outline"
 						onClick={handleToggleFlag}
 						aria-pressed={flagged}
-						className="mt-3 h-11 rounded-full font-semibold"
+						className="mt-3"
 					>
 						<Flag
 							className="size-4"
@@ -211,20 +211,22 @@ export default function PracticeSet({
 			<SessionActionBar>
 				{checked ? (
 					<Button
+						size="primary"
 						key="next"
 						type="button"
 						onClick={handleNext}
-						className="h-12 w-full rounded-full text-[1rem] font-semibold"
+						className="text-[1rem] w-full"
 					>
 						{isLast ? t("set.seeResult") : t("set.next")}
 					</Button>
 				) : (
 					<Button
+						size="primary"
 						key="check"
 						type="button"
 						onClick={handleCheck}
 						disabled={state.selected.length === 0}
-						className="h-12 w-full rounded-full text-[1rem] font-semibold"
+						className="text-[1rem] w-full"
 					>
 						{checkLabel}
 					</Button>
