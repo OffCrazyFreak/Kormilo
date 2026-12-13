@@ -79,7 +79,11 @@ async function endSessionWithoutCookies(
 		}
 	}
 
-	await context.internalAdapter.deleteSession(token);
+	try {
+		await context.internalAdapter.deleteSession(token);
+	} catch {
+		// The answer is ignored by the client, and the session expires on its own.
+	}
 }
 
 /** Deletes this browser's push address and ends the session in one request, in that order, so a closing tab cannot leave one without the other. */
