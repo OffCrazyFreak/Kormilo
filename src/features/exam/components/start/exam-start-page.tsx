@@ -247,7 +247,7 @@ export default function ExamStartPage() {
 							type="button"
 							onClick={handleStartClick}
 							disabled={starting}
-							className="h-14 w-full text-[1.05rem]"
+							className="w-full text-[1.05rem]"
 						>
 							<Play className="size-5" aria-hidden="true" />
 							{running ? t("startNewButton") : t("startButton")}

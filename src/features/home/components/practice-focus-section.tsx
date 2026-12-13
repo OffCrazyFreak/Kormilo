@@ -41,7 +41,6 @@ export default function PracticeFocusSection({
 			<FocusSubject readiness={readiness} questionTotals={questionTotals} />
 
 			<Button
-				size="primary"
 				asChild
 				variant="outline"
 				className="mt-3 w-full sm:w-auto sm:px-8"

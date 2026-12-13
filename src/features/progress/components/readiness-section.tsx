@@ -65,7 +65,7 @@ export default function ReadinessSection({
 			<ReadinessExplainer />
 
 			{weakest && (
-				<Button size="primary" asChild className="mt-3 w-full">
+				<Button asChild className="mt-3 w-full">
 					<Link
 						to="/vjezba/serija"
 						search={{
