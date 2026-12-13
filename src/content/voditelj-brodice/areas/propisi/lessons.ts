@@ -529,7 +529,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Ronioci i zastave:** ronilac rekreativac označava mjesto ronjenja plutačom **narančaste ili crvene** boje, promjera najmanje 30 cm, ili ronilačkom zastavicom (narančasti pravokutnik s bijelom dijagonalom ili zastava **A** signalnog kodeksa; NN 47/99, čl. 4.). Noću plutača ima bljeskalicu vidljivu najmanje 300 m.\n\nOd ronilačke oznake drži najmanje **50 m** (NN 52/25, čl. 49. st. 12). Brod zauzet ronilačkim radovima pokazuje krutu zastavu **A** visoku najmanje 1 m (čl. 30. st. 5).",
+					"**Ronioci i zastave:** plutača mjesta ronjenja nije balon koji ronilac vuče sa sobom. Mjesto ronjenja se obilježava plutačom u sredini područja, **narančaste ili crvene** boje, promjera najmanje 30 cm, ili ronilačkom zastavicom (narančasti pravokutnik s bijelom dijagonalom ili zastava **A** signalnog kodeksa; NN 47/99, čl. 4.). Noću plutača ima bljeskalicu vidljivu najmanje 300 m.\n\nOd ronilačke oznake drži najmanje **50 m** (NN 52/25, čl. 49. st. 12). Brod zauzet ronilačkim radovima pokazuje krutu zastavu **A** visoku najmanje 1 m (čl. 30. st. 5).",
 			},
 			{
 				type: "source-note",
@@ -545,7 +545,8 @@ const lessons: ILesson[] = [
 					"Plovilo kraće od 15 m: najmanje 50 m od obale.",
 					"Glisiranje samo dalje od 300 m.",
 					"Do 300 m od obale najviše 8 čvorova.",
-					"Ronilački balon: žuti ili narančasti, najmanje 30 cm.",
+					"Balon koji ronilac vuče: žuti ili narančasti, najmanje 30 cm.",
+					"Plutača mjesta ronjenja: narančasta ili crvena, najmanje 30 cm.",
 					"Od ronilačke oznake ili zastave A drži najmanje 50 m.",
 					"Kupači: unutar ograde kupališta, a na prirodnom kupalištu do 100 m od obale.",
 					"Kroz uređeno kupalište ne ploviš, osim pedaline i daske za veslanje.",

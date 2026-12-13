@@ -535,7 +535,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Immersioni e bandiere:** chi si immerge per diporto segna il punto dell'immersione con una boa **arancione o rossa** di almeno 30 cm di diametro, oppure con una bandierina di immersione (un rettangolo arancione con una diagonale bianca o la bandiera **A** («Alfa») del Codice internazionale dei segnali; NN 47/99, art. 4). Di notte la boa ha una luce lampeggiante visibile ad almeno 300 m.\n\nDal segnale di immersione stai ad almeno **50 m** (NN 52/25, art. 49 comma 12). Una nave impegnata in lavori subacquei mostra una bandiera **A** rigida alta almeno 1 m (art. 30 comma 5).",
+					"**Immersioni e bandiere:** la boa del punto di immersione non è quella che chi si immerge trascina con sé. Il punto dell'immersione si segna con una boa al centro dell'area, **arancione o rossa**, di almeno 30 cm di diametro, oppure con una bandierina di immersione (un rettangolo arancione con una diagonale bianca o la bandiera **A** («Alfa») del Codice internazionale dei segnali; NN 47/99, art. 4). Di notte la boa ha una luce lampeggiante visibile ad almeno 300 m.\n\nDal segnale di immersione stai ad almeno **50 m** (NN 52/25, art. 49 comma 12). Una nave impegnata in lavori subacquei mostra una bandiera **A** rigida alta almeno 1 m (art. 30 comma 5).",
 			},
 			{
 				type: "source-note",
@@ -551,7 +551,8 @@ const lessons: ILesson[] = [
 					"Unità più corta di 15 m: almeno 50 m dalla costa.",
 					"Planata solo oltre 300 m.",
 					"Fino a 300 m dalla costa al massimo 8 kn.",
-					"Boa di immersione: gialla o arancione, almeno 30 cm.",
+					"Boa che chi si immerge trascina: gialla o arancione, almeno 30 cm.",
+					"Boa del punto di immersione: arancione o rossa, almeno 30 cm.",
 					"Da un segnale di immersione o dalla bandiera A stai ad almeno 50 m.",
 					"Bagnanti: dentro il recinto della zona di balneazione, e in una zona naturale fino a 100 m dalla costa.",
 					"Una zona di balneazione attrezzata non si attraversa in navigazione, tranne con il pedalò e la tavola da pagaia (SUP).",
