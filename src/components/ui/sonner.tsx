@@ -18,7 +18,7 @@ const CARD_FOCUS_RING =
 
 // A toast at the top right sits below the 64 px site header and the 56 px phone top bar instead of over their buttons. Sonner sets the font on the list itself, so it has to be overridden there.
 const TOASTER_LIST =
-	"font-sans! data-[y-position=top]:data-[x-position=right]:top-[4.5rem]!";
+	"font-sans! data-[y-position=top]:data-[x-position=right]:top-[calc(4.5rem+env(safe-area-inset-top))]!";
 
 // Sonner's own colours (the rich types, the spinner, loading toasts) follow this theme. It is always "light" or "dark", never "system", because Sonner keeps a device listener once it has seen "system".
 function Toaster({ ...props }: ToasterProps) {

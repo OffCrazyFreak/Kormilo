@@ -113,7 +113,7 @@
 		"statsDue": "{count} za ponoviti",
 		"statsNew": "{count, plural, one {{count} nova} few {{count} nove} other {{count} novih}}",
 		"statsUnknown": "{count, plural, one {{count} nepoznata} few {{count} nepoznate} other {{count} nepoznatih}}",
-		"statsWaiting": "{count} čeka"
+		"statsWaiting": "{count, plural, one {{count} čeka} few {{count} čekaju} other {{count} čekaju}}"
 	},
 	"cards": {
 		"levelCommon": "A i B",
