@@ -1,9 +1,10 @@
-import { type ReactNode, useEffect } from "react";
+import { type ReactNode, useEffect, useSyncExternalStore } from "react";
 import { authClient } from "@/lib/auth/auth-client";
 import {
 	AuthStatusContext,
 	type ViewerState,
 } from "@/lib/auth/auth-status-context";
+import { isSigningOut, subscribeSigningOut } from "@/lib/auth/sign-out-state";
 import useViewerHint from "@/lib/auth/use-viewer-hint";
 import { clearViewerHint, saveViewerHint } from "@/lib/auth/viewer-hint";
 
@@ -16,7 +17,13 @@ interface ISessionStatusProviderProps {
 function useViewerState(): ViewerState {
 	const session = authClient.useSession();
 	const hint = useViewerHint();
-	const user = session.data?.user;
+	// From the tap on Odjava the learner is signed out on screen, while the session itself ends a moment later.
+	const signingOut = useSyncExternalStore(
+		subscribeSigningOut,
+		isSigningOut,
+		() => false,
+	);
+	const user = signingOut ? undefined : session.data?.user;
 	const signedInName = user?.name;
 	const signedInImage = user?.image ?? null;
 	// A failed probe says nothing about sign-out, so only a clean answer may clear the remembered viewer.
@@ -53,6 +60,10 @@ function useViewerState(): ViewerState {
 			}
 		};
 	}, [unanswered, refetch]);
+
+	if (signingOut) {
+		return { status: "anonymous" };
+	}
 
 	// Meanwhile a remembered viewer keeps the account spot instead of being shown as signed out.
 	if (session.isPending || (unanswered && hint !== null)) {
