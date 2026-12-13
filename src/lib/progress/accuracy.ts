@@ -44,7 +44,15 @@ export function coverage(
 		return 0;
 	}
 
-	const answered = new Set(attempts.map((attempt) => attempt.questionId));
+	const inGroup = new Set(questionIds);
+	const answered = new Set<string>();
+
+	for (const attempt of attempts) {
+		if (inGroup.has(attempt.questionId)) {
+			answered.add(attempt.questionId);
+		}
+	}
+
 	const seen = questionIds.filter((id) => answered.has(id)).length;
 
 	return seen / questionIds.length;
@@ -57,9 +65,10 @@ export function recentAccuracy(
 ): IGroupAccuracy {
 	const inGroup = new Set(questionIds);
 
-	const relevant = firstAttempts(attempts)
-		.filter((attempt) => inGroup.has(attempt.questionId))
-		.sort((first, second) => first.answeredAt - second.answeredAt);
+	// Narrowing to the group first gives the same first attempts (the key includes the question) and sorts far fewer of them.
+	const relevant = firstAttempts(
+		attempts.filter((attempt) => inGroup.has(attempt.questionId)),
+	).sort((first, second) => first.answeredAt - second.answeredAt);
 
 	const recent = relevant.slice(-limit);
 
