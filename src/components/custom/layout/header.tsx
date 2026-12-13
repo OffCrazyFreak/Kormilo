@@ -58,7 +58,7 @@ export default function Header({ onSearch }: IHeaderProps) {
 				</Link>
 
 				<nav
-					className="hidden items-center gap-6 md:flex lg:gap-8"
+					className="hidden items-center gap-4 md:flex lg:gap-8"
 					aria-label={tCommon("mainNavigation")}
 				>
 					{NAV.map((n) => (
