@@ -11,7 +11,7 @@ export default function SettingsPageHeader({
 	lede,
 }: ISettingsPageHeaderProps) {
 	return (
-		<header className="max-w-[40rem]">
+		<header>
 			<h1 className="font-serif text-3xl leading-tight">{title}</h1>
 			<p className="mt-1 text-[0.95rem] text-muted-foreground">{lede}</p>
 

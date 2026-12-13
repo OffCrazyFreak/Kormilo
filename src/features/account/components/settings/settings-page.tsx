@@ -13,7 +13,7 @@ export default function SettingsPage() {
 		<PageShell>
 			<SettingsPageHeader title={t("title")} lede={t("lede")} />
 
-			<div className="mt-8 max-w-[40rem] space-y-8">
+			<div className="mt-8 space-y-8">
 				<AppearanceSection />
 				<AppSection />
 				<DataSection />
