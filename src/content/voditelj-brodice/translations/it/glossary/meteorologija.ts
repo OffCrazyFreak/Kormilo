@@ -49,7 +49,7 @@ const terms: IGlossaryTerm[] = [
 		term: "libeccio",
 		aka: ["garbino"],
 		definition:
-			"Vento da sud-ovest (SO) che arriva dal mare aperto. I porti e le baie aperti verso sud-ovest restano agitati.",
+			"Vento da sud-ovest (SW) che arriva dal mare aperto. I porti e le baie aperti verso sud-ovest restano agitati.",
 		lesson: "maestral-nevera-i-ostali",
 	},
 	{
@@ -58,7 +58,7 @@ const terms: IGlossaryTerm[] = [
 		term: "ponente",
 		aka: ["pulenat"],
 		definition:
-			"Vento da ovest (O), raro da noi. Arriva in fretta, dura poco e può essere pericoloso.",
+			"Vento da ovest (W), raro da noi. Arriva in fretta, dura poco e può essere pericoloso.",
 		lesson: "maestral-nevera-i-ostali",
 	},
 	{
@@ -66,7 +66,7 @@ const terms: IGlossaryTerm[] = [
 		area: "meteorologija",
 		term: "maestrale",
 		definition:
-			"Piacevole vento estivo da nord-ovest (NO) che di giorno soffia dal mare verso la costa. È più forte nel primo pomeriggio e, se regolare, indica tempo stabile e bello.",
+			"Piacevole vento estivo da nord-ovest (NW) che di giorno soffia dal mare verso la costa. È più forte nel primo pomeriggio e, se regolare, indica tempo stabile e bello.",
 		lesson: "maestral-nevera-i-ostali",
 	},
 	{
@@ -82,7 +82,7 @@ const terms: IGlossaryTerm[] = [
 		area: "meteorologija",
 		term: "nevera",
 		definition:
-			"Breve e violento temporale estivo che arriva all'improvviso, di solito da ovest (da NO a SO), con tuoni, rovesci e forti raffiche. È difficile prevederlo con precisione.",
+			"Breve e violento temporale estivo che arriva all'improvviso, di solito da ovest (da NW a SW), con tuoni, rovesci e forti raffiche. È difficile prevederlo con precisione.",
 		lesson: "maestral-nevera-i-ostali",
 	},
 	{

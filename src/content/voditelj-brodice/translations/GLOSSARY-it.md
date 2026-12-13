@@ -14,6 +14,7 @@ Confidence: high means the wording comes from an official or primary text opened
 - Italian says "sinistra" and "dritta" for port and starboard (COLREG, Treccani). "Babordo" and "tribordo" are not used in lessons.
 - The chart scale keeps the notation printed on Croatian charts ("1:200 000"), like the other languages, because the learner meets Croatian charts at the exam. Other numbers of five digits or more use the Italian point as thousands separator ("10.000 m"); four digits have none ("1852 m").
 - Percent is written attached ("50%"). Dates in prose are "09/12/2026", times "13:45", forecast times "UTC".
+- Wind directions use the letters of the Croatian charts and the other languages: N, NE, E, SE, S, SW, W, NW (not "SO", "NO", "O"), because the exam and the app's wind rose use them.
 - Kvarner is "Quarnaro" (Treccani, Italian Wikipedia), not "Quarnero".
 - "unità" is the general word for a vessel in lessons ("unità a motore", "unità a vela"); COLREG quotations may keep "nave". Owner to confirm this wording in review.
 - Radio words stay English (MAYDAY, PAN PAN, SECURITE, SEELONCE MAYDAY, SEELONCE FEENEE, OVER, OUT, THIS IS, RELAY). The Italian practice words "Cambio" and "Chiuso" are not used.
@@ -436,9 +437,9 @@ Beaufort names are translated by force number. Italian scale names: calma, bava 
 | levanat (E) | levante (E) | yes | high | IT-W:Rosa_dei_venti E 'levante'; marenauta weak, humid; Croatian 'levanat' is the same word |
 | jugo (SE) | scirocco (SE) | yes | high | IT-W:Scirocco warm SE wind, 'jugo' in Croatia; yacht-charter-croatia 'Sirocco (Cro.: jugo)'. Jugo is not always identical to scirocco |
 | oštro (S) | ostro (S), detto anche mezzogiorno | yes | high | IT-W:Rosa_dei_venti S 'mezzogiorno oppure ostro'; marenauta warm, humid; Croatian 'oštro' is the same word |
-| lebić (SW) | libeccio (SO), detto anche garbino | yes | high | IT-W:Rosa_dei_venti SW 'libeccio'. 'Garbino' is only a qualifier there; Croatian 'lebić' comes from it |
-| ponente (W), pulenat | ponente (O) | yes | high | IT-W:Rosa_dei_venti W 'ponente'; marenauta fresh, summer afternoons; Croatian 'pulenat' is a Venetian form |
-| maestral (NW) | maestrale (NO) | yes | high | IT-W:Maestrale NW; yacht-charter-croatia 'Maestrale (Cro.: maestral)' daily thermal wind. Italian sources mostly mean a cold NW gale, so character differs |
+| lebić (SW) | libeccio (SW), detto anche garbino | yes | high | IT-W:Rosa_dei_venti SW 'libeccio'. 'Garbino' is only a qualifier there; Croatian 'lebić' comes from it |
+| ponente (W), pulenat | ponente (W) | yes | high | IT-W:Rosa_dei_venti W 'ponente'; marenauta fresh, summer afternoons; Croatian 'pulenat' is a Venetian form |
+| maestral (NW) | maestrale (NW) | yes | high | IT-W:Maestrale NW; yacht-charter-croatia 'Maestrale (Cro.: maestral)' daily thermal wind. Italian sources mostly mean a cold NW gale, so character differs |
 | burin | borino (brezza notturna da terra) | yes | low | yacht-charter-croatia 'Borino (Cro.: burin)' (machine translated); Italian 'borino' elsewhere may mean weak bora |
 | široko, šilok | scirocco (detto anche široko, šilok) | yes | medium | yacht-charter-croatia lists 'jugo, siroko or silok'; IT-W:Scirocco does not mention široko |
 | nevera | nevera (no gloss; the meteorology lesson explains it) | yes | low | no Italian source found; keep 'nevera' bare as the Croatian does |
