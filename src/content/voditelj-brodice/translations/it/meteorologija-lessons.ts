@@ -497,7 +497,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Un'onda la descrivi con tre misure: l'**altezza** è la distanza verticale dal cavo alla cresta, la **lunghezza** è la distanza orizzontale tra due creste e il **periodo** è il tempo tra due creste che passano per lo stesso punto.\n\nIl **mare di vento** lo crea il vento che soffia in quel momento. L'**onda lunga** è fatta di onde lunghe e arrotondate, senza vento: resto di una tempesta o annuncio di una tempesta lontana.",
+					"Un'onda la descrivi con tre misure: l'**altezza** è la distanza verticale dal cavo alla cresta, la **lunghezza** è la distanza orizzontale tra due creste e il **periodo** è il tempo tra due creste che passano per lo stesso punto.\n\nIl **mare di vento** (živo more) lo crea il vento che soffia in quel momento. L'**onda lunga** (mrtvo more) è fatta di onde lunghe e arrotondate, senza vento: resto di una tempesta o annuncio di una tempesta lontana.",
 			},
 			{
 				type: "warning",

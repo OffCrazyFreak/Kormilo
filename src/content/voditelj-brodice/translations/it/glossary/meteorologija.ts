@@ -278,7 +278,7 @@ const terms: IGlossaryTerm[] = [
 		area: "meteorologija",
 		term: "mare di vento",
 		definition:
-			"Onde create dal vento che soffia in quel momento, a differenza dell'onda lunga, che resta senza vento.",
+			"Onde create dal vento che soffia in quel momento (živo more), a differenza dell'onda lunga (mrtvo more), che resta senza vento.",
 		lesson: "beaufort-i-valovi",
 	},
 	{
@@ -287,7 +287,7 @@ const terms: IGlossaryTerm[] = [
 		term: "onda lunga",
 		aka: ["mare lungo"],
 		definition:
-			"Onde lunghe e arrotondate senza vento: ciò che resta di una tempesta o l'annuncio di una tempesta lontana.",
+			"Onde lunghe e arrotondate senza vento (mrtvo more): ciò che resta di una tempesta o l'annuncio di una tempesta lontana.",
 		lesson: "beaufort-i-valovi",
 	},
 	{

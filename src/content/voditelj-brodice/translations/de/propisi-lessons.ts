@@ -570,7 +570,7 @@ const lessons: ILesson[] = [
 			"Natürlicher Badebereich: nicht näher als 150 m vom Ufer ankern.",
 			"Gleitfahrt nur weiter als 300 m vom Ufer.",
 			"Geschwindigkeit: bis 300 m vom Ufer höchstens 8 kn.",
-			"Tauchende: gelbe oder orangefarbene Boje, mindestens 30 cm.",
+			"Boje, die eine tauchende Person zieht: gelb oder orange, mindestens 30 cm. Boje der Tauchstelle: orange oder rot, mindestens 30 cm.",
 			"Tauchmarkierung oder Flagge A: nicht näher als 50 m.",
 		],
 		source: "original",
