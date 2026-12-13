@@ -27,7 +27,7 @@ export default function BOnlyBlock({
 
 	return (
 		<details className="group border-y border-border">
-			<summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-lg px-1 py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
+			<summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-lg px-1 py-3 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
 				<span className="min-w-0 flex-1">
 					<BBadge />
 					<span className="mt-1 block text-[0.92rem] text-muted-foreground">

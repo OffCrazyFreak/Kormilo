@@ -26,7 +26,7 @@ export default function SettingsAnchors({
 						href={`#${item.id}`}
 						aria-current={active ? "location" : undefined}
 						className={cn(
-							"-ml-px block min-h-11 border-l-2 py-2.5 pl-4 text-[0.95rem] text-muted-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none",
+							"-ml-px block min-h-11 border-l-2 py-2.5 pl-4 text-[0.95rem] text-muted-foreground hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-hidden",
 							active
 								? "border-primary font-semibold text-foreground"
 								: "border-transparent",

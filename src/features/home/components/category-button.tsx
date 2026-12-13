@@ -14,7 +14,7 @@ export default function CategoryButton({ level }: ICategoryButtonProps) {
 		<LevelSheet>
 			<button
 				type="button"
-				className="inline-flex min-h-11 items-center gap-2 rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-white/70"
+				className="inline-flex min-h-11 items-center gap-2 rounded-full focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-white/70"
 			>
 				<span className="font-semibold">{t("name", { level })}</span>
 				<span className="underline underline-offset-2">{t("change")}</span>

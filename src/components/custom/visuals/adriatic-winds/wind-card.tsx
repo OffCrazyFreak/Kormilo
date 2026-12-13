@@ -39,7 +39,7 @@ export default function WindCard({ wind: id, showSigns }: IWindCardProps) {
 				<button
 					type="button"
 					onClick={() => setSignsOpen(true)}
-					className="text-[0.85rem] font-semibold text-ocean underline underline-offset-2 outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+					className="text-[0.85rem] font-semibold text-ocean underline underline-offset-2 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 				>
 					{t("card.showSigns")}
 				</button>

@@ -42,7 +42,7 @@ export default function FuellingPool({
 							}
 							transition={{ duration: 0.4 }}
 							className={cn(
-								"min-h-11 w-full rounded-2xl border bg-paper px-3 py-2 text-left text-[0.92rem] leading-snug outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+								"min-h-11 w-full rounded-2xl border bg-paper px-3 py-2 text-left text-[0.92rem] leading-snug focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 								index === shaken
 									? "border-[#e0322b]"
 									: index === hint
