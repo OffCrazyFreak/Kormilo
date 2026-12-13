@@ -50,6 +50,10 @@ Use the shadcn component from `src/components/ui/` wherever one exists (Button, 
 
 Focus: a control that hides the browser outline uses `focus-visible:outline-hidden` (it draws a 2px outline in forced-colors mode, Windows high contrast) together with a `focus-visible` ring; an inset ring gets `focus-visible:-outline-offset-2` too. Containers that only take programmatic focus (`tabIndex={-1}`) keep `outline-none`. The vendored `src/components/ui` files keep `outline-none` with a ring and have no forced-colors indicator yet.
 
+## Browser baseline
+
+The app supports iOS 16.4 and later (Safari 16.4, the first iPhone version with web push, [REMINDERS.md](./REMINDERS.md)). Vite 8 builds for its default target `baseline-widely-available` (Chrome 111, Edge 111, Firefox 114, Safari 16.4, iOS 16.4), which rewrites new syntax but adds no missing APIs. Use no API or CSS feature newer than iOS 16.4 without a fallback, in client code and in shared code that runs in the browser. Known traps: `Map.groupBy` and `Object.groupBy` (Safari 17.4, use `groupBy` from `src/lib/group-by.ts`), `Promise.withResolvers` (17.4), and the Set methods `union` and `intersection` (17). `toSorted`, `toSpliced`, `with`, `findLast`, `at`, `replaceAll`, `Object.hasOwn`, `structuredClone`, `:has`, `@container`, `color-mix` and the `svh`, `dvh` units work in Safari 16.4 or earlier. The last sweep of `src` found only the two `Map.groupBy` calls, now replaced.
+
 ## Spacing
 
 Vertical space between things in `gap-*`, `space-y-*`, `mt-*`, `mb-*` and card `p-*` uses five steps, all plain Tailwind classes on the 4 px unit:

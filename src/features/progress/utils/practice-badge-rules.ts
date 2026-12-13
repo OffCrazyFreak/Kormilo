@@ -7,6 +7,7 @@ import {
 import { subjectStanding } from "@/features/progress/utils/subject-standing";
 import { examPool } from "@/lib/content/exam-questions";
 import { subjectGroups } from "@/lib/content/question-groups";
+import { groupBy } from "@/lib/group-by";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import type { IAttempt } from "@/lib/progress/progress-schema";
 
@@ -37,7 +38,7 @@ export function firstTryCorrect({ measured }: IBadgeContext): IBadgeProgress {
 
 // The right answer has to come in a later set than the mistake, because a repeat right after the explanation proves little.
 function fixedMistakes(measured: readonly IAttempt[]): number {
-	const byQuestion = Map.groupBy(measured, (attempt) => attempt.questionId);
+	const byQuestion = groupBy(measured, (attempt) => attempt.questionId);
 
 	let fixed = 0;
 
