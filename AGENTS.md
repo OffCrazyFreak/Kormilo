@@ -260,8 +260,8 @@ Notes:
 ### Merging
 
 - Before any merge, settle every PR comment and `pulls/N/reviews` body, bots included, with the smallest fix for its cause and the same mistake elsewhere, or reply why not, then resolve it.
-- Run the four CI commands (`pnpm check`, `pnpm dead-code`, `pnpm code-audit`, `pnpm build`) locally in the PR's worktree, and merge once they pass and review is settled, without waiting for the GitHub run, as the orchestrating session; a delegate reports instead of merging.
-- Watch the CI run on `dev` after the merge, and fix a red run at once.
+- As the orchestrating session, fetch `origin/dev` and run the four CI commands (`pnpm check`, `pnpm dead-code`, `pnpm code-audit --base origin/dev`, `pnpm build`) in the PR's worktree, and merge once they pass and review is settled, without waiting for the GitHub run; a delegate reports its own passing checks instead of merging.
+- The orchestrating session watches the CI run on `dev` after each merge and fixes a red run at once, in a new PR into `dev`.
 - When a PR turns up issues outside its task, keep it open and ask me in a card whether to fix them in it, open an issue, or leave them, before merging.
 
 ## Agents and delegation
