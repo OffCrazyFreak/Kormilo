@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
+import useReminderSave from "@/features/account/hooks/use-reminder-save";
 import {
 	getReminderSettings,
 	saveReminderLanguage,
-	saveReminderSettings,
 } from "@/features/account/server/reminders/reminder.functions";
 import { subscribeToPush } from "@/features/account/utils/push-subscription";
 import type {
@@ -13,31 +13,14 @@ import type {
 	SaveReminderInput,
 } from "@/features/account/utils/reminder-schema";
 import useAppLocale from "@/lib/i18n/use-app-locale";
+import { ProgressContext } from "@/lib/progress/progress-context";
 import { unsubscribeFromPush } from "@/lib/pwa/push-support";
-import {
-	REMINDER_SETTINGS_KEY as SETTINGS_KEY,
-	SUBSCRIBED_HERE_KEY,
-} from "@/lib/query/reminder-query-keys";
+import { REMINDER_SETTINGS_KEY as SETTINGS_KEY } from "@/lib/query/reminder-query-keys";
 
 type ReminderBase = Pick<
 	SaveReminderInput,
 	"timeOfDay" | "timeZone" | "locale"
 >;
-
-type ISavedFields = Pick<
-	SaveReminderInput,
-	"enabled" | "timeOfDay" | "timeZone"
->;
-
-interface ISaveRequest {
-	input: SaveReminderInput;
-	id: number;
-}
-
-// A save that only moves the time: on, with no new subscription.
-function isTimeOnly(input: SaveReminderInput): boolean {
-	return input.enabled && !input.subscription;
-}
 
 function browserTimeZone(): string {
 	return Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -47,6 +30,7 @@ export default function useReminderSettings() {
 	const t = useTranslations("account.reminders");
 	const locale = useAppLocale();
 	const queryClient = useQueryClient();
+	const progressStore = useContext(ProgressContext);
 
 	const settings = useQuery({
 		queryKey: SETTINGS_KEY,
@@ -55,85 +39,7 @@ export default function useReminderSettings() {
 		gcTime: 0,
 	});
 
-	// Number of the newest save asked for; an older time-only save still waiting finds this and steps aside.
-	const newestRequest = useRef(0);
-	const pendingSaves = useRef(0);
-	// A switch change leaves the saved addresses to be read again, which waits for the last queued save.
-	const refreshOwed = useRef(false);
-	// What the server holds for the fields a save writes, so a failed save puts back the last good state, not another unsaved one.
-	const confirmed = useRef<ISavedFields | null>(null);
-
-	const save = useMutation({
-		// One save at a time and in order, so the newest choice is the one the server ends with.
-		scope: { id: "reminder-save" },
-		mutationFn: async ({ input, id }: ISaveRequest) => {
-			if (isTimeOnly(input) && isSuperseded(id)) {
-				return { skipped: true };
-			}
-
-			await saveReminderSettings({ data: input });
-
-			return { skipped: false };
-		},
-		onMutate: async ({ input }) => {
-			if (pendingSaves.current === 0) {
-				confirmed.current =
-					queryClient.getQueryData<IReminderSettings>(SETTINGS_KEY) ?? null;
-			}
-
-			pendingSaves.current += 1;
-
-			// A fetch that started earlier would land after the optimistic value and undo it.
-			await queryClient.cancelQueries({ queryKey: SETTINGS_KEY });
-			applySavedFields(input);
-		},
-		onSuccess: ({ skipped }, { input }) => {
-			if (!skipped) {
-				confirmed.current = input;
-			}
-		},
-		onError: (_error, { id }) => {
-			toast.error(t("failed"));
-
-			// A newer save is still queued and will set the cache itself.
-			if (id === newestRequest.current && confirmed.current) {
-				applySavedFields(confirmed.current);
-			}
-		},
-		onSettled: () => {
-			pendingSaves.current -= 1;
-			void refreshWhenIdle();
-		},
-		retry: false,
-	});
-
-	function applySavedFields(fields: ISavedFields) {
-		queryClient.setQueryData<IReminderSettings>(
-			SETTINGS_KEY,
-			(old) =>
-				old && {
-					...old,
-					enabled: fields.enabled,
-					timeOfDay: fields.timeOfDay,
-					timeZone: fields.timeZone,
-				},
-			// Keeps the language sync below from counting this write as a freshly loaded copy.
-			{ updatedAt: queryClient.getQueryState(SETTINGS_KEY)?.dataUpdatedAt },
-		);
-	}
-
-	// A time save is moot when a newer save exists or the reminder was switched off meanwhile.
-	function isSuperseded(id: number): boolean {
-		const current = queryClient.getQueryData<IReminderSettings>(SETTINGS_KEY);
-
-		return id !== newestRequest.current || current?.enabled === false;
-	}
-
-	function request(input: SaveReminderInput) {
-		newestRequest.current += 1;
-
-		return save.mutateAsync({ input, id: newestRequest.current });
-	}
+	const { request, refreshAfterSwitch } = useReminderSave();
 
 	// The notification text follows the language the learner uses now, not the one they had when they switched the reminder on.
 	const staleLocale = settings.data?.enabled && settings.data.locale !== locale;
@@ -161,26 +67,6 @@ export default function useReminderSettings() {
 	// True while the browser permission prompt or the subscription is running, the only time the controls lock.
 	const [subscribing, setSubscribing] = useState(false);
 	const subscribingRef = useRef(false);
-
-	// Runs once no save is left, because a fetch beside a queued save can bring back the old state.
-	function refreshAfterSwitch() {
-		refreshOwed.current = true;
-
-		return refreshWhenIdle();
-	}
-
-	async function refreshWhenIdle() {
-		if (pendingSaves.current > 0 || !refreshOwed.current) {
-			return;
-		}
-
-		refreshOwed.current = false;
-
-		await Promise.all([
-			queryClient.invalidateQueries({ queryKey: SETTINGS_KEY }),
-			queryClient.invalidateQueries({ queryKey: SUBSCRIBED_HERE_KEY }),
-		]);
-	}
 
 	async function turnOff(base: ReminderBase) {
 		const saved = await request({ ...base, enabled: false }).then(
@@ -272,11 +158,16 @@ export default function useReminderSettings() {
 		}
 	}
 
+	// Read from the store now, because the field may be saving as it leaves the screen after the exam was marked passed.
+	function isPassed(): boolean {
+		return progressStore.getSnapshot().passedAt !== null;
+	}
+
 	// Read from the cache, which is already optimistic, so the time is judged against the last one asked for, not the last one saved.
 	async function setTimeOfDay(timeOfDay: string) {
 		const current = queryClient.getQueryData<IReminderSettings>(SETTINGS_KEY);
 
-		if (!current?.enabled || current.timeOfDay === timeOfDay) {
+		if (!current?.enabled || current.timeOfDay === timeOfDay || isPassed()) {
 			return;
 		}
 

@@ -43,11 +43,18 @@ export default function ReminderTimeField({
 	const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const [hours = "00", minutes = "00"] = (draft ?? timeOfDay).split(":");
 
-	// The reminder may be switched off or the exam marked passed while a change waits, and nothing must be saved then.
+	// A time still resting is saved when the field goes away; the save itself skips it if the reminder was switched off or the exam marked passed.
+	const latestOnChange = useRef(onChange);
+
+	useEffect(() => {
+		latestOnChange.current = onChange;
+	}, [onChange]);
+
 	useEffect(() => {
 		return () => {
-			if (timer.current) {
+			if (timer.current && wanted.current) {
 				clearTimeout(timer.current);
+				void latestOnChange.current(wanted.current);
 			}
 		};
 	}, []);
@@ -60,7 +67,10 @@ export default function ReminderTimeField({
 			clearTimeout(timer.current);
 		}
 
-		timer.current = setTimeout(() => void settle(next), SETTLE_MS);
+		timer.current = setTimeout(() => {
+			timer.current = null;
+			void settle(next);
+		}, SETTLE_MS);
 	}
 
 	async function settle(next: string) {
