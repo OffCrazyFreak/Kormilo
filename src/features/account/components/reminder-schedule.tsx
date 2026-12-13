@@ -4,26 +4,24 @@ import type { IReminderSettings } from "@/features/account/utils/reminder-schema
 
 interface IReminderScheduleProps {
 	settings: IReminderSettings;
-	saving: boolean;
+	subscribing: boolean;
 	onEnableHere: () => void;
 	onTimeChange: (timeOfDay: string) => Promise<void>;
-	onTimeCancel: () => void;
 }
 
 /** What the learner can adjust while the reminder is on: this browser's subscription and the time. */
 export default function ReminderSchedule({
 	settings,
-	saving,
+	subscribing,
 	onEnableHere,
 	onTimeChange,
-	onTimeCancel,
 }: IReminderScheduleProps) {
 	return (
 		<>
 			{settings.available && (
 				<ReminderHereNotice
 					registeredEndpoints={settings.registeredEndpoints}
-					disabled={saving}
+					disabled={subscribing}
 					onEnableHere={onEnableHere}
 				/>
 			)}
@@ -31,9 +29,8 @@ export default function ReminderSchedule({
 			<ReminderTimeField
 				timeOfDay={settings.timeOfDay}
 				timeZone={settings.timeZone}
-				disabled={saving}
+				disabled={subscribing}
 				onChange={onTimeChange}
-				onCancel={onTimeCancel}
 			/>
 		</>
 	);
