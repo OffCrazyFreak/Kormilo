@@ -54,7 +54,7 @@ Deployed and available on: _[kormilo.eu](https://kormilo.eu/)_ (also [English](h
 
 ## Visuals
 
-The Croatian version, light theme, with demo progress: a learner mid-course with the exam about three weeks away. The areas are Home, Learn (lessons and visuals), Practice, Exam, Progress and Settings.
+The English version, light theme, with demo progress: a learner mid-course with the exam about three weeks away. The areas are Home, Learn (lessons and visuals), Practice, Exam, Progress and Settings.
 
 <p align="center">
   <img width="80%" src="docs/screenshots/learn-desktop.png" alt="Kormilo - the Learn screen on a desktop, with the sidebar, a continue card and the area cards"/>
