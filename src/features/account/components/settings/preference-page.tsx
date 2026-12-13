@@ -14,7 +14,7 @@ export default function PreferencePage() {
 		<PageShell>
 			<SettingsPageHeader title={t("title")} lede={t("lede")} />
 
-			<div className="mt-8 max-w-[40rem] space-y-8">
+			<div className="mt-8 space-y-8">
 				<PreparationSection
 					synced={
 						viewer.status === "loading" ? null : viewer.status === "signed-in"
