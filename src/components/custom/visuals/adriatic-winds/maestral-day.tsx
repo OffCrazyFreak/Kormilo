@@ -39,7 +39,7 @@ export default function MaestralDay() {
 	const description = t(`periods.${periodAt(hour)}`);
 
 	return (
-		<div className="space-y-2 rounded-2xl border border-ink/10 bg-paper p-3">
+		<div className="space-y-2 border-t border-ink/12 pt-3">
 			<p className="font-semibold">{t("title")}</p>
 			<svg
 				viewBox="0 0 300 110"

@@ -26,10 +26,10 @@ export function fromVisualProps(
 }
 
 const BUTTON =
-	"min-h-11 flex-1 rounded-full border px-4 text-[0.9rem] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60";
+	"min-h-11 flex-1 rounded-full border px-4 text-[0.9rem] font-semibold outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60";
 
 const SECONDARY_BUTTON =
-	"min-h-11 rounded-full border border-ink/20 px-4 text-[0.85rem] outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:opacity-40";
+	"min-h-11 rounded-full border border-ink/20 px-4 text-[0.85rem] outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:opacity-40";
 
 export default function FirstAidFlow({
 	hideAnswer = false,

@@ -14,7 +14,7 @@ interface ITrianglesStepperProps {
 }
 
 const BUTTON =
-	"min-h-11 rounded-full px-5 text-[0.9rem] font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60";
+	"min-h-11 rounded-full px-5 text-[0.9rem] font-semibold outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60";
 
 export default function TrianglesStepper({
 	steps,

@@ -47,7 +47,7 @@ export default function OptionButtons<T extends string>({
 								selected && onDeselect ? onDeselect() : onChange(option.value)
 							}
 							className={cn(
-								"min-h-11 rounded-full border px-3 py-1 text-[0.82rem] font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:pointer-events-none disabled:opacity-60",
+								"min-h-11 rounded-full border px-3 py-1 text-[0.82rem] font-medium outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:pointer-events-none disabled:opacity-60",
 								tone === "day" &&
 									(selected
 										? "border-ink bg-brand text-white"

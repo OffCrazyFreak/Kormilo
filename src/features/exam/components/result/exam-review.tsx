@@ -3,6 +3,7 @@ import { ChevronLeft } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { isCorrectSelection } from "@/components/custom/question/grade-answer";
 import QuestionView from "@/components/custom/question/question-view";
+import { FlatSurface } from "@/components/custom/surface/flat-surface";
 import type { IQuestion } from "@/content/types";
 import { examBlocks } from "@/features/exam/utils/exam-blocks";
 import useCourse from "@/lib/content/course-context";
@@ -141,18 +142,20 @@ export default function ExamReview({ session, filter }: IExamReviewProps) {
 											)}
 										</p>
 
-										<QuestionView
-											question={item.question}
-											selected={item.selected}
-											onSelectedChange={ignoreChange}
-											revealed
-											readOnly
-											correct={
-												item.status === "empty"
-													? null
-													: item.status === "correct"
-											}
-										/>
+										<FlatSurface value>
+											<QuestionView
+												question={item.question}
+												selected={item.selected}
+												onSelectedChange={ignoreChange}
+												revealed
+												readOnly
+												correct={
+													item.status === "empty"
+														? null
+														: item.status === "correct"
+												}
+											/>
+										</FlatSurface>
 									</li>
 								))}
 							</ol>

@@ -40,7 +40,7 @@ export default function ChartDividers() {
 						type="button"
 						onClick={() => setStep((step - 1) as DividersStep)}
 						disabled={step === 0}
-						className="min-h-11 rounded-full border border-ink/15 bg-paper px-4 text-[0.9rem] font-semibold text-ink outline-none enabled:hover:border-[#00aef3] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:opacity-40"
+						className="min-h-11 rounded-full border border-ink/15 bg-paper px-4 text-[0.9rem] font-semibold text-ink outline-hidden enabled:hover:border-[#00aef3] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60 disabled:opacity-40"
 					>
 						{t("back")}
 					</button>
@@ -48,7 +48,7 @@ export default function ChartDividers() {
 						<button
 							type="button"
 							onClick={() => setStep((step + 1) as DividersStep)}
-							className="min-h-11 rounded-full bg-brand px-5 text-[0.9rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+							className="min-h-11 rounded-full bg-brand px-5 text-[0.9rem] font-semibold text-white outline-hidden hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 						>
 							{t("next")}
 						</button>
@@ -56,7 +56,7 @@ export default function ChartDividers() {
 						<button
 							type="button"
 							onClick={() => setStep(0)}
-							className="min-h-11 rounded-full bg-brand px-5 text-[0.9rem] font-semibold text-white outline-none hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+							className="min-h-11 rounded-full bg-brand px-5 text-[0.9rem] font-semibold text-white outline-hidden hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 						>
 							{t("repeat")}
 						</button>

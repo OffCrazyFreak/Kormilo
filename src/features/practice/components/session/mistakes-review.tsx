@@ -1,5 +1,6 @@
 import { useTranslations } from "use-intl";
 import QuestionView from "@/components/custom/question/question-view";
+import { FlatSurface } from "@/components/custom/surface/flat-surface";
 import type { IQuestion } from "@/content/types";
 import type { ISessionAnswer } from "@/lib/practice/practice-session";
 
@@ -33,12 +34,14 @@ export default function MistakesReview({
 								total: wrong.length,
 							})}
 						</p>
-						<QuestionView
-							question={question}
-							selected={answer.selected}
-							onSelectedChange={ignoreChange}
-							revealed
-						/>
+						<FlatSurface value>
+							<QuestionView
+								question={question}
+								selected={answer.selected}
+								onSelectedChange={ignoreChange}
+								revealed
+							/>
+						</FlatSurface>
 					</li>
 				) : null;
 			})}

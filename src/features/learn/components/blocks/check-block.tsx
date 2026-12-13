@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslations } from "use-intl";
 import { isCorrectSelection } from "@/components/custom/question/grade-answer";
 import QuestionView from "@/components/custom/question/question-view";
+import { FlatSurface } from "@/components/custom/surface/flat-surface";
 import { Button } from "@/components/ui/button";
 import useCourse from "@/lib/content/course-context";
 import { getQuestions } from "@/lib/content/course-selectors";
@@ -85,15 +86,17 @@ export default function CheckBlock({
 				{t("check.heading")}
 			</p>
 
-			<QuestionView
-				question={question}
-				selected={selected}
-				onSelectedChange={(next) =>
-					setAnswer({ selected: next, revealed: false })
-				}
-				revealed={revealed}
-				showLessonLink={question.lesson !== lessonSlug}
-			/>
+			<FlatSurface value>
+				<QuestionView
+					question={question}
+					selected={selected}
+					onSelectedChange={(next) =>
+						setAnswer({ selected: next, revealed: false })
+					}
+					revealed={revealed}
+					showLessonLink={question.lesson !== lessonSlug}
+				/>
+			</FlatSurface>
 
 			{revealed ? (
 				<Button

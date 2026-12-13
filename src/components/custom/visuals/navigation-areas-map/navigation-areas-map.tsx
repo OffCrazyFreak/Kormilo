@@ -112,7 +112,7 @@ export default function NavigationAreasMap({
 				</StatusBox>
 
 				{(showCertificate || certificate) && (
-					<div className="rounded-2xl bg-[#ffe89a]/50 p-3 text-[0.9rem] leading-relaxed dark:bg-amber-400/15 dark:text-amber-200">
+					<div className="rounded-xl bg-[#ffe89a]/50 p-3 text-[0.9rem] leading-relaxed dark:bg-amber-400/15 dark:text-amber-200">
 						{certificate ? (
 							<p>
 								{t.rich("certificate", {

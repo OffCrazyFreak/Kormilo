@@ -8,6 +8,16 @@ When you add a prop or a visual, add the prop combination to `src/features/visua
 
 `/vizuali?v=<visual-id>` shows one visual, and `&i=<n>` one of its variants, which is handy for screenshots.
 
+## Containers
+
+Depth is the page background, then one surface, then at most one tint-only inset.
+
+- A bordered, ringed or shadowed surface inside another surface is not allowed. Exceptions: an inset figure or media frame with its inner border removed, controls, quiz options, inputs, chips, and dark device or scene screens (the radio, the buoy and light panels).
+- A tint-only inset or callout inside a surface is allowed: a muted background with no border, ring or shadow, a smaller radius than its parent (`rounded-xl` inside the `VisualFrame`), one level only, and nothing boxed inside it except controls. Where a tinted box would hold another box, the innermost becomes plain text, optionally with a coloured rule on its left (the advice line in the Adriatic wind card, the drowning note in first aid).
+- Rows divided by hairlines (`border-t border-ink/12`, `divide-y`) are always fine.
+- A sheet or dialog restarts the count, one overlay at a time.
+- `VisualFrame` is the one surface around a figure. Inside a `FlatSurface` (`src/components/custom/surface/flat-surface.ts`), as in a lesson check block or a review item, it drops its border, shadow and padding, and the question feedback keeps only its green or red left rule.
+
 ## Conventions
 
 - Mobile first at 375 px, SVG drawings, Motion for animation. Animations start on their own unless the reader asked for reduced motion; then they wait for the play button.
@@ -22,4 +32,5 @@ When you add a prop or a visual, add the prop combination to `src/features/visua
 - Controls use the shadcn components in `src/components/ui/`, not bare browser controls: text fields use `ui/input.tsx`, the vessel picker uses `ui/select.tsx`, and sliders use the stock `ui/slider.tsx` through `shared/visual-slider.tsx` (and `shared/labelled-slider.tsx` when a label and value sit above it). The one native control is the quiz answer radios and checkboxes ([APP-SHELL.md](./APP-SHELL.md)). `visual-slider` takes a single number, names the thumb from `aria-label` or `aria-labelledby`, passes `aria-valuetext` through, and takes its colour from `--slider-accent` (default: the primary colour; set `[--slider-accent:#ffb43c]` on a dark panel); its track follows the text colour. A touch that starts off the thumb is ignored, so a swipe over the track scrolls the page instead of changing the value; the thumb has a 44 px tap area. Arrows, Home and End work as on a native slider; PageUp, PageDown and Shift with an arrow always jump 10 steps, because Radix does not let that be changed (on the wind-direction slider that is 150°). Clicking a slider's label focuses its thumb.
 - A visual with steps ends its step controls with `shared/reset-button.tsx` (icon only, "Vrati na početak" as its name and tooltip), disabled on the first step, so the learner can return to the start in one tap; quizzes, sliders and play or replay animations do not use it.
 - Inside a visual the selector, the drawing and the status box are 16 px apart (`space-y-4` on the root); a drawing and its own control row are 8 px apart, blocks inside a status box 12 px. See the spacing steps in [DEVELOPMENT.md](./DEVELOPMENT.md#spacing).
-- The tinted status box under a drawing is `shared/status-box.tsx` (`StatusBox`, with `as` for a paragraph, definition list or fold) and a play button with its note is `shared/play-row.tsx` (`PlayRow`); use them instead of copying the classes.
+- Containers inside a visual follow the rule under "Containers" below.
+- The tinted status note under a drawing is `shared/status-box.tsx` (`StatusBox`, a tint without a border, with `as` for a paragraph, definition list or fold) and a play button with its note is `shared/play-row.tsx` (`PlayRow`); use them instead of copying the classes.
