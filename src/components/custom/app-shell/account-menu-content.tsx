@@ -63,7 +63,11 @@ export default function AccountMenuContent({
 			<DropdownMenuSeparator />
 
 			{PAGE_LINKS.map(({ to, Icon, label }) => (
-				<DropdownMenuItem key={to} asChild className={MENU_ITEM}>
+				<DropdownMenuItem
+					key={to}
+					asChild
+					className={cn(MENU_ITEM, "text-foreground")}
+				>
 					<Link
 						to={to}
 						onClick={() => {
