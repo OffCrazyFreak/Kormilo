@@ -7,9 +7,7 @@ interface IPreferenceLinkProps {
 }
 
 /** The Preference icon link of a learner without an account, the same in the phone top bar and the sidebar. */
-export default function PreferenceLink({
-	tooltipSide,
-}: IPreferenceLinkProps) {
+export default function PreferenceLink({ tooltipSide }: IPreferenceLinkProps) {
 	const t = useTranslations("settings");
 
 	return (
