@@ -38,7 +38,7 @@ export default function ExamBanner({ session }: IExamBannerProps) {
 			<Link
 				to="/ispit/$sessionId"
 				params={{ sessionId: session.id }}
-				className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#002c78] px-6 font-semibold text-white outline-hidden hover:bg-[#04122a] hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#002c78]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#ffb43c] sm:w-auto"
+				className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#002c78] px-6 font-semibold text-white focus-visible:outline-hidden hover:bg-[#04122a] hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#002c78]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#ffb43c] sm:w-auto"
 			>
 				{t(timeUp ? "viewResult" : "resume")}
 			</Link>

@@ -20,7 +20,7 @@ export default function OfficeNotes({ office }: IOfficeNotesProps) {
 
 	return (
 		<details className="group border-y border-border">
-			<summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-2 outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
+			<summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-2 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
 				<span className="min-w-0">
 					<span className="block font-semibold">{t("title")}</span>
 					<span className="block text-[0.85rem] text-muted-foreground">

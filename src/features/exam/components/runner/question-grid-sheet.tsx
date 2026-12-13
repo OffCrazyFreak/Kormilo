@@ -125,7 +125,7 @@ export default function QuestionGridSheet({
 															index === current ? "step" : undefined
 														}
 														className={cn(
-															"relative grid h-12 w-full place-items-center rounded-[0.8rem] border-2 font-mono text-[0.95rem] font-semibold tabular-nums outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60",
+															"relative grid h-12 w-full place-items-center rounded-[0.8rem] border-2 font-mono text-[0.95rem] font-semibold tabular-nums focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60",
 															done
 																? "border-ocean bg-[#0a63b0] text-white dark:border-[#4cc2ff] dark:bg-[#4cc2ff] dark:text-[#04142e]"
 																: "border-dashed border-ink/30 bg-card text-foreground dark:border-white/30",

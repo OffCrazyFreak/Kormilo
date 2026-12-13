@@ -97,7 +97,7 @@ export default function AreaPage({ area }: IAreaPageProps) {
 
 			{bOnly.length > 0 && (
 				<details className="group mt-4 border-y border-border">
-					<summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-1 text-[0.95rem] font-semibold outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
+					<summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-1 text-[0.95rem] font-semibold focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
 						{t("areaPage.bOnlyLessons", { count: bOnly.length })}
 						<ChevronDown
 							className="size-5 text-muted-foreground transition-transform group-open:rotate-180"

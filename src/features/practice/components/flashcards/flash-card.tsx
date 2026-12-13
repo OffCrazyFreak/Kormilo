@@ -35,7 +35,7 @@ export default function FlashCard({
 			<button
 				type="button"
 				onClick={onReveal}
-				className={`${CARD_CLASS} flex min-h-[16rem] cursor-pointer flex-col items-start outline-hidden hover:border-ocean/40 focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50`}
+				className={`${CARD_CLASS} flex min-h-[16rem] cursor-pointer flex-col items-start focus-visible:outline-hidden hover:border-ocean/40 focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50`}
 			>
 				<CardTags card={card} subject={subject} />
 				<span className="mt-4 block font-serif text-[1.45rem] leading-snug sm:text-[1.7rem]">
@@ -53,7 +53,7 @@ export default function FlashCard({
 			ref={backRef}
 			tabIndex={-1}
 			aria-labelledby={`card-${card.id}`}
-			className={`motion-fade-in ${CARD_CLASS} outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60`}
+			className={`motion-fade-in ${CARD_CLASS} focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60`}
 		>
 			<CardTags card={card} subject={subject} />
 			<h2

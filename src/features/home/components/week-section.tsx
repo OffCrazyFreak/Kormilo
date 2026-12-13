@@ -57,7 +57,7 @@ export default function WeekSection({
 
 			<Link
 				to="/napredak"
-				className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-[#0a63b0] underline-offset-2 outline-hidden hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:text-[#4cc2ff]"
+				className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-[#0a63b0] underline-offset-2 focus-visible:outline-hidden hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:text-[#4cc2ff]"
 			>
 				{t("allProgress")}
 				<ArrowRight className="size-4" aria-hidden="true" />

@@ -114,7 +114,7 @@ export default function LightCharacteristicReader({
 							type="button"
 							onClick={() => setText(preset)}
 							className={cn(
-								"rounded-full border px-2.5 py-1 font-mono text-[0.75rem] outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+								"rounded-full border px-2.5 py-1 font-mono text-[0.75rem] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 								preset === text
 									? "border-ink bg-brand text-white"
 									: "border-ink/15 bg-paper hover:border-[#00aef3]",

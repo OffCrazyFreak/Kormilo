@@ -177,7 +177,7 @@ export default function PracticeSet({
 						current: state.index + 1,
 						total: questions.length,
 					})}
-					className="-m-2 rounded-2xl p-2 outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60"
+					className="-m-2 rounded-2xl p-2 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60"
 				>
 					<QuestionView
 						key={question.id}

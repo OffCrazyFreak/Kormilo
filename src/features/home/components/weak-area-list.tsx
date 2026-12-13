@@ -25,7 +25,7 @@ export default function WeakAreaList({ areas }: IWeakAreaListProps) {
 						<Link
 							to="/vjezba/serija"
 							search={{ mode: "podrucje", area: area.slug, length: 10 }}
-							className="flex min-h-11 items-center gap-3 py-2 pl-3 text-foreground outline-hidden hover:bg-accent/50 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-inset"
+							className="flex min-h-11 items-center gap-3 py-2 pl-3 text-foreground focus-visible:outline-hidden hover:bg-accent/50 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-inset"
 						>
 							<span className="min-w-0 flex-1">
 								<span className="block font-semibold leading-snug">
