@@ -64,7 +64,7 @@ export default function SignedInAccount({ user }: ISignedInAccountProps) {
 			<button
 				type="button"
 				onClick={() => signOut()}
-				className="flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left text-[0.95rem] font-semibold focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-none"
+				className="flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left text-[0.95rem] font-semibold focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:outline-hidden"
 			>
 				{tMenu("signOut")}
 				<LogOut className="size-5 text-muted-foreground" aria-hidden="true" />

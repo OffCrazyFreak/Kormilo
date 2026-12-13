@@ -23,7 +23,7 @@ export default function PlanSection({ rows }: IPlanSectionProps) {
 					<li key={row.id} className="border-b border-border">
 						<Link
 							{...row.link}
-							className="flex min-h-14 items-center gap-3 py-2 text-foreground outline-none hover:bg-accent/50 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-inset"
+							className="flex min-h-14 items-center gap-3 py-2 text-foreground focus-visible:outline-hidden hover:bg-accent/50 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:-outline-offset-2 focus-visible:ring-inset"
 						>
 							<span
 								aria-hidden="true"

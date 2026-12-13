@@ -5,6 +5,7 @@ The `.mjs` scripts are plain Node with no `src/` imports:
 - `local-setup.mjs` backs `pnpm local:setup`: copies `.env.example` to `.env.local`, fills `BETTER_AUTH_SECRET` and runs `seed.ts` (migrations).
 - `preview.mjs` backs `pnpm preview`: the production build on port 3000 with the local database unless `DB_MODE` says otherwise.
 - `check-spacing.mjs` backs `pnpm check:spacing`: fails on a gap, stack or vertical margin off the five spacing steps.
+- `check-nested-surfaces.mjs` backs `pnpm check:surfaces`: warns, never fails, about a bordered, ringed or shadowed surface inside another one.
 - `check-i18n.mjs` backs `pnpm check:i18n`: fails on interface text written in code instead of `src/messages`.
 - `check-messages.mjs` backs `pnpm check:messages`: every message is valid ICU and every language has the keys and placeholders of Croatian.
 - `check-content-i18n.mjs`: checks that course translations keep the structure of the Croatian originals; `pnpm check` runs it.

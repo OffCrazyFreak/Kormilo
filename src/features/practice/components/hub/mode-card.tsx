@@ -89,7 +89,7 @@ export default function ModeCard({
 			aria-haspopup="dialog"
 			className={cn(
 				CARD_CLASS,
-				"cursor-pointer outline-none hover:border-ocean/40 focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50",
+				"cursor-pointer focus-visible:outline-hidden hover:border-ocean/40 focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50",
 			)}
 		>
 			{body}

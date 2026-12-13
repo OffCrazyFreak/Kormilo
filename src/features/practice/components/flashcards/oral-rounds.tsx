@@ -178,7 +178,7 @@ export default function OralRounds({
 								current: state.index + 1,
 								total: state.queue.length,
 							})}
-							className="rounded-[1rem] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60"
+							className="rounded-[1rem] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60"
 						>
 							<FlashCard
 								key={cardKey}

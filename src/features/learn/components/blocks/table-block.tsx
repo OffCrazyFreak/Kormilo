@@ -22,7 +22,7 @@ export default function TableBlock({
 				// biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be focusable to scroll by keyboard (WCAG 2.1.1)
 				tabIndex={0}
 				aria-label={caption ?? t("blocks.table")}
-				className="hidden overflow-x-auto rounded-2xl border border-border bg-card outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 sm:block"
+				className="hidden overflow-x-auto rounded-2xl border border-border bg-card focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60 sm:block"
 			>
 				<table className="w-full min-w-[30rem] border-collapse text-left text-[0.94rem]">
 					{caption && (
