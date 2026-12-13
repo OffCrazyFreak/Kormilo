@@ -15,7 +15,7 @@ import useAuthStatus from "@/lib/auth/use-auth-status";
 const AVATAR =
 	"grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-sidebar-accent text-sidebar-accent-foreground";
 
-/** Sign-in and the two page links for an anonymous learner, the account menu once signed in; with sign-in off only the page links stay. */
+/** Sign-in and a Preference link for an anonymous learner, the account menu once signed in; with sign-in off both page links stay. */
 export default function SidebarAccount() {
 	const { viewer } = useAuthStatus();
 	const t = useTranslations("appShell");

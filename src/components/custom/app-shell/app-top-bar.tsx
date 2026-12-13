@@ -39,7 +39,7 @@ export default function AppTopBar({ onSearch }: IAppTopBarProps) {
 
 				<div className="flex items-center gap-1">
 					{onSearch && <SearchButton onClick={onSearch} />}
-					{!accountMenu && <PreferenceLink />}
+					{!accountMenu && <PreferenceLink tooltipSide="bottom" />}
 
 					<AccountMenu />
 				</div>
