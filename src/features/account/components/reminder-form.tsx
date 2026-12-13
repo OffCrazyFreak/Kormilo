@@ -20,10 +20,9 @@ export default function ReminderForm() {
 	return (
 		<ReminderPanel
 			settings={reminder.settings}
-			saving={reminder.saving}
+			subscribing={reminder.subscribing}
 			onEnabledChange={(enabled) => void reminder.setEnabled(enabled)}
 			onTimeChange={reminder.setTimeOfDay}
-			onTimeCancel={reminder.cancelTimeChange}
 		/>
 	);
 }

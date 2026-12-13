@@ -8,8 +8,6 @@ interface IReminderTimeFieldProps {
 	timeZone: string;
 	disabled: boolean;
 	onChange: (timeOfDay: string) => Promise<void>;
-	// Called when the field goes away, so a change still waiting is dropped.
-	onCancel: () => void;
 }
 
 const HOURS = Array.from({ length: 24 }, (_, hour) => pad(hour));
@@ -37,10 +35,9 @@ export default function ReminderTimeField({
 	timeZone,
 	disabled,
 	onChange,
-	onCancel,
 }: IReminderTimeFieldProps) {
 	const t = useTranslations("account.reminders");
-	// What the wheels show until the save of that time has finished; null shows the saved time, which also corrects a value that was not saved.
+	// What the wheels show until the save of that time has finished; null shows the cached time, which is the saved one again if the save failed.
 	const [draft, setDraft] = useState<string | null>(null);
 	const wanted = useRef<string | null>(null);
 	const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -52,10 +49,8 @@ export default function ReminderTimeField({
 			if (timer.current) {
 				clearTimeout(timer.current);
 			}
-
-			onCancel();
 		};
-	}, [onCancel]);
+	}, []);
 
 	function handleChange(next: string) {
 		wanted.current = next;
