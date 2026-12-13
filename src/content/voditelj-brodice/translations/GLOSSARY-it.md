@@ -464,7 +464,7 @@ Beaufort names are translated by force number. Italian scale names: calma, bava 
 | sumaglica (1 do 10 km) | foschia (visibilità da 1 a 10 km) | no | medium | MIT quiz keeps 'foschia' distinct from 'nebbia' (also 'bruma'); limits from the app |
 | oblaci: cirus, stratus, kumulus, kumulonimbus | nubi: cirri, strati, cumuli, cumulonembi | no | medium | MIT quiz 'cumulonembo' and 'cirri'; 'strati', 'cumuli' std |
 | živo more | mare di vento | yes | low | std; no source opened. Pairs with "mrtvo more", so write "mare di vento (živo more)" on first mention |
-| mrtvo more | onda lunga (mare lungo) | yes | low | std; no source opened. Write "onda lunga (mrtvo more)" on first mention, as the German texts do, because the exam question uses the Croatian term |
+| mrtvo more | onda lunga (mare lungo) | yes | low | std; no source opened. Write "onda lunga (mrtvo more)" on first mention, as the German question does, because the exam question uses the Croatian term |
 | visina, dužina, period (vala) | altezza, lunghezza e periodo dell'onda | no | low | std; no source opened |
 | plima | alta marea (flusso) | no | medium | MIT quiz 'alta marea', 'riflusso'; Croatian 'plima' means rising or high tide |
 | oseka | bassa marea (riflusso) | no | medium | MIT quiz 'riflusso'; 'bassa marea' std |
