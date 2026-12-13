@@ -69,7 +69,7 @@ export default function CallOrder({
 				{picked.map((id, position) => (
 					<li
 						key={id}
-						className="border-l-4 border-[#14a05a] pl-3 text-[0.9rem]"
+						className="rounded-xl bg-[#14a05a]/10 px-3 py-2 text-[0.9rem]"
 					>
 						{position + 1}. {t(`steps.${id}.title`)}
 					</li>

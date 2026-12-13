@@ -15,10 +15,7 @@ export default function LetterGrid() {
 
 	return (
 		<div className="space-y-4">
-			<div
-				aria-live="polite"
-				className="border-l-4 border-[#00aef3] pl-3 text-ink"
-			>
+			<div aria-live="polite" className="rounded-xl bg-tint px-4 py-3 text-ink">
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
 					{t("symbolHeading", {
 						kind: selected.short ? "digit" : "letter",

@@ -91,7 +91,7 @@ export default function BeaufortScale({
 					{t(`levels.${level}.sea`)}
 				</p>
 				<p
-					className="border-l-4 border-[#ffb43c] pl-3 text-[0.9rem] leading-relaxed dark:text-amber-200"
+					className="rounded-xl bg-[#ffe89a]/60 p-3 text-[0.9rem] leading-relaxed dark:bg-amber-400/15 dark:text-amber-200"
 					aria-live="polite"
 				>
 					<span className="font-semibold">{t("adviceHeading")}</span>
