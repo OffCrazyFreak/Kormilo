@@ -77,11 +77,16 @@ export default function useReminderSettings() {
 		retry: false,
 	});
 
+	// One try per loaded copy of the settings: a failed try repeats when they are fetched again (focus, a save, a new visit), and a loop is impossible.
+	const attemptedFor = useRef(0);
+	const { dataUpdatedAt } = settings;
+
 	useEffect(() => {
-		if (staleLocale && languageSync.isIdle) {
+		if (staleLocale && attemptedFor.current !== dataUpdatedAt) {
+			attemptedFor.current = dataUpdatedAt;
 			languageSync.mutate();
 		}
-	}, [staleLocale, languageSync]);
+	}, [staleLocale, dataUpdatedAt, languageSync]);
 
 	// One change at a time, from the first tap until the save has settled, so the controls stay locked while a subscription is being made.
 	const [busy, setBusy] = useState(false);
