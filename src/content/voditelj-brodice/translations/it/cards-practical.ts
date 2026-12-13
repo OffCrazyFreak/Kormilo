@@ -235,7 +235,7 @@ const studyCards: IStudyCard[] = [
 		area: "vhf-radio",
 		level: "B",
 		prompt:
-			"Quali canali usano le ORM (stazioni radio costiere), le marine e le capitanerie di porto e quando sono in servizio?",
+			"Quali canali usano le ORP (stazioni radio costiere), le marine e le capitanerie di porto e quando sono in servizio?",
 		reworded: true,
 		answer:
 			"Le stazioni radio costiere (Rijeka radio, Split radio, Dubrovnik radio) ascoltano il canale 16 di continuo. Split radio trasmette gli avvisi radio e le previsioni sui canali 07, 21, 23, 28, 81 e 84 quattro volte al giorno, alle 05:45, 12:45, 19:45 e 00:45 UTC (l'ora locale è un'ora più tardi in inverno e due ore più tardi in estate). Il bollettino registrato per l'Adriatico centrale si ripete di continuo sul canale 67, in croato, inglese, tedesco e italiano (i manuali più vecchi indicano ogni dieci minuti circa).\nCapitaneria di porto (lučka kapetanija): canale 10, di continuo (24 h). Sede distaccata della capitaneria (ispostava): canale 10, in orario di lavoro.\nMarine e porticcioli: canale 17, di continuo, potenza fino a 1 W.\nAutorità portuali (centro operativo del porto, lučke uprave): canale 09, di continuo. Piloti (peljari): canale 12, in servizio.",

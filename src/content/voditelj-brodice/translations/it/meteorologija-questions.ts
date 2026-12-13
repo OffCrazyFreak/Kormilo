@@ -830,7 +830,7 @@ const questions: IQuestion[] = [
 		lesson: "beaufort-i-valovi",
 		level: "B",
 		type: "single",
-		prompt: "Cos'è l'onda lunga?",
+		prompt: "Cos'è l'onda lunga (mrtvo more)?",
 		options: [
 			{
 				id: "a",
@@ -846,7 +846,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Mare in cui non c'è corrente", correct: false },
 		],
 		explanation:
-			"Il mare di vento (onde formate dal vento) lo crea il vento che soffia in quel luogo. L'onda lunga è fatta di onde lunghe e arrotondate senza vento: resti di una tempesta o onde che la annunciano.",
+			"Il mare di vento (živo more, onde formate dal vento) lo crea il vento che soffia in quel luogo. L'onda lunga (mrtvo more) è fatta di onde lunghe e arrotondate senza vento: resti di una tempesta o onde che la annunciano.",
 		difficulty: 2,
 		source: "original",
 	},
