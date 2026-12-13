@@ -111,7 +111,7 @@ export default function SearchResults({
 				to="/ucenje/pojmovnik"
 				onClick={() => onOpenChange(false)}
 				onKeyDown={keepEnterFromResults}
-				className="flex min-h-12 items-center gap-3 border-t px-4 text-sm font-medium text-ocean focus-visible:outline-hidden hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:ring-inset dark:text-[#4cc2ff]"
+				className="flex min-h-12 items-center gap-3 border-t px-4 text-sm font-medium text-ocean focus-visible:outline-hidden hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:-outline-offset-2 focus-visible:ring-inset dark:text-[#4cc2ff]"
 			>
 				<BookA className="size-5" aria-hidden="true" />
 				{t("allTerms")}
