@@ -17,7 +17,7 @@
     },
     "sentry": {
       "type": "http",
-      "url": "https://mcp.sentry.dev/mcp/learning-apps-ry/kormilo"
+      "url": "https://mcp.sentry.dev/mcp/kormilo/kormilo"
     },
     "posthog": {
       "type": "http",

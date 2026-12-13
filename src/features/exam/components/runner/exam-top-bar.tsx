@@ -35,7 +35,7 @@ export default function ExamTopBar({
 			<div className="mx-auto flex h-14 max-w-4xl items-center gap-2 px-2 sm:px-4">
 				<TopBarIconButton asChild>
 					<Link to="/ispit" aria-label={t("exit")}>
-						<X className="size-6 text-emphasis" aria-hidden="true" />
+						<X className="size-5 text-emphasis" aria-hidden="true" />
 					</Link>
 				</TopBarIconButton>
 
