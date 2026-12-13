@@ -2,7 +2,10 @@ import { useTranslations } from "use-intl";
 import AccountAvatar from "@/components/custom/app-shell/account-menu/account-avatar";
 import AccountMenuContent from "@/components/custom/app-shell/account-menu/account-menu-content";
 import usePreloadPreference from "@/components/custom/app-shell/account-menu/use-preload-preference";
-import { HEADER_CIRCLE } from "@/components/custom/app-shell/header/header-control";
+import {
+	HEADER_CIRCLE,
+	HEADER_CIRCLE_STATIC,
+} from "@/components/custom/app-shell/header/header-control";
 import SignInButton from "@/components/custom/auth/sign-in-button";
 import {
 	DropdownMenu,
@@ -21,7 +24,7 @@ export default function AccountMenu() {
 	if (viewer.status === "loading") {
 		// The remembered viewer fills the spot while the session loads; it is not clickable until the real session arrives.
 		return viewer.hint ? (
-			<span className={HEADER_CIRCLE} aria-hidden="true">
+			<span className={HEADER_CIRCLE_STATIC} aria-hidden="true">
 				<AccountAvatar user={viewer.hint} />
 			</span>
 		) : (
