@@ -57,7 +57,7 @@ export default function useReminderSave() {
 		mutationFn: async ({ input, id, userId }: ISaveRequest) => {
 			// Another learner is signed in now (another tab), and this save would write to their account.
 			if (userId !== currentUserId.current) {
-				return { skipped: true };
+				throw new Error("The signed-in learner changed");
 			}
 
 			if (isTimeOnly(input) && isSuperseded(id)) {

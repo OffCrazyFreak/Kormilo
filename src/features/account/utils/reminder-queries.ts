@@ -6,7 +6,7 @@ import {
 	SUBSCRIBED_HERE_KEY,
 } from "@/lib/query/reminder-query-keys";
 
-// Long enough for a prefetch to meet the page that opens next. Sign-out and account deletion remove the entries at once (clear-reminder-cache.ts), and signing in as another learner reloads the page, which empties the cache.
+// Long enough for a prefetch to meet the page that opens next. Sign-out and account deletion remove the entries at once (clear-reminder-cache.ts), and a change of learner empties the cache: signing in reloads the page, and an open tab that sees another learner has it reset by the session provider.
 const KEEP_AFTER_UNMOUNT_MS = 60_000;
 
 // A second hover in this time reuses the answer instead of asking the server again.
