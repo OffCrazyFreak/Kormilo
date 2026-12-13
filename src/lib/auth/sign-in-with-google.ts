@@ -13,6 +13,12 @@ function currentPath(): string {
 // A sign-out that has not answered by now is cancelled, so Prijava never waits for the slow request.
 const SIGN_OUT_GRACE_MS = 1500;
 
+function failSignIn() {
+	toastError("signInFailed");
+	// An abandoned sign-out left the session unknown, so the app asks for it again.
+	authClient.$store.notify("$sessionSignal");
+}
+
 /** Starts the Google sign-in flow and comes back to `returnTo`, by default the page the learner is on. */
 export default async function signInWithGoogle(
 	returnTo: string = currentPath(),
@@ -33,9 +39,9 @@ export default async function signInWithGoogle(
 		});
 
 		if (error) {
-			toastError("signInFailed");
+			failSignIn();
 		}
 	} catch {
-		toastError("signInFailed");
+		failSignIn();
 	}
 }

@@ -27,6 +27,16 @@ const SIGN_OUT_TIMEOUT_MS = 10_000;
 
 /** One request deletes this browser's push row and ends the session, in that order; keepalive lets it finish when the tab closes meanwhile. */
 async function endSessionOnServer(cancel: AbortSignal): Promise<boolean> {
+	// One controller for both the timeout and the sign-in's cancel; AbortSignal.any is missing on Safari before 17.4.
+	const controller = new AbortController();
+	const timer = setTimeout(() => controller.abort(), SIGN_OUT_TIMEOUT_MS);
+
+	if (cancel.aborted) {
+		controller.abort();
+	}
+
+	cancel.addEventListener("abort", () => controller.abort(), { once: true });
+
 	try {
 		const endpoint = await localPushEndpoint().catch(() => null);
 
@@ -36,15 +46,14 @@ async function endSessionOnServer(cancel: AbortSignal): Promise<boolean> {
 			body: JSON.stringify({ endpoint }),
 			credentials: "same-origin",
 			keepalive: true,
-			signal: AbortSignal.any([
-				AbortSignal.timeout(SIGN_OUT_TIMEOUT_MS),
-				cancel,
-			]),
+			signal: controller.signal,
 		});
 
 		return response.ok;
 	} catch {
 		return false;
+	} finally {
+		clearTimeout(timer);
 	}
 }
 
