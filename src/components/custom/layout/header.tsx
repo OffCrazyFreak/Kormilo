@@ -12,6 +12,7 @@ import SignInButton from "@/components/custom/auth/sign-in-button";
 import HeaderSearchField from "@/components/custom/layout/header-search-field";
 import LanguageMenu from "@/components/custom/layout/language-menu";
 import Logo from "@/components/custom/layout/logo";
+import MenuAccountRow from "@/components/custom/layout/menu-account-row";
 import MenuLanguageRow from "@/components/custom/layout/menu-language-row";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
 import Wordmark from "@/components/custom/layout/wordmark";
@@ -92,10 +93,11 @@ export default function Header({ onSearch }: IHeaderProps) {
 						<LanguageMenu />
 					</div>
 
-					{showAccount && <AccountMenu />}
-
-					{showSignIn && (
-						<SignInButton variant="pill" className="hidden md:inline-flex" />
+					{showAccount && (
+						// On a phone the account row sits in the menu sheet instead.
+						<div className="hidden md:block">
+							<AccountMenu />
+						</div>
 					)}
 
 					<Sheet>
@@ -142,15 +144,15 @@ export default function Header({ onSearch }: IHeaderProps) {
 							<div className="mt-1 px-3">
 								<MenuLanguageRow />
 							</div>
-							{showSignIn && (
-								<div className="mt-4 px-5">
-									<SheetClose asChild>
-										<SignInButton variant="row" />
-									</SheetClose>
+							{showAccount && (
+								<div className="mt-1 px-3">
+									<MenuAccountRow />
 								</div>
 							)}
 						</SheetContent>
 					</Sheet>
+
+					{showSignIn && <SignInButton variant="pill" />}
 				</div>
 			</div>
 		</header>
