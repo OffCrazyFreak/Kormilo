@@ -565,7 +565,7 @@ const lessons: ILesson[] = [
 			"Prirodno kupalište: ne sidri bliže od 150 m od obale.",
 			"Glisiranje samo dalje od 300 m od obale.",
 			"Brzina: do 300 m od obale najviše 8 čv.",
-			"Ronilac: žuti ili narančasti balon, najmanje 30 cm.",
+			"Balon koji ronilac vuče: žuti ili narančasti, najmanje 30 cm. Plutača mjesta ronjenja: narančasta ili crvena, najmanje 30 cm.",
 			"Ronilačka oznaka ili zastava A: ne bliže od 50 m.",
 		],
 		source: "original",
