@@ -129,7 +129,7 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 					</span>
 
 					{isBLesson && (
-						<span className="rounded-full bg-mark px-3 py-1 font-semibold text-mark-foreground dark:border dark:border-mark-border">
+						<span className="rounded-full bg-mark px-3 py-1 font-semibold text-mark-foreground border border-transparent dark:border-mark-border">
 							{t("reader.categoryB")}
 						</span>
 					)}

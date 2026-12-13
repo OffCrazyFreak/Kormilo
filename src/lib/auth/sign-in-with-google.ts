@@ -1,6 +1,6 @@
 import { authClient } from "@/lib/auth/auth-client";
 import { safeRedirect } from "@/lib/auth/safe-redirect";
-import { whenSignOutDone } from "@/lib/auth/sign-out-state";
+import { abandonSignOut, whenSignOutDone } from "@/lib/auth/sign-out-state";
 import toastError from "@/lib/errors/toast-error";
 import { localeOfPath } from "@/lib/i18n/locales";
 
@@ -10,14 +10,24 @@ function currentPath(): string {
 		: `${window.location.pathname}${window.location.search}`;
 }
 
+// A sign-out that has not answered by now is cancelled, so Prijava never waits for the slow request.
+const SIGN_OUT_GRACE_MS = 1500;
+
+function failSignIn() {
+	toastError("signInFailed");
+	// An abandoned sign-out left the session unknown, so the app asks for it again.
+	authClient.$store.notify("$sessionSignal");
+}
+
 /** Starts the Google sign-in flow and comes back to `returnTo`, by default the page the learner is on. */
 export default async function signInWithGoogle(
 	returnTo: string = currentPath(),
 ): Promise<void> {
 	const callbackURL = safeRedirect(returnTo) ?? "/";
 
-	// The cookie-clearing answer of a sign-out still on its way must not land on the new session.
-	await whenSignOutDone();
+	// A quick sign-out gets its answer first; a slow one is cancelled, because its cookie-clearing answer must not land on the new session.
+	await whenSignOutDone(SIGN_OUT_GRACE_MS);
+	abandonSignOut();
 
 	try {
 		const { error } = await authClient.signIn.social({
@@ -29,9 +39,9 @@ export default async function signInWithGoogle(
 		});
 
 		if (error) {
-			toastError("signInFailed");
+			failSignIn();
 		}
 	} catch {
-		toastError("signInFailed");
+		failSignIn();
 	}
 }
