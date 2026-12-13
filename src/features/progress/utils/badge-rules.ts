@@ -1,25 +1,21 @@
-import type { ExamLevel, ICourse } from "@/content/course-types";
+import {
+	badgeProgress,
+	type IBadgeContext,
+	type IBadgeProgress,
+} from "@/features/progress/utils/badge-types";
+import { subjectStanding } from "@/features/progress/utils/subject-standing";
 import { getLessonsByArea } from "@/lib/content/course-selectors";
 import { learnableLessons } from "@/lib/content/learnable-lessons";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
 import { subjectGroups } from "@/lib/content/question-groups";
 import { addDays } from "@/lib/dates/study-day";
-import {
-	firstAttempts,
-	measuredAttempts,
-	recentAccuracy,
-} from "@/lib/progress/accuracy";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
-import type { IProgressState } from "@/lib/progress/progress-schema";
-import { MIN_ANSWERS } from "@/lib/progress/readiness";
-
-export interface IBadgeContext {
-	progress: IProgressState;
-	course: ICourse;
-	level: ExamLevel;
-}
+import type { IAttempt } from "@/lib/progress/progress-schema";
 
 const SUBJECT_ACCURACY_GOAL = 0.8;
+
+// Different questions a subject needs before its accuracy says anything, a little above the 10 readiness needs.
+const SUBJECT_MIN_QUESTIONS = 15;
 
 const CORRECT_RUN_GOAL = 20;
 
@@ -29,14 +25,21 @@ const STUDY_WINDOW_GOAL = 7;
 
 const ANSWER_GOAL = 100;
 
-export function introDone({ progress, course }: IBadgeContext): boolean {
-	return progress.lessonsDone[course.introLessonSlug] !== undefined;
+export function introDone({ progress, course }: IBadgeContext): IBadgeProgress {
+	return badgeProgress(
+		progress.lessonsDone[course.introLessonSlug] === undefined ? 0 : 1,
+		1,
+	);
 }
 
-export function anyAreaDone({ progress, course, level }: IBadgeContext) {
+export function anyAreaDone({
+	progress,
+	course,
+	level,
+}: IBadgeContext): IBadgeProgress {
 	const exempt = isFirstAidExempt(progress, level);
 
-	return course.areas.some((area) => {
+	const done = course.areas.some((area) => {
 		const lessons = learnableLessons(
 			course,
 			getLessonsByArea(course, area.slug, level),
@@ -48,75 +51,111 @@ export function anyAreaDone({ progress, course, level }: IBadgeContext) {
 			lessons.every((lesson) => progress.lessonsDone[lesson.slug] !== undefined)
 		);
 	});
+
+	return badgeProgress(done ? 1 : 0, 1);
 }
 
-export function allLessonsDone({ progress, course, level }: IBadgeContext) {
-	return courseLessonOrder(course, level, {
+export function allLessonsDone({
+	progress,
+	course,
+	level,
+}: IBadgeContext): IBadgeProgress {
+	const lessons = courseLessonOrder(course, level, {
 		firstAidExempt: isFirstAidExempt(progress, level),
-	}).every((lesson) => progress.lessonsDone[lesson.slug] !== undefined);
+	});
+
+	const done = lessons.filter(
+		(lesson) => progress.lessonsDone[lesson.slug] !== undefined,
+	).length;
+
+	// Without a lesson to finish there is nothing to earn.
+	return badgeProgress(done, Math.max(lessons.length, 1));
 }
 
-// Each subject needs enough answers to be measured, the same floor readiness uses.
-export function everySubjectAt80({ progress, course, level }: IBadgeContext) {
+// A subject counts with enough different questions answered, so a handful of easy ones cannot carry it.
+export function everySubjectAt80({
+	progress,
+	course,
+	level,
+	measured,
+	firstMeasured,
+}: IBadgeContext): IBadgeProgress {
 	const groups = subjectGroups(course, level, {
 		firstAidExempt: isFirstAidExempt(progress, level),
 	});
 
-	const attempts = measuredAttempts(progress.attempts);
-
-	return groups.every((group) => {
-		const { answered, accuracy } = recentAccuracy(attempts, group.questionIds);
+	const reached = groups.filter((group) => {
+		const { distinct, accuracy } = subjectStanding(
+			measured,
+			firstMeasured,
+			group.questionIds,
+		);
 
 		return (
-			answered >= MIN_ANSWERS &&
+			distinct >= SUBJECT_MIN_QUESTIONS &&
 			accuracy !== null &&
 			accuracy >= SUBJECT_ACCURACY_GOAL
 		);
 	});
+
+	return badgeProgress(reached.length, Math.max(groups.length, 1));
 }
 
-export function passedMockExam({ progress }: IBadgeContext): boolean {
-	return progress.examSessions.some(
-		(session) => session.finishedAt !== null && session.passed === true,
-	);
-}
-
-// Only first answers count, so answering a question again right after its explanation cannot build the run.
-function longestCorrectRun(progress: IProgressState): number {
-	const ordered = firstAttempts(measuredAttempts(progress.attempts)).sort(
-		(first, second) => first.answeredAt - second.answeredAt,
+// A run lives inside one practice set and counts each question once, so repeating the same few questions in new sets cannot build it.
+function longestCorrectRun(firstMeasured: readonly IAttempt[]): number {
+	const sessions = Map.groupBy(
+		firstMeasured.filter((attempt) => attempt.mode === "practice"),
+		(attempt) => attempt.sessionId,
 	);
 
 	let longest = 0;
-	let current = 0;
 
-	for (const attempt of ordered) {
-		current = attempt.correct ? current + 1 : 0;
-		longest = Math.max(longest, current);
+	for (const attempts of sessions.values()) {
+		let current = 0;
+
+		for (const attempt of attempts) {
+			current = attempt.correct ? current + 1 : 0;
+			longest = Math.max(longest, current);
+		}
 	}
 
 	return longest;
 }
 
-export function correctRunReached({ progress }: IBadgeContext): boolean {
-	return longestCorrectRun(progress) >= CORRECT_RUN_GOAL;
+export function correctRunReached({ firstMeasured }: IBadgeContext) {
+	return badgeProgress(longestCorrectRun(firstMeasured), CORRECT_RUN_GOAL);
 }
 
 function mostStudyDaysInWindow(studyDays: readonly string[]): number {
 	const days = [...new Set(studyDays)].sort();
 
-	return days.reduce((best, start, index) => {
-		const end = addDays(start, STUDY_WINDOW_DAYS - 1);
-		const inWindow = days.slice(index).filter((day) => day <= end).length;
+	let best = 0;
+	let end = 0;
 
-		return Math.max(best, inWindow);
-	}, 0);
+	days.forEach((start, index) => {
+		const last = addDays(start, STUDY_WINDOW_DAYS - 1);
+
+		end = Math.max(end, index);
+
+		while (end < days.length && (days[end] ?? "") <= last) {
+			end += 1;
+		}
+
+		best = Math.max(best, end - index);
+	});
+
+	return best;
 }
 
 export function studiedSevenOfFourteen({ progress }: IBadgeContext) {
-	return mostStudyDaysInWindow(progress.studyDays) >= STUDY_WINDOW_GOAL;
+	return badgeProgress(
+		mostStudyDaysInWindow(progress.studyDays),
+		STUDY_WINDOW_GOAL,
+	);
 }
 
-export function answeredHundred({ progress }: IBadgeContext): boolean {
-	return measuredAttempts(progress.attempts).length >= ANSWER_GOAL;
+export function answeredHundred({ measured }: IBadgeContext): IBadgeProgress {
+	const distinct = new Set(measured.map((attempt) => attempt.questionId));
+
+	return badgeProgress(distinct.size, ANSWER_GOAL);
 }

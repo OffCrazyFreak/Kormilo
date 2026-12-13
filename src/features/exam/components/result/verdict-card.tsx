@@ -1,9 +1,9 @@
 import { CircleCheck, CircleX, TimerOff } from "lucide-react";
 import { useFormatter, useTranslations } from "use-intl";
 import { durationMinutes } from "@/features/exam/utils/exam-dates";
-import { timerMinutes } from "@/features/exam/utils/exam-timer";
 import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
+import { timerMinutes } from "@/lib/exam/exam-timer";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import { endedByClock } from "@/lib/progress/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";

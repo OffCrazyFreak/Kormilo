@@ -1,69 +1,62 @@
-import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "use-intl";
-import type { BADGES } from "@/features/progress/constants/badges";
-import { formatDay } from "@/lib/dates/format-day";
-import useAppLocale from "@/lib/i18n/use-app-locale";
+import BadgeProgressBar from "@/features/progress/components/badge-progress-bar";
+import type { Badge } from "@/features/progress/constants/badges";
+import { badgeText } from "@/features/progress/utils/badge-text";
+import type { IBadgeProgress } from "@/features/progress/utils/badge-types";
+import useCourse from "@/lib/content/course-context";
 import { cn } from "@/lib/utils";
 
 interface IBadgeMedalProps {
-	badge: (typeof BADGES)[number];
-	earnedAt: number | undefined;
-	/** Just earned on this visit; it gets one ring of light unless the learner asked for less motion. */
-	fresh: boolean;
+	badge: Badge;
+	progress: IBadgeProgress;
+	/** A smaller row for badges that are not next in line. */
+	compact?: boolean;
 }
 
+/** A locked badge as a flat row: its name, the plain requirement and, with steps, a progress bar. */
 export default function BadgeMedal({
 	badge,
-	earnedAt,
-	fresh,
+	progress,
+	compact = false,
 }: IBadgeMedalProps) {
 	const t = useTranslations("progress");
-	const locale = useAppLocale();
-	const reduceMotion = useReducedMotion();
-	const earned = earnedAt !== undefined;
+	const course = useCourse();
 	const Icon = badge.icon;
+
+	// A badge with one step has no progress to show, only the requirement.
+	const hasSteps = progress.goal > 1;
 
 	return (
 		<li
 			className={cn(
-				"flex gap-3 rounded-[0.8rem] p-3",
-				earned ? "bg-card ring-1 ring-border" : "opacity-80",
+				"flex gap-3 border-t border-border py-3",
+				compact && "items-center",
 			)}
 		>
-			<span className="relative grid size-14 shrink-0 place-items-center">
-				{fresh && !reduceMotion && (
-					<motion.span
-						aria-hidden="true"
-						className="absolute inset-0 rounded-full ring-4 ring-[#ffb43c]"
-						initial={{ scale: 0.8, opacity: 0.9 }}
-						animate={{ scale: 1.6, opacity: 0 }}
-						transition={{ duration: 1.2, repeat: 2, ease: "easeOut" }}
-					/>
+			<span
+				className={cn(
+					"grid shrink-0 place-items-center rounded-full border-2 border-dashed border-ink/30 text-ink/40 dark:border-white/25 dark:text-white/40",
+					compact ? "size-10" : "size-14",
 				)}
-				<span
-					className={cn(
-						"grid size-14 place-items-center rounded-full",
-						earned
-							? "bg-brand text-[#ffb43c] shadow-[inset_0_0_0_3px_#ffb43c] dark:bg-[#0a63b0]"
-							: "border-2 border-dashed border-ink/30 text-ink/40 dark:border-white/25 dark:text-white/40",
-					)}
-				>
-					<Icon className="size-6" aria-hidden="true" />
-				</span>
+			>
+				<Icon className={compact ? "size-5" : "size-6"} aria-hidden="true" />
 			</span>
 
-			<span className="min-w-0">
+			<span className="min-w-0 flex-1">
 				<span className="block font-semibold leading-snug">
-					{t(`badges.${badge.id}.title`)}
+					{badgeText(t, course, badge, "title")}
 				</span>
 				<span className="mt-1 block text-[0.85rem] leading-snug text-muted-foreground">
-					{t(`badges.${badge.id}.description`)}
+					{badgeText(t, course, badge, "description")}
 				</span>
-				<span className="mt-2 block text-[0.78rem] text-muted-foreground">
-					{earned
-						? t("badgeMedal.earnedOn", { date: formatDay(earnedAt, locale) })
-						: t("badgeMedal.notEarned")}
-				</span>
+
+				{hasSteps ? (
+					<BadgeProgressBar progress={progress} />
+				) : (
+					<span className="mt-2 block text-[0.78rem] text-muted-foreground">
+						{t("badgeMedal.notEarned")}
+					</span>
+				)}
 			</span>
 		</li>
 	);

@@ -23,7 +23,7 @@ When `applySyncResponse()` adopts the account's answer:
 
 ## Baseline
 
-The baseline (`sync-baseline.ts`) is this browser's record of what the account held after the last sync. Attempts are tracked by id, so an answer given in the same millisecond as a sent one, or after one stamped by a clock that ran ahead, still goes up, and the answers a new device pulls are not uploaded again. Study days and badges also count as synced once sent, even when the server ignored them, because neither is ever taken back and resending them would never stop. A baseline saved before `attemptIds` existed fails to parse and counts as empty; one saved before the driving licence and exam office fields reads them as null. A removed flag or lesson is one in the baseline but no longer in the store, which is how an unflag on one device reaches the account, and the other device on its next sync. A baseline for another user id, or a damaged one, counts as empty: the next sync sends everything again, which the server ignores, and the profile goes up in `fill` mode.
+The baseline (`sync-baseline.ts`) is this browser's record of what the account held after the last sync. Attempts are tracked by id, so an answer given in the same millisecond as a sent one, or after one stamped by a clock that ran ahead, still goes up, and the answers a new device pulls are not uploaded again. Study days count as synced once sent, even when the server ignored them, because they are never taken back and resending them would never stop. Badges count as synced only when the account returns them, so an id a server dropped as unknown is sent again by a later build that knows it. A baseline saved before `attemptIds` existed fails to parse and counts as empty; one saved before the driving licence and exam office fields reads them as null. A removed flag or lesson is one in the baseline but no longer in the store, which is how an unflag on one device reaches the account, and the other device on its next sync. A baseline for another user id, or a damaged one, counts as empty: the next sync sends everything again, which the server ignores, and the profile goes up in `fill` mode.
 
 ## Known limits
 
@@ -34,7 +34,7 @@ The baseline (`sync-baseline.ts`) is this browser's record of what the account h
 
 ## Limits
 
-- Request size, checked by `sync-schema.ts` per request: 5000 attempts, 150 exam sessions, 500 lessons, 2000 flags, 1000 study days, 50 badges. The client sends the newest study days first, so a longer history goes up over several syncs.
-- Per account, the server silently ignores new rows past 20000 attempts, 500 exam sessions, 3660 study days and 50 badges.
+- Request size, checked by `sync-schema.ts` per request: 5000 attempts, 150 exam sessions, 500 lessons, 2000 flags, 1000 study days. Badge ids the server does not know are dropped from the request instead of failing it, and an account stores at most one row per known badge (`BADGE_IDS`, `src/lib/progress/badge-ids.ts`). The client sends the newest study days first, so a longer history goes up over several syncs.
+- Per account, the server silently ignores new rows past 20000 attempts, 500 exam sessions, 3660 study days and one row per known badge.
 - The server also drops answers to questions that are not in the course, lesson slugs and flags the course does not know, and study days that are not a real calendar day between 2025-01-01 and tomorrow.
 - Retries after a failed request wait 5 s, 30 s and 120 s; then one warning toast shows per run. Nothing is sent while the browser is offline, and a sync starts again when it comes back.

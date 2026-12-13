@@ -1,57 +1,106 @@
 {
 	"title": "Deine Vorbereitung",
 	"loading": "Dein Fortschritt wird geladen",
-	"allLessonsDone": {
-		"eyebrow": "ALLE LEKTIONEN SIND FERTIG",
-		"title": "Jetzt sind die Fragen dran.",
-		"link": "Zur Übung"
+	"category": {
+		"name": "Kategorie {level}",
+		"change": "Ändern"
 	},
-	"dateChip": {
-		"upcoming": "Prüfung in {days, plural, one {{days} Tag} other {{days} Tagen}}",
-		"today": "Die Prüfung ist heute",
-		"past": "Die Prüfung war am {date}. Bestanden?",
-		"passed": "Die Prüfung ist bestanden"
+	"band": {
+		"examDay": "Prüfung: {date}",
+		"pastEyebrow": "Die Prüfung war am {date}",
+		"pastTitle": "Wie ist es gelaufen?",
+		"pastText": "Wenn du bestanden hast, markiere es. Wenn nicht, setze ein neues Datum.",
+		"passedEyebrow": "Prüfung bestanden",
+		"passedTitle": "Glückwunsch!",
+		"passedText": "Die Lektionen und die Übung bleiben dir zum Wiederholen.",
+		"nextEyebrow": "Nächste Lektion",
+		"doneEyebrow": "Alle Lektionen sind fertig",
+		"doneTitle": "Jetzt sind die Fragen dran.",
+		"setDate": "Wann ist deine Prüfung? Datum setzen",
+		"countdown": "{days, plural, =0 {Die Prüfung ist heute} =1 {Die Prüfung ist morgen} one {Noch # Tag} other {Noch # Tage}}",
+		"allLessonsDone": "Alle Lektionen sind fertig. Jetzt sind die Fragen dran.",
+		"lessonsLeft": "{count, plural, one {Noch # Lektion offen.} other {Noch # Lektionen offen.}}",
+		"pace": "Mit {count, plural, one {# Lektion} other {# Lektionen}} am Tag schaffst du es rechtzeitig.",
+		"next": "Als Nächstes: {title}.",
+		"nextStarted": "Als Nächstes: {title}, {percent} % gelesen.",
+		"read": "{percent} % gelesen.",
+		"soonText": "Jetzt lohnt es sich, das schwächste Fach zu üben und eine Probeprüfung zu machen.",
+		"finalText": "Das ist für die letzten Tage am nützlichsten.",
+		"doneText": "Fragen und eine Probeprüfung warten auf dich.",
+		"examSettings": "Prüfungseinstellungen"
+	},
+	"chips": {
+		"goalMet": "Heute: Ziel erreicht",
+		"goalMetByLesson": "Heute: Lektion fertig",
+		"goalProgress": "Heute: {answered} von {goal} Fragen",
+		"run": "{count, plural, one {# Tag} other {# Tage}} in Folge"
+	},
+	"actions": {
+		"continueLesson": "Lektion fortsetzen",
+		"startLesson": "Lektion beginnen",
+		"goPractise": "Zur Übung"
+	},
+	"examBanner": {
+		"title": "Eine Probeprüfung läuft",
+		"timeUpTitle": "Die Zeit der Probeprüfung ist abgelaufen",
+		"status": "Noch {time} · {answered} von {total} beantwortet",
+		"statusNoTime": "{answered} von {total} beantwortet",
+		"resume": "Prüfung fortsetzen",
+		"viewResult": "Ergebnis ansehen"
 	},
 	"plan": {
-		"eyebrow": "BIS ZUR PRÜFUNG",
-		"title": "{days, plural, =0 {Die Prüfung ist heute} =1 {Die Prüfung ist morgen} one {Noch {days} Tag bis zur Prüfung} other {Noch {days} Tage bis zur Prüfung}}",
-		"restHint": "Keine neuen Lektionen: wiederholen und ausruhen.",
-		"lastDaysHint": "Das ist für die letzten Tage am nützlichsten.",
-		"reviewDue": "Wiederhole, was fällig ist ({count, plural, one {{count} Frage} other {{count} Fragen}})",
+		"title": "Danach",
+		"reviewDue": "{count, plural, one {# Frage} other {# Fragen}} wiederholen",
 		"weakestSubject": "Das schwächste Fach üben",
 		"firstSubject": "Übe zuerst ein Fach ohne Ergebnis",
 		"warmUp": "Zehn Fragen zum Aufwärmen",
+		"firstMock": "Deine erste Probeprüfung",
 		"mockExam": "Eine Probeprüfung",
+		"mockDetail": "Fragen mit Zeitmesser",
 		"oralCards": "Karten zur mündlichen Prüfung",
-		"oralCardsDue": "Karten zur mündlichen Prüfung ({count, plural, one {{count} Karte} other {{count} Karten}} fällig)"
+		"oralCardsDue": "{count, plural, one {# Karte} other {# Karten}} fällig"
+	},
+	"focus": {
+		"title": "Was üben",
+		"overall": "Prüfungsreife: {label}",
+		"practiseWeakest": "Das Schwächste üben",
+		"practiseFirst": "Übe das zuerst",
+		"practiseAny": "Zehn Fragen üben",
+		"areasTitle": "Gebiete unter 70 %",
+		"areaStats": "{percent} % richtig bei {answered} Antworten"
+	},
+	"readiness": {
+		"title": "Prüfungsreife",
+		"allSubjects": "Alle Fächer"
+	},
+	"week": {
+		"title": "Diese Woche",
+		"summary": "{count} der letzten 7 Tage",
+		"lessons": "Lektionen",
+		"lessonsValue": "{done} von {total}",
+		"allProgress": "Ganzer Fortschritt"
 	},
 	"firstVisit": {
 		"eyebrow": "ZUM START",
 		"title": "Fang mit der ersten Lektion an",
 		"description": "In {minutes, plural, one {# Minute} other {# Minuten}} erfährst du, welche Kategorie du brauchst, wo du dich anmeldest, was du mitbringst und wie die mündliche Prüfung aussieht.",
 		"start": "Mit der ersten Lektion beginnen",
-		"chooseLevel": "Stufe wählen",
-		"note": "Ohne Registrierung. Der Fortschritt bleibt in diesem Browser."
-	},
-	"readiness": {
-		"title": "Prüfungsreife",
-		"overall": "Gesamt:",
-		"practiseWeakest": "Das Schwächste üben",
-		"practiseFirst": "Übe das zuerst"
-	},
-	"today": {
-		"title": "HEUTE",
-		"goalMet": "Ziel erreicht",
-		"goalMetByLesson": "Ziel erreicht: Lektion fertig",
-		"progress": "{answered} von {goal} Fragen",
-		"rule": "Ein Tag zählt mit {goal} Fragen oder einer Lektion.",
-		"thisWeek": "{count} der letzten 7 Tage",
-		"run": "{count, plural, one {{count} Tag} other {{count} Tage}} in Folge"
-	},
-	"weakAreas": {
-		"title": "Schwache Gebiete",
-		"empty": "Hier erscheinen Gebiete mit weniger als 70 % richtigen Antworten, sobald du dort mindestens 5 Fragen beantwortet hast. Im Moment gibt es keins.",
-		"stats": "{percent} % richtig bei {answered} Antworten"
+		"setDate": "Wann ist deine Prüfung? Datum setzen",
+		"note": "Ohne Registrierung. Der Fortschritt bleibt in diesem Browser.",
+		"steps": {
+			"learn": {
+				"title": "Lernen",
+				"text": "{count, plural, one {# Lektion} other {# Lektionen}} und eine Einführung, mit Karteikarten."
+			},
+			"practise": {
+				"title": "Üben",
+				"text": "Fragen mit Erklärung, das Schwächste zuerst."
+			},
+			"mock": {
+				"title": "Probeprüfung",
+				"text": "Fragen mit Zeitmesser, wie in der echten."
+			}
+		}
 	},
 	"officeNotes": {
 		"title": "Was Teilnehmende aus diesem Amt berichten",

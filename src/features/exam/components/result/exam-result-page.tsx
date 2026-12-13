@@ -11,13 +11,13 @@ import ExamReview, {
 import SubjectResultCard from "@/features/exam/components/result/subject-result-card";
 import VerdictCard from "@/features/exam/components/result/verdict-card";
 import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
-import {
-	storedSubjectScores,
-	totalQuestions,
-} from "@/features/exam/utils/stored-subject-scores";
+import { storedSubjectScores } from "@/features/exam/utils/stored-subject-scores";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 import useCourse from "@/lib/content/course-context";
-import { findExamSession } from "@/lib/progress/exam-session-selectors";
+import {
+	findExamSession,
+	totalQuestions,
+} from "@/lib/progress/exam-session-selectors";
 import useProgress from "@/lib/progress/use-progress";
 
 interface IExamResultPageProps {
