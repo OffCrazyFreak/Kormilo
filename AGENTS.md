@@ -255,7 +255,7 @@ Notes:
 ### Review
 
 - Give every PR one Sonnet `reviewer` before opening it.
-- For a release into `main` that holds more than about 30 PRs or touches auth or migrations, run one Sonnet high `reviewer` per app area, wait for all of them, and report any part left unreviewed; a smaller release relies on the review each PR already had.
+- For a release into `main` that holds more than about 30 PRs or changes auth or adds a migration, run one Sonnet high `reviewer` per app area, wait for all of them, and report any part left unreviewed; a smaller release relies on the review each PR already had.
 
 ### Merging
 
