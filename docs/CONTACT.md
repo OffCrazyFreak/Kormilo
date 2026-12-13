@@ -17,4 +17,4 @@ Learners reach us by e-mail. The address lives in one place, `CONTACT_EMAIL` in 
 
 ## Later
 
-A form inside the app, so a report needs no mail client, is the next step; nothing stores reports yet (issue #117, Learners can send a report about a wrong question from inside the app).
+A form inside the app, so a report needs no mail client, is the next step; nothing stores reports yet (#117, report form inside the app).
