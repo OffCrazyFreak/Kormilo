@@ -27,6 +27,9 @@ const SMALL_TARGET_PX = 96;
 /** How long the page has to stand still before the button checks what is under it. */
 const SETTLE_MS = 150;
 
+/** A page that never stands still, such as the exam clock rewriting text, still gets a check this often. */
+const MAX_WAIT_MS = 1000;
+
 /** True when a small link, button or field is under the middle or a corner of the area, so the button would block it. Only the top element at five points is read, which is cheap enough to run when a scroll ends. */
 function coversInteractive(area: DOMRect, own: Element): boolean {
 	const inset = 4;
@@ -69,9 +72,19 @@ export default function BackToTopButton() {
 	useEffect(() => {
 		let frame = 0;
 		let settle = 0;
+		let waitingSince = 0;
 
 		function checkCovering() {
+			waitingSince = 0;
+
 			const area = spot.current;
+
+			// Hidden anyway above the threshold, so skip the hit tests that the exam clock's text changes would trigger.
+			if (window.scrollY <= THRESHOLD_PX) {
+				setCovering(false);
+
+				return;
+			}
 
 			setCovering(
 				area !== null && coversInteractive(area.getBoundingClientRect(), area),
@@ -82,8 +95,16 @@ export default function BackToTopButton() {
 			setScrolled(window.scrollY > THRESHOLD_PX);
 			setBarHeight(bottomBarHeight());
 
-			window.clearTimeout(settle);
-			settle = window.setTimeout(checkCovering, SETTLE_MS);
+			const now = Date.now();
+
+			if (waitingSince === 0) {
+				waitingSince = now;
+			}
+
+			if (now - waitingSince < MAX_WAIT_MS) {
+				window.clearTimeout(settle);
+				settle = window.setTimeout(checkCovering, SETTLE_MS);
+			}
 		}
 
 		function onScroll() {
