@@ -48,7 +48,9 @@ export default function ProgressPage() {
 
 	const isNewLearner =
 		progress.attempts.length === 0 &&
-		Object.keys(progress.lessonsDone).length === 0;
+		Object.keys(progress.lessonsDone).length === 0 &&
+		Object.keys(progress.badges).length === 0 &&
+		progress.passedAt === null;
 
 	return (
 		<PageShell>

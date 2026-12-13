@@ -1,11 +1,13 @@
 import { useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
 
+/** A field in a dialog does not count: the search dialog is closing when its chosen result changes the page, and the new heading should still get the focus. */
 function isTyping(element: Element | null) {
 	return (
-		element instanceof HTMLInputElement ||
-		element instanceof HTMLTextAreaElement ||
-		(element instanceof HTMLElement && element.isContentEditable)
+		(element instanceof HTMLInputElement ||
+			element instanceof HTMLTextAreaElement ||
+			(element instanceof HTMLElement && element.isContentEditable)) &&
+		!element.closest("[role='dialog']")
 	);
 }
 

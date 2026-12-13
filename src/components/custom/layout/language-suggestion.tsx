@@ -38,6 +38,9 @@ export default function LanguageSuggestion() {
 		}
 
 		// The page settles first; a toast that appears with it would hide behind the loading screen.
+		// Set before the cleanup dismisses the toast, because Sonner may call onDismiss after the visitor is already back on a suggestion page.
+		let leaving = false;
+
 		const timer = window.setTimeout(() => {
 			toast(t(`${target}.text`), {
 				id: SUGGESTION_ID,
@@ -62,7 +65,7 @@ export default function LanguageSuggestion() {
 				},
 				// Taken away because the visitor left these pages, which is not a "No thanks".
 				onDismiss: () => {
-					if (isSuggestionPath(window.location.pathname)) {
+					if (!leaving && isSuggestionPath(window.location.pathname)) {
 						dismissLanguageSuggestion();
 					}
 				},
@@ -74,6 +77,7 @@ export default function LanguageSuggestion() {
 
 			// Between the landing page and the lesson list the layout changes and this component remounts; the toast stays up so it does not flicker.
 			if (!isSuggestionPath(window.location.pathname)) {
+				leaving = true;
 				toast.dismiss(SUGGESTION_ID);
 			}
 		};

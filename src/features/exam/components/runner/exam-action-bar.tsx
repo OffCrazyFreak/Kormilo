@@ -30,13 +30,13 @@ export default function ExamActionBar({
 				SIDEBAR_OFFSET_CLASS,
 			)}
 		>
-			<div className="mx-auto flex max-w-4xl items-center gap-2 px-3 py-3 min-[360px]:px-4">
+			<div className="mx-auto flex max-w-4xl items-center gap-1 min-[360px]:gap-2 px-3 py-3 min-[360px]:px-4">
 				<Button
 					type="button"
 					variant="outline"
 					onClick={onPrevious}
 					disabled={isFirst}
-					className="h-12 min-w-0 flex-1 rounded-full text-sm font-semibold min-[360px]:text-[0.95rem]"
+					className="h-12 min-w-0 flex-1 rounded-full px-3 text-sm font-semibold min-[360px]:px-4 min-[360px]:text-[0.95rem]"
 				>
 					<ChevronLeft className="size-5" aria-hidden="true" />
 					{t("previous")}
@@ -57,7 +57,7 @@ export default function ExamActionBar({
 					<Button
 						type="button"
 						onClick={onSubmit}
-						className="h-12 min-w-0 flex-1 rounded-full text-sm font-semibold min-[360px]:text-[0.95rem]"
+						className="h-12 min-w-0 flex-1 rounded-full px-3 text-sm font-semibold min-[360px]:px-4 min-[360px]:text-[0.95rem]"
 					>
 						{t("submit")}
 						<Send className="size-4" aria-hidden="true" />
@@ -66,7 +66,7 @@ export default function ExamActionBar({
 					<Button
 						type="button"
 						onClick={onNext}
-						className="h-12 min-w-0 flex-1 rounded-full text-sm font-semibold min-[360px]:text-[0.95rem]"
+						className="h-12 min-w-0 flex-1 rounded-full px-3 text-sm font-semibold min-[360px]:px-4 min-[360px]:text-[0.95rem]"
 					>
 						{t("next")}
 						<ChevronRight className="size-5" aria-hidden="true" />

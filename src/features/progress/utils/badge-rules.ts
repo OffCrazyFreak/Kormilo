@@ -9,6 +9,7 @@ import { learnableLessons } from "@/lib/content/learnable-lessons";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
 import { subjectGroups } from "@/lib/content/question-groups";
 import { addDays } from "@/lib/dates/study-day";
+import { groupBy } from "@/lib/group-by";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import type { IAttempt } from "@/lib/progress/progress-schema";
 
@@ -103,7 +104,7 @@ export function everySubjectAt80({
 
 // A run lives inside one practice set and counts each question once, so repeating the same few questions in new sets cannot build it.
 function longestCorrectRun(firstMeasured: readonly IAttempt[]): number {
-	const sessions = Map.groupBy(
+	const sessions = groupBy(
 		firstMeasured.filter((attempt) => attempt.mode === "practice"),
 		(attempt) => attempt.sessionId,
 	);

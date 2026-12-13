@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl";
 import ExamTrend from "@/components/custom/exam/exam-trend";
 import { formatDay } from "@/lib/dates/format-day";
 import useAppLocale from "@/lib/i18n/use-app-locale";
+import { totalQuestions } from "@/lib/progress/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
 
@@ -46,7 +47,7 @@ export default function ExamSection({ sessions }: IExamSectionProps) {
 							date: formatDay(latest.finishedAt ?? latest.startedAt, locale),
 							result: latest.passed ? "passed" : "failed",
 							score: latest.score ?? 0,
-							total: latest.questionIds.length,
+							total: totalQuestions(latest),
 						})}
 					</p>
 
