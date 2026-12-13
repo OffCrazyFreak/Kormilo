@@ -12,9 +12,12 @@ import {
 	DialogDescription,
 	DialogTitle,
 } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 
 interface ISearchHostProps {
 	onOpenChange: (open: boolean) => void;
+	/** Extra classes for the box, such as `force-light` on the landing, which is drawn outside its light wrapper. */
+	className?: string;
 }
 
 // The results are their own chunk. Once it has arrived the component is kept, so an open after the warm-up or after the first open renders the list at once instead of suspending for a frame; only a failed download gets a fresh loader, at the next open.
@@ -69,7 +72,10 @@ function keepOpenOnToast(event: Event) {
 }
 
 /** Mounted while the search is open; the field stays the same element while the results download, so a phone keyboard stays up. */
-export default function SearchHost({ onOpenChange }: ISearchHostProps) {
+export default function SearchHost({
+	onOpenChange,
+	className,
+}: ISearchHostProps) {
 	const t = useTranslations("search");
 	const tCommon = useTranslations("common");
 	const [query, setQuery] = useState("");
@@ -103,7 +109,10 @@ export default function SearchHost({ onOpenChange }: ISearchHostProps) {
 				showCloseButton={false}
 				onInteractOutside={keepOpenOnToast}
 				onCloseAutoFocus={handleCloseAutoFocus}
-				className="top-3 translate-y-0 gap-0 overflow-hidden rounded-2xl p-0 sm:top-[12vh] sm:max-w-xl"
+				className={cn(
+					"top-3 translate-y-0 gap-0 overflow-hidden rounded-2xl p-0 sm:top-[12vh] sm:max-w-xl",
+					className,
+				)}
 			>
 				<DialogTitle className="sr-only">{t("title")}</DialogTitle>
 				<DialogDescription className="sr-only">

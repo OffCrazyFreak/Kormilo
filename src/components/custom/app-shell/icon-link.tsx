@@ -6,19 +6,22 @@ import {
 	TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-interface ISidebarIconLinkProps {
+interface IIconLinkProps {
 	to: "/preference" | "/postavke";
 	icon: LucideIcon;
 	/** The accessible name and the tooltip. */
 	label: string;
+	/** Where the tooltip opens: right of the sidebar rail, below the top bar. */
+	tooltipSide?: "right" | "bottom";
 }
 
-/** A round 44 px link for the signed-out account slot; the tooltip names it on the collapsed rail. */
-export default function SidebarIconLink({
+/** A round 44 px icon link for the signed-out account slot in the sidebar and the phone top bar; the tooltip names it. */
+export default function IconLink({
 	to,
 	icon: Icon,
 	label,
-}: ISidebarIconLinkProps) {
+	tooltipSide = "right",
+}: IIconLinkProps) {
 	return (
 		<Tooltip>
 			<TooltipTrigger asChild>
@@ -31,7 +34,7 @@ export default function SidebarIconLink({
 				</Link>
 			</TooltipTrigger>
 
-			<TooltipContent side="right">{label}</TooltipContent>
+			<TooltipContent side={tooltipSide}>{label}</TooltipContent>
 		</Tooltip>
 	);
 }

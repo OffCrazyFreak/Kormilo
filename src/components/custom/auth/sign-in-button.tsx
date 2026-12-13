@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const VARIANT_CLASS = {
 	row: "h-11 w-full gap-2 px-4",
-	pill: "h-9 gap-2 px-3.5",
+	pill: "h-11 gap-2 px-4",
 	icon: "size-11 p-0",
 } as const;
 
