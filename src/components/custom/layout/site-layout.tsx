@@ -8,12 +8,15 @@ import RouteProgress from "@/components/custom/layout/route-progress";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
+import SearchUnavailable from "@/components/custom/search/search-unavailable";
 import { Toaster } from "@/components/ui/sonner";
 import { cn } from "@/lib/utils";
 
-// Its own chunk, fetched when the search is first opened.
-const SiteSearchHost = lazy(
-	() => import("@/components/custom/layout/site-search-host"),
+// Its own chunk, fetched when the search is first opened; when it cannot load (no signal, an old tab after a release) the toast replaces it instead of the error page.
+const SiteSearchHost = lazy(() =>
+	import("@/components/custom/layout/site-search-host").catch(() => ({
+		default: SearchUnavailable,
+	})),
 );
 
 export default function SiteLayout() {

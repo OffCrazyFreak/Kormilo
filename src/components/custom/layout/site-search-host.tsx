@@ -16,6 +16,8 @@ export default function SiteSearchHost({ onOpenChange }: ISiteSearchHostProps) {
 		queryKey: ["course", locale],
 		queryFn: () => loadCourse(locale),
 		staleTime: Number.POSITIVE_INFINITY,
+		// loadCourse already forgets a failure, so the next open tries again; no waiting through retries.
+		retry: false,
 	});
 
 	if (isError) {
