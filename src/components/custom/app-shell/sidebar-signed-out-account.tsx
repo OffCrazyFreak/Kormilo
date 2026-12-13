@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/tooltip";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 
-/** One row for a learner without an account, as in the phone top bar: the Preference link, then the sign-in pill (Postavke is one tab away). With sign-in off Postavke gets its own link. On the icon rail the icons stack. */
+/** One row for a learner without an account, the reverse of the phone top bar: the sign-in pill on the left, then the Preference link (Postavke is one tab away). With sign-in off Postavke gets its own link. On the icon rail the pill is hidden and the Preference link stacks above the Google icon. */
 export default function SidebarSignedOutAccount() {
 	const t = useTranslations("settings");
 	const tCommon = useTranslations("common");
@@ -18,16 +18,16 @@ export default function SidebarSignedOutAccount() {
 
 	return (
 		<div className="flex items-center gap-2 group-data-[collapsible=icon]:flex-col">
+			<SignInButton
+				variant="pill"
+				className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden"
+			/>
+
 			<PreferenceLink />
 
 			{!googleSignIn && (
 				<IconLink to="/postavke" icon={Settings} label={t("title")} />
 			)}
-
-			<SignInButton
-				variant="pill"
-				className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden"
-			/>
 
 			<div className="hidden group-data-[collapsible=icon]:block">
 				<Tooltip>
