@@ -46,14 +46,14 @@ export default function useDeleteAccount() {
 
 		leaveAccount(clearBrowser);
 
+		// The cached reminder settings belong to the deleted account.
+		await cancelReminderQueries(queryClient);
+		removeReminderQueries(queryClient);
+
 		// The server already ended every session; this only tells the client, so it may fail without harm.
 		await authClient.signOut().catch(() => undefined);
 
 		await unsubscribeFromPush().catch(() => undefined);
-
-		// The cached reminder settings belong to the deleted account.
-		await cancelReminderQueries(queryClient);
-		removeReminderQueries(queryClient);
 
 		toast.success(t("deleted"));
 		await navigate({ to: "/napredak" });

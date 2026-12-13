@@ -11,6 +11,7 @@ import {
 	cancelReminderQueries,
 	removeReminderQueries,
 } from "@/lib/query/clear-reminder-cache";
+import { REMINDER_SETTINGS_KEY } from "@/lib/query/reminder-query-keys";
 
 // A slow network must not stall sign-out.
 const FORGET_TIMEOUT_MS = 1500;
@@ -30,11 +31,46 @@ async function forgetThisBrowser() {
 	}
 }
 
-// The session atom is what every signed-in screen reads; a plain refetch would show the old learner until the server answers.
-function markSessionSignedOut() {
+// better-auth refetches the session a few milliseconds after a successful sign-out; releasing the flag before that answer would flash the loading state or the old learner.
+const SIGNAL_DELAY_MS = 50;
+const SETTLE_TIMEOUT_MS = 3000;
+
+function sessionSettledSignedOut(): Promise<void> {
 	const session = authClient.$store.atoms.session;
 
-	session?.set({ ...session.get(), data: null, error: null, isPending: false });
+	return new Promise((resolve) => {
+		let unbind: (() => void) | undefined;
+
+		function finish() {
+			// The server confirmed the sign-out, so whatever the refetch answered, the old learner must not show again.
+			session?.set({ ...session.get(), data: null, isPending: false });
+			clearTimeout(timer);
+			unbind?.();
+			resolve();
+		}
+
+		function check(): boolean {
+			const state = session?.get();
+
+			return !state || (!state.isPending && !state.isRefetching);
+		}
+
+		const timer = setTimeout(finish, SETTLE_TIMEOUT_MS);
+
+		setTimeout(() => {
+			if (check()) {
+				finish();
+
+				return;
+			}
+
+			unbind = session?.subscribe(() => {
+				if (check()) {
+					finish();
+				}
+			});
+		}, SIGNAL_DELAY_MS);
+	});
 }
 
 /** Signs out; local progress stays in this browser. The app shows the signed-out state at once and the server work follows in the background. */
@@ -47,6 +83,8 @@ export default function useSignOut() {
 		setSigningOut(false);
 		// The viewer hint comes back by itself when the session answers signed in again.
 		authClient.$store.notify("$sessionSignal");
+		// The push row of this browser is gone, so the card must not keep showing it as registered.
+		void queryClient.invalidateQueries({ queryKey: REMINDER_SETTINGS_KEY });
 		toast.error(t("signOutFailed"));
 	}
 
@@ -73,7 +111,7 @@ export default function useSignOut() {
 			return;
 		}
 
-		markSessionSignedOut();
+		await sessionSettledSignedOut();
 		setSigningOut(false);
 
 		// Removed after the session has ended, when the reminder controls are already gone, so nothing refetches as anonymous and flashes an error.
