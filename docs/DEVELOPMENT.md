@@ -94,6 +94,10 @@ The repository has no automatic tests: the owner had them removed on 2026-12-07.
 
 Pages, server functions and `/api/auth/*` get their security headers from the middleware in `src/start.ts`, static files from `netlify.toml`. Nothing checks these automatically since the tests were removed, so keep the header lists in `netlify.toml` and `src/lib/security-headers.ts` equal by hand, and keep the CSRF check listed in `src/start.ts`. Responses built outside the middleware (the error response of a failed server function) carry only Netlify's `nosniff`. In `pnpm dev` the Netlify plugin also emulates `netlify.toml`, so to check the middleware alone, change a value in `security-headers.ts` only and see that the response carries it.
 
+## Cold start after a deploy
+
+The server runs as one Netlify function. The first request to a fresh function instance takes about 10 seconds (measured on 2026-12-13: five of 100 requests in an hour, each the first one after a release deploy, even a plain redirect), while the median is 0.5 s. The same server starts in 0.2 s on a laptop, so the time goes into the host starting the 9 MB bundle (a hypothesis; the bundle size on Netlify was not readable). After a deploy to production, request the home page once (`curl -s -o /dev/null https://kormilo.eu/`) so the first visitor does not wait. A function that has been idle for a while starts cold again, and nothing here prevents that.
+
 ## Netlify head comment
 
 On the live site Netlify inserts an HTML comment and a line break at the start of `<head>`. The comment is not there locally or on deploy previews, so to test the cleanup script in `src/routes/__root.tsx` run `pnpm build`, `pnpm preview` and put a small proxy in front that adds the comment after `<meta charSet="utf-8"/>`; the browser console must stay free of `Minified React error #418`.

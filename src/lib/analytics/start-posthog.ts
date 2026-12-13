@@ -40,7 +40,16 @@ export async function startPostHog() {
 		person_profiles: "never",
 		capture_pageview: "history_change",
 		capture_heatmaps: true,
-		capture_dead_clicks: true,
+		// A tap on a slider handle or a drag surface that does not move it changes nothing, so it is not a dead click. A custom list replaces PostHog's defaults, so they are repeated.
+		capture_dead_clicks: {
+			css_selector_ignorelist: [
+				".ph-no-deadclick",
+				".ph-no-capture",
+				'[data-slot="slider"]',
+				".cursor-grab",
+				'[style*="cursor: grab"]',
+			],
+		},
 		capture_performance: { web_vitals: true, network_timing: false },
 		mask_personal_data_properties: true,
 		// Errors go to Sentry; this keeps a project setting from switching PostHog's error capture on.
