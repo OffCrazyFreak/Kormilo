@@ -49,7 +49,7 @@ A menu that closes after a link was chosen would pull focus back to its trigger 
 
 ## Site header
 
-The active link in the site header uses the `ocean` colour for its text and underline (6:1 on the paper header; the dark theme value is a lighter blue), instead of `#00aef3`, which was about 2.5:1. The header links `/ucenje`, `/vjezba` and `/ispit` live in the app layout, so on the public pages they only show this state if a public route is added under them.
+The site header (`layout/header.tsx`) shows the logo with the Lekcije, Vježba and Ispit links right after it; on the right it has the search field from `md` (a magnifier button next to the menu button below `md`), the language menu and the account menu or Prijava. The active link in the site header uses the `ocean` colour for its text and underline (6:1 on the paper header; the dark theme value is a lighter blue), instead of `#00aef3`, which was about 2.5:1. The header links `/ucenje`, `/vjezba` and `/ispit` live in the app layout, so on the public pages they only show this state if a public route is added under them.
 
 ## Motion
 

@@ -1,4 +1,6 @@
 import { Outlet } from "@tanstack/react-router";
+import { lazy, Suspense } from "react";
+import useAppSearch from "@/components/custom/app-shell/use-app-search";
 import Footer from "@/components/custom/layout/footer";
 import Header from "@/components/custom/layout/header";
 import LanguageSuggestion from "@/components/custom/layout/language-suggestion";
@@ -7,20 +9,41 @@ import useIsLanding from "@/components/custom/layout/use-is-landing";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
 import { Toaster } from "@/components/ui/sonner";
+import { cn } from "@/lib/utils";
+
+// Its own chunk, fetched when the search is first opened.
+const SiteSearchHost = lazy(
+	() => import("@/components/custom/layout/site-search-host"),
+);
 
 export default function SiteLayout() {
 	const isLanding = useIsLanding();
+	const search = useAppSearch();
 
 	// The landing is a scroll-driven day-to-night scene with its own palette, so it ignores the dark theme.
 	return (
-		<div className={isLanding ? "force-light" : undefined}>
+		<div
+			className={cn(
+				isLanding && "force-light",
+				// The language suggestion would cover the search field; hidden instead of dismissed, it comes back after.
+				search.isOpen &&
+					"[&_[data-sonner-toaster][data-x-position=right][data-y-position=top]]:invisible",
+				// The open dialog turns off taps on the whole page, toasts included.
+				search.isOpen && "[&_[data-sonner-toaster]]:pointer-events-auto",
+			)}
+		>
 			<RouteProgress />
-			<Header />
+			<Header onSearch={search.openSearch} />
 			<Outlet />
 			<Footer />
 			<InstallBanner />
 			<AppUpdatePrompt />
-			<Toaster />
+			{search.isOpen && (
+				<Suspense fallback={null}>
+					<SiteSearchHost onOpenChange={search.setIsOpen} />
+				</Suspense>
+			)}
+			<Toaster position={search.isOpen ? "bottom-center" : "top-center"} />
 			<LanguageSuggestion />
 		</div>
 	);
