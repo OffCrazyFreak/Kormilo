@@ -1,6 +1,11 @@
 import { authClient } from "@/lib/auth/auth-client";
+import endAbandonedSignOut from "@/lib/auth/end-abandoned-sign-out";
 import { safeRedirect } from "@/lib/auth/safe-redirect";
-import { abandonSignOut, whenSignOutDone } from "@/lib/auth/sign-out-state";
+import {
+	abandonSignOut,
+	restoreAbandonedViewerHint,
+	whenSignOutDone,
+} from "@/lib/auth/sign-out-state";
 import toastError from "@/lib/errors/toast-error";
 import { localeOfPath } from "@/lib/i18n/locales";
 
@@ -13,10 +18,32 @@ function currentPath(): string {
 // A sign-out that has not answered by now is cancelled, so Prijava never waits for the slow request.
 const SIGN_OUT_GRACE_MS = 1500;
 
-function failSignIn() {
-	toastError("signInFailed");
+function askSessionAgain() {
 	// An abandoned sign-out left the session unknown, so the app asks for it again.
 	authClient.$store.notify("$sessionSignal");
+}
+
+function failSignIn(signOutAbandoned: boolean) {
+	toastError("signInFailed");
+
+	if (signOutAbandoned) {
+		restoreAbandonedViewerHint();
+	}
+
+	askSessionAgain();
+}
+
+// Back from Google can bring this page back from the back-forward cache with its state, so no sign-in answer ever arrives.
+function restoreOnReturnFromCache() {
+	function onPageShow(event: PageTransitionEvent) {
+		if (event.persisted) {
+			window.removeEventListener("pageshow", onPageShow);
+			restoreAbandonedViewerHint();
+			askSessionAgain();
+		}
+	}
+
+	window.addEventListener("pageshow", onPageShow);
 }
 
 /** Starts the Google sign-in flow and comes back to `returnTo`, by default the page the learner is on. */
@@ -27,7 +54,13 @@ export default async function signInWithGoogle(
 
 	// A quick sign-out gets its answer first; a slow one is cancelled, because its cookie-clearing answer must not land on the new session.
 	await whenSignOutDone(SIGN_OUT_GRACE_MS);
-	abandonSignOut();
+
+	const signOutAbandoned = abandonSignOut();
+
+	if (signOutAbandoned) {
+		restoreOnReturnFromCache();
+		await endAbandonedSignOut();
+	}
 
 	try {
 		const { error } = await authClient.signIn.social({
@@ -39,9 +72,9 @@ export default async function signInWithGoogle(
 		});
 
 		if (error) {
-			failSignIn();
+			failSignIn(signOutAbandoned);
 		}
 	} catch {
-		failSignIn();
+		failSignIn(signOutAbandoned);
 	}
 }
