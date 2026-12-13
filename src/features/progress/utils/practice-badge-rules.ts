@@ -8,6 +8,7 @@ import { subjectStanding } from "@/features/progress/utils/subject-standing";
 import { examPool } from "@/lib/content/exam-questions";
 import { subjectGroups } from "@/lib/content/question-groups";
 import { groupBy } from "@/lib/group-by";
+import { ALL_DECKS, deckCards } from "@/lib/practice/flashcard-deck";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import type { IAttempt } from "@/lib/progress/progress-schema";
 
@@ -76,7 +77,7 @@ export function topBoxItems({
 	// Boxes keep ids of questions and cards that left the course or belong to the other category, which must not count.
 	const known = new Set([
 		...examPool(course, level).map((question) => question.id),
-		...course.studyCards.map((card) => card.id),
+		...deckCards(course, level, ALL_DECKS).map((card) => card.id),
 	]);
 
 	const inTopBox = [
