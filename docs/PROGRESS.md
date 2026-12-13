@@ -11,6 +11,10 @@ A new field with its own fallback, like `badges` and `passedAt`, parses old save
 - `createProgressStore(getStorage, { onWriteError })` keeps the state in memory, writes every change to storage and follows changes from other tabs. It re-reads storage before each `update` and on the first subscribe, so a change from another tab is never overwritten. When a write fails it keeps working in memory for the visit and calls `onWriteError` once; the browser store shows the toast "Napredak se ne može spremiti u ovom pregledniku".
 - The server and the hydration render get the empty state from `useProgress()` with `ready` false, so the markup never mismatches; show progress-dependent UI only when `ready`.
 
+## Reading position
+
+`lastLesson.percent` is what "Nastavi" resumes from. The lesson reader (`LessonReader`) renders only when the reading step (5 percent) changes (`useReadingStep`); the bar at the top paints itself from the scroll position through refs (`ReadingProgress`), so scrolling renders nothing in React. `useSaveReadingPosition` writes the step to the store 1.5 seconds after the learner pauses, when the page is hidden (`visibilitychange`, `pagehide`) and when the reader closes, so a lesson read in one go costs one write instead of one per step. Closing the tab can lose only the step reached in the last second and a half or less; finishing a lesson still writes `lessonsDone` at once through the end card. A write rewrites the whole stored state (about 600 KB at 4000 attempts) and wakes every screen that reads progress, so keep writes out of per-frame code.
+
 ## Derived values
 
 Readiness, the answer, run and subject badges, the coverage, accuracy and answer count on the progress page and the weak areas count only practice and exam attempts (`measuredAttempts`), never the `check` attempts from lesson questions (they follow the explanation and are too easy). The hint on the exam start screen counts practice answers only, because it compares with the practice target. The lesson total on the progress page counts Lekcija 0 (the intro), like the learn headline and the "Sve lekcije" badge.

@@ -20,13 +20,22 @@ interface ISearchHostProps {
 	className?: string;
 }
 
-// The results are their own chunk; `lazy` keeps its first result for good, so only a failed download gets a fresh loader, at the next open.
+// The results are their own chunk. Once it has arrived the component is kept, so an open after the warm-up or after the first open renders the list at once instead of suspending for a frame; only a failed download gets a fresh loader, at the next open.
+let loadedResults: ComponentType<ISearchResultsProps> | null = null;
 let searchResults = createSearchResults();
 let downloadFailed = false;
 
+function downloadSearchResults() {
+	return import("@/components/custom/search/search-results").then((module) => {
+		loadedResults = module.default;
+
+		return module;
+	});
+}
+
 function createSearchResults() {
 	return lazy<ComponentType<ISearchResultsProps>>(() =>
-		import("@/components/custom/search/search-results").catch(() => {
+		downloadSearchResults().catch(() => {
 			downloadFailed = true;
 
 			return { default: SearchUnavailable };
@@ -35,12 +44,21 @@ function createSearchResults() {
 }
 
 function searchResultsForOpen() {
+	if (loadedResults) {
+		return loadedResults;
+	}
+
 	if (downloadFailed) {
 		downloadFailed = false;
 		searchResults = createSearchResults();
 	}
 
 	return searchResults;
+}
+
+/** Starts the download before the first open; a failure is left for the open itself to report. */
+export function preloadSearchResults() {
+	downloadSearchResults().catch(() => {});
 }
 
 // A tap on a toast, which sits outside the box, would otherwise close the search.

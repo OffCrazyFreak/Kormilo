@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { BookA } from "lucide-react";
-import type { RefObject } from "react";
+import { type RefObject, useDeferredValue } from "react";
 import { useTranslations } from "use-intl";
 import keepEnterFromResults from "@/components/custom/search/keep-enter-from-results";
 import SearchLessonItem from "@/components/custom/search/search-lesson-item";
@@ -23,7 +23,7 @@ export interface ISearchResultsProps {
 
 /** The results under the search field: glossary terms and lessons from the course the app already holds, so it also works without signal. */
 export default function SearchResults({
-	query,
+	query: typedQuery,
 	listRef,
 	onOpenChange,
 }: ISearchResultsProps) {
@@ -31,6 +31,8 @@ export default function SearchResults({
 	const course = useCourse();
 	const locale = useAppLocale();
 	const navigate = useNavigate();
+	// The field answers each key at once; the list catches up when the browser has time.
+	const query = useDeferredValue(typedQuery);
 
 	const index = courseIndex(course);
 	const terms = searchEntries(index.terms, query, locale).slice(0, MAX_TERMS);
@@ -42,7 +44,16 @@ export default function SearchResults({
 	const asked = query.trim() !== "";
 	const count = terms.length + lessons.length;
 
-	function leave(navigation: Promise<void>) {
+	// Until the list has caught up with the field, its first row belongs to the previous text, so Enter must not open it.
+	const catchingUp = query !== typedQuery;
+
+	function leave(go: () => Promise<void>) {
+		if (catchingUp) {
+			return;
+		}
+
+		const navigation = go();
+
 		onOpenChange(false);
 		void navigation;
 	}
@@ -72,7 +83,7 @@ export default function SearchResults({
 								key={term.id}
 								term={term}
 								onSelect={() =>
-									leave(
+									leave(() =>
 										navigate({
 											to: "/ucenje/pojmovnik",
 											hash: term.id,
@@ -93,7 +104,7 @@ export default function SearchResults({
 								lesson={lesson}
 								query={query}
 								onSelect={() =>
-									leave(
+									leave(() =>
 										navigate({
 											to: "/ucenje/$area/$lesson",
 											params: { area: lesson.area, lesson: lesson.slug },

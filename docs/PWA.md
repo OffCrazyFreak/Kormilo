@@ -26,6 +26,8 @@ Each language links its own manifest from the page head (`manifestHref`): `manif
 - Images and fonts use stale-while-revalidate (`static` cache, 80 entries, 30 days).
 - `skipWaiting` is off, so a deploy waits for the learner's "Osvježi" and the old worker keeps serving the chunks that open tabs ask for.
 
+The precache already holds every Croatian route, lesson visual and content chunk after the first visit, so a prefetch of pages or visuals would only move their evaluation earlier. Measured on a production build at 4x CPU slowdown (2026-12-13), preloading visual chunks and idle-preloading the five main screens did not shorten what a learner waits, so neither is built. The router preloads a screen on hover or touch (`defaultPreload: "intent"`), and that is kept.
+
 Caching headers are in `netlify.toml`: `must-revalidate` on `/sw.js` and every language's manifest, `immutable` on `/assets/*`. Change them together with the worker.
 
 ## Regenerating the images

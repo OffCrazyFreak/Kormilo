@@ -11,6 +11,7 @@ import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
 import WindowScrollFade from "@/components/custom/scroll-fade/window-scroll-fade";
 import SearchHost from "@/components/custom/search/search-host";
+import useWarmSearch from "@/components/custom/search/use-warm-search";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
 import bottomBarHeight from "@/lib/bottom-bar-height";
@@ -40,6 +41,8 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 	});
 
 	const search = useAppSearch();
+
+	useWarmSearch();
 
 	// A toast at the bottom, where the search box puts it, has to clear the tab bar and the install banner, whose height varies.
 	const [barHeight, setBarHeight] = useState(0);

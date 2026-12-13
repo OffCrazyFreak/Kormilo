@@ -1,6 +1,6 @@
 import { linkOptions } from "@tanstack/react-router";
 import { Search } from "lucide-react";
-import { useState } from "react";
+import { useDeferredValue, useState } from "react";
 import { useTranslations } from "use-intl";
 import Breadcrumbs from "@/components/custom/layout/breadcrumbs";
 import PageShell from "@/components/custom/layout/page-shell";
@@ -38,9 +38,11 @@ export default function GlossaryPage({
 		setQuery("");
 	}
 
-	const filtering = query.trim() !== "";
+	// The field answers each key at once; the list catches up when the browser has time.
+	const shownQuery = useDeferredValue(query);
+	const filtering = shownQuery.trim() !== "";
 	const found = filtering
-		? searchEntries(courseIndex(course).terms, query, locale)
+		? searchEntries(courseIndex(course).terms, shownQuery, locale)
 		: course.glossary;
 	const groups = filtering ? [] : groupTerms(found, locale);
 
@@ -85,7 +87,7 @@ export default function GlossaryPage({
 				{filtering &&
 					(found.length > 0
 						? t("found", { count: found.length })
-						: t("empty", { query: query.trim() }))}
+						: t("empty", { query: shownQuery.trim() }))}
 			</output>
 
 			{filtering ? (
