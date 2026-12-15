@@ -64,7 +64,8 @@
 						"device": "il tipo di browser, di sistema operativo e di dispositivo, la dimensione dello schermo e della finestra e quanto hai scorso la pagina",
 						"clicks": "cosa clicchi e dove sulla pagina, per le mappe dei clic; non registriamo clic né testo nei punti in cui compaiono il tuo nome o la tua e-mail",
 						"steps": "i passi nello studio: una lezione completata, il risultato di un esercizio, l'inizio e il risultato di una simulazione d'esame, l'inizio dell'accesso e l'installazione dell'app, con un'indicazione se usi un account (sì o no)",
-						"speed": "quanto velocemente si è caricata la pagina"
+						"speed": "quanto velocemente si è caricata la pagina",
+						"country": "il tuo paese (due lettere), che Cloudflare ricava dal tuo indirizzo IP quando la pagina si carica; l'indirizzo IP non lo salviamo"
 					},
 					"server": "Il server conta inoltre i nuovi account, gli accessi, gli account eliminati e i salvataggi dei progressi non riusciti, senza alcun collegamento con te o con il tuo account. Questo conteggio non segue l'interruttore qui sotto, perché il server non vede una scelta salvata nel tuo browser.",
 					"hash": "PostHog calcola un riassunto a senso unico dall'indirizzo IP, dal tipo di browser e dal giorno, così conta le visite dello stesso giorno come un solo visitatore, e non salva l'indirizzo IP. Il riassunto cambia ogni giorno, quindi non può seguirti da un giorno all'altro.",
@@ -114,7 +115,7 @@
 						"sentry": "Sentry (USA): segnalazioni di errori, con i dati a Francoforte (UE)",
 						"posthog": "PostHog (USA): conteggio delle visite, con i dati a Francoforte (UE)",
 						"push": "il servizio push del tuo browser (Google, Apple, Mozilla o Microsoft), solo se attivi il promemoria: inoltra la notifica al tuo dispositivo",
-						"cloudflare": "Cloudflare (USA): DNS e inoltro delle e-mail"
+						"cloudflare": "Cloudflare (USA): DNS, inoltro delle e-mail e rilevamento del tuo paese per il conteggio delle visite"
 					},
 					"transfers": "Sono tutte aziende degli Stati Uniti, quindi i dati possono essere trattati anche fuori dall'Unione europea. Google, Netlify, Sentry, PostHog e Cloudflare aderiscono perciò all'EU-U.S. Data Privacy Framework, per il quale la Commissione europea ha stabilito che garantisce un livello di protezione adeguato. Turso non è in quell'elenco, ma tiene il database su un server nell'UE.",
 					"noSale": "Non vendiamo dati e non li condividiamo per la pubblicità."

@@ -8,7 +8,7 @@ Kormilo counts visits and learning steps with PostHog (EU Cloud, project id 3952
 2. `startPostHog()` loads posthog-js from its own chunk (the service worker precaches that chunk for every visitor, but nothing in it runs or sends until `startPostHog()` is called) and starts it with `cookieless_mode: "always"` and `person_profiles: "never"`. Cookieless means the SDK sends the fixed id `$posthog_cookieless` and PostHog's servers turn the IP address, browser type, host and day into a one-way hash that counts a visitor for that day only. The project setting "Cookieless tracking" (stateless) must stay on, or PostHog drops every event.
 3. PostHog records page views on its own (`capture_pageview: "history_change"`, once per path change), clicks (autocapture), heatmaps, dead clicks (not on a slider or a draggable chart, marked with `data-slot="slider"`, the `cursor-grab` class or an inline `cursor: grab`: tapping a handle without moving it changes nothing, and most of the 112 dead clicks of 14 days were such taps; the ignore list is `css_selector_ignorelist` in `start-posthog.ts`), page leaves and web vitals (page speed).
 4. Named events go through `track()` in `track.ts`, typed by `IAnalyticsEvents` in `events.ts`. `track()` drops an event when `canTrackHere()` fails, so nothing from an opted-out visit can wait for the switch to turn on; events fired before the SDK has loaded wait in a queue of 20.
-5. Every event passes `before_send` before it leaves the browser. It drops the event when `canTrackHere()` fails, so switching counting off or turning on Global Privacy Control stops sending without a reload, and otherwise runs `scrubEvent()`: the query string and hash are cut from every address anywhere in the event (including heatmap data, web vitals and clicked link addresses), every referrer property (`$referrer`, `$session_entry_referrer`, `$initial_referrer`) keeps only its origin, and it adds `path` (language prefix removed, UUIDs replaced by `:id`), `locale` (from the address), `signed_in` (true or false) and `display_mode` (`standalone` for the installed app, else `browser`). Campaign tags in the address (`utm_source`, `utm_medium`, `utm_campaign` and the rest of posthog-js's list) stay on purpose as separate event properties, sent with every event of the visit, and the privacy page names them; `mask_personal_data_properties` replaces the click ids (`fbclid`, `gclid`, `msclkid` and similar) with `<masked>`, but not `gad_source` or `mc_cid`.
+5. Every event passes `before_send` before it leaves the browser. It drops the event when `canTrackHere()` fails, so switching counting off or turning on Global Privacy Control stops sending without a reload, and otherwise runs `scrubEvent()`: the query string and hash are cut from every address anywhere in the event (including heatmap data, web vitals and clicked link addresses), every referrer property (`$referrer`, `$session_entry_referrer`, `$initial_referrer`) keeps only its origin, and it adds `path` (language prefix removed, UUIDs replaced by `:id`), `locale` (from the address), `signed_in` (true or false), `display_mode` (`standalone` for the installed app, else `browser`) and `$geoip_country_code` (the visitor's country, see "Country" below). Campaign tags in the address (`utm_source`, `utm_medium`, `utm_campaign` and the rest of posthog-js's list) stay on purpose as separate event properties, sent with every event of the visit, and the privacy page names them; `mask_personal_data_properties` replaces the click ids (`fbclid`, `gclid`, `msclkid` and similar) with `<masked>`, but not `gad_source` or `mc_cid`.
 6. The server sends a few events of its own through `trackServerEvent()` with posthog-node, all under the fixed id `kormilo-server` and without a person profile, only on the real site and never for a request with the `Sec-GPC: 1` header.
 
 ## Events
@@ -36,6 +36,7 @@ Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-eve
 | Language prefixes and exam ids in PostHog's own reports | Path cleaning rules in the project: `^/(en\|de\|it)(/\|$)` to `/`, UUIDs to `<id>` |
 | Hiding names and emails from click capture | Manual: add `NO_CAPTURE_CLASS` (`ph-no-capture`) to any element that shows them; PostHog then skips clicks on it and its text |
 | Project settings (cookieless on, replay, console logs and surveys off, dead clicks on, time zone Europe/Zagreb) | Set once in PostHog, through the PostHog MCP or Settings |
+| Country in `$geoip_country_code` | Automatic: `startPostHog()` asks the Cloudflare Worker at `geo.kormilo.eu` for a two-letter code (at most 1 s, in parallel with the SDK download) before the SDK starts; `scrubEvent()` adds it to every event. See "Country" |
 | Proxy `e.kormilo.eu` | PostHog managed reverse proxy (free, DNS only CNAME on Cloudflare); browsers send events through it, server events go straight to `eu.i.posthog.com` |
 
 ## Key files
@@ -46,12 +47,22 @@ Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-eve
 | `src/lib/analytics/gate.ts` | Where measuring is allowed |
 | `src/lib/analytics/start-posthog.ts` | SDK options and the `signed_in` flag |
 | `src/lib/analytics/scrub-event.ts` | What every event loses and gains before it is sent |
+| `src/lib/analytics/visitor-country.ts` | The browser's lookup of the visitor's country |
+| `workers/visitor-country.js` | The Cloudflare Worker behind `geo.kormilo.eu`; source only, deployed by hand |
 | `src/lib/analytics/server-events.server.ts` | posthog-node client and server events |
 | `src/lib/auth/auth.ts` | `databaseHooks` that send `account_created` and `signed_in` |
 
 ## Config
 
 No environment variables. The project token (`phc_...`) is public by design: it ships in every browser bundle and can only send events, never read them, so it lives in `posthog-config.ts`. The same token and the EU ingestion host serve the server events.
+
+## Country
+
+PostHog removes the visitor IP before its location lookup in cookieless mode, so it can never add a country itself ([PostHog docs](https://posthog.com/tutorials/cookieless-tracking#limitations); upstream issue [PostHog/posthog#48660](https://github.com/PostHog/posthog/issues/48660), GeoIP returns null for cookieless events). The world map and the Countries table in Web analytics read `$geoip_country_code`, so the browser supplies it.
+
+`workers/visitor-country.js` is a Cloudflare Worker (free plan, 100,000 requests a day, name `kormilo-visitor-country`, custom domain `geo.kormilo.eu` in the kormilo.eu zone). It answers `{"country":"HR"}` from `request.cf.country`, or `null` for an unknown country or Tor, never returns or stores the IP, and allows only `https://kormilo.eu` in its CORS header. `lookUpVisitorCountry()` runs next to the SDK download, after the gate has passed, so a visitor who has opted out, or has Global Privacy Control on, when the page opens makes no request (a switch turned off during the lookup still stops every event in `before_send`, but that one request has already left). A blocked, failed or slow lookup (over 1 s) only leaves the country out, and a lookup that hangs delays the first page view by up to that second.
+
+Time zone (`$timezone`) is a separate property and is never used as a country. Events from before this change have no country and cannot get one, because PostHog never kept the IP. To redeploy the Worker, upload the file as an ES module with the Cloudflare API or dashboard and attach it to the custom domain. When PostHog fixes #48660, delete the Worker, the custom domain, `visitor-country.ts`, its import and the `Promise.all` lookup in `start-posthog.ts`, the `country` argument and line in `scrub-event.ts`, and `VISITOR_COUNTRY_URL` in `posthog-config.ts`.
 
 ## Libraries
 
@@ -69,7 +80,9 @@ No environment variables. The project token (`phc_...`) is public by design: it 
 ## Limits
 
 - If the proxy record stops being `valid` in PostHog (Settings, Proxy), browser events stop arriving; check `proxy-get` first. Most visitors with ad blockers are counted through `e.kormilo.eu`; a filter list can still block the proxy paths.
-- After a change to the proxy, check in PostHog that unique visitors and countries still look right and that `e.kormilo.eu/static/*` returns no 4xx, because the cookieless hash uses the visitor IP.
+- After a change to the proxy, check in PostHog that page views still arrive and unique visitor counts look consistent with traffic. Check that the SDK assets under `e.kormilo.eu/static/` return successfully. PostHog uses the visitor IP for the cookieless hash, then removes it before its own location lookup ([PostHog cookieless tracking](https://posthog.com/tutorials/cookieless-tracking#limitations)), so the country comes from the Worker described under "Country" and there is no city. After a change to the Worker or the SDK start, check that `$geoip_country_code` is set on new page views.
 - Do Not Track is not honoured; the switch and Global Privacy Control are. The server events cannot see the switch (it lives in the browser), so they follow only Global Privacy Control, which the privacy page's "we also count nothing" line covers.
+- Server events (sign-ins, new accounts) carry no country: posthog-node turns the lookup off by default, and the server's address would show the data centre anyway.
+- The Worker's free plan stops at 100,000 requests a day; beyond that events simply carry no country. The country follows the IP address's location, so a VPN shows its exit country.
 - Cookieless counting cannot follow anyone across days, so retention charts count a returning learner as new each day.
 - No identity: funnels work within a day and per event, not per person across devices.

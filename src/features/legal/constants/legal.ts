@@ -9,4 +9,4 @@ export const AZOP_URL = "https://azop.hr/";
 
 export const GPC_URL = "https://globalprivacycontrol.org/";
 
-export const LEGAL_UPDATED_ON = "2026-12-12";
+export const LEGAL_UPDATED_ON = "2026-12-15";
