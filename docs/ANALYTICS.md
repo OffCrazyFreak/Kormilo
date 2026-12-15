@@ -69,7 +69,7 @@ No environment variables. The project token (`phc_...`) is public by design: it 
 ## Limits
 
 - If the proxy record stops being `valid` in PostHog (Settings, Proxy), browser events stop arriving; check `proxy-get` first. Most visitors with ad blockers are counted through `e.kormilo.eu`; a filter list can still block the proxy paths.
-- After a change to the proxy, check in PostHog that unique visitors and countries still look right and that `e.kormilo.eu/static/*` returns no 4xx, because the cookieless hash uses the visitor IP.
+- After a change to the proxy, check in PostHog that page views still arrive and unique visitor counts look consistent with traffic. Check that the SDK assets under `e.kormilo.eu/static/` return successfully. PostHog uses the visitor IP for the cookieless hash, then removes it before the location lookup, so the browser events have no country or city. [PostHog cookieless tracking](https://posthog.com/tutorials/cookieless-tracking#limitations).
 - Do Not Track is not honoured; the switch and Global Privacy Control are. The server events cannot see the switch (it lives in the browser), so they follow only Global Privacy Control, which the privacy page's "we also count nothing" line covers.
 - Cookieless counting cannot follow anyone across days, so retention charts count a returning learner as new each day.
 - No identity: funnels work within a day and per event, not per person across devices.
