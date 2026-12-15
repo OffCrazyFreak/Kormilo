@@ -21,7 +21,8 @@ export function setSignedIn(next: boolean) {
  * The SDK is a separate chunk that the service worker precaches for everyone; pages that never measure (development, previews) never run it.
  */
 export async function startPostHog() {
-	if (started) {
+	// Re-checked here because a stale state in the bridge can call this just after an opt-out in another tab, and the country lookup would send the IP.
+	if (started || !canTrackHere()) {
 		return;
 	}
 
