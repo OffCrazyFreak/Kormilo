@@ -64,7 +64,8 @@
 						"device": "vrstu preglednika, operacijskog sustava i uređaja, veličinu zaslona i prozora te koliko je stranica pomaknuta",
 						"clicks": "na što klikneš i gdje na stranici, za karte klikova; klikove i tekst na mjestima gdje piše tvoje ime ili e-mail ne bilježimo",
 						"steps": "korake u učenju: završenu lekciju, rezultat vježbe, početak i rezultat probnog ispita, početak prijave i instalaciju aplikacije, uz oznaku koristiš li račun (da ili ne)",
-						"speed": "koliko se brzo stranica učitala"
+						"speed": "koliko se brzo stranica učitala",
+						"country": "tvoja država (dva slova), koju Cloudflare određuje iz tvoje IP adrese kad se stranica učita; IP adresu ne spremamo"
 					},
 					"server": "Server uz to broji otvaranje računa, prijave, brisanje računa i neuspjelo spremanje napretka, bez ikakve veze s tobom ili tvojim računom. Taj broj ne ovisi o prekidaču ispod, jer server ne vidi izbor spremljen u pregledniku.",
 					"hash": "PostHog iz IP adrese, vrste preglednika i dana izračuna jednosmjerni sažetak, da posjete istog dana broji kao jednog posjetitelja, a IP adresu ne sprema. Sažetak se mijenja svaki dan, pa te ne može pratiti iz dana u dan.",
@@ -114,7 +115,7 @@
 						"sentry": "Sentry (SAD): prijave grešaka, s podacima u Frankfurtu (EU)",
 						"posthog": "PostHog (SAD): brojanje posjeta, s podacima u Frankfurtu (EU)",
 						"push": "push usluga tvog preglednika (Google, Apple, Mozilla ili Microsoft), samo ako uključiš podsjetnik: ona prenosi obavijest na tvoj uređaj",
-						"cloudflare": "Cloudflare (SAD): DNS i prosljeđivanje e-pošte"
+						"cloudflare": "Cloudflare (SAD): DNS, prosljeđivanje e-pošte i određivanje tvoje države za brojanje posjeta"
 					},
 					"transfers": "Sve su to tvrtke iz SAD-a, pa se podaci mogu obrađivati i izvan Europske unije. Google, Netlify, Sentry, PostHog i Cloudflare zato su uključeni u Okvir EU-SAD za privatnost podataka (EU-U.S. Data Privacy Framework), za koji je Europska komisija utvrdila da osigurava primjerenu razinu zaštite. Turso nije na tom popisu, ali bazu drži na poslužitelju u EU.",
 					"noSale": "Podatke ne prodajemo i ne dijelimo ih radi oglasa."
