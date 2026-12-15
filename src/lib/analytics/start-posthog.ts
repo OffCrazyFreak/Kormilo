@@ -6,6 +6,7 @@ import {
 } from "@/lib/analytics/posthog-config";
 import { scrubEvent } from "@/lib/analytics/scrub-event";
 import { registerSender } from "@/lib/analytics/track";
+import { lookUpVisitorCountry } from "@/lib/analytics/visitor-country";
 
 let signedIn = false;
 let started = false;
@@ -20,17 +21,21 @@ export function setSignedIn(next: boolean) {
  * The SDK is a separate chunk that the service worker precaches for everyone; pages that never measure (development, previews) never run it.
  */
 export async function startPostHog() {
-	if (started) {
+	// Re-checked here because a stale state in the bridge can call this just after an opt-out in another tab, and the country lookup would send the IP.
+	if (started || !canTrackHere()) {
 		return;
 	}
 
 	started = true;
 
-	const { default: posthog } = await import("posthog-js").catch((error) => {
-		// A blocked or dropped download may be retried on the next start.
-		started = false;
-		throw error;
-	});
+	const [{ default: posthog }, country] = await Promise.all([
+		import("posthog-js").catch((error) => {
+			// A blocked or dropped download may be retried on the next start.
+			started = false;
+			throw error;
+		}),
+		lookUpVisitorCountry(),
+	]);
 
 	posthog.init(POSTHOG_TOKEN, {
 		api_host: POSTHOG_BROWSER_HOST,
@@ -59,7 +64,7 @@ export async function startPostHog() {
 		advanced_disable_flags: true,
 		// Checked on every event, so an opt-out or Global Privacy Control stops sending without a reload.
 		before_send: (event) =>
-			event && canTrackHere() ? scrubEvent(event, signedIn) : null,
+			event && canTrackHere() ? scrubEvent(event, signedIn, country) : null,
 	});
 
 	registerSender((name, props) => {

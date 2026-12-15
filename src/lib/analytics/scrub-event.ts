@@ -102,7 +102,11 @@ function reportPath(pathname: string): string {
  * Runs on every PostHog event before it leaves the browser.
  * Search strings (the exam moves between questions with one) and the full address of the page someone came from stay in the browser; posthog-js sends the campaign tags (utm_*) separately, on purpose.
  */
-export function scrubEvent(event: CaptureResult, signedIn: boolean) {
+export function scrubEvent(
+	event: CaptureResult,
+	signedIn: boolean,
+	country: string | null,
+) {
 	const props = scrubUrls(event.properties) as CaptureResult["properties"];
 
 	for (const bag of [props, props.$set, props.$set_once]) {
@@ -119,6 +123,12 @@ export function scrubEvent(event: CaptureResult, signedIn: boolean) {
 	props.path = reportPath(pathname);
 	props.locale = localeOfPath(pathname);
 	props.signed_in = signedIn;
+
+	// PostHog's own country lookup is skipped in cookieless mode, and this is the property its country reports read.
+	if (country) {
+		props.$geoip_country_code = country;
+	}
+
 	props.display_mode = window.matchMedia("(display-mode: standalone)").matches
 		? "standalone"
 		: "browser";

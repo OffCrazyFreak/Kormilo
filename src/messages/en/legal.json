@@ -64,7 +64,8 @@
 						"device": "the type of browser, operating system and device, the screen and window size and how far you scrolled down the page",
 						"clicks": "what you click and where on the page, for click maps; we do not record clicks or text where your name or email is shown",
 						"steps": "steps in learning: a finished lesson, a practice result, the start and result of a mock exam, starting to sign in and installing the app, with a mark for whether you use an account (yes or no)",
-						"speed": "how fast the page loaded"
+						"speed": "how fast the page loaded",
+						"country": "your country (two letters), which Cloudflare works out from your IP address when the page loads; we do not store the IP address"
 					},
 					"server": "The server also counts new accounts, sign-ins, deleted accounts and failed progress saves, with no link to you or your account. This count does not follow the switch below, because the server cannot see a choice saved in your browser.",
 					"hash": "PostHog computes a one-way digest from the IP address, the browser type and the day, so it counts visits on the same day as one visitor, and it does not store the IP address. The digest changes every day, so it cannot follow you from one day to the next.",
@@ -114,7 +115,7 @@
 						"sentry": "Sentry (USA): error reports, with data in Frankfurt (EU)",
 						"posthog": "PostHog (USA): counting visits, with data in Frankfurt (EU)",
 						"push": "your browser's push service (Google, Apple, Mozilla or Microsoft), only if you turn on the reminder: it passes the notification on to your device",
-						"cloudflare": "Cloudflare (USA): DNS and email forwarding"
+						"cloudflare": "Cloudflare (USA): DNS, email forwarding and finding your country for the visit count"
 					},
 					"transfers": "These are all companies from the USA, so data may also be processed outside the European Union. Google, Netlify, Sentry, PostHog and Cloudflare are therefore part of the EU-U.S. Data Privacy Framework, for which the European Commission has decided that it ensures an adequate level of protection. Turso is not on that list, but it keeps the database on a server in the EU.",
 					"noSale": "We do not sell data and we do not share it for advertising."
