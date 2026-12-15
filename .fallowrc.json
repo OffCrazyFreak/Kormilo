@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/fallow/schema.json",
-  "entry": ["scripts/generate-pwa-assets.mjs"],
+  "entry": ["scripts/generate-pwa-assets.mjs", "workers/visitor-country.js"],
   "ignoreExports": [
     { "file": "src/components/ui/**", "exports": ["*"] },
     { "file": "src/components/custom/visuals/**/*.tsx", "exports": ["fromVisualProps"] }

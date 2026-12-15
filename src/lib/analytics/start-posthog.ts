@@ -6,6 +6,7 @@ import {
 } from "@/lib/analytics/posthog-config";
 import { scrubEvent } from "@/lib/analytics/scrub-event";
 import { registerSender } from "@/lib/analytics/track";
+import { lookUpVisitorCountry } from "@/lib/analytics/visitor-country";
 
 let signedIn = false;
 let started = false;
@@ -26,11 +27,14 @@ export async function startPostHog() {
 
 	started = true;
 
-	const { default: posthog } = await import("posthog-js").catch((error) => {
-		// A blocked or dropped download may be retried on the next start.
-		started = false;
-		throw error;
-	});
+	const [{ default: posthog }, country] = await Promise.all([
+		import("posthog-js").catch((error) => {
+			// A blocked or dropped download may be retried on the next start.
+			started = false;
+			throw error;
+		}),
+		lookUpVisitorCountry(),
+	]);
 
 	posthog.init(POSTHOG_TOKEN, {
 		api_host: POSTHOG_BROWSER_HOST,
@@ -59,7 +63,7 @@ export async function startPostHog() {
 		advanced_disable_flags: true,
 		// Checked on every event, so an opt-out or Global Privacy Control stops sending without a reload.
 		before_send: (event) =>
-			event && canTrackHere() ? scrubEvent(event, signedIn) : null,
+			event && canTrackHere() ? scrubEvent(event, signedIn, country) : null,
 	});
 
 	registerSender((name, props) => {
