@@ -1,11 +1,11 @@
 import { VISITOR_COUNTRY_URL } from "@/lib/analytics/posthog-config";
 
-const LOOKUP_TIMEOUT_MS = 1500;
+const LOOKUP_TIMEOUT_MS = 1000;
 
 const COUNTRY_CODE = /^[A-Z]{2}$/;
 
 /**
- * The visitor's country as a two-letter code, or null when the lookup is blocked, slow (over 1.5 s) or unknown.
+ * The visitor's country as a two-letter code, or null when the lookup is blocked, slow (over 1 s) or unknown.
  * PostHog removes the IP address before its own location lookup in cookieless mode, so the country comes from our Worker, which never returns the IP.
  */
 export async function lookUpVisitorCountry(): Promise<string | null> {
