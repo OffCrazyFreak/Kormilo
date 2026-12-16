@@ -56,7 +56,7 @@ Croatian terms in brackets: on the first mention in a lesson or question write t
 
 Radio phrases and signal words stay in English in every language, spelled as the exam spells them: MAYDAY, PAN PAN, SECURITE (no accent), SEELONCE MAYDAY, SEELONCE FEENEE, OVER, OUT, RELAY. The ITU spelling alphabet and figure code are identical in English and German.
 
-Exam questions: the number and order of the options must stay exactly as in the Croatian original (ids a, b, c, d and their `correct` flags), also when a translated option would sort differently or reads oddly next to its neighbours. Never merge, split, reorder or drop options, never add hints, and keep numbers and units unchanged. The structure check `scripts/check-content-i18n.mjs` compares each item with its original.
+Exam questions: the number and order of the options must stay exactly as in the Croatian original (ids a, b, c, d and their `correct` flags), also when a translated option would sort differently or reads oddly next to its neighbours. Never merge, split, reorder or drop options, never add hints, and keep numbers and units unchanged. The structure check `scripts/checks/check-content-i18n.mjs` compares each item with its original.
 
 Tone: friendly, plain words, short sentences. No em or en dashes anywhere. ICU plural forms: English and German need `one` and `other` only.
 
