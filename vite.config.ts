@@ -182,6 +182,28 @@ const MANIFEST_TEXTS: Record<
 			["Esame", "Simulazione d'esame"],
 		],
 	},
+	sl: {
+		name: "Kormilo: priprava na izpit za voditelja čolna",
+		description:
+			"Brezplačna priprava na hrvaški izpit za voditelja čolna kategorij A in B: lekcije, vaje, poskusni in ustni izpit.",
+		screenshots: ["Lekcije na telefonu", "Lekcije na računalniku"],
+		shortcuts: [
+			["Učenje", "Lekcije po področjih"],
+			["Vadba", "Vprašanja in ustni izpit"],
+			["Izpit", "Poskusni izpit"],
+		],
+	},
+	hu: {
+		name: "Kormilo: felkészülés a kishajó-vezetői vizsgára",
+		description:
+			"Ingyenes felkészülés az A és B kategóriás horvát tengeri hajóvezetői vizsgára: leckék, gyakorlás, próbavizsga és szóbeli vizsga.",
+		screenshots: ["Leckék telefonon", "Leckék számítógépen"],
+		shortcuts: [
+			["Tanulás", "Leckék témakörönként"],
+			["Gyakorlás", "Kérdések és szóbeli vizsga"],
+			["Vizsga", "Próbavizsga"],
+		],
+	},
 };
 
 function localizedManifest(locale: Exclude<Locale, typeof DEFAULT_LOCALE>) {

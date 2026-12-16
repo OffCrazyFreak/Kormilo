@@ -1,0 +1,13 @@
+{
+	"note": {
+		"correctChosen": "Tvoj odgovor, pravilno",
+		"correctMissed": "Pravilen odgovor",
+		"wrongChosen": "Tvoj odgovor, napačno"
+	},
+	"correct": "Pravilno",
+	"incorrect": "Napačno",
+	"rule": "PRAVILO",
+	"readLesson": "Preberi lekcijo",
+	"selectAll": "Izberi vse pravilne odgovore.",
+	"recurring": "Redno na izpitu"
+}

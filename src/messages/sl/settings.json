@@ -1,0 +1,57 @@
+{
+	"title": "Nastavitve",
+	"lede": "Videz, jezik in aplikacija na tej napravi.",
+	"tabs": {
+		"label": "Preference in nastavitve"
+	},
+	"preference": {
+		"title": "Preference",
+		"lede": "Kaj se učiš in kdaj opravljaš izpit."
+	},
+	"preparation": {
+		"title": "Priprava",
+		"syncedHint": "Sinhronizira se z računom",
+		"localHint": "Shrani se v tem brskalniku",
+		"examDateHint": "Izračunamo dneve in načrt do izpita."
+	},
+	"category": {
+		"choose": "Izberi"
+	},
+	"appearance": {
+		"title": "Videz",
+		"hint": "Samo ta naprava",
+		"theme": "Tema"
+	},
+	"notifications": {
+		"title": "Obvestila",
+		"locked": "Za obvestilo, ki prispe tudi, ko je aplikacija zaprta, potrebuješ račun."
+	},
+	"app": {
+		"title": "Aplikacija",
+		"install": {
+			"title": "Namesti aplikacijo",
+			"description": "Na iPhonu opomniki delujejo šele, ko je Kormilo na začetnem zaslonu.",
+			"how": "Kako",
+			"now": "Namesti"
+		},
+		"support": {
+			"description": "Vprašanje, napaka ali predlog? Piši nam.",
+			"action": "Piši nam"
+		}
+	},
+	"data": {
+		"title": "Podatki",
+		"clear": {
+			"title": "Izbriši napredek s te naprave",
+			"description": "Izbriše napredek, shranjen v brskalniku. Tema in jezik ostaneta.",
+			"trigger": "Izbriši",
+			"dialog": {
+				"title": "Izbrisati napredek?",
+				"description": "Izbrišemo vse odgovore, lekcije, poskusne izpite, kategorijo in datum izpita, shranjene v tem brskalniku. Tega ni mogoče razveljaviti.",
+				"cancel": "Prekliči",
+				"confirm": "Izbriši napredek",
+				"done": "Napredek je izbrisan."
+			}
+		}
+	}
+}

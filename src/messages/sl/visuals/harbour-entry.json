@@ -1,0 +1,44 @@
+{
+	"pickerLabel": "Primer",
+	"play": "Zaženi",
+	"replay": "Ponovi",
+	"legend": "Prekinjena črta je pot. Oranžni krog: plovilo, ki se umika.",
+	"rules": {
+		"title": "Kaj preveriti",
+		"size": "Je tvoje plovilo dolgo do 20 m, v igri pa je večje? Umakneš se, tudi ko izplutavaš (čl. 46. odst. 1).",
+		"direction": "Plovilo, ki vpluje, ne sme ovirati tistega, ki izpluje (čl. 46. odst. 2).",
+		"source": "Obe pravili sta iz Pravilnika o sigurnosti pomorske plovidbe, ne iz COLREG."
+	},
+	"scene": {
+		"hiddenLabel": "Vhod v pristanišče s polkrogom 1 NM in dvema plovilama blizu vhoda.",
+		"label": "Vhod v pristanišče s polkrogom 1 NM. {title}. {explanation} Pravilo je iz hrvaškega predpisa, ne iz COLREG.",
+		"source": "Hrvaški predpis (NN 52/25, čl. 46.), ne COLREG",
+		"harbour": "pristanišče",
+		"entrance": "vhod",
+		"radius": "1 NM"
+	},
+	"roles": {
+		"giveWay": "se umika",
+		"standOn": "ima prednost"
+	},
+	"vessels": {
+		"boat": "Čoln 8 m",
+		"ship": "Večja ladja",
+		"boatA": "Čoln A 8 m",
+		"boatB": "Čoln B 8 m"
+	},
+	"scenarios": {
+		"larger-vessel": {
+			"button": "Večje plovilo",
+			"title": "Čoln do 20 m in večje plovilo",
+			"explanation": "Tvoj čoln dolžine 8 m izpluje iz pristanišča, veliki trajekt pa vpluje. Blizu vhoda se umakneš večjemu, čeprav ti izplutavaš. Enako velja, ko ti vplutavaš, on pa izpluje.",
+			"rule": "Čl. 46. odst. 1: do 20 m se v pristanišču in v polkrogu 1 NM od vhoda umakneš večjemu."
+		},
+		"both-small": {
+			"button": "Dva čolna",
+			"title": "Dva čolna po 8 m",
+			"explanation": "Nobeden ni večji, zato pravilo o velikosti ne velja. Čoln, ki izpluje, ima prednost, tisti, ki vpluje, pa ga ne sme ovirati: počaka ob strani.",
+			"rule": "Čl. 46. odst. 2: plovila, ki vplujejo, ne smejo ovirati tistih, ki izplujejo."
+		}
+	}
+}

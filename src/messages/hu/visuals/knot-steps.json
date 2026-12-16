@@ -1,0 +1,48 @@
+{
+	"back": "Vissza",
+	"next": "Következő lépés",
+	"stepCount": "{step}. lépés / {total}",
+	"hiddenDrawingLabel": "Csomó, {step}. lépés / {total}",
+	"drawingLabel": "{name}, {step}. lépés / {total}: {caption}",
+	"names": {
+		"pasnjak": "Pálstek (pašnjak)",
+		"muski": "Laposcsomó (muški uzao)",
+		"zastavni": "Skótcsomó (zastavni uzao)",
+		"vrzni": "Kikötőcsomó (vrzni uzao)",
+		"sidreni": "Horgonycsomó (sidreni uzao)",
+		"osmica": "Nyolcas csomó (osmica)"
+	},
+	"uses": {
+		"pasnjak": "Biztonságos hurok a kötél végén, amely nem húzódik meg; kikötőbakhoz kötéshez vagy személy kimentéséhez.",
+		"muski": "Két egyforma vastagságú kötelet köt össze.",
+		"zastavni": "Két különböző vastagságú kötelet vagy egy kötelet és egy zászló hurkát köti össze.",
+		"vrzni": "Gyors csomó cövekre, korlátra vagy kikötőbakra; fenderek felakasztásához.",
+		"sidreni": "Kötél rögzítése a horgonygyűrűhöz.",
+		"osmica": "Megvastagítás a kötél végén, hogy a kötél ne csússzon át csigán vagy lyukon."
+	},
+	"mnemonics": {
+		"pasnjak": "A nyúl kijön a lyukból, megkerüli a fát, és visszamegy a lyukba.",
+		"muski": "Bal a jobb fölé, aztán jobb a bal fölé."
+	},
+	"captions": {
+		"pasnjakLoop": "Az álló részen készíts egy kis hurkot (a lyukat), úgy, hogy a szabad vég felé eső rész az álló rész fölött feküdjön.",
+		"pasnjakThrough": "Vezesd a szabad véget alulról felfelé a lyukon át.",
+		"pasnjakBehind": "Vezesd a véget az álló rész mögött.",
+		"pasnjakBack": "Vezesd a véget vissza lefelé ugyanazon a lyukon át, amelyből kijött, a vele együtt kijövő rész mellett, és húzd meg.",
+		"muskiFirstHitch": "Tedd a bal véget a jobb fölé, tekerd meg, és hozd fel. Ez az első félcsomó.",
+		"muskiSecondHitch": "Most tedd a jobb véget a bal fölé, és tekerd meg újra. Két hurkot kapsz, amelyek tartják egymást.",
+		"muskiTighten": "Húzd meg. Mindkét kötél vége és álló része együtt jön ki, ugyanazon az oldalon. Ha nem így van, asszonycsomót kötöttél, amely kicsúszik.",
+		"zastavniBight": "A vastagabb kötélen készíts U alakú hurkot.",
+		"zastavniAround": "Vezesd a vékonyabb kötelet felfelé a hurkon át, aztán a hurok mindkét szára mögött.",
+		"zastavniTighten": "Vezesd a véget mindkét szár fölött, de saját maga alatt, és húzd meg. Mindkét rövid vég ugyanazon az oldalon marad.",
+		"vrzniFirstTurn": "Vesd át a kötelet a rúdon, és tekerd meg egyszer.",
+		"vrzniSecondTurn": "Vezesd a véget átlósan az első tekerés fölött, és tekerd meg a rudat még egyszer, egy kicsit odébb.",
+		"vrzniTighten": "Vezesd a véget az átlós tekerés alatt, és húzd meg. A végek ellentétes oldalakon jönnek ki. Hosszabb kötéshez adj hozzá még egy félcsomót.",
+		"sidreniTurns": "Vezesd a véget kétszer a horgonygyűrűn át, hogy két tekerés legyen a gyűrű körül. A második tekerést hagyd kissé lazán.",
+		"sidreniFirstHitch": "Vezesd a véget az álló rész fölött, és bújtasd át mindkét tekerés alatt. Ez az első félcsomó.",
+		"sidreniSecondHitch": "Vezesd a véget még egyszer az álló rész körül, és bújtasd át a hurkon: ez a második félcsomó. Húzd meg, és kösd a véget az álló részhez.",
+		"osmicaLoop": "A kötél végén készíts hurkot: fektesd a szabad véget az álló rész fölé.",
+		"osmicaUnder": "Vezesd a véget az álló rész alatt, és hozd vissza felfelé.",
+		"osmicaThrough": "Vezesd a véget fentről lefelé a hurkon át, és húzd meg. A csomó úgy néz ki, mint a 8-as szám."
+	}
+}

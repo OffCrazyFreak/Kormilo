@@ -1,0 +1,55 @@
+{
+	"drawingLabel": "Egy benzinkútnál kikötött hajó töltőoszloppal",
+	"board": {
+		"label": "A hajó állapota",
+		"motor": "Motor: <b>{state, select, started {elindítva} stopped {kikapcsolva} other {jár}}</b>",
+		"passengers": "Utasok: <b>{place, select, ashore {a parton} other {a fedélzeten}}</b>"
+	},
+	"placedLabel": "Sorrendben",
+	"miss": "A lecke sorrendje szerint ez következik, {number}. lépés: <b>{step}</b> {why}",
+	"done": "{mistakes, plural, =0 {A sorrend helyes, hiba nélkül.} one {A sorrend helyes. Egyszer koppintottál rossz helyre.} other {A sorrend helyes. Rossz koppintások: {mistakes}.}}",
+	"prompt": "Koppints a következő lépésre ({number} / {total}). A 2.-tól a 7.-ig tartó lépések a lecke sorrendjét követik, és az a lényeg, hogy mindegyik megtörténjen a tankolás előtt.",
+	"restart": "Újrakezdés",
+	"steps": {
+		"moor": {
+			"text": "Állj be oldalt, és kösd ki stabilan a hajót.",
+			"why": "Először kikötsz, és csak utána jön minden más."
+		},
+		"engineOff": {
+			"text": "Állítsd le a motort és minden olyan készüléket, amely szikrázhat.",
+			"why": "Az üzemanyaggőz és egyetlen szikra tüzet vagy robbanást okozhat."
+		},
+		"disembark": {
+			"text": "Szállítsd partra az utasokat, hogy csak a személyzet maradjon a fedélzeten.",
+			"why": "Tűz vagy robbanás esetén a lehető legkevesebb ember legyen a hajón."
+		},
+		"noFlame": {
+			"text": "Tilos a dohányzás és a nyílt láng.",
+			"why": "Az üzemanyaggőz és a nyílt láng nem fér össze."
+		},
+		"extinguisher": {
+			"text": "Készítsd elő a tűzoltó készüléket.",
+			"why": "A tűzoltó készülék a tankolás előtt van készenlétben, nem csak akkor, amikor szükség van rá."
+		},
+		"closeOpenings": {
+			"text": "Zárd be a fedélzeti nyílásokat, hogy a gőz ne jusson be.",
+			"why": "A nyílásokat a tankolás előtt zárják be, hogy a gőz ne jusson be."
+		},
+		"static": {
+			"text": "Vezesd le a sztatikus elektromosságot (földelőcsipesz, vagy a pisztoly állandó érintkezésben a tankbetöltő nyakkal).",
+			"why": "A sztatikus elektromosságot a tankolás előtt és alatt vezetik le."
+		},
+		"fill": {
+			"text": "Tankolj. A hajó vezetője egész idő alatt a töltőhelyen marad.",
+			"why": "Csak akkor tankolsz, ha minden előtte lévő megtörtént, és a hajó vezetője nem hagyja el a töltőhelyet."
+		},
+		"ventilate": {
+			"text": "A tankolás után szellőztesd át a motorteret és a tank terét a ventilátorral.",
+			"why": "A gőzt el kell távolítani az első szikra előtt, indításkor."
+		},
+		"restart": {
+			"text": "Csak ezután indítsd a motort, és engedd fel az utasokat.",
+			"why": "A motort csak a szellőztetés után indítják, az utasok pedig utoljára szállnak fel."
+		}
+	}
+}

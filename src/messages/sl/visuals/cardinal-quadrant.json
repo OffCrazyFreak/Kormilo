@@ -1,0 +1,26 @@
+{
+	"intro": "Povleci čoln okoli nevarnosti ali izberi kvadrant. Kardinalna oznaka stoji v kvadrantu varne vode, mimo nje pa greš na strani, po kateri se imenuje.",
+	"quadrantGroup": "Kvadrant",
+	"markSummary": "{color}; {topmark}.",
+	"flashNote": "Bliski so kot številke na uri: vzhod 3, jug 6 in en dolg, zahod 9, sever pa sveti brez prekinitve.",
+	"chartLabel": "Kvadranti okoli nevarnosti. Čoln je v kvadrantu {quadrant}.",
+	"hazard": "nevarnost",
+	"quiz": {
+		"identifyPrompt": "Katera kardinalna oznaka je to?",
+		"passPrompt": "Pred premcem je {quadrant, select, N {severna (N)} E {vzhodna (E)} S {južna (S)} other {zahodna (W)}} kardinalna oznaka. Kod greš mimo?",
+		"names": {
+			"N": "severna (N)",
+			"E": "vzhodna (E)",
+			"S": "južna (S)",
+			"W": "zahodna (W)"
+		},
+		"passChoice": "{quadrant, select, N {Plujem severno od nje} E {Plujem vzhodno od nje} S {Plujem južno od nje} other {Plujem zahodno od nje}}",
+		"explanation": "{color}, vršni znak: {topmark}. Konici stožcev kažeta, kje je črna barva. {pass}"
+	},
+	"compass": {
+		"northWest": "NW",
+		"northEast": "NE",
+		"southWest": "SW",
+		"southEast": "SE"
+	}
+}

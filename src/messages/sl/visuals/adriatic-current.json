@@ -1,0 +1,28 @@
+{
+	"hiddenMapLabel": "Obris Jadrana s puščicami morskega toka.",
+	"mapLabel": "Jadran s tokom, korak {step} od {total}: {text}",
+	"stepCounter": "Korak {step} od {total}",
+	"stepOption": "{number}. {label}",
+	"stepGroup": "Odseki toka",
+	"steps": {
+		"entry": {
+			"label": "Vstop",
+			"text": "Tok vstopa v Jadran skozi Otrantska vrata, na jugu."
+		},
+		"east": {
+			"label": "Vzhodna obala",
+			"text": "Teče ob vzhodni obali (Albanija, Črna gora, Hrvaška) proti severozahodu."
+		},
+		"west": {
+			"label": "Italijanska obala",
+			"text": "Vrača se ob italijanski obali in tako zapusti Jadran."
+		},
+		"loop": {
+			"label": "Cel krog",
+			"text": "Kroži v nasprotni smeri urnega kazalca. Običajno je šibek, v kanalih in ožinah pa močnejši."
+		}
+	},
+	"croatia": "Hrvaška",
+	"italy": "Italija",
+	"otranto": "Otrantska vrata"
+}

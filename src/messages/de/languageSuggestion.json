@@ -18,5 +18,15 @@
 		"text": "Kormilo è disponibile anche in italiano.",
 		"action": "Passa all'italiano",
 		"dismiss": "No, grazie"
+	},
+	"sl": {
+		"text": "Kormilo je na voljo tudi v slovenščini.",
+		"action": "Preklopi na slovenščino",
+		"dismiss": "Ne, hvala"
+	},
+	"hu": {
+		"text": "A Kormilo magyarul is elérhető.",
+		"action": "Váltás magyarra",
+		"dismiss": "Köszönöm, nem"
 	}
 }

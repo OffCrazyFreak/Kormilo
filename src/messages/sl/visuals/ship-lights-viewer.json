@@ -1,0 +1,120 @@
+{
+	"vesselLabel": "Plovilo",
+	"towLengthLabel": "Dolžina vleke",
+	"viewpointLabel": "Od kod gledaš",
+	"orbitSlider": "Obkroži plovilo v krogu",
+	"viewLabel": "{name}{tow, select, short {, vlek do 200 m} long {, vlek daljši od 200 m} other {}}, gledano z {degrees}° od premca",
+	"views": {
+		"bow": "Spredaj",
+		"starboard": "Z desnega boka",
+		"port": "Z levega boka",
+		"stern": "Zadaj"
+	},
+	"groups": {
+		"power-driven": "Motorna plovila",
+		"sailing": "Jadrnice in vesla",
+		"special": "Ribiči, vlečniki in posebna stanja"
+	},
+	"tow": {
+		"options": {
+			"short": "Vlek do 200 m",
+			"long": "Vlek daljši od 200 m"
+		},
+		"descriptions": {
+			"short": "Vlek do 200 m (in natanko 200 m): dve jamborni luči navpično.",
+			"long": "Vlek daljši od 200 m: tri jamborne luči navpično."
+		},
+		"otherLights": "Poleg tega ima vlečnik bočni luči, krmno in rumeno vlečno luč nad krmno (isti lok 135° nazaj). Vlečeni objekt običajno nosi samo bočni in krmno luč.",
+		"mastheadsHidden": "S te strani jamborne luči ne vidiš, zato dolžine vleke ne moreš prebrati.",
+		"howMeasured": "Vlek se meri od krme vlečnika do krme zadnjega vlečenega objekta."
+	},
+	"sectorsNote": {
+		"masthead": "Jamborna luč sveti 225° naprej.",
+		"sides": "Vsaka bočna luč sveti 112,5°.",
+		"stern": "Krmna luč sveti 135° nazaj.",
+		"towing": "Rumena vlečna luč sveti 135° nazaj, kot krmna.",
+		"allRound": "Okroglo luč vidimo z vseh smeri, 360°.",
+		"together": "Bočni in krmna luč skupaj pokrivajo cel krog."
+	},
+	"nightView": {
+		"hiddenLabel": "Luči plovila ponoči",
+		"noLights": "S te strani ne vidiš nobene luči."
+	},
+	"quiz": {
+		"viewLabel": "Luči plovila, ki ga je treba prepoznati",
+		"prompt": "Ponoči vidiš te luči. Katero plovilo je to?"
+	},
+	"sectorDiagram": {
+		"label": "Sektorji luči, gledano od zgoraj. Ti si na {degrees}° od premca.",
+		"masthead": "jamborna 225°",
+		"stern": "krmna 135°",
+		"sidelight": "112,5°"
+	},
+	"towDiagram": {
+		"label": "Vlečnik in {tow, select, long {vlek daljši od 200 m} other {vlek do 200 m}}, merjeno od krme vlečnika do krme zadnjega vlečenega objekta.",
+		"tug": "Vlečnik",
+		"span": "{tow, select, long {vlek daljši od 200 m} other {vlek do 200 m}}"
+	},
+	"vessels": {
+		"power-under-7m": {
+			"name": "Motorni čoln do 7 m, počasnejši od 7 kn",
+			"note": "Dovolj je ena bela luč, vidna z vseh strani; bočni, če je mogoče."
+		},
+		"power-under-12m": {
+			"name": "Motorno plovilo do 12 m",
+			"note": "Bočni luči (pogosto v eni svetilki na premcu) in bela okrogla luč."
+		},
+		"power-12-50m": {
+			"name": "Motorno plovilo 12 do 50 m",
+			"note": "Jamborna luč, bočni luči in krmna luč."
+		},
+		"power-over-50m": {
+			"name": "Motorno plovilo 50 m in daljše",
+			"note": "Dve jamborni luči: sprednja nižja, zadnja višja. Poleg tega bočni in krmna."
+		},
+		"sailing-under-20m": {
+			"name": "Jadrnica pod jadri",
+			"note": "Bočni in krmna luč. Na jadrnici, krajši od 20 m, smejo biti v eni tribarvni svetilki na vrhu jambora."
+		},
+		"motor-sailing": {
+			"name": "Jadrnica pod jadri in motorjem",
+			"note": "Takoj ko deluje motor, je to motorno plovilo: nosi tudi jamborno luč."
+		},
+		"rowing": {
+			"name": "Čoln na vesla",
+			"note": "Ne rabi imeti stalnih luči, mora pa imeti pripravljeno svetilko z belo lučjo."
+		},
+		"trawler": {
+			"name": "Ribiško plovilo, ki ribari z vlečno mrežo",
+			"note": "Zelena nad belo okroglo. Ko pluje skozi vodo, še bočni in krmna."
+		},
+		"fishing": {
+			"name": "Ribiško plovilo, drug ribolov",
+			"note": "Rdeča nad belo okroglo. Ko pluje skozi vodo, še bočni in krmna."
+		},
+		"towing": {
+			"name": "Vlečnik",
+			"note": "Dve jamborni luči navpično (tri, če je vlek daljši od 200 m), bočni, krmna in rumena vlečna luč nad krmno."
+		},
+		"pilot": {
+			"name": "Pilotska ladja v službi",
+			"note": "Bela nad rdečo okroglo. Na poti še bočni in krmna."
+		},
+		"not-under-command": {
+			"name": "Plovilo, ki ne more manevrirati",
+			"note": "Dve rdeči okrogli luči navpično. Ko pluje skozi vodo, doda bočni in krmno."
+		},
+		"restricted": {
+			"name": "Plovilo z omejeno sposobnostjo manevriranja",
+			"note": "Rdeča, bela, rdeča okrogla navpično. Na poti še jamborna, bočni in krmna."
+		},
+		"anchored": {
+			"name": "Zasidrano plovilo (do 50 m)",
+			"note": "Ena bela okrogla luč na premcu. Daljše od 50 m ima še eno nižjo na krmi."
+		},
+		"aground": {
+			"name": "Nasedlo plovilo",
+			"note": "Luči zasidranega plovila in dve rdeči okrogli luči navpično."
+		}
+	}
+}

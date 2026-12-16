@@ -1,0 +1,347 @@
+{
+	"updatedOn": "Zadnja sprememba {date}",
+	"inShort": "Na kratko",
+	"contact": "Kontakt: <contact>contact@kormilo.eu</contact> ali <issues>GitHub</issues>",
+	"privacy": {
+		"eyebrow": "PRAVNO",
+		"title": "Pravilnik o zasebnosti",
+		"summary": {
+			"local": "Brez računa napredek ostane v tvojem brskalniku in ga ne pošiljamo nikamor.",
+			"google": "Pri prijavi z Googlom shranjujemo tvoje ime, e-pošto, profilno sliko in napredek, da jih vidiš na vsaki napravi. Račun lahko izbrišeš, kadar koli želiš.",
+			"analytics": "Obiske štejemo prek PostHoga, brez piškotkov in brez prepoznavanja, štetje pa lahko izklopiš.",
+			"errors": "Ko kaj odpove, Sentry prejme tehnični opis napake, brez tvojega imena, e-pošte in podatkov o računu, tvojega naslova IP pa ne shranjujemo.",
+			"noTracking": "Nimamo oglasov, ne prodajamo podatkov in nimamo piškotkov za sledenje."
+		},
+		"sections": {
+			"controller": {
+				"title": "Kdo je odgovoren za tvoje podatke",
+				"blocks": {
+					"intro": "Kormilo je brezplačna aplikacija za pripravo na izpit za voditelja čolna. Vodi jo ena oseba, brez podjetja, oglasov in plačil. Upravljavec osebnih podatkov je:",
+					"who": {
+						"name": "Jakov Jakovac, Zagreb, Hrvaška",
+						"email": "e-pošta: <contact>contact@kormilo.eu</contact>"
+					},
+					"dpo": "Pooblaščene osebe za varstvo podatkov nimamo, ker je zakon za tovrstno obdelavo ne zahteva."
+				}
+			},
+			"signedOut": {
+				"title": "Brez prijave: vse je v tvojem brskalniku",
+				"blocks": {
+					"intro": "Aplikacijo lahko uporabljaš brez računa. Tedaj se tvoj napredek shranjuje samo v <b>localStorage</b> tvojega brskalnika, na tvoji napravi:",
+					"list": {
+						"profile": "izbrana kategorija (A ali B), datum izpita, urad, kjer opravljaš izpit, in ali imaš vozniško dovoljenje, če to vneseš",
+						"answers": "odgovori na vprašanja, končane lekcije in označena vprašanja",
+						"exams": "poskusni izpiti, značke, dnevi učenja, oznaka, da je izpit opravljen, in zaprta obvestila"
+					},
+					"browserMemory": "V sessionStorage beležimo, ali se ti je ponudba za prijavo že prikazala, da je ne vidiš večkrat v istem obisku, ter serije vprašanj ali kartice v teku, da jih lahko nadaljuješ po vrnitvi na stran. To izgine, ko zapreš zavihek brskalnika. Dokler si v računu, brskalnik pomni tudi, kaj je že shranjeno na računu, da pošilja samo spremembe. Pomni tudi tvoje ime in naslov Googlove slike, da se tvoj avatar prikaže takoj ob naslednjem odprtju; to se izbriše, ko se odjaviš ali izbrišeš račun. Če se seja konča na drugi napravi, ostane do naslednjega obiska, zato lahko avatar za kratek čas prikaže staro ime in sliko.",
+					"notSent": "Tega napredka ne pošiljamo nikamor. Izbrišeš ga tako, da v brskalniku počistiš podatke te strani.",
+					"basis": "Brskalnik shrani samo tisto, kar aplikacija potrebuje, da deluje tako, kot zahtevaš, in da si zapomni tvoje nastavitve, nič od tega pa ne služi sledenju, zato za to ni potrebno soglasje (člen 43. odstavek 4. hrvaškega Zakona o elektroničkim komunikacijama, zakon o elektronskih komunikacijah)."
+				}
+			},
+			"signedIn": {
+				"title": "S prijavo z Googlom",
+				"blocks": {
+					"intro": "Prijava je prostovoljna in služi samo temu, da se tvoj napredek hrani in prenaša na druge naprave. Ko se prijaviš z Googlom, v našo zbirko podatkov shranimo:",
+					"list": {
+						"identity": "ime, naslov e-pošte in profilno sliko, ki nam jih pošlje Google",
+						"progress": "napredek: odgovore, lekcije, poskusne izpite, oznake, značke, dneve učenja, kategorijo, datum izpita, urad, kjer opravljaš izpit, ali imaš vozniško dovoljenje, in dan, ko je izpit označen kot opravljen",
+						"tokens": "Googlov ID tvojega računa in ključe za prijavo, ki jih izda Google (access, refresh in ID token)",
+						"session": "podatke o seji: piškotek seje, naslov IP in vrsto brskalnika, s katerega se prijavljaš",
+						"reminder": "če vklopiš dnevni opomnik: izbran čas, časovni pas in jezik ter naslov in ključe push storitve tvojega brskalnika, da ti lahko pošljemo obvestilo (naslove izbrišemo, ko opomnik izklopiš ali izbrišeš račun)"
+					},
+					"sync": "Ko se prijaviš, napredek, ki je že v brskalniku, prenesemo na račun, dokler pa si v računu, se vsaka sprememba nekaj sekund pozneje shrani tudi na račun. Tako ga vidiš na vsaki napravi, na kateri se prijaviš.",
+					"cookies": "Piškotek seje je nujen, da prijava deluje. Velja 7 dni in se podaljšuje, dokler aplikacijo uporabljaš. Ob njem je drugi piškotek s podpisano kopijo podatkov seje (ime, e-pošta, naslov slike, naslov IP, vrsta brskalnika in oznaka seje), ki velja največ 5 minut, da stran ne mora vsakič spraševati zbirke podatkov. Gesla ne shranjujemo, ker ga ni: prijava poteka samo prek Googla.",
+					"basis": "Pravna podlaga je storitev, ki jo zahtevaš, ko se prijaviš (člen 6. odstavek 1. točka (b) Splošne uredbe o varstvu podatkov, GDPR).",
+					"optional": "Prijava ni obvezna. Brez računa lahko uporabljaš vse lekcije, vadbo in poskusni izpit, samo brez shranjevanja na račun in prenosa na druge naprave."
+				}
+			},
+			"analytics": {
+				"title": "Štetje obiskov",
+				"blocks": {
+					"intro": "Da vemo, katere lekcije in vprašanja pomagajo in kje se ljudje zatakne, na kormilo.eu štejemo obiske in korake v aplikaciji prek PostHoga. To počnemo brez piškotkov in brez česar koli, shranjenega v tvojem brskalniku, in nikogar ne prepoznavamo, niti ko si v računu. Pošiljamo:",
+					"list": {
+						"pages": "katero stran odpiraš (naslov brez dela za vprašajem, razen oznak kampanje, kot so utm_source, utm_medium in utm_campaign, ki jih obdržimo, če jih povezava vsebuje), jezik strani, ime spletnega mesta, s katerega prihajaš, in ali uporabljaš nameščeno aplikacijo",
+						"device": "vrsto brskalnika, operacijskega sistema in naprave, velikost zaslona in okna ter koliko je stran premaknjena",
+						"clicks": "na kaj klikneš in kje na strani, za zemljevide klikov; klikov in besedila na mestih, kjer piše tvoje ime ali e-pošta, ne beležimo",
+						"steps": "korake pri učenju: končano lekcijo, rezultat vadbe, začetek in rezultat poskusnega izpita, začetek prijave in namestitev aplikacije, z oznako, ali uporabljaš račun (da ali ne)",
+						"speed": "kako hitro se je stran naložila",
+						"country": "tvojo državo (dve črki), ki jo Cloudflare določi iz tvojega naslova IP, ko se stran naloži; naslova IP ne shranjujemo"
+					},
+					"server": "Strežnik poleg tega šteje odprtje računov, prijave, brisanje računov in neuspešna shranjevanja napredka, brez kakršne koli povezave s tabo ali tvojim računom. Ta številka ni odvisna od stikala spodaj, ker strežnik ne vidi izbire, shranjene v brskalniku.",
+					"hash": "PostHog iz naslova IP, vrste brskalnika in dneva izračuna enosmerni povzetek, da obiske istega dne šteje kot enega obiskovalca, naslova IP pa ne shrani. Povzetek se spremeni vsak dan, zato te ne more spremljati iz dneva v dan.",
+					"where": "PostHog podatke o obiskih hrani na strežnikih v Frankfurtu (EU), največ eno leto.",
+					"basis": "Pravna podlaga je naš zakoniti interes, da vidimo, kaj v aplikaciji pomaga in kaj se zatika, da jo lahko izboljšujemo (člen 6. odstavek 1. točka (f) GDPR).",
+					"optOut": "Štetje lahko izklopiš tukaj. Izbira se shrani v tem brskalniku. Nič ne štejemo niti takrat, ko je v brskalniku vklopljen <gpc>Global Privacy Control</gpc>.",
+					"optOutSwitch": "Štetje mojih obiskov"
+				}
+			},
+			"errors": {
+				"title": "Poročila o napakah",
+				"blocks": {
+					"intro": "Ko se v aplikaciji ali na strežniku zgodi napaka, njen tehnični opis pošljemo Sentryju, da jo lahko poiščemo in popravimo. Pošiljamo:",
+					"list": {
+						"error": "vrsto in opis napake ter mesto v kodi, kjer je nastala",
+						"page": "naslov strani brez dela za vprašajem",
+						"browser": "vrsto brskalnika in operacijskega sistema",
+						"timing": "različico aplikacije in, za desetino obiskov, kako dolgo sta trajala nalaganje strani in dejanja na strežniku, tudi ko ne pride do nobene napake"
+					},
+					"notSent": "Poročila o napakah ne vsebujejo tvojega naslova IP, naslova, ki prihaja s povezavo, pa ne shranjujemo. Ne pošiljamo tvojega imena, e-pošte, piškotkov niti tistega, kar vpisuješ ali shranjuješ.",
+					"where": "Sentry poročila hrani na strežnikih v Frankfurtu (EU) 30 dni.",
+					"basis": "Pravna podlaga je naš zakoniti interes, da aplikacija deluje varno in brez napak (člen 6. odstavek 1. točka (f) GDPR)."
+				}
+			},
+			"hosting": {
+				"title": "Gostovanje in tehnični zapisi",
+				"blocks": {
+					"body": "Aplikacija deluje na Netlifyju. Kot pri vsaki spletni strani Netlify ob vsakem obisku beleži tvoj naslov IP, vrsto brskalnika, naslov strani in stran, s katere prihajaš, tudi ko nisi v računu. Zapise o prometu hrani do 30 dni, arhivske kopije do 13 mesecev; zapise o varnosti in zlorabah hrani do enega leta, arhiv do 6 let. Pravna podlaga je naš zakoniti interes, da stran deluje in je zaščitena (člen 6. odstavek 1. točka (f) GDPR).",
+					"fonts": "Pisave in slike strežemo sami, zato tvoj brskalnik ne stopa v stik z Google Fonts ali podobnimi storitvami. Edina izjema je tvoja Googlova profilna slika, dokler si v računu: tvoj brskalnik jo naloži neposredno z Googla."
+				}
+			},
+			"messages": {
+				"title": "Ko nam pišeš",
+				"blocks": {
+					"email": "Če nam pišeš na <contact>contact@kormilo.eu</contact>, sporočilo uporabimo samo za odgovor in ga hranimo, dokler je potrebno za odgovor in nadaljevanje pogovora. Pravna podlaga je naš zakoniti interes, da odgovorimo na tvoje sporočilo (člen 6. odstavek 1. točka (f) GDPR).",
+					"github": "Če odpreš issue na <issues>GitHubu</issues>, je javen in zanj veljajo GitHubova pravila zasebnosti. Vanj ne vpisuj osebnih podatkov."
+				}
+			},
+			"processors": {
+				"title": "Kdo še obdeluje podatke",
+				"blocks": {
+					"intro": "S temi ponudniki storitev sodelujemo, vsak samo za svoj namen:",
+					"list": {
+						"google": "Google (ZDA): prijava; pri prijavi je Google samostojen upravljavec, od njega pa prejmemo ime, e-pošto, sliko in ID računa",
+						"netlify": "Netlify (ZDA): gostovanje aplikacije",
+						"turso": "Turso (ZDA): zbirka podatkov za račune in napredek, na strežniku na Irskem (EU)",
+						"sentry": "Sentry (ZDA): poročila o napakah, s podatki v Frankfurtu (EU)",
+						"posthog": "PostHog (ZDA): štetje obiskov, s podatki v Frankfurtu (EU)",
+						"push": "push storitev tvojega brskalnika (Google, Apple, Mozilla ali Microsoft), samo če vklopiš opomnik: ta prenese obvestilo na tvojo napravo",
+						"cloudflare": "Cloudflare (ZDA): DNS, posredovanje e-pošte in določanje tvoje države za štetje obiskov"
+					},
+					"transfers": "Vse so to podjetja iz ZDA, zato se podatki lahko obdelujejo tudi zunaj Evropske unije. Google, Netlify, Sentry, PostHog in Cloudflare so zato vključeni v okvir EU-ZDA za varstvo podatkov (EU-U.S. Data Privacy Framework), za katerega je Evropska komisija ugotovila, da zagotavlja ustrezno raven zaščite. Turso ni na tem seznamu, vendar zbirko hrani na strežniku v EU.",
+					"noSale": "Podatkov ne prodajamo in jih ne delimo zaradi oglasov."
+				}
+			},
+			"retention": {
+				"title": "Kako dolgo hranimo podatke",
+				"blocks": {
+					"list": {
+						"browser": "podatki v brskalniku: dokler jih ne izbrišeš ali ne počistiš podatkov strani v brskalniku",
+						"account": "podatki računa: dokler imaš račun; po brisanju ostanejo samo podatki o učenju (odgovori, lekcije, poskusni izpiti, oznake, značke in dnevi učenja) brez imena, e-pošte in povezave z Googlovim računom. Varnostne kopije zbirke podatkov se hranijo do en dan.",
+						"session": "piškotek seje: 7 dni, podaljšuje se, dokler aplikacijo uporabljaš; podpisana kopija podatkov seje: 5 minut",
+						"reminder": "opomnik za učenje: dokler ne izbrišeš računa; naslovi za obvestila: dokler ne izklopiš opomnika ali ne izbrišeš računa",
+						"analytics": "podatki o obiskih: največ eno leto",
+						"errors": "poročila o napakah: 30 dni",
+						"hosting": "zapisi gostovanja (Netlify): zapisi o prometu do 30 dni, arhiv do 13 mesecev; zapisi o varnosti do enega leta, arhiv do 6 let",
+						"messages": "sporočila e-pošte: dokler so potrebna za odgovor"
+					}
+				}
+			},
+			"deletion": {
+				"title": "Brisanje računa",
+				"blocks": {
+					"intro": "Ko se prijaviš, račun izbrišeš na strani <account>Nastavitve</account> z gumbom \"Izbriši račun\". Brisanje takoj:",
+					"list": {
+						"unlinksGoogle": "odstrani povezavo z Googlom: Googlov ID tvojega računa in ključe za prijavo (access, refresh in ID token)",
+						"removesSessions": "izbriše vse seje, zato te odjavi na vseh napravah, in zahteve za potrditev, ki še čakajo",
+						"removesProfile": "izbriše kategorijo, datum izpita, urad, podatek o vozniškem dovoljenju in oznako, da je izpit opravljen",
+						"removesReminder": "izbriše opomnik za učenje in naslove za obvestila",
+						"anonymises": "ime, e-pošto in sliko zamenja z anonimnimi podatki; iz varnostne kopije zbirke podatkov bi se lahko vrnili še največ en dan, potem pa nikakor več"
+					},
+					"whatStays": "Odgovori na vprašanja, lekcije, poskusni izpiti, oznake, značke in dnevi učenja ostanejo v zbirki brez imena, e-pošte in povezave z Googlovim računom, kot statistika o tem, katera vprašanja so težka. Napredek v tem brskalniku izbrišemo samo, če to izbereš v istem koraku. Če se pozneje spet prijaviš z istim Googlovim računom, dobiš nov račun brez starih podatkov; napredek, ki je ostal v tem brskalniku, se tedaj prenese vanj.",
+					"noAccess": "Če v račun ne moreš vstopiti, brisanje zahtevaj na <contact>contact@kormilo.eu</contact>."
+				}
+			},
+			"storage": {
+				"title": "Piškotki in shranjevanje v brskalniku",
+				"blocks": {
+					"body": "Uporabljamo samo piškotke, nujne za prijavo, opisane zgoraj, kratkotrajne piškotke (do 10 minut), dokler traja prijava prek Googla, in shranjevanje v brskalniku za tvoj napredek in nastavitve. Piškotkov za sledenje in oglase nimamo, PostHog in Sentry pa v tvoj brskalnik ne shranjujeta ničesar. Če štetje obiskov izklopiš, to izbiro pomnimo v brskalniku."
+				}
+			},
+			"rights": {
+				"title": "Tvoje pravice",
+				"blocks": {
+					"intro": "Imaš pravico zahtevati:",
+					"list": {
+						"access": "vpogled v podatke, ki jih imamo o tebi, in njihovo kopijo",
+						"rectification": "popravek netočnih podatkov",
+						"erasure": "izbris podatkov (račun lahko izbrišeš tudi na strani <account>Nastavitve</account>)",
+						"restriction": "omejitev obdelave",
+						"portability": "podatke z računa v strojno berljivi obliki"
+					},
+					"objection": "<b>Pravica do ugovora:</b> obdelavi, ki temelji na našem zakonitem interesu (štetje obiskov, poročila o napakah, tehnični zapisi, sporočila), lahko ugovarjaš kadar koli. Štetje obiskov izklopiš s stikalom zgoraj, za ostalo nam piši. Štetje prijav, novih računov in izbrisanih računov na strežniku ostane vklopljeno tudi tedaj, ker strežnik ne vidi tvoje izbire, in ni povezano s tabo.",
+					"how": "Zahteve pošlji na <contact>contact@kormilo.eu</contact>. Odgovorimo brez nepotrebnega odlašanja, najpozneje v enem mesecu; v zapletenih primerih se rok lahko podaljša za dva meseca, o razlogu pa te obvestimo. Prosimo te lahko, da potrdiš, da je račun tvoj, na primer s sporočilom z e-naslova računa.",
+					"complaint": "Če meniš, da podatke obdelujemo v nasprotju s predpisi, lahko vložiš pritožbo pri hrvaški <azop>Agenciji za zaščito osebnih podatkov (AZOP)</azop>, Ulica Metela Ožegovića 16, 10000 Zagreb, ali pri nadzornem organu države, v kateri živiš."
+				}
+			},
+			"children": {
+				"title": "Otroci",
+				"blocks": {
+					"body": "Učiš se lahko brez računa v katerikoli starosti. Račun odpri, če imaš vsaj 16 let, ali z dovoljenjem staršev ali skrbnikov."
+				}
+			},
+			"decisions": {
+				"title": "Samodejno odločanje",
+				"blocks": {
+					"body": "Pripravljenost na izpit in šibke teme aplikacija izračuna iz tvojih odgovorov. To je samo pomoč pri učenju in o tebi ne sprejema nobene odločitve."
+				}
+			},
+			"changes": {
+				"title": "Spremembe",
+				"blocks": {
+					"body": "Ko spremenimo način obdelave, spremenimo ta pravilnik in datum na vrhu strani. Preden podatke začnemo uporabljati za nov namen, te bomo obvestili v aplikaciji."
+				}
+			}
+		}
+	},
+	"terms": {
+		"eyebrow": "PRAVNO",
+		"title": "Pogoji uporabe",
+		"summary": {
+			"unofficial": "Kormilo je brezplačen, neuraden pripomoček za učenje. Ni uradna aplikacija ministrstva ali pristaniške kapitanije.",
+			"estimate": "Pripravljenost in poskusni izpit sta ocena, ne jamstvo za uspešno opravljen izpit.",
+			"sea": "Na morju odločaš ti: aplikacija ne nadomešča usposabljanja, uradnih predpisov ali pomorske prakse.",
+			"officialSources": "Kadar se kaj v aplikaciji razlikuje od uradnih virov, veljajo uradni viri."
+		},
+		"sections": {
+			"provider": {
+				"title": "Kdo nudi storitev",
+				"blocks": {
+					"body": "Kormilo vodi Jakov Jakovac iz Zagreba kot osebni, nekomercialni projekt: brez podjetja, oglasov in plačil. Kontakt: <contact>contact@kormilo.eu</contact>."
+				}
+			},
+			"acceptance": {
+				"title": "Sprejem pogojev",
+				"blocks": {
+					"body": "Ti pogoji veljajo za vsako uporabo aplikacije na kormilo.eu, z računom ali brez njega. S prijavo sprejmeš te pogoje in <privacy>Pravilnik o zasebnosti</privacy>. Če se s pogoji ne strinjaš, aplikacije ne uporabljaj."
+				}
+			},
+			"about": {
+				"title": "Kaj Kormilo je in kaj ni",
+				"blocks": {
+					"body": "Kormilo je brezplačna aplikacija za pripravo na izpit za voditelja čolna kategorije A in B: kratke lekcije, vprašanja za vadbo in poskusni izpit. Uporabljaš jo z računom ali brez njega, brez plačila in brez oglasov.",
+					"unofficial": "Aplikacija ni uradni vir. Izpit opravljaš pred komisijo Ministrstva za morje, promet in infrastrukturo (Ministarstvo mora, prometa i infrastrukture) ali pristaniške kapitanije (lučka kapetanija) in samo oni odločajo, ali je opravljen.",
+					"notSubstitute": "Kormilo ne nadomešča usposabljanja pri pooblaščeni ustanovi, uradnih priročnikov ali predpisov, objavljenih v Narodnih novinah."
+				}
+			},
+			"estimate": {
+				"title": "Ocena, ne jamstvo",
+				"blocks": {
+					"body": "Pripravljenost na izpit, šibke teme in rezultat poskusnega izpita aplikacija izračuna iz tvojih odgovorov. To je <b>ocena</b>, ne jamstvo za uspešno opravljen izpit. Pravi izpit je ustni, uradnega seznama vprašanj ali predpisanega števila vprašanj pa ni, zato je naš poskusni izpit simulacija, ne uradni format."
+				}
+			},
+			"sources": {
+				"title": "Od kod je vsebina",
+				"blocks": {
+					"list": {
+						"lessons": "Lekcije in vprašanja za vadbo smo napisali sami, po hrvaškem Pravilniku o brodicama i jahtama (pravilnik o čolnih in jahtah, NN 27/05 in spremembe) ter Pravilniku o brodicama, čamcima i jahtama (pravilnik o čolnih, majhnih plovilih in jahtah, NN 13/20, 52/20).",
+						"oralCards": "Vprašanja in odgovore na karticah za ustni izpit smo napisali sami po predpisih, ki danes veljajo (Pravilnik o sigurnosti pomorske plovidbe, pravilnik o varnosti pomorske plovbe, NN 52/25).",
+						"changes": "Pristojbine, postopek prijave in predpisi se lahko spremenijo. Ob dejstvih piše, kdaj smo jih nazadnje preverili."
+					},
+					"precedence": "Če se kaj v aplikaciji razlikuje od Narodnih novin, ministrstva ali pristaniške kapitanije, <b>veljajo uradni viri</b>."
+				}
+			},
+			"sea": {
+				"title": "Varnost na morju",
+				"blocks": {
+					"body": "Kormilo je pripomoček za učenje, ne navigacijski pripomoček, zato ga ne uporabljaj za odločitve na morju. Ko pluješ, spremljaj vremensko napoved, navodila pristaniške kapitanije, pomorske karte in predpise ter ne izplutij, kadar kaj ni varno.",
+					"skipper": "Za upravljanje čolna, varnost ljudi na njem in spoštovanje predpisov odgovarja oseba, ki čoln upravlja, ne aplikacija."
+				}
+			},
+			"yours": {
+				"title": "Tvoja odgovornost",
+				"blocks": {
+					"list": {
+						"decisions": "Odločitve, ki jih sprejmeš na podlagi vsebine aplikacije, na izpitu in na morju, so tvoja odgovornost.",
+						"check": "Pred izpitom preveri pravila, pristojbine in postopek pri pristaniški kapitaniji ali ministrstvu.",
+						"device": "Pazi na svojo napravo in Googlov račun: kdor ima dostop do njiju, ima dostop tudi do tvojega napredka v Kormilu.",
+						"browser": "Napredek brez računa obstaja samo v tvojem brskalniku. Če počistiš podatke brskalnika ali zamenjaš napravo, izgine."
+					}
+				}
+			},
+			"account": {
+				"title": "Račun",
+				"blocks": {
+					"list": {
+						"optional": "Račun ni obvezen in ga odpreš s prijavo z Googlom.",
+						"delete": "Račun lahko izbrišeš, kadar koli želiš, na strani <account>Nastavitve</account>.",
+						"suspend": "Račun lahko zaklenemo ali izbrišemo, če se uporablja za zlorabo ali napade na aplikacijo. Kadar je mogoče, ti pred tem pišemo na e-naslov računa."
+					}
+				}
+			},
+			"availability": {
+				"title": "Razpoložljivost in spremembe aplikacije",
+				"blocks": {
+					"list": {
+						"asIs": "Aplikacija je brezplačna in jo ponujamo takšno, kakršna je, brez obljube, da bo vedno delovala, bila brez napak ali na voljo.",
+						"change": "Lekcije, vprašanja in funkcije lahko spreminjamo, dodajamo ali ukinjamo, na primer ko se spremenijo predpisi.",
+						"end": "Aplikacijo lahko tudi ugasnemo. Če se to zgodi, bomo to na strani napovedali vsaj 30 dni vnaprej, kadar koli bo to mogoče, račune in podatke na strežniku pa tedaj izbrišemo."
+					}
+				}
+			},
+			"use": {
+				"title": "Dovoljena uporaba",
+				"blocks": {
+					"list": {
+						"ownStudy": "Vsebino uporabljaj za lastno učenje.",
+						"noAbuse": "Ne poskušaj motiti delovanja aplikacije, zaobiti njene zaščite ali dostopati do tujih podatkov.",
+						"noScraping": "Vsebine ne prenašaj samodejno v velikih količinah in je ne objavljaj drugje brez našega dovoljenja."
+					}
+				}
+			},
+			"rights": {
+				"title": "Avtorske pravice",
+				"blocks": {
+					"content": "Lekcije, vprašanja, kartice in risbe smo napisali in narisali sami in so naše avtorsko delo. Uporabljaš jih lahko za osebno, nekomercialno učenje.",
+					"code": "Izvorna koda je javna z licenco <license>PolyForm Noncommercial 1.0.0</license>: lahko jo bereš in uporabljaš v nekomercialne namene, v skladu s pogoji licence.",
+					"regulations": "Predpisi, ki jih navajamo, so uradna besedila; naša je samo njihova razlaga."
+				}
+			},
+			"liability": {
+				"title": "Omejitev odgovornosti",
+				"blocks": {
+					"intro": "V največji meri, ki jo zakon dopušča, ne odgovarjamo za škodo, nastalo zaradi navadne malomarnosti, zlasti pa ne za škodo zaradi:",
+					"list": {
+						"content": "netočne, nepopolne ali zastarele vsebine",
+						"exam": "izida izpita ali odločitev, sprejetih na podlagi ocene pripravljenosti",
+						"sea": "dogodkov na morju, plovbe ali upravljanja čolna",
+						"outage": "izpada, počasnega delovanja ali nedostopnosti aplikacije",
+						"data": "izgube napredka, shranjenega v brskalniku ali na računu"
+					},
+					"carveOut": "Nič v teh pogojih ne izključuje ali omejuje odgovornosti za škodo, povzročeno namenoma ali iz skrajne malomarnosti, za smrt ali telesno poškodbo, niti druge odgovornosti, ki je zakon ne dovoljuje izključiti. Pravice, ki ti jih dajejo obvezni predpisi o varstvu potrošnikov, ostanejo nedotaknjene.",
+					"contribution": "Če k škodi prispeva tudi tvoje ravnanje, na primer ko prezreš opozorila s te strani, se to upošteva."
+				}
+			},
+			"errors": {
+				"title": "Napake v vsebini",
+				"blocks": {
+					"body": "Trudimo se, da je vse točno, vendar so napake mogoče. Če najdeš napačen odgovor ali zastarelo pravilo, nam sporoči na <contact>contact@kormilo.eu</contact> ali na <issues>GitHubu</issues>."
+				}
+			},
+			"changes": {
+				"title": "Spremembe pogojev",
+				"blocks": {
+					"body": "Pogoje spreminjamo, ko se spremenijo predpisi ali aplikacija ali ko je treba popraviti napako. Datum zadnje spremembe je na vrhu strani. O pomembnih spremembah te bomo obvestili v aplikaciji, kadar je mogoče vsaj 14 dni, preden začnejo veljati, razen ko spremembo zahteva zakon. Če se s spremembo ne strinjaš, lahko nehaš uporabljati aplikacijo in izbrišeš račun."
+				}
+			},
+			"law": {
+				"title": "Merodajno pravo in spori",
+				"blocks": {
+					"body": "Za te pogoje velja hrvaško pravo. Če aplikacijo uporabljaš za osebne potrebe (kot potrošnik), spor proti tebi rešuje sodišče v kraju tvojega prebivališča, ti pa lahko tožiš tam ali v Zagrebu; v drugih primerih je pristojno stvarno pristojno sodišče v Zagrebu. S tem ne izgubiš zaščite, ki ti jo dajejo obvezni predpisi države, v kateri živiš."
+				}
+			},
+			"language": {
+				"title": "Jezik in veljavnost določb",
+				"blocks": {
+					"language": "Pogoje objavljamo v hrvaščini, angleščini, nemščini, italijanščini, slovenščini in madžarščini. Če se različice razlikujejo, velja hrvaška.",
+					"severability": "Če se katera določba izkaže za neveljavno, druge še naprej veljajo.",
+					"privacy": "Kako ravnamo s tvojimi podatki, piše v <privacy>Pravilniku o zasebnosti</privacy>."
+				}
+			}
+		}
+	},
+	"optOut": {
+		"on": "Vklopljeno: štejemo tvoje obiske brez piškotkov in brez prepoznavanja.",
+		"off": "Izklopljeno: iz tega brskalnika ne štejemo obiskov ali klikov.",
+		"gpc": "Izklopljeno, ker je v brskalniku vklopljen Global Privacy Control."
+	}
+}

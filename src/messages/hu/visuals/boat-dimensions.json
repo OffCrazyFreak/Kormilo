@@ -1,0 +1,28 @@
+{
+	"hiddenDrawingLabel": "Hajó oldalról és felülről, nyilakkal a méretekhez",
+	"drawingLabel": "Hajó oldalról és felülről: hosszúság, szélesség, magasság és merülés",
+	"dimensionGroup": "A hajó mérete",
+	"dimensions": {
+		"duljina": {
+			"name": "Hosszúság",
+			"meaning": "A hajótest legelső pontjától a leghátsó pontjáig, a kormánylapát, az orrcsaprúd és a tatplatformok nélkül."
+		},
+		"sirina": {
+			"name": "Szélesség",
+			"meaning": "Az oldalak közötti legnagyobb távolság."
+		},
+		"visina": {
+			"name": "Magasság",
+			"meaning": "A gerinctől a fedélzetig vagy az oldal széléig."
+		},
+		"gaz": {
+			"name": "Merülés",
+			"meaning": "A gerinctől a vízvonalig (gaz): milyen mélyen ül a hajó a vízben."
+		}
+	},
+	"overviewTitle": "A hajó négy mérete",
+	"overviewHint": "Koppints egy méretre, hogy megnézd, mit mér pontosan.",
+	"drawingNote": "A rajz sematikus, hogy lásd, hol mérik az egyes méreteket.",
+	"waterline": "vízvonal",
+	"keel": "gerinc"
+}

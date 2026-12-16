@@ -1,0 +1,32 @@
+{
+	"sourceLabel": "Od kod prihaja val",
+	"play": "Zaženi valove",
+	"pause": "Ustavi valove",
+	"hiddenLabel": "Čoln od zgoraj in valovi, ki prihajajo z vrha slike",
+	"sceneLabel": "{name}: čoln od zgoraj, valovi prihajajo z vrha slike",
+	"cases": {
+		"bow": {
+			"name": "Val v premec",
+			"title": "Premec proti valu, pod majhnim kotom",
+			"text": "Val in veter sprejmi v premec, približno do 30 stopinj levo ali desno od premca. Hitrost prilagodi tako, da premec ne udarja silovito v vsak val."
+		},
+		"beam": {
+			"name": "Val v bok",
+			"title": "Val v bok je najnevarnejši",
+			"text": "Bočni val najlažje nagne in prevrne majhen čoln."
+		},
+		"stern": {
+			"name": "Val v krmo",
+			"title": "Val prihaja v krmo",
+			"text": "Pazi, da te ne zasuka bočno na val."
+		}
+	},
+	"verdicts": {
+		"good": "Tako sprejmi val",
+		"bad": "Izogibaj se"
+	},
+	"scene": {
+		"wedge": "približno do 30° na vsako stran",
+		"wave": "val"
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"hiddenJetLabel": "Lángok a fedélzeten és egy tűzoltó készülék",
+	"hiddenPlanLabel": "Hajó felülről, tűzzel a tatnál, emberekkel és a szél irányával",
+	"viewGroup": "Nézet",
+	"views": {
+		"wind": "Fordítsd a hajót",
+		"jet": "Hová célozz"
+	},
+	"planLabel": "Hajó felülről, az orr {turn, plural, one {# fokos} other {# fokos}} szögben. {smoky, select, yes {A füst az emberek felé fúj.} other {A szél elviszi a füstöt az emberektől.}}",
+	"turnLabel": "Fordítsd a hajót",
+	"smoky": "A szél füstöt és lángokat fúj az emberek felé.",
+	"clear": "A szél elviszi a füstöt és a lángokat az emberektől.",
+	"sternNote": "A tűz a tatnál van. Ha az orrnál ég, a tatot fordítsd a szél felé.",
+	"jetLabels": {
+		"base": "A tűzoltó sugara a lángok tövére megy",
+		"top": "A tűzoltó sugara a lángok tetejére megy"
+	},
+	"aimGroup": "Hová célozod a sugarat",
+	"aims": {
+		"base": "A tövére",
+		"top": "A tetejére"
+	},
+	"verdicts": {
+		"base": "A sugarat a lángok tövére célozd.",
+		"top": "Nem a lángok tetejére."
+	},
+	"wind": "a szél lefelé fúj"
+}

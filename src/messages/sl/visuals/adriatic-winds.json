@@ -1,0 +1,81 @@
+{
+	"map": {
+		"label": "Roža vetrov na Jadranu",
+		"labelWithWinds": "Roža vetrov na Jadranu: {winds}",
+		"croatia": "Hrvaška",
+		"italy": "Italija"
+	},
+	"pickerLabel": "Veter",
+	"quiz": {
+		"prompt": "Kateri veter piha iz smeri {direction}?",
+		"explanation": "{name} piha {from}."
+	},
+	"card": {
+		"blows": "Piha {from}.",
+		"blowsAlsoCalled": "Piha {from}; imenujejo ga tudi {alsoCalled}.",
+		"showSigns": "Pokaži znake, da prihaja",
+		"signsTitle": "Znaki, da prihaja"
+	},
+	"names": {
+		"tramontana": "Tramontana",
+		"bura": "Bura",
+		"levanat": "Levanat",
+		"jugo": "Jugo",
+		"ostro": "Oštro",
+		"lebic": "Lebić",
+		"ponente": "Ponente",
+		"maestral": "Maestral"
+	},
+	"from": {
+		"tramontana": "s severa",
+		"bura": "s severovzhoda, s kopnega",
+		"levanat": "z vzhoda",
+		"jugo": "z jugovzhoda, z morja",
+		"ostro": "z juga",
+		"lebic": "z jugozahoda, z odprtega morja",
+		"ponente": "z zahoda",
+		"maestral": "s severozahoda, z morja"
+	},
+	"alsoCalled": {
+		"levanat": "levant",
+		"jugo": "šilok, široko",
+		"lebic": "garbin",
+		"ponente": "pulenat"
+	},
+	"character": {
+		"tramontana": "Hladen veter s severa, podoben buri.",
+		"bura": "Hladen, suh veter, ki se z gora spušča na morje v močnih sunkih (refulih). Pride nenadoma in lahko hitro postane orkanski. Najnevarnejši veter na Jadranu.",
+		"levanat": "Vzhodnik. Pogosto ima značilnosti bure; ob ciklonu lahko prinese dež, včasih pa je topel veter lepega vremena.",
+		"jugo": "Topel in vlažen veter z morja. Krepi se postopoma, piha enakomerno vzdolž Jadrana, dviga velike in dolge valove ter prinaša oblake in dež.",
+		"ostro": "Topel in vlažen veter z juga, podoben jugu.",
+		"lebic": "Veter z odprtega morja, pogosto kratek in po jugu. Nemirna so pristanišča in zalivi, odprti proti jugozahodu.",
+		"ponente": "Redek zahodni veter pri nas. Pride hitro, traja kratko in je lahko nevaren.",
+		"maestral": "Prijeten poletni dnevni veter. Začne se dopoldne, najmočnejši je zgodaj popoldne in proti sončnemu zahodu oslabi. Redni maestral je znak stabilnega lepega vremena."
+	},
+	"signs": {
+		"cloudCap": "bela kapa oblakov na obalnih gorah",
+		"dryAir": "zrak je suh in prozoren",
+		"pressureRises": "tlak narašča",
+		"seaFalls": "gladina morja pada",
+		"pressureFalls": "tlak pada",
+		"haze": "meglica na jugovzhodu",
+		"moreClouds": "vse več oblakov in vlage v zraku",
+		"seaRises": "gladina morja narašča"
+	},
+	"advice": {
+		"bura": "Takoj ko opaziš znake bure, odpluj v najbližje varno pristanišče ali zaliv.",
+		"jugo": "Imaš več časa kot pri buri, vendar valovi rastejo več ur. Ne čakaj na zadnji trenutek.",
+		"maestral": "V ozkih kanalih, na primer Hvarskem in Pelješkem, je lahko precej močan."
+	},
+	"day": {
+		"title": "Maestral skozi poletni dan",
+		"hour": "Ura",
+		"periods": {
+			"night": "Noč in zgodnje jutro: šibek burin piha s kopnega proti morju.",
+			"morning": "Jutro: tišina, morje se umirja. Maestral še ne piha.",
+			"rising": "Dopoldne: maestral se začne in krepi.",
+			"peak": "Zgodaj popoldne: maestral je najmočnejši.",
+			"fading": "Pozno popoldne: maestral slabi in preneha pred sončnim zahodom."
+		}
+	}
+}

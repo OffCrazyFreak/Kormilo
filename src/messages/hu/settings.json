@@ -1,0 +1,57 @@
+{
+	"title": "Beállítások",
+	"lede": "Megjelenés, nyelv és alkalmazás ezen az eszközön.",
+	"tabs": {
+		"label": "Preferenciák és beállítások"
+	},
+	"preference": {
+		"title": "Preferenciák",
+		"lede": "Mit tanulsz, és mikor vizsgázol."
+	},
+	"preparation": {
+		"title": "Felkészülés",
+		"syncedHint": "A fiókoddal szinkronizálódik",
+		"localHint": "Ebben a böngészőben van mentve",
+		"examDateHint": "Megszámoljuk a napokat, és a vizsgáig tervezünk."
+	},
+	"category": {
+		"choose": "Válassz"
+	},
+	"appearance": {
+		"title": "Megjelenés",
+		"hint": "Csak ezen az eszközön",
+		"theme": "Téma"
+	},
+	"notifications": {
+		"title": "Értesítések",
+		"locked": "Fiók kell ahhoz, hogy az értesítés akkor is megérkezzen, amikor az alkalmazás be van zárva."
+	},
+	"app": {
+		"title": "Alkalmazás",
+		"install": {
+			"title": "Az alkalmazás telepítése",
+			"description": "iPhone-on az emlékeztetők csak akkor működnek, ha a Kormilo a kezdőképernyődön van.",
+			"how": "Hogyan",
+			"now": "Telepítés"
+		},
+		"support": {
+			"description": "Kérdésed, hibát találtál vagy ötleted van? Írj nekünk.",
+			"action": "Írj nekünk"
+		}
+	},
+	"data": {
+		"title": "Adatok",
+		"clear": {
+			"title": "A haladás törlése erről az eszközről",
+			"description": "Törli az ebben a böngészőben mentett haladást. A téma és a nyelv megmarad.",
+			"trigger": "Törlés",
+			"dialog": {
+				"title": "Törlöd a haladásod?",
+				"description": "Töröljük az ebben a böngészőben mentett összes választ, leckét, próbavizsgát, a kategóriádat és a vizsga időpontját. Ez nem vonható vissza.",
+				"cancel": "Mégse",
+				"confirm": "Haladás törlése",
+				"done": "A haladás törölve."
+			}
+		}
+	}
+}

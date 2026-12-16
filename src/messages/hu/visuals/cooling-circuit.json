@@ -1,0 +1,31 @@
+{
+	"modeLabel": "A hűtés típusa",
+	"play": "A vízáramlás indítása",
+	"pause": "A vízáramlás leállítása",
+	"hiddenLabel": "Ábra a motorhűtésről a hajótestben, csövekkel és áramlásnyilakkal",
+	"sceneLabel": "{title}: {description}",
+	"modes": {
+		"direct": {
+			"label": "Közvetlen",
+			"title": "Közvetlen vízhűtés",
+			"description": "A tengervíz átfolyik a motoron, és kifolyik. Olcsóbb és gyakoribb."
+		},
+		"indirect": {
+			"label": "Közvetett",
+			"title": "Közvetett vízhűtés",
+			"description": "Édesvíz kering a motoron, a tengervíz pedig a hőcserélőben hűti. A motort védi a sótól."
+		}
+	},
+	"valveNote": "A tengervíz a hajótesten lévő tengervízszelepen át jut be. Nyisd ki a motor indítása előtt, és jó ötlet bezárni a motor leállítása után.",
+	"scene": {
+		"engine": "Motor",
+		"exchanger": "Hőcserélő",
+		"valveFirstLine": "Tengervíz",
+		"valveSecondLine": "szelep",
+		"outlet": "Kifolyó"
+	},
+	"legend": {
+		"sea": "Tengervíz",
+		"fresh": "Édesvíz"
+	}
+}

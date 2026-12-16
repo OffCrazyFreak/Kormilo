@@ -1,0 +1,59 @@
+{
+	"title": "Tanulás",
+	"done": "Kész",
+	"minutes": "{minutes} perc",
+	"overview": {
+		"intro": "{level} kategória: {areaCount} témakör és {lessonCount, plural, one {# rövid lecke} other {# rövid lecke}}. Haladj sorban, vagy nyisd meg azt a témát, amelyik érdekel.",
+		"chapters": "FEJEZETEK"
+	},
+	"areaPage": {
+		"lessons": "Leckék",
+		"bOnlyLessons": "{count, plural, one {# további lecke} other {# további lecke}} csak a B kategóriához"
+	},
+	"progressMeter": "{done} / {total, plural, one {# lecke} other {# lecke}}",
+	"lessonRow": {
+		"inProgress": "Folyamatban"
+	},
+	"cheatSheet": {
+		"title": "Gyors átismétlés",
+		"description": "Az egyes leckék legfontosabb pontjai, a vizsga előtti átnézéshez."
+	},
+	"exemptNote": "Van jogosítványod, ezért az elsősegély nem része a vizsgádnak. Ezt a leckét átugorhatod, és nyitva marad, ha el szeretnéd olvasni.",
+	"recurring": {
+		"short": "Gyakran kérdezik",
+		"long": "A vizsgán gyakran előfordul",
+		"areaCount": "{count} gyakori",
+		"areaCountLabel": "{count, plural, one {# lecke} other {# lecke}}, amely gyakran előfordul a vizsgán"
+	},
+	"blocks": {
+		"forCategoryB": "B KATEGÓRIÁHOZ",
+		"remember": "Jegyezd meg",
+		"warning": "Vigyázat",
+		"example": "Példa",
+		"sourceNote": "Megjegyzés",
+		"table": "Táblázat",
+		"visual": "Interaktív nézet",
+		"check": "Ellenőrző kérdés"
+	},
+	"check": {
+		"heading": "ELLENŐRIZD MAGAD",
+		"again": "Válaszolj újra",
+		"submit": "Ellenőrzés"
+	},
+	"reader": {
+		"categoryB": "B kategória",
+		"bLessonNote": "Ez a lecke a B kategóriához tartozik. Az A vizsgán nincs rá szükséged, de nyugodtan olvasd el.",
+		"readingProgress": "Elolvasva"
+	},
+	"endCard": {
+		"label": "A lecke vége",
+		"heading": "A LECKE VÉGE",
+		"nextLesson": "Következő lecke, {minutes} perc",
+		"areaDone": "Témakör kész",
+		"areaDoneNamed": "Témakör kész: {area}",
+		"backToLearn": "Vissza a tanuláshoz",
+		"practiceTopic": "Gyakorold ezt a témát",
+		"areaCheatSheet": "A témakör gyors átismétlése",
+		"markUnread": "Megjelölés olvasatlanként"
+	}
+}

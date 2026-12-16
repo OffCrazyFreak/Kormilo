@@ -1,0 +1,49 @@
+{
+	"askHeading": "A hátul haladó hajó kéri",
+	"askLabel": "A hátul haladó hajó jelzése",
+	"replyHeading": "Az elöl haladó hajó válaszol",
+	"replyLabel": "Az elöl haladó hajó válasza",
+	"astern": "Hátul",
+	"ahead": "Elöl",
+	"marksNote": "A vonás hosszú hang (4 és 6 másodperc között), a pont rövid hang (kb. 1 másodperc).",
+	"silence": "csend",
+	"marks": {
+		"long": "hosszú",
+		"short": "rövid"
+	},
+	"ask": {
+		"starboard": {
+			"button": "2 hosszú és 1 rövid",
+			"meaning": "A jobb oldaladon (desni bok) akarlak megelőzni."
+		},
+		"port": {
+			"button": "2 hosszú és 2 rövid",
+			"meaning": "A bal oldaladon (lijevi bok) akarlak megelőzni."
+		}
+	},
+	"replies": {
+		"agree": {
+			"button": "Beleegyezik",
+			"meaning": "Egyetértek."
+		},
+		"refuse": {
+			"button": "Nincs válasz",
+			"meaning": "Nincs válasz, vagy legalább 5 rövid hang: egyetértés nélkül nem előzöl."
+		}
+	},
+	"scene": {
+		"hiddenLabel": "Keskeny csatorna: két hajó halad a kép teteje felé, egyik a másik mögött.",
+		"overtakingLabel": "A hátul haladó hajó az elöl haladó hajót a {side, select, starboard {jobb} other {bal}} oldalán előzi meg.",
+		"holdingLabel": "A hátul haladó hajó az elöl haladó mögött marad, mert nincs megegyezés az előzésről a {side, select, starboard {jobb} other {bal}} oldalán.",
+		"ahead": "Elöl haladó hajó",
+		"astern": "Hátul haladó hajó",
+		"starboardSide": {
+			"first": "a te",
+			"second": "jobb oldalad"
+		},
+		"portSide": {
+			"first": "a te",
+			"second": "bal oldalad"
+		}
+	}
+}

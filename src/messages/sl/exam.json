@@ -1,0 +1,190 @@
+{
+	"shared": {
+		"loading": "Nalagam poskusni izpit"
+	},
+	"start": {
+		"title": "Poskusni izpit",
+		"historyLink": "Zgodovina izpitov",
+		"startButton": "Začni izpit",
+		"startNewButton": "Začni nov izpit",
+		"category": {
+			"heading": "Kategorija",
+			"title": "Kategorija {level}",
+			"learning": "Za to kategorijo se učiš.",
+			"detailA": "Samo osnove plovbe.",
+			"detailB": "Vseh pet predmetov."
+		},
+		"timer": {
+			"heading": "Čas",
+			"titles": {
+				"standard": "Standardno",
+				"extended": "Podaljšano",
+				"none": "Brez časa"
+			},
+			"noneDetail": "Rešuj v svojem tempu, ura ne teče.",
+			"standardDetail": "{minutes, plural, one {# minuta} two {# minuti} few {# minute} other {# minut}}, kot v naši simulaciji.",
+			"extendedDetail": "{minutes, plural, one {# minuta} two {# minuti} few {# minute} other {# minut}}, dvojni čas."
+		},
+		"rules": {
+			"heading": "Pravila",
+			"questionsA": "{count, plural, one {# vprašanje} two {# vprašanji} few {# vprašanja} other {# vprašanj}} iz osnov plovbe.",
+			"time": "{minutes, plural, one {# minuta} two {# minuti} few {# minute} other {# minut}}, če ne izbereš drugače.",
+			"passA": "Opraviš z {percent} % pravilnih, to je {needed} od {total}.",
+			"questionsB": "{total, plural, one {# vprašanje} two {# vprašanji} few {# vprašanja} other {# vprašanj}}, {perSubject} iz vsakega od {subjects} predmetov, predmet za predmetom.",
+			"passB": "Predmet opraviš z {needed} od {total} pravilnih, izpit pa samo, če opraviš vse predmete.",
+			"firstAidExempt": "Imaš vozniško dovoljenje, zato prve pomoči ne sprašujemo, tako kot tudi ne na pravem izpitu.",
+			"navigation": "Vrneš se lahko k vsakemu vprašanju, ga označiš za pozneje in izpit oddaš pred koncem.",
+			"simulationNote": "Pravi izpit je ustni, pred tričlansko komisijo, vsak predmet pa se ocenjuje posebej. Uradnega seznama ali števila vprašanj ni, zato je to naša simulacija."
+		},
+		"practiceHint": {
+			"recommended": "Priporočeno, ko natančnost pri vadbi preseže {percent} %.",
+			"reached": "Tvoja je {percent} %, lahko začneš.",
+			"current": "Zdaj je {percent} %."
+		},
+		"resume": {
+			"eyebrow": "IZPIT POTEKA · KATEGORIJA {level}",
+			"timeUpTitle": "Čas je potekel",
+			"waitingTitle": "Izpit te čaka",
+			"answered": "Odgovorjeno {answered} od {total}",
+			"timeLeft": "Še {time}",
+			"viewResult": "Poglej rezultat",
+			"continue": "Nadaljuj izpit",
+			"timeUpNote": "Če začneš znova, se ta izpit odda in ostane v zgodovini.",
+			"discardNote": "Če začneš znova, se ta izpit izbriše."
+		},
+		"newExamDialog": {
+			"title": "Začeti nov izpit?",
+			"description": "Imaš izpit v teku, odgovorjeno je {answered} od {total}. Če začneš znova, se ta izpit izbriše.",
+			"keep": "Obdrži stari izpit",
+			"confirm": "Začni novega"
+		}
+	},
+	"runner": {
+		"backToStart": "Na poskusni izpit",
+		"missing": {
+			"title": "Tega izpita ni",
+			"description": "Izpit, ki še poteka, se shrani samo v tem brskalniku. Morda je bil začet na drugi napravi ali pa ga je nadomestil nov izpit."
+		},
+		"outdated": {
+			"title": "Tega izpita ni več mogoče nadaljevati",
+			"description": "Vmes smo spremenili vprašanja, zato ta izpit ni več popoln. Opusti ga in začni novega.",
+			"discard": "Opusti"
+		},
+		"topBar": {
+			"exit": "Izstopi iz izpita, odgovori ostanejo shranjeni",
+			"flag": "Označi vprašanje za pozneje"
+		},
+		"clock": {
+			"noLimit": "Brez časa",
+			"label": "Preostali čas",
+			"minutesLeft": "{count, plural, =1 {Še ena minuta.} one {Še # minuta.} two {Še # minuti.} few {Še # minute.} other {Še # minut.}}"
+		},
+		"subjectHeader": {
+			"position": "PREDMET {number} OD {count}",
+			"single": "ENOTEN PREDMET",
+			"question": "Vprašanje {number} od {count}"
+		},
+		"actionBar": {
+			"previous": "Prejšnje",
+			"gridLabel": "Pregled vseh vprašanj",
+			"grid": "Pregled",
+			"submit": "Oddaj",
+			"next": "Naslednje"
+		},
+		"grid": {
+			"title": "Pregled",
+			"description": "Tapni številko, da odpreš vprašanje.",
+			"answered": "Odgovorjeno",
+			"unanswered": "Brez odgovora",
+			"flagged": "Označeno",
+			"cellLabel": "Vprašanje {number}, {answered, select, yes {odgovorjeno} other {brez odgovora}}{flagged, select, yes {, označeno} other {}}",
+			"submit": "Oddaj izpit"
+		},
+		"submitDialog": {
+			"title": "Oddati izpit?",
+			"answered": "Odgovorjeno je {answered} od {total}.",
+			"unanswered": "{unanswered, plural, one {# vprašanje je} two {# vprašanji sta} few {# vprašanja so} other {# vprašanj je}} brez odgovora. Vprašanje brez odgovora se šteje kot napačno.",
+			"flagged": "{flagged, plural, one {# vprašanje je označeno} two {# vprašanji sta označeni} few {# vprašanja so označena} other {# vprašanj je označenih}}.",
+			"unansweredAndFlagged": "{unanswered, plural, one {# vprašanje je} two {# vprašanji sta} few {# vprašanja so} other {# vprašanj je}} brez odgovora, {flagged, plural, one {# vprašanje je označeno} two {# vprašanji sta označeni} few {# vprašanja so označena} other {# vprašanj je označenih}}. Vprašanje brez odgovora se šteje kot napačno.",
+			"final": "Po oddaji odgovorov ni več mogoče spreminjati.",
+			"cancel": "Nadaljuj izpit",
+			"confirm": "Oddaj izpit"
+		}
+	},
+	"result": {
+		"running": {
+			"title": "Ta izpit še poteka",
+			"description": "Rezultat dobiš, ko oddaš izpit.",
+			"continue": "Nadaljuj izpit"
+		},
+		"missing": {
+			"title": "Tega rezultata ni",
+			"descriptionSignedIn": "Rezultat z druge naprave prispe, ko se napredek uskladi z računom.",
+			"descriptionSignedOut": "Rezultati se shranjujejo samo v tem brskalniku.",
+			"back": "Na poskusni izpit"
+		},
+		"actions": {
+			"reviewMistakes": "Preglej napake",
+			"reviewAll": "Preglej vprašanja",
+			"practice": "Pojdi na vadbo",
+			"newExam": "Nov izpit",
+			"history": "Zgodovina izpitov"
+		},
+		"subjects": {
+			"heading": "Po predmetih",
+			"allPassed": "Vsi izpolnjeni",
+			"failedCount": "Ni izpolnjeno: {failed} od {total}",
+			"requirementA": "Potrebno {percent} %",
+			"requirementB": "Potrebno {needed} od {total}",
+			"passed": "Izpolnjeno",
+			"failed": "Ni izpolnjeno"
+		},
+		"simulationNote": "Pravi izpit je ustni, pred tričlansko komisijo, vsak predmet pa se ocenjuje posebej. Uradnega seznama ali števila vprašanj ni, zato je to naša simulacija.",
+		"verdict": {
+			"eyebrow": "ZAPISNIK POSKUSNEGA IZPITA · KATEGORIJA {level}",
+			"date": "{date} ob {time}",
+			"dateWithDuration": "{date} ob {time}, trajalo {minutes} min",
+			"passed": "OPRAVLJENO",
+			"failed": "NI OPRAVLJENO",
+			"correctAnswers": "pravilnih odgovorov",
+			"passedA": "Poskusni izpit je opravljen. Simulacijo ponovi še nekajkrat pred pravim izpitom.",
+			"passedB": "Vsi predmeti so izpolnjeni. Simulacijo ponovi še nekajkrat pred pravim izpitom.",
+			"failedA": "Za uspeh je potrebnih {percent} % pravilnih. Poglej napake in vadi.",
+			"failedB": "Za uspeh je treba izpolniti vsak predmet. Poglej, kateri so te zadržali.",
+			"timeUp": "Čas je potekel."
+		},
+		"review": {
+			"back": "Rezultat",
+			"title": "Pregled izpita",
+			"tabsLabel": "Kaj prikazati",
+			"mistakesTab": "Napake ({count})",
+			"allTab": "Vsa vprašanja ({count})",
+			"noMistakes": "Napak ni. Vsako vprašanje je pravilno.",
+			"questionNumber": "VPRAŠANJE {number}",
+			"status": {
+				"correct": "Pravilno",
+				"wrong": "Napačno",
+				"empty": "Brez odgovora"
+			}
+		}
+	},
+	"history": {
+		"back": "Poskusni izpit",
+		"title": "Zgodovina izpitov",
+		"empty": "Oddanega poskusnega izpita še ni. Ko ga oddaš, tukaj vidiš datum, rezultat po predmetih in kako napreduješ.",
+		"firstExam": "Reši prvi izpit",
+		"passedCount": "Opravljeno {passed} od {total}.",
+		"savedAccount": "Shranjeno tudi na tvoj račun.",
+		"savedBrowser": "Shranjeno samo v tem brskalniku.",
+		"passed": "Opravljeno",
+		"failed": "Ni opravljeno",
+		"subjectsLabel": "Po predmetih",
+		"subjectStatus": "{subject}, {passed, select, yes {izpolnjeno} other {ni izpolnjeno}}:",
+		"trend": {
+			"heading": "Gibanje",
+			"range": "{count, plural, one {Zadnji izpit} two {Zadnja {count} izpita, starejši levo} few {Zadnji {count} izpiti, starejši levo} other {Zadnjih {count} izpitov, starejši levo}}",
+			"percent": "{value} %",
+			"summary": "Natančnost od starejšega k novejšemu: {values}."
+		}
+	}
+}

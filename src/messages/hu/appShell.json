@@ -1,0 +1,44 @@
+{
+	"nav": {
+		"home": "Kezdőlap",
+		"learn": "Tanulás",
+		"practice": "Gyakorlás",
+		"exam": "Vizsga",
+		"progress": "Haladás"
+	},
+	"learnLinks": {
+		"glossary": "Szószedet"
+	},
+	"practiceLinks": {
+		"byArea": "Témakörönként",
+		"mixed": "Vegyesen",
+		"dueToday": "Ma esedékes ismétlés",
+		"wrongAnswers": "Hibás válaszok",
+		"weakAreas": "Gyenge témakörök",
+		"bookmarked": "Megjelölt kérdések",
+		"oralExam": "Szóbeli vizsga"
+	},
+	"accountMenu": {
+		"signOut": "Kijelentkezés",
+		"triggerLabel": "Fiók: {name}"
+	},
+	"notFound": {
+		"title": "Ez az oldal nem létezik",
+		"description": "Lehet, hogy a leckét áthelyeztük, vagy elírtad a címet. Az összes lecke egy helyen van.",
+		"lessonsLink": "Irány a leckék"
+	},
+	"categoryName": "{level} kategória",
+	"levelForm": {
+		"category": "Kategória"
+	},
+	"sidebar": {
+		"openSection": "Megnyitás: {label}",
+		"closeSection": "Bezárás: {label}"
+	},
+	"theme": {
+		"title": "Megjelenés",
+		"light": "Világos",
+		"auto": "Rendszer",
+		"dark": "Sötét"
+	}
+}

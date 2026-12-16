@@ -1,0 +1,67 @@
+{
+	"shapes": {
+		"ball": "krogla",
+		"cone-up": "stožec s konico navzgor",
+		"cone-down": "stožec s konico navzdol",
+		"diamond": "dvojni stožec, spojen z osnovama",
+		"hourglass": "dvojni stožec, spojen s konicama",
+		"cylinder": "valj"
+	},
+	"states": {
+		"anchored": {
+			"name": "Zasidrano plovilo",
+			"note": "Ena črna krogla v premčnem delu, kjer se najbolje vidi."
+		},
+		"not-under-command": {
+			"name": "Plovilo, ki ne more manevrirati",
+			"note": "Dve krogli navpično, kot dve rdeči luči ponoči."
+		},
+		"aground": {
+			"name": "Nasedlo plovilo",
+			"note": "Tri krogle navpično."
+		},
+		"restricted-manoeuvrability": {
+			"name": "Plovilo z omejeno sposobnostjo manevriranja",
+			"note": "Krogla, dvojni stožec, spojen z osnovama, krogla. Ponoči rdeča, bela, rdeča."
+		},
+		"constrained-by-draught": {
+			"name": "Plovilo, omejeno z ugrezom",
+			"note": "En valj."
+		},
+		"fishing": {
+			"name": "Ribiško plovilo pri ribolovu",
+			"note": "Dva stožca, spojena s konicama."
+		},
+		"motor-sailing": {
+			"name": "Jadrnica pod jadri in motorjem",
+			"note": "Stožec s konico navzdol, na premcu. Po pravilih je to motorno plovilo."
+		},
+		"towing": {
+			"name": "Vlečnik, vlek daljši od 200 m",
+			"note": "Dvojni stožec, spojen z osnovama, na vlečniku in na vlečenem objektu."
+		}
+	},
+	"hiddenMastLabel": "Dnevni znak na jamboru",
+	"quizMastLabel": "Dnevni znak: {shapes}",
+	"stateMastLabel": "{name}: {shapes}",
+	"quizPrompt": "Kaj sporoča plovilo s tem dnevnim znakom?",
+	"stateGroup": "Stanje plovila",
+	"explanation": "Dnevni znaki so črni in se nosijo podnevi, ko luči niso vidne.",
+	"builder": {
+		"mastLabel": "Na vrvi: {shapes}",
+		"nothing": "nič",
+		"prompt": "Sestavi dnevni znak: <b>{name}</b>",
+		"add": "Dodaj: {shape}",
+		"undo": "Odstrani zadnjega",
+		"clear": "Počisti",
+		"check": "Preveri",
+		"correct": "Pravilno.",
+		"notYet": "Še ne.",
+		"hint": "Poglej vrstni red od zgoraj navzdol in število znakov.",
+		"wrong": "Ni pravilno.",
+		"wrongHint": "Odstrani zadnjega ali počisti, nato poglej vrstni red od zgoraj navzdol in število znakov.",
+		"empty": "Vrv je prazna.",
+		"emptyHint": "Dodaj znake od zgoraj navzdol.",
+		"next": "Naslednji znak"
+	}
+}

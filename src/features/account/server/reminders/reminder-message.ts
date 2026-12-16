@@ -2,7 +2,9 @@ import { type Locale, withLocale } from "@/lib/i18n/locales";
 import de from "@/messages/de/account.json";
 import en from "@/messages/en/account.json";
 import hr from "@/messages/hr/account.json";
+import hu from "@/messages/hu/account.json";
 import it from "@/messages/it/account.json";
+import sl from "@/messages/sl/account.json";
 
 export interface IReminderMessage {
 	title: string;
@@ -16,6 +18,8 @@ const TEXTS: Record<Locale, { title: string; body: string }> = {
 	en: en.reminders.push,
 	de: de.reminders.push,
 	it: it.reminders.push,
+	sl: sl.reminders.push,
+	hu: hu.reminders.push,
 };
 
 export function reminderMessage(locale: Locale): IReminderMessage {

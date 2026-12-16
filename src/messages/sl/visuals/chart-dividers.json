@@ -1,0 +1,29 @@
+{
+	"stepCount": "KORAK {step} OD {total}",
+	"back": "Nazaj",
+	"next": "Naprej",
+	"repeat": "Ponovi",
+	"scaleNote": "Razdaljo vedno meriš na skali širine, ob levem ali desnem robu, nikoli na skali dolžine: minuta dolžine je krajša od navtične milje.",
+	"steps": {
+		"0": {
+			"title": "Dve točki na karti",
+			"text": "Želiš vedeti, kako daleč je od točke A do točke B. Razdalja se meri s šestilom, ne z ravnilom."
+		},
+		"1": {
+			"title": "Razpri šestilo",
+			"text": "Eno konico postavi na A, drugo na B. Od zdaj naprej razmaka med konicama ne spreminjaj."
+		},
+		"2": {
+			"title": "Prenesi ga na skalo širine",
+			"text": "Dvigni šestilo, razmaka pa ne spreminjaj, in ga prenesi na skalo širine ob levem robu karte, približno v višini poti."
+		},
+		"3": {
+			"title": "Preberi milje",
+			"text": "Razmak konic na skali širine je 10 minut. Ena minuta širine je ena navtična milja, zato je od A do B 10 NM."
+		}
+	},
+	"figure": {
+		"label": "Karta s skalo širine in dolžine ter šestilo, ki prenaša razdaljo s poti na skalo širine",
+		"reading": "10 minut = 10 NM"
+	}
+}

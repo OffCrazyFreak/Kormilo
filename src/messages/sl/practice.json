@@ -1,0 +1,145 @@
+{
+	"title": "Vadba",
+	"backToPractice": "Nazaj na vadbo",
+	"quickSet": "Hitra serija, 10 vprašanj",
+	"questionCount": "{count, plural, one {{count} vprašanje} two {{count} vprašanji} few {{count} vprašanja} other {{count} vprašanj}}",
+	"modes": {
+		"byArea": {
+			"title": "Po področjih",
+			"description": "Izberi eno področje in vadi samo to.",
+			"empty": "Za tvojo kategorijo še ni vprašanj."
+		},
+		"mixed": {
+			"title": "Vse pomešano",
+			"description": "Vprašanja z vseh področij, premešana.",
+			"empty": "Za tvojo kategorijo še ni vprašanj."
+		},
+		"wrong": {
+			"title": "Napačni odgovori",
+			"description": "Vprašanja, pri katerih je bilo napak. Izginejo, ko jih v dveh različnih serijah rešiš pravilno.",
+			"empty": "Napačnih odgovorov še ni. Ko se kje zmotiš, vprašanje počaka tukaj."
+		},
+		"weak": {
+			"title": "Šibka področja",
+			"description": "Področja pod 70 % pravilnih, z vsaj 5 odgovori.",
+			"areas": "Šibko: {names}",
+			"empty": "Nobeno področje z vsaj 5 odgovori ni pod 70 %. Tukaj se pojavijo, ko bodo."
+		},
+		"flagged": {
+			"title": "Označena vprašanja",
+			"description": "Vprašanja, označena z zastavico za pozneje.",
+			"empty": "Označenih vprašanj ni. Z zastavico v seriji shraniš vprašanje za pozneje."
+		},
+		"due": {
+			"title": "Za ponovitev danes",
+			"description": "Napačna vprašanja pridejo takoj, pravilna po 2 in nato po 6 dneh.",
+			"empty": "Danes ni nič za ponoviti. Vprašanja se tukaj vrnejo, ko pride njihov dan."
+		}
+	},
+	"hub": {
+		"intro": "{count, plural, one {{count} vprašanje} two {{count} vprašanji} few {{count} vprašanja} other {{count} vprašanj}} za kategorijo {level}. Vsak odgovor vpliva na tvojo oceno pripravljenosti.",
+		"areaCount": "{count, plural, one {# področje} two {# področji} few {# področja} other {# področij}}",
+		"weakAreaCount": "{count, plural, one {# področje} two {# področji} few {# področja} other {# področij}}",
+		"modesHeading": "NAČINI VADBE",
+		"oralHeading": "USTNI IZPIT"
+	},
+	"quickStart": {
+		"eyebrow": "HITER ZAČETEK",
+		"description": "Premešana vprašanja z vseh področij, z razlago po vsakem odgovoru.",
+		"due": "Danes te čaka tudi {count, plural, one {{count} vprašanje} two {{count} vprašanji} few {{count} vprašanja} other {{count} vprašanj}} za ponovitev.",
+		"start": "Začni"
+	},
+	"oralCard": {
+		"description": "Pravi izpit je ustni. {total, plural, one {{total} kartica} two {{total} kartici} few {{total} kartice} other {{total} kartic}}: odgovori na glas, nato razkrij odgovor.",
+		"due": "Za ponovitev: {count}."
+	},
+	"modeSheet": {
+		"area": "Področje",
+		"lengthLegend": "Koliko vprašanj",
+		"all": "Vsa",
+		"allCount": "Vsa ({count})",
+		"levelLegend": "Vprašanja za",
+		"levelB": "Kategorijo B",
+		"levelAOnly": "Samo A",
+		"levelANote": "Učiš se za kategorijo A, zato dobiš samo vprašanja za A.",
+		"endFeedback": "Odgovori na koncu serije",
+		"endFeedbackDescription": "Pravilno in napačno vidiš šele na koncu, kot na našem poskusnem izpitu.",
+		"start": "Začni ({count, plural, one {{count} vprašanje} two {{count} vprašanji} few {{count} vprašanja} other {{count} vprašanj}})",
+		"pickArea": "Izberi področje",
+		"noQuestions": "Ni vprašanj"
+	},
+	"set": {
+		"close": "Zapri serijo",
+		"check": "Preveri",
+		"finish": "Končaj serijo",
+		"next": "Naprej",
+		"seeResult": "Poglej rezultat",
+		"questionPosition": "Vprašanje {current} od {total}",
+		"questionItem": "Vprašanje",
+		"flag": "Označi za pozneje",
+		"flagged": "Označeno za pozneje",
+		"progress": "Napredek serije",
+		"emptyTitle": "Tukaj zdaj ni vprašanj"
+	},
+	"leaveSheet": {
+		"title": "Prekiniti serijo?",
+		"description": "Že shranjeno: {count, plural, one {{count} odgovor} two {{count} odgovora} few {{count} odgovori} other {{count} odgovorov}}. Če izstopiš, ti rezultat serije ne bo prikazan.",
+		"stay": "Nadaljuj serijo",
+		"leave": "Izstopi"
+	},
+	"end": {
+		"heading": "KONEC SERIJE",
+		"percentCorrect": "{percent} % pravilnih",
+		"verdictGreat": "Odlično, kar tako naprej.",
+		"verdictGood": "Dobro gre. Poglej napake, dokler so sveže.",
+		"verdictReview": "Poglej napake, nato preberi lekcije, ki jih pojasnjujejo.",
+		"hideMistakes": "Skrij napake",
+		"showMistakes": "Poglej napake ({count})",
+		"again": "Še 10",
+		"byArea": "PO PODROČJIH",
+		"mistakesLabel": "Napake iz serije",
+		"mistakePosition": "NAPAKA {current} OD {total}"
+	},
+	"decks": {
+		"recurring": "Redno na izpitu",
+		"all": "Vse kartice"
+	},
+	"oral": {
+		"title": "Ustni izpit",
+		"intro": "Na izpitu ti vprašanja postavlja tričlanska komisija, ti pa odgovarjaš na glas. Preberi vprašanje, odgovori, nato razkrij odgovor in povej, ali ga znaš.",
+		"asAskedTitle": "Samo izvirna vprašanja",
+		"asAskedDescription": "Skrije vprašanja, ki smo jih preoblikovali iz naslovov tem, in pusti tista, ki so že vprašanja.",
+		"statsTotal": "{count, plural, one {{count} kartica} two {{count} kartici} few {{count} kartice} other {{count} kartic}}",
+		"statsDue": "{count} za ponovitev",
+		"statsNew": "{count, plural, one {{count} nova} two {{count} novi} few {{count} nove} other {{count} novih}}",
+		"statsUnknown": "{count, plural, one {{count} neznana} two {{count} neznani} few {{count} neznane} other {{count} neznanih}}",
+		"statsWaiting": "{count, plural, one {{count} čaka} two {{count} čakata} few {{count} čakajo} other {{count} čaka}}"
+	},
+	"cards": {
+		"levelCommon": "A in B",
+		"levelA": "Kategorija A",
+		"levelB": "Kategorija B",
+		"answerAloud": "Odgovori na glas, nato razkrij.",
+		"answer": "ODGOVOR",
+		"correction": "Popravek",
+		"emptyAsAsked": "Pri tem predmetu ni izvirnih vprašanj. Izklopi stikalo na seznamu kartic.",
+		"emptyLevel": "Pri tem predmetu ni kartic za tvojo kategorijo. Izberi drug predmet na seznamu kartic.",
+		"back": "Nazaj na kartice",
+		"close": "Zapri kartice",
+		"item": "Kartica",
+		"position": "Kartica {current} od {total}",
+		"reveal": "Pokaži odgovor",
+		"known": "Znam",
+		"unknown": "Ne znam"
+	},
+	"summary": {
+		"firstRound": "KONEC KROGA",
+		"laterRound": "KONEC {round}. KROGA",
+		"allKnown": "Za zdaj vse znaš",
+		"remaining": "Še {count, plural, one {{count} kartica} two {{count} kartici} few {{count} kartice} other {{count} kartic}} za ponovitev",
+		"allKnownNote": "Kartica, ki jo znaš, se vrne čez 2 dni, ko jo znaš spet, pa čez 6 dni. Ponavljanje pred rokom razmaka ne spremeni.",
+		"missedNote": "Neznane kartice ponovi takoj, dokler je odgovor svež. Vračajo se vsakič, ko odpreš kartice, dokler jih ne znaš.",
+		"repeat": "Ponovi {count, plural, one {{count} kartico} two {{count} kartici} few {{count} kartice} other {{count} kartic}}",
+		"toQuestions": "Na vadbo vprašanj"
+	}
+}

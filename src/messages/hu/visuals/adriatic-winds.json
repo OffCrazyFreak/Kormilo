@@ -1,0 +1,81 @@
+{
+	"map": {
+		"label": "Az Adria szélrózsája",
+		"labelWithWinds": "Az Adria szélrózsája: {winds}",
+		"croatia": "Horvátország",
+		"italy": "Olaszország"
+	},
+	"pickerLabel": "Szél",
+	"quiz": {
+		"prompt": "Melyik szél fúj ebből az irányból: {direction}?",
+		"explanation": "{name} {from} fúj."
+	},
+	"card": {
+		"blows": "Ez a szél {from} fúj.",
+		"blowsAlsoCalled": "Ez a szél {from} fúj; más néven: {alsoCalled}.",
+		"showSigns": "Mutasd a jeleket, amelyek érkezését jelzik",
+		"signsTitle": "A jelek, hogy közeledik"
+	},
+	"names": {
+		"tramontana": "Tramontana",
+		"bura": "Bura",
+		"levanat": "Levanat",
+		"jugo": "Jugo",
+		"ostro": "Oštro",
+		"lebic": "Lebić",
+		"ponente": "Ponente",
+		"maestral": "Maestral"
+	},
+	"from": {
+		"tramontana": "északról",
+		"bura": "északkeletről, a szárazföld felől",
+		"levanat": "keletről",
+		"jugo": "délkeletről, a tenger felől",
+		"ostro": "délről",
+		"lebic": "délnyugatról, a nyílt tenger felől",
+		"ponente": "nyugatról",
+		"maestral": "északnyugatról, a tenger felől"
+	},
+	"alsoCalled": {
+		"levanat": "levante",
+		"jugo": "šilok, široko",
+		"lebic": "garbin",
+		"ponente": "pulenat"
+	},
+	"character": {
+		"tramontana": "Hideg északi szél, hasonló a burához (bóra).",
+		"bura": "A bóra: hideg, száraz szél, amely a hegyekről erős széllökésekben (refuli) zúdul a tengerre. Hirtelen érkezik, és gyorsan elérheti az orkán erejét. Ez az Adria legveszélyesebb szele.",
+		"levanat": "Keleti szél. Gyakran a bóra jellemzőit viseli; ciklon esetén esőt hozhat, és néha meleg, jó idős szél.",
+		"jugo": "A szirokkó: meleg, nedves szél a tenger felől. Fokozatosan erősödik, egyenletesen fúj végig az Adrián, nagy, hosszú hullámokat kelt, és felhőket meg esőt hoz.",
+		"ostro": "Meleg, nedves déli szél, hasonló a jugóhoz.",
+		"lebic": "A nyílt tenger felől érkező szél, gyakran rövid, és a jugo után jön. A délnyugat felé nyitott kikötők és öblök nyugtalanok.",
+		"ponente": "Itt ritka nyugati szél. Gyorsan érkezik, rövid ideig tart, és veszélyes lehet.",
+		"maestral": "Kellemes nyári nappali szél. Délelőtt kezdődik, kora délután a legerősebb, és naplemente felé elhal. A rendszeres maestral a tartós jó idő jele."
+	},
+	"signs": {
+		"cloudCap": "fehér felhősüveg a part menti hegyeken",
+		"dryAir": "a levegő száraz és tiszta",
+		"pressureRises": "emelkedik a légnyomás",
+		"seaFalls": "süllyed a tengerszint",
+		"pressureFalls": "csökken a légnyomás",
+		"haze": "pára délkeleten",
+		"moreClouds": "egyre több felhő és nedvesség a levegőben",
+		"seaRises": "emelkedik a tengerszint"
+	},
+	"advice": {
+		"bura": "Amint meglátod a bóra jeleit, azonnal indulj a legközelebbi biztonságos kikötőbe vagy öbölbe.",
+		"jugo": "Több időd van, mint a bórával, de a hullámok órákon át nőnek. Ne várj az utolsó pillanatig.",
+		"maestral": "A keskeny csatornákban, például a hvari és a pelješaci csatornában eléggé erős lehet."
+	},
+	"day": {
+		"title": "A maestral egy nyári napon",
+		"hour": "Óra",
+		"periods": {
+			"night": "Éjszaka és kora reggel: gyenge burin fúj a szárazföldről a tenger felé.",
+			"morning": "Reggel: szélcsend, a tenger lecsendesedik. A maestral még nem fúj.",
+			"rising": "Délelőtt: a maestral megindul és erősödik.",
+			"peak": "Kora délután: a maestral a legerősebb.",
+			"fading": "Késő délután: a maestral gyengül, és naplemente előtt elül."
+		}
+	}
+}

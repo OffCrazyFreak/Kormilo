@@ -1,0 +1,15 @@
+{
+	"hazardRock": "szikla",
+	"play": "Lejátszás",
+	"pause": "Megállítás",
+	"reset": "Vissza az elejére",
+	"quiz": {
+		"correct": "Helyes.",
+		"incorrect": "Nem egészen. A helyes válasz: {answer}.",
+		"next": "Új kérdés"
+	},
+	"frame": {
+		"error": "Ez a nézet nem töltődött be. Frissítsd az oldalt, vagy folytasd a leckével.",
+		"loading": "Nézet betöltése"
+	}
+}

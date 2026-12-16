@@ -8,7 +8,7 @@ Learners look up a term or a lesson in the search box, or read the glossary page
 - `id` is the anchor in the address (`/ucenje/pojmovnik#bura`), so keep it once it is published.
 - `aka` holds other names and irregular forms people type, such as "čunj" for "stožac" and "prsluci" for "prsluk". Each language has its own list, so the check does not compare it. It is searched and not shown.
 - A definition must agree with the lesson it links to, and it stands on its own for someone who reads only that entry. Write it in our own words; dictionaries and encyclopedias are not free to copy.
-- In English, German and Italian, `localizeCourse` adds the Croatian term (`croatian`), because the exam and the signs use it.
+- In every translation, `localizeCourse` adds the Croatian term (`croatian`), because the exam and the signs use it.
 - Terms are not linked automatically inside lessons: too many links make a paragraph hard to read, above all on a phone.
 
 ## Glossary page

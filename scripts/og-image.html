@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Source of the share images public/og-image.png (hr) and og-image-en|de|it.png (1200 by 630). Pick the language with ?lang=hr|en|de|it. Render from the repo root after pnpm install:
+<!-- Source of the share images public/og-image.png (hr) and og-image-<locale>.png (1200 by 630). Pick the language with ?lang=hr|en|de|it|sl|hu. Render from the repo root after pnpm install:
      chrome --headless --hide-scrollbars --window-size=1200,630 --screenshot=public/og-image-en.png "file://$PWD/scripts/og-image.html?lang=en" -->
 <html lang="hr">
 <head>
@@ -47,6 +47,8 @@ const COPY = {
 	en: { html: "Set sail calmly,<br><em>arrive ready</em> in port.", subtitle: "Free preparation for the boat skipper exam", chips: ["Lessons", "Practice", "Exam"] },
 	de: { size: 76, html: "Segle ruhig los,<br><em>komm bereit</em> im Hafen an.", subtitle: "Kostenlose Vorbereitung auf die Skipper-Prüfung", chips: ["Lektionen", "Übung", "Prüfung"] },
 	it: { size: 68, html: "Salpa con calma,<br>arriva in porto<br><em>con le idee chiare</em>.", subtitle: "Preparazione gratuita all'esame da skipper", chips: ["Lezioni", "Esercizi", "Esame"] },
+	sl: { size: 68, html: "Zaplovi mirno,<br>v pristanišče<br><em>prispi z znanjem</em>.", subtitle: "Brezplačna priprava na izpit za voditelja čolna", chips: ["Lekcije", "Vadba", "Izpit"] },
+	hu: { size: 68, html: "Indulj nyugodtan,<br><em>érkezz felkészülten</em><br>a kikötőbe.", subtitle: "Ingyenes felkészülés a kishajó-vezetői vizsgára", chips: ["Leckék", "Gyakorlás", "Vizsga"] },
 };
 const requested = new URLSearchParams(location.search).get("lang") ?? "hr";
 const lang = requested in COPY ? requested : "hr";

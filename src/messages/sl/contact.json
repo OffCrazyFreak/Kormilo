@@ -1,0 +1,14 @@
+{
+	"title": "Piši nam",
+	"description": "Kaj te moti ali ne deluje? Piši nam na e-naslov, beremo vsako sporočilo.",
+	"menuLabel": "Podpora",
+	"questionTitle": "Prijavi težavo z vprašanjem",
+	"questionDescription": "Je z vprašanjem kaj narobe? Piši nam in navedi oznako vprašanja.",
+	"questionId": "Oznaka vprašanja",
+	"reportQuestion": "Prijavi težavo z vprašanjem",
+	"copyEmail": "Kopiraj e-naslov",
+	"emailCopied": "E-naslov je kopiran.",
+	"copyQuestionId": "Kopiraj oznako vprašanja",
+	"questionIdCopied": "Oznaka vprašanja je kopirana.",
+	"copyFailed": "Kopiranje ni uspelo."
+}

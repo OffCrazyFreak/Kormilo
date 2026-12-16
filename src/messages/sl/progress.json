@@ -1,0 +1,132 @@
+{
+	"title": "Napredek",
+	"loading": "Nalagam tvoj napredek",
+	"readiness": {
+		"title": "Pripravljenost na izpit",
+		"weakest": "Najšibkejše: <accent>{subject}</accent>",
+		"startHere": "Najprej to: <accent>{subject}</accent>",
+		"practiseWeakest": "Vadi najšibkejše",
+		"practiseFirst": "Vadi najprej to",
+		"note": "Odstotek je natančnost pri vprašanjih, ki so se ti že pojavila. Večja ko je pokritost, zanesljivejša je ocena."
+	},
+	"stats": {
+		"title": "Pokritost in natančnost",
+		"seenQuestions": "Videnih vprašanj",
+		"recentAccuracy": "Pravilnih, zadnjih 20",
+		"noAccuracy": "Še nič",
+		"answers": "Odgovorov",
+		"lessonsDone": "Končanih lekcij",
+		"percent": "{value} %",
+		"lessonsValue": "{done} od {total}"
+	},
+	"studyDays": {
+		"title": "Dnevi učenja",
+		"passedTitle": "Izpit je opravljen",
+		"thisWeek": "{count} od zadnjih 7 dni",
+		"run": "Zaporedoma {count, plural, one {{count} dan} two {{count} dneva} few {{count} dni} other {{count} dni}}.",
+		"total": "Skupaj {count, plural, one {{count} dan} two {{count} dneva} few {{count} dni} other {{count} dni}}.",
+		"congratulations": "Čestitamo! Izpit je označen kot opravljen {date} Dni učenja ne štejemo več, lekcije in vadba pa ostanejo za ponavljanje.",
+		"rule": "Dan se šteje s 5 vprašanji ali eno lekcijo.",
+		"dayDone": "{day}: dan učenja",
+		"dayMissed": "{day}: brez učenja"
+	},
+	"exams": {
+		"title": "Poskusni izpiti",
+		"passedCount": "Opravljeno {passed} od {total}",
+		"latest": "Zadnji ({date}): {result, select, passed {opravljen} other {ni opravljen}}, {score} od {total}",
+		"empty": "Oddanega poskusnega izpita še ni. Ko ga oddaš, tukaj vidiš, kako ti gre.",
+		"history": "Zgodovina izpitov",
+		"start": "Reši poskusni izpit"
+	},
+	"localOnly": {
+		"title": "Napredek je samo v tem brskalniku",
+		"description": "Če izbrišeš podatke brskalnika, izgine. Prijava z Googlom ga shrani na račun in prenese na drugo napravo, kar je že rešeno, pa ostane. Brezplačno je in tako ostane."
+	},
+	"badgeSection": {
+		"title": "Značke",
+		"count": "{count} od {total}",
+		"description": "Vsaka značka pomeni nekaj, kar znaš ali kar ti je uspelo.",
+		"earned": "Pridobljeno",
+		"next": "Naslednje",
+		"all": "Vse značke ({count})"
+	},
+	"badgeMedal": {
+		"earnedOn": "Pridobljeno {date}",
+		"notEarned": "Še ni pridobljeno",
+		"count": "{current} od {goal}",
+		"percent": "{current} % od {goal} %"
+	},
+	"toast": {
+		"single": "Nova značka: {name}",
+		"several": "{count, plural, one {# nova značka} two {# novi znački} few {# nove značke} other {# novih značk}}",
+		"view": "Poglej"
+	},
+	"badges": {
+		"uvod-gotov": {
+			"title": "Uvod končan",
+			"description": "Lekcija Kako do dovoljenja je prebrana."
+		},
+		"prvo-podrucje": {
+			"title": "Prvo področje",
+			"description": "Vse lekcije enega področja so končane."
+		},
+		"sto-pitanja": {
+			"title": "Sto odgovorov",
+			"description": "Za tabo je 100 različnih odgovorjenih vprašanj."
+		},
+		"serija-20": {
+			"title": "Serija 20",
+			"description": "V eni vadbi je 20 različnih vprašanj zaporedoma pravilnih, vsako ob prvem poskusu."
+		},
+		"tjedan-ucenja": {
+			"title": "Redno učenje",
+			"description": "V dveh tednih imaš 7 dni učenja."
+		},
+		"svi-predmeti-80": {
+			"title": "80 % pri vsakem predmetu",
+			"description": "Pri vsakem izpitnem predmetu imaš vsaj 15 različnih vprašanj in 80 % pravilnih."
+		},
+		"prvi-polozen-ispit": {
+			"title": "Prvi opravljen poskusni izpit",
+			"description": "Poskusni izpit je opravljen."
+		},
+		"sve-lekcije": {
+			"title": "Vse lekcije",
+			"description": "Vse lekcije za tvojo kategorijo so končane."
+		},
+		"prvi-put-tocno": {
+			"title": "Ob prvem poskusu",
+			"description": "25 vprašanj je pravilnih ob prvem poskusu."
+		},
+		"ispravljene-greske": {
+			"title": "Popravljene napake",
+			"description": "20 vprašanj, ki so bila prej napačna, je zdaj pravilnih."
+		},
+		"kutija-3": {
+			"title": "Dobro utrjeno",
+			"description": "30 vprašanj ali kartic je spet pravilnih po odmoru vsaj dveh dni."
+		},
+		"gotovo-bez-greske": {
+			"title": "Skoraj brez napake",
+			"description": "Poskusni izpit je opravljen z vsaj 90 % pravilnih odgovorov."
+		},
+		"dva-polozena-ispita": {
+			"title": "Dva opravljena izpita",
+			"description": "Dva poskusna izpita sta opravljena."
+		},
+		"ispit-polozen": {
+			"title": "Pravi izpit opravljen",
+			"description": "Pravi izpit je označen kot opravljen."
+		},
+		"subjectMaster": {
+			"title": "Obvladano: {subject}",
+			"description": "Pri predmetu {subject} imaš vsaj 85 % pravilnih v zadnjih 20 odgovorih, z vsaj 15 različnimi vprašanji."
+		}
+	},
+	"emptyVerdict": "Tukaj se bo pokazalo, kako ti gre, takoj ko rešiš prva vprašanja.",
+	"start": {
+		"title": "Začni z desetimi vprašanji",
+		"text": "Po njih izračunamo pripravljenost po predmetih in pokažemo, kaj vaditi.",
+		"cta": "Reši prvih 10 vprašanj"
+	}
+}

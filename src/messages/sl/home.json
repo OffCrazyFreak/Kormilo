@@ -1,0 +1,111 @@
+{
+	"title": "Tvoja priprava",
+	"loading": "Nalagam tvoj napredek",
+	"category": {
+		"name": "Kategorija {level}",
+		"change": "Spremeni"
+	},
+	"band": {
+		"examDay": "Izpit: {date}",
+		"pastEyebrow": "Izpit je bil {date}",
+		"pastTitle": "Kako je šlo?",
+		"pastText": "Če je izpit opravljen, to označi. Če ni, nastavi nov datum.",
+		"passedEyebrow": "Izpit opravljen",
+		"passedTitle": "Čestitamo!",
+		"passedText": "Lekcije in vadba ostanejo za ponavljanje.",
+		"nextEyebrow": "Naslednja lekcija",
+		"doneEyebrow": "Vse lekcije so končane",
+		"doneTitle": "Zdaj so na vrsti vprašanja.",
+		"setDate": "Kdaj opravljaš izpit? Nastavi datum",
+		"countdown": "{days, plural, =0 {Izpit je danes} =1 {Izpit je jutri} one {Še # dan} two {Še # dneva} few {Še # dni} other {Še # dni}}",
+		"allLessonsDone": "Vse lekcije so končane. Zdaj so na vrsti vprašanja.",
+		"lessonsLeft": "Do konca je še {count, plural, one {# lekcija} two {# lekciji} few {# lekcije} other {# lekcij}}.",
+		"pace": "Če narediš na dan {count, plural, one {# lekcijo} two {# lekciji} few {# lekcije} other {# lekcij}}, prideš do cilja pravočasno.",
+		"next": "Naslednja: {title}.",
+		"nextStarted": "Naslednja: {title}, prebrano {percent} %.",
+		"read": "Prebrano {percent} %.",
+		"soonText": "Zdaj se splača vaditi najšibkejši predmet in rešiti poskusni izpit.",
+		"finalText": "To je najkoristnejše za zadnje dni.",
+		"doneText": "Vprašanja in poskusni izpit te čakajo.",
+		"examSettings": "Nastavitve izpita"
+	},
+	"chips": {
+		"goalMet": "Danes: cilj dosežen",
+		"goalMetByLesson": "Danes: lekcija končana",
+		"goalProgress": "Danes: {answered} od {goal} vprašanj",
+		"run": "Zaporedoma {count, plural, one {# dan} two {# dneva} few {# dni} other {# dni}}"
+	},
+	"actions": {
+		"continueLesson": "Nadaljuj lekcijo",
+		"startLesson": "Začni lekcijo",
+		"goPractise": "Pojdi na vadbo"
+	},
+	"examBanner": {
+		"title": "Poskusni izpit poteka",
+		"timeUpTitle": "Čas za poskusni izpit je potekel",
+		"status": "Preostalo {time} · odgovorjeno {answered} od {total}",
+		"statusNoTime": "Odgovorjeno {answered} od {total}",
+		"resume": "Nadaljuj izpit",
+		"viewResult": "Poglej rezultat"
+	},
+	"plan": {
+		"title": "Potem",
+		"reviewDue": "Ponovi {count, plural, one {# vprašanje} two {# vprašanji} few {# vprašanja} other {# vprašanj}}",
+		"weakestSubject": "Vadi najšibkejši predmet",
+		"firstSubject": "Najprej vadi predmet brez rezultata",
+		"warmUp": "Deset vprašanj za ogrevanje",
+		"firstMock": "Prvi poskusni izpit",
+		"mockExam": "En poskusni izpit",
+		"mockDetail": "Vprašanja z merilnikom časa",
+		"oralCards": "Ustne kartice",
+		"oralCardsDue": "{count, plural, one {# kartica} two {# kartici} few {# kartice} other {# kartic}} na vrsti"
+	},
+	"focus": {
+		"title": "Kaj vaditi",
+		"overall": "Pripravljenost: {label}",
+		"practiseWeakest": "Vadi najšibkejše",
+		"practiseFirst": "Vadi najprej to",
+		"practiseAny": "Vadi deset vprašanj",
+		"areasTitle": "Področja pod 70 %",
+		"areaStats": "{percent} % pravilnih od {answered} odgovorov"
+	},
+	"readiness": {
+		"title": "Pripravljenost",
+		"allSubjects": "Vsi predmeti"
+	},
+	"week": {
+		"title": "Ta teden",
+		"summary": "{count} od zadnjih 7 dni",
+		"lessons": "Lekcije",
+		"lessonsValue": "{done} od {total}",
+		"allProgress": "Ves napredek"
+	},
+	"firstVisit": {
+		"eyebrow": "ZA ZAČETEK",
+		"title": "Začni pri prvi lekciji",
+		"description": "V {minutes, plural, one {# minuti} two {# minutah} few {# minutah} other {# minutah}} izveš, katera kategorija ti je potrebna, kje se prijaviti, kaj prinesti in kako poteka ustni izpit.",
+		"start": "Začni s prvo lekcijo",
+		"setDate": "Kdaj opravljaš izpit? Nastavi datum",
+		"note": "Brez registracije. Napredek ostane v tem brskalniku.",
+		"steps": {
+			"learn": {
+				"title": "Uči se",
+				"text": "{count, plural, one {# lekcija} two {# lekciji} few {# lekcije} other {# lekcij}} in uvod, s karticami."
+			},
+			"practise": {
+				"title": "Vadi",
+				"text": "Vprašanja z razlago, najprej najšibkejša."
+			},
+			"mock": {
+				"title": "Poskusni izpit",
+				"text": "Vprašanja z merilnikom časa, kot na pravem."
+			}
+		}
+	},
+	"officeNotes": {
+		"title": "Kaj kandidati poročajo iz tega urada",
+		"disclaimer": "Po poročilih kandidatov, ni uradno; odvisno je tudi od izpraševalca.",
+		"source": "Vir: {source}",
+		"checkedOn": "Nazadnje preverjeno {date}"
+	}
+}

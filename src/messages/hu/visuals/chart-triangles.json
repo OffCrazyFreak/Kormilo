@@ -1,0 +1,39 @@
+{
+	"roseTrue": "valódi",
+	"figure": {
+		"hiddenLabel": "Térkép iránytűrózsával és az irányvonallal {from} és {to} között",
+		"label": "Térkép iránytűrózsával, az irányvonallal {from} és {to} között, és két háromszög-vonalzóval. {number}. lépés: {title}"
+	},
+	"stepper": {
+		"progress": "{number}. LÉPÉS / {total}",
+		"slider": "Told el az első háromszög-vonalzót a rózsa felé",
+		"throughCentre": "a középponton át",
+		"back": "Vissza",
+		"next": "Tovább",
+		"repeat": "Ismétlés",
+		"note": "A térkép rózsáján két kör van: a külső a valódi, a belső a mágneses. A valódi irányt (pravi kurs, Kp) a külsőn olvasd le."
+	},
+	"steps": {
+		"join": {
+			"title": "Kösd össze a két pontot",
+			"text": "Az irányvonal {from} kiindulási ponttól {to} végpontig fut. A nyíl mutatja, merre tartasz."
+		},
+		"first": {
+			"title": "Az első háromszög-vonalzó a vonalon",
+			"text": "Az egyik háromszög-vonalzóval fedd le az irányvonalat: a leghosszabb oldala pontosan a vonalon fekszik."
+		},
+		"second": {
+			"title": "A második háromszög-vonalzó az első mellett",
+			"text": "Illeszd a második háromszög-vonalzót az első szárához, és tartsd szilárdan. Ezen fogsz csúsztatni."
+		},
+		"slide": {
+			"title": "Csúsztasd forgatás nélkül",
+			"text": "Csúsztasd az első háromszög-vonalzót a második mentén, forgatás nélkül és elválasztás nélkül, amíg a leghosszabb oldala át nem megy a legközelebbi rózsa középpontján. Párhuzamos marad az irányvonallal."
+		},
+		"read": {
+			"title": "Olvasd le a szöget a rózsa szélén",
+			"forward": "Képzeld az orrot a rózsa középpontjába, abba az irányba mutatva, amerre tartasz, {to} felé. Ezen az oldalon a leghosszabb oldal {reading} értéknél metszi a külső kört. A szemközti oldal, {opposite}, 180°-os hiba lenne.",
+			"reverse": "B-ből A-ba visszafelé az ellenirányt hajózod: {sum}. A rózsa középpontjában az orr A felé mutat, ezért {reading} értéket olvasol le, nem {opposite} értéket."
+		}
+	}
+}

@@ -1,0 +1,49 @@
+{
+	"askHeading": "Plovilo zadaj vpraša",
+	"askLabel": "Signal plovila zadaj",
+	"replyHeading": "Plovilo spredaj odgovori",
+	"replyLabel": "Odgovor plovila spredaj",
+	"astern": "Zadaj",
+	"ahead": "Spredaj",
+	"marksNote": "Črtica je dolg signal (4 do 6 sekund), pika kratek (približno 1 sekunda).",
+	"silence": "tišina",
+	"marks": {
+		"long": "dolg",
+		"short": "kratek"
+	},
+	"ask": {
+		"starboard": {
+			"button": "2 dolga in 1 kratek",
+			"meaning": "Želim mimo na tvoji desni strani."
+		},
+		"port": {
+			"button": "2 dolga in 2 kratka",
+			"meaning": "Želim mimo na tvoji levi strani."
+		}
+	},
+	"replies": {
+		"agree": {
+			"button": "Se strinja",
+			"meaning": "Strinjam se."
+		},
+		"refuse": {
+			"button": "Ne odgovori",
+			"meaning": "Brez odgovora ali z vsaj 5 kratkimi: brez soglasja ne prehitevaš."
+		}
+	},
+	"scene": {
+		"hiddenLabel": "Ozek kanal: dve plovili plujeta navzgor, eno za drugim.",
+		"overtakingLabel": "Plovilo zadaj prehiteva plovilo spredaj na njegovi {side, select, starboard {desni} other {levi}} strani.",
+		"holdingLabel": "Plovilo zadaj ostane za plovilom spredaj, ker ni soglasja za prehitevanje na njegovi {side, select, starboard {desni} other {levi}} strani.",
+		"ahead": "Plovilo spredaj",
+		"astern": "Plovilo zadaj",
+		"starboardSide": {
+			"first": "tvoj",
+			"second": "desni bok"
+		},
+		"portSide": {
+			"first": "tvoj",
+			"second": "levi bok"
+		}
+	}
+}

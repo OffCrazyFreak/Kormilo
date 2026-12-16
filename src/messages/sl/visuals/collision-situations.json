@@ -1,0 +1,65 @@
+{
+	"rule": "Pravilo COLREG {number}",
+	"pickerLabel": "Situacija",
+	"options": {
+		"head-on": "Premec v premec",
+		"crossing": "Križanje",
+		"overtaking": "Prehitevanje",
+		"sail-opposite-tacks": "Jadra, različna boka",
+		"sail-same-tack": "Jadra, isti bok",
+		"power-vs-sail": "Motor in jadra",
+		"narrow-channel": "Ozek kanal"
+	},
+	"titles": {
+		"head-on": "Srečanje premec v premec",
+		"crossing": "Križanje kurzov",
+		"overtaking": "Prehitevanje",
+		"sail-opposite-tacks": "Jadrnici, veter na različna boka",
+		"sail-same-tack": "Jadrnici, veter na isti bok",
+		"power-vs-sail": "Motorno plovilo in jadrnica"
+	},
+	"explanations": {
+		"head-on": "Dve motorni plovili plujeta druga proti drugi. Obe zavijeta v desno, pravočasno in odločno, in se mimoideta z levima bokoma.",
+		"crossing": "Drugo plovilo ti je na desni strani, zato se umakneš ti. Zavij v desno in pojdi za njegovo krmo, nikoli pred njegov premec.",
+		"crossing-stand-on": "Drugo plovilo ti je na levi strani, zato se umakne ono. Ti obdržiš kurz in hitrost in ga spremljaš. Če ne reagira, daj pet kratkih signalov in, če je treba, z lastnim manevrom prepreči trčenje.",
+		"overtaking": "Kdor prehiteva, se umakne, tudi ko je drugo plovilo jadrnica. Prehitevaš, ko se približuješ iz sektorja njegove krmne luči, več kot 22,5° za prečnico.",
+		"sail-opposite-tacks": "Jadrnici prejemata veter na različna boka. Umakne se tista, ki prejema veter z leve strani.",
+		"sail-same-tack": "Obe prejemata veter na isti bok. Umakne se tista na privetrni strani, bližje vetru. Tista na zavetrni strani ima prednost.",
+		"power-vs-sail": "Motorno plovilo se umakne jadrnici pod jadri. Jadrnica pa vseeno odstopi ribiču, plovilu, ki ne more manevrirati, in plovilu z omejeno sposobnostjo manevriranja."
+	},
+	"scene": {
+		"hiddenLabel": "Dve plovili na kurzih, ki se križata",
+		"label": "{title}. {explanation}",
+		"wind": "veter",
+		"otherVessel": "drugo plovilo",
+		"you": "Ti",
+		"legend": "Prekinjena črta je pot.",
+		"legendRoles": " Oranžni krog: plovilo, ki se umika. Pravilo: {rule}."
+	},
+	"roles": {
+		"giveWay": "se umika",
+		"standOn": "ima prednost"
+	},
+	"bearing": {
+		"pickerLabel": "Kaj se dogaja",
+		"hiddenLabel": "Dve plovili in smer proti drugemu plovilu",
+		"reading": "smer: {value}°",
+		"options": {
+			"risk": "Smer miruje",
+			"ahead": "Gre mimo spredaj",
+			"astern": "Gre mimo zadaj"
+		},
+		"verdicts": {
+			"risk": "Smer proti drugemu plovilu se ne spreminja: obstaja nevarnost trčenja. Ukrepaj pravočasno.",
+			"ahead": "Smer se pomika naprej: drugo plovilo bo šlo mimo pred tvojim premcem.",
+			"astern": "Smer se pomika nazaj: drugo plovilo bo šlo mimo za tvojo krmo."
+		}
+	},
+	"channel": {
+		"hiddenLabel": "Ozek kanal z veliko ladjo na sredini plovne poti.",
+		"label": "Ozek kanal: čoln pluje ob desnem robu, velika ladja pa po sredini plovne poti.",
+		"largeShip": "velika ladja",
+		"you": "Ti",
+		"explanation": "V ozkem kanalu se drži desnega roba kanala. Čoln ne sme ovirati velike ladje, ki lahko pluje samo po sredini kanala, prehitevanje pa se napove z zvočnimi signali in počaka na soglasje."
+	}
+}

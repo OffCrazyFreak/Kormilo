@@ -1,0 +1,11 @@
+{
+	"continueCard": {
+		"eyebrow": "FOLYTATÁS",
+		"beforeEverything": "Mindenekelőtt",
+		"read": "{percent}% elolvasva",
+		"newLesson": "Új lecke, {minutes} perc",
+		"resume": "Folytatás",
+		"start": "Kezdés"
+	},
+	"exemptBadge": "Jogosítvánnyal nem kell vizsgázni belőle"
+}

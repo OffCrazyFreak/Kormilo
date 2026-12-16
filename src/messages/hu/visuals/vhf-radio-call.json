@@ -1,0 +1,243 @@
+{
+	"restart": "Újrakezdés",
+	"order": {
+		"shuffledTitle": "{name}: a hívás részei, összekeverve",
+		"prompt": "Tedd őket a helyes sorrendbe: {name}.",
+		"wrong": "{count, plural, =0 {Az később jön. Mit mondanak közvetlenül a nyitó lépés után?} one {Az később jön. Mit mondanak közvetlenül az első lépés után?} other {Az később jön. Mit mondanak közvetlenül a(z) #. lépés után?}}",
+		"done": "Helyes. Így hangzik az egész hívás:",
+		"repeat": "Ismétlés"
+	},
+	"script": {
+		"yourDetails": "A te adataid",
+		"nextStep": "Következő lépés",
+		"finished": "A hívás véget ért."
+	},
+	"fields": {
+		"vessel": "A hajó neve",
+		"callSign": "Hívójel",
+		"position": "Pozíció",
+		"problem": "Mi történik",
+		"help": "Szükséges segítség",
+		"people": "Személyek száma"
+	},
+	"routineFields": {
+		"position": "Marina",
+		"problem": "Mikor érkezel, és milyen a hajó",
+		"help": "Amire szükséged van"
+	},
+	"defaultVessel": "Galeb",
+	"calls": {
+		"mayday": {
+			"name": "MAYDAY",
+			"when": "Végveszély: emberek vagy a hajó közvetlen életveszélyben vannak. 16-os csatorna, teljes teljesítmény.",
+			"defaults": {
+				"position": "43 fok 20 perc észak, 016 fok 18 perc kelet, Šoltától délre",
+				"problem": "Tűz a motortérben, nem tudjuk eloltani",
+				"help": "Azonnali segítségre van szükségünk, készülünk elhagyni a hajót",
+				"people": "négy személy, mind mentőmellényben"
+			}
+		},
+		"pan-pan": {
+			"name": "PAN PAN",
+			"when": "Sürgősség: komoly probléma, de nincs közvetlen életveszély. 16-os csatorna, majd egy munkacsatorna.",
+			"defaults": {
+				"position": "fél mérföldre keletre Rt Ploča-tól",
+				"problem": "Motorhiba, horgonyon vagyunk, nincs közvetlen veszély",
+				"help": "Vontatásra van szükségünk Rogoznicába",
+				"people": "három"
+			}
+		},
+		"securite": {
+			"name": "SECURITE",
+			"when": "Biztonság: figyelmeztetés másoknak. A bejelentés a 16-os csatornán, az üzenet egy munkacsatornán.",
+			"defaults": {
+				"position": "43 fok 25 perc észak, 016 fok 20 perc kelet, a Split-csatorna közepe",
+				"problem": "10 óra 15 perckor úszó rönköt észleltünk, kb. 5 méter hosszút"
+			}
+		},
+		"routine": {
+			"name": "Rutinhívás",
+			"when": "Hívás egy marinának a 17-es csatornán, kis teljesítménnyel. Az OVER átadja a szót a másik félnek, az OUT befejezi a beszélgetést.",
+			"defaults": {
+				"position": "Marina Kaštela",
+				"problem": "Kb. 20 perc múlva érkezünk, a hajónk 8 méter hosszú",
+				"help": "egy éjszakára kikötőhelyre van szükségünk"
+			}
+		}
+	},
+	"steps": {
+		"maydaySignal": {
+			"title": "Végveszély jelzés háromszor",
+			"line": "MAYDAY, MAYDAY, MAYDAY."
+		},
+		"maydayCaller": {
+			"title": "Ki hív",
+			"line": "ITT KISHAJÓ {vessel}, {vessel}, {vessel}, hívójel: {spelledCallSign}."
+		},
+		"maydayRepeat": {
+			"title": "MAYDAY és a név még egyszer",
+			"line": "MAYDAY, kishajó {vessel}, hívójel: {callSign}."
+		},
+		"maydayPosition": {
+			"title": "Pozíció",
+			"line": "Pozíció: {position}."
+		},
+		"maydayDanger": {
+			"title": "A veszély jellege",
+			"line": "{problem}."
+		},
+		"maydayHelp": {
+			"title": "Szükséges segítség",
+			"line": "{help}."
+		},
+		"maydayPeople": {
+			"title": "Személyek száma és egyéb adatok",
+			"line": "Személyek a fedélzeten: {people}."
+		},
+		"maydayEnd": {
+			"title": "Befejezés",
+			"line": "OVER."
+		},
+		"panSignal": {
+			"title": "Sürgősségi jelzés háromszor",
+			"line": "PAN PAN, PAN PAN, PAN PAN."
+		},
+		"panAddressee": {
+			"title": "Kinek",
+			"line": "MINDEN ÁLLOMÁS, MINDEN ÁLLOMÁS, MINDEN ÁLLOMÁS."
+		},
+		"panCaller": {
+			"title": "Ki hív",
+			"line": "ITT KISHAJÓ {vessel}, {vessel}, {vessel}, hívójel: {callSign}."
+		},
+		"panPosition": {
+			"title": "Pozíció",
+			"line": "Pozíció: {position}."
+		},
+		"panProblem": {
+			"title": "Probléma",
+			"line": "{problem}."
+		},
+		"panHelp": {
+			"title": "Szükséges segítség",
+			"line": "{help}."
+		},
+		"panPeople": {
+			"title": "Személyek száma",
+			"line": "Személyek a fedélzeten: {people}."
+		},
+		"panEnd": {
+			"title": "Befejezés",
+			"line": "OVER."
+		},
+		"securiteSignal": {
+			"title": "Biztonsági jelzés háromszor",
+			"line": "SECURITE, SECURITE, SECURITE."
+		},
+		"securiteAddressee": {
+			"title": "Kinek",
+			"line": "MINDEN ÁLLOMÁS, MINDEN ÁLLOMÁS, MINDEN ÁLLOMÁS."
+		},
+		"securiteCaller": {
+			"title": "Ki hív",
+			"line": "ITT KISHAJÓ {vessel}, {vessel}, {vessel}."
+		},
+		"securiteListen": {
+			"title": "Hol hallgass",
+			"line": "Hajózási figyelmeztetést hallgassatok a 72-es csatornán. OUT."
+		},
+		"securiteWorking": {
+			"title": "A munkacsatornán",
+			"line": "SECURITE, SECURITE, SECURITE. MINDEN ÁLLOMÁS, ITT KISHAJÓ {vessel}."
+		},
+		"securiteWarning": {
+			"title": "Figyelmeztetés",
+			"line": "{problem}, pozíció: {position}. Veszély a hajózásra."
+		},
+		"securiteEnd": {
+			"title": "Befejezés",
+			"line": "OUT."
+		},
+		"routineCall": {
+			"title": "Hívd a marinát",
+			"line": "{position}, {position}, ITT KISHAJÓ {vessel}, {vessel}. OVER."
+		},
+		"routineAnswer": {
+			"title": "A marina válaszol",
+			"line": "{vessel}, ITT {position}. OVER."
+		},
+		"routineRequest": {
+			"title": "Mondd el, mire van szükséged",
+			"line": "{problem}, {help}. OVER."
+		},
+		"routineReply": {
+			"title": "A marina válasza",
+			"line": "{vessel}, üzenet vételezve. Kikötőhely a B mólónál, a bejáratnál egy kikötői munkatárs vár. OVER."
+		},
+		"routineConfirm": {
+			"title": "Visszaigazolás és befejezés",
+			"line": "Vettem, B móló. Köszönöm, OUT."
+		}
+	},
+	"tour": {
+		"position": "{current}. kezelőszerv / {total}",
+		"squelchWarning": "A zajzár majdnem teljesen fel van húzva: a gyenge segélyhívásokat már nem hallod.",
+		"previous": "Előző",
+		"next": "Következő kezelőszerv"
+	},
+	"radio": {
+		"channelPrefix": "Csatorna ",
+		"off": "A készülék ki van kapcsolva",
+		"volumeKey": "VOL",
+		"channelUp": "Csatorna fel",
+		"channelDown": "Csatorna le",
+		"dualWatch": "Kettős figyelés",
+		"dimmer": "Fényerő-szabályozó",
+		"distressLabel": "DISTRESS, digitális végveszélyhívás",
+		"distressKey": "DISTRESS",
+		"dualWatchKey": "DW",
+		"transmitIndicator": "TX",
+		"squelchShort": "SQL",
+		"squelch": "Zajzár",
+		"squelchValue": "szint: {value} / 10",
+		"talkKey": "Beszélőgomb, tartsd lenyomva, amíg beszélsz"
+	},
+	"controls": {
+		"volume": {
+			"name": "Hangerő",
+			"what": "Be- és kikapcsolja a készüléket, és a hangerőt állítja. Bekapcsolás után a készülék a 16-os csatornán van."
+		},
+		"squelch": {
+			"name": "Zajzár",
+			"what": "Eltávolítja a zajt. Csak addig tekerd, amíg a zaj eltűnik, soha nem teljesen, mert akkor nem hallod a gyenge segélyhívásokat."
+		},
+		"channel": {
+			"name": "Csatorna",
+			"what": "Te választod ki a csatornát. A 16-oson csak hívsz; a beszélgetés egy munkacsatornán folytatódik."
+		},
+		"sixteen": {
+			"name": "16-os gomb",
+			"what": "Gyors átkapcsolás a 16-os csatornára, a végveszély, hívás és biztonság csatornájára."
+		},
+		"power": {
+			"name": "1/25 W",
+			"what": "Kis teljesítmény rövid hatótávolságra (marina, szomszédos hajó), nagy teljesítmény nagyobb távolságokra, valamint végveszélyre, sürgősségre és biztonságra."
+		},
+		"dual-watch": {
+			"name": "Kettős figyelés",
+			"what": "A 16-os csatornát és még egy másikat figyelsz egyszerre."
+		},
+		"dimmer": {
+			"name": "Fényerő-szabályozó",
+			"what": "A kijelző fényereje, hogy éjjel ne vakítson."
+		},
+		"ptt": {
+			"name": "Mikrofongomb (PTT)",
+			"what": "Lenyomva: beszélsz, és a kijelzőn kigyullad a TX. Felengedve: hallgatsz. Egy csatornán két ember nem beszél egyszerre."
+		},
+		"distress": {
+			"name": "DISTRESS",
+			"what": "A fedél alatti piros gomb digitális (DSC) végveszélyhívást küld a 70-es csatornán az MMSI-számoddal. Tartsd lenyomva néhány másodpercig, csak valódi végveszélyben."
+		}
+	}
+}

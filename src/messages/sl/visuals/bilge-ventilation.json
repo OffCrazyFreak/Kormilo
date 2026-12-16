@@ -1,0 +1,28 @@
+{
+	"drawingLabel": "Stranski prerez motornega prostora z bencinskim motorjem in dnom čolna.",
+	"stepDrawingLabel": "Stranski prerez motornega prostora, korak {number} od {total}: {step}",
+	"progress": "Korak {number} od {total}",
+	"pickerLabel": "Koraki pred zagonom motorja",
+	"note": "Velja za bencinski motor v zaprtem prostoru.",
+	"drawing": {
+		"engine": "Motor",
+		"vapour": "Bencinske pare",
+		"bilge": "Kaljuža (dno)",
+		"spark": "Iskra",
+		"blower": "Ventilator"
+	},
+	"steps": {
+		"vapour": {
+			"label": "Pare spodaj",
+			"text": "Bencinske pare so težje od zraka in se zbirajo na dnu. Iskra ob zagonu jih lahko vname."
+		},
+		"blower": {
+			"label": "Ventilator deluje",
+			"text": "Prostor prezrači z ventilatorjem (puhalom). Pare z dna odidejo ven."
+		},
+		"start": {
+			"label": "Zaženi motor",
+			"text": "Šele ko je prostor prezračen, zaženi motor. Vgradnja mora biti taka, da motorja ni mogoče zagnati pred prezračevanjem."
+		}
+	}
+}

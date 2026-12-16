@@ -1,0 +1,107 @@
+{
+	"shareImageAlt": "Kormilo: brezplačna priprava na izpit za voditelja čolna",
+	"landing": {
+		"title": "Brezplačna priprava na izpit za voditelja čolna",
+		"description": "Kratke vizualne lekcije, vprašanja po področjih in poskusni izpit za voditelja čolna kategorije A in B. Brezplačno in brez registracije."
+	},
+	"home": {
+		"title": "Domov",
+		"description": "Tvoja priprava na izpit za voditelja čolna: naslednja lekcija, današnji cilj in pripravljenost po predmetih."
+	},
+	"progress": {
+		"title": "Napredek",
+		"description": "Pripravljenost po predmetih, natančnost in dnevi učenja."
+	},
+	"learn": {
+		"title": "Lekcije za voditelja čolna",
+		"description": "Kratke vizualne lekcije za izpit za voditelja čolna A in B: plovne oznake, luči, izogibanje trčenju, meteorologija, VHF radio in več."
+	},
+	"glossary": {
+		"title": "Slovar pojmov za izpit za voditelja čolna",
+		"description": "Pomorski in navtični pojmi za izpit za voditelja čolna, na kratko razloženi: deli plovila, oznake, luči, vetrovi, vozli, motor, predpisi in VHF radio."
+	},
+	"breadcrumb": {
+		"learn": "Učenje",
+		"glossary": "Slovar pojmov"
+	},
+	"area": {
+		"title": "{area}: lekcije za izpit za voditelja čolna",
+		"fallbackTitle": "Lekcije",
+		"fallbackDescription": "Lekcije za izpit za voditelja čolna."
+	},
+	"lesson": {
+		"title": "{lesson}: izpit za voditelja čolna",
+		"fallbackTitle": "Lekcija",
+		"fallbackDescription": "Lekcija za izpit za voditelja čolna."
+	},
+	"exam": {
+		"title": "Poskusni izpit",
+		"description": "Poskusni izpit za voditelja čolna kategorije A in B, s časovno omejitvijo ali brez nje, z rezultatom po predmetih."
+	},
+	"examRunner": {
+		"title": "Poskusni izpit poteka",
+		"description": "Poskusni izpit za voditelja čolna."
+	},
+	"examResult": {
+		"title": "Rezultat poskusnega izpita",
+		"description": "Rezultat poskusnega izpita po predmetih in pregled napak."
+	},
+	"examHistory": {
+		"title": "Zgodovina poskusnih izpitov",
+		"description": "Vsi tvoji poskusni izpiti z rezultatom po predmetih."
+	},
+	"practice": {
+		"title": "Vadba",
+		"description": "Vprašanja po področjih, napačni odgovori, šibka področja in ustni izpit."
+	},
+	"practiceSet": {
+		"title": "Zbirka vprašanj",
+		"description": "Zbirka vprašanj za izpit za voditelja čolna."
+	},
+	"oral": {
+		"title": "Ustni izpit",
+		"description": "Kartice z vprašanji ustnega izpita za voditelja čolna, po predmetih."
+	},
+	"oralDeck": {
+		"fallbackTitle": "Ustni izpit",
+		"description": "Kartice za ustni izpit za voditelja čolna."
+	},
+	"offline": {
+		"title": "Ni internetne povezave",
+		"description": "Stran, ki jo aplikacija prikaže brez interneta."
+	},
+	"privacy": {
+		"title": "Pravilnik o zasebnosti",
+		"description": "Kdo je odgovoren za tvoje podatke, kaj Kormilo shrani v brskalniku in na računu, kako šteje obiske in poroča o napakah ter katere pravice imaš."
+	},
+	"terms": {
+		"title": "Pogoji uporabe",
+		"description": "Kormilo je brezplačen, neuraden pripomoček za učenje: ocena pripravljenosti ni jamstvo, uradni viri imajo prednost, na morju pa odločaš ti."
+	},
+	"visuals": {
+		"title": "Vizualizacije"
+	},
+	"sampleVisuals": {
+		"title": "Vizualizacije za voditelja čolna",
+		"description": "Odpri interaktivne prikaze iz lekcij, razvrščene po področjih izpita."
+	},
+	"samples": {
+		"title": "Primeri vprašanj za izpit za voditelja čolna",
+		"description": "Primeri vprašanj z vseh področij izpita za voditelja čolna, s pravilnim odgovorom in razlago.",
+		"breadcrumb": "Primeri vprašanj"
+	},
+	"sampleArea": {
+		"title": "{area}: primeri vprašanj za izpit za voditelja čolna",
+		"description": "Primeri vprašanj s področja „{area}“ s pravilnim odgovorom in razlago. Brezplačna priprava na izpit za voditelja čolna.",
+		"fallbackTitle": "Primeri vprašanj",
+		"fallbackDescription": "Primeri vprašanj za izpit za voditelja čolna."
+	},
+	"preference": {
+		"title": "Preference",
+		"description": "Kategorija, datum izpita, urad za opravljanje izpita, vozniško dovoljenje in opomnik."
+	},
+	"settings": {
+		"title": "Nastavitve",
+		"description": "Tema, jezik, namestitev aplikacije, podpora in brisanje podatkov."
+	}
+}

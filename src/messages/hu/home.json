@@ -1,0 +1,111 @@
+{
+	"title": "A felkészülésed",
+	"loading": "A haladásod betöltése",
+	"category": {
+		"name": "{level} kategória",
+		"change": "Módosítás"
+	},
+	"band": {
+		"examDay": "Vizsga: {date}",
+		"pastEyebrow": "A vizsga ekkor volt: {date}",
+		"pastTitle": "Hogy sikerült?",
+		"pastText": "Ha sikerült, jelöld meg. Ha nem, tűzz ki új időpontot.",
+		"passedEyebrow": "Vizsga letéve",
+		"passedTitle": "Gratulálunk!",
+		"passedText": "A leckék és a gyakorlás itt maradnak az ismétléshez.",
+		"nextEyebrow": "Következő lecke",
+		"doneEyebrow": "Minden lecke kész",
+		"doneTitle": "Most a kérdések jönnek.",
+		"setDate": "Mikor van a vizsgád? Add meg a dátumot",
+		"countdown": "{days, plural, =0 {A vizsga ma van} =1 {A vizsga holnap van} one {# nap van hátra} other {# nap van hátra}}",
+		"allLessonsDone": "Minden lecke kész. Most a kérdések jönnek.",
+		"lessonsLeft": "{count, plural, one {# lecke maradt.} other {# lecke maradt.}}",
+		"pace": "Napi {count, plural, one {# leckével} other {# leckével}} időben végzel.",
+		"next": "Következő: {title}.",
+		"nextStarted": "Következő: {title}, {percent}% elolvasva.",
+		"read": "{percent}% elolvasva.",
+		"soonText": "Most megéri a leggyengébb tantárgyat gyakorolni, és próbavizsgát tenni.",
+		"finalText": "Az utolsó napokban ez a leghasznosabb.",
+		"doneText": "Kérdések és próbavizsga várnak.",
+		"examSettings": "Vizsgabeállítások"
+	},
+	"chips": {
+		"goalMet": "Ma: a cél teljesítve",
+		"goalMetByLesson": "Ma: a lecke kész",
+		"goalProgress": "Ma: {answered} / {goal} kérdés",
+		"run": "{count, plural, one {# nap} other {# nap}} egymás után"
+	},
+	"actions": {
+		"continueLesson": "A lecke folytatása",
+		"startLesson": "A lecke indítása",
+		"goPractise": "Irány a gyakorlás"
+	},
+	"examBanner": {
+		"title": "Folyamatban van egy próbavizsga",
+		"timeUpTitle": "A próbavizsga ideje lejárt",
+		"status": "Hátralévő idő: {time} · megválaszolt kérdések: {answered} / {total}",
+		"statusNoTime": "Megválaszolt kérdések: {answered} / {total}",
+		"resume": "A vizsga folytatása",
+		"viewResult": "Az eredmény megtekintése"
+	},
+	"plan": {
+		"title": "Utána",
+		"reviewDue": "{count, plural, one {# kérdés} other {# kérdés}} ismétlése",
+		"weakestSubject": "Gyakorold a leggyengébb tantárgyad",
+		"firstSubject": "Kezdd egy olyan tantárggyal, amelyből még nincs eredményed",
+		"warmUp": "Tíz bemelegítő kérdés",
+		"firstMock": "Az első próbavizsgád",
+		"mockExam": "Egy próbavizsga",
+		"mockDetail": "Időzítővel mért kérdések",
+		"oralCards": "Szóbeli kártyák",
+		"oralCardsDue": "{count, plural, one {# kártya} other {# kártya}} esedékes"
+	},
+	"focus": {
+		"title": "Mit gyakorolj",
+		"overall": "Felkészültség: {label}",
+		"practiseWeakest": "Gyakorold a leggyengébbet",
+		"practiseFirst": "Ezt gyakorold először",
+		"practiseAny": "Gyakorolj tíz kérdést",
+		"areasTitle": "70% alatti témakörök",
+		"areaStats": "{percent}% helyes {answered} válaszból"
+	},
+	"readiness": {
+		"title": "Felkészültség",
+		"allSubjects": "Minden tantárgy"
+	},
+	"week": {
+		"title": "Ez a hét",
+		"summary": "Az elmúlt 7 napból {count}",
+		"lessons": "Leckék",
+		"lessonsValue": "{done} / {total}",
+		"allProgress": "Teljes haladás"
+	},
+	"firstVisit": {
+		"eyebrow": "A KEZDÉSHEZ",
+		"title": "Kezdd az első leckével",
+		"description": "{minutes, plural, one {# perc} other {# perc}} alatt megtudod, melyik kategóriára van szükséged, hol jelentkezz, mit vigyél magaddal, és milyen a szóbeli vizsga.",
+		"start": "Kezdd az első leckével",
+		"setDate": "Mikor van a vizsgád? Add meg a dátumot",
+		"note": "Nem kell regisztrálni. A haladás ebben a böngészőben marad.",
+		"steps": {
+			"learn": {
+				"title": "Tanulás",
+				"text": "{count, plural, one {# lecke} other {# lecke}} és egy bevezető, kártyákkal."
+			},
+			"practise": {
+				"title": "Gyakorlás",
+				"text": "Kérdések magyarázattal, a leggyengébbek elöl."
+			},
+			"mock": {
+				"title": "Próbavizsga",
+				"text": "Időzítővel mért kérdések, mint az igazin."
+			}
+		}
+	},
+	"officeNotes": {
+		"title": "Mit jelentenek a vizsgázók arról a vizsgahelyről",
+		"disclaimer": "Vizsgázói beszámolókon alapul, nem hivatalos; a vizsgáztatótól is függ.",
+		"source": "Forrás: {source}",
+		"checkedOn": "Utoljára ellenőrizve: {date}"
+	}
+}

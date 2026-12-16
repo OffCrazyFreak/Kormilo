@@ -1,0 +1,41 @@
+{
+	"rhythmLabel": "Fényritmus: {code}",
+	"rhythms": {
+		"fixed": "állandó fény (F): megszakítás nélkül világít",
+		"flash": "felvillanás (Fl, HHI Bl): a fény rövidebb a sötétnél",
+		"long-flash": "hosszú felvillanás (LFl, HHI DBl): legalább 2 s-os felvillanás",
+		"occulting": "elsötétülő fény (Oc, HHI Pk): a fény hosszabb a sötétnél",
+		"isophase": "egyenlő fény (Iso, HHI Izo): a fény és a sötét egyformán tart",
+		"quick": "gyors felvillanások (Q, HHI K): percenként 50 és 79 között",
+		"very-quick": "nagyon gyors felvillanások (VQ, HHI VK): percenként 80 és 159 között",
+		"ultra-quick": "ultragyors felvillanások (UQ, HHI UK): percenként 160 vagy több",
+		"morse": "morzejel-betű (Mo)",
+		"alternating": "több színben váltakozó (Al)"
+	},
+	"colors": {
+		"white": "fehér",
+		"red": "piros",
+		"green": "zöld",
+		"yellow": "sárga",
+		"blue": "kék"
+	},
+	"parts": {
+		"colorPair": "{first} és {second}",
+		"color": "szín: {colors} fény",
+		"alternatingColor": "váltakozó {colors} fény",
+		"groupPair": "{first}, majd {second}",
+		"groups": "{groups} felvillanásból álló csoportok",
+		"singleGroup": "{count} egy csoportban",
+		"morseLetter": "{letter} betű",
+		"plusLongFlash": "majd egy hosszú felvillanás",
+		"invalidMorse": "A morzejelet egy vagy két betű vagy számjegy jelöli, például Mo(A).",
+		"invalidGroups": "Egy csoportban legfeljebb {flashes, plural, one {# felvillanás} other {# felvillanás}} lehet, és egy fénynek legfeljebb {groups, plural, one {# csoportja} other {# csoportja}} lehet, például Fl(2+1).",
+		"period": "periódus: a teljes ciklus {value} s ideig tart, aztán ismétlődik",
+		"height": "magasság: a fény {value} m-re van a tenger felett",
+		"rangePair": "{first} és {second} között",
+		"range": "hatótáv: {miles} M (az M tengeri mérföld)",
+		"rangeForColor": "{miles} M ehhez: {color}",
+		"rangeByColor": "hatótáv: {ranges} (az M tengeri mérföld)",
+		"unknown": "ezt a részt nem ismerjük fel, ellenőrizd a jelölést"
+	}
+}

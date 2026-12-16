@@ -1,0 +1,42 @@
+{
+	"close": "Zapri",
+	"action": {
+		"desktop": "Namesti aplikacijo",
+		"mobile": "Dodaj na začetni zaslon"
+	},
+	"pitch": {
+		"desktop": "Namesti Kormilo za hitrejši dostop.",
+		"mobile": "Dodaj Kormilo na začetni zaslon za hitrejši dostop."
+	},
+	"unsupported": {
+		"title": "Ta brskalnik ne podpira namestitve",
+		"text": "Odpri Kormilo v drugem brskalniku, npr. v Google Chromu, da ga dodaš na napravo."
+	},
+	"perk": {
+		"title": "Namesti kot aplikacijo",
+		"text": {
+			"desktop": "Brez prenosa iz trgovine z aplikacijami: namesti Kormilo neposredno iz brskalnika.",
+			"mobile": "Brez prenosa iz trgovine z aplikacijami: dodaj Kormilo na začetni zaslon neposredno iz brskalnika."
+		}
+	},
+	"sheetDescription": {
+		"desktop": "Namesti Kormilo na računalnik v nekaj korakih.",
+		"mobile": "Dodaj Kormilo na začetni zaslon v nekaj korakih."
+	},
+	"steps": {
+		"confirmAdd": "Potrdi z <b>Dodaj</b>.",
+		"confirmInstall": "Potrdi z <b>Namesti</b>.",
+		"iosShare": "Tapni <more></more> ob naslovni vrstici, nato <share></share> <b>Deli</b>. Na starejših iPhonih je <b>Deli</b> takoj v orodni vrstici.",
+		"iosAdd": "Podrsaj navzdol po meniju in izberi <add></add> <b>Dodaj na začetni zaslon</b>.",
+		"macFileMenu": "Odpri meni <b>Datoteka</b> v menijski vrstici na vrhu zaslona.",
+		"macDock": "Izberi <dock></dock> <b>Dodaj v Dock</b>.",
+		"androidMenu": "Tapni <menu></menu> za meni brskalnika.",
+		"androidInstall": "Izberi <download></download> <b>Namesti aplikacijo</b> ali <b>Dodaj na začetni zaslon</b>, odvisno od brskalnika.",
+		"desktopAddressBar": "Klikni <monitor></monitor> na desni strani naslovne vrstice.",
+		"desktopMenu": "Če te ikone ni, odpri meni <menu></menu>, nato <b>Shrani in deli</b> › <b>Namesti stran kot aplikacijo</b>."
+	},
+	"update": {
+		"message": "Na voljo je nova različica aplikacije Kormilo.",
+		"action": "Osveži"
+	}
+}
