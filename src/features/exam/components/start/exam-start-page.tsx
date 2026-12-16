@@ -12,6 +12,7 @@ import ExamRules from "@/features/exam/components/start/exam-rules";
 import NewExamDialog from "@/features/exam/components/start/new-exam-dialog";
 import PracticeHint from "@/features/exam/components/start/practice-hint";
 import ResumeCard from "@/features/exam/components/start/resume-card";
+import { playableExamBlocks } from "@/features/exam/utils/exam-blocks";
 import {
 	isExpired,
 	submitActiveIfExpired,
@@ -114,6 +115,7 @@ export default function ExamStartPage() {
 		const startedAt = Date.now();
 
 		// Another tab may have submitted the expired exam already, so it is reported only when this update does it.
+		let outdatedId: string | undefined;
 		let submitted: IExamSession | undefined;
 
 		update((current) => {
@@ -121,6 +123,12 @@ export default function ExamStartPage() {
 				now: startedAt,
 				makeId: randomId,
 			});
+
+			const remaining = activeExamSession(settled.progress);
+			if (remaining && !playableExamBlocks(course, remaining)) {
+				outdatedId = remaining.id;
+				return current;
+			}
 
 			submitted = settled.submitted;
 
@@ -136,8 +144,17 @@ export default function ExamStartPage() {
 			});
 		});
 
+		if (outdatedId) {
+			setStarting(false);
+			void navigate({
+				to: "/ispit/$sessionId",
+				params: { sessionId: outdatedId },
+			});
+			return;
+		}
+
 		if (submitted) {
-			trackExamSubmitted(course, submitted, submitted.endsAt ?? startedAt);
+			trackExamSubmitted(submitted);
 		}
 
 		track("exam_started", { level });

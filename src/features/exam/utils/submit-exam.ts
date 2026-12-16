@@ -1,5 +1,5 @@
 import type { ICourse } from "@/content/course-types";
-import { examBlocks } from "@/features/exam/utils/exam-blocks";
+import { playableExamBlocks } from "@/features/exam/utils/exam-blocks";
 import { scoreExam } from "@/features/exam/utils/score-exam";
 import {
 	finishExamSession,
@@ -23,16 +23,14 @@ export function submitExam(
 ): IProgressState {
 	const session = findExamSession(progress, sessionId);
 
-	if (!session) {
+	if (!session || session.finishedAt !== null) {
 		return progress;
 	}
 
-	const score = scoreExam(
-		course,
-		session.level,
-		examBlocks(course, session.level, session.questionIds),
-		session.answers ?? {},
-	);
+	const blocks = playableExamBlocks(course, session);
+	if (!blocks) return progress;
+
+	const score = scoreExam(course, session.level, blocks, session.answers ?? {});
 
 	return finishExamSession(progress, sessionId, score, finish);
 }
@@ -81,5 +79,5 @@ export function submitActiveIfExpired(
 
 	return settled === progress
 		? { progress }
-		: { progress: settled, submitted: active };
+		: { progress: settled, submitted: findExamSession(settled, active.id) };
 }
