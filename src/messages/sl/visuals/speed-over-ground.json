@@ -21,5 +21,14 @@
 		"log": "Log, skozi vodo",
 		"current": "Tok",
 		"ground": "GPS, čez dno"
+	},
+	"run": {
+		"goal": "Zapluj med oznakama. Tok te nosi proti zahodu. Nastavi smer in zaženi plovbo.",
+		"key": "Bela kaže smer premca, rumena pot čez dno.",
+		"heading": "Odklon od severa proti vzhodu",
+		"error": "Odmik od sredine prehoda {distance} m.",
+		"inside": "Pluješ med oznakama.",
+		"east": "Preveč zahodno. Obrni desno.",
+		"west": "Preveč vzhodno. Obrni levo."
 	}
 }

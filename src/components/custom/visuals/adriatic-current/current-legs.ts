@@ -10,27 +10,16 @@ interface ICurrentStep {
 	leg?: ICurrentLeg["id"];
 }
 
-/** Same simplified Adriatic as the wind visual, drawn a little longer so the Otrantska vrata fit. */
-export const SEA_PATH =
-	"M20 30 L95 8 L170 48 L238 118 L300 196 L320 232 V340 H256 L262 300 L208 246 L140 188 L72 124 L30 76 z";
-
-export const ISLANDS = [
-	{ cx: 160, cy: 70, rx: 9, ry: 4, angle: 40 },
-	{ cx: 190, cy: 104, rx: 12, ry: 4, angle: 40 },
-	{ cx: 226, cy: 150, rx: 14, ry: 4, angle: 30 },
-	{ cx: 258, cy: 186, rx: 10, ry: 3.5, angle: 35 },
-] as const;
-
 /** The loop runs counter-clockwise: north along the east coast, south along the Italian coast. */
 export const CURRENT_LEGS: readonly ICurrentLeg[] = [
-	{ id: "ulaz", d: "M306 336 L302 270" },
+	{ id: "ulaz", d: "M269 324 L267 285" },
 	{
 		id: "istok",
-		d: "M302 270 Q299 232 286 204 L230 130 L166 60 Q130 42 96 32",
+		d: "M267 285 L267 240 Q258 218 254 215 L222 195 L184 186 L146 170 L109 135 L83 100 L66 64",
 	},
 	{
 		id: "zapad",
-		d: "M96 32 Q56 28 44 66 L86 114 L154 178 L222 236 L276 290 L274 336",
+		d: "M66 64 Q54 55 51 90 L58 112 L90 141 L116 171 L148 195 L181 217 L206 241 L233 262 L255 291 L253 325",
 	},
 ];
 

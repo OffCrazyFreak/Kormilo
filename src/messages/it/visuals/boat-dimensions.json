@@ -1,6 +1,6 @@
 {
-	"hiddenDrawingLabel": "Barca di lato e dall'alto con frecce per le misure",
-	"drawingLabel": "Barca di lato e dall'alto: lunghezza, larghezza, altezza e pescaggio",
+	"hiddenDrawingLabel": "Misura della barca indicata da una freccia",
+	"drawingLabel": "Misura della barca indicata da una freccia",
 	"dimensionGroup": "Misura della barca",
 	"dimensions": {
 		"duljina": {
@@ -20,9 +20,8 @@
 			"meaning": "Dalla chiglia alla linea d'acqua (gaz), cioè quanto la barca è immersa."
 		}
 	},
-	"overviewTitle": "Le quattro misure della barca",
-	"overviewHint": "Tocca una misura per vedere cosa misura esattamente.",
 	"drawingNote": "Il disegno è schematico, per vedere dove si prende ogni misura.",
 	"waterline": "linea d'acqua",
-	"keel": "chiglia"
+	"keel": "chiglia",
+	"opacity": "Opacità dell’acqua"
 }

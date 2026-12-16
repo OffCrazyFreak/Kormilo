@@ -13,6 +13,7 @@ interface ILabelledSliderProps {
 	/** What a screen reader says as the value; defaults to `display`. */
 	valueText?: string;
 	onChange: (value: number) => void;
+	onCommit?: (value: number) => void;
 	/** Set `[--slider-accent:<colour>]` here to recolour the slider, for example on a dark panel. */
 	className?: string;
 }
@@ -27,6 +28,7 @@ export default function LabelledSlider({
 	display,
 	valueText = display,
 	onChange,
+	onCommit,
 	className,
 }: ILabelledSliderProps) {
 	const labelId = useId();
@@ -57,6 +59,7 @@ export default function LabelledSlider({
 				max={max}
 				step={step}
 				onValueChange={onChange}
+				onPointerUp={() => onCommit?.(value)}
 			/>
 		</div>
 	);

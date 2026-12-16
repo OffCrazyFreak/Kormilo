@@ -1,9 +1,5 @@
 {
-	"back": "Indietro",
-	"next": "Passo successivo",
-	"stepCount": "Passo {step} di {total}",
-	"hiddenDrawingLabel": "Nodo, passo {step} di {total}",
-	"drawingLabel": "{name}, passo {step} di {total}: {caption}",
+	"hiddenDrawingLabel": "Nodo finito",
 	"names": {
 		"pasnjak": "Gassa d'amante (pašnjak)",
 		"muski": "Nodo piano (muški uzao)",
@@ -23,27 +19,6 @@
 	"mnemonics": {
 		"pasnjak": "Il coniglio esce dalla tana, gira intorno all'albero e rientra nella tana.",
 		"muski": "Sinistro sopra destro, poi destro sopra sinistro."
-	},
-	"captions": {
-		"pasnjakLoop": "Sul dormiente fai un piccolo occhio (la buca), con la parte verso il corrente sopra il dormiente.",
-		"pasnjakThrough": "Passa il corrente nella buca, dal basso verso l'alto.",
-		"pasnjakBehind": "Passa il corrente dietro al dormiente.",
-		"pasnjakBack": "Fai rientrare il corrente nella stessa buca, verso il basso, accanto alla parte da cui è uscito, e stringi.",
-		"muskiFirstHitch": "Metti il capo sinistro sopra il destro, avvolgilo intorno e tiralo fuori verso l'alto. È il primo mezzo collo.",
-		"muskiSecondHitch": "Ora metti il capo destro sopra il sinistro e avvolgilo di nuovo. Ottieni due asole che si tengono l'una all'altra.",
-		"muskiTighten": "Stringi. Il corrente e il dormiente di ogni cima escono insieme, dallo stesso lato. Se non è così, è venuto fuori un nodo dell'asino, che cede.",
-		"zastavniBight": "Sulla cima più grossa fai un seno a forma di U.",
-		"zastavniAround": "Passa la cima più sottile nel seno e poi dietro a entrambi i rami del seno.",
-		"zastavniTighten": "Passa il corrente sopra entrambi i rami e sotto se stesso, e stringi. I due capi corti restano dallo stesso lato.",
-		"vrzniFirstTurn": "Getta la cima sopra il palo e fai un giro.",
-		"vrzniSecondTurn": "Porta il corrente in diagonale sopra il primo giro e fai un altro giro intorno al palo, un po' più in là.",
-		"vrzniTighten": "Passa il corrente sotto il giro diagonale e stringi. I capi escono da lati opposti. Per un ormeggio più lungo aggiungi un altro mezzo collo.",
-		"sidreniTurns": "Passa il corrente due volte nell'anello dell'ancora, così da avere due giri intorno all'anello. Lascia il secondo giro un po' lento.",
-		"sidreniFirstHitch": "Porta il corrente sopra il dormiente e passalo sotto entrambi i giri. È il primo mezzo collo.",
-		"sidreniSecondHitch": "Fai fare al corrente un altro giro intorno al dormiente e passalo nell'asola: secondo mezzo collo. Stringi e fissa il corrente al dormiente.",
-		"osmicaLoop": "All'estremità della cima fai un'asola: porta il corrente sopra il dormiente.",
-		"osmicaUnder": "Passa il corrente sotto il dormiente e riportalo in alto.",
-		"osmicaThrough": "Passa il corrente nell'asola dall'alto e stringi. Il nodo ha la forma del numero 8."
 	},
 	"tying": {
 		"pasnjak": {
@@ -93,6 +68,8 @@
 			"part4": "Cerca due occhielli e un incrocio centrale, come il numero 8."
 		}
 	},
+	"tighten": "Stringi lentamente il nodo. Osserva come si avvicinano le spire.",
 	"progress": "Avanzamento",
-	"speed": "Velocità"
+	"speed": "Velocità",
+	"choose": "Scegli un nodo"
 }

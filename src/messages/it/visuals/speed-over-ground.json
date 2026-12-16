@@ -21,5 +21,14 @@
 		"log": "Log, nell'acqua",
 		"current": "Corrente",
 		"ground": "GPS, sul fondo"
+	},
+	"run": {
+		"goal": "Passa tra i segnali. La corrente ti spinge a ovest. Imposta la prora e avvia la navigazione.",
+		"key": "Il bianco indica la prora, il giallo la rotta sul fondo.",
+		"heading": "Prora a est del nord",
+		"error": "Scarto dal centro del passaggio {distance} m.",
+		"inside": "Passi tra i segnali.",
+		"east": "Troppo a ovest. Gira a destra.",
+		"west": "Troppo a est. Gira a sinistra."
 	}
 }

@@ -1,6 +1,6 @@
 {
-	"hiddenDrawingLabel": "Brodica sa strane i odozgo sa strelicama za mjere",
-	"drawingLabel": "Brodica sa strane i odozgo: duljina, širina, visina i gaz",
+	"hiddenDrawingLabel": "Mjera brodice označena strelicom",
+	"drawingLabel": "Mjera brodice označena strelicom",
 	"dimensionGroup": "Mjera brodice",
 	"dimensions": {
 		"duljina": {
@@ -20,9 +20,8 @@
 			"meaning": "Od kobilice do vodene linije, koliko je brodica uronjena."
 		}
 	},
-	"overviewTitle": "Četiri mjere brodice",
-	"overviewHint": "Dodirni mjeru da vidiš što točno mjeri.",
 	"drawingNote": "Crtež je okviran, da vidiš gdje se koja mjera uzima.",
 	"waterline": "vodena linija",
-	"keel": "kobilica"
+	"keel": "kobilica",
+	"opacity": "Neprozirnost vode"
 }

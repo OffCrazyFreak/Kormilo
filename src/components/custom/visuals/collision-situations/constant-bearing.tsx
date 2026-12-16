@@ -4,9 +4,11 @@ import { useTranslations } from "use-intl";
 import { bearingFrom } from "@/components/custom/visuals/shared/bearing";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import PlayRow from "@/components/custom/visuals/shared/play-row";
-import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
+import DeckPlan from "@/components/custom/visuals/shared/sea/deck-plan";
 import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import Stage from "../shared/offshore/stage";
+import SurveyWater from "../shared/sea/survey-water";
 
 type Case = "risk" | "ahead" | "astern";
 
@@ -58,6 +60,7 @@ export default function ConstantBearing({
 		<div ref={rootRef} className="space-y-4">
 			{!hideAnswer && (
 				<OptionButtons
+					tone="night"
 					label={t("pickerLabel")}
 					options={[
 						{ value: "risk", label: t("options.risk") },
@@ -69,67 +72,80 @@ export default function ConstantBearing({
 				/>
 			)}
 
-			<svg
-				viewBox="0 0 300 300"
-				className="mx-auto block w-full max-w-lg"
-				role="img"
-				aria-label={hideAnswer ? t("hiddenLabel") : t(`verdicts.${caseId}`)}
+			<Stage
+				disabled={hideAnswer}
+				model={{ id: "collision-situations", kind: "bearing" }}
+				frame={{
+					boats: [
+						{ ...now.own, heading: 0 },
+						{ ...now.other, heading: 270 },
+					],
+				}}
+				caption={t("reading", { value: String(bearing).padStart(3, "0") })}
+				moving={playing}
 			>
-				<rect width="300" height="300" rx="16" fill={PALETTE.sea} />
-				{SAMPLES.filter((sample) => sample < progress).map((sample) => {
-					const past = positions(sample, caseId);
-
-					return (
-						<g key={sample} opacity="0.45">
-							<line
-								x1={past.own.x}
-								y1={past.own.y}
-								x2={past.other.x}
-								y2={past.other.y}
-								stroke={PALETTE.navy}
-								strokeDasharray="4 4"
-							/>
-							<circle
-								cx={past.own.x}
-								cy={past.own.y}
-								r="3"
-								fill={PALETTE.navy}
-							/>
-							<circle
-								cx={past.other.x}
-								cy={past.other.y}
-								r="3"
-								fill={PALETTE.ocean}
-							/>
-						</g>
-					);
-				})}
-				<line
-					x1={now.own.x}
-					y1={now.own.y}
-					x2={now.other.x}
-					y2={now.other.y}
-					stroke={PALETTE.sun}
-					strokeWidth="2.5"
-				/>
-				<BoatIcon x={now.own.x} y={now.own.y} heading={0} scale={1.3} />
-				<BoatIcon
-					x={now.other.x}
-					y={now.other.y}
-					heading={270}
-					scale={1.3}
-					fill={PALETTE.ocean}
-				/>
-				<text
-					x="12"
-					y="22"
-					fontSize="12"
-					fontFamily="var(--font-mono)"
-					fill={PALETTE.navy}
+				<svg
+					viewBox="0 0 340 300"
+					className="mx-auto block w-full max-w-lg"
+					role="img"
+					aria-label={hideAnswer ? t("hiddenLabel") : t(`verdicts.${caseId}`)}
 				>
-					{t("reading", { value: String(bearing).padStart(3, "0") })}
-				</text>
-			</svg>
+					<SurveyWater width={340} />
+					{SAMPLES.filter((sample) => sample < progress).map((sample) => {
+						const past = positions(sample, caseId);
+
+						return (
+							<g key={sample} opacity="0.45">
+								<line
+									x1={past.own.x}
+									y1={past.own.y}
+									x2={past.other.x}
+									y2={past.other.y}
+									stroke={PALETTE.navy}
+									strokeDasharray="4 4"
+								/>
+								<circle
+									cx={past.own.x}
+									cy={past.own.y}
+									r="3"
+									fill={PALETTE.navy}
+								/>
+								<circle
+									cx={past.other.x}
+									cy={past.other.y}
+									r="3"
+									fill={PALETTE.ocean}
+								/>
+							</g>
+						);
+					})}
+					<line
+						x1={now.own.x}
+						y1={now.own.y}
+						x2={now.other.x}
+						y2={now.other.y}
+						stroke={PALETTE.sun}
+						strokeWidth="2.5"
+					/>
+					<DeckPlan x={now.own.x} y={now.own.y} heading={0} scale={1.3} />
+					<DeckPlan
+						x={now.other.x}
+						y={now.other.y}
+						heading={270}
+						scale={1.3}
+						fill={PALETTE.ocean}
+					/>
+					<text
+						x="12"
+						y="22"
+						fontSize="12"
+						fontFamily="var(--font-mono)"
+						fill={PALETTE.navy}
+					>
+						{t("reading", { value: String(bearing).padStart(3, "0") })}
+					</text>
+				</svg>
+			</Stage>
 
 			<PlayRow playing={playing} onToggle={() => setPlaying(!playing)}>
 				{!hideAnswer && (

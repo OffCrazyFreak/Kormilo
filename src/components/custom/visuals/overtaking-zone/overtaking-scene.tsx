@@ -13,6 +13,7 @@ import SectorOverlay from "@/components/custom/visuals/overtaking-zone/sector-ov
 import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import SurveyWater from "../shared/sea/survey-water";
 
 /** Below this the tag would leave the drawing, so it goes above the boat. */
 const TAG_FLIP_Y = SIZE - 38;
@@ -39,7 +40,12 @@ export default function OvertakingScene({
 
 	return (
 		<Stage
-			model={{ id: "overtaking-zone", kind: ownKind, variant: "large" }}
+			model={{
+				id: "overtaking-zone",
+				kind: ownKind,
+				variant: "large",
+				lane: showLane,
+			}}
 			frame={{ boats: [own, { x: 180, y: 180, heading: 0 }] }}
 			label={label}
 		>
@@ -55,6 +61,7 @@ export default function OvertakingScene({
 					</clipPath>
 				</defs>
 				<rect width={SIZE} height={SIZE} rx="16" fill={PALETTE.sea} />
+				<SurveyWater width={360} height={360} />
 
 				<g clipPath={`url(#${clipId})`}>
 					<SectorOverlay showLabels={showLabels} />

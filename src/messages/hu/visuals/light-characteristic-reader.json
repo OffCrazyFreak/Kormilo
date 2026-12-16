@@ -10,5 +10,11 @@
 	"sectorChart": {
 		"label": "A hajó a világítótoronytól {degrees}°-os pelésen van.",
 		"shallows": "sekélyek"
-	}
+	},
+	"speed": "Lejátszási sebesség",
+	"time": "Idő",
+	"hiddenLabel": "A világítótorony felvillanásai",
+	"quiz": "Kvíz",
+	"explore": "Áttekintés",
+	"prompt": "Melyik kód illik a villanások ritmusához?"
 }

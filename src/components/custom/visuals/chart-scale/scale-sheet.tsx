@@ -64,6 +64,20 @@ export default function ScaleSheet({
 				<ChartPaper width={SHEET_PX} height={SHEET_PX} />
 			</g>
 
+			{gridLines.map((n) => (
+				<g key={n} stroke="#273d4d" strokeWidth="1.25">
+					<path
+						d={`M${LEFT + n * CM_PX} ${TOP}v-6 M${LEFT} ${TOP + n * CM_PX}h-6`}
+					/>
+					{n < SHEET_CM &&
+						[1, 2, 3, 4].map((tick) => (
+							<path
+								key={tick}
+								d={`M${LEFT + (n + tick / 5) * CM_PX} ${TOP}v-3 M${LEFT} ${TOP + (n + tick / 5) * CM_PX}h-3`}
+							/>
+						))}
+				</g>
+			))}
 			{gridLines.map((index) => (
 				<g key={index} stroke={PALETTE.seaDeep} strokeWidth="1" opacity="0.8">
 					<line

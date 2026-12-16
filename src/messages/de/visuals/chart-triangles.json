@@ -2,15 +2,10 @@
 	"roseTrue": "rw",
 	"figure": {
 		"hiddenLabel": "Karte mit Kompassrose und Kurslinie von {from} nach {to}",
-		"label": "Karte mit Kompassrose, Kurslinie von {from} nach {to} und zwei Kursdreiecken. Schritt {number}: {title}"
+		"label": "Karte mit Kompassrose, Kurslinie von {from} nach {to} und zwei Kursdreiecken. {title}"
 	},
 	"stepper": {
-		"progress": "SCHRITT {number} VON {total}",
-		"slider": "Schiebe das erste Kursdreieck zur Rose",
-		"throughCentre": "durch den Mittelpunkt",
-		"back": "Zurück",
-		"next": "Weiter",
-		"repeat": "Wiederholen",
+		"slider": "Kurs einzeichnen",
 		"note": "Die Rose auf der Karte hat zwei Kreise: Der äußere ist rechtweisend (rw), der innere magnetisch. Den rechtweisenden Kurs (rwK; pravi kurs, Kp) liest du am äußeren Kreis ab."
 	},
 	"steps": {

@@ -9,9 +9,10 @@ import {
 import { bearingFrom } from "@/components/custom/visuals/shared/bearing";
 import BuoyFigure from "@/components/custom/visuals/shared/buoy/buoy-figure";
 import { MARKS } from "@/components/custom/visuals/shared/buoy/buoy-marks";
-import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
+import DeckPlan from "@/components/custom/visuals/shared/sea/deck-plan";
 import HazardRock from "@/components/custom/visuals/shared/sea/hazard-rock";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import SurveyWater from "../shared/sea/survey-water";
 
 interface IQuadrantChartProps {
 	selected: Quadrant;
@@ -61,7 +62,8 @@ export default function QuadrantChart({
 			return;
 		}
 
-		setDragged([x, y]);
+		const angle = Math.atan2(y - C, x - C);
+		setDragged([C + 125 * Math.cos(angle), C + 125 * Math.sin(angle)]);
 		onSelect(quadrantOf(bearingFrom(x - C, y - C)));
 	}
 
@@ -91,7 +93,7 @@ export default function QuadrantChart({
 				</clipPath>
 			</defs>
 
-			<rect width={SIZE} height={SIZE} rx="18" fill={PALETTE.sea} />
+			<SurveyWater />
 
 			<g clipPath={`url(#${clipId})`}>
 				{QUADRANTS.map((quadrant) => (
@@ -144,7 +146,8 @@ export default function QuadrantChart({
 							transform={`translate(${x - 15} ${y - 32}) scale(0.25)`}
 						/>
 						<text
-							x={x + 18}
+							x={x + (quadrant === "E" ? -18 : 18)}
+							textAnchor="middle"
 							y={y + 4}
 							fontSize="14"
 							fontWeight="700"
@@ -156,9 +159,27 @@ export default function QuadrantChart({
 				);
 			})}
 
+			<circle
+				cx={C}
+				cy={C}
+				r="125"
+				fill="none"
+				stroke="#10495a"
+				strokeOpacity=".52"
+				strokeDasharray="2 4"
+			/>
+			{Array.from({ length: 72 }, (_, i) => i * 5).map((angle) => (
+				<path
+					key={angle}
+					d={angle % 15 === 0 ? "M150 14v8" : "M150 14v4"}
+					transform={`rotate(${angle} 150 150)`}
+					stroke="#10495a"
+					opacity=".66"
+				/>
+			))}
 			<g className="cursor-grab touch-none">
 				<circle cx={boat[0]} cy={boat[1]} r="22" fill="transparent" />
-				<BoatIcon x={boat[0]} y={boat[1]} heading={heading} scale={1.3} />
+				<DeckPlan x={boat[0]} y={boat[1]} heading={heading} scale={1.3} />
 			</g>
 		</svg>
 	);
@@ -178,5 +199,5 @@ function boatPosition(
 
 	const [x, y] = MARK_POSITION[selected];
 
-	return [C + (x - C) * 1.32, C + (y - C) * 1.32];
+	return [C + (x - C) * (125 / 88), C + (y - C) * (125 / 88)];
 }

@@ -10,5 +10,11 @@
 	"sectorChart": {
 		"label": "Plovilo je v smeri {degrees}° od svetilnika.",
 		"shallows": "plitvina"
-	}
+	},
+	"speed": "Hitrost predvajanja",
+	"time": "Čas",
+	"hiddenLabel": "Bliski svetilnika",
+	"quiz": "Kviz",
+	"explore": "Pregled",
+	"prompt": "Katera oznaka ustreza ritmu bliskov?"
 }

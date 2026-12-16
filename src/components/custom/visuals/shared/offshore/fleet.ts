@@ -48,7 +48,7 @@ function railRun(
 			k === 1 ? thickness : 0.011,
 		);
 }
-function rescueRing(p: T.Object3D, x: number, y: number, z: number) {
+export function rescueRing(p: T.Object3D, x: number, y: number, z: number) {
 	const g = group(p, x, y, z);
 	g.rotation.z = PI / 2;
 	ring(g, signal, 0, 0, 0, 0.179, 0.054);
@@ -151,11 +151,51 @@ const hullStations: Record<Hull, [number, number, number][]> = {
 		[3.04, 0.99, 0],
 	],
 };
+export function hullLayer(
+	p: T.Object3D,
+	ends: number[],
+	a: [number, number, number][],
+	b: [number, number, number][],
+	c: number,
+) {
+	const geo = new T.BufferGeometry(),
+		pts: number[] = [],
+		indices: number[] = [];
+	// Keep the transom and the bow sharp while smoothing the sides.
+	function strip(start: number, end: number) {
+		for (let i = start; i <= end; i++) {
+			const j = i % a.length;
+			const low = a[j],
+				high = b[j];
+			if (!low || !high) continue;
+			const base = pts.length / 3;
+			pts.push(...low, ...high);
+			if (i > start)
+				indices.push(base - 2, base, base + 1, base - 2, base + 1, base - 1);
+		}
+	}
+	let start = 0;
+	for (const end of ends) {
+		strip(start, end);
+		start = end;
+	}
+	geo.setIndex(indices);
+	geo.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
+	geo.computeVertexNormals();
+	mesh(p, geo, mat(c, { side: T.DoubleSide }));
+}
 function boatShell(p: T.Object3D, type: Hull) {
 	const sail = type === "sail",
 		tug = type === "tug",
 		open = type === "open";
-	const stations = hullStations[type];
+	const anchors = hullStations[type];
+	const subdivisions = 4;
+	const stations = new T.CatmullRomCurve3(
+		anchors.map((point) => new T.Vector3(...point)),
+	)
+		.getPoints((anchors.length - 1) * subdivisions)
+		.map((point) => point.toArray());
+	const n = stations.length;
 	const height = { tug: 0.97, fish: 0.94, open: 0.78, sail: 0.72 }[type];
 	const rim = (y: number, w = 1, l = 1, k = 1) =>
 		sides.flatMap((side) =>
@@ -167,24 +207,6 @@ function boatShell(p: T.Object3D, type: Hull) {
 				])
 				.sort((a, b) => side * (a[2] - b[2])),
 		);
-	function skin(a: number[][], b: number[][], c: number) {
-		const verts = [];
-		for (let i = 0; i < a.length; i++) {
-			const j = (i + 1) % a.length;
-			verts.push(
-				...(a[i] ?? []),
-				...(a[j] ?? []),
-				...(b[j] ?? []),
-				...(a[i] ?? []),
-				...(b[j] ?? []),
-				...(b[i] ?? []),
-			);
-		}
-		const geo = new T.BufferGeometry();
-		geo.setAttribute("position", new T.Float32BufferAttribute(verts, 3));
-		geo.computeVertexNormals();
-		mesh(p, geo, mat(c, { side: T.DoubleSide }));
-	}
 	const bottom = rim(-0.72, 0.34, 0.78, 0),
 		water = rim(-0.045, 0.89, 0.93, 0),
 		lip = rim(height),
@@ -208,7 +230,7 @@ function boatShell(p: T.Object3D, type: Hull) {
 			[rim(height + 0.055, 0.9, 0.95), open ? cream : tug ? gold : white],
 			[rim(open ? 0.31 : height - 0.05, 0.89, 0.94, 0), cream],
 		] as const) {
-			skin(prev, next, c);
+			hullLayer(p, [n - 1, n, 2 * n - 1, 2 * n], prev, next, c);
 			prev = next;
 		}
 	}
@@ -235,6 +257,7 @@ function boatShell(p: T.Object3D, type: Hull) {
 	function sideRail(sign: number) {
 		const path = edge
 			.filter((v) => v[0] * sign > 0)
+			.filter((_, i) => i % subdivisions === 0)
 			.sort((a, b) => a[2] - b[2]);
 		if (!open)
 			railRun(p, tug ? path.slice(2, 7) : path, railHeight, 0.019, railColor);
@@ -468,11 +491,12 @@ function sailPlan(p: T.Object3D) {
 	rod(p, steel, [0, 0.94, -3.67], [0, 7.49, -0.7], 0.012);
 }
 
+export function wheelhouseLayout(tug: boolean) {
+	return tug ? { z: -0.69, w: 1.06, y: 2.45 } : { z: -1.08, w: 0.91, y: 2.09 };
+}
 function wheelhouse(p: T.Object3D, tug: boolean) {
 	const glass = mat(0x154461, { metalness: 0.28, roughness: 0.16 });
-	const z = tug ? -0.69 : -1.08,
-		w = tug ? 1.06 : 0.91,
-		y = tug ? 2.45 : 2.09;
+	const { z, w, y } = wheelhouseLayout(tug);
 	box(p, cream, 0, (y + 0.56) / 2, z, w * 1.77, y - 1.23, 1.98);
 	box(p, tar, 0, y - 0.42, z, w * 2.08, 0.115, 1.94);
 	box(p, cream, 0, y - 0.34, z, w * 2, 0.17, 1.86);
@@ -859,6 +883,9 @@ export function batchBoat(p: T.Object3D) {
 		const m = o.material,
 			g = o.geometry;
 		const key = [
+			m.type,
+			m.map?.uuid,
+			m.opacity,
 			m.color.getHex(),
 			m.metalness,
 			m.roughness,

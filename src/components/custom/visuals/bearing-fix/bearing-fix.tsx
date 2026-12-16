@@ -43,7 +43,7 @@ export default function BearingFix({
 
 	if (mode === "fix") {
 		return hideAnswer ? (
-			<FixFigure lines={2} showPosition={false} showLabels={false} />
+			<FixFigure church={310} light={40} showLabels={false} />
 		) : (
 			<FixMode />
 		);

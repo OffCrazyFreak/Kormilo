@@ -7,8 +7,9 @@ import {
 	areaAt,
 } from "@/components/custom/visuals/navigation-areas-map/navigation-areas";
 import Stage from "@/components/custom/visuals/shared/offshore/stage";
-import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
+import DeckPlan from "@/components/custom/visuals/shared/sea/deck-plan";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import SurveyWater from "../shared/sea/survey-water";
 
 interface IAreasChartProps {
 	distance: number;
@@ -25,14 +26,15 @@ const MAX_NM = 25;
 /** Square-root scale so the 1, 3 and 6 NM rings near the coast stay readable next to 20 NM. */
 function xAt(distance: number): number {
 	return (
-		COAST + (WIDTH - COAST - 8) * Math.sqrt(Math.min(distance, MAX_NM) / MAX_NM)
+		COAST +
+		(WIDTH - COAST - 18) * Math.sqrt(Math.min(distance, MAX_NM) / MAX_NM)
 	);
 }
 
 function distanceAt(x: number): number {
-	const share = Math.max(0, (x - COAST) / (WIDTH - COAST - 8));
+	const share = Math.max(0, (x - COAST) / (WIDTH - COAST - 18));
 
-	return Math.round(share ** 2 * MAX_NM * 10) / 10;
+	return Math.min(MAX_NM, Math.round(share ** 2 * MAX_NM * 10) / 10);
 }
 
 export default function AreasChart({
@@ -42,6 +44,8 @@ export default function AreasChart({
 	rings,
 }: IAreasChartProps) {
 	const t = useTranslations("visuals.navigation-areas-map");
+	const gallery = useTranslations("visualGallery.titles");
+	const interactive = tinted.length > 0;
 	const svgRef = useRef<SVGSVGElement>(null);
 	const clipId = useId();
 	const [dragging, setDragging] = useState(false);
@@ -64,18 +68,23 @@ export default function AreasChart({
 			model={{
 				id: "navigation-areas-map",
 				limits: [...rings],
-				reach: Math.max(0, ...tinted.map((id) => AREAS[id].limit)),
+				shapes: tinted,
 			}}
 			frame={{ value: Math.sqrt(distance / MAX_NM) }}
-			diagramFirst
+			disabled={!tinted.length}
 		>
 			<svg
 				ref={svgRef}
 				viewBox={`0 0 ${WIDTH} 230`}
 				className="mx-auto block w-full max-w-2xl touch-pan-y select-none"
 				role="img"
-				aria-label={t("chartLabel", { area })}
+				aria-label={
+					interactive
+						? t("chartLabel", { area })
+						: gallery("navigation-areas-map")
+				}
 				onPointerDown={(event) => {
+					if (!interactive) return;
 					event.currentTarget.setPointerCapture(event.pointerId);
 					setDragging(true);
 					move(event);
@@ -91,7 +100,7 @@ export default function AreasChart({
 				</defs>
 
 				<g clipPath={`url(#${clipId})`}>
-					<rect width={WIDTH} height="230" fill={PALETTE.sea} />
+					<SurveyWater width={WIDTH} height={230} />
 					{AREA_IDS.filter((id) => id !== "IV").map((id, index, list) => {
 						const inner =
 							index === 0 ? 0 : AREAS[list[index - 1] ?? "IV"].limit;
@@ -116,7 +125,7 @@ export default function AreasChart({
 									x={(x + end) / 2}
 									y="222"
 									textAnchor="middle"
-									fontSize={id.length > 3 ? 8.5 : 10}
+									fontSize="10"
 									fontWeight="700"
 									fill={PALETTE.navy}
 								>
@@ -137,9 +146,10 @@ export default function AreasChart({
 								strokeDasharray="4 4"
 							/>
 							<text
-								x={xAt(nm) + 2}
+								x={xAt(nm)}
+								textAnchor="middle"
 								y="14"
-								fontSize="9"
+								fontSize="10"
 								fontFamily="var(--font-mono)"
 								fill={PALETTE.navy}
 							>
@@ -157,6 +167,19 @@ export default function AreasChart({
 						fill={tinted.includes("IV") ? "#ffd889" : PALETTE.sea}
 						stroke={PALETTE.landEdge}
 					/>
+					{[14, 108, 148, 182, 214].map((y) => (
+						<g key={y} transform={`translate(4 ${y})`}>
+							<rect width="22" height="10" fill="#b66438" stroke="#98542d" />
+							<path d="M1 1L11 5L21 1M11 5V10" fill="none" stroke="#ffd394" />
+							<circle cx="31" cy="5" r="4" fill="#718951" />
+						</g>
+					))}
+					<path
+						d="M2 32H34L42 39M2 83H34L42 76"
+						stroke="#9e8a68"
+						strokeWidth="4"
+						fill="none"
+					/>
 					<text
 						x="6"
 						y="98"
@@ -168,9 +191,9 @@ export default function AreasChart({
 					</text>
 				</g>
 
-				<g className="cursor-grab touch-none">
+				<g className={interactive ? "cursor-grab touch-none" : undefined}>
 					<circle cx={boatX} cy={boatY} r="20" fill="transparent" />
-					<BoatIcon
+					<DeckPlan
 						x={boatX}
 						y={boatY}
 						heading={90}

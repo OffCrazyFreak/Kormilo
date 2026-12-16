@@ -79,3 +79,39 @@ export function slideFromDrag(
 
 	return Math.min(SLIDE, Math.max(0, startOffset + moved));
 }
+
+export function triangleOpening(points: IPoint[]) {
+	const center = points.reduce(
+		(sum, p) => ({ x: sum.x + p.x / 3, y: sum.y + p.y / 3 }),
+		{ x: 0, y: 0 },
+	);
+	return points.map((p) => ({
+		x: p.x + (center.x - p.x) * 0.52,
+		y: p.y + (center.y - p.y) * 0.52,
+	}));
+}
+
+export function triangleOutline(points: IPoint[]) {
+	return `M${toPoints(points)}Z M${toPoints(triangleOpening(points))}Z`;
+}
+
+export const plottingTime = {
+	line: 1600,
+	first: 1700,
+	second: 3850,
+	slide: 6000,
+	read: 11200,
+	end: 14200,
+};
+export function plottingPose(ms: number) {
+	function ease(start: number, length: number) {
+		const t = Math.max(0, Math.min(1, (ms - start) / length));
+		return t * t * (3 - 2 * t);
+	}
+	return {
+		line: ease(0, plottingTime.line),
+		first: ease(plottingTime.first, 2000),
+		second: ease(plottingTime.second, 2000),
+		reading: ease(plottingTime.read, 750),
+	};
+}

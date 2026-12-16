@@ -1,5 +1,5 @@
 import { useTranslations } from "use-intl";
-import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
+import DeckPlan from "@/components/custom/visuals/shared/sea/deck-plan";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
 interface IHarbourVesselProps {
@@ -47,7 +47,7 @@ export default function HarbourVessel({
 						strokeDasharray="4 3"
 					/>
 				)}
-				<BoatIcon
+				<DeckPlan
 					x={x}
 					y={y}
 					heading={heading}

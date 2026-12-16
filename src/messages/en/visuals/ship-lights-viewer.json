@@ -116,5 +116,6 @@
 			"name": "Vessel aground",
 			"note": "The lights of a vessel at anchor and two red all-round lights in a vertical line."
 		}
-	}
+	},
+	"elevation": "Viewing elevation"
 }

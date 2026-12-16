@@ -31,8 +31,8 @@
 		"hiddenLabel": "Dva plovila na kursevima koji se sijeku",
 		"label": "{title}. {explanation}",
 		"wind": "vjetar",
-		"otherVessel": "drugo plovilo",
-		"you": "Ti",
+		"otherVessel": "Drugo plovilo",
+		"you": "Tvoje plovilo",
 		"legend": "Isprekidana crta je put.",
 		"legendRoles": " Narančasti krug: plovilo koje se uklanja. Pravilo: {rule}."
 	},
@@ -63,10 +63,10 @@
 		"explanation": "U uskom kanalu drži se desnog ruba kanala. Brodica ne smije ometati veliki brod koji može ploviti samo sredinom kanala, a pretjecanje se najavljuje zvučnim signalima i čeka pristanak."
 	},
 	"fleet": {
-		"inspect": "Pregledaj plovila u 3D",
+		"inspect": "Pregledaj plovila",
 		"sail": "Jedrilica",
 		"fish": "Ribarski brod",
-		"tug": "Tegljač s teglenicom",
-		"fallback": "Za pregled plovila uključi WebGL u pregledniku."
-	}
+		"tug": "Tegljač s teglenicom"
+	},
+	"progress": "Tijek susreta"
 }

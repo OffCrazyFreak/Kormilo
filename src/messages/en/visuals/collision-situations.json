@@ -31,8 +31,8 @@
 		"hiddenLabel": "Two vessels on crossing courses",
 		"label": "{title}. {explanation}",
 		"wind": "wind",
-		"otherVessel": "other vessel",
-		"you": "You",
+		"otherVessel": "Other vessel",
+		"you": "Your vessel",
 		"legend": "The dashed line is the track.",
 		"legendRoles": " Orange circle: the give-way vessel. Rule: {rule}."
 	},
@@ -63,10 +63,10 @@
 		"explanation": "In a narrow channel keep to the right-hand edge of the channel. A boat must not impede a large ship that can only navigate in the middle of the channel, and overtaking is announced with sound signals and waits for agreement."
 	},
 	"fleet": {
-		"inspect": "Inspect the vessels in 3D",
+		"inspect": "Inspect the vessels",
 		"sail": "Sailboat",
 		"fish": "Fishing vessel",
-		"tug": "Tug and barge",
-		"fallback": "Enable WebGL in your browser to inspect the vessels."
-	}
+		"tug": "Tug and barge"
+	},
+	"progress": "Encounter progress"
 }

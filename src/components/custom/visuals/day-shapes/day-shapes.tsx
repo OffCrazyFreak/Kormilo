@@ -98,6 +98,7 @@ export default function DayShapes({
 	return (
 		<div className="space-y-4">
 			<OptionButtons
+				tone="night"
 				label={t("stateGroup")}
 				options={STATES.map((option) => ({
 					value: option,
@@ -107,7 +108,7 @@ export default function DayShapes({
 				onChange={setSelected}
 			/>
 
-			<div className="grid gap-4 md:grid-cols-2 md:items-center">
+			<div className="grid gap-4">
 				<MastFigure
 					shapes={info.shapes}
 					label={t("stateMastLabel", {

@@ -31,8 +31,8 @@
 		"hiddenLabel": "Két hajó keresztező irányon",
 		"label": "{title}. {explanation}",
 		"wind": "szél",
-		"otherVessel": "a másik hajó",
-		"you": "Te",
+		"otherVessel": "A másik hajó",
+		"you": "A hajód",
 		"legend": "A szaggatott vonal a haladási pálya.",
 		"legendRoles": " Narancssárga kör: a kitérésre kötelezett hajó. Szabály: {rule}."
 	},
@@ -63,10 +63,10 @@
 		"explanation": "Keskeny csatornában tartsd magad a csatorna jobb oldali széléhez. A kishajó nem akadályozhatja a nagy hajót, amely csak a csatorna közepén tud hajózni, az előzést pedig hangjelzéssel jelzik, és megvárják az egyetértést."
 	},
 	"fleet": {
-		"inspect": "Nézd meg a hajókat 3D-ben",
+		"inspect": "Nézd meg a hajókat",
 		"sail": "Vitorlás",
 		"fish": "Halászhajó",
-		"tug": "Vontató uszállyal",
-		"fallback": "A hajók megtekintéséhez engedélyezd a WebGL-t a böngésződben."
-	}
+		"tug": "Vontató uszállyal"
+	},
+	"progress": "A találkozás menete"
 }

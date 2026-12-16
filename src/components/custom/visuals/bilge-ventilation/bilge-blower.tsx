@@ -1,8 +1,8 @@
-import { useReducedMotion } from "motion/react";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
 interface IBilgeBlowerProps {
 	running: boolean;
+	moving: boolean;
 	arrowId: string;
 }
 
@@ -12,10 +12,11 @@ const INTAKE_PATH =
 const EXHAUST_PATH = "M284 112 V100 Q284 92 292 92 H352";
 
 /** Ventilator in the bilge section: a pick-up low in the bilge, the blower, and the way out through the hull. */
-export default function BilgeBlower({ running, arrowId }: IBilgeBlowerProps) {
-	const reduce = useReducedMotion();
-	const moving = running && !reduce;
-
+export default function BilgeBlower({
+	running,
+	moving,
+	arrowId,
+}: IBilgeBlowerProps) {
 	return (
 		<g aria-hidden>
 			<path d={DUCT_PATH} fill="none" stroke={PALETTE.navy} strokeWidth="11" />
@@ -28,11 +29,11 @@ export default function BilgeBlower({ running, arrowId }: IBilgeBlowerProps) {
 				width="40"
 				height="38"
 				rx="9"
-				fill={PALETTE.foam}
-				stroke={PALETTE.navy}
+				fill="#12293c"
+				stroke="#adced2"
 				strokeWidth="2.5"
 			/>
-			<g fill={running ? PALETTE.ocean : PALETTE.mute}>
+			<g fill={running ? PALETTE.sun : "#8098a6"}>
 				{[0, 120, 240].map((angle) => (
 					<ellipse
 						key={angle}

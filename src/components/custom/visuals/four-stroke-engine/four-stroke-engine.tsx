@@ -59,6 +59,7 @@ export default function FourStrokeEngine({
 		<div className="space-y-4">
 			{!frozen && !hideAnswer && (
 				<OptionButtons
+					tone="night"
 					label={t("modeLabel")}
 					options={ENGINE_MODES.map((id) => ({
 						value: id,

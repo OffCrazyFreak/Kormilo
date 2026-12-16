@@ -30,6 +30,7 @@ export default function FirstAidCard({ step }: IFirstAidCardProps) {
 
 			{step === "cpr" && (
 				<OptionButtons
+					tone="night"
 					label={t("casualtyGroup")}
 					options={CASUALTIES.map((value) => ({
 						value,

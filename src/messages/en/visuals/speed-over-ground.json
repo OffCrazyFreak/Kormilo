@@ -21,5 +21,14 @@
 		"log": "Log, through water",
 		"current": "Current",
 		"ground": "GPS, over ground"
+	},
+	"run": {
+		"goal": "Pass between the marks. The current sets west. Adjust your heading and press play.",
+		"key": "White shows heading, gold shows track over ground.",
+		"heading": "Heading east of north",
+		"error": "Offset from the middle of the entrance {distance} m.",
+		"inside": "You pass between the marks.",
+		"east": "Too far west. Turn right.",
+		"west": "Too far east. Turn left."
 	}
 }

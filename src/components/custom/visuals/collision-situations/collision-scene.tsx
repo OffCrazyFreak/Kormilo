@@ -12,6 +12,8 @@ import PlayRow from "@/components/custom/visuals/shared/play-row";
 import RouteArrowMarker from "@/components/custom/visuals/shared/sea/route-arrow-marker";
 import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import EncounterTimeline from "../shared/sea/encounter-timeline";
+import SurveyWater from "../shared/sea/survey-water";
 
 interface ICollisionSceneProps {
 	scenario: IScenario;
@@ -130,7 +132,7 @@ export default function CollisionScene({
 					<defs>
 						<RouteArrowMarker id={arrowId} />
 					</defs>
-					<rect width="300" height="300" rx="16" fill={PALETTE.sea} />
+					<SurveyWater />
 
 					{scenario.windFrom !== undefined && (
 						<g transform={`rotate(${scenario.windFrom} 270 32)`}>
@@ -183,19 +185,33 @@ export default function CollisionScene({
 							progress,
 							otherTurns,
 						)}
-						label={t("scene.otherVessel")}
 						role={hideAnswer ? null : otherTurns ? "give-way" : "stand-on"}
 						own={false}
 					/>
 					<VesselMarker
 						vessel={positionAt(scenario.own, ownSpeed, progress, ownTurns)}
-						label={t("scene.you")}
 						role={hideAnswer ? null : ownTurns ? "give-way" : "stand-on"}
 						own
 					/>
 				</svg>
 			</Stage>
 
+			<div className="flex flex-wrap justify-between gap-2 rounded-lg bg-[#0b3446] p-2 text-sm text-white">
+				<span>
+					<span aria-hidden className="text-[#54ffff]">
+						▲{" "}
+					</span>
+					{t("scene.you")}{" "}
+					{!hideAnswer && t(ownTurns ? "roles.giveWay" : "roles.standOn")}
+				</span>
+				<span>
+					<span aria-hidden className="text-[#fff7df]">
+						▲{" "}
+					</span>
+					{t("scene.otherVessel")}{" "}
+					{!hideAnswer && t(otherTurns ? "roles.giveWay" : "roles.standOn")}
+				</span>
+			</div>
 			<PlayRow playing={playing} onToggle={() => setPlaying(!playing)}>
 				<p className="text-[0.8rem] text-ink/70">
 					{t("scene.legend")}
@@ -205,6 +221,15 @@ export default function CollisionScene({
 						})}
 				</p>
 			</PlayRow>
+			{!hideAnswer && (
+				<EncounterTimeline
+					progress={progress}
+					onSeek={(v) => {
+						setPlaying(false);
+						setProgress(v);
+					}}
+				/>
+			)}
 		</div>
 	);
 }

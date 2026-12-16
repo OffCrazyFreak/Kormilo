@@ -31,7 +31,7 @@ export default function RuleMode({ example }: IRuleModeProps) {
 	}
 
 	return (
-		<div className="grid gap-4 md:grid-cols-2 md:items-start">
+		<div className="space-y-4">
 			<div className="space-y-2">
 				<RuleFigure
 					example={example}

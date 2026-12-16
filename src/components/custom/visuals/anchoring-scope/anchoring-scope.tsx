@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { useTranslations } from "use-intl";
+import { useFormatter, useTranslations } from "use-intl";
 import {
 	boatShareOfRadius,
+	chainLength,
 	DEFAULT_DEPTH,
 	DEPTH_RANGE,
 	formatMetres,
@@ -57,12 +58,25 @@ export default function AnchoringScope({
 	const [depth, setDepth] = useState(initialDepth);
 	const [weather, setWeather] = useState<Weather>(initialWeather);
 	const [step, setStep] = useState<StepId | undefined>();
-	const boatShare = boatShareOfRadius(depth, weather);
+	const [scope, setScope] = useState<number>();
+	const [wind, setWind] = useState(90);
+	const [top, setTop] = useState(false);
+	const format = useFormatter();
+	const length =
+		scope === undefined
+			? chainLength(depth, weather)
+			: Math.round(scope * depth * 2) / 2;
+	const boatShare = boatShareOfRadius(depth, length);
 
 	if (hideAnswer) {
 		return (
 			<div className="space-y-4">
-				<SideView depth={depth} weather={weather} showLengths={false} />
+				<SideView
+					depth={depth}
+					weather={weather}
+					length={length}
+					showLengths={false}
+				/>
 				<SwingCircle
 					boatShare={boatShare}
 					showCircle={false}
@@ -74,71 +88,113 @@ export default function AnchoringScope({
 
 	return (
 		<div className="space-y-4">
-			<LabelledSlider
-				label={t("depthSlider")}
-				value={depth}
-				{...DEPTH_RANGE}
-				display={formatMetres(depth)}
-				onChange={setDepth}
-			/>
 			<OptionButtons
+				tone="night"
+				label={t("view")}
+				options={[
+					{ value: "side", label: t("sideHeading") },
+					{ value: "top", label: t("topHeading") },
+				]}
+				value={top ? "top" : "side"}
+				onChange={(v) => setTop(v === "top")}
+			/>
+			{top ? (
+				<SwingCircle
+					boatShare={boatShare}
+					wind={wind}
+					showCircle
+					showBearings={step === "provjeri"}
+				/>
+			) : (
+				<SideView
+					depth={depth}
+					weather={weather}
+					length={length}
+					step={step}
+					showLengths
+				/>
+			)}
+			<div className="grid gap-3 px-2 md:grid-cols-2">
+				<LabelledSlider
+					label={t("depthSlider")}
+					value={depth}
+					{...DEPTH_RANGE}
+					display={formatMetres(depth)}
+					onChange={setDepth}
+				/>
+				<LabelledSlider
+					label={t("chainSlider")}
+					value={length}
+					min={depth * 1.5}
+					max={depth * 6}
+					step={0.5}
+					display={
+						format.number(length) +
+						" m · " +
+						format.number(length / depth, { maximumFractionDigits: 2 }) +
+						"×"
+					}
+					onChange={(v) => setScope(v / depth)}
+				/>
+			</div>
+			{top && (
+				<>
+					<LabelledSlider
+						label={t("direction")}
+						value={wind}
+						min={0}
+						max={360}
+						display={`${wind}°`}
+						onChange={setWind}
+					/>
+					<p className="text-sm">{t("topNote")}</p>
+				</>
+			)}
+			<OptionButtons
+				tone="night"
 				label={t("weather.label")}
 				options={WEATHER_OPTIONS.map(({ value, labelKey }) => ({
 					value,
 					label: t(labelKey),
 				}))}
-				value={weather}
-				onChange={setWeather}
+				value={scope === undefined ? weather : undefined}
+				onChange={(v) => {
+					setWeather(v);
+					setScope(undefined);
+				}}
 			/>
-
-			<div className="grid gap-4 md:grid-cols-2">
-				<div className="space-y-3">
-					<p className="text-[0.85rem] font-medium">{t("sideHeading")}</p>
-					<SideView depth={depth} weather={weather} step={step} showLengths />
-					<ScopeNote depth={depth} weather={weather} />
-					<div className="space-y-2">
-						<p className="text-[0.85rem] font-medium">
-							{t("procedureHeading")}
-						</p>
-						<div className="flex items-start gap-2">
-							<OptionButtons
-								className="flex-1"
-								label={t("stepsLabel")}
-								options={STEP_IDS.map((id) => ({
-									value: id,
-									label: t(`steps.${id}.label`),
-								}))}
-								value={step}
-								onChange={setStep}
-								onDeselect={() => setStep(undefined)}
-							/>
-							<ResetButton
-								onReset={() => setStep(undefined)}
-								disabled={step === undefined}
-							/>
-						</div>
-						<StatusBox
-							as="p"
-							className="min-h-12 text-[0.9rem] leading-relaxed"
-							aria-live="polite"
-						>
-							{step ? t(`steps.${step}.text`) : t("stepHint")}
-						</StatusBox>
-					</div>
-				</div>
-
-				<div className="space-y-2">
-					<p className="text-[0.85rem] font-medium">{t("topHeading")}</p>
-					<SwingCircle
-						boatShare={boatShare}
-						showCircle
-						showBearings={step === "provjeri"}
-					/>
-					<p className="text-[0.85rem] leading-relaxed text-ink/75">
-						{t("topNote")}
-					</p>
-				</div>
+			<ScopeNote depth={depth} weather={weather} />
+			<p className="font-medium">{t("procedureHeading")}</p>
+			<div className="flex items-start gap-2">
+				<OptionButtons
+					tone="night"
+					className="flex-1"
+					label={t("stepsLabel")}
+					options={STEP_IDS.map((id) => ({
+						value: id,
+						label: t(`steps.${id}.label`),
+					}))}
+					value={step}
+					onChange={(v) => {
+						setStep(v);
+						setTop(v === "provjeri");
+					}}
+					onDeselect={() => setStep(undefined)}
+				/>
+				<ResetButton
+					onReset={() => {
+						setStep(undefined);
+						setTop(false);
+						setScope(undefined);
+						setWind(90);
+						setWeather(initialWeather);
+						setDepth(initialDepth);
+					}}
+				/>
 			</div>
+			<StatusBox as="p" className="text-sm" aria-live="polite">
+				{step ? t(`steps.${step}.text`) : t("stepHint")}
+			</StatusBox>
 		</div>
 	);
 }

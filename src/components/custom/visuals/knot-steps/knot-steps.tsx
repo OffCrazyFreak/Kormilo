@@ -1,10 +1,9 @@
 import { useState } from "react";
 import { useTranslations } from "use-intl";
 import KnotDrawing from "@/components/custom/visuals/knot-steps/knot-drawing";
-import KnotStepper from "@/components/custom/visuals/knot-steps/knot-stepper";
+
 import {
 	KNOT_IDS,
-	KNOTS,
 	type KnotId,
 } from "@/components/custom/visuals/knot-steps/knots";
 import {
@@ -18,7 +17,7 @@ import TyingView from "./tying-view";
 
 interface IKnotStepsProps {
 	knot?: KnotId;
-	/** Knots to show side by side as finished knots; picking one steps through it. */
+	/** Knots to show side by side as finished knots; picking one replays it. */
 	compare?: KnotId[];
 	/** Set by the frame before the learner answers; the name and captions show again after. */
 	hideName?: boolean;
@@ -42,9 +41,26 @@ export default function KnotSteps({
 	const t = useTranslations("visuals.knot-steps");
 	const [selected, setSelected] = useState<KnotId>(knot);
 
-	if (hideName) return <KnotStepper knot={knot} hideName />;
+	if (hideName)
+		return <KnotDrawing knot={knot} label={t("hiddenDrawingLabel")} />;
 	if (compare.length < 2) {
-		return <TyingView knot={knot} key={knot} />;
+		return (
+			<div className="space-y-3">
+				<select
+					className="min-h-11 max-w-full rounded-lg bg-[#164052] px-3 text-white"
+					aria-label={t("choose")}
+					value={selected}
+					onChange={(e) => setSelected(e.target.value as KnotId)}
+				>
+					{KNOT_IDS.map((id) => (
+						<option key={id} value={id}>
+							{t(`names.${id}`)}
+						</option>
+					))}
+				</select>
+				<TyingView knot={selected} key={selected} />
+			</div>
+		);
 	}
 
 	return (
@@ -63,7 +79,7 @@ export default function KnotSteps({
 								: "border-ink/12 hover:border-[#00aef3]",
 						)}
 					>
-						<KnotDrawing knot={id} step={KNOTS[id].steps.length - 1} />
+						<KnotDrawing knot={id} />
 						<span className="mt-1 block font-serif text-[1rem]">
 							{t(`names.${id}`)}
 						</span>

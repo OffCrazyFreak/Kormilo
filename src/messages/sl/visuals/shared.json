@@ -10,6 +10,9 @@
 	},
 	"frame": {
 		"error": "Ta prikaz se ni naložil. Osveži stran ali nadaljuj z lekcijo.",
-		"loading": "Nalagam prikaz"
+		"loading": "Nalagam prikaz",
+		"camera": "Ponastavi pogled",
+		"expand": "Celoten zaslon",
+		"exit": "Zapri celoten zaslon"
 	}
 }

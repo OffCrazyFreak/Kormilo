@@ -86,6 +86,12 @@ export default function ChartFigure({
 			</g>
 
 			<g opacity={fade("land", active)} pointerEvents="none">
+				<path
+					d="M66 103l15 -5 5 5 -12 7 -8 -7 M44 121l9 -3 3 6 -9 4Z M58 77l6 -6 6 6 -6 5Z"
+					fill="#be9c69"
+					stroke="#654c32"
+					strokeWidth=".6"
+				/>
 				{[0, 9, 18, 27].map((i) => (
 					<path
 						key={i}

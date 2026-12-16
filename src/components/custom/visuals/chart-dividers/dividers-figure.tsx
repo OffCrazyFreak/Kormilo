@@ -237,6 +237,19 @@ export default function DividersFigure({ step }: IDividersFigureProps) {
 					strokeLinecap="round"
 					strokeLinejoin="round"
 				/>
+				<path
+					d={`M0 0 L${SPAN / 2} 62 L${SPAN} 0`}
+					stroke="#f8d895"
+					strokeWidth="2"
+					fill="none"
+				/>
+				<path
+					d={`M${SPAN * 0.25} 31Q${SPAN * 0.5} 15 ${SPAN * 0.75} 31`}
+					stroke="#82582a"
+					strokeWidth="2"
+					fill="none"
+				/>
+				<circle cx={SPAN / 2} cy="23" r="3" fill="#f3cb76" stroke={INK} />
 				<circle
 					cx={SPAN / 2}
 					cy={62}
@@ -245,6 +258,7 @@ export default function DividersFigure({ step }: IDividersFigureProps) {
 					strokeWidth="2"
 					fill="#e2bb70"
 				/>
+				<circle cx={SPAN / 2} cy="62" r="2.7" fill="#674418" />
 				<circle cx="0" cy="0" r="2.5" fill={INK} />
 				<circle cx={SPAN} cy="0" r="2.5" fill={INK} />
 			</g>

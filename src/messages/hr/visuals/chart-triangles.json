@@ -2,15 +2,10 @@
 	"roseTrue": "pravi",
 	"figure": {
 		"hiddenLabel": "Karta s ružom i crtom kursa od {from} do {to}",
-		"label": "Karta s ružom, crtom kursa od {from} do {to} i dva trokuta. Korak {number}: {title}"
+		"label": "Karta s ružom, crtom kursa od {from} do {to} i dva trokuta. {title}"
 	},
 	"stepper": {
-		"progress": "KORAK {number} OD {total}",
-		"slider": "Klizi prvi trokut prema ruži",
-		"throughCentre": "kroz središte",
-		"back": "Natrag",
-		"next": "Dalje",
-		"repeat": "Ponovi",
+		"slider": "Crtanje kursa",
 		"note": "Ruža na karti ima dva kruga: vanjski je pravi, unutarnji magnetski. Pravi kurs (Kp) čitaš na vanjskom."
 	},
 	"steps": {

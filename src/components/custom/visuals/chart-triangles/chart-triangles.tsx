@@ -1,7 +1,6 @@
-import { useState } from "react";
 import { useTranslations } from "use-intl";
 import TrianglesFigure from "@/components/custom/visuals/chart-triangles/triangles-figure";
-import { SLIDE } from "@/components/custom/visuals/chart-triangles/triangles-geometry";
+
 import TrianglesStepper from "@/components/custom/visuals/chart-triangles/triangles-stepper";
 import {
 	travelBearing,
@@ -41,17 +40,19 @@ export default function ChartTriangles({
 	const route = { course, reverse };
 	const bearing = travelBearing(route);
 	const steps = trianglesSteps(route, t);
-	const [step, setStep] = useState(0);
-	const [offset, setOffset] = useState(0);
+	const {
+		host,
+		playing,
+		setPlaying,
+		seek,
+		slide,
+		elapsed,
+		step,
+		offset,
+		progress,
+	} = useSlideAnimation(!hideAnswer);
 	const from = reverse ? "B" : "A";
 	const to = reverse ? "A" : "B";
-
-	useSlideAnimation(step === 3 && !hideAnswer, setOffset);
-
-	function goTo(next: number) {
-		setStep(next);
-		setOffset(next === 4 ? SLIDE : 0);
-	}
 
 	if (hideAnswer) {
 		return (
@@ -61,34 +62,36 @@ export default function ChartTriangles({
 				endLabel={to}
 				step={0}
 				offset={0}
-				onOffsetChange={setOffset}
+				onOffsetChange={slide}
 				label={t("figure.hiddenLabel", { from, to })}
 			/>
 		);
 	}
 
 	return (
-		<div className="grid gap-4 md:grid-cols-2 md:items-start">
+		<div ref={host} className="grid gap-4 md:grid-cols-2 md:items-start">
 			<TrianglesFigure
 				bearing={bearing}
 				startLabel={from}
 				endLabel={to}
+				elapsed={elapsed}
 				step={step}
 				offset={offset}
-				onOffsetChange={setOffset}
+				onOffsetChange={slide}
 				label={t("figure.label", {
 					from,
 					to,
-					number: step + 1,
+
 					title: steps[step]?.title ?? "",
 				})}
 			/>
 			<TrianglesStepper
 				steps={steps}
 				step={step}
-				onStepChange={goTo}
-				offset={offset}
-				onOffsetChange={setOffset}
+				progress={progress}
+				playing={playing}
+				onToggle={() => setPlaying(!playing)}
+				onSeek={seek}
 			/>
 		</div>
 	);

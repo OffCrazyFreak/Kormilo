@@ -14,7 +14,9 @@
 		"back": "Back",
 		"next": "Next",
 		"repeat": "Repeat",
-		"note": "Correct a compass bearing for deviation (devijacija) and variation (varijacija) first, then draw. It is best when the lines cross near a right angle, as here."
+		"note": "Correct a compass bearing for deviation (devijacija) and variation (varijacija) first, then draw. It is best when the lines cross near a right angle, as here.",
+		"task": "From the boat the church tower bears 310° and the lighthouse 040°. Set both bearings.",
+		"error": "Distance from the boat {error, number} m"
 	},
 	"rule": {
 		"figureLabel": "A boat sails a straight course past a lighthouse. The angle on the bow is now {angle}°.",
