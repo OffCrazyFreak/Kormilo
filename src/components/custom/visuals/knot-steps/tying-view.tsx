@@ -57,7 +57,13 @@ export default function TyingView({ knot }: ITyingViewProps) {
 							onToggle={() => setPlaying(!playing)}
 						/>
 					</div>
-					<p className="min-h-16 text-sm leading-relaxed">{caption}</p>
+					<p
+						aria-live="polite"
+						aria-atomic="true"
+						className="min-h-16 text-sm leading-relaxed"
+					>
+						{caption}
+					</p>
 					<LabelledSlider
 						label={t("progress")}
 						value={Math.round((value * 100) / count)}

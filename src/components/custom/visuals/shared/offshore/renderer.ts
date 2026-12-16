@@ -4,6 +4,7 @@ import {
 	PerspectiveCamera,
 	Scene,
 	Sprite,
+	Texture,
 	Vector3,
 	WebGLRenderer,
 } from "three";
@@ -40,7 +41,7 @@ export function mount(
 			if (o instanceof Mesh || o instanceof Line || o instanceof Sprite) {
 				o.geometry?.dispose();
 				for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
-					m.map?.dispose();
+					if ("map" in m && m.map instanceof Texture) m.map.dispose();
 					m.dispose();
 				}
 			}

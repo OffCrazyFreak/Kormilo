@@ -35,8 +35,8 @@ export function fromVisualProps(
 }
 
 export default function KnotSteps({
-	knot = "pasnjak",
 	compare = [],
+	knot = compare[0] ?? "pasnjak",
 	hideName = false,
 }: IKnotStepsProps) {
 	const t = useTranslations("visuals.knot-steps");

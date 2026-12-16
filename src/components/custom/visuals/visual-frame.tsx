@@ -2,7 +2,10 @@ import { Suspense } from "react";
 import { useTranslations } from "use-intl";
 import { useIsFlatSurface } from "@/components/custom/surface/flat-surface";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
-import type { VisualProps } from "@/components/custom/visuals/shared/visual-props";
+import {
+	readBoolean,
+	type VisualProps,
+} from "@/components/custom/visuals/shared/visual-props";
 import VisualErrorBoundary from "@/components/custom/visuals/visual-error-boundary";
 import { VISUALS } from "@/components/custom/visuals/visual-registry";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -61,7 +64,9 @@ export default function VisualFrame({
 						</Skeleton>
 					}
 				>
-					<QuestionContext.Provider value={hideAnswer}>
+					<QuestionContext.Provider
+						value={readBoolean(shownProps, "hideAnswer")}
+					>
 						<Visual props={shownProps} />
 					</QuestionContext.Provider>
 				</Suspense>
