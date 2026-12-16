@@ -3,7 +3,6 @@ import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import SupportDialog from "@/components/custom/support/support-dialog";
 import {
 	recordSupportEvent,
-	SUPPORT_URL,
 	weeklySupportDue,
 } from "@/components/custom/support/support-rules";
 import useProgress from "@/lib/progress/use-progress";
@@ -21,10 +20,6 @@ export default function PracticePrompt({
 	const [open, setOpen] = useState(false);
 
 	useEffect(() => {
-		if (!SUPPORT_URL) {
-			return;
-		}
-
 		if (!support) {
 			update((current) => recordSupportEvent(current, "practice", Date.now()));
 			return;

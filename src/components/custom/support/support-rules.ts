@@ -1,7 +1,6 @@
 import type { IProgressState } from "@/lib/progress/progress-schema";
 
-// Leave both requests off until the shared creator page names Kormilo.
-export const SUPPORT_URL: string = "";
+export const SUPPORT_URL = "https://ko-fi.com/pingai";
 
 const WEEK = 7 * 86_400_000;
 const keys = {
@@ -12,7 +11,7 @@ const keys = {
 
 export function weeklySupportDue(progress: IProgressState, now: number) {
 	const last = progress.dismissedNudges[keys.weekly];
-	if (!SUPPORT_URL || progress.passedAt !== null || !navigator.onLine) {
+	if (progress.passedAt !== null || !navigator.onLine) {
 		return false;
 	}
 
@@ -35,9 +34,7 @@ function hasEarlierActivity(progress: IProgressState, cutoff: number) {
 }
 
 export function canShowPassRequest(progress: IProgressState) {
-	return (
-		Boolean(SUPPORT_URL) && progress.dismissedNudges[keys.passed] === undefined
-	);
+	return progress.dismissedNudges[keys.passed] === undefined;
 }
 
 export function recordSupportEvent(
