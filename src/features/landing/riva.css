@@ -33,7 +33,7 @@
 		background-size: 80px 80px;
 		opacity: 0;
 	}
-	&:not([data-live]) .seascape > * {
+	&:not([data-live]) .seascape > :not(.illustration) {
 		visibility: hidden;
 	}
 	& section {

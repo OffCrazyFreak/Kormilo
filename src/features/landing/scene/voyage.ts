@@ -1,3 +1,4 @@
+import type { illustrate } from "./illustration";
 import type { mount } from "./renderer";
 import { shade } from "./shade";
 
@@ -56,6 +57,9 @@ export function startVoyage(page: HTMLElement) {
 	const grid = required(view, ".chart-grid");
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 	let scene: ReturnType<typeof mount> | undefined;
+	let drawing: ReturnType<typeof illustrate>;
+	let attempted = false;
+	let lastStill = -1;
 	let active = true,
 		frame = 0,
 		last = 0,
@@ -63,18 +67,38 @@ export function startVoyage(page: HTMLElement) {
 		stops: number[] = [],
 		current = -1;
 	function fallback() {
+		if (!active || attempted) return;
+		attempted = true;
 		scene?.dispose();
 		scene = undefined;
+		import("./illustration")
+			.then(({ illustrate }) => {
+				if (!active) return;
+				drawing = illustrate(view);
+				request();
+			})
+			.catch(() => {
+				/* The static frames also work without Canvas 2D. */
+			});
 		page.removeAttribute("data-live");
 		request();
 	}
 	function paint(now: number) {
 		frame = 0;
-		if (document.hidden) return;
+		if (document.hidden || !stops.length) return;
 		const offset = page.getBoundingClientRect().top;
 		const progress = progressAt(stops, -offset);
 		const point = reduced.matches ? Math.round(progress) : progress;
-		if (scene) animate(scene, now, point, offset);
+		if (scene) {
+			if (
+				reduced.matches &&
+				point === lastStill &&
+				offset <= -view.clientHeight
+			)
+				return;
+			lastStill = reduced.matches && offset <= -view.clientHeight ? point : -1;
+			animate(scene, now, point, offset);
+		} else if (drawing) drawing.draw(point);
 		else showStill(point);
 	}
 	function showStill(point: number) {
@@ -114,6 +138,7 @@ export function startVoyage(page: HTMLElement) {
 		if (active && !frame) frame = requestAnimationFrame(paint);
 	}
 	function measure() {
+		lastStill = -1;
 		stops = stopsFor(page, view.clientHeight);
 		shade(page, mask);
 		request();
@@ -131,12 +156,12 @@ export function startVoyage(page: HTMLElement) {
 	document.addEventListener("visibilitychange", request);
 	reduced.addEventListener("change", request);
 	sea.addEventListener("webglcontextlost", fallback);
-	measure();
 	async function loadScene() {
 		const context = sea.getContext("webgl2", { antialias: true, alpha: false });
-		if (!context) return;
+		if (!context) return fallback();
 		const { mount } = await import("./renderer");
-		if (!active || context.isContextLost()) return;
+		if (!active || attempted) return;
+		if (context.isContextLost()) return fallback();
 		scene = mount(sea, context);
 		request();
 	}
@@ -151,5 +176,6 @@ export function startVoyage(page: HTMLElement) {
 		reduced.removeEventListener("change", request);
 		sea.removeEventListener("webglcontextlost", fallback);
 		scene?.dispose();
+		drawing?.dispose();
 	};
 }

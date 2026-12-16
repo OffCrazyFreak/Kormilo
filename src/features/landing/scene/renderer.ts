@@ -113,10 +113,11 @@ export function mount(sea: HTMLCanvasElement, context: WebGL2RenderingContext) {
 			if (w !== width || h !== height) {
 				width = w;
 				height = h;
-				renderer.setPixelRatio(
+				renderer.setDrawingBufferSize(
+					w,
+					h,
 					Math.min(1.6, window.devicePixelRatio, Math.sqrt(1040000 / (w * h))),
 				);
-				renderer.setSize(w, h, false);
 			}
 
 			const night = T.MathUtils.smoothstep(progress, 6.9, 12.6);

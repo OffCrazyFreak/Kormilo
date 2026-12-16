@@ -9,7 +9,7 @@ The Riva wordmark uses Georgia with a wheel in place of the first o. The owner s
 - `scene/voyage.ts` measures the real sections and maps scroll position to a continuous journey. Check its stops when adding or moving a section. Opening a question, changing viewport size or loading a font can change their positions. The shade canvas follows the text boxes across section boundaries.
 - `scene/journey.ts` moves the coast past the boat and frames the marina, the overhead chart, the lighthouse and the anchorage. The same progress controls daylight, wake and anchor depth. Scrolling back reverses the journey.
 - `scene/renderer.ts` loads on the client and reuses the [Offshore lesson models](./VISUALS.md). The water and hull share the wave amplitude and clock. The title uses the official wheel paths between the background and vessel render passes. The real heading remains available to screen readers.
-- With reduced motion the scene holds still between scroll positions. If WebGL fails or the context is lost, the page selects stills from `public/riva` using the same progress. Keep the hero stills free of lettering so the HTML heading appears once.
+- With reduced motion the scene holds still between scroll positions. The browser preloads only the marina image for the current width. If WebGL fails or the context is lost, `scene/illustration.ts` paints the chart, the lesson hull, dusk and the anchorage at the current scroll position. This separate download needs no Three.js. It redraws only when the size or progress changes. The six stills in `public/riva` remain available if Canvas 2D or the download fails. Keep the hero stills free of lettering so the HTML heading appears once.
 
 ## Check a change
 

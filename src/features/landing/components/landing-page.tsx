@@ -22,6 +22,20 @@ export default function LandingPage() {
 	}, []);
 	return (
 		<div ref={page} className="riva">
+			<link
+				rel="preload"
+				as="image"
+				href="/riva/marina-mobile.webp"
+				media="(max-width: 767px)"
+				fetchPriority="high"
+			/>
+			<link
+				rel="preload"
+				as="image"
+				href="/riva/0.webp"
+				media="(width > 767px)"
+				fetchPriority="high"
+			/>
 			<div className="seascape" aria-hidden>
 				<canvas />
 				<div className="chart-grid" />
