@@ -71,7 +71,7 @@
     "@netlify/vite-plugin-tanstack-start": "^1.4.0",
     "@rolldown/plugin-babel": "^0.3.2",
     "@tanstack/devtools-vite": "^0.8.7",
-    "@types/node": "^26.6.12",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@types/three": "0.187.0",
