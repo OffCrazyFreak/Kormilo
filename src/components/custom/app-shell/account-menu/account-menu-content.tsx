@@ -51,7 +51,10 @@ export default function AccountMenuContent({
 				}
 			}}
 			// The menu is drawn outside the landing's light wrapper, so it needs the class itself.
-			className={cn("w-72 rounded-2xl p-1.5", isLanding && "force-light")}
+			className={cn(
+				"w-72 rounded-2xl p-1.5",
+				isLanding && "force-light riva-dropdown",
+			)}
 		>
 			<DropdownMenuLabel className={cn("px-3 py-2", NO_CAPTURE_CLASS)}>
 				<span className="block truncate font-semibold">{user.name}</span>

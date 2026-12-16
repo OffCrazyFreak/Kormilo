@@ -18,3 +18,5 @@ Scroll events request the next [browser frame](https://developer.mozilla.org/en-
 Open the public route signed out at 375 and 1440 px. Compare the boat, wheel and shoreline against the approved Riva at the same scroll position. Follow each study link, open search and the mobile menu, expand a question, scroll to the anchor and back, then repeat with reduced motion and WebGL disabled. Check all six locales for wrapping. Course facts and dates follow [SEO.md](./SEO.md).
 
 The design uses [The Pudding's sticky graphic approach](https://pudding.cool/process/scrollytelling-sticky/) so normal document scrolling controls a single backdrop. [Wally](https://www.wally.com/en-us/) and [Riva Yacht](https://www.riva-yacht.com/en-us/) informed the open navigation above the boat.
+
+The language and account menus use the Riva palette only when opened from the landing page. Both overlays render outside the site wrapper, so their content carries the route-specific class.
