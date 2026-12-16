@@ -177,7 +177,7 @@ const translation: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"Pod 7 m in do 7 vozlov: bela krožna.",
+			"Pod 7 m in do 7 vozlov: bela krožna luč. Če je mogoče, pokaži tudi bočni luči.",
 			"Pod 12 m: bočni in bela krožna.",
 			"12 do 50 m: jamborna, bočni, krmna.",
 			"Nad 50 m: dve jamborni, zadnja višje.",

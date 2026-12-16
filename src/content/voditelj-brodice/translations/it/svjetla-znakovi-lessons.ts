@@ -205,7 +205,7 @@ const lessons: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"Sotto i 7 m e fino a 7 kn: fanale bianco visibile per tutto l'orizzonte.",
+			"Sotto i 7 m e fino a 7 kn: fanale bianco visibile per tutto l'orizzonte e, se possibile, fanali laterali.",
 			"Sotto i 12 m: fanali laterali e fanale bianco visibile per tutto l'orizzonte.",
 			"Da 12 a 50 m: testa d'albero, laterali, poppa.",
 			"Oltre 50 m: due fanali di testa d'albero, quello di poppa più alto.",
@@ -268,7 +268,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"Quando una barca a vela accende il motore, diventa **un'unità a motore**. Accende il fanale di testa d'albero e di giorno espone un cono nero con il vertice in basso. Perde anche la precedenza (prednost) che una barca a vela ha sulle unità a motore.",
+					"Quando il motore spinge una barca a vela, diventa **un'unità a motore**. Accende il fanale di testa d'albero e di giorno espone un cono nero con il vertice in basso. Perde anche la precedenza (prednost) che una barca a vela ha sulle unità a motore.",
 			},
 			{
 				type: "remember",

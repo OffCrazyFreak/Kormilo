@@ -454,7 +454,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"All'esame si insegna che **l'unità che esce dal porto ha la precedenza** su quella che entra. Questa regola è nel Pravilnik o sigurnosti pomorske plovidbe (regolamento sulla sicurezza della navigazione marittima; NN 52/25, art. 46, comma 2): le unità che entrano in porto non devono ostacolare quelle che escono. Il COLREG non la prevede. L'eccezione è la dimensione: un'unità lunga fino a **20 m** deve lasciare il passo a un'unità più grande in porto e in un semicerchio di **1 NM** dall'ingresso (art. 46, comma 1), quindi la tua barca (brodica) in uscita lascia comunque passare un grande traghetto in entrata. L'unità che ha la precedenza può avvertire con almeno cinque suoni brevi e rapidi.",
+					"All'esame si insegna che **l'unità che esce dal porto ha la precedenza** su quella che entra. Questa regola è nel Pravilnik o sigurnosti pomorske plovidbe (regolamento sulla sicurezza della navigazione marittima; NN 52/25, art. 46, comma 2): le unità che entrano in porto non devono ostacolare quelle che escono. Il COLREG non la prevede. L'eccezione è la dimensione: un'unità lunga fino a **20 m** deve lasciare il passo a un'unità più grande in porto e in un semicerchio di **1 NM** dall'ingresso (art. 46, comma 1), quindi la tua barca (brodica) in uscita lascia comunque passare un grande traghetto in entrata. Se l'unità che ha la precedenza ritiene che un'altra unità non rispetti queste regole, deve avvertirla con almeno cinque suoni brevi e rapidi.",
 			},
 			{
 				type: "visual",

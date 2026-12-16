@@ -710,7 +710,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Olje iz mešanice pri dvotaktnem motorju lahko zamasti svečko, zato ne iskri dobro. Pri takih težavah najprej preveri svečko.",
+			"Olje iz mešanice pri dvotaktnem motorju lahko zamasti svečko, zato ne iskri dobro. Tudi nekateri bencinski motorji imajo vbrizgavanje goriva.",
 		ruleRef: "Pravilnik o brodicama i jahtama, dodatek 7, področje 2",
 		difficulty: 2,
 		source: "original",

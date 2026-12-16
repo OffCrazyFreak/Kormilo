@@ -221,7 +221,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "It does not need to show any lights", correct: false },
 		],
 		explanation:
-			"A single white all-round light (kružno svjetlo) is enough for the smallest and slowest power-driven boats. If they can be fitted, sidelights are also recommended.",
+			"A power-driven boat (brodica) under 7 m with a maximum speed of 7 knots or less may show a white all-round light (kružno svjetlo). It must also show sidelights if practicable.",
 		ruleRef: "COLREG, Rule 23",
 		difficulty: 1,
 		source: "original",
@@ -265,7 +265,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Which lights does a power-driven ship 30 m long show while under way?",
+			"What is the minimum set of lights a 30 m power-driven ship must show while under way?",
 		options: [
 			{
 				id: "a",
@@ -368,7 +368,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "False", correct: true },
 		],
 		explanation:
-			"Only a white all-round light is allowed for a boat shorter than 7 m that cannot go faster than 7 knots. A faster boat must also have sidelights.",
+			"A power-driven boat (brodica) under 7 m with a maximum speed of 7 knots or less may show a white all-round light (kružno svjetlo). It must also show sidelights if practicable. A boat capable of 20 knots must also show sidelights.",
 		ruleRef: "COLREG, Rule 23",
 		difficulty: 2,
 		source: "original",
@@ -461,7 +461,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Which sailing vessel may use a tricolour lantern at the top of the mast?",
+			"What is the upper length limit for a sailing vessel to use a tricolour lantern at the top of the mast?",
 		options: [
 			{ id: "a", text: "One shorter than 7 m", correct: false },
 			{ id: "b", text: "One shorter than 12 m", correct: false },
@@ -481,7 +481,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "true-false",
 		prompt:
-			"A sailing vessel that is under way with its sails up and its engine running counts as a power-driven vessel.",
+			"A sailing vessel propelled by its engine counts as a power-driven vessel even with its sails up.",
 		options: [
 			{ id: "t", text: "True", correct: true },
 			{ id: "f", text: "False", correct: false },

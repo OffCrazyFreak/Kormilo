@@ -201,7 +201,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Ne mora imati nikakva svjetla", correct: false },
 		],
 		explanation:
-			"Za najmanje i spore motorne brodice dovoljno je jedno bijelo kružno svjetlo. Ako se mogu ugraditi, preporučuju se i bočna svjetla.",
+			"Brodica kraća od 7 m čija najveća brzina nije veća od 7 čvorova može pokazivati bijelo kružno svjetlo. Ako je moguće, mora pokazivati i bočna svjetla.",
 		ruleRef: "COLREG, pravilo 23",
 		difficulty: 1,
 		source: "original",
@@ -236,7 +236,7 @@ const questions: IQuestion[] = [
 		lesson: "svjetla-motornih-plovila",
 		level: "common",
 		type: "single",
-		prompt: "Koja svjetla pokazuje motorni brod dug 30 m dok plovi?",
+		prompt: "Koja svjetla mora pokazivati motorni brod dug 30 m dok plovi?",
 		options: [
 			{ id: "a", text: "Jarbolno, bočna i krmeno svjetlo", correct: true },
 			{ id: "b", text: "Dva jarbolna, bočna i krmeno svjetlo", correct: false },
@@ -318,7 +318,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "Netočno", correct: true },
 		],
 		explanation:
-			"Samo bijelo kružno svjetlo dopušteno je brodici kraćoj od 7 m koja ne može ići brže od 7 čvorova. Brža brodica mora imati i bočna svjetla.",
+			"Brodica kraća od 7 m čija najveća brzina nije veća od 7 čvorova može pokazivati bijelo kružno svjetlo. Ako je moguće, mora pokazivati i bočna svjetla. Brodica koja može ploviti 20 čvorova mora pokazivati i bočna svjetla.",
 		ruleRef: "COLREG, pravilo 23",
 		difficulty: 2,
 		source: "original",
@@ -403,7 +403,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Koja jedrilica smije koristiti trobojnu svjetiljku na vrhu jarbola?",
+			"Koja je gornja granica duljine za jedrilicu koja smije koristiti trobojnu svjetiljku na vrhu jarbola?",
 		options: [
 			{ id: "a", text: "Kraća od 7 m", correct: false },
 			{ id: "b", text: "Kraća od 12 m", correct: false },
@@ -423,7 +423,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "true-false",
 		prompt:
-			"Jedrilica koja plovi s podignutim jedrima i upaljenim motorom smatra se motornim plovilom.",
+			"Jedrilica koju pokreće motor smatra se motornim plovilom i kad su joj jedra podignuta.",
 		options: [
 			{ id: "t", text: "Točno", correct: true },
 			{ id: "f", text: "Netočno", correct: false },

@@ -203,7 +203,7 @@ const translation: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"7 m alatt, legfeljebb 7 csomóval: körben látható fehér fény.",
+			"7 m alatt, legfeljebb 7 csomós végsebességnél: körben látható fehér fény, és ha lehetséges, oldalfények.",
 			"12 m alatt: oldalfények és körben látható fehér fény.",
 			"12-50 m: árbócfény, oldalfények, farfény.",
 			"50 m fölött: két árbócfény, a hátsó magasabban.",

@@ -496,7 +496,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Samo bela krožna luč je dovoljena pri čolnu, krajšem od 7 m, ki ne more pluti hitreje od 7 vozlov. Hitrejši čoln mora imeti tudi bočni luči.",
+			"Motorni čoln, krajši od 7 m, z največjo hitrostjo do 7 vozlov lahko kaže belo krožno luč. Če je mogoče, mora kazati tudi bočni luči. Čoln, ki zmore 20 vozlov, mora kazati tudi bočni luči.",
 		ruleRef: "COLREG, pravilo 23",
 		difficulty: 2,
 		source: "original",

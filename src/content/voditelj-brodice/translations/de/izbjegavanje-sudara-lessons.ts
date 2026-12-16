@@ -454,7 +454,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"In der Prüfung wird gelehrt, dass **ein Fahrzeug, das aus dem Hafen ausläuft, Vorrang hat** vor einem, das einläuft. Diese Regel steht im Pravilnik o sigurnosti pomorske plovidbe (Verordnung über die Sicherheit der Seeschifffahrt; NN 52/25, Art. 46 Abs. 2): Fahrzeuge, die in einen Hafen einlaufen, dürfen auslaufende nicht behindern. Die KVR (COLREG) hat sie nicht. Die Ausnahme ist die Größe: Ein Fahrzeug mit einer Länge bis zu **20 m** muss im Hafen und in einem Halbkreis von **1 NM** um die Einfahrt einem größeren Fahrzeug aus dem Weg gehen (Art. 46 Abs. 1). Dein auslaufendes Boot (brodica) lässt also trotzdem eine große einlaufende Fähre vor. Das Fahrzeug mit Vorrang kann mit mindestens fünf kurzen, schnellen Tönen warnen.",
+					"In der Prüfung wird gelehrt, dass **ein Fahrzeug, das aus dem Hafen ausläuft, Vorrang hat** vor einem, das einläuft. Diese Regel steht im Pravilnik o sigurnosti pomorske plovidbe (Verordnung über die Sicherheit der Seeschifffahrt; NN 52/25, Art. 46 Abs. 2): Fahrzeuge, die in einen Hafen einlaufen, dürfen auslaufende nicht behindern. Die KVR (COLREG) hat sie nicht. Die Ausnahme ist die Größe: Ein Fahrzeug mit einer Länge bis zu **20 m** muss im Hafen und in einem Halbkreis von **1 NM** um die Einfahrt einem größeren Fahrzeug aus dem Weg gehen (Art. 46 Abs. 1). Dein auslaufendes Boot (brodica) lässt also trotzdem eine große einlaufende Fähre vor. Wenn das Fahrzeug mit Vorrang davon ausgeht, dass ein anderes Fahrzeug diese Regeln missachtet, muss es dieses mit mindestens fünf kurzen, rasch aufeinanderfolgenden Tönen warnen.",
 			},
 			{
 				type: "visual",

@@ -709,7 +709,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"A kétütemű motor keverékében lévő olaj elolajosíthatja a gyújtógyertyát, így a gyertya nem ad megfelelő szikrát. Ilyen tüneteknél először a gyertyát ellenőrizd.",
+			"A kétütemű motor keverékében lévő olaj elolajosíthatja a gyújtógyertyát, így a gyertya nem ad megfelelő szikrát. Egyes benzinmotorok is befecskendezésesek.",
 		ruleRef: "Pravilnik o brodicama i jahtama, 7. melléklet, 2. témakör",
 		difficulty: 2,
 		source: "original",

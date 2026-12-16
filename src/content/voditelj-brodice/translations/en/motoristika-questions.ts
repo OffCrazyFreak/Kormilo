@@ -542,7 +542,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "The ballast tank filter", correct: false },
 		],
 		explanation:
-			"On a two-stroke engine the oil in the mixture can foul the spark plug, so it does not give a good spark. An injector is found on a diesel, not on a petrol engine.",
+			"On a two-stroke engine the oil in the mixture can foul the spark plug, so it does not give a good spark. Some petrol engines also use fuel injection.",
 		ruleRef: DODATAK_7,
 		difficulty: 2,
 		source: "original",

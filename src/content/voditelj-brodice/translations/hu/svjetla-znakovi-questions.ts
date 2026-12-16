@@ -496,7 +496,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Csak a 7 m-nél rövidebb, legfeljebb 7 csomós végsebességű kishajó mutathat egyetlen körben látható fehér fényt. A gyorsabb kishajónak oldalfényeket is kell mutatnia.",
+			"A 7 m-nél rövidebb, legfeljebb 7 csomós végsebességű motoros kishajó mutathat körben látható fehér fényt. Ha lehetséges, oldalfényeket is kell mutatnia. A 20 csomóra képes kishajónak oldalfényeket is kell mutatnia.",
 		ruleRef: "COLREG, 23. szabály",
 		difficulty: 2,
 		source: "original",
