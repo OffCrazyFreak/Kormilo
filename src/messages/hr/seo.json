@@ -81,6 +81,10 @@
 	"visuals": {
 		"title": "Vizuali"
 	},
+	"sampleVisuals": {
+		"title": "Vizualizacije za voditelja brodice",
+		"description": "Otvori interaktivne prikaze iz lekcija, grupirane po područjima ispita."
+	},
 	"samples": {
 		"title": "Primjeri pitanja za ispit za voditelja brodice",
 		"description": "Primjeri pitanja iz svih područja ispita za voditelja brodice, s točnim odgovorom i objašnjenjem.",

@@ -1,4 +1,12 @@
 {
+	"tabs": {
+		"label": "Materiali di studio",
+		"questions": "Domande",
+		"visuals": "Visualizzazioni"
+	},
+	"visuals": {
+		"intro": "Esplora le visualizzazioni interattive delle lezioni per argomento d'esame."
+	},
 	"index": {
 		"eyebrow": "DOMANDE D'ESEMPIO",
 		"title": "Domande d'esempio per l'esame da skipper",

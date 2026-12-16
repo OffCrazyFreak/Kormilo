@@ -81,6 +81,10 @@
 	"visuals": {
 		"title": "Illustrazioni"
 	},
+	"sampleVisuals": {
+		"title": "Visualizzazioni per l'esame da skipper",
+		"description": "Esplora le visualizzazioni interattive delle lezioni per argomento d'esame."
+	},
 	"samples": {
 		"title": "Domande d'esempio per l'esame da skipper",
 		"description": "Domande d'esempio da tutte le aree dell'esame da skipper, con risposta corretta e spiegazione.",
