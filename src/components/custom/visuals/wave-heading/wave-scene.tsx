@@ -1,143 +1,95 @@
+import { useEffect, useRef } from "react";
 import { useTranslations } from "use-intl";
-import Stage from "@/components/custom/visuals/shared/offshore/stage";
-import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
-import {
-	PALETTE,
-	SIGNAL,
-} from "@/components/custom/visuals/shared/visual-palette";
-import {
-	WAVE_HALF_ANGLE,
-	type WaveHeadingId,
-} from "@/components/custom/visuals/wave-heading/wave-heading-cases";
-import WaveLines, {
-	WAVE_SPACING,
-} from "@/components/custom/visuals/wave-heading/wave-lines";
-
-const CX = 175;
-const CY = 135;
-const RADIUS = 98;
-
-function pointAt(angle: number, radius: number) {
-	const rad = (angle * Math.PI) / 180;
-
-	return { x: CX + radius * Math.sin(rad), y: CY - radius * Math.cos(rad) };
-}
-
-function wedgePath() {
-	const left = pointAt(-WAVE_HALF_ANGLE, RADIUS);
-	const right = pointAt(WAVE_HALF_ANGLE, RADIUS);
-
-	return `M${CX} ${CY} L${left.x} ${left.y} A${RADIUS} ${RADIUS} 0 0 1 ${right.x} ${right.y} Z`;
-}
+import useProgress from "@/lib/progress/use-progress";
+import { crossSection } from "./cross-section";
 
 interface IWaveSceneProps {
 	heading: number;
-	kind: WaveHeadingId;
-	label: string;
-	/** Question media: only boat and waves, with no wedge, arrow or words that rate the heading. */
-	hideAnswer: boolean;
+	height: number;
 	moving: boolean;
+	label: string;
+	force?: number;
+	onMotion?: (pitch: number, roll: number) => void;
 }
 
-/** Plan view: waves come from the top of the picture, the boat turns against them. */
 export default function WaveScene({
 	heading,
-	kind,
-	label,
-	hideAnswer,
+	height,
 	moving,
+	label,
+	onMotion,
+	force,
 }: IWaveSceneProps) {
+	const canvas = useRef<HTMLCanvasElement>(null);
+	const time = useRef(0);
 	const t = useTranslations("visuals.wave-heading.scene");
-
+	const { level } = useProgress();
+	const side = t("side"),
+		aft = t("aft");
+	useEffect(() => {
+		const node = canvas.current;
+		const c = node?.getContext("2d");
+		if (!node || !c) return;
+		let id = 0,
+			last = 0;
+		function draw(now: number) {
+			if (!node || !c) return;
+			if (moving) id = requestAnimationFrame(draw);
+			if (last && now - last < 32) return;
+			if (moving && last) time.current += Math.min(0.066, (now - last) / 1000);
+			last = now;
+			const w = node.clientWidth,
+				h = node.clientHeight;
+			if (!w || !h) return;
+			const d = Math.min(2, devicePixelRatio);
+			if (
+				node.width !== Math.round(w * d) ||
+				node.height !== Math.round(h * d)
+			) {
+				node.width = Math.round(w * d);
+				node.height = Math.round(h * d);
+				c.setTransform(d, 0, 0, d, 0, 0);
+			}
+			const motion = crossSection(c, {
+				w,
+				h,
+				t: time.current,
+				heading,
+				waveHeight: height,
+				side,
+				aft,
+				force,
+				small: level === "A",
+			});
+			onMotion?.(motion.pitch, motion.roll);
+		}
+		const observer = new IntersectionObserver(([entry]) => {
+			cancelAnimationFrame(id);
+			if (entry?.isIntersecting) {
+				last = 0;
+				draw(performance.now());
+			}
+		});
+		observer.observe(node);
+		const resize = new ResizeObserver(() => {
+			if (!moving) {
+				last = 0;
+				draw(performance.now());
+			}
+		});
+		resize.observe(node);
+		return () => {
+			observer.disconnect();
+			resize.disconnect();
+			cancelAnimationFrame(id);
+		};
+	}, [heading, height, moving, onMotion, force, level, side, aft]);
 	return (
-		<Stage
-			model={{ id: "wave-heading" }}
-			frame={{ value: heading }}
-			label={label}
-			moving={moving}
-		>
-			<svg
-				viewBox="0 0 340 250"
-				className="block w-full rounded-2xl"
-				role="img"
-				aria-label={label}
-			>
-				<style>{`@keyframes wave-heading-slide{to{transform:translateY(${WAVE_SPACING}px)}}`}</style>
-				<rect width="340" height="250" fill={PALETTE.sea} />
-				<WaveLines shift={moving ? 3 : 0} />
-
-				{!hideAnswer && kind === "bow" && (
-					<g>
-						<path
-							d={wedgePath()}
-							fill={SIGNAL.green}
-							fillOpacity="0.2"
-							stroke={SIGNAL.green}
-							strokeWidth="1.5"
-							strokeDasharray="5 4"
-						/>
-						<text
-							x={CX}
-							y="22"
-							textAnchor="middle"
-							fontSize="11"
-							fontWeight="600"
-							fill={PALETTE.navy}
-							stroke="white"
-							strokeWidth="3"
-							paintOrder="stroke"
-						>
-							{t("wedge")}
-						</text>
-					</g>
-				)}
-
-				{!hideAnswer && kind === "beam" && (
-					<g>
-						<line
-							x1={CX}
-							y1="48"
-							x2={CX}
-							y2="98"
-							stroke={SIGNAL.red}
-							strokeWidth="4"
-							strokeLinecap="round"
-						/>
-						<path
-							d={`M${CX - 9} 92 L${CX} 106 L${CX + 9} 92 Z`}
-							fill={SIGNAL.red}
-						/>
-					</g>
-				)}
-
-				<BoatIcon x={CX} y={CY} heading={heading} scale={2.6} />
-
-				<g>
-					<line
-						x1="30"
-						y1="150"
-						x2="30"
-						y2="214"
-						stroke={PALETTE.navy}
-						strokeWidth="3"
-						strokeLinecap="round"
-					/>
-					<path d="M21 208 L30 224 L39 208 Z" fill={PALETTE.navy} />
-					<text
-						x="30"
-						y="140"
-						textAnchor="middle"
-						fontSize="11"
-						fontWeight="600"
-						fill={PALETTE.navy}
-						stroke="white"
-						strokeWidth="3"
-						paintOrder="stroke"
-					>
-						{t("wave")}
-					</text>
-				</g>
-			</svg>
-		</Stage>
+		<canvas
+			ref={canvas}
+			role="img"
+			aria-label={label}
+			className="block aspect-[1.24] w-full rounded-xl sm:aspect-[2.16]"
+		/>
 	);
 }

@@ -1,6 +1,6 @@
 {
-	"hiddenDrawingLabel": "Boat from the side and from above with arrows for the measurements",
-	"drawingLabel": "Boat from the side and from above: length, breadth, height and draught",
+	"hiddenDrawingLabel": "Boat measurement marked by an arrow",
+	"drawingLabel": "Boat measurement marked by an arrow",
 	"dimensionGroup": "Boat measurement",
 	"dimensions": {
 		"duljina": {
@@ -20,9 +20,8 @@
 			"meaning": "From the keel to the waterline (gaz), how deep the boat sits in the water."
 		}
 	},
-	"overviewTitle": "Four boat measurements",
-	"overviewHint": "Tap a measurement to see what exactly it measures.",
 	"drawingNote": "The drawing is schematic, so you can see where each measurement is taken.",
 	"waterline": "waterline",
-	"keel": "keel"
+	"keel": "keel",
+	"opacity": "Water opacity"
 }

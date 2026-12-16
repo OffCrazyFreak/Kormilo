@@ -30,13 +30,26 @@ export default function VhfChannels({ hideAnswer = false }: IVhfChannelsProps) {
 		return <ChannelBlankStrip />;
 	}
 
+	const band = "VHF";
 	const info = t(`info.${channelKind(selected)}`, { channel: selected });
 
 	return (
 		<div className="space-y-4">
 			<Stage
-				model={{ id: "vhf-channels", kind: String(selected).padStart(2, "0") }}
-			/>
+				model={{ id: "vhf-channels" }}
+				frame={{
+					radio: {
+						text: String(selected).padStart(2, "0"),
+						indicator: band,
+						tx: false,
+					},
+				}}
+				label={info}
+			>
+				<div className="mx-auto w-fit rounded-xl border-8 border-[#243745] bg-[#ade5c9] px-8 py-3 font-mono text-3xl font-bold text-[#132c32] shadow-inner">
+					{band} · {String(selected).padStart(2, "0")}
+				</div>
+			</Stage>
 			<ChannelLegend />
 			<ChannelStrip selected={selected} onSelect={setSelected} />
 

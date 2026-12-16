@@ -61,5 +61,8 @@
 		"shallows": "sekély",
 		"radius": "sugár: a horgonytól a tatig"
 	},
-	"shorePoint": "{number}. pont"
+	"shorePoint": "{number}. pont",
+	"view": "Nézet",
+	"chainSlider": "Lánchossz",
+	"direction": "Amerre a szél fúj"
 }

@@ -8,6 +8,7 @@ import {
 	SceneLabel,
 } from "@/components/custom/visuals/mooring-lines/scene-parts";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import SurveyWater from "../shared/sea/survey-water";
 
 interface ISideToSceneProps {
 	showNames: boolean;
@@ -22,6 +23,7 @@ export default function SideToScene({ showNames }: ISideToSceneProps) {
 	return (
 		<g>
 			<rect y={QUAY_EDGE} width="340" height="150" fill={PALETTE.sea} />
+			<SurveyWater top={QUAY_EDGE} width={340} height={260} />
 			<Quay edge={QUAY_EDGE} />
 
 			<Hull x={170} y={125} heading={90} />

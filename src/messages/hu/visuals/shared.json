@@ -10,6 +10,9 @@
 	},
 	"frame": {
 		"error": "Ez a nézet nem töltődött be. Frissítsd az oldalt, vagy folytasd a leckével.",
-		"loading": "Nézet betöltése"
+		"loading": "Nézet betöltése",
+		"camera": "Nézet visszaállítása",
+		"expand": "Teljes képernyő",
+		"exit": "Kilépés a teljes képernyőből"
 	}
 }

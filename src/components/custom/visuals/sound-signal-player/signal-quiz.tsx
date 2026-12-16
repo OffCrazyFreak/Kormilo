@@ -4,6 +4,7 @@ import QuizChoices from "@/components/custom/visuals/shared/quiz-choices";
 import SignalRow from "@/components/custom/visuals/sound-signal-player/signal-row";
 import type { PatternId } from "@/components/custom/visuals/sound-signal-player/sound-patterns";
 import { useSignalPlayer } from "@/components/custom/visuals/sound-signal-player/use-signal-player";
+import SignalSource from "./signal-source";
 
 interface ISignalQuizProps {
 	ids: readonly PatternId[];
@@ -26,6 +27,10 @@ export default function SignalQuiz({ ids }: ISignalQuizProps) {
 
 	return (
 		<div className="space-y-4">
+			<SignalSource
+				pattern={current}
+				elapsed={player.playingId ? player.elapsed : null}
+			/>
 			<SignalRow
 				id={current}
 				playing={player.playingId === current}

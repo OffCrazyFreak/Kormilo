@@ -55,7 +55,7 @@ export default function BatteryWiring({
 				onChange={setSelected}
 			/>
 
-			<div className="grid gap-4 md:grid-cols-2 md:items-center">
+			<div className="grid gap-4">
 				<WiringDrawing wiring={selected} />
 				<ResultTiles wiring={selected} />
 			</div>

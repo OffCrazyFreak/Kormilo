@@ -10,5 +10,11 @@
 	"sectorChart": {
 		"label": "The ship is on a bearing of {degrees}° from the lighthouse.",
 		"shallows": "shallows"
-	}
+	},
+	"speed": "Playback speed",
+	"time": "Time",
+	"hiddenLabel": "Lighthouse flashes",
+	"quiz": "Quiz",
+	"explore": "Explore",
+	"prompt": "Which code matches the flashes?"
 }

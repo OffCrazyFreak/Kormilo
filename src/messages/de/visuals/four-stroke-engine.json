@@ -78,5 +78,6 @@
 			"label": "Spannung fällt",
 			"text": "Die Batterie wird nicht geladen. Spare Strom (du brauchst das UKW-Funkgerät, um Hilfe zu rufen) und prüfe, sobald es sicher ist, die Anschlüsse und den Riemen."
 		}
-	}
+	},
+	"crank": "Kurbelwinkel"
 }

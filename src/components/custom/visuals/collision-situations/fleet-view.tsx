@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslations } from "use-intl";
 import Stage from "../shared/offshore/stage";
 import OptionButtons from "../shared/option-buttons";
+import FleetProfile from "./fleet-profile";
 
 const boats = ["sail", "fish", "tug"] as const;
 export default function FleetView() {
@@ -19,6 +20,7 @@ export default function FleetView() {
 			{open && (
 				<>
 					<OptionButtons
+						tone="night"
 						label={t("inspect")}
 						options={boats.map((value) => ({ value, label: t(value) }))}
 						value={variant}
@@ -27,8 +29,9 @@ export default function FleetView() {
 					<Stage
 						model={{ id: "collision-situations", kind: "inspection", variant }}
 						label={t(variant)}
-						unavailable={t("fallback")}
-					/>
+					>
+						<FleetProfile variant={variant} label={t(variant)} />
+					</Stage>
 				</>
 			)}
 		</details>

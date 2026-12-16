@@ -116,5 +116,6 @@
 			"name": "Zátonyra futott hajó",
 			"note": "A horgonyzó hajó fényei és két piros körfény függőleges vonalban."
 		}
-	}
+	},
+	"elevation": "Nézőpont magassága"
 }

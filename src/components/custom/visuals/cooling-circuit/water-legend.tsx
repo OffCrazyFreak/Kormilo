@@ -1,8 +1,4 @@
 import { useTranslations } from "use-intl";
-import {
-	PALETTE,
-	SIGNAL,
-} from "@/components/custom/visuals/shared/visual-palette";
 
 interface IWaterLegendProps {
 	fresh: boolean;
@@ -26,8 +22,8 @@ export default function WaterLegend({ fresh }: IWaterLegendProps) {
 
 	return (
 		<p className="flex flex-wrap gap-x-4 gap-y-1 text-[0.85rem] font-medium">
-			<Swatch color={PALETTE.ocean} label={t("sea")} />
-			{fresh && <Swatch color={SIGNAL.red} label={t("fresh")} />}
+			<Swatch color="#138bdd" label={t("sea")} />
+			{fresh && <Swatch color="#f04838" label={t("fresh")} />}
 		</p>
 	);
 }

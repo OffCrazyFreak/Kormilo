@@ -78,5 +78,6 @@
 			"label": "Csökkenő feszültség",
 			"text": "Az akkumulátor nem töltődik. Takarékoskodj az árammal (a VHF-re szükséged van a segélykéréshez), és ha biztonságos, ellenőrizd a csatlakozásokat és a szíjat."
 		}
-	}
+	},
+	"crank": "Főtengelyszög"
 }

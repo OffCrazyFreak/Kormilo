@@ -10,6 +10,9 @@
 	},
 	"frame": {
 		"error": "Questa vista non si è caricata. Aggiorna la pagina o continua con la lezione.",
-		"loading": "Caricamento della vista"
+		"loading": "Caricamento della vista",
+		"camera": "Ripristina vista",
+		"expand": "Schermo intero",
+		"exit": "Esci da schermo intero"
 	}
 }

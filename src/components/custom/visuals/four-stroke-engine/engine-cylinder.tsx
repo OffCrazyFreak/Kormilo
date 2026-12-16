@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { useTranslations } from "use-intl";
 import {
 	type EngineMode,
@@ -11,12 +12,13 @@ interface IEngineCylinderProps {
 	mode: EngineMode;
 	angle: number;
 	label: string;
+	caption?: string;
 }
 
 const HEAD = 60;
-const BDC_TOP = 190;
-const STROKE_PX = 100;
-const CRANK = { x: 120, y: 262, r: 24 };
+const BDC_TOP = 146.8;
+const STROKE_PX = 72;
+const CRANK = { x: 120, y: 252, r: 36 };
 
 const GAS = {
 	"four-stroke": ["#8fd3f7", "#3f8fca", "#ffb43c", "#9aa3b2"],
@@ -24,13 +26,7 @@ const GAS = {
 	"two-stroke": ["#3f8fca", "#ffb43c"],
 } as const;
 
-/** Cross-section of one cylinder: valves or ports, spark plug or injector, piston, rod and crank. */
-export default function EngineCylinder({
-	mode,
-	angle,
-	label,
-}: IEngineCylinderProps) {
-	const t = useTranslations("visuals.four-stroke-engine.cylinder");
+function cylinderState(mode: EngineMode, angle: number) {
 	const lift = pistonLift(mode, angle);
 	const pistonTop = BDC_TOP - lift * STROKE_PX;
 	const crankAngle =
@@ -46,9 +42,42 @@ export default function EngineCylinder({
 	const exhaustOpen = mode !== "two-stroke" && index === 3 ? opening : 0;
 	const igniting =
 		(mode === "two-stroke" ? index === 1 : index === 2) && within < 0.18;
-	const portsOpen = mode === "two-stroke" && pistonTop > 160;
 	const goingUp = mode === "two-stroke" ? index === 0 : index % 2 === 1;
 
+	return {
+		lift,
+		pistonTop,
+		crankAngle,
+		pin,
+		index,
+		intakeOpen,
+		exhaustOpen,
+		igniting,
+		goingUp,
+	};
+}
+
+/** Cross-section of one cylinder: valves or ports, spark plug or injector, piston, rod and crank. */
+export default function EngineCylinder({
+	mode,
+	angle,
+	label,
+	caption,
+}: IEngineCylinderProps) {
+	const uid = useId();
+	const steel = `url(#${uid}steel)`;
+	const t = useTranslations("visuals.four-stroke-engine.cylinder");
+	const {
+		lift,
+		pistonTop,
+		crankAngle,
+		pin,
+		index,
+		intakeOpen,
+		exhaustOpen,
+		igniting,
+		goingUp,
+	} = cylinderState(mode, angle);
 	return (
 		<Stage
 			model={{ id: "four-stroke-engine", kind: mode }}
@@ -61,14 +90,70 @@ export default function EngineCylinder({
 				color: GAS[mode][index],
 			}}
 			label={label}
+			caption={caption}
 		>
 			<svg
-				viewBox="0 0 240 300"
-				className="mx-auto block w-full max-w-64"
+				viewBox="-30 0 300 308"
+				className="mx-auto block w-full max-w-md"
 				role="img"
 				aria-label={label}
 			>
-				<rect width="240" height="300" rx="16" fill={PALETTE.light} />
+				<defs>
+					<linearGradient id={`${uid}steel`}>
+						<stop stopColor="#406079" />
+						<stop offset=".25" stopColor="#e2f5ff" />
+						<stop offset=".54" stopColor="#a5becb" />
+						<stop offset=".96" stopColor="#40546b" />
+					</linearGradient>
+					<pattern
+						id={`${uid}grid`}
+						width="16"
+						height="16"
+						patternUnits="userSpaceOnUse"
+					>
+						<path
+							d="M16 0H0V16"
+							stroke="#285266"
+							strokeWidth=".7"
+							fill="none"
+						/>
+					</pattern>
+				</defs>
+				<rect x="-30" width="300" height="308" rx="14" fill="#0b293b" />
+				<rect
+					x="-30"
+					width="300"
+					height="308"
+					rx="14"
+					fill={`url(#${uid}grid)`}
+				/>
+				<circle
+					cx="120"
+					cy="252"
+					r="46"
+					fill="#1e455d"
+					stroke="#d98b4d"
+					strokeWidth="4"
+				/>
+				<circle cx="120" cy="252" r="41" fill="none" stroke="#78a8c0" />
+				{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+					<rect
+						key={n}
+						x="51"
+						y={66 + n * 11}
+						width="138"
+						height="4"
+						rx="1"
+						fill={steel}
+					/>
+				))}
+				<rect x="70" y={HEAD} width="100" height="140" fill="#0b2132" />
+				{mode !== "two-stroke" && (
+					<g fill="none" strokeWidth="12">
+						<path d="M92 57Q92 34 68 34H8" stroke="#36bdeb" />
+						<path d="M148 57Q148 34 172 34H232" stroke="#e57141" />
+					</g>
+				)}
 				<rect
 					x="70"
 					y={HEAD}
@@ -78,14 +163,22 @@ export default function EngineCylinder({
 					opacity="0.85"
 				/>
 				<path
-					d={`M62 ${HEAD - 18} H178 V232 H170 V${HEAD} H70 V232 H62 z`}
-					fill="#5b6475"
+					d={`M62 ${HEAD - 18} H178 V200 H170 V${HEAD} H70 V200 H62 z`}
+					fill={steel}
 				/>
 
 				{mode === "two-stroke" ? (
-					<g fill={portsOpen ? PALETTE.sun : "#3a4253"}>
-						<rect x="62" y="166" width="8" height="22" />
-						<rect x="170" y="160" width="8" height="22" />
+					<g>
+						{[128, 124].map((top, index) => (
+							<rect
+								key={top}
+								x={index === 0 ? 62 : 170}
+								y={top}
+								width="8"
+								height="17"
+								fill={pistonTop > top ? PALETTE.sun : "#3a4253"}
+							/>
+						))}
 					</g>
 				) : (
 					<g stroke="#1d2433" strokeWidth="3" fill="#1d2433">
@@ -109,7 +202,7 @@ export default function EngineCylinder({
 							width="12"
 							height="30"
 							rx="3"
-							fill="#3a4253"
+							fill="#d89037"
 						/>
 						{igniting && (
 							<path
@@ -149,9 +242,26 @@ export default function EngineCylinder({
 					width="96"
 					height="40"
 					rx="4"
-					fill="#8a94a6"
+					fill={steel}
 					stroke="#1d2433"
 				/>
+				{[4, 9, 14].map((offset) => (
+					<rect
+						key={offset}
+						x="72"
+						y={pistonTop + offset}
+						width="96"
+						height="2.5"
+						fill={offset === 4 ? "#dd8435" : "#152535"}
+					/>
+				))}
+				<path
+					d={`M120 ${pistonTop + 26}L${pin.x} ${pin.y}`}
+					stroke="#89a8bd"
+					strokeWidth="15"
+					strokeLinecap="round"
+				/>
+				<circle cx="120" cy={pistonTop + 26} r="10" fill="#da8342" />
 				<line
 					x1="120"
 					y1={pistonTop + 26}
@@ -170,22 +280,29 @@ export default function EngineCylinder({
 					strokeWidth="2"
 					strokeDasharray="3 4"
 				/>
-				<circle cx={pin.x} cy={pin.y} r="6" fill="#1d2433" />
-				<circle cx={CRANK.x} cy={CRANK.y} r="5" fill="#5b6475" />
+				<circle
+					cx={pin.x}
+					cy={pin.y}
+					r="8"
+					fill="#da8342"
+					stroke="#132b3b"
+					strokeWidth="2"
+				/>
+				<circle cx={CRANK.x} cy={CRANK.y} r="5" fill={steel} />
 
 				<g
 					transform={`translate(206 ${(HEAD + BDC_TOP) / 2}) rotate(${goingUp ? 0 : 180})`}
 				>
-					<path d="M0 -26 L12 -8 H4 V26 H-4 V-8 H-12 z" fill={PALETTE.navy} />
+					<path d="M0 -26 L12 -8 H4 V26 H-4 V-8 H-12 z" fill="#ffcd88" />
 				</g>
-				<g fontSize="9" fill={PALETTE.navy} textAnchor="middle">
+				<g fontSize="10" fill="#ffcd88" textAnchor="middle">
 					{mode !== "two-stroke" && (
-						<text x="49" y="16">
+						<text x="32" y="16">
 							{t("intake")}
 						</text>
 					)}
 					{mode !== "two-stroke" && (
-						<text x="191" y="16">
+						<text x="208" y="16">
 							{t("exhaust")}
 						</text>
 					)}

@@ -78,5 +78,6 @@
 			"label": "Tensione in calo",
 			"text": "La batteria non si ricarica. Risparmia corrente (il VHF ti serve per chiedere aiuto) e, quando è sicuro, controlla i collegamenti e la cinghia."
 		}
-	}
+	},
+	"crank": "Angolo di manovella"
 }

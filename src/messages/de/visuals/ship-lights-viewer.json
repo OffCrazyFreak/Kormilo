@@ -116,5 +116,6 @@
 			"name": "Fahrzeug auf Grund",
 			"note": "Die Lichter eines Fahrzeugs vor Anker und zwei rote Rundumlichter übereinander."
 		}
-	}
+	},
+	"elevation": "Blickhöhe"
 }

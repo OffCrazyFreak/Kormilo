@@ -1,32 +1,34 @@
 {
-	"sourceLabel": "Odakle dolazi val",
+	"sourceLabel": "Kut vala",
 	"play": "Pokreni valove",
 	"pause": "Zaustavi valove",
-	"hiddenLabel": "Brodica odozgo i valovi koji dolaze s vrha slike",
-	"sceneLabel": "{name}: brodica odozgo, valovi dolaze s vrha slike",
+	"hiddenLabel": "Brodica na valovima",
+	"sceneLabel": "Val dolazi pod kutom od {angle}°",
 	"cases": {
 		"bow": {
-			"name": "Val u pramac",
 			"title": "Pramac prema valu, pod malim kutom",
 			"text": "Primaj val i vjetar u pramac, otprilike do 30 stupnjeva lijevo ili desno od pramca. Podesi brzinu tako da pramac ne udara silovito u svaki val."
 		},
 		"beam": {
-			"name": "Val u bok",
 			"title": "Val u bok je najopasniji",
 			"text": "Bočni val najlakše nagne i prevrne malu brodicu."
 		},
 		"stern": {
-			"name": "Val u krmu",
 			"title": "Val dolazi u krmu",
 			"text": "Pazi da te ne zakrene bočno na val."
 		}
 	},
-	"verdicts": {
-		"good": "Tako primaj val",
-		"bad": "Izbjegavaj"
-	},
 	"scene": {
-		"wedge": "otprilike do 30° na svaku stranu",
-		"wave": "val"
-	}
+		"pitch": "Posrtanje",
+		"roll": "Valjanje",
+		"side": "S boka",
+		"aft": "S krme",
+		"bow": "Pramac",
+		"starboard": "Desni bok",
+		"stern": "Krma",
+		"port": "Lijevi bok"
+	},
+	"height": "Visina vala",
+	"oblique": "Val dolazi ukoso",
+	"compare": "Usporedi gibanje pramca i nagib palube."
 }

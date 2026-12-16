@@ -1,6 +1,6 @@
 {
-	"hiddenDrawingLabel": "Hajó oldalról és felülről, nyilakkal a méretekhez",
-	"drawingLabel": "Hajó oldalról és felülről: hosszúság, szélesség, magasság és merülés",
+	"hiddenDrawingLabel": "Nyíllal jelölt hajóméret",
+	"drawingLabel": "Nyíllal jelölt hajóméret",
 	"dimensionGroup": "A hajó mérete",
 	"dimensions": {
 		"duljina": {
@@ -20,9 +20,8 @@
 			"meaning": "A gerinctől a vízvonalig (gaz): milyen mélyen ül a hajó a vízben."
 		}
 	},
-	"overviewTitle": "A hajó négy mérete",
-	"overviewHint": "Koppints egy méretre, hogy megnézd, mit mér pontosan.",
 	"drawingNote": "A rajz sematikus, hogy lásd, hol mérik az egyes méreteket.",
 	"waterline": "vízvonal",
-	"keel": "gerinc"
+	"keel": "gerinc",
+	"opacity": "A víz fedettsége"
 }

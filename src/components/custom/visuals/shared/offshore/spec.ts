@@ -1,7 +1,7 @@
 import type { Scene } from "three";
 import type { VisualId } from "@/content/types";
 import type { KnotId } from "../../knot-steps/knots";
-import type { vesselLights } from "../../ship-lights-viewer/vessel-lights";
+import type { VesselId } from "../../ship-lights-viewer/vessel-lights";
 import type { IMark } from "../buoy/buoy-marks";
 
 interface IPose {
@@ -14,6 +14,7 @@ export interface IModel {
 	id: VisualId;
 	knot?: KnotId;
 	kind?: string;
+	vessel?: VesselId;
 	variant?: string;
 	mark?: IMark;
 	shapes?: readonly string[];
@@ -32,14 +33,26 @@ export interface IModel {
 		engineStopped: boolean;
 	};
 	limits?: number[];
-	reach?: number;
+	lane?: boolean;
 }
 export interface IFrame {
+	radio?: {
+		text: string;
+		indicator: string;
+		tx: boolean;
+		dim?: boolean;
+		on?: boolean;
+		squelch?: number;
+	};
+	norths?: IModel["norths"];
+	daylight?: number;
+	elevation?: number;
+	waveHeight?: number;
+	onMotion?: (pitch: number, roll: number) => void;
 	value?: number;
 	track?: number;
 	color?: string;
 	lit?: boolean;
-	lightSet?: ReturnType<typeof vesselLights>;
 	boats?: IPose[];
 	lines?: { x: number; y: number }[];
 	lift?: number;
@@ -47,6 +60,7 @@ export interface IFrame {
 	exhaust?: number;
 }
 export interface IView {
+	elevation?: () => number;
 	distance: number;
 	yaw: number;
 	pitch: number;
@@ -55,6 +69,7 @@ export interface IView {
 	draw?: (frame: IFrame, elapsed: number) => void;
 }
 export interface IWorld {
+	ocean?: ReturnType<typeof import("./ocean").ocean>["u"];
 	scene: Scene;
 	model: IModel;
 	small: boolean;

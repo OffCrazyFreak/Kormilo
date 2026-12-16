@@ -21,5 +21,14 @@
 		"log": "Log, kroz vodu",
 		"current": "Struja",
 		"ground": "GPS, preko dna"
+	},
+	"run": {
+		"goal": "Prođi između oznaka. Struja te nosi na zapad. Prilagodi kurs pa pokreni plovidbu.",
+		"key": "Bijelo pokazuje smjer pramca, a žuto put preko dna.",
+		"heading": "Otklon od sjevera prema istoku",
+		"error": "Odstupanje od sredine prolaza {distance} m.",
+		"inside": "Prolaziš između oznaka.",
+		"east": "Previše zapadno. Okreni udesno.",
+		"west": "Previše istočno. Okreni ulijevo."
 	}
 }

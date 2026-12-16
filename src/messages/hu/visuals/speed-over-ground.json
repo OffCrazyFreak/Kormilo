@@ -21,5 +21,14 @@
 		"log": "Vízhez képest",
 		"current": "Áramlás",
 		"ground": "GPS a fenékhez"
+	},
+	"run": {
+		"goal": "Haladj át a két jel között. Az áramlás nyugat felé sodor. Állítsd be az irányt, majd indítsd el a hajót.",
+		"key": "A fehér az orr irányát, a sárga a tényleges útvonalat mutatja.",
+		"heading": "Eltérés északtól keletre",
+		"error": "Eltérés a bejárat közepétől {distance} m.",
+		"inside": "Áthaladsz a jelek között.",
+		"east": "Túl nyugatra sodródsz. Fordulj jobbra.",
+		"west": "Túl keletre sodródsz. Fordulj balra."
 	}
 }

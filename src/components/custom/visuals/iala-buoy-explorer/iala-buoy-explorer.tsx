@@ -18,7 +18,9 @@ import {
 	readOption,
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
+import SignalExercise from "../shared/light/signal-exercise";
 
+const CARDINALS = ["north", "east", "south", "west"] as const;
 const FOCUSES = ["all", "lateral", "other"] as const;
 const DIRECTIONS = ["inbound", "outbound"] as const;
 
@@ -85,6 +87,7 @@ export default function IalaBuoyExplorer({
 			MARK_IDS.find((id) => MARKS[id].group === groups[0]) ??
 			"port",
 	);
+	const [daylight, setDaylight] = useState(82);
 	const [direction, setDirection] = useState<Direction>(initialDirection);
 	const mark = MARKS[markId];
 	const siblings = MARK_IDS.filter((id) => MARKS[id].group === mark.group);
@@ -105,7 +108,7 @@ export default function IalaBuoyExplorer({
 		);
 	}
 
-	return (
+	const explorer = (
 		<div className="space-y-4">
 			{groups.length > 1 && (
 				<OptionButtons
@@ -133,10 +136,15 @@ export default function IalaBuoyExplorer({
 				/>
 			)}
 
-			<div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-				<MarkScene key={mark.id} mark={mark} />
+			<div className="grid gap-4">
+				<MarkScene
+					key={mark.id}
+					mark={mark}
+					daylight={daylight}
+					onDaylight={setDaylight}
+				/>
 
-				<div className="flex flex-col gap-3">
+				<div className="grid gap-3 md:grid-cols-2">
 					<div>
 						<p className="font-mono text-[0.7rem] tracking-[0.14em] text-ocean uppercase">
 							{t("region")}
@@ -165,7 +173,7 @@ export default function IalaBuoyExplorer({
 						</dd>
 					</dl>
 
-					<StatusBox>
+					<StatusBox className="md:col-span-2">
 						{mark.group === "lateral" && (
 							<OptionButtons
 								label={t("directionGroup")}
@@ -187,5 +195,23 @@ export default function IalaBuoyExplorer({
 				</div>
 			</div>
 		</div>
+	);
+	if (focus !== "all") return explorer;
+	return (
+		<SignalExercise
+			options={CARDINALS}
+			prompt={t("prompt")}
+			label={(id) => tMarks(`${id}.name`)}
+			renderSignal={(id) => (
+				<MarkScene
+					mark={MARKS[id]}
+					quiz
+					daylight={daylight}
+					onDaylight={setDaylight}
+				/>
+			)}
+		>
+			{explorer}
+		</SignalExercise>
 	);
 }

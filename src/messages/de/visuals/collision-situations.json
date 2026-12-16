@@ -31,14 +31,14 @@
 		"hiddenLabel": "Zwei Fahrzeuge auf sich kreuzenden Kursen",
 		"label": "{title}. {explanation}",
 		"wind": "Wind",
-		"otherVessel": "anderes Boot",
-		"you": "Du",
+		"otherVessel": "Anderes Boot",
+		"you": "Dein Boot",
 		"legend": "Die gestrichelte Linie ist der Weg.",
 		"legendRoles": " Oranger Kreis: das ausweichpflichtige Fahrzeug. Regel: {rule}."
 	},
 	"roles": {
 		"giveWay": "weicht aus",
-		"standOn": "Kurshalter"
+		"standOn": "hält Kurs"
 	},
 	"bearing": {
 		"pickerLabel": "Was passiert",
@@ -63,10 +63,10 @@
 		"explanation": "Im engen Fahrwasser (uski kanal) halte dich am rechten Rand. Ein Boot darf ein großes Schiff nicht behindern, das nur in der Mitte des Fahrwassers fahren kann. Das Überholen wird mit Schallsignalen angekündigt, und du wartest auf die Zustimmung."
 	},
 	"fleet": {
-		"inspect": "Boote in 3D ansehen",
+		"inspect": "Schau dir die Schiffe an",
 		"sail": "Segelboot",
 		"fish": "Fischereifahrzeug",
-		"tug": "Schlepper mit Schleppkahn",
-		"fallback": "Aktiviere WebGL im Browser, um die Boote anzusehen."
-	}
+		"tug": "Schlepper mit Schleppkahn"
+	},
+	"progress": "Verlauf der Begegnung"
 }

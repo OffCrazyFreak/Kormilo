@@ -2,15 +2,10 @@
 	"roseTrue": "valódi",
 	"figure": {
 		"hiddenLabel": "Térkép iránytűrózsával és az irányvonallal {from} és {to} között",
-		"label": "Térkép iránytűrózsával, az irányvonallal {from} és {to} között, és két háromszög-vonalzóval. {number}. lépés: {title}"
+		"label": "Térkép iránytűrózsával, az irányvonallal {from} és {to} között, és két háromszög-vonalzóval. {title}"
 	},
 	"stepper": {
-		"progress": "{number}. LÉPÉS / {total}",
-		"slider": "Told el az első háromszög-vonalzót a rózsa felé",
-		"throughCentre": "a középponton át",
-		"back": "Vissza",
-		"next": "Tovább",
-		"repeat": "Ismétlés",
+		"slider": "Útirány szerkesztése",
 		"note": "A térkép rózsáján két kör van: a külső a valódi, a belső a mágneses. A valódi irányt (pravi kurs, Kp) a külsőn olvasd le."
 	},
 	"steps": {

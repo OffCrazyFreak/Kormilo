@@ -13,6 +13,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 import { cn } from "@/lib/utils";
+import AidScene from "./aid-scene";
 
 interface IFirstAidFlowProps {
 	/** Question media: the flow boxes and questions only, with empty end boxes and no buttons. */
@@ -44,8 +45,8 @@ export default function FirstAidFlow({
 	}
 
 	return (
-		<div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start">
-			<FirstAidDiagram step={step} hideAnswer={false} />
+		<div className="space-y-4">
+			<AidScene step={step} />
 
 			<div className="space-y-4">
 				{question && (

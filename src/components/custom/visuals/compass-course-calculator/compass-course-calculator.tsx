@@ -68,7 +68,7 @@ export default function CompassCourseCalculator({
 
 	if (hideAnswer) {
 		return (
-			<div className="mx-auto w-full max-w-80">
+			<div className="mx-auto w-full max-w-2xl">
 				<RoseDial
 					heading={trueCourse}
 					onHeadingChange={() => undefined}
@@ -82,8 +82,8 @@ export default function CompassCourseCalculator({
 	}
 
 	return (
-		<div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center">
-			<div className="mx-auto w-full max-w-80">
+		<div className="grid gap-4 px-1">
+			<div className="mx-auto w-full max-w-2xl">
 				<RoseDial
 					heading={course}
 					onHeadingChange={setCourse}
@@ -93,7 +93,7 @@ export default function CompassCourseCalculator({
 					norths={
 						conversion
 							? [
-									{ id: "true", offset: 0, color: PALETTE.navy },
+									{ id: "true", offset: 0, color: "#ffffe6" },
 									{
 										id: "magnetic",
 										offset: variationValue * 3,
@@ -102,7 +102,7 @@ export default function CompassCourseCalculator({
 									{
 										id: "compass",
 										offset: (variationValue + deviationValue) * 3,
-										color: "#e0322b",
+										color: "#ff5e51",
 									},
 								]
 							: []
@@ -157,7 +157,7 @@ export default function CompassCourseCalculator({
 								<dt>{t("formulas.compass")}</dt>
 								<dd>
 									{Math.round(magnetic * 10) / 10} - ({deviationValue}) ={" "}
-									<strong className="text-[#b02a22] dark:text-red-300">
+									<strong className="text-red-300">
 										{formatCourse(compass, format)}
 									</strong>
 								</dd>

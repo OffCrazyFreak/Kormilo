@@ -32,5 +32,7 @@
 	"passTitle": "Da che parte passi",
 	"passLabel": "Da che parte passi: {pass}",
 	"lateralPass": "{direction, select, inbound {{side, select, port {Entri in porto: lascia il segnale alla tua sinistra.} other {Entri in porto: lascia il segnale alla tua dritta.}}} other {{side, select, port {Esci dal porto: lascia il segnale alla tua sinistra.} other {Esci dal porto: lascia il segnale alla tua dritta.}}}}",
-	"harbour": "PORTO"
+	"harbour": "PORTO",
+	"daylight": "Luce diurna",
+	"prompt": "Quale segnale cardinale vedi?"
 }

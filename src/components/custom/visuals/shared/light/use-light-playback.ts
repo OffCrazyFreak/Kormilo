@@ -13,12 +13,14 @@ interface ILightPlayback {
 	segment: ILightSegment | undefined;
 	/** Share of the period already shown, 0 to 1, for the timeline playhead. */
 	progress: MotionValue<number>;
+	seek: (seconds: number) => void;
 }
 
 /** Steps through a light sequence on the animation clock, so the lamp and the playhead never drift apart. Remount it (with a `key`) to start a new sequence from zero. */
 export function useLightPlayback(
 	segments: readonly ILightSegment[],
 	playing: boolean,
+	speed = 1,
 ): ILightPlayback {
 	const progress = useMotionValue(0);
 	const [index, setIndex] = useState(0);
@@ -26,6 +28,17 @@ export function useLightPlayback(
 	const lastFrame = useRef<number | null>(null);
 	const shownIndex = useRef(0);
 
+	function seek(seconds: number) {
+		const length = total(segments);
+		if (!length) return;
+		clock.current = seconds;
+		progress.set(seconds / length);
+		const next = segmentAt(segments, seconds);
+		if (next !== shownIndex.current) {
+			shownIndex.current = next;
+			setIndex(next);
+		}
+	}
 	useAnimationFrame((time) => {
 		const length = total(segments);
 
@@ -37,18 +50,10 @@ export function useLightPlayback(
 		const delta = lastFrame.current === null ? 0 : time - lastFrame.current;
 
 		lastFrame.current = time;
-		clock.current = (clock.current + delta / 1000) % length;
-		progress.set(clock.current / length);
-
-		const next = segmentAt(segments, clock.current);
-
-		if (next !== shownIndex.current) {
-			shownIndex.current = next;
-			setIndex(next);
-		}
+		seek((clock.current + (speed * delta) / 1000) % length);
 	});
 
-	return { segment: segments[index], progress };
+	return { segment: segments[index], progress, seek };
 }
 
 function segmentAt(

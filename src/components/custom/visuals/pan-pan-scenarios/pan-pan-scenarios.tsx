@@ -15,12 +15,12 @@ import {
 	type SignalId,
 	useSignalLevels,
 } from "@/components/custom/visuals/pan-pan-scenarios/signal-levels";
-import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import {
 	readBoolean,
 	readOption,
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
+import RadioStage from "../vhf-radio-call/radio-stage";
 
 interface IPanPanScenariosProps {
 	/** Question media: the situation and the three signals, with no feedback. */
@@ -106,11 +106,12 @@ export default function PanPanScenarios({
 			</div>
 
 			<ScenarioCard scenarioId={currentId} />
-			<Stage
-				model={{
-					id: "pan-pan-scenarios",
-					kind: "16",
-					variant: picked ? "tx" : "rx",
+			<RadioStage
+				id="pan-pan-scenarios"
+				radio={{
+					text: picked ? levels[current.answer].name : "16",
+					indicator: picked ? "VHF 16" : "VHF",
+					tx: !!picked,
 				}}
 			/>
 			<SignalLadder answer={current.answer} picked={picked} onPick={pick} />

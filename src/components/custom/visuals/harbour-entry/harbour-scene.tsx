@@ -10,6 +10,7 @@ import HarbourVessel from "@/components/custom/visuals/harbour-entry/harbour-ves
 import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import RouteArrowMarker from "@/components/custom/visuals/shared/sea/route-arrow-marker";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import SurveyWater from "../shared/sea/survey-water";
 
 interface IHarbourSceneProps {
 	scenario: IHarbourScenario;
@@ -34,13 +35,21 @@ export default function HarbourScene({
 
 	return (
 		<Stage
-			diagramFirst
+			disabled={hideAnswer}
+			caption={translate("scene.radius")}
 			model={{
 				id: "harbour-entry",
+				tracks: scenario.vessels.map((v) => ({
+					points: v.keys.map(({ x, y }) => ({ x, y })),
+					giveWay: v.givesWay,
+				})),
 				kind: scenario.vessels[0].large ? "large" : "open",
 				variant: scenario.vessels[1].large ? "large" : "open",
 			}}
-			frame={{ boats: scenario.vessels.map((v) => poseAt(v.keys, t)) }}
+			frame={{
+				value: Number(rolesShown),
+				boats: scenario.vessels.map((v) => poseAt(v.keys, t)),
+			}}
 		>
 			<svg
 				viewBox="0 0 300 350"
@@ -58,7 +67,7 @@ export default function HarbourScene({
 				<defs>
 					<RouteArrowMarker id={arrowId} />
 				</defs>
-				<rect width="300" height="350" rx="16" fill={PALETTE.sea} />
+				<SurveyWater height={350} />
 
 				<path
 					d={`M${ENTRANCE.x - RADIUS} ${ENTRANCE.y} A${RADIUS} ${RADIUS} 0 0 0 ${ENTRANCE.x + RADIUS} ${ENTRANCE.y} z`}
@@ -89,6 +98,15 @@ export default function HarbourScene({
 					strokeWidth="2"
 				/>
 
+				{[-1, 1].map((side) => (
+					<g key={side} transform={`translate(${150 + side * 22} 119)`}>
+						<circle r="5" fill="#21303c" />
+						<circle r="3" fill={side < 0 ? "#fd5446" : "#30ee9f"} />
+					</g>
+				))}
+				{[0, 1, 2, 3, 4, 5].map((i) => (
+					<path key={i} d={`M${70 + i * 28} 90v-18h4v18`} fill="#9f7243" />
+				))}
 				<g fontSize="10" fill={PALETTE.navy}>
 					{!hideAnswer && (
 						<text x="150" y="16" textAnchor="middle" fontWeight="700">

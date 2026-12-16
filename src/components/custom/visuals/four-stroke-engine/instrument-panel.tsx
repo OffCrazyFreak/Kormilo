@@ -51,6 +51,7 @@ export default function InstrumentPanel() {
 	return (
 		<div className="space-y-4">
 			<OptionButtons
+				tone="night"
 				label={t("panel.situationLabel")}
 				options={(Object.keys(SITUATIONS) as SituationId[]).map((id) => ({
 					value: id,

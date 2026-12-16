@@ -57,6 +57,18 @@ export default function PassingScene({
 					fill={PALETTE.sea}
 				/>
 
+				<path
+					d="M47 0V330 M293 0V330"
+					stroke="#82644c"
+					strokeDasharray="9 3"
+					strokeWidth="4"
+				/>
+				<path
+					d="M118 0V330 M222 0V330"
+					stroke="#4587a5"
+					strokeDasharray="8 7"
+					strokeWidth="1.2"
+				/>
 				{!hideAnswer && (
 					<>
 						<path

@@ -1,6 +1,6 @@
 {
-	"hiddenDrawingLabel": "Boot von der Seite und von oben mit Pfeilen für die Maße",
-	"drawingLabel": "Boot von der Seite und von oben: Länge, Breite, Höhe und Tiefgang",
+	"hiddenDrawingLabel": "Bootsmaß mit Pfeil",
+	"drawingLabel": "Bootsmaß mit Pfeil",
 	"dimensionGroup": "Maß des Bootes",
 	"dimensions": {
 		"duljina": {
@@ -20,9 +20,8 @@
 			"meaning": "Vom Kiel bis zur Wasserlinie (gaz), also wie tief das Boot im Wasser liegt."
 		}
 	},
-	"overviewTitle": "Vier Maße des Bootes",
-	"overviewHint": "Tippe auf ein Maß, dann siehst du, was es genau misst.",
 	"drawingNote": "Die Zeichnung ist schematisch, damit du siehst, wo welches Maß genommen wird.",
 	"waterline": "Wasserlinie",
-	"keel": "Kiel"
+	"keel": "Kiel",
+	"opacity": "Deckkraft des Wassers"
 }

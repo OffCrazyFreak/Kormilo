@@ -1,15 +1,10 @@
-import { motion } from "motion/react";
 import type { IArrowSpot } from "@/components/custom/visuals/cooling-circuit/cooling-geometry";
-import {
-	PALETTE,
-	SIGNAL,
-} from "@/components/custom/visuals/shared/visual-palette";
 
 type Water = "sea" | "fresh";
 
 const WATER_COLORS: Record<Water, { fill: string; dots: string }> = {
-	sea: { fill: "#bfe0fa", dots: PALETTE.ocean },
-	fresh: { fill: PALETTE.sunPale, dots: SIGNAL.red },
+	sea: { fill: "#138bdd", dots: "#b7f5ff" },
+	fresh: { fill: "#f04838", dots: "#fff1bd" },
 };
 
 const DOT_PERIOD = 12;
@@ -42,10 +37,11 @@ export default function FlowPipe({
 
 	return (
 		<g>
+			<style>{`@keyframes cooling-flow {to{stroke-dashoffset:-${DOT_PERIOD}}}`}</style>
 			<path
 				d={path}
 				fill="none"
-				stroke={PALETTE.navy}
+				stroke={"#031822"}
 				strokeWidth="14"
 				strokeLinejoin="round"
 			/>
@@ -57,26 +53,19 @@ export default function FlowPipe({
 				strokeLinejoin="round"
 			/>
 
-			{playing ? (
-				<motion.path
-					{...dotProps}
-					animate={{ strokeDashoffset: [0, -DOT_PERIOD] }}
-					transition={{
-						duration: 0.8,
-						ease: "linear",
-						repeat: Number.POSITIVE_INFINITY,
-					}}
-				/>
-			) : (
-				<path {...dotProps} />
-			)}
-
+			<path
+				{...dotProps}
+				style={{
+					animation: "cooling-flow .8s linear infinite",
+					animationPlayState: playing ? "running" : "paused",
+				}}
+			/>
 			{arrows.map((arrow) => (
 				<polygon
 					key={`${arrow.x}-${arrow.y}`}
 					points="-6,5 6,5 0,-7"
 					transform={`translate(${arrow.x} ${arrow.y}) rotate(${arrow.angle})`}
-					fill={PALETTE.navy}
+					fill={"#031822"}
 					stroke="white"
 					strokeWidth="1.5"
 					strokeLinejoin="round"

@@ -55,7 +55,7 @@ export default function BoatTypes({
 				onChange={setSelected}
 			/>
 
-			<div className="grid gap-4 md:grid-cols-2 md:items-center">
+			<div className="grid gap-4">
 				<Stage
 					label={t("drawingLabel", { name })}
 					model={{ id: "boat-types", kind: selected }}

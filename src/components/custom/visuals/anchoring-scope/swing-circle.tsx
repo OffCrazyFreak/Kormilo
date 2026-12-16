@@ -6,19 +6,20 @@ import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
 import HazardRock from "@/components/custom/visuals/shared/sea/hazard-rock";
 import RouteArrowMarker from "@/components/custom/visuals/shared/sea/route-arrow-marker";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import Stage from "../shared/offshore/stage";
 
 interface ISwingCircleProps {
 	/** Boat length as a share of the anchor to stern distance. */
 	boatShare: number;
+	wind?: number;
 	showCircle: boolean;
 	showBearings: boolean;
 }
 
 const CX = 180;
 const CY = 128;
-const R = 80;
+
 const ICON_LENGTH = 22;
-const GHOST_BEARINGS = [0, 180, 270];
 
 function polar(bearing: number, distance: number) {
 	const rad = (bearing * Math.PI) / 180;
@@ -29,120 +30,107 @@ function polar(bearing: number, distance: number) {
 /** Top view: the boat lies downwind of the anchor and swings in a circle whose radius runs from anchor to stern. */
 export default function SwingCircle({
 	boatShare,
+	wind = 90,
 	showCircle,
 	showBearings,
 }: ISwingCircleProps) {
 	const t = useTranslations("visuals.anchoring-scope.swingCircle");
 	const arrowId = useId();
-	const length = Math.max(20, R * boatShare);
+	const length = 32;
+	const reach = 40 * Math.sqrt((1 - boatShare) / boatShare / 9);
+	const radius = length + reach;
 	const scale = length / ICON_LENGTH;
-	const centre = R - 10 * scale;
-	const boat = polar(90, centre);
-	const bow = polar(90, R - length);
+	const centre = radius - 10 * scale;
+	const boat = polar(wind, centre);
+	const bow = polar(wind, reach);
 
 	return (
-		<svg
-			viewBox="0 0 360 236"
-			role="img"
-			aria-label={t("label")}
-			className="w-full"
+		<Stage
+			disabled={!showCircle}
+			model={{
+				id: "anchoring-scope",
+				kind: "top",
+				variant: showBearings ? "provjeri" : undefined,
+			}}
+			frame={{ value: wind, track: reach / length }}
+			label={t("label")}
 		>
-			<defs>
-				<RouteArrowMarker id={arrowId} color={PALETTE.ocean} />
-			</defs>
+			<svg
+				viewBox="0 0 360 236"
+				role="img"
+				aria-label={t("label")}
+				className="w-full"
+			>
+				<defs>
+					<radialGradient id={`${arrowId}water`}>
+						<stop stopColor="#0d5368" />
+						<stop offset="1" stopColor="#0a9097" />
+					</radialGradient>
+					<RouteArrowMarker id={arrowId} color="#effffe" />
+				</defs>
 
-			<rect width="360" height="236" fill={PALETTE.sea} />
-			<rect width="360" height="20" fill={PALETTE.land} />
-			<line
-				x1="0"
-				x2="360"
-				y1="20"
-				y2="20"
-				stroke={PALETTE.landEdge}
-				strokeWidth="2"
-			/>
-
-			{showCircle && (
-				<circle
-					cx={CX}
-					cy={CY}
-					r={R}
-					fill="white"
-					fillOpacity="0.35"
-					stroke={PALETTE.navy}
-					strokeWidth="1.5"
-					strokeDasharray="5 4"
+				<rect width="360" height="236" fill={`url(#${arrowId}water)`} />
+				<rect width="360" height="20" fill={PALETTE.land} />
+				<line
+					x1="0"
+					x2="360"
+					y1="20"
+					y2="20"
+					stroke={PALETTE.landEdge}
+					strokeWidth="2"
 				/>
-			)}
 
-			{showCircle &&
-				GHOST_BEARINGS.map((bearing) => {
-					const ghost = polar(bearing, centre);
+				{showCircle && (
+					<circle
+						cx={CX}
+						cy={CY}
+						r={radius}
+						fill="white"
+						fillOpacity="0.1"
+						stroke="#ffda92"
+						strokeWidth="1.5"
+						strokeDasharray="5 4"
+					/>
+				)}
 
-					return (
-						<BoatIcon
-							key={bearing}
-							x={ghost.x}
-							y={ghost.y}
-							heading={bearing + 180}
-							scale={scale}
-							fill={PALETTE.seaDeep}
-						/>
-					);
-				})}
+				<line
+					x1={CX}
+					y1={CY}
+					x2={bow.x}
+					y2={bow.y}
+					stroke="#ffda92"
+					strokeWidth="1.5"
+				/>
+				<BoatIcon x={boat.x} y={boat.y} heading={wind + 180} scale={scale} />
+				<AnchorMark color="white" x={CX} y={CY + 7} scale={0.7} />
 
-			<line
-				x1={CX}
-				y1={CY}
-				x2={bow.x}
-				y2={bow.y}
-				stroke={PALETTE.navy}
-				strokeWidth="1.5"
-			/>
-			<BoatIcon x={boat.x} y={boat.y} heading={270} scale={scale} />
-			<AnchorMark x={CX} y={CY + 7} scale={0.7} />
+				<g transform={`translate(42 122) rotate(${wind - 90})`}>
+					<line
+						x1="-24"
+						y1="0"
+						x2="24"
+						y2="0"
+						stroke="#effffe"
+						strokeWidth="2.5"
+						markerEnd={`url(#${arrowId})`}
+					/>
+				</g>
+				<text x="42" y="81" fontSize="12" textAnchor="middle" fill="#effffe">
+					{t("wind")}
+				</text>
+				<HazardRock x={248} y={44} label="" />
+				<text x={268} y={46} fontSize="12" fill="#effffe" textAnchor="start">
+					{t("shallows")}
+				</text>
+				<BoatIcon x={110} y={210} heading={20} fill={PALETTE.mute} />
 
-			<line
-				x1="14"
-				x2="62"
-				y1={CY}
-				y2={CY}
-				stroke={PALETTE.ocean}
-				strokeWidth="2.5"
-				markerEnd={`url(#${arrowId})`}
-			/>
-			<text x="14" y={CY - 8} fontSize="12" fill={PALETTE.ocean}>
-				{t("wind")}
-			</text>
-
-			<HazardRock x={248} y={44} label="" />
-			<text x={268} y={46} fontSize="12" fill={PALETTE.navy} textAnchor="start">
-				{t("shallows")}
-			</text>
-			<BoatIcon x={110} y={210} heading={20} fill={PALETTE.mute} />
-
-			{showCircle && (
-				<g stroke={PALETTE.sun} strokeWidth="2" fill="none">
-					<line x1={CX} x2={CX + R} y1={CY + 18} y2={CY + 18} />
-					<line x1={CX} x2={CX} y1={CY + 12} y2={CY + 24} />
-					<line x1={CX + R} x2={CX + R} y1={CY + 6} y2={CY + 24} />
-					<text
-						x={CX + R / 2}
-						y={CY + 34}
-						fontSize="12"
-						fontWeight="700"
-						fill={PALETTE.navy}
-						stroke="white"
-						strokeWidth="3"
-						paintOrder="stroke"
-						textAnchor="middle"
-					>
+				{showCircle && (
+					<text x="180" y="229" fontSize="12" textAnchor="middle" fill="white">
 						{t("radius")}
 					</text>
-				</g>
-			)}
-
-			{showBearings && <ShoreBearings from={boat} />}
-		</svg>
+				)}
+				{showBearings && <ShoreBearings from={boat} />}
+			</svg>
+		</Stage>
 	);
 }

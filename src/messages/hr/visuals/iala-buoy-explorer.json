@@ -32,5 +32,7 @@
 	"passTitle": "Kuda prolaziš",
 	"passLabel": "Kuda prolaziš: {pass}",
 	"lateralPass": "{direction, select, inbound {{side, select, port {Uplovljavaš: ostavi je sebi s lijeve strane.} other {Uplovljavaš: ostavi je sebi s desne strane.}}} other {{side, select, port {Isplovljavaš: ostavi je sebi s lijeve strane.} other {Isplovljavaš: ostavi je sebi s desne strane.}}}}",
-	"harbour": "LUKA"
+	"harbour": "LUKA",
+	"daylight": "Dnevno svjetlo",
+	"prompt": "Koja je ovo kardinalna oznaka?"
 }

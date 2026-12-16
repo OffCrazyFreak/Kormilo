@@ -1,6 +1,6 @@
 {
-	"hiddenDrawingLabel": "Čoln s strani in od zgoraj s puščicami za mere",
-	"drawingLabel": "Čoln s strani in od zgoraj: dolžina, širina, višina in ugrez",
+	"hiddenDrawingLabel": "Mera plovila, označena s puščico",
+	"drawingLabel": "Mera plovila, označena s puščico",
 	"dimensionGroup": "Mera čolna",
 	"dimensions": {
 		"duljina": {
@@ -20,9 +20,8 @@
 			"meaning": "Od kobilice do vodne črte (gaz), kako globoko je čoln potopljen."
 		}
 	},
-	"overviewTitle": "Štiri mere čolna",
-	"overviewHint": "Tapni mero, da vidiš, kaj natančno meri.",
 	"drawingNote": "Risba je okvirna, da vidiš, kje se katera mera vzame.",
 	"waterline": "vodna črta",
-	"keel": "kobilica"
+	"keel": "kobilica",
+	"opacity": "Neprosojnost vode"
 }

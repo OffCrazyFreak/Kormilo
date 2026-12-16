@@ -17,6 +17,7 @@ import {
 	readOption,
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
+import EncounterTimeline from "../shared/sea/encounter-timeline";
 
 const DURATION_SECONDS = 5;
 
@@ -94,6 +95,7 @@ export default function HarbourEntry({
 	return (
 		<div ref={rootRef} className="space-y-4">
 			<OptionButtons
+				tone="night"
 				label={t("pickerLabel")}
 				options={SCENARIO_IDS.map((id) => ({
 					value: id,
@@ -103,7 +105,7 @@ export default function HarbourEntry({
 				onChange={choose}
 			/>
 
-			<div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start">
+			<div className="grid gap-4">
 				<div className="space-y-2">
 					<HarbourScene scenario={current} t={progress} />
 					<PlayRow
@@ -113,6 +115,15 @@ export default function HarbourEntry({
 					>
 						<p className="text-[0.8rem] text-ink/70">{t("legend")}</p>
 					</PlayRow>
+					{!hideAnswer && (
+						<EncounterTimeline
+							progress={progress}
+							onSeek={(v) => {
+								setPlaying(false);
+								setProgress(v);
+							}}
+						/>
+					)}
 				</div>
 
 				<div className="space-y-3">

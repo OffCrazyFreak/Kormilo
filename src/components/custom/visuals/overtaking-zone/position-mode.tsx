@@ -24,7 +24,7 @@ export default function PositionMode({
 	const zone = zoneAt(angle);
 
 	return (
-		<div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start">
+		<div className="grid gap-4">
 			<div className="space-y-2">
 				<OvertakingScene
 					own={orbitPose(angle)}

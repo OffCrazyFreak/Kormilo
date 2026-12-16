@@ -1,154 +1,129 @@
+import { useId } from "react";
 import { useTranslations } from "use-intl";
-import Lighthouse from "@/components/custom/visuals/bearing-fix/lighthouse";
-import Stage from "@/components/custom/visuals/shared/offshore/stage";
-import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
-import {
-	PALETTE,
-	SIGNAL,
-} from "@/components/custom/visuals/shared/visual-palette";
+import Stage from "../shared/offshore/stage";
+import Lighthouse from "./lighthouse";
+import { plot } from "./plot";
 
 interface IFixFigureProps {
-	/** How many bearing lines are drawn, 0 to 2. */
-	lines: number;
-	showPosition: boolean;
+	church: number;
+	light: number;
 	showLabels: boolean;
 }
 
-const POSITION = { x: 190, y: 178 };
-
-/** True bearings from the boat to each object; 040 and 310 cross at 90 degrees, the best case. */
-const FIX_OBJECTS = [
-	{ id: "lighthouse", bearing: 40, distance: 150 },
-	{ id: "church", bearing: 310, distance: 140 },
-] as const;
-
-function along(degrees: number, distance: number) {
-	const radians = (degrees * Math.PI) / 180;
-
-	return {
-		x: POSITION.x + distance * Math.sin(radians),
-		y: POSITION.y - distance * Math.cos(radians),
-	};
-}
-
-const LIGHT = along(FIX_OBJECTS[0].bearing, FIX_OBJECTS[0].distance);
-const CHURCH = along(FIX_OBJECTS[1].bearing, FIX_OBJECTS[1].distance);
-
-/** Two charted objects on the coast and the bearing lines drawn from them; the boat is where they cross. */
 export default function FixFigure({
-	lines,
-	showPosition,
+	church,
+	light,
 	showLabels,
 }: IFixFigureProps) {
 	const t = useTranslations("visuals.bearing-fix.fix");
-
+	const { lines, point, error } = plot(church, light);
+	const id = useId();
+	const x = 180 + point.x * 134,
+		y = 177 + point.y * 134;
 	return (
 		<Stage
-			model={{
-				id: "bearing-fix",
-				weight: lines,
-				kind: showPosition ? "fixed" : "plot",
+			disabled={!showLabels}
+			label={t("figureLabel")}
+			model={{ id: "bearing-fix" }}
+			frame={{
+				lines: lines.map(({ d }) => d),
+				value: point.x,
+				track: point.y,
+				lit: showLabels && error === 0,
 			}}
+			caption={showLabels ? "310° / 040°" : undefined}
 		>
 			<svg
-				viewBox="0 0 360 236"
+				viewBox="0 0 360 262"
+				className="w-full rounded-xl"
 				role="img"
 				aria-label={t("figureLabel")}
-				className="block h-auto w-full rounded-[0.6rem] border border-ink/15"
-				style={{ background: PALETTE.sea }}
 			>
-				<path
-					d={`M0 0 H360 V54 C330 60 300 76 ${LIGHT.x + 10} ${LIGHT.y + 12} C250 74 220 60 180 66 C140 72 110 98 ${CHURCH.x} ${CHURCH.y + 12} C60 104 30 96 0 100 Z`}
-					fill={PALETTE.land}
-					stroke={PALETTE.landEdge}
-				/>
-				<Lighthouse
-					x={LIGHT.x}
-					y={LIGHT.y}
-					label={showLabels ? t("lighthouse") : undefined}
-				/>
-				<g fill={SIGNAL.white} stroke={PALETTE.navy} strokeWidth="1.2">
-					<rect x={CHURCH.x - 4} y={CHURCH.y - 4} width="8" height="16" />
-					<path
-						d={`M${CHURCH.x} ${CHURCH.y - 12} V${CHURCH.y - 4} M${CHURCH.x - 3} ${CHURCH.y - 9} H${CHURCH.x + 3}`}
-					/>
-				</g>
-				{showLabels && (
-					<text
-						x={CHURCH.x}
-						y={CHURCH.y - 16}
-						fontSize="11"
-						fontWeight="600"
-						textAnchor="middle"
-						fill={PALETTE.navy}
+				<defs>
+					<linearGradient id={id} x2="0" y2="1">
+						<stop stopColor="#0d938f" />
+						<stop offset="1" stopColor="#073150" />
+					</linearGradient>
+					<pattern
+						id={`${id}grid`}
+						width="24"
+						height="24"
+						patternUnits="userSpaceOnUse"
 					>
-						{t("church")}
-					</text>
-				)}
-
-				{FIX_OBJECTS.slice(0, lines).map((object) => {
-					const from = along(object.bearing, object.distance);
-					const beyond = along(object.bearing, -46);
-					const label = along(object.bearing, object.distance * 0.45);
-
+						<path d="M24 0H0V24" stroke="white" opacity=".16" fill="none" />
+					</pattern>
+				</defs>
+				<rect width="360" height="262" fill={`url(#${id})`} />
+				<rect width="360" height="262" fill={`url(#${id}grid)`} />
+				{lines.map(({ origin, d, id: key, angle }, i) => {
+					const a = 180 + origin.x * 134,
+						b = 177 + origin.y * 134;
+					const color = i ? "#8bffec" : "#ffd185";
 					return (
-						<g key={object.id}>
+						<g key={key} transform={`translate(${a} ${b})`}>
+							<path
+								d="M-32 0 Q-31 -25 -5 -21 L12 -16 Q34 -13 25 6 Q17 22 -6 15 L-24 13Z"
+								stroke="#88efdd"
+								strokeWidth="5"
+								fill="#ecc88d"
+							/>
+							<path d="M-24 2L-15 -13L2 -14L18 -8L13 5L-9 10Z" fill="#6d9667" />
 							<line
-								x1={from.x}
-								y1={from.y}
-								x2={beyond.x}
-								y2={beyond.y}
-								stroke={PALETTE.ocean}
+								x2={-d.x * 212}
+								y2={-d.y * 212}
+								stroke={color}
 								strokeWidth="2"
 							/>
+							{i ? (
+								<g stroke="#443428">
+									<path d="M-7 5V-15H7V5Z" fill="#fff0d4" />
+									<path d="M-9 -15L0 -29L9 -15Z" fill="#e25534" />
+									<path d="M-2 -6V-11H2V-6Z" />
+								</g>
+							) : (
+								<Lighthouse x={0} y={0} />
+							)}
+							{showLabels && (
+								<text
+									textAnchor="middle"
+									y={-34}
+									fontSize={12}
+									fontWeight={650}
+									fill="white"
+								>
+									{t(key)}
+								</text>
+							)}
 							<text
-								x={label.x + 8}
-								y={label.y}
-								fontSize="12"
-								fontWeight="700"
-								fill={PALETTE.ocean}
+								x={i ? -19 : 19}
+								y={35}
+								fontSize={14}
+								fill={color}
+								fontWeight="bold"
+								textAnchor="middle"
 							>
-								{String(object.bearing).padStart(3, "0")}°
+								{String(angle).padStart(3, "0")}°
 							</text>
 						</g>
 					);
 				})}
-
-				{showPosition && (
-					<g>
-						<circle
-							cx={POSITION.x}
-							cy={POSITION.y}
-							r="15"
-							fill="none"
-							stroke={SIGNAL.red}
-							strokeWidth="2"
-						/>
-						<BoatIcon x={POSITION.x} y={POSITION.y} heading={0} scale={0.7} />
-						<text
-							x={POSITION.x + 20}
-							y={POSITION.y + 4}
-							fontSize="12"
-							fontWeight="700"
-							fill={SIGNAL.red}
-						>
-							{t("youAreHere")}
-						</text>
+				{showLabels && (
+					<g transform={`translate(${x} ${y})`}>
+						<circle r="10" stroke="white" fill="none" strokeWidth="1.8" />
+						{error === 0 && (
+							<>
+								<path d="M0 -11Q8 -5 5 9H-5Q-8 -5 0 -11" fill="white" />
+								<text y={31} textAnchor="middle" fill="white" fontSize="13">
+									{t("youAreHere")}
+								</text>
+							</>
+						)}
 					</g>
 				)}
-
-				<g fill={PALETTE.navy}>
-					<path d="M24 222 L30 204 L36 222 L30 218 Z" />
-					<text
-						x="30"
-						y="200"
-						fontSize="11"
-						fontWeight="700"
-						textAnchor="middle"
-					>
-						N
-					</text>
-				</g>
+				<path d="M17 240L23 222L29 240L23 236Z" fill="white" />
+				<text x="23" y="218" fill="white" textAnchor="middle">
+					N
+				</text>
 			</svg>
 		</Stage>
 	);

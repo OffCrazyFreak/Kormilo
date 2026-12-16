@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTranslations } from "use-intl";
+import { useFormatter, useTranslations } from "use-intl";
 import DimensionDrawing from "@/components/custom/visuals/boat-dimensions/dimension-drawing";
 import {
 	DIMENSION_IDS,
@@ -12,6 +12,7 @@ import {
 	readOption,
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
+import LabelledSlider from "../shared/labelled-slider";
 
 interface IBoatDimensionsProps {
 	dimension?: DimensionId;
@@ -32,9 +33,25 @@ export default function BoatDimensions({
 	dimension,
 	hideAnswer = false,
 }: IBoatDimensionsProps) {
-	const [selected, setSelected] = useState<DimensionId | undefined>(dimension);
+	const [selected, setSelected] = useState<DimensionId>(dimension ?? "duljina");
+	const [opacity, setOpacity] = useState(21);
+	const format = useFormatter();
 	const t = useTranslations("visuals.boat-dimensions");
 
+	if (hideAnswer && !dimension) {
+		return (
+			<div className="grid grid-cols-2 gap-1">
+				{DIMENSION_IDS.map((id) => (
+					<DimensionDrawing
+						key={id}
+						focus={id}
+						showLabels={false}
+						label={t("hiddenDrawingLabel")}
+					/>
+				))}
+			</div>
+		);
+	}
 	if (hideAnswer) {
 		return (
 			<DimensionDrawing
@@ -47,7 +64,26 @@ export default function BoatDimensions({
 
 	return (
 		<div className="space-y-4">
+			<DimensionDrawing
+				focus={selected}
+				showLabels
+				opacity={opacity / 100}
+				label={t("drawingLabel")}
+			/>
+			{(selected === "gaz" || selected === "visina") && (
+				<div className="flex flex-wrap gap-3 text-sm">
+					<span className="flex items-center gap-2">
+						<span className="h-0.5 w-6 bg-[#55ffff]" />
+						{t("waterline")}
+					</span>
+					<span className="flex items-center gap-2">
+						<span className="h-0.5 w-6 bg-white" />
+						{t("keel")}
+					</span>
+				</div>
+			)}
 			<OptionButtons
+				tone="night"
 				label={t("dimensionGroup")}
 				options={DIMENSION_IDS.map((id) => ({
 					value: id,
@@ -55,33 +91,19 @@ export default function BoatDimensions({
 				}))}
 				value={selected}
 				onChange={setSelected}
-				onDeselect={() => setSelected(undefined)}
 			/>
-
-			<div className="grid gap-4 md:grid-cols-2 md:items-center">
-				<DimensionDrawing
-					focus={selected}
-					showLabels
-					label={t("drawingLabel")}
-				/>
-
-				<StatusBox className="text-[0.9rem] leading-relaxed">
-					{selected ? (
-						<>
-							<p className="font-serif text-lg">
-								{t(`dimensions.${selected}.name`)}
-							</p>
-							<p>{t(`dimensions.${selected}.meaning`)}</p>
-						</>
-					) : (
-						<>
-							<p className="font-serif text-lg">{t("overviewTitle")}</p>
-							<p>{t("overviewHint")}</p>
-						</>
-					)}
-					<p className="mt-3 text-[0.8rem] text-ink/70">{t("drawingNote")}</p>
-				</StatusBox>
-			</div>
+			<LabelledSlider
+				label={t("opacity")}
+				value={opacity}
+				min={0}
+				max={70}
+				display={format.number(opacity / 100, { style: "percent" })}
+				onChange={setOpacity}
+			/>
+			<StatusBox className="text-sm leading-relaxed">
+				<p>{t(`dimensions.${selected}.meaning`)}</p>
+				<p className="mt-2 text-ink/75">{t("drawingNote")}</p>
+			</StatusBox>
 		</div>
 	);
 }

@@ -14,8 +14,9 @@ import PersonMark from "@/components/custom/visuals/man-overboard/person-mark";
 import { smoothPath } from "@/components/custom/visuals/man-overboard/smooth-path";
 import WindArrow from "@/components/custom/visuals/man-overboard/wind-arrow";
 import Stage from "@/components/custom/visuals/shared/offshore/stage";
-import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
+import DeckPlan from "@/components/custom/visuals/shared/sea/deck-plan";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import SurveyWater from "../shared/sea/survey-water";
 
 interface IMobSceneProps {
 	side: FallSide;
@@ -38,7 +39,8 @@ export default function MobScene({
 
 	return (
 		<Stage
-			diagramFirst
+			disabled={!showLabels}
+			caption={step.engineStopped ? t("engineStopped") : t("windAndWaves")}
 			model={{
 				id: "man-overboard",
 				kind: side,
@@ -54,12 +56,10 @@ export default function MobScene({
 				role="img"
 				aria-label={label}
 			>
-				<rect
-					y={SCENE_TOP}
+				<SurveyWater
+					top={SCENE_TOP}
 					width={SCENE_WIDTH}
 					height={SCENE_HEIGHT}
-					rx="16"
-					fill={PALETTE.sea}
 				/>
 				<WindArrow
 					x={side === "desno" ? 40 : SCENE_WIDTH - 40}
@@ -105,7 +105,7 @@ export default function MobScene({
 						<path d="M-4 17 L-8 30 M4 17 L8 30" />
 					</g>
 				)}
-				<BoatIcon
+				<DeckPlan
 					x={boat.x}
 					y={boat.y}
 					heading={boat.heading}
