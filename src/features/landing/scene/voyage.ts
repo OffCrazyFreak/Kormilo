@@ -62,6 +62,8 @@ export function startVoyage(page: HTMLElement) {
 	let drawing: ReturnType<typeof illustrate>;
 	const cadence = frameCadence();
 	let attempted = false;
+	let requested = false;
+	let lastOverlay = -1;
 	let lastStill = -1;
 	let active = true,
 		frame = 0,
@@ -91,6 +93,7 @@ export function startVoyage(page: HTMLElement) {
 	}
 	function paint(now: number) {
 		frame = 0;
+		requested = false;
 		if (document.hidden || !stops.length) return;
 		const offset = page.getBoundingClientRect().top;
 		const progress = progressAt(stops, -offset);
@@ -135,7 +138,10 @@ export function startVoyage(page: HTMLElement) {
 			0,
 			Math.min(1, (point - 1.05) / 1.16, (4.36 - point) / 0.92),
 		);
-		grid.style.opacity = String(overlay * overlay * (3 - 2 * overlay) * 0.6);
+		if (overlay !== lastOverlay) {
+			grid.style.opacity = String(overlay * overlay * (3 - 2 * overlay) * 0.6);
+			lastOverlay = overlay;
+		}
 		time += Math.min(0.055, (now - last) / 1000);
 		last = now;
 		try {
@@ -150,11 +156,13 @@ export function startVoyage(page: HTMLElement) {
 		if (!reduced.matches) frame = requestAnimationFrame(idle);
 	}
 	function idle(now: number) {
-		if (now - last < 32) frame = requestAnimationFrame(idle);
+		if (!requested && now - last < 32) frame = requestAnimationFrame(idle);
 		else paint(now);
 	}
 	function request() {
-		if (active && !frame) frame = requestAnimationFrame(paint);
+		if (!active) return;
+		requested = true;
+		if (!frame) frame = requestAnimationFrame(paint);
 	}
 	function measure() {
 		cadence.reset();

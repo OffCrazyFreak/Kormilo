@@ -4,17 +4,11 @@ const { sin, cos, PI } = Math;
 function east(y: number) {
 	return 0.13 * sin(y * 3) + 0.05 * cos(y * 5);
 }
-function island(
-	c: CanvasRenderingContext2D,
-	x: number,
-	y: number,
-	r: number,
-	seed: number,
-) {
-	c.save();
-	c.translate(x, y);
-	c.rotate(seed);
-	c.scale(r, r * 0.62);
+const islandShapes = new Map<number, Path2D>();
+
+function islandShape(seed: number) {
+	const cached = islandShapes.get(seed);
+	if (cached) return cached;
 	const shape = new Path2D();
 	for (let n = 0; n < 96; n++) {
 		const a = (n * PI) / 48,
@@ -27,6 +21,22 @@ function island(
 		shape.lineTo(cos(a) * d, sin(a) * d);
 	}
 	shape.closePath();
+	islandShapes.set(seed, shape);
+	return shape;
+}
+
+function island(
+	c: CanvasRenderingContext2D,
+	x: number,
+	y: number,
+	r: number,
+	seed: number,
+) {
+	c.save();
+	c.translate(x, y);
+	c.rotate(seed);
+	c.scale(r, r * 0.62);
+	const shape = islandShape(seed);
 	for (const [scale, color] of [
 		[1.38, "#3da4ab33"],
 		[1.23, "#44cbbe4d"],
