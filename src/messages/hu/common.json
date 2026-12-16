@@ -8,6 +8,7 @@
 	"sidebarMenuTitle": "Menü",
 	"signIn": "Bejelentkezés",
 	"support": {
+		"coffee": "Hívj meg minket egy kávéra",
 		"later": "Talán később",
 		"passed": {
 			"body": "Jó szelet kívánunk! Egy {amount, number} eurós kávéval a Kormilót és az összes többi alkalmazásunkat is támogatod.",

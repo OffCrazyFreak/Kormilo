@@ -8,6 +8,7 @@
 	"sidebarMenuTitle": "Menu",
 	"signIn": "Sign in",
 	"support": {
+		"coffee": "Buy us a coffee",
 		"later": "Maybe later",
 		"passed": {
 			"body": "Wishing you smooth sailing! A €{amount, number} coffee supports Kormilo and all our other apps.",
