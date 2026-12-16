@@ -13,9 +13,9 @@ import useAuthStatus from "@/lib/auth/use-auth-status";
 import { cn } from "@/lib/utils";
 
 const VARIANT_CLASS = {
-	row: "w-full gap-2 px-4",
-	primary: "px-5 has-[>svg]:px-5",
-	pill: `h-8 gap-2 px-4 md:h-9 ${HEADER_PILL_HIT_AREA}`,
+	row: "w-full",
+	primary: "px-2.5",
+	pill: `h-8 md:h-9 ${HEADER_PILL_HIT_AREA}`,
 	icon: "size-8 p-0",
 } as const;
 

@@ -37,7 +37,7 @@ export default function ExamActionBar({
 					variant="outline"
 					onClick={onPrevious}
 					disabled={isFirst}
-					className="min-w-0 flex-1 px-3 text-sm min-[360px]:px-4 min-[360px]:text-[0.95rem]"
+					className="min-w-0 flex-1 text-sm min-[360px]:text-[0.95rem]"
 				>
 					<ChevronLeft className="size-5" aria-hidden="true" />
 					{t("previous")}
@@ -49,7 +49,7 @@ export default function ExamActionBar({
 					variant="outline"
 					onClick={onOpenGrid}
 					aria-label={t("gridLabel")}
-					className="shrink-0 px-4 text-[0.95rem]"
+					className="min-w-11 shrink-0 text-[0.95rem]"
 				>
 					<LayoutGrid className="size-5" aria-hidden="true" />
 					<span className="hidden sm:inline">{t("grid")}</span>
@@ -60,7 +60,7 @@ export default function ExamActionBar({
 						size="primary"
 						type="button"
 						onClick={onSubmit}
-						className="min-w-0 flex-1 px-3 text-sm min-[360px]:px-4 min-[360px]:text-[0.95rem]"
+						className="min-w-0 flex-1 text-sm min-[360px]:text-[0.95rem]"
 					>
 						{t("submit")}
 						<Send className="size-4" aria-hidden="true" />
@@ -70,7 +70,7 @@ export default function ExamActionBar({
 						size="primary"
 						type="button"
 						onClick={onNext}
-						className="min-w-0 flex-1 px-3 text-sm min-[360px]:px-4 min-[360px]:text-[0.95rem]"
+						className="min-w-0 flex-1 text-sm min-[360px]:text-[0.95rem]"
 					>
 						{t("next")}
 						<ChevronRight className="size-5" aria-hidden="true" />

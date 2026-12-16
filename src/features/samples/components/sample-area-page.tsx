@@ -61,7 +61,7 @@ export default function SampleAreaPage({
 								<Link
 									to="/pitanja/$area"
 									params={{ area: other.slug }}
-									className="inline-flex min-h-11 items-center rounded-full border border-ink/15 px-4 text-[0.92rem] font-medium text-ocean hover:border-[#00aef3]/60"
+									className="inline-flex action-pill items-center border border-ink/15 text-[0.92rem] font-medium text-ocean hover:border-[#00aef3]/60"
 								>
 									{other.title}
 								</Link>

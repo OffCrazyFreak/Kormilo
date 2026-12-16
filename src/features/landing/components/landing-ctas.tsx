@@ -32,7 +32,7 @@ export default function LandingCtas() {
 				<SignInButton
 					variant="primary"
 					returnTo="/pocetna"
-					className="border-white/60 bg-transparent text-white max-md:has-[>svg]:px-2.5 hover:bg-white/10 hover:text-white"
+					className="border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white"
 				/>
 			)}
 		</div>

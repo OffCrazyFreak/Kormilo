@@ -107,11 +107,12 @@
 		background: var(--warm);
 		color: #082638;
 		font-weight: 650;
-		gap: 18px;
-		padding-inline: 23px;
+		gap: 9px;
+		padding-inline: 12px;
 	}
 	& .start span {
 		font-size: 22px;
+		line-height: 1;
 	}
 	& .start:hover {
 		background: #fff0c7;
@@ -421,7 +422,7 @@
 		border-radius: 0;
 		color: #fff4db;
 		line-height: 1;
-		gap: 28px;
+		gap: 14px;
 		font-size: 21px;
 		border-bottom: 1px solid;
 		padding: 0;
