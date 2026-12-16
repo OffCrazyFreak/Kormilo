@@ -254,8 +254,9 @@ Notes:
 
 ### Review
 
-- Give every PR one Sonnet `reviewer` before opening it.
-- For a release into `main` that holds more than about 30 PRs or changes auth or adds a migration, run one Sonnet high `reviewer` per app area, wait for all of them, and report any part left unreviewed; a smaller release relies on the review each PR already had.
+- Choose the reviewer by the session running the task. In Codex, including Astra, use GPT-6.2 Sol (`gpt-6.2-sol`) at medium effort. In Claude, including Opus and Sonnet, use Sonnet at high effort. Apply this to PRs, release reviews and rechecks.
+- Give every PR one `reviewer` before opening it.
+- For a release into `main` that holds more than about 30 PRs or changes auth or adds a migration, run one `reviewer` per app area, wait for all of them, and report any part left unreviewed; a smaller release relies on the review each PR already had.
 
 ### Merging
 
@@ -268,8 +269,8 @@ Notes:
 
 ### Models
 
-- Run the orchestrator on Opus medium; every delegated agent runs on Sonnet or Haiku, never Opus: `coder`, `reviewer` and `researcher` on Sonnet high (pass `model: sonnet`, since the `coder` type defaults to Opus), `search` on Sonnet medium, and light read-only audits on Haiku.
-- In Codex, use the default model at medium effort for every role.
+- In Claude, run the orchestrator on Opus medium; every delegated agent runs on Sonnet or Haiku, never Opus: `coder`, `reviewer` and `researcher` on Sonnet high (pass `model: sonnet`, since the `coder` type defaults to Opus), `search` on Sonnet medium, and light read-only audits on Haiku.
+- In Codex, use the default model at medium effort for roles other than review. Follow the Review section for reviewers.
 - Keep Fast Mode off for every agent.
 
 ### Delegating
