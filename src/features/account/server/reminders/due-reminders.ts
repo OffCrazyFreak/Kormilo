@@ -40,10 +40,6 @@ function dateOf(time: number) {
 	return new Date(time).toISOString().slice(0, 10);
 }
 
-export function localDay(now: Date, timeZone: string) {
-	return dateOf(clockForZone(timeZone)(now.getTime()));
-}
-
 // Use the first occurrence of a repeated hour. A skipped time falls due when the clock jumps past it.
 function firstOccurrence(
 	target: number,

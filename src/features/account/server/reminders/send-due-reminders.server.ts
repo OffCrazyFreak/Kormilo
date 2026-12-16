@@ -9,6 +9,7 @@ import {
 	notExists,
 	notLike,
 	or,
+	sql,
 } from "drizzle-orm";
 import {
 	pushSubscription,
@@ -122,19 +123,28 @@ async function findDueReminders(
 // "skipped" means another run already claimed the day.
 type Outcome = "sent" | "failed" | "dead" | "none" | "skipped";
 
+interface IPending extends IStoredSubscription {
+	rowId: number;
+	previous: string | null;
+}
+
 interface IAttempt {
+	rowId: number;
+	previous: string | null;
 	endpoint: string;
 	result: PushResult;
 }
 
 async function deliver(
 	send: PushSender,
-	subscriptions: IStoredSubscription[],
+	subscriptions: IPending[],
 	locale: Locale,
 	ttl: number,
 ): Promise<IAttempt[]> {
 	return Promise.all(
 		subscriptions.map(async (subscription) => ({
+			rowId: subscription.rowId,
+			previous: subscription.previous,
 			endpoint: subscription.endpoint,
 			result: await send(subscription, reminderMessage(locale), ttl).catch(
 				(): PushResult => "failed",
@@ -148,28 +158,30 @@ async function recordDeliveries(
 	reminder: IDueReminder,
 	attempts: IAttempt[],
 ) {
-	const sent = attempts
-		.filter((a) => a.result === "sent")
-		.map((a) => a.endpoint);
+	const owner = eq(pushSubscription.userId, reminder.userId);
 	const gone = attempts
 		.filter((a) => a.result === "gone")
 		.map((a) => a.endpoint);
-	const owner = eq(pushSubscription.userId, reminder.userId);
-
-	if (sent.length) {
-		await db
-			.update(pushSubscription)
-			.set({ lastSentOn: reminder.day })
-			.where(
-				and(
-					owner,
-					inArray(pushSubscription.endpoint, sent),
-					or(
-						isNull(pushSubscription.lastSentOn),
-						lt(pushSubscription.lastSentOn, reminder.day),
+	const failed = attempts.filter((a) => a.result === "failed");
+	if (failed.length) {
+		// Renewal changes the endpoint in place. Restore each failed browser's own date before releasing the account.
+		const restore = failed.map((browser) =>
+			db
+				.update(pushSubscription)
+				.set({ lastSentOn: browser.previous })
+				.where(
+					and(
+						owner,
+						eq(sql`rowid`, browser.rowId),
+						eq(pushSubscription.lastSentOn, reminder.day),
 					),
 				),
-			);
+		);
+		const [first, ...rest] = restore;
+		if (first) {
+			const statements = [first, ...rest, releaseDay(db, reminder)] as const;
+			await db.batch([...statements]).catch(() => db.batch([...statements]));
+		}
 	}
 	if (gone.length) {
 		await db
@@ -221,31 +233,36 @@ async function claimDay(db: AppDatabase, reminder: IDueReminder) {
 		)
 		.returning({ userId: studyReminder.userId });
 
-	// Read after the claim in the same transaction so an overlapping retry sees successful browsers.
-	const [claimed, subscriptions] = await db.batch([
-		claim,
+	const eligible = and(
+		eq(pushSubscription.userId, reminder.userId),
+		or(
+			isNull(pushSubscription.lastSentOn),
+			lt(pushSubscription.lastSentOn, reminder.day),
+		),
+	);
+	// Read each prior date in the same transaction. SQLite changes() gates the browser update on the account claim.
+	const [subscriptions, claimed] = await db.batch([
 		db
 			.select({
+				rowId: sql<number>`rowid`,
+				previous: pushSubscription.lastSentOn,
 				endpoint: pushSubscription.endpoint,
 				p256dh: pushSubscription.p256dh,
 				auth: pushSubscription.auth,
 			})
 			.from(pushSubscription)
-			.where(
-				and(
-					eq(pushSubscription.userId, reminder.userId),
-					or(
-						isNull(pushSubscription.lastSentOn),
-						lt(pushSubscription.lastSentOn, reminder.day),
-					),
-				),
-			),
+			.where(eligible),
+		claim,
+		db
+			.update(pushSubscription)
+			.set({ lastSentOn: reminder.day })
+			.where(and(sql`changes() = 1`, eligible)),
 	]);
 	return claimed.length ? subscriptions : null;
 }
 
-async function releaseDay(db: AppDatabase, reminder: IDueReminder) {
-	await db
+function releaseDay(db: AppDatabase, reminder: IDueReminder) {
+	return db
 		.update(studyReminder)
 		.set({ lastSentOn: reminder.lastSentOn })
 		.where(
@@ -255,27 +272,27 @@ async function releaseDay(db: AppDatabase, reminder: IDueReminder) {
 				eq(studyReminder.timeOfDay, reminder.timeOfDay),
 				eq(studyReminder.timeZone, reminder.timeZone),
 			),
-		)
-		.catch(() => console.error("releaseDay failed"));
+		);
 }
 
 async function remindOne(
 	db: AppDatabase,
 	send: PushSender,
 	reminder: IDueReminder,
-
-	now: number,
+	clockOffset: number,
 ): Promise<Outcome> {
-	const ttl = Math.floor((reminder.expiresAt - now) / 1000);
-	if (ttl <= 0) return "skipped";
 	const pending = await claimDay(db, reminder);
 	if (!pending) return "skipped";
 	if (!pending.length) return "none";
+	const ttl = Math.floor(
+		(reminder.expiresAt - (Date.now() + clockOffset)) / 1000,
+	);
+	if (ttl <= 0) return "skipped";
+
 	const attempts = await deliver(send, pending, reminder.locale, ttl);
 	await recordDeliveries(db, reminder, attempts);
 
 	if (attempts.some((a) => a.result === "failed")) {
-		await releaseDay(db, reminder);
 		return "failed";
 	}
 	return attempts.some((a) => a.result === "sent") ? "sent" : "dead";
@@ -305,18 +322,14 @@ export async function sendDueReminders(
 		const batch = due.slice(start, start + BATCH_SIZE);
 		const outcomes = await Promise.all(
 			batch.map((reminder) =>
-				remindOne(
-					db,
-					send,
-					reminder,
+				remindOne(db, send, reminder, now.getTime() - started).catch(
+					(): Outcome => {
+						// One learner's database error must not stop the others.
+						console.error("remindOne failed");
 
-					now.getTime() + (Date.now() - started),
-				).catch((): Outcome => {
-					// One learner's database error must not stop the others.
-					console.error("remindOne failed");
-
-					return "failed";
-				}),
+						return "failed";
+					},
+				),
 			),
 		);
 

@@ -32,7 +32,7 @@ async function reconcileAddress() {
 	return renewed;
 }
 
-export default function usePushRenewal() {
+export default function PushRenewal() {
 	const { viewer } = useAuthStatus();
 	const userId = viewer.status === "signed-in" ? viewer.user.id : null;
 	const client = useQueryClient();
@@ -59,4 +59,6 @@ export default function usePushRenewal() {
 		document.addEventListener("visibilitychange", refresh);
 		return () => document.removeEventListener("visibilitychange", refresh);
 	}, [userId, mutate]);
+
+	return null;
 }

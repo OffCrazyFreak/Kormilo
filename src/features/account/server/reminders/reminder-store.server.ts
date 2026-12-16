@@ -1,11 +1,8 @@
 import { createHash } from "node:crypto";
-import { and, desc, eq, exists, notInArray, sql } from "drizzle-orm";
+import { and, desc, eq, exists, max, notInArray, sql } from "drizzle-orm";
 import { pushSubscription, studyReminder, user } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
-import {
-	dueReminder,
-	localDay,
-} from "@/features/account/server/reminders/due-reminders";
+import { dueReminder } from "@/features/account/server/reminders/due-reminders";
 import {
 	DEFAULT_REMINDER_TIME,
 	DEFAULT_TIME_ZONE,
@@ -93,8 +90,13 @@ function reminderStatement(
 	// A save never fires a reminder at once: if today's time has already come, today counts as sent, and the first message is the next occurrence.
 	const skipToday =
 		dueReminder(now, { ...input, lastSentOn: null })?.day ?? null;
-	const today = localDay(now, input.timeZone);
-
+	// Disabling removes browser rows. Preserve the latest success even after a time zone change.
+	const latestBrowser = input.enabled
+		? null
+		: db
+				.select({ day: max(pushSubscription.lastSentOn) })
+				.from(pushSubscription)
+				.where(eq(pushSubscription.userId, userId));
 	return db
 		.insert(studyReminder)
 		.values({ userId, ...settings, lastSentOn: skipToday })
@@ -103,7 +105,7 @@ function reminderStatement(
 			set: {
 				...settings,
 				// A time or zone change must never rewind a recorded delivery.
-				lastSentOn: sql`case when ${studyReminder.lastSentOn} >= ${today} then ${studyReminder.lastSentOn} else ${skipToday} end`, // SQL. i18n-ignore
+				lastSentOn: sql`nullif(max(coalesce(${studyReminder.lastSentOn}, ''), coalesce(${skipToday}, ''), coalesce(${latestBrowser}, '')), '')`, // SQL. i18n-ignore
 			},
 		});
 }
