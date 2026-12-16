@@ -4,6 +4,7 @@ import useProgress from "@/lib/progress/use-progress";
 import { crossSection } from "./cross-section";
 
 interface IWaveSceneProps {
+	clock?: { current: number };
 	heading: number;
 	height: number;
 	moving: boolean;
@@ -13,6 +14,7 @@ interface IWaveSceneProps {
 }
 
 export default function WaveScene({
+	clock,
 	heading,
 	height,
 	moving,
@@ -21,7 +23,8 @@ export default function WaveScene({
 	force,
 }: IWaveSceneProps) {
 	const canvas = useRef<HTMLCanvasElement>(null);
-	const time = useRef(0);
+	const localClock = useRef(0);
+	const time = clock ?? localClock;
 	const t = useTranslations("visuals.wave-heading.scene");
 	const { level } = useProgress();
 	const side = t("side"),
@@ -83,7 +86,7 @@ export default function WaveScene({
 			resize.disconnect();
 			cancelAnimationFrame(id);
 		};
-	}, [heading, height, moving, onMotion, force, level, side, aft]);
+	}, [heading, height, moving, onMotion, force, level, side, aft, time]);
 	return (
 		<canvas
 			ref={canvas}

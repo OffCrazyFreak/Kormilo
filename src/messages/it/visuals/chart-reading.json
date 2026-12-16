@@ -16,7 +16,7 @@
 		},
 		"deep": {
 			"label": "Mare bianco",
-			"meaning": "Acqua più profonda, sicura per navigare."
+			"meaning": "Qui la profondità supera i 10 m. Controlla fondali e pericoli lungo la rotta."
 		},
 		"reef": {
 			"label": "Cerchio punteggiato con croce",
@@ -98,5 +98,15 @@
 			"label": "Cartello sulla riva",
 			"meaning": "Un cartello bianco con un'ancora nera capovolta sta sulla riva, dove un cavo sottomarino, una condotta o uno scarico entra in mare. Significa: qui non dare fondo."
 		}
+	},
+	"practice": "Carta didattica. Non usarla per la navigazione.",
+	"whole": "Carta intera",
+	"zoom": "Ingrandisci",
+	"chart": {
+		"village": "Punta",
+		"island": "O. VELA",
+		"cape": "Rt Bor",
+		"bay": "U. Mirna",
+		"light": "B Bl 5s 12m 7M"
 	}
 }

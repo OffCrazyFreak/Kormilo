@@ -17,30 +17,32 @@
 		}
 	},
 	"map": {
-		"hiddenLabel": "Carta della pressione dell'emisfero nord: centro {letter} con isobare circolari",
+		"hiddenLabel": "Isobare attorno al centro {letter} sull’Adriatico.",
 		"label": "Carta della pressione dell'emisfero nord: {system, select, anticiklona {anticiclone (H), le frecce del vento girano in senso orario e vanno dal centro verso l'esterno} other {ciclone (L), le frecce del vento girano in senso antiorario e vanno verso il centro}}",
 		"north": "N",
-		"hemisphere": "emisfero nord"
+		"hemisphere": "Emisfero nord · esercizio",
+		"interval": "Isobare ogni 4 hPa"
 	},
 	"trendGroup": "Andamento della pressione",
 	"trends": {
 		"raste": {
 			"label": "Pressione in aumento",
-			"text": "Si avvicina un anticiclone: in genere tempo bello."
+			"text": "La pressione in aumento si accompagna spesso a tempo più stabile."
 		},
 		"pada": {
 			"label": "Pressione in calo",
-			"text": "Si avvicina un ciclone: nuvole, pioggia, vento."
+			"text": "La pressione in calo può indicare un peggioramento del tempo."
 		},
 		"nagli": {
 			"label": "Calo rapido",
-			"text": "Il tempo peggiora e il vento è forte. Più rapido è il calo, più il peggioramento è vicino e forte."
+			"text": "Un calo brusco può segnalare vento forte. Controlla le previsioni."
 		}
 	},
-	"trendNote": "Il disegno è indicativo, senza valori esatti. Guarda come cambia la pressione, non quanto vale: leggi il barometro ogni poche ore e annotalo.",
+	"trendNote": "Sposta il cursore per leggere il barometro. Da mezzogiorno vedi anche la variazione nelle ultime 3 ore. I dati sono di esempio.",
 	"chart": {
 		"label": "Curva della pressione atmosferica nell'arco di alcune ore, letture del barometro: {trend, select, raste {la pressione sale gradualmente} pada {la pressione scende gradualmente} other {la pressione è prima quasi costante, poi scende all'improvviso}}",
 		"pressure": "hPa",
-		"hours": "ore"
+		"hours": "Ora",
+		"hiddenLabel": "Pressione oraria dalle 9 alle 15 in hPa."
 	}
 }

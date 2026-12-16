@@ -39,18 +39,7 @@ function sector(angle: number) {
 	return undefined;
 }
 
-export default function WaveHeading({
-	heading,
-	hideAnswer = false,
-}: IWaveHeadingProps) {
-	const t = useTranslations("visuals.wave-heading");
-	const locale = useLocale();
-	const [angle, setAngle] = useState(
-		heading ? WAVE_HEADING_CASES[heading].heading : 25,
-	);
-	const [height, setHeight] = useState(1.15);
-	const [playing, setPlaying] = useAutoplay();
-	const [flat, setFlat] = useState(false);
+function useMotionGauge(locale: string) {
 	const pitch = useRef<HTMLSpanElement>(null),
 		roll = useRef<HTMLSpanElement>(null);
 	const onMotion = useCallback(
@@ -72,9 +61,26 @@ export default function WaveHeading({
 		},
 		[locale],
 	);
+	return { pitch, roll, onMotion };
+}
+export default function WaveHeading({
+	heading,
+	hideAnswer = false,
+}: IWaveHeadingProps) {
+	const t = useTranslations("visuals.wave-heading");
+	const locale = useLocale();
+	const [angle, setAngle] = useState(
+		heading ? WAVE_HEADING_CASES[heading].heading : 25,
+	);
+	const [height, setHeight] = useState(1.15);
+	const [playing, setPlaying] = useAutoplay();
+	const [flat, setFlat] = useState(false);
+	const clock = useRef(0);
+	const { pitch, roll, onMotion } = useMotionGauge(locale);
 	const label = hideAnswer ? t("hiddenLabel") : t("sceneLabel", { angle });
 	const scene = (
 		<WaveScene
+			clock={clock}
 			heading={angle}
 			height={height}
 			label={label}
@@ -92,6 +98,7 @@ export default function WaveHeading({
 		<div className="space-y-3">
 			<div className="relative">
 				<Stage
+					clock={clock}
 					model={{ id: "wave-heading" }}
 					frame={{ value: angle, waveHeight: height, onMotion }}
 					label={label}

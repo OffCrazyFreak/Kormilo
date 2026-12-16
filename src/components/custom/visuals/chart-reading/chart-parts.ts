@@ -24,13 +24,13 @@ export type Seabed = (typeof SEABED)[number];
 
 /** The soundings on the sample chart; in the seabed view each carries the letter of the bottom. */
 export const SOUNDINGS = [
-	{ depth: 6, bottom: "grass", x: 140, y: 46 },
-	{ depth: 11, bottom: "stone", x: 136, y: 84 },
-	{ depth: 9, bottom: "shells", x: 98, y: 172 },
-	{ depth: 18, bottom: "sand", x: 216, y: 66 },
-	{ depth: 27, bottom: "mud", x: 262, y: 114 },
-	{ depth: 35, bottom: "gravel", x: 204, y: 156 },
-	{ depth: 24, bottom: "coral", x: 258, y: 40 },
+	{ depth: 6, bottom: "grass", x: 224, y: 93 },
+	{ depth: 11, bottom: "stone", x: 357, y: 103 },
+	{ depth: 9, bottom: "shells", x: 286, y: 229 },
+	{ depth: 18, bottom: "sand", x: 399, y: 253 },
+	{ depth: 27, bottom: "mud", x: 552, y: 199 },
+	{ depth: 35, bottom: "gravel", x: 245, y: 354 },
+	{ depth: 24, bottom: "coral", x: 451, y: 316 },
 ] as const satisfies readonly {
 	depth: number;
 	bottom: Seabed;

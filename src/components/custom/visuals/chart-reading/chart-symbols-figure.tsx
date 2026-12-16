@@ -1,191 +1,98 @@
 import { useTranslations } from "use-intl";
 import type { SymbolPart } from "@/components/custom/visuals/chart-reading/chart-parts";
-import ChartPaper from "../shared/offshore/chart-paper";
+import Anchor from "./anchor";
+import ChartWindow from "./chart-window";
 
 interface IChartSymbolsFigureProps {
-	/** The symbol the learner picked; the others fade so it stands out. */
 	active?: SymbolPart;
-	/** Tapping a symbol in the drawing picks it, the same as its button. */
-	onPick?: (part: SymbolPart) => void;
+	onPick: (part: SymbolPart) => void;
 }
-
-const LAND = "#f1d98c";
-const WATER = "#fbfdff";
-const INK = "#0b2a5b";
-const MAGENTA = "#b5176f";
-
-function fade(part: SymbolPart, active: SymbolPart | undefined): number {
-	return active === undefined || active === part ? 1 : 0.22;
-}
-
-interface IAnchorProps {
-	x: number;
-	y: number;
-	color: string;
-	/** Turns the anchor upside down, as on the shore board. */
-	inverted?: boolean;
-	crossed?: boolean;
-	size?: number;
-}
-
-/** A small anchor, 16 units tall at size 1, centred on x and y. */
-function Anchor({
-	x,
-	y,
-	color,
-	inverted = false,
-	crossed = false,
-	size = 1,
-}: IAnchorProps) {
-	return (
-		<g
-			transform={`translate(${x} ${y}) scale(${size}) ${inverted ? "rotate(180)" : ""}`}
-			fill="none"
-			stroke={color}
-			strokeWidth="1.6"
-			strokeLinecap="round"
-			strokeLinejoin="round"
-		>
-			<circle cx="0" cy="-8" r="2" />
-			<path d="M0 -6 V8 M-4 -3 H4 M-8 3 Q-8 9 0 9 Q8 9 8 3" />
-			{crossed && <path d="M-9 -9 L9 9 M9 -9 L-9 9" strokeWidth="1.4" />}
-		</g>
-	);
-}
-
-/** A small invented chart with the symbols of cables, pipelines and anchoring, as the lesson describes them. */
+const ink = "#182d37";
+const magenta = "#ae1266";
+const points: Record<SymbolPart, readonly [number, number]> = {
+	board: [316, 130],
+	cable: [411, 245],
+	pipeline: [235, 342],
+	anchorage: [249, 95],
+	dangerous: [537, 217],
+	prohibited: [345, 300],
+};
 export default function ChartSymbolsFigure({
 	active,
 	onPick,
 }: IChartSymbolsFigureProps) {
 	const t = useTranslations("visuals.chart-reading");
-	// The buttons beside the drawing are the keyboard and screen reader path, so the drawing itself only takes taps.
-	function tap(part: SymbolPart) {
-		return onPick
-			? { onClick: () => onPick(part), className: "cursor-pointer" }
-			: {};
-	}
-
+	const focus = points[active ?? "cable"];
 	return (
-		<svg
-			viewBox="0 0 320 190"
-			role="img"
-			aria-label={t("symbolsChartLabel")}
-			className="block h-auto w-full rounded-[0.6rem] border border-ink/15 bg-white"
-		>
-			<rect width="320" height="190" fill={WATER} />
-			<ChartPaper width={320} height={190} corner="none" />
-			<path
-				d="M0 0H138L121 26 134 56 120 84 138 132 112 190H0Z"
-				fill="#a5dce2"
-				stroke="#52868d"
-				strokeDasharray="2 2"
-			/>
-			<path
-				d="M0 0H112L99 12 101 26 93 38 106 58 103 64 96 68 100 93 104 112 91 120 94 144 87 154 92 164 77 190H0Z"
-				fill={LAND}
-				stroke={INK}
-				strokeWidth="1.6"
-			/>
-
-			<g pointerEvents="none">
-				{[0, 10, 20, 30].map((i) => (
-					<path
-						key={i}
-						transform={`translate(-${i} 0)`}
-						d="M86 0L79 25 83 37 67 51 51 83 59 99 64 121 56 152 42 160 32 190"
-						stroke="#967947"
-						fill="none"
-						strokeWidth=".75"
-					/>
-				))}
+		<ChartWindow symbols focus={focus}>
+			<g stroke={magenta} strokeWidth="3" fill="none" strokeDasharray="9 5">
+				<path d="M470 202L522 166 613 194 564 251 492 260Z" />
+				<path d="M254 253L345 219 476 320 365 359 288 337Z" />
 			</g>
-			<g opacity={fade("cable", active)} {...tap("cable")}>
+			<g
+				className="cursor-pointer"
+				onPointerUp={() => onPick("cable")}
+				transform="translate(337 158) rotate(49)"
+			>
+				<path d="M0 0H273" stroke="transparent" strokeWidth="34" />
 				<path
-					d="M106 58 q9 -7 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0"
+					d={`M0 0${"q6 -10 12 0t12 0".repeat(11)}q6 -10 12 0`}
 					fill="none"
-					stroke="transparent"
-					strokeWidth="18"
-				/>
-				<path
-					d="M106 58 q9 -7 18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0 t18 0"
-					fill="none"
-					stroke={MAGENTA}
-					strokeWidth="1.8"
+					stroke={magenta}
+					strokeWidth="3"
 				/>
 			</g>
-
-			<g opacity={fade("pipeline", active)} {...tap("pipeline")}>
+			<g className="cursor-pointer" onPointerUp={() => onPick("pipeline")}>
+				<path d="M177 265L280 402" stroke="transparent" strokeWidth="32" />
 				<path
-					d="M104 112 H284"
-					fill="none"
-					stroke="transparent"
-					strokeWidth="18"
+					d="M177 265L280 402"
+					stroke={magenta}
+					strokeWidth="3"
+					strokeDasharray="13 6"
 				/>
-				<path
-					d="M104 112 H284"
-					fill="none"
-					stroke={MAGENTA}
-					strokeWidth="1.8"
-					strokeDasharray="6 4"
-				/>
-				<text x="186" y="106" fontSize="11" fill={MAGENTA} fontStyle="italic">
+				<text
+					transform="translate(236 346) rotate(53)"
+					fontSize="19"
+					textAnchor="middle"
+					fill={magenta}
+					stroke="#fffdf0"
+					strokeWidth="6"
+					paintOrder="stroke"
+				>
 					{t("pipelineLabel")}
 				</text>
 			</g>
-
-			<g opacity={fade("board", active)} {...tap("board")}>
-				<rect
-					x="72"
-					y="76"
-					width="26"
-					height="26"
-					rx="2"
-					fill="#ffffff"
-					stroke={INK}
-					strokeWidth="1.4"
+			<path d="M316 130L337 158" stroke={ink} strokeWidth="2" />
+			<rect
+				x="295"
+				y="109"
+				width="42"
+				height="42"
+				fill="white"
+				stroke={ink}
+				strokeWidth="2"
+			/>
+			<Anchor x={316} y={130} color={ink} inverted size={1.6} />
+			<Anchor x={249} y={95} color={ink} size={2} />
+			<Anchor x={345} y={300} color={magenta} crossed size={2} />
+			<Anchor x={519} y={217} color={magenta} size={1.8} />
+			<path
+				d="M551 235C527 224 549 211 545 204Q550 209 552 216Q559 209 554 193C574 216 568 231 551 235Z"
+				fill={magenta}
+			/>
+			{(Object.keys(points) as SymbolPart[]).map((id) => (
+				<circle
+					key={id}
+					cx={points[id][0]}
+					cy={points[id][1]}
+					r={id === "dangerous" ? 40 : 32}
+					className="cursor-pointer"
+					onPointerUp={() => onPick(id)}
+					fill={active === id ? "#fb793416" : "transparent"}
+					stroke={active === id ? "#cb411c" : "none"}
+					strokeWidth="3"
 				/>
-				<Anchor x={85} y={89} color={INK} inverted size={0.8} />
-			</g>
-
-			<g opacity={fade("anchorage", active)} {...tap("anchorage")}>
-				<circle cx="166" cy="28" r="18" fill="transparent" />
-				<Anchor x={166} y={28} color={INK} />
-			</g>
-
-			<g opacity={fade("dangerous", active)} {...tap("dangerous")}>
-				<rect
-					x="214"
-					y="12"
-					width="76"
-					height="34"
-					rx="3"
-					fill="none"
-					stroke={MAGENTA}
-					strokeWidth="1.6"
-					strokeDasharray="5 3"
-				/>
-				<Anchor x={240} y={29} color={MAGENTA} />
-				<path
-					d="M268 40 C258 34 262 26 266 20 C268 25 272 25 270 17 C278 24 280 34 268 40 Z"
-					fill={MAGENTA}
-				/>
-			</g>
-
-			<g opacity={fade("prohibited", active)} {...tap("prohibited")}>
-				<rect
-					x="170"
-					y="136"
-					width="120"
-					height="42"
-					rx="3"
-					fill="none"
-					stroke={MAGENTA}
-					strokeWidth="1.6"
-					strokeDasharray="5 3"
-				/>
-				<Anchor x={230} y={157} color={MAGENTA} crossed />
-			</g>
-		</svg>
+			))}
+		</ChartWindow>
 	);
 }

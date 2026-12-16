@@ -29,7 +29,6 @@ const studio: Partial<Record<IWorld["model"]["id"], (world: IWorld) => IView>> =
 		"pan-pan-scenarios": radio,
 		"phonetic-alphabet": radio,
 		"compass-course-calculator": compass,
-		"pressure-systems": compass,
 		"sound-signal-player": sound,
 	};
 const atSea: Partial<Record<IWorld["model"]["id"], (world: IWorld) => IView>> =

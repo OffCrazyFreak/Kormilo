@@ -17,30 +17,32 @@
 		}
 	},
 	"map": {
-		"hiddenLabel": "Az északi félteke nyomási térképe: középpont: {letter}, körkörös izobárokkal",
+		"hiddenLabel": "Izobárok az Adria feletti {letter} középpont körül.",
 		"label": "Az északi félteke nyomási térképe: {system, select, anticiklona {anticiklon (H), a szélnyilak az óramutató járásával megegyezően körözve távolodnak a középponttól} other {ciklon (L), a szélnyilak az óramutató járásával ellentétesen körözve tartanak a középpont felé}}",
 		"north": "N",
-		"hemisphere": "északi félteke"
+		"hemisphere": "Északi félteke · gyakorló példa",
+		"interval": "Izobárok 4 hPa-onként"
 	},
 	"trendGroup": "Nyomástrend",
 	"trends": {
 		"raste": {
 			"label": "Emelkedő nyomás",
-			"text": "Anticiklon közeledik: többnyire derült idő."
+			"text": "Az emelkedő légnyomást gyakran stabilabb időjárás kíséri."
 		},
 		"pada": {
 			"label": "Csökkenő nyomás",
-			"text": "Ciklon közeledik: felhő, eső, szél."
+			"text": "A csökkenő légnyomás az időjárás romlását jelezheti."
 		},
 		"nagli": {
 			"label": "Hirtelen esés",
-			"text": "Romló idő és erős szél. Minél gyorsabban esik, annál közelebb és erősebb."
+			"text": "A hirtelen nyomásesés erős szélre figyelmeztethet. Nézd meg az előrejelzést."
 		}
 	},
-	"trendNote": "A rajz hozzávetőleges, pontos értékek nélkül. A nyomás változását figyeld, ne az értékét: jegyezd fel a barométert néhány óránként.",
+	"trendNote": "Mozgasd a csúszkát a barométer leolvasásához. Déltől az előző 3 óra változását is látod. Ezek gyakorló adatok.",
 	"chart": {
 		"label": "Légnyomásgörbe néhány óra alatt, barométeres mérések: {trend, select, raste {a nyomás fokozatosan emelkedik} pada {a nyomás fokozatosan csökken} other {a nyomás eleinte közel állandó, majd hirtelen leesik}}",
-		"pressure": "nyomás",
-		"hours": "óra"
+		"pressure": "hPa",
+		"hours": "Időpont",
+		"hiddenLabel": "Óránkénti légnyomásértékek 9 és 15 óra között hPa-ban."
 	}
 }

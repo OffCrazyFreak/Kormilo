@@ -17,30 +17,32 @@
 		}
 	},
 	"map": {
-		"hiddenLabel": "Pressure chart of the northern hemisphere: centre {letter} with circular isobars",
+		"hiddenLabel": "Isobars around centre {letter} over the Adriatic.",
 		"label": "Pressure chart of the northern hemisphere: {system, select, anticiklona {anticyclone (H), wind arrows circle clockwise and go away from the centre} other {cyclone (L), wind arrows circle anticlockwise and go towards the centre}}",
 		"north": "N",
-		"hemisphere": "northern hemisphere"
+		"hemisphere": "Northern hemisphere · practice example",
+		"interval": "Isobars every 4 hPa"
 	},
 	"trendGroup": "Pressure trend",
 	"trends": {
 		"raste": {
 			"label": "Pressure rising",
-			"text": "An anticyclone is approaching: mostly fine weather."
+			"text": "Rising pressure often accompanies more settled weather."
 		},
 		"pada": {
 			"label": "Pressure falling",
-			"text": "A cyclone is approaching: cloud, rain, wind."
+			"text": "Falling pressure can signal worsening weather."
 		},
 		"nagli": {
 			"label": "Sharp drop",
-			"text": "Worsening weather and strong wind. The faster it falls, the closer and stronger it is."
+			"text": "A sharp fall can warn of strong winds. Check the forecast."
 		}
 	},
-	"trendNote": "The drawing is approximate, with no exact values. Watch how the pressure changes, not what it is: note the barometer every few hours.",
+	"trendNote": "Move the slider to read the barometer. From noon you can also see the change over the past 3 hours. These are sample readings.",
 	"chart": {
 		"label": "Air pressure curve over a few hours, barometer readings: {trend, select, raste {pressure rises gradually} pada {pressure falls gradually} other {pressure is nearly flat at first, then drops sharply}}",
-		"pressure": "pressure",
-		"hours": "hours"
+		"pressure": "hPa",
+		"hours": "Hour",
+		"hiddenLabel": "Hourly pressure readings from 09:00 to 15:00 in hPa."
 	}
 }
