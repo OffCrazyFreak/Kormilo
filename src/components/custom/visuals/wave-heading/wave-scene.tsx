@@ -1,4 +1,5 @@
 import { useTranslations } from "use-intl";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
 import {
 	PALETTE,
@@ -49,29 +50,82 @@ export default function WaveScene({
 	const t = useTranslations("visuals.wave-heading.scene");
 
 	return (
-		<svg
-			viewBox="0 0 340 250"
-			className="block w-full rounded-2xl"
-			role="img"
-			aria-label={label}
+		<Stage
+			model={{ id: "wave-heading" }}
+			frame={{ value: heading }}
+			label={label}
+			moving={moving}
 		>
-			<style>{`@keyframes wave-heading-slide{to{transform:translateY(${WAVE_SPACING}px)}}`}</style>
-			<rect width="340" height="250" fill={PALETTE.sea} />
-			<WaveLines shift={moving ? 3 : 0} />
+			<svg
+				viewBox="0 0 340 250"
+				className="block w-full rounded-2xl"
+				role="img"
+				aria-label={label}
+			>
+				<style>{`@keyframes wave-heading-slide{to{transform:translateY(${WAVE_SPACING}px)}}`}</style>
+				<rect width="340" height="250" fill={PALETTE.sea} />
+				<WaveLines shift={moving ? 3 : 0} />
 
-			{!hideAnswer && kind === "bow" && (
+				{!hideAnswer && kind === "bow" && (
+					<g>
+						<path
+							d={wedgePath()}
+							fill={SIGNAL.green}
+							fillOpacity="0.2"
+							stroke={SIGNAL.green}
+							strokeWidth="1.5"
+							strokeDasharray="5 4"
+						/>
+						<text
+							x={CX}
+							y="22"
+							textAnchor="middle"
+							fontSize="11"
+							fontWeight="600"
+							fill={PALETTE.navy}
+							stroke="white"
+							strokeWidth="3"
+							paintOrder="stroke"
+						>
+							{t("wedge")}
+						</text>
+					</g>
+				)}
+
+				{!hideAnswer && kind === "beam" && (
+					<g>
+						<line
+							x1={CX}
+							y1="48"
+							x2={CX}
+							y2="98"
+							stroke={SIGNAL.red}
+							strokeWidth="4"
+							strokeLinecap="round"
+						/>
+						<path
+							d={`M${CX - 9} 92 L${CX} 106 L${CX + 9} 92 Z`}
+							fill={SIGNAL.red}
+						/>
+					</g>
+				)}
+
+				<BoatIcon x={CX} y={CY} heading={heading} scale={2.6} />
+
 				<g>
-					<path
-						d={wedgePath()}
-						fill={SIGNAL.green}
-						fillOpacity="0.2"
-						stroke={SIGNAL.green}
-						strokeWidth="1.5"
-						strokeDasharray="5 4"
+					<line
+						x1="30"
+						y1="150"
+						x2="30"
+						y2="214"
+						stroke={PALETTE.navy}
+						strokeWidth="3"
+						strokeLinecap="round"
 					/>
+					<path d="M21 208 L30 224 L39 208 Z" fill={PALETTE.navy} />
 					<text
-						x={CX}
-						y="22"
+						x="30"
+						y="140"
 						textAnchor="middle"
 						fontSize="11"
 						fontWeight="600"
@@ -80,56 +134,10 @@ export default function WaveScene({
 						strokeWidth="3"
 						paintOrder="stroke"
 					>
-						{t("wedge")}
+						{t("wave")}
 					</text>
 				</g>
-			)}
-
-			{!hideAnswer && kind === "beam" && (
-				<g>
-					<line
-						x1={CX}
-						y1="48"
-						x2={CX}
-						y2="98"
-						stroke={SIGNAL.red}
-						strokeWidth="4"
-						strokeLinecap="round"
-					/>
-					<path
-						d={`M${CX - 9} 92 L${CX} 106 L${CX + 9} 92 Z`}
-						fill={SIGNAL.red}
-					/>
-				</g>
-			)}
-
-			<BoatIcon x={CX} y={CY} heading={heading} scale={2.6} />
-
-			<g>
-				<line
-					x1="30"
-					y1="150"
-					x2="30"
-					y2="214"
-					stroke={PALETTE.navy}
-					strokeWidth="3"
-					strokeLinecap="round"
-				/>
-				<path d="M21 208 L30 224 L39 208 Z" fill={PALETTE.navy} />
-				<text
-					x="30"
-					y="140"
-					textAnchor="middle"
-					fontSize="11"
-					fontWeight="600"
-					fill={PALETTE.navy}
-					stroke="white"
-					strokeWidth="3"
-					paintOrder="stroke"
-				>
-					{t("wave")}
-				</text>
-			</g>
-		</svg>
+			</svg>
+		</Stage>
 	);
 }

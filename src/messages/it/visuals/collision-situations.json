@@ -61,5 +61,12 @@
 		"largeShip": "nave grande",
 		"you": "Tu",
 		"explanation": "In un canale stretto (uski kanal) tieniti sul bordo destro. Una barca non deve intralciare una nave grande che può navigare solo al centro del canale. Il sorpasso si annuncia con segnali sonori e si aspetta l'assenso."
+	},
+	"fleet": {
+		"inspect": "Esplora le imbarcazioni in 3D",
+		"sail": "Barca a vela",
+		"fish": "Peschereccio",
+		"tug": "Rimorchiatore con chiatta",
+		"fallback": "Attiva WebGL nel browser per vedere le imbarcazioni."
 	}
 }

@@ -6,6 +6,7 @@ import {
 	type AreaId,
 	areaAt,
 } from "@/components/custom/visuals/navigation-areas-map/navigation-areas";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
@@ -59,108 +60,125 @@ export default function AreasChart({
 	}
 
 	return (
-		<svg
-			ref={svgRef}
-			viewBox={`0 0 ${WIDTH} 230`}
-			className="mx-auto block w-full max-w-2xl touch-pan-y select-none"
-			role="img"
-			aria-label={t("chartLabel", { area })}
-			onPointerDown={(event) => {
-				event.currentTarget.setPointerCapture(event.pointerId);
-				setDragging(true);
-				move(event);
+		<Stage
+			model={{
+				id: "navigation-areas-map",
+				limits: [...rings],
+				reach: Math.max(0, ...tinted.map((id) => AREAS[id].limit)),
 			}}
-			onPointerMove={(event) => dragging && move(event)}
-			onPointerUp={() => setDragging(false)}
-			onPointerCancel={() => setDragging(false)}
+			frame={{ value: Math.sqrt(distance / MAX_NM) }}
+			diagramFirst
 		>
-			<defs>
-				<clipPath id={clipId}>
-					<rect width={WIDTH} height="230" rx="16" />
-				</clipPath>
-			</defs>
+			<svg
+				ref={svgRef}
+				viewBox={`0 0 ${WIDTH} 230`}
+				className="mx-auto block w-full max-w-2xl touch-pan-y select-none"
+				role="img"
+				aria-label={t("chartLabel", { area })}
+				onPointerDown={(event) => {
+					event.currentTarget.setPointerCapture(event.pointerId);
+					setDragging(true);
+					move(event);
+				}}
+				onPointerMove={(event) => dragging && move(event)}
+				onPointerUp={() => setDragging(false)}
+				onPointerCancel={() => setDragging(false)}
+			>
+				<defs>
+					<clipPath id={clipId}>
+						<rect width={WIDTH} height="230" rx="16" />
+					</clipPath>
+				</defs>
 
-			<g clipPath={`url(#${clipId})`}>
-				<rect width={WIDTH} height="230" fill={PALETTE.sea} />
-				{AREA_IDS.filter((id) => id !== "IV").map((id, index, list) => {
-					const inner = index === 0 ? 0 : AREAS[list[index - 1] ?? "IV"].limit;
-					const x = xAt(inner);
-					const end = xAt(
-						Number.isFinite(AREAS[id].limit) ? AREAS[id].limit : MAX_NM,
-					);
+				<g clipPath={`url(#${clipId})`}>
+					<rect width={WIDTH} height="230" fill={PALETTE.sea} />
+					{AREA_IDS.filter((id) => id !== "IV").map((id, index, list) => {
+						const inner =
+							index === 0 ? 0 : AREAS[list[index - 1] ?? "IV"].limit;
+						const x = xAt(inner);
+						const end = xAt(
+							Number.isFinite(AREAS[id].limit) ? AREAS[id].limit : MAX_NM,
+						);
 
-					return (
-						<g key={id}>
-							<rect
-								x={x}
-								y="0"
-								width={end - x}
-								height="230"
-								fill={tinted.includes(id) ? PALETTE.sun : PALETTE.seaDeep}
-								opacity={
-									tinted.includes(id) ? 0.35 : index % 2 === 0 ? 0.12 : 0.28
-								}
+						return (
+							<g key={id}>
+								<rect
+									x={x}
+									y="0"
+									width={end - x}
+									height="230"
+									fill={tinted.includes(id) ? PALETTE.sun : PALETTE.seaDeep}
+									opacity={
+										tinted.includes(id) ? 0.35 : index % 2 === 0 ? 0.12 : 0.28
+									}
+								/>
+								<text
+									x={(x + end) / 2}
+									y="222"
+									textAnchor="middle"
+									fontSize={id.length > 3 ? 8.5 : 10}
+									fontWeight="700"
+									fill={PALETTE.navy}
+								>
+									{id}
+								</text>
+							</g>
+						);
+					})}
+					{rings.map((nm) => (
+						<g key={nm}>
+							<line
+								x1={xAt(nm)}
+								y1="0"
+								x2={xAt(nm)}
+								y2="206"
+								stroke={PALETTE.navy}
+								strokeOpacity="0.45"
+								strokeDasharray="4 4"
 							/>
 							<text
-								x={(x + end) / 2}
-								y="222"
-								textAnchor="middle"
-								fontSize={id.length > 3 ? 8.5 : 10}
-								fontWeight="700"
+								x={xAt(nm) + 2}
+								y="14"
+								fontSize="9"
+								fontFamily="var(--font-mono)"
 								fill={PALETTE.navy}
 							>
-								{id}
+								{t("ring", { distance: nm })}
 							</text>
 						</g>
-					);
-				})}
-				{rings.map((nm) => (
-					<g key={nm}>
-						<line
-							x1={xAt(nm)}
-							y1="0"
-							x2={xAt(nm)}
-							y2="206"
-							stroke={PALETTE.navy}
-							strokeOpacity="0.45"
-							strokeDasharray="4 4"
-						/>
-						<text
-							x={xAt(nm) + 2}
-							y="14"
-							fontSize="9"
-							fontFamily="var(--font-mono)"
-							fill={PALETTE.navy}
-						>
-							{t("ring", { distance: nm })}
-						</text>
-					</g>
-				))}
-				<path
-					d={`M0 0 H${COAST} C${COAST - 8} 40 ${COAST + 6} 80 ${COAST} 120 S${COAST - 6} 190 ${COAST} 230 H0 z`}
-					fill={PALETTE.land}
-					stroke={PALETTE.landEdge}
-				/>
-				<path
-					d="M0 36 H34 C40 44 40 72 34 80 H0 z"
-					fill={tinted.includes("IV") ? "#ffd889" : PALETTE.sea}
-					stroke={PALETTE.landEdge}
-				/>
-				<text x="6" y="98" fontSize="8.5" fill={PALETTE.navy} fontWeight="700">
-					{AREA_IDS[0]}
-				</text>
-			</g>
+					))}
+					<path
+						d={`M0 0 H${COAST} C${COAST - 8} 40 ${COAST + 6} 80 ${COAST} 120 S${COAST - 6} 190 ${COAST} 230 H0 z`}
+						fill={PALETTE.land}
+						stroke={PALETTE.landEdge}
+					/>
+					<path
+						d="M0 36 H34 C40 44 40 72 34 80 H0 z"
+						fill={tinted.includes("IV") ? "#ffd889" : PALETTE.sea}
+						stroke={PALETTE.landEdge}
+					/>
+					<text
+						x="6"
+						y="98"
+						fontSize="8.5"
+						fill={PALETTE.navy}
+						fontWeight="700"
+					>
+						{AREA_IDS[0]}
+					</text>
+				</g>
 
-			<g className="cursor-grab touch-none">
-				<circle cx={boatX} cy={boatY} r="20" fill="transparent" />
-				<BoatIcon
-					x={boatX}
-					y={boatY}
-					heading={90}
-					scale={1.4}
-					fill={PALETTE.navy}
-				/>
-			</g>
-		</svg>
+				<g className="cursor-grab touch-none">
+					<circle cx={boatX} cy={boatY} r="20" fill="transparent" />
+					<BoatIcon
+						x={boatX}
+						y={boatY}
+						heading={90}
+						scale={1.4}
+						fill={PALETTE.navy}
+					/>
+				</g>
+			</svg>
+		</Stage>
 	);
 }

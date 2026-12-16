@@ -1,0 +1,264 @@
+import * as T from "three";
+import { LAMP_COLORS } from "../light/light-colors";
+import {
+	arr,
+	ball,
+	box,
+	cos,
+	cyl,
+	D,
+	flat,
+	group,
+	ink,
+	mat,
+	mesh,
+	metal,
+	PI,
+	red,
+	ring,
+	rnd,
+	rod,
+	sin,
+	TAU,
+	white,
+} from "./parts";
+import { boat } from "./seamanship";
+import type { IView, IWorld } from "./spec";
+
+function glow(parent: T.Object3D, x: number, y: number, z: number, r: number) {
+	const bulb = group(parent, x, y, z);
+	const lens = flat(white);
+	lens.depthTest = false;
+	const lamp = ball(bulb, lens, 0, 0, 0, r);
+	lamp.renderOrder = 10;
+	const layers = [lens];
+	for (let i = 1; i <= 5; i++) {
+		const halo = flat(white, 0.14 / i);
+		halo.depthTest = false;
+		halo.blending = T.AdditiveBlending;
+		ball(bulb, halo, 0, 0, 0, r * (1 + 0.54 * i)).renderOrder = 10 + i;
+		layers.push(halo);
+	}
+	return {
+		bulb,
+		light(color: string, on: boolean) {
+			bulb.visible = on;
+			for (const m of layers) m.color.set(color);
+		},
+	};
+}
+function shape(parent: T.Object3D, kind: string, y: number, color: string) {
+	const dark = mat(color);
+	const cone = (up: boolean, h: number) =>
+		cyl(parent, dark, 0, h, 0, up ? 0.34 : 0.001, 0.57, up ? 0.001 : 0.34);
+	switch (kind) {
+		case "cylinder":
+		case "can":
+			cyl(parent, dark, 0, y, 0, 0.31, 0.52);
+			break;
+		case "ball":
+		case "sphere":
+			ball(parent, dark, 0, y, 0, 0.3);
+			break;
+		case "two-spheres":
+			for (const k of [-1, 1]) ball(parent, dark, 0, y + 0.34 * k, 0, 0.26);
+			break;
+		case "cone-down":
+		case "cone-up":
+			cone(kind === "cone-up", y);
+			break;
+		case "x":
+		case "cross":
+			for (const k of [0, 1])
+				box(parent, dark, 0, y, 0, 0.138, 1, 0.144).rotation.z =
+					(PI * k) / 2 + (kind === "x" ? PI / 4 : 0);
+			break;
+		default:
+			cone(
+				["cones-up", "cones-base-to-base", "diamond"].includes(kind),
+				y + 0.32,
+			);
+			cone(
+				["cones-up", "cones-point-to-point", "hourglass"].includes(kind),
+				y - 0.32,
+			);
+	}
+}
+export function markScene({ scene, model }: IWorld): IView {
+	const mark = model.mark;
+	if (!mark) throw Error("mark");
+	const { paint, topmark, shape: body } = mark;
+	const height = body === "pillar" ? 1.94 : 1.55;
+	const radius = (v: number) =>
+		body === "cone" ? 0.85 - v * 0.58 : body === "can" ? 0.78 : 0.51 - 0.23 * v;
+	function buoyBody() {
+		const stripes = paint.kind === "stripes",
+			n = paint.colors.length * (stripes ? 5 : 1);
+		for (let i = 0; i < n; i++) {
+			const a = stripes ? 0 : i / n,
+				b = stripes ? 1 : (i + 1) / n;
+			mesh(
+				scene,
+				new T.CylinderGeometry(
+					radius(b),
+					radius(a),
+					height * (b - a),
+					stripes ? 12 : 48,
+					1,
+					false,
+					(i * TAU) / n,
+					stripes ? TAU / n : TAU,
+				),
+				paint.colors[stripes ? i % paint.colors.length : n - 1 - i] ?? white,
+				0,
+				0.22 + (height * (a + b)) / 2,
+				0,
+			);
+		}
+	}
+	buoyBody();
+	cyl(scene, paint.colors.at(-1) ?? ink, 0, 0.064, 0, 0.922, 0.37);
+	ring(scene, ink, 0, 0.13, 0, 0.91, 0.047);
+	cyl(scene, metal, 0, height + 0.91, 0, 0.046, 1.43);
+	for (const k of [-1, 1])
+		rod(
+			scene,
+			metal,
+			[k * 0.23, height + 0.22, 0],
+			[k * 0.114, height + 0.61, 0],
+			0.023,
+		);
+	cyl(scene, ink, 0, height + 0.54, 0, 0.21, 0.076);
+	cyl(scene, metal, 0, height + 0.72, 0, 0.12, 0.26);
+	shape(scene, topmark, height + 1.53, mark.topmarkColor);
+	const lamp = glow(scene, 0, height + 0.74, 0, 0.119);
+	return {
+		distance: 7.95,
+		yaw: 12,
+		pitch: 7,
+		center: [0, 1.99, 0],
+		draw: ({ lit, color }) => lamp.light(color ?? "#fff", !!lit),
+	};
+}
+export function day(world: IWorld): IView {
+	const {
+		scene,
+		model: { shapes = [] },
+	} = world;
+	boat(world, undefined, 0.62);
+	cyl(scene, metal, 0, 2.44, 0, 0.028, 4.84);
+	box(scene, steel, 0, 4.78, 0, 1.64, 0.045, 0.045);
+	rod(scene, ink, [0.69, 4.78, 0], [0.69, 1.43, 0], 0.015);
+	const p = group(scene, 0.69, 0, 0);
+	shapes.forEach((s, i) => {
+		shape(p, s, 4.03 - i * 0.9, "#080c10");
+	});
+	return { distance: 8.81, yaw: 24, pitch: 6, center: [0, 2.38, 0] };
+}
+const steel = 0x9aa8b3;
+export function lookout(world: IWorld): IView {
+	const {
+		scene,
+		model: { kind = "" },
+	} = world;
+	const sail = kind.includes("sailing");
+	const vessel = sail
+		? "sail"
+		: ["fishing", "trawler"].includes(kind)
+			? "fish"
+			: kind === "towing"
+				? "tug"
+				: kind.includes("under-") || kind === "rowing"
+					? "open"
+					: "large";
+	const craft = boat(world, vessel);
+	const lamps = arr(10, () => glow(scene, 0, 0, 0, 0.125));
+	return {
+		distance: vessel === "tug" ? 24 : sail ? 14.5 : 11.42,
+		center: [0, sail ? 3.2 : 2, 0],
+		yaw: 180,
+		pitch: 5,
+		fixed: true,
+		draw({ lightSet = [], value = 0 }) {
+			craft.rotation.y = value * D;
+			if (vessel === "tug")
+				craft.position.set(0, 0, -4.6).applyQuaternion(craft.quaternion);
+			lamps.forEach(({ bulb, light }, i) => {
+				const spec = lightSet[i];
+				if (!spec) {
+					bulb.visible = false;
+					return;
+				}
+				const side = spec.kind.startsWith("side");
+				bulb.position
+					.set(
+						side ? Math.sign(spec.across) * 1.12 : spec.across * 2,
+						side ? 1.14 : spec.height * 5.7,
+						-spec.along * 3.23,
+					)
+					.applyQuaternion(craft.quaternion)
+					.add(craft.position);
+				light(LAMP_COLORS[spec.color], true);
+			});
+		},
+	};
+}
+export function beacon({ scene }: IWorld): IView {
+	cyl(scene, 0x897666, 0, 0.03, 0, 4.23, 1.55, 3.04, 13);
+	for (let i = 0; i < 32; i++) {
+		const a = (TAU * i) / 32;
+		mesh(
+			scene,
+			new T.DodecahedronGeometry(0.27 + rnd(i) * 0.56),
+			i % 2 ? 0xa89477 : 0x9e8369,
+			3.52 * cos(a),
+			0.25,
+			3.52 * sin(a),
+		);
+	}
+	for (const [y, h, r, top, color] of [
+		[1, 0.63, 1.65, 1.49, ink],
+		[2.25, 2, 1.45, 1.31, white],
+		[3.75, 1, 1.31, 1.19, red],
+		[5, 1.5, 1.19, 1, white],
+		[5.91, 0.37, 1.48, 1.48, ink],
+		[6.71, 1.23, 0.84, 0.84, 0x27546d],
+		[7.54, 0.56, 1, 0, red],
+	] as const)
+		cyl(scene, color, 0, y, 0, r, h, top);
+	for (let j = 0; j < 16; j++) {
+		const a = (j * TAU) / 16;
+		for (const r of [0.84, 1.39])
+			cyl(
+				scene,
+				metal,
+				r * cos(a),
+				6.49,
+				r * sin(a),
+				0.027,
+				r > 1 ? 0.79 : 1.4,
+			);
+	}
+	for (const y of [6.45, 6.84]) ring(scene, metal, 0, y, 0, 1.39);
+	for (const j of [0, 1, 2, 3]) {
+		const wall = group(scene);
+		wall.rotation.y = (j * PI) / 2;
+		box(wall, ink, 0, 2, 1.38, 0.47, 1.19, 0.1);
+		box(wall, ink, 0, 5, 1.116, 0.37, 0.57, 0.103);
+	}
+	const lamp = glow(scene, 0, 6.88, 0, 0.43);
+	const cone = flat(white, 0.15);
+	for (const k of [-1, 1])
+		rod(scene, cone, [0, 6.85, 0], [k * 16, 6.85, 0], 0.24, 2.18, 26);
+	return {
+		distance: 15.42,
+		yaw: 18,
+		pitch: 10,
+		center: [0, 3.7, 0],
+		draw({ lit, color = "#fff" }) {
+			lamp.light(color, !!lit);
+			cone.color.set(color);
+			cone.visible = !!lit;
+		},
+	};
+}

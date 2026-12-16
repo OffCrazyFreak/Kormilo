@@ -10,6 +10,7 @@ import {
 } from "@/components/custom/visuals/overtaking-zone/overtaking-geometry";
 import SceneTag from "@/components/custom/visuals/overtaking-zone/scene-tag";
 import SectorOverlay from "@/components/custom/visuals/overtaking-zone/sector-overlay";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
@@ -37,68 +38,74 @@ export default function OvertakingScene({
 	const clipId = useId();
 
 	return (
-		<svg
-			viewBox={`0 0 ${SIZE} ${SIZE}`}
-			className="block w-full"
-			role="img"
-			aria-label={label}
+		<Stage
+			model={{ id: "overtaking-zone", kind: ownKind, variant: "large" }}
+			frame={{ boats: [own, { x: 180, y: 180, heading: 0 }] }}
+			label={label}
 		>
-			<defs>
-				<clipPath id={clipId}>
-					<rect width={SIZE} height={SIZE} rx="16" />
-				</clipPath>
-			</defs>
-			<rect width={SIZE} height={SIZE} rx="16" fill={PALETTE.sea} />
+			<svg
+				viewBox={`0 0 ${SIZE} ${SIZE}`}
+				className="block w-full"
+				role="img"
+				aria-label={label}
+			>
+				<defs>
+					<clipPath id={clipId}>
+						<rect width={SIZE} height={SIZE} rx="16" />
+					</clipPath>
+				</defs>
+				<rect width={SIZE} height={SIZE} rx="16" fill={PALETTE.sea} />
 
-			<g clipPath={`url(#${clipId})`}>
-				<SectorOverlay showLabels={showLabels} />
-			</g>
+				<g clipPath={`url(#${clipId})`}>
+					<SectorOverlay showLabels={showLabels} />
+				</g>
 
-			{showLane && (
-				<line
-					x1={LANE.x}
-					y1={LANE.fromY}
-					x2={LANE.x}
-					y2={LANE.toY}
-					stroke={PALETTE.navy}
-					strokeOpacity="0.4"
-					strokeWidth="2"
-					strokeDasharray="3 5"
+				{showLane && (
+					<line
+						x1={LANE.x}
+						y1={LANE.fromY}
+						x2={LANE.x}
+						y2={LANE.toY}
+						stroke={PALETTE.navy}
+						strokeOpacity="0.4"
+						strokeWidth="2"
+						strokeDasharray="3 5"
+					/>
+				)}
+
+				{showLabels && <LightRing />}
+				<BoatIcon
+					x={CENTER}
+					y={CENTER}
+					heading={0}
+					scale={1.6}
+					fill={PALETTE.ocean}
 				/>
-			)}
 
-			{showLabels && <LightRing />}
-			<BoatIcon
-				x={CENTER}
-				y={CENTER}
-				heading={0}
-				scale={1.6}
-				fill={PALETTE.ocean}
-			/>
-
-			<BoatIcon
-				x={own.x}
-				y={own.y}
-				heading={own.heading}
-				scale={1.4}
-				fill={PALETTE.navy}
-			/>
-			{ownKind === "sail" && (
-				<path
-					transform={`translate(${own.x} ${own.y}) rotate(${own.heading}) scale(1.4)`}
-					d="M0 -8 Q9 2 0 10"
-					fill={PALETTE.light}
-					stroke={PALETTE.navy}
-					strokeWidth="1.2"
+				<BoatIcon
+					x={own.x}
+					y={own.y}
+					heading={own.heading}
+					scale={1.4}
+					fill={PALETTE.navy}
 				/>
-			)}
+				{ownKind === "sail" && (
+					<path
+						transform={`translate(${own.x} ${own.y}) rotate(${own.heading}) scale(1.4)`}
+						d="M0 -8 Q9 2 0 10"
+						fill={PALETTE.light}
+						stroke={PALETTE.navy}
+						strokeWidth="1.2"
+					/>
+				)}
 
-			<SceneTag x={CENTER} y={CENTER - 42} text={t("otherVessel")} />
-			<SceneTag
-				x={own.x}
-				y={own.y > TAG_FLIP_Y ? own.y - 24 : own.y + 32}
-				text={t("you")}
-			/>
-		</svg>
+				<SceneTag x={CENTER} y={CENTER - 42} text={t("otherVessel")} />
+				<SceneTag
+					x={own.x}
+					y={own.y > TAG_FLIP_Y ? own.y - 24 : own.y + 32}
+					text={t("you")}
+				/>
+			</svg>
+		</Stage>
 	);
 }

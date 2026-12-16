@@ -61,5 +61,12 @@
 		"largeShip": "velika ladja",
 		"you": "Ti",
 		"explanation": "V ozkem kanalu se drži desnega roba kanala. Čoln ne sme ovirati velike ladje, ki lahko pluje samo po sredini kanala, prehitevanje pa se napove z zvočnimi signali in počaka na soglasje."
+	},
+	"fleet": {
+		"inspect": "Oglej si plovila v 3D",
+		"sail": "Jadrnica",
+		"fish": "Ribiška ladja",
+		"tug": "Vlačilec s tovorno barko",
+		"fallback": "Za ogled plovil v brskalniku omogoči WebGL."
 	}
 }

@@ -61,5 +61,12 @@
 		"largeShip": "veliki brod",
 		"you": "Ti",
 		"explanation": "U uskom kanalu drži se desnog ruba kanala. Brodica ne smije ometati veliki brod koji može ploviti samo sredinom kanala, a pretjecanje se najavljuje zvučnim signalima i čeka pristanak."
+	},
+	"fleet": {
+		"inspect": "Pregledaj plovila u 3D",
+		"sail": "Jedrilica",
+		"fish": "Ribarski brod",
+		"tug": "Tegljač s teglenicom",
+		"fallback": "Za pregled plovila uključi WebGL u pregledniku."
 	}
 }

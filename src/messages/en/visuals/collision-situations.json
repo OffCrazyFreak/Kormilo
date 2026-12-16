@@ -61,5 +61,12 @@
 		"largeShip": "large ship",
 		"you": "You",
 		"explanation": "In a narrow channel keep to the right-hand edge of the channel. A boat must not impede a large ship that can only navigate in the middle of the channel, and overtaking is announced with sound signals and waits for agreement."
+	},
+	"fleet": {
+		"inspect": "Inspect the vessels in 3D",
+		"sail": "Sailboat",
+		"fish": "Fishing vessel",
+		"tug": "Tug and barge",
+		"fallback": "Enable WebGL in your browser to inspect the vessels."
 	}
 }

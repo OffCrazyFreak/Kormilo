@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { useTranslations } from "use-intl";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
@@ -74,19 +75,27 @@ export default function CallScript({ call }: ICallScriptProps) {
 
 			<div className="grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start">
 				{current && (
-					<RadioFace
-						state={{
-							on: true,
-							channel: current.channel,
-							power: current.power,
-							squelch: 3,
-							dualWatch: false,
-							dim: false,
-							transmitting: !current.reply,
+					<Stage
+						model={{
+							id: "vhf-radio-call",
+							kind: [current.channel, current.power].join("  "),
+							variant: current.reply ? "rx" : "tx",
 						}}
-						onControl={() => undefined}
-						onChange={() => undefined}
-					/>
+					>
+						<RadioFace
+							state={{
+								on: true,
+								channel: current.channel,
+								power: current.power,
+								squelch: 3,
+								dualWatch: false,
+								dim: false,
+								transmitting: !current.reply,
+							}}
+							onControl={() => undefined}
+							onChange={() => undefined}
+						/>
+					</Stage>
 				)}
 
 				<ol className="list-none space-y-2 p-0" aria-live="polite">

@@ -43,7 +43,7 @@ export default function TrendChart({
 
 	return (
 		<svg
-			viewBox="0 0 320 190"
+			viewBox="-22 0 342 190"
 			className="block w-full rounded-2xl"
 			role="img"
 			aria-label={t("label", { trend })}

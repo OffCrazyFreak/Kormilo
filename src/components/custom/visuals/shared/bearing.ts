@@ -8,3 +8,17 @@ export function bearingFrom(dx: number, dy: number): number {
 export function normalizeDegrees(degrees: number): number {
 	return ((degrees % 360) + 360) % 360;
 }
+
+/** Keep SVG attributes identical when server and browser trigonometry differs in the last decimal. */
+export function dialPoint(
+	x: number,
+	y: number,
+	angle: number,
+	radius: number,
+): [number, number] {
+	const radians = (angle * Math.PI) / 180;
+	return [
+		Number((x + radius * Math.sin(radians)).toFixed(4)),
+		Number((y - radius * Math.cos(radians)).toFixed(4)),
+	];
+}

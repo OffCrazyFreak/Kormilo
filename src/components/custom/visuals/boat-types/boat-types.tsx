@@ -6,6 +6,7 @@ import {
 	BOAT_TYPES,
 	type BoatTypeId,
 } from "@/components/custom/visuals/boat-types/boat-shapes";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
@@ -55,7 +56,12 @@ export default function BoatTypes({
 			/>
 
 			<div className="grid gap-4 md:grid-cols-2 md:items-center">
-				<BoatDrawing boat={boat} label={t("drawingLabel", { name })} />
+				<Stage
+					label={t("drawingLabel", { name })}
+					model={{ id: "boat-types", kind: selected }}
+				>
+					<BoatDrawing boat={boat} label={t("drawingLabel", { name })} />
+				</Stage>
 
 				<StatusBox className="text-[0.9rem] leading-relaxed">
 					<p className="font-serif text-lg">{name}</p>

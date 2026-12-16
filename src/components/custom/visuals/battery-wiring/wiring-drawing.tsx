@@ -4,6 +4,7 @@ import {
 	BATTERY_VOLTS,
 	type Wiring,
 } from "@/components/custom/visuals/battery-wiring/battery-wiring-data";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import {
 	PALETTE,
 	SIGNAL,
@@ -129,35 +130,37 @@ export default function WiringDrawing({ wiring }: IWiringDrawingProps) {
 	const t = useTranslations("visuals.battery-wiring");
 
 	return (
-		<svg
-			viewBox="0 0 320 196"
-			className="block w-full rounded-2xl"
-			role="img"
-			aria-label={t(`wirings.${wiring}.drawingLabel`)}
-		>
-			<rect width="320" height="196" fill={PALETTE.foam} rx="16" />
+		<Stage model={{ id: "battery-wiring", kind: wiring }}>
+			<svg
+				viewBox="0 0 320 196"
+				className="block w-full rounded-2xl"
+				role="img"
+				aria-label={t(`wirings.${wiring}.drawingLabel`)}
+			>
+				<rect width="320" height="196" fill={PALETTE.foam} rx="16" />
 
-			{serial ? (
-				<>
-					<Wire d="M110 90 V62 H210 V90" color={PALETTE.navy} />
-					<Wire d="M50 90 V52" color={SIGNAL.black} />
-					<Wire d="M270 90 V52" color={SIGNAL.red} />
-					<Tag x={50} y={40} text={t("outputMinus")} />
-					<Tag x={270} y={40} text={t("outputPlus")} />
-				</>
-			) : (
-				<>
-					<Wire d="M110 90 V62 H210 V90" color={SIGNAL.red} />
-					<Wire d="M50 90 V30 H270 V90" color={SIGNAL.black} />
-					<circle cx="160" cy="62" r="5" fill={SIGNAL.red} />
-					<circle cx="160" cy="30" r="5" fill={SIGNAL.black} />
-					<Tag x={160} y={82} text={t("outputPlus")} />
-					<Tag x={160} y={20} text={t("outputMinus")} />
-				</>
-			)}
+				{serial ? (
+					<>
+						<Wire d="M110 90 V62 H210 V90" color={PALETTE.navy} />
+						<Wire d="M50 90 V52" color={SIGNAL.black} />
+						<Wire d="M270 90 V52" color={SIGNAL.red} />
+						<Tag x={50} y={40} text={t("outputMinus")} />
+						<Tag x={270} y={40} text={t("outputPlus")} />
+					</>
+				) : (
+					<>
+						<Wire d="M110 90 V62 H210 V90" color={SIGNAL.red} />
+						<Wire d="M50 90 V30 H270 V90" color={SIGNAL.black} />
+						<circle cx="160" cy="62" r="5" fill={SIGNAL.red} />
+						<circle cx="160" cy="30" r="5" fill={SIGNAL.black} />
+						<Tag x={160} y={82} text={t("outputPlus")} />
+						<Tag x={160} y={20} text={t("outputMinus")} />
+					</>
+				)}
 
-			<Battery left={30} />
-			<Battery left={190} mirrored={!serial} />
-		</svg>
+				<Battery left={30} />
+				<Battery left={190} mirrored={!serial} />
+			</svg>
+		</Stage>
 	);
 }

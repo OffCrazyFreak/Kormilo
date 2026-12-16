@@ -3,7 +3,7 @@
 - [DEVELOPMENT.md](./DEVELOPMENT.md): local setup, the database switch, scripts, git hooks, the Netlify dev workaround and the coding agent setup (skills and MCP servers).
 - [CONTENT.md](./CONTENT.md): how course content is stored as typed data, the rules to keep by hand and the selectors that read it.
 - [DATABASE.md](./DATABASE.md): the user progress tables, migrations and the seed script.
-- [VISUALS.md](./VISUALS.md): the interactive visuals, the /vizuali gallery and their conventions.
+- [VISUALS.md](./VISUALS.md): 3D scenes, chart exercises, question diagrams and the /vizuali gallery.
 - [SEARCH.md](./SEARCH.md): the glossary terms and page, the search box and how words are matched.
 - [SEO.md](./SEO.md): page heads, canonical URLs, the sitemap and robots, the legal pages and where landing facts live.
 - [APP-SHELL.md](./APP-SHELL.md): the app layout and tap targets, not-found pages, the first-aid exemption in lessons, the shared question component, hydration and motion.

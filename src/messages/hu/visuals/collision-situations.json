@@ -61,5 +61,12 @@
 		"largeShip": "nagy hajó",
 		"you": "Te",
 		"explanation": "Keskeny csatornában tartsd magad a csatorna jobb oldali széléhez. A kishajó nem akadályozhatja a nagy hajót, amely csak a csatorna közepén tud hajózni, az előzést pedig hangjelzéssel jelzik, és megvárják az egyetértést."
+	},
+	"fleet": {
+		"inspect": "Nézd meg a hajókat 3D-ben",
+		"sail": "Vitorlás",
+		"fish": "Halászhajó",
+		"tug": "Vontató uszállyal",
+		"fallback": "A hajók megtekintéséhez engedélyezd a WebGL-t a böngésződben."
 	}
 }
