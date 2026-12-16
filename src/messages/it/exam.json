@@ -42,6 +42,11 @@
 			"current": "Ora sei a quota {percent}%."
 		},
 		"resume": {
+			"saved": "ESAME SALVATO · CATEGORIA {level}",
+			"outdatedTitle": "Non possiamo più valutare questo esame",
+			"outdatedNote": "Le domande sono cambiate. Le tue risposte restano salvate finché non rinunci a questo esame.",
+			"view": "Vedi",
+			"viewSaved": "Vedi esame salvato",
 			"eyebrow": "ESAME IN CORSO · CATEGORIA {level}",
 			"timeUpTitle": "Tempo scaduto",
 			"waitingTitle": "L'esame ti aspetta",

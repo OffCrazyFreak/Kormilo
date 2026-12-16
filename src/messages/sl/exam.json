@@ -42,6 +42,11 @@
 			"current": "Zdaj je {percent} %."
 		},
 		"resume": {
+			"saved": "SHRANJENI IZPIT · KATEGORIJA {level}",
+			"outdatedTitle": "Tega izpita ne moremo več oceniti",
+			"outdatedNote": "Vprašanja so se spremenila. Tvoji odgovori ostanejo shranjeni, dokler ne odstopiš od izpita.",
+			"view": "Poglej",
+			"viewSaved": "Poglej shranjeni izpit",
 			"eyebrow": "IZPIT POTEKA · KATEGORIJA {level}",
 			"timeUpTitle": "Čas je potekel",
 			"waitingTitle": "Izpit te čaka",

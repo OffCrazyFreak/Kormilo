@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { History, Play } from "lucide-react";
+import { ArrowRight, History, Play } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
@@ -68,11 +68,12 @@ export default function ExamStartPage() {
 	const [pickedLevel, setPickedLevel] = useState<ExamLevel | null>(null);
 	const [timer, setTimer] = useState<TimerChoice>("standard");
 	const [starting, setStarting] = useState(false);
-	const [confirmingNew, setConfirmingNew] = useState(false);
+	const [confirmingId, setConfirmingId] = useState<string | null>(null);
 	const startButton = useRef<HTMLButtonElement>(null);
 
 	const level = pickedLevel ?? learnerLevel;
 	const running = activeExamSession(progress);
+	const outdated = Boolean(running && !playableExamBlocks(course, running));
 	const hasHistory = finishedExamSessions(progress).length > 0;
 
 	function handleLevelChange(value: string) {
@@ -95,15 +96,23 @@ export default function ExamStartPage() {
 	function handleStartClick() {
 		const unfinished = running !== undefined && !isExpired(running, Date.now());
 
-		if (unfinished) {
-			setConfirmingNew(true);
+		if (unfinished && !outdated) {
+			setConfirmingId(running.id);
 			return;
 		}
 
 		handleStart();
 	}
 
-	function handleStart() {
+	function handleStart(confirmedId?: string) {
+		if (outdated && running) {
+			void navigate({
+				to: "/ispit/$sessionId",
+				params: { sessionId: running.id },
+			});
+			return;
+		}
+
 		if (starting) {
 			return;
 		}
@@ -116,6 +125,7 @@ export default function ExamStartPage() {
 
 		// Another tab may have submitted the expired exam already, so it is reported only when this update does it.
 		let outdatedId: string | undefined;
+		let changed = false;
 		let submitted: IExamSession | undefined;
 
 		update((current) => {
@@ -130,6 +140,11 @@ export default function ExamStartPage() {
 				return current;
 			}
 
+			// Another tab can replace the exam before its storage event arrives.
+			if (remaining && remaining.id !== confirmedId) {
+				changed = true;
+				return current;
+			}
 			submitted = settled.submitted;
 
 			return startExamSession(settled.progress, {
@@ -144,6 +159,10 @@ export default function ExamStartPage() {
 			});
 		});
 
+		if (changed) {
+			setStarting(false);
+			return;
+		}
 		if (outdatedId) {
 			setStarting(false);
 			void navigate({
@@ -184,7 +203,7 @@ export default function ExamStartPage() {
 			) : (
 				<div className="mt-8 grid gap-4 lg:grid-cols-[1.1fr_1fr] lg:items-start">
 					<div className="space-y-4">
-						{running && <ResumeCard session={running} />}
+						{running && <ResumeCard session={running} outdated={outdated} />}
 
 						<fieldset className="space-y-3">
 							<legend className="mb-3 font-serif text-xl">
@@ -264,10 +283,19 @@ export default function ExamStartPage() {
 							type="button"
 							onClick={handleStartClick}
 							disabled={starting}
+							aria-label={outdated ? t("resume.viewSaved") : undefined}
 							className="w-full text-[1.05rem]"
 						>
-							<Play className="size-5" aria-hidden="true" />
-							{running ? t("startNewButton") : t("startButton")}
+							{outdated ? (
+								<ArrowRight className="size-5" aria-hidden="true" />
+							) : (
+								<Play className="size-5" aria-hidden="true" />
+							)}
+							{outdated
+								? t("resume.view")
+								: running
+									? t("startNewButton")
+									: t("startButton")}
 						</Button>
 					</div>
 				</div>
@@ -275,11 +303,11 @@ export default function ExamStartPage() {
 
 			{running && (
 				<NewExamDialog
-					open={confirmingNew}
-					onOpenChange={setConfirmingNew}
+					open={!outdated && confirmingId === running.id}
+					onOpenChange={(open) => setConfirmingId(open ? running.id : null)}
 					answered={answeredCount(running)}
 					total={running.questionIds.length}
-					onConfirm={handleStart}
+					onConfirm={() => handleStart(confirmingId ?? undefined)}
 					onCloseFocus={() => startButton.current?.focus()}
 				/>
 			)}

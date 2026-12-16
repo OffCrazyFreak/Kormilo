@@ -9,14 +9,38 @@ import type { IExamSession } from "@/lib/progress/progress-schema";
 
 interface IResumeCardProps {
 	session: IExamSession;
+	outdated: boolean;
 }
 
 function ignoreExpiry() {}
 
+function resumeCopy(outdated: boolean, timeUp: boolean) {
+	if (outdated)
+		return {
+			title: "outdatedTitle",
+			action: "view",
+			note: "outdatedNote",
+		} as const;
+	if (timeUp)
+		return {
+			title: "timeUpTitle",
+			action: "viewResult",
+			note: "timeUpNote",
+		} as const;
+	return {
+		title: "waitingTitle",
+		action: "continue",
+		note: "discardNote",
+	} as const;
+}
+
 /** A started exam waits here; its clock keeps running while the learner is away. */
-export default function ResumeCard({ session }: IResumeCardProps) {
-	const remaining = useExamClock(session.endsAt ?? null, ignoreExpiry);
-	const timeUp = remaining === 0;
+export default function ResumeCard({ session, outdated }: IResumeCardProps) {
+	const remaining = useExamClock(
+		outdated ? null : (session.endsAt ?? null),
+		ignoreExpiry,
+	);
+	const copy = resumeCopy(outdated, remaining === 0);
 	const t = useTranslations("exam.start.resume");
 
 	return (
@@ -25,11 +49,11 @@ export default function ResumeCard({ session }: IResumeCardProps) {
 			className="rounded-[1rem] bg-brand p-4 text-[#eaf3ff] dark:ring-1 dark:ring-white/15"
 		>
 			<p className="font-mono text-[0.74rem] tracking-[0.2em] text-[#ffb43c]">
-				{t("eyebrow", { level: session.level })}
+				{t(outdated ? "saved" : "eyebrow", { level: session.level })}
 			</p>
 
 			<h2 id="resume-title" className="mt-2 font-serif text-2xl text-white">
-				{timeUp ? t("timeUpTitle") : t("waitingTitle")}
+				{t(copy.title)}
 			</h2>
 
 			<p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.95rem]">
@@ -40,7 +64,7 @@ export default function ResumeCard({ session }: IResumeCardProps) {
 					})}
 				</span>
 
-				{remaining !== null && !timeUp && (
+				{!outdated && remaining !== null && remaining > 0 && (
 					<span className="inline-flex items-center gap-2">
 						<Timer className="size-4" aria-hidden="true" />
 						{t("timeLeft", { time: formatClock(remaining) })}
@@ -53,15 +77,17 @@ export default function ResumeCard({ session }: IResumeCardProps) {
 				asChild
 				className="text-[1rem] mt-4 w-full bg-[#ffb43c] text-[#002c78] hover:bg-[#ffc25e] sm:w-auto sm:px-3.5"
 			>
-				<Link to="/ispit/$sessionId" params={{ sessionId: session.id }}>
-					{timeUp ? t("viewResult") : t("continue")}
+				<Link
+					aria-label={outdated ? t("viewSaved") : undefined}
+					to="/ispit/$sessionId"
+					params={{ sessionId: session.id }}
+				>
+					{t(copy.action)}
 					<ArrowRight className="size-4" aria-hidden="true" />
 				</Link>
 			</Button>
 
-			<p className="mt-3 text-[0.85rem] text-[#eaf3ff]/80">
-				{timeUp ? t("timeUpNote") : t("discardNote")}
-			</p>
+			<p className="mt-3 text-[0.85rem] text-[#eaf3ff]/80">{t(copy.note)}</p>
 		</section>
 	);
 }

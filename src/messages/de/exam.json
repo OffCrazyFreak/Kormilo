@@ -42,6 +42,11 @@
 			"current": "Gerade sind es {percent} %."
 		},
 		"resume": {
+			"saved": "GESPEICHERTE PRÜFUNG · KATEGORIE {level}",
+			"outdatedTitle": "Wir können diese Prüfung nicht mehr bewerten",
+			"outdatedNote": "Die Fragen haben sich geändert. Deine Antworten bleiben gespeichert, bis du die Prüfung abbrichst.",
+			"view": "Ansehen",
+			"viewSaved": "Gespeicherte Prüfung ansehen",
 			"eyebrow": "PRÜFUNG LÄUFT · KATEGORIE {level}",
 			"timeUpTitle": "Die Zeit ist abgelaufen",
 			"waitingTitle": "Deine Prüfung wartet",
