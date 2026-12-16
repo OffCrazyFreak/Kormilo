@@ -15,3 +15,14 @@ allowBuilds:
   '@prisma/client': false
   # posthog-js ga povlači; njegova skripta samo ispisuje poruku o donacijama:
   core-js: false
+overrides:
+  '@esbuild-kit/core-utils>esbuild': 0.28.2
+  workbox-build>glob: 14.0.9
+  '@vercel/nft>glob': 14.0.9
+  '@netlify/zip-it-and-ship-it>minimatch': 11.0.13
+  filelist>minimatch: 11.0.13
+  readdir-glob>minimatch: 11.0.13
+  '@netlify/edge-bundler>tar': 8.1.9
+  '@mapbox/node-pre-gyp>tar': 8.1.9
+patchedDependencies:
+  '@mapbox/node-pre-gyp@2.0.3': patches/@mapbox__node-pre-gyp@2.0.3.patch

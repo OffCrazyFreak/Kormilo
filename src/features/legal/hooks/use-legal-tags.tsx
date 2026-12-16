@@ -11,7 +11,7 @@ import {
 type Chunks = ReactNode;
 
 function outside(href: string) {
-	return function OutsideLink(chunks: Chunks) {
+	return function outsideLink(chunks: Chunks) {
 		return (
 			<a href={href} target="_blank" rel="noreferrer">
 				{chunks}

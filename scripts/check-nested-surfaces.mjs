@@ -1,7 +1,7 @@
 // Warns about a bordered, ringed or shadowed surface inside another one (docs/VISUALS.md, "Containers"). Never fails on a finding: it prints warnings and exits 0.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import ts from "typescript";
+import ts from "@typescript/typescript6";
 
 const SKIPPED = ["src/components/ui"];
 const SURFACE_TAGS = new Set(["Card", "GlassPanel"]);

@@ -2,7 +2,7 @@
 // `node scripts/check-i18n.mjs --list [folder]` prints every hit; the plain run prints counts per folder and exits 1 when there are any.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import ts from "typescript";
+import ts from "@typescript/typescript6";
 
 const SKIPPED = [
 	"src/components/custom/devtools",
