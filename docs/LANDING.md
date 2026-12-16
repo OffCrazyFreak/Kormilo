@@ -6,6 +6,8 @@ The Riva wordmark uses Georgia with a wheel in place of the first o. The owner s
 
 ## How scrolling drives the scene
 
+Scroll events request the next [browser frame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame), even when a wave animation is already scheduled. Only idle waves wait 32 ms between draws. Keep one pending callback so rapid scroll events use the latest position. The 2D chart reuses the same island outlines as the camera moves. Compare scene draws against browser frames while scrolling, since [the browser can scroll text independently of the canvas](https://web.dev/articles/smoothness).
+
 - `scene/voyage.ts` measures the real sections and maps scroll position to a continuous journey. Check its stops when adding or moving a section. Opening a question, changing viewport size or loading a font can change their positions. The shade canvas follows the text boxes across section boundaries.
 - `scene/journey.ts` moves the coast past the boat and frames the marina, the overhead chart, the lighthouse and the anchorage. The same progress controls daylight, wake and anchor depth. Scrolling back reverses the journey.
 - `scene/renderer.ts` loads on the client and reuses the [Offshore lesson models](./VISUALS.md). The water and hull share the wave amplitude and clock. The title uses the official wheel paths between the background and vessel render passes. The real heading remains available to screen readers.

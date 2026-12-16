@@ -1,4 +1,4 @@
-// Both scenes cap animation near 30 fps. Measure successful draws, not skipped callbacks.
+// Lessons and the idle landing scene cap animation near 30 fps. Measure successful draws, not skipped callbacks.
 export function frameCadence() {
 	let previous: number | undefined;
 	let warmup = 2;

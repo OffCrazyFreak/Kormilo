@@ -63,9 +63,11 @@ header[data-riva] {
 		border: none;
 		color: inherit;
 		padding: 0;
-		width: auto;
 		gap: 8px;
 		min-width: 36px;
+	}
+	& button[aria-haspopup="dialog"] {
+		width: auto;
 	}
 	& button .ml-auto {
 		display: none;
