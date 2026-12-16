@@ -1,4 +1,5 @@
 import { frameCadence } from "@/lib/animation/frame-cadence";
+import type { VisualMode } from "@/lib/animation/visual-mode";
 import type { illustrate } from "./illustration";
 import type { mount } from "./renderer";
 import { shade } from "./shade";
@@ -51,7 +52,7 @@ function required<T extends HTMLElement>(page: HTMLElement, selector: string) {
 	if (!node) throw new Error(`Missing ${selector}`);
 	return node;
 }
-export function startVoyage(page: HTMLElement) {
+export function startVoyage(page: HTMLElement, mode: VisualMode) {
 	const view = required(page, ".seascape");
 	const mask = required<HTMLCanvasElement>(page, ".shade");
 	const sea = required<HTMLCanvasElement>(view, "canvas");
@@ -74,14 +75,17 @@ export function startVoyage(page: HTMLElement) {
 		time = 1,
 		stops: number[] = [],
 		current = -1;
-	function fallback() {
-		if (!active || attempted) return;
-		attempted = true;
+	function releaseScene(releaseContext: boolean) {
 		scene?.dispose();
-		if (context && !context.isContextLost())
+		if (releaseContext && context && !context.isContextLost())
 			context.getExtension("WEBGL_lose_context")?.loseContext();
 		context = null;
 		scene = undefined;
+	}
+	function fallback() {
+		if (!active || attempted) return;
+		attempted = true;
+		releaseScene(true);
 		import("./illustration")
 			.then(({ illustrate }) => {
 				if (!active) return;
@@ -234,7 +238,8 @@ export function startVoyage(page: HTMLElement) {
 		scene = mount(sea, context);
 		request();
 	}
-	loadScene().catch(fallback);
+	if (mode === "2D") fallback();
+	else loadScene().catch(fallback);
 	return function cleanup() {
 		active = false;
 		cadence.dispose();
@@ -247,7 +252,8 @@ export function startVoyage(page: HTMLElement) {
 		document.removeEventListener("visibilitychange", resetMotion);
 		reduced.removeEventListener("change", resetMotion);
 		sea.removeEventListener("webglcontextlost", fallback);
-		scene?.dispose();
+		// A remounted effect can reuse a connected canvas, while a mode change replaces it.
+		releaseScene(!sea.isConnected);
 		drawing?.dispose();
 	};
 }

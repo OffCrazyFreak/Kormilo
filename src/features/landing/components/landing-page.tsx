@@ -11,6 +11,7 @@ import ProcedureSection from "@/features/landing/components/sections/procedure-s
 import PwaSection from "@/features/landing/components/sections/pwa-section";
 import QuoteSection from "@/features/landing/components/sections/quote-section";
 import ReadinessSection from "@/features/landing/components/sections/readiness-section";
+import { useVisualMode } from "@/lib/animation/visual-mode";
 import { startVoyage } from "../scene/voyage";
 import "../riva.css";
 import "../landing-header.css";
@@ -19,10 +20,11 @@ import "../landing-menu.css";
 import "../landing-install.css";
 
 export default function LandingPage() {
+	const mode = useVisualMode();
 	const page = useRef<HTMLDivElement>(null);
 	useEffect(() => {
-		if (page.current) return startVoyage(page.current);
-	}, []);
+		if (page.current && mode) return startVoyage(page.current, mode);
+	}, [mode]);
 	return (
 		<div ref={page} className="riva">
 			<link
@@ -39,7 +41,7 @@ export default function LandingPage() {
 				media="(width > 767px)"
 				fetchPriority="high"
 			/>
-			<div className="seascape" aria-hidden>
+			<div key={mode} className="seascape" aria-hidden>
 				<canvas />
 				<div className="chart-grid" />
 			</div>

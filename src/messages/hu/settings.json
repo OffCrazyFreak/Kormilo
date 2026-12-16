@@ -5,6 +5,9 @@
 		"label": "Preferenciák és beállítások"
 	},
 	"preference": {
+		"visuals": "Szemléltető ábrák",
+		"flat": "A jelenetek 2D-ben nyílnak meg a 3D-s modellek betöltése nélkül.",
+		"spatial": "Ha a 3D túl lassú vagy nem érhető el, a nézet 2D-re vált.",
 		"title": "Preferenciák",
 		"lede": "Mit tanulsz, és mikor vizsgázol."
 	},
