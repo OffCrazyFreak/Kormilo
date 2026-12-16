@@ -5,6 +5,8 @@ import ReadingMark from "@/components/custom/visuals/chart-triangles/reading-mar
 import RoutePoint from "@/components/custom/visuals/chart-triangles/route-point";
 import {
 	layoutFor,
+	plottingPose,
+	plottingTime,
 	SIZE,
 	slideFromDrag,
 	toPoints,
@@ -22,17 +24,19 @@ interface ITrianglesFigureProps {
 	endLabel: string;
 	/** 0 line, 1 first triangle, 2 second triangle, 3 slide, 4 reading. */
 	step: number;
+	elapsed?: number;
 	offset: number;
 	onOffsetChange: (offset: number) => void;
 	label: string;
 }
 
-/** A chart patch with a course line, a compass rose and two navigation triangles; the first one slides at step 4. */
+/** A chart patch with a course line, a compass rose and two navigation triangles; the first one slides along the second. */
 export default function TrianglesFigure({
 	bearing,
 	startLabel,
 	endLabel,
 	step,
+	elapsed,
 	offset,
 	onOffsetChange,
 	label,
@@ -41,6 +45,7 @@ export default function TrianglesFigure({
 	const drag = useRef<{ x: number; y: number; offset: number } | null>(null);
 	const arrowId = useId();
 	const layout = layoutFor(bearing);
+	const pose = plottingPose(elapsed ?? plottingTime.line);
 	const triangle = layout.firstTriangle(offset);
 	const edge = triangle.slice(0, 2);
 
@@ -77,7 +82,7 @@ export default function TrianglesFigure({
 		<div className="relative">
 			<Stage
 				model={{ id: "chart-triangles", weight: bearing }}
-				frame={{ value: offset, track: step }}
+				frame={{ value: offset, track: elapsed ?? plottingTime.line }}
 				label={label}
 			>
 				<svg
@@ -106,12 +111,16 @@ export default function TrianglesFigure({
 						fill="none"
 						stroke={SIGNAL.red}
 						strokeWidth="2.5"
-						markerMid={`url(#${arrowId})`}
+						pathLength="1"
+						strokeDasharray={`${pose.line} 1`}
+						markerMid={pose.line < 0.5 ? undefined : `url(#${arrowId})`}
 					/>
 					{step >= 2 && (
 						<path
 							fillRule="evenodd"
 							className="set-square"
+							transform={`translate(${(1 - pose.second) * 24} 0)`}
+							opacity={pose.second}
 							d={triangleOutline(layout.secondTriangle)}
 							fill={PALETTE.sky}
 							fillOpacity="0.28"
@@ -122,19 +131,22 @@ export default function TrianglesFigure({
 					{step >= 1 && (
 						<path
 							fillRule="evenodd"
+							transform={`translate(0 ${(1 - pose.first) * -24})`}
+							opacity={pose.first}
 							d={triangleOutline(triangle)}
 							fill={PALETTE.sun}
 							fillOpacity="0.3"
 							stroke="#b97700"
 							strokeWidth="1.5"
 							className={
-								step === 3 ? "set-square cursor-grab touch-none" : "set-square"
+								step >= 3 ? "set-square cursor-grab touch-none" : "set-square"
 							}
 							onPointerDown={(event) => {
-								if (step !== 3) {
+								if (step < 3) {
 									return;
 								}
 
+								onOffsetChange(offset);
 								svgRef.current?.setPointerCapture(event.pointerId);
 								drag.current = { ...toSvg(event), offset };
 							}}
@@ -143,6 +155,8 @@ export default function TrianglesFigure({
 					{step >= 1 && (
 						<polyline
 							className="set-square"
+							transform={`translate(0 ${(1 - pose.first) * -24})`}
+							opacity={pose.first}
 							points={toPoints(edge)}
 							stroke="#8a5a00"
 							strokeWidth="3"
@@ -161,7 +175,11 @@ export default function TrianglesFigure({
 				<RoutePoint point={layout.start} side={layout.away} name={startLabel} />
 				<RoutePoint point={layout.end} side={layout.away} name={endLabel} />
 
-				{step === 4 && <ReadingMark bearing={bearing} arrowId={arrowId} />}
+				{step === 4 && (
+					<g opacity={pose.reading}>
+						<ReadingMark bearing={bearing} arrowId={arrowId} />
+					</g>
+				)}
 			</svg>
 		</div>
 	);

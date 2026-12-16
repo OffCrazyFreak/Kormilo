@@ -2,15 +2,10 @@
 	"roseTrue": "vero",
 	"figure": {
 		"hiddenLabel": "Carta con rosa e linea di rotta da {from} a {to}",
-		"label": "Carta con rosa, linea di rotta da {from} a {to} e due squadrette. Passaggio {number}: {title}"
+		"label": "Carta con rosa, linea di rotta da {from} a {to} e due squadrette. {title}"
 	},
 	"stepper": {
-		"progress": "PASSAGGIO {number} DI {total}",
-		"slider": "Fai scorrere la prima squadretta verso la rosa",
-		"throughCentre": "per il centro",
-		"back": "Indietro",
-		"next": "Avanti",
-		"repeat": "Ripeti",
+		"slider": "Tracciare la rotta",
 		"note": "La rosa sulla carta ha due cerchi: quello esterno è vero, quello interno magnetico. La prora vera (Pv; pravi kurs, Kp) si legge sul cerchio esterno."
 	},
 	"steps": {

@@ -1,5 +1,6 @@
 import * as T from "three";
-import { ferry, portDetails } from "../../harbour-entry/port-model";
+import { ferry } from "../../harbour-entry/ferry";
+import { portDetails } from "../../harbour-entry/port-model";
 import { LINE_COLORS } from "../../mooring-lines/mooring-data";
 import { cruiser } from "./cruiser";
 import { workboat } from "./fleet";

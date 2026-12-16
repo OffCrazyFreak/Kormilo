@@ -2,6 +2,7 @@ import * as T from "three";
 import {
 	type IPoint,
 	layoutFor,
+	plottingPose,
 	triangleOpening,
 } from "../../../chart-triangles/triangles-geometry";
 import { box, flat, group, mat, mesh, PI, rod } from "../parts";
@@ -63,7 +64,18 @@ function ruler(scene: T.Scene, points: IPoint[], color: number, edge: number) {
 			box(edgeGroup, rim, i * 2, 0.1, (direction * h) / 2, 0.56, 0.2, h);
 		}
 	}
-	return body;
+	const materials = new Map<T.Material, number>();
+	body.traverse((o) => {
+		if (o instanceof T.Mesh) materials.set(o.material, o.material.opacity);
+	});
+	return function place(amount: number, x: number, z: number) {
+		body.visible = amount > 0;
+		body.position.set(x - 170, 0, z - 170);
+		for (const [material, opacity] of materials) {
+			material.transparent = true;
+			material.opacity = opacity * amount;
+		}
+	};
 }
 
 export function plottingTools({ scene, model }: IWorld): IView {
@@ -79,13 +91,13 @@ export function plottingTools({ scene, model }: IWorld): IView {
 		distance: 200,
 		yaw: 0,
 		draw({ value = 0, track = 0 }) {
-			first.visible = track >= 1;
-			second.visible = track >= 2;
+			const pose = plottingPose(track);
+			second(pose.second, (1 - pose.second) * 24, 0);
 			if (start && end)
-				first.position.set(
-					-170 + value * (end.x - start.x),
-					0,
-					-170 + value * (end.y - start.y),
+				first(
+					pose.first,
+					value * (end.x - start.x),
+					value * (end.y - start.y) - (1 - pose.first) * 24,
 				);
 		},
 	};

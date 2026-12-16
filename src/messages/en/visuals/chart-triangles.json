@@ -2,15 +2,10 @@
 	"roseTrue": "true",
 	"figure": {
 		"hiddenLabel": "Chart with a compass rose and the course line from {from} to {to}",
-		"label": "Chart with a compass rose, the course line from {from} to {to} and two set squares. Step {number}: {title}"
+		"label": "Chart with a compass rose, the course line from {from} to {to} and two set squares. {title}"
 	},
 	"stepper": {
-		"progress": "STEP {number} OF {total}",
-		"slider": "Slide the first set square towards the rose",
-		"throughCentre": "through the centre",
-		"back": "Back",
-		"next": "Next",
-		"repeat": "Repeat",
+		"slider": "Plotting the course",
 		"note": "The rose on the chart has two circles: the outer one is true, the inner one magnetic. You read the true course (pravi kurs, Kp) on the outer one."
 	},
 	"steps": {

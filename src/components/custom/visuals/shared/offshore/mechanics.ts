@@ -1,5 +1,6 @@
 import * as T from "three";
 import { drive } from "./lessons/drive";
+import { engineBay } from "./lessons/engine-bay";
 import {
 	arr,
 	ball,
@@ -240,6 +241,7 @@ export function equipment(world: IWorld): IView {
 	const bilge = id === "bilge-ventilation";
 	const fan = machinery(scene, bilge);
 	if (bilge) {
+		engineBay(scene);
 		const lamp = variant === "safe" ? 0x36ee95 : 0xff3521;
 		cyl(scene, ink, 1.14, 1.46, 0.65, 0.225, 0.13);
 		ball(scene, flat(lamp), 1.14, 1.61, 0.65, 0.17);
@@ -252,12 +254,12 @@ export function equipment(world: IWorld): IView {
 			for (let i = 0; i < 20; i++)
 				ball(
 					scene,
-					flat(gold, 0.29),
-					rnd(i) * 5 - 2.5,
-					-0.51,
+					flat(gold, 0.105),
+					i * 0.28 - 2.66,
+					-0.59 + rnd(i) * 0.08,
 					1.13 + rnd(31 + i) * 0.3,
-					0.24,
-					0.83,
+					0.52,
+					0.26,
 				);
 	}
 	vapour();
@@ -265,7 +267,7 @@ export function equipment(world: IWorld): IView {
 		arr(6, (i) => ({ path, i, o: ball(scene, flat(white), 0, 0, 0, 0.092) })),
 	);
 	return {
-		distance: 8.6,
+		distance: bilge ? 9.38 : 8.6,
 		yaw: 11,
 		pitch: 17,
 		center: [0, 0.44, 0],
