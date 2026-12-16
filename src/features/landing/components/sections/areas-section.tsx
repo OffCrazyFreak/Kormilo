@@ -13,7 +13,7 @@ export default function AreasSection() {
 			</div>
 			<div>
 				{areas.map((area) => (
-					<details key={area.slug}>
+					<details name="landing-areas" key={area.slug}>
 						<summary>{area.title}</summary>
 						<p>{area.summary}</p>
 					</details>

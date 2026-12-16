@@ -1,14 +1,8 @@
 import { useTranslations } from "use-intl";
-import {
-	categories,
-	factsCheckedOn,
-} from "@/features/landing/constants/landing-content";
-import { formatWrittenDay } from "@/lib/dates/format-day";
-import useAppLocale from "@/lib/i18n/use-app-locale";
+import { categories } from "@/features/landing/constants/landing-content";
 
 export default function CategoriesSection() {
 	const t = useTranslations("landing.categories");
-	const locale = useAppLocale();
 
 	return (
 		<section id="categories">
@@ -23,9 +17,6 @@ export default function CategoriesSection() {
 					</article>
 				))}
 			</div>
-			<aside>
-				{t("footnote", { date: formatWrittenDay(factsCheckedOn, locale) })}
-			</aside>
 		</section>
 	);
 }

@@ -36,7 +36,7 @@ export default function ExamHistoryPage() {
 			) : sessions.length === 0 ? (
 				<div className="mt-8 max-w-xl rounded-[0.9rem] border border-border bg-card p-4">
 					<p className="text-[1rem] leading-relaxed">{t("empty")}</p>
-					<Button size="primary" asChild className="text-[1rem] mt-4 px-6">
+					<Button size="primary" asChild className="text-[1rem] mt-4 px-3">
 						<Link to="/ispit">
 							<Play className="size-4" aria-hidden="true" />
 							{t("firstExam")}

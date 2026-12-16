@@ -302,6 +302,33 @@ body::after {
 }
 
 /* In the base layer so Tailwind colour and transition utilities on links and buttons still win. */
+@layer components {
+	/* Leave room for a 44px tap target even when two actions are stacked. */
+	.action-pill,
+	.action-primary {
+		--action-height: 32px;
+		position: relative;
+		min-height: var(--action-height);
+		margin-block: calc((44px - var(--action-height)) / 2);
+		padding: 4px 8px;
+		border-radius: 9999px;
+	}
+
+	.action-primary {
+		--action-height: 34px;
+	}
+
+	.action-pill::before,
+	.action-primary::before {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		top: 50%;
+		height: 44px;
+		transform: translateY(-50%);
+	}
+}
+
 @layer base {
   button,
   a {

@@ -71,7 +71,7 @@ export default function ExamResultPage({
 							? t("missing.descriptionSignedIn")
 							: t("missing.descriptionSignedOut")}
 				</p>
-				<Button size="primary" asChild className="text-[1rem] mt-8 px-6">
+				<Button size="primary" asChild className="text-[1rem] mt-8 px-3">
 					{session ? (
 						<Link to="/ispit/$sessionId" params={{ sessionId }}>
 							{t("running.continue")}

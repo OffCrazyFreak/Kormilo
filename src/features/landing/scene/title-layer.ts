@@ -9,9 +9,9 @@ function titleTexture() {
 	const label = document.createElement("canvas");
 	const ctx = label.getContext("2d");
 	if (!ctx) throw new Error("Canvas 2D unavailable");
-	const width = 1900;
+	const width = 2560;
 	label.width = width;
-	label.height = 855;
+	label.height = width * 0.45;
 	ctx.font = "bold 100px Georgia";
 	const size = Math.min(
 		(100 * width * 0.826) / ctx.measureText("Kormilo").width,
@@ -22,7 +22,7 @@ function titleTexture() {
 	ctx.textBaseline = "middle";
 	ctx.fillStyle = RIVA_WHITE;
 	ctx.shadowColor = "#00243e99";
-	ctx.shadowBlur = width * 0.013;
+	ctx.shadowBlur = width * 0.008;
 	ctx.shadowOffsetY = 3;
 	const mark = size * 0.665;
 	const left = (width - ctx.measureText("Krmilo").width - mark) / 2;
@@ -41,6 +41,7 @@ function titleTexture() {
 	}
 	const texture = new T.CanvasTexture(label);
 	texture.colorSpace = T.SRGBColorSpace;
+	texture.minFilter = T.LinearMipmapNearestFilter;
 	return texture;
 }
 
@@ -63,17 +64,15 @@ export function titleLayer(
 	plane.position.z = -1;
 	layer.add(plane);
 
-	return function paint(width: number, height: number, heroOffset: number) {
-		if (heroOffset <= -height || heroOffset >= height) {
+	return function paint(title: ReturnType<typeof visibleTitle>) {
+		if (!title) {
 			camera.layers.enableAll();
 			renderer.render(scene, camera);
 			return;
 		}
 
-		const ratio = Math.min(1, (height / width) * 2.03);
-		plane.scale.set(ratio, (ratio * width * 0.45) / height, 1);
-		plane.position.y =
-			1 - 2 * ((width < 768 ? 0.28 : 0.31) + heroOffset / height);
+		plane.scale.set(title.scaleX, title.scaleY, 1);
+		plane.position.y = title.y;
 
 		// Preserve ocean depth so the hull still cuts the water in front of the lettering.
 		camera.layers.set(0);
@@ -84,4 +83,16 @@ export function titleLayer(
 		renderer.render(scene, camera);
 		renderer.autoClear = true;
 	};
+}
+
+export function visibleTitle(
+	width: number,
+	height: number,
+	heroOffset: number,
+) {
+	const scaleX = Math.min(1, (height / width) * 2.03);
+	const scaleY = (scaleX * width * 0.45) / height;
+	const y = 1 - 2 * ((width < 768 ? 0.28 : 0.31) + heroOffset / height);
+	if (Math.abs(y) >= 1 + scaleY) return null;
+	return { scaleX, scaleY, y };
 }

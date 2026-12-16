@@ -3,13 +3,13 @@
 	"cta": {
 		"start": "Kostenlos starten",
 		"continue": "Weiter",
-		"freeNote": "Ohne Registrierung. Dein Fortschritt bleibt in deinem Browser, bis du dich anmeldest."
+		"freeNote": "Ohne Registrierung."
 	},
 	"hero": {
 		"eyebrow": "Skipper-Prüfung in Kroatien (A und B)",
 		"try": "Probier’s aus",
 		"title": "Segle ruhig los,<br></br><accent>komm bereit</accent> im Hafen an.",
-		"description": "Kormilo führt dich durch die ganze Prüfung zum Skipper (voditelj brodice), ruhig und klar, vom hellen Morgen bis zur Sternennacht. Während die Sonne über den Himmel zieht, wird dir der Lernstoff immer klarer."
+		"description": "Kormilo führt dich durch die ganze Prüfung zum Skipper (voditelj brodice), ruhig und klar, vom hellen Morgen bis zur Sternennacht."
 	},
 	"intro": {
 		"title": "Der Schein ist kein Stück Papier. Es ist der Sommer, in dem du<accent> ein Boot steuerst</accent>.",
@@ -18,11 +18,10 @@
 	"categories": {
 		"title": "Zwei Kategorien, <accent>ein Meer</accent>",
 		"minAge": "ab {age, plural, one {# Jahr} other {# Jahren}}",
-		"footnote": "Nach dem Pravilnik o brodicama i jahtama (Verordnung über Boote und Yachten). Die Vorschriften können sich ändern. Zuletzt geprüft: {date}",
 		"a": {
 			"title": "Kategorie A",
 			"summary": "Grundstufe, kleines Boot nahe der Küste",
-			"detail": "Ab 15 Jahren. Boot (brodica) für den persönlichen Gebrauch bis 7 m und bis 15 kW, bis 6 NM von der Küste. Genug für einen ruhigen Sommer in Hafennähe."
+			"detail": "Ab 15 Jahren. Boot (brodica) für den persönlichen Gebrauch bis 7 m und bis 15 kW, bis 6 NM von der Küste."
 		},
 		"b": {
 			"title": "Kategorie B",
@@ -96,18 +95,7 @@
 		"description": "Der Tacho der Prüfungsreife steigt, wenn du Bereiche meisterst, und die App holt dich zu den Themen zurück, bei denen du Fehler machst.",
 		"gaugeLabel": "PRÜFUNGSREIFE",
 		"gaugeValue": "{value} %",
-		"gaugeAria": "Prüfungsreife {value} Prozent",
-		"badges": {
-			"uvod-gotov": {
-				"name": "Einführung fertig"
-			},
-			"prvi-polozen-ispit": {
-				"name": "Erste bestandene Probeprüfung"
-			},
-			"sve-lekcije": {
-				"name": "Alle Lektionen"
-			}
-		}
+		"gaugeAria": "Prüfungsreife {value} Prozent"
 	},
 	"pricing": {
 		"title": "Alles ist kostenlos.",
@@ -143,10 +131,6 @@
 	"pwa": {
 		"title": "Die App immer griffbereit",
 		"perks": {
-			"home": {
-				"title": "Mit einem Tippen geöffnet",
-				"description": "Sie hat ein eigenes Symbol auf dem Startbildschirm und öffnet sich im Vollbild, ohne Adressleiste."
-			},
 			"offline": {
 				"title": "Funktioniert auch ohne Empfang",
 				"description": "Lektionen, Übung und Probeprüfung funktionieren auch ohne Internet. Anmeldung und Synchronisierung warten, bis du wieder online bist."

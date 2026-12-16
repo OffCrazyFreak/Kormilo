@@ -11,7 +11,7 @@ export default function DangerTrigger({
 		<Button
 			type="button"
 			variant="outline"
-			className="border-destructive/40 px-4 text-destructive hover:bg-destructive/10 hover:text-destructive dark:text-red-400 dark:hover:text-red-400"
+			className="border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive dark:text-red-400 dark:hover:text-red-400"
 			{...props}
 		>
 			<Trash2 className="size-4" aria-hidden="true" />

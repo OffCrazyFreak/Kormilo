@@ -5,7 +5,7 @@ import { throwShaderError } from "@/lib/animation/shader-error";
 import { companion } from "./companion";
 import { chartRoute, positionCamera } from "./journey";
 import { scenery } from "./scenery";
-import { titleLayer } from "./title-layer";
+import { titleLayer, visibleTitle } from "./title-layer";
 import { vessel } from "./vessel";
 
 function daylight(scene: T.Scene) {
@@ -108,20 +108,25 @@ export function mount(sea: HTMLCanvasElement, context: WebGL2RenderingContext) {
 		const move = chartRoute(world);
 		const paint = titleLayer(layer, renderer, scene, camera);
 		let width = 0,
-			height = 0;
+			height = 0,
+			pixelRatio = 0;
 
 		function draw(progress: number, time: number, heroOffset: number) {
 			const w = sea.clientWidth,
 				h = sea.clientHeight;
 			if (w * h === 0) return false;
-			if (w !== width || h !== height) {
+			const title = visibleTitle(w, h, heroOffset);
+			const budget = title ? 2073600 : 1040000;
+			const ratio = Math.min(
+				1.6,
+				window.devicePixelRatio,
+				Math.sqrt(budget / (w * h)),
+			);
+			if (w !== width || h !== height || ratio !== pixelRatio) {
 				width = w;
 				height = h;
-				renderer.setDrawingBufferSize(
-					w,
-					h,
-					Math.min(1.6, window.devicePixelRatio, Math.sqrt(1040000 / (w * h))),
-				);
+				pixelRatio = ratio;
+				renderer.setDrawingBufferSize(w, h, ratio);
 			}
 
 			const night = T.MathUtils.smoothstep(progress, 6.9, 12.6);
@@ -148,7 +153,7 @@ export function mount(sea: HTMLCanvasElement, context: WebGL2RenderingContext) {
 			sail(progress, time, yaw, amplitude, speed, night);
 			positionCamera(camera, progress, w, h);
 			swim(camera, progress, time, amplitude, w < 768);
-			paint(w, h, heroOffset);
+			paint(title);
 			return true;
 		}
 		return { draw, dispose };

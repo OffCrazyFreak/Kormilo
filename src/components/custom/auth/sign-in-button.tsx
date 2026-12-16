@@ -13,14 +13,15 @@ import useAuthStatus from "@/lib/auth/use-auth-status";
 import { cn } from "@/lib/utils";
 
 const VARIANT_CLASS = {
-	row: "h-11 w-full gap-2 px-4",
-	pill: `h-8 gap-2 px-4 md:h-9 ${HEADER_PILL_HIT_AREA}`,
+	row: "w-full",
+	primary: "px-2.5",
+	pill: `h-8 px-3 md:h-9 ${HEADER_PILL_HIT_AREA}`,
 	icon: "size-8 p-0",
 } as const;
 
 interface ISignInButtonProps
 	extends Omit<ComponentProps<typeof Button>, "variant" | "type"> {
-	/** `row` fills its row, `pill` sits in a header, `icon` is the bare Google logo for a narrow rail. */
+	/** `primary` pairs with a primary action, `row` fills its row, `pill` sits in a header, `icon` is the bare Google logo for a narrow rail. */
 	variant: keyof typeof VARIANT_CLASS;
 	/** Where to come back after sign-in; the current page by default. */
 	returnTo?: string;
@@ -43,7 +44,13 @@ export default function SignInButton({
 
 	return (
 		<Button
-			size="compact"
+			size={
+				variant === "primary"
+					? "primary"
+					: variant === "row"
+						? "default"
+						: "compact"
+			}
 			type="button"
 			variant="outline"
 			onClick={(event) => {

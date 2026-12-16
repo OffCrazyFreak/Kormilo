@@ -43,7 +43,7 @@ export default function PracticeFocusSection({
 			<Button
 				asChild
 				variant="outline"
-				className="mt-3 w-full sm:w-auto sm:px-8"
+				className="mt-3 w-full sm:w-auto sm:px-4"
 			>
 				<Link {...subjectPracticeLink(readiness.weakest?.id)}>
 					{t(buttonKey(readiness.weakest))}

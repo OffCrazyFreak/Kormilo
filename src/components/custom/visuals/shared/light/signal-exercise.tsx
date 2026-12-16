@@ -25,7 +25,7 @@ export default function SignalExercise<T extends string>({
 	return (
 		<div className="space-y-3">
 			<button
-				className="min-h-11 rounded-xl bg-[#0c5468] px-4 font-medium text-white hover:bg-[#137287]"
+				className="action-pill rounded-xl bg-[#0c5468] font-medium text-white hover:bg-[#137287]"
 				type="button"
 				onClick={() => (signal ? setSignal(undefined) : next())}
 			>

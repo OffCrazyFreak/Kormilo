@@ -103,21 +103,18 @@
 		gap: 12px;
 		font-size: 14px;
 		text-align: center;
-		max-width: 34ch;
+		max-width: 100%;
 	}
 	& .start {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 23px;
-		border-radius: 44px;
 		background: var(--warm);
 		color: #082638;
 		font-weight: 650;
-		padding: 13px 25px;
+		gap: 9px;
+		padding-inline: 12px;
 	}
 	& .start span {
 		font-size: 22px;
+		line-height: 1;
 	}
 	& .start:hover {
 		background: #fff0c7;
@@ -152,8 +149,7 @@
 		line-height: 1.6;
 		margin-top: 22px;
 	}
-	& #categories h2,
-	& #categories aside {
+	& #categories h2 {
 		text-align: center;
 	}
 	& #route {
@@ -219,7 +215,7 @@
 	& #lessons {
 		display: flex;
 		flex-direction: column;
-		gap: calc(var(--h) * 0.34);
+		gap: clamp(44px, 15svh, 160px);
 		padding-block: 65px;
 	}
 	& .paths {
@@ -228,8 +224,6 @@
 		gap: 4vw;
 	}
 	& .paths a {
-		border-top: 1px solid #fff9;
-		padding-top: 15px;
 		color: inherit;
 		text-decoration: none;
 	}
@@ -247,18 +241,6 @@
 	}
 	& #ready > div {
 		width: 42%;
-	}
-	& .badges {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-		margin-top: 28px;
-	}
-	& .badges span {
-		font-size: 13px;
-		padding: 8px 13px;
-		border: 1px solid #ffffff85;
-		border-radius: 30px;
 	}
 	& #price small {
 		margin-top: 28px;
@@ -305,15 +287,13 @@
 		margin: 0 auto 26px;
 	}
 	& #end {
-		min-height: calc(var(--h) + var(--foot, 0px));
+		min-height: calc(var(--h) * 0.78 + var(--foot, 0px));
+		padding-bottom: calc(var(--foot, 0px) + 32px);
 		text-align: center;
-		padding-top: max(90px, 10svh);
-		& > div {
-			align-items: center;
-		}
+		padding-top: max(64px, 7svh);
 	}
 	& #end h2 {
-		scroll-margin-top: 70px;
+		scroll-margin-top: 84px;
 		font-size: min(7vw, 68px);
 	}
 	& #end p {
@@ -349,7 +329,8 @@
 			gap: 7px;
 		}
 		& .start {
-			padding: 10px 21px;
+			padding-inline: 10px;
+			gap: 8px;
 		}
 		& h2 {
 			font-size: 43px;
@@ -396,7 +377,7 @@
 			align-items: end;
 		}
 		& #end h2 {
-			font-size: 39px;
+			font-size: clamp(30px, 9.5vw, 39px);
 		}
 		& #quote h2 {
 			font-size: 36px;
@@ -442,10 +423,11 @@
 		background: none;
 		border-radius: 0;
 		color: #fff4db;
-		gap: 28px;
+		line-height: 1;
+		gap: 14px;
 		font-size: 21px;
 		border-bottom: 1px solid;
-		padding: 4px 0;
+		padding: 0;
 	}
 	& .start:hover {
 		color: var(--warm);
@@ -455,8 +437,8 @@
 		font-weight: 400;
 	}
 	& .cta {
-		justify-items: start;
-		text-align: left;
+		justify-items: center;
+		text-align: center;
 		gap: 10px;
 		padding-bottom: 5px;
 	}
@@ -469,7 +451,6 @@
 			margin-bottom: 8px;
 		}
 		& .cta {
-			justify-items: center;
 			gap: 4px;
 		}
 		& .cta > span {
