@@ -13,6 +13,7 @@ export interface IStoredSubscription {
 export type PushSender = (
 	subscription: IStoredSubscription,
 	message: IReminderMessage,
+	ttl: number,
 ) => Promise<PushResult>;
 
 // A reminder is stale after a few hours, so the push service drops it instead of delivering it at noon.
@@ -27,7 +28,7 @@ const GONE_STATUSES = [404, 410];
 export function createPushSender(
 	config: NonNullable<ReturnType<typeof getVapidConfig>>,
 ): PushSender {
-	return async function send(subscription, message) {
+	return async function send(subscription, message, ttl) {
 		try {
 			await sendNotification(
 				{
@@ -36,7 +37,7 @@ export function createPushSender(
 				},
 				JSON.stringify(message),
 				{
-					TTL: TTL_SECONDS,
+					TTL: Math.min(ttl, TTL_SECONDS),
 					timeout: REQUEST_TIMEOUT_MS,
 					urgency: "normal",
 					vapidDetails: {
@@ -56,7 +57,7 @@ export function createPushSender(
 			}
 
 			// Never the subscription: its address is a credential for that browser.
-			console.error("push send failed", status, (error as Error).message);
+			console.error("push send failed", status);
 
 			return "failed";
 		}

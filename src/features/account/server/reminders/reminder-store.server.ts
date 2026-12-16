@@ -2,7 +2,7 @@ import { and, desc, eq, notInArray, sql } from "drizzle-orm";
 import { pushSubscription, studyReminder, user } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import {
-	dueReminderDay,
+	dueReminder,
 	localDay,
 } from "@/features/account/server/reminders/due-reminders";
 import {
@@ -90,7 +90,8 @@ function reminderStatement(
 	};
 
 	// A save never fires a reminder at once: if today's time has already come, today counts as sent, and the first message is the next occurrence.
-	const skipToday = dueReminderDay(now, { ...input, lastSentOn: null });
+	const skipToday =
+		dueReminder(now, { ...input, lastSentOn: null })?.day ?? null;
 	const today = localDay(now, input.timeZone);
 
 	return db
@@ -100,8 +101,8 @@ function reminderStatement(
 			target: studyReminder.userId,
 			set: {
 				...settings,
-				// A send that already happened today stays recorded whatever else changes, so a new time cannot send a second reminder the same day; an older day is stale.
-				lastSentOn: sql`case when ${studyReminder.lastSentOn} = ${today} then ${studyReminder.lastSentOn} else ${skipToday} end`, // SQL. i18n-ignore
+				// A time or zone change must never rewind a recorded delivery.
+				lastSentOn: sql`case when ${studyReminder.lastSentOn} >= ${today} then ${studyReminder.lastSentOn} else ${skipToday} end`, // SQL. i18n-ignore
 			},
 		});
 }
@@ -121,27 +122,30 @@ function subscriptionStatements(
 				target: pushSubscription.endpoint,
 				set: {
 					userId,
+					lastSentOn: sql`case when ${pushSubscription.userId} = ${userId} then ${pushSubscription.lastSentOn} end`, // SQL. i18n-ignore
 					p256dh: keys.p256dh,
 					auth: keys.auth,
 					createdAt: new Date(),
 				},
 			}),
-		db
-			.delete(pushSubscription)
-			.where(
-				and(
-					eq(pushSubscription.userId, userId),
-					notInArray(
-						pushSubscription.endpoint,
-						db
-							.select({ endpoint: pushSubscription.endpoint })
-							.from(pushSubscription)
-							.where(eq(pushSubscription.userId, userId))
-							.orderBy(desc(pushSubscription.createdAt))
-							.limit(MAX_SUBSCRIPTIONS_PER_USER),
-					),
+		db.delete(pushSubscription).where(
+			and(
+				eq(pushSubscription.userId, userId),
+				notInArray(
+					pushSubscription.endpoint,
+					db
+						.select({ endpoint: pushSubscription.endpoint })
+						.from(pushSubscription)
+						.where(eq(pushSubscription.userId, userId))
+						.orderBy(
+							desc(pushSubscription.createdAt),
+							desc(sql`${pushSubscription.endpoint} = ${endpoint}`),
+							desc(sql`rowid`),
+						)
+						.limit(MAX_SUBSCRIPTIONS_PER_USER),
 				),
 			),
+		),
 	];
 }
 
