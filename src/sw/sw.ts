@@ -51,11 +51,12 @@ cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
 
 // Account sync and server functions never touch Cache Storage: private data stays out of it.
+function isServerPath(pathname: string) {
+	return pathname.startsWith("/api/") || pathname.startsWith("/_serverFn/");
+}
+
 registerRoute(
-	({ url, sameOrigin }) =>
-		sameOrigin &&
-		(url.pathname.startsWith("/_serverFn/") ||
-			url.pathname.startsWith("/api/")),
+	({ url, sameOrigin }) => sameOrigin && isServerPath(url.pathname),
 	new NetworkOnly(),
 );
 
@@ -106,8 +107,19 @@ registerRoute(
 // A page that is neither online nor opened before gets the offline page.
 setCatchHandler(async ({ request }) => {
 	if (request.destination === "document") {
-		// The offline page in the language of the address that failed.
-		const { pathname } = new URL(request.url);
+		const { origin, pathname } = new URL(request.url);
+		if (
+			origin === self.location.origin &&
+			pathname === "/api/auth/callback/google"
+		) {
+			// Never pass a one-time callback URL to the client router or replay it on reload.
+			return Response.redirect(
+				new URL("/offline?signIn=interrupted", origin),
+				303,
+			);
+		}
+		if (isServerPath(pathname)) return Response.error();
+
 		const offline = await matchPrecache(
 			withLocale(OFFLINE_PAGE_PATH, localeOfPath(pathname)),
 		);
