@@ -1,0 +1,46 @@
+{
+	"spellTitle": "Črkuj",
+	"symbolHeading": "{kind, select, digit {Številka} other {Črka}} {symbol}",
+	"examShort": "Na izpitu pogosto samo: {value}",
+	"pronunciation": "Izgovor: {value}",
+	"symbolLabel": "{symbol}: {word}",
+	"drill": {
+		"spelledLabel": "Že črkovano",
+		"question": "Kako izgovoriš {kind, select, digit {številko} other {črko}} <b>{symbol}</b>{mark, select, yes { (brez strešice)} other {}}?",
+		"done": "Pravilno: {words}.",
+		"nextIsland": "Naslednji otok",
+		"repeat": "Ponovi"
+	},
+	"input": {
+		"label": "Vpiši ime čolna, otoka ali svoje ime",
+		"hasMark": " (s strešico)"
+	},
+	"spoken": {
+		"A": "AL-FA",
+		"B": "BRA-VO",
+		"C": "ČAR-LI",
+		"D": "DEL-TA",
+		"E": "EK-O",
+		"F": "FOKS-TROT",
+		"G": "GOLF",
+		"H": "HO-TEL",
+		"I": "IN-DI-A",
+		"J": "DŽU-LI-ET",
+		"K": "KI-LO",
+		"L": "LI-MA",
+		"M": "MAJK",
+		"N": "NO-VEM-BER",
+		"O": "OS-KA",
+		"P": "PA-PA",
+		"Q": "KE-BEK",
+		"R": "RO-MI-O",
+		"S": "SI-ER-A",
+		"T": "TANG-GO",
+		"U": "JU-NI-FORM",
+		"V": "VIK-TA",
+		"W": "VIS-KI",
+		"X": "EKS-REJ",
+		"Y": "JANG-KI",
+		"Z": "ZU-LU"
+	}
+}

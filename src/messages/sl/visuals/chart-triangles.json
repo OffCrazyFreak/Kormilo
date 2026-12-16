@@ -1,0 +1,39 @@
+{
+	"roseTrue": "pravi",
+	"figure": {
+		"hiddenLabel": "Karta z rožo in črto kurza od {from} do {to}",
+		"label": "Karta z rožo, črto kurza od {from} do {to} in dvema trikotnikoma. Korak {number}: {title}"
+	},
+	"stepper": {
+		"progress": "KORAK {number} OD {total}",
+		"slider": "Drsi prvi trikotnik proti roži",
+		"throughCentre": "skozi središče",
+		"back": "Nazaj",
+		"next": "Naprej",
+		"repeat": "Ponovi",
+		"note": "Roža na karti ima dva kroga: zunanji je pravi, notranji magnetni. Pravi kurz (Kp) bereš na zunanjem."
+	},
+	"steps": {
+		"join": {
+			"title": "Poveži dve točki",
+			"text": "Črta kurza gre od izhodiščne točke {from} do ciljne točke {to}. Puščica kaže, kam pluješ."
+		},
+		"first": {
+			"title": "Prvi trikotnik na črto",
+			"text": "Z enim trikotnikom prekriješ črto kurza: njegova najdaljša stranica leži natančno na črti."
+		},
+		"second": {
+			"title": "Drugi trikotnik ob prvem",
+			"text": "Drugi trikotnik prisloni ob kateto prvega in ga trdno drži. Po njem drsiš."
+		},
+		"slide": {
+			"title": "Drsi brez vrtenja",
+			"text": "Prvi trikotnik drsiš ob drugem, brez vrtenja in brez ločevanja, dokler najdaljša stranica ne gre skozi središče najbližje rože. Ostane vzporedna s črto kurza."
+		},
+		"read": {
+			"title": "Preberi kot na robu rože",
+			"forward": "Predstavljaj si premec v središču rože, obrnjen tja, kamor pluješ, proti {to}. Na tej strani najdaljša stranica seka zunanji krog pri {reading}. Nasprotna stran, {opposite}, bi bila napaka za 180°.",
+			"reverse": "Nazaj od B do A pluješ s povratnim kurzom: {sum}. Premec v središču rože gleda proti A, zato bereš {reading}, ne {opposite}."
+		}
+	}
+}

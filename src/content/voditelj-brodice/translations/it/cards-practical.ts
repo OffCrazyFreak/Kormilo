@@ -86,7 +86,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Che cosa fai quando il motore si surriscalda?",
 		answer:
-			"Porta l'acceleratore al minimo (prazni hod), controlla la temperatura e verifica la presa a mare: la valvola dell'acqua di mare è aperta e, sul fuoribordo, c'è il getto di controllo (kontrolni mlaz) sul lato del cofano motore?\nSe l'acqua non esce (nessun getto) o la temperatura continua a salire, spegni il motore e cerca la causa. Spesso è una girante (impeler) consumata o una presa a mare intasata (sacchetto, alghe).\nNon spegnere il motore finché esce il getto d'acqua, perché il raffreddamento funziona ancora. Se la pressione dell'olio cala di colpo, spegni subito il motore.",
+			"Porta l'acceleratore al minimo (prazni hod), controlla la temperatura e verifica la presa a mare: la valvola dell'acqua di mare è aperta e, sul fuoribordo, c'è il getto di controllo (kontrolni mlaz) sul lato del cofano motore?\nSe l'acqua non esce (nessun getto), la temperatura continua a salire o l'allarme di surriscaldamento rimane attivo, spegni il motore e cerca la causa. Spesso è una girante (impeler) consumata o una presa a mare intasata (sacchetto, alghe).\nIl motore può surriscaldarsi anche con un getto di controllo regolare. Se la pressione dell'olio cala di colpo, spegni subito il motore.",
 		ref: "Esercizio 8",
 		source: "qa-doc-question",
 	},

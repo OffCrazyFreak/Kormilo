@@ -130,7 +130,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Ein Maschinenfahrzeug ist jedes Fahrzeug, das ein Motor antreibt. Ein Segelfahrzeug mit laufender Maschine ist ebenfalls ein Maschinenfahrzeug, auch wenn die Segel gesetzt sind (siehe Lektion „Segelfahrzeuge und Ruderboote“).\n\nJe länger das Fahrzeug ist, desto mehr Lichter hat es.",
+					"Ein Maschinenfahrzeug ist jedes Fahrzeug, das ein Motor antreibt. Ein Segelfahrzeug unter Motor ist ebenfalls ein Maschinenfahrzeug, auch wenn die Segel gesetzt sind (siehe Lektion „Segelfahrzeuge und Ruderboote“).\n\nJe länger das Fahrzeug ist, desto mehr Lichter hat es.",
 			},
 			{
 				type: "table",
@@ -201,7 +201,7 @@ const lessons: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"Unter 7 m und bis 7 kn: weißes Rundumlicht.",
+			"Unter 7 m und bis 7 kn: weißes Rundumlicht und Seitenlichter, wenn möglich.",
 			"Unter 12 m: Seitenlichter und weißes Rundumlicht.",
 			"12 bis 50 m: Topplicht, Seitenlichter, Hecklicht.",
 			"Über 50 m: zwei Topplichter, das hintere höher.",
@@ -261,7 +261,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"Wenn ein Segelfahrzeug die Maschine startet, wird es zum **Maschinenfahrzeug**. Es zeigt das Topplicht, und tagsüber setzt es einen schwarzen Kegel mit der Spitze nach unten. Es verliert auch den Vorrang (prednost), den ein Segelfahrzeug gegenüber Maschinenfahrzeugen hat.",
+					"Wenn die Maschine ein Segelfahrzeug antreibt, wird es zum **Maschinenfahrzeug**. Es zeigt das Topplicht, und tagsüber setzt es einen schwarzen Kegel mit der Spitze nach unten. Es verliert auch den Vorrang (prednost), den ein Segelfahrzeug gegenüber Maschinenfahrzeugen hat.",
 			},
 			{
 				type: "remember",
@@ -269,7 +269,7 @@ const lessons: ILesson[] = [
 				items: [
 					"Segelfahrzeug unter Segeln: kein weißes Topplicht.",
 					"Dreifarbenlaterne: nur auf einem Segelfahrzeug unter 20 m Länge und ohne die anderen Seitenlichter und das Hecklicht.",
-					"Segelfahrzeug mit laufender Maschine = Maschinenfahrzeug.",
+					"Segelfahrzeug unter Motor = Maschinenfahrzeug.",
 					"Ruderboot: Lichter eines Segelfahrzeugs oder weiße Laterne bereithalten.",
 				],
 			},
@@ -433,10 +433,7 @@ const lessons: ILesson[] = [
 					],
 					["Tiefgangbehindert", "Zylinder"],
 					["Fischerei", "zwei Kegel, Spitze an Spitze"],
-					[
-						"Segelfahrzeug mit laufender Maschine",
-						"Kegel mit der Spitze nach unten",
-					],
+					["Segelfahrzeug unter Motor", "Kegel mit der Spitze nach unten"],
 					[
 						"Schleppen, Anhang länger als 200 m",
 						"Rhombus, am Schlepper und am Anhang",

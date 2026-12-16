@@ -195,7 +195,7 @@ const lessons: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"Under 7 m and up to 7 kn: white all-round light.",
+			"Under 7 m and up to 7 kn: white all-round light and sidelights if practicable.",
 			"Under 12 m: sidelights and a white all-round light.",
 			"12 to 50 m: masthead light, sidelights, sternlight.",
 			"Over 50 m: two masthead lights, the rear one higher.",
@@ -252,7 +252,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"When a sailing vessel starts its engine, it becomes a **power-driven vessel**. It shows the masthead light, and by day a black cone with the apex down. It also loses the priority (prednost) that a sailing vessel has over power-driven vessels.",
+					"When the engine propels a sailing vessel, it becomes a **power-driven vessel**. It shows the masthead light, and by day a black cone with the apex down. It also loses the priority (prednost) that a sailing vessel has over power-driven vessels.",
 			},
 			{
 				type: "remember",

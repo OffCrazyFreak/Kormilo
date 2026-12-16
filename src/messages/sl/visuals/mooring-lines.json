@@ -1,0 +1,39 @@
+{
+	"modeGroup": "Vrsta priveza",
+	"modes": {
+		"side": {
+			"label": "Z bokom ob obali",
+			"note": "Čoln se priveže z bokom ob obalo ali ob drugo plovilo.",
+			"description": "Čoln leži z bokom ob obali, privezan s premčno in krmno vrvjo ter špringom."
+		},
+		"four-buoy": {
+			"label": "Štirivez, plovec",
+			"note": "Tako jih ob isti obali stane več.",
+			"description": "Štirivez: čoln je s krmo obrnjen proti obali in privezan nanjo, premec pa drži plovec."
+		},
+		"four-anchor": {
+			"label": "Štirivez, sidro",
+			"note": "Tako jih ob isti obali stane več.",
+			"description": "Štirivez: čoln je s krmo obrnjen proti obali in privezan nanjo, premec pa drži sidro."
+		}
+	},
+	"legend": {
+		"bowLine": "<name>Premčna</name>: drži premec ob obali",
+		"sternLine": "<name>Krmna</name>: drži krmo ob obali",
+		"spring": "<name>Špring</name>: preprečuje, da bi čoln drsel naprej ali nazaj ob obali",
+		"stern": "<name>Krma</name>: privezana na obalo",
+		"bowBuoy": "<name>Premec</name>: na plovcu (mooringu)",
+		"bowAnchor": "<name>Premec</name>: na sidru"
+	},
+	"drawingNote": "Risba je shematska: kaže, čemu služi katera vrv, ne natančnih mer.",
+	"hiddenSceneLabel": "Čoln, privezan ob obali, pogled od zgoraj.",
+	"scene": {
+		"quay": "obala",
+		"sternTied": "krma privezana na obalo",
+		"bowOnBuoy": "premec na plovcu",
+		"bowOnAnchor": "premec na sidru",
+		"sternLine": "krmna",
+		"spring": "špring",
+		"bowLine": "premčna"
+	}
+}

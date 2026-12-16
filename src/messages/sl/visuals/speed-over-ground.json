@@ -1,0 +1,25 @@
+{
+	"knots": "{value} kn",
+	"currentFrom": "Tok prihaja",
+	"sides": {
+		"pramac": "V premec",
+		"krma": "V krmo",
+		"bok": "Z desnega boka"
+	},
+	"logSlider": "Merilnik hitrosti (log), skozi vodo",
+	"currentSlider": "Tok",
+	"logNote": "Log ne vidi toka, GPS ga vidi. Za čas prihoda računaj s hitrostjo čez dno.",
+	"summary": {
+		"pramac": "Tok v premec odvzame: {log} - {current} = {ground} čez dno.",
+		"krma": "Tok v krmo doda: {log} + {current} = {ground} čez dno.",
+		"bok": "Tok z boka te zanaša vstran: premec gleda naprej, čoln pa gre poševno."
+	},
+	"figure": {
+		"hiddenLabel": "Čoln od zgoraj, premec zgoraj. Merilnik hitrosti skozi vodo {log}, tok {side, select, pramac {v premec} krma {v krmo} other {z desnega boka}} {current}.",
+		"driftLabel": "Čoln od zgoraj, premec zgoraj. Merilnik hitrosti skozi vodo {log}, tok {side, select, pramac {v premec} krma {v krmo} other {z desnega boka}} {current}, tok zanaša čoln vstran.",
+		"groundLabel": "Čoln od zgoraj, premec zgoraj. Merilnik hitrosti skozi vodo {log}, tok {side, select, pramac {v premec} krma {v krmo} other {z desnega boka}} {current}, GPS čez dno {ground}.",
+		"log": "Log, skozi vodo",
+		"current": "Tok",
+		"ground": "GPS, čez dno"
+	}
+}

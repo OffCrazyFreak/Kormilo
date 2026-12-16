@@ -1,0 +1,55 @@
+{
+	"drawingLabel": "Čoln, privezan ob bencinski črpalki s črpalko za gorivo",
+	"board": {
+		"label": "Stanje na čolnu",
+		"motor": "Motor: <b>{state, select, started {vžgan} stopped {ugasnjen} other {deluje}}</b>",
+		"passengers": "Potniki: <b>{place, select, ashore {na obali} other {na čolnu}}</b>"
+	},
+	"placedLabel": "Razvrščeno",
+	"miss": "Po vrstnem redu lekcije je zdaj na vrsti korak {number}: <b>{step}</b> {why}",
+	"done": "{mistakes, plural, =0 {Vrstni red je pravilen, brez napak.} one {Vrstni red je pravilen. # napačen dotik.} two {Vrstni red je pravilen. # napačna dotika.} few {Vrstni red je pravilen. # napačni dotiki.} other {Vrstni red je pravilen. # napačnih dotikov.}}",
+	"prompt": "Dotakni se koraka, ki sledi ({number} od {total}). Koraki 2 do 7 sledijo vrstnemu redu lekcije, pomembno pa je, da so vsi opravljeni pred točenjem.",
+	"restart": "Znova",
+	"steps": {
+		"moor": {
+			"text": "Pristani in čvrsto priveži čoln.",
+			"why": "Najprej se priveže, šele nato sledi vse ostalo."
+		},
+		"engineOff": {
+			"text": "Ugasni motor in vse naprave, ki lahko iskrijo.",
+			"why": "Hlapi goriva in ena iskra lahko povzročijo požar ali eksplozijo."
+		},
+		"disembark": {
+			"text": "Izkrcaj potnike, na čolnu ostane samo posadka.",
+			"why": "Če pride do požara ali eksplozije, mora biti na čolnu čim manj ljudi."
+		},
+		"noFlame": {
+			"text": "Prepoved kajenja in odprtega ognja.",
+			"why": "Hlapi goriva in odprt ogenj ne gredo skupaj."
+		},
+		"extinguisher": {
+			"text": "Gasilni aparat pripravi.",
+			"why": "Aparat je pripravljen pred točenjem, ne šele ko ga je treba."
+		},
+		"closeOpenings": {
+			"text": "Zapri odprtine na krovu, da hlapi ne vstopijo v notranjost.",
+			"why": "Odprtine se zaprejo pred točenjem, da hlapi ne vstopijo v notranjost."
+		},
+		"static": {
+			"text": "Odvedi statično elektriko (kleščami za ozemljitev ali pištola ves čas v stiku z vratom rezervoarja).",
+			"why": "Statična elektrika se odvede pred točenjem in med njim."
+		},
+		"fill": {
+			"text": "Toči. Voditelj je ves čas ob mestu točenja.",
+			"why": "Točiš šele, ko je vse prej opravljeno, voditelj pa ne odide od mesta točenja."
+		},
+		"ventilate": {
+			"text": "Po točenju prezrači motorni prostor in prostor rezervoarja z ventilatorjem.",
+			"why": "Hlapi se morajo odstraniti pred prvo iskro ob zagonu."
+		},
+		"restart": {
+			"text": "Šele nato zaženi motor in vkrcaj potnike.",
+			"why": "Motor se zažene šele po prezračevanju, potniki pa vstopijo zadnji."
+		}
+	}
+}

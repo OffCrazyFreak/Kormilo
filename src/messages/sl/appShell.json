@@ -1,0 +1,44 @@
+{
+	"nav": {
+		"home": "Domov",
+		"learn": "Učenje",
+		"practice": "Vadba",
+		"exam": "Izpit",
+		"progress": "Napredek"
+	},
+	"learnLinks": {
+		"glossary": "Slovar pojmov"
+	},
+	"practiceLinks": {
+		"byArea": "Po področjih",
+		"mixed": "Vse pomešano",
+		"dueToday": "Za ponovitev danes",
+		"wrongAnswers": "Napačni odgovori",
+		"weakAreas": "Šibka področja",
+		"bookmarked": "Označena vprašanja",
+		"oralExam": "Ustni izpit"
+	},
+	"accountMenu": {
+		"signOut": "Odjava",
+		"triggerLabel": "Račun: {name}"
+	},
+	"notFound": {
+		"title": "Te strani ni",
+		"description": "Morda je bila lekcija premaknjena ali pa je naslov napačno vpisan. Vse lekcije so na enem mestu.",
+		"lessonsLink": "Pojdi na lekcije"
+	},
+	"categoryName": "Kategorija {level}",
+	"levelForm": {
+		"category": "Kategorija"
+	},
+	"sidebar": {
+		"openSection": "Odpri: {label}",
+		"closeSection": "Zapri: {label}"
+	},
+	"theme": {
+		"title": "Videz",
+		"light": "Svetla",
+		"auto": "Sistem",
+		"dark": "Temna"
+	}
+}

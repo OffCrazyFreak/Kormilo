@@ -219,7 +219,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Non deve avere alcun fanale", correct: false },
 		],
 		explanation:
-			"Per le barche a motore più piccole e lente basta un solo fanale bianco visibile per tutto l'orizzonte. Se si possono installare, sono consigliati anche i fanali laterali.",
+			"Una barca a motore (brodica) più corta di 7 m, con velocità massima di 7 kn o meno, può mostrare un fanale bianco visibile per tutto l'orizzonte. Se possibile, deve mostrare anche i fanali laterali.",
 		ruleRef: "COLREG (RIPAM), regola 23",
 		difficulty: 1,
 		source: "original",
@@ -266,7 +266,8 @@ const questions: IQuestion[] = [
 		lesson: "svjetla-motornih-plovila",
 		level: "common",
 		type: "single",
-		prompt: "Quali fanali mostra una nave a motore lunga 30 m quando naviga?",
+		prompt:
+			"Quali fanali deve mostrare come minimo una nave a motore lunga 30 m quando naviga?",
 		options: [
 			{
 				id: "a",
@@ -376,7 +377,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "Falso", correct: true },
 		],
 		explanation:
-			"Il solo fanale bianco visibile per tutto l'orizzonte è ammesso per una barca più corta di 7 m che non può superare i 7 kn. Una barca più veloce deve avere anche i fanali laterali.",
+			"Una barca a motore (brodica) più corta di 7 m, con velocità massima di 7 kn o meno, può mostrare un fanale bianco visibile per tutto l'orizzonte. Se possibile, deve mostrare anche i fanali laterali. Una barca che può raggiungere i 20 kn deve mostrare anche i fanali laterali.",
 		ruleRef: "COLREG (RIPAM), regola 23",
 		difficulty: 2,
 		source: "original",
@@ -489,7 +490,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Quale barca a vela può usare il fanale combinato in cima all'albero?",
+			"Quale limite di lunghezza vale per una barca a vela che usa il fanale tricolore in cima all'albero?",
 		options: [
 			{ id: "a", text: "Più corta di 7 m", correct: false },
 			{ id: "b", text: "Più corta di 12 m", correct: false },
@@ -509,7 +510,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "true-false",
 		prompt:
-			"Una barca a vela che naviga con le vele alzate e il motore acceso è considerata un'unità a motore.",
+			"Una barca a vela spinta dal motore è considerata un'unità a motore anche con le vele alzate.",
 		options: [
 			{ id: "t", text: "Vero", correct: true },
 			{ id: "f", text: "Falso", correct: false },

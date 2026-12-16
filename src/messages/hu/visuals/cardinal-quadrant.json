@@ -1,0 +1,26 @@
+{
+	"intro": "Húzd a hajót a veszély körül, vagy válassz egy negyedet. A kardinális jel a biztonságos víz negyedében áll, és azon az oldalon haladsz el mellette, amelyről a nevét kapta.",
+	"quadrantGroup": "Negyed",
+	"markSummary": "{color}; {topmark}.",
+	"flashNote": "A felvillanások olyanok, mint az óralap számai: kelet 3, dél 6 és egy hosszú, nyugat 9, az északi pedig megszakítás nélküli fényt mutat.",
+	"chartLabel": "A veszély körüli negyedek. A hajó a következő negyedben van: {quadrant}.",
+	"hazard": "veszély",
+	"quiz": {
+		"identifyPrompt": "Melyik kardinális jel ez?",
+		"passPrompt": "Az orr előtt a {quadrant, select, N {északi (N)} E {keleti (E)} S {déli (S)} other {nyugati (W)}} kardinális jel áll. Merre haladsz el mellette?",
+		"names": {
+			"N": "északi (N)",
+			"E": "keleti (E)",
+			"S": "déli (S)",
+			"W": "nyugati (W)"
+		},
+		"passChoice": "{quadrant, select, N {Az északi oldalán haladj el} E {A keleti oldalán haladj el} S {A déli oldalán haladj el} other {A nyugati oldalán haladj el}}",
+		"explanation": "{color}, csúcsjel: {topmark}. A kúpok csúcsai mutatják, hol van a fekete. {pass}"
+	},
+	"compass": {
+		"northWest": "NW",
+		"northEast": "NE",
+		"southWest": "SW",
+		"southEast": "SE"
+	}
+}

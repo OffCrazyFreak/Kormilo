@@ -1,0 +1,132 @@
+{
+	"title": "Haladás",
+	"loading": "A haladásod betöltése",
+	"readiness": {
+		"title": "Felkészültség a vizsgára",
+		"weakest": "Leggyengébb: <accent>{subject}</accent>",
+		"startHere": "Itt kezdd: <accent>{subject}</accent>",
+		"practiseWeakest": "Gyakorold a leggyengébbet",
+		"practiseFirst": "Ezt gyakorold először",
+		"note": "A százalék a már látott kérdéseken elért pontosságod. Minél többet teljesítesz, annál megbízhatóbb a becslés."
+	},
+	"stats": {
+		"title": "Lefedettség és pontosság",
+		"seenQuestions": "Látott kérdések",
+		"recentAccuracy": "Helyes, utolsó 20",
+		"noAccuracy": "Még semmi",
+		"answers": "Válaszok",
+		"lessonsDone": "Kész leckék",
+		"percent": "{value}%",
+		"lessonsValue": "{done} / {total}"
+	},
+	"studyDays": {
+		"title": "Tanulónapok",
+		"passedTitle": "Vizsga letéve",
+		"thisWeek": "Az elmúlt 7 napból {count}",
+		"run": "{count, plural, one {{count} nap} other {{count} nap}} egymás után.",
+		"total": "Összesen {count, plural, one {{count} nap} other {{count} nap}}.",
+		"congratulations": "Gratulálunk! A vizsga letettként van megjelölve ({date}). A tanulónapokat már nem számoljuk, a leckék és a gyakorlás pedig elérhetők maradnak az ismétléshez.",
+		"rule": "Egy napot 5 kérdés vagy egy lecke számít.",
+		"dayDone": "{day}: tanulónap",
+		"dayMissed": "{day}: nem tanultál"
+	},
+	"exams": {
+		"title": "Próbavizsgák",
+		"passedCount": "Sikeres: {passed} / {total}",
+		"latest": "Legutóbbi ({date}): {result, select, passed {sikeres} other {sikertelen}}, {score} / {total}",
+		"empty": "Még nem adtál be próbavizsgát. Ha beadsz egyet, itt látod, hogyan állsz.",
+		"history": "Vizsgatörténet",
+		"start": "Próbavizsga indítása"
+	},
+	"localOnly": {
+		"title": "A haladás csak ebben a böngészőben van",
+		"description": "Ha törlöd a böngésző adatait, eltűnik. A Google-lal való bejelentkezés elmenti a fiókodba, és átviszi egy másik eszközre, és ami eddig megvan, megmarad. Ingyenes, és az is marad."
+	},
+	"badgeSection": {
+		"title": "Jelvények",
+		"count": "{count} / {total}",
+		"description": "Minden jelvény valamit jelent: amit tudsz, vagy amit elértél.",
+		"earned": "Megszerzett",
+		"next": "Következő",
+		"all": "Minden jelvény ({count})"
+	},
+	"badgeMedal": {
+		"earnedOn": "Megszerezve: {date}",
+		"notEarned": "Még nincs megszerezve",
+		"count": "{current} / {goal}",
+		"percent": "{current}% / {goal}%"
+	},
+	"toast": {
+		"single": "Új jelvény: {name}",
+		"several": "{count, plural, one {# új jelvény} other {# új jelvény}}",
+		"view": "Megnézem"
+	},
+	"badges": {
+		"uvod-gotov": {
+			"title": "Bevezető kész",
+			"description": "Elolvastad a „Hogyan szerezd meg az engedélyt” leckét."
+		},
+		"prvo-podrucje": {
+			"title": "Első témakör",
+			"description": "Egy témakör összes leckéje kész."
+		},
+		"sto-pitanja": {
+			"title": "Száz válasz",
+			"description": "100 különböző kérdésre válaszoltál."
+		},
+		"serija-20": {
+			"title": "20-as sorozat",
+			"description": "Egy gyakorlókörben 20 különböző kérdésre válaszoltál helyesen egymás után, mindegyikre elsőre."
+		},
+		"tjedan-ucenja": {
+			"title": "Rendszeresen tanulsz",
+			"description": "Két héten belül 7 tanulónapod van."
+		},
+		"svi-predmeti-80": {
+			"title": "80% minden tantárgyból",
+			"description": "A vizsga minden tantárgyából legalább 15 különböző kérdésre válaszoltál, és 80% helyes."
+		},
+		"prvi-polozen-ispit": {
+			"title": "Az első próbavizsga sikeres",
+			"description": "Sikeres próbavizsgát tettél."
+		},
+		"sve-lekcije": {
+			"title": "Minden lecke",
+			"description": "A kategóriád összes leckéje kész."
+		},
+		"prvi-put-tocno": {
+			"title": "Elsőre",
+			"description": "25 kérdésre válaszoltál helyesen elsőre."
+		},
+		"ispravljene-greske": {
+			"title": "Javított hibák",
+			"description": "20 kérdés, amelyre egyszer rosszul válaszoltál, most már helyes."
+		},
+		"kutija-3": {
+			"title": "Jól begyakorolva",
+			"description": "30 kérdésre vagy kártyára válaszoltál újra helyesen, legalább kétnapos szünet után."
+		},
+		"gotovo-bez-greske": {
+			"title": "Majdnem hibátlan",
+			"description": "Egy próbavizsga sikeres, legalább 90% helyes válasszal."
+		},
+		"dva-polozena-ispita": {
+			"title": "Két vizsga sikeres",
+			"description": "Két próbavizsga sikeres."
+		},
+		"ispit-polozen": {
+			"title": "A valódi vizsga letéve",
+			"description": "A valódi vizsga letettként van megjelölve."
+		},
+		"subjectMaster": {
+			"title": "{subject} elsajátítva",
+			"description": "{subject}: az utolsó 20 válaszod legalább 85%-a helyes, és legalább 15 különböző kérdésre válaszoltál."
+		}
+	},
+	"emptyVerdict": "Itt látod, hogyan állsz, amint megoldod az első kérdéseket.",
+	"start": {
+		"title": "Kezdd tíz kérdéssel",
+		"text": "Utánuk kiszámoljuk a felkészültségedet tantárgyanként, és megmutatjuk, mit gyakorolj.",
+		"cta": "Válaszolj az első 10 kérdésre"
+	}
+}

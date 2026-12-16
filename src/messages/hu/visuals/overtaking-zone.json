@@ -1,0 +1,51 @@
+{
+	"modePickerLabel": "Nézet",
+	"modes": {
+		"position": "Helyzet",
+		"pass": "Előzés a végéig"
+	},
+	"kindPickerLabel": "A hajód típusa",
+	"kinds": {
+		"power": "Motoros hajó vagy",
+		"sail": "Vitorlás vagy"
+	},
+	"scene": {
+		"otherVessel": "a másik hajó",
+		"you": "te",
+		"beam": "haránt",
+		"angle": "22.5°",
+		"zone": "előzési zóna",
+		"hiddenLabel": "Felülnézet: a másik hajó középen, körülötte a te hajód."
+	},
+	"fromBow": "{angle}° az orrtól",
+	"pass": {
+		"label": "A te hajód párhuzamos irányon előzi a másik hajót, az előzési zónától a hajó orra előtt messze.",
+		"slider": "Elhaladás"
+	},
+	"position": {
+		"label": "A te hajód a másik hajó orrától {angle}°-ra van, az óramutató járásával megegyező irányban mérve. Az előzési zóna be van árnyékolva: a harántvonaltól (poprečnica) számítva több mint 22,5°-kal hátrébb.",
+		"slider": "A te helyzeted a másik hajó körül"
+	},
+	"verdicts": {
+		"overtaking": {
+			"title": "Előzöl",
+			"body": "A harántvonaltól számítva több mint 22,5°-kal hátrébb közelítesz. {kind, select, sail {Te térsz ki, bár vitorlás vagy.} other {Te térsz ki.}} Éjjel innen csak a tatfényét látod, és a horgonyzó hajó is egy fehér fényt mutat, ezért figyeld a távolságot."
+		},
+		"edge": {
+			"title": "A határon",
+			"body": "A szöget hajóról nem tudod pontosan megítélni, ezért kétség esetén feltételezd, hogy előzöl. {kind, select, sail {Te térsz ki, bár vitorlás vagy.} other {Te térsz ki.}}"
+		},
+		"ahead": {
+			"title": "Az előzési zónán kívül",
+			"body": "Ha innen közvetlenül közelíted, ez szembe haladás vagy keresztezés. Éjjel innen legalább az egyik oldalfényét látod, nem a tatfényt. Ha előzés közben jutsz ide, még mindig előzöl (lásd: Előzés a végéig)."
+		},
+		"still-overtaking": {
+			"title": "Még mindig előzöl",
+			"body": "A szög most a határ előtt van, de ez nem változtatja meg a szerepedet. {kind, select, sail {Te térsz ki, bár vitorlás vagy.} other {Te térsz ki.}} Ne vágj a másik hajó orra elé, amíg teljesen el nem haladtál mellette, és szabad vizen nem vagy."
+		},
+		"clear": {
+			"title": "Az előzés befejeződött",
+			"body": "Most már teljesen elöl vagy, és a hajók kellő távolságra vannak egymástól."
+		}
+	}
+}

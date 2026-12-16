@@ -1,0 +1,186 @@
+{
+	"free": "100% ingyenes",
+	"cta": {
+		"start": "Kezdd el ingyen",
+		"continue": "Folytatás",
+		"freeNote": "Nem kell regisztrálni. A haladásod a böngésződben marad, amíg be nem jelentkezel."
+	},
+	"hero": {
+		"eyebrow": "KISHAJÓ-VEZETŐ / A TE NYARAD A TENGEREN",
+		"title": "Indulj nyugodtan,<br></br><accent>érkezz felkészülten</accent> a kikötőbe.",
+		"description": "A Kormilo végigvezet a teljes kishajó-vezetői vizsgán, nyugodtan és érthetően, a világos reggeltől a csillagos éjszakáig. Ahogy a nap átível az égen, az anyag egyre világosabb lesz."
+	},
+	"intro": {
+		"title": "Az engedély nem egy darab papír. Ez az a nyár, amikor <accent>te kormányzol</accent> egy kishajót.",
+		"description": "Kishajó-vezetőnek lenni nem tehetség kérdése, csak egy kis rend kell hozzá. Az anyagot kis részekre bontjuk, gyakoroltatjuk a gyenge pontjaidat, és szimuláljuk a valódi vizsgát. A többi már a tenger élvezete."
+	},
+	"categories": {
+		"title": "Két kategória, egy tenger",
+		"minAge": "{age, plural, one {# éves} other {# éves}} kortól",
+		"footnote": "A Pravilnik o brodicama i jahtama (a kishajókról és jachtokról szóló rendelet) alapján. A szabályok változhatnak. Utoljára ellenőrizve: {date}",
+		"a": {
+			"title": "A kategória",
+			"summary": "Alap, kishajó a part közelében",
+			"detail": "15 éves kortól. Személyes használatú kishajó 7 m-ig és 15 kW-ig, a parttól legfeljebb 6 NM távolságig. Egy nyugodt nyárra elég a kikötő közelében."
+		},
+		"b": {
+			"title": "B kategória",
+			"summary": "A szokásos választás, magában foglalja az A-t, és sokkal nagyobb szabadságot ad",
+			"detail": "16 éves kortól. Személyes használatú kishajók 15 m-ig és jachtok 18 m-ig, a parttól legfeljebb 12 NM távolságig. 15 kW-nál erősebb motor csak 18 éves kortól. Az A kategória mindent magában foglal, és a legtöbb ember számára ez a jó választás."
+		}
+	},
+	"procedure": {
+		"title": "Nyolc lépés a tengerig",
+		"weAreHere": "ITT VAGYUNK",
+		"steps": {
+			"category": {
+				"title": "Válassz kategóriát",
+				"detail": "A vagy B, a korodtól és a terveidtől függően."
+			},
+			"study": {
+				"title": "Tanulj",
+				"detail": "Itt jön be a Kormilo. Kezdd el rögtön, amíg a többi még vár."
+			},
+			"office": {
+				"title": "Válaszd ki, hol vizsgázol",
+				"detail": "A zágrábi Minisztérium vagy egy kikötői kapitányság (lučka kapetanija) a tengerparton."
+			},
+			"date": {
+				"title": "Kérj időpontot",
+				"detail": "E-mailben kérj vizsgaidőpontot. Az időpontok nem minden városban egyformák."
+			},
+			"documents": {
+				"title": "Készítsd elő a papírokat",
+				"detail": "Jelentkezési lap, az igazolványod másolata, két fénykép 3 x 3,5 cm-es méretben, és a jogosítványod másolata, ha van."
+			},
+			"fee": {
+				"title": "Fizesd be a díjat",
+				"detail": "A fizetési adatok attól a hivataltól függnek, ahol vizsgázol."
+			},
+			"exam": {
+				"title": "Menj el a vizsgára",
+				"detail": "Szóbeli, háromtagú vizsgabizottság előtt. Hajót nem kell vezetni."
+			},
+			"result": {
+				"title": "Eredmény és visszanézés",
+				"detail": "Az eredményt rögtön megtudod. Ha nem sikerül, új időpontot kérsz."
+			}
+		}
+	},
+	"areas": {
+		"title": "Minden, amit tudnod kell",
+		"count": "{count, plural, one {# témakör} other {# témakör}} anyaga, a B kategóriához 5 vizsgatárgy"
+	},
+	"pillars": {
+		"title": "Hogyan vezet végig a Kormilo",
+		"learn": {
+			"name": "Tanulás",
+			"tagline": "Rövid, szemléletes leckék",
+			"detail": "Az anyag kis, világos részekre bontva. Nincs szövegfal."
+		},
+		"practice": {
+			"name": "Gyakorlás",
+			"tagline": "Kérdések témakörönként",
+			"detail": "Témák szerint és szóbeli kártyákkal gyakorolsz, a hangsúly a gyenge pontjaidon és a rendszeresen kérdezett témákon van."
+		},
+		"exam": {
+			"name": "Vizsga",
+			"tagline": "Próbavizsga tantárgyanként",
+			"detail": "A válaszok nem jelennek meg rögtön, az eredményt tantárgyanként kapod meg, és visszanézheted a hibáidat."
+		}
+	},
+	"readiness": {
+		"eyebrow": "FELKÉSZÜLTSÉG",
+		"title": "Felkészültség a vizsgára",
+		"description": "A felkészültségmérő emelkedik, ahogy elsajátítod a témaköröket, az alkalmazás pedig visszavezet azokhoz a témákhoz, ahol hibázol.",
+		"gaugeLabel": "FELKÉSZÜLTSÉG",
+		"gaugeValue": "{value}%",
+		"gaugeAria": "Felkészültség a vizsgára: {value} százalék",
+		"badges": {
+			"uvod-gotov": {
+				"name": "Bevezető kész"
+			},
+			"prvi-polozen-ispit": {
+				"name": "Az első próbavizsga sikeres"
+			},
+			"sve-lekcije": {
+				"name": "Minden lecke"
+			}
+		}
+	},
+	"pricing": {
+		"title": "Minden ingyenes. Örökre.",
+		"description": "Az egész alkalmazás regisztráció nélkül működik. A Google-lal való bejelentkezés minden eszközödön megőrzi a haladásodat és a gyenge témáidat, egy kattintással és jelszó nélkül.",
+		"noAds": "reklámok és fizetés nélkül",
+		"footnote": "A B vizsga díja a Minisztérium űrlapjáról való; az A vizsga díja és a tanfolyam ára iskolák weboldalairól, ezért erősítsd meg a kikötői kapitányságnál. Az összegek változhatnak, főleg ha megjönnek a bejelentett új szabályok. Utoljára ellenőrizve: {date}",
+		"exact": "{amount} EUR",
+		"approximate": "kb. {amount} EUR",
+		"approximateRange": "kb. {from} és {to} EUR között",
+		"costs": {
+			"examA": {
+				"label": "A vizsga"
+			},
+			"examB": {
+				"label": "B vizsga"
+			},
+			"course": {
+				"label": "Tanfolyam (nem kötelező)"
+			}
+		},
+		"harbours": {
+			"zagreb": "Zágráb / Minisztérium",
+			"pula": "Pula",
+			"rijeka": "Rijeka",
+			"senj": "Senj",
+			"zadar": "Zadar",
+			"sibenik": "Šibenik",
+			"split": "Split",
+			"ploce": "Ploče",
+			"dubrovnik": "Dubrovnik"
+		}
+	},
+	"pwa": {
+		"title": "Az alkalmazás mindig kéznél",
+		"perks": {
+			"home": {
+				"title": "Egy koppintással megnyitod",
+				"description": "Saját ikonja van a kezdőképernyődön, és teljes képernyőn nyílik meg, címsor nélkül."
+			},
+			"offline": {
+				"title": "Jel nélkül is működik",
+				"description": "A leckék, a gyakorlás és a próbavizsga internet nélkül is működnek. A bejelentkezés és a szinkronizálás addig vár, amíg újra online nem vagy."
+			}
+		},
+		"mobileScreenshotAlt": "A Kormilo telefonon",
+		"desktopScreenshotAlt": "A Kormilo számítógépen"
+	},
+	"quote": {
+		"text": "„A biztonságos kikötő a jó felkészüléssel kezdődik.”",
+		"source": "ADRIAI BÖLCSESSÉG"
+	},
+	"faq": {
+		"title": "Gyakran ismételt kérdések",
+		"items": {
+			"languages": {
+				"question": "Letehetem a vizsgát angolul vagy németül?",
+				"answer": "A hivataltól és az időponttól függ, ezért előre egyeztess, amikor időpontot kérsz."
+			},
+			"dates": {
+				"question": "Mikor vannak a vizsgák?",
+				"answer": "Az időpontokat az a hivatal tűzi ki, ahol vizsgázol, és nem minden városban egyformák. A helyszínt és az időt a hivatal előre közli."
+			},
+			"duration": {
+				"question": "Mennyi ideig tart a felkészülés?",
+				"answer": "A tempódtól és az előzetes tudásodtól függ. Az anyag rövid leckékre van bontva, így lépésről lépésre tanulsz."
+			},
+			"free": {
+				"question": "Tényleg ingyenes?",
+				"answer": "Igen. Az egész alkalmazás 100%-ban ingyenes, rejtett költségek nélkül."
+			}
+		}
+	},
+	"finalCta": {
+		"title": "Hív a tenger. <accent>Kezdődik a nyarad.</accent>",
+		"description": "Kezdd el ma este, regisztráció nélkül, és tanulj a saját tempódban."
+	}
+}

@@ -1,0 +1,21 @@
+{
+	"chipLabel": "Kanal {channel}",
+	"info": {
+		"distress": "Kanal 16 (156,8 MHz): nevarnost, varnost in priklic. Simpleks je, zato govori najprej eden, nato drugi.",
+		"dsc": "Kanal 70: samo za digitalno klicanje (DSC). Ni za govor.",
+		"duplex": "Kanal {channel}: dupleks. Dve frekvenci, zato se pogovarjaš kot po telefonu. Služi za zvezo z obalno postajo.",
+		"simplex": "Kanal {channel}: simpleks. Oddajanje in sprejem sta na isti frekvenci, govori najprej eden, nato drugi. Zveza plovilo-plovilo je vedno simpleks."
+	},
+	"legend": {
+		"duplex": "Dupleks",
+		"simplex": "Simpleks",
+		"distress": "16: nevarnost, varnost, priklic",
+		"dsc": "70: samo DSC"
+	},
+	"strip": {
+		"lower": "Kanali 1 do 26",
+		"gap": "Kanalov 27 do 59 ni",
+		"upper": "Kanali 60 do 88"
+	},
+	"footnote": "Kanala 27 in 28 sta bila leta 2019 ukinjena. Namesto njiju sta za govor simpleks kanala 1027 in 1028."
+}

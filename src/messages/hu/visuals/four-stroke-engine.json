@@ -1,0 +1,82 @@
+{
+	"modeLabel": "A motor típusa",
+	"modes": {
+		"four-stroke": "Négyütemű benzinmotor",
+		"two-stroke": "Kétütemű",
+		"diesel": "Dízel"
+	},
+	"strokeNames": {
+		"intake": "Szívás",
+		"compression": "Sűrítés",
+		"power": "Munkaütem (tágulás)",
+		"exhaust": "Kipufogás",
+		"twoStrokeCompression": "1. ütem: gázcsere és sűrítés",
+		"twoStrokePower": "2. ütem: égés és tágulás"
+	},
+	"strokeTexts": {
+		"petrolIntake": "A dugattyú lefelé mozog, a szívószelep nyitva van, és az üzemanyag és a levegő keveréke belép a hengerbe.",
+		"petrolCompression": "A dugattyú felfelé mozog, mindkét szelep zárva van, és a keveréket összesűríti.",
+		"petrolPower": "A gyújtógyertya meggyújtja a keveréket, a gázok kitágulnak, és lefelé nyomják a dugattyút. Csak ez az ütem termel teljesítményt.",
+		"exhaust": "A dugattyú felfelé mozog, a kipufogószelep nyitva van, és az elégett gázok kiáramlanak.",
+		"dieselIntake": "A dugattyú lefelé mozog, és csak levegőt szív be. A dízelmotornak nincs karburátora és gyújtógyertyája.",
+		"dieselCompression": "A dugattyú annyira összesűríti a levegőt, hogy az kb. 700 °C-ra felmelegszik.",
+		"dieselPower": "A befecskendező üzemanyagot permetez a forró levegőbe, az üzemanyag magától meggyullad, és lefelé nyomja a dugattyút.",
+		"twoStrokeCompression": "A dugattyú felfelé mozog. Fölötte a keverék összesűrűdik, alatta új keverék áramlik a forgattyúházba.",
+		"twoStrokePower": "A gyújtógyertya meggyújtja a keveréket, és a dugattyú lefelé mozog. Az alsó holtpont közelében kinyílnak a nyílások: az elégett gázok kiáramlanak, és új keverék érkezik a forgattyúházból. Nincsenek szelepek."
+	},
+	"strokeLabel": "{name}: {text}",
+	"cylinderLabel": "A henger keresztmetszete; a nyíl mutatja, merre mozog a dugattyú.",
+	"reveal": "Mutasd meg, melyik ütem ez",
+	"twoStrokeNote": "Két ütem a főtengely egy fordulata alatt.",
+	"fourStrokeNote": "Négy ütem a főtengely két fordulata alatt.",
+	"cylinder": {
+		"intake": "szívás",
+		"exhaust": "kipufogás",
+		"injector": "befecskendező",
+		"sparkPlug": "gyújtógyertya"
+	},
+	"panel": {
+		"situationLabel": "Helyzet",
+		"footnote": "A zöld terület a motorgyártó szerint a normális. A pontos értékek a motortól függenek, és a vizsgához elég tudni, mit mutat az egyes műszer, és mit jelent a hirtelen változás.",
+		"gaugeState": "{name}: {state, select, normal {a normális tartományban} other {a normális tartományon kívül}}"
+	},
+	"gauges": {
+		"oil": {
+			"name": "Olajnyomás (nyomásmérő)",
+			"unit": "bar"
+		},
+		"temperature": {
+			"name": "Hőmérséklet (hőmérő)",
+			"unit": "°C"
+		},
+		"rpm": {
+			"name": "Fordulatszám (fordulatszámmérő)",
+			"unit": "rpm"
+		},
+		"voltage": {
+			"name": "Feszültség (voltmérő)",
+			"unit": "V"
+		},
+		"fuel": {
+			"name": "Üzemanyag (üzemanyagszintmérő)"
+		}
+	},
+	"situations": {
+		"normal": {
+			"label": "Minden rendben",
+			"text": "Minden mutató a zöld mezőben van. A motort hang alapján, látvánnyal (füst, a jelzővízsugár) és a kifolyó víz tapintásával is figyeled."
+		},
+		"overheating": {
+			"label": "Túlmelegedés",
+			"text": "A hőmérséklet emelkedik. Vedd vissza a gázt alapjáratra, és nézd meg a jelzővízsugarat. Ha nincs víz, állítsd le a motort, és ellenőrizd a tengervíz-beömlőt és a járókereket."
+		},
+		"oil-pressure": {
+			"label": "Olajnyomás-esés",
+			"text": "Hirtelen olajnyomás-esés: azonnal állítsd le a motort, különben károsodhat. Ellenőrizd az olajszintet a mérőpálcával."
+		},
+		"charging": {
+			"label": "Csökkenő feszültség",
+			"text": "Az akkumulátor nem töltődik. Takarékoskodj az árammal (a VHF-re szükséged van a segélykéréshez), és ha biztonságos, ellenőrizd a csatlakozásokat és a szíjat."
+		}
+	}
+}

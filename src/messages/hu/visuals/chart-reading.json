@@ -1,0 +1,102 @@
+{
+	"chartLabel": "Egy tengerészeti térkép példája szárazfölddel, sekélyekkel, mélységekkel és egy magassággal",
+	"symbolsChartLabel": "Térkép példa kábel, csővezeték és horgonyzás jeleivel",
+	"seabedSwatchLabel": "A tengerfenék egy szelete",
+	"pipelineLabel": "Oil",
+	"partGroup": "A térkép egy része",
+	"partHint": "Koppints a térkép egy részére, hogy megnézd, mit jelent a képen.",
+	"parts": {
+		"land": {
+			"label": "Sárga terület",
+			"meaning": "Szárazföld."
+		},
+		"shallow": {
+			"label": "Kék tenger",
+			"meaning": "Sekélyebb víz. A külső szélén lévő pontozott vonal a mélységvonal, az azonos mélységű pontok vonala."
+		},
+		"deep": {
+			"label": "Fehér tenger",
+			"meaning": "Mélyebb víz, hajózásra biztonságos."
+		},
+		"reef": {
+			"label": "Pontozott kör kereszttel",
+			"meaning": "Ismeretlen mélységű víz alatti szikla, hajózásra veszélyes. Haladj el mellette nagy ívben."
+		},
+		"sounding": {
+			"label": "Szám a tengeren",
+			"meaning": "Mélység méterben. A szám melletti betű megmondja, miből áll a tengerfenék (M iszap, P homok)."
+		},
+		"height": {
+			"label": "Szám a szárazföldön",
+			"meaning": "Magasság a tenger felett méterben."
+		}
+	},
+	"letterGroup": "Fenékbetű",
+	"letterHint": "A mélység melletti betű megmondja, miből áll a tengerfenék. Koppints egy betűre, hogy megnézd, mit jelent, és a térképen kiemelődik az a szám.",
+	"letterMeaning": "<b>{letter}</b>: {name}. {look}",
+	"seabed": {
+		"mud": {
+			"letter": "M",
+			"name": "iszap",
+			"look": "Finom, puha szemcsék, a fenék sima és sötét."
+		},
+		"sand": {
+			"letter": "P",
+			"name": "homok",
+			"look": "Finom szemcsék, a fenék világos."
+		},
+		"gravel": {
+			"letter": "Š",
+			"name": "kavics",
+			"look": "Kis, lekerekített kövek."
+		},
+		"stone": {
+			"letter": "K",
+			"name": "kövek",
+			"look": "Nagyobb, éles szélű sziklák."
+		},
+		"shells": {
+			"letter": "Šk",
+			"name": "kagylók",
+			"look": "A fenéken szétszórt kagylók."
+		},
+		"coral": {
+			"letter": "Kor",
+			"name": "korall",
+			"look": "A korall ágakban nő a fenékről."
+		},
+		"grass": {
+			"letter": "T",
+			"name": "tengeri fű",
+			"look": "A tengeri fű függőlegesen nő a fenékből."
+		}
+	},
+	"symbolGroup": "Térképjel",
+	"symbolHint": "Koppints egy jelre, hogy megnézd, mit jelent a térképen.",
+	"symbols": {
+		"cable": {
+			"label": "Hullámos vonal",
+			"meaning": "A hullámos lilásvörös (magenta) vonal tengeralatti áram- vagy telefonkábel. Ne horgonyozz fölötte."
+		},
+		"pipeline": {
+			"label": "Szaggatott vonal felirattal",
+			"meaning": "A szaggatott magenta vonal felirattal, például Oil vagy Gas, tengeralatti csővezeték. Ne horgonyozz fölötte."
+		},
+		"prohibited": {
+			"label": "Áthúzott horgony",
+			"meaning": "A szaggatott területen belüli áthúzott horgony azt jelenti, hogy a horgonyzás tilos."
+		},
+		"anchorage": {
+			"label": "Fekete horgony",
+			"meaning": "A fekete, függőleges horgony horgonyzóhely, ahol szabad horgonyozni."
+		},
+		"dangerous": {
+			"label": "Horgony és láng",
+			"meaning": "A szaggatott keretben lévő horgony és láng jel olyan horgonyzóhely, amely veszélyes rakományt szállító hajóknak szól."
+		},
+		"board": {
+			"label": "Tábla a parton",
+			"meaning": "A parton fehér tábla áll fekete, fejjel lefelé fordított horgonnyal, ott, ahol tengeralatti kábel, csővezeték vagy kifolyó ér a tengerbe. Azt jelenti: itt ne horgonyozz."
+		}
+	}
+}

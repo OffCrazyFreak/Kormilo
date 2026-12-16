@@ -1,0 +1,28 @@
+{
+	"hiddenDrawingLabel": "Čoln s strani in od zgoraj s puščicami za mere",
+	"drawingLabel": "Čoln s strani in od zgoraj: dolžina, širina, višina in ugrez",
+	"dimensionGroup": "Mera čolna",
+	"dimensions": {
+		"duljina": {
+			"name": "Dolžina",
+			"meaning": "Od skrajne premčne do skrajne krmne točke trupa, brez krmila, bušprita in krmnih ploščadi."
+		},
+		"sirina": {
+			"name": "Širina",
+			"meaning": "Največja razdalja med bokoma."
+		},
+		"visina": {
+			"name": "Višina",
+			"meaning": "Od kobilice do krova ali roba boka."
+		},
+		"gaz": {
+			"name": "Ugrez",
+			"meaning": "Od kobilice do vodne črte (gaz), kako globoko je čoln potopljen."
+		}
+	},
+	"overviewTitle": "Štiri mere čolna",
+	"overviewHint": "Tapni mero, da vidiš, kaj natančno meri.",
+	"drawingNote": "Risba je okvirna, da vidiš, kje se katera mera vzame.",
+	"waterline": "vodna črta",
+	"keel": "kobilica"
+}

@@ -1,0 +1,36 @@
+{
+	"groupGroup": "A jel típusa",
+	"groups": {
+		"lateral": "Oldaljel",
+		"cardinal": "Kardinális",
+		"isolated-danger": "Elszigetelt veszély",
+		"safe-water": "Biztonságos víz",
+		"special": "Különleges",
+		"new-danger": "Új veszély"
+	},
+	"markGroup": "Jel",
+	"shortNames": {
+		"port": "Bal oldali",
+		"starboard": "Jobb oldali",
+		"preferred-channel-starboard": "Elágazás, a csatorna jobbra",
+		"preferred-channel-port": "Elágazás, a csatorna balra",
+		"north": "N",
+		"east": "E",
+		"south": "S",
+		"west": "W"
+	},
+	"region": "IALA A régió",
+	"color": "Szín",
+	"topmark": "Csúcsjel",
+	"light": "Fény",
+	"alternativeLight": "vagy {light}",
+	"directionGroup": "Haladási irány",
+	"directions": {
+		"inbound": "Befutok",
+		"outbound": "Kifutok"
+	},
+	"passTitle": "Merre haladsz el",
+	"passLabel": "Merre haladsz el: {pass}",
+	"lateralPass": "{direction, select, inbound {{side, select, port {Befutsz: hagyd a bal oldaladon.} other {Befutsz: hagyd a jobb oldaladon.}}} other {{side, select, port {Kifutsz: hagyd a bal oldaladon.} other {Kifutsz: hagyd a jobb oldaladon.}}}}",
+	"harbour": "KIKÖTŐ"
+}

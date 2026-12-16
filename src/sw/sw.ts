@@ -79,7 +79,10 @@ registerRoute(
 		plugins: [
 			new CacheableResponsePlugin({ statuses: [200] }),
 			// Room for the chunks of every language across two deploys, so renamed files do not evict a language the visitor opened.
-			new ExpirationPlugin({ maxEntries: 24, maxAgeSeconds: 30 * DAY_SECONDS }),
+			new ExpirationPlugin({
+				maxEntries: (LOCALES.length - 1) * 3 * 2,
+				maxAgeSeconds: 30 * DAY_SECONDS,
+			}),
 		],
 	}),
 );

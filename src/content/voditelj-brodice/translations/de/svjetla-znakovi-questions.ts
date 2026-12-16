@@ -215,7 +215,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Es muss gar keine Lichter haben", correct: false },
 		],
 		explanation:
-			"Für die kleinsten und langsamen Motorboote (brodica) reicht ein weißes Rundumlicht (kružno svjetlo). Wenn sie eingebaut werden können, werden auch Seitenlichter (bočna svjetla) empfohlen.",
+			"Ein Motorboot (brodica) unter 7 m mit einer Höchstgeschwindigkeit von höchstens 7 kn darf ein weißes Rundumlicht (kružno svjetlo) führen. Wenn möglich, muss es auch Seitenlichter (bočna svjetla) führen.",
 		ruleRef: "KVR (COLREG), Regel 23",
 		difficulty: 1,
 		source: "original",
@@ -258,7 +258,8 @@ const questions: IQuestion[] = [
 		lesson: "svjetla-motornih-plovila",
 		level: "common",
 		type: "single",
-		prompt: "Welche Lichter zeigt ein 30 m langes Motorschiff in Fahrt?",
+		prompt:
+			"Welche Lichter muss ein 30 m langes Motorschiff in Fahrt mindestens führen?",
 		options: [
 			{
 				id: "a",
@@ -357,7 +358,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "Falsch", correct: true },
 		],
 		explanation:
-			"Nur ein weißes Rundumlicht (kružno svjetlo) ist für ein Boot (brodica) unter 7 m erlaubt, das nicht schneller als 7 kn fahren kann. Ein schnelleres Boot muss auch Seitenlichter (bočna svjetla) haben.",
+			"Ein Motorboot (brodica) unter 7 m mit einer Höchstgeschwindigkeit von höchstens 7 kn darf ein weißes Rundumlicht (kružno svjetlo) führen. Wenn möglich, muss es auch Seitenlichter (bočna svjetla) führen. Ein Boot, das 20 kn erreichen kann, muss auch Seitenlichter führen.",
 		ruleRef: "KVR (COLREG), Regel 23",
 		difficulty: 2,
 		source: "original",
@@ -446,7 +447,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Welches Segelfahrzeug darf eine Dreifarbenlaterne im Masttopp führen?",
+			"Welche Längengrenze gilt für Segelfahrzeuge, die eine Dreifarbenlaterne im Masttopp führen dürfen?",
 		options: [
 			{ id: "a", text: "Eines unter 7 m", correct: false },
 			{ id: "b", text: "Eines unter 12 m", correct: false },
@@ -466,7 +467,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "true-false",
 		prompt:
-			"Ein Segelfahrzeug, das mit gesetzten Segeln und laufendem Motor fährt, gilt als Maschinenfahrzeug.",
+			"Ein Segelfahrzeug, das vom Motor angetrieben wird, gilt auch bei gesetzten Segeln als Maschinenfahrzeug.",
 		options: [
 			{ id: "t", text: "Richtig", correct: true },
 			{ id: "f", text: "Falsch", correct: false },
@@ -865,7 +866,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Einen schwarzen Zylinder", correct: false },
 		],
 		explanation:
-			"Der Kegel (stožac) mit der Spitze nach unten zeigt den anderen, dass es ein Segelfahrzeug mit laufender Maschine ist, für das die Regeln für Maschinenfahrzeuge gelten.",
+			"Der Kegel (stožac) mit der Spitze nach unten zeigt den anderen, dass es ein Segelfahrzeug unter Motor ist, für das die Regeln für Maschinenfahrzeuge gelten.",
 		ruleRef: "KVR (COLREG), Regel 25",
 		difficulty: 1,
 		source: "original",

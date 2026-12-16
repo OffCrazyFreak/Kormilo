@@ -1,0 +1,24 @@
+{
+	"wiringGroup": "Vrsta vezave",
+	"wirings": {
+		"serijski": {
+			"label": "Zaporedna",
+			"summary": "Zaporedna vezava (plus enega na minus drugega): 12 V + 12 V = 24 V.",
+			"drawingLabel": "Dva akumulatorja, zaporedno vezana: plus prvega z žico na minus drugega, prosta minus in plus sta izhod"
+		},
+		"paralelni": {
+			"label": "Vzporedna",
+			"summary": "Vzporedna vezava (plus na plus, minus na minus): 100 Ah + 100 Ah = 200 Ah.",
+			"drawingLabel": "Dva akumulatorja, vzporedno vezana: plus na plus in minus na minus"
+		}
+	},
+	"note": "Dva akumulatorja po 12 V in 100 Ah. Ah je kapaciteta, ne napetost.",
+	"voltage": "Napetost",
+	"capacity": "Kapaciteta",
+	"added": "se sešteje",
+	"unchanged": "ostane enako",
+	"outputMinus": "izhod −",
+	"outputPlus": "izhod +",
+	"volts": "{value} V",
+	"ampereHours": "{value} Ah"
+}

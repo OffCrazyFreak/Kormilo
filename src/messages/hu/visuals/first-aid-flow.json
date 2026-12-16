@@ -1,0 +1,58 @@
+{
+	"diagramHiddenLabel": "Ábra: a személy nem reagál. Az első kérdés, hogy reagál-e, a második, hogy normálisan lélegzik-e, és mindegyik válasz egy végső cselekvéshez vezet.",
+	"diagramLabel": "Elsősegély-ábra: reagál-e a személy, hívd a 112-t és ellenőrizd a légzést, majd stabil oldalfekvés vagy újraélesztés.",
+	"nodes": {
+		"start": "Biztonságos a hely? Kiabálj hangosan,\nés óvatosan rázd meg a vállát.",
+		"responds": "Reagál?",
+		"end-responds": "Reagál",
+		"call": "Hívd a 112-t (tengeren a 195-öt). Döntsd hátra a fejét,\nemeld meg az állát, nézd, hallgasd és érezd\nlegfeljebb 10 másodpercig.",
+		"breathes": "Normálisan lélegzik?",
+		"end-recovery": "Stabil\noldalfekvés",
+		"end-cpr": "Újraélesztés\n30 : 2"
+	},
+	"yes": "Igen",
+	"no": "Nem",
+	"back": "Vissza",
+	"restart": "Újrakezdés",
+	"questions": {
+		"check-response": "Reagál a személy a hangodra és a rázásra?",
+		"check-breathing": "Normálisan lélegzik?"
+	},
+	"casualtyGroup": "Hol van a személy",
+	"casualties": {
+		"adult": "Szárazföldön",
+		"drowned": "Vízből kihúzva"
+	},
+	"cards": {
+		"check-response": {
+			"title": "Ellenőrizd a személyt",
+			"safety": "Ellenőrizd, hogy biztonságos-e a hely.",
+			"shout": "Kiabálj hangosan a személynek, és óvatosan rázd meg a vállát."
+		},
+		"responds": {
+			"title": "A személy reagál",
+			"watch": "Maradj vele, és tovább figyeld.",
+			"worsens": "Ha rosszabbodik az állapota, azonnal hívd a 112-t (tengeren a 195-öt)."
+		},
+		"check-breathing": {
+			"title": "Hívj segítséget, és ellenőrizd a légzést",
+			"call": "Azonnal hívd a 112-t (tengeren a 195-öt), vagy kérj meg valaki mást, hogy hívja.",
+			"airway": "Döntsd hátra a fejét, és emeld meg az állát.",
+			"look": "Nézd, hallgasd és érezd legfeljebb 10 másodpercig, hogy normálisan lélegzik-e."
+		},
+		"recovery": {
+			"title": "Stabil oldalfekvés",
+			"turn": "Fordítsd stabil oldalfekvésbe, és tovább figyeld.",
+			"monitor": "Ha nem lélegzik normálisan, azonnal kezdj újraélesztést."
+		},
+		"cpr": {
+			"title": "Újraélesztés felnőttnek",
+			"hands": "Kezeid a mellkas közepén, könyökök kiegyenesítve.",
+			"compressions": "30 mellkaskompresszió, gyorsan és erősen (percenként kb. 100 és 120 között, 5 és 6 cm mélyen).",
+			"breaths": "2 szájból szájba lélegeztetés.",
+			"repeat": "Ismételd a 30 : 2 arányt, amíg meg nem érkezik a segítség, vagy a személy nem kezd lélegezni."
+		}
+	},
+	"drowningFirst": "A vízből kihúzott személynek először adj 5 mentő lélegeztetést, aztán folytasd 30 : 2 aránnyal.",
+	"aedNote": "Ha a közelben van AED (automata külső defibrillátor), kapcsold be, és kövesd a hangutasításokat."
+}

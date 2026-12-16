@@ -1,0 +1,190 @@
+{
+	"shared": {
+		"loading": "A próbavizsga betöltése"
+	},
+	"start": {
+		"title": "Próbavizsga",
+		"historyLink": "Vizsgatörténet",
+		"startButton": "Vizsga indítása",
+		"startNewButton": "Új vizsga indítása",
+		"category": {
+			"heading": "Kategória",
+			"title": "{level} kategória",
+			"learning": "Erre a kategóriára tanulsz.",
+			"detailA": "Csak a hajózás alapjai.",
+			"detailB": "Mind az öt tantárgy."
+		},
+		"timer": {
+			"heading": "Idő",
+			"titles": {
+				"standard": "Normál",
+				"extended": "Hosszabbított",
+				"none": "Időzítő nélkül"
+			},
+			"noneDetail": "Dolgozz a saját tempódban, az óra nem fut.",
+			"standardDetail": "{minutes, plural, one {# perc} other {# perc}}, mint a mi szimulációnkban.",
+			"extendedDetail": "{minutes, plural, one {# perc} other {# perc}}, dupla idő."
+		},
+		"rules": {
+			"heading": "Szabályok",
+			"questionsA": "{count, plural, one {# kérdés} other {# kérdés}} a hajózás alapjaiból.",
+			"time": "{minutes, plural, one {# perc} other {# perc}}, hacsak nem választasz mást.",
+			"passA": "{percent}% helyes válasszal teljesítesz, vagyis {total} kérdésből {needed} helyessel.",
+			"questionsB": "{total, plural, one {# kérdés} other {# kérdés}}: {subjects} tantárgy mindegyikéből {perSubject}, egyszerre egy tantárgy.",
+			"passB": "Egy tantárgyat akkor teljesítesz, ha {total} kérdésből {needed} helyes, a vizsgát pedig csak akkor, ha minden tantárgyat teljesítesz.",
+			"firstAidExempt": "Van jogosítványod, ezért nem kérdezünk elsősegélyből, ahogy a valódi vizsgán sem.",
+			"navigation": "Bármelyik kérdéshez visszamehetsz, megjelölheted későbbre, és a vizsgát a vége előtt is beadhatod.",
+			"simulationNote": "A valódi vizsga szóbeli, háromtagú vizsgabizottság előtt zajlik, és minden tantárgyat külön értékelnek. Nincs hivatalos kérdéslista vagy kérdésszám, ezért ez a mi szimulációnk."
+		},
+		"practiceHint": {
+			"recommended": "Akkor ajánlott, ha a gyakorlásban a pontosságod {percent}% fölé emelkedik.",
+			"reached": "A tiéd {percent}%, kezdheted.",
+			"current": "Most {percent}%."
+		},
+		"resume": {
+			"eyebrow": "FOLYAMATBAN LÉVŐ VIZSGA · {level} KATEGÓRIA",
+			"timeUpTitle": "Lejárt az idő",
+			"waitingTitle": "A vizsgád vár",
+			"answered": "Megválaszolt kérdések: {answered} / {total}",
+			"timeLeft": "Hátralévő idő: {time}",
+			"viewResult": "Eredmény megtekintése",
+			"continue": "Vizsga folytatása",
+			"timeUpNote": "Ha újrakezded, ez a vizsga beadásra kerül, és megmarad a történetedben.",
+			"discardNote": "Ha újrakezded, ez a vizsga törlődik."
+		},
+		"newExamDialog": {
+			"title": "Új vizsgát indítasz?",
+			"description": "Van egy folyamatban lévő vizsgád, {total} kérdésből {answered} megválaszolva. Ha újrakezded, az a vizsga törlődik.",
+			"keep": "A régi vizsga megtartása",
+			"confirm": "Új indítása"
+		}
+	},
+	"runner": {
+		"backToStart": "Vissza a próbavizsgához",
+		"missing": {
+			"title": "Ez a vizsga nem létezik",
+			"description": "A folyamatban lévő vizsga csak ebben a böngészőben van elmentve. Lehet, hogy másik eszközön indítottad, vagy egy új vizsga felváltotta."
+		},
+		"outdated": {
+			"title": "Ez a vizsga már nem folytatható",
+			"description": "Közben megváltoztattuk a kérdéseket, ezért ez a vizsga már nem teljes. Add fel, és indíts újat.",
+			"discard": "Feladás"
+		},
+		"topBar": {
+			"exit": "Kilépés a vizsgából, a válaszaid mentve maradnak",
+			"flag": "Kérdés megjelölése későbbre"
+		},
+		"clock": {
+			"noLimit": "Időzítő nélkül",
+			"label": "Hátralévő idő",
+			"minutesLeft": "{count, plural, one {Egy perc van hátra.} other {# perc van hátra.}}"
+		},
+		"subjectHeader": {
+			"position": "{number}. TANTÁRGY / {count}",
+			"single": "EGY TANTÁRGY",
+			"question": "{number}. kérdés / {count}"
+		},
+		"actionBar": {
+			"previous": "Előző",
+			"gridLabel": "Az összes kérdés áttekintése",
+			"grid": "Áttekintés",
+			"submit": "Beadás",
+			"next": "Tovább"
+		},
+		"grid": {
+			"title": "Áttekintés",
+			"description": "Koppints egy számra a kérdés megnyitásához.",
+			"answered": "Megválaszolva",
+			"unanswered": "Megválaszolatlan",
+			"flagged": "Megjelölt",
+			"cellLabel": "{number}. kérdés, {answered, select, yes {megválaszolva} other {megválaszolatlan}}{flagged, select, yes {, megjelölve} other {}}",
+			"submit": "Vizsga beadása"
+		},
+		"submitDialog": {
+			"title": "Beadod a vizsgát?",
+			"answered": "{total} kérdésből {answered} megválaszolva.",
+			"unanswered": "{unanswered, plural, one {# kérdés} other {# kérdés}} megválaszolatlan. A megválaszolatlan kérdés rossznak számít.",
+			"flagged": "{flagged, plural, one {# kérdés} other {# kérdés}} megjelölve.",
+			"unansweredAndFlagged": "{unanswered, plural, one {# kérdés} other {# kérdés}} megválaszolatlan, és {flagged, plural, one {# kérdés} other {# kérdés}} meg van jelölve. A megválaszolatlan kérdés rossznak számít.",
+			"final": "A beadás után a válaszok már nem módosíthatók.",
+			"cancel": "Vizsga folytatása",
+			"confirm": "Vizsga beadása"
+		}
+	},
+	"result": {
+		"running": {
+			"title": "Ez a vizsga még folyamatban van",
+			"description": "Az eredményt a vizsga beadása után kapod meg.",
+			"continue": "Vizsga folytatása"
+		},
+		"missing": {
+			"title": "Ez az eredmény nem létezik",
+			"descriptionSignedIn": "A másik eszközön született eredmény akkor érkezik meg, amikor a haladásod szinkronizálódik a fiókoddal.",
+			"descriptionSignedOut": "Az eredmények csak ebben a böngészőben vannak elmentve.",
+			"back": "Vissza a próbavizsgához"
+		},
+		"actions": {
+			"reviewMistakes": "Hibák áttekintése",
+			"reviewAll": "Kérdések áttekintése",
+			"practice": "Irány a gyakorlás",
+			"newExam": "Új vizsga",
+			"history": "Vizsgatörténet"
+		},
+		"subjects": {
+			"heading": "Tantárgyanként",
+			"allPassed": "Mind sikeres",
+			"failedCount": "Nem sikerült: {total} közül {failed}",
+			"requirementA": "{percent}% szükséges",
+			"requirementB": "{needed} / {total} szükséges",
+			"passed": "Sikeres",
+			"failed": "Sikertelen"
+		},
+		"simulationNote": "A valódi vizsga szóbeli, háromtagú vizsgabizottság előtt zajlik, és minden tantárgyat külön értékelnek. Nincs hivatalos kérdéslista vagy kérdésszám, ezért ez a mi szimulációnk.",
+		"verdict": {
+			"eyebrow": "PRÓBAVIZSGA-JELENTÉS · {level} KATEGÓRIA",
+			"date": "{date}, {time}",
+			"dateWithDuration": "{date}, {time}, {minutes} perc alatt",
+			"passed": "SIKERES",
+			"failed": "SIKERTELEN",
+			"correctAnswers": "helyes válasz",
+			"passedA": "Sikeres lett a próbavizsgád. Futtasd le a szimulációt még néhányszor a valódi vizsga előtt.",
+			"passedB": "Minden tantárgy sikeres. Futtasd le a szimulációt még néhányszor a valódi vizsga előtt.",
+			"failedA": "A sikerhez {percent}% helyes válasz kell. Nézd át a hibáidat, és gyakorolj.",
+			"failedB": "A sikerhez minden tantárgyat teljesítened kell. Nézd meg, melyik húzott vissza.",
+			"timeUp": "Lejárt az idő."
+		},
+		"review": {
+			"back": "Eredmény",
+			"title": "A vizsga áttekintése",
+			"tabsLabel": "Mit mutassunk",
+			"mistakesTab": "Hibák ({count})",
+			"allTab": "Minden kérdés ({count})",
+			"noMistakes": "Nincs hiba. Minden kérdés helyes.",
+			"questionNumber": "{number}. KÉRDÉS",
+			"status": {
+				"correct": "Helyes",
+				"wrong": "Hibás",
+				"empty": "Megválaszolatlan"
+			}
+		}
+	},
+	"history": {
+		"back": "Próbavizsga",
+		"title": "Vizsgatörténet",
+		"empty": "Még nem adtál be próbavizsgát. Ha beadsz egyet, itt látod a dátumot, az eredményt tantárgyanként és a haladásodat.",
+		"firstExam": "Tedd le az első vizsgádat",
+		"passedCount": "Sikeres: {passed} / {total}.",
+		"savedAccount": "A fiókodban is el van mentve.",
+		"savedBrowser": "Csak ebben a böngészőben van elmentve.",
+		"passed": "Sikeres",
+		"failed": "Sikertelen",
+		"subjectsLabel": "Tantárgyanként",
+		"subjectStatus": "{subject}, {passed, select, yes {sikeres} other {sikertelen}}:",
+		"trend": {
+			"heading": "Alakulás",
+			"range": "{count, plural, one {Utolsó vizsga} other {Utolsó {count} vizsga, balra a régebbiek}}",
+			"percent": "{value}%",
+			"summary": "Pontosság a régebbitől az újabbig: {values}."
+		}
+	}
+}

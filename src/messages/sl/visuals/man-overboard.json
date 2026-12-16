@@ -1,0 +1,24 @@
+{
+	"sidePickerLabel": "Na katero stran je oseba padla",
+	"sideOption": "{side, select, desno {Padla je z desnega boka} other {Padla je z levega boka}}",
+	"helmHint": "{side, select, desno {Padla je z desnega boka, zato krmilo gre do konca v desno. Krma in vijak se odmikata od osebe.} other {Padla je z levega boka, zato krmilo gre do konca v levo. Krma in vijak se odmikata od osebe.}}",
+	"scene": {
+		"hiddenLabel": "Čoln in oseba v morju, korak {number} od {total}",
+		"label": "Oseba je padla z {side, select, desno {desnega} other {levega}} boka. Korak {number} od {total}: {step}",
+		"engineStopped": "motor stoji",
+		"windAndWaves": "veter in val",
+		"mobMark": "MOB"
+	},
+	"progress": "Korak {number} od {total}",
+	"back": "Nazaj",
+	"next": "Naslednji korak",
+	"steps": {
+		"helm": "Krmilo na stran padca in zakliči \"Človek v morju!\".",
+		"throwBuoy": "Vrzi rešilni obroč ali karkoli, kar plava.",
+		"lookout": "Ena oseba samo opazuje, z roko kaže, kje je oseba v morju, in ne spusti pogleda z nje.",
+		"markPosition": "Označi položaj (tipka MOB na GPS-u, če ga imaš).",
+		"turnBack": "Zmanjšaj hitrost in se v krogu vrni na mesto padca. To je navaden obrat.",
+		"approach": "Približaj se počasi, po možnosti s premcem v veter in val, tako da je oseba ob boku ob tebi.",
+		"stopEngine": "Preden jo dosežeš, ugasni motor ali ga daj v prosti tek, da je vijak ne rani."
+	}
+}

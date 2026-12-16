@@ -1,0 +1,243 @@
+{
+	"restart": "Znova",
+	"order": {
+		"shuffledTitle": "{name}: deli klica, premešani",
+		"prompt": "Razporedi v pravilnem vrstnem redu: {name}.",
+		"wrong": "{count, plural, =0 {To pride pozneje. Kaj sledi uvodnemu koraku?} one {To pride pozneje. Kaj sledi #. koraku?} two {To pride pozneje. Kaj sledi #. koraku?} few {To pride pozneje. Kaj sledi #. koraku?} other {To pride pozneje. Kaj sledi #. koraku?}}",
+		"done": "Pravilno. Tako zveni celoten klic:",
+		"repeat": "Ponovi"
+	},
+	"script": {
+		"yourDetails": "Tvoji podatki",
+		"nextStep": "Naslednji korak",
+		"finished": "Klic je končan."
+	},
+	"fields": {
+		"vessel": "Ime čolna",
+		"callSign": "Klicni znak",
+		"position": "Položaj",
+		"problem": "Kaj se dogaja",
+		"help": "Pomoč, ki jo potrebuješ",
+		"people": "Število oseb"
+	},
+	"routineFields": {
+		"position": "Marina",
+		"problem": "Kdaj prispeš in kakšen je čoln",
+		"help": "Kaj potrebuješ"
+	},
+	"defaultVessel": "Galeb",
+	"calls": {
+		"mayday": {
+			"name": "MAYDAY",
+			"when": "Nevarnost: ljudem ali plovilu grozi neposredna smrtna nevarnost. Kanal 16, polna moč.",
+			"defaults": {
+				"position": "43 stopinj 20 minut sever, 016 stopinj 18 minut vzhod, južno od Šolte",
+				"problem": "Požar v motornem prostoru, ne moremo ga pogasiti",
+				"help": "Potrebujemo nujno pomoč, pripravljamo se na zapustitev čolna",
+				"people": "štiri osebe, vse imajo jopiče"
+			}
+		},
+		"pan-pan": {
+			"name": "PAN PAN",
+			"when": "Nujnost: resna težava, vendar brez neposredne nevarnosti za življenje. Kanal 16, nato delovni kanal.",
+			"defaults": {
+				"position": "pol milje vzhodno od rta Ploča",
+				"problem": "Okvara motorja, zasidrani smo, neposredne nevarnosti ni",
+				"help": "Potrebujemo vleko do Rogoznice",
+				"people": "tri osebe"
+			}
+		},
+		"securite": {
+			"name": "SECURITE",
+			"when": "Varnost: opozorilo drugim. Napoved na kanalu 16, obvestilo na delovnem kanalu.",
+			"defaults": {
+				"position": "43 stopinj 25 minut sever, 016 stopinj 20 minut vzhod, sredina Splitskega kanala",
+				"problem": "Ob 10. uri in 15 minut opažena plavajoča hlodovina, dolga približno 5 metrov"
+			}
+		},
+		"routine": {
+			"name": "Rutinski klic",
+			"when": "Klic marini na kanalu 17, z majhno močjo. OVER preda besedo, OUT zaključi pogovor.",
+			"defaults": {
+				"position": "Marina Kaštela",
+				"problem": "Prispemo čez približno 20 minut, čoln je dolg 8 metrov",
+				"help": "potrebujemo vez za eno noč"
+			}
+		}
+	},
+	"steps": {
+		"maydaySignal": {
+			"title": "Signal v sili trikrat",
+			"line": "MAYDAY, MAYDAY, MAYDAY."
+		},
+		"maydayCaller": {
+			"title": "Kdo kliče",
+			"line": "THIS IS čoln {vessel}, {vessel}, {vessel}, klicni znak {spelledCallSign}."
+		},
+		"maydayRepeat": {
+			"title": "MAYDAY in ime še enkrat",
+			"line": "MAYDAY, čoln {vessel}, klicni znak {callSign}."
+		},
+		"maydayPosition": {
+			"title": "Položaj",
+			"line": "Položaj: {position}."
+		},
+		"maydayDanger": {
+			"title": "Vrsta nevarnosti",
+			"line": "{problem}."
+		},
+		"maydayHelp": {
+			"title": "Pomoč, ki jo potrebuješ",
+			"line": "{help}."
+		},
+		"maydayPeople": {
+			"title": "Število oseb in ostalo",
+			"line": "Na čolnu so {people}."
+		},
+		"maydayEnd": {
+			"title": "Konec",
+			"line": "OVER."
+		},
+		"panSignal": {
+			"title": "Signal nujnosti trikrat",
+			"line": "PAN PAN, PAN PAN, PAN PAN."
+		},
+		"panAddressee": {
+			"title": "Komu",
+			"line": "ALL STATIONS, ALL STATIONS, ALL STATIONS."
+		},
+		"panCaller": {
+			"title": "Kdo kliče",
+			"line": "THIS IS čoln {vessel}, {vessel}, {vessel}, klicni znak {callSign}."
+		},
+		"panPosition": {
+			"title": "Položaj",
+			"line": "Položaj: {position}."
+		},
+		"panProblem": {
+			"title": "Težava",
+			"line": "{problem}."
+		},
+		"panHelp": {
+			"title": "Pomoč, ki jo potrebuješ",
+			"line": "{help}."
+		},
+		"panPeople": {
+			"title": "Število oseb",
+			"line": "Na čolnu so {people}."
+		},
+		"panEnd": {
+			"title": "Konec",
+			"line": "OVER."
+		},
+		"securiteSignal": {
+			"title": "Signal varnosti trikrat",
+			"line": "SECURITE, SECURITE, SECURITE."
+		},
+		"securiteAddressee": {
+			"title": "Komu",
+			"line": "ALL STATIONS, ALL STATIONS, ALL STATIONS."
+		},
+		"securiteCaller": {
+			"title": "Kdo kliče",
+			"line": "THIS IS čoln {vessel}, {vessel}, {vessel}."
+		},
+		"securiteListen": {
+			"title": "Kje poslušati",
+			"line": "Poslušajte navigacijsko opozorilo na kanalu 72. OUT."
+		},
+		"securiteWorking": {
+			"title": "Na delovnem kanalu",
+			"line": "SECURITE, SECURITE, SECURITE. ALL STATIONS, THIS IS čoln {vessel}."
+		},
+		"securiteWarning": {
+			"title": "Opozorilo",
+			"line": "{problem}, na položaju {position}. Nevarnost za plovbo."
+		},
+		"securiteEnd": {
+			"title": "Konec",
+			"line": "OUT."
+		},
+		"routineCall": {
+			"title": "Pokliči marino",
+			"line": "{position}, {position}, THIS IS čoln {vessel}, {vessel}. OVER."
+		},
+		"routineAnswer": {
+			"title": "Marina se oglasi",
+			"line": "{vessel}, THIS IS {position}. OVER."
+		},
+		"routineRequest": {
+			"title": "Povej, kaj potrebuješ",
+			"line": "{problem}, {help}. OVER."
+		},
+		"routineReply": {
+			"title": "Marina odgovori",
+			"line": "{vessel}, sprejeto. Vez na pomolu B, mornar te čaka na vhodu. OVER."
+		},
+		"routineConfirm": {
+			"title": "Potrdi in končaj",
+			"line": "Sprejeto, pomol B. Hvala, OUT."
+		}
+	},
+	"tour": {
+		"position": "Kontrola {current} od {total}",
+		"squelchWarning": "Squelch je skoraj do konca: šibki klici v sili se ne slišijo več.",
+		"previous": "Prejšnja",
+		"next": "Naslednja kontrola"
+	},
+	"radio": {
+		"channelPrefix": "Kanal ",
+		"off": "Naprava je ugasnjena",
+		"volumeKey": "VOL",
+		"channelUp": "Kanal gor",
+		"channelDown": "Kanal dol",
+		"dualWatch": "Dual watch",
+		"dimmer": "Dimmer",
+		"distressLabel": "DISTRESS, digitalni klic v sili",
+		"distressKey": "DISTRESS",
+		"dualWatchKey": "DW",
+		"transmitIndicator": "TX",
+		"squelchShort": "SQL",
+		"squelch": "Squelch",
+		"squelchValue": "raven {value} od 10",
+		"talkKey": "Tipka za govor, drži, medtem ko govoriš"
+	},
+	"controls": {
+		"volume": {
+			"name": "Volume",
+			"what": "Vklopi in izklopi napravo ter spreminja glasnost. Po vklopu je naprava na kanalu 16."
+		},
+		"squelch": {
+			"name": "Squelch",
+			"what": "Odstrani šum. Obrni ga le toliko, da šum izgine, nikoli do konca, ker tedaj ne slišiš šibkih klicev v sili."
+		},
+		"channel": {
+			"name": "Kanal",
+			"what": "Izbiraš kanal. Na 16 se samo pokličeš, pogovor poteka na delovnem kanalu."
+		},
+		"sixteen": {
+			"name": "Tipka 16",
+			"what": "Hiter preklop na kanal 16, kanal nevarnosti, klicanja in varnosti."
+		},
+		"power": {
+			"name": "1/25 W",
+			"what": "Majhna moč za bližino (marina, sosednje plovilo), velika za večje razdalje ter za nevarnost, nujnost in varnost."
+		},
+		"dual-watch": {
+			"name": "Dual watch",
+			"what": "Poslušaš kanal 16 in še en kanal hkrati."
+		},
+		"dimmer": {
+			"name": "Dimmer",
+			"what": "Jakost osvetlitve zaslona, da te ponoči ne slepi."
+		},
+		"ptt": {
+			"name": "Tipka na mikrofonu (PTT)",
+			"what": "Pritisnjena: govoriš in na zaslonu sveti TX. Spuščena: poslušaš. Na istem kanalu ne govorita dva hkrati."
+		},
+		"distress": {
+			"name": "DISTRESS",
+			"what": "Rdeča tipka pod pokrovom pošlje digitalni (DSC) klic v sili na kanalu 70 s tvojo številko MMSI. Drži jo nekaj sekund, samo v resnični nevarnosti."
+		}
+	}
+}

@@ -1,0 +1,20 @@
+{
+	"drivingLicence": {
+		"title": "Van jogosítványom",
+		"description": "A B vizsgán ez felment az elsősegély alól, ezért kihagyjuk a próbavizsgákból és a felkészültség becsléséből."
+	},
+	"office": {
+		"label": "Vizsgahely",
+		"hint": "Megmutatjuk, mit jelentenek a vizsgázók arról a vizsgahelyről.",
+		"unknown": "Még nem tudom"
+	},
+	"passed": {
+		"title": "A vizsgát letettem",
+		"description": "Leállítja a vizsgáig tartó visszaszámlálást, a tanulónapok követését és az emlékeztetőket."
+	},
+	"examDate": {
+		"label": "A vizsga időpontja",
+		"placeholder": "Válassz dátumot",
+		"clear": "A dátum törlése"
+	}
+}

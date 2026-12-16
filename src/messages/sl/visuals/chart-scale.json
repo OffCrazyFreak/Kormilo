@@ -1,0 +1,13 @@
+{
+	"hiddenLabel": "Izsek karte s centimetrsko mrežo, rdečim kvadratom istega dela morja in ravnilom 1 cm",
+	"scaleLabel": "Merilo karte",
+	"sheetLabel": "Izsek karte {size} x {size} cm v merilu {scale}: 1 cm je {perCm}, rdeči kvadrat pa je {area} x {area} morja",
+	"perCm": "1 cm = {perCm}",
+	"meaning": "{scale} pomeni: 1 cm na karti je {real} cm v naravi, to pa je {perCm}.",
+	"coverage": "Izsek {size} x {size} cm pokriva {coverage} x {coverage}. Rdeči kvadrat je isti kos morja ({area} x {area}) pri vsakem merilu; kadar je droben kot pika, je označen s krogom.",
+	"rule": "Manjše ko je število za dvopičjem, večja je karta: pokriva manjše območje, vendar ima več podrobnosti.",
+	"sheet": {
+		"sameArea": "isto območje",
+		"ruler": "1 cm na karti (mreža je po 1 cm)"
+	}
+}

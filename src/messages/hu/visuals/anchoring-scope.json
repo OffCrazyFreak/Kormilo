@@ -1,0 +1,65 @@
+{
+	"weather": {
+		"label": "Időjárás",
+		"calm": "Jó idő",
+		"wind": "Szeles"
+	},
+	"sideHeading": "Oldalról",
+	"topHeading": "Felülről: lengőkör",
+	"topNote": "A lengőkörön belül nem lehet más hajó vagy sekély.",
+	"procedureHeading": "A horgonyzás menete",
+	"stepsLabel": "Horgonyzási lépés",
+	"stepHint": "Koppints egy lépésre, hogy megnézd a rajzon.",
+	"steps": {
+		"karta": {
+			"label": "1 Térkép",
+			"text": "A térképen ellenőrizd a tengerfeneket, a mélységet és a tiltott területeket (kábelek, csővezetékek)."
+		},
+		"prilaz": {
+			"label": "2 Megközelítés",
+			"text": "Lassan közelítsd meg a horgonyzás helyét, széllel vagy árammal szemben, orral felé."
+		},
+		"spusti": {
+			"label": "3 Leengedés",
+			"text": "Állítsd meg a hajót, és engedd le a horgonyt; ne dobd."
+		},
+		"popustaj": {
+			"label": "4 Lánc kiadása",
+			"text": "Hagyd, hogy a szél hátrasodorjon, és add ki a láncot."
+		},
+		"krmom": {
+			"label": "5 Hátramenet",
+			"text": "Óvatosan tolass hátra, hogy a horgony beássa magát."
+		},
+		"provjeri": {
+			"label": "6 Ellenőrzés",
+			"text": "Jegyezz meg két pontot a parton, és időnként ellenőrizd, hogy nem mozogsz-e."
+		}
+	},
+	"depthSlider": "A tenger mélysége",
+	"chainRange": "{min} és {max} között",
+	"note": {
+		"calm": "Mélység: {depth}. Engedj ki <b>{range}</b> láncot vagy kötelet, a mélység 3-4-szeresét.",
+		"wind": "Szeles időben, szelet várva vagy ha éjszakára maradsz, engedj ki <b>még több</b> láncot, mint jó időben. Jó időben ez {range}, és a lecke szélre nem ad számot.",
+		"scale": "A rajz sematikus; a hajó nincs méretarányosan ábrázolva."
+	},
+	"sideView": {
+		"label": "Horgonyzó hajó oldalról, mélység: {depth}",
+		"strongWind": "erős szél",
+		"windOrCurrent": "szél vagy áramlás",
+		"depth": "mélység: {depth}",
+		"slowly": "lassan",
+		"astern": "hátra",
+		"chain": "lánc: {range}",
+		"chainMore": "lánc: még több",
+		"ratio": "3-4 × mélység",
+		"ratioMore": "több, mint 3-4 × mélység"
+	},
+	"swingCircle": {
+		"label": "A horgonyzó hajó felülről, és a kör, amelyben a horgony körül leng",
+		"wind": "szél",
+		"shallows": "sekély",
+		"radius": "sugár: a horgonytól a tatig"
+	},
+	"shorePoint": "{number}. pont"
+}

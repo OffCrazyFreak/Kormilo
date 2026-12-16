@@ -1,0 +1,20 @@
+{
+	"drivingLicence": {
+		"title": "Imam vozniško dovoljenje",
+		"description": "Na izpitu B te oprosti prve pomoči, zato jo izpustimo iz poskusnih izpitov in ocene pripravljenosti."
+	},
+	"office": {
+		"label": "Urad za opravljanje izpita",
+		"hint": "Pokazali bomo, kaj kandidati poročajo iz tega urada.",
+		"unknown": "Še ne vem"
+	},
+	"passed": {
+		"title": "Izpit je opravljen",
+		"description": "Konča odštevanje do izpita, spremljanje dni učenja in opomnike."
+	},
+	"examDate": {
+		"label": "Datum izpita",
+		"placeholder": "Izberi datum",
+		"clear": "Odstrani datum"
+	}
+}

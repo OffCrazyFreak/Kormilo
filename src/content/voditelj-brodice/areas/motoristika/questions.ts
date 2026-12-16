@@ -489,7 +489,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Filter balastnog tanka", correct: false },
 		],
 		explanation:
-			"Kod dvotaktnog motora ulje iz mješavine može zauljiti svjećicu, pa ona ne baca dobru iskru. Rasprskač ima dizel, ne benzinski motor.",
+			"Kod dvotaktnog motora ulje iz mješavine može zauljiti svjećicu, pa ona ne baca dobru iskru. Ubrizgavanje goriva mogu imati i benzinski motori.",
 		ruleRef: DODATAK_7,
 		difficulty: 2,
 		source: "original",

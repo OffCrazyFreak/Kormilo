@@ -13,12 +13,16 @@ const TRANSLATIONS = {
 	en: () => import("@/content/voditelj-brodice/translations/en"),
 	de: () => import("@/content/voditelj-brodice/translations/de"),
 	it: () => import("@/content/voditelj-brodice/translations/it"),
+	sl: () => import("@/content/voditelj-brodice/translations/sl"),
+	hu: () => import("@/content/voditelj-brodice/translations/hu"),
 } satisfies Record<TranslatedLocale, unknown>;
 
 const AREA_TRANSLATIONS = {
 	en: () => import("@/content/voditelj-brodice/translations/en/areas"),
 	de: () => import("@/content/voditelj-brodice/translations/de/areas"),
 	it: () => import("@/content/voditelj-brodice/translations/it/areas"),
+	sl: () => import("@/content/voditelj-brodice/translations/sl/areas"),
+	hu: () => import("@/content/voditelj-brodice/translations/hu/areas"),
 } satisfies Record<TranslatedLocale, unknown>;
 
 const courses = new Map<Locale, ICourse>();

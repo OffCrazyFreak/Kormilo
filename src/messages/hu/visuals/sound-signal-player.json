@@ -1,0 +1,37 @@
+{
+	"patterns": {
+		"short": "Jobbra változtatom az irányomat.",
+		"short-short": "Balra változtatom az irányomat.",
+		"short-short-short": "Hátramenetben működtetem a hajtást.",
+		"five-short": "Nem értem a szándékodat, vagy kétlem, hogy elegendő intézkedést teszel a kitéréshez. Vigyázz!",
+		"long": "Olyan kanyarhoz vagy földnyelvhez közeledem, amelyen nem látok át. A másik oldalon lévő hajó egy hosszú hanggal válaszol.",
+		"long-long-short": "Keskeny csatornában: a jobb oldaladon szándékozom megelőzni.",
+		"long-long-short-short": "Keskeny csatornában: a bal oldaladon szándékozom megelőzni.",
+		"long-short-long-short": "Egyetértek, megelőzhetsz.",
+		"fog-power-making-way": "A vízhez képest haladó motoros hajó. Legfeljebb 2 perces időközönként ismételve.",
+		"fog-power-stopped": "Menetben lévő, megállt, vízen nem haladó motoros hajó.",
+		"fog-long-short-short": "Vitorlás, halászhajó, vontató, manőverezésre képtelen hajó, vagy korlátozottan manőverező vagy merülése által korlátozott hajó.",
+		"fog-towed": "Személyzettel ellátott vontatott hajó, közvetlenül a vontató jelzése után.",
+		"fog-anchored": "Horgonyzó hajó: gyors harangozás kb. 5 másodpercig, percenként legalább egyszer.",
+		"fog-aground": "Zátonyra futott hajó: három különálló harangütés, gyors harangozás, majd újra három ütés.",
+		"sos": "SOS: három rövid, három hosszú, három rövid. Végveszély jelzés, fénnyel vagy hanggal."
+	},
+	"sets": {
+		"manoeuvre": "Manőverezési jelzések",
+		"fog": "Jelzések korlátozott látási viszonyok között",
+		"distress": "Végveszély jelzés"
+	},
+	"elements": {
+		"short": "rövid",
+		"long": "hosszú",
+		"bell": "harang",
+		"stroke": "harangütés"
+	},
+	"buttonLabel": "{action, select, stop {Állítsd le a jelzést} other {Hallgasd meg a jelzést}}{named, select, yes {: {label}} other {}}",
+	"quizHint": "Nyomd meg a hangszórót, és hallgasd meg. A vonások hosszú hangok, a pontok rövid hangok.",
+	"quizPrompt": "Mit jelent ez a jelzés?",
+	"singleTitle": "Hallgasd meg a jelzést",
+	"timing": "rövid 1 s, hosszú 4 és 6 s között",
+	"reveal": "Mutasd meg, mit jelent",
+	"footnote": "A hang csak akkor szól, ha megnyomod a hangszórót. Hang nélkül kövesd a pontokat és a vonásokat."
+}

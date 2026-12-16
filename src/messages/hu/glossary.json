@@ -1,0 +1,13 @@
+{
+	"title": "Szószedet",
+	"intro": "{count, plural, one {# fogalom} other {# fogalom}} a vizsgaanyagból, röviden elmagyarázva, a leckére mutató hivatkozással. Mindegyik mellett ott a horvát kifejezés is, mert a vizsgán azt használják.",
+	"filter": "Fogalom keresése",
+	"letters": "Betűk",
+	"found": "{count, plural, one {# fogalom} other {# fogalom}}",
+	"empty": "Nincs ilyen fogalom: „{query}”. Próbálj rövidebb vagy másik szót.",
+	"lessonLabel": "Lecke: {lesson}",
+	"card": {
+		"summary": "A tanfolyam minden fogalma, röviden elmagyarázva.",
+		"count": "{count, plural, one {# fogalom} other {# fogalom}}"
+	}
+}

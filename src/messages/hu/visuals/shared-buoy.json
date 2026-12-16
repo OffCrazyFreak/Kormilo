@@ -1,0 +1,92 @@
+{
+	"scene": {
+		"hiddenLabel": "Azonosítandó jel",
+		"label": "{name}: {color}, csúcsjel: {topmark}"
+	},
+	"marks": {
+		"port": {
+			"name": "Bal oldali oldaljel",
+			"color": "piros",
+			"topmark": "piros henger",
+			"meaning": "A hajózóút bal széle, amikor kikötőbe futsz be.",
+			"pass": "Befutáskor: hagyd a bal oldaladon."
+		},
+		"starboard": {
+			"name": "Jobb oldali oldaljel",
+			"color": "zöld",
+			"topmark": "zöld kúp, csúcsával felfelé",
+			"meaning": "A hajózóút jobb széle, amikor kikötőbe futsz be.",
+			"pass": "Befutáskor: hagyd a jobb oldaladon."
+		},
+		"preferred-channel-starboard": {
+			"name": "Elágazás: a fő csatorna jobbra",
+			"color": "piros, széles zöld sávval",
+			"topmark": "piros henger",
+			"meaning": "A csatorna kettéágazásának helye. A fő hajózóút jobbra folytatódik.",
+			"pass": "A fő csatornához hagyd a bal oldaladon, mint a piros jelet."
+		},
+		"preferred-channel-port": {
+			"name": "Elágazás: a fő csatorna balra",
+			"color": "zöld, széles piros sávval",
+			"topmark": "zöld kúp, csúcsával felfelé",
+			"meaning": "A csatorna kettéágazásának helye. A fő hajózóút balra folytatódik.",
+			"pass": "A fő csatornához hagyd a jobb oldaladon, mint a zöld jelet."
+		},
+		"north": {
+			"name": "Északi kardinális jel (N)",
+			"color": "felül fekete, alul sárga",
+			"topmark": "két fekete kúp, mindkettő csúcsával felfelé",
+			"meaning": "A biztonságos víz a jeltől északra van.",
+			"pass": "Az északi oldalán haladj el."
+		},
+		"east": {
+			"name": "Keleti kardinális jel (E)",
+			"color": "fekete, széles sárga sávval",
+			"topmark": "két fekete kúp, alapjukkal egymás felé",
+			"meaning": "A biztonságos víz a jeltől keletre van.",
+			"pass": "A keleti oldalán haladj el."
+		},
+		"south": {
+			"name": "Déli kardinális jel (S)",
+			"color": "felül sárga, alul fekete",
+			"topmark": "két fekete kúp, mindkettő csúcsával lefelé",
+			"meaning": "A biztonságos víz a jeltől délre van.",
+			"pass": "A déli oldalán haladj el."
+		},
+		"west": {
+			"name": "Nyugati kardinális jel (W)",
+			"color": "sárga, széles fekete sávval",
+			"topmark": "két fekete kúp, csúcsukkal egymás felé",
+			"meaning": "A biztonságos víz a jeltől nyugatra van.",
+			"pass": "A nyugati oldalán haladj el."
+		},
+		"isolated-danger": {
+			"name": "Elszigetelt veszély",
+			"color": "fekete, egy vagy több piros sávval",
+			"topmark": "két fekete gömb egymás fölött",
+			"meaning": "Kis veszély (például sziklás szigetecske, hrid), amely körül hajózható a víz.",
+			"pass": "Bármelyik oldalán elhaladhatsz mellette, de biztonságos távolságban."
+		},
+		"safe-water": {
+			"name": "Biztonságos víz",
+			"color": "függőleges piros-fehér csíkok",
+			"topmark": "egy piros gömb",
+			"meaning": "A jel körül hajózható a víz, gyakran a csatorna közepe vagy a kikötő megközelítése.",
+			"pass": "A víz minden oldalról biztonságos."
+		},
+		"special": {
+			"name": "Különleges jel",
+			"color": "sárga",
+			"topmark": "sárga X alakú kereszt",
+			"meaning": "Különleges célú terület: kábel, halfarm, katonai zóna, fürdőzóna széle.",
+			"pass": "Nem a hajózás irányítására szolgál. Különleges célú területet jelöl."
+		},
+		"new-danger": {
+			"name": "Új veszély",
+			"color": "függőleges kék-sárga csíkok",
+			"topmark": "sárga álló kereszt",
+			"meaning": "Veszély, amely még nincs a térképeken, például egy roncs.",
+			"pass": "Kerüld el nagy ívben, amíg állandó jelek nem váltják fel."
+		}
+	}
+}

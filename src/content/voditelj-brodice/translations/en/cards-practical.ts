@@ -87,7 +87,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "What do you do when the engine overheats?",
 		answer:
-			"Reduce the throttle to idle speed, watch the temperature and check the seawater intake: is the seawater valve open, and on an outboard is there a tell-tale jet on the side of the housing.\nIf no water comes out (no jet) or the temperature keeps rising, stop the engine and look for the cause. Often it is a worn impeller or a blocked seawater intake (a bag, algae).\nDo not stop the engine while the jet of water is coming out, because the cooling still works. If the oil pressure drops suddenly, stop the engine at once.",
+			"Reduce the throttle to idle speed, watch the temperature and check the seawater intake: is the seawater valve open, and on an outboard is there a tell-tale jet on the side of the housing.\nIf no water comes out (no jet), the temperature keeps rising or the overheating warning stays on, stop the engine and look for the cause. Often it is a worn impeller or a blocked seawater intake (a bag, algae).\nThe engine can still overheat with a steady tell-tale jet. If the oil pressure drops suddenly, stop the engine at once.",
 		ref: "Practice 8",
 		source: "qa-doc-question",
 	},

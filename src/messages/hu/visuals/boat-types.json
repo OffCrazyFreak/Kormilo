@@ -1,0 +1,39 @@
+{
+	"boats": {
+		"pasara": {
+			"name": "Pasara",
+			"hint": "Lapos tatfal és hegyes orr. Gyakori kirándulócsónak.",
+			"feel": "Széles tat, éles orr."
+		},
+		"gajeta": {
+			"name": "Gajeta",
+			"hint": "Hegyes orr és hegyes tat. Széles és stabil, halászhajó.",
+			"feel": "A legszélesebb, mindkét vége hegyes."
+		},
+		"guc": {
+			"name": "Guc",
+			"hint": "A gajetához hasonló, de keskenyebb.",
+			"feel": "A gajetánál keskenyebb, mindkét vége hegyes."
+		},
+		"leut": {
+			"name": "Leut",
+			"hint": "Hegyes orr és tat, az orron kiemelkedő csőrrel.",
+			"feel": "Olyan, mint a gajeta, de elöl csőrrel."
+		},
+		"batana": {
+			"name": "Batana",
+			"hint": "Lapos fenék és lapos tat. Kis halászhajó.",
+			"feel": "Keskeny, lapos fenekű, mélyen ül a vízben."
+		}
+	},
+	"typeLabel": "A hajó típusa",
+	"hiddenLabel": "Hajó oldalról és felülről, az orr jobbra néz",
+	"drawingLabel": "{name} oldalról és felülről, az orr jobbra néz",
+	"footnote": "A rajzok sematikusak, hogy a hajótest formáját lásd, nem a pontos méreteket.",
+	"drawing": {
+		"side": "Oldalnézet",
+		"top": "Felülnézet",
+		"stern": "tat",
+		"bow": "orr"
+	}
+}
