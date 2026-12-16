@@ -105,17 +105,21 @@ export function mount(
 			"wind-current-arrows",
 			"chart-triangles",
 		].includes(id);
+		let width = 0,
+			height = 0;
 		function resize() {
 			cadence.reset();
 			const w = node.clientWidth,
 				h = node.clientHeight;
 			if (!w || !h) return;
+			const ratio = min(devicePixelRatio, 1.8, Math.sqrt(1900000 / (w * h)));
+			if (w === width && h === height && renderer.getPixelRatio() === ratio)
+				return;
+			width = w;
+			height = h;
 			if (camera instanceof PerspectiveCamera) camera.aspect = w / h;
 			camera.updateProjectionMatrix();
-			renderer.setPixelRatio(
-				min(devicePixelRatio, 1.8, Math.sqrt(1900000 / (w * h))),
-			);
-			renderer.setSize(w, h, false);
+			renderer.setDrawingBufferSize(w, h, ratio);
 			dirty = true;
 		}
 		const observer = new ResizeObserver(resize);
