@@ -1,10 +1,7 @@
 import type { IAnswerOption, IQuestion } from "@/content/types";
 
 export type OptionFeedback =
-	| "correct-chosen"
-	| "correct-missed"
-	| "wrong-chosen"
-	| "neutral";
+	"correct-chosen" | "correct-missed" | "wrong-chosen" | "neutral";
 
 export function isCorrectSelection(
 	question: IQuestion,

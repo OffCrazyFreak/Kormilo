@@ -2,11 +2,7 @@
 export type Answers = readonly boolean[];
 
 export type FlowStep =
-	| "check-response"
-	| "responds"
-	| "check-breathing"
-	| "recovery"
-	| "cpr";
+	"check-response" | "responds" | "check-breathing" | "recovery" | "cpr";
 
 export function stepFor(answers: Answers): FlowStep {
 	if (answers[0] === undefined) {
