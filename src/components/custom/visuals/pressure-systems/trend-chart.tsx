@@ -77,7 +77,7 @@ export default function TrendChart({ trend, hideAnswer }: ITrendChartProps) {
 					<g
 						key={n}
 						transform={`translate(${70 + i * 70} 0)`}
-						onPointerDown={hideAnswer ? undefined : () => seek(i)}
+						onPointerUp={hideAnswer ? undefined : () => seek(i)}
 						style={{ cursor: hideAnswer ? "default" : "pointer" }}
 					>
 						{i === hour && (

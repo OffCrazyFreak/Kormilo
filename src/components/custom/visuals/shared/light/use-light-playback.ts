@@ -30,10 +30,10 @@ export function useLightPlayback(
 
 	function seek(seconds: number) {
 		const length = total(segments);
-		if (!length) return;
-		clock.current = seconds;
-		progress.set(seconds / length);
-		const next = segmentAt(segments, seconds);
+		if (!length || !Number.isFinite(seconds)) return;
+		clock.current = Math.max(0, Math.min(length, seconds));
+		progress.set(clock.current / length);
+		const next = segmentAt(segments, clock.current);
 		if (next !== shownIndex.current) {
 			shownIndex.current = next;
 			setIndex(next);

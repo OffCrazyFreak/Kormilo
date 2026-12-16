@@ -150,7 +150,7 @@ export default function WaveHeading({
 						value={angle}
 						display={`${angle}°`}
 						onChange={setAngle}
-						onCommit={(value) => {
+						onPointerCommit={(value) => {
 							const nearest = Math.round(value / 90) * 90;
 							if (Math.abs(value - nearest) <= 4) setAngle(nearest);
 						}}

@@ -66,7 +66,9 @@ function ruler(scene: T.Scene, points: IPoint[], color: number, edge: number) {
 	}
 	const materials = new Map<T.Material, number>();
 	body.traverse((o) => {
-		if (o instanceof T.Mesh) materials.set(o.material, o.material.opacity);
+		if (!(o instanceof T.Mesh)) return;
+		const surfaces = Array.isArray(o.material) ? o.material : [o.material];
+		for (const material of surfaces) materials.set(material, material.opacity);
 	});
 	return function place(amount: number, x: number, z: number) {
 		body.visible = amount > 0;
