@@ -6,6 +6,8 @@ The Vizualizacije tab on `/pitanja` lists the interactive lesson blocks by cours
 
 The same 43 lesson components run in the course, the question bank and the gallery. The four chart exercises use flat SVG artwork so that a camera cannot change a measured angle or distance. Their coastlines, depth bands and landmarks are original teaching examples. Never use these charts for navigation.
 
+Dividers have two pointed legs. Set the tips on two chart positions, then move them to the latitude scale without changing the opening to read the distance.
+
 Chart reading, scale, dividers and plotting triangles share the harbour in `shared/offshore/chart-paper.tsx`. The user asked to bring back the original Offshore dividers, “tamo isto imaš i kartu pa možeš to sve spojiti da je konzistentno”. The artwork follows the conventions in [Croatian Hydrographic Institute chart symbols](https://www.hhi.hr/Portals/0/adam/HHI/6e1t08WED06ac5q2gmn8Qg/PdfView/ZIK.pdf). Keep Croatian chart abbreviations and place names on the paper while translating the explanations. Tap a mark and zoom to check its position. The blue band ends at the 10 m contour. Changing scale keeps the same 500 m square near the piers centred. The triangle view crops to open water.
 
 Drag A or B, or focus a pin and use the arrow keys. Transfer the unchanged divider span to the right edge. The chart uses 136 drawing units per minute of latitude. Check that the two displayed readings subtract to the displayed distance, including at the drag limits.
@@ -62,10 +64,6 @@ The owner asked for the final pull to show the finished shape. Both views use `k
 
 Check the later strand against the earlier one at each crossing from overhead. Keep the [bowline](https://www.animatedknots.com/bowline-knot) eye open, the [figure eight](https://www.animatedknots.com/figure-8-knot) lobes distinct and the [clove hitch](https://www.animatedknots.com/clove-hitch-knot-rope-end) turns outside the rail. In the [reef knot](https://www.animatedknots.com/square-knot), the orange strand goes under, over and under from left to right in each row. The [sheet bend](https://www.animatedknots.com/sheet-bend-knot) returns under its own diagonal. The [anchor hitch](https://www.animatedknots.com/anchor-hitch-knot) passes under both turns before the final half hitch. When changing coordinates, sample both curves at intermediate times and compare the separation of nonadjacent segments with the sum of their radii, including the ring and rail.
 
-## Limits
-
-The 2D views illustrate the same task from fixed directions. Camera orbit and 3D reflections are specific to the 3D scene. The instrument panel, answer-hidden drawings and some quizzes use dedicated views. The remaining visuals keep their existing controls and chart behavior. These exercises simplify motion and distances for study.
-
 ## Adding a prop or a visual
 
 When you add a prop or a visual, add the prop combination to `src/features/visual-gallery/constants/gallery-variants.ts` too; nothing enforces it.
@@ -101,3 +99,7 @@ Depth is the page background, then one surface, then at most one tint-only inset
 - Inside a visual the selector, the drawing and the status box are 16 px apart (`space-y-4` on the root); a drawing and its own control row are 8 px apart, blocks inside a status box 12 px. See the spacing steps in [DEVELOPMENT.md](./DEVELOPMENT.md#spacing).
 - Containers inside a visual follow the rule under "Containers" below.
 - The tinted status note under a drawing is `shared/status-box.tsx` (`StatusBox`, a tinted note without a border, with `as` for a paragraph, definition list or fold) and a play button with its note is `shared/play-row.tsx` (`PlayRow`); use them instead of copying the classes.
+
+## Limits
+
+The 2D views illustrate the same task from fixed directions. Camera orbit and 3D reflections are specific to the 3D scene. The instrument panel, answer-hidden drawings and some quizzes use dedicated views. The remaining visuals keep their existing controls and chart behavior. These exercises simplify motion and distances for study.
