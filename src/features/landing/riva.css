@@ -291,15 +291,6 @@
 		bottom: -10%;
 		left: -6%;
 	}
-	& .install-perk {
-		& button:hover {
-			background: #ffffff14;
-			color: #fff9ed;
-		}
-		--muted-foreground: #fff9ed;
-		--emphasis: var(--warm);
-		margin-top: 24px;
-	}
 	& .install-card {
 		margin-top: 20px;
 	}

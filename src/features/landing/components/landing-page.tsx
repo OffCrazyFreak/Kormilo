@@ -16,6 +16,7 @@ import "../riva.css";
 import "../landing-header.css";
 import "../landing-footer.css";
 import "../landing-menu.css";
+import "../landing-install.css";
 
 export default function LandingPage() {
 	const page = useRef<HTMLDivElement>(null);

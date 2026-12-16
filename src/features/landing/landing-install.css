@@ -1,0 +1,141 @@
+header[data-riva] ~ [data-slot="install-banner"] {
+	padding: 16px 6vw 10px;
+	right: 0;
+	max-width: 460px;
+	&::before {
+		content: "";
+		position: absolute;
+		inset: -70% 0 0;
+		z-index: -1;
+		pointer-events: none;
+		background: linear-gradient(0deg, #021626fa, #041d2df5 45%, transparent);
+		backdrop-filter: blur(16px);
+		mask-image: linear-gradient(to top, #000 38%, transparent);
+	}
+	@media (min-width: 768px) {
+		padding: 18px 26px 14px 80px;
+		&::before {
+			inset: -70% 0 0 -18%;
+			mask-image: radial-gradient(
+				ellipse 96% 95% at 100% 100%,
+				#000 68%,
+				transparent
+			);
+			background: linear-gradient(0deg, #021626, #041d2dfc 49%, transparent);
+		}
+	}
+	& > :first-child {
+		display: grid;
+		grid-template-columns: 42px minmax(0, 1fr) 44px;
+		align-items: center;
+		gap: 0 16px;
+		padding: 16px 0 8px;
+		background: transparent;
+		color: #fff9ed;
+		border: 0;
+		border-radius: 14px;
+		box-shadow: none;
+	}
+	& > div > div {
+		display: contents;
+	}
+	& img {
+		width: 42px;
+		height: 42px;
+		background: #fff9ed;
+		border-radius: 50%;
+		grid-row: 1 / 3;
+	}
+	& p {
+		font-size: 14px;
+		line-height: 1.35;
+		align-self: end;
+	}
+	& button[aria-label] {
+		color: inherit;
+		margin: 0;
+		grid-column: 3;
+		grid-row: 1 / 3;
+	}
+	& button[aria-label]:hover {
+		background: #ffffff20;
+	}
+	& > div > button {
+		display: flex;
+		justify-content: center;
+		grid-column: 2;
+		grid-row: 2;
+		gap: 6px;
+		min-height: 44px;
+		height: auto;
+		width: fit-content;
+		max-width: 100%;
+		padding: 10px 16px;
+		margin-top: 7px;
+		background: #ffd390;
+		color: #082638;
+		border: 1px solid #ffd390b8;
+		border-radius: 30px;
+		font-size: 14px;
+		font-weight: 600;
+		line-height: 1.3;
+		white-space: normal;
+		text-align: left;
+		box-shadow: none;
+	}
+	& > div > button:hover {
+		background: #fff0c7;
+	}
+}
+
+main:has(.riva:not([data-departed])) ~ [data-slot="install-banner"] {
+	display: none;
+}
+
+.riva .install-perk {
+	& button,
+	& button:hover {
+		position: relative;
+		isolation: isolate;
+		padding: 20px 18px;
+		gap: 16px;
+		background: transparent;
+		color: #fff9ed;
+	}
+	& button::before {
+		content: "";
+		position: absolute;
+		inset: -14px -10px;
+		z-index: -1;
+		pointer-events: none;
+		background: radial-gradient(ellipse closest-side, #44768570, transparent);
+		transform: scaleX(1.12);
+		opacity: 0.5;
+	}
+	& button:hover::before {
+		opacity: 1;
+	}
+	& button > span:where(:first-child) {
+		background: none;
+		color: var(--warm);
+		width: 36px;
+		height: 40px;
+	}
+	& button > span:where(:first-child) svg {
+		width: 32px;
+		height: 32px;
+	}
+	& button > span + span > span:first-child {
+		font:
+			italic 24px / 1.2 Georgia,
+			serif;
+		color: #ffda99;
+		margin-bottom: 7px;
+	}
+	& button > span + span > span:last-child {
+		line-height: 1.55;
+	}
+	--muted-foreground: #fff9ed;
+	--emphasis: var(--warm);
+	margin-top: 24px;
+}
