@@ -5,6 +5,9 @@
 		"label": "Preference in nastavitve"
 	},
 	"preference": {
+		"visuals": "Vizualizacije",
+		"flat": "Prizori se odprejo v 2D brez nalaganja 3D-modelov.",
+		"spatial": "Če je 3D prepočasen ali ni na voljo, se prikaz preklopi na 2D.",
 		"title": "Preference",
 		"lede": "Kaj se učiš in kdaj opravljaš izpit."
 	},

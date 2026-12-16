@@ -4,6 +4,8 @@ The Vizualizacije tab on `/pitanja` lists the interactive lesson blocks by cours
 
 ## Scenes, diagrams and charts
 
+The browser preference on `/preference` applies to lessons, the gallery and the landing page. In 2D, Stage uses the interactive diagram without mounting the renderer. The default 3D option keeps automatic recovery. Fixed charts and question diagrams keep their original presentation. The plotting tools use their SVG version in 2D.
+
 The same 43 lesson components run in the course, the question bank and the gallery. The four chart exercises use flat SVG artwork so that a camera cannot change a measured angle or distance. Their coastlines, depth bands and landmarks are original teaching examples. Never use these charts for navigation.
 
 Dividers have two pointed legs. Set the tips on two chart positions, then move them to the latitude scale without changing the opening to read the distance.

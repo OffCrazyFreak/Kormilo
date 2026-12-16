@@ -1,5 +1,6 @@
 import { type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
+import { useVisualMode } from "@/lib/animation/visual-mode";
 import useProgress from "@/lib/progress/use-progress";
 import { isOffshoreLesson } from "./lessons/offshore-lessons";
 import SceneSurface from "./lessons/scene-surface";
@@ -111,6 +112,7 @@ function useStage(
 	}: IStageProps,
 	reset: number,
 ) {
+	const mode = useVisualMode();
 	const question = useContext(QuestionContext);
 	const { level } = useProgress();
 
@@ -118,7 +120,7 @@ function useStage(
 	const host = useRef<HTMLDivElement>(null);
 	const key = JSON.stringify(model);
 	const latest = useRef({ key, frame, moving, reset });
-	const fallback = [question, disabled, failed].some(Boolean);
+	const fallback = [question, disabled, failed, mode === "2D"].some(Boolean);
 	useEffect(() => {
 		onDiagram?.(fallback);
 	}, [onDiagram, fallback]);
@@ -127,7 +129,7 @@ function useStage(
 	}, [key, frame, moving, reset]);
 	useEffect(() => {
 		const node = host.current;
-		if (!node || fallback) return;
+		if (!node || fallback || !mode) return;
 		return observeScene(
 			node,
 			model.id,
@@ -136,6 +138,6 @@ function useStage(
 			() => setFailed(true),
 			clock,
 		);
-	}, [level, fallback, model.id, clock]);
+	}, [level, fallback, model.id, clock, mode]);
 	return { host, fallback };
 }

@@ -8,6 +8,8 @@ The Riva wordmark uses Georgia with a wheel in place of the first o. The owner s
 
 ## How scrolling drives the scene
 
+Riva reads the same browser preference as the lessons before starting the scene. The 2D choice loads the illustrated voyage directly and skips WebGL setup.
+
 Scroll events request the next [browser frame](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame), even when a wave animation is already scheduled. Only idle waves wait 32 ms between draws. Keep one pending callback so rapid scroll events use the latest position. The text and title follow native scroll. Only the 2D and 3D voyage positions [ease with elapsed time](https://www.rorydriscoll.com/2016/03/07/frame-rate-independent-damping-using-lerp/) until less than 0.75 CSS pixels remain. A 120 px step takes about 235 ms. Reduced motion, jumps over three quarters of a viewport, resize and tab return use the actual position immediately. The 2D chart reuses the same island outlines as the camera moves. Compare scene draws against browser frames while scrolling, since [the browser can scroll text independently of the canvas](https://web.dev/articles/smoothness).
 
 - `scene/voyage.ts` measures the real sections and maps scroll position to a continuous journey. Check its stops when adding or moving a section. Opening a question, changing viewport size or loading a font can change their positions. The shade canvas follows the text boxes across section boundaries.

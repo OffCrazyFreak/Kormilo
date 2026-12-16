@@ -5,6 +5,9 @@
 		"label": "Lernplan und Einstellungen"
 	},
 	"preference": {
+		"visuals": "Visualisierungen",
+		"flat": "Szenen öffnen sich in 2D, ohne 3D-Modelle zu laden.",
+		"spatial": "Wenn 3D zu langsam oder nicht verfügbar ist, wechselt die Ansicht zu 2D.",
 		"title": "Mein Lernplan",
 		"lede": "Was du lernst und wann du die Prüfung machst."
 	},

@@ -5,6 +5,9 @@
 		"label": "Preferenze e impostazioni"
 	},
 	"preference": {
+		"visuals": "Visualizzazioni",
+		"flat": "Le scene si aprono in 2D senza caricare i modelli 3D.",
+		"spatial": "Se il 3D è troppo lento o non disponibile, la vista passa al 2D.",
 		"title": "Preferenze",
 		"lede": "Cosa studi e quando fai l'esame."
 	},

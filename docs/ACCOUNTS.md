@@ -32,6 +32,8 @@ The sheet promises only what is built. A dismissed trigger stays quiet for 7 day
 
 ## Preference and Postavke
 
+The visual mode under Preparation uses the same segmented control as the theme. Each browser remembers its own choice in `kormilo:visual-mode`, including for guests. A blocked storage write keeps the choice in memory until the page closes.
+
 `/preference` and `/postavke` are the settings pages for everyone; the viewer comes from the client session (`useAuthStatus`), not from a server guard, so no page looks up the session on the server during navigation and the page HTML never carries a name or e-mail. `/racun` redirects to `/postavke`, where the account deletion lives; sign-in and sign-out are in the account menu. Every account server function checks the session itself.
 
 ## Deleting an account
