@@ -1,6 +1,6 @@
 import type { IProgressState } from "@/lib/progress/progress-schema";
 
-export const SUPPORT_URL = "https://ko-fi.com/pingai";
+export const SUPPORT_URL = "https://ko-fi.com/jakovjakovac";
 
 const WEEK = 7 * 86_400_000;
 const keys = {

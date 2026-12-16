@@ -90,6 +90,6 @@ Elsewhere, toasts follow the theme too (`src/components/ui/sonner.tsx`): a plain
 
 ## Passing the real exam
 
-Both support prompts open the same [creator page](https://ko-fi.com/pingai) in a new tab.
+Both support prompts open the same [creator page](https://ko-fi.com/jakovjakovac) in a new tab.
 
 The first time a learner turns on "Ispit je položen" in Preference, the switch saves the result and opens a congratulations dialog with an optional link to the shared Ko-fi page. A €3 coffee supports all the creator’s apps. This request is independent of the weekly practice prompt. The browser remembers it in `dismissedNudges`, so switching off and on again does not repeat it. Loading a saved result, syncing it or passing a mock exam never opens the dialog.
