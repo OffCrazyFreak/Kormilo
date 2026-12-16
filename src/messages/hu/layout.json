@@ -1,0 +1,27 @@
+{
+	"backToTop": "Vissza a tetejére",
+	"backHome": "Vissza a kezdőlapra",
+	"errorPage": {
+		"eyebrow": "Hiba",
+		"title": "Valami elromlott",
+		"description": "Próbáld újra, és ha megismétlődik, térj vissza a kezdőlapra.",
+		"retry": "Próbáld újra"
+	},
+	"notFoundTitle": "Az oldal nem található",
+	"footer": {
+		"legalNav": "Jogi oldalak",
+		"privacy": "Adatvédelmi tájékoztató",
+		"terms": "Felhasználási feltételek",
+		"siteNav": "Oldalak",
+		"samples": "Mintakérdések"
+	},
+	"header": {
+		"nav": {
+			"lessons": "Leckék",
+			"practice": "Gyakorlás",
+			"exam": "Vizsga"
+		},
+		"openMenu": "Menü megnyitása",
+		"mobileNav": "Mobilnavigáció"
+	}
+}

@@ -1,0 +1,73 @@
+{
+	"question": "Melyik jelzést adod?",
+	"progress": "{number}. forgatókönyv / {total}",
+	"score": "Helyes: {right} / {total}",
+	"next": "Következő forgatókönyv",
+	"finished": "Kész: {right} / {total} helyes.",
+	"restart": "Újrakezdés",
+	"feedback": {
+		"correct": "Helyes.",
+		"incorrect": "Nem egészen. A helyes válasz: {answer}.",
+		"opening": "A hívás így kezdődik: „{opening}” {channel}"
+	},
+	"meanings": {
+		"mayday": "Végveszély: közvetlen életveszély",
+		"pan-pan": "Sürgősség: komoly probléma, de nincs közvetlen életveszély",
+		"securite": "Biztonság: figyelmeztetés másoknak"
+	},
+	"channels": {
+		"mayday": "16-os csatorna, teljes teljesítmény (25 W), minden állomásnak.",
+		"pan-pan": "16-os csatorna, majd egy munkacsatorna, amint valaki válaszol.",
+		"securite": "A bejelentés a 16-os csatornán, az üzenet egy munkacsatornán."
+	},
+	"scenarios": {
+		"fire": {
+			"text": "Tűz terjed a hajón, és készülsz elhagyni.",
+			"reason": "A terjedő tűz és a hajó elhagyása közvetlen életveszélyt jelent."
+		},
+		"flooding": {
+			"text": "Víz jön be a hajóba.",
+			"reason": "A vízbetörés veszélyezteti a hajót és a fedélzeten lévőket. Közvetlen veszély."
+		},
+		"man-overboard": {
+			"text": "Valaki a tengerbe esett.",
+			"reason": "A vízben lévő személy közvetlen életveszélyben van, ezért MAYDAY."
+		},
+		"rudder": {
+			"text": "Leesett a kormánylapátod, de a hajó stabil, és senki nem sérült meg.",
+			"reason": "A kormánylapát elvesztése komoly probléma, és segítségre van szükséged, de az embereket nem fenyegeti közvetlen életveszély."
+		},
+		"propeller": {
+			"text": "Leesett a hajócsavarod, de a hajó stabil, és senki nem sérült meg.",
+			"reason": "A hajócsavar elvesztése komoly probléma, de senkit nem fenyeget közvetlen életveszély."
+		},
+		"engine": {
+			"text": "Elromlott a motorod, és a hajó biztonságos helyen horgonyoz.",
+			"reason": "Biztonságos helyen a motor meghibásodása komoly probléma, de nincs közvetlen életveszély."
+		},
+		"minor-fire": {
+			"text": "Kis tűz van a hajón.",
+			"reason": "A kis tűz sürgősség. A terjedő vagy nem oltható tűz MAYDAY lenne."
+		},
+		"medico": {
+			"text": "Egy személyzeti tagnak erős mellkasi fájdalma és légszomja van. Eszméleténél van, és orvosi tanácsra van szükséged.",
+			"reason": "A súlyos betegség sürgősség. PAN PAN esetén hozzáteszed: MEDICO, és leírod a személyt és az állapotát."
+		},
+		"log": {
+			"text": "Egy úszó rönköt látsz a hajózóúton.",
+			"reason": "A rönk veszélyt jelent másoknak, de senki nincs bajban. Ez figyelmeztetés."
+		},
+		"buoy": {
+			"text": "Egy leszakadt, úszó bóját látsz a hajózóúton.",
+			"reason": "Az úszó tárgy veszélyt jelent másoknak, de senki nincs bajban. Ez figyelmeztetés a hajózás biztonságáért."
+		},
+		"loose-boat": {
+			"text": "Egy elsodródó hajót látsz a csatornában.",
+			"reason": "Az elszabadult hajó veszélyt jelent másoknak, ezért ez figyelmeztetés."
+		},
+		"storm": {
+			"text": "Az előrejelzettnél erősebb vihar közeledik.",
+			"reason": "Az előrejelzettnél erősebb vihar figyelmeztetés másoknak."
+		}
+	}
+}

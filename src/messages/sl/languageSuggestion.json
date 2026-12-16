@@ -1,0 +1,32 @@
+{
+	"hr": {
+		"text": "Kormilo je na voljo tudi v hrvaščini.",
+		"action": "Preklopi na hrvaščino",
+		"dismiss": "Ne, hvala"
+	},
+	"en": {
+		"text": "Kormilo is also available in English.",
+		"action": "Switch to English",
+		"dismiss": "No thanks"
+	},
+	"de": {
+		"text": "Kormilo gibt es auch auf Deutsch.",
+		"action": "Auf Deutsch wechseln",
+		"dismiss": "Nein, danke"
+	},
+	"it": {
+		"text": "Kormilo è disponibile anche in italiano.",
+		"action": "Passa all'italiano",
+		"dismiss": "No, grazie"
+	},
+	"sl": {
+		"text": "Kormilo je na voljo tudi v slovenščini.",
+		"action": "Preklopi na slovenščino",
+		"dismiss": "Ne, hvala"
+	},
+	"hu": {
+		"text": "A Kormilo magyarul is elérhető.",
+		"action": "Váltás magyarra",
+		"dismiss": "Köszönöm, nem"
+	}
+}

@@ -1,0 +1,51 @@
+{
+	"modePickerLabel": "Prikaz",
+	"modes": {
+		"position": "Položaj",
+		"pass": "Prehitevanje do konca"
+	},
+	"kindPickerLabel": "Vrsta tvojega čolna",
+	"kinds": {
+		"power": "Ti si motorni čoln",
+		"sail": "Ti si jadrnica"
+	},
+	"scene": {
+		"otherVessel": "drugo plovilo",
+		"you": "ti",
+		"beam": "prečnica",
+		"angle": "22,5°",
+		"zone": "območje prehitevanja",
+		"hiddenLabel": "Pogled od zgoraj: drugo plovilo na sredini in tvoj čoln okoli njega."
+	},
+	"fromBow": "{angle}° od premca",
+	"pass": {
+		"label": "Tvoj čoln prehiteva drugo plovilo po vzporednem kurzu, od območja prehitevanja do daleč pred njegovim premcem.",
+		"slider": "Prehod"
+	},
+	"position": {
+		"label": "Tvoj čoln je na {angle}° od premca drugega plovila, v smeri urnega kazalca. Osenčeno je območje prehitevanja, več kot 22,5° za njegovo prečnico.",
+		"slider": "Tvoj položaj okoli drugega plovila"
+	},
+	"verdicts": {
+		"overtaking": {
+			"title": "Prehitevaš",
+			"body": "Prihajaš več kot 22,5° za njegovo prečnico. {kind, select, sail {Umakneš se ti, čeprav si jadrnica.} other {Umakneš se ti.}} Ponoči od tod vidiš samo njegovo krmno luč. Pazi: tudi zasidrano plovilo kaže eno belo luč, zato spremljaj razdaljo."
+		},
+		"edge": {
+			"title": "Na meji",
+			"body": "Kota z ladje ni mogoče natančno videti, zato v dvomu štej, da prehitevaš. {kind, select, sail {Umakneš se ti, čeprav si jadrnica.} other {Umakneš se ti.}}"
+		},
+		"ahead": {
+			"title": "Zunaj območja prehitevanja",
+			"body": "Če se mu sem približuješ neposredno, je to srečanje ali križanje. Ponoči od tod vidiš vsaj eno njegovo bočno luč, ne krmne. Če prideš sem med prehitevanjem, še vedno prehitevaš (glej Prehitevanje do konca)."
+		},
+		"still-overtaking": {
+			"title": "Še vedno prehitevaš",
+			"body": "Kot je zdaj pred mejo, vendar to ne spremeni vloge. {kind, select, sail {Umakneš se ti, čeprav si jadrnica.} other {Umakneš se ti.}} Ne križaj mu kurza pred premcem, dokler ga popolnoma ne prehitiš in se ne oddaljiš."
+		},
+		"clear": {
+			"title": "Prehitevanje je končano",
+			"body": "Zdaj si povsem pred njim in plovili sta dovolj narazen."
+		}
+	}
+}

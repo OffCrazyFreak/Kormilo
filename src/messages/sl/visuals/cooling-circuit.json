@@ -1,0 +1,31 @@
+{
+	"modeLabel": "Vrsta hlajenja",
+	"play": "Zaženi tok vode",
+	"pause": "Ustavi tok vode",
+	"hiddenLabel": "Shema hlajenja motorja v trupu čolna s cevmi in puščicami toka",
+	"sceneLabel": "{title}: {description}",
+	"modes": {
+		"direct": {
+			"label": "Neposredno",
+			"title": "Vodno neposredno hlajenje",
+			"description": "Morska voda teče skozi motor in izteče ven. Ceneje in pogosteje."
+		},
+		"indirect": {
+			"label": "Posredno",
+			"title": "Vodno posredno hlajenje",
+			"description": "Sladka voda kroži skozi motor, njo pa v hladilniku hladi morska voda. Motor je zaščiten pred soljo."
+		}
+	},
+	"valveNote": "Morska voda vstopa skozi ventil za morsko vodo na trupu. Pred zagonom ga odpri, po ugasnitvi pa ga je priporočljivo zapreti.",
+	"scene": {
+		"engine": "Motor",
+		"exchanger": "Hladilnik",
+		"valveFirstLine": "Ventil za",
+		"valveSecondLine": "morsko vodo",
+		"outlet": "Izpust"
+	},
+	"legend": {
+		"sea": "Morska voda",
+		"fresh": "Sladka voda"
+	}
+}

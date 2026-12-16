@@ -1,0 +1,21 @@
+{
+	"chipLabel": "{channel}. csatorna",
+	"info": {
+		"distress": "16-os csatorna (156,8 MHz): végveszély, biztonság és hívás. Szimplex, ezért az egyik fél beszél, aztán a másik.",
+		"dsc": "70-es csatorna: csak digitális szelektív hívásra (DSC). Nem beszédre.",
+		"duplex": "{channel}. csatorna: duplex. Két frekvencia, ezért úgy beszélsz, mint telefonon. Parti állomás elérésére használják.",
+		"simplex": "{channel}. csatorna: szimplex. Az adás és a vétel ugyanazon a frekvencián van, az egyik fél beszél, aztán a másik. Hajó és hajó között mindig szimplex."
+	},
+	"legend": {
+		"duplex": "Duplex",
+		"simplex": "Szimplex",
+		"distress": "16: végveszély, biztonság, hívás",
+		"dsc": "70: csak DSC"
+	},
+	"strip": {
+		"lower": "1 és 26 közötti csatornák",
+		"gap": "Nincsenek csatornák 27 és 59 között",
+		"upper": "60 és 88 közötti csatornák"
+	},
+	"footnote": "A 27-es és a 28-as csatornát 2019-ben kivonták. Helyüket a beszédre szolgáló 1027-es és 1028-as szimplex csatornák vették át."
+}

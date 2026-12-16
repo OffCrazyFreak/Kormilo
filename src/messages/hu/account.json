@@ -1,0 +1,47 @@
+{
+	"reminders": {
+		"switchLabel": "Napi emlékeztető",
+		"timeLabel": "Az emlékeztető időpontja",
+		"hoursLabel": "Óra",
+		"minutesLabel": "Perc",
+		"timeZone": "Az időpont a te időzónádat követi: {zone}.",
+		"on": "Az emlékeztető minden nap ekkor érkezik: {time}.",
+		"unsupported": "Ez a böngésző nem támogatja az értesítéseket.",
+		"needsInstall": "iPhone-on és iPaden az értesítések csak a kezdőképernyőre tett alkalmazásba érkeznek meg. <link>A Beállításokban megnézheted, hogyan.</link>",
+		"denied": "Az értesítések le vannak tiltva ennél az oldalnál. Kapcsold be őket a böngésző beállításaiban, majd próbáld újra.",
+		"unavailable": "Az emlékeztetők jelenleg nem érhetők el.",
+		"passed": "A vizsgát letettnek jelölted, ezért az emlékeztetők leálltak. Gratulálunk!",
+		"enabled": "Az emlékeztető be van kapcsolva.",
+		"disabled": "Az emlékeztető ki van kapcsolva.",
+		"timeSaved": "Az emlékeztető időpontja elmentve.",
+		"failed": "A mentés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.",
+		"loadFailed": "Az emlékeztetőt nem sikerült betölteni. Ellenőrizd a kapcsolatot, és frissítsd az oldalt.",
+		"notHere": "Az emlékeztető be van kapcsolva a fiókodban, de ebben a böngészőben nem, ezért itt nem érkezik semmi.",
+		"enableHere": "Itt is kapcsold be",
+		"push": {
+			"title": "Ideje tanulni",
+			"body": "Néhány kérdés ma közelebb visz a vizsgához. Nyisd meg a Kormilót."
+		}
+	},
+	"deletion": {
+		"title": "Fiók törlése",
+		"description": "A törléssel megszűnik a Google-lal való kapcsolat, és törlődnek a személyes adataid. Azt, hogy pontosan mit törlünk, az <link>adatvédelmi tájékoztató</link> írja le."
+	},
+	"deleteDialog": {
+		"trigger": "Törlés",
+		"title": "Törlöd a fiókot?",
+		"whatGoes": "Töröljük a Google-lal való kapcsolatot (a fiók azonosítóját és a bejelentkezési kulcsokat), az összes bejelentkezésedet más eszközökön, valamint a kategóriádat és a vizsga időpontját. A nevedet, az e-mail-címedet és a képedet anonim adatokra cseréljük. Ez nem vonható vissza.",
+		"whatStays": "A válaszok, a leckék és a vizsgák az adatbázisban maradnak, hozzád kötés nélkül, statisztikaként arról, hogy mely kérdések nehezek.",
+		"clearBrowser": "Az ebben a böngészőben mentett haladást is töröld",
+		"failed": "A törlés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.",
+		"cancel": "Mégse",
+		"confirm": "Fiók törlése",
+		"pending": "A fiókod törlése folyamatban",
+		"deleted": "A fiókodat töröltük."
+	},
+	"sync": {
+		"firstMerge": "{count, plural, one {{count} választ} other {{count} választ}} áthelyeztünk a fiókodba.",
+		"failing": "A haladásod jelenleg nem jut el a fiókodba",
+		"failingDescription": "Ebben a böngészőben megmarad, és elküldjük, amint újra működik a kapcsolat."
+	}
+}

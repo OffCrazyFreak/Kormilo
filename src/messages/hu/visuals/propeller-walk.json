@@ -1,0 +1,51 @@
+{
+	"drawingLabel": {
+		"rudder": "Hajó felülről, az orr felül, {gear, select, naprijed {előre} other {hátra}} halad, a kormány {rudder, select, lijevo {balra} other {jobbra}}",
+		"propeller": "Hajó felülről, az orr felül, {propeller, select, desnokretni {jobbmenetes} other {balmenetes}} hajócsavar, {gear, select, naprijed {előre} other {hátra}} halad"
+	},
+	"scene": {
+		"gears": {
+			"naprijed": "előre",
+			"krmom": "hátra"
+		},
+		"stern": "tat",
+		"bow": "orr",
+		"port": "bal",
+		"starboard": "jobb"
+	},
+	"inset": {
+		"title": "nézet hátulról",
+		"portShort": "B",
+		"starboardShort": "J",
+		"turnsRight": "jobbra forog",
+		"turnsLeft": "balra forog"
+	},
+	"swing": {
+		"astern": "Hátramenetben a hajócsavar az ellenkező irányba forog, és a tat {stern, select, lijevo {balra} other {jobbra}} kitér. Ezért könnyebb a {stern, select, lijevo {bal} other {jobb}} oldaladdal kikötni.",
+		"ahead": "Előremenetben a hajócsavar-hatás gyenge: a tat csak kissé tér ki {stern, select, lijevo {balra} other {jobbra}}, és a kormány könnyen korrigálja.",
+		"rudderAstern": "Hátramenetben a hajócsavar vízárama nem áramlik át a kormánylapáton, ezért a kormánynak szinte nincs hatása.",
+		"rudderAhead": "A hajócsavar vízárama nekiütközik a kormánylapátnak, és {rudder, select, lijevo {balra} other {jobbra}} térül el. Ez a tatot {stern, select, lijevo {balra} other {jobbra}} nyomja, így az orr {rudder, select, lijevo {balra} other {jobbra}} fordul."
+	},
+	"controls": {
+		"viewLabel": "Mit nézel",
+		"propellerLabel": "Hajócsavar",
+		"gearLabel": "Haladás",
+		"rudderLabel": "Kormány",
+		"modes": {
+			"izboj": "Hajócsavar-hatás",
+			"kormilo": "Kormány"
+		},
+		"propellers": {
+			"desnokretni": "Jobbmenetes",
+			"lijevokretni": "Balmenetes"
+		},
+		"gears": {
+			"naprijed": "Előre",
+			"krmom": "Hátra"
+		},
+		"rudders": {
+			"lijevo": "Balra",
+			"desno": "Jobbra"
+		}
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"hiddenMapLabel": "Az Adria körvonala nyilakkal, amelyek a tengeri áramlást mutatják.",
+	"mapLabel": "Az Adria az áramlással, {step}. lépés / {total}: {text}",
+	"stepCounter": "{step}. lépés / {total}",
+	"stepOption": "{number}. {label}",
+	"stepGroup": "Az áramlás szakaszai",
+	"steps": {
+		"entry": {
+			"label": "Bejárat",
+			"text": "Az áramlás délen, az Otrantói-szoroson át lép be az Adriára."
+		},
+		"east": {
+			"label": "Keleti part",
+			"text": "A keleti part mentén északnyugat felé halad (Albánia, Montenegró, Horvátország)."
+		},
+		"west": {
+			"label": "Olasz part",
+			"text": "Az olasz part mentén tér vissza, és így hagyja el az Adriát."
+		},
+		"loop": {
+			"label": "Teljes kör",
+			"text": "Az óramutató járásával ellentétesen kering. Általában gyenge, de a csatornákban és a szorosokban erősebb."
+		}
+	},
+	"croatia": "Horvátország",
+	"italy": "Olaszország",
+	"otranto": "Otrantói-szoros"
+}

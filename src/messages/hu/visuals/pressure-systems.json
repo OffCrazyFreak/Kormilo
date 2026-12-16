@@ -1,0 +1,46 @@
+{
+	"systemGroup": "Nyomásrendszer",
+	"systems": {
+		"anticiklona": {
+			"letter": "H",
+			"option": "Anticiklon (H)",
+			"title": "Anticiklon: magas nyomás",
+			"summary": "Az óramutató járásával megegyezően kering (északi félteke). Időjárás: többnyire derült.",
+			"flow": "A levegő kifelé mozog a magas nyomásból, ezért a nyilak a középpontból távoznak."
+		},
+		"ciklona": {
+			"letter": "L",
+			"option": "Ciklon (L)",
+			"title": "Ciklon: alacsony nyomás",
+			"summary": "Az óramutató járásával ellentétesen kering (északi félteke). Időjárás: felhő, eső, szél.",
+			"flow": "A levegő az alacsony nyomás felé mozog, ezért a nyilak spirálisan a középpont felé tartanak."
+		}
+	},
+	"map": {
+		"hiddenLabel": "Az északi félteke nyomási térképe: középpont: {letter}, körkörös izobárokkal",
+		"label": "Az északi félteke nyomási térképe: {system, select, anticiklona {anticiklon (H), a szélnyilak az óramutató járásával megegyezően körözve távolodnak a középponttól} other {ciklon (L), a szélnyilak az óramutató járásával ellentétesen körözve tartanak a középpont felé}}",
+		"north": "N",
+		"hemisphere": "északi félteke"
+	},
+	"trendGroup": "Nyomástrend",
+	"trends": {
+		"raste": {
+			"label": "Emelkedő nyomás",
+			"text": "Anticiklon közeledik: többnyire derült idő."
+		},
+		"pada": {
+			"label": "Csökkenő nyomás",
+			"text": "Ciklon közeledik: felhő, eső, szél."
+		},
+		"nagli": {
+			"label": "Hirtelen esés",
+			"text": "Romló idő és erős szél. Minél gyorsabban esik, annál közelebb és erősebb."
+		}
+	},
+	"trendNote": "A rajz hozzávetőleges, pontos értékek nélkül. A nyomás változását figyeld, ne az értékét: jegyezd fel a barométert néhány óránként.",
+	"chart": {
+		"label": "Légnyomásgörbe néhány óra alatt, barométeres mérések: {trend, select, raste {a nyomás fokozatosan emelkedik} pada {a nyomás fokozatosan csökken} other {a nyomás eleinte közel állandó, majd hirtelen leesik}}",
+		"pressure": "nyomás",
+		"hours": "óra"
+	}
+}

@@ -1,0 +1,145 @@
+{
+	"title": "Gyakorlás",
+	"backToPractice": "Vissza a gyakorláshoz",
+	"quickSet": "Gyorskör, 10 kérdés",
+	"questionCount": "{count, plural, one {{count} kérdés} other {{count} kérdés}}",
+	"modes": {
+		"byArea": {
+			"title": "Témakörönként",
+			"description": "Válassz egy témakört, és csak azt gyakorold.",
+			"empty": "A kategóriádhoz még nincsenek kérdések."
+		},
+		"mixed": {
+			"title": "Minden vegyesen",
+			"description": "Kérdések minden témakörből, összekeverve.",
+			"empty": "A kategóriádhoz még nincsenek kérdések."
+		},
+		"wrong": {
+			"title": "Hibás válaszok",
+			"description": "Kérdések, amelyeknél hibáztál. Akkor tűnnek el, ha két különböző körben helyesen válaszolsz rájuk.",
+			"empty": "Még nincs hibás válasz. Ha valamit elrontasz, a kérdés itt vár."
+		},
+		"weak": {
+			"title": "Gyenge témakörök",
+			"description": "70% alatti témakörök, legalább 5 válasszal.",
+			"areas": "Gyenge: {names}",
+			"empty": "Nincs olyan témakör, amelyben legalább 5 válasz van, és 70% alatt van. Akkor jelennek meg itt, ha lesz ilyen."
+		},
+		"flagged": {
+			"title": "Megjelölt kérdések",
+			"description": "A későbbre megjelölt kérdések.",
+			"empty": "Nincs megjelölt kérdés. A körben a zászló jelöléssel mentheted el a kérdést későbbre."
+		},
+		"due": {
+			"title": "Ma átismétlendő",
+			"description": "A hibás kérdések rögtön visszajönnek, a helyesek 2, majd 6 nap múlva.",
+			"empty": "Ma nincs mit átismételni. A kérdések itt jelennek meg újra, amikor eljön a napjuk."
+		}
+	},
+	"hub": {
+		"intro": "{level} kategória: {count, plural, one {{count} kérdés} other {{count} kérdés}}. Minden válasz beleszámít a felkészültséged becslésébe.",
+		"areaCount": "{count, plural, one {{count} témakör} other {{count} témakör}}",
+		"weakAreaCount": "{count, plural, one {# témakör} other {# témakör}}",
+		"modesHeading": "GYAKORLÁSI MÓDOK",
+		"oralHeading": "SZÓBELI VIZSGA"
+	},
+	"quickStart": {
+		"eyebrow": "GYORS INDÍTÁS",
+		"description": "Összekevert kérdések minden témakörből, minden válasz után magyarázattal.",
+		"due": "Ma átismétlendő még: {count, plural, one {{count} kérdés} other {{count} kérdés}}.",
+		"start": "Indítás"
+	},
+	"oralCard": {
+		"description": "A valódi vizsga szóbeli. {total, plural, one {{total} kártya} other {{total} kártya}}: válaszolj hangosan, aztán mutasd meg a választ.",
+		"due": "Átismétlendő: {count}."
+	},
+	"modeSheet": {
+		"area": "Témakör",
+		"lengthLegend": "Hány kérdés",
+		"all": "Mind",
+		"allCount": "Mind ({count})",
+		"levelLegend": "Kérdések ehhez:",
+		"levelB": "B kategória",
+		"levelAOnly": "Csak A",
+		"levelANote": "Az A kategóriára tanulsz, ezért csak az A-hoz tartozó kérdéseket kapod.",
+		"endFeedback": "A válaszok a kör végén",
+		"endFeedbackDescription": "Csak a kör végén látod, mi a jó és mi a rossz, mint a próbavizsgánkon.",
+		"start": "Indítás ({count, plural, one {{count} kérdés} other {{count} kérdés}})",
+		"pickArea": "Válassz témakört",
+		"noQuestions": "Nincs kérdés"
+	},
+	"set": {
+		"close": "A kör bezárása",
+		"check": "Ellenőrzés",
+		"finish": "A kör befejezése",
+		"next": "Tovább",
+		"seeResult": "Az eredmény megtekintése",
+		"questionPosition": "{current}. kérdés / {total}",
+		"questionItem": "Kérdés",
+		"flag": "Megjelölés későbbre",
+		"flagged": "Későbbre megjelölve",
+		"progress": "A kör haladása",
+		"emptyTitle": "Most nincs itt kérdés"
+	},
+	"leaveSheet": {
+		"title": "Idő előtt befejezed a kört?",
+		"description": "Már elmentve: {count, plural, one {{count} válasz} other {{count} válasz}}. Ha kilépsz, nem látod ennek a körnek az eredményét.",
+		"stay": "A kör folytatása",
+		"leave": "Kilépés"
+	},
+	"end": {
+		"heading": "A KÖR VÉGE",
+		"percentCorrect": "{percent}% helyes",
+		"verdictGreat": "Kiváló, így tovább.",
+		"verdictGood": "Jól megy. Nézd át a hibákat, amíg frissek.",
+		"verdictReview": "Nézd át a hibákat, aztán olvasd el a leckéket, amelyek elmagyarázzák őket.",
+		"hideMistakes": "Hibák elrejtése",
+		"showMistakes": "Hibák megtekintése ({count})",
+		"again": "Még 10",
+		"byArea": "TÉMAKÖRÖNKÉNT",
+		"mistakesLabel": "A kör hibái",
+		"mistakePosition": "{current}. HIBA / {total}"
+	},
+	"decks": {
+		"recurring": "A vizsgán gyakran előfordul",
+		"all": "Minden kártya"
+	},
+	"oral": {
+		"title": "Szóbeli vizsga",
+		"intro": "A vizsgán hármas bizottság teszi fel a kérdéseket, te hangosan válaszolsz. Olvasd el a kérdést, válaszolj, majd mutasd meg a választ, és jelöld, tudtad-e.",
+		"asAskedTitle": "Csak az eredeti kérdések",
+		"asAskedDescription": "Elrejti azokat a kérdéseket, amelyeket mi fogalmaztunk át témacímekből, és megtartja azokat, amelyek már eleve kérdések.",
+		"statsTotal": "{count, plural, one {{count} kártya} other {{count} kártya}}",
+		"statsDue": "{count} átismétlendő",
+		"statsNew": "{count} új",
+		"statsUnknown": "{count} ismeretlen",
+		"statsWaiting": "{count} vár"
+	},
+	"cards": {
+		"levelCommon": "A és B",
+		"levelA": "A kategória",
+		"levelB": "B kategória",
+		"answerAloud": "Válaszolj hangosan, aztán mutasd meg a választ.",
+		"answer": "VÁLASZ",
+		"correction": "Javítás",
+		"emptyAsAsked": "Ebben a tantárgyban nincsenek eredeti kérdések. Kapcsold ki a kapcsolót a kártyalistán.",
+		"emptyLevel": "Ebben a tantárgyban nincsenek kártyák a kategóriádhoz. Válassz másik tantárgyat a kártyalistán.",
+		"back": "Vissza a kártyákhoz",
+		"close": "A kártyák bezárása",
+		"item": "Kártya",
+		"position": "{current}. kártya / {total}",
+		"reveal": "A válasz megjelenítése",
+		"known": "Tudom",
+		"unknown": "Nem tudom"
+	},
+	"summary": {
+		"firstRound": "A KÖR VÉGE",
+		"laterRound": "{round}. KÖR VÉGE",
+		"allKnown": "Egyelőre mindent tudsz",
+		"remaining": "{count, plural, one {{count} kártya} other {{count} kártya}} még átismétlendő",
+		"allKnownNote": "Az a kártya, amit tudsz, 2 nap múlva jön vissza, és ha újra tudod, 6 nap múlva. Ha addig ismétled, az nem változtat az időközön.",
+		"missedNote": "Az ismeretlen kártyákat ismételd át rögtön, amíg friss a válasz. Minden alkalommal visszajönnek, amikor megnyitod a kártyákat, amíg nem tudod őket.",
+		"repeat": "{count, plural, one {{count} kártya} other {{count} kártya}} ismétlése",
+		"toQuestions": "A kérdésgyakorláshoz"
+	}
+}

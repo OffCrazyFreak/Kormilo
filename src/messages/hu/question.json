@@ -1,0 +1,13 @@
+{
+	"note": {
+		"correctChosen": "A te válaszod, helyes",
+		"correctMissed": "Helyes válasz",
+		"wrongChosen": "A te válaszod, helytelen"
+	},
+	"correct": "Helyes",
+	"incorrect": "Helytelen",
+	"rule": "SZABÁLY",
+	"readLesson": "Olvasd el a leckét",
+	"selectAll": "Jelöld meg az összes helyes választ.",
+	"recurring": "A vizsgán gyakran előfordul"
+}

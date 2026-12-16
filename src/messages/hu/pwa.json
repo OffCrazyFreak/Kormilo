@@ -1,0 +1,42 @@
+{
+	"close": "Bezárás",
+	"action": {
+		"desktop": "Az alkalmazás telepítése",
+		"mobile": "Hozzáadás a kezdőképernyőhöz"
+	},
+	"pitch": {
+		"desktop": "Telepítsd a Kormilót a gyorsabb eléréshez.",
+		"mobile": "Add hozzá a Kormilót a kezdőképernyődhöz a gyorsabb eléréshez."
+	},
+	"unsupported": {
+		"title": "Ez a böngésző nem támogatja a telepítést",
+		"text": "Nyisd meg a Kormilót másik böngészőben, például a Google Chrome-ban, hogy hozzáadhasd az eszközödhöz."
+	},
+	"perk": {
+		"title": "Telepítés alkalmazásként",
+		"text": {
+			"desktop": "Nincs letöltés áruházból: telepítsd a Kormilót közvetlenül a böngésződből.",
+			"mobile": "Nincs letöltés áruházból: add hozzá a Kormilót a kezdőképernyődhöz közvetlenül a böngésződből."
+		}
+	},
+	"sheetDescription": {
+		"desktop": "Telepítsd a Kormilót a számítógépedre néhány lépésben.",
+		"mobile": "Add hozzá a Kormilót a kezdőképernyődhöz néhány lépésben."
+	},
+	"steps": {
+		"confirmAdd": "Erősítsd meg a <b>Hozzáadás</b> gombbal.",
+		"confirmInstall": "Erősítsd meg a <b>Telepítés</b> gombbal.",
+		"iosShare": "Koppints a címsor melletti <more></more> ikonra, majd a <share></share> <b>Megosztás</b> ikonra. Régebbi iPhone-okon a <b>Megosztás</b> közvetlenül az eszköztárban van.",
+		"iosAdd": "Görgess le a menüben, és válaszd a <add></add> <b>Hozzáadás a kezdőképernyőhöz</b> lehetőséget.",
+		"macFileMenu": "Nyisd meg a <b>Fájl</b> menüt a képernyő tetején lévő menüsorban.",
+		"macDock": "Válaszd a <dock></dock> <b>Hozzáadás a Dockhoz</b> lehetőséget.",
+		"androidMenu": "Koppints a <menu></menu> ikonra a böngészőmenü megnyitásához.",
+		"androidInstall": "Válaszd a <download></download> <b>Alkalmazás telepítése</b> vagy a <b>Hozzáadás a kezdőképernyőhöz</b> lehetőséget, a böngészőtől függően.",
+		"desktopAddressBar": "Kattints a címsor jobb oldalán lévő <monitor></monitor> ikonra.",
+		"desktopMenu": "Ha ez az ikon hiányzik, nyisd meg a <menu></menu> menüt, majd válaszd a <b>Mentés és megosztás</b> › <b>Oldal telepítése alkalmazásként</b> lehetőséget."
+	},
+	"update": {
+		"message": "Elérhető a Kormilo új verziója.",
+		"action": "Frissítés"
+	}
+}

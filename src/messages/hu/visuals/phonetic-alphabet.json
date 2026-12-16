@@ -1,0 +1,46 @@
+{
+	"spellTitle": "Betűzés",
+	"symbolHeading": "{kind, select, digit {Számjegy} other {Betű}} {symbol}",
+	"examShort": "A vizsgán gyakran csak így: {value}",
+	"pronunciation": "Kiejtés: {value}",
+	"symbolLabel": "{symbol}: {word}",
+	"drill": {
+		"spelledLabel": "Már betűzve",
+		"question": "Hogyan mondod ezt a {kind, select, digit {számjegyet} other {betűt}}: <b>{symbol}</b>{mark, select, yes { (ékezet nélkül)} other {}}?",
+		"done": "Helyes: {words}.",
+		"nextIsland": "Következő sziget",
+		"repeat": "Ismétlés"
+	},
+	"input": {
+		"label": "Add meg egy hajó, sziget vagy a saját neved",
+		"hasMark": " (ékezettel)"
+	},
+	"spoken": {
+		"A": "AL-FAH",
+		"B": "BRAH-VOH",
+		"C": "CHAR-LEE",
+		"D": "DELL-TAH",
+		"E": "ECK-OH",
+		"F": "FOKS-TROT",
+		"G": "GOLF",
+		"H": "HOH-TELL",
+		"I": "IN-DEE-AH",
+		"J": "JEW-LEE-ETT",
+		"K": "KEY-LOH",
+		"L": "LEE-MAH",
+		"M": "MIKE",
+		"N": "NO-VEM-BER",
+		"O": "OSS-CAH",
+		"P": "PAH-PAH",
+		"Q": "KEH-BECK",
+		"R": "ROW-ME-OH",
+		"S": "SEE-AIR-RAH",
+		"T": "TANG-GO",
+		"U": "YOU-NEE-FORM",
+		"V": "VIK-TAH",
+		"W": "WISS-KEY",
+		"X": "ECKS-RAY",
+		"Y": "YANG-KEY",
+		"Z": "ZOO-LOO"
+	}
+}

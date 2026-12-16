@@ -1,0 +1,38 @@
+{
+	"roseLabel": "Iránytűrózsa, irány: {course}",
+	"scaleNote": "A hibaszögek háromszor nagyobbra vannak rajzolva, hogy lásd őket.",
+	"sliders": {
+		"trueCourse": "Valódi irány (Kp)",
+		"course": "Irány",
+		"variation": "Mágneses elhajlás (variáció)",
+		"deviation": "Deviáció",
+		"drift": "Sodródás (szél vagy áramlás)",
+		"noDrift": "nincs",
+		"driftValue": "{side, select, right {jobbra} other {balra}} {degrees}°"
+	},
+	"formulas": {
+		"magnetic": "Km (mágneses) = Kp (valódi) - var",
+		"compass": "Kk (iránytű) = Km (mágneses) - dev"
+	},
+	"conversionNote": "A térképről az iránytűre kivonsz, az iránytűről a térképre hozzáadsz. A keleti (E) plusz, a nyugati (W) mínusz. A rózsán: a kék vonal a mágneses észak, a piros az iránytű-észak.",
+	"driftNote": "A szaggatott vonal a tényleges pálya a fenék felett: <mono>{course}</mono>. Hogy a térképen húzott vonalon maradj, az orrot {degrees}°-kal a másik oldalra fordítsd.",
+	"reading": {
+		"course": "Irány",
+		"direction": "Égtáj",
+		"directionValue": "{name} ({code})",
+		"quadrant": "Negyed",
+		"reciprocal": "Ellenirány",
+		"inQuadrant": "{quadrant}. negyed",
+		"onBorder": "{first}. és {second}. negyed határa"
+	},
+	"points": {
+		"N": "észak",
+		"NE": "északkelet",
+		"E": "kelet",
+		"SE": "délkelet",
+		"S": "dél",
+		"SW": "délnyugat",
+		"W": "nyugat",
+		"NW": "északnyugat"
+	}
+}

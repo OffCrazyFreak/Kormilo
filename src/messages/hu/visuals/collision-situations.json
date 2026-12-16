@@ -1,0 +1,65 @@
+{
+	"rule": "COLREG {number}. szabály",
+	"pickerLabel": "Helyzet",
+	"options": {
+		"head-on": "Szembe haladás",
+		"crossing": "Keresztezés",
+		"overtaking": "Előzés",
+		"sail-opposite-tacks": "Vitorlások, eltérő oldal",
+		"sail-same-tack": "Vitorlások, azonos oldal",
+		"power-vs-sail": "Motoros és vitorlás",
+		"narrow-channel": "Keskeny csatorna"
+	},
+	"titles": {
+		"head-on": "Szembe találkozás",
+		"crossing": "Keresztező irányok",
+		"overtaking": "Előzés",
+		"sail-opposite-tacks": "Vitorlások, a szél különböző oldalról",
+		"sail-same-tack": "Vitorlások, a szél ugyanarról az oldalról",
+		"power-vs-sail": "Motoros hajó és vitorlás"
+	},
+	"explanations": {
+		"head-on": "Két motoros hajó tart egymás felé. Mindketten jobbra (desni bok) fordulnak, időben és határozottan, és bal oldal a bal oldal mellett (lijevi bok) haladnak el egymás mellett.",
+		"crossing": "A másik hajó a te jobb oldaladon (desni bok) van, ezért te térsz ki. Fordulj jobbra, és haladj el mögötte, soha ne az orra előtt.",
+		"crossing-stand-on": "A másik hajó a te bal oldaladon (lijevi bok) van, ezért ő tér ki. Tartod az irányodat és a sebességedet, és figyeled. Ha nem reagál, adj öt rövid hangjelzést, és szükség esetén saját manőveroddal kerüld el az ütközést.",
+		"overtaking": "Az előzést végrehajtó hajó tér ki, akkor is, ha a másik hajó vitorlás. Akkor előzöl, ha a tatfény szektorából közelítesz, a harántvonaltól számítva több mint 22,5°-kal hátrébb.",
+		"sail-opposite-tacks": "A vitorlások a szelet különböző oldalról kapják. Az tér ki, amelyik a szelet a bal oldaláról (lijevi bok) kapja.",
+		"sail-same-tack": "Mindkettő a szelet ugyanarról az oldalról kapja. A szélfelőli oldalon (privjetrina) lévő, a szélhez közelebbi hajó tér ki. A szélárnyékos oldalon (zavjetrina) lévő hajó tartja az irányát.",
+		"power-vs-sail": "A motoros hajó kitér a vitorlával haladó vitorlás elől. A vitorlás viszont kitér a halászhajó, a manőverezésre képtelen hajó és a korlátozottan manőverező hajó elől."
+	},
+	"scene": {
+		"hiddenLabel": "Két hajó keresztező irányon",
+		"label": "{title}. {explanation}",
+		"wind": "szél",
+		"otherVessel": "a másik hajó",
+		"you": "Te",
+		"legend": "A szaggatott vonal a haladási pálya.",
+		"legendRoles": " Narancssárga kör: a kitérésre kötelezett hajó. Szabály: {rule}."
+	},
+	"roles": {
+		"giveWay": "kitér",
+		"standOn": "tartja az irányát"
+	},
+	"bearing": {
+		"pickerLabel": "Mi történik",
+		"hiddenLabel": "Két hajó és a másik hajóra mért pelés",
+		"reading": "pelés: {value}°",
+		"options": {
+			"risk": "A pelés állandó",
+			"ahead": "Előtte halad el",
+			"astern": "Mögötte halad el"
+		},
+		"verdicts": {
+			"risk": "A másik hajóra mért pelés nem változik: ütközésveszély áll fenn. Cselekedj időben.",
+			"ahead": "A pelés előre mozdul: a másik hajó az orrod előtt halad el.",
+			"astern": "A pelés hátrafelé mozdul: a másik hajó mögötted halad el."
+		}
+	},
+	"channel": {
+		"hiddenLabel": "Keskeny csatorna, a hajózóút közepén egy nagy hajóval.",
+		"label": "Keskeny csatorna: a kishajó a jobb oldali szélen marad, a nagy hajó a hajózóút közepén van.",
+		"largeShip": "nagy hajó",
+		"you": "Te",
+		"explanation": "Keskeny csatornában tartsd magad a csatorna jobb oldali széléhez. A kishajó nem akadályozhatja a nagy hajót, amely csak a csatorna közepén tud hajózni, az előzést pedig hangjelzéssel jelzik, és megvárják az egyetértést."
+	}
+}

@@ -1,0 +1,82 @@
+{
+	"seaLabel": "Morje pri {force} Bf",
+	"seaDescription": "Morje pri {force} Bf: {sea}",
+	"forceValue": "{force} Bf",
+	"unit": "Bf",
+	"slider": "Moč vetra po Beaufortu",
+	"adviceHeading": "Za majhen čoln: ",
+	"advice": {
+		"calm": "Mirne razmere. Pred plovbo in med njo še naprej spremljaj napoved.",
+		"gentle": "Majhen čoln še vedno pluje prijetno. Opazuj, ali se veter krepi.",
+		"whitecaps": "Pojavljajo se beli grebeni: majhen odprt čoln postane moker in nestabilen. Če nimaš izkušenj, ne izplutij.",
+		"dangerous": "Nevarno za majhen čoln. Ostani v pristanišču ali se zatekni v najbližje pristanišče ali zaliv.",
+		"storm": "Ne izplutij. Če si že na morju, takoj poišči zavetje in po potrebi pokliči pomoč."
+	},
+	"levels": {
+		"0": {
+			"name": "tišina",
+			"speed": "manj kot 1 kn",
+			"sea": "Morje je gladko kot ogledalo."
+		},
+		"1": {
+			"name": "lahor",
+			"speed": "1 do 3 kn",
+			"sea": "Drobne gube brez pene."
+		},
+		"2": {
+			"name": "vetrič",
+			"speed": "4 do 6 kn",
+			"sea": "Majhni valčki, grebeni se ne lomijo."
+		},
+		"3": {
+			"name": "šibek veter",
+			"speed": "7 do 10 kn",
+			"sea": "Večji valčki, grebeni se začenjajo lomiti, mestoma bele kapice."
+		},
+		"4": {
+			"name": "zmeren veter",
+			"speed": "11 do 16 kn",
+			"sea": "Majhni valovi, ki se daljšajo, pogosti beli grebeni."
+		},
+		"5": {
+			"name": "zmerno močan veter",
+			"speed": "17 do 21 kn",
+			"sea": "Zmerni, daljši valovi, veliko belih grebenov, mestoma pršenje."
+		},
+		"6": {
+			"name": "močan veter",
+			"speed": "22 do 27 kn",
+			"sea": "Nastajajo veliki valovi, beli grebeni so povsod, vse več pršenja."
+		},
+		"7": {
+			"name": "zelo močan veter",
+			"speed": "28 do 33 kn",
+			"sea": "Morje se kopiči, pena z lomljenih valov se vleče v progah v smeri vetra."
+		},
+		"8": {
+			"name": "viharni veter",
+			"speed": "34 do 40 kn",
+			"sea": "Daljši in višji valovi, vrhovi se lomijo v pršenje, pena v jasnih progah."
+		},
+		"9": {
+			"name": "močan viharni veter",
+			"speed": "41 do 47 kn",
+			"sea": "Visoki valovi, goste proge pene, grebeni se prevračajo, pršenje zmanjšuje vidljivost."
+		},
+		"10": {
+			"name": "orkanski veter",
+			"speed": "48 do 55 kn",
+			"sea": "Zelo visoki valovi z dolgimi prevrnjenimi grebeni, morje je belo od pene."
+		},
+		"11": {
+			"name": "močan orkanski veter",
+			"speed": "56 do 63 kn",
+			"sea": "Izjemno visoki valovi, morje je prekrito s peno, vidljivost je slaba."
+		},
+		"12": {
+			"name": "orkan",
+			"speed": "64 kn in več",
+			"sea": "Zrak je poln pene in pršenja, morje je povsem belo, vidljivost je zelo slaba."
+		}
+	}
+}

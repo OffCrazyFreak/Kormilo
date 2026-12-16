@@ -1,0 +1,24 @@
+{
+	"chartLabel": "Hajózási területek a parttól a nyílt tengerig. A hajód ezen a területen van: {area}.",
+	"ring": "{distance} NM",
+	"sliderLabel": "Távolság a legközelebbi parttól",
+	"inHarbour": "kikötőben",
+	"distance": "{distance, number} NM",
+	"areaHeading": "Terület",
+	"certificate": "Kategória: <b>{certificate}</b>. Hajózhat a következő területeken: {areas}.",
+	"licence": {
+		"a": "Ide A vagy B kategóriával mehetsz.",
+		"b": "Ide csak B kategóriával mehetsz: az A legfeljebb 6 NM-re mehet a parttól.",
+		"none": "Ide sem A, sem B kategóriával nem mehetsz: a B legfeljebb 12 NM-re mehet a parttól."
+	},
+	"limitsNote": "A hajód határai a lajstromlapon (upisni list) is szerepelnek.",
+	"areas": {
+		"IV": "kikötők, öblök, folyótorkolatok és folyók, ameddig a tenger felől hajózhatók",
+		"IIIc": "a parttól legfeljebb 1 NM-re",
+		"IIIb": "a parttól legfeljebb 3 NM-re",
+		"IIIa": "a parttól legfeljebb 6 NM-re",
+		"III": "a parttól legfeljebb 12 NM-re",
+		"II": "a parttól legfeljebb 20 NM-re",
+		"I": "minden tenger"
+	}
+}

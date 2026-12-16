@@ -1,0 +1,102 @@
+{
+	"chartLabel": "Primer pomorske karte s kopnim, plitvino, globinami in višino",
+	"symbolsChartLabel": "Primer karte z znaki za kabel, cevovod in sidranje",
+	"seabedSwatchLabel": "Prerez morskega dna",
+	"pipelineLabel": "Oil",
+	"partGroup": "Del karte",
+	"partHint": "Tapni del karte in vidiš, kaj pomeni na sliki.",
+	"parts": {
+		"land": {
+			"label": "Rumeno območje",
+			"meaning": "Kopno."
+		},
+		"shallow": {
+			"label": "Modro morje",
+			"meaning": "Plitvejša voda. Pikčasta črta na zunanjem robu je izobata, črta enake globine."
+		},
+		"deep": {
+			"label": "Belo morje",
+			"meaning": "Globlja voda, varna za plovbo."
+		},
+		"reef": {
+			"label": "Pikčast krog s križcem",
+			"meaning": "Podvodna skala neznane globine, nevarna za plovbo. Obpluj jo v širokem loku."
+		},
+		"sounding": {
+			"label": "Število v morju",
+			"meaning": "Globina v metrih. Črka ob številu pove, iz česa je dno (M blato, P pesek)."
+		},
+		"height": {
+			"label": "Število na kopnem",
+			"meaning": "Višina nad morjem v metrih."
+		}
+	},
+	"letterGroup": "Črka vrste dna",
+	"letterHint": "Črka ob globini pove, iz česa je dno. Tapni črko in vidiš, kaj pomeni, na karti pa se ustrezno število poudari.",
+	"letterMeaning": "<b>{letter}</b> je {name}. {look}",
+	"seabed": {
+		"mud": {
+			"letter": "M",
+			"name": "blato",
+			"look": "Drobni mehki delci, dno je gladko in temno."
+		},
+		"sand": {
+			"letter": "P",
+			"name": "pesek",
+			"look": "Drobna zrnca, dno je svetlo."
+		},
+		"gravel": {
+			"letter": "Š",
+			"name": "prod",
+			"look": "Drobno zaobljeno kamenje."
+		},
+		"stone": {
+			"letter": "K",
+			"name": "kamen",
+			"look": "Večje skale z ostrimi robovi."
+		},
+		"shells": {
+			"letter": "Šk",
+			"name": "školjke",
+			"look": "Lupine školjk, razsute po dnu."
+		},
+		"coral": {
+			"letter": "Kor",
+			"name": "korale",
+			"look": "Korale rastejo v vejah z dna."
+		},
+		"grass": {
+			"letter": "T",
+			"name": "trava",
+			"look": "Morska trava raste pokonci z dna."
+		}
+	},
+	"symbolGroup": "Znak na karti",
+	"symbolHint": "Tapni znak in vidiš, kaj pomeni na karti.",
+	"symbols": {
+		"cable": {
+			"label": "Vijugasta črta",
+			"meaning": "Vijugasta vijoličasto rdeča (magenta) črta je podmorski kabel za elektriko ali telefon. Nad njim se ne sidra."
+		},
+		"pipeline": {
+			"label": "Prekinjena črta z napisom",
+			"meaning": "Prekinjena magenta črta z napisom, na primer Oil (nafta) ali Gas (plin), je podmorski cevovod. Nad njim se ne sidra."
+		},
+		"prohibited": {
+			"label": "Prečrtano sidro",
+			"meaning": "Prečrtano sidro v prekinjenem območju pomeni, da je sidranje prepovedano."
+		},
+		"anchorage": {
+			"label": "Črno sidro",
+			"meaning": "Črno pokončno sidro je sidrišče, mesto, kjer se sme sidrati."
+		},
+		"dangerous": {
+			"label": "Sidro in plamen",
+			"meaning": "Sidro in znak plamena v prekinjenem okvirju je sidrišče za ladje, ki prevažajo nevarne tovore."
+		},
+		"board": {
+			"label": "Tabla na obali",
+			"meaning": "Bela tabla s črnim obrnjenim sidrom stoji na obali tam, kjer podmorski kabel, cevovod ali izpust vstopa v morje. Pomeni: tukaj ne sidraj."
+		}
+	}
+}

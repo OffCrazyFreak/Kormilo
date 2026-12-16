@@ -1,0 +1,28 @@
+{
+	"hiddenJetLabel": "Plamen na krovu in gasilni aparat",
+	"hiddenPlanLabel": "Čoln od zgoraj s požarom na krmi, ljudmi in smerjo vetra",
+	"viewGroup": "Prikaz",
+	"views": {
+		"wind": "Obrni čoln",
+		"jet": "Kam curek"
+	},
+	"planLabel": "Čoln od zgoraj, premec pod kotom {turn, plural, one {# stopinja} two {# stopinji} few {# stopinje} other {# stopinj}}. {smoky, select, yes {Dim gre proti ljudem.} other {Veter odnaša dim stran od ljudi.}}",
+	"turnLabel": "Obrni čoln",
+	"smoky": "Veter nosi dim in plamen proti ljudem.",
+	"clear": "Veter odnaša dim in plamen stran od ljudi.",
+	"sternNote": "Požar je na krmi. Kadar gori na premcu, obrni krmo v veter.",
+	"jetLabels": {
+		"base": "Curek aparata gre v vznožje plamena",
+		"top": "Curek aparata gre v vrh plamena"
+	},
+	"aimGroup": "Kam ciljaš curek",
+	"aims": {
+		"base": "V vznožje",
+		"top": "V vrh"
+	},
+	"verdicts": {
+		"base": "Curek usmeri v vznožje plamena.",
+		"top": "Ne v vrh plamena."
+	},
+	"wind": "veter piha navzdol"
+}

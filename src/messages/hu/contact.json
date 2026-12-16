@@ -1,0 +1,14 @@
+{
+	"title": "Lépj kapcsolatba velünk",
+	"description": "Zavar valami, vagy nem működik valami? Írj nekünk e-mailben, minden üzenetet elolvasunk.",
+	"menuLabel": "Segítség",
+	"questionTitle": "Hiba jelentése ennél a kérdésnél",
+	"questionDescription": "Valami nem stimmel ezzel a kérdéssel? Írj nekünk, és add meg a kérdés azonosítóját.",
+	"questionId": "Kérdés azonosítója",
+	"reportQuestion": "Hiba jelentése ennél a kérdésnél",
+	"copyEmail": "E-mail-cím másolása",
+	"emailCopied": "Az e-mail-cím a vágólapra került.",
+	"copyQuestionId": "Kérdésazonosító másolása",
+	"questionIdCopied": "A kérdés azonosítója a vágólapra került.",
+	"copyFailed": "A másolás nem sikerült."
+}

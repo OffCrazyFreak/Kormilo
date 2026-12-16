@@ -1,0 +1,14 @@
+{
+	"inputLabel": "Značilnost luči",
+	"boatPosition": "Položaj plovila",
+	"sectorName": "{color, select, red {rdeči} other {beli}} sektor",
+	"redSectorNote": "Luč je rdeča: v sektorju si nad plitvino. Spremeni kurz, dokler spet ne vidiš bele.",
+	"whiteSectorNote": "Luč je bela: pluješ v varnem sektorju.",
+	"singleColorNote": "Ta luč ima samo eno barvo, zato jo vidiš enako iz vseh smeri. Sektorji veljajo za luči z več barvami.",
+	"multiColorNote": "Več barv pomeni sektorje: iz različnih smeri vidiš drugo barvo. Ritem je v vsakem sektorju enak.",
+	"lighthouseLabel": "Svetilnik z značilnostjo {code}",
+	"sectorChart": {
+		"label": "Plovilo je v smeri {degrees}° od svetilnika.",
+		"shallows": "plitvina"
+	}
+}

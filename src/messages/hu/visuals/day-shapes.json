@@ -1,0 +1,67 @@
+{
+	"shapes": {
+		"ball": "gömb",
+		"cone-up": "kúp, csúcsával felfelé",
+		"cone-down": "kúp, csúcsával lefelé",
+		"diamond": "két kúp, alapjukkal egymás felé",
+		"hourglass": "két kúp, csúcsukkal egymás felé",
+		"cylinder": "henger"
+	},
+	"states": {
+		"anchored": {
+			"name": "Horgonyzó hajó",
+			"note": "Egy fekete gömb az elülső részen, ahol a legjobban látszik."
+		},
+		"not-under-command": {
+			"name": "Manőverezésre képtelen",
+			"note": "Két gömb függőleges vonalban, mint éjjel a két piros fény."
+		},
+		"aground": {
+			"name": "Zátonyra futott hajó",
+			"note": "Három gömb függőleges vonalban."
+		},
+		"restricted-manoeuvrability": {
+			"name": "Korlátozottan manőverező",
+			"note": "Gömb, két kúp alappal egymás felé, gömb. Éjjel piros, fehér, piros."
+		},
+		"constrained-by-draught": {
+			"name": "Merülése által korlátozott",
+			"note": "Egy henger."
+		},
+		"fishing": {
+			"name": "Halászhajó halászat közben",
+			"note": "Két kúp, csúcsukkal egymás felé."
+		},
+		"motor-sailing": {
+			"name": "Vitorlával és motorral haladó vitorlás",
+			"note": "Egy kúp, csúcsával lefelé, elöl. A szabályok szerint ez motoros hajó."
+		},
+		"towing": {
+			"name": "Vontató, 200 m-nél hosszabb vontatmánnyal",
+			"note": "Két kúp alappal egymás felé, a vontatón és a vontatmányon."
+		}
+	},
+	"hiddenMastLabel": "Nappali jelzőidom az árbocon",
+	"quizMastLabel": "Nappali jelzőidom: {shapes}",
+	"stateMastLabel": "{name}: {shapes}",
+	"quizPrompt": "Mit jelez az a hajó, amelyen ez a nappali jelzőidom van?",
+	"stateGroup": "A hajó állapota",
+	"explanation": "A nappali jelzőidomok feketék, és nappal viselik őket, amikor a fények nem látszanak.",
+	"builder": {
+		"mastLabel": "A vonalon: {shapes}",
+		"nothing": "semmi",
+		"prompt": "Állítsd össze a nappali jelzőidomot: <b>{name}</b>",
+		"add": "Hozzáadás: {shape}",
+		"undo": "Utolsó eltávolítása",
+		"clear": "Törlés",
+		"check": "Ellenőrzés",
+		"correct": "Helyes.",
+		"notYet": "Még nem.",
+		"hint": "Nézd meg a sorrendet fentről lefelé és az idomok számát.",
+		"wrong": "Nem jó.",
+		"wrongHint": "Töröld az utolsót vagy a teljes vonalat, aztán ellenőrizd a sorrendet fentről lefelé és az idomok számát.",
+		"empty": "A vonal üres.",
+		"emptyHint": "Add hozzá az idomokat fentről lefelé.",
+		"next": "Következő jelzőidom"
+	}
+}

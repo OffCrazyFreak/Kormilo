@@ -1,0 +1,6 @@
+{
+	"signInFailed": "Sikertelen bejelentkezés. Próbáld újra.",
+	"signOutFailed": "Sikertelen kijelentkezés. Próbáld újra.",
+	"progressNotSaved": "A haladás nem menthető ebben a böngészőben",
+	"searchUnavailable": "A keresés nem töltődött be. Frissítsd az oldalt, és próbáld újra."
+}

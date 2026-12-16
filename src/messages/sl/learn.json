@@ -1,0 +1,59 @@
+{
+	"title": "Učenje",
+	"done": "Končano",
+	"minutes": "{minutes} min",
+	"overview": {
+		"intro": "{areaCount} področij in {lessonCount, plural, one {# kratka lekcija} two {# kratki lekciji} few {# kratke lekcije} other {# kratkih lekcij}} za kategorijo {level}. Začni po vrsti ali odpri temo, ki te zanima.",
+		"chapters": "POGLAVJA"
+	},
+	"areaPage": {
+		"lessons": "Lekcije",
+		"bOnlyLessons": "Še {count, plural, one {# lekcija} two {# lekciji} few {# lekcije} other {# lekcij}} samo za kategorijo B"
+	},
+	"progressMeter": "{done} od {total, plural, one {# lekcije} two {# lekcij} few {# lekcij} other {# lekcij}}",
+	"lessonRow": {
+		"inProgress": "V teku"
+	},
+	"cheatSheet": {
+		"title": "Hiter pregled",
+		"description": "Najpomembnejše iz vsake lekcije, za ponavljanje pred izpitom."
+	},
+	"exemptNote": "Imaš vozniško dovoljenje, zato prve pomoči na izpitu ne opravljaš. To lekcijo lahko preskočiš, ostane pa odprta, če jo želiš prebrati.",
+	"recurring": {
+		"short": "Redno",
+		"long": "Redno na izpitu",
+		"areaCount": "{count, plural, one {# redna} two {# redni} few {# redne} other {# rednih}}",
+		"areaCountLabel": "{count, plural, one {# lekcija} two {# lekciji} few {# lekcije} other {# lekcij}} redno na izpitu"
+	},
+	"blocks": {
+		"forCategoryB": "ZA KATEGORIJO B",
+		"remember": "Zapomni si",
+		"warning": "Pozor",
+		"example": "Primer",
+		"sourceNote": "Opomba",
+		"table": "Tabela",
+		"visual": "Interaktivni prikaz",
+		"check": "Vprašanje za preverjanje"
+	},
+	"check": {
+		"heading": "PREVERI SE",
+		"again": "Odgovori znova",
+		"submit": "Preveri"
+	},
+	"reader": {
+		"categoryB": "Kategorija B",
+		"bLessonNote": "Ta lekcija je za kategorijo B. Za izpit A je ne potrebuješ, a jo lahko prosto prebereš.",
+		"readingProgress": "Prebrano"
+	},
+	"endCard": {
+		"label": "Konec lekcije",
+		"heading": "KONEC LEKCIJE",
+		"nextLesson": "Naslednja lekcija, {minutes} min",
+		"areaDone": "Področje končano",
+		"areaDoneNamed": "Področje končano: {area}",
+		"backToLearn": "Nazaj na učenje",
+		"practiceTopic": "Vadi to temo",
+		"areaCheatSheet": "Hiter pregled področja",
+		"markUnread": "Vrni med neprebrane"
+	}
+}

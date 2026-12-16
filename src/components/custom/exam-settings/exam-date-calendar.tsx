@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { de, enGB, hr, it } from "react-day-picker/locale";
+import { de, enGB, hr, hu, it, sl } from "react-day-picker/locale";
 import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -12,7 +12,7 @@ interface IExamDateCalendarProps {
 	onChange: (day: string | null) => void;
 }
 
-const CALENDAR_LOCALES = { hr, en: enGB, de, it } satisfies Record<
+const CALENDAR_LOCALES = { hr, en: enGB, de, it, sl, hu } satisfies Record<
 	Locale,
 	unknown
 >;

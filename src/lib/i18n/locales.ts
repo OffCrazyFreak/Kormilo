@@ -1,11 +1,18 @@
-export const LOCALES = ["hr", "en", "de", "it"] as const;
+export const LOCALES = ["hr", "en", "de", "it", "sl", "hu"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE = "hr" satisfies Locale;
 
 /** The languages visitors can reach. A language goes live by being added to it, once its texts and course are complete. */
-export const ENABLED_LOCALES: readonly Locale[] = ["hr", "en", "de", "it"];
+export const ENABLED_LOCALES: readonly Locale[] = [
+	"hr",
+	"en",
+	"de",
+	"it",
+	"sl",
+	"hu",
+];
 
 /** Each language in its own language, so a visitor finds theirs whichever language the page is in. */
 export const LOCALE_NAMES: Record<Locale, string> = {
@@ -13,6 +20,8 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 	en: "English",
 	de: "Deutsch",
 	it: "Italiano",
+	sl: "Slovenščina", // i18n-ignore: the menu always shows the language in its own words.
+	hu: "Magyar",
 };
 
 /** The flag shown beside each language in the language menu, to find it at a glance. */
@@ -21,6 +30,8 @@ export const LOCALE_FLAGS: Record<Locale, string> = {
 	en: "🇬🇧",
 	de: "🇩🇪",
 	it: "🇮🇹",
+	sl: "🇸🇮",
+	hu: "🇭🇺",
 };
 
 /** The Open Graph locale of each language, which link previews use. */
@@ -29,6 +40,8 @@ export const OG_LOCALES: Record<Locale, string> = {
 	en: "en_GB",
 	de: "de_DE",
 	it: "it_IT",
+	sl: "sl_SI",
+	hu: "hu_HU",
 };
 
 /** The enabled language a browser prefers, from its `navigator.languages`; none when it prefers a language the site does not have. */

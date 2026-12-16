@@ -1,0 +1,36 @@
+{
+	"groupGroup": "Vrsta oznake",
+	"groups": {
+		"lateral": "Lateralne",
+		"cardinal": "Kardinalne",
+		"isolated-danger": "Osamljena nevarnost",
+		"safe-water": "Varne vode",
+		"special": "Posebna",
+		"new-danger": "Nova nevarnost"
+	},
+	"markGroup": "Oznaka",
+	"shortNames": {
+		"port": "Leva",
+		"starboard": "Desna",
+		"preferred-channel-starboard": "Razcep, kanal desno",
+		"preferred-channel-port": "Razcep, kanal levo",
+		"north": "N",
+		"east": "E",
+		"south": "S",
+		"west": "W"
+	},
+	"region": "Regija IALA A",
+	"color": "Barva",
+	"topmark": "Vršni znak",
+	"light": "Luč",
+	"alternativeLight": "ali {light}",
+	"directionGroup": "Smer plovbe",
+	"directions": {
+		"inbound": "Vplujem",
+		"outbound": "Izplujem"
+	},
+	"passTitle": "Kod greš mimo",
+	"passLabel": "Kod greš mimo: {pass}",
+	"lateralPass": "{direction, select, inbound {{side, select, port {Pri vplutju jo pusti na svoji levi strani.} other {Pri vplutju jo pusti na svoji desni strani.}}} other {{side, select, port {Pri izplutju jo pusti na svoji levi strani.} other {Pri izplutju jo pusti na svoji desni strani.}}}}",
+	"harbour": "PRISTANIŠČE"
+}

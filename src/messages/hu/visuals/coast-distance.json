@@ -1,0 +1,16 @@
+{
+	"hiddenLabel": "Felülről: a part fent, alatta a tengerben a parttól mért három távolságvonal és egy hajó",
+	"sceneLabel": "Felülről: egy {length} m-es hajó legalább {distance} m-re tartja magát a parttól, a parttól számított {zone} m-en belül legfeljebb {limit} kn sebességgel megy, és csak {zone} m-en túl siklik",
+	"heading": "{size, select, long {30 m vagy hosszabb hajó} medium {15 m vagy hosszabb, de 30 m-nél rövidebb hajó} other {15 m-nél rövidebb hajó}}: legalább {distance} m-re a parttól",
+	"speedRule": "A parttól {zone} m-en belül legfeljebb {limit} kn, ha másképp nem rendelkeznek (50. cikk, 1. bekezdés).",
+	"planingRule": "Siklás csak {zone} m-en túl, ahol nincs megtiltva.",
+	"exceptionRule": "Közelebb csak akkor mehetsz, ha kikötőbe be- vagy kifutsz, horgonyzol vagy kikötsz, illetve ha a hajózóút alakja megköveteli, olyan kis sebességgel, hogy gyorsan tudj fordulni vagy megállni.",
+	"footnote": "Minden a parttól van mérve. A fürdőzónák kerítéseinek, a horgonyzásnak és a kikötésnek más távolságai vannak, lásd a táblázatot és a lecke szövegét. A rajzon a hajó nem méretarányos. Forrás: Pravilnik o sigurnosti pomorske plovidbe (a tengeri hajózás biztonságáról szóló rendelet), NN 52/25, módosítva NN 40/26.",
+	"lengthSlider": "A hajó hossza",
+	"scene": {
+		"minDistance": "legalább {distance} m-re a parttól",
+		"speedZone": "{zone} m-ig: legfeljebb {limit} kn",
+		"planingZone": "siklás csak {zone} m-en túl",
+		"shore": "part"
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"title": "Keresés",
+	"shortcut": "Ctrl K",
+	"description": "Keress a leckék és a fogalmak között.",
+	"placeholder": "Lecke vagy fogalom",
+	"hint": "Írj be egy szót, például horgony, bóra vagy kardinális jel.",
+	"empty": "Nincs találat erre: „{query}”. Próbálj rövidebb vagy másik szót.",
+	"count": "{count, plural, one {# találat} other {# találat}}",
+	"terms": "Fogalmak",
+	"lessons": "Leckék",
+	"allTerms": "A szószedet összes fogalma"
+}

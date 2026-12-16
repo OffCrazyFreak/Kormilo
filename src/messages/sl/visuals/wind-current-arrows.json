@@ -1,0 +1,35 @@
+{
+	"course": "Čoln pluje s kurzom 090° (proti vzhodu).",
+	"rule": "Veter se imenuje po smeri, od koder piha, tok pa po smeri, kamor teče. Rdeča puščica kaže, kam te potiska.",
+	"titles": {
+		"wind": "Veter",
+		"current": "Tok"
+	},
+	"names": {
+		"wind": {
+			"N": "Severni veter",
+			"E": "Vzhodni veter",
+			"S": "Južni veter",
+			"W": "Zahodni veter"
+		},
+		"current": {
+			"N": "Severni tok",
+			"E": "Vzhodni tok",
+			"S": "Južni tok",
+			"W": "Zahodni tok"
+		}
+	},
+	"origin": {
+		"wind": "Prihaja {from, select, N {s severa} E {z vzhoda} S {z juga} other {z zahoda}}, piha {to, select, N {proti severu} E {proti vzhodu} S {proti jugu} other {proti zahodu}}.",
+		"current": "Teče {to, select, N {proti severu} E {proti vzhodu} S {proti jugu} other {proti zahodu}}."
+	},
+	"effect": {
+		"bow": "V premec te upočasnjuje.",
+		"stern": "V krmo te pospešuje.",
+		"side": "Z boka te zanaša {to, select, N {proti severu} E {proti vzhodu} S {proti jugu} other {proti zahodu}}."
+	},
+	"nameLead": "{name}: ",
+	"panelLabel": "{name}. {origin} Čoln pluje proti vzhodu. {effect}",
+	"hiddenPanelLabel": "{kind, select, wind {Veter} other {Tok}} in čoln, ki pluje proti vzhodu",
+	"directionLabel": "Smer: {kind, select, wind {veter} other {tok}}"
+}

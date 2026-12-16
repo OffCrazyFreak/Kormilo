@@ -1,0 +1,32 @@
+{
+	"sourceLabel": "Honnan jön a hullám",
+	"play": "Hullámok indítása",
+	"pause": "Hullámok leállítása",
+	"hiddenLabel": "Hajó felülről, a hullámok a kép tetejéről érkeznek",
+	"sceneLabel": "{name}: hajó felülről, a hullámok a kép tetejéről érkeznek",
+	"cases": {
+		"bow": {
+			"name": "Hullám az orron",
+			"title": "Orral a hullám felé, kis szögben",
+			"text": "Vedd a hullámot és a szelet az orron, az orrtól legfeljebb kb. 30 fokkal balra vagy jobbra. Úgy állítsd a sebességedet, hogy az orr ne csapódjon keményen minden hullámba."
+		},
+		"beam": {
+			"name": "Hullám oldalról",
+			"title": "Az oldalról érkező hullám a legveszélyesebb",
+			"text": "Az oldalról érkező hullám dönti és borítja a legkönnyebben a kis hajót."
+		},
+		"stern": {
+			"name": "Hullám a tatról",
+			"title": "A hullám hátulról jön",
+			"text": "Vigyázz, hogy ne forgasson oldalával a hullámnak."
+		}
+	},
+	"verdicts": {
+		"good": "Így vedd a hullámot",
+		"bad": "Kerüld"
+	},
+	"scene": {
+		"wedge": "mindkét oldalon legfeljebb kb. 30°",
+		"wave": "hullám"
+	}
+}

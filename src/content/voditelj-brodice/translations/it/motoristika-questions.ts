@@ -594,7 +594,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Nel motore a due tempi l'olio della miscela può sporcare la candela, che così non fa una buona scintilla. L'iniettore ce l'ha il diesel, non il motore a benzina.",
+			"Nel motore a due tempi l'olio della miscela può sporcare la candela, che così non fa una buona scintilla. Anche alcuni motori a benzina usano l'iniezione del carburante.",
 		ruleRef: DODATAK_7,
 		difficulty: 2,
 		source: "original",

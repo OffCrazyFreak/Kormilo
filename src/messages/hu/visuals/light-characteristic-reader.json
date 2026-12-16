@@ -1,0 +1,14 @@
+{
+	"inputLabel": "Fényjellemző",
+	"boatPosition": "A hajó helyzete",
+	"sectorName": "{color, select, red {piros} other {fehér}} szektor",
+	"redSectorNote": "A fény piros: a sekélyek feletti szektorban vagy. Változtass irányt, amíg újra fehéret nem látsz.",
+	"whiteSectorNote": "A fény fehér: a biztonságos szektorban hajózol.",
+	"singleColorNote": "Ennek a fénynek csak egy színe van, ezért minden irányból ugyanazt a színt látod. A szektorok a több színű fényekre vonatkoznak.",
+	"multiColorNote": "A több szín szektorokat jelent: különböző irányokból különböző színt látsz. A ritmus minden szektorban ugyanaz.",
+	"lighthouseLabel": "Világítótorony {code} fényjellemzővel",
+	"sectorChart": {
+		"label": "A hajó a világítótoronytól {degrees}°-os pelésen van.",
+		"shallows": "sekélyek"
+	}
+}

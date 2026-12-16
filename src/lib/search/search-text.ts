@@ -6,6 +6,8 @@ const ENDINGS: Record<Locale, RegExp> = {
 	en: /(?:es|s)$/,
 	de: /(?:en|er|es|e|n|s)$/,
 	it: /[aeio]$/,
+	sl: /(?:oma|ema|ami|imi|ih|em|om|[aeiou])$/,
+	hu: /(?:ban|ben|nak|nek|bol|tol|rol|hoz|hez|val|vel|ok|ek|ak|[kt])$/,
 };
 
 const MIN_STEM = 3;

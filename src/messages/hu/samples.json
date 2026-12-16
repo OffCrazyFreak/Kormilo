@@ -1,0 +1,32 @@
+{
+	"tabs": {
+		"label": "Tanulóanyagok",
+		"questions": "Kérdések",
+		"visuals": "Szemléltetések"
+	},
+	"visuals": {
+		"intro": "Böngészd az interaktív leckeszemléltetéseket vizsgatémák szerint."
+	},
+	"index": {
+		"eyebrow": "MINTAKÉRDÉSEK",
+		"title": "Mintakérdések a kishajó-vezetői vizsgához",
+		"intro": "Néhány kérdés a vizsga minden témaköréből, a helyes válasszal és magyarázattal. Az alkalmazásban az összes kérdést ingyen gyakorolhatod.",
+		"breadcrumb": "Mintakérdések"
+	},
+	"area": {
+		"title": "{area}: mintakérdések",
+		"intro": "Az „{area}” témakör {total} kérdéséből {shown, plural, one {# kérdés} other {# kérdés}}. A helyes válasz meg van jelölve, és minden kérdés után magyarázat következik.",
+		"otherAreas": "További témakörök"
+	},
+	"question": {
+		"number": "{number}. kérdés",
+		"multipleCorrect": "Több válasz is helyes.",
+		"explanation": "Magyarázat:"
+	},
+	"cta": {
+		"title": "Gyakorold mind a {total} kérdést",
+		"titleAll": "Gyakorold az összes kérdést",
+		"body": "Ingyen és regisztráció nélkül: témakörönkénti kérdések, próbavizsga és szóbeli vizsga.",
+		"button": "Gyakorlás indítása"
+	}
+}

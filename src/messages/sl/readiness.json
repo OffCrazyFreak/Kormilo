@@ -1,0 +1,27 @@
+{
+	"explainer": {
+		"title": "Kako izračunamo?",
+		"text": "Za vsak predmet upoštevamo tvojih zadnjih 20 prvih odgovorov iz vadbe in poskusnega izpita (vprašanja znotraj lekcij se ne štejejo) ter koliko vprašanj je že videnih. Ocena je Pripravljeno z vsaj 85 % pravilnih odgovorov in 80 % videnih vprašanj. Izpit se opravlja po predmetih, zato skupna ocena sledi najšibkejšemu in postane Pripravljeno šele, ko je vsak predmet izmerjen, z vsaj {min} odgovori."
+	},
+	"label": {
+		"premalo-podataka": "Premalo podatkov",
+		"za-pocetak": "Za začetek",
+		"na-dobrom-putu": "Na dobri poti",
+		"spreman": "Pripravljeno"
+	},
+	"accuracy": "{percent} %",
+	"target": "Cilj za Pripravljeno",
+	"weakest": "Najšibkejše.",
+	"startHere": "Najprej to.",
+	"seen": "Videno {seen} od {total} vprašanj · {percent} %",
+	"needMore": "Za Pripravljeno potrebuješ še {count, plural, one {# različno vprašanje} two {# različni vprašanji} few {# različna vprašanja} other {# različnih vprašanj}}.",
+	"verdict": {
+		"ready": "Pri vseh predmetih je pripravljeno.",
+		"gaps": "{count, plural, one {Še # predmet do Pripravljeno} two {Še # predmeta do Pripravljeno} few {Še # predmeti do Pripravljeno} other {Še # predmetov do Pripravljeno}}. Najšibkejše: {subject}.",
+		"startHere": "Predmet {subject}: še nimamo dovolj odgovorov. Začni pri tem predmetu.",
+		"single": "Za Pripravljeno potrebuješ vsaj {accuracy} % pravilnih odgovorov in {coverage} % videnih vprašanj.",
+		"measuring": "Reši še nekaj vprašanj in pokazali ti bomo pripravljenost po predmetih."
+	},
+	"practiseCue": "Vadi 10 vprašanj iz predmeta:",
+	"answersOf": "{answered} od {min} odgovorov"
+}
