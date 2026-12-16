@@ -556,7 +556,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Perché il libeccio (lebić) è fastidioso per le barche nei porti e nelle baie?",
+			"Perché il lebić è fastidioso per le barche nei porti e nelle baie?",
 		options: [
 			{
 				id: "a",
@@ -576,7 +576,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Il libeccio soffia da sud-ovest, dal mare aperto. I porti e le baie rivolti a sud-ovest, di solito protetti da bora e scirocco, diventano allora agitati.",
+			"Il lebić soffia da sud-ovest, dal mare aperto. I porti e le baie rivolti a sud-ovest, di solito protetti da bora e scirocco, diventano allora agitati.",
 		difficulty: 3,
 		source: "original",
 	},

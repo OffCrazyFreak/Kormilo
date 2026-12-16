@@ -536,8 +536,7 @@ const questions: IQuestion[] = [
 		lesson: "maestral-nevera-i-ostali",
 		level: "common",
 		type: "single",
-		prompt:
-			"Warum ist der Libeccio (lebić) für Boote in Häfen und Buchten unangenehm?",
+		prompt: "Warum ist der Lebić für Boote in Häfen und Buchten unangenehm?",
 		options: [
 			{
 				id: "a",
@@ -557,7 +556,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Der Libeccio (lebić) weht aus Südwesten, von der offenen See. Häfen und Buchten, die nach Südwesten ausgerichtet und sonst vor der Bora (bura) und dem Scirocco (jugo) geschützt sind, werden dann unruhig.",
+			"Der Lebić weht aus Südwesten, von der offenen See. Häfen und Buchten, die nach Südwesten ausgerichtet und sonst vor der Bora (bura) und dem Scirocco (jugo) geschützt sind, werden dann unruhig.",
 		difficulty: 3,
 		source: "original",
 	},
