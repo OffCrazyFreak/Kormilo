@@ -1,9 +1,10 @@
 import { type ReactNode, useId, useState } from "react";
 import { useTranslations } from "use-intl";
-import ChartPaper from "../shared/offshore/chart-paper";
+import ChartPaper, { type ChartRegion } from "../shared/offshore/chart-paper";
 import type { ChartPart } from "./chart-parts";
 
 interface IChartWindowProps {
+	region?: ChartRegion;
 	children: ReactNode;
 	focus: readonly [number, number];
 	symbols?: boolean;
@@ -11,6 +12,7 @@ interface IChartWindowProps {
 }
 export default function ChartWindow({
 	children,
+	region,
 	focus,
 	symbols,
 	onRegion,
@@ -57,7 +59,7 @@ export default function ChartWindow({
 						/>
 					</pattern>
 				</defs>
-				<ChartPaper width={700} height={420} reading />
+				<ChartPaper width={700} height={420} reading region={region} />
 				<g pointerEvents="none">
 					<rect width="700" height="420" fill={`url(#${grid})`} />
 					<g
