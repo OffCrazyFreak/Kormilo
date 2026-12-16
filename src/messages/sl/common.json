@@ -8,6 +8,7 @@
 	"sidebarMenuTitle": "Meni",
 	"signIn": "Prijava",
 	"support": {
+		"coffee": "Časti nam kavo",
 		"later": "Morda pozneje",
 		"passed": {
 			"body": "Želimo ti mirno morje! S kavo za {amount, number} € podpreš Kormilo in vse naše druge aplikacije.",

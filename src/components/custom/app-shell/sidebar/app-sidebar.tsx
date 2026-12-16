@@ -8,6 +8,7 @@ import {
 import { APP_NAV_SECTIONS } from "@/components/custom/app-shell/navigation/app-nav-links";
 import useCurrentNavKey from "@/components/custom/app-shell/navigation/use-current-nav-key";
 import SidebarAccount from "@/components/custom/app-shell/sidebar/sidebar-account";
+import SidebarCoffeeButton from "@/components/custom/app-shell/sidebar/sidebar-coffee-button";
 import SidebarNavItem from "@/components/custom/app-shell/sidebar/sidebar-nav-item";
 import SidebarSearchButton from "@/components/custom/app-shell/sidebar/sidebar-search-button";
 import SidebarSupportButton from "@/components/custom/app-shell/sidebar/sidebar-support-button";
@@ -37,7 +38,7 @@ interface IAppSidebarProps {
 	onSearch: (() => void) | undefined;
 }
 
-/** The left sidebar from lg: logo, name and trigger, the five sections, then support and the account slot; Preference, Postavke and the language live in the account menu or, signed out, in the account slot and Postavke. On the icon rail the trigger sits under the logo. */
+/** The left sidebar from lg: logo, name and trigger, the five sections, then coffee, support and the account slot; Preference, Postavke and the language live in the account menu or, signed out, in the account slot and Postavke. On the icon rail the trigger sits under the logo. */
 export default function AppSidebar({ onSearch }: IAppSidebarProps) {
 	const contentRef = useRef<HTMLDivElement>(null);
 	const current = useCurrentNavKey();
@@ -110,6 +111,7 @@ export default function AppSidebar({ onSearch }: IAppSidebarProps) {
 
 			<SidebarFooter>
 				<SidebarMenu>
+					<SidebarCoffeeButton />
 					<SidebarSupportButton />
 					<SidebarAccount />
 				</SidebarMenu>
