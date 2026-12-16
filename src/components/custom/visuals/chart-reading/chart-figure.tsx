@@ -4,6 +4,7 @@ import {
 	type Seabed,
 	SOUNDINGS,
 } from "@/components/custom/visuals/chart-reading/chart-parts";
+import ChartPaper from "../shared/offshore/chart-paper";
 
 interface IChartFigureProps {
 	/** The part the learner picked; the other parts fade so it stands out. */
@@ -17,8 +18,8 @@ interface IChartFigureProps {
 	onPickSeabed?: (seabed: Seabed) => void;
 }
 
-const LAND = "#f1d98c";
-const SHALLOW = "#a9d8f2";
+const LAND = "#f5e7a3";
+const SHALLOW = "#a5dce2";
 const DEEP = "#fbfdff";
 const INK = "#0b2a5b";
 
@@ -57,6 +58,7 @@ export default function ChartFigure({
 		>
 			<g opacity={fade("deep", active)} {...tap("deep")}>
 				<rect width="320" height="190" fill={DEEP} />
+				<ChartPaper width={320} height={190} corner="none" />
 			</g>
 
 			<g opacity={fade("shallow", active)} {...tap("shallow")}>
@@ -76,17 +78,71 @@ export default function ChartFigure({
 
 			<g opacity={fade("land", active)} {...tap("land")}>
 				<path
-					d="M0 0 H130 C120 40 95 70 105 110 C112 140 80 165 60 190 H0 Z"
+					d="M0 0H130L129 9 121 13 124 25 113 31 109 26 101 36 106 45 97 55 90 53 89 65 96 68 94 82 106 97 101 104 107 113 95 118 88 127 89 139 80 145 77 161 66 165 69 175 61 182 60 190H0Z"
 					fill={LAND}
 					stroke={INK}
 					strokeWidth="1.6"
 				/>
 			</g>
 
+			<g opacity={fade("land", active)} pointerEvents="none">
+				{[0, 9, 18, 27].map((i) => (
+					<path
+						key={i}
+						transform={`translate(-${i} 0)`}
+						d="M99 0Q82 22 83 36T76 56L78 75 82 88 74 104 68 115 56 119 48 147 40 148 28 168 24 190"
+						fill="none"
+						stroke="#a28d55"
+						strokeWidth=".6"
+						strokeDasharray="3 1"
+					/>
+				))}
+				<path
+					d="M79 0L65 14 72 26 65 41 41 49 29 69 30 95 16 109 17 141 0 154"
+					stroke="#765937"
+					fill="none"
+					strokeWidth="1.4"
+				/>
+				<path
+					d="M95 68l14 5 4-9M88 61l16-4M89 63l12-2M99 118l12 6"
+					stroke="#343942"
+					fill="none"
+					strokeWidth="1.7"
+				/>
+				<path d="M112 64 Q123 63 126 78 Q111 75 112 64" fill="#bd167c" />
+				<circle cx="112" cy="64" r="2" fill="white" stroke="#422b33" />
+				{Array.from({ length: 28 }, (_, index) => index).map((i) => (
+					<rect
+						key={i}
+						x={69 + (i % 5) * 4.2}
+						y={76 + Math.floor(i / 5) * 4.5}
+						width={i % 3 ? 2.45 : 3.4}
+						height={i % 2 ? 2 : 3}
+						fill="#735736"
+						transform="rotate(-16 79 82)"
+					/>
+				))}
+				<path
+					d="M213 0Q200 33 187 53T174 105Q188 152 139 190M244 0Q225 29 205 41T194 87L190 131 166 171 164 190"
+					fill="none"
+					stroke="#588f94"
+					strokeWidth=".75"
+					strokeDasharray="2 2"
+				/>
+				<path d="M298 155l3 13 13 5-12 3-4 12-3-12-11-3 11-4Z" fill="#394750" />
+			</g>
 			<g opacity={fade("height", active)} {...tap("height")}>
 				<rect x="38" y="50" width="38" height="26" fill="transparent" />
 				<circle cx="46" cy="64" r="2.2" fill={INK} />
-				<text x="54" y="68" fontSize="12" fill={INK}>
+				<text
+					paintOrder="stroke"
+					stroke="#f5e7a3"
+					strokeWidth="3"
+					x="54"
+					y="68"
+					fontSize="12"
+					fill={INK}
+				>
 					42
 				</text>
 			</g>

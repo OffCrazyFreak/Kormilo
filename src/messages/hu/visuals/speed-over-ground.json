@@ -6,20 +6,20 @@
 		"krma": "Hátulról",
 		"bok": "Jobb oldalról"
 	},
-	"logSlider": "Naplóállás, a vízhez képest",
+	"logSlider": "Sebesség, a vízhez képest",
 	"currentSlider": "Áramlás",
-	"logNote": "A napló nem érzékeli az áramlást, a GPS igen. Az érkezési idődhöz a fenékhez viszonyított sebességet használd.",
+	"logNote": "A sebességmérő nem érzékeli az áramlást, a GPS igen. Az érkezési idődhöz a fenékhez viszonyított sebességet használd.",
 	"summary": {
 		"pramac": "Az elölről jövő áramlás kivon: {log} - {current} = {ground} a fenékhez képest.",
 		"krma": "A hátulról jövő áramlás hozzáad: {log} + {current} = {ground} a fenékhez képest.",
 		"bok": "Az oldalról jövő áramlás oldalra sodor: az orr előre mutat, de a hajó szögben halad."
 	},
 	"figure": {
-		"hiddenLabel": "Hajó felülről, az orr felül. Napló a vízhez képest: {log}, az áramlás {side, select, pramac {elölről} krma {hátulról} other {jobb oldalról}} jön: {current}.",
-		"driftLabel": "Hajó felülről, az orr felül. Napló a vízhez képest: {log}, az áramlás {side, select, pramac {elölről} krma {hátulról} other {jobb oldalról}} jön: {current}, az áramlás oldalra sodorja a hajót.",
-		"groundLabel": "Hajó felülről, az orr felül. Napló a vízhez képest: {log}, az áramlás {side, select, pramac {elölről} krma {hátulról} other {jobb oldalról}} jön: {current}, GPS a fenékhez képest: {ground}.",
-		"log": "Napló, a vízhez képest",
+		"hiddenLabel": "Hajó felülről, az orr felül. Sebesség a vízhez képest: {log}, az áramlás {side, select, pramac {elölről} krma {hátulról} other {jobb oldalról}} jön: {current}.",
+		"driftLabel": "Hajó felülről, az orr felül. Sebesség a vízhez képest: {log}, az áramlás {side, select, pramac {elölről} krma {hátulról} other {jobb oldalról}} jön: {current}, az áramlás oldalra sodorja a hajót.",
+		"groundLabel": "Hajó felülről, az orr felül. Sebesség a vízhez képest: {log}, az áramlás {side, select, pramac {elölről} krma {hátulról} other {jobb oldalról}} jön: {current}, GPS a fenékhez képest: {ground}.",
+		"log": "Vízhez képest",
 		"current": "Áramlás",
-		"ground": "GPS, a fenékhez képest"
+		"ground": "GPS a fenékhez"
 	}
 }

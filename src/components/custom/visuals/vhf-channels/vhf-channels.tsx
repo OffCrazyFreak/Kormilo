@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslations } from "use-intl";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
 	readBoolean,
@@ -33,6 +34,9 @@ export default function VhfChannels({ hideAnswer = false }: IVhfChannelsProps) {
 
 	return (
 		<div className="space-y-4">
+			<Stage
+				model={{ id: "vhf-channels", kind: String(selected).padStart(2, "0") }}
+			/>
 			<ChannelLegend />
 			<ChannelStrip selected={selected} onSelect={setSelected} />
 

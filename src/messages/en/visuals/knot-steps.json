@@ -44,5 +44,55 @@
 		"osmicaLoop": "At the end of the rope make a loop: lay the working end over the standing part.",
 		"osmicaUnder": "Pass the end under the standing part and bring it back up.",
 		"osmicaThrough": "Pass the end down through the loop from above and tighten. The knot looks like the number 8."
-	}
+	},
+	"tying": {
+		"pasnjak": {
+			"part0": "Make a small loop to the right. Cross the orange end OVER the long part.",
+			"part1": "Leave a large loop for tying up. Bring the tip back beneath the small loop.",
+			"part2": "Pull the tip UP through the small opening toward you. Leave the big loop alone.",
+			"part3": "Circle the long part. Cross left over it, then return to the right UNDER it.",
+			"part4": "Bring the tip over the rim of the small loop. Push it DOWN through the same hole beside the first pass.",
+			"part5": "The tip is inside the large loop. Grip it with the adjacent strand and pull the long part snug."
+		},
+		"muski": {
+			"part0": "Start with orange on the left and blue on the right. Cross orange OVER blue.",
+			"part1": "Wrap orange under blue. Spread the tips apart. Orange is now on the right.",
+			"part2": "From the right, cross orange OVER blue again.",
+			"part3": "Tuck orange beneath blue and pull it left. Draw all four ends snug.",
+			"part4": "Both orange ends exit left and both blue ends right. For light binding only. Never join loaded ropes with it."
+		},
+		"zastavni": {
+			"part0": "Fold thick blue into a U, short end on the left. Bring the thin rope underneath.",
+			"part1": "Lift the orange tip through the U toward you, then over the left leg.",
+			"part2": "Sweep the tip UNDER BOTH blue legs, from left to right.",
+			"part3": "Come back left OVER both blue legs but UNDER the diagonal orange strand.",
+			"part4": "Both short ends exit left. Pull the long parts snug."
+		},
+		"vrzni": {
+			"part0": "Take the tip over the rail and down the far side.",
+			"part1": "Bring it back underneath, toward you and left of the long part.",
+			"part2": "Cross diagonally right OVER the long part. Leave room under the diagonal.",
+			"part3": "Wrap the rail again in the same direction, behind it and underneath.",
+			"part4": "Slip the tip BETWEEN the rail and the diagonal. Pull it out on the far side.",
+			"part5": "The ends exit on opposite sides of the rail. The hitch can slip as tension changes."
+		},
+		"sidreni": {
+			"part0": "Pass down through the ring. Bring the tip back underneath the near rim.",
+			"part1": "Go through again in the same direction. Keep both turns loose.",
+			"part2": "Cross OVER the long part from right to left.",
+			"part3": "Slide under BOTH turns beside the ring. Pull the tip out to the right.",
+			"part4": "Circle the long part again. Return underneath it.",
+			"part5": "Pass the tip through this new loop and snug both half hitches.",
+			"part6": "Check the two turns around the ring. Bind the tail to the long part with small cord."
+		},
+		"osmica": {
+			"part0": "Make a loop to the right. Cross the orange tip OVER the long part.",
+			"part1": "Go around the left side of the long part. Pass UNDER it to the right.",
+			"part2": "Bring the tip toward the loop and lift it above the rim.",
+			"part3": "Push the tip DOWN through the first opening. Pull the ends apart.",
+			"part4": "Look for two lobes and a crossing in the middle, like the number 8."
+		}
+	},
+	"progress": "Tying progress",
+	"speed": "Speed"
 }

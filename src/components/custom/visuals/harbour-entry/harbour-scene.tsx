@@ -7,6 +7,7 @@ import {
 	trackPath,
 } from "@/components/custom/visuals/harbour-entry/harbour-scenarios";
 import HarbourVessel from "@/components/custom/visuals/harbour-entry/harbour-vessel";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import RouteArrowMarker from "@/components/custom/visuals/shared/sea/route-arrow-marker";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
@@ -32,114 +33,129 @@ export default function HarbourScene({
 	const rolesShown = !hideAnswer && t >= ROLES_SHOWN_AT;
 
 	return (
-		<svg
-			viewBox="0 0 300 350"
-			className="mx-auto block w-full max-w-md"
-			role="img"
-			aria-label={
-				hideAnswer
-					? translate("scene.hiddenLabel")
-					: translate("scene.label", {
-							title: translate(`scenarios.${scenario.id}.title`),
-							explanation: translate(`scenarios.${scenario.id}.explanation`),
-						})
-			}
+		<Stage
+			diagramFirst
+			model={{
+				id: "harbour-entry",
+				kind: scenario.vessels[0].large ? "large" : "open",
+				variant: scenario.vessels[1].large ? "large" : "open",
+			}}
+			frame={{ boats: scenario.vessels.map((v) => poseAt(v.keys, t)) }}
 		>
-			<defs>
-				<RouteArrowMarker id={arrowId} />
-			</defs>
-			<rect width="300" height="350" rx="16" fill={PALETTE.sea} />
+			<svg
+				viewBox="0 0 300 350"
+				className="mx-auto block w-full max-w-md"
+				role="img"
+				aria-label={
+					hideAnswer
+						? translate("scene.hiddenLabel")
+						: translate("scene.label", {
+								title: translate(`scenarios.${scenario.id}.title`),
+								explanation: translate(`scenarios.${scenario.id}.explanation`),
+							})
+				}
+			>
+				<defs>
+					<RouteArrowMarker id={arrowId} />
+				</defs>
+				<rect width="300" height="350" rx="16" fill={PALETTE.sea} />
 
-			<path
-				d={`M${ENTRANCE.x - RADIUS} ${ENTRANCE.y} A${RADIUS} ${RADIUS} 0 0 0 ${ENTRANCE.x + RADIUS} ${ENTRANCE.y} z`}
-				fill="white"
-				fillOpacity="0.4"
-				stroke={PALETTE.navy}
-				strokeWidth="1.5"
-				strokeDasharray="5 4"
-			/>
-			<path
-				d="M0 0 H300 V120 H0 z"
-				fill={PALETTE.land}
-				stroke={PALETTE.landEdge}
-			/>
-			<rect
-				x="60"
-				y="30"
-				width="180"
-				height="66"
-				rx="14"
-				fill={PALETTE.sea}
-				stroke={PALETTE.landEdge}
-			/>
-			<rect x="132" y="90" width="36" height="31" fill={PALETTE.sea} />
-			<path
-				d="M132 90 V120 M168 90 V120"
-				stroke={PALETTE.landEdge}
-				strokeWidth="2"
-			/>
-
-			<g fontSize="10" fill={PALETTE.navy}>
-				{!hideAnswer && (
-					<text x="150" y="16" textAnchor="middle" fontWeight="700">
-						{translate("scene.source")}
-					</text>
-				)}
-				<text x="68" y="44">
-					{translate("scene.harbour")}
-				</text>
-				<text x="126" y="104" textAnchor="end">
-					{translate("scene.entrance")}
-				</text>
-				<line
-					x1={ENTRANCE.x}
-					y1={ENTRANCE.y}
-					x2="266"
-					y2="151"
+				<path
+					d={`M${ENTRANCE.x - RADIUS} ${ENTRANCE.y} A${RADIUS} ${RADIUS} 0 0 0 ${ENTRANCE.x + RADIUS} ${ENTRANCE.y} z`}
+					fill="white"
+					fillOpacity="0.4"
 					stroke={PALETTE.navy}
-					strokeWidth="1.2"
+					strokeWidth="1.5"
+					strokeDasharray="5 4"
 				/>
-				<rect x="193" y="136" width="30" height="14" rx="4" fill="white" />
-				<text x="208" y="147" textAnchor="middle" fontWeight="700">
-					{translate("scene.radius")}
-				</text>
-			</g>
+				<path
+					d="M0 0 H300 V120 H0 z"
+					fill={PALETTE.land}
+					stroke={PALETTE.landEdge}
+				/>
+				<rect
+					x="60"
+					y="30"
+					width="180"
+					height="66"
+					rx="14"
+					fill={PALETTE.sea}
+					stroke={PALETTE.landEdge}
+				/>
+				<rect x="132" y="90" width="36" height="31" fill={PALETTE.sea} />
+				<path
+					d="M132 90 V120 M168 90 V120"
+					stroke={PALETTE.landEdge}
+					strokeWidth="2"
+				/>
 
-			{!hideAnswer &&
-				scenario.vessels.map((vessel) => (
-					<path
-						key={vessel.id}
-						d={trackPath(vessel.keys)}
-						fill="none"
-						stroke={vessel.large ? PALETTE.ocean : PALETTE.navy}
-						strokeOpacity="0.4"
-						strokeWidth="2"
-						strokeDasharray="3 5"
-						markerEnd={`url(#${arrowId})`}
+				<g fontSize="10" fill={PALETTE.navy}>
+					{!hideAnswer && (
+						<text x="150" y="16" textAnchor="middle" fontWeight="700">
+							{translate("scene.source")}
+						</text>
+					)}
+					<text x="68" y="44">
+						{translate("scene.harbour")}
+					</text>
+					<text x="126" y="104" textAnchor="end">
+						{translate("scene.entrance")}
+					</text>
+					<line
+						x1={ENTRANCE.x}
+						y1={ENTRANCE.y}
+						x2="266"
+						y2="151"
+						stroke={PALETTE.navy}
+						strokeWidth="1.2"
 					/>
-				))}
+					<rect x="193" y="136" width="30" height="14" rx="4" fill="white" />
+					<text x="208" y="147" textAnchor="middle" fontWeight="700">
+						{translate("scene.radius")}
+					</text>
+				</g>
 
-			{(["hull", "tag"] as const).map((layer) =>
-				scenario.vessels.map((vessel) => {
-					const pose = poseAt(vessel.keys, t);
-
-					return (
-						<HarbourVessel
-							key={`${layer}-${vessel.id}`}
-							x={pose.x}
-							y={pose.y}
-							heading={pose.heading}
-							large={vessel.large}
-							name={translate(`vessels.${vessel.id}`)}
-							role={
-								rolesShown ? (vessel.givesWay ? "give-way" : "stand-on") : null
-							}
-							named={!hideAnswer}
-							layer={layer}
+				{!hideAnswer &&
+					scenario.vessels.map((vessel) => (
+						<path
+							key={vessel.id}
+							d={trackPath(vessel.keys)}
+							fill="none"
+							stroke={vessel.large ? PALETTE.ocean : PALETTE.navy}
+							strokeOpacity="0.4"
+							strokeWidth="2"
+							strokeDasharray="3 5"
+							markerEnd={`url(#${arrowId})`}
 						/>
-					);
-				}),
-			)}
-		</svg>
+					))}
+
+				{(["hull", "tag"] as const).map((layer) =>
+					scenario.vessels.map((vessel) => {
+						const pose = poseAt(vessel.keys, t);
+
+						return (
+							<HarbourVessel
+								key={`${layer}-${vessel.id}`}
+								x={pose.x}
+								y={pose.y}
+								heading={pose.heading}
+								large={vessel.large}
+								outbound={vessel === scenario.vessels[0]}
+								name={translate(`vessels.${vessel.id}`)}
+								role={
+									rolesShown
+										? vessel.givesWay
+											? "give-way"
+											: "stand-on"
+										: null
+								}
+								named={!hideAnswer}
+								layer={layer}
+							/>
+						);
+					}),
+				)}
+			</svg>
+		</Stage>
 	);
 }

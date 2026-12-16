@@ -44,5 +44,55 @@
 		"osmicaLoop": "Na kraju konopa napravi petlju: slobodni kraj prebaci preko stojećeg dijela.",
 		"osmicaUnder": "Kraj provuci ispod stojećeg dijela i vrati ga gore.",
 		"osmicaThrough": "Kraj provuci kroz petlju odozgo i zategni. Uzao izgleda kao broj 8."
-	}
+	},
+	"tying": {
+		"pasnjak": {
+			"part0": "Napravi malu petlju udesno. Narančasti kraj položi PREKO dugog dijela.",
+			"part1": "Ostavi veliku omču za vez. Vrati vrh prema maloj petlji odozdo.",
+			"part2": "Izvuci vrh kroz mali otvor prema sebi. Veliku omču ostavi na miru.",
+			"part3": "Obiđi dugi dio. Prijeđi ulijevo preko njega i vrati se udesno ISPOD njega.",
+			"part4": "Vrati vrh preko ruba male petlje. Gurni ga DOLJE kroz isti otvor uz prvi prolaz.",
+			"part5": "Vrh je unutar velike omče. Drži vrh i krak uz njega pa zategni dugi dio."
+		},
+		"muski": {
+			"part0": "Kreni s narančastim krajem lijevo i plavim desno. Prebaci narančasti PREKO plavog.",
+			"part1": "Omotaj narančasti ispod plavog. Razmakni vrhove. Narančasti je sada desno.",
+			"part2": "S desne strane prebaci narančasti opet PREKO plavog.",
+			"part3": "Podvuci narančasti ispod plavog i izvuci ga ulijevo. Povuci sva četiri kraja.",
+			"part4": "Oba narančasta kraja su lijevo, oba plava desno. Samo za lagano vezivanje predmeta. Ne spajaj opterećene konope."
+		},
+		"zastavni": {
+			"part0": "Presavij deblji plavi konop u U. Kraći krak ostavi lijevo. Prinesi tanji konop odozdo.",
+			"part1": "Izvuci narančasti vrh prema sebi kroz U pa ga prebaci preko lijevog kraka.",
+			"part2": "Vodi vrh ispod OBA plava kraka, slijeva nadesno.",
+			"part3": "Vrati se ulijevo PREKO oba plava kraka, ali ISPOD narančaste kose niti.",
+			"part4": "Oba kratka kraja izlaze lijevo. Povuci duge dijelove."
+		},
+		"vrzni": {
+			"part0": "Prebaci vrh preko prečke i spusti ga iza nje.",
+			"part1": "Vrati vrh ispod prečke prema sebi, lijevo od dugog dijela.",
+			"part2": "Prijeđi ukoso udesno PREKO dugog dijela. Ostavi prostor ispod dijagonale.",
+			"part3": "Još jednom obiđi prečku u istom smjeru, iza nje pa ispod.",
+			"part4": "Gurni vrh između prečke i kose niti. Izvuci ga na suprotnoj strani.",
+			"part5": "Krajevi izlaze na suprotnim stranama prečke. Uzao može kliziti ako se napetost mijenja."
+		},
+		"sidreni": {
+			"part0": "Gurni vrh kroz prsten odozgo. Vrati ga ispod ruba prema sebi.",
+			"part1": "Ponovi prolaz u istom smjeru. Ostavi oba namotaja labava.",
+			"part2": "Prebaci vrh preko dugog dijela, zdesna nalijevo.",
+			"part3": "Uvuci vrh ispod OBA namotaja, odmah uz prsten. Izvuci ga udesno.",
+			"part4": "Obiđi dugi dio još jednom. Vrati se ispod njega.",
+			"part5": "Provuci vrh kroz novu petlju pa zategni oba poluuza.",
+			"part6": "Provjeri dva namotaja u prstenu. Priveži kratki kraj uz dugi tankom uzicom."
+		},
+		"osmica": {
+			"part0": "Napravi petlju udesno. Prebaci narančasti vrh PREKO dugog dijela.",
+			"part1": "Zaobiđi dugi dio s lijeve strane. Prođi ISPOD njega udesno.",
+			"part2": "Vrati vrh prema petlji i podigni ga preko ruba.",
+			"part3": "Gurni vrh DOLJE kroz prvi otvor i povuci krajeve u suprotnim smjerovima.",
+			"part4": "Vidiš dvije petlje i križanje u sredini, kao broj 8."
+		}
+	},
+	"progress": "Tijek vezanja",
+	"speed": "Brzina"
 }

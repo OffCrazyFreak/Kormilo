@@ -44,5 +44,55 @@
 		"osmicaLoop": "Lege am Ende der Leine eine Schlaufe: Führe das laufende Ende über das stehende Part.",
 		"osmicaUnder": "Führe das Ende unter dem stehenden Part hindurch und wieder nach oben.",
 		"osmicaThrough": "Stecke das Ende von oben durch die Schlaufe und ziehe fest. Der Knoten sieht aus wie die Zahl 8."
-	}
+	},
+	"tying": {
+		"pasnjak": {
+			"part0": "Lege rechts eine kleine Schlaufe. Führe die orange Spitze ÜBER das lange Seil.",
+			"part1": "Lass eine große Schlinge frei. Führe die Spitze von unten zur kleinen Schlaufe.",
+			"part2": "Zieh die Spitze durch die kleine Öffnung zu dir HOCH. Lass die große Schlinge liegen.",
+			"part3": "Umrunde das lange Seil. Geh darüber nach links und DARUNTER zurück nach rechts.",
+			"part4": "Führe die Spitze über den Schlaufenrand und neben dem ersten Durchgang durch dasselbe Loch NACH UNTEN.",
+			"part5": "Die Spitze liegt in der großen Schlinge. Halte sie mit dem Strang daneben fest und zieh am langen Seil."
+		},
+		"muski": {
+			"part0": "Beginne links mit Orange und rechts mit Blau. Lege Orange ÜBER Blau.",
+			"part1": "Führe Orange unter Blau herum. Zieh die Spitzen auseinander. Orange ist jetzt rechts.",
+			"part2": "Lege Orange jetzt von rechts wieder ÜBER Blau.",
+			"part3": "Schiebe Orange unter Blau nach links. Zieh alle vier Enden fest.",
+			"part4": "Beide orangen Enden liegen links, beide blauen rechts. Nur zum Bündeln. Verbinde damit keine belasteten Seile."
+		},
+		"zastavni": {
+			"part0": "Falte das dicke blaue Seil zum U, das kurze Ende links. Führe das dünne Seil von unten heran.",
+			"part1": "Zieh die orange Spitze durch das U zu dir und über den linken Schenkel.",
+			"part2": "Führe die Spitze von links nach rechts UNTER BEIDEN blauen Schenkeln durch.",
+			"part3": "Geh nach links ÜBER beide blauen Schenkel, aber UNTER dem schrägen orangen Strang.",
+			"part4": "Beide kurzen Enden liegen links. Zieh an den langen Teilen."
+		},
+		"vrzni": {
+			"part0": "Lege die Spitze über die Stange und führe sie dahinter nach unten.",
+			"part1": "Hol die Spitze unten zu dir zurück, links vom langen Seil.",
+			"part2": "Kreuze schräg nach rechts ÜBER das lange Seil. Lass unter der Diagonale Platz.",
+			"part3": "Geh noch einmal in gleicher Richtung hinter der Stange nach unten und unten durch.",
+			"part4": "Schiebe die Spitze ZWISCHEN Stange und Diagonale. Zieh sie hinten heraus.",
+			"part5": "Die Enden liegen auf gegenüberliegenden Seiten. Bei wechselndem Zug kann der Knoten rutschen."
+		},
+		"sidreni": {
+			"part0": "Stecke die Spitze von oben durch den Ring. Hol sie unter dem vorderen Rand zurück.",
+			"part1": "Führe die Spitze in gleicher Richtung noch einmal durch. Lass beide Wicklungen locker.",
+			"part2": "Kreuze von rechts nach links ÜBER das lange Seil.",
+			"part3": "Schiebe die Spitze direkt am Ring UNTER BEIDE Wicklungen. Zieh sie rechts heraus.",
+			"part4": "Umrunde das lange Seil erneut und komm darunter zurück.",
+			"part5": "Führe die Spitze durch die neue Schlaufe und zieh beide halben Schläge fest.",
+			"part6": "Prüfe beide Wicklungen am Ring. Binde das kurze Ende mit dünner Leine am langen fest."
+		},
+		"osmica": {
+			"part0": "Lege eine Schlaufe nach rechts. Kreuze mit der Spitze ÜBER das lange Seil.",
+			"part1": "Führe die Spitze links herum und UNTER dem langen Seil nach rechts.",
+			"part2": "Bring die Spitze zur Schlaufe und hebe sie über den Rand.",
+			"part3": "Stecke die Spitze von OBEN durch die erste Öffnung. Zieh die Enden auseinander.",
+			"part4": "Zwei Bögen und eine Kreuzung in der Mitte ergeben eine Acht."
+		}
+	},
+	"progress": "Verlauf",
+	"speed": "Geschwindigkeit"
 }

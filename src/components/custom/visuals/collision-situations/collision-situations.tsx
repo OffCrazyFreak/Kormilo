@@ -16,6 +16,7 @@ import {
 	readOption,
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
+import FleetView from "./fleet-view";
 
 const SITUATIONS = [...SCENARIO_IDS, "narrow-channel"] as const;
 const FOCUSES = ["constant-bearing"] as const;
@@ -95,6 +96,7 @@ export default function CollisionSituations({
 			) : (
 				<NarrowChannel />
 			)}
+			<FleetView />
 		</div>
 	);
 }

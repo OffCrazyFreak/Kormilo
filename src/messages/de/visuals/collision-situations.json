@@ -61,5 +61,12 @@
 		"largeShip": "großes Schiff",
 		"you": "Du",
 		"explanation": "Im engen Fahrwasser (uski kanal) halte dich am rechten Rand. Ein Boot darf ein großes Schiff nicht behindern, das nur in der Mitte des Fahrwassers fahren kann. Das Überholen wird mit Schallsignalen angekündigt, und du wartest auf die Zustimmung."
+	},
+	"fleet": {
+		"inspect": "Boote in 3D ansehen",
+		"sail": "Segelboot",
+		"fish": "Fischereifahrzeug",
+		"tug": "Schlepper mit Schleppkahn",
+		"fallback": "Aktiviere WebGL im Browser, um die Boote anzusehen."
 	}
 }
