@@ -1,29 +1,12 @@
 {
-	"stepCount": "{step}. LÉPÉS / {total}",
-	"back": "Vissza",
-	"next": "Tovább",
-	"repeat": "Ismétlés",
+	"drag": "Húzd az A vagy B pontot, vagy mozgasd a kijelölt pontot a nyílbillentyűkkel. Illeszd a körző hegyeit az útvonal végpontjaira.",
+	"transfer": "Átvitel a szélességi skálára",
+	"return": "Vissza az útvonalra",
+	"read": "A felső értékből vond ki az alsót. Egy szélességi ívperc körülbelül egy tengeri mérföld.",
 	"scaleNote": "A távolságot mindig a szélességi skálán mérd, a térkép bal vagy jobb szélén, és soha a hosszúsági skálán: a hosszúság egy perce rövidebb egy tengeri mérföldnél.",
-	"steps": {
-		"0": {
-			"title": "Két pont a térképen",
-			"text": "Tudni akarod, milyen messze van az A pont a B ponttól. A távolságot körzővel mérjük, nem vonalzóval."
-		},
-		"1": {
-			"title": "Nyisd ki a körzőt",
-			"text": "Tedd az egyik hegyét A-ra, a másikat B-re. Innentől ne változtasd a hegyek közötti távolságot."
-		},
-		"2": {
-			"title": "Vidd át a szélességi skálára",
-			"text": "Emeld fel a körzőt a nyílás megváltoztatása nélkül, és vidd a térkép bal szélén lévő szélességi skálához, nagyjából az útvonal magasságában."
-		},
-		"3": {
-			"title": "Olvasd le a mérföldeket",
-			"text": "A hegyek közötti távolság a szélességi skálán 10 perc. A szélesség egy perce egy tengeri mérföld, így A és B között 10 NM van."
-		}
-	},
 	"figure": {
-		"label": "Térkép a szélességi és hosszúsági skálával, és a körző, amely az útvonal távolságát a szélességi skálára viszi",
-		"reading": "10 perc = 10 NM"
-	}
+		"label": "Térkép a szélességi és hosszúsági skálával, és a körző, amely az útvonal távolságát a szélességi skálára viszi"
+	},
+	"pin": "Mozgasd a kijelölt pontot a nyílbillentyűkkel ({pin})",
+	"reading": "{upper}′ − {lower}′ = {distance}′ ≈ {distance} NM"
 }

@@ -6,7 +6,13 @@ The Vizualizacije tab on `/pitanja` lists the interactive lesson blocks by cours
 
 The same 43 lesson components run in the course, the question bank and the gallery. The four chart exercises use flat SVG artwork so that a camera cannot change a measured angle or distance. Their coastlines, depth bands and landmarks are original teaching examples. Never use these charts for navigation.
 
-Thirty-eight components, including the plotting triangles on their flat chart, can render a scene with Three.js, a JavaScript library for building and drawing 3D models. It uses WebGL 2, the browser interface for drawing with the graphics processor. If the browser cannot provide it, the lesson still works with a diagram or text.
+Chart reading, scale, dividers and plotting triangles share the harbour in `shared/offshore/chart-paper.tsx`. The user asked to bring back the original Offshore dividers, “tamo isto imaš i kartu pa možeš to sve spojiti da je konzistentno”. The artwork follows the conventions in [Croatian Hydrographic Institute chart symbols](https://www.hhi.hr/Portals/0/adam/HHI/6e1t08WED06ac5q2gmn8Qg/PdfView/ZIK.pdf). Keep Croatian chart abbreviations and place names on the paper while translating the explanations. Tap a mark and zoom to check its position. The blue band ends at the 10 m contour. Changing scale keeps the same 500 m square near the piers centred. The triangle view crops to open water.
+
+Drag A or B, or focus a pin and use the arrow keys. Transfer the unchanged divider span to the right edge. The chart uses 136 drawing units per minute of latitude. Check that the two displayed readings subtract to the displayed distance, including at the drag limits.
+
+The pressure lesson uses the same relief as the wind map. Its [isobars](https://weather.metoffice.gov.uk/maps-and-charts/surface-pressure) join equal pressures. Wind and contours share a coordinate system. Check the [Northern Hemisphere flow](https://www.weather.gov/lmk/basic-fronts) in both directions and pause the trails to inspect the arrows. The independent barometer uses sample hourly readings and shows a three-hour change once three hours have elapsed, following the [DHMZ observation format](https://meteo.hr/podaci.php?param=europa_n&section=podaci_vrijeme). Exam mode hides wind, controls and interpretations.
+
+Thirty-seven components, including the plotting triangles on their flat chart, can render a scene with Three.js, a JavaScript library for building and drawing 3D models. It uses WebGL 2, the browser interface for drawing with the graphics processor. If the browser cannot provide it, the lesson still works with a diagram or text.
 
 | Part | What the app does automatically | What you set up |
 | --- | --- | --- |

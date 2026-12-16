@@ -75,7 +75,6 @@ export function mount(
 			"boat-types",
 			"overtaking-zone",
 			"fire-wind",
-			"pressure-systems",
 			"battery-wiring",
 			"coast-distance",
 			"ship-lights-viewer",
