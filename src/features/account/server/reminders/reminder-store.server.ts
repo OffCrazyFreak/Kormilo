@@ -1,4 +1,5 @@
-import { and, desc, eq, notInArray, sql } from "drizzle-orm";
+import { createHash } from "node:crypto";
+import { and, desc, eq, exists, notInArray, sql } from "drizzle-orm";
 import { pushSubscription, studyReminder, user } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import {
@@ -176,4 +177,46 @@ export async function saveReminder(
 			? subscriptionStatements(db, userId, input.subscription)
 			: []),
 	]);
+}
+
+// Only replace an address the current account still owns. Never transfer another browser or reactivate reminders here.
+export async function renewSubscription(
+	db: AppDatabase,
+	userId: string,
+	previous: string,
+	subscription: NonNullable<SaveReminderInput["subscription"]>,
+) {
+	const addresses = await readEndpoints(db, userId);
+	const oldAddress = addresses.find(
+		(endpoint) =>
+			createHash("sha256").update(endpoint).digest("hex") === previous,
+	);
+	if (!oldAddress) return false;
+
+	const updated = await db
+		.update(pushSubscription)
+		.set({
+			endpoint: subscription.endpoint,
+			...subscription.keys,
+			createdAt: new Date(),
+		})
+		.where(
+			and(
+				eq(pushSubscription.endpoint, oldAddress),
+				eq(pushSubscription.userId, userId),
+				exists(
+					db
+						.select({ id: studyReminder.userId })
+						.from(studyReminder)
+						.where(
+							and(
+								eq(studyReminder.userId, userId),
+								eq(studyReminder.enabled, true),
+							),
+						),
+				),
+			),
+		)
+		.returning({ id: pushSubscription.userId });
+	return updated.length > 0;
 }

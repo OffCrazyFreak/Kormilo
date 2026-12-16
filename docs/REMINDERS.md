@@ -41,3 +41,11 @@ The notification text comes from `account.reminders.push` in each language's mes
 ## Setup
 
 Create the keys once with `pnpm dlx web-push generate-vapid-keys` and set both in Netlify (private key as a secret) and in `.env.local`. The push subject is the fixed HTTPS site origin (`SITE_ORIGIN`), so no email address goes into the keys. Never rotate the keys without telling learners: a new key invalidates every subscription, and they must switch the reminder on again.
+
+## Browser renewal
+
+A tap waits up to eight seconds for an active worker after checking the registration. A matching subscription is reused. Only a confirmed site key change triggers replacement. A denied permission or rejected browser request returns through the existing feedback flow. The server verifies the public point and authentication secret before saving and treats malformed stored keys as unusable.
+
+After enabling or confirming a registered browser, the app remembers a SHA-256 hash of the address in local storage. A signed-in visit or return to the foreground checks for a rotated address without requesting permission. The server updates only the matching signed-in account’s existing address while reminders remain enabled. It keeps the delivery date. An address already owned by another browser cannot be overwritten by renewal. Unsubscribing clears the hash. With no saved hash, no current subscription or no matching server address, use the existing enable button.
+
+The decision and reproductions are in [#232 (reliable study reminders)](https://github.com/OffCrazyFreak/Kormilo/issues/232). See [worker readiness](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerContainer/ready), [browser renewal support](https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerGlobalScope/pushsubscriptionchange_event) and [Web Push retention](https://www.rfc-editor.org/rfc/rfc8030.html#section-5.2).

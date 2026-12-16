@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import AppLayout from "@/components/custom/app-shell/app-layout";
 import AppNotFoundPage from "@/components/custom/app-shell/app-not-found-page";
 import ProgressSync from "@/features/account/components/progress-sync";
+import usePushRenewal from "@/features/account/hooks/use-push-renewal";
 import BadgeAwarder from "@/features/progress/components/badge-awarder";
 import { CourseProvider } from "@/lib/content/course-context";
 import { loadCourse, loadedCourse } from "@/lib/content/load-course";
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/_app")({
 
 function AppRoute() {
 	const { getLocale } = Route.useRouteContext();
+	usePushRenewal();
 
 	return (
 		<CourseProvider course={loadedCourse(getLocale())}>
