@@ -1,0 +1,27 @@
+{
+	"backToTop": "Nazaj na vrh",
+	"backHome": "Nazaj na začetno stran",
+	"errorPage": {
+		"eyebrow": "Napaka",
+		"title": "Nekaj je šlo narobe",
+		"description": "Poskusi znova, če se ponovi, se vrni na začetno stran.",
+		"retry": "Poskusi znova"
+	},
+	"notFoundTitle": "Strani ni mogoče najti",
+	"footer": {
+		"legalNav": "Pravne strani",
+		"privacy": "Pravilnik o zasebnosti",
+		"terms": "Pogoji uporabe",
+		"siteNav": "Strani",
+		"samples": "Primeri vprašanj"
+	},
+	"header": {
+		"nav": {
+			"lessons": "Lekcije",
+			"practice": "Vadba",
+			"exam": "Izpit"
+		},
+		"openMenu": "Odpri meni",
+		"mobileNav": "Mobilna navigacija"
+	}
+}

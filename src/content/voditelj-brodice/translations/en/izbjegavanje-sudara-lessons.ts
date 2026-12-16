@@ -448,7 +448,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"The exam teaches that **a vessel leaving a harbour has priority** over one entering. This rule is in the Pravilnik o sigurnosti pomorske plovidbe (Ordinance on the Safety of Maritime Navigation; NN 52/25, Art. 46, para. 2): vessels entering a harbour must not impede those leaving. COLREG does not have it. The exception is size: a vessel up to **20 m** long, in the harbour and within a semicircle of **1 NM** from the entrance, must keep clear of a larger vessel (Art. 46, para. 1), so your boat leaving the harbour still lets a large ferry that is entering go first. The vessel with priority may warn with at least five short, rapid blasts.",
+					"The exam teaches that **a vessel leaving a harbour has priority** over one entering. This rule is in the Pravilnik o sigurnosti pomorske plovidbe (Ordinance on the Safety of Maritime Navigation; NN 52/25, Art. 46, para. 2): vessels entering a harbour must not impede those leaving. COLREG does not have it. The exception is size: a vessel up to **20 m** long, in the harbour and within a semicircle of **1 NM** from the entrance, must keep clear of a larger vessel (Art. 46, para. 1), so your boat leaving the harbour still lets a large ferry that is entering go first. If the vessel with priority believes another vessel is failing to follow these rules, it must warn that vessel with at least five short, rapid blasts.",
 			},
 			{
 				type: "visual",

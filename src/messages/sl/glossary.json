@@ -1,0 +1,13 @@
+{
+	"title": "Slovar pojmov",
+	"intro": "{count, plural, one {# pojem} two {# pojma} few {# pojmi} other {# pojmov}} iz gradiva za izpit, na kratko razloženi, s povezavo na lekcijo.",
+	"filter": "Poišči pojem",
+	"letters": "Črke",
+	"found": "{count, plural, one {# pojem} two {# pojma} few {# pojmi} other {# pojmov}}",
+	"empty": "Pojma „{query}“ ni. Poskusi s krajšo ali drugo besedo.",
+	"lessonLabel": "Lekcija: {lesson}",
+	"card": {
+		"summary": "Vsi pojmi iz gradiva, na kratko razloženi.",
+		"count": "{count, plural, one {# pojem} two {# pojma} few {# pojmi} other {# pojmov}}"
+	}
+}

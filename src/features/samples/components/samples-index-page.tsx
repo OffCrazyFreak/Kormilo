@@ -3,6 +3,7 @@ import { ChevronRight } from "lucide-react";
 import { useTranslations } from "use-intl";
 import AreaIcon from "@/components/custom/content/area-icon";
 import SamplePracticeCta from "@/features/samples/components/sample-practice-cta";
+import SampleTabs from "@/features/samples/components/sample-tabs";
 import useAreas from "@/lib/content/use-areas";
 
 export default function SamplesIndexPage() {
@@ -21,6 +22,8 @@ export default function SamplesIndexPage() {
 				<p className="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-ink/80">
 					{t("intro")}
 				</p>
+
+				<SampleTabs />
 
 				<ul className="mt-8 grid gap-3 sm:grid-cols-2">
 					{areas.map((area) => (

@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { build } from "vite";
 
 export const ROOT = resolve("src/content/voditelj-brodice");
-export const LOCALES = ["en", "de", "it"];
+export const LOCALES = ["en", "de", "it", "sl", "hu"];
 
 export async function loadModules() {
 	const dir = mkdtempSync(join(tmpdir(), "content-i18n-"));

@@ -1,0 +1,46 @@
+{
+	"systemGroup": "Tlačni sistem",
+	"systems": {
+		"anticiklona": {
+			"letter": "H",
+			"option": "Anticiklona (H)",
+			"title": "Anticiklona: visok tlak",
+			"summary": "Kroži v smeri urnega kazalca (severna polobla). Vreme: večinoma lepo vreme.",
+			"flow": "Zrak gre iz visokega tlaka navzven, zato puščice izhajajo iz središča."
+		},
+		"ciklona": {
+			"letter": "L",
+			"option": "Ciklona (L)",
+			"title": "Ciklona: nizek tlak",
+			"summary": "Kroži v nasprotni smeri urnega kazalca (severna polobla). Vreme: oblaki, dež, veter.",
+			"flow": "Zrak gre proti nizkemu tlaku, zato se puščice vijejo proti središču."
+		}
+	},
+	"map": {
+		"hiddenLabel": "Tlačna karta severne poloble: središče {letter} s krožnimi izobarami",
+		"label": "Tlačna karta severne poloble: {system, select, anticiklona {anticiklona (H), puščice vetra krožijo v smeri urnega kazalca in gredo od središča} other {ciklona (L), puščice vetra krožijo v nasprotni smeri urnega kazalca in gredo proti središču}}",
+		"north": "S",
+		"hemisphere": "severna polobla"
+	},
+	"trendGroup": "Gibanje tlaka",
+	"trends": {
+		"raste": {
+			"label": "Tlak narašča",
+			"text": "Približuje se anticiklona: večinoma lepo vreme."
+		},
+		"pada": {
+			"label": "Tlak pada",
+			"text": "Približuje se ciklona: oblaki, dež, veter."
+		},
+		"nagli": {
+			"label": "Hiter padec",
+			"text": "Poslabšanje in močan veter. Hitreje ko pada, bližje in močnejše je."
+		}
+	},
+	"trendNote": "Risba je okvirna, brez natančnih vrednosti. Spremljaj, kako se tlak spreminja, ne kolikšen je: barometer beleži vsakih nekaj ur.",
+	"chart": {
+		"label": "Krivulja zračnega tlaka skozi nekaj ur, odčitki barometra: {trend, select, raste {tlak postopoma narašča} pada {tlak postopoma pada} other {tlak je najprej skoraj raven, nato hitro pade}}",
+		"pressure": "tlak",
+		"hours": "ure"
+	}
+}

@@ -1,0 +1,47 @@
+{
+	"reminders": {
+		"switchLabel": "Dnevni opomnik",
+		"timeLabel": "Čas opomnika",
+		"hoursLabel": "Ure",
+		"minutesLabel": "Minute",
+		"timeZone": "Čas velja v tvojem časovnem pasu: {zone}.",
+		"on": "Opomnik prispe vsak dan ob {time}.",
+		"unsupported": "Ta brskalnik ne podpira obvestil.",
+		"needsInstall": "Na iPhonu in iPadu obvestila prispejo samo v aplikaciji, dodani na začetni zaslon. <link>Kako se doda, poglej v Nastavitvah.</link>",
+		"denied": "Obvestila so za to stran blokirana. Vklopi jih v nastavitvah brskalnika in poskusi znova.",
+		"unavailable": "Opomniki trenutno niso na voljo.",
+		"passed": "Izpit je označen kot opravljen, zato opomniki ne prihajajo več. Čestitamo!",
+		"enabled": "Opomnik je vklopljen.",
+		"disabled": "Opomnik je izklopljen.",
+		"timeSaved": "Čas opomnika je shranjen.",
+		"failed": "Shranjevanje ni uspelo. Preveri povezavo in poskusi znova.",
+		"loadFailed": "Opomnika trenutno ni mogoče naložiti. Preveri povezavo in osveži stran.",
+		"notHere": "Opomnik je vklopljen na računu, ne pa v tem brskalniku, zato tukaj nič ne prispe.",
+		"enableHere": "Vklopi še tukaj",
+		"push": {
+			"title": "Čas je za učenje",
+			"body": "Nekaj vprašanj danes te približa izpitu. Odpri Kormilo."
+		}
+	},
+	"deletion": {
+		"title": "Brisanje računa",
+		"description": "Brisanje odstrani povezavo z Googlom in tvoje osebne podatke. Kaj točno izbrišemo, piše v <link>pravilniku o zasebnosti</link>."
+	},
+	"deleteDialog": {
+		"trigger": "Izbriši",
+		"title": "Izbrisati račun?",
+		"whatGoes": "Izbrišemo povezavo z Googlom (ID računa in ključe za prijavo), vse tvoje prijave na drugih napravah, kategorijo in datum izpita. Ime, e-pošto in sliko zamenjamo z anonimnimi podatki. Tega ni mogoče razveljaviti.",
+		"whatStays": "Odgovori, lekcije in izpiti ostanejo v bazi brez povezave s tabo, kot statistika o tem, katera vprašanja so težka.",
+		"clearBrowser": "Izbriši tudi napredek v tem brskalniku",
+		"failed": "Brisanje ni uspelo. Preveri povezavo in poskusi znova.",
+		"cancel": "Prekliči",
+		"confirm": "Izbriši račun",
+		"pending": "Brišemo račun",
+		"deleted": "Račun je izbrisan."
+	},
+	"sync": {
+		"firstMerge": "Na tvoj račun smo prenesli {count, plural, one {{count} odgovor} two {{count} odgovora} few {{count} odgovore} other {{count} odgovorov}}.",
+		"failing": "Napredek trenutno ne prihaja na račun",
+		"failingDescription": "Shranjen je v tem brskalniku in ga pošljemo takoj, ko povezava spet deluje."
+	}
+}

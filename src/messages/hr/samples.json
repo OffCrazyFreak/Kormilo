@@ -1,4 +1,12 @@
 {
+	"tabs": {
+		"label": "Materijali za učenje",
+		"questions": "Pitanja",
+		"visuals": "Vizualizacije"
+	},
+	"visuals": {
+		"intro": "Otvori interaktivne prikaze iz lekcija, grupirane po područjima ispita."
+	},
 	"index": {
 		"eyebrow": "PRIMJERI PITANJA",
 		"title": "Primjeri pitanja za ispit za voditelja brodice",

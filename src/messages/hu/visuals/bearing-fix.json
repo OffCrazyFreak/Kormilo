@@ -1,0 +1,31 @@
+{
+	"fix": {
+		"figureLabel": "Térkép egy partvonallal, egy világítótoronnyal és egy templomtoronnyal, valamint a tengeren keresztezett pelésvonalakkal",
+		"lighthouse": "világítótorony",
+		"church": "templom",
+		"youAreHere": "itt vagy",
+		"stepCounter": "{current}. LÉPÉS / {total}",
+		"steps": {
+			"marks": "A térképen egy világítótorony és egy templomtorony látszik, és a hajóról mindkettőt látod.",
+			"lighthouse": "Ugyanabban a pillanatban lemérted a világítótorony pelését (azimut): 040°. Vonalat húzol a világítótoronytól a tenger felé, az ellenkező irányba (220°). Valahol ezen a vonalon vagy.",
+			"church": "A templomtornyot is lemérted: 310°. A vonalat a toronytól a tenger felé húzod, a 130° irányába. Ezen a vonalon is rajta vagy.",
+			"cross": "Mindkét vonalon csak ott vagy, ahol keresztezik egymást. Ott vagy."
+		},
+		"back": "Vissza",
+		"next": "Tovább",
+		"repeat": "Ismétlés",
+		"note": "Az iránytű-pelést előbb javítsd deviációval (devijacija) és mágneses elhajlással (varijacija), és csak utána rajzolj. A legjobb, ha a vonalak közel derékszögben metszik egymást, mint itt."
+	},
+	"rule": {
+		"figureLabel": "Egy hajó egyenes irányban halad el egy világítótorony mellett. Az orrszög most {angle}°.",
+		"course": "irány",
+		"distance": "{distance} NM",
+		"moveBoat": "Mozgasd a hajót",
+		"ahead": "A világítótorony még az orr előtt van. Haladj ugyanazon az irányon és sebességgel, amíg az orrszög (pramčani kut) 45° nem lesz.",
+		"at45": "{time}-kor a világítótorony 45°-ra van az orrtól. Jegyezd fel az időt.",
+		"sailOn": "Haladj tovább, amíg a világítótorony pontosan oldalt (90°) nem lesz.",
+		"abeam": "{time}-kor pontosan oldalt van (90°). A sebességed: {knots, plural, one {# csomó} other {# csomó}}.",
+		"arithmetic": "{minutes, plural, one {# perc} other {# perc}} alatt, ami {example, select, lesson {egy harmad óra} other {fél óra}}, {knots} x {fraction} = {distance} NM-et teszel meg. Ennyire van tőled a világítótorony, amikor oldalt van: <b>{distance} NM</b>.",
+		"footnote": "Az orrszöget az orrtól méred, nem északtól. A szabály akkor érvényes, ha az irány és a sebesség nem változik, és nincs áramlás. Az irányvonalon lévő jelek tengeri mérföldek."
+	}
+}

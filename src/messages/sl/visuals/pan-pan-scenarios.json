@@ -1,0 +1,73 @@
+{
+	"question": "Kateri signal pošlješ?",
+	"progress": "Scenarij {number} od {total}",
+	"score": "Pravilno: {right} od {total}",
+	"next": "Naslednji scenarij",
+	"finished": "Končano: pravilno {right} od {total}.",
+	"restart": "Začni znova",
+	"feedback": {
+		"correct": "Pravilno.",
+		"incorrect": "Ne. Pravilno je: {answer}.",
+		"opening": "Klic se začne: \"{opening}\" {channel}"
+	},
+	"meanings": {
+		"mayday": "Nevarnost: neposredna smrtna nevarnost",
+		"pan-pan": "Nujnost: resna težava, vendar brez neposredne nevarnosti za življenje",
+		"securite": "Varnost: opozorilo drugim"
+	},
+	"channels": {
+		"mayday": "Kanal 16, polna moč (25 W), vsem postajam.",
+		"pan-pan": "Kanal 16, nato delovni kanal, ko se kdo oglasi.",
+		"securite": "Napoved na kanalu 16, obvestilo na delovnem kanalu."
+	},
+	"scenarios": {
+		"fire": {
+			"text": "Požar se širi po čolnu in se pripravljaš, da ga zapustiš.",
+			"reason": "Požar, ki se širi, in zapustitev plovila sta neposredna smrtna nevarnost."
+		},
+		"flooding": {
+			"text": "Morje prodira v čoln.",
+			"reason": "Vdor morja ogroža plovilo in ljudi, to je neposredna nevarnost."
+		},
+		"man-overboard": {
+			"text": "Oseba je padla v morje.",
+			"reason": "Oseba v morju je v neposredni smrtni nevarnosti, zato je to MAYDAY."
+		},
+		"rudder": {
+			"text": "Krmilo se ti je odlomilo, vendar je čoln stabilen in nihče ni poškodovan.",
+			"reason": "Izguba krmila je resna težava, pri kateri potrebuješ pomoč, vendar ljudje niso v neposredni smrtni nevarnosti."
+		},
+		"propeller": {
+			"text": "Vijak se ti je odlomil, vendar je čoln stabilen in nihče ni poškodovan.",
+			"reason": "Izguba vijaka je resna težava, vendar nihče ni v neposredni smrtni nevarnosti."
+		},
+		"engine": {
+			"text": "Motor se ti je pokvaril, čoln pa je zasidran na varnem.",
+			"reason": "Okvara motorja na varnem je resna težava, vendar ni neposredne nevarnosti za življenje."
+		},
+		"minor-fire": {
+			"text": "Na čolnu je manjši požar.",
+			"reason": "Manjši požar je nujnost. Požar, ki se širi ali ga ne moreš pogasiti, bi bil MAYDAY."
+		},
+		"medico": {
+			"text": "Član posadke ima hudo bolečino v prsih in oteženo dihanje. Pri zavesti je, ti pa potrebuješ zdravniški nasvet.",
+			"reason": "Huda bolezen je nujnost. Poleg PAN PAN dodaš MEDICO in opišeš osebo in stanje."
+		},
+		"log": {
+			"text": "Vidiš plavajočo hlodovino v plovni poti.",
+			"reason": "Hlodovina je nevarnost za druge, vendar nihče ni v stiski. To je opozorilo."
+		},
+		"buoy": {
+			"text": "Vidiš odtrgano bojo, ki plava v plovni poti.",
+			"reason": "Predmet, ki plava, je nevarnost za druge, vendar nihče ni v stiski. To je opozorilo za varnost plovbe."
+		},
+		"loose-boat": {
+			"text": "Vidiš odvezan čoln v kanalu.",
+			"reason": "Odvezan čoln je nevarnost za druge, zato je to opozorilo."
+		},
+		"storm": {
+			"text": "Prihaja neurje, močnejše od napovedi.",
+			"reason": "Neurje, močnejše od napovedi, je opozorilo drugim."
+		}
+	}
+}

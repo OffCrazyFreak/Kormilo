@@ -1,0 +1,27 @@
+{
+	"explainer": {
+		"title": "Hogyan számoljuk ezt?",
+		"text": "Minden tantárgynál megnézzük az utolsó 20 első válaszodat a gyakorlásból és a próbavizsgákból (a leckékben lévő kérdések nem számítanak), és azt, hogy hány kérdést láttál már. A minősítés akkor Felkészült, ha legalább 85% a helyes válaszok aránya, és a kérdések 80%-át láttad. A vizsgát tantárgyanként teszik le, ezért az összesített becslés a leggyengébbet követi, és csak akkor lesz Felkészült, ha minden tantárgyat mértünk, tantárgyanként legalább {min} válasszal."
+	},
+	"label": {
+		"premalo-podataka": "Túl kevés adat",
+		"za-pocetak": "Még az elején",
+		"na-dobrom-putu": "Jó úton",
+		"spreman": "Felkészült"
+	},
+	"accuracy": "{percent}%",
+	"target": "A Felkészült szint célja",
+	"weakest": "Leggyengébb.",
+	"startHere": "Itt kezdd.",
+	"seen": "Látott kérdések: {seen} / {total} · {percent}%",
+	"needMore": "A Felkészült szinthez még {count, plural, one {# különböző kérdésre} other {# különböző kérdésre}} kell válaszolnod.",
+	"verdict": {
+		"ready": "Minden tantárgyból Felkészült vagy.",
+		"gaps": "{count, plural, one {# tantárgy} other {# tantárgy}} van hátra a Felkészült szintig. Leggyengébb: {subject}.",
+		"startHere": "Ebből a tantárgyból még nincs elég válaszunk: {subject}. Kezdd ezzel.",
+		"single": "A Felkészült szinthez legalább {accuracy}% helyes válasz és a kérdések {coverage}%-ának látása kell.",
+		"measuring": "Válaszolj még néhány kérdésre, és megmutatjuk a felkészültségedet tantárgyanként."
+	},
+	"practiseCue": "Gyakorolj 10 kérdést ebből a tantárgyból:",
+	"answersOf": "{answered} / {min} válasz"
+}

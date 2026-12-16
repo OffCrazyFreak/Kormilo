@@ -1,0 +1,38 @@
+{
+	"roseLabel": "Kompasna roža, kurz {course}",
+	"scaleNote": "Koti napak so na risbi trikrat povečani, da se vidijo.",
+	"sliders": {
+		"trueCourse": "Pravi kurz (Kp)",
+		"course": "Kurz",
+		"variation": "Variacija",
+		"deviation": "Deviacija",
+		"drift": "Zanašanje (veter ali tok)",
+		"noDrift": "ni",
+		"driftValue": "{side, select, right {v desno} other {v levo}} {degrees}°"
+	},
+	"formulas": {
+		"magnetic": "Km (magnetni) = Kp (pravi) - var",
+		"compass": "Kk (kompasni) = Km (magnetni) - dev"
+	},
+	"conversionNote": "S karte na kompas odštevaš, s kompasa na karto prištevaš. Vzhodno (E) je plus, zahodno (W) minus. Na roži: modra črta je magnetni sever, rdeča kompasni sever.",
+	"driftNote": "Prekinjena črta je dejanska pot čez dno: <mono>{course}</mono>. Da ostaneš na črti s karte, drži premec {degrees}° na drugo stran.",
+	"reading": {
+		"course": "Kurz",
+		"direction": "Smer",
+		"directionValue": "{name} ({code})",
+		"quadrant": "Kvadrant",
+		"reciprocal": "Povratni kurz",
+		"inQuadrant": "kvadrant {quadrant}",
+		"onBorder": "meja kvadrantov {first} in {second}"
+	},
+	"points": {
+		"N": "sever",
+		"NE": "severovzhod",
+		"E": "vzhod",
+		"SE": "jugovzhod",
+		"S": "jug",
+		"SW": "jugozahod",
+		"W": "zahod",
+		"NW": "severozahod"
+	}
+}

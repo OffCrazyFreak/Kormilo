@@ -1,0 +1,16 @@
+{
+	"hiddenLabel": "Od zgoraj: obala na vrhu, pod njo v morju tri črte razdalje od obale in čoln",
+	"sceneLabel": "Od zgoraj: plovilo dolžine {length} m se drži najmanj {distance} m od obale, do {zone} m od obale pluje največ {limit} vozlov, drsi pa samo dlje od {zone} m",
+	"heading": "Plovilo {size, select, long {30 m in daljše} medium {15 m in daljše, a krajše od 30 m} other {krajše od 15 m}}: najmanj {distance} m od obale",
+	"speedRule": "Do {zone} m od obale največ {limit} vozlov, če ni drugače predpisano (čl. 50. odst. 1).",
+	"planingRule": "Drsenje samo dlje od {zone} m, kjer ni prepovedano.",
+	"exceptionRule": "Bližje smeš samo zaradi vplutja v pristanišče ali izplutja iz njega, sidranja ali privezovanja ali če to zahteva oblika plovne poti, z dovolj majhno hitrostjo, da lahko hitro zaviješ ali ustaviš.",
+	"footnote": "Vse se meri od obale. Ograja kopališča, sidranje in privez imajo druge mere, glej tabelo in besedilo lekcije. Čoln na risbi ni v merilu. Vir: Pravilnik o sigurnosti pomorske plovidbe (NN 52/25, sprememba NN 40/26).",
+	"lengthSlider": "Dolžina plovila",
+	"scene": {
+		"minDistance": "najmanj {distance} m od obale",
+		"speedZone": "do {zone} m: največ {limit} vozlov",
+		"planingZone": "drsenje samo dlje od {zone} m",
+		"shore": "obala"
+	}
+}

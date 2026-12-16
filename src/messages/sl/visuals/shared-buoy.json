@@ -1,0 +1,92 @@
+{
+	"scene": {
+		"hiddenLabel": "Oznaka, ki jo je treba prepoznati",
+		"label": "{name}: {color}, vršni znak {topmark}"
+	},
+	"marks": {
+		"port": {
+			"name": "Leva lateralna oznaka",
+			"color": "rdeča",
+			"topmark": "rdeči valj",
+			"meaning": "Levi rob plovne poti, ko vplutavaš v pristanišče.",
+			"pass": "Pri vplutju jo pusti na svoji levi strani."
+		},
+		"starboard": {
+			"name": "Desna lateralna oznaka",
+			"color": "zelena",
+			"topmark": "zeleni stožec s konico navzgor",
+			"meaning": "Desni rob plovne poti, ko vplutavaš v pristanišče.",
+			"pass": "Pri vplutju jo pusti na svoji desni strani."
+		},
+		"preferred-channel-starboard": {
+			"name": "Razcep: glavni kanal desno",
+			"color": "rdeča s širokim zelenim pasom",
+			"topmark": "rdeči valj",
+			"meaning": "Mesto, kjer se kanal deli. Glavna plovna pot se nadaljuje desno.",
+			"pass": "Za glavni kanal jo pusti na levi, kot rdečo oznako."
+		},
+		"preferred-channel-port": {
+			"name": "Razcep: glavni kanal levo",
+			"color": "zelena s širokim rdečim pasom",
+			"topmark": "zeleni stožec s konico navzgor",
+			"meaning": "Mesto, kjer se kanal deli. Glavna plovna pot se nadaljuje levo.",
+			"pass": "Za glavni kanal jo pusti na desni, kot zeleno oznako."
+		},
+		"north": {
+			"name": "Severna kardinalna (N)",
+			"color": "črna zgoraj, rumena spodaj",
+			"topmark": "dva črna stožca, oba s konico navzgor",
+			"meaning": "Varna voda je severno od oznake.",
+			"pass": "Pojdi mimo severno od nje."
+		},
+		"east": {
+			"name": "Vzhodna kardinalna (E)",
+			"color": "črna s širokim rumenim pasom",
+			"topmark": "dva črna stožca, spojena z osnovama",
+			"meaning": "Varna voda je vzhodno od oznake.",
+			"pass": "Pojdi mimo vzhodno od nje."
+		},
+		"south": {
+			"name": "Južna kardinalna (S)",
+			"color": "rumena zgoraj, črna spodaj",
+			"topmark": "dva črna stožca, oba s konico navzdol",
+			"meaning": "Varna voda je južno od oznake.",
+			"pass": "Pojdi mimo južno od nje."
+		},
+		"west": {
+			"name": "Zahodna kardinalna (W)",
+			"color": "rumena s širokim črnim pasom",
+			"topmark": "dva črna stožca, spojena s konicama",
+			"meaning": "Varna voda je zahodno od oznake.",
+			"pass": "Pojdi mimo zahodno od nje."
+		},
+		"isolated-danger": {
+			"name": "Osamljena nevarnost",
+			"color": "črna z enim ali več rdečimi pasovi",
+			"topmark": "dve črni krogli ena nad drugo",
+			"meaning": "Majhna nevarnost (npr. čer), okoli katere je plovna voda.",
+			"pass": "Mimo lahko greš z vseh strani, vendar na varni razdalji."
+		},
+		"safe-water": {
+			"name": "Varne vode",
+			"color": "navpične rdeče in bele proge",
+			"topmark": "ena rdeča krogla",
+			"meaning": "Okoli oznake je plovna voda, pogosto sredina kanala ali dostop do pristanišča.",
+			"pass": "Voda je varna z vseh strani."
+		},
+		"special": {
+			"name": "Posebna oznaka",
+			"color": "rumena",
+			"topmark": "rumen križ v obliki črke X",
+			"meaning": "Območje posebnega namena: kabel, gojišče, vojaško območje, meja kopališča.",
+			"pass": "Ni za vodenje plovbe. Označuje območje posebnega namena."
+		},
+		"new-danger": {
+			"name": "Nova nevarnost",
+			"color": "navpične modre in rumene proge",
+			"topmark": "rumen pokončen križ",
+			"meaning": "Nevarnost, ki še ni na kartah, npr. razbitina.",
+			"pass": "Obpluj jo široko, dokler je ne zamenjajo stalne oznake."
+		}
+	}
+}

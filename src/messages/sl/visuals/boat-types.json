@@ -1,0 +1,39 @@
+{
+	"boats": {
+		"pasara": {
+			"name": "Pasara",
+			"hint": "Naravnost odrezana krma (zrcalo) in koničast premec. Pogost čoln za izlete.",
+			"feel": "Široka krma, oster premec."
+		},
+		"gajeta": {
+			"name": "Gajeta",
+			"hint": "Koničast premec in koničasta krma. Široka in stabilna, ribiška.",
+			"feel": "Najširša, oba konca koničasta."
+		},
+		"guc": {
+			"name": "Guc",
+			"hint": "Podoben gajeti, vendar ožji.",
+			"feel": "Ožji od gajete, oba konca koničasta."
+		},
+		"leut": {
+			"name": "Leut",
+			"hint": "Koničast premec in krma, na premcu pa je izstopajoč kljun (rilec).",
+			"feel": "Kot gajeta, vendar s kljunom spredaj."
+		},
+		"batana": {
+			"name": "Batana",
+			"hint": "Ravno dno in ravna krma. Majhen ribiški čoln.",
+			"feel": "Ozka, ravno dno, nizko ob vodi."
+		}
+	},
+	"typeLabel": "Vrsta čolna",
+	"hiddenLabel": "Čoln s strani in od zgoraj, premec desno",
+	"drawingLabel": "{name} s strani in od zgoraj, premec desno",
+	"footnote": "Risbe so okvirne, da vidiš obliko trupa, ne natančnih mer.",
+	"drawing": {
+		"side": "S strani",
+		"top": "Od zgoraj",
+		"stern": "krma",
+		"bow": "premec"
+	}
+}

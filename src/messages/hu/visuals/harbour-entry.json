@@ -1,0 +1,44 @@
+{
+	"pickerLabel": "Példa",
+	"play": "Lejátszás",
+	"replay": "Újrajátszás",
+	"legend": "A szaggatott vonal a haladási pálya. Narancssárga kör: a kitérésre kötelezett hajó.",
+	"rules": {
+		"title": "Mit ellenőrizz",
+		"size": "20 m-ig terjedő hajó vagy, és nagyobb hajó is érintett? Te térsz ki, akkor is, ha kifelé tartasz (46. cikk, 1. bekezdés).",
+		"direction": "A kikötőbe befutó hajó nem akadályozhatja a kifutót (46. cikk, 2. bekezdés).",
+		"source": "Mindkét szabály a Pravilnik o sigurnosti pomorske plovidbe (a tengeri hajózás biztonságáról szóló rendelet) része, nem a COLREG-é."
+	},
+	"scene": {
+		"hiddenLabel": "Kikötőbejárat 1 NM-es félkörrel és két hajóval a bejárat közelében.",
+		"label": "Kikötőbejárat 1 NM-es félkörrel. {title}. {explanation} A szabály a horvát előírásokból való, nem a COLREG-ből.",
+		"source": "Horvát előírás (NN 52/25, 46. cikk), nem COLREG",
+		"harbour": "kikötő",
+		"entrance": "bejárat",
+		"radius": "1 NM"
+	},
+	"roles": {
+		"giveWay": "kitér",
+		"standOn": "tartja az irányát"
+	},
+	"vessels": {
+		"boat": "8 m-es kishajó",
+		"ship": "Nagyobb hajó",
+		"boatA": "8 m-es A kishajó",
+		"boatB": "8 m-es B kishajó"
+	},
+	"scenarios": {
+		"larger-vessel": {
+			"button": "Nagyobb hajó",
+			"title": "Legfeljebb 20 m-es kishajó és egy nagyobb hajó",
+			"explanation": "A 8 m-es kishajód kifut a kikötőből, miközben egy nagy komp befut. A bejárat közelében kitérsz a nagyobb hajó elől, akkor is, ha te kifelé tartasz. Ugyanez érvényes, ha te futsz be, ő pedig kifut.",
+			"rule": "46. cikk, 1. bekezdés: 20 m-ig a kikötőben és a bejárattól számított 1 NM-es félkörön belül kitérsz a nagyobb hajó elől."
+		},
+		"both-small": {
+			"button": "Két kishajó",
+			"title": "Két 8 m-es kishajó",
+			"explanation": "Egyik sem nagyobb, ezért a méretszabály nem érvényes. A kifutó hajó tartja az irányát, a befutó pedig nem akadályozhatja: félreáll és vár.",
+			"rule": "46. cikk, 2. bekezdés: a befutó hajók nem akadályozhatják a kifutókat."
+		}
+	}
+}

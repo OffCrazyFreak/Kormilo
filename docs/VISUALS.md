@@ -1,5 +1,7 @@
 # Interactive visuals
 
+The Vizualizacije tab on `/pitanja` lists the interactive lesson blocks by course area. Each row opens the visual with the captions and configurations used in the lessons. New lesson visuals appear there automatically.
+
 ## Adding a prop or a visual
 
 When you add a prop or a visual, add the prop combination to `src/features/visual-gallery/constants/gallery-variants.ts` too; nothing enforces it.

@@ -437,7 +437,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"Na ispitu se uči da **plovilo koje izlazi iz luke ima prednost** pred onim koje ulazi. To pravilo je u Pravilniku o sigurnosti pomorske plovidbe (NN 52/25, čl. 46. st. 2): plovila koja ulaze u luku ne smiju ometati ona koja izlaze. COLREG ga nema. Iznimka je veličina: plovilo duljine do **20 m** u luci i u polukrugu od **1 NM** od ulaza mora se skloniti većem plovilu (čl. 46. st. 1), pa tvoja brodica koja izlazi ipak propušta veliki trajekt koji ulazi. Plovilo s prednošću može upozoriti s najmanje pet kratkih brzih zvukova.",
+					"Na ispitu se uči da **plovilo koje izlazi iz luke ima prednost** pred onim koje ulazi. To pravilo je u Pravilniku o sigurnosti pomorske plovidbe (NN 52/25, čl. 46. st. 2): plovila koja ulaze u luku ne smiju ometati ona koja izlaze. COLREG ga nema. Iznimka je veličina: plovilo duljine do **20 m** u luci i u polukrugu od **1 NM** od ulaza mora se skloniti većem plovilu (čl. 46. st. 1), pa tvoja brodica koja izlazi ipak propušta veliki trajekt koji ulazi. Ako plovilo s prednošću smatra da drugo plovilo ne poštuje ta pravila, mora ga upozoriti s najmanje pet kratkih i brzih zvučnih signala.",
 			},
 			{
 				type: "visual",

@@ -1,0 +1,51 @@
+{
+	"drawingLabel": {
+		"rudder": "Čoln od zgoraj, premec zgoraj, vožnja {gear, select, naprijed {naprej} other {vzvratno}}, krmilo {rudder, select, lijevo {levo} other {desno}}",
+		"propeller": "Čoln od zgoraj, premec zgoraj, {propeller, select, desnokretni {desnosučni} other {levosučni}} vijak, vožnja {gear, select, naprijed {naprej} other {vzvratno}}"
+	},
+	"scene": {
+		"gears": {
+			"naprijed": "naprej",
+			"krmom": "vzvratno"
+		},
+		"stern": "krma",
+		"bow": "premec",
+		"port": "levo",
+		"starboard": "desno"
+	},
+	"inset": {
+		"title": "pogled s krme",
+		"portShort": "L",
+		"starboardShort": "D",
+		"turnsRight": "se vrti v desno",
+		"turnsLeft": "se vrti v levo"
+	},
+	"swing": {
+		"astern": "Pri vzvratni vožnji se vijak vrti obratno in krma se zanaša {stern, select, lijevo {v levo} other {v desno}}. Zato lažje privežeš z {stern, select, lijevo {levim} other {desnim}} bokom.",
+		"ahead": "Pri vožnji naprej je izboj šibek: krma se le malo zanaša {stern, select, lijevo {v levo} other {v desno}}, krmilo pa to zlahka popravi.",
+		"rudderAstern": "Pri vzvratni vožnji curek vijaka ne teče preko krmila, zato krmilo skoraj ne deluje.",
+		"rudderAhead": "Curek vijaka udarja v list krmila in zavija {rudder, select, lijevo {v levo} other {v desno}}. Krmo potiska {stern, select, lijevo {v levo} other {v desno}}, zato premec gre {rudder, select, lijevo {v levo} other {v desno}}."
+	},
+	"controls": {
+		"viewLabel": "Kaj gledaš",
+		"propellerLabel": "Vijak",
+		"gearLabel": "Vožnja",
+		"rudderLabel": "Krmilo",
+		"modes": {
+			"izboj": "Izboj krme",
+			"kormilo": "Krmilo"
+		},
+		"propellers": {
+			"desnokretni": "Desnosučni",
+			"lijevokretni": "Levosučni"
+		},
+		"gears": {
+			"naprijed": "Naprej",
+			"krmom": "Vzvratno"
+		},
+		"rudders": {
+			"lijevo": "Levo",
+			"desno": "Desno"
+		}
+	}
+}

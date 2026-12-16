@@ -1,0 +1,15 @@
+{
+	"hazardRock": "čer",
+	"play": "Zaženi",
+	"pause": "Ustavi",
+	"reset": "Vrni na začetek",
+	"quiz": {
+		"correct": "Pravilno.",
+		"incorrect": "Ne. Pravilno je: {answer}.",
+		"next": "Novo vprašanje"
+	},
+	"frame": {
+		"error": "Ta prikaz se ni naložil. Osveži stran ali nadaljuj z lekcijo.",
+		"loading": "Nalagam prikaz"
+	}
+}

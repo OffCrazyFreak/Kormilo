@@ -1,4 +1,12 @@
 {
+	"tabs": {
+		"label": "Lernmaterialien",
+		"questions": "Fragen",
+		"visuals": "Visualisierungen"
+	},
+	"visuals": {
+		"intro": "Entdecke interaktive Darstellungen aus den Lektionen nach Prüfungsthema."
+	},
 	"index": {
 		"eyebrow": "BEISPIELFRAGEN",
 		"title": "Beispielfragen für die Skipper-Prüfung",

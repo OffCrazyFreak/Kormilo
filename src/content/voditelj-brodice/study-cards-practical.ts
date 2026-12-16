@@ -86,7 +86,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Što napraviš kad se motor pregrijava?",
 		answer:
-			"Smanji gas na prazni hod, prati temperaturu i provjeri usis morske vode: je li ventil morske vode otvoren, a kod vanbrodskog ima li kontrolnog mlaza sa strane kućišta.\nAko voda ne izlazi (nema mlaza) ili temperatura i dalje raste, ugasi motor i potraži uzrok. Često je to istrošen impeler ili začepljen usis morske vode (vrećica, alge).\nMotor ne gasi dok mlaz vode izlazi, jer hlađenje još radi. Ako tlak ulja naglo padne, odmah ugasi motor.",
+			"Smanji gas na prazni hod, prati temperaturu i provjeri usis morske vode: je li ventil morske vode otvoren, a kod vanbrodskog ima li kontrolnog mlaza sa strane kućišta.\nAko voda ne izlazi (nema mlaza), temperatura i dalje raste ili se upozorenje na pregrijavanje ne gasi, ugasi motor i potraži uzrok. Često je to istrošen impeler ili začepljen usis morske vode (vrećica, alge).\nMotor se može pregrijavati i uz stalan kontrolni mlaz. Ako tlak ulja naglo padne, odmah ugasi motor.",
 		ref: "Vježba 8",
 		source: "qa-doc-question",
 	},

@@ -1,0 +1,32 @@
+{
+	"tabs": {
+		"label": "Gradivo za učenje",
+		"questions": "Vprašanja",
+		"visuals": "Vizualizacije"
+	},
+	"visuals": {
+		"intro": "Odpri interaktivne prikaze iz lekcij, razvrščene po področjih izpita."
+	},
+	"index": {
+		"eyebrow": "PRIMERI VPRAŠANJ",
+		"title": "Primeri vprašanj za izpit za voditelja čolna",
+		"intro": "Nekaj vprašanj iz vsakega področja izpita, s pravilnim odgovorom in razlago. Vsa vprašanja lahko brezplačno vadiš v aplikaciji.",
+		"breadcrumb": "Primeri vprašanj"
+	},
+	"area": {
+		"title": "{area}: primeri vprašanj",
+		"intro": "{shown, plural, one {# vprašanje} two {# vprašanji} few {# vprašanja} other {# vprašanj}} od skupno {total} s področja „{area}“. Pravilen odgovor je označen, pod vsakim vprašanjem pa je razlaga.",
+		"otherAreas": "Druga področja"
+	},
+	"question": {
+		"number": "Vprašanje {number}",
+		"multipleCorrect": "Pravilnih odgovorov je več.",
+		"explanation": "Razlaga:"
+	},
+	"cta": {
+		"title": "Vadi vseh {total} vprašanj",
+		"titleAll": "Vadi vsa vprašanja",
+		"body": "Brezplačno in brez registracije: vprašanja po področjih, poskusni izpit in ustni izpit.",
+		"button": "Začni vaditi"
+	}
+}

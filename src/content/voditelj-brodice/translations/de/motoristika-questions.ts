@@ -567,7 +567,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Den Filter des Ballasttanks", correct: false },
 		],
 		explanation:
-			"Beim Zweitaktmotor kann das Öl aus dem Gemisch die Zündkerze verölen, sodass sie keinen guten Funken liefert. Eine Einspritzdüse gehört zum Dieselmotor, nicht zum Benzinmotor.",
+			"Beim Zweitaktmotor kann das Öl aus dem Gemisch die Zündkerze verölen, sodass sie keinen guten Funken liefert. Auch Benzinmotoren können eine Kraftstoffeinspritzung haben.",
 		ruleRef: DODATAK_7,
 		difficulty: 2,
 		source: "original",

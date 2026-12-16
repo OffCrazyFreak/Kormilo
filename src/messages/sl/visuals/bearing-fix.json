@@ -1,0 +1,31 @@
+{
+	"fix": {
+		"figureLabel": "Karta z obalo, svetilnikom in zvonikom ter črtami azimuta, ki se sekajo na morju",
+		"lighthouse": "svetilnik",
+		"church": "zvonik",
+		"youAreHere": "tu si",
+		"stepCounter": "KORAK {current} OD {total}",
+		"steps": {
+			"marks": "Na karti sta svetilnik in zvonik, s čolna pa vidiš oba.",
+			"lighthouse": "V istem trenutku izmeriš azimut na svetilnik: 040°. Vrišeš črto od svetilnika proti morju, v nasprotni smeri (220°). Nekje si na tej črti.",
+			"church": "Izmeriš tudi zvonik: 310°. Črto od zvonika vrišeš proti morju, v smeri 130°. Tudi na njej si.",
+			"cross": "Na obeh črtah si samo tam, kjer se sekata. Tu si."
+		},
+		"back": "Nazaj",
+		"next": "Naprej",
+		"repeat": "Ponovi",
+		"note": "Kompasni azimut najprej popravi za deviacijo in variacijo, nato riši. Najboljše je, kadar se črti sekata blizu pravega kota, kot tukaj."
+	},
+	"rule": {
+		"figureLabel": "Čoln pluje po ravnem kurzu mimo svetilnika. Premčni kot je zdaj {angle}°.",
+		"course": "kurz",
+		"distance": "{distance} NM",
+		"moveBoat": "Premakni čoln",
+		"ahead": "Svetilnik je še pred premcem. Pluj z istim kurzom in hitrostjo, dokler premčni kot ne bo 45°.",
+		"at45": "Ob {time} je svetilnik pod premčnim kotom 45°. Zapiši čas.",
+		"sailOn": "Pluj naprej, dokler svetilnik ne bo natančno na boku (90°).",
+		"abeam": "Ob {time} je natančno na boku (90°). Pluješ {knots, plural, one {# vozel} two {# vozla} few {# vozle} other {# vozlov}}.",
+		"arithmetic": "V {minutes, plural, one {# minuti} two {# minutah} few {# minutah} other {# minutah}}, {example, select, lesson {tretjini ure} other {pol ure}}, prepluješ {knots} x {fraction} = {distance} NM. Toliko je svetilnik oddaljen od tebe, ko je na boku: <b>{distance} NM</b>.",
+		"footnote": "Premčni kot meriš od premca, ne od severa. Pravilo velja, kadar kurz in hitrost ostaneta enaka in ni toka. Črtice na kurzu so navtične milje."
+	}
+}

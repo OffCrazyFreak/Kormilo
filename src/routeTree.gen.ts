@@ -32,6 +32,7 @@ import { Route as AppVjezbaIndexRouteImport } from './routes/_app/vjezba/index'
 import { Route as AppVjezbaSerijaRouteImport } from './routes/_app/vjezba/serija'
 import { Route as SitePitanjaIndexRouteImport } from './routes/_site/pitanja/index'
 import { Route as SitePitanjaAreaRouteImport } from './routes/_site/pitanja/$area'
+import { Route as SitePitanjaVizualizacijeRouteImport } from './routes/_site/pitanja/vizualizacije'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiRemindersRunRouteImport } from './routes/api/reminders/run'
 import { Route as AppIspitRezultatSessionIdRouteImport } from './routes/_app/ispit/rezultat/$sessionId'
@@ -153,6 +154,12 @@ const SitePitanjaAreaRoute = SitePitanjaAreaRouteImport.update({
   path: '/pitanja/$area',
   getParentRoute: () => SiteRoute,
 } as any)
+const SitePitanjaVizualizacijeRoute =
+  SitePitanjaVizualizacijeRouteImport.update({
+    id: '/pitanja/vizualizacije',
+    path: '/pitanja/vizualizacije',
+    getParentRoute: () => SiteRoute,
+  } as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -208,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
   '/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/pitanja/$area': typeof SitePitanjaAreaRoute
+  '/pitanja/vizualizacije': typeof SitePitanjaVizualizacijeRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/reminders/run': typeof ApiRemindersRunRoute
   '/ispit/': typeof AppIspitIndexRoute
@@ -238,6 +246,7 @@ export interface FileRoutesByTo {
   '/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
   '/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/pitanja/$area': typeof SitePitanjaAreaRoute
+  '/pitanja/vizualizacije': typeof SitePitanjaVizualizacijeRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/reminders/run': typeof ApiRemindersRunRoute
   '/ispit': typeof AppIspitIndexRoute
@@ -271,6 +280,7 @@ export interface FileRoutesById {
   '/_app/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
   '/_app/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/_site/pitanja/$area': typeof SitePitanjaAreaRoute
+  '/_site/pitanja/vizualizacije': typeof SitePitanjaVizualizacijeRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/reminders/run': typeof ApiRemindersRunRoute
   '/_app/ispit/': typeof AppIspitIndexRoute
@@ -303,6 +313,7 @@ export interface FileRouteTypes {
     | '/ucenje/pojmovnik'
     | '/vjezba/serija'
     | '/pitanja/$area'
+    | '/pitanja/vizualizacije'
     | '/api/auth/$'
     | '/api/reminders/run'
     | '/ispit/'
@@ -333,6 +344,7 @@ export interface FileRouteTypes {
     | '/ucenje/pojmovnik'
     | '/vjezba/serija'
     | '/pitanja/$area'
+    | '/pitanja/vizualizacije'
     | '/api/auth/$'
     | '/api/reminders/run'
     | '/ispit'
@@ -365,6 +377,7 @@ export interface FileRouteTypes {
     | '/_app/ucenje/pojmovnik'
     | '/_app/vjezba/serija'
     | '/_site/pitanja/$area'
+    | '/_site/pitanja/vizualizacije'
     | '/api/auth/$'
     | '/api/reminders/run'
     | '/_app/ispit/'
@@ -551,6 +564,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitePitanjaAreaRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/_site/pitanja/vizualizacije': {
+      id: '/_site/pitanja/vizualizacije'
+      path: '/pitanja/vizualizacije'
+      fullPath: '/pitanja/vizualizacije'
+      preLoaderRoute: typeof SitePitanjaVizualizacijeRouteImport
+      parentRoute: typeof SiteRoute
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -651,6 +671,7 @@ interface SiteRouteChildren {
   SiteVizualiRoute: typeof SiteVizualiRoute
   SiteIndexRoute: typeof SiteIndexRoute
   SitePitanjaAreaRoute: typeof SitePitanjaAreaRoute
+  SitePitanjaVizualizacijeRoute: typeof SitePitanjaVizualizacijeRoute
   SitePitanjaIndexRoute: typeof SitePitanjaIndexRoute
 }
 
@@ -660,6 +681,7 @@ const SiteRouteChildren: SiteRouteChildren = {
   SiteVizualiRoute: SiteVizualiRoute,
   SiteIndexRoute: SiteIndexRoute,
   SitePitanjaAreaRoute: SitePitanjaAreaRoute,
+  SitePitanjaVizualizacijeRoute: SitePitanjaVizualizacijeRoute,
   SitePitanjaIndexRoute: SitePitanjaIndexRoute,
 }
 

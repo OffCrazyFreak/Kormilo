@@ -186,7 +186,7 @@ const lessons: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"Ispod 7 m i do 7 čv: bijelo kružno.",
+			"Ispod 7 m i do 7 čv: bijelo kružno i bočna ako je moguće.",
 			"Ispod 12 m: bočna i bijelo kružno.",
 			"12 do 50 m: jarbolno, bočna, krmeno.",
 			"Preko 50 m: dva jarbolna, stražnje više.",
@@ -242,7 +242,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"Kad jedrilica upali motor, postaje **motorno plovilo**. Pali jarbolno svjetlo, a danju ističe crni stožac vrhom prema dolje. Gubi i prednost koju jedrilica ima pred motornim plovilima.",
+					"Kad motor pokreće jedrilicu, postaje **motorno plovilo**. Pali jarbolno svjetlo, a danju ističe crni stožac vrhom prema dolje. Gubi i prednost koju jedrilica ima pred motornim plovilima.",
 			},
 			{
 				type: "remember",

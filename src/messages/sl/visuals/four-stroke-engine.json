@@ -1,0 +1,82 @@
+{
+	"modeLabel": "Vrsta motorja",
+	"modes": {
+		"four-stroke": "Štiritaktni bencinski",
+		"two-stroke": "Dvotaktni",
+		"diesel": "Dizelski"
+	},
+	"strokeNames": {
+		"intake": "Sesanje",
+		"compression": "Kompresija",
+		"power": "Ekspanzija (delovni takt)",
+		"exhaust": "Izpuh",
+		"twoStrokeCompression": "1. takt: izmenjava medija in kompresija",
+		"twoStrokePower": "2. takt: zgorevanje in ekspanzija"
+	},
+	"strokeTexts": {
+		"petrolIntake": "Bat gre navzdol, sesalni ventil je odprt in v valj vstopa zmes goriva in zraka.",
+		"petrolCompression": "Bat gre navzgor, oba ventila sta zaprta in zmes se stisne.",
+		"petrolPower": "Svečka vname zmes, plini se razširjajo in potiskajo bat navzdol. Samo ta takt daje delo.",
+		"exhaust": "Bat gre navzgor, izpušni ventil je odprt in zgoreli plini izhajajo.",
+		"dieselIntake": "Bat gre navzdol in sesa samo zrak. Dizel nima uplinjača ne svečke.",
+		"dieselCompression": "Bat stisne zrak toliko, da se segreje na približno 700 °C.",
+		"dieselPower": "Šoba vbrizga gorivo v vroč zrak, gorivo se samo vname in potiska bat navzdol.",
+		"twoStrokeCompression": "Bat gre navzgor. Nad njim stiska zmes, pod njim pa v ohišje vstopa nova zmes.",
+		"twoStrokePower": "Svečka vname zmes in bat gre navzdol. Pri dnu se odprejo kanali: zgoreli plini izhajajo, nova zmes vstopa iz ohišja. Ventilov ni."
+	},
+	"strokeLabel": "{name}: {text}",
+	"cylinderLabel": "Prerez valja; puščica kaže, kam gre bat.",
+	"reveal": "Pokaži, kateri takt je",
+	"twoStrokeNote": "Dva takta v enem vrtljaju ročične gredi.",
+	"fourStrokeNote": "Štirje takti v dveh vrtljajih ročične gredi.",
+	"cylinder": {
+		"intake": "sesanje",
+		"exhaust": "izpuh",
+		"injector": "šoba",
+		"sparkPlug": "svečka"
+	},
+	"panel": {
+		"situationLabel": "Situacija",
+		"footnote": "Zeleno območje je normalno po navodilih proizvajalca. Natančne vrednosti so odvisne od motorja, za izpit pa je koristno vedeti, kaj kateri instrument kaže in kaj pomeni nenadna sprememba.",
+		"gaugeState": "{name}: {state, select, normal {v normalnem območju} other {zunaj normalnega območja}}"
+	},
+	"gauges": {
+		"oil": {
+			"name": "Tlak olja (manometer)",
+			"unit": "bar"
+		},
+		"temperature": {
+			"name": "Temperatura (termometer)",
+			"unit": "°C"
+		},
+		"rpm": {
+			"name": "Vrtljaji (števec)",
+			"unit": "vrt/min"
+		},
+		"voltage": {
+			"name": "Napetost (voltmeter)",
+			"unit": "V"
+		},
+		"fuel": {
+			"name": "Gorivo (kazalnik nivoja)"
+		}
+	},
+	"situations": {
+		"normal": {
+			"label": "Vse normalno",
+			"text": "Vsi kazalci so v zelenem. Motor spremljaš tudi s sluhom, vidom (dim, kontrolni curek vode) in otipom izstopne vode."
+		},
+		"overheating": {
+			"label": "Pregrevanje",
+			"text": "Temperatura narašča. Zmanjšaj plin na prosti tek in poglej kontrolni curek. Če vode ni, ugasni motor in preveri sesalnik morske vode in impeler."
+		},
+		"oil-pressure": {
+			"label": "Padec tlaka olja",
+			"text": "Nenaden padec tlaka olja: motor takoj ugasni, sicer se lahko poškoduje. Preveri nivo olja z merilno palčko."
+		},
+		"charging": {
+			"label": "Napetost pada",
+			"text": "Akumulator se ne polni. Varčuj s tokom (VHF potrebuješ za pomoč) in ko je varno, preveri priključke in jermen."
+		}
+	}
+}

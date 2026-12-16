@@ -1,0 +1,39 @@
+{
+	"modeGroup": "A kikötés típusa",
+	"modes": {
+		"side": {
+			"label": "Rakpart mellett",
+			"note": "A hajó a rakpart mellett vagy egy másik hajó mellett van kikötve.",
+			"description": "A hajó a rakpart mellett fekszik, orrkötéllel, tatkötéllel és springgel kikötve."
+		},
+		"four-buoy": {
+			"label": "Tattal a parthoz, bója",
+			"note": "Így több hajó fér el ugyanazon a rakparton.",
+			"description": "Tattal a parthoz kikötés (četverovez): a hajó tatjával a rakpartnál áll és ahhoz van kötve, az orrát pedig egy bója tartja."
+		},
+		"four-anchor": {
+			"label": "Tattal a parthoz, horgony",
+			"note": "Így több hajó fér el ugyanazon a rakparton.",
+			"description": "Tattal a parthoz kikötés (četverovez): a hajó tatjával a rakpartnál áll és ahhoz van kötve, az orrát pedig egy horgony tartja."
+		}
+	},
+	"legend": {
+		"bowLine": "<name>Orrkötél</name>: az orrot tartja a rakparthoz",
+		"sternLine": "<name>Tatkötél</name>: a tatot tartja a rakparthoz",
+		"spring": "<name>Spring</name>: megakadályozza, hogy a hajó előre vagy hátra csússzon a rakpart mentén",
+		"stern": "<name>Tat</name>: a rakparthoz kötve",
+		"bowBuoy": "<name>Orr</name>: kikötőbójára (mooring) kötve",
+		"bowAnchor": "<name>Orr</name>: a horgonyon"
+	},
+	"drawingNote": "A rajz sematikus: megmutatja, mire való az egyes kötél, nem a pontos méreteket.",
+	"hiddenSceneLabel": "Rakparthoz kikötött hajó felülről nézve.",
+	"scene": {
+		"quay": "rakpart",
+		"sternTied": "a tat a rakparthoz kötve",
+		"bowOnBuoy": "az orr bójánál",
+		"bowOnAnchor": "az orr a horgonyon",
+		"sternLine": "tatkötél",
+		"spring": "spring",
+		"bowLine": "orrkötél"
+	}
+}

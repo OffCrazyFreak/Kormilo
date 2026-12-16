@@ -1,0 +1,11 @@
+{
+	"continueCard": {
+		"eyebrow": "NADALJUJ",
+		"beforeEverything": "Najprej",
+		"read": "Prebrano {percent} %",
+		"newLesson": "Nova lekcija, {minutes} min",
+		"resume": "Nadaljuj",
+		"start": "Začni"
+	},
+	"exemptBadge": "Z vozniškim dovoljenjem se ne opravlja"
+}

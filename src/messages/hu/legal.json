@@ -1,0 +1,347 @@
+{
+	"updatedOn": "Utoljára frissítve: {date}",
+	"inShort": "Röviden",
+	"contact": "Kapcsolat: <contact>contact@kormilo.eu</contact> vagy <issues>GitHub</issues>",
+	"privacy": {
+		"eyebrow": "JOGI",
+		"title": "Adatvédelmi tájékoztató",
+		"summary": {
+			"local": "Fiók nélkül a haladásod a böngésződben marad, és sehová nem küldjük el.",
+			"google": "A Google-lal való bejelentkezéskor elmentjük a neved, az e-mail-címed, a profilképed és a haladásod, hogy minden eszközön láthasd őket. A fiókodat bármikor törölheted.",
+			"analytics": "A látogatásokat a PostHoggal számoljuk, sütik nélkül és anélkül, hogy bárkit felismernénk, és a számlálást kikapcsolhatod.",
+			"errors": "Ha valami elromlik, a Sentry a hiba technikai leírását kapja meg, a neved, az e-mail-címed és a fiókadataid nélkül, és az IP-címedet nem tároljuk.",
+			"noTracking": "Nincsenek reklámaink, nem adunk el adatokat, és nincsenek követő sütijeink."
+		},
+		"sections": {
+			"controller": {
+				"title": "Ki felel az adataidért",
+				"blocks": {
+					"intro": "A Kormilo egy ingyenes alkalmazás a horvát kishajó-vezetői vizsgára való felkészüléshez. Egy személy üzemelteti, cég, reklámok és fizetések nélkül. A személyes adataid kezelője:",
+					"who": {
+						"name": "Jakov Jakovac, Zágráb, Horvátország",
+						"email": "e-mail: <contact>contact@kormilo.eu</contact>"
+					},
+					"dpo": "Nincs adatvédelmi tisztviselőnk, mert a jogszabály ennél az adatkezelésnél nem írja elő."
+				}
+			},
+			"signedOut": {
+				"title": "Bejelentkezés nélkül: minden a böngésződben marad",
+				"blocks": {
+					"intro": "Az alkalmazást fiók nélkül is használhatod. A haladásod ilyenkor csak a böngésződ <b>localStorage</b> tárolójában van elmentve, az eszközödön:",
+					"list": {
+						"profile": "a választott kategória (A vagy B), a vizsga időpontja, a hivatal, ahol vizsgázol, és hogy van-e jogosítványod, ha megadod őket",
+						"answers": "válaszok a kérdésekre, befejezett leckék és megjelölt kérdések",
+						"exams": "próbavizsgák, jelvények, tanulónapok, a vizsga letételének jelölése és az elutasított értesítések"
+					},
+					"browserMemory": "A sessionStorage tárolóban azt jegyezzük meg, hogy a bejelentkezési ajánlatot már megmutattuk-e, hogy ne lásd többször egy látogatáson belül, valamint a folyamatban lévő kérdéssorokat és kártyákat, hogy az oldalra visszatérve folytathasd. Ez eltűnik, amikor bezárod a böngészőlapot. Amíg be vagy jelentkezve, a böngésző azt is megjegyzi, hogy mi mentődött már a fiókba, így csak a változásokat küldi el. Megjegyzi a neved és a Google-képed címét is, hogy az avatarod a következő megnyitáskor azonnal megjelenjen; ez törlődik, amikor kijelentkezel vagy törlöd a fiókodat. Ha a munkamenet egy másik eszközön véget ér, ez a következő látogatásodig megmarad, így az avatar rövid ideig a régi nevet és képet mutathatja.",
+					"notSent": "Ezt a haladást sehová nem küldjük el. A böngészőben az oldal adatainak törlésével törölheted.",
+					"basis": "A böngésződ csak azt tárolja, ami ahhoz kell, hogy az alkalmazás úgy működjön, ahogy kéred, és megjegyezze a beállításaidat, és semmit sem használunk követésre, ezért ehhez nem kell hozzájárulás (a horvát elektronikus hírközlési törvény 43. cikkének (4) bekezdése)."
+				}
+			},
+			"signedIn": {
+				"title": "A Google-lal való bejelentkezéssel",
+				"blocks": {
+					"intro": "A bejelentkezés önkéntes, és csak arra szolgál, hogy megőrizze a haladásodat, és átvigye más eszközökre. Amikor a Google-lal jelentkezel be, az adatbázisunkban elmentjük:",
+					"list": {
+						"identity": "a Google által küldött nevet, e-mail-címet és profilképet",
+						"progress": "a haladást: válaszok, leckék, próbavizsgák, megjelölések, jelvények, tanulónapok, kategória, vizsga időpontja, a hivatal, ahol vizsgázol, hogy van-e jogosítványod, és azt a napot, amikor a vizsgát letettnek jelölted",
+						"tokens": "a Google-fiókod azonosítóját és a Google által kiadott bejelentkezési tokeneket (hozzáférési, frissítési és azonosító token)",
+						"session": "munkamenet-adatok: a munkamenet-süti, az IP-cím és a böngésző típusa, amelyből bejelentkezel",
+						"reminder": "ha bekapcsolod a napi emlékeztetőt: a választott időpontot, időzónát és nyelvet, valamint a böngésződ push-szolgáltatásának címét és kulcsait, hogy elküldhessük az értesítést (a címeket töröljük, amikor kikapcsolod az emlékeztetőt, vagy törlöd a fiókodat)"
+					},
+					"sync": "Bejelentkezéskor a böngésződben már meglévő haladást átvisszük a fiókodba, és amíg be vagy jelentkezve, minden változás néhány másodperccel később a fiókba is mentődik. Így minden eszközön látod, ahol bejelentkezel.",
+					"cookies": "A munkamenet-süti a bejelentkezés működéséhez kell. 7 napig érvényes, és meghosszabbodik, amíg használod az alkalmazást. Mellette van egy második süti a munkamenet-adatok aláírt másolatával (név, e-mail-cím, a kép címe, IP-cím, böngészőtípus és munkamenet-azonosító), legfeljebb 5 percig érvényes, hogy az oldalnak ne kelljen minden alkalommal az adatbázist kérdeznie. Jelszót nem tárolunk, mert nincs: a bejelentkezés csak a Google-n keresztül működik.",
+					"basis": "A jogalap a szolgáltatás, amelyet bejelentkezéskor kérsz (az általános adatvédelmi rendelet, a GDPR 6. cikk (1) bekezdés b) pontja).",
+					"optional": "A bejelentkezés nem kötelező. Fiók nélkül is használhatod az összes leckét, gyakorlókört és a próbavizsgát, csak a fiókba mentés és a haladás más eszközökre vitele nélkül."
+				}
+			},
+			"analytics": {
+				"title": "A látogatások számlálása",
+				"blocks": {
+					"intro": "Hogy megtudjuk, mely leckék és kérdések segítenek, és hol akadnak el az emberek, a kormilo.eu alkalmazásban a látogatásokat és a lépéseket a PostHoggal számoljuk. Ezt sütik nélkül és anélkül tesszük, hogy bármit tárolnánk a böngésződben, és senkit nem ismerünk fel, akkor sem, ha be vagy jelentkezve. Elküldjük:",
+					"list": {
+						"pages": "melyik oldalt nyitod meg (a címet a kérdőjel utáni rész nélkül, kivéve a kampánycímkéket, mint az utm_source, utm_medium és utm_campaign, amelyeket megtartunk, ha a hivatkozásban vannak), az oldal nyelvét, annak az oldalnak a nevét, ahonnan jöttél, és hogy a telepített alkalmazást használod-e",
+						"device": "a böngésző, az operációs rendszer és az eszköz típusát, a képernyő és az ablak méretét, valamint azt, hogy meddig görgettél le az oldalon",
+						"clicks": "mire és hol kattintasz az oldalon, kattintási térképekhez; nem rögzítjük a kattintásokat és a szöveget ott, ahol a neved vagy az e-mail-címed látszik",
+						"steps": "lépések a tanulásban: befejezett lecke, gyakorlási eredmény, a próbavizsga indítása és eredménye, a bejelentkezés megkezdése és az alkalmazás telepítése, jelöléssel arról, hogy használsz-e fiókot (igen vagy nem)",
+						"speed": "milyen gyorsan töltődött be az oldal",
+						"country": "az országodat (két betű), amelyet a Cloudflare az IP-címedből állapít meg az oldal betöltésekor; az IP-címet nem tároljuk"
+					},
+					"server": "A szerver az új fiókokat, a bejelentkezéseket, a törölt fiókokat és a sikertelen haladásmentéseket is számolja, hozzád vagy a fiókodhoz kötés nélkül. Ez a számlálás nem követi az alábbi kapcsolót, mert a szerver nem látja a böngésződben elmentett választást.",
+					"hash": "A PostHog az IP-címből, a böngésző típusából és a napból egyirányú kivonatot számol, így az ugyanazon a napon történő látogatásokat egy látogatóként számolja, és az IP-címet nem tárolja. A kivonat naponta változik, ezért nem tud követni téged egyik napról a másikra.",
+					"where": "A PostHog a látogatási adatokat frankfurti (EU) szervereken tárolja legfeljebb egy évig.",
+					"basis": "A jogalap a jogos érdekünk, hogy lássuk, mi segít az alkalmazásban, és mi akad el, hogy tovább tudjuk fejleszteni (GDPR 6. cikk (1) bekezdés f) pontja).",
+					"optOut": "A számlálást itt kikapcsolhatod. A választás megmarad ebben a böngészőben. Akkor sem számolunk semmit, ha a böngésződben be van kapcsolva a <gpc>Global Privacy Control</gpc>.",
+					"optOutSwitch": "A látogatásaim számlálása"
+				}
+			},
+			"errors": {
+				"title": "Hibajelentések",
+				"blocks": {
+					"intro": "Ha hiba történik az alkalmazásban vagy a szerveren, a technikai leírását a Sentrynek küldjük, hogy megtaláljuk és kijavítsuk. Elküldjük:",
+					"list": {
+						"error": "a hiba típusát és leírását, valamint a kód azon helyét, ahol történt",
+						"page": "az oldal címét a kérdőjel utáni rész nélkül",
+						"browser": "a böngésző és az operációs rendszer típusát",
+						"timing": "az alkalmazás verzióját, és minden tizedik látogatásnál azt, hogy mennyi ideig tartott az oldal betöltése és a szerverműveletek, akkor is, ha nincs hiba"
+					},
+					"notSent": "A hibajelentések nem tartalmazzák az IP-címedet, és a kapcsolattal érkező címet nem tároljuk. Nem küldjük el a neved, az e-mail-címed, a sütiket, sem semmit, amit beírsz vagy elmentesz.",
+					"where": "A Sentry a jelentéseket frankfurti (EU) szervereken tárolja 30 napig.",
+					"basis": "A jogalap a jogos érdekünk, hogy az alkalmazás biztonságosan és hibák nélkül működjön (GDPR 6. cikk (1) bekezdés f) pontja)."
+				}
+			},
+			"hosting": {
+				"title": "Tárhely és technikai naplók",
+				"blocks": {
+					"body": "Az alkalmazás a Netlifyon fut. Mint minden weboldalnál, a Netlify minden látogatáskor rögzíti az IP-címedet, a böngésződ típusát, az oldal címét és az oldalt, ahonnan jöttél, akkor is, ha nem vagy bejelentkezve. A forgalmi naplókat legfeljebb 30 napig, az archív másolatokat legfeljebb 13 hónapig őrzi; a biztonsági és visszaélési naplókat legfeljebb egy évig, az archívumukat legfeljebb 6 évig. A jogalap a jogos érdekünk, hogy az oldal működjön és védett legyen (GDPR 6. cikk (1) bekezdés f) pontja).",
+					"fonts": "A betűtípusokat és a képeket mi magunk szolgáljuk ki, így a böngésződ nem veszi fel a kapcsolatot a Google Fontsszal vagy hasonló szolgáltatásokkal. Az egyetlen kivétel a Google-profilképed, amíg be vagy jelentkezve: a böngésződ közvetlenül a Google-tól tölti be."
+				}
+			},
+			"messages": {
+				"title": "Amikor írsz nekünk",
+				"blocks": {
+					"email": "Ha a <contact>contact@kormilo.eu</contact> címre írsz, az üzenetedet csak a válaszadásra használjuk, és addig őrizzük, ameddig a válaszhoz és az esetleges folytatáshoz szükséges. A jogalap a jogos érdekünk, hogy válaszoljunk az üzenetedre (GDPR 6. cikk (1) bekezdés f) pontja).",
+					"github": "Ha hibajegyet nyitsz a <issues>GitHubon</issues>, az nyilvános, és rá a GitHub adatvédelmi szabályai vonatkoznak. Ne írj bele személyes adatot."
+				}
+			},
+			"processors": {
+				"title": "Ki dolgozza még fel az adatokat",
+				"blocks": {
+					"intro": "Az alábbi szolgáltatókkal dolgozunk, mindegyikkel csak a saját céljára:",
+					"list": {
+						"google": "Google (USA): bejelentkezés; a bejelentkezésnél a Google önálló adatkezelő, és tőle kapjuk a nevet, az e-mail-címet, a képet és a fiókazonosítót",
+						"netlify": "Netlify (USA): az alkalmazás tárhelye",
+						"turso": "Turso (USA): a fiókok és a haladás adatbázisa, írországi (EU) szerveren",
+						"sentry": "Sentry (USA): hibajelentések, az adatok Frankfurtban (EU) vannak",
+						"posthog": "PostHog (USA): a látogatások számlálása, az adatok Frankfurtban (EU) vannak",
+						"push": "a böngésződ push-szolgáltatása (Google, Apple, Mozilla vagy Microsoft), csak ha bekapcsolod az emlékeztetőt: ez továbbítja az értesítést az eszközödre",
+						"cloudflare": "Cloudflare (USA): DNS, e-mail-továbbítás és az országod meghatározása a látogatásszámláláshoz"
+					},
+					"transfers": "Mindezek amerikai cégek, ezért az adatok az Európai Unión kívül is feldolgozhatók. A Google, a Netlify, a Sentry, a PostHog és a Cloudflare ezért tagja az EU és az USA közötti adatvédelmi keretrendszernek (EU-U.S. Data Privacy Framework), amelyről az Európai Bizottság megállapította, hogy megfelelő szintű védelmet biztosít. A Turso nincs ezen a listán, de az adatbázist EU-s szerveren tartja.",
+					"noSale": "Nem adunk el adatokat, és reklámcélra sem osztjuk meg őket."
+				}
+			},
+			"retention": {
+				"title": "Meddig őrizzük az adatokat",
+				"blocks": {
+					"list": {
+						"browser": "a böngészőben lévő adatok: amíg nem törlöd őket, vagy amíg nem törlöd az oldal adatait a böngészőben",
+						"account": "fiókadatok: amíg megvan a fiókod; a törlés után csak a tanulási adatok (válaszok, leckék, próbavizsgák, megjelölések, jelvények és tanulónapok) maradnak meg, név, e-mail-cím és Google-fiókhoz kötés nélkül. Az adatbázis-mentéseket legfeljebb egy napig őrizzük.",
+						"session": "munkamenet-süti: 7 nap, meghosszabbodik, amíg használod az alkalmazást; a munkamenet-adatok aláírt másolata: 5 perc",
+						"reminder": "a tanulási emlékeztető beállításai: amíg nem törlöd a fiókodat; az értesítési címek: amíg ki nem kapcsolod az emlékeztetőt, vagy nem törlöd a fiókodat",
+						"analytics": "látogatási adatok: legfeljebb egy év",
+						"errors": "hibajelentések: 30 nap",
+						"hosting": "tárhelynaplók (Netlify): a forgalmi naplók legfeljebb 30 napig, az archívum legfeljebb 13 hónapig; a biztonsági naplók legfeljebb egy évig, az archívum legfeljebb 6 évig",
+						"messages": "e-mailek: ameddig a válaszhoz szükségesek"
+					}
+				}
+			},
+			"deletion": {
+				"title": "A fiókod törlése",
+				"blocks": {
+					"intro": "Miután bejelentkeztél, a fiókodat a <account>Beállítások</account> oldalon a „Fiók törlése” gombbal törölheted. A törlés azonnal:",
+					"list": {
+						"unlinksGoogle": "megszünteti a Google-lal való kapcsolatot: a Google-fiókod azonosítóját és a bejelentkezési tokeneket (hozzáférési, frissítési és azonosító token)",
+						"removesSessions": "törli az összes munkamenetet, így minden eszközön kijelentkeztet, és a függőben lévő ellenőrzési kéréseket",
+						"removesProfile": "törli a kategóriát, a vizsga időpontját, a hivatalt, a jogosítványra vonatkozó adatot és a vizsga letételének jelölését",
+						"removesReminder": "törli a tanulási emlékeztetőt és az értesítési címeket",
+						"anonymises": "a nevet, az e-mail-címet és a képet anonim adatokra cseréli; egy adatbázis-mentés legfeljebb még egy napig visszahozhatja őket, utána soha"
+					},
+					"whatStays": "A kérdésekre adott válaszok, a leckék, a próbavizsgák, a megjelölések, a jelvények és a tanulónapok név, e-mail-cím és Google-fiókhoz kötés nélkül maradnak az adatbázisban, statisztikaként arról, mely kérdések nehezek. A haladást ebben a böngészőben csak akkor töröljük, ha ugyanabban a lépésben ezt választod. Ha később újra bejelentkezel ugyanazzal a Google-fiókkal, új fiókot kapsz a régi adatok nélkül; a böngészőben még meglévő haladás ilyenkor átkerül abba.",
+					"noAccess": "Ha nem tudsz belépni a fiókodba, a törlést a <contact>contact@kormilo.eu</contact> címen kérheted."
+				}
+			},
+			"storage": {
+				"title": "Sütik és böngészőtár",
+				"blocks": {
+					"body": "Csak a bejelentkezéshez szükséges sütiket használjuk, amelyeket fent leírtunk, rövid élettartamú sütiket (legfeljebb 10 percig) a Google-lal való bejelentkezés folyamata alatt, és böngészőtárat a haladásodhoz és a beállításaidhoz. Nincsenek követő vagy hirdetési sütijeink, és a PostHog és a Sentry semmit sem tárol a böngésződben. Ha kikapcsolod a látogatásszámlálást, ezt a választást megjegyezzük a böngésződben."
+				}
+			},
+			"rights": {
+				"title": "A jogaid",
+				"blocks": {
+					"intro": "Jogod van kérni:",
+					"list": {
+						"access": "a rólad tárolt adatokhoz való hozzáférést és azok másolatát",
+						"rectification": "a pontatlan adatok helyesbítését",
+						"erasure": "az adataid törlését (a fiókodat a <account>Beállítások</account> oldalon is törölheted)",
+						"restriction": "az adatkezelés korlátozását",
+						"portability": "a fiókadataid géppel olvasható formátumban"
+					},
+					"objection": "<b>Tiltakozáshoz való jog:</b> bármikor tiltakozhatsz a jogos érdekünkön alapuló adatkezelés ellen (látogatásszámlálás, hibajelentések, technikai naplók, üzenetek). A látogatásszámlálást a fenti kapcsolóval kapcsolhatod ki; a többihez írj nekünk. A szerver bejelentkezésekre, új fiókokra és törölt fiókokra vonatkozó számlálása ilyenkor is bekapcsolva marad, mert a szerver nem látja a választásodat, és ezek nincsenek hozzád kötve.",
+					"how": "A kérelmeket a <contact>contact@kormilo.eu</contact> címre küldd. Indokolatlan késedelem nélkül, legkésőbb egy hónapon belül válaszolunk; összetett esetekben ez további két hónappal meghosszabbítható, és ilyenkor megindokoljuk. Kérhetjük, hogy erősítsd meg, hogy a fiók a tiéd, például a fiók e-mail-címéről küldött üzenettel.",
+					"complaint": "Ha úgy gondolod, hogy a szabályokkal ellentétesen kezelünk adatokat, panaszt tehetsz a horvát <azop>Személyes Adatok Védelmi Ügynökségnél (AZOP)</azop>, Ulica Metela Ožegovića 16, 10000 Zagreb, vagy a lakóhelyed szerinti ország felügyeleti hatóságánál."
+				}
+			},
+			"children": {
+				"title": "Gyermekek",
+				"blocks": {
+					"body": "Fiók nélkül bármilyen életkorban tanulhatsz. Fiókot akkor nyiss, ha legalább 16 éves vagy, vagy szülő vagy gondviselő engedélyével."
+				}
+			},
+			"decisions": {
+				"title": "Automatizált döntések",
+				"blocks": {
+					"body": "Az alkalmazás a válaszaidból számolja ki a vizsgára való felkészültséget és a gyenge témákat. Ez csak tanulási segédlet, és nem hoz rólad döntést."
+				}
+			},
+			"changes": {
+				"title": "Változások",
+				"blocks": {
+					"body": "Ha megváltoztatjuk az adatkezelés módját, frissítjük ezt a tájékoztatót és az oldal tetején lévő dátumot. Mielőtt az adatokat új célra használnánk, szólunk az alkalmazásban."
+				}
+			}
+		}
+	},
+	"terms": {
+		"eyebrow": "JOGI",
+		"title": "Felhasználási feltételek",
+		"summary": {
+			"unofficial": "A Kormilo ingyenes, nem hivatalos tanulási segédlet. Nem a Minisztérium vagy a kikötői kapitányság hivatalos alkalmazása.",
+			"estimate": "A felkészültség és a próbavizsga becslés, nem garancia arra, hogy sikeres leszel.",
+			"sea": "A tengeren te hozod a döntéseket: az alkalmazás nem helyettesíti a képzést, a hivatalos szabályokat és a jó tengerészi gyakorlatot.",
+			"officialSources": "Ha az alkalmazásban valami eltér a hivatalos forrásoktól, a hivatalos források az irányadók."
+		},
+		"sections": {
+			"provider": {
+				"title": "Ki nyújtja a szolgáltatást",
+				"blocks": {
+					"body": "A Kormilót a zágrábi Jakov Jakovac üzemelteti személyes, nem kereskedelmi projektként: cég, reklámok és fizetések nélkül. Kapcsolat: <contact>contact@kormilo.eu</contact>."
+				}
+			},
+			"acceptance": {
+				"title": "A feltételek elfogadása",
+				"blocks": {
+					"body": "Ezek a feltételek az alkalmazás minden használatára vonatkoznak a kormilo.eu oldalon, fiókkal vagy anélkül. A bejelentkezéssel elfogadod ezeket a feltételeket és az <privacy>Adatvédelmi tájékoztatót</privacy>. Ha nem értesz egyet a feltételekkel, ne használd az alkalmazást."
+				}
+			},
+			"about": {
+				"title": "Mi a Kormilo, és mi nem",
+				"blocks": {
+					"body": "A Kormilo egy ingyenes alkalmazás a kishajó-vezetői vizsgára való felkészüléshez, A és B kategória: rövid leckék, gyakorlókérdések és próbavizsga. Fiókkal vagy anélkül használhatod, fizetés és reklámok nélkül.",
+					"unofficial": "Az alkalmazás nem hivatalos forrás. A vizsgát a Tengerügyi, Közlekedési és Infrastruktúra-minisztérium vagy egy kikötői kapitányság bizottsága előtt teszed le, és csak ők döntik el, hogy sikeres volt-e.",
+					"notSubstitute": "A Kormilo nem helyettesíti a felhatalmazott iskolában folyó képzést, a hivatalos kézikönyveket és a Narodne novine (a horvát hivatalos lap) által közzétett szabályokat."
+				}
+			},
+			"estimate": {
+				"title": "Becslés, nem garancia",
+				"blocks": {
+					"body": "A vizsgára való felkészültséget, a gyenge témákat és a próbavizsga eredményét az alkalmazás a válaszaidból számolja. Ez <b>becslés</b>, nem garancia arra, hogy sikeres leszel. A valódi vizsga szóbeli, és nincs hivatalos kérdéslista vagy előírt kérdésszám, ezért a próbavizsgánk szimuláció, nem a hivatalos formátum."
+				}
+			},
+			"sources": {
+				"title": "Honnan származik a tartalom",
+				"blocks": {
+					"list": {
+						"lessons": "A leckéket és a gyakorlókérdéseket mi írtuk, a kishajókról és jachtokról szóló rendelet (NN 27/05 és módosításai) és a kishajókról, csónakokról és jachtokról szóló rendelet (NN 13/20, 52/20) alapján.",
+						"oralCards": "A szóbeli vizsgakártyák kérdéseit és válaszait mi írtuk, a ma érvényes szabályok alapján (a tengeri hajózás biztonságáról szóló rendelet, NN 52/25).",
+						"changes": "A díjak, a jelentkezési eljárás és a szabályok változhatnak. A tények mellett megmutatjuk, mikor ellenőriztük őket utoljára."
+					},
+					"precedence": "Ha az alkalmazásban valami eltér a Narodne novine, a Minisztérium vagy a kikötői kapitányság közléseitől, <b>a hivatalos források az irányadók</b>."
+				}
+			},
+			"sea": {
+				"title": "Biztonság a tengeren",
+				"blocks": {
+					"body": "A Kormilo tanulási segédlet, nem navigációs eszköz, és nem szabad a tengeri döntésekhez használni. Amikor a vízen vagy, kövesd az időjárás-előrejelzést, a kikötői kapitányság utasításait, a hajózási térképeket és a szabályokat, és ne indulj el, ha valami nem biztonságos.",
+					"skipper": "A kishajó vezetője, nem az alkalmazás felel a hajó kezeléséért, a fedélzeten lévők biztonságáért és a szabályok betartásáért."
+				}
+			},
+			"yours": {
+				"title": "A te felelősséged",
+				"blocks": {
+					"list": {
+						"decisions": "Az alkalmazás tartalma alapján hozott döntéseid, a vizsgán és a tengeren is, a te felelősséged.",
+						"check": "A vizsga előtt ellenőrizd a szabályokat, a díjakat és az eljárást a kikötői kapitányságnál vagy a Minisztériumnál.",
+						"device": "Vigyázz az eszközödre és a Google-fiókodra: aki hozzáfér, az a Kormilóban a haladásodhoz is hozzáfér.",
+						"browser": "A fiók nélküli haladás csak a böngésződben van meg. Ha törlöd a böngésző adatait, vagy eszközt váltasz, elvész."
+					}
+				}
+			},
+			"account": {
+				"title": "Fiók",
+				"blocks": {
+					"list": {
+						"optional": "A fiók nem kötelező, és Google-bejelentkezéssel nyitod.",
+						"delete": "A fiókodat bármikor törölheted a <account>Beállítások</account> oldalon.",
+						"suspend": "Zárolhatjuk vagy törölhetjük azt a fiókot, amelyet visszaélésre vagy az alkalmazás elleni támadásra használnak. Ha lehet, előbb írunk a fiók e-mail-címére."
+					}
+				}
+			},
+			"availability": {
+				"title": "Elérhetőség és az alkalmazás változásai",
+				"blocks": {
+					"list": {
+						"asIs": "Az alkalmazás ingyenes, és úgy kínáljuk, ahogy van, anélkül, hogy megígérnénk, hogy mindig működik, hibamentes vagy elérhető lesz.",
+						"change": "Módosíthatjuk, bővíthetjük vagy eltávolíthatjuk a leckéket, a kérdéseket és a funkciókat, például ha a szabályok változnak.",
+						"end": "Az alkalmazást le is állíthatjuk. Ha ez megtörténik, lehetőség szerint legalább 30 nappal előre bejelentjük az oldalon, és ilyenkor töröljük a fiókokat és az adatokat a szerveren."
+					}
+				}
+			},
+			"use": {
+				"title": "Elfogadható használat",
+				"blocks": {
+					"list": {
+						"ownStudy": "A tartalmat a saját tanulásodra használd.",
+						"noAbuse": "Ne próbáld megzavarni az alkalmazást, megkerülni a védelmét, vagy hozzáférni mások adataihoz.",
+						"noScraping": "Ne töltsd le automatikusan nagy mennyiségben a tartalmat, és ne tedd közzé máshol az engedélyünk nélkül."
+					}
+				}
+			},
+			"rights": {
+				"title": "Szerzői jog",
+				"blocks": {
+					"content": "A leckéket, a kérdéseket, a kártyákat és a rajzokat mi írtuk és rajzoltuk, és ezek a mi szerzői jogvédett művünk. Személyes, nem kereskedelmi tanulásra használhatod őket.",
+					"code": "A forráskód a <license>PolyForm Noncommercial 1.0.0</license> licenc alatt nyilvános: elolvashatod, és nem kereskedelmi célokra használhatod, a licenc feltételei szerint.",
+					"regulations": "Az általunk idézett szabályok hivatalos szövegek; csak a magyarázatuk a miénk."
+				}
+			},
+			"liability": {
+				"title": "A felelősség korlátozása",
+				"blocks": {
+					"intro": "A jog által megengedett legszélesebb körben nem felelünk a hétköznapi gondatlansággal okozott kárért, és különösen nem a következők által okozott kárért:",
+					"list": {
+						"content": "pontatlan, hiányos vagy elavult tartalom",
+						"exam": "a vizsga kimenete vagy a felkészültségbecslés alapján hozott döntések",
+						"sea": "események a tengeren, a hajózás vagy a hajó kezelése",
+						"outage": "az alkalmazás megszakadása, lassúsága vagy elérhetetlensége",
+						"data": "a böngészőben vagy fiókban mentett haladás elvesztése"
+					},
+					"carveOut": "E feltételek közül semmi nem zárja ki és nem korlátozza a szándékosan vagy súlyos gondatlansággal okozott kárért, a halálért vagy a személyi sérülésért való felelősséget, sem semmilyen más felelősséget, amelyet a jog nem enged kizárni. A kötelező fogyasztóvédelmi jog által neked biztosított jogok érintetlenek maradnak.",
+					"contribution": "Ha a saját magatartásod hozzájárul a kárhoz, például ha figyelmen kívül hagyod az ezen az oldalon lévő figyelmeztetéseket, ezt figyelembe vesszük."
+				}
+			},
+			"errors": {
+				"title": "Hibák a tartalomban",
+				"blocks": {
+					"body": "Igyekszünk mindent pontosan tartani, de hibák előfordulhatnak. Ha rossz választ vagy elavult szabályt találsz, szólj a <contact>contact@kormilo.eu</contact> címen vagy a <issues>GitHubon</issues>."
+				}
+			},
+			"changes": {
+				"title": "A feltételek módosításai",
+				"blocks": {
+					"body": "A feltételeket akkor módosítjuk, ha a szabályok vagy az alkalmazás változnak, vagy ha egy hibát ki kell javítani. Az utolsó módosítás dátuma az oldal tetején van. A fontos változásokról az alkalmazásban értesítünk, lehetőség szerint legalább 14 nappal az alkalmazásuk előtt, kivéve, ha a jog a változtatást előírja. Ha nem értesz egyet egy módosítással, abbahagyhatod az alkalmazás használatát, és törölheted a fiókodat."
+				}
+			},
+			"law": {
+				"title": "Irányadó jog és jogviták",
+				"blocks": {
+					"body": "E feltételekre a horvát jog az irányadó. Ha az alkalmazást személyes célokra használod (fogyasztóként), a veled szembeni jogvitát a lakóhelyed szerinti bíróság dönti el, és ott vagy Zágrábban perelhetsz; minden más esetben a zágrábi illetékes bíróság dönt. Megmarad az a védelem, amelyet a lakóhelyed szerinti ország kötelező szabályai adnak neked."
+				}
+			},
+			"language": {
+				"title": "Nyelv és érvényesség",
+				"blocks": {
+					"language": "A feltételeket horvát, angol, német, olasz, szlovén és magyar nyelven tesszük közzé. Ha a változatok eltérnek, a horvát az irányadó.",
+					"severability": "Ha egy rendelkezés érvénytelennek bizonyul, a többi továbbra is érvényes.",
+					"privacy": "Azt, hogyan kezeljük az adataidat, az <privacy>Adatvédelmi tájékoztató</privacy> írja le."
+				}
+			}
+		}
+	},
+	"optOut": {
+		"on": "Bekapcsolva: sütik nélkül és anélkül számoljuk a látogatásaidat, hogy felismernénk.",
+		"off": "Kikapcsolva: ebből a böngészőből nem számolunk látogatást és kattintást.",
+		"gpc": "Kikapcsolva, mert a böngésződben be van kapcsolva a Global Privacy Control."
+	}
+}

@@ -1,0 +1,120 @@
+{
+	"vesselLabel": "Hajó",
+	"towLengthLabel": "A vontatmány hossza",
+	"viewpointLabel": "Nézőpont",
+	"orbitSlider": "Menj körbe a hajó körül",
+	"viewLabel": "{name}{tow, select, short {, legfeljebb 200 m-es vontatmány} long {, 200 m-nél hosszabb vontatmány} other {}}, {degrees}°-ból nézve az orrtól számítva",
+	"views": {
+		"bow": "Elölről",
+		"starboard": "Jobb oldalról",
+		"port": "Bal oldalról",
+		"stern": "Hátulról"
+	},
+	"groups": {
+		"power-driven": "Motoros hajók",
+		"sailing": "Vitorlás és evezős hajók",
+		"special": "Halászhajók, vontatók és különleges helyzetek"
+	},
+	"tow": {
+		"options": {
+			"short": "Legfeljebb 200 m-es vontatmány",
+			"long": "200 m-nél hosszabb vontatmány"
+		},
+		"descriptions": {
+			"short": "Legfeljebb 200 m-es (és pontosan 200 m-es) vontatmány: két árbocfény függőleges vonalban.",
+			"long": "200 m-nél hosszabb vontatmány: három árbocfény függőleges vonalban."
+		},
+		"otherLights": "A vontatónak oldalfényei, tatfénye és a tatfény felett egy sárga vontatófénye is van (ugyanaz a 135°-os ív a tat felé). A vontatott objektumon általában csak oldalfények és tatfény van.",
+		"mastheadsHidden": "Erről az oldalról nem látod az árbocfényeket, ezért nem tudod leolvasni a vontatmány hosszát.",
+		"howMeasured": "A vontatmányt a vontató tatjától az utolsó vontatott objektum tatjáig mérik."
+	},
+	"sectorsNote": {
+		"masthead": "Az árbocfény 225°-ban világít előre.",
+		"sides": "Mindegyik oldalfény 112,5°-ban világít.",
+		"stern": "A tatfény 135°-ban világít hátra.",
+		"towing": "A sárga vontatófény 135°-ban világít hátra, mint a tatfény.",
+		"allRound": "A körfény minden irányból látszik, 360°-ban.",
+		"together": "Az oldalfények és a tatfény együtt a teljes kört lefedik."
+	},
+	"nightView": {
+		"hiddenLabel": "Hajófények éjjel",
+		"noLights": "Erről az oldalról nem látsz fényeket."
+	},
+	"quiz": {
+		"viewLabel": "Azonosítandó hajófények",
+		"prompt": "Éjjel ezeket a fényeket látod. Melyik hajó ez?"
+	},
+	"sectorDiagram": {
+		"label": "A fényszektorok felülről nézve. Az orrtól {degrees}°-ra vagy.",
+		"masthead": "árbocfény 225°",
+		"stern": "tatfény 135°",
+		"sidelight": "112,5°"
+	},
+	"towDiagram": {
+		"label": "Vontató és {tow, select, long {200 m-nél hosszabb vontatmány} other {legfeljebb 200 m-es vontatmány}}, a vontató tatjától az utolsó vontatott objektum tatjáig mérve.",
+		"tug": "Vontató",
+		"span": "{tow, select, long {200 m feletti vontatmány} other {legfeljebb 200 m-es vontatmány}}"
+	},
+	"vessels": {
+		"power-under-7m": {
+			"name": "Legfeljebb 7 m-es motoros hajó, 7 kn-nál kisebb sebességgel",
+			"note": "Elég egy minden oldalról látható fehér fény; ha lehet, oldalfények."
+		},
+		"power-under-12m": {
+			"name": "Legfeljebb 12 m-es motoros hajó",
+			"note": "Oldalfények (gyakran egy lámpatestben az orrnál) és egy fehér körfény."
+		},
+		"power-12-50m": {
+			"name": "12 és 50 m közötti motoros hajó",
+			"note": "Árbocfény, oldalfények és tatfény."
+		},
+		"power-over-50m": {
+			"name": "50 m-es és hosszabb motoros hajó",
+			"note": "Két árbocfény: az elülső alacsonyabban, a hátsó magasabban. Plusz oldalfények és tatfény."
+		},
+		"sailing-under-20m": {
+			"name": "Vitorlával haladó vitorlás",
+			"note": "Oldalfények és tatfény. A 20 m-nél rövidebb hajón egy háromszínű lámpatestben lehetnek az árboc tetején."
+		},
+		"motor-sailing": {
+			"name": "Vitorlával és motorral haladó vitorlás",
+			"note": "Amint jár a motor, motoros hajónak számít: árbocfényt is visel."
+		},
+		"rowing": {
+			"name": "Evezős csónak",
+			"note": "Nem kell állandó fényeket mutatnia, de készenlétben kell tartania egy fehér fényű zseblámpát vagy lámpást."
+		},
+		"trawler": {
+			"name": "Vonóhálós halászhajó",
+			"note": "Zöld a fehér fölött, körfény. Ha vízen halad, oldalfények és tatfény is."
+		},
+		"fishing": {
+			"name": "Halászhajó, egyéb halászat",
+			"note": "Piros a fehér fölött, körfény. Ha vízen halad, oldalfények és tatfény is."
+		},
+		"towing": {
+			"name": "Vontató",
+			"note": "Két árbocfény függőleges vonalban (három, ha a vontatmány hosszabb 200 m-nél), oldalfények, tatfény és a tatfény felett egy sárga vontatófény."
+		},
+		"pilot": {
+			"name": "Szolgálatban lévő révkalauzhajó",
+			"note": "Fehér a piros fölött, körfény. Menetben oldalfények és tatfény is."
+		},
+		"not-under-command": {
+			"name": "Manőverezésre képtelen hajó",
+			"note": "Két piros körfény függőleges vonalban. Ha vízen halad, oldalfényeket és tatfényt is hozzáad."
+		},
+		"restricted": {
+			"name": "Korlátozottan manőverező hajó",
+			"note": "Piros, fehér, piros körfény függőleges vonalban. Menetben árbocfény, oldalfények és tatfény is."
+		},
+		"anchored": {
+			"name": "Horgonyzó hajó (50 m-ig)",
+			"note": "Egy fehér körfény az orrnál. 50 m fölött egy másik, alacsonyabb is a tatnál."
+		},
+		"aground": {
+			"name": "Zátonyra futott hajó",
+			"note": "A horgonyzó hajó fényei és két piros körfény függőleges vonalban."
+		}
+	}
+}

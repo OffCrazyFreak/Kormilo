@@ -1,0 +1,28 @@
+{
+	"drawingLabel": "Oldalmetszet a motortérről benzinmotorral és a hajó fenekével.",
+	"stepDrawingLabel": "Oldalmetszet a motortérről, {number}. lépés / {total}: {step}",
+	"progress": "{number}. lépés / {total}",
+	"pickerLabel": "A motor indítása előtti lépések",
+	"note": "Zárt térben lévő benzinmotorra vonatkozik.",
+	"drawing": {
+		"engine": "Motor",
+		"vapour": "Benzingőz",
+		"bilge": "Fenékvíztér (fenék)",
+		"spark": "Szikra",
+		"blower": "Ventilátor"
+	},
+	"steps": {
+		"vapour": {
+			"label": "Alul a gőz",
+			"text": "A benzingőz nehezebb a levegőnél, és alul gyűlik össze. Indításkor egy szikra meggyújthatja."
+		},
+		"blower": {
+			"label": "Ventilátor be",
+			"text": "Szellőztesd át a teret a ventilátorral. Az alul lévő gőz kiürül."
+		},
+		"start": {
+			"label": "A motor indítása",
+			"text": "Csak akkor indítsd a motort, ha a teret átszellőztetted. A berendezésnek olyannak kell lennie, hogy a motort ne lehessen a szellőztetés előtt elindítani."
+		}
+	}
+}

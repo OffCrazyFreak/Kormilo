@@ -1,0 +1,58 @@
+{
+	"diagramHiddenLabel": "Diagram: oseba se ne odziva. Prvo vprašanje je, ali se odziva, drugo, ali normalno diha, vsak odgovor pa vodi do enega končnega postopka.",
+	"diagramLabel": "Diagram prve pomoči: ali se oseba odziva, pokliči 112 in preveri dihanje, nato stabilni bočni položaj ali oživljanje.",
+	"nodes": {
+		"start": "Je mesto varno? Glasno pokliči\nin rahlo stresi za ramena.",
+		"responds": "Se odziva?",
+		"end-responds": "Se odziva",
+		"call": "Pokliči 112 (na morju 195). Nagni glavo nazaj,\ndvigni brado, največ 10 s glej,\nposlušaj in tipaj.",
+		"breathes": "Diha normalno?",
+		"end-recovery": "Stabilni bočni\npoložaj",
+		"end-cpr": "Oživljanje\n30 : 2"
+	},
+	"yes": "Da",
+	"no": "Ne",
+	"back": "Nazaj",
+	"restart": "Znova",
+	"questions": {
+		"check-response": "Ali se oseba odziva na glas in stresanje?",
+		"check-breathing": "Ali diha normalno?"
+	},
+	"casualtyGroup": "Kje je oseba",
+	"casualties": {
+		"adult": "Na suhem",
+		"drowned": "Izvlečena iz vode"
+	},
+	"cards": {
+		"check-response": {
+			"title": "Preveri osebo",
+			"safety": "Preveri, ali je mesto varno.",
+			"shout": "Glasno pokliči osebo in jo rahlo stresi za ramena."
+		},
+		"responds": {
+			"title": "Oseba se odziva",
+			"watch": "Ostani ob njej in jo še naprej opazuj.",
+			"worsens": "Če se ji stanje poslabša, takoj pokliči 112 (na morju 195)."
+		},
+		"check-breathing": {
+			"title": "Pokliči pomoč in preveri dihanje",
+			"call": "Takoj pokliči 112 (na morju 195) ali naj to stori nekdo drug.",
+			"airway": "Osebi nagni glavo nazaj in ji dvigni brado.",
+			"look": "Največ 10 sekund glej, poslušaj in tipaj, ali diha normalno."
+		},
+		"recovery": {
+			"title": "Stabilni bočni položaj",
+			"turn": "Obrni jo v stabilni bočni položaj in jo ves čas opazuj.",
+			"monitor": "Če preneha normalno dihati, takoj začni z oživljanjem."
+		},
+		"cpr": {
+			"title": "Oživljanje odrasle osebe",
+			"hands": "Roki na sredino prsnega koša, komolca iztegnjena.",
+			"compressions": "30 pritiskov na prsni koš, hitro in močno (približno 100 do 120 na minuto, 5 do 6 cm globoko).",
+			"breaths": "2 vpiha usta na usta.",
+			"repeat": "Ponavljaj 30 : 2, dokler ne prispe pomoč ali oseba ne zadiha."
+		}
+	},
+	"drowningFirst": "Osebi, izvlečeni iz vode, najprej daj 5 vpihov, nato nadaljuj 30 : 2.",
+	"aedNote": "Če je blizu AED (avtomatski zunanji defibrilator), ga vklopi in sledi glasovnim navodilom."
+}

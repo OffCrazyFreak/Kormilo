@@ -7,7 +7,12 @@ interface ITermGroup {
 	terms: ICourseTerm[];
 }
 
-// Č, Ć, Đ, Š and Ž are letters of their own in Croatian; elsewhere a marked letter sorts with its base letter.
+// Keep accented heading letters where the alphabet gives them a separate place.
+const ACCENTED_HEADINGS: Partial<Record<Locale, Record<string, string>>> = {
+	sl: { Č: "Č", Š: "Š", Ž: "Ž" },
+	hu: { Ö: "Ö", Ő: "Ö", Ü: "Ü", Ű: "Ü" },
+};
+
 function groupLetter(term: string, locale: Locale): string {
 	const first = term.charAt(0);
 
@@ -15,7 +20,14 @@ function groupLetter(term: string, locale: Locale): string {
 		return "0-9";
 	}
 
-	return (locale === "hr" ? first : fold(first).charAt(0)).toUpperCase();
+	const upper = first.toUpperCase();
+	if (locale === "hr") {
+		return upper;
+	}
+
+	return (
+		ACCENTED_HEADINGS[locale]?.[upper] ?? fold(first).charAt(0).toUpperCase()
+	);
 }
 
 /** The terms in alphabetical order, under their first letter. */

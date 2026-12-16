@@ -1,0 +1,107 @@
+{
+	"shareImageAlt": "Kormilo: ingyenes felkészülés a kishajó-vezetői vizsgára",
+	"landing": {
+		"title": "Ingyenes felkészülés a kishajó-vezetői vizsgára",
+		"description": "Rövid, szemléletes leckék, témakörönkénti kérdések és próbavizsga a kishajó-vezetői vizsgához, A és B kategória. Ingyenes, regisztráció nélkül."
+	},
+	"home": {
+		"title": "Kezdőlap",
+		"description": "A kishajó-vezetői vizsgára való felkészülésed: a következő lecke, a mai cél és a felkészültség tantárgyanként."
+	},
+	"progress": {
+		"title": "Haladás",
+		"description": "Felkészültség tantárgyanként, pontosság és tanulónapok."
+	},
+	"learn": {
+		"title": "Leckék a kishajó-vezetői vizsgához",
+		"description": "Rövid, szemléletes leckék a kishajó-vezetői vizsgához, A és B kategória: hajózási jelek, fények, ütközések elkerülése, időjárás, VHF-rádió és más."
+	},
+	"glossary": {
+		"title": "Szószedet a horvát kishajó-vezetői vizsgához",
+		"description": "Tengerészeti fogalmak a horvát kishajó-vezetői vizsgához, röviden elmagyarázva a horvát nevükkel: a hajó részei, jelek, fények, szelek, csomók, motor, szabályok és VHF-rádió."
+	},
+	"breadcrumb": {
+		"learn": "Tanulás",
+		"glossary": "Szószedet"
+	},
+	"area": {
+		"title": "{area}: leckék a kishajó-vezetői vizsgához",
+		"fallbackTitle": "Leckék",
+		"fallbackDescription": "Leckék a kishajó-vezetői vizsgához."
+	},
+	"lesson": {
+		"title": "{lesson}: kishajó-vezetői vizsga",
+		"fallbackTitle": "Lecke",
+		"fallbackDescription": "Egy lecke a kishajó-vezetői vizsgához."
+	},
+	"exam": {
+		"title": "Próbavizsga",
+		"description": "Próbavizsga a kishajó-vezetői vizsgához, A és B kategória, időzítővel vagy anélkül, tantárgyankénti eredménnyel."
+	},
+	"examRunner": {
+		"title": "Folyamatban lévő próbavizsga",
+		"description": "Próbavizsga a kishajó-vezetői vizsgához."
+	},
+	"examResult": {
+		"title": "A próbavizsga eredménye",
+		"description": "A próbavizsga eredménye tantárgyanként és a hibáid áttekintése."
+	},
+	"examHistory": {
+		"title": "A próbavizsgák története",
+		"description": "Az összes próbavizsgád tantárgyankénti eredménnyel."
+	},
+	"practice": {
+		"title": "Gyakorlás",
+		"description": "Kérdések témakörönként, hibás válaszok, gyenge témakörök és a szóbeli vizsga."
+	},
+	"practiceSet": {
+		"title": "Kérdéssor",
+		"description": "Egy kérdéssor a kishajó-vezetői vizsgához."
+	},
+	"oral": {
+		"title": "Szóbeli vizsga",
+		"description": "Kártyák a szóbeli kishajó-vezetői vizsga kérdéseivel, tantárgyanként."
+	},
+	"oralDeck": {
+		"fallbackTitle": "Szóbeli vizsga",
+		"description": "Kártyák a szóbeli kishajó-vezetői vizsgához."
+	},
+	"offline": {
+		"title": "Nincs internetkapcsolat",
+		"description": "Az oldal, amelyet az alkalmazás akkor mutat, amikor offline vagy."
+	},
+	"privacy": {
+		"title": "Adatvédelmi tájékoztató",
+		"description": "Ki felel az adataidért, mit ment a Kormilo a böngésződben és egy fiókban, hogyan számolja a látogatásokat és jelenti a hibákat, és milyen jogaid vannak."
+	},
+	"terms": {
+		"title": "Felhasználási feltételek",
+		"description": "A Kormilo egy ingyenes, nem hivatalos tanulási segédlet: a felkészültségbecslés nem garancia, a hivatalos források élveznek elsőbbséget, és a tengeren te hozod a döntéseket."
+	},
+	"visuals": {
+		"title": "Szemléltetések"
+	},
+	"sampleVisuals": {
+		"title": "Szemléltetések a kishajó-vezetői vizsgához",
+		"description": "Böngészd az interaktív leckeszemléltetéseket vizsgatémák szerint."
+	},
+	"samples": {
+		"title": "Mintakérdések a kishajó-vezetői vizsgához",
+		"description": "Mintakérdések a kishajó-vezetői vizsga minden témaköréből, a helyes válasszal és magyarázattal.",
+		"breadcrumb": "Mintakérdések"
+	},
+	"sampleArea": {
+		"title": "{area}: mintakérdések a kishajó-vezetői vizsgához",
+		"description": "Mintakérdések az „{area}” témakörből, a helyes válasszal és magyarázattal. Ingyenes felkészülés a kishajó-vezetői vizsgára.",
+		"fallbackTitle": "Mintakérdések",
+		"fallbackDescription": "Mintakérdések a kishajó-vezetői vizsgához."
+	},
+	"preference": {
+		"title": "Preferenciák",
+		"description": "Kategória, vizsga időpontja, vizsgahely, jogosítvány és emlékeztető."
+	},
+	"settings": {
+		"title": "Beállítások",
+		"description": "Téma, nyelv, az alkalmazás telepítése, támogatás és az adataid törlése."
+	}
+}

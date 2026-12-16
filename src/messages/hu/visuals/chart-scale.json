@@ -1,0 +1,13 @@
+{
+	"hiddenLabel": "Térképrészlet centiméterrácsos hálóval, ugyanazon tengerdarab fölött egy piros négyzettel és egy 1 cm-es vonalzóval",
+	"scaleLabel": "A térkép léptéke",
+	"sheetLabel": "Térképrészlet: {size} x {size} cm, {scale} léptékben: 1 cm = {perCm}, és a piros négyzet {area} x {area} tengert fed",
+	"perCm": "1 cm = {perCm}",
+	"meaning": "A {scale} azt jelenti: a térképen 1 cm a valóságban {real} cm, vagyis {perCm}.",
+	"coverage": "A {size} x {size} cm-es részlet {coverage} x {coverage} területet fed le. A piros négyzet minden léptéknél ugyanaz a tengerdarab ({area} x {area}); ha olyan kicsi, mint egy pont, körrel van megjelölve.",
+	"rule": "Minél kisebb a kettőspont utáni szám, annál nagyobb a térkép léptéke: kisebb területet fed le, de részletesebb.",
+	"sheet": {
+		"sameArea": "ugyanaz a terület",
+		"ruler": "1 cm a térképen (a rácsnégyzetek 1 cm-esek)"
+	}
+}

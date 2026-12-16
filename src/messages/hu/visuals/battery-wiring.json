@@ -1,0 +1,24 @@
+{
+	"wiringGroup": "A kapcsolás típusa",
+	"wirings": {
+		"serijski": {
+			"label": "Soros",
+			"summary": "Soros kapcsolás (az egyik plusza a másik mínuszához): 12 V + 12 V = 24 V.",
+			"drawingLabel": "Két akkumulátor sorosan kötve: az első plusza vezetékkel a második mínuszához csatlakozik, a szabad mínusz és plusz a kimenet"
+		},
+		"paralelni": {
+			"label": "Párhuzamos",
+			"summary": "Párhuzamos kapcsolás (plusz a pluszhoz, mínusz a mínuszhoz): 100 Ah + 100 Ah = 200 Ah.",
+			"drawingLabel": "Két akkumulátor párhuzamosan kötve: plusz a pluszhoz és mínusz a mínuszhoz"
+		}
+	},
+	"note": "Két akkumulátor, 12 V és 100 Ah. Az Ah a kapacitás, nem a feszültség.",
+	"voltage": "Feszültség",
+	"capacity": "Kapacitás",
+	"added": "összeadódik",
+	"unchanged": "változatlan marad",
+	"outputMinus": "kimenet −",
+	"outputPlus": "kimenet +",
+	"volts": "{value} V",
+	"ampereHours": "{value} Ah"
+}

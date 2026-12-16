@@ -1,0 +1,35 @@
+{
+	"course": "A hajó 090°-os irányon halad (kelet felé).",
+	"rule": "A szél azt az irányt nevezi meg, ahonnan fúj, az áramlás azt, amerre folyik. A piros nyíl mutatja, merre tol téged.",
+	"titles": {
+		"wind": "Szél",
+		"current": "Áramlás"
+	},
+	"names": {
+		"wind": {
+			"N": "Északi szél",
+			"E": "Keleti szél",
+			"S": "Déli szél",
+			"W": "Nyugati szél"
+		},
+		"current": {
+			"N": "Északra tartó áramlás",
+			"E": "Keletre tartó áramlás",
+			"S": "Délre tartó áramlás",
+			"W": "Nyugatra tartó áramlás"
+		}
+	},
+	"origin": {
+		"wind": "{from, select, N {Északról} E {Keletről} S {Délről} other {Nyugatról}} jön, és {to, select, N {észak felé} E {kelet felé} S {dél felé} other {nyugat felé}} fúj.",
+		"current": "{to, select, N {Észak felé} E {Kelet felé} S {Dél felé} other {Nyugat felé}} folyik."
+	},
+	"effect": {
+		"bow": "Az orron lassít.",
+		"stern": "A tatnál gyorsít.",
+		"side": "Oldalról {to, select, N {észak felé} E {kelet felé} S {dél felé} other {nyugat felé}} sodor."
+	},
+	"nameLead": "{name}: ",
+	"panelLabel": "{name}. {origin} A hajó keletnek halad. {effect}",
+	"hiddenPanelLabel": "{kind, select, wind {Szél} other {Áramlás}} és egy keletnek haladó hajó",
+	"directionLabel": "Irány: {kind, select, wind {szél} other {áramlás}}"
+}

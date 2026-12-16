@@ -1,0 +1,41 @@
+{
+	"rhythmLabel": "Ritem luči {code}",
+	"rhythms": {
+		"fixed": "stalna luč (F): sveti brez prekinitve",
+		"flash": "blisk (Fl, HHI Bl): svetloba krajša od teme",
+		"long-flash": "dolg blisk (LFl, HHI DBl): blisk vsaj 2 s",
+		"occulting": "zatemnitev (Oc, HHI Pk): svetloba daljša od teme",
+		"isophase": "izofazna (Iso, HHI Izo): svetloba in tema trajata enako dolgo",
+		"quick": "hitri bliski (Q, HHI K): 50 do 79 na minuto",
+		"very-quick": "zelo hitri bliski (VQ, HHI VK): 80 do 159 na minuto",
+		"ultra-quick": "ultra hitri bliski (UQ, HHI UK): 160 ali več na minuto",
+		"morse": "Morsejeva črka (Mo)",
+		"alternating": "izmenično v več barvah (Al)"
+	},
+	"colors": {
+		"white": "bela",
+		"red": "rdeča",
+		"green": "zelena",
+		"yellow": "rumena",
+		"blue": "modra"
+	},
+	"parts": {
+		"colorPair": "{first} in {second}",
+		"color": "barva: {colors} luč",
+		"alternatingColor": "izmenično {colors} luč",
+		"groupPair": "{first} nato {second}",
+		"groups": "skupine po {groups} bliske",
+		"singleGroup": "{count} v skupini",
+		"morseLetter": "črka {letter}",
+		"plusLongFlash": "nato en dolg blisk",
+		"invalidMorse": "Morsejev znak se piše kot ena ali dve črki ali številki, na primer Mo(A).",
+		"invalidGroups": "Skupina ima največ {flashes, plural, one {# blisk} two {# bliska} few {# bliske} other {# bliskov}}, luč pa največ {groups, plural, one {# skupino} two {# skupini} few {# skupine} other {# skupin}}, na primer Fl(2+1).",
+		"period": "perioda: celoten cikel traja {value} s, nato se ponovi",
+		"height": "višina: luč je {value} m nad morjem",
+		"rangePair": "{first} do {second}",
+		"range": "domet: {miles} M (M je navtična milja)",
+		"rangeForColor": "{miles} M za {color}",
+		"rangeByColor": "domet: {ranges} (M je navtična milja)",
+		"unknown": "tega dela ne prepoznamo, preveri zapis"
+	}
+}

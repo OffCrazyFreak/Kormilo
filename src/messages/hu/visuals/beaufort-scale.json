@@ -1,0 +1,82 @@
+{
+	"seaLabel": "A tenger {force} erősségű szélnél",
+	"seaDescription": "A tenger {force} Bf erősségű szélnél: {sea}",
+	"forceValue": "{force}. erősség",
+	"unit": "Bf",
+	"slider": "A szél erőssége a Beaufort-skálán",
+	"adviceHeading": "Kis hajónak: ",
+	"advice": {
+		"calm": "Nyugodt körülmények. Az előrejelzést az indulás előtt és az út alatt is kövesd.",
+		"gentle": "Egy kis hajó még kényelmesen vitorlázik. Figyeld, hogy erősödik-e a szél.",
+		"whitecaps": "Fehér taréjok jelennek meg: a kis nyitott hajó vizes és instabil lesz. Ha nem vagy gyakorlott, ne menj ki.",
+		"dangerous": "Kis hajónak veszélyes. Maradj kikötőben, vagy húzódj a legközelebbi kikötőbe vagy öbölbe.",
+		"storm": "Ne menj ki. Ha már kint vagy, azonnal keress menedéket, és szükség esetén kérj segítséget."
+	},
+	"levels": {
+		"0": {
+			"name": "szélcsend",
+			"speed": "kevesebb mint 1 kn",
+			"sea": "A tenger tükörsima."
+		},
+		"1": {
+			"name": "gyenge szellő",
+			"speed": "1 és 3 kn között",
+			"sea": "Apró fodrok hab nélkül."
+		},
+		"2": {
+			"name": "enyhe szellő",
+			"speed": "4 és 6 kn között",
+			"sea": "Kis hullámocskák, a taréjok nem törnek."
+		},
+		"3": {
+			"name": "gyenge szél",
+			"speed": "7 és 10 kn között",
+			"sea": "Nagyobb hullámocskák, a taréjok törni kezdenek, itt-ott néhány fehér bárány."
+		},
+		"4": {
+			"name": "mérsékelt szél",
+			"speed": "11 és 16 kn között",
+			"sea": "Kis hullámok, amelyek egyre hosszabbak, gyakori fehér taréjok."
+		},
+		"5": {
+			"name": "élénk szél",
+			"speed": "17 és 21 kn között",
+			"sea": "Mérsékelt, hosszabb hullámok, sok fehér taréj, itt-ott permet."
+		},
+		"6": {
+			"name": "erős szél",
+			"speed": "22 és 27 kn között",
+			"sea": "Nagy hullámok alakulnak ki, mindenhol fehér taréjok, egyre több permet."
+		},
+		"7": {
+			"name": "igen erős szél",
+			"speed": "28 és 33 kn között",
+			"sea": "A tenger felhalmozódik, a törő hullámok habja csíkokban fújódik a szél irányában."
+		},
+		"8": {
+			"name": "viharos szél",
+			"speed": "34 és 40 kn között",
+			"sea": "Hosszabb és magasabb hullámok, a tetejük permetté törik, a hab jól elkülönülő csíkokban."
+		},
+		"9": {
+			"name": "erős viharos szél",
+			"speed": "41 és 47 kn között",
+			"sea": "Magas hullámok, sűrű habcsíkok, a taréjok átbuknak, a permet rontja a látást."
+		},
+		"10": {
+			"name": "vihar",
+			"speed": "48 és 55 kn között",
+			"sea": "Nagyon magas hullámok hosszú, áthajló taréjokkal, a tenger fehér a habtól."
+		},
+		"11": {
+			"name": "heves vihar",
+			"speed": "56 és 63 kn között",
+			"sea": "Rendkívül magas hullámok, a tengert hab borítja, a látótávolság rossz."
+		},
+		"12": {
+			"name": "orkán",
+			"speed": "64 kn vagy több",
+			"sea": "A levegő tele van habbal és permettel, a tenger teljesen fehér, a látótávolság nagyon rossz."
+		}
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"sidePickerLabel": "Melyik oldalról esett le a személy",
+	"sideOption": "{side, select, desno {A jobb oldalról esett le} other {A bal oldalról esett le}}",
+	"helmHint": "{side, select, desno {A személy a jobb oldalról esett le, ezért a kormányt teljesen jobbra kell állítani. A tat és a hajócsavar eltávolodik a személytől.} other {A személy a bal oldalról esett le, ezért a kormányt teljesen balra kell állítani. A tat és a hajócsavar eltávolodik a személytől.}}",
+	"scene": {
+		"hiddenLabel": "Hajó és egy személy a vízben, {number}. lépés / {total}",
+		"label": "A személy a {side, select, desno {jobb} other {bal}} oldalról esett le. {number}. lépés / {total}: {step}",
+		"engineStopped": "motor leállítva",
+		"windAndWaves": "szél és hullámok",
+		"mobMark": "MOB"
+	},
+	"progress": "{number}. lépés / {total}",
+	"back": "Vissza",
+	"next": "Következő lépés",
+	"steps": {
+		"helm": "Told a kormányt arra az oldalra, ahol a személy leesett, és kiabáld: „Ember a vízben!”.",
+		"throwBuoy": "Dobj egy mentőgyűrűt vagy bármit, ami úszik.",
+		"lookout": "Egy ember csak figyel, kézzel mutat a vízben lévő személy felé, és nem veszi le róla a szemét.",
+		"markPosition": "Jelöld meg a pozíciót (MOB gomb a GPS-en, ha van).",
+		"turnBack": "Lassíts, és köríven fordulj vissza a leesés helyére. Ez egyszerű fordulat.",
+		"approach": "Lassan közelíts, ha lehet, orral a szél és a hullámok felé, hogy a személy melletted legyen.",
+		"stopEngine": "Mielőtt odaérsz, állítsd le a motort, vagy tedd üresbe, hogy a hajócsavar ne sértse meg."
+	}
+}

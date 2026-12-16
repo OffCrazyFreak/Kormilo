@@ -1,0 +1,65 @@
+{
+	"weather": {
+		"label": "Vreme",
+		"calm": "Lepo vreme",
+		"wind": "Piha veter"
+	},
+	"sideHeading": "S strani",
+	"topHeading": "Od zgoraj: krog zasuka",
+	"topNote": "V krogu zasuka ne sme biti drugih plovil ali plitvin.",
+	"procedureHeading": "Postopek sidranja",
+	"stepsLabel": "Korak sidranja",
+	"stepHint": "Tapni korak, da ga vidiš na risbi.",
+	"steps": {
+		"karta": {
+			"label": "1 Karta",
+			"text": "Na karti preveri dno, globino in prepovedi (kabli, cevovodi)."
+		},
+		"prilaz": {
+			"label": "2 Približanje",
+			"text": "Počasi se približaj točki sidranja proti vetru ali toku, s premcem proti njima."
+		},
+		"spusti": {
+			"label": "3 Spusti",
+			"text": "Ustavi čoln in spusti sidro, ne mečej ga."
+		},
+		"popustaj": {
+			"label": "4 Popuščaj",
+			"text": "Pusti, da te veter potisne nazaj, in popuščaj verigo."
+		},
+		"krmom": {
+			"label": "5 Vzvratno",
+			"text": "Rahlo zapelji vzvratno, da se sidro zarije."
+		},
+		"provjeri": {
+			"label": "6 Preveri",
+			"text": "Zapomni si dve točki na obali in občasno preveri, da se ne premikaš."
+		}
+	},
+	"depthSlider": "Globina morja",
+	"chainRange": "{min} do {max}",
+	"note": {
+		"calm": "Globina {depth}: daj <b>{range}</b> verige ali vrvi, 3- do 4-krat več od globine.",
+		"wind": "Ko piha, ko pričakuješ veter ali ostajaš čez noč, daj <b>še več</b> verige kot v lepem vremenu. V lepem vremenu je to {range}, za veter pa lekcija ne navaja števila.",
+		"scale": "Risba je okvirna, čoln ni v merilu."
+	},
+	"sideView": {
+		"label": "Čoln na sidru s strani, globina {depth}",
+		"strongWind": "močan veter",
+		"windOrCurrent": "veter ali tok",
+		"depth": "globina {depth}",
+		"slowly": "počasi",
+		"astern": "vzvratno",
+		"chain": "veriga {range}",
+		"chainMore": "veriga: še več",
+		"ratio": "3 do 4 × globina",
+		"ratioMore": "kot 3 do 4 × globina"
+	},
+	"swingCircle": {
+		"label": "Zasidran čoln od zgoraj in krog, v katerem se vrti okoli sidra",
+		"wind": "veter",
+		"shallows": "plitvina",
+		"radius": "polmer: od sidra do krme"
+	},
+	"shorePoint": "točka {number}"
+}
