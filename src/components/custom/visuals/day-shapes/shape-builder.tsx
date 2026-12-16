@@ -106,7 +106,7 @@ export default function ShapeBuilder() {
 					<button
 						type="button"
 						onClick={() => setChecked(true)}
-						className="inline-flex min-h-11 items-center rounded-full bg-brand px-4 text-[0.85rem] font-semibold text-white focus-visible:outline-hidden hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+						className="inline-flex action-pill items-center bg-brand text-[0.85rem] font-semibold text-white focus-visible:outline-hidden hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 					>
 						{t("builder.check")}
 					</button>
@@ -125,7 +125,7 @@ export default function ShapeBuilder() {
 								<button
 									type="button"
 									onClick={nextTarget}
-									className="mt-2 inline-flex min-h-11 items-center rounded-full bg-[#ffb43c] px-4 text-[0.85rem] font-semibold text-[#04142e] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+									className="mt-2 inline-flex action-pill items-center bg-[#ffb43c] text-[0.85rem] font-semibold text-[#04142e] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 								>
 									{t("builder.next")}
 								</button>

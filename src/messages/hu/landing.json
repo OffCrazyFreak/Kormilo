@@ -3,13 +3,13 @@
 	"cta": {
 		"start": "Kezdd el ingyen",
 		"continue": "Folytatás",
-		"freeNote": "Nem kell regisztrálni. A haladásod a böngésződben marad, amíg be nem jelentkezel."
+		"freeNote": "Nem kell regisztrálni."
 	},
 	"hero": {
 		"eyebrow": "Kishajó-vezető · A te nyarad a tengeren",
 		"try": "Próbáld ki",
 		"title": "Indulj nyugodtan,<br></br><accent>érkezz felkészülten</accent> a kikötőbe.",
-		"description": "A Kormilo végigvezet a teljes kishajó-vezetői vizsgán, nyugodtan és érthetően, a világos reggeltől a csillagos éjszakáig. Ahogy a nap átível az égen, az anyag egyre világosabb lesz."
+		"description": "A Kormilo végigvezet a teljes kishajó-vezetői vizsgán, nyugodtan és érthetően, a világos reggeltől a csillagos éjszakáig."
 	},
 	"intro": {
 		"title": "Az engedély nem egy darab papír. Ez az a nyár, amikor <accent>te kormányzol</accent> egy kishajót.",
@@ -18,11 +18,10 @@
 	"categories": {
 		"title": "Két kategória, <accent>egy tenger</accent>",
 		"minAge": "{age, plural, one {# éves} other {# éves}} kortól",
-		"footnote": "A Pravilnik o brodicama i jahtama (a kishajókról és jachtokról szóló rendelet) alapján. A szabályok változhatnak. Utoljára ellenőrizve: {date}",
 		"a": {
 			"title": "A kategória",
 			"summary": "Alap, kishajó a part közelében",
-			"detail": "15 éves kortól. Személyes használatú kishajó 7 m-ig és 15 kW-ig, a parttól legfeljebb 6 NM távolságig. Egy nyugodt nyárra elég a kikötő közelében."
+			"detail": "15 éves kortól. Személyes használatú kishajó 7 m-ig és 15 kW-ig, a parttól legfeljebb 6 NM távolságig."
 		},
 		"b": {
 			"title": "B kategória",
@@ -96,18 +95,7 @@
 		"description": "A felkészültségmérő emelkedik, ahogy elsajátítod a témaköröket, az alkalmazás pedig visszavezet azokhoz a témákhoz, ahol hibázol.",
 		"gaugeLabel": "FELKÉSZÜLTSÉG",
 		"gaugeValue": "{value}%",
-		"gaugeAria": "Felkészültség a vizsgára: {value} százalék",
-		"badges": {
-			"uvod-gotov": {
-				"name": "Bevezető kész"
-			},
-			"prvi-polozen-ispit": {
-				"name": "Az első próbavizsga sikeres"
-			},
-			"sve-lekcije": {
-				"name": "Minden lecke"
-			}
-		}
+		"gaugeAria": "Felkészültség a vizsgára: {value} százalék"
 	},
 	"pricing": {
 		"title": "Minden ingyenes.",
@@ -143,10 +131,6 @@
 	"pwa": {
 		"title": "Az alkalmazás mindig kéznél",
 		"perks": {
-			"home": {
-				"title": "Egy koppintással megnyitod",
-				"description": "Saját ikonja van a kezdőképernyődön, és teljes képernyőn nyílik meg, címsor nélkül."
-			},
 			"offline": {
 				"title": "Jel nélkül is működik",
 				"description": "A leckék, a gyakorlás és a próbavizsga internet nélkül is működnek. A bejelentkezés és a szinkronizálás addig vár, amíg újra online nem vagy."

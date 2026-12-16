@@ -92,7 +92,7 @@ export default function ExamReview({ session, filter }: IExamReviewProps) {
 						replace
 						aria-current={filter === tab.value ? "page" : undefined}
 						className={cn(
-							"inline-flex min-h-11 items-center rounded-full border-2 px-4 text-[0.92rem] font-semibold",
+							"inline-flex action-pill items-center border-2 text-[0.92rem] font-semibold",
 							filter === tab.value
 								? "border-primary bg-primary text-primary-foreground"
 								: "border-border bg-card hover:bg-accent",

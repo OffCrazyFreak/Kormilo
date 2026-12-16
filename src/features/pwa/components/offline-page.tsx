@@ -23,7 +23,7 @@ export default function OfflinePage() {
 					size="primary"
 					type="button"
 					onClick={() => window.location.reload()}
-					className="text-[1rem] px-6"
+					className="text-[1rem] px-3"
 				>
 					{t("retry")}
 				</Button>
@@ -31,7 +31,7 @@ export default function OfflinePage() {
 					size="primary"
 					asChild
 					variant="ghost"
-					className="text-[1rem] px-6"
+					className="text-[1rem] px-3"
 				>
 					<Link to="/pocetna">{t("home")}</Link>
 				</Button>

@@ -127,7 +127,7 @@ export default function PanPanScenarios({
 				<button
 					type="button"
 					onClick={lastOne ? restart : next}
-					className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand px-4 text-[0.88rem] font-semibold text-white focus-visible:outline-hidden hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
+					className="inline-flex action-pill items-center gap-2 bg-brand text-[0.88rem] font-semibold text-white focus-visible:outline-hidden hover:bg-[#0a63b0] focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60"
 				>
 					<RotateCcw className="size-4" aria-hidden />
 					{lastOne ? t("restart") : t("next")}

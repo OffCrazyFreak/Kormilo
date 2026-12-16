@@ -38,7 +38,7 @@ export default function ChartDividers() {
 			<div className="flex flex-wrap gap-2">
 				<button
 					type="button"
-					className="min-h-11 rounded-full bg-brand px-5 text-sm font-semibold text-white focus-visible:ring-2"
+					className="action-pill bg-brand px-2.5 text-sm font-semibold text-white focus-visible:ring-2"
 					onClick={() => transfer(!onScale)}
 				>
 					{onScale ? t("return") : t("transfer")}

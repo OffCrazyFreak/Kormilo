@@ -51,7 +51,7 @@ export default function ResumeCard({ session }: IResumeCardProps) {
 			<Button
 				size="primary"
 				asChild
-				className="text-[1rem] mt-4 w-full bg-[#ffb43c] text-[#002c78] hover:bg-[#ffc25e] sm:w-auto sm:px-7"
+				className="text-[1rem] mt-4 w-full bg-[#ffb43c] text-[#002c78] hover:bg-[#ffc25e] sm:w-auto sm:px-3.5"
 			>
 				<Link to="/ispit/$sessionId" params={{ sessionId: session.id }}>
 					{timeUp ? t("viewResult") : t("continue")}

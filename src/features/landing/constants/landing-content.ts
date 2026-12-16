@@ -85,9 +85,6 @@ export const costs: CostItem[] = [
 	{ id: "course", from: 100, to: 350 },
 ];
 
-/** The day the facts on this page were last checked. */
-export const factsCheckedOn = "2026-11-23";
-
 /** The day the fees and the course price were last checked (the A fee and the course price are school figures, not official ones). */
 export const feesCheckedOn = "2026-12-13";
 
@@ -102,12 +99,5 @@ export const pillars: Pillar[] = [
 	{ id: "vjezbanje", messageKey: "practice" },
 	{ id: "ispit", messageKey: "exam" },
 ];
-
-/** Readiness and light gamification. */
-export const readiness = {
-	sampleValue: 78,
-	// The names of real badges, written the same as on the progress page.
-	badges: ["uvod-gotov", "prvi-polozen-ispit", "sve-lekcije"],
-} as const;
 
 export const faqs = ["languages", "dates", "duration", "free"] as const;
