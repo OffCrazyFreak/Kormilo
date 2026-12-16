@@ -81,6 +81,10 @@
 	"visuals": {
 		"title": "Grafiken"
 	},
+	"sampleVisuals": {
+		"title": "Visualisierungen für die Skipper-Prüfung",
+		"description": "Entdecke interaktive Darstellungen aus den Lektionen nach Prüfungsthema."
+	},
 	"samples": {
 		"title": "Beispielfragen für die Skipper-Prüfung",
 		"description": "Beispielfragen aus allen Bereichen der Skipper-Prüfung, mit richtiger Antwort und Erklärung.",

@@ -1,4 +1,12 @@
 {
+	"tabs": {
+		"label": "Study materials",
+		"questions": "Questions",
+		"visuals": "Visualizations"
+	},
+	"visuals": {
+		"intro": "Explore interactive lesson visuals by exam topic."
+	},
 	"index": {
 		"eyebrow": "SAMPLE QUESTIONS",
 		"title": "Sample questions for the boat skipper exam",

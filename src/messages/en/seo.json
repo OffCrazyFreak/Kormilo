@@ -81,6 +81,10 @@
 	"visuals": {
 		"title": "Visuals"
 	},
+	"sampleVisuals": {
+		"title": "Visualizations for the boat skipper exam",
+		"description": "Explore interactive lesson visuals by exam topic."
+	},
 	"samples": {
 		"title": "Sample questions for the boat skipper exam",
 		"description": "Sample questions from every area of the boat skipper exam, with the right answer and an explanation.",
