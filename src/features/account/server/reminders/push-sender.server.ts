@@ -1,3 +1,4 @@
+import { ECDH } from "node:crypto";
 import { sendNotification } from "web-push";
 import type { IReminderMessage } from "@/features/account/server/reminders/reminder-message";
 import type { getVapidConfig } from "@/features/account/server/reminders/vapid.server";
@@ -13,6 +14,7 @@ export interface IStoredSubscription {
 export type PushSender = (
 	subscription: IStoredSubscription,
 	message: IReminderMessage,
+	ttl: number,
 ) => Promise<PushResult>;
 
 // A reminder is stale after a few hours, so the push service drops it instead of delivering it at noon.
@@ -24,10 +26,34 @@ const REQUEST_TIMEOUT_MS = 5000;
 // The push service answers 404 or 410 once the browser has dropped the subscription.
 const GONE_STATUSES = [404, 410];
 
+export function validPushKeys({
+	p256dh,
+	auth,
+}: Pick<IStoredSubscription, "p256dh" | "auth">) {
+	const point = Buffer.from(p256dh, "base64url");
+	const secret = Buffer.from(auth, "base64url");
+	if (
+		point.length !== 65 ||
+		point[0] !== 4 ||
+		secret.length !== 16 ||
+		point.toString("base64url") !== p256dh ||
+		secret.toString("base64url") !== auth
+	)
+		return false;
+	try {
+		ECDH.convertKey(point, "prime256v1");
+		return true;
+	} catch {
+		return false;
+	}
+}
+
 export function createPushSender(
 	config: NonNullable<ReturnType<typeof getVapidConfig>>,
 ): PushSender {
-	return async function send(subscription, message) {
+	return async function send(subscription, message, ttl) {
+		if (!validPushKeys(subscription)) return "gone";
+
 		try {
 			await sendNotification(
 				{
@@ -36,7 +62,7 @@ export function createPushSender(
 				},
 				JSON.stringify(message),
 				{
-					TTL: TTL_SECONDS,
+					TTL: Math.min(ttl, TTL_SECONDS),
 					timeout: REQUEST_TIMEOUT_MS,
 					urgency: "normal",
 					vapidDetails: {
@@ -56,7 +82,7 @@ export function createPushSender(
 			}
 
 			// Never the subscription: its address is a credential for that browser.
-			console.error("push send failed", status, (error as Error).message);
+			console.error("push send failed", status);
 
 			return "failed";
 		}

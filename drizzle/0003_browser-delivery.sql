@@ -1,0 +1,1 @@
+ALTER TABLE `push_subscription` ADD `last_sent_on` text;

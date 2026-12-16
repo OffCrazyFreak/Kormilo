@@ -6,7 +6,7 @@ export function isPushSupported(): boolean {
 	);
 }
 
-async function currentSubscription(): Promise<PushSubscription | null> {
+export async function currentSubscription(): Promise<PushSubscription | null> {
 	if (!isPushSupported()) {
 		return null;
 	}
@@ -23,5 +23,40 @@ export async function localPushEndpoint(): Promise<string | null> {
 
 /** Drops this browser's subscription, so a reminder cannot reach the next person who uses it; the server forgets the address when the push service answers that it is gone. */
 export async function unsubscribeFromPush(): Promise<void> {
+	try {
+		localStorage.removeItem(PUSH_FINGERPRINT);
+	} catch {
+		// Storage may be disabled even when notifications are allowed.
+	}
 	await (await currentSubscription())?.unsubscribe();
+}
+
+const PUSH_FINGERPRINT = "kormilo:push-address-hash";
+
+export async function addressFingerprint(endpoint: string) {
+	const digest = await crypto.subtle.digest(
+		"SHA-256",
+		new TextEncoder().encode(endpoint),
+	);
+	return Array.from(new Uint8Array(digest), (byte) =>
+		byte.toString(16).padStart(2, "0"),
+	).join("");
+}
+
+export function previousFingerprint() {
+	try {
+		return localStorage.getItem(PUSH_FINGERPRINT);
+	} catch {
+		return null;
+	}
+}
+
+export async function rememberAddress(endpoint: string) {
+	try {
+		const fingerprint = await addressFingerprint(endpoint);
+		if ((await localPushEndpoint()) === endpoint)
+			localStorage.setItem(PUSH_FINGERPRINT, fingerprint);
+	} catch {
+		// The manual enable button remains available without persistent storage.
+	}
 }

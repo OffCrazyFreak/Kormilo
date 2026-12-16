@@ -30,13 +30,40 @@ async function subscribeWithKey(
 		applicationServerKey: decodeKey(publicKey),
 	};
 
-	try {
-		return await registration.pushManager.subscribe(options);
-	} catch {
-		// A subscription made with another key blocks a new one; dropping it lets the retry through.
-		await (await registration.pushManager.getSubscription())?.unsubscribe();
+	const existing = await registration.pushManager.getSubscription();
+	const key = existing?.options.applicationServerKey;
+	if (existing && key) {
+		const stored = new Uint8Array(key);
+		if (
+			stored.length === options.applicationServerKey.length &&
+			stored.every((byte, i) => byte === options.applicationServerKey[i])
+		)
+			return existing;
+		// A changed site key requires a new subscription. Transient errors must leave the existing one alone.
+		if (!(await existing.unsubscribe())) {
+			const current = await registration.pushManager.getSubscription();
+			if (current?.endpoint === existing.endpoint)
+				throw new Error("Push key mismatch");
+		}
+	}
+	return registration.pushManager.subscribe(options);
+}
 
-		return registration.pushManager.subscribe(options);
+async function activeRegistration() {
+	const workers = navigator.serviceWorker;
+	const registration = await workers.getRegistration();
+	if (registration?.active) return registration;
+
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	try {
+		return await Promise.race([
+			workers.ready,
+			new Promise<null>((resolve) => {
+				timer = setTimeout(() => resolve(null), 8000);
+			}),
+		]);
+	} finally {
+		clearTimeout(timer);
 	}
 }
 
@@ -49,41 +76,21 @@ async function permissionGranted(): Promise<boolean> {
 	return permission === "granted";
 }
 
-async function createSubscription(
-	publicKey: string,
-): Promise<PushSubscriptionInput | null> {
-	// The worker is only registered in a production build, and `ready` would never settle without it.
-	const registration = await navigator.serviceWorker.getRegistration();
-
-	if (!registration) {
-		return null;
-	}
-
-	try {
-		const subscription = await subscribeWithKey(registration, publicKey);
-		const parsed = pushSubscriptionSchema.safeParse(subscription.toJSON());
-
-		return parsed.success ? parsed.data : null;
-	} catch {
-		return null;
-	}
-}
-
-/** Asks for permission, which must follow a tap, and subscribes this browser to push. */
+/** Asks for permission directly from a tap, before waiting for worker activation. */
 export async function subscribeToPush(
 	publicKey: string,
 ): Promise<SubscribeResult> {
-	if (!isPushSupported()) {
+	if (!isPushSupported()) return { status: "failed" };
+	try {
+		if (!(await permissionGranted())) return { status: "denied" };
+		const registration = await activeRegistration();
+		if (!registration?.active) return { status: "failed" };
+		const subscription = await subscribeWithKey(registration, publicKey);
+		const parsed = pushSubscriptionSchema.safeParse(subscription.toJSON());
+		if (parsed.success)
+			return { status: "subscribed", subscription: parsed.data };
+	} catch {
 		return { status: "failed" };
 	}
-
-	if (!(await permissionGranted())) {
-		return { status: "denied" };
-	}
-
-	const subscription = await createSubscription(publicKey);
-
-	return subscription
-		? { status: "subscribed", subscription }
-		: { status: "failed" };
+	return { status: "failed" };
 }

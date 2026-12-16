@@ -51,9 +51,14 @@ const BASE64_URL = /^[A-Za-z0-9_-]+$/;
 export const pushSubscriptionSchema = z.object({
 	endpoint: z.url().max(2048).refine(isPushServiceEndpoint),
 	keys: z.object({
-		p256dh: z.string().max(256).regex(BASE64_URL),
-		auth: z.string().max(64).regex(BASE64_URL),
+		p256dh: z.string().length(87).regex(BASE64_URL),
+		auth: z.string().length(22).regex(BASE64_URL),
 	}),
+});
+
+export const renewSubscriptionSchema = z.object({
+	previous: z.string().regex(/^[a-f0-9]{64}$/),
+	subscription: pushSubscriptionSchema,
 });
 
 export const saveReminderSchema = z.object({

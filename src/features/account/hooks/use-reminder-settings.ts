@@ -12,7 +12,7 @@ import type {
 } from "@/features/account/utils/reminder-schema";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import { ProgressContext } from "@/lib/progress/progress-context";
-import { unsubscribeFromPush } from "@/lib/pwa/push-support";
+import { rememberAddress, unsubscribeFromPush } from "@/lib/pwa/push-support";
 import { REMINDER_SETTINGS_KEY as SETTINGS_KEY } from "@/lib/query/reminder-query-keys";
 
 type ReminderBase = Pick<
@@ -120,7 +120,10 @@ export default function useReminderSettings() {
 			enabled: true,
 			subscription: result.subscription,
 		}).then(
-			() => toast.success(t("enabled")),
+			async () => {
+				await rememberAddress(result.subscription.endpoint);
+				toast.success(t("enabled"));
+			},
 			() => undefined,
 		);
 

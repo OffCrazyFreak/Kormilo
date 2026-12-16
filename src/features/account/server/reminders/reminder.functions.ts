@@ -1,8 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getDb } from "@/db";
+import { validPushKeys } from "@/features/account/server/reminders/push-sender.server";
 import {
 	readEndpoints,
 	readReminder,
+	renewSubscription,
 	saveReminder,
 	saveReminderLocale,
 } from "@/features/account/server/reminders/reminder-store.server";
@@ -11,6 +13,7 @@ import { lookupRequestSession } from "@/features/account/server/request-session.
 import { requireUser } from "@/features/account/server/require-user";
 import {
 	type IReminderSettings,
+	renewSubscriptionSchema,
 	saveReminderLocaleSchema,
 	saveReminderSchema,
 } from "@/features/account/utils/reminder-schema";
@@ -35,10 +38,12 @@ export const saveReminderSettings = createServerFn({ method: "POST" })
 		const user = await requireUser(lookupRequestSession);
 
 		try {
+			if (data.subscription && !validPushKeys(data.subscription.keys))
+				throw new Error("Invalid push keys");
 			await saveReminder(getDb(), user.id, data);
-		} catch (error) {
-			// A raw database error can carry the SQL and its values, so only the log keeps it.
-			console.error("saveReminderSettings failed", error);
+		} catch {
+			// Database errors can contain private subscription addresses.
+			console.error("saveReminderSettings failed");
 
 			throw new Error("Spremanje nije uspjelo");
 		}
@@ -54,4 +59,17 @@ export const saveReminderLanguage = createServerFn({ method: "POST" })
 		await saveReminderLocale(getDb(), user.id, data.locale);
 
 		return { saved: true };
+	});
+
+export const renewBrowserSubscription = createServerFn({ method: "POST" })
+	.validator(renewSubscriptionSchema)
+	.handler(async ({ data }) => {
+		const user = await requireUser(lookupRequestSession);
+		if (!validPushKeys(data.subscription.keys)) return false;
+		return renewSubscription(
+			getDb(),
+			user.id,
+			data.previous,
+			data.subscription,
+		).catch(() => false);
 	});
