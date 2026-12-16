@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { BookOpen, ClipboardCheck, PencilLine } from "lucide-react";
 import { useTranslations } from "use-intl";
-import BrandMark from "@/components/custom/layout/brand-mark";
 import { studyLinks } from "@/components/custom/layout/header";
+import Wordmark from "@/components/custom/layout/wordmark";
 import LandingCtas from "../landing-ctas";
 
 const icons = { lessons: BookOpen, practice: PencilLine, exam: ClipboardCheck };
@@ -12,11 +12,7 @@ export default function HeroSection() {
 	return (
 		<section id="hero">
 			<h1>
-				<span className="sr-only">Kormilo</span>
-				<span aria-hidden>
-					K<BrandMark className="inline-block" />
-					rmilo
-				</span>
+				<Wordmark className="text-inherit!" />
 			</h1>
 			<div>
 				<small>{t("hero.eyebrow")}</small>

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://kormilo.eu"><img src="public/og-image.png" alt="Kormilo - free exam prep for the Croatian boat licence" width="100%"/></a>
+  <a href="https://kormilo.eu"><img src="public/og-image-en.png" alt="Kormilo - free exam prep for the Croatian boat licence" width="100%"/></a>
 </p>
 
 # Kormilo
@@ -63,7 +63,7 @@ The English version, light theme, signed in as the demo learner: a few lessons i
 <p align="center">
   <img width="24%" src="docs/screenshots/home-phone.png" alt="Kormilo - the home page with the exam countdown, the daily plan and the weakest subject"/>
   <img width="24%" src="docs/screenshots/learn-phone.png" alt="Kormilo - the Learn screen with a continue card and the area cards"/>
-  <img width="24%" src="docs/screenshots/lesson-phone.png" alt="Kormilo - a lesson with an interactive compass visual"/>
+  <img width="24%" src="docs/screenshots/lesson-phone.png" alt="Kormilo - a lesson showing how a boat moves over waves"/>
   <img width="24%" src="docs/screenshots/practice-phone.png" alt="Kormilo - a practice question answered correctly, with the explanation"/>
 </p>
 

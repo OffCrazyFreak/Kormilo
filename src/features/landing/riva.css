@@ -313,6 +313,7 @@
 		padding-top: calc(var(--h) * 0.055);
 	}
 	& #end h2 {
+		scroll-margin-top: 70px;
 		font-size: min(7vw, 68px);
 	}
 	& #end p {

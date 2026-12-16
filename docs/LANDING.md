@@ -2,6 +2,8 @@
 
 The public route renders the translated sections in `src/features/landing/components/landing-page.tsx` before the 3D module loads. It uses the same study destinations as the header. Below 768 px the hero also exposes them outside the menu. The header starts transparent and switches to the full wordmark on navy after 38 px of scrolling. The compact navy installation offer waits until the hero leaves the viewport and hides again on return. Other routes keep their normal header and installation prompt.
 
+The Riva wordmark uses Georgia with a wheel in place of the first o. The owner selected the navy version for light surfaces and the ivory version for dark ones. The compass arrow keeps its gold faces. Check both versions in the sidebar and header. The #pocni link leaves 70 px above the closing heading to clear the fixed header. The Google sign-in button depends on the existing sign-in settings. For screenshots, verify that it appears in the header and both calls to action when enabled.
+
 ## How scrolling drives the scene
 
 - `scene/voyage.ts` measures the real sections and maps scroll position to a continuous journey. Check its stops when adding or moving a section. Opening a question, changing viewport size or loading a font can change their positions. The shade canvas follows the text boxes across section boundaries.

@@ -100,7 +100,7 @@ header[data-riva] {
 		height: 21px;
 	}
 	& > div > a svg,
-	& .text-ink {
+	& [data-wordmark] {
 		color: inherit;
 	}
 	& button:is([aria-haspopup="dialog"], [aria-haspopup="menu"]) {

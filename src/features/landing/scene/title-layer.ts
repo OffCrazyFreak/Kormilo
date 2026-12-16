@@ -1,6 +1,7 @@
 import * as T from "three";
 import {
 	ARROW_FACES,
+	RIVA_WHITE,
 	WHEEL_PATH,
 } from "@/components/custom/layout/brand-mark-shape";
 
@@ -19,7 +20,7 @@ function titleTexture() {
 	ctx.font = `bold ${size}px Georgia`;
 	ctx.textAlign = "left";
 	ctx.textBaseline = "middle";
-	ctx.fillStyle = "#fffae8";
+	ctx.fillStyle = RIVA_WHITE;
 	ctx.shadowColor = "#00243e99";
 	ctx.shadowBlur = width * 0.013;
 	ctx.shadowOffsetY = 3;
