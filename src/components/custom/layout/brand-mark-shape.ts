@@ -11,5 +11,4 @@ export const ARROW_FACES = [
 	{ points: "122.6,203.4 178.4,211.3 194.3,268.2 193,196", fill: "#b07d22" },
 ] as const;
 
-export const WOOD = "#7a3f1a";
-export const WOOD_LIGHT = "#a8622f";
+export const RIVA_WHITE = "#fffae8";

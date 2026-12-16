@@ -32,5 +32,7 @@
 	"passTitle": "Vorbeifahrt",
 	"passLabel": "Vorbeifahrt: {pass}",
 	"lateralPass": "{direction, select, inbound {{side, select, port {Du läufst ein: Lass das Zeichen auf deiner linken Seite liegen.} other {Du läufst ein: Lass das Zeichen auf deiner rechten Seite liegen.}}} other {{side, select, port {Du läufst aus: Lass das Zeichen auf deiner linken Seite liegen.} other {Du läufst aus: Lass das Zeichen auf deiner rechten Seite liegen.}}}}",
-	"harbour": "HAFEN"
+	"harbour": "HAFEN",
+	"daylight": "Tageslicht",
+	"prompt": "Welches Kardinalzeichen ist das?"
 }

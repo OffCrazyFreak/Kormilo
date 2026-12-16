@@ -76,6 +76,7 @@ export default function CollisionSituations({
 	return (
 		<div className="space-y-4">
 			<OptionButtons
+				tone="night"
 				label={t("pickerLabel")}
 				options={SITUATIONS.map((id) => ({
 					value: id,
@@ -86,7 +87,7 @@ export default function CollisionSituations({
 			/>
 
 			{scenario ? (
-				<div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start">
+				<div className="grid gap-4">
 					<CollisionScene key={`${selected}-${own}`} scenario={scenario} />
 					<StatusBox className="text-[0.92rem] leading-relaxed">
 						<p className="font-serif text-lg">{t(`titles.${scenario.id}`)}</p>

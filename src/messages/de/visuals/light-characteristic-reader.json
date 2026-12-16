@@ -10,5 +10,11 @@
 	"sectorChart": {
 		"label": "Das Schiff liegt auf Peilung {degrees}° vom Leuchtturm.",
 		"shallows": "Untiefe"
-	}
+	},
+	"speed": "Wiedergabegeschwindigkeit",
+	"time": "Zeit",
+	"hiddenLabel": "Lichtzeichen des Leuchtturms",
+	"quiz": "Quiz",
+	"explore": "Erkunden",
+	"prompt": "Welche Kennung passt zu den Blitzen?"
 }

@@ -61,5 +61,8 @@
 		"shallows": "plitvina",
 		"radius": "polmer: od sidra do krme"
 	},
-	"shorePoint": "točka {number}"
+	"shorePoint": "točka {number}",
+	"view": "Pogled",
+	"chainSlider": "Dolžina verige",
+	"direction": "Kam piha veter"
 }

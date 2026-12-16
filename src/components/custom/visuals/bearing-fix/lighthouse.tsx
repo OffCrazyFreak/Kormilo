@@ -1,38 +1,16 @@
-import {
-	PALETTE,
-	SIGNAL,
-} from "@/components/custom/visuals/shared/visual-palette";
-
 interface ILighthouseProps {
-	/** Position of the light, which is the point the bearings are taken to. */
 	x: number;
 	y: number;
-	label?: string;
 }
-
-/** A small charted lighthouse: white tower, lit top. */
-export default function Lighthouse({ x, y, label }: ILighthouseProps) {
+export default function Lighthouse({ x, y }: ILighthouseProps) {
 	return (
-		<g>
-			<path
-				d={`M${x - 5} ${y + 13} L${x - 3} ${y + 2} H${x + 3} L${x + 5} ${y + 13} Z`}
-				fill={SIGNAL.white}
-				stroke={PALETTE.navy}
-				strokeWidth="1.2"
-			/>
-			<circle cx={x} cy={y} r="3.2" fill={PALETTE.sun} stroke={PALETTE.navy} />
-			{label && (
-				<text
-					x={x - 9}
-					textAnchor="end"
-					y={y + 4}
-					fontSize="11"
-					fontWeight="600"
-					fill={PALETTE.navy}
-				>
-					{label}
-				</text>
-			)}
+		<g transform={`translate(${x} ${y})`} stroke="#183444" strokeWidth="1.2">
+			<ellipse cy="8" rx="11" ry="3" fill="#6b5546" />
+			<path d="M-7 8L-4 -9H4L7 8Z" fill="#fff6de" />
+			<path d="M-6 2L-5 -3H5L6 2Z" fill="#d53e26" stroke="none" />
+			<path fill="#fff69c" d="M-5 -9V-17H5V-9Z" />
+			<path d="M-8 -17L0 -23L8 -17Z" fill="#ec4d34" />
+			<path d="M-8 -9H8" strokeWidth="2" />
 		</g>
 	);
 }

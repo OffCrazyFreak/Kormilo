@@ -78,5 +78,6 @@
 			"label": "Voltage falling",
 			"text": "The battery is not charging. Save power (you need the VHF to call for help) and, when it is safe, check the connections and the belt."
 		}
-	}
+	},
+	"crank": "Crank angle"
 }

@@ -61,5 +61,8 @@
 		"shallows": "Untiefe",
 		"radius": "Radius: vom Anker bis zum Heck"
 	},
-	"shorePoint": "Punkt {number}"
+	"shorePoint": "Punkt {number}",
+	"view": "Ansicht",
+	"chainSlider": "Kettenlänge",
+	"direction": "Wohin der Wind weht"
 }

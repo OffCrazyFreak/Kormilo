@@ -10,6 +10,7 @@ import {
 	PALETTE,
 	SIGNAL,
 } from "@/components/custom/visuals/shared/visual-palette";
+import SurveyWater from "../shared/sea/survey-water";
 
 interface ICoastSceneProps {
 	length: number;
@@ -53,9 +54,8 @@ export default function CoastScene({
 	return (
 		<Stage
 			model={{ id: "coast-distance", limits: [...ZONE_LINES] }}
-			frame={{ value: (minDistance ?? 0) / 400 }}
+			frame={{ value: (minDistance ?? 0) / 400, lift: length }}
 			label={label}
-			diagramFirst
 		>
 			<svg
 				viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -83,6 +83,7 @@ export default function CoastScene({
 				</defs>
 
 				<rect width={WIDTH} height={HEIGHT} fill={PALETTE.sea} />
+				<SurveyWater width={360} height={330} />
 				<rect width={WIDTH} height={SHORE_Y} fill={PALETTE.land} />
 				<line
 					x1="0"

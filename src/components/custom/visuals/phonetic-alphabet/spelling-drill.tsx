@@ -8,6 +8,7 @@ import {
 	spell,
 } from "@/components/custom/visuals/phonetic-alphabet/phonetic-data";
 import { cn } from "@/lib/utils";
+import RadioStage from "../vhf-radio-call/radio-stage";
 
 interface ISpellingDrillProps {
 	words: readonly string[];
@@ -57,6 +58,14 @@ export default function SpellingDrill({ words }: ISpellingDrillProps) {
 
 	return (
 		<div className="space-y-4">
+			<RadioStage
+				id="phonetic-alphabet"
+				radio={{
+					text: finished ? word : (current?.symbol ?? ""),
+					indicator: `${done.length} / ${letters.length}`,
+					tx: finished,
+				}}
+			/>
 			<div>
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
 					{t("spellTitle")}
@@ -76,7 +85,7 @@ export default function SpellingDrill({ words }: ISpellingDrillProps) {
 							position < done.length
 								? "border-[#14a05a] bg-[#14a05a]/10"
 								: position === done.length
-									? "border-[#ffb43c] bg-[#ffe89a]/50 dark:bg-amber-400/15 dark:text-amber-200"
+									? "border-[#ffb43c] bg-amber-400/15 text-amber-200"
 									: "border-ink/10",
 						)}
 					>

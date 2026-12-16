@@ -10,5 +10,11 @@
 	"sectorChart": {
 		"label": "Brod je na smjeru {degrees}° od svjetionika.",
 		"shallows": "plićina"
-	}
+	},
+	"speed": "Brzina prikaza",
+	"time": "Vrijeme",
+	"hiddenLabel": "Bljeskovi svjetionika",
+	"quiz": "Kviz",
+	"explore": "Pregled",
+	"prompt": "Kojoj oznaci odgovara ritam bljeskova?"
 }

@@ -57,7 +57,7 @@ export default function WindCurrentArrows({
 
 			<div
 				className={
-					kinds.length > 1 ? "grid grid-cols-2 gap-4" : "mx-auto max-w-72"
+					kinds.length > 1 ? "grid gap-4 sm:grid-cols-2" : "mx-auto max-w-72"
 				}
 			>
 				{kinds.map((kind) => (

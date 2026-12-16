@@ -15,13 +15,17 @@ interface IBuoyFigureProps {
 	transform?: string;
 }
 
-const BODY_PATHS: Record<BuoyShape, string> = {
+export const BODY_PATHS: Record<BuoyShape, string> = {
 	can: "M36 118 h48 v64 h-48 z",
 	cone: "M32 182 L50 112 h20 L88 182 z",
 	pillar: "M48 84 h24 v78 h18 l-6 20 h-48 l-6 -20 h18 z",
 };
 
-const BODY_TOP: Record<BuoyShape, number> = { can: 118, cone: 112, pillar: 84 };
+export const BODY_TOP: Record<BuoyShape, number> = {
+	can: 118,
+	cone: 112,
+	pillar: 84,
+};
 
 /** Side view of an IALA mark: painted body, mast, lamp and topmark, floating on a waterline at y 182. */
 export default function BuoyFigure({

@@ -25,6 +25,8 @@ import {
 	readOption,
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
+import PlayToggle from "../shared/play-toggle";
+import { useAutoplay } from "../shared/use-autoplay";
 
 interface IPropellerWalkProps {
 	mode?: Mode;
@@ -47,18 +49,24 @@ export function fromVisualProps(
 	};
 }
 
-export default function PropellerWalk(props: IPropellerWalkProps) {
+export default function PropellerWalk({
+	mode: initialMode = "izboj",
+	propeller: initialPropeller = "desnokretni",
+	gear: initialGear = "krmom",
+	rudder: initialRudder = "desno",
+	hideAnswer = false,
+}: IPropellerWalkProps) {
 	const t = useTranslations("visuals.propeller-walk");
-	const hideAnswer = props.hideAnswer ?? false;
-	const [mode, setMode] = useState<Mode>(props.mode ?? "izboj");
-	const [propeller, setPropeller] = useState<Propeller>(
-		props.propeller ?? "desnokretni",
-	);
-	const [gear, setGear] = useState<Gear>(props.gear ?? "krmom");
-	const [rudder, setRudder] = useState<Rudder>(props.rudder ?? "desno");
+
+	const [mode, setMode] = useState<Mode>(initialMode);
+	const [propeller, setPropeller] = useState<Propeller>(initialPropeller);
+	const [gear, setGear] = useState<Gear>(initialGear);
+	const [rudder, setRudder] = useState<Rudder>(initialRudder);
+	const [playing, setPlaying] = useAutoplay();
 	const arrowId = useId();
 	const flowArrowId = useId();
 
+	const clockwise = turnsClockwise(propeller, gear);
 	const isRudder = mode === "kormilo";
 	const swing = isRudder
 		? rudderSwing(rudder, gear)
@@ -72,23 +80,34 @@ export default function PropellerWalk(props: IPropellerWalkProps) {
 			model={{
 				id: "propeller-walk",
 				kind: propeller,
+				weight: swing.angle,
+				water: gear === "naprijed" ? 1 : -1,
 				variant: isRudder ? rudder : undefined,
 			}}
-			frame={{ value: turnsClockwise(propeller, gear) ? -1 : 1 }}
-			label={label}
-			animate
+			frame={{ value: clockwise ? -1 : 1 }}
+			label={t("inset.title")}
+			disabled={hideAnswer}
+			moving={playing}
 		>
 			<svg
-				viewBox={isRudder ? "-15 0 262 304" : "-15 0 370 304"}
+				viewBox="-15 0 370 304"
 				role="img"
 				aria-label={label}
-				className={`mx-auto block w-full ${isRudder ? "max-w-[18rem]" : "max-w-md"}`}
+				className="mx-auto block w-full max-w-md"
 			>
 				<defs>
 					<RouteArrowMarker id={arrowId} color={PALETTE.navy} />
 					<RouteArrowMarker id={flowArrowId} color={PALETTE.ocean} />
 				</defs>
-				<rect width="100%" height="304" rx="16" fill={PALETTE.sea} />
+				<rect x="-15" width="100%" height="304" rx="16" fill="#b3dfec" />
+				{Array.from({ length: 15 }, (_, i) => (
+					<path
+						key={String(i * 21)}
+						d={`M-12 ${i * 21} h360 M${i * 24} 0v304`}
+						stroke="#0c5379"
+						opacity=".12"
+					/>
+				))}
 				<BoatScene
 					gear={gear}
 					rudder={isRudder ? rudder : undefined}
@@ -96,13 +115,13 @@ export default function PropellerWalk(props: IPropellerWalkProps) {
 					arrowId={arrowId}
 					flowArrowId={flowArrowId}
 				/>
-				{!isRudder && (
-					<PropInset
-						clockwise={turnsClockwise(propeller, gear)}
-						arrowId={arrowId}
-						showLabels={!hideAnswer}
-					/>
-				)}
+
+				<PropInset
+					playing={playing && !hideAnswer}
+					clockwise={clockwise}
+					arrowId={arrowId}
+					showLabels={!hideAnswer}
+				/>
 			</svg>
 		</Stage>
 	);
@@ -113,16 +132,29 @@ export default function PropellerWalk(props: IPropellerWalkProps) {
 
 	return (
 		<div className="space-y-4">
-			<WalkControls
-				mode={mode}
-				propeller={propeller}
-				gear={gear}
-				rudder={rudder}
-				onMode={setMode}
-				onPropeller={setPropeller}
-				onGear={setGear}
-				onRudder={setRudder}
-			/>
+			<div className="flex flex-wrap items-center justify-between gap-2">
+				<div className="min-w-0 w-full">
+					<WalkControls
+						mode={mode}
+						propeller={propeller}
+						gear={gear}
+						rudder={rudder}
+						onMode={setMode}
+						onPropeller={setPropeller}
+						onGear={setGear}
+						onRudder={setRudder}
+					/>
+				</div>
+				<span className="text-sm">
+					{t("inset.title")} ·{" "}
+					{t(clockwise ? "inset.turnsRight" : "inset.turnsLeft")}
+				</span>
+				<PlayToggle
+					tone="night"
+					playing={playing}
+					onToggle={() => setPlaying(!playing)}
+				/>
+			</div>
 			{drawing}
 			<StatusBox
 				as="p"

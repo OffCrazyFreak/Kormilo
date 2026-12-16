@@ -1,253 +1,201 @@
+import { type PointerEvent, useRef } from "react";
 import { useTranslations } from "use-intl";
-import type { DividersStep } from "@/components/custom/visuals/chart-dividers/dividers-steps";
 import ChartPaper from "../shared/offshore/chart-paper";
+import BrassDividers from "./brass-dividers";
+import { latitudeY, measure, type Pin, type START } from "./dividers-steps";
 
 interface IDividersFigureProps {
-	step: DividersStep;
+	route: typeof START;
+	onScale: boolean;
+	move: (pin: Pin, x: number, y: number) => void;
+	upper: string;
+	lower: string;
 }
+const keys = {
+	ArrowUp: [0, -5],
+	ArrowDown: [0, 5],
+	ArrowRight: [5, 0],
+	ArrowLeft: [-5, 0],
+} as const;
+const WIDTH = 810;
+const HEIGHT = 466;
 
-const X0 = 52;
-const Y0 = 31;
-const WIDTH = 290;
-const HEIGHT = 200;
-/** One minute of latitude is one nautical mile. */
-const PX_PER_MINUTE = 20;
-/** A minute of longitude is shorter by the cosine of the latitude, about 0.727 at 43.4 degrees north, 14.5 px matches 43.5 degrees. */
-const PX_PER_LON_MINUTE = 14.5;
-
-const A = { x: X0 + 50, y: Y0 + 160 };
-const B = { x: X0 + 210, y: Y0 + 40 };
-const SPAN = Math.hypot(B.x - A.x, B.y - A.y);
-const ANGLE = (Math.atan2(B.y - A.y, B.x - A.x) * 180) / Math.PI;
-
-const INK = "#0b2a5b";
-
-const ROUTE = "#d9304f";
-const METAL = "#a76c2a";
-
-function dividersTransform(step: DividersStep): string {
-	if (step === 0) {
-		return `translate(${A.x}px, ${A.y + 70}px) rotate(0deg)`;
+export default function DividersFigure({
+	route,
+	onScale,
+	move,
+	upper,
+	lower,
+}: IDividersFigureProps) {
+	const t = useTranslations("visuals.chart-dividers");
+	const svg = useRef<SVGSVGElement>(null);
+	const grab = useRef(new Map<number, { x: number; y: number }>());
+	function chartPosition(event: PointerEvent<HTMLButtonElement>) {
+		const matrix = svg.current?.getScreenCTM();
+		return matrix
+			? new DOMPoint(event.clientX, event.clientY).matrixTransform(
+					matrix.inverse(),
+				)
+			: undefined;
 	}
-
-	if (step === 1) {
-		return `translate(${A.x}px, ${A.y}px) rotate(${ANGLE}deg)`;
-	}
-
-	return `translate(${X0}px, ${Y0 + HEIGHT}px) rotate(-90deg)`;
-}
-
-const MINUTES = Array.from({ length: 11 }, (_, index) => index);
-const LON_MINUTES = Array.from({ length: 11 }, (_, index) => index * 2);
-
-/** A chart with its two scales and a pair of dividers that carries a distance from the route to the latitude scale. */
-export default function DividersFigure({ step }: IDividersFigureProps) {
-	const t = useTranslations("visuals.chart-dividers.figure");
-
+	const { A, B } = route;
+	const { upperY, span } = measure(route);
 	return (
-		<svg
-			viewBox="0 0 360 262"
-			role="img"
-			aria-label={t("label")}
-			className="block h-auto w-full rounded-[0.6rem] border border-ink/15 bg-white"
-		>
-			<rect
-				x={X0}
-				y={Y0}
-				width={WIDTH}
-				height={HEIGHT}
-				fill="#fbfdff"
-				stroke={INK}
-				strokeWidth="1.4"
-			/>
-			<g transform={`translate(${X0} ${Y0})`}>
-				<ChartPaper
-					width={WIDTH}
-					height={HEIGHT}
-					corner="ne"
-					edgeTicks={false}
-				/>
-				{[1, 2, 3, 4].map((n) => (
-					<path
-						key={n}
-						d={`M${n * 4 * PX_PER_LON_MINUTE} 0v${HEIGHT}M0 ${n * 2 * PX_PER_MINUTE}h${WIDTH}`}
-						stroke={INK}
-						strokeWidth=".45"
-						opacity=".3"
-					/>
-				))}
-				{[
-					[34, 32, 41],
-					[98, 60, 32],
-					[174, 26, 19],
-					[259, 90, 16],
-					[152, 151, 35],
-					[234, 130, 28],
-				].map(([x, y, d]) => (
-					<text
-						key={d}
-						x={x}
-						y={y}
-						fontSize="9"
-						fontStyle="italic"
-						fill="#435971"
-					>
-						{d}
-					</text>
-				))}
-				{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
-					<g key={n}>
-						{[1, 2, 3, 4].map((tick) => (
-							<path
-								key={tick}
-								d={`M0 ${n * 20 + tick * 4} h-2.8`}
-								stroke={INK}
-								strokeWidth=".65"
-							/>
-						))}
+		<div className="relative overflow-hidden rounded-xl bg-[#fffdf0]">
+			<svg
+				ref={svg}
+				aria-label={t("figure.label")}
+				role="img"
+				viewBox={`0 -46 ${WIDTH} ${HEIGHT}`}
+				className="w-full"
+				fontFamily="Georgia,serif"
+				fontSize="24"
+				fill="#16354b"
+			>
+				<ChartPaper width={700} height={420} />
+				{Array.from({ length: 7 }, (_, i) => i).map((i) => (
+					<g key={43 + i} transform={`translate(${50 + 100 * i} 0)`}>
+						<path d="M0 -10V420" stroke="#264257" opacity=".32" />
+						<text y="-15" textAnchor="middle">
+							{i === 0 ? "015° " : ""}
+							{43 + i}′{i === 6 ? " E" : ""}
+						</text>
 					</g>
 				))}
-			</g>
-			{MINUTES.map((minute) => (
-				<g key={minute}>
+				{Array.from({ length: 70 }, (_, i) => i).map((i) => (
 					<path
-						d={`M${X0 - (minute % 2 === 0 ? 8 : 4)} ${Y0 + HEIGHT - minute * PX_PER_MINUTE} H${X0}`}
-						stroke={INK}
-						strokeWidth="1"
+						key={i * 10}
+						d={`M${i * 10} 0v${i % 5 === 0 ? -12 : -6}`}
+						stroke="#233d4b"
+						strokeWidth="2"
 					/>
-					{minute % 2 === 0 && (
-						<text
-							x={X0 - 11}
-							y={Y0 + HEIGHT - minute * PX_PER_MINUTE + 4}
-							fontSize="11"
-							textAnchor="end"
-							fill={INK}
-						>
-							{20 + minute}
-						</text>
-					)}
-				</g>
-			))}
-
-			{LON_MINUTES.map((minute) => (
-				<g key={minute}>
-					<path
-						d={`M${X0 + minute * PX_PER_LON_MINUTE} ${Y0} v-${minute % 4 === 0 ? 8 : 4}`}
-						stroke={INK}
-						strokeWidth="1"
-					/>
-					{minute % 4 === 0 && minute < 20 && (
-						<text
-							x={X0 + minute * PX_PER_LON_MINUTE}
-							y={Y0 - 12}
-							fontSize="11"
-							textAnchor="middle"
-							fill={INK}
-						>
-							{30 + minute}
-						</text>
-					)}
-				</g>
-			))}
-
-			<text x="6" y="14" fontSize="11" fill={INK}>
-				43°N
-			</text>
-			<text
-				x="358"
-				y="14"
-				fontSizeAdjust="0.4"
-				fontSize="11"
-				textAnchor="end"
-				fill={INK}
-			>
-				16°E
-			</text>
-
-			<line
-				x1={A.x}
-				y1={A.y}
-				x2={B.x}
-				y2={B.y}
-				stroke={ROUTE}
-				strokeWidth="2"
-				strokeDasharray="6 4"
-			/>
-			{[
-				{ label: "A", point: A },
-				{ label: "B", point: B },
-			].map(({ label, point }) => (
-				<g key={label}>
-					<circle cx={point.x} cy={point.y} r="4" fill={ROUTE} />
-					<text
-						x={point.x + 8}
-						y={point.y + 14}
-						paintOrder="stroke"
-						stroke="#fffdf0"
-						strokeWidth="3"
-						fontSize="13"
-						fontWeight="700"
-						fill={ROUTE}
+				))}
+				<path d="M0 0H700V420" fill="none" stroke="#193949" strokeWidth="2" />
+				<text x="756" y="-13" textAnchor="middle">
+					43° N
+				</text>
+				{Array.from({ length: 31 }, (_, i) => i).map((i) => (
+					<g
+						key={39 - i / 10}
+						transform={`translate(700 ${latitudeY(39 - i / 10)})`}
 					>
-						{label}
-					</text>
-				</g>
-			))}
-
-			{step === 3 && (
-				<g>
-					<rect
-						x={X0 - 4}
-						y={Y0}
-						width="8"
-						height={HEIGHT}
-						fill="#00aef3"
-						opacity="0.25"
-					/>
-					<text
-						x={X0 + WIDTH / 2}
-						textAnchor="middle"
-						paintOrder="stroke"
-						stroke="#fffdf0"
-						strokeWidth="5"
-						y={Y0 + HEIGHT - 12}
-						fontSize="13"
-						fontWeight="700"
-						fill={INK}
-					>
-						{t("reading")}
-					</text>
-				</g>
-			)}
-
-			<g
-				style={{
-					transform: dividersTransform(step),
-					transformOrigin: "0 0",
-					transition: "transform 800ms cubic-bezier(0.16, 1, 0.3, 1)",
-				}}
-				className="motion-reduce:transition-none!"
-				opacity={step === 0 ? 0 : 1}
-			>
+						<path
+							d={`M0 0h${i % 5 === 0 ? 22 : 10}`}
+							stroke="#183444"
+							strokeWidth="2"
+						/>
+						{i % 10 === 0 && (
+							<>
+								<path d="M0 0H-700" stroke="#264257" opacity=".32" />
+								{(!onScale ||
+									Math.min(
+										Math.abs(latitudeY(39 - i / 10) - upperY),
+										Math.abs(latitudeY(39 - i / 10) - upperY - span),
+									) > 36) && (
+									<text x="31" y={i === 0 ? 18 : i === 30 ? 0 : 8}>
+										{39 - i / 10}′
+									</text>
+								)}
+							</>
+						)}
+					</g>
+				))}
 				<path
-					d={`M0 0 L${SPAN / 2} 62 L${SPAN} 0`}
+					d={`M${A.x} ${A.y} L${B.x} ${B.y}`}
 					fill="none"
-					stroke={METAL}
-					strokeWidth="6"
-					strokeLinecap="round"
-					strokeLinejoin="round"
+					stroke="#aa321c"
+					strokeWidth="4"
+					strokeDasharray="9 6"
 				/>
-				<circle
-					cx={SPAN / 2}
-					cy={62}
-					r="7"
-					stroke="#643e1d"
-					strokeWidth="2"
-					fill="#e2bb70"
+				{(["A", "B"] as const).map((pin) => (
+					<g key={pin} transform={`translate(${route[pin].x} ${route[pin].y})`}>
+						<circle r="11" fill="#fffdf0" stroke="#aa321c" strokeWidth="5" />
+						<text
+							x={pin === "A" ? -34 : 34}
+							y="10"
+							textAnchor="middle"
+							fill="#822b1a"
+							paintOrder="stroke"
+							stroke="#fffdf0"
+							strokeWidth="6"
+							fontSize="32"
+							fontWeight="bold"
+						>
+							{pin}
+						</text>
+					</g>
+				))}
+				{onScale && (
+					<g
+						className="motion-safe:animate-in motion-safe:fade-in"
+						style={{ animationDelay: "1100ms", animationFillMode: "backwards" }}
+					>
+						<path
+							d={`M700 ${upperY}v${span}`}
+							stroke="#b53a19"
+							strokeWidth="5"
+						/>
+						{[upper, lower].map((value, i) => (
+							<g key={value} transform={`translate(700 ${upperY + i * span})`}>
+								<rect
+									x="3"
+									y="-18"
+									width="103"
+									height="36"
+									rx="6"
+									fill="#8f301b"
+								/>
+								<circle r="6" stroke="#b53a19" strokeWidth="3" fill="white" />
+								<text
+									x="55"
+									y="9"
+									fontWeight="bold"
+									textAnchor="middle"
+									fontSize="26"
+									fill="white"
+								>
+									{value}′
+								</text>
+							</g>
+						))}
+					</g>
+				)}
+				<BrassDividers route={route} onScale={onScale} />
+			</svg>
+			{(["A", "B"] as const).map((pin) => (
+				<button
+					type="button"
+					key={pin}
+					className="absolute size-11 -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none rounded-full focus-visible:ring-2 focus-visible:ring-[#aa321c] active:cursor-grabbing"
+					style={{
+						left: `${(route[pin].x / WIDTH) * 100}%`,
+						top: `${((route[pin].y + 46) / HEIGHT) * 100}%`,
+					}}
+					aria-label={t("pin", { pin })}
+					onPointerDown={(event) => {
+						const point = chartPosition(event);
+						if (!point) return;
+						grab.current.set(event.pointerId, {
+							x: point.x - route[pin].x,
+							y: point.y - route[pin].y,
+						});
+						event.currentTarget.setPointerCapture(event.pointerId);
+					}}
+					onLostPointerCapture={(event) => grab.current.delete(event.pointerId)}
+					onPointerMove={(event) => {
+						const offset = grab.current.get(event.pointerId);
+						if (!offset) return;
+						const point = chartPosition(event);
+						if (point) move(pin, point.x - offset.x, point.y - offset.y);
+					}}
+					onKeyDown={(event) => {
+						if (!(event.key in keys)) return;
+						event.preventDefault();
+						const [dx, dy] = keys[event.key as keyof typeof keys];
+						move(pin, route[pin].x + dx, route[pin].y + dy);
+					}}
 				/>
-				<circle cx="0" cy="0" r="2.5" fill={INK} />
-				<circle cx={SPAN} cy="0" r="2.5" fill={INK} />
-			</g>
-		</svg>
+			))}
+		</div>
 	);
 }

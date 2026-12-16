@@ -1,60 +1,35 @@
 import { Link } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 import SignInButton from "@/components/custom/auth/sign-in-button";
-import { Button } from "@/components/ui/button";
 import lectureZero from "@/content/voditelj-brodice/lecture-0";
 import useHasLocalProgress from "@/features/landing/hooks/use-has-local-progress";
 import useAuthStatus, { canOfferSignIn } from "@/lib/auth/use-auth-status";
-import { cn } from "@/lib/utils";
-
-interface ILandingCtasProps {
-	onDark?: boolean;
-	/** Centres the buttons under centred text; they line up to the left by default. */
-	centered?: boolean;
-}
-
-/**
- * The two primary calls to action, shared across sections. Built on the shadcn
- * Button with brand-blue styling layered on top.
- */
-export default function LandingCtas({ onDark, centered }: ILandingCtasProps) {
+export default function LandingCtas() {
 	const t = useTranslations("landing.cta");
 	const hasProgress = useHasLocalProgress();
 	const showSignIn = canOfferSignIn(useAuthStatus());
-
 	return (
-		<div
-			className={cn(
-				"flex flex-col gap-4 sm:flex-row sm:items-center",
-				centered ? "items-center" : "items-start",
+		<div className="flex flex-wrap justify-center gap-2">
+			{hasProgress ? (
+				<Link className="start" to="/pocetna">
+					{t("continue")}
+					<span aria-hidden>↗</span>
+				</Link>
+			) : (
+				<Link
+					className="start"
+					to="/ucenje/$area/$lesson"
+					params={{ area: lectureZero.area, lesson: lectureZero.slug }}
+				>
+					{t("start")}
+					<span aria-hidden>↗</span>
+				</Link>
 			)}
-		>
-			<Button
-				size="compact"
-				asChild
-				className="h-auto rounded-full bg-[#002c78] px-7 py-3.5 text-[0.98rem] font-semibold text-white shadow-[0_10px_30px_rgba(0,44,120,0.28)] transition-transform hover:-translate-y-0.5 hover:bg-[#002c78]"
-			>
-				{hasProgress ? (
-					<Link to="/pocetna">{t("continue")}</Link>
-				) : (
-					<Link
-						to="/ucenje/$area/$lesson"
-						params={{ area: lectureZero.area, lesson: lectureZero.slug }}
-					>
-						{t("start")}
-					</Link>
-				)}
-			</Button>
 			{showSignIn && (
 				<SignInButton
 					variant="pill"
 					returnTo="/pocetna"
-					className={cn(
-						"h-auto px-6 py-3.5 text-[0.98rem] transition-transform hover:-translate-y-0.5",
-						onDark
-							? "border-white/45 bg-transparent text-[#eaf3ff] hover:bg-white/10 hover:text-white"
-							: "border-[#0a63b0] bg-transparent text-[#0a63b0] hover:bg-[#0a63b0]/5 hover:text-[#0a63b0]",
-					)}
+					className="h-auto rounded-full border-white/45 bg-transparent px-6 py-3.5 text-white hover:bg-white/10 hover:text-white"
 				/>
 			)}
 		</div>

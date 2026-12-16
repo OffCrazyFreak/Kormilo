@@ -14,7 +14,9 @@
 		"back": "Indietro",
 		"next": "Avanti",
 		"repeat": "Ripeti",
-		"note": "Correggi prima il rilevamento alla bussola per la deviazione (devijacija) e la declinazione (varijacija), poi traccia. Il caso migliore è quando le linee si incrociano quasi ad angolo retto, come qui."
+		"note": "Correggi prima il rilevamento alla bussola per la deviazione (devijacija) e la declinazione (varijacija), poi traccia. Il caso migliore è quando le linee si incrociano quasi ad angolo retto, come qui.",
+		"task": "Dalla barca rilevi il campanile a 310° e il faro a 040°. Imposta entrambi i rilevamenti.",
+		"error": "Distanza dalla barca {error, number} m"
 	},
 	"rule": {
 		"figureLabel": "Una barca naviga su rotta dritta accanto a un faro. Il rilevamento polare ora è {angle}°.",

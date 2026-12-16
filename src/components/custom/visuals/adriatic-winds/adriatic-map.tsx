@@ -5,8 +5,9 @@ import {
 	WINDS,
 	type WindId,
 } from "@/components/custom/visuals/adriatic-winds/winds";
-import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import AdriaticBasin from "../shared/sea/adriatic-basin";
+import MapFrame from "../shared/sea/map-frame";
 
 interface IAdriaticMapProps {
 	selected: readonly WindId[];
@@ -35,14 +36,7 @@ export default function AdriaticMap({
 	const names = selected.map((id) => t(`names.${id}`));
 
 	return (
-		<Stage
-			model={{
-				id: "adriatic-winds",
-				shapes: selected.map((id) => String(WINDS[id].from)),
-			}}
-			disabled={hideNames}
-			diagramFirst
-		>
+		<MapFrame question={hideNames}>
 			<svg
 				viewBox="0 0 320 300"
 				className="block w-full"
@@ -59,62 +53,50 @@ export default function AdriaticMap({
 					</clipPath>
 				</defs>
 
-				<rect width="320" height="300" rx="16" fill={PALETTE.land} />
-				<path
-					d="M20 30 L95 8 L170 48 L238 118 L300 196 L320 232 V300 H262 L208 246 L140 188 L72 124 L30 76 z"
-					fill={PALETTE.sea}
-					clipPath={`url(#${clipId})`}
-				/>
-				<g fill={PALETTE.land} stroke={PALETTE.landEdge}>
-					<ellipse
-						cx="160"
-						cy="70"
-						rx="9"
-						ry="4"
-						transform="rotate(40 160 70)"
-					/>
-					<ellipse
-						cx="190"
-						cy="104"
-						rx="12"
-						ry="4"
-						transform="rotate(40 190 104)"
-					/>
-					<ellipse
-						cx="226"
-						cy="150"
-						rx="14"
-						ry="4"
-						transform="rotate(30 226 150)"
-					/>
-					<ellipse
-						cx="258"
-						cy="186"
-						rx="10"
-						ry="3.5"
-						transform="rotate(35 258 186)"
-					/>
+				<g clipPath={`url(#${clipId})`}>
+					<AdriaticBasin />
 				</g>
 				<g
 					fontSize="10"
 					fill={PALETTE.navy}
-					opacity="0.7"
+					opacity="0.95"
+					stroke="#fff9e7"
+					strokeWidth="2.5"
+					paintOrder="stroke"
 					fontFamily="var(--font-serif)"
 				>
-					<text x="246" y="124">
+					<text x="211" y="35">
 						{t("map.croatia")}
 					</text>
-					<text x="40" y="200">
+					<text x="42" y="185">
 						{t("map.italy")}
 					</text>
 				</g>
 
+				<circle
+					cx={C.x}
+					cy={C.y}
+					r="108"
+					stroke="#fafff7"
+					fill="#062c43"
+					fillOpacity=".15"
+					strokeWidth=".9"
+				/>
+				<circle
+					cx={C.x}
+					cy={C.y}
+					r="101"
+					stroke="#fff"
+					strokeWidth="4"
+					strokeDasharray=".75 8.064"
+					fill="none"
+				/>
 				{WIND_IDS.map((id) => {
 					const wind = WINDS[id];
 					const active = selected.includes(id);
-					const [tailX, tailY] = polar(wind.from, 118);
+					const [tailX, tailY] = polar(wind.from, 105);
 					const [headX, headY] = polar(wind.from, 36);
-					const [labelX, labelY] = polar(wind.from, 126);
+					const [labelX, labelY] = polar(wind.from, 124);
 
 					return (
 						<g
@@ -123,40 +105,57 @@ export default function AdriaticMap({
 							className={onSelect ? "cursor-pointer" : undefined}
 							aria-hidden
 						>
+							<circle
+								cx={labelX}
+								cy={labelY}
+								r="12"
+								fill={active ? "#ffbb47" : "#0c384d"}
+								stroke="#fff9e8"
+							/>
 							<line
 								x1={tailX}
 								y1={tailY}
 								x2={headX}
 								y2={headY}
-								stroke={active ? PALETTE.sun : PALETTE.navy}
-								strokeOpacity={active ? 1 : 0.35}
+								stroke="#062839"
+								strokeOpacity=".42"
+								strokeWidth={active ? 9 : 5}
+								strokeLinecap="round"
+							/>
+							<line
+								x1={tailX}
+								y1={tailY}
+								x2={headX}
+								y2={headY}
+								stroke={active ? "#ffb436" : "#f4ffff"}
+								strokeOpacity={active ? 1 : 0.82}
 								strokeWidth={active ? 6 : 3}
 								strokeLinecap="round"
 							/>
-							<circle
-								cx={headX}
-								cy={headY}
-								r={active ? 6 : 4}
-								fill={active ? PALETTE.sun : PALETTE.navy}
-								fillOpacity={active ? 1 : 0.35}
+							<path
+								d="M-7 -9 L0 4 L7 -9 Z"
+								transform={`translate(${headX} ${headY}) rotate(${wind.from})`}
+								fill={active ? "#ffae25" : "#ffffff"}
+								opacity={active ? 1 : 0.6}
 							/>
 							<text
 								x={labelX}
 								y={labelY + 4}
 								textAnchor="middle"
 								fontSize="11"
+								stroke="none"
+								strokeWidth="3"
+								paintOrder="stroke"
 								fontWeight={active ? 700 : 500}
-								fill={PALETTE.navy}
+								fill={active ? PALETTE.navy : "#ffffff"}
 							>
-								{hideNames
-									? wind.direction
-									: `${t(`names.${id}`)} ${wind.direction}`}
+								{wind.direction}
 							</text>
 						</g>
 					);
 				})}
 				<circle cx={C.x} cy={C.y} r="5" fill={PALETTE.navy} />
 			</svg>
-		</Stage>
+		</MapFrame>
 	);
 }

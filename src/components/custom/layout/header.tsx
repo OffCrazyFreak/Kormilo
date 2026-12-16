@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Menu } from "lucide-react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu/account-menu";
 import {
@@ -30,7 +30,7 @@ import useAuthStatus, {
 import { cn } from "@/lib/utils";
 
 // Real routes instead of landing anchors, so the links work on the legal pages and the gallery too.
-const NAV = [
+export const studyLinks = [
 	{ labelKey: "lessons", to: "/ucenje" },
 	{ labelKey: "practice", to: "/vjezba" },
 	{ labelKey: "exam", to: "/ispit" },
@@ -43,6 +43,20 @@ interface IHeaderProps {
 
 export default function Header({ onSearch }: IHeaderProps) {
 	const isLanding = useIsLanding();
+	const header = useRef<HTMLElement>(null);
+	useEffect(() => {
+		const element = header.current;
+		if (!isLanding || !element) return;
+		function syncHeader() {
+			element?.toggleAttribute("data-away", window.scrollY > 38);
+		}
+		syncHeader();
+		window.addEventListener("scroll", syncHeader, { passive: true });
+		return () => {
+			window.removeEventListener("scroll", syncHeader);
+			element.removeAttribute("data-away");
+		};
+	}, [isLanding]);
 	const t = useTranslations("layout.header");
 	const tCommon = useTranslations("common");
 	const authStatus = useAuthStatus();
@@ -52,7 +66,11 @@ export default function Header({ onSearch }: IHeaderProps) {
 	const linkChosen = useRef(false);
 
 	return (
-		<header className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/70 backdrop-blur-md [view-transition-name:site-header]">
+		<header
+			ref={header}
+			data-riva={isLanding || undefined}
+			className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/70 backdrop-blur-md [view-transition-name:site-header]"
+		>
 			<div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-5 md:gap-8 md:px-8">
 				<Link
 					to="/"
@@ -66,7 +84,7 @@ export default function Header({ onSearch }: IHeaderProps) {
 					className="hidden items-center gap-8 md:flex"
 					aria-label={tCommon("mainNavigation")}
 				>
-					{NAV.map((n) => (
+					{studyLinks.map((n) => (
 						<Link
 							key={n.to}
 							to={n.to}
@@ -111,6 +129,7 @@ export default function Header({ onSearch }: IHeaderProps) {
 							</button>
 						</SheetTrigger>
 						<SheetContent
+							data-riva-menu={isLanding || undefined}
 							side="right"
 							onCloseAutoFocus={(event) => {
 								if (linkChosen.current) {
@@ -127,7 +146,7 @@ export default function Header({ onSearch }: IHeaderProps) {
 								className="mt-4 flex flex-col px-3"
 								aria-label={t("mobileNav")}
 							>
-								{NAV.map((n) => (
+								{studyLinks.map((n) => (
 									<SheetClose asChild key={n.to}>
 										<Link
 											to={n.to}

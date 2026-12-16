@@ -3,6 +3,7 @@ import {
 	areaOnChartCm,
 	type ScaleId,
 	SHEET_CM,
+	sheetCoverageM,
 } from "@/components/custom/visuals/chart-scale/scales";
 import {
 	PALETTE,
@@ -61,9 +62,28 @@ export default function ScaleSheet({
 				fill={PALETTE.sea}
 			/>
 			<g transform={`translate(${LEFT} ${TOP})`}>
-				<ChartPaper width={SHEET_PX} height={SHEET_PX} />
+				<ChartPaper
+					coverage={sheetCoverageM(scale)}
+					showLabels={showLabels}
+					width={SHEET_PX}
+					height={SHEET_PX}
+				/>
 			</g>
 
+			{gridLines.map((n) => (
+				<g key={n} stroke="#273d4d" strokeWidth="1.25">
+					<path
+						d={`M${LEFT + n * CM_PX} ${TOP}v-6 M${LEFT} ${TOP + n * CM_PX}h-6`}
+					/>
+					{n < SHEET_CM &&
+						[1, 2, 3, 4].map((tick) => (
+							<path
+								key={tick}
+								d={`M${LEFT + (n + tick / 5) * CM_PX} ${TOP}v-3 M${LEFT} ${TOP + (n + tick / 5) * CM_PX}h-3`}
+							/>
+						))}
+				</g>
+			))}
 			{gridLines.map((index) => (
 				<g key={index} stroke={PALETTE.seaDeep} strokeWidth="1" opacity="0.8">
 					<line
@@ -97,16 +117,11 @@ export default function ScaleSheet({
 				width={side}
 				height={side}
 				fill={SIGNAL.red}
-				fillOpacity="0.6"
-				stroke={side > 8 ? PALETTE.navy : "none"}
+				fillOpacity={side === SHEET_PX ? "0.12" : "0.5"}
+				stroke={
+					side === SHEET_PX ? SIGNAL.red : side > 8 ? PALETTE.navy : "none"
+				}
 				strokeWidth="1.5"
-				className="transition-all duration-500 motion-reduce:transition-none"
-				style={{
-					x: centre - side / 2,
-					y: middle - side / 2,
-					width: side,
-					height: side,
-				}}
 			/>
 
 			{side < LOCATOR_BELOW_PX ? (

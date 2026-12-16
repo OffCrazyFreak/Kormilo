@@ -6,7 +6,8 @@
 		"freeNote": "Nem kell regisztrálni. A haladásod a böngésződben marad, amíg be nem jelentkezel."
 	},
 	"hero": {
-		"eyebrow": "KISHAJÓ-VEZETŐ / A TE NYARAD A TENGEREN",
+		"eyebrow": "Kishajó-vezető · A te nyarad a tengeren",
+		"try": "Próbáld ki",
 		"title": "Indulj nyugodtan,<br></br><accent>érkezz felkészülten</accent> a kikötőbe.",
 		"description": "A Kormilo végigvezet a teljes kishajó-vezetői vizsgán, nyugodtan és érthetően, a világos reggeltől a csillagos éjszakáig. Ahogy a nap átível az égen, az anyag egyre világosabb lesz."
 	},
@@ -15,7 +16,7 @@
 		"description": "Kishajó-vezetőnek lenni nem tehetség kérdése, csak egy kis rend kell hozzá. Az anyagot kis részekre bontjuk, gyakoroltatjuk a gyenge pontjaidat, és szimuláljuk a valódi vizsgát. A többi már a tenger élvezete."
 	},
 	"categories": {
-		"title": "Két kategória, egy tenger",
+		"title": "Két kategória, <accent>egy tenger</accent>",
 		"minAge": "{age, plural, one {# éves} other {# éves}} kortól",
 		"footnote": "A Pravilnik o brodicama i jahtama (a kishajókról és jachtokról szóló rendelet) alapján. A szabályok változhatnak. Utoljára ellenőrizve: {date}",
 		"a": {
@@ -30,7 +31,7 @@
 		}
 	},
 	"procedure": {
-		"title": "Nyolc lépés a tengerig",
+		"title": "Nyolc lépés <accent>a tengerig</accent>",
 		"weAreHere": "ITT VAGYUNK",
 		"steps": {
 			"category": {
@@ -72,7 +73,7 @@
 		"count": "{count, plural, one {# témakör} other {# témakör}} anyaga, a B kategóriához 5 vizsgatárgy"
 	},
 	"pillars": {
-		"title": "Hogyan vezet végig a Kormilo",
+		"title": "Hogyan <accent>vezet végig a Kormilo</accent>",
 		"learn": {
 			"name": "Tanulás",
 			"tagline": "Rövid, szemléletes leckék",
@@ -109,7 +110,7 @@
 		}
 	},
 	"pricing": {
-		"title": "Minden ingyenes. Örökre.",
+		"title": "Minden ingyenes.",
 		"description": "Az egész alkalmazás regisztráció nélkül működik. A Google-lal való bejelentkezés minden eszközödön megőrzi a haladásodat és a gyenge témáidat, egy kattintással és jelszó nélkül.",
 		"noAds": "reklámok és fizetés nélkül",
 		"footnote": "A B vizsga díja a Minisztérium űrlapjáról való; az A vizsga díja és a tanfolyam ára iskolák weboldalairól, ezért erősítsd meg a kikötői kapitányságnál. Az összegek változhatnak, főleg ha megjönnek a bejelentett új szabályok. Utoljára ellenőrizve: {date}",
@@ -159,7 +160,7 @@
 		"source": "ADRIAI BÖLCSESSÉG"
 	},
 	"faq": {
-		"title": "Gyakran ismételt kérdések",
+		"title": "Gyakran ismételt <accent>kérdések</accent>",
 		"items": {
 			"languages": {
 				"question": "Letehetem a vizsgát angolul vagy németül?",

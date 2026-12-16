@@ -6,8 +6,8 @@ import {
 	LETTERS,
 	say,
 } from "@/components/custom/visuals/phonetic-alphabet/phonetic-data";
-import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import { cn } from "@/lib/utils";
+import RadioStage from "../vhf-radio-call/radio-stage";
 
 /** All 26 letters and 10 digits; tap one to see how it is said on the radio. */
 export default function LetterGrid() {
@@ -16,7 +16,10 @@ export default function LetterGrid() {
 
 	return (
 		<div className="space-y-4">
-			<Stage model={{ id: "phonetic-alphabet", kind: say(selected) }} />
+			<RadioStage
+				id="phonetic-alphabet"
+				radio={{ text: say(selected), indicator: selected.symbol, tx: true }}
+			/>
 			<div aria-live="polite" className="rounded-xl bg-tint px-4 py-3 text-ink">
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
 					{t("symbolHeading", {
@@ -36,13 +39,13 @@ export default function LetterGrid() {
 				words={LETTERS}
 				selected={selected}
 				onSelect={setSelected}
-				className="grid-cols-4 sm:grid-cols-7 lg:grid-cols-9"
+				className="grid-cols-3 sm:grid-cols-5 lg:grid-cols-6"
 			/>
 			<SymbolButtons
 				words={DIGITS}
 				selected={selected}
 				onSelect={setSelected}
-				className="grid-cols-5 sm:grid-cols-10"
+				className="grid-cols-3 sm:grid-cols-5"
 			/>
 		</div>
 	);
@@ -78,7 +81,7 @@ function SymbolButtons({
 						className={cn(
 							"min-h-11 w-full rounded-xl border px-2 py-1 text-left focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
 							word.symbol === selected.symbol
-								? "border-ink bg-brand text-white"
+								? "border-[#ffcf82] bg-[#ffcf82] text-[#112e40]"
 								: "border-ink/10 bg-paper hover:border-[#00aef3]",
 						)}
 					>

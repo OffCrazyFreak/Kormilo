@@ -14,6 +14,7 @@ import {
 	PALETTE,
 	SIGNAL,
 } from "@/components/custom/visuals/shared/visual-palette";
+import SurveyWater from "../shared/sea/survey-water";
 
 const HULL = "M0 -80 C28 -50 30 20 26 70 L-26 70 C-30 20 -28 -50 0 -80 Z";
 
@@ -36,11 +37,7 @@ export default function FirePlan({
 	const right = plumeEdge(fire, PLUME_HALF_ANGLE);
 
 	return (
-		<Stage
-			diagramFirst
-			model={{ id: "fire-wind", weight: heading }}
-			label={label}
-		>
+		<Stage model={{ id: "fire-wind" }} frame={{ value: heading }} label={label}>
 			<svg
 				viewBox="0 0 340 330"
 				className="block w-full rounded-2xl"
@@ -48,6 +45,7 @@ export default function FirePlan({
 				aria-label={label}
 			>
 				<rect width="340" height="330" fill={PALETTE.sea} />
+				<SurveyWater width={340} height={330} />
 
 				{[28, 312].map((x) => (
 					<g key={x}>

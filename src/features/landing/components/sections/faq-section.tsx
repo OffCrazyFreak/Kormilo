@@ -1,20 +1,19 @@
 import { useTranslations } from "use-intl";
-import LandingFaq from "@/features/landing/components/landing-faq";
-import { LIGHT } from "@/features/landing/constants/palette";
+import { faqs } from "@/features/landing/constants/landing-content";
 
 export default function FaqSection() {
 	const t = useTranslations("landing.faq");
 
 	return (
-		<section className="relative px-5 py-12 md:px-12">
-			<div className="mx-auto max-w-3xl">
-				<h2
-					className="font-serif text-3xl md:text-4xl"
-					style={{ color: LIGHT }}
-				>
-					{t("title")}
-				</h2>
-				<LandingFaq dark />
+		<section id="faq">
+			<h2>{t.rich("title", { accent: (chunks) => <em>{chunks}</em> })}</h2>
+			<div>
+				{faqs.map((item) => (
+					<details key={item}>
+						<summary>{t(`items.${item}.question`)}</summary>
+						<p>{t(`items.${item}.answer`)}</p>
+					</details>
+				))}
 			</div>
 		</section>
 	);

@@ -1,6 +1,5 @@
 import { useId, useState } from "react";
 import { useTranslations } from "use-intl";
-import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import ResetButton from "@/components/custom/visuals/shared/reset-button";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
@@ -10,9 +9,9 @@ import {
 	defaultFields,
 	type ICallFields,
 } from "@/components/custom/visuals/vhf-radio-call/call-scripts";
-import RadioFace from "@/components/custom/visuals/vhf-radio-call/radio-face";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import RadioStage from "../vhf-radio-call/radio-stage";
 
 interface ICallScriptProps {
 	call: CallId;
@@ -73,29 +72,16 @@ export default function CallScript({ call }: ICallScriptProps) {
 				</div>
 			</StatusBox>
 
-			<div className="grid gap-4 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:items-start">
+			<div className="space-y-3">
 				{current && (
-					<Stage
-						model={{
-							id: "vhf-radio-call",
-							kind: [current.channel, current.power].join("  "),
-							variant: current.reply ? "rx" : "tx",
+					<RadioStage
+						id="vhf-radio-call"
+						radio={{
+							text: String(current.channel).padStart(2, "0"),
+							indicator: `${current.power} · ${shown}/${steps.length}`,
+							tx: !current.reply,
 						}}
-					>
-						<RadioFace
-							state={{
-								on: true,
-								channel: current.channel,
-								power: current.power,
-								squelch: 3,
-								dualWatch: false,
-								dim: false,
-								transmitting: !current.reply,
-							}}
-							onControl={() => undefined}
-							onChange={() => undefined}
-						/>
-					</Stage>
+					/>
 				)}
 
 				<ol className="list-none space-y-2 p-0" aria-live="polite">

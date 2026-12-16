@@ -32,6 +32,7 @@ export default function WalkControls(props: IWalkControlsProps) {
 	return (
 		<div className="space-y-2">
 			<OptionButtons
+				tone="night"
 				label={t("viewLabel")}
 				options={MODES.map((value) => ({
 					value,
@@ -47,6 +48,7 @@ export default function WalkControls(props: IWalkControlsProps) {
 						{t("propellerLabel")}
 					</span>
 					<OptionButtons
+						tone="night"
 						label={t("propellerLabel")}
 						options={PROPELLERS.map((value) => ({
 							value,
@@ -62,6 +64,7 @@ export default function WalkControls(props: IWalkControlsProps) {
 					{t("gearLabel")}
 				</span>
 				<OptionButtons
+					tone="night"
 					label={t("gearLabel")}
 					options={GEARS.map((value) => ({
 						value,
@@ -77,6 +80,7 @@ export default function WalkControls(props: IWalkControlsProps) {
 						{t("rudderLabel")}
 					</span>
 					<OptionButtons
+						tone="night"
 						label={t("rudderLabel")}
 						options={RUDDERS.map((value) => ({
 							value,

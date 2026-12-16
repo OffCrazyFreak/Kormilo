@@ -6,7 +6,8 @@
 		"freeNote": "Brez registracije. Napredek ostane v tvojem brskalniku, dokler se ne prijaviš."
 	},
 	"hero": {
-		"eyebrow": "VODITELJ ČOLNA / TVOJE POLETJE NA MORJU",
+		"eyebrow": "Voditelj čolna · Tvoje poletje na morju",
+		"try": "Preizkusi",
 		"title": "Zaplovi mirno,<br></br>v pristanišče <accent>prispi z znanjem</accent>.",
 		"description": "Kormilo te vodi skozi ves izpit za voditelja čolna, mirno in jasno, od svetlega jutra do zvezdnate noči. Medtem ko sonce potuje čez nebo, ti gradivo postaja vse jasnejše."
 	},
@@ -15,7 +16,7 @@
 		"description": "Za voditelja čolna ni treba talenta, ampak malo reda. Gradivo razdelimo na majhne dele, vadimo tvoje šibke točke in simuliramo pravi izpit. Ostalo je uživanje na morju."
 	},
 	"categories": {
-		"title": "Dve kategoriji, eno morje",
+		"title": "Dve kategoriji, <accent>eno morje</accent>",
 		"minAge": "od {age, plural, one {# leta} two {# let} few {# let} other {# let}}",
 		"footnote": "Po hrvaškem Pravilniku o brodicama i jahtama (pravilnik o čolnih in jahtah). Predpisi se lahko spremenijo. Nazadnje preverjeno {date}",
 		"a": {
@@ -30,7 +31,7 @@
 		}
 	},
 	"procedure": {
-		"title": "Osem korakov do morja",
+		"title": "Osem korakov <accent>do morja</accent>",
 		"weAreHere": "TUKAJ SMO MI",
 		"steps": {
 			"category": {
@@ -72,7 +73,7 @@
 		"count": "{count, plural, one {# področje} two {# področji} few {# področja} other {# področij}} gradiva, 5 izpitnih predmetov za B"
 	},
 	"pillars": {
-		"title": "Kako te vodi Kormilo",
+		"title": "Kako <accent>te vodi Kormilo</accent>",
 		"learn": {
 			"name": "Učenje",
 			"tagline": "Kratke vizualne lekcije",
@@ -109,7 +110,7 @@
 		}
 	},
 	"pricing": {
-		"title": "Vse je brezplačno. Za vedno.",
+		"title": "Vse je brezplačno.",
 		"description": "Vsa aplikacija deluje brez registracije. S prijavo z Googlom ohraniš napredek in šibke teme na vseh napravah, z enim klikom in brez gesla.",
 		"noAds": "brez oglasov in brez plačevanja",
 		"footnote": "Znesek za izpit B je z obrazca ministrstva; znesek za izpit A in cena tečaja sta s spletnih strani šol, zato ju potrdi na pristaniški kapitaniji (lučka kapetanija). Zneski se lahko spremenijo, zlasti ko pridejo napovedana nova pravila. Nazadnje preverjeno {date}",
@@ -159,7 +160,7 @@
 		"source": "JADRANSKA MODROST"
 	},
 	"faq": {
-		"title": "Pogosta vprašanja",
+		"title": "Pogosta <accent>vprašanja</accent>",
 		"items": {
 			"languages": {
 				"question": "Ali lahko izpit opravljam v angleščini ali nemščini?",

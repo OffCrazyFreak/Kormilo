@@ -10,6 +10,9 @@
 	},
 	"frame": {
 		"error": "Diese Ansicht konnte nicht geladen werden. Lade die Seite neu oder mach mit der Lektion weiter.",
-		"loading": "Ansicht wird geladen"
+		"loading": "Ansicht wird geladen",
+		"camera": "Ansicht zurücksetzen",
+		"expand": "Vollbild",
+		"exit": "Vollbild verlassen"
 	}
 }

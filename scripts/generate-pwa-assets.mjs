@@ -15,21 +15,20 @@ const requireApp = createRequire(path.join(ROOT, "noop.js"));
 const { createElement } = requireApp("react");
 const { renderToStaticMarkup } = requireApp("react-dom/server");
 const lucide = requireApp("lucide-react");
-const { ARROW_FACES, BRAND_MARK_VIEW_BOX, WHEEL_PATH, WOOD, WOOD_LIGHT } =
+const { ARROW_FACES, BRAND_MARK_VIEW_BOX, WHEEL_PATH, RIVA_WHITE } =
 	await import("../src/components/custom/layout/brand-mark-shape.ts");
 
 const APP_NAVY = "#04122a"; // the dark app background, also the manifest background_color
-const CREAM = "#fbf6ec"; // the icon tile behind the wood wheel
 const CORNER = 96 / 512; // brand corner radius, as a share of the tile
 
 // The ship's wheel with a compass arrow, the same shapes as BrandMark.
-function markSvg(px, wood = WOOD) {
+function markSvg(px) {
 	const faces = ARROW_FACES.map(
 		(face) => `<polygon points="${face.points}" fill="${face.fill}"/>`,
 	).join("");
 
 	return Buffer.from(
-		`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="${BRAND_MARK_VIEW_BOX}"><path d="${WHEEL_PATH}" fill="${wood}" fill-rule="evenodd"/>${faces}</svg>`,
+		`<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="${BRAND_MARK_VIEW_BOX}"><path d="${WHEEL_PATH}" fill="${RIVA_WHITE}" fill-rule="evenodd"/>${faces}</svg>`,
 	);
 }
 
@@ -37,7 +36,7 @@ function tileSvg(size, rounded) {
 	const radius = rounded ? Math.round(size * CORNER) : 0;
 
 	return Buffer.from(
-		`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="${CREAM}"/></svg>`,
+		`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="${radius}" fill="${APP_NAVY}"/></svg>`,
 	);
 }
 
@@ -55,7 +54,7 @@ async function iconTile(size, { rounded, markRatio }) {
 		.png();
 }
 
-// Favicons: the full wheel on a rounded cream tile, as SVG and as an ICO holding 16, 32 and 48 px PNGs.
+// Favicons: the full wheel on a rounded navy tile, as SVG and as an ICO holding 16, 32 and 48 px PNGs.
 function faviconSvg() {
 	const mark = markSvg(28)
 		.toString()
@@ -63,7 +62,7 @@ function faviconSvg() {
 		.replace(/<\/svg>$/, "");
 
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-<rect width="32" height="32" rx="6" fill="${CREAM}"/>
+<rect width="32" height="32" rx="6" fill="${APP_NAVY}"/>
 <svg x="2" y="2" width="28" height="28" viewBox="${BRAND_MARK_VIEW_BOX}">${mark}</svg>
 </svg>
 `;
@@ -149,7 +148,7 @@ for (const device of devices) {
 	})
 		.composite([
 			{
-				input: await sharp(markSvg(mark, WOOD_LIGHT)).png().toBuffer(),
+				input: await sharp(markSvg(mark)).png().toBuffer(),
 				left: Math.round((pxWidth - mark) / 2),
 				top: Math.round((pxHeight - mark) / 2),
 			},
@@ -158,7 +157,7 @@ for (const device of devices) {
 		.toFile(path.join(splash, `apple-splash-${pxWidth}-${pxHeight}.png`));
 }
 
-// Shortcut tiles: the same lucide icons as the navigation, wood on cream; a masked tile is full bleed, an unmasked one keeps the corner radius.
+// Shortcut tiles: the same lucide icons as the navigation, ivory on navy; a masked tile is full bleed, an unmasked one keeps the corner radius.
 const shortcuts = path.join(ROOT, "public/brand/shortcuts");
 await mkdir(shortcuts, { recursive: true });
 const SHORTCUTS = {
@@ -172,7 +171,7 @@ for (const [id, iconName] of Object.entries(SHORTCUTS)) {
 	const glyph = renderToStaticMarkup(
 		createElement(lucide[iconName], {
 			size: glyphPx,
-			color: WOOD,
+			color: RIVA_WHITE,
 			strokeWidth: 2,
 		}),
 	);

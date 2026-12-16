@@ -7,6 +7,7 @@ import {
 	type StepId,
 } from "@/components/custom/visuals/vhf-radio-call/call-scripts";
 import { cn } from "@/lib/utils";
+import RadioStage from "./radio-stage";
 
 interface ICallOrderProps {
 	call: CallId;
@@ -31,6 +32,7 @@ export default function CallOrder({
 	const [picked, setPicked] = useState<StepId[]>([]);
 	const [wrong, setWrong] = useState<StepId | null>(null);
 	const done = picked.length === steps.length;
+	const last = steps[picked.length - 1];
 
 	if (hideAnswer) {
 		return (
@@ -63,6 +65,17 @@ export default function CallOrder({
 
 	return (
 		<div className="space-y-4">
+			<RadioStage
+				id="vhf-radio-call"
+				radio={{
+					text: String(last?.channel ?? steps[0]?.channel ?? 16).padStart(
+						2,
+						"0",
+					),
+					indicator: `${picked.length} / ${steps.length}`,
+					tx: !!last && !last.reply,
+				}}
+			/>
 			<p className="font-serif text-[1.02rem]">{t("order.prompt", { name })}</p>
 
 			<ol className="list-none space-y-2 p-0">

@@ -22,3 +22,8 @@ export function smallBoatAdvice(force: number): SmallBoatAdvice {
 
 	return "storm";
 }
+
+// Illustrative scale shared by the water surface and the hull, not a wave-height forecast.
+export function seaAmplitude(force: number) {
+	return 0.008 + 0.022 * force + 0.005 * force * force;
+}

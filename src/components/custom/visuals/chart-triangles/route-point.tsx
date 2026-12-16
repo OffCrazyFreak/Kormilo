@@ -18,6 +18,9 @@ export default function RoutePoint({ point, side, name }: IRoutePointProps) {
 				textAnchor="middle"
 				fontSize="14"
 				fontWeight="700"
+				stroke="#fffdf0"
+				strokeWidth="4"
+				paintOrder="stroke"
 				fill={PALETTE.navy}
 			>
 				{name}

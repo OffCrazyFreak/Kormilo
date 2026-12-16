@@ -31,14 +31,14 @@
 		"hiddenLabel": "Due unità su rotte che si incrociano",
 		"label": "{title}. {explanation}",
 		"wind": "vento",
-		"otherVessel": "altra unità",
-		"you": "Tu",
+		"otherVessel": "L'altra unità",
+		"you": "La tua unità",
 		"legend": "La linea tratteggiata è il percorso.",
 		"legendRoles": " Cerchio arancione: l'unità che lascia libera la rotta. Regola: {rule}."
 	},
 	"roles": {
 		"giveWay": "dà precedenza",
-		"standOn": "mantiene rotta"
+		"standOn": "mantiene la rotta"
 	},
 	"bearing": {
 		"pickerLabel": "Cosa succede",
@@ -63,10 +63,10 @@
 		"explanation": "In un canale stretto (uski kanal) tieniti sul bordo destro. Una barca non deve intralciare una nave grande che può navigare solo al centro del canale. Il sorpasso si annuncia con segnali sonori e si aspetta l'assenso."
 	},
 	"fleet": {
-		"inspect": "Esplora le imbarcazioni in 3D",
+		"inspect": "Osserva le imbarcazioni",
 		"sail": "Barca a vela",
 		"fish": "Peschereccio",
-		"tug": "Rimorchiatore con chiatta",
-		"fallback": "Attiva WebGL nel browser per vedere le imbarcazioni."
-	}
+		"tug": "Rimorchiatore con chiatta"
+	},
+	"progress": "Avanzamento dell’incontro"
 }

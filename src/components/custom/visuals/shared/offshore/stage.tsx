@@ -1,97 +1,91 @@
 import { type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import useProgress from "@/lib/progress/use-progress";
-import { useAutoplay } from "../use-autoplay";
+import { isOffshoreLesson } from "./lessons/offshore-lessons";
+import SceneSurface from "./lessons/scene-surface";
 import { QuestionContext } from "./question";
 import type { IFrame, IModel } from "./spec";
-import ViewControls from "./view-controls";
 
 interface IStageProps {
 	model: IModel;
+	clock?: { current: number };
 	frame?: IFrame;
 	label?: string;
 	children?: ReactNode;
 	unavailable?: string;
 	caption?: string;
-	diagramFirst?: boolean;
-	animate?: boolean;
 	moving?: boolean;
 	disabled?: boolean;
 	onDiagram?: (flat: boolean) => void;
 }
 export default function Stage({
 	model,
+	clock,
 	frame = {},
 	label,
 	children,
-	diagramFirst,
-	animate = false,
 	moving = false,
 	disabled,
 	onDiagram,
 	unavailable,
 	caption,
 }: IStageProps) {
-	const { diagram, setDiagram, running, setRunning, host, fallback } = useStage(
-		{ model, frame, animate, moving, disabled, onDiagram, diagramFirst },
+	const [reset, setReset] = useState(0);
+	const offshore = isOffshoreLesson(model.id);
+
+	const { host, fallback } = useStage(
+		{ model, clock, frame, moving, disabled, onDiagram },
+		reset,
 	);
-	const t = useTranslations("visuals.shared");
 	const title = useTranslations("visualGallery.titles");
 	if (fallback) return children ?? unavailable;
 
 	return (
 		<div className="min-w-0 space-y-2">
-			{children && (
-				<ViewControls
-					diagram={diagram}
-					setDiagram={setDiagram}
-					animate={animate}
-					running={running}
-					setRunning={setRunning}
-				/>
-			)}
-			{diagram ? (
-				children
-			) : (
-				<div
-					ref={host}
-					role="img"
-					aria-label={label ?? title(model.id)}
-					className="relative aspect-[1.24] w-full overflow-hidden rounded-xl bg-[#082638] sm:aspect-[1.64] [&_canvas]:size-full [&_canvas]:touch-pan-y"
-				>
-					<span className="absolute inset-0 grid place-items-center text-white text-sm">
-						{t("frame.loading")}
-					</span>
-					<span className="empty:hidden pointer-events-none absolute top-2 left-2 z-10 rounded-md bg-[#082638]/90 px-2 py-1 font-semibold text-sm text-white">
-						{caption}
-					</span>
-				</div>
-			)}
+			<SceneSurface
+				host={host}
+				id={model.id}
+				diagram={children}
+				label={label ?? title(model.id)}
+				offshore={offshore}
+				caption={caption}
+				onReset={() => setReset((n) => n + 1)}
+			/>
 		</div>
 	);
 }
 
 function observeScene(
 	node: HTMLDivElement,
-	key: string,
+	id: IModel["id"],
 	small: boolean,
-	read: () => { frame: IFrame; moving: boolean },
+	read: () => { key: string; frame: IFrame; moving: boolean; reset: number },
 	failed: () => void,
+	clock?: { current: number },
 ) {
-	let stop: (() => void) | undefined;
+	let session: ReturnType<typeof import("./renderer").mount> | undefined;
+	let release: number | undefined;
 	let visible = false;
 	let cancelled = false;
 	const observer = new IntersectionObserver(([entry]) => {
 		visible = !!entry?.isIntersecting;
+		clearTimeout(release);
 		if (!visible) {
-			stop?.();
-			stop = undefined;
+			session?.pause();
+			release = window.setTimeout(() => {
+				session?.dispose();
+				session = undefined;
+			}, 1500);
+			return;
+		}
+		if (session) {
+			session.resume();
 			return;
 		}
 		import("./renderer")
 			.then(({ mount }) => {
-				if (!cancelled && visible && !stop)
-					stop = mount(node, JSON.parse(key), small, read, failed);
+				if (!cancelled && visible && !session)
+					session = mount(node, id, small, read, failed, clock);
 			})
 			.catch(() => {
 				if (!cancelled) failed();
@@ -101,46 +95,47 @@ function observeScene(
 	return () => {
 		cancelled = true;
 		observer.disconnect();
-		stop?.();
+		clearTimeout(release);
+		session?.dispose();
 	};
 }
 
-function useStage({
-	model,
-	frame = {},
-	animate = false,
-	moving = false,
-	disabled,
-	onDiagram,
-	diagramFirst,
-}: IStageProps) {
+function useStage(
+	{
+		model,
+		clock,
+		frame = {},
+		moving = false,
+		disabled,
+		onDiagram,
+	}: IStageProps,
+	reset: number,
+) {
 	const question = useContext(QuestionContext);
 	const { level } = useProgress();
 
-	const [diagram, setDiagram] = useState(Boolean(diagramFirst));
 	const [failed, setFailed] = useState(false);
 	const host = useRef<HTMLDivElement>(null);
-	const latest = useRef({ frame, moving });
 	const key = JSON.stringify(model);
-	const [running, setRunning] = useAutoplay(true);
-	const playing = moving || (animate && running);
+	const latest = useRef({ key, frame, moving, reset });
 	const fallback = [question, disabled, failed].some(Boolean);
 	useEffect(() => {
-		onDiagram?.(fallback || diagram);
-	}, [onDiagram, diagram, fallback]);
+		onDiagram?.(fallback);
+	}, [onDiagram, fallback]);
 	useEffect(() => {
-		latest.current = { frame, moving: playing };
-	}, [frame, playing]);
+		latest.current = { key, frame, moving, reset };
+	}, [key, frame, moving, reset]);
 	useEffect(() => {
 		const node = host.current;
-		if (!node || diagram || fallback) return;
+		if (!node || fallback) return;
 		return observeScene(
 			node,
-			key,
+			model.id,
 			level === "A",
 			() => latest.current,
 			() => setFailed(true),
+			clock,
 		);
-	}, [key, level, fallback, diagram]);
-	return { diagram, setDiagram, running, setRunning, host, fallback };
+	}, [level, fallback, model.id, clock]);
+	return { host, fallback };
 }

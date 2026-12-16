@@ -16,7 +16,7 @@
 		},
 		"deep": {
 			"label": "Belo morje",
-			"meaning": "Globlja voda, varna za plovbo."
+			"meaning": "Tu je morje globlje od 10 m. Preveri globine in nevarnosti na poti."
 		},
 		"reef": {
 			"label": "Pikčast krog s križcem",
@@ -98,5 +98,15 @@
 			"label": "Tabla na obali",
 			"meaning": "Bela tabla s črnim obrnjenim sidrom stoji na obali tam, kjer podmorski kabel, cevovod ali izpust vstopa v morje. Pomeni: tukaj ne sidraj."
 		}
+	},
+	"practice": "Karta za vajo. Ni za plovbo.",
+	"whole": "Cela karta",
+	"zoom": "Povečaj",
+	"chart": {
+		"village": "Punta",
+		"island": "O. VELA",
+		"cape": "Rt Bor",
+		"bay": "U. Mirna",
+		"light": "B Bl 5s 12m 7M"
 	}
 }

@@ -61,5 +61,8 @@
 		"shallows": "secca",
 		"radius": "raggio: dall'ancora alla poppa"
 	},
-	"shorePoint": "punto {number}"
+	"shorePoint": "punto {number}",
+	"view": "Vista",
+	"chainSlider": "Lunghezza della catena",
+	"direction": "Verso dove soffia il vento"
 }

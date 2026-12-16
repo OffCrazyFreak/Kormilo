@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useTranslations } from "use-intl";
-import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import {
 	readBoolean,
 	readOption,
@@ -15,7 +14,7 @@ import {
 	type SignalSet,
 } from "@/components/custom/visuals/sound-signal-player/sound-patterns";
 import { useSignalPlayer } from "@/components/custom/visuals/sound-signal-player/use-signal-player";
-import { scheduleSignal } from "./sound-patterns";
+import SignalSource from "./signal-source";
 
 const SETS = ["manoeuvre", "fog", "distress"] as const;
 const MODES = ["list", "quiz"] as const;
@@ -63,25 +62,16 @@ export default function SoundSignalPlayer({
 		);
 	}
 
-	const playing = player.playingId
-		? scheduleSignal(player.playingId).find(
-				(s) =>
-					s.start <= player.elapsed && s.start + s.duration > player.elapsed,
-			)
-		: undefined;
 	const shown = pattern ? [pattern] : ids;
 
 	return (
 		<div className="space-y-4">
-			<Stage
-				model={{
-					id: "sound-signal-player",
-					kind: player.playingId
-						? PATTERNS[player.playingId].elements[0]
-						: undefined,
-				}}
-				frame={{ lit: !!playing, value: player.elapsed }}
-			/>
+			{!hideAnswer && (
+				<SignalSource
+					pattern={player.playingId ?? pattern ?? ids[0] ?? "short"}
+					elapsed={player.playingId ? player.elapsed : null}
+				/>
+			)}
 			<div className="flex items-baseline justify-between gap-3">
 				<p className="font-serif text-lg">
 					{pattern ? t("singleTitle") : t(`sets.${set}`)}
@@ -96,7 +86,11 @@ export default function SoundSignalPlayer({
 					<SignalRow
 						key={id}
 						id={id}
-						label={hideAnswer ? undefined : t(`patterns.${id}`)}
+						label={
+							hideAnswer || (pattern && !revealed)
+								? undefined
+								: t(`patterns.${id}`)
+						}
 						playing={player.playingId === id}
 						elapsed={player.elapsed}
 						onPlay={() => player.play(id)}

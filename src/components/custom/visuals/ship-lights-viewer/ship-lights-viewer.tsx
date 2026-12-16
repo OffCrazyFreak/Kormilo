@@ -1,6 +1,5 @@
 import { useId, useState } from "react";
 import { useTranslations } from "use-intl";
-import LabelledSlider from "@/components/custom/visuals/shared/labelled-slider";
 import OptionButtons from "@/components/custom/visuals/shared/option-buttons";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import {
@@ -10,7 +9,6 @@ import {
 } from "@/components/custom/visuals/shared/visual-props";
 import LightsQuiz from "@/components/custom/visuals/ship-lights-viewer/lights-quiz";
 import NightView from "@/components/custom/visuals/ship-lights-viewer/night-view";
-import SectorDiagram from "@/components/custom/visuals/ship-lights-viewer/sector-diagram";
 import {
 	TOW_LENGTHS,
 	type TowLength,
@@ -38,6 +36,7 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import useProgress from "@/lib/progress/use-progress";
+import VesselOrbit from "./vessel-orbit";
 
 const FOCUSES = ["sectors", "power-driven", "sailing", "special"] as const;
 const VIEWS = ["bow", "starboard", "port", "stern", "beam"] as const;
@@ -79,13 +78,6 @@ const VIEW_BEARINGS: Record<View, number> = {
 	port: 270,
 };
 
-const VIEW_OPTIONS = [
-	{ value: "0", labelKey: "views.bow" },
-	{ value: "90", labelKey: "views.starboard" },
-	{ value: "180", labelKey: "views.stern" },
-	{ value: "270", labelKey: "views.port" },
-] as const;
-
 export default function ShipLightsViewer({
 	focus,
 	vessel,
@@ -99,13 +91,11 @@ export default function ShipLightsViewer({
 	const { level } = useProgress();
 	const startVessel = vessel ?? (tow ? "towing" : undefined);
 	const [choice, setVesselId] = useState<VesselId>();
-	const vesselId =
-		choice ??
-		startVessel ??
-		(level === "A" ? "power-under-7m" : "power-12-50m");
+	const vesselId = choice ?? startVessel ?? defaultVessel(focus, level === "A");
 	const [towLength, setTowLength] = useState<TowLength>(tow ?? "short");
-	const [bearing, setBearing] = useState(view ? VIEW_BEARINGS[view] : 0);
-
+	const [bearing, setBearing] = useState(
+		view ? VIEW_BEARINGS[view] : hideAnswer ? 0 : 45,
+	);
 	if (hideAnswer) {
 		return (
 			<div className="rounded-2xl bg-[#04142e] p-3">
@@ -125,17 +115,7 @@ export default function ShipLightsViewer({
 		return <LightsQuiz />;
 	}
 
-	const focusGroups: VesselGroup[] =
-		focus && focus !== "sectors"
-			? [focus]
-			: ["power-driven", "sailing", "special"];
-	const listed = VESSEL_IDS.filter(
-		(id) => focusGroups.includes(VESSELS[id].group) || id === startVessel,
-	);
-	// A starting vessel from outside the focus gets its own group, or the select would have no option for its value.
-	const groups = [
-		...new Set([...focusGroups, ...listed.map((id) => VESSELS[id].group)]),
-	];
+	const { listed, groups } = vesselOptions(focus, startVessel);
 	const towing = vesselId === "towing";
 	const mastheadsVisible = vesselLights(vesselId, towLength).some(
 		(shipLight) =>
@@ -193,49 +173,13 @@ export default function ShipLightsViewer({
 				/>
 			)}
 
-			<div className="grid gap-x-4 gap-y-2 rounded-2xl bg-[#04142e] p-3 text-[#eaf3ff] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-center">
-				<NightView
-					vessel={vesselId}
-					bearing={bearing}
-					tow={towLength}
-					label={viewLabel}
-				/>
-				<div className="mx-auto w-full max-w-64">
-					<SectorDiagram bearing={bearing} />
-				</div>
-
-				<LabelledSlider
-					label={t("orbitSlider")}
-					value={bearing}
-					min={0}
-					max={359}
-					display={`${Math.round(bearing)}°`}
-					onChange={(v) => {
-						const nearest = Math.round(v / 90) * 90;
-						setBearing(
-							Math.abs(v - bearing) > 1 && Math.abs(v - nearest) <= 3
-								? nearest % 360
-								: v,
-						);
-					}}
-					className="[--slider-accent:#ffb43c] md:col-span-2"
-				/>
-				<div className="grid grid-cols-4 md:col-span-2">
-					{VIEW_OPTIONS.map(({ value, labelKey }) => (
-						<button
-							type="button"
-							className="min-h-11 cursor-pointer wrap-anywhere px-0.5 text-xs aria-pressed:text-[#ffb43c]"
-							key={value}
-							aria-pressed={bearing === Number(value)}
-							onClick={() => setBearing(Number(value))}
-						>
-							{value}°<br />
-							{t(labelKey)}
-						</button>
-					))}
-				</div>
-			</div>
-
+			<VesselOrbit
+				vesselId={vesselId}
+				towLength={towLength}
+				viewLabel={viewLabel}
+				bearing={bearing}
+				setBearing={setBearing}
+			/>
 			<StatusBox className="text-[0.9rem] leading-relaxed">
 				<p className="font-serif text-lg">{t(`vessels.${vesselId}.name`)}</p>
 				<p>
@@ -265,4 +209,31 @@ export default function ShipLightsViewer({
 			</StatusBox>
 		</div>
 	);
+}
+function vesselOptions(
+	focus: IShipLightsViewerProps["focus"],
+	startVessel: VesselId | undefined,
+) {
+	const focusGroups: VesselGroup[] =
+		focus && focus !== "sectors"
+			? [focus]
+			: ["power-driven", "sailing", "special"];
+	const listed = VESSEL_IDS.filter(
+		(id) => focusGroups.includes(VESSELS[id].group) || id === startVessel,
+	);
+	// A starting vessel from outside the focus gets its own group, or the select would have no option for its value.
+	const groups = [
+		...new Set([...focusGroups, ...listed.map((id) => VESSELS[id].group)]),
+	];
+	return { listed, groups };
+}
+function defaultVessel(
+	focus: IShipLightsViewerProps["focus"],
+	small: boolean,
+): VesselId {
+	if (focus === "sailing" || focus === "special") {
+		const matching = VESSEL_IDS.find((id) => VESSELS[id].group === focus);
+		if (matching) return matching;
+	}
+	return small ? "power-under-7m" : "power-12-50m";
 }

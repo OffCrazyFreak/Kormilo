@@ -1,7 +1,12 @@
 import * as T from "three";
-import { LAMP_COLORS } from "../light/light-colors";
 import {
-	arr,
+	isVisibleFrom,
+	vesselLights,
+} from "../../ship-lights-viewer/vessel-lights";
+import { LAMP_COLORS } from "../light/light-colors";
+import { nightVessel, runningLights } from "./lessons/running-lights";
+import { outcrop } from "./lessons/waterfront";
+import {
 	ball,
 	box,
 	cos,
@@ -47,6 +52,23 @@ function glow(parent: T.Object3D, x: number, y: number, z: number, r: number) {
 		},
 	};
 }
+function reflect(
+	ocean: IWorld["ocean"],
+	index: number,
+	lamp: T.Group,
+	color: string,
+	power: number,
+) {
+	const target = ocean?.lights.value[index];
+	const tint = ocean?.colors.value[index];
+	if (!target || !tint) return;
+	target.w = lamp.visible ? power : 0;
+	if (!lamp.visible) return;
+	const { x, y, z } = lamp.getWorldPosition(new T.Vector3());
+	target.set(x, y, z, power);
+	tint.fromArray(new T.Color(color).toArray());
+}
+
 function shape(parent: T.Object3D, kind: string, y: number, color: string) {
 	const dark = mat(color);
 	const cone = (up: boolean, h: number) =>
@@ -84,7 +106,11 @@ function shape(parent: T.Object3D, kind: string, y: number, color: string) {
 			);
 	}
 }
-export function markScene({ scene, model }: IWorld): IView {
+export function markScene({ scene: world, model, ocean }: IWorld): IView {
+	const scene = group(world);
+	const sky = world.children.find((o) => o instanceof T.HemisphereLight);
+	const sun = world.children.find((o) => o instanceof T.DirectionalLight);
+
 	const mark = model.mark;
 	if (!mark) throw Error("mark");
 	const { paint, topmark, shape: body } = mark;
@@ -132,84 +158,118 @@ export function markScene({ scene, model }: IWorld): IView {
 	cyl(scene, metal, 0, height + 0.72, 0, 0.12, 0.26);
 	shape(scene, topmark, height + 1.53, mark.topmarkColor);
 	const lamp = glow(scene, 0, height + 0.74, 0, 0.119);
+	for (let i = 0; i < 12; i++) {
+		const a = (i * TAU) / 12;
+		cyl(
+			scene,
+			metal,
+			0.87 * cos(a),
+			0.26,
+			0.87 * sin(a),
+			0.034,
+			0.046,
+			0.032,
+			6,
+		);
+	}
+	ring(scene, ink, 0, height + 0.9, 0, 0.16, 0.022);
+	ring(scene, metal, 0, height + 0.6, 0, 0.15, 0.014);
+	for (const k of [-1, 1])
+		rod(
+			scene,
+			ink,
+			[k * 0.15, height + 0.6, 0],
+			[k * 0.15, height + 0.9, 0],
+			0.014,
+		);
+
 	return {
 		distance: 7.95,
 		yaw: 12,
 		pitch: 7,
 		center: [0, 1.99, 0],
-		draw: ({ lit, color }) => lamp.light(color ?? "#fff", !!lit),
+		draw({ lit, color = "#fff", daylight = 1 }, t) {
+			if (ocean) ocean.night.value = 1 - daylight;
+			if (sky) sky.intensity = 0.64 + daylight * 1.11;
+			if (sun) sun.intensity = 0.6 + daylight * 1.95;
+			scene.position.y = 0.031 * sin(-1.63 * t);
+			scene.rotation.z = 0.034 * sin(1.17 * t);
+			lamp.light(color, !!lit);
+			reflect(ocean, 0, lamp.bulb, color, 3);
+		},
 	};
 }
 export function day(world: IWorld): IView {
 	const {
-		scene,
 		model: { shapes = [] },
 	} = world;
-	boat(world, undefined, 0.62);
-	cyl(scene, metal, 0, 2.44, 0, 0.028, 4.84);
-	box(scene, steel, 0, 4.78, 0, 1.64, 0.045, 0.045);
-	rod(scene, ink, [0.69, 4.78, 0], [0.69, 1.43, 0], 0.015);
-	const p = group(scene, 0.69, 0, 0);
+	const hull = boat(world, "large", 0.68);
+	const mast = group(hull, 0, 0, -1.62);
+	mast.scale.setScalar(1 / 0.68);
+	cyl(mast, metal, 0, 3.03, 0, 0.051, 5.02, 0.029);
+	box(mast, steel, 0, 5.44, 0, 2.25, 0.056, 0.075);
+	for (const d of [-1, 1]) {
+		rod(mast, steel, [0, 4.76, 0], [d * 0.96, 5.44, 0], 0.022);
+		rod(mast, metal, [0, 4.26, 0], [d * 0.62, 0.58, 0.67], 0.012);
+		cyl(mast, ink, d * 1.04, 5.44, 0, 0.071, 0.085);
+	}
+	cyl(mast, white, 0, 5.58, 0, 0.064, 0.13);
+	rod(mast, ink, [1.04, 5.44, 0], [1.04, 1.49, 0], 0.011);
+	rod(mast, ink, [1.04, 1.49, 0], [0.5, 0.71, 0], 0.011);
+	const p = group(mast, 1.04, 0, 0);
 	shapes.forEach((s, i) => {
-		shape(p, s, 4.03 - i * 0.9, "#080c10");
+		const y = 4.61 - i * 1.19;
+		const piece = group(p, 0, y, 0);
+		if (s === "hourglass" || s === "diamond") piece.scale.set(1, 0.74, 1);
+		shape(piece, s, 0, "#06080b");
 	});
-	return { distance: 8.81, yaw: 24, pitch: 6, center: [0, 2.38, 0] };
+	return { distance: 9.78, yaw: 25, pitch: 4, center: [0, 2.78, -0.44] };
 }
 const steel = 0x9aa8b3;
 export function lookout(world: IWorld): IView {
-	const {
-		scene,
-		model: { kind = "" },
-	} = world;
-	const sail = kind.includes("sailing");
-	const vessel = sail
-		? "sail"
-		: ["fishing", "trawler"].includes(kind)
-			? "fish"
-			: kind === "towing"
-				? "tug"
-				: kind.includes("under-") || kind === "rowing"
-					? "open"
-					: "large";
+	const { vessel: kind = "power-12-50m", variant } = world.model;
+	const vessel = nightVessel(kind);
+	const sail = vessel === "sail";
 	const craft = boat(world, vessel);
-	const lamps = arr(10, () => glow(scene, 0, 0, 0, 0.125));
+	const cabin = kind === "power-12-50m";
+	const open = vessel === "open";
+	const specs = vesselLights(kind, variant === "long" ? "long" : "short");
+	const lamps = runningLights(craft, kind, specs).map(({ spec, x, y, z }) => ({
+		spec,
+		...glow(craft, x, y, z, vessel === "tug" ? 0.175 : 0.113),
+	}));
+	let tilt = 12;
+
 	return {
-		distance: vessel === "tug" ? 24 : sail ? 14.5 : 11.42,
-		center: [0, sail ? 3.2 : 2, 0],
+		distance: vessel === "tug" ? 27 : sail ? 15.5 : 11.42,
+		center: [0, sail ? 3.2 : cabin || open ? 1.32 : 2, 0],
 		yaw: 180,
-		pitch: 5,
+		pitch: 12,
+		elevation: () => tilt,
 		fixed: true,
-		draw({ lightSet = [], value = 0 }) {
+		draw({ value = 0, elevation = 12 }) {
+			tilt = elevation;
 			craft.rotation.y = value * D;
 			if (vessel === "tug")
 				craft.position.set(0, 0, -4.6).applyQuaternion(craft.quaternion);
-			lamps.forEach(({ bulb, light }, i) => {
-				const spec = lightSet[i];
-				if (!spec) {
-					bulb.visible = false;
-					return;
-				}
-				const side = spec.kind.startsWith("side");
-				bulb.position
-					.set(
-						side ? Math.sign(spec.across) * 1.12 : spec.across * 2,
-						side ? 1.14 : spec.height * 5.7,
-						-spec.along * 3.23,
-					)
-					.applyQuaternion(craft.quaternion)
-					.add(craft.position);
-				light(LAMP_COLORS[spec.color], true);
-			});
+			let index = 0;
+			for (const { spec, bulb, light } of lamps) {
+				const color = LAMP_COLORS[spec.color];
+				light(color, isVisibleFrom(spec, value));
+				if (bulb.visible) reflect(world.ocean, index++, bulb, color, 3);
+			}
+			for (const target of world.ocean?.lights.value.slice(index) ?? [])
+				target.w = 0;
 		},
 	};
 }
-export function beacon({ scene }: IWorld): IView {
+export function lighthouse(scene: T.Object3D, ocean: IWorld["ocean"]) {
 	cyl(scene, 0x897666, 0, 0.03, 0, 4.23, 1.55, 3.04, 13);
 	for (let i = 0; i < 32; i++) {
 		const a = (TAU * i) / 32;
 		mesh(
 			scene,
-			new T.DodecahedronGeometry(0.27 + rnd(i) * 0.56),
+			outcrop(0.27 + rnd(i) * 0.56, i),
 			i % 2 ? 0xa89477 : 0x9e8369,
 			3.52 * cos(a),
 			0.25,
@@ -247,16 +307,30 @@ export function beacon({ scene }: IWorld): IView {
 		box(wall, ink, 0, 5, 1.116, 0.37, 0.57, 0.103);
 	}
 	const lamp = glow(scene, 0, 6.88, 0, 0.43);
-	const cone = flat(white, 0.15);
+	return function signal(lit: boolean, color: string) {
+		lamp.light(color, lit);
+		reflect(ocean, 0, lamp.bulb, color, 4);
+	};
+}
+
+export function beacon({ scene, ocean }: IWorld): IView {
+	const signal = lighthouse(scene, ocean);
+
+	const cone = flat(white, 0.11);
+	const beams = group(scene);
+	cone.blending = T.AdditiveBlending;
+
 	for (const k of [-1, 1])
-		rod(scene, cone, [0, 6.85, 0], [k * 16, 6.85, 0], 0.24, 2.18, 26);
+		rod(beams, cone, [0, 6.85, 0], [k * 16, 6.85, 0], 0.24, 2.18, 26);
 	return {
 		distance: 15.42,
 		yaw: 18,
 		pitch: 10,
 		center: [0, 3.7, 0],
-		draw({ lit, color = "#fff" }) {
-			lamp.light(color, !!lit);
+		draw({ lit, color = "#fff" }, t) {
+			beams.rotation.y = sin(t * 0.72) * 0.43;
+
+			signal(!!lit, color);
 			cone.color.set(color);
 			cone.visible = !!lit;
 		},

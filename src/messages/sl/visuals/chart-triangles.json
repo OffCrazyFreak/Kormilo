@@ -2,15 +2,10 @@
 	"roseTrue": "pravi",
 	"figure": {
 		"hiddenLabel": "Karta z rožo in črto kurza od {from} do {to}",
-		"label": "Karta z rožo, črto kurza od {from} do {to} in dvema trikotnikoma. Korak {number}: {title}"
+		"label": "Karta z rožo, črto kurza od {from} do {to} in dvema trikotnikoma. {title}"
 	},
 	"stepper": {
-		"progress": "KORAK {number} OD {total}",
-		"slider": "Drsi prvi trikotnik proti roži",
-		"throughCentre": "skozi središče",
-		"back": "Nazaj",
-		"next": "Naprej",
-		"repeat": "Ponovi",
+		"slider": "Vrisovanje kurza",
 		"note": "Roža na karti ima dva kroga: zunanji je pravi, notranji magnetni. Pravi kurz (Kp) bereš na zunanjem."
 	},
 	"steps": {

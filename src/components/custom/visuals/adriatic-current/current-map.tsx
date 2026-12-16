@@ -4,12 +4,11 @@ import { useTranslations } from "use-intl";
 import {
 	CURRENT_LEGS,
 	type ICurrentLeg,
-	ISLANDS,
-	SEA_PATH,
 } from "@/components/custom/visuals/adriatic-current/current-legs";
-import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import RouteArrowMarker from "@/components/custom/visuals/shared/sea/route-arrow-marker";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import AdriaticBasin from "../shared/sea/adriatic-basin";
+import MapFrame from "../shared/sea/map-frame";
 
 interface ICurrentMapProps {
 	label: string;
@@ -32,7 +31,7 @@ export default function CurrentMap({
 	const activeId = `${ids}-active`;
 
 	return (
-		<Stage model={{ id: "adriatic-current", kind: active }} label={label}>
+		<MapFrame question={!showNames}>
 			<svg
 				viewBox="0 0 320 340"
 				className="mx-auto block w-full max-w-md"
@@ -43,25 +42,12 @@ export default function CurrentMap({
 					<clipPath id={frameId}>
 						<rect width="320" height="340" rx="16" />
 					</clipPath>
-					<RouteArrowMarker id={quietId} color={PALETTE.ocean} />
-					<RouteArrowMarker id={activeId} color={PALETTE.navy} />
+					<RouteArrowMarker id={quietId} color="#c5f7ea" />
+					<RouteArrowMarker id={activeId} color="#ffbb51" />
 				</defs>
 
 				<g clipPath={`url(#${frameId})`}>
-					<rect width="320" height="340" fill={PALETTE.land} />
-					<path d={SEA_PATH} fill={PALETTE.sea} />
-					<g fill={PALETTE.land} stroke={PALETTE.landEdge}>
-						{ISLANDS.map(({ cx, cy, rx, ry, angle }) => (
-							<ellipse
-								key={`${cx}-${cy}`}
-								cx={cx}
-								cy={cy}
-								rx={rx}
-								ry={ry}
-								transform={`rotate(${angle} ${cx} ${cy})`}
-							/>
-						))}
-					</g>
+					<AdriaticBasin />
 				</g>
 
 				<g aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -75,14 +61,14 @@ export default function CurrentMap({
 										d={leg.d}
 										stroke={PALETTE.sun}
 										strokeWidth="11"
-										strokeOpacity="0.7"
+										strokeOpacity="0.24"
 									/>
 								)}
 								<path
 									d={leg.d}
-									stroke={on ? PALETTE.navy : PALETTE.ocean}
-									strokeOpacity={on ? 1 : 0.4}
-									strokeWidth={on ? 3.5 : 2.5}
+									stroke={on ? "#ffcb60" : "#c5f7ea"}
+									strokeOpacity={on ? 1 : 0.72}
+									strokeWidth={on ? 2.4 : 1.65}
 									strokeDasharray={on ? "8 6" : undefined}
 									markerEnd={`url(#${on ? activeId : quietId})`}
 								>
@@ -99,37 +85,30 @@ export default function CurrentMap({
 							</g>
 						);
 					})}
-
-					{active === undefined && (
-						<path
-							d="M196 150 A18 18 0 1 0 214 168"
-							stroke={PALETTE.navy}
-							strokeWidth="3"
-							markerEnd={`url(#${activeId})`}
-							transform="translate(-14 -6)"
-						/>
-					)}
 				</g>
 
 				{showNames && (
 					<g
 						aria-hidden
 						fontSize="11"
+						stroke="#fff6da"
+						strokeWidth="3"
+						paintOrder="stroke"
 						fill={PALETTE.navy}
 						fontFamily="var(--font-serif)"
 					>
-						<text x="278" textAnchor="middle" y="166" fontWeight="600">
+						<text x="170" textAnchor="middle" y="65" fontWeight="600">
 							{t("croatia")}
 						</text>
-						<text x="26" y="206" fontWeight="600">
+						<text x="49" y="192" fontWeight="600">
 							{t("italy")}
 						</text>
-						<text x="248" y="326" textAnchor="end" fontWeight="600">
+						<text x="234" y="304" textAnchor="end" fontWeight="600">
 							{t("otranto")}
 						</text>
 					</g>
 				)}
 			</svg>
-		</Stage>
+		</MapFrame>
 	);
 }

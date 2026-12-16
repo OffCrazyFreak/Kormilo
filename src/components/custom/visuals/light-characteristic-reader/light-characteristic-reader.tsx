@@ -22,9 +22,11 @@ import {
 } from "@/components/custom/visuals/shared/visual-props";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import SignalExercise from "../shared/light/signal-exercise";
 
 const COLOR_KEYS = Object.keys(COLOR_CODES);
 
+const QUIZ_CODES = ["Fl W 8s", "Fl(2) W 8s", "Fl(3) W 8s"] as const;
 const PRESETS = [
 	"B C Bl(4) 10s 21m 15-10M",
 	"Fl(3) W 10s 21m 15M",
@@ -84,6 +86,7 @@ export default function LightCharacteristicReader({
 		return (
 			<div className="space-y-3 rounded-2xl bg-[#04142e] p-3 text-[#eaf3ff]">
 				<LightPlayer
+					hidden
 					code={text}
 					color={lampColor}
 					playing={playing}
@@ -94,105 +97,124 @@ export default function LightCharacteristicReader({
 	}
 
 	return (
-		<div className="space-y-4">
-			<div className="space-y-2">
-				<label htmlFor={inputId} className="text-[0.85rem] font-semibold">
-					{t("inputLabel")}
-				</label>
-				<Input
-					id={inputId}
-					value={text}
-					onChange={(event) => setText(event.target.value)}
-					maxLength={MAX_INPUT_LENGTH}
-					spellCheck={false}
-					className="h-11 rounded-xl border-ink/20 bg-paper px-3 font-mono text-[0.95rem] shadow-none md:text-[0.95rem] dark:bg-paper"
+		<SignalExercise
+			options={QUIZ_CODES}
+			prompt={t("prompt")}
+			label={(v) => v}
+			renderSignal={(value) => (
+				<LightPlayer
+					code={value}
+					hidden
+					playing={playing}
+					color="white"
+					onTogglePlaying={() => setPlaying(!playing)}
 				/>
-				<div className="flex flex-wrap gap-2">
-					{PRESETS.map((preset) => (
-						<button
-							key={preset}
-							type="button"
-							onClick={() => setText(preset)}
-							className={cn(
-								"min-h-11 rounded-full border px-2.5 py-1 font-mono text-[0.75rem] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
-								preset === text
-									? "border-ink bg-brand text-white"
-									: "border-ink/15 bg-paper hover:border-[#00aef3]",
-							)}
-						>
-							{preset}
-						</button>
-					))}
-				</div>
-			</div>
-
-			<div className="grid gap-4 md:grid-cols-2">
-				<div className="space-y-3 rounded-2xl bg-[#04142e] p-3 text-[#eaf3ff]">
-					<LightPlayer
-						key={`${text}-${lampColor}`}
-						code={text}
-						color={lampColor}
-						playing={playing}
-						onTogglePlaying={() => setPlaying(!playing)}
+			)}
+		>
+			<div className="space-y-4">
+				<div className="space-y-2">
+					<label htmlFor={inputId} className="text-[0.85rem] font-semibold">
+						{t("inputLabel")}
+					</label>
+					<Input
+						id={inputId}
+						value={text}
+						onChange={(event) => setText(event.target.value)}
+						maxLength={MAX_INPUT_LENGTH}
+						spellCheck={false}
+						className="h-11 rounded-xl border-ink/20 bg-paper px-3 font-mono text-[0.95rem] shadow-none md:text-[0.95rem] dark:bg-paper"
 					/>
-
-					{showSectors && (
-						<div className="space-y-2">
-							<SectorChart bearing={bearing} />
-							<LabelledSlider
-								label={t("boatPosition")}
-								value={bearing}
-								min={96}
-								max={244}
-								display={sectorName}
-								valueText={[`${bearing}°`, sectorName]
-									.filter(Boolean)
-									.join(", ")}
-								onChange={setBearing}
-								className="[--slider-accent:#ffb43c]"
-							/>
-							<p className="text-[0.85rem] leading-relaxed" aria-live="polite">
-								{sectorDriven
-									? t(
-											sector?.color === "red"
-												? "redSectorNote"
-												: "whiteSectorNote",
-										)
-									: t("singleColorNote")}
-							</p>
-						</div>
-					)}
-				</div>
-
-				<ol className="list-none space-y-2 p-0">
-					{light.parts
-						.map((part, position) => ({
-							...part,
-							id: `${position}:${part.text}`,
-						}))
-						.map((part) => (
-							<li
-								key={part.id}
+					<div className="flex flex-wrap gap-2">
+						{PRESETS.map((preset) => (
+							<button
+								key={preset}
+								type="button"
+								onClick={() => setText(preset)}
+								aria-pressed={preset === text}
 								className={cn(
-									"flex gap-3 rounded-xl p-3",
-									part.known ? "bg-tint" : "bg-[#e0322b]/10",
+									"min-h-11 rounded-full border px-2.5 py-1 font-mono text-[0.75rem] focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-[#00aef3]/60",
+									preset === text
+										? "border-ink bg-brand text-white"
+										: "border-ink/15 bg-paper hover:border-[#00aef3]",
 								)}
 							>
-								<code className="shrink-0 self-start border-0 bg-paper px-2 py-0.5 font-mono text-[0.85rem] font-semibold">
-									{part.text}
-								</code>
-								<span className="text-[0.88rem] leading-snug">
-									{describe(part.meaning)}
-								</span>
-							</li>
+								{preset}
+							</button>
 						))}
-					{light.colors.length > 1 && light.rhythm !== "alternating" && (
-						<li className="rounded-xl bg-[#ffe89a]/50 p-3 text-[0.88rem] leading-snug dark:bg-amber-400/15 dark:text-amber-200">
-							{t("multiColorNote")}
-						</li>
-					)}
-				</ol>
+					</div>
+				</div>
+
+				<div className="grid gap-4">
+					<div className="space-y-3 rounded-2xl bg-[#04142e] p-3 text-[#eaf3ff]">
+						<LightPlayer
+							key={`${text}-${lampColor}`}
+							code={text}
+							color={lampColor}
+							playing={playing}
+							onTogglePlaying={() => setPlaying(!playing)}
+						/>
+
+						{showSectors && (
+							<div className="space-y-2">
+								<SectorChart bearing={bearing} />
+								<LabelledSlider
+									label={t("boatPosition")}
+									value={bearing}
+									min={96}
+									max={244}
+									display={sectorName}
+									valueText={[`${bearing}°`, sectorName]
+										.filter(Boolean)
+										.join(", ")}
+									onChange={setBearing}
+									className="[--slider-accent:#ffb43c]"
+								/>
+								<p
+									className="text-[0.85rem] leading-relaxed"
+									aria-live="polite"
+								>
+									{sectorDriven
+										? t(
+												sector?.color === "red"
+													? "redSectorNote"
+													: "whiteSectorNote",
+											)
+										: t("singleColorNote")}
+								</p>
+							</div>
+						)}
+					</div>
+
+					<ol className="grid list-none gap-2 p-0 md:grid-cols-2">
+						{light.parts
+							.map((part, position) => ({
+								...part,
+								id: `${position}:${part.text}`,
+							}))
+							.map((part) => (
+								<li
+									key={part.id}
+									className={cn(
+										"flex gap-3 rounded-xl p-3",
+										part.known ? "bg-tint" : "bg-[#e0322b]/10",
+									)}
+								>
+									<code className="shrink-0 self-start border-0 bg-[#082431] text-white px-2 py-0.5 font-mono text-[0.85rem] font-semibold">
+										{part.text}
+									</code>
+									<span className="text-[0.88rem] leading-snug">
+										{describe(part.meaning)}
+									</span>
+								</li>
+							))}
+						{light.colors.length > 1 && light.rhythm !== "alternating" && (
+							<li className="rounded-xl bg-amber-400/15 text-amber-200 p-3 text-[0.88rem] leading-snug dark:bg-amber-400/15 dark:text-amber-200">
+								{t("multiColorNote")}
+							</li>
+						)}
+					</ol>
+				</div>
 			</div>
-		</div>
+		</SignalExercise>
 	);
 }

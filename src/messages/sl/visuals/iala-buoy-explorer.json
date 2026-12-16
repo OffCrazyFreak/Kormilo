@@ -32,5 +32,7 @@
 	"passTitle": "Kod greš mimo",
 	"passLabel": "Kod greš mimo: {pass}",
 	"lateralPass": "{direction, select, inbound {{side, select, port {Pri vplutju jo pusti na svoji levi strani.} other {Pri vplutju jo pusti na svoji desni strani.}}} other {{side, select, port {Pri izplutju jo pusti na svoji levi strani.} other {Pri izplutju jo pusti na svoji desni strani.}}}}",
-	"harbour": "PRISTANIŠČE"
+	"harbour": "PRISTANIŠČE",
+	"daylight": "Dnevna svetloba",
+	"prompt": "Katera kardinalna oznaka je to?"
 }

@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { useTranslations } from "use-intl";
 import {
 	PALETTE,
@@ -31,13 +32,14 @@ function arc(from: number, to: number, radius: number): string {
 /** Round dial with an unnumbered green band: the normal range depends on the engine. */
 export default function Gauge({ name, unit, value, normal }: IGaugeProps) {
 	const t = useTranslations("visuals.four-stroke-engine.panel");
+	const id = useId();
 	const [needleX, needleY] = polar(value, 30);
 	const inRange = value >= normal[0] && value <= normal[1];
 
 	return (
-		<figure className="rounded-2xl bg-[#1d2433] p-2 text-center text-[#eaf3ff]">
+		<figure className="rounded-2xl bg-[#0d3344] p-2 text-center text-[#eaf3ff]">
 			<svg
-				viewBox="0 0 100 80"
+				viewBox="0 0 100 102"
 				className="block w-full"
 				role="img"
 				aria-label={t("gaugeState", {
@@ -45,6 +47,37 @@ export default function Gauge({ name, unit, value, normal }: IGaugeProps) {
 					state: inRange ? "normal" : "outside",
 				})}
 			>
+				<defs>
+					<linearGradient id={id} x2="0" y2="100%">
+						<stop stopColor="#92acb4" />
+						<stop offset=".4" stopColor="#36576c" />
+						<stop offset="1" stopColor="#bcd1d4" />
+					</linearGradient>
+				</defs>
+				<circle
+					cx="50"
+					cy="52"
+					r="47"
+					stroke={`url(#${id})`}
+					strokeWidth="4"
+					fill="#051d2b"
+				/>
+				<circle cx="50" cy="52" r="44" stroke="#1b4255" fill="none" />
+				{Array.from({ length: 41 }, (_, i) => {
+					const [x1, y1] = polar(i / 40, 34);
+					const [x2, y2] = polar(i / 40, i % 5 === 0 ? 27 : 31);
+					return (
+						<line
+							key={`${x1}:${y1}`}
+							x1={x1}
+							y1={y1}
+							x2={x2}
+							y2={y2}
+							stroke="#bedde5"
+							strokeWidth={i % 5 === 0 ? 1.6 : 0.8}
+						/>
+					);
+				})}
 				<path d={arc(0, 1, 38)} fill="none" stroke="#3a4253" strokeWidth="7" />
 				<path
 					d={arc(normal[0], normal[1], 38)}
@@ -61,7 +94,14 @@ export default function Gauge({ name, unit, value, normal }: IGaugeProps) {
 					strokeWidth="3"
 					strokeLinecap="round"
 				/>
-				<circle cx="50" cy="52" r="4" fill="#eaf3ff" />
+				<circle cx="50" cy="52" r="5" fill={`url(#${id})`} />
+				<circle cx="50" cy="52" r="2" fill="#082432" />
+				<circle
+					cx="50"
+					cy="85"
+					r="3"
+					fill={inRange ? SIGNAL.green : SIGNAL.lightRed}
+				/>
 				<text
 					x="50"
 					y="74"

@@ -5,10 +5,7 @@ import {
 	type Wiring,
 } from "@/components/custom/visuals/battery-wiring/battery-wiring-data";
 import Stage from "@/components/custom/visuals/shared/offshore/stage";
-import {
-	PALETTE,
-	SIGNAL,
-} from "@/components/custom/visuals/shared/visual-palette";
+import { SIGNAL } from "@/components/custom/visuals/shared/visual-palette";
 
 interface IWiringDrawingProps {
 	wiring: Wiring;
@@ -37,16 +34,26 @@ function Battery({ left, mirrored = false }: IBatteryProps) {
 				width="100"
 				height={BODY_HEIGHT}
 				rx="8"
-				fill="white"
-				stroke={PALETTE.navy}
+				fill="#28495b"
+				stroke="#7693a2"
 				strokeWidth="2.5"
 			/>
+			<path d={`M${left} 105h100`} stroke="#52778b" strokeWidth="7" />
+			{[6, 12, 88, 94].map((x) => (
+				<path
+					key={x}
+					d={`M${left + x} 132v41`}
+					stroke="#142f41"
+					strokeWidth="3"
+				/>
+			))}
 			{[
 				{ x: minusX, sign: "−", fill: SIGNAL.black },
 				{ x: plusX, sign: "+", fill: SIGNAL.red },
 			].map((post) => (
 				<g key={post.sign}>
 					<rect
+						stroke="#d6e6f4"
 						x={post.x - 7}
 						y={POST_TOP}
 						width="14"
@@ -59,7 +66,7 @@ function Battery({ left, mirrored = false }: IBatteryProps) {
 						textAnchor="middle"
 						fontSize="22"
 						fontWeight="700"
-						fill={post.fill}
+						fill={post.x === minusX ? "#d5eaff" : "#ff8e72"}
 					>
 						{post.sign}
 					</text>
@@ -71,7 +78,7 @@ function Battery({ left, mirrored = false }: IBatteryProps) {
 				textAnchor="middle"
 				fontSize="16"
 				fontWeight="700"
-				fill={PALETTE.navy}
+				fill="#f3faff"
 			>
 				{t("volts", { value: BATTERY_VOLTS })}
 			</text>
@@ -80,7 +87,7 @@ function Battery({ left, mirrored = false }: IBatteryProps) {
 				y={BODY_TOP + 70}
 				textAnchor="middle"
 				fontSize="12"
-				fill={PALETTE.mute}
+				fill="#bbd9e8"
 			>
 				{t("ampereHours", { value: BATTERY_AH })}
 			</text>
@@ -101,8 +108,8 @@ function Tag({ x, y, text }: ITagProps) {
 			y={y}
 			textAnchor="middle"
 			fontSize="12"
-			fill={PALETTE.navy}
-			stroke="white"
+			fill="#f3faff"
+			stroke="#0b2838"
 			strokeWidth="3"
 			paintOrder="stroke"
 		>
@@ -137,12 +144,12 @@ export default function WiringDrawing({ wiring }: IWiringDrawingProps) {
 				role="img"
 				aria-label={t(`wirings.${wiring}.drawingLabel`)}
 			>
-				<rect width="320" height="196" fill={PALETTE.foam} rx="16" />
+				<rect width="320" height="196" fill="#0b2838" rx="16" />
 
 				{serial ? (
 					<>
-						<Wire d="M110 90 V62 H210 V90" color={PALETTE.navy} />
-						<Wire d="M50 90 V52" color={SIGNAL.black} />
+						<Wire d="M110 90 V62 H210 V90" color="#ffc473" />
+						<Wire d="M50 90 V52" color="#a9d8f6" />
 						<Wire d="M270 90 V52" color={SIGNAL.red} />
 						<Tag x={50} y={40} text={t("outputMinus")} />
 						<Tag x={270} y={40} text={t("outputPlus")} />
@@ -150,7 +157,7 @@ export default function WiringDrawing({ wiring }: IWiringDrawingProps) {
 				) : (
 					<>
 						<Wire d="M110 90 V62 H210 V90" color={SIGNAL.red} />
-						<Wire d="M50 90 V30 H270 V90" color={SIGNAL.black} />
+						<Wire d="M50 90 V30 H270 V90" color="#a9d8f6" />
 						<circle cx="160" cy="62" r="5" fill={SIGNAL.red} />
 						<circle cx="160" cy="30" r="5" fill={SIGNAL.black} />
 						<Tag x={160} y={82} text={t("outputPlus")} />

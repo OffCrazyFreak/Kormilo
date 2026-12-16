@@ -66,6 +66,7 @@ export default function FuellingOrder({
 
 	return (
 		<div className="space-y-4">
+			<FuelDockDrawing placed={placed} />
 			<FuellingBoard placed={placed} />
 
 			<ol className="grid list-none gap-2 p-0" aria-label={t("placedLabel")}>

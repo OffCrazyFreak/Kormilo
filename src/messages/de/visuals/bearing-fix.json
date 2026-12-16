@@ -14,7 +14,9 @@
 		"back": "Zurück",
 		"next": "Weiter",
 		"repeat": "Wiederholen",
-		"note": "Korrigiere eine Kompasspeilung zuerst um Deviation (devijacija) und Missweisung (varijacija), dann zeichne. Am besten ist es, wenn sich die Linien nahezu im rechten Winkel schneiden, wie hier."
+		"note": "Korrigiere eine Kompasspeilung zuerst um Deviation (devijacija) und Missweisung (varijacija), dann zeichne. Am besten ist es, wenn sich die Linien nahezu im rechten Winkel schneiden, wie hier.",
+		"task": "Vom Boot aus peilst du den Kirchturm mit 310° und den Leuchtturm mit 040°. Stelle beide Peilungen ein.",
+		"error": "Abstand zum Boot {error, number} m"
 	},
 	"rule": {
 		"figureLabel": "Ein Boot fährt auf geradem Kurs an einem Leuchtturm vorbei. Die Seitenpeilung beträgt jetzt {angle}°.",

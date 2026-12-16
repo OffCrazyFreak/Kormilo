@@ -1,9 +1,5 @@
 {
-	"back": "Back",
-	"next": "Next step",
-	"stepCount": "Step {step} of {total}",
-	"hiddenDrawingLabel": "Knot, step {step} of {total}",
-	"drawingLabel": "{name}, step {step} of {total}: {caption}",
+	"hiddenDrawingLabel": "Finished knot",
 	"names": {
 		"pasnjak": "Bowline (pašnjak)",
 		"muski": "Reef knot (muški uzao)",
@@ -23,27 +19,6 @@
 	"mnemonics": {
 		"pasnjak": "The rabbit comes out of the hole, goes round the tree and goes back into the hole.",
 		"muski": "Left over right, then right over left."
-	},
-	"captions": {
-		"pasnjakLoop": "On the standing part make a small loop (the hole), so that the part towards the working end lies over the standing part.",
-		"pasnjakThrough": "Pass the working end up through the hole from underneath.",
-		"pasnjakBehind": "Pass the end behind the standing part.",
-		"pasnjakBack": "Take the end back down through the same hole, alongside the part it came out with, and tighten.",
-		"muskiFirstHitch": "Put the left end over the right one, wrap it round and bring it up. This is the first half hitch.",
-		"muskiSecondHitch": "Now put the right end over the left one and wrap it again. You get two loops that hold each other.",
-		"muskiTighten": "Tighten. The end and the standing part of each rope come out together, on the same side. If they do not, you have made a granny knot, which slips.",
-		"zastavniBight": "On the thicker rope make a U-shaped bight.",
-		"zastavniAround": "Pass the thinner rope up through the bight, then take it behind both legs of the bight.",
-		"zastavniTighten": "Pass the end over both legs but under itself, and tighten. Both short ends stay on the same side.",
-		"vrzniFirstTurn": "Throw the rope over the bar and wrap it once.",
-		"vrzniSecondTurn": "Take the end diagonally over the first turn and wrap the bar once more, a little further along.",
-		"vrzniTighten": "Pass the end under the diagonal turn and tighten. The ends come out on opposite sides. For a longer tie add another half hitch.",
-		"sidreniTurns": "Pass the end twice through the anchor ring, so that there are two turns round the ring. Leave the second turn a little slack.",
-		"sidreniFirstHitch": "Take the end over the standing part and pass it under both turns. This is the first half hitch.",
-		"sidreniSecondHitch": "Take the end once more round the standing part and pass it through the loop: the second half hitch. Tighten and seize the end to the standing part.",
-		"osmicaLoop": "At the end of the rope make a loop: lay the working end over the standing part.",
-		"osmicaUnder": "Pass the end under the standing part and bring it back up.",
-		"osmicaThrough": "Pass the end down through the loop from above and tighten. The knot looks like the number 8."
 	},
 	"tying": {
 		"pasnjak": {
@@ -93,6 +68,8 @@
 			"part4": "Look for two lobes and a crossing in the middle, like the number 8."
 		}
 	},
+	"tighten": "Tighten the knot slowly. Watch the turns draw together.",
 	"progress": "Tying progress",
-	"speed": "Speed"
+	"speed": "Speed",
+	"choose": "Choose a knot"
 }

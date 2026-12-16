@@ -16,7 +16,7 @@
 		},
 		"deep": {
 			"label": "Fehér tenger",
-			"meaning": "Mélyebb víz, hajózásra biztonságos."
+			"meaning": "Itt a víz mélyebb 10 méternél. Ellenőrizd a mélységeket és a veszélyeket az útvonaladon."
 		},
 		"reef": {
 			"label": "Pontozott kör kereszttel",
@@ -98,5 +98,15 @@
 			"label": "Tábla a parton",
 			"meaning": "A parton fehér tábla áll fekete, fejjel lefelé fordított horgonnyal, ott, ahol tengeralatti kábel, csővezeték vagy kifolyó ér a tengerbe. Azt jelenti: itt ne horgonyozz."
 		}
+	},
+	"practice": "Gyakorlótérkép. Ne használd navigációra.",
+	"whole": "Teljes térkép",
+	"zoom": "Nagyítás",
+	"chart": {
+		"village": "Punta",
+		"island": "O. VELA",
+		"cape": "Rt Bor",
+		"bay": "U. Mirna",
+		"light": "B Bl 5s 12m 7M"
 	}
 }
