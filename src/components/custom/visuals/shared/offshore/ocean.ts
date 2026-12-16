@@ -1,5 +1,5 @@
 import * as T from "three";
-import { abs, arr, cos, mesh, PI, rnd, sin, TAU, V } from "./parts";
+import { abs, arr, cos, mesh, PI, sin, TAU, V } from "./parts";
 export function light(root: T.Scene, night = false) {
 	root.background = new T.Color(night ? 0x061126 : 0x9bdce3);
 	root.fog = new T.FogExp2(night ? 0x152640 : 0xf9d3a6, night ? 0.012 : 0.007);
@@ -98,7 +98,10 @@ vec2 slope=amp*vec2(.358*cos(b),.68*cos(a)+.208*cos(b)+.19*cos(a*2.));
 slope+=.088*vec2(sin(p.x*4.+p.y*2.+t+small*4.),cos(p.y*6.-t+small*4.))+.065*(small-.7);
 vec3 n=normalize(vec3(-slope.x,1.,-slope.y));vec3 r=reflect(-v,n);
 float fres=pow(1.-clamp(dot(n,v),0.,1.),3.);
-vec3 c=mix(vec3(.011,.27,.39),vec3(.02,.71,.71),.37+.27*sin(a)+.18*small);
+float shoal=noise(p*.27+small*.052);
+float ripple=sin(p.x*11.+p.y*4.+small*6.+t)*cos(p.y*9.+small*7.-t);
+vec3 c=mix(vec3(.009,.25,.38),vec3(.015,.72,.69),.10+.47*shoal+.13*sin(a)+.18*small);
+c+=vec3(.21,.36,.33)*smoothstep(.72,1.,ripple)*(.14+.39*shoal);
 c=mix(c,vec3(.013,.079,.17)+vec3(.014,.043,.08)*small,night);
 c=mix(c,atm(r),.085+.75*fres);
 float spec=pow(max(0.,dot(r,sun)),240.);
@@ -117,18 +120,28 @@ gl_FragColor=vec4(c,1.);}`,
 	return { sky, u };
 }
 export function coast(root: T.Scene, night = false) {
-	for (let i = 0; i < 23; i++) {
-		const a = (TAU * i) / 23,
-			r = 65 + 14 * rnd(i);
-		const o = mesh(
-			root,
-			new T.DodecahedronGeometry(1, 1),
-			night ? 0x19304b : 0x5d8291,
-			r * sin(a),
-			-3,
-			r * cos(a),
-		);
-		o.scale.set(17, 3 + 5 * rnd(32 + i), 19);
-		o.rotation.y = a;
+	const ridges = new T.PlaneGeometry(1, 1, 320, 18);
+	const points = ridges.getAttribute("position");
+	for (let i = 0; i < points.count; i++) {
+		const a = TAU * (points.getX(i) + 0.5);
+		const t = 0.5 - points.getY(i);
+		const r = 48 + 36 * t + 4 * sin(5 * a) + 2 * cos(11 * a + t);
+		const peak =
+			3.1 +
+			1.6 * sin(8 * a + t) +
+			1.4 * cos(15 * a + 4 * t) +
+			0.64 * sin(36 * a - 3 * t) +
+			0.32 * cos(61 * a);
+		const y = Math.sin(t * Math.PI) * peak - 0.8;
+		points.setXYZ(i, r * sin(a), y, r * cos(a));
 	}
+	ridges.computeVertexNormals();
+	mesh(
+		root,
+		ridges,
+		new T.MeshStandardMaterial({
+			color: night ? 0x19304b : 0x5d8291,
+			side: T.DoubleSide,
+		}),
+	);
 }

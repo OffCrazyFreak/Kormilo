@@ -85,16 +85,13 @@ export default function SpeedOverGround({
 			/>
 
 			<div className="space-y-3">
-				{side === "bok" ? (
-					<HarbourRun log={log} drift={drift} />
-				) : (
-					<SogFigure
-						speeds={speeds}
-						side={side}
-						hideGround={false}
-						label={figureLabel(t, formatKnots, readings, speeds)}
-					/>
-				)}
+				<HarbourRun
+					log={log}
+					drift={drift}
+					speeds={speeds}
+					side={side}
+					label={figureLabel(t, formatKnots, readings, speeds)}
+				/>
 
 				<div className="grid gap-3 md:grid-cols-2">
 					<LabelledSlider

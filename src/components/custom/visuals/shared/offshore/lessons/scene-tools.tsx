@@ -4,7 +4,7 @@ import { useTranslations } from "use-intl";
 
 interface ISceneToolsProps {
 	host: RefObject<HTMLDivElement | null>;
-	onReset: () => void;
+	onReset?: () => void;
 }
 
 export default function SceneTools({ host, onReset }: ISceneToolsProps) {
@@ -19,10 +19,16 @@ export default function SceneTools({ host, onReset }: ISceneToolsProps) {
 		function sync() {
 			setFull(document.fullscreenElement === node?.parentElement);
 		}
-		const observer = new MutationObserver(() =>
-			setOrbit(!!node.querySelector("canvas[tabindex]")),
-		);
-		observer.observe(node, { childList: true });
+		function syncOrbit() {
+			setOrbit(!!node?.querySelector("canvas[tabindex]"));
+		}
+		syncOrbit();
+		const observer = new MutationObserver(syncOrbit);
+		observer.observe(node, {
+			childList: true,
+			subtree: true,
+			attributeFilter: ["tabindex"],
+		});
 		document.addEventListener("fullscreenchange", sync);
 		return () => {
 			observer.disconnect();
@@ -32,7 +38,7 @@ export default function SceneTools({ host, onReset }: ISceneToolsProps) {
 	const label = full ? t("exit") : t("expand");
 	return (
 		<div className="absolute top-1 right-1 z-10 flex gap-1 [&_button]:grid [&_button]:size-11 [&_button]:place-items-center [&_button]:rounded-lg [&_button]:bg-[#041b27]/85 [&_button]:text-white [&_button:hover]:bg-[#145169]">
-			{orbit && (
+			{orbit && onReset && (
 				<button
 					type="button"
 					onClick={onReset}

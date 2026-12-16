@@ -1,5 +1,5 @@
 import * as T from "three";
-import { batchBoat, rescueRing } from "./fleet";
+import { batchBoat, hullLayer, rescueRing } from "./fleet";
 import {
 	ball,
 	box,
@@ -21,56 +21,37 @@ export function cruiser() {
 		glass = mat(0x134056, { roughness: 0.075, metalness: 0.48 }),
 		wood = 0xb97844,
 		rail = mat(0xc8d7dc, { metalness: 0.38, roughness: 0.24 });
-	const profile: [number, number][] = [
-		[0, -3.65],
-		[0.46, -3.06],
-		[0.82, -2.36],
-		[1.04, -1.34],
-		[1.13, -0.25],
-		[1.12, 1.56],
-		[0.99, 3.04],
-		[-0.99, 3.04],
-		[-1.12, 1.56],
-		[-1.13, -0.25],
-		[-1.04, -1.34],
-		[-0.82, -2.36],
-		[-0.46, -3.06],
+	const half = new T.CatmullRomCurve3(
+		[
+			[0, -3.65],
+			[0.46, -3.06],
+			[0.82, -2.36],
+			[1.04, -1.34],
+			[1.13, -0.25],
+			[1.12, 1.56],
+			[0.99, 3.04],
+		].map(([x, z]) => new T.Vector3(x, 0, z)),
+	).getPoints(30);
+	const profile = [
+		...half,
+		...half
+			.slice(1)
+			.reverse()
+			.map(({ x, z }) => new T.Vector3(-x, 0, z)),
 	];
 	function edge(y: number, w: number, l: number, bow: number) {
-		return profile.map(([x, z]): [number, number, number] => [
+		return profile.map(({ x, z }): [number, number, number] => [
 			x * w,
 			y + bow * max(0, -z - 1.6),
 			z * l,
 		]);
 	}
 	function layer(
-		a: [number, number, number][],
-		b: [number, number, number][],
+		a: ReturnType<typeof edge>,
+		b: ReturnType<typeof edge>,
 		c: number,
 	) {
-		const geo = new T.BufferGeometry(),
-			pts: number[] = [],
-			indices: number[] = [];
-		// Keep the transom and the bow sharp while smoothing the sides.
-		function strip(start: number, end: number) {
-			for (let i = start; i <= end; i++) {
-				const j = i % a.length;
-				const low = a[j],
-					high = b[j];
-				if (!low || !high) continue;
-				const base = pts.length / 3;
-				pts.push(...low, ...high);
-				if (i > start)
-					indices.push(base - 2, base, base + 1, base - 2, base + 1, base - 1);
-			}
-		}
-		strip(0, 6);
-		strip(6, 7);
-		strip(7, 13);
-		geo.setIndex(indices);
-		geo.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
-		geo.computeVertexNormals();
-		mesh(p, geo, mat(c, { side: T.DoubleSide }));
+		hullLayer(p, [half.length - 1, half.length, profile.length], a, b, c);
 	}
 	const keel = edge(-0.71, 0.24, 0.71, 0),
 		wl = edge(-0.04, 0.89, 0.92, 0.012),

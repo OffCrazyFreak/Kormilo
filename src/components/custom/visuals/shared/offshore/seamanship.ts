@@ -4,6 +4,7 @@ import { portDetails } from "../../harbour-entry/port-model";
 import { LINE_COLORS } from "../../mooring-lines/mooring-data";
 import { cruiser } from "./cruiser";
 import { workboat } from "./fleet";
+import { person as crewMember } from "./lessons/person";
 import {
 	arr,
 	arrow,
@@ -102,7 +103,7 @@ function approachMarkers(scene: T.Scene, harbour: boolean, passing: boolean) {
 	if (harbour) {
 		for (const side of [-1, 1]) {
 			dock(scene, side * 4.25, -2.42, 5.25);
-			box(scene, 0x9a9672, side * 6.37, -0.1, -6, 5.1, 0.8, 6.1);
+			box(scene, 0x9a9672, side * 11.84, -0.1, -10.97, 16, 0.8, 16);
 			portDetails(scene, side);
 		}
 		tube(
@@ -138,34 +139,35 @@ function survivor(
 ) {
 	const { scene } = world;
 
-	person.scale.setScalar(1.15);
-	for (const side of [-1, 1]) {
-		const x = side * 0.51,
-			y = side === 1 ? 0.79 : 0.12;
-		rod(
+	const floating = crewMember(person, "sea");
+	floating.scale.setScalar(0.405);
+	floating.rotation.order = "YXZ";
+	floating.rotation.y = -PI / 2;
+	floating.rotation.z = -0.112;
+	floating.position.set(0, -0.076, 0.05);
+	for (const [r, opacity] of [
+		[0.85, 0.48],
+		[1, 0.21],
+	] as const) {
+		const wake = ring(
 			person,
-			signalOrange,
-			[side * 0.19, 0.22, 0],
-			[side * 0.39, 0.27, 0.12],
-			0.095,
+			flat(0xd0ffff, opacity),
+			0,
+			0.05,
+			0.106,
+			r,
+			0.019,
 		);
-		rod(person, 0xdd9759, [side * 0.39, 0.27, 0.12], [x, y, 0.04], 0.071);
-		ball(person, 0xdd9759, x, y, 0.04, 0.087);
+		wake.scale.x = 0.74;
 	}
-	ball(person, 0x44291d, 0, 0.49, -0.035, 0.199, 0.65, 1);
-	for (const x of [-0.18, 0.18])
-		box(person, white, x, 0.275, 0.055, 0.092, 0.04, 0.19);
 	for (const x of [-0.4, 0, 0.4])
 		arrow(
 			scene,
 			flat(0x9af9ff),
-			[x - 4.9, 0.13, -4.6],
-			[x - 4.9, 0.13, -2.36],
+			[x - 3, 0.13, -2.9],
+			[x - 3, 0.13, -1.26],
 			0.072,
 		);
-	ring(person, flat(white), 0, 0.07, 0, 0.56, 0.016);
-	ball(person, 0xdd9759, 0, 0.37, 0, 0.21);
-	ball(person, signalOrange, 0, 0.12, 0, 0.4, 0.46, 0.66);
 	rescueMarkers(world, person, a, cx, cz, scale);
 }
 function vesselPair(world: IWorld) {
@@ -207,6 +209,7 @@ export function encounter(world: IWorld): IView {
 	} = world;
 	if (kind === "inspection") return inspection(world);
 	const { cx, cz, distance, pitch } = framing(id);
+	const close = id === "man-overboard" && world.model.weight === 2;
 	const { a, b, harbour, mob, passing, bearing, channel } = vesselPair(world);
 	const scale = mob ? 0.061 : 0.044;
 	if (channel) channelBanks(scene);
@@ -220,9 +223,9 @@ export function encounter(world: IWorld): IView {
 		: null;
 	const role = harbourRing(world, a, b ?? a);
 	return {
-		distance,
+		distance: close ? 8.21 : distance,
 		yaw: 0,
-		pitch: bearing ? 89.95 : pitch,
+		pitch: close ? 37 : bearing ? 89.95 : pitch,
 		center: harbour ? [0, 0, 0.92] : undefined,
 		fixed: bearing,
 		draw({ boats, lines, value }) {
@@ -251,7 +254,7 @@ export function encounter(world: IWorld): IView {
 		},
 	};
 }
-const signalOrange = 0xff6419;
+
 function courseMarkers(
 	{ scene, model }: IWorld,
 	craft: T.Object3D[],
@@ -640,7 +643,7 @@ function rescueMarkers(
 		ring(
 			person,
 			white,
-			kind === "desno" ? 0.59 : -0.59,
+			kind === "desno" ? 1.05 : -1.05,
 			0.12,
 			0.31,
 			0.27,

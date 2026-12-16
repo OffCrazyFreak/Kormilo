@@ -15,13 +15,15 @@ import { cos, D, max, min, sin } from "./parts";
 import type { IFrame, IModel } from "./spec";
 export function mount(
 	node: HTMLDivElement,
-	model: IModel,
+	id: IModel["id"],
 	small: boolean,
-	read: () => { frame: IFrame; moving: boolean; reset: number },
+	read: () => { key: string; frame: IFrame; moving: boolean; reset: number },
 	failed: () => void,
 ) {
 	const canvas = document.createElement("canvas");
-	const chart = model.id === "chart-triangles";
+	let key = read().key;
+	let model: IModel = JSON.parse(key);
+	const chart = id === "chart-triangles";
 	const gl = canvas.getContext("webgl2", { antialias: true, alpha: chart });
 	if (!gl) throw new Error("WebGL2");
 	const renderer = new WebGLRenderer({
@@ -30,7 +32,7 @@ export function mount(
 		antialias: true,
 		alpha: chart,
 	});
-	const scene = new Scene();
+	let scene = new Scene();
 	const camera = chart
 		? new OrthographicCamera(-170, 170, 170, -170, 0.1, 500)
 		: new PerspectiveCamera(39, 1, 0.04, 320);
@@ -48,6 +50,11 @@ export function mount(
 		cancelAnimationFrame(animation);
 		canvas.removeEventListener("webglcontextlost", failed);
 		canvas.remove();
+		releaseScene();
+		renderer.dispose();
+		renderer.forceContextLoss();
+	}
+	function releaseScene() {
 		scene.traverse((o) => {
 			if (o instanceof Mesh || o instanceof Line || o instanceof Sprite) {
 				if (o instanceof InstancedMesh) o.dispose();
@@ -59,11 +66,9 @@ export function mount(
 			}
 		});
 		scene.environment?.dispose();
-		renderer.dispose();
-		renderer.forceContextLoss();
 	}
 	try {
-		const view = assemble({ scene, model, small });
+		let view = assemble({ scene, model, small });
 		const center = new Vector3(...(view.center ?? [0, 0, 0]));
 		const compact = [
 			"wave-heading",
@@ -79,11 +84,9 @@ export function mount(
 			"collision-situations",
 			"harbour-entry",
 			"beaufort-scale",
-			"adriatic-current",
-			"adriatic-winds",
 			"wind-current-arrows",
 			"chart-triangles",
-		].includes(model.id);
+		].includes(id);
 		function resize() {
 			const w = node.clientWidth,
 				h = node.clientHeight;
@@ -97,10 +100,35 @@ export function mount(
 			dirty = true;
 		}
 		const observer = new ResizeObserver(resize);
+		function replaceScene(nextKey: string) {
+			try {
+				releaseScene();
+				scene = new Scene();
+				key = nextKey;
+				model = JSON.parse(key);
+				const previousFixed = view.fixed;
+				view = assemble({ scene, model, small });
+				if (previousFixed !== view.fixed) {
+					yaw = pitch = 0;
+					zoom = 1;
+				}
+				center.set(...(view.center ?? [0, 0, 0]));
+				controls();
+				elapsed = 0;
+				dirty = true;
+				return true;
+			} catch {
+				cancelAnimationFrame(animation);
+				failed();
+				return false;
+			}
+		}
 		function paint(now: number) {
 			animation = requestAnimationFrame(paint);
 			if (!dirty && now - prev < 33) return;
-			const { frame, moving, reset } = read();
+			const stateNow = read();
+			if (key !== stateNow.key && !replaceScene(stateNow.key)) return;
+			const { frame, moving, reset } = stateNow;
 			if (reset !== lastReset) {
 				yaw = pitch = 0;
 				zoom = 1;
@@ -138,7 +166,20 @@ export function mount(
 			camera.lookAt(center);
 			renderer.render(scene, camera);
 		}
-		if (!view.fixed) {
+		function controls() {
+			if (view.fixed) {
+				canvas.style.cursor = "";
+				canvas.removeAttribute("tabindex");
+				canvas.removeAttribute("aria-label");
+				canvas.onkeydown =
+					canvas.onpointerdown =
+					canvas.onpointermove =
+					canvas.onlostpointercapture =
+					canvas.onwheel =
+					canvas.ondblclick =
+						null;
+				return;
+			}
 			canvas.style.cursor = "grab";
 			canvas.tabIndex = 0;
 			canvas.setAttribute(
@@ -211,15 +252,27 @@ export function mount(
 				dirty = true;
 			};
 		}
+		controls();
 		canvas.addEventListener("webglcontextlost", failed);
 		resize();
 		paint(performance.now());
 		node.append(canvas);
 		canvas.className = "absolute inset-0";
 		observer.observe(node);
-		return () => {
-			observer.disconnect();
-			dispose();
+		return {
+			pause() {
+				cancelAnimationFrame(animation);
+			},
+			resume() {
+				cancelAnimationFrame(animation);
+				dirty = true;
+				prev = performance.now();
+				animation = requestAnimationFrame(paint);
+			},
+			dispose() {
+				observer.disconnect();
+				dispose();
+			},
 		};
 	} catch (error) {
 		dispose();

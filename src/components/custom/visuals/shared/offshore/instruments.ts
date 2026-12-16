@@ -1,5 +1,6 @@
 import * as T from "three";
 import { paintScreen } from "../../vhf-radio-call/radio-screen";
+import { compassCard } from "./lessons/compass-card";
 import {
 	arr,
 	arrow,
@@ -239,7 +240,7 @@ export function compass({
 			);
 		}
 	}
-	tickMarks();
+	if (pressure) tickMarks();
 	if (pressure) {
 		function pressureArrows() {
 			const high = kind === "anticiklona";
@@ -267,7 +268,7 @@ export function compass({
 		}
 		pressureArrows();
 	} else {
-		compassBezel(scene);
+		compassCard(scene);
 	}
 	const { track: drift, refs } = courseReferences(scene, norths);
 	const needle = group(scene);
@@ -277,14 +278,14 @@ export function compass({
 			needle,
 			side < 0 ? gold : white,
 			[0, 0.64, 0],
-			[0, 0.64, side * 1.94],
-			0.216,
+			[0, 0.64, side * (side < 0 ? 2.16 : 1.55)],
+			0.172,
 			0.001,
 			4,
 		);
 	cyl(needle, gold, 0, 0.84, 0, 0.146, 0.11);
 	return {
-		distance: pressure ? 11.42 : 10.91,
+		distance: pressure ? 11.42 : 10.96,
 		yaw: 0,
 		pitch: pressure ? 67 : 89.94,
 		fixed: true,
@@ -300,10 +301,10 @@ export function compass({
 }
 
 function courseReferences(scene: T.Scene, norths: IWorld["model"]["norths"]) {
-	const refs = (norths ?? []).map((ref) => {
+	const refs = (norths ?? []).map((ref, i) => {
 		const g = group(scene);
 
-		arrow(g, flat(ref.color), [0, 0.62, 0], [0, 0.62, -2.05], 0.037);
+		arrow(g, flat(ref.color), [0, 0.62, 0], [0, 0.62, -2.02 + i * 0.29], 0.037);
 		return g;
 	});
 	const track = group(scene);
@@ -316,31 +317,6 @@ function courseReferences(scene: T.Scene, norths: IWorld["model"]["norths"]) {
 			0.035,
 		);
 	return { track, refs };
-}
-
-function compassBezel(scene: T.Scene) {
-	ring(scene, metal, 0, 0.49, 0, 2.1, 0.018);
-	ring(scene, metal, 0, 0.49, 0, 3.051, 0.022);
-	for (let i = 0; i < 12; i++) {
-		const a = i * 30 * D;
-		const text = ["N", "E", "S", "W"][i / 3] ?? String(i * 30);
-		const face = display(
-			scene,
-			text,
-			2.37 * sin(a),
-			0.52,
-			-2.37 * cos(a),
-			text.length === 1 ? 0.51 : 0.78,
-			text.length === 1 ? 0.48 : 0.405,
-			"#163a50",
-			i === 0 ? "#ffbb52" : "#ffffff",
-		);
-		if (face) face.rotation.x = -PI / 2;
-		const x = 3.25 * sin(a),
-			z = -3.25 * cos(a);
-		cyl(scene, metal, x, 0.504, z, 0.071, 0.028);
-		box(scene, ink, x, 0.522, z, 0.095, 0.006, 0.02).rotation.y = a;
-	}
 }
 
 function radioCabinet(p: T.Object3D) {

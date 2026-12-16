@@ -4,21 +4,39 @@ import LabelledSlider from "../shared/labelled-slider";
 import Stage from "../shared/offshore/stage";
 import PlayToggle from "../shared/play-toggle";
 import ResetButton from "../shared/reset-button";
+import SogFigure from "./sog-figure";
+import type { CurrentSide, ISpeeds } from "./sog-math";
 import { useFormatKnots } from "./use-format-knots";
 
 interface IHarbourRunProps {
+	speeds: ISpeeds;
+	side: CurrentSide;
+	label: string;
 	log: number;
 	drift: number;
 }
 
-export default function HarbourRun({ log, drift }: IHarbourRunProps) {
+export default function HarbourRun({
+	log,
+	drift,
+	speeds,
+	side,
+	label,
+}: IHarbourRunProps) {
 	const t = useTranslations("visuals.speed-over-ground");
 	const format = useFormatter();
 	const knots = useFormatKnots();
 	const id = useId();
-	const [heading, setHeading] = useState(0);
-	const [playing, setPlaying] = useState(false);
-	const [elapsed, setElapsed] = useState(0);
+	const beam = side === "bok";
+	const {
+		heading,
+		setHeading,
+		playing,
+		setPlaying,
+		elapsed,
+		setElapsed,
+		restart,
+	} = useVoyage(beam);
 	const angle = (heading * Math.PI) / 180;
 	const east = log * Math.sin(angle) - drift,
 		north = log * Math.cos(angle);
@@ -29,23 +47,27 @@ export default function HarbourRun({ log, drift }: IHarbourRunProps) {
 	const distance = format.number((Math.abs(offset) * 1852) / 12, {
 		maximumFractionDigits: 0,
 	});
-	const active = playing && elapsed < 7;
-	useEffect(() => {
-		if (!active) return;
-		let last = performance.now(),
-			frame = 0;
-		function step(now: number) {
-			const delta = Math.max(0, Math.min(0.1, (now - last) / 1000));
-			last = now;
-			setElapsed((v) => Math.min(v + delta, 7));
-			frame = requestAnimationFrame(step);
-		}
-		frame = requestAnimationFrame(step);
-		return () => cancelAnimationFrame(frame);
-	}, [active]);
-	function restart() {
-		setElapsed(0);
-		setPlaying(false);
+	if (!beam) {
+		return (
+			<div className="space-y-3">
+				<Stage
+					model={{ id: "speed-over-ground" }}
+					frame={{
+						value: speeds.ground.y,
+						lift: speeds.water.y,
+						track: speeds.ground.x,
+					}}
+					label={label}
+				>
+					<SogFigure
+						speeds={speeds}
+						side={side}
+						hideGround={false}
+						label={label}
+					/>
+				</Stage>
+			</div>
+		);
 	}
 	const endX = 180 + offset * 11;
 	const x = 180 + fraction * offset * 11;
@@ -184,4 +206,41 @@ export default function HarbourRun({ log, drift }: IHarbourRunProps) {
 			</p>
 		</div>
 	);
+}
+
+function useVoyage(beam: boolean) {
+	const [heading, setHeading] = useState(0);
+	const [playing, setPlaying] = useState(false);
+	const [elapsed, setElapsed] = useState(0);
+	const active = beam && playing && elapsed < 7;
+	useEffect(() => {
+		if (!active) return;
+		let last = performance.now(),
+			frame = 0;
+		function step(now: number) {
+			const delta = Math.max(0, Math.min(0.1, (now - last) / 1000));
+			last = now;
+			setElapsed((v) => Math.min(v + delta, 7));
+			frame = requestAnimationFrame(step);
+		}
+		frame = requestAnimationFrame(step);
+		return () => cancelAnimationFrame(frame);
+	}, [active]);
+	function restart() {
+		setElapsed(0);
+		setPlaying(false);
+	}
+	if (!beam && (playing || elapsed || heading)) {
+		restart();
+		setHeading(0);
+	}
+	return {
+		heading,
+		setHeading,
+		playing,
+		setPlaying,
+		elapsed,
+		setElapsed,
+		restart,
+	};
 }

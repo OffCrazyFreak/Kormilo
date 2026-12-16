@@ -19,13 +19,13 @@ import {
 	ring,
 	rnd,
 	rod,
-	teal,
 	tube,
 	V,
 	white,
 } from "../parts";
 import { boat } from "../seamanship";
 import type { IView, IWorld } from "../spec";
+import { person, rescuer } from "./person";
 
 export function fire(world: IWorld): IView {
 	const {
@@ -109,89 +109,46 @@ export function fire(world: IWorld): IView {
 		fixed: !jet,
 	};
 }
-const skin = 0xeeb588;
-const navy = 0x203c5a;
-
-function casualty({ scene, model: { kind } }: IWorld) {
-	const side = kind === "recovery",
-		open = kind === "responds";
-	const body = group(scene, 0, 0.47, 0);
-	if (side) body.rotation.x = Math.PI / 2;
-	const shirt = ball(body, teal, -0.47, 0, 0, 0.64, 0.65, 1.04);
-	shirt.scale.x = 1.84;
-	ball(body, teal, -1.12, 0, 0, 0.47, 0.86, 1.52);
-	rod(body, skin, [-1.28, 0, 0], [-1.98, 0, 0], 0.25);
-	rod(body, navy, [0.24, 0, 0], [0.67, 0, 0], 0.38, 0.42).scale.z = 1.47;
-	rod(body, ink, [0.26, 0, 0], [0.38, 0, 0], 0.41).scale.z = 1.43;
-	box(body, metal, 0.32, 0.399, 0, 0.13, 0.04, 0.16);
-	const eyeRadius = open ? 0.043 : 0.014;
-	const head = group(body, -2.01, side ? 0.22 : 0, 0);
-	head.rotation.z = kind === "check-breathing" || side ? 0.35 : 0;
-	ball(head, skin, 0, 0, 0, 0.49, 0.93, 0.8);
-	ball(head, 0x423029, -0.19, -0.078, 0, 0.42, 1.12, 0.99);
-	ball(head, skin, 0.043, 0.446, 0, 0.073, 0.96, 0.8);
-	ball(head, 0xa04836, 0.21, 0.4, 0, 0.033, 0.78, 2.38);
+function compressionHands(scene: IWorld["scene"]) {
+	const hands = group(scene, -0.82, 0.79, 0);
 	for (const sign of [-1, 1]) {
-		ball(head, skin, 0, 0, 0.387 * sign, 0.093, 1.24, 0.5);
-		ball(
-			head,
-			ink,
-			-0.067,
-			0.425,
-			0.146 * sign,
-			eyeRadius,
-			1,
-			0.048 / eyeRadius,
+		const h = group(hands, sign * 0.028, sign > 0 ? 0.137 : 0.034, 0);
+		ball(h, 0x65cae5, 0, 0, 0, 0.15, 0.53, 1.31);
+		for (let i = 0; i < 4; i++)
+			rod(
+				h,
+				0x65cae5,
+				[(i - 1.5) * 0.064, 0, -0.108],
+				[(i - 1.5) * 0.064, -0.048, -0.268],
+				0.035,
+			);
+		rod(
+			h,
+			0x65cae5,
+			[sign * 0.102, 0.019, 0.04],
+			[sign * 0.178, -0.02, -0.114],
+			0.052,
+			0.033,
 		);
-		const bent = side && sign < 0;
-		const knee: [number, number, number] = [
-			1.81,
-			bent ? 1.26 : 0,
-			sign * 0.295,
-		];
-		const ankle: [number, number, number] = [
-			bent ? 2.16 : 3.13,
-			0,
-			sign * 0.29,
-		];
-		rod(body, navy, [0.52, 0, 0.292 * sign], knee, 0.298, 0.23);
-		ball(body, navy, ...knee, 0.23);
-		rod(body, navy, knee, ankle, 0.23, 0.162);
-		const shoe = group(body, ...ankle);
-		ball(shoe, ink, 0.12, 0.105, 0, 0.225, 1.54, 0.8);
-		ball(shoe, white, 0.28, 0.105, 0, 0.086, 3.98, 1.93);
-		for (const y of [0.07, 0.17, 0.27])
-			rod(shoe, metal, [-0.08, y, -0.09], [-0.08, y, 0.09], 0.023);
+		rod(
+			h,
+			0xe3aa80,
+			[sign * 0.106, 0.117, 0.086],
+			[sign * 0.197, 0.928, 0.132],
+			0.096,
+			0.16,
+		);
+		rod(
+			h,
+			0x3c97b9,
+			[sign * 0.095, 0.048, 0.077],
+			[sign * 0.111, 0.23, 0.093],
+			0.12,
+			0.11,
+		);
 	}
 }
-function arms({ scene, model: { kind } }: IWorld) {
-	const side = kind === "recovery";
-	for (const sign of [-1, 1]) {
-		const near = sign === 1;
-		const shoulder = side
-			? [-1.19, 0.47 - sign * 0.51, 0]
-			: [-1.19, 0.46, 0.575 * sign];
-		const elbow: [number, number, number] = side
-			? near
-				? [-1.18, 0.01, 1.02]
-				: [-1.09, 0.48, 0.95]
-			: [-0.41, 0.335, sign * 0.92];
-		const hand: [number, number, number] = side
-			? near
-				? [-2.15, 0.016, 1.07]
-				: [-1.88, 0.038, 0.39]
-			: [0.51, 0.281, 0.89 * sign];
-		rod(scene, teal, shoulder, elbow, 0.225, 0.165);
-		ball(scene, teal, ...elbow, 0.168);
-		rod(scene, skin, elbow, hand, 0.166, 0.101);
-		ball(scene, skin, ...hand, 0.19, 0.58, 0.77);
-	}
-}
-export function aid(world: IWorld): IView {
-	const {
-		scene,
-		model: { kind },
-	} = world;
+function aidDeck(scene: IWorld["scene"]) {
 	box(scene, 0x102738, 0.35, -0.3, 0, 8.52, 0.38, 4.52);
 	for (let i = 0; i < 12; i++)
 		box(scene, 0x3c5965, 0.35, -0.09, (i - 5.5) * 0.371, 8.48, 0.06, 0.354);
@@ -206,8 +163,33 @@ export function aid(world: IWorld): IView {
 	box(kit, white, 0, 0.2, 0, 0.15, 0.027, 0.49);
 	for (const x of [-0.3, 0.3])
 		box(kit, metal, x, 0.03, 0.39, 0.117, 0.15, 0.026);
-	casualty(world);
-	arms(world);
+}
+export function aid(world: IWorld): IView {
+	const {
+		scene,
+		model: { kind },
+	} = world;
+	aidDeck(scene);
+	person(scene, kind);
+	for (const [x, r] of [
+		[-1.92, 0.47],
+		[-0.44, 0.74],
+		[0.52, 0.62],
+		[1.84, 0.49],
+		[3.14, 0.36],
+	] as const) {
+		const shadow = ball(
+			scene,
+			flat(0x001421, 0.26),
+			x,
+			-0.048,
+			0,
+			r,
+			0.014,
+			1.14,
+		);
+		shadow.scale.x = 1.77;
+	}
 	const goldLine = flat(gold);
 	if (kind === "check-response")
 		for (const sign of [-1, 1])
@@ -216,7 +198,8 @@ export function aid(world: IWorld): IView {
 		ring(scene, goldLine, -2, 0.99, 0, 0.58, 0.041);
 	if (kind === "cpr") {
 		ring(scene, goldLine, -0.87, 0.95, 0, 0.33, 0.039);
-		arrow(scene, goldLine, [-0.87, 2, 0], [-0.87, 0.99, 0], 0.064);
+		compressionHands(scene);
+		rescuer(scene);
 	}
 	if (kind === "responds")
 		for (const x of [-0.22, 0, 0.22])
@@ -228,10 +211,10 @@ export function aid(world: IWorld): IView {
 				0.035,
 			);
 	return {
-		distance: 9.16,
+		distance: kind === "cpr" ? 9.25 : 8.2,
 		yaw: 0,
-		pitch: kind === "recovery" ? 42 : 55,
-		center: [0.32, 0.37, 0],
+		pitch: kind === "cpr" ? 28 : kind === "recovery" ? 49 : 62,
+		center: [0.32, kind === "cpr" ? 1.17 : 0.37, 0],
 	};
 }
 

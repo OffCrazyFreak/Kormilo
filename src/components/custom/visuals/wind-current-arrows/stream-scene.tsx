@@ -47,9 +47,8 @@ export default function StreamScene({
 			model={{
 				id: "wind-current-arrows",
 				kind,
-				weight: pushAngle,
-				reach: DIRECTION_ANGLE[named],
 			}}
+			frame={{ value: pushAngle, track: DIRECTION_ANGLE[named] }}
 			label={label}
 		>
 			<svg

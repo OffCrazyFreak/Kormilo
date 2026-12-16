@@ -1,5 +1,10 @@
 import type { Object3D } from "three";
 import {
+	headland,
+	hillside,
+	waterfront,
+} from "../shared/offshore/lessons/waterfront";
+import {
 	box,
 	cyl,
 	flat,
@@ -8,7 +13,6 @@ import {
 	metal,
 	red,
 	ring,
-	rnd,
 	rod,
 	white,
 } from "../shared/offshore/parts";
@@ -23,34 +27,11 @@ export function portDetails(scene: Object3D, side: number) {
 	ring(scene, metal, x, 1.74, z, 0.27, 0.018);
 	cyl(scene, flat(paint), x, 1.77, z, 0.15, 0.32);
 	cyl(scene, paint, x, 2, z, 0.24, 0.15, 0.02);
-	for (let i = 0; i < 5; i++) {
-		const dx = side * (4.45 + i * 0.89),
-			dz = -4.15 - rnd(i) * 1.3;
-		const h = 0.68 + rnd(i * 3 + side) * 0.84;
-		box(scene, i % 2 ? 0xede1c5 : 0xffdd99, dx, 0.3 + h / 2, dz, 0.77, h, 0.85);
-		for (const k of [-1, 1]) {
-			box(
-				scene,
-				0xb8512b,
-				dx + k * 0.206,
-				h + 0.38,
-				dz,
-				0.54,
-				0.09,
-				1,
-			).rotation.z = -k * 0.48;
-			box(
-				scene,
-				ink,
-				dx + k * 0.16,
-				h + 0.045,
-				dz + 0.431,
-				0.155,
-				0.245,
-				0.023,
-			);
-		}
-	}
+	waterfront(scene, side * 9.51, -4.41, 0.3, 10, 1.12);
+	waterfront(scene, side * 9.82, -6.59, 0.3, 9, 1.24);
+	headland(scene, side * 13.48, -3.22, 13.35);
+	hillside(scene, side * 10.11, -9.41);
+	hillside(scene, side * 18.81, -5.7);
 	for (let i = 0; i < 8; i++) {
 		const dz = -3.3 - 0.72 * i;
 		box(scene, metal, side * 3.85, 0.3, dz, 0.21, 0.23, 0.7);

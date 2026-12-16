@@ -12,14 +12,14 @@ interface ICurrentStep {
 
 /** The loop runs counter-clockwise: north along the east coast, south along the Italian coast. */
 export const CURRENT_LEGS: readonly ICurrentLeg[] = [
-	{ id: "ulaz", d: "M306 336 L302 270" },
+	{ id: "ulaz", d: "M269 324 L267 285" },
 	{
 		id: "istok",
-		d: "M302 270 Q299 232 286 204 L209 137 L147 85 Q120 60 88 38",
+		d: "M267 285 L267 240 Q258 218 254 215 L222 195 L184 186 L146 170 L109 135 L83 100 L66 64",
 	},
 	{
 		id: "zapad",
-		d: "M88 38 Q55 30 49 64 L91 113 L156 173 L229 230 L280 287 L276 336",
+		d: "M66 64 Q54 55 51 90 L58 112 L90 141 L116 171 L148 195 L181 217 L206 241 L233 262 L255 291 L253 325",
 	},
 ];
 

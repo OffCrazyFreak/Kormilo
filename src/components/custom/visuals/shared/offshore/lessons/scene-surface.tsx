@@ -21,11 +21,7 @@ export default function SceneSurface({
 	onReset,
 }: ISceneSurfaceProps) {
 	const paper = id === "chart-triangles" ? diagram : undefined;
-	const square = [
-		"adriatic-current",
-		"adriatic-winds",
-		"wind-current-arrows",
-	].includes(id);
+	const square = id === "wind-current-arrows";
 	const t = useTranslations("visuals.shared");
 	return (
 		<div
@@ -53,7 +49,7 @@ export default function SceneSurface({
 			>
 				<span
 					aria-hidden
-					className="absolute inset-0 grid place-items-center text-white text-sm"
+					className="absolute inset-0 grid place-items-center text-white text-sm [div:has(>canvas)>&]:hidden"
 				>
 					{!paper && t("frame.loading")}
 				</span>

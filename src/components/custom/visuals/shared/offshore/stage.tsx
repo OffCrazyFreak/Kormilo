@@ -83,25 +83,34 @@ export default function Stage({
 
 function observeScene(
 	node: HTMLDivElement,
-	key: string,
+	id: IModel["id"],
 	small: boolean,
-	read: () => { frame: IFrame; moving: boolean; reset: number },
+	read: () => { key: string; frame: IFrame; moving: boolean; reset: number },
 	failed: () => void,
 ) {
-	let stop: (() => void) | undefined;
+	let session: ReturnType<typeof import("./renderer").mount> | undefined;
+	let release: number | undefined;
 	let visible = false;
 	let cancelled = false;
 	const observer = new IntersectionObserver(([entry]) => {
 		visible = !!entry?.isIntersecting;
+		clearTimeout(release);
 		if (!visible) {
-			stop?.();
-			stop = undefined;
+			session?.pause();
+			release = window.setTimeout(() => {
+				session?.dispose();
+				session = undefined;
+			}, 1500);
+			return;
+		}
+		if (session) {
+			session.resume();
 			return;
 		}
 		import("./renderer")
 			.then(({ mount }) => {
-				if (!cancelled && visible && !stop)
-					stop = mount(node, JSON.parse(key), small, read, failed);
+				if (!cancelled && visible && !session)
+					session = mount(node, id, small, read, failed);
 			})
 			.catch(() => {
 				if (!cancelled) failed();
@@ -111,7 +120,8 @@ function observeScene(
 	return () => {
 		cancelled = true;
 		observer.disconnect();
-		stop?.();
+		clearTimeout(release);
+		session?.dispose();
 	};
 }
 
@@ -135,8 +145,8 @@ function useStage(
 	);
 	const [failed, setFailed] = useState(false);
 	const host = useRef<HTMLDivElement>(null);
-	const latest = useRef({ frame, moving, reset });
 	const key = JSON.stringify(model);
+	const latest = useRef({ key, frame, moving, reset });
 	const [running, setRunning] = useAutoplay(true);
 	const playing = moving || (animate && running);
 	const fallback = [question, disabled, failed].some(Boolean);
@@ -144,18 +154,18 @@ function useStage(
 		onDiagram?.(fallback || diagram);
 	}, [onDiagram, diagram, fallback]);
 	useEffect(() => {
-		latest.current = { frame, moving: playing, reset };
-	}, [frame, playing, reset]);
+		latest.current = { key, frame, moving: playing, reset };
+	}, [key, frame, playing, reset]);
 	useEffect(() => {
 		const node = host.current;
 		if (!node || diagram || fallback) return;
 		return observeScene(
 			node,
-			key,
+			model.id,
 			level === "A",
 			() => latest.current,
 			() => setFailed(true),
 		);
-	}, [key, level, fallback, diagram]);
+	}, [level, fallback, diagram, model.id]);
 	return { diagram, setDiagram, running, setRunning, host, fallback };
 }

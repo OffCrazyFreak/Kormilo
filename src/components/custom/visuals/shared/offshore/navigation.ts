@@ -5,6 +5,7 @@ import {
 } from "../../ship-lights-viewer/vessel-lights";
 import { LAMP_COLORS } from "../light/light-colors";
 import { nightVessel, runningLights } from "./lessons/running-lights";
+import { outcrop } from "./lessons/waterfront";
 import {
 	ball,
 	box,
@@ -268,7 +269,7 @@ export function beacon({ scene, ocean }: IWorld): IView {
 		const a = (TAU * i) / 32;
 		mesh(
 			scene,
-			new T.DodecahedronGeometry(0.27 + rnd(i) * 0.56),
+			outcrop(0.27 + rnd(i) * 0.56, i),
 			i % 2 ? 0xa89477 : 0x9e8369,
 			3.52 * cos(a),
 			0.25,

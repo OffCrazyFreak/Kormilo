@@ -102,6 +102,28 @@ export default function RoseDial({
 						stroke="#e9b766"
 						strokeWidth="4"
 					/>
+					{Array.from({ length: 16 }, (_, i) => i * 22.5).map((angle, i) => (
+						<g key={angle} transform={`rotate(${angle} 150 150)`} opacity=".55">
+							<path
+								d={`M150 ${i % 2 ? 98 : i % 4 ? 79 : 62} L138 134 L150 150Z`}
+								fill="#678fa2"
+							/>
+							<path
+								d={`M150 ${i % 2 ? 98 : i % 4 ? 79 : 62} L162 134 L150 150Z`}
+								fill="#173346"
+								stroke="#688897"
+								strokeWidth=".45"
+							/>
+						</g>
+					))}
+					<circle
+						cx={C}
+						cy={C}
+						r="116"
+						fill="none"
+						stroke="#d8ae6d"
+						strokeWidth=".8"
+					/>
 					{TICKS.map((angle) => {
 						const [x1, y1] = polar(angle, angle % 30 === 0 ? 122 : 134);
 						const [x2, y2] = polar(angle, 140);
@@ -160,8 +182,8 @@ export default function RoseDial({
 						);
 					})}
 
-					{norths.map((north) => {
-						const [x, y] = polar(north.offset, 92);
+					{norths.map((north, index) => {
+						const [x, y] = polar(north.offset, 92 - index * 12);
 
 						return (
 							<g key={north.id}>

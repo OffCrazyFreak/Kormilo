@@ -2,6 +2,7 @@ import * as T from "three";
 import { direction, landmarks } from "../../bearing-fix/plot";
 import { AREA_IDS, AREAS } from "../../navigation-areas-map/navigation-areas";
 import { display } from "./instruments";
+import { headland, hillside, outcrop, waterfront } from "./lessons/waterfront";
 import {
 	abs,
 	arr,
@@ -29,7 +30,7 @@ import {
 	white,
 } from "./parts";
 import { boat, dock } from "./seamanship";
-import type { IView, IWorld } from "./spec";
+import type { IFrame, IView, IWorld } from "./spec";
 export function traditional({ scene, model: { kind } }: IWorld): IView {
 	const flatHull = kind === "batana",
 		transom = flatHull || kind === "pasara",
@@ -115,7 +116,7 @@ function beaconIsland(scene: T.Scene, x: number, z: number, church = false) {
 		const a = (i * PI * 2) / 15;
 		mesh(
 			scene,
-			new T.DodecahedronGeometry(0.32 + 0.28 * rnd(i)),
+			outcrop(0.32 + 0.28 * rnd(i), i),
 			i % 2 ? 0xa98b69 : 0xc2b59b,
 			x + 1.89 * sin(a),
 			0,
@@ -227,17 +228,9 @@ function harbourRun(world: IWorld): IView {
 		cyl(scene, color, side * 1.6, 0.93, -6, 0.23, 1.05);
 		cyl(scene, flat(white), side * 1.6, 1.5, -6, 0.17, 0.1);
 		box(scene, 0xe3c583, 8 * side, -0.36, -11, 11, 1, 9);
-		for (let i = 0; i < 6; i++) {
-			const x = (3.6 + 1.79 * i) * side,
-				z = -7.55 - rnd(i) * 1.5;
-			const h = 1.1 + 0.75 * rnd(18 + i);
-			box(scene, cream, x, h / 2, z, 1.41, h, 1.54);
-			cyl(scene, 0xaf422f, x, h + 0.19, z, 1.22, 0.58, 0.21, 4).rotation.y =
-				PI / 4;
-			for (const k of [-0.35, 0.35])
-				box(scene, ink, x + k, h * 0.65, z + 0.78, 0.25, 0.37, 0.036);
-			cyl(scene, 0x32734d, x + 0.84, 0.73, z + 0.48, 0.24, 1.6, 0.044);
-		}
+		waterfront(scene, 8 * side, -8.25, 0.14, 7, 1.44);
+		headland(scene, 8 * side, -6.72, 10);
+		hillside(scene, 8 * side, -11);
 	}
 	for (let i = 0; i < 17; i++)
 		box(scene, flat(white), 0, 0.1, 5.7 - i * 0.68, 0.04, 0.034, 0.31);
@@ -261,59 +254,59 @@ function harbourRun(world: IWorld): IView {
 		},
 	};
 }
+function speedArrows(scene: T.Scene) {
+	function vector(color: number, width: number, y: number) {
+		const g = group(scene);
+		arrow(g, flat(color), [0, 0, 0], [0, 0, 4], width);
+		return function move(x: number, z: number, dx: number, dz: number) {
+			const length = Math.hypot(dx, dz);
+			g.visible = length > 0.0001;
+			g.position.set(x, y, z);
+			g.rotation.y = Math.atan2(dx, dz);
+			g.scale.z = length / 4;
+		};
+	}
+	const current = vector(0x52eea4, 0.072, 0.28),
+		water = vector(white, 0.061, 0.21),
+		ground = vector(gold, 0.092, 0.35);
+	return function update({ value = 0, track = 0, lift = 0 }: IFrame) {
+		const k = 6 / max(8, abs(lift), abs(value) + abs(track));
+		current(0, 2.7 + lift * k, track * k, (value - lift) * k);
+		water(-0.7, 2.7, 0, lift * k);
+		ground(0.7, 2.7, track * k, value * k);
+	};
+}
 export function streams(world: IWorld): IView {
 	if (world.model.kind === "harbour") return harbourRun(world);
-
-	const {
-		scene,
-		model: { id, weight = 0, reach = 0, water = 0 },
-	} = world;
+	const { scene } = world;
 	const craft = boat(world, undefined, 0.54);
-	if (id === "speed-over-ground") {
+	const view = { distance: 15.8, yaw: 0, pitch: 79, fixed: true };
+	if (world.model.id === "speed-over-ground") {
 		craft.position.set(0, 0, 3.28);
-		const k = 6 / max(8, abs(water), abs(weight) + abs(reach));
-		if (reach || weight !== water)
-			arrow(
-				scene,
-				flat(0x52eea4),
-				[0, 0.28, 2.7 + water * k],
-				[reach * k, 0.28, 2.7 + weight * k],
-				0.072,
-			);
-		arrow(
-			scene,
-			flat(white),
-			[-0.7, 0.21, 2.7],
-			[-0.7, 0.21, 2.7 + water * k],
-			0.061,
-		);
-		arrow(
-			scene,
-			flat(gold),
-			[0.7, 0.35, 2.7],
-			[0.7 + reach * k, 0.35, 2.7 + weight * k],
-			0.092,
-		);
-	} else {
-		craft.rotation.y = -PI / 2;
-		const flow = group(scene),
-			drift = group(scene);
-		flow.rotation.y = -reach * D;
-		drift.rotation.y = -weight * D;
-		const wind = world.model.kind === "wind";
-		compassLetters(scene);
-		const near = [0, 0.47, -2.36],
-			far = [0, 0.47, -3.72];
-		arrow(
-			flow,
-			flat(wind ? white : gold),
-			wind ? far : near,
-			wind ? near : far,
-			0.11,
-		);
-		arrow(drift, flat(red), [0, 1.3, 0], [0, 1.3, -1.92], 0.084);
+		return { ...view, draw: speedArrows(scene) };
 	}
-	return { distance: 15.8, yaw: 0, pitch: 79, fixed: true };
+	craft.rotation.y = -PI / 2;
+	const flow = group(scene),
+		drift = group(scene);
+	const wind = world.model.kind === "wind";
+	compassLetters(scene);
+	const near = [0, 0.47, -2.36],
+		far = [0, 0.47, -3.72];
+	arrow(
+		flow,
+		flat(wind ? white : gold),
+		wind ? far : near,
+		wind ? near : far,
+		0.11,
+	);
+	arrow(drift, flat(red), [0, 1.3, 0], [0, 1.3, -1.92], 0.084);
+	return {
+		...view,
+		draw({ track = 0, value = 0 }) {
+			flow.rotation.y = -track * D;
+			drift.rotation.y = -value * D;
+		},
+	};
 }
 export function shore(world: IWorld): IView {
 	const {
@@ -373,41 +366,18 @@ export function shore(world: IWorld): IView {
 	const craft = boat(world, undefined, 0.47);
 	craft.rotation.y = -PI / 2;
 	function shoreline() {
-		for (let j = 0; j < 38; j++) {
-			const x = j * 0.63 - 11;
-			const h = 0.45 + rnd(j) * 1.82;
-			mesh(
-				scene,
-				new T.DodecahedronGeometry(h),
-				j % 3 ? 0x929483 : 0x818662,
-				x,
-				0.12,
-				-4.45 - h,
-			);
-			if (j % 3 === 0) {
-				box(scene, cream, x, h, -4.8 - h, 1.07, 1.04, 1.06);
-				cyl(
-					scene,
-					0xb84d2a,
-					x,
-					h + 0.82,
-					-4.8 - h,
-					0.99,
-					0.6,
-					0,
-					4,
-				).rotation.y = PI / 4;
-			}
-		}
+		box(scene, 0x788655, 0, -0.17, -10.65, 33, 1.04, 12);
+		headland(scene, 0, -4.89, 22);
+		waterfront(scene, 0, -6.22, 0.35, 17, 1.29);
 	}
 	distanceLines(world);
 	if (area) portVillage(scene);
 	else shoreline();
 	return {
-		distance: area ? 16.95 : 18.5,
+		distance: area ? 18.18 : 18.5,
 		pitch: area ? 60 : 53,
 		yaw: 0,
-		center: [0, 0.6, -1.62],
+		center: [0, 0.6, area ? -1.98 : -1.62],
 		fixed: true,
 		draw({ value = 0 }) {
 			if (area && value === 0) {
@@ -482,51 +452,13 @@ function compassLetters(scene: T.Scene) {
 }
 
 function portVillage(scene: T.Scene) {
+	for (const x of [-10, 0, 10]) hillside(scene, x, -10.65);
 	box(scene, 0x928e73, 0, 0.03, -9.22, 40, 0.54, 9.3);
 	box(scene, 0xd7c3a3, 0, 0.24, -4.88, 40, 0.22, 0.85);
-	for (let i = -12; i <= 12; i++) {
-		const x = i * 1.14;
-		const height = 0.72 + rnd(i) * 0.78;
-		const z = -5.91 - rnd(90 + i) * 0.76;
-		box(
-			scene,
-			i % 3 === 0 ? 0xf9cd8d : cream,
-			x,
-			0.3 + height / 2,
-			z,
-			1.02,
-			height,
-			1.04,
-		);
-		for (const side of [-1, 1]) {
-			box(
-				scene,
-				0xac4420,
-				x + side * 0.28,
-				height + 0.44,
-				z,
-				0.65,
-				0.1,
-				1.19,
-			).rotation.z = -side * 0.44;
-			box(
-				scene,
-				0x22505d,
-				x + side * 0.29,
-				height + 0.04,
-				z + 0.53,
-				0.18,
-				0.27,
-				0.03,
-			);
-		}
-		box(scene, ink, x, 0.58, z + 0.54, 0.21, 0.53, 0.04);
-		box(scene, cream, x + 0.26, height + 0.68, z - 0.18, 0.14, 0.45, 0.16);
-		if (i % 3 === 0) {
-			cyl(scene, 0x354f35, x - 0.46, 1.04, -5.24, 0.23, 1.48, 0.02);
-			cyl(scene, ink, x, 0.43, -4.57, 0.097, 0.25);
-		}
-	}
+	waterfront(scene, 0, -6.12, 0.3, 17, 1.26);
+	waterfront(scene, 0, -8.31, 0.3, 14, 1.56);
+	for (let i = -12; i <= 12; i++)
+		box(scene, 0xb7ab93, i * 1.04, 0.13, -4.444, 1.026, 0.41, 0.136);
 	dock(scene, 3.8, -4.12, 3);
 }
 

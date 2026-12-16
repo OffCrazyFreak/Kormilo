@@ -1,7 +1,6 @@
 import * as T from "three";
 import { fix, shore, streams, traditional } from "./coastal";
 import { compass, radio, sound } from "./instruments";
-import { adriatic } from "./lessons/basin";
 import { isOffshoreLesson } from "./lessons/offshore-lessons";
 import { plottingTools } from "./lessons/plotting-tools";
 import { ropes } from "./lessons/ropes";
@@ -44,8 +43,6 @@ const atSea: Partial<Record<IWorld["model"]["id"], (world: IWorld) => IView>> =
 		"day-shapes": day,
 		"light-characteristic-reader": beacon,
 		"fire-wind": fire,
-		"adriatic-winds": adriatic,
-		"adriatic-current": adriatic,
 		"bearing-fix": fix,
 		"speed-over-ground": streams,
 		"wind-current-arrows": streams,
