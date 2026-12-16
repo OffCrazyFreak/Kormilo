@@ -9,7 +9,7 @@ import {
 	OWN_KEYS,
 	ROOT,
 	TEXT_KEYS,
-} from "./lib-load-content.mjs";
+} from "../lib-load-content.mjs";
 
 // A translation that is the same as its Croatian text is only suspicious above this length.
 const SAME_TEXT_LENGTH = 40;
