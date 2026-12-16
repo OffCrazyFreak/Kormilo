@@ -31,6 +31,7 @@ When resuming work, including after a conversation summary, first revisit the li
 - The plotting exercise keeps the paper in SVG and overlays two [extruded](https://threejs.org/docs/pages/ExtrudeGeometry.html) set squares with an [orthographic camera](https://threejs.org/docs/pages/OrthographicCamera.html). The same coordinates drive the SVG fallback and pointer targets. Check the slide and reciprocal bearing in both views.
 - Wind and circulation use the same illustrative Adriatic shoreline. The navigation area bands use a square root scale to keep the nearshore distances visible. Beaufort force controls the appearance of the sea and sky. The simulated amplitude is illustrative.
 - The VHF display follows the selected channel, letter or scenario. Check radio actions, including transmission and feedback, without changing the learner's answer when graphics support is lost.
+- Pause the bilge blower during ventilation and check that the flow stops in both views. Leave the propeller direction arrow and labels out of unanswered questions.
 
 The owner chose “Interaktivni 2D za svih deset, uz više posla za izradu i provjeru”. The scene starts in 3D without a mode switch. If WebGL 2 cannot start or its context is lost, `Stage` replaces only the scene with its interactive SVG or canvas view. Keep the lesson state above `Stage` so the same sliders, buttons and playback positions drive either view. Tests that count canvases alone will misidentify the 2D knot and wave drawings. Look for `canvas[data-engine]` to identify a Three.js scene.
 

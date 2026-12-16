@@ -13,6 +13,7 @@ interface IBilgeSectionProps {
 	label: string;
 	vapour: boolean;
 	blowerOn: boolean;
+	playing: boolean;
 	/** The engine may start: the spark is no longer a danger. */
 	safe: boolean;
 	/** Question media: only the hull, the engine and the vapour, with no ventilator and no names. */
@@ -35,6 +36,7 @@ export default function BilgeSection({
 	label,
 	vapour,
 	blowerOn,
+	playing,
 	safe,
 	drawingOnly,
 }: IBilgeSectionProps) {
@@ -55,7 +57,7 @@ export default function BilgeSection({
 			}}
 			frame={{ lit: blowerOn }}
 			label={label}
-			moving={blowerOn && !reduce}
+			moving={blowerOn && playing}
 			disabled={drawingOnly}
 		>
 			<svg
@@ -187,7 +189,7 @@ export default function BilgeSection({
 						initial={false}
 						animate={{ opacity: vapour ? 1 : 0 }}
 						transition={{
-							duration: reduce || vapour ? 0 : 3.5,
+							duration: reduce || !playing || vapour ? 0 : 3.5,
 							ease: "easeOut",
 						}}
 					>
@@ -220,7 +222,11 @@ export default function BilgeSection({
 
 				{!drawingOnly && (
 					<>
-						<BilgeBlower running={blowerOn} arrowId={arrowId} />
+						<BilgeBlower
+							running={blowerOn}
+							moving={blowerOn && playing}
+							arrowId={arrowId}
+						/>
 						<g
 							aria-hidden
 							fontSize="12"

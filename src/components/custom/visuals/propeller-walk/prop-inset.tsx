@@ -32,15 +32,17 @@ export default function PropInset({
 				stroke={PALETTE.navy}
 				strokeOpacity={0.15}
 			/>
-			<text
-				y={-78}
-				textAnchor="middle"
-				fontSize="12"
-				fontWeight="600"
-				fill={PALETTE.navy}
-			>
-				{t("title")}
-			</text>
+			{showLabels && (
+				<text
+					y={-78}
+					textAnchor="middle"
+					fontSize="12"
+					fontWeight="600"
+					fill={PALETTE.navy}
+				>
+					{t("title")}
+				</text>
+			)}
 			<circle r={36} fill={PALETTE.seaDeep} opacity={0.45} />
 
 			<g
@@ -65,30 +67,32 @@ export default function PropInset({
 				<circle r={5} fill="#b87627" stroke="#ffe0a6" strokeWidth="2" />
 			</g>
 
-			<path
-				d={arc}
-				fill="none"
-				stroke={PALETTE.navy}
-				strokeWidth={3}
-				markerEnd={`url(#${arrowId})`}
-			/>
-			<text x={-48} y={50} fontSize="12" fill={PALETTE.mute}>
-				{t("portShort")}
-			</text>
-			<text x={38} y={50} fontSize="12" fill={PALETTE.mute}>
-				{t("starboardShort")}
-			</text>
-
 			{showLabels && (
-				<text
-					y={72}
-					textAnchor="middle"
-					fontSize="12"
-					fontWeight="600"
-					fill={PALETTE.navy}
-				>
-					{clockwise ? t("turnsRight") : t("turnsLeft")}
-				</text>
+				<g>
+					<path
+						d={arc}
+						fill="none"
+						stroke={PALETTE.navy}
+						strokeWidth={3}
+						markerEnd={`url(#${arrowId})`}
+					/>
+					<text x={-48} y={50} fontSize="12" fill={PALETTE.mute}>
+						{t("portShort")}
+					</text>
+					<text x={38} y={50} fontSize="12" fill={PALETTE.mute}>
+						{t("starboardShort")}
+					</text>
+
+					<text
+						y={72}
+						textAnchor="middle"
+						fontSize="12"
+						fontWeight="600"
+						fill={PALETTE.navy}
+					>
+						{clockwise ? t("turnsRight") : t("turnsLeft")}
+					</text>
+				</g>
 			)}
 		</g>
 	);

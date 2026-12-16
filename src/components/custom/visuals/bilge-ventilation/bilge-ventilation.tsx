@@ -9,6 +9,8 @@ import {
 	readBoolean,
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
+import PlayToggle from "../shared/play-toggle";
+import { useAutoplay } from "../shared/use-autoplay";
 
 interface IBilgeVentilationProps {
 	/** Set by the frame before the learner answers: only the section drawing, with no ventilator, names or steps. */
@@ -25,6 +27,7 @@ export default function BilgeVentilation({
 	hideAnswer = false,
 }: IBilgeVentilationProps) {
 	const t = useTranslations("visuals.bilge-ventilation");
+	const [playing, setPlaying] = useAutoplay();
 	const [index, setIndex] = useState(0);
 	const step = BILGE_STEPS[index] ?? BILGE_STEPS[0];
 
@@ -35,6 +38,7 @@ export default function BilgeVentilation({
 					label={t("drawingLabel")}
 					vapour
 					blowerOn={false}
+					playing={false}
 					safe={false}
 					drawingOnly
 				/>
@@ -51,10 +55,18 @@ export default function BilgeVentilation({
 				label={t("stepDrawingLabel", { ...progress, step: stepText })}
 				vapour={step.vapour}
 				blowerOn={step.blowerOn}
+				playing={playing}
 				safe={step.engineMayStart}
 				drawingOnly={false}
 			/>
 
+			{step.blowerOn && (
+				<PlayToggle
+					playing={playing}
+					tone="night"
+					onToggle={() => setPlaying(!playing)}
+				/>
+			)}
 			<StatusBox className="min-h-24" aria-live="polite">
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-[#ffbd76] uppercase">
 					{t("progress", progress)}
