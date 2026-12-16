@@ -7,8 +7,7 @@ import {
 } from "@/lib/server-env";
 
 type SignInSettings =
-	| { available: true; env: ServerEnv }
-	| { available: false; missing: string[] };
+	{ available: true; env: ServerEnv } | { available: false; missing: string[] };
 
 type Env = Record<string, string | undefined>;
 

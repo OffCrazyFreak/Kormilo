@@ -2,11 +2,7 @@ import type { IReminderSettings } from "@/features/account/utils/reminder-schema
 
 /** Why the reminder switch is replaced by a sentence; each value is a key under `account.reminders`. */
 type ReminderBlocker =
-	| "passed"
-	| "unavailable"
-	| "needsInstall"
-	| "unsupported"
-	| "denied";
+	"passed" | "unavailable" | "needsInstall" | "unsupported" | "denied";
 
 export interface IBrowserPush {
 	pushSupported: boolean;
