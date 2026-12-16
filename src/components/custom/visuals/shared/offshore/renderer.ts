@@ -108,6 +108,7 @@ export function mount(
 		let width = 0,
 			height = 0;
 		function resize() {
+			cadence.reset();
 			const w = node.clientWidth,
 				h = node.clientHeight;
 			if (!w || !h) return;
@@ -116,7 +117,6 @@ export function mount(
 				return;
 			width = w;
 			height = h;
-			cadence.reset();
 			if (camera instanceof PerspectiveCamera) camera.aspect = w / h;
 			camera.updateProjectionMatrix();
 			renderer.setDrawingBufferSize(w, h, ratio);
