@@ -2,5 +2,7 @@
 	"title": "Nessuna connessione a internet",
 	"description": "Lezioni, esercizi e simulazione d'esame funzionano anche senza segnale. Accesso e sincronizzazione dei progressi aspettano che tu torni online.",
 	"retry": "Riprova",
-	"home": "Alla home"
+	"home": "Alla home",
+	"signInTitle": "Accesso interrotto",
+	"signInDescription": "Controlla la connessione e accedi di nuovo."
 }

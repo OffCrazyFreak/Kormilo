@@ -8,6 +8,7 @@ import {
 } from "@/lib/auth/sign-out-state";
 import toastError from "@/lib/errors/toast-error";
 import { localeOfPath } from "@/lib/i18n/locales";
+import { writeSnapshot } from "@/lib/session/session-snapshot";
 
 function currentPath(): string {
 	return typeof window === "undefined"
@@ -63,12 +64,14 @@ export default async function signInWithGoogle(
 	}
 
 	try {
+		const locale = localeOfPath(window.location.pathname);
+		writeSnapshot("sign-in-language", locale);
 		const { error } = await authClient.signIn.social({
 			provider: "google",
 			callbackURL,
 			errorCallbackURL: callbackURL,
 			// Google's sign-in screen follows the page's language.
-			additionalParams: { hl: localeOfPath(window.location.pathname) },
+			additionalParams: { hl: locale },
 		});
 
 		if (error) {

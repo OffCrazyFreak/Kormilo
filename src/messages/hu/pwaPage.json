@@ -2,5 +2,7 @@
 	"title": "Nincs internetkapcsolat",
 	"description": "A leckék, a gyakorlás és a próbavizsga jel nélkül is működnek. A bejelentkezés és a haladás szinkronizálása addig vár, amíg újra online nem vagy.",
 	"retry": "Próbáld újra",
-	"home": "Vissza a kezdőlapra"
+	"home": "Vissza a kezdőlapra",
+	"signInTitle": "Megszakadt a bejelentkezés",
+	"signInDescription": "Ellenőrizd az internetkapcsolatot, majd jelentkezz be újra."
 }
