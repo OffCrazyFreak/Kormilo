@@ -24,8 +24,8 @@ export const Route = createFileRoute("/api/reminders/run")({
 					return Response.json(
 						await sendDueReminders(getDb(), createPushSender(vapid)),
 					);
-				} catch (error) {
-					console.error("sendDueReminders failed", error);
+				} catch {
+					console.error("sendDueReminders failed");
 
 					return new Response(null, { status: 500 });
 				}

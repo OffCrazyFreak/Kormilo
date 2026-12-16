@@ -1,5 +1,5 @@
-// The job runs every quarter hour; a run that is late or skipped still catches the reminder for a few hours, also across local midnight.
-const CATCH_UP_MINUTES = 180;
+const WINDOW_MS = 3 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
 interface IReminderSchedule {
 	timeOfDay: string;
@@ -7,66 +7,96 @@ interface IReminderSchedule {
 	lastSentOn: string | null;
 }
 
-interface ILocalClock {
-	day: string;
-	minutes: number;
-}
-
-function localClock(now: Date, timeZone: string): ILocalClock {
-	const parts = new Intl.DateTimeFormat("en-CA", {
+function clockForZone(timeZone: string) {
+	const formatter = new Intl.DateTimeFormat("sv-SE", {
 		timeZone,
 		year: "numeric",
 		month: "2-digit",
 		day: "2-digit",
 		hour: "2-digit",
 		minute: "2-digit",
+		second: "2-digit",
 		hourCycle: "h23",
-	}).formatToParts(now);
+	});
 
-	function part(type: string): string {
-		return parts.find((candidate) => candidate.type === type)?.value ?? "0";
-	}
-
-	return {
-		day: `${part("year")}-${part("month")}-${part("day")}`,
-		minutes: Number(part("hour")) * 60 + Number(part("minute")),
+	// Represent the wall clock on a UTC scale so the difference is the zone offset at that instant.
+	return function wallTime(instant: number) {
+		const parts = formatter.formatToParts(instant);
+		function part(type: string) {
+			return Number(parts.find((item) => item.type === type)?.value);
+		}
+		return Date.UTC(
+			part("year"),
+			part("month") - 1,
+			part("day"),
+			part("hour"),
+			part("minute"),
+			part("second"),
+		);
 	};
 }
 
-function minutesOfDay(timeOfDay: string): number {
-	const [hours, minutes] = timeOfDay.split(":").map(Number);
-
-	return (hours ?? 0) * 60 + (minutes ?? 0);
+function dateOf(time: number) {
+	return new Date(time).toISOString().slice(0, 10);
 }
 
-/** The learner's local calendar date (YYYY-MM-DD) in their timezone. */
-export function localDay(now: Date, timeZone: string): string {
-	return localClock(now, timeZone).day;
+// Use the first occurrence of a repeated hour. A skipped time falls due when the clock jumps past it.
+function firstOccurrence(
+	target: number,
+	earlyOffset: number,
+	currentOffset: number,
+	wallTime: (time: number) => number,
+) {
+	const early = target - earlyOffset;
+	if (earlyOffset === currentOffset || wallTime(early) === target) return early;
+	const current = target - currentOffset;
+	if (wallTime(current) === target) return current;
+
+	let low = current;
+	let high = early;
+	while (high - low > 1000) {
+		const mid = low + Math.floor((high - low) / 2000) * 1000;
+		if (wallTime(mid) < target) low = mid;
+		else high = mid;
+	}
+	return high;
 }
 
-function previousDay(day: string): string {
-	const date = new Date(`${day}T00:00:00Z`);
+export function reminderWindow(now: Date, timeZone: string) {
+	const wallTime = clockForZone(timeZone);
+	const instant = Math.floor(now.getTime() / 1000) * 1000;
+	const local = wallTime(instant);
+	const start = instant - 2 * WINDOW_MS;
+	const earlyOffset = wallTime(start) - start;
+	const currentOffset = local - instant;
+	const midnight = Math.floor(local / DAY_MS) * DAY_MS;
+	const times = new Map<string, { day: string; expiresAt: number }>();
 
-	date.setUTCDate(date.getUTCDate() - 1);
-
-	return date.toISOString().slice(0, 10);
+	return function due(timeOfDay: string) {
+		const cached = times.get(timeOfDay);
+		if (cached !== undefined) return cached;
+		const minutes =
+			Number(timeOfDay.slice(0, 2)) * 60 + Number(timeOfDay.slice(3));
+		let target = midnight + minutes * 60000;
+		let at = firstOccurrence(target, earlyOffset, currentOffset, wallTime);
+		if (at > instant) {
+			target -= DAY_MS;
+			at = firstOccurrence(target, earlyOffset, currentOffset, wallTime);
+		}
+		const result = { day: dateOf(target), expiresAt: at + WINDOW_MS };
+		times.set(timeOfDay, result);
+		return result;
+	};
 }
 
-/** The local date the reminder belongs to when it is due now and not yet sent for that date, otherwise null; just after midnight a late 23:30 reminder still belongs to the day before. */
-export function dueReminderDay(
+export function dueReminder(
 	now: Date,
 	schedule: IReminderSchedule,
-): string | null {
-	const clock = localClock(now, schedule.timeZone);
-	const sinceTime = clock.minutes - minutesOfDay(schedule.timeOfDay);
-	const crossedMidnight = sinceTime < 0;
-	const minutesLate = crossedMidnight ? sinceTime + 24 * 60 : sinceTime;
-
-	if (minutesLate >= CATCH_UP_MINUTES) {
+	resolve = reminderWindow(now, schedule.timeZone),
+) {
+	const { day, expiresAt } = resolve(schedule.timeOfDay);
+	if (expiresAt <= now.getTime() || expiresAt > now.getTime() + WINDOW_MS)
 		return null;
-	}
-
-	const day = crossedMidnight ? previousDay(clock.day) : clock.day;
-
-	return day === schedule.lastSentOn ? null : day;
+	if (schedule.lastSentOn && day <= schedule.lastSentOn) return null;
+	return { day, expiresAt };
 }

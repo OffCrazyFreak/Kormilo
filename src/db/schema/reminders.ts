@@ -39,6 +39,7 @@ export const pushSubscription = sqliteTable(
 		p256dh: text("p256dh").notNull(),
 
 		auth: text("auth").notNull(),
+		lastSentOn: text("last_sent_on"),
 
 		createdAt: integer("created_at", { mode: "timestamp" })
 			.notNull()

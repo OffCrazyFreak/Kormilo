@@ -10,7 +10,7 @@ import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
 
 /**
  * One language's version of the course texts. Every item has the shape of its Croatian original: the same ids, ranks, block types, visuals and options, with only the texts translated.
- * `scripts/check-content-i18n.mjs` compares every item with its original, so a structure change in Croatian shows up as a failing check.
+ * `scripts/checks/check-content-i18n.mjs` compares every item with its original, so a structure change in Croatian shows up as a failing check.
  */
 export interface IAreasTranslation {
 	areas: IArea[];

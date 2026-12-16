@@ -7,5 +7,17 @@
 	"sidebarMenuDescription": "Navigazione principale.",
 	"sidebarMenuTitle": "Menu",
 	"signIn": "Accedi",
+	"support": {
+		"later": "Magari più tardi",
+		"passed": {
+			"body": "Buon vento! Con un caffè da {amount, number} € sostieni Kormilo e tutte le nostre altre app.",
+			"title": "Complimenti, hai superato l’esame!"
+		},
+		"tip": "Offrici un caffè (Ko-fi)",
+		"weekly": {
+			"body": "Con un caffè da {amount, number} € sostieni Kormilo e tutte le nostre altre app.",
+			"title": "Kormilo ti è utile?"
+		}
+	},
 	"toggleSidebar": "Apri o chiudi la barra laterale"
 }

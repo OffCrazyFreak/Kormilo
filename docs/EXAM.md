@@ -7,6 +7,8 @@ The real exam is oral and has no official question count, so the mock exam is th
 - A B learner with a driving licence is exempt from first aid at the real exam (a driving licence counts as proof of first aid, as the lesson "Kako do dozvole" says), so the mock exam leaves out the first-aid lessons' questions. The subject still draws 8 questions from its other lessons, so the format and the per-subject results stay the same.
 - Flags belong to the exam session, not to the practice "Označena" list.
 
+Resume, submission and expiry require the full saved draw. Each question must still exist once and match the level. A needs its configured total and B needs the configured count in every subject, with either first aid setting. Starting another exam sends an incompatible draw to the existing recovery screen. The start screen keeps the answered count, hides the timer and explains why grading is unavailable. Both View controls open recovery directly, without asking to replace the session first. Only the learner can discard it. No grade or attempts are recorded. Finished results keep their stored marks. A running exam stores IDs without copies of the original answer keys, so a change under the same ID can still affect grading.
+
 ## Timer
 
 - At zero the clock hands the exam in once, with `finishedAt` set to the end time; an exam opened after its end is handed in at once, and its attempts and study day carry the time it was reopened. Starting a new exam hands in an expired one the same way (`submitIfExpired` in `src/features/exam/utils/submit-exam.ts`) instead of dropping it. An unfinished exam with time left is dropped only after the learner confirms in the `NewExamDialog` on the start screen (`startExamSession` in `src/lib/progress/exam-session-actions.ts`).

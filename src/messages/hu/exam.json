@@ -42,6 +42,11 @@
 			"current": "Most {percent}%."
 		},
 		"resume": {
+			"saved": "MENTETT VIZSGA · {level} KATEGÓRIA",
+			"outdatedTitle": "Ezt a vizsgát már nem tudjuk értékelni",
+			"outdatedNote": "A kérdések megváltoztak. A válaszaidat addig őrizzük meg, amíg fel nem adod a vizsgát.",
+			"view": "Megnézem",
+			"viewSaved": "Megnézem a mentett vizsgát",
 			"eyebrow": "FOLYAMATBAN LÉVŐ VIZSGA · {level} KATEGÓRIA",
 			"timeUpTitle": "Lejárt az idő",
 			"waitingTitle": "A vizsgád vár",

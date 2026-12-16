@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import AppLayout from "@/components/custom/app-shell/app-layout";
 import AppNotFoundPage from "@/components/custom/app-shell/app-not-found-page";
 import ProgressSync from "@/features/account/components/progress-sync";
+import PushRenewal from "@/features/account/components/push-renewal";
 import BadgeAwarder from "@/features/progress/components/badge-awarder";
 import { CourseProvider } from "@/lib/content/course-context";
 import { loadCourse, loadedCourse } from "@/lib/content/load-course";
@@ -22,6 +23,7 @@ function AppRoute() {
 				background={
 					<>
 						<ProgressSync />
+						<PushRenewal />
 						<BadgeAwarder />
 					</>
 				}

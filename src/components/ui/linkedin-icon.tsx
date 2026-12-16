@@ -174,4 +174,5 @@ const LinkedinIcon = forwardRef<LinkedinIconHandle, LinkedinIconProps>(
 );
 
 LinkedinIcon.displayName = "LinkedinIcon";
+
 export { LinkedinIcon };

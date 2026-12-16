@@ -16,6 +16,7 @@ function lazyVisual<P extends object>(
 	return lazy(async () => {
 		const module = await load();
 
+		// biome-ignore lint/correctness/noComponentHookFactories: React.lazy caches this adapter once per visual at module scope.
 		function LoadedVisual({ props }: { props?: VisualProps }) {
 			return createElement(module.default, module.fromVisualProps(props));
 		}

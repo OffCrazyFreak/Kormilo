@@ -37,7 +37,7 @@ A production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLI
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Vite dev server on port 3000; it stops instead of moving to another port when 3000 is taken, because local sign-in expects that URL |
-| `pnpm check` | Biome, the type checks (app and service worker), the spacing check (`scripts/check-spacing.mjs`, which fails on a `gap`, `gap-x`, `gap-y`, `space-y`, `mt` or `mb` class that is not on the five spacing steps, see Spacing below), the nested surface check (`scripts/check-nested-surfaces.mjs`, warnings only, see Nested surface check below), the messages index check, `check:i18n`, `check:messages` and the course translation check (`scripts/check-content-i18n.mjs`); `pnpm check:spacing`, `pnpm check:surfaces`, `pnpm check:i18n` and `pnpm check:messages` run one each |
+| `pnpm check` | Biome, the type checks (app and service worker), the spacing check (`scripts/checks/check-spacing.mjs`, which fails on a `gap`, `gap-x`, `gap-y`, `space-y`, `mt` or `mb` class that is not on the five spacing steps, see Spacing below), the nested surface check (`scripts/checks/check-nested-surfaces.mjs`, warnings only, see Nested surface check below), the messages index check, `check:i18n`, `check:messages` and the course translation check (`scripts/checks/check-content-i18n.mjs`); `pnpm check:spacing`, `pnpm check:surfaces`, `pnpm check:i18n` and `pnpm check:messages` run one each |
 | `pnpm dead-code` / `pnpm code-audit` | Fallow: unused files, exports, types and dependencies, and an audit of what a change adds (complexity, duplication). CI runs `pnpm dead-code` after `pnpm check` and fails the PR on unused code; on a pull request it also runs `pnpm code-audit --base origin/<target branch>`, which judges only the files the PR changes (the checkout is a full clone so the base exists), and locally you pass the same `--base origin/dev` or the audit compares nothing. `.fallowrc.json` skips the shadcn `src/components/ui` folder, the visuals' `fromVisualProps` convention, and adds the manual PWA asset script as an entry point |
 | `pnpm db:push` | Apply `src/db/schema/` to the selected database without a migration, for quick local experiments |
 | `pnpm db:generate` / `pnpm db:migrate` | Write a SQL migration and apply it; Turso gets it only with a deliberate `DB_MODE=turso pnpm db:migrate` |
@@ -70,7 +70,7 @@ Half steps and the 20 px, 24 px and 40 px values are not used, and the check scr
 
 ## Nested surface check
 
-`scripts/check-nested-surfaces.mjs` (`pnpm check:surfaces`, part of `pnpm check`) looks for a break of the first rule of [VISUALS.md](./VISUALS.md#containers): a bordered, ringed or shadowed surface inside another surface. It only warns: it prints `file:line` for each finding and exits 0, so `pnpm check` does not fail on a finding (it still prints a warning if a file cannot be read).
+`scripts/checks/check-nested-surfaces.mjs` (`pnpm check:surfaces`, part of `pnpm check`) looks for a break of the first rule of [VISUALS.md](./VISUALS.md#containers): a bordered, ringed or shadowed surface inside another surface. It only warns: it prints `file:line` for each finding and exits 0, so `pnpm check` does not fail on a finding (it still prints a warning if a file cannot be read).
 
 What it detects, read from literal class strings in `.tsx` files under `src/` (not `src/components/ui/`):
 
@@ -130,3 +130,17 @@ Skills live once in `.agents/skills/<name>/`, where Codex finds them; `.claude/s
 | `seo-audit` | Checking search visibility |
 
 MCP servers (connections that let an agent read a service directly) are listed twice with the same entries: `.mcp.json` for Claude Code and `.codex/config.toml` for Codex. Keep both files in step. They hold no keys: Sentry, PostHog, Cloudflare and Netlify ask each person to sign in on first use (`/mcp` in Claude Code, `codex mcp login <name>` in Codex, and `npx netlify-cli login` for Netlify). Sentry is scoped to the `kormilo` project. Claude Code asks you to approve the project's servers on first use, and Codex loads `.codex/config.toml` only after you trust the project. Browser tools such as `chrome-devtools` stay in each person's own user config, because the browser path differs per machine.
+
+## Dependency updates and build inputs
+
+[Renovate](https://docs.renovatebot.com/configuration-options/#basebranchpatterns) reads the configuration on main and opens updates against dev once the GitHub app has access. Review and merge each update manually. Keep the action pins at full commit hashes. Check the package scripts and lockfile before running code from a contributor.
+
+Local Vite development disables Netlify edge functions. GitHub checks install the locked packages and build the submitted code on pull requests and the pushed code on dev and main. Netlify previews and releases build their respective source revisions. Package installation and cache restoration have their own archive readers. A clean project audit does not cover the hosting service or its caches.
+
+The [edge bundler](https://unpkg.com/@netlify/edge-bundler@16.2.0/dist/node/formats/tarball.js) packs local files. The [file tracer](https://unpkg.com/@vercel/nft@1.3.1/out/utils/binary-locators.js) uses Mapbox to locate native binaries without invoking its installer. No learner upload reaches either operation in this project. Recheck that assumption before enabling edge functions or adding archive imports. Workbox matches built assets against patterns from vite.config.ts. The database tooling uses esbuild to transform code and does not start its development server.
+
+The 2026-12-16 audit found 21 high and 7 moderate alerts in development tooling. Production dependencies had none. Updating the direct packages alone left the same alerts. The overrides in pnpm-workspace.yaml target the individual callers. Recheck them when those callers update and retire each override once the parent accepts a fixed version. Run pnpm why tar, pnpm audit and pnpm audit --prod alongside the normal checks.
+
+Keep Node and @types/node together in the Renovate rule on the runtime major in .nvmrc so editor suggestions match the APIs available in CI. TypeScript 7 checks the app and service worker. The translation and nested surface scripts use @typescript/typescript6 because they need the earlier syntax tree API. Keep that development package until both scripts migrate.
+
+Mapbox 2.0.3 expects tar.extract to return a writable stream. With tar 8 that call fails before extraction. The version-specific [pnpm patch](https://pnpm.io/cli/patch) follows [Mapbox's fix](https://github.com/mapbox/node-pre-gyp/releases/tag/v3.0.0) for packing and reading archives. At the time of the upgrade the registry still offered 2.0.3. Remove the patch and its Mapbox override together once the file tracer resolves a compatible release. Check a local package and install round trip as well as a build, since the build never invokes the installer.

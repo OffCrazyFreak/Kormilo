@@ -561,7 +561,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"The lebić (libeccio) blows from the south-west, from the open sea. Harbours and coves facing south-west, which are normally sheltered from the bura and the jugo, then become unsettled.",
+			"The lebić blows from the south-west, from the open sea. Harbours and coves facing south-west, which are normally sheltered from the bura and the jugo, then become unsettled.",
 		difficulty: 3,
 		source: "original",
 	},

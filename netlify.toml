@@ -1,6 +1,11 @@
 [build]
   command = "vite build"
   publish = "dist/client"
+# The runtime hook loads sibling files that cannot be bundled into the handler.
+[functions."netlify-vite-plugin"]
+  node_bundler = "esbuild"
+  external_node_modules = ["@sentry/server-runtime-injection"]
+
 [dev]
   command = "pnpm dev"
   targetPort = 3000

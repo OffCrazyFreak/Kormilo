@@ -1,10 +1,8 @@
-import { and, desc, eq, notInArray, sql } from "drizzle-orm";
+import { createHash } from "node:crypto";
+import { and, desc, eq, exists, max, notInArray, sql } from "drizzle-orm";
 import { pushSubscription, studyReminder, user } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
-import {
-	dueReminderDay,
-	localDay,
-} from "@/features/account/server/reminders/due-reminders";
+import { dueReminder } from "@/features/account/server/reminders/due-reminders";
 import {
 	DEFAULT_REMINDER_TIME,
 	DEFAULT_TIME_ZONE,
@@ -90,9 +88,15 @@ function reminderStatement(
 	};
 
 	// A save never fires a reminder at once: if today's time has already come, today counts as sent, and the first message is the next occurrence.
-	const skipToday = dueReminderDay(now, { ...input, lastSentOn: null });
-	const today = localDay(now, input.timeZone);
-
+	const skipToday =
+		dueReminder(now, { ...input, lastSentOn: null })?.day ?? null;
+	// Disabling removes browser rows. Preserve the latest success even after a time zone change.
+	const latestBrowser = input.enabled
+		? null
+		: db
+				.select({ day: max(pushSubscription.lastSentOn) })
+				.from(pushSubscription)
+				.where(eq(pushSubscription.userId, userId));
 	return db
 		.insert(studyReminder)
 		.values({ userId, ...settings, lastSentOn: skipToday })
@@ -100,8 +104,8 @@ function reminderStatement(
 			target: studyReminder.userId,
 			set: {
 				...settings,
-				// A send that already happened today stays recorded whatever else changes, so a new time cannot send a second reminder the same day; an older day is stale.
-				lastSentOn: sql`case when ${studyReminder.lastSentOn} = ${today} then ${studyReminder.lastSentOn} else ${skipToday} end`, // SQL. i18n-ignore
+				// A time or zone change must never rewind a recorded delivery.
+				lastSentOn: sql`nullif(max(coalesce(${studyReminder.lastSentOn}, ''), coalesce(${skipToday}, ''), coalesce(${latestBrowser}, '')), '')`, // SQL. i18n-ignore
 			},
 		});
 }
@@ -121,27 +125,30 @@ function subscriptionStatements(
 				target: pushSubscription.endpoint,
 				set: {
 					userId,
+					lastSentOn: sql`case when ${pushSubscription.userId} = ${userId} then ${pushSubscription.lastSentOn} end`, // SQL. i18n-ignore
 					p256dh: keys.p256dh,
 					auth: keys.auth,
 					createdAt: new Date(),
 				},
 			}),
-		db
-			.delete(pushSubscription)
-			.where(
-				and(
-					eq(pushSubscription.userId, userId),
-					notInArray(
-						pushSubscription.endpoint,
-						db
-							.select({ endpoint: pushSubscription.endpoint })
-							.from(pushSubscription)
-							.where(eq(pushSubscription.userId, userId))
-							.orderBy(desc(pushSubscription.createdAt))
-							.limit(MAX_SUBSCRIPTIONS_PER_USER),
-					),
+		db.delete(pushSubscription).where(
+			and(
+				eq(pushSubscription.userId, userId),
+				notInArray(
+					pushSubscription.endpoint,
+					db
+						.select({ endpoint: pushSubscription.endpoint })
+						.from(pushSubscription)
+						.where(eq(pushSubscription.userId, userId))
+						.orderBy(
+							desc(pushSubscription.createdAt),
+							desc(sql`${pushSubscription.endpoint} = ${endpoint}`),
+							desc(sql`rowid`),
+						)
+						.limit(MAX_SUBSCRIPTIONS_PER_USER),
 				),
 			),
+		),
 	];
 }
 
@@ -172,4 +179,48 @@ export async function saveReminder(
 			? subscriptionStatements(db, userId, input.subscription)
 			: []),
 	]);
+}
+
+// Only replace an address the current account still owns. Never transfer another browser or reactivate reminders here.
+export async function renewSubscription(
+	db: AppDatabase,
+	userId: string,
+	previous: string,
+	subscription: NonNullable<SaveReminderInput["subscription"]>,
+) {
+	const addresses = await readEndpoints(db, userId);
+	const oldAddress = addresses.find(
+		(endpoint) =>
+			createHash("sha256").update(endpoint).digest("hex") === previous,
+	);
+	// A response can be lost after a successful renewal.
+	if (addresses.includes(subscription.endpoint)) return true;
+	if (!oldAddress) return false;
+
+	const updated = await db
+		.update(pushSubscription)
+		.set({
+			endpoint: subscription.endpoint,
+			...subscription.keys,
+			createdAt: new Date(),
+		})
+		.where(
+			and(
+				eq(pushSubscription.endpoint, oldAddress),
+				eq(pushSubscription.userId, userId),
+				exists(
+					db
+						.select({ id: studyReminder.userId })
+						.from(studyReminder)
+						.where(
+							and(
+								eq(studyReminder.userId, userId),
+								eq(studyReminder.enabled, true),
+							),
+						),
+				),
+			),
+		)
+		.returning({ id: pushSubscription.userId });
+	return updated.length > 0;
 }

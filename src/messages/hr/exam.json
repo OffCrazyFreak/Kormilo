@@ -42,6 +42,11 @@
 			"current": "Sad je {percent} %."
 		},
 		"resume": {
+			"saved": "SPREMLJENI ISPIT · KATEGORIJA {level}",
+			"outdatedTitle": "Ovaj ispit više ne možemo ocijeniti",
+			"outdatedNote": "Pitanja su se promijenila. Odgovori ostaju spremljeni dok ne odustaneš.",
+			"view": "Pogledaj",
+			"viewSaved": "Pogledaj spremljeni ispit",
 			"eyebrow": "ISPIT U TIJEKU · KATEGORIJA {level}",
 			"timeUpTitle": "Vrijeme je isteklo",
 			"waitingTitle": "Ispit te čeka",

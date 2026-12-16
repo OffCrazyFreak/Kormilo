@@ -39,3 +39,9 @@ The round summary ("Kraj kruga") is saved with the round, so a reload keeps it. 
 While questions or cards run, the top bar title is the page's h1; the end, empty and summary screens have their own.
 
 The document often lists only a topic heading or a note ("Kompas", "Rad na karti: ..."). For 90 of the 116 cards the prompt is a question we wrote from that heading and the card carries `reworded: true`; the other 26 keep the document's own question. Written practice questions are all our own (`source: "original"`), none comes from the document.
+
+## Project support
+
+The first support prompt appears after a question set or oral round once an answer, lesson, card review or recorded practice finish is at least a week old. The next prompt waits at least seven days from the previous showing. It skips offline practice and learners who marked their real exam as passed. A practice result offers either support or sign-in, so closing one never opens the other.
+
+The browser keeps these times in the existing progress field `dismissedNudges`. They stay on this device. Both dialogs explain that a €3 coffee supports Kormilo and all the creator’s other apps. Opening Ko-fi sends the learner to a new tab and tells Kormilo nothing about payment.

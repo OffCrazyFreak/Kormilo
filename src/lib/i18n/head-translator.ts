@@ -22,7 +22,9 @@ export default function headTranslator<
 	namespace: Namespace,
 ) {
 	const root = matches.find((match) => match.routeId === rootRouteId);
-	const { locale, messages } = root?.loaderData as IRootData;
+	if (!root?.loaderData) throw new Error("Missing root route data");
+
+	const { locale, messages } = root.loaderData as IRootData;
 
 	return Object.assign(createTranslator({ locale, messages, namespace }), {
 		locale,
