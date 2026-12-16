@@ -54,7 +54,8 @@ export function previousFingerprint() {
 export async function rememberAddress(endpoint: string) {
 	try {
 		const fingerprint = await addressFingerprint(endpoint);
-		localStorage.setItem(PUSH_FINGERPRINT, fingerprint);
+		if ((await localPushEndpoint()) === endpoint)
+			localStorage.setItem(PUSH_FINGERPRINT, fingerprint);
 	} catch {
 		// The manual enable button remains available without persistent storage.
 	}

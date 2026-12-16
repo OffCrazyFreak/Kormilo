@@ -158,6 +158,7 @@ async function recordDeliveries(
 	db: AppDatabase,
 	reminder: IDueReminder,
 	attempts: IAttempt[],
+	now: Date,
 ) {
 	const owner = eq(pushSubscription.userId, reminder.userId);
 	const gone = attempts
@@ -185,9 +186,10 @@ async function recordDeliveries(
 				),
 			),
 	);
-	const release = releaseDay(db, reminder, undelivered);
 	async function settle() {
-		const [first, ...rest] = [...cleanup, release, ...restore];
+		const schedule = await releaseCondition(db, reminder, now);
+		const releaseClaim = releaseDay(db, reminder, undelivered, schedule);
+		const [first, ...rest] = [...cleanup, releaseClaim, ...restore];
 		if (!first) return false;
 		const results = await db.batch([first, ...rest]);
 		const released = results[cleanup.length];
@@ -266,10 +268,39 @@ async function claimDay(db: AppDatabase, reminder: IDueReminder) {
 	return claimed.length ? subscriptions : null;
 }
 
+async function releaseCondition(
+	db: AppDatabase,
+	reminder: IDueReminder,
+	now: Date,
+) {
+	const [current] = await db
+		.select({
+			timeOfDay: studyReminder.timeOfDay,
+			timeZone: studyReminder.timeZone,
+		})
+		.from(studyReminder)
+		.where(eq(studyReminder.userId, reminder.userId));
+	if (!current) return sql`false`;
+	const rescheduled =
+		current.timeOfDay !== reminder.timeOfDay ||
+		current.timeZone !== reminder.timeZone;
+	// A save after the newly chosen time intentionally skips that occurrence.
+	if (
+		rescheduled &&
+		dueReminder(now, { ...current, lastSentOn: null })?.day === reminder.day
+	)
+		return sql`false`;
+	return and(
+		eq(studyReminder.timeOfDay, current.timeOfDay),
+		eq(studyReminder.timeZone, current.timeZone),
+	);
+}
+
 function releaseDay(
 	db: AppDatabase,
 	reminder: IDueReminder,
 	undelivered: IAttempt[],
+	schedule: Awaited<ReturnType<typeof releaseCondition>>,
 ) {
 	// Settings can change in flight. Only retry if this account still owns a browser claimed by this run.
 	const claimedBrowser = db
@@ -294,6 +325,7 @@ function releaseDay(
 				eq(studyReminder.enabled, true),
 				eq(studyReminder.lastSentOn, reminder.day),
 				exists(claimedBrowser),
+				schedule,
 			),
 		)
 		.returning({ id: studyReminder.userId });
@@ -316,12 +348,18 @@ async function remindOne(
 			db,
 			reminder,
 			pending.map((browser) => ({ ...browser, result: "failed" })),
+			new Date(Date.now() + clockOffset),
 		);
 		return "failed";
 	}
 
 	const attempts = await deliver(send, pending, reminder.locale, ttl);
-	const retry = await recordDeliveries(db, reminder, attempts);
+	const retry = await recordDeliveries(
+		db,
+		reminder,
+		attempts,
+		new Date(Date.now() + clockOffset),
+	);
 
 	if (retry || attempts.some((a) => a.result === "failed")) {
 		return "failed";

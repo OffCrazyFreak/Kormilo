@@ -38,6 +38,9 @@ Create the keys once with `pnpm dlx web-push generate-vapid-keys` and set both i
 
 ## Limits
 
+- A permanent rejection removes the address. If that happens before the browser returns with a replacement, the old hash no longer proves ownership. Enable reminders again in that browser.
+- If someone disables reminders while a send is pending, the address is removed and the account keeps the reserved day. Even if that send fails, switching back on can wait until tomorrow. A crash or repeated database failure during settlement can have the same effect. A future change would need separate records for pending attempts and accepted messages.
+
 - iPhone and iPad deliver push only to an app added to the Home Screen (iOS 16.4 or later); in a browser tab the card says so.
 - Notification permission cannot be requested again once a browser blocked it; the card then asks the learner to unblock it in the browser settings.
 - The switch is account wide: turning it off on one device deletes the addresses of all devices, and turning it on in a second browser adds that browser.

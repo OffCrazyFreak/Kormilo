@@ -40,7 +40,11 @@ async function subscribeWithKey(
 		)
 			return existing;
 		// A changed site key requires a new subscription. Transient errors must leave the existing one alone.
-		if (!(await existing.unsubscribe())) throw new Error("Push key mismatch");
+		if (!(await existing.unsubscribe())) {
+			const current = await registration.pushManager.getSubscription();
+			if (current?.endpoint === existing.endpoint)
+				throw new Error("Push key mismatch");
+		}
 	}
 	return registration.pushManager.subscribe(options);
 }
