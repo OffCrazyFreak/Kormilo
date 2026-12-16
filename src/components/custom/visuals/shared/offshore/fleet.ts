@@ -296,17 +296,15 @@ function launchBoat(p: T.Object3D) {
 	box(p, teal, 0, 1.01, 2.49, 1.69, 0.34, 0.14);
 	box(p, white, 0.28, 0.91, -0.26, 0.78, 1.07, 0.62);
 	box(p, 0x275a70, 0.28, 1.61, -0.51, 0.79, 0.4, 0.06).rotation.x = 0.25;
-	ring(p, ink, 0.28, 1.21, 0.17, 0.22, 0.036).rotation.x = 0.27;
+	const wheel = group(p, 0.28, 1.21, 0.17);
+	wheel.rotation.x = 0.27;
+	ring(wheel, ink, 0, 0, 0, 0.22, 0.036).rotation.x = 0;
 	for (let i = 0; i < 3; i++)
 		rod(
-			p,
+			wheel,
 			steel,
-			[0.28, 1.21, 0.17],
-			[
-				0.28 + 0.21 * sin((i * TAU) / 3),
-				1.21 + 0.21 * cos((i * TAU) / 3),
-				0.17,
-			],
+			[0, 0, 0],
+			[0.21 * sin((i * TAU) / 3), 0.21 * cos((i * TAU) / 3), 0],
 			0.018,
 		);
 	for (const side of sides)
@@ -804,8 +802,8 @@ function harbourTug(p: T.Object3D) {
 			const z = -1.79 + 0.957 * j;
 			ring(p, 0x10181e, side * 1.52, 0.555, z, 0.275, 0.11).rotation.set(
 				0,
-				0,
 				PI / 2,
+				0,
 			);
 			for (const k of sides)
 				rod(

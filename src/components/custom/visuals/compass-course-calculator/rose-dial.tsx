@@ -61,8 +61,8 @@ export default function RoseDial({
 
 	return (
 		<Stage
-			model={{ id: "compass-course-calculator" }}
-			frame={{ value: heading }}
+			model={{ id: "compass-course-calculator", norths }}
+			frame={{ value: heading, track }}
 			label={label}
 			diagramFirst
 		>

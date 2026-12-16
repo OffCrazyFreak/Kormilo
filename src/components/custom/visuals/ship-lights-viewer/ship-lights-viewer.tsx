@@ -98,9 +98,11 @@ export default function ShipLightsViewer({
 	const selectId = useId();
 	const { level } = useProgress();
 	const startVessel = vessel ?? (tow ? "towing" : undefined);
-	const [vesselId, setVesselId] = useState<VesselId>(
-		startVessel ?? (level === "A" ? "power-under-7m" : "power-12-50m"),
-	);
+	const [choice, setVesselId] = useState<VesselId>();
+	const vesselId =
+		choice ??
+		startVessel ??
+		(level === "A" ? "power-under-7m" : "power-12-50m");
 	const [towLength, setTowLength] = useState<TowLength>(tow ?? "short");
 	const [bearing, setBearing] = useState(view ? VIEW_BEARINGS[view] : 0);
 

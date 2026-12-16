@@ -196,6 +196,15 @@ export function equipment({
 	}
 	const bilge = id === "bilge-ventilation";
 	function engineBlock() {
+		if (bilge)
+			ball(
+				scene,
+				flat(variant === "safe" ? 0x36ee95 : 0xff3521),
+				1.08,
+				1.19,
+				0.88,
+				0.182,
+			);
 		box(scene, 0x34475c, 0, -0.96, 0, 6.6, 0.24, 3.22);
 		box(scene, teal, 0, 0.12, 0, 2.59, 1.88, 1.66);
 		for (let j = 0; j < 4; j++) {

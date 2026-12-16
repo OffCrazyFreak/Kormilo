@@ -48,7 +48,11 @@ export default function BilgeSection({
 
 	return (
 		<Stage
-			model={{ id: "bilge-ventilation", kind: vapour ? "vapour" : "clear" }}
+			model={{
+				id: "bilge-ventilation",
+				variant: safe ? "safe" : "wait",
+				kind: vapour ? "vapour" : "clear",
+			}}
 			frame={{ lit: blowerOn }}
 			label={label}
 			animate={blowerOn}

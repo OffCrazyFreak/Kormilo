@@ -162,6 +162,14 @@ export function streams(world: IWorld): IView {
 	if (id === "speed-over-ground") {
 		craft.position.set(0, 0, 3.28);
 		const k = 6 / max(8, abs(water), abs(weight) + abs(reach));
+		if (reach || weight !== water)
+			arrow(
+				scene,
+				flat(0x52eea4),
+				[0, 0.28, 2.7 + water * k],
+				[reach * k, 0.28, 2.7 + weight * k],
+				0.072,
+			);
 		arrow(
 			scene,
 			flat(white),
@@ -178,17 +186,21 @@ export function streams(world: IWorld): IView {
 		);
 	} else {
 		craft.rotation.y = -PI / 2;
-		for (const sign of [-1, 1]) {
-			const g = group(scene);
-			g.rotation.y = -weight * D;
-			arrow(
-				g,
-				flat(sign < 0 ? gold : white),
-				[sign * 2.35, 0.41, 2.82],
-				[sign * 2.35, 0.41, -2.82],
-				0.093,
-			);
-		}
+		const flow = group(scene),
+			drift = group(scene);
+		flow.rotation.y = -reach * D;
+		drift.rotation.y = -weight * D;
+		const wind = world.model.kind === "wind";
+		const near = [0, 0.47, -2.36],
+			far = [0, 0.47, -4.75];
+		arrow(
+			flow,
+			flat(wind ? white : gold),
+			wind ? far : near,
+			wind ? near : far,
+			0.11,
+		);
+		arrow(drift, flat(red), [0, 1.3, 0], [0, 1.3, -1.92], 0.084);
 	}
 	return { distance: 13.9, yaw: 0, pitch: 68, fixed: true };
 }
@@ -297,6 +309,10 @@ function distanceLines(world: IWorld) {
 		model: { id },
 	} = world;
 	const area = id === "navigation-areas-map";
+	if (area && world.model.reach) {
+		const width = 6.84 * Math.sqrt(world.model.reach / 25);
+		box(scene, flat(gold, 0.28), 0, 0.068, -3.3 + width / 2, 14, 0.01, width);
+	}
 	for (const d of world.model.limits ?? []) {
 		const z = -3.3 + 6.84 * (area ? Math.sqrt(d / 25) : d / 400);
 		for (let j = -4; j <= 6; j++)

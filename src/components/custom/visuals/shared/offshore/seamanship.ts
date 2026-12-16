@@ -1,4 +1,5 @@
 import * as T from "three";
+import { LINE_COLORS } from "../../mooring-lines/mooring-data";
 import { cruiser } from "./cruiser";
 import { workboat } from "./fleet";
 import {
@@ -112,7 +113,7 @@ export function encounter(world: IWorld): IView {
 		ring(person, flat(gold), 0, 0.1, 0, 0.68, 0.032);
 		ball(person, 0xdd9759, 0, 0.37, 0, 0.21);
 		ball(person, signalOrange, 0, 0.12, 0, 0.4, 0.46, 0.66);
-		ring(person, white, 0.49, 0.11, 0.44, 0.28, 0.065);
+		rescueMarkers(world, person, a, cx, cz, scale);
 	}
 	const trail = mob ? group(scene) : null;
 	const arrows = [a, b].map((craft, i) =>
@@ -258,7 +259,7 @@ export function mooring(world: IWorld): IView {
 					: [s * (j ? 1.87 : 0.85), 0.66, 3.79];
 				tube(
 					scene,
-					j ? gold : white,
+					flat(ropeColor(side, s, j)),
 					[
 						[x, 0.85, z],
 						[(x + (target[0] ?? 0)) / 2, 0.54, (z + (target[2] ?? 0)) / 2],
@@ -274,7 +275,7 @@ export function mooring(world: IWorld): IView {
 				const buoy = kind === "four-buoy";
 				tube(
 					scene,
-					0xff9632,
+					flat(LINE_COLORS.mooring),
 					[
 						[s * 0.57, 0.93, -2.65],
 						[s * 1.51, 0.33, -3.77],
@@ -345,4 +346,58 @@ function measurement(
 					[x, 0.22, -3.65],
 					[x, 0.22, 3.04],
 				];
+}
+
+function ropeColor(side: boolean, sign: number, j: number) {
+	if (!side) return LINE_COLORS.stern;
+	if (j) return LINE_COLORS.spring;
+	return sign < 0 ? LINE_COLORS.bow : LINE_COLORS.stern;
+}
+function rescueMarkers(
+	{ scene, model: { rescue, kind } }: IWorld,
+	person: T.Group,
+	craft: T.Object3D,
+	cx: number,
+	cz: number,
+	scale: number,
+) {
+	if (!rescue) return;
+	function point(p: { x: number; y: number }) {
+		return V((p.x - cx) * scale, 0.23, (p.y - cz) * scale);
+	}
+	if (rescue.buoy)
+		ring(
+			person,
+			white,
+			kind === "desno" ? 0.59 : -0.59,
+			0.12,
+			0.31,
+			0.27,
+			0.078,
+		);
+	if (rescue.mark) {
+		const mark = point(rescue.fall);
+		ring(scene, flat(red), mark.x, 0.14, mark.z, 0.51, 0.049);
+	}
+	if (rescue.lookout) {
+		const a = point(rescue.boat),
+			b = point(rescue.person);
+		for (let i = 0; i < 14; i++)
+			rod(
+				scene,
+				flat(gold),
+				a
+					.clone()
+					.lerp(b, i / 14)
+					.toArray(),
+				a
+					.clone()
+					.lerp(b, (i + 0.45) / 14)
+					.toArray(),
+				0.036,
+			);
+	}
+	if (!rescue.engineStopped)
+		for (const d of [-1, 1])
+			rod(craft, flat(white), [d * 0.54, 0.2, 3], [d * 0.96, 0.2, 4.67], 0.069);
 }

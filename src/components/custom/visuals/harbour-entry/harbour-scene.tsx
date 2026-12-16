@@ -34,6 +34,7 @@ export default function HarbourScene({
 
 	return (
 		<Stage
+			diagramFirst
 			model={{
 				id: "harbour-entry",
 				kind: scenario.vessels[0].large ? "large" : "open",

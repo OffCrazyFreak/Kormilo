@@ -147,18 +147,18 @@ export function radio({
 const tar = 0x101b22;
 export function sound({ scene, model: { kind } }: IWorld): IView {
 	const bell = kind === "bell" || kind === "stroke";
-	cyl(scene, metal, -1.54, -0.54, 0, 0.144, 2.84);
+	cyl(scene, metal, -1.54, -0.34, 0, 0.144, 3.24);
 	box(scene, 0x476879, -1.51, -1.99, 0, 2.14, 0.167, 1);
 	if (bell) {
 		cyl(scene, 0xd18c35, -1.46, 0.21, 0, 1.04, 1.4, 0.51);
 		ring(scene, gold, -1.46, -0.49, 0, 1, 0.088);
 		ball(scene, ink, -1.46, -0.63, 0, 0.154);
 	} else
-		for (const y of [0.23, 1.06]) {
+		for (const y of [-0.05, 1.28]) {
 			rod(scene, metal, [-2.8, y, 0], [-1.42, y, 0], 0.256);
 			rod(scene, white, [-1.42, y, 0], [0.07, y, 0], 0.139, 0.58);
 			rod(scene, ink, [0.063, y, 0], [0.083, y, 0], 0.535);
-			ring(scene, metal, 0.1, y, 0, 0.553, 0.047).rotation.z = PI / 2;
+			ring(scene, metal, 0.1, y, 0, 0.553, 0.047).rotation.set(0, PI / 2, 0);
 		}
 	const pulses = arr(5, (i) =>
 		ring(
@@ -177,14 +177,17 @@ export function sound({ scene, model: { kind } }: IWorld): IView {
 		pitch: 15,
 		draw({ lit, value = 0 }) {
 			pulses.forEach((v, i) => {
-				v.rotation.z = PI / 2;
+				v.rotation.set(0, PI / 2, 0);
 				v.visible = !!lit;
 				v.position.x = 0.42 + i * 0.61 + ((value * 3) % 1);
 			});
 		},
 	};
 }
-export function compass({ scene, model: { kind } }: IWorld): IView {
+export function compass({
+	scene,
+	model: { kind, variant, norths },
+}: IWorld): IView {
 	const pressure = kind === "ciklona" || kind === "anticiklona";
 	cyl(scene, ink, 0, 0, 0, 3.41, 0.7);
 	ring(scene, 0xe5ac4e, 0, 0.36, 0, 3.25, 0.148);
@@ -220,7 +223,7 @@ export function compass({ scene, model: { kind } }: IWorld): IView {
 			}
 			const face = display(
 				scene,
-				high ? "H" : "L",
+				variant ?? "",
 				0,
 				0.56,
 				0,
@@ -248,6 +251,7 @@ export function compass({ scene, model: { kind } }: IWorld): IView {
 				);
 			if (face) face.rotation.x = -PI / 2;
 		}
+	const drift = courseReferences(scene, norths);
 	const needle = group(scene);
 	needle.visible = !pressure;
 	for (const side of [-1, 1])
@@ -266,8 +270,28 @@ export function compass({ scene, model: { kind } }: IWorld): IView {
 		yaw: 0,
 		pitch: 67,
 		fixed: true,
-		draw({ value = 0 }) {
+		draw({ value = 0, track }) {
+			drift.visible = track !== undefined;
+			drift.rotation.y = -(track ?? 0) * D;
 			needle.rotation.y = -value * D;
 		},
 	};
+}
+
+function courseReferences(scene: T.Scene, norths: IWorld["model"]["norths"]) {
+	for (const ref of norths ?? []) {
+		const g = group(scene);
+		g.rotation.y = -ref.offset * D;
+		arrow(g, flat(ref.color), [0, 0.62, 0], [0, 0.62, -2.62], 0.043);
+	}
+	const track = group(scene);
+	for (let i = 1; i <= 8; i++)
+		rod(
+			track,
+			flat(gold),
+			[0, 0.76, -i * 0.31],
+			[0, 0.76, -i * 0.31 - 0.16],
+			0.035,
+		);
+	return track;
 }

@@ -82,6 +82,13 @@ export function cruiser() {
 		0.81,
 		0,
 	);
+	const vertices = surface.geometry.getAttribute("position");
+	for (let i = 0; i < vertices.count; i++)
+		vertices.setZ(
+			i,
+			vertices.getZ(i) + 0.13 * max(0, vertices.getY(i) / 1.01 - 1.6),
+		);
+	surface.geometry.computeVertexNormals();
 	surface.rotation.x = -PI / 2;
 	for (const sign of [-1, 1]) {
 		const side = top.filter(([x]) => sign * x >= 0).sort((a, b) => a[2] - b[2]);

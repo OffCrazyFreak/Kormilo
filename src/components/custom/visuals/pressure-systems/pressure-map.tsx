@@ -29,7 +29,10 @@ export default function PressureMap({
 		: t("map.label", { system });
 
 	return (
-		<Stage model={{ id: "pressure-systems", kind: system }} label={label}>
+		<Stage
+			model={{ id: "pressure-systems", kind: system, variant: letter }}
+			label={label}
+		>
 			<svg
 				viewBox="0 0 320 300"
 				className="block w-full rounded-2xl"

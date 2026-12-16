@@ -61,7 +61,11 @@ export default function AreasChart({
 
 	return (
 		<Stage
-			model={{ id: "navigation-areas-map", limits: [...rings] }}
+			model={{
+				id: "navigation-areas-map",
+				limits: [...rings],
+				reach: Math.max(0, ...tinted.map((id) => AREAS[id].limit)),
+			}}
 			frame={{ value: Math.sqrt(distance / MAX_NM) }}
 			diagramFirst
 		>

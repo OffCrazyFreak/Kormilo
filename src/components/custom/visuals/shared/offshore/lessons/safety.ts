@@ -1,4 +1,10 @@
 import {
+	FIRE_LOCAL,
+	isInSmoke,
+	PEOPLE_LOCAL,
+	placeOnBoat,
+} from "../../../fire-wind/fire-wind-geometry";
+import {
 	arrow,
 	ball,
 	box,
@@ -46,6 +52,7 @@ export function fire(world: IWorld): IView {
 		rod(scene, ink, [-1.21, 1.58, 0.1], [-0.88, 1.66, 0.1], 0.099, 0.19);
 	} else {
 		const craft = boat(world);
+		crew(world);
 		craft.rotation.y = -(world.model.weight ?? 0) * D;
 		arrow(scene, flat(white), [-3, 0.26, -2], [-3, 0.26, 2], 0.109);
 	}
@@ -107,11 +114,13 @@ export function aid({ scene, model: { kind } }: IWorld): IView {
 	const p = group(scene, 0, 0.29, 0);
 	if (kind === "recovery") p.rotation.x = 1.36;
 	ball(p, teal, -0.47, 0, 0, 0.7, 0.74, 1.02).scale.x = 1.83;
-	ball(p, 0xe6a174, -2.31, 0, 0, 0.57, 0.97, 0.86);
-	ball(p, ink, -2.56, 0.014, 0, 0.43, 1.16, 1.16);
-	ball(p, 0xe6a174, -2.24, 0.542, 0, 0.111);
+	const head = group(p, -2.31, 0, 0);
+	head.rotation.z = kind === "check-breathing" ? 0.38 : 0;
+	ball(head, 0xe6a174, 0, 0, 0, 0.57, 0.97, 0.86);
+	ball(head, ink, -0.25, 0.014, 0, 0.43, 1.16, 1.16);
+	ball(head, 0xe6a174, 0.07, 0.542, 0, 0.111);
 	for (const s of [-1, 1]) {
-		const k = kind === "recovery" && s === 1;
+		const k = kind === "recovery" && s === -1;
 		const knee: [number, number, number] = [1.69, k ? 0.97 : 0, s * 0.31];
 		rod(p, ink, [0.41, 0, s * 0.33], knee, 0.39, 0.26);
 		rod(p, ink, knee, [k ? 2.16 : 3, 0.04, s * 0.33], 0.263, 0.176);
@@ -134,4 +143,19 @@ export function aid({ scene, model: { kind } }: IWorld): IView {
 		kind === "check-breathing" ? -2.27 : kind === "cpr" ? -0.841 : -1.28;
 	ring(scene, gold, x, 1.47, 0, 0.73, 0.038);
 	return { distance: 10.47, yaw: 0, pitch: 51, center: [0, 0.39, 0] };
+}
+
+function crew({ scene, model: { weight = 0 } }: IWorld) {
+	const flame = placeOnBoat(FIRE_LOCAL, weight);
+	const deck = group(scene);
+	deck.rotation.y = -weight * D;
+	for (const local of PEOPLE_LOCAL) {
+		const exposed = isInSmoke(flame, placeOnBoat(local, weight));
+		const x = local.x * 0.048,
+			z = local.y * 0.048;
+		const y = local.y === -16 ? 2.54 : 1.04;
+		ball(deck, 0xff8826, x, y + 0.31, z, 0.225, 1.45);
+		ball(deck, 0xffce97, x, y + 0.63, z, 0.164);
+		if (exposed) ring(deck, flat(red), x, y + 0.77, z, 0.414, 0.056);
+	}
 }

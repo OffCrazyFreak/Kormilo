@@ -61,7 +61,8 @@ export function assemble(w: IWorld): IView {
 		scene,
 		model: { id, weight = 0 },
 	} = w;
-	const indoor = studio[id]?.(w);
+	const indoor =
+		id === "fire-wind" && w.model.kind === "jet" ? fire(w) : studio[id]?.(w);
 	if (indoor) {
 		light(scene);
 		scene.fog = null;

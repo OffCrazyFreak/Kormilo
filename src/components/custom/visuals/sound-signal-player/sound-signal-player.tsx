@@ -74,7 +74,12 @@ export default function SoundSignalPlayer({
 	return (
 		<div className="space-y-4">
 			<Stage
-				model={{ id: "sound-signal-player", kind: playing?.element }}
+				model={{
+					id: "sound-signal-player",
+					kind: player.playingId
+						? PATTERNS[player.playingId].elements[0]
+						: undefined,
+				}}
 				frame={{ lit: !!playing, value: player.elapsed }}
 			/>
 			<div className="flex items-baseline justify-between gap-3">

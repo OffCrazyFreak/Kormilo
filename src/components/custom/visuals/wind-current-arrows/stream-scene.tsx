@@ -44,7 +44,12 @@ export default function StreamScene({
 
 	return (
 		<Stage
-			model={{ id: "wind-current-arrows", weight: pushAngle }}
+			model={{
+				id: "wind-current-arrows",
+				kind,
+				weight: pushAngle,
+				reach: DIRECTION_ANGLE[named],
+			}}
 			label={label}
 		>
 			<svg

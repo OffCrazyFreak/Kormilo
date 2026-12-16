@@ -38,7 +38,13 @@ export default function MobScene({
 
 	return (
 		<Stage
-			model={{ id: "man-overboard", kind: side, weight: step.trackEnd }}
+			diagramFirst
+			model={{
+				id: "man-overboard",
+				kind: side,
+				weight: step.trackEnd,
+				rescue: { fall, ...step },
+			}}
 			frame={{ boats: [boat, { ...person, heading: 0 }], lines: track }}
 			label={label}
 		>

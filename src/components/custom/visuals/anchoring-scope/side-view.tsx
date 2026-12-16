@@ -52,6 +52,7 @@ export default function SideView({
 
 	return (
 		<Stage
+			label={t("sideView.label", { depth: formatMetres(depth) })}
 			model={{
 				id: "anchoring-scope",
 				weight: (depth * scale) / 24,

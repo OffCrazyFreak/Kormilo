@@ -19,11 +19,22 @@ export interface IModel {
 	shapes?: readonly string[];
 	weight?: number;
 	water?: number;
+	norths?: { offset: number; color: string }[];
+	rescue?: {
+		fall: { x: number; y: number };
+		boat: { x: number; y: number };
+		person: { x: number; y: number };
+		lookout: boolean;
+		buoy: boolean;
+		mark: boolean;
+		engineStopped: boolean;
+	};
 	limits?: number[];
 	reach?: number;
 }
 export interface IFrame {
 	value?: number;
+	track?: number;
 	color?: string;
 	lit?: boolean;
 	lightSet?: ReturnType<typeof vesselLights>;

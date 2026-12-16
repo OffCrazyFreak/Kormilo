@@ -56,7 +56,10 @@ export default function BoatTypes({
 			/>
 
 			<div className="grid gap-4 md:grid-cols-2 md:items-center">
-				<Stage model={{ id: "boat-types", kind: selected }}>
+				<Stage
+					label={t("drawingLabel", { name })}
+					model={{ id: "boat-types", kind: selected }}
+				>
 					<BoatDrawing boat={boat} label={t("drawingLabel", { name })} />
 				</Stage>
 

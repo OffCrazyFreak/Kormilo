@@ -36,7 +36,11 @@ export default function FirePlan({
 	const right = plumeEdge(fire, PLUME_HALF_ANGLE);
 
 	return (
-		<Stage model={{ id: "fire-wind", weight: heading }} label={label}>
+		<Stage
+			diagramFirst
+			model={{ id: "fire-wind", weight: heading }}
+			label={label}
+		>
 			<svg
 				viewBox="0 0 340 330"
 				className="block w-full rounded-2xl"

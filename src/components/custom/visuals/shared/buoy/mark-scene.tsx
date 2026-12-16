@@ -28,9 +28,17 @@ export default function MarkScene({ mark, hideName = false }: IMarkSceneProps) {
 	);
 	const lit = hideName ? true : (segment?.on ?? true);
 
+	const label = hideName
+		? t("scene.hiddenLabel")
+		: t("scene.label", {
+				name: t(`marks.${mark.id}.name`),
+				color: t(`marks.${mark.id}.color`),
+				topmark: t(`marks.${mark.id}.topmark`),
+			});
 	return (
 		<div className="flex flex-col gap-2 self-start rounded-2xl bg-[linear-gradient(180deg,#0c2550_0%,#3a4f86_46%,#ffb43c_78%,#ffe89a_100%)] p-3">
 			<Stage
+				label={label}
 				model={{ id: "iala-buoy-explorer", mark }}
 				frame={{
 					lit,
@@ -42,15 +50,7 @@ export default function MarkScene({ mark, hideName = false }: IMarkSceneProps) {
 					viewBox="0 0 200 210"
 					className="mx-auto block h-56 w-full max-w-xs"
 					role="img"
-					aria-label={
-						hideName
-							? t("scene.hiddenLabel")
-							: t("scene.label", {
-									name: t(`marks.${mark.id}.name`),
-									color: t(`marks.${mark.id}.color`),
-									topmark: t(`marks.${mark.id}.topmark`),
-								})
-					}
+					aria-label={label}
 				>
 					<circle cx="160" cy="162" r="22" fill="#ffe89a" opacity="0.9" />
 					<BuoyFigure

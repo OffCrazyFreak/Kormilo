@@ -78,7 +78,7 @@ export default function CallScript({ call }: ICallScriptProps) {
 					<Stage
 						model={{
 							id: "vhf-radio-call",
-							kind: String(current.channel),
+							kind: [current.channel, current.power].join("  "),
 							variant: current.reply ? "rx" : "tx",
 						}}
 					>

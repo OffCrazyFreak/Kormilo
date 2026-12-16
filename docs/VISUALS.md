@@ -6,9 +6,14 @@ The Vizualizacije tab on `/pitanja` lists the interactive lesson blocks by cours
 
 The same 43 lesson components run in the course, the question bank and the gallery. The four chart exercises use flat SVG artwork so that a camera cannot change a measured angle or distance. Their coastlines, depth bands and landmarks are original teaching examples. Never use these charts for navigation.
 
-The other 39 components can render a Three.js scene. `shared/offshore/stage.tsx` connects the lesson to the renderer. It loads the renderer only when the scene comes into view and releases the canvas, geometry, textures and materials when it leaves. Hidden answers and browsers without WebGL 2 use the lesson diagram or text. Keep the diagrams available for precise readings. A diagram can open first with `diagramFirst`.
+The other 39 components can render a scene with Three.js, a JavaScript library for building and drawing 3D models. It uses WebGL 2, the browser interface for drawing with the graphics processor. If the browser cannot provide it, the lesson still works with a diagram or text.
 
-- Register scene builders in `shared/offshore/assemble.ts`. Studio models use a plain background. Outdoor scenes share the water, lighting and coastline. Use `model` for changes that need new geometry and `frame` for playback or slider values that can update the existing model.
+| Part | What the app does automatically | What you set up |
+| --- | --- | --- |
+| Visibility | `shared/offshore/stage.tsx` loads the renderer when a scene comes into view. It releases the canvas, geometry, textures and materials when the scene leaves. | Wrap the lesson diagram in `Stage`. Use `diagramFirst` for precise readings. |
+| Scene | Studio models get a plain background. Outdoor scenes share the water, lighting and coastline. | Register the builder in `shared/offshore/assemble.ts`. Put geometry changes in `model` and live slider values or playback in `frame`. |
+| Questions | `VisualFrame` keeps the 3D scene out of unanswered questions. | Supply a diagram or text that hides the answer. Check both states in the gallery. |
+
 - Use the learner's A or B setting for the default boat. An explicit vessel in an exercise takes precedence. Open the fleet under collision situations to inspect the sailboat, trawler and tow separately.
 - Drag to rotate a free camera. Shift plus the wheel zooms and a double click resets the view. With the canvas focused, use the arrows, plus, minus and Home. Fixed cameras keep viewing sectors and measurements aligned with the controls.
 - Knot paths are in `knot-steps/paths.ts`. Each movement ends at a path point with a matching instruction in each locale. Playback holds the finished knot for two seconds. Check pause, scrubbing, reduced motion and changing knots while paused.
