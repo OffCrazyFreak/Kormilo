@@ -36,6 +36,8 @@ The [Sunwake development notes](https://developers.openai.com/showcase/sunwake) 
 
 The first sea scene builds the water and coastal meshes. Each of the five hull types is prepared on first use, after merging its parts. These templates stay in memory for the page lifetime and never enter a scene. Each scene gets its own geometry and materials so closing one view cannot dispose another view’s resources. Keep navigation lights, transforms, weather and animation state on the individual scene. See the [Three.js resource lifetime guide](https://github.com/mrdoob/three.js/blob/r180/manual/en/how-to-dispose-of-objects.html).
 
+The water shader uses world positions and computes its own normals. Build the 220 by 220 grid directly into position and index buffers. Keep the 16-bit indices within 65,536 vertices. Resize the drawing buffer once per change of size or pixel ratio.
+
 For a repeatable comparison, open the wave exercise at 26° with a wave height of 1.15 m. Compare the first open and repeated opens separately, with playback paused at the same time. Check both boat categories and compare the resulting pixels at the same viewport size.
 
 All 43 visual components use one set of lesson controls. The first ten in `shared/offshore/lessons/offshore-lessons.ts` cover wave heading, vessel lights, engine cycles, speed over ground, bearing fixes, lighthouse characteristics, IALA marks, anchoring, knots and boat dimensions. The question bank, gallery and course all render them through `VisualFrame`. The app needs no extra service, environmental setting or stored preference for this.
