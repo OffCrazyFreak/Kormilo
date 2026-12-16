@@ -1,6 +1,6 @@
 # Public landing page
 
-The public route renders the translated sections in `src/features/landing/components/landing-page.tsx` before the 3D module loads. It uses the same study destinations as the header. Below 768 px the hero also exposes them outside the menu. The header starts transparent and switches to the full wordmark on navy after 38 px of scrolling. The floating installation offer waits until the hero leaves the viewport and hides again on return. Other routes keep their normal header and installation prompt.
+The public route renders the translated sections in `src/features/landing/components/landing-page.tsx` before the 3D module loads. It uses the same study destinations as the header. Below 768 px the hero also exposes them outside the menu. The header starts transparent and switches to the full wordmark on navy after 38 px of scrolling. The compact navy installation offer waits until the hero leaves the viewport and hides again on return. Other routes keep their normal header and installation prompt.
 
 ## How scrolling drives the scene
 
