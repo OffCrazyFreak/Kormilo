@@ -191,8 +191,9 @@ export function streams(world: IWorld): IView {
 		flow.rotation.y = -reach * D;
 		drift.rotation.y = -weight * D;
 		const wind = world.model.kind === "wind";
+		compassLetters(scene);
 		const near = [0, 0.47, -2.36],
-			far = [0, 0.47, -4.75];
+			far = [0, 0.47, -3.72];
 		arrow(
 			flow,
 			flat(wind ? white : gold),
@@ -202,7 +203,7 @@ export function streams(world: IWorld): IView {
 		);
 		arrow(drift, flat(red), [0, 1.3, 0], [0, 1.3, -1.92], 0.084);
 	}
-	return { distance: 13.9, yaw: 0, pitch: 68, fixed: true };
+	return { distance: 15.8, yaw: 0, pitch: 79, fixed: true };
 }
 export function shore(world: IWorld): IView {
 	const {
@@ -326,6 +327,24 @@ function distanceLines(world: IWorld) {
 			2.54,
 			0.78,
 			"#0d3950",
+			"#ffffff",
+		);
+		if (face) face.rotation.x = -PI / 2;
+	}
+}
+
+function compassLetters(scene: T.Scene) {
+	for (const [i, name] of ["N", "E", "S", "W"].entries()) {
+		const angle = (i * PI) / 2;
+		const face = display(
+			scene,
+			name,
+			4.59 * sin(angle),
+			0.22,
+			-4.59 * cos(angle),
+			1.04,
+			1.04,
+			"#083651",
 			"#ffffff",
 		);
 		if (face) face.rotation.x = -PI / 2;

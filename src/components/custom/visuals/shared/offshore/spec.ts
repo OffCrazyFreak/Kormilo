@@ -19,6 +19,8 @@ export interface IModel {
 	shapes?: readonly string[];
 	weight?: number;
 	water?: number;
+	wind?: number;
+	tracks?: { points: { x: number; y: number }[]; giveWay: boolean }[];
 	norths?: { offset: number; color: string }[];
 	rescue?: {
 		fall: { x: number; y: number };

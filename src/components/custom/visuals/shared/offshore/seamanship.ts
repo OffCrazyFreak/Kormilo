@@ -81,7 +81,7 @@ export function encounter(world: IWorld): IView {
 				dock(scene, side * 4.25, -2.42, 5.25);
 				box(scene, 0x9a9672, side * 6.37, -0.1, -6, 5.1, 0.8, 6.1);
 				cyl(scene, white, side * 1.9, 1, -2.43, 0.17, 1.1);
-				cyl(scene, side > 0 ? red : green, side * 1.9, 1.62, -2.43, 0.22, 0.35);
+				cyl(scene, side < 0 ? red : green, side * 1.9, 1.62, -2.43, 0.22, 0.35);
 			}
 			tube(
 				scene,
@@ -116,9 +116,7 @@ export function encounter(world: IWorld): IView {
 		rescueMarkers(world, person, a, cx, cz, scale);
 	}
 	const trail = mob ? group(scene) : null;
-	const arrows = [a, b].map((craft, i) =>
-		craft && !mob && !harbour ? arrowGroup(craft, i ? 0xffffff : gold) : null,
-	);
+	if (b && !harbour) courseMarkers(world, [a, b], scale, cx, cz);
 	return {
 		distance,
 		yaw: 0,
@@ -128,7 +126,6 @@ export function encounter(world: IWorld): IView {
 				const target = i === 0 ? a : (b ?? person);
 				target.position.set((pose.x - cx) * scale, 0, (pose.y - cz) * scale);
 				target.rotation.y = -pose.heading * D;
-				if (arrows[i]) arrows[i].visible = true;
 			});
 			if (trail && !trail.children.length && lines && lines.length > 1)
 				tube(
@@ -141,10 +138,42 @@ export function encounter(world: IWorld): IView {
 	};
 }
 const signalOrange = 0xff6419;
-function arrowGroup(parent: T.Object3D, color: number) {
-	const g = group(parent);
-	arrow(g, flat(color), [0, 0.21, -3.9], [0, 0.21, -6.42], 0.105);
-	return g;
+function courseMarkers(
+	{ scene, model }: IWorld,
+	craft: T.Object3D[],
+	scale: number,
+	cx: number,
+	cz: number,
+) {
+	if (model.wind !== undefined) {
+		const wind = group(scene, 5.3, 0.24, -5.22);
+		wind.rotation.y = -model.wind * D;
+		for (const x of [-0.54, 0, 0.54])
+			arrow(wind, flat(0x84f6ff), [x, 0, -1.15], [x, 0, 1.15], 0.079);
+	}
+	craft.forEach((vessel, i) => {
+		const track = model.tracks?.[i];
+		arrow(vessel, flat(white), [0, 0.21, -3.9], [0, 0.21, -5.17], 0.092);
+		if (!track) return;
+		if (track.giveWay) ring(vessel, flat(0xff9827), 0, 0.22, 0, 3.8, 0.106);
+		const points = track.points.map((p) =>
+			V((p.x - cx) * scale, 0.115, (p.y - cz) * scale),
+		);
+		const path = new T.CurvePath<T.Vector3>();
+		for (const [index, b] of points.slice(1).entries()) {
+			const a = points[index];
+			if (a) path.add(new T.LineCurve3(a, b));
+		}
+		const count = Math.ceil(path.getLength() / 0.49);
+		for (let k = 0; k < count; k++)
+			rod(
+				scene,
+				flat(white),
+				path.getPoint(k / count).toArray(),
+				path.getPoint((k + 0.57) / count).toArray(),
+				0.049,
+			);
+	});
 }
 export function dimensions(world: IWorld): IView {
 	const {

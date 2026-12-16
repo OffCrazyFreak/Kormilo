@@ -1,4 +1,5 @@
 import * as T from "three";
+import { PALETTE, SIGNAL } from "../visual-palette";
 import {
 	arr,
 	ball,
@@ -231,44 +232,8 @@ export function equipment({
 		lever.rotation.z = (TAU * i) / 5;
 		ball(lever, ink, 0, 0.44, 0, 0.12, 2.57, 0.64).rotation.z = 0.34;
 	}
-	const paths = [];
-	for (const side of [-1, 1]) {
-		const points = bilge
-			? [
-					[side * 2.5, 2.22, 0],
-					[side * 2.49, -0.41, 0],
-					[side * 1.48, -0.52, 0],
-				]
-			: [
-					[side * 3.51, -0.89, 0],
-					[side * 2.21, -0.57, 0],
-					[side * 2.04, 1.14, 0],
-					[side * 1.17, 0.72, 0],
-				];
-		if (side > 0) points.reverse();
-		tube(
-			scene,
-			side < 0 ? 0x1e88a6 : bilge ? 0xb7cdd0 : 0xc9603a,
-			points,
-			0.212,
-		);
-		paths.push(new T.CatmullRomCurve3(points.map((v) => V(...v))));
-	}
-	if (kind === "indirect") {
-		box(scene, metal, 2.06, 0.25, 0, 0.87, 1.15, 0.85);
-		tube(
-			scene,
-			gold,
-			[
-				[1, 0.71, 0.34],
-				[1.56, 1.16, 0.42],
-				[2.12, 0.75, 0.41],
-				[2.21, -0.41, 0.4],
-				[1.03, -0.52, 0.46],
-			],
-			0.094,
-		);
-	}
+	const paths =
+		kind === "indirect" ? heatExchanger(scene) : ducts(scene, bilge);
 	function vapour() {
 		if (bilge && kind === "vapour")
 			for (let i = 0; i < 20; i++)
@@ -300,4 +265,54 @@ export function equipment({
 			}
 		},
 	};
+}
+
+function ducts(scene: T.Scene, bilge: boolean) {
+	const paths = [];
+	for (const side of [-1, 1]) {
+		const points = bilge
+			? [
+					[side * 2.5, 2.22, 0],
+					[side * 2.49, -0.41, 0],
+					[side * 1.48, -0.52, 0],
+				]
+			: [
+					[side * 3.51, -0.89, 0],
+					[side * 2.21, -0.57, 0],
+					[side * 2.04, 1.14, 0],
+					[side * 1.17, 0.72, 0],
+				];
+		if (side > 0) points.reverse();
+		tube(scene, bilge && side > 0 ? 0xb7cdd0 : PALETTE.ocean, points, 0.212);
+		paths.push(new T.CatmullRomCurve3(points.map((v) => V(...v))));
+	}
+	return paths;
+}
+function heatExchanger(scene: T.Scene) {
+	box(scene, metal, 2.14, 0.36, 0, 1.09, 2.08, 1.1);
+	for (let i = 0; i < 5; i++)
+		box(scene, ink, 2.14, -0.31 + i * 0.33, 0.56, 0.91, 0.048, 0.03);
+	const sea = new T.CatmullRomCurve3([
+		V(1.76, -0.8, 1),
+		V(1.88, -0.37, 0.74),
+		V(1.96, 0.97, 0.74),
+		V(2.44, 1, 0.74),
+		V(2.61, -0.46, 0.74),
+		V(3.43, -0.78, 0.74),
+	]);
+	const fresh = new T.CatmullRomCurve3(
+		[
+			V(-1.26, -0.46, 1.05),
+			V(-1.48, 0.9, 1.05),
+			V(-0.61, 1.68, 1.04),
+			V(0.92, 1.65, 1.02),
+			V(1.58, 1.04, 0.68),
+			V(1.57, -0.38, 0.67),
+			V(0.62, -0.74, 1.05),
+		],
+		true,
+	);
+	mesh(scene, new T.TubeGeometry(sea, 60, 0.134, 12), PALETTE.ocean);
+	mesh(scene, new T.TubeGeometry(fresh, 72, 0.136, 12, true), SIGNAL.red);
+	return [sea, fresh];
 }

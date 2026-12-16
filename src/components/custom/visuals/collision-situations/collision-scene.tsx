@@ -56,15 +56,10 @@ function positionAt(
 	);
 }
 
-function trackPath(
-	vessel: IVesselState,
-	speed: number,
-	turns: boolean,
-): string {
-	const points = Array.from({ length: 11 }, (_, index) =>
-		positionAt(vessel, speed, index / 10, turns),
-	);
-
+function trackPoints(vessel: IVesselState, speed: number, turns: boolean) {
+	return [0, TURN_AT, 1].map((t) => positionAt(vessel, speed, t, turns));
+}
+function trackPath(points: IVesselState[]): string {
 	return points
 		.map((point, index) => `${index === 0 ? "M" : "L"}${point.x} ${point.y}`)
 		.join(" ");
@@ -87,6 +82,8 @@ export default function CollisionScene({
 	const otherTurns = !hideAnswer && verdict.giveWay !== "a";
 	const [ownSpeed, otherSpeed] = scenario.speeds;
 
+	const ownPath = trackPoints(scenario.own, ownSpeed, ownTurns);
+	const otherPath = trackPoints(scenario.other, otherSpeed, otherTurns);
 	const rootRef = useRef<HTMLDivElement>(null);
 	const onScreen = useInView(rootRef);
 
@@ -98,10 +95,16 @@ export default function CollisionScene({
 	return (
 		<div ref={rootRef} className="space-y-2">
 			<Stage
+				disabled={hideAnswer}
 				model={{
 					id: "collision-situations",
 					kind: scenario.own.kind,
 					variant: scenario.other.kind,
+					wind: scenario.windFrom,
+					tracks: [
+						{ points: ownPath, giveWay: ownTurns },
+						{ points: otherPath, giveWay: otherTurns },
+					],
 				}}
 				frame={{
 					boats: [
@@ -155,7 +158,7 @@ export default function CollisionScene({
 					)}
 
 					<path
-						d={trackPath(scenario.own, ownSpeed, ownTurns)}
+						d={trackPath(ownPath)}
 						fill="none"
 						stroke={PALETTE.navy}
 						strokeOpacity="0.4"
@@ -164,7 +167,7 @@ export default function CollisionScene({
 						markerEnd={`url(#${arrowId})`}
 					/>
 					<path
-						d={trackPath(scenario.other, otherSpeed, otherTurns)}
+						d={trackPath(otherPath)}
 						fill="none"
 						stroke={PALETTE.ocean}
 						strokeOpacity="0.4"
