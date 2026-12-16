@@ -64,6 +64,9 @@ export function startVoyage(page: HTMLElement) {
 	let attempted = false;
 	let requested = false;
 	let lastOverlay = -1;
+	let displayed: number | undefined;
+	let previousFrame = 0;
+	let viewportHeight = 0;
 	let lastStill = -1;
 	let active = true,
 		frame = 0,
@@ -91,12 +94,26 @@ export function startVoyage(page: HTMLElement) {
 		page.removeAttribute("data-live");
 		request();
 	}
+	function followScroll(target: number, now: number) {
+		const gap = target - (displayed ?? target);
+		const delta = now - previousFrame;
+		const elapsed = previousFrame ? Math.max(0, delta) : 16;
+		previousFrame = 0;
+		if (reduced.matches || Math.abs(gap) > viewportHeight * 0.75) return target;
+
+		// Start a new step with a short interval even after the 2D canvas has been idle.
+		const remaining = gap * Math.exp(-elapsed / 46);
+		if (Math.abs(remaining) < 0.75) return target;
+		previousFrame = now;
+		return target - remaining;
+	}
 	function paint(now: number) {
 		frame = 0;
 		requested = false;
 		if (document.hidden || !stops.length) return;
 		const offset = page.getBoundingClientRect().top;
-		const progress = progressAt(stops, -offset);
+		displayed = scene || drawing ? followScroll(-offset, now) : -offset;
+		const progress = progressAt(stops, displayed);
 		const point = reduced.matches ? Math.round(progress) : progress;
 		if (scene) {
 			if (
@@ -114,6 +131,7 @@ export function startVoyage(page: HTMLElement) {
 				switchToStills();
 			}
 		} else showStill(point);
+		if (displayed !== -offset) request();
 	}
 	function switchToStills() {
 		drawing?.dispose();
@@ -167,12 +185,17 @@ export function startVoyage(page: HTMLElement) {
 		requested = true;
 		if (!frame) frame = requestAnimationFrame(paint);
 	}
-	function measure() {
+	function resetMotion() {
+		displayed = undefined;
 		cadence.reset();
-		lastStill = -1;
-		stops = stopsFor(page, view.clientHeight);
-		shade(page, mask);
 		request();
+	}
+	function measure() {
+		viewportHeight = view.clientHeight;
+		lastStill = -1;
+		stops = stopsFor(page, viewportHeight);
+		shade(page, mask);
+		resetMotion();
 	}
 	const footer = document.querySelector<HTMLElement>("footer[data-riva]");
 	const footerSize = new ResizeObserver(() => {
@@ -192,8 +215,8 @@ export function startVoyage(page: HTMLElement) {
 	for (const section of page.querySelectorAll("section"))
 		observer.observe(section);
 	window.addEventListener("scroll", request, { passive: true });
-	document.addEventListener("visibilitychange", request);
-	reduced.addEventListener("change", request);
+	document.addEventListener("visibilitychange", resetMotion);
+	reduced.addEventListener("change", resetMotion);
 	sea.addEventListener("webglcontextlost", fallback);
 	async function loadScene() {
 		context = sea.getContext("webgl2", { antialias: true, alpha: false });
@@ -214,8 +237,8 @@ export function startVoyage(page: HTMLElement) {
 		footer?.style.removeProperty("--foot");
 		observer.disconnect();
 		window.removeEventListener("scroll", request);
-		document.removeEventListener("visibilitychange", request);
-		reduced.removeEventListener("change", request);
+		document.removeEventListener("visibilitychange", resetMotion);
+		reduced.removeEventListener("change", resetMotion);
 		sea.removeEventListener("webglcontextlost", fallback);
 		scene?.dispose();
 		drawing?.dispose();
