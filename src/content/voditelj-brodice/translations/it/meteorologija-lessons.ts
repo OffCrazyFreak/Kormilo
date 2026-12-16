@@ -559,7 +559,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"L'**alta marea** è l'innalzamento periodico, la **bassa marea** l'abbassamento del livello del mare. La causa è l'attrazione di Luna e Sole, e la Luna agisce con più forza. Nell'Adriatico le maree sono piccole e miste: di solito due alte e due basse al giorno, a volte una sola.\n\nLa differenza di livello va da circa 20 a 30 cm a sud e da 30 a 50 cm a nord (al massimo circa un metro). In alcuni oceani supera anche i 10 metri.",
+					"Il **flusso** è l'innalzamento periodico del livello del mare, il **riflusso** è il suo abbassamento. La causa è l'attrazione di Luna e Sole, e la Luna agisce con più forza. Nell'Adriatico le maree sono piccole e miste: di solito due alte e due basse al giorno, a volte una sola.\n\nLa differenza di livello va da circa 20 a 30 cm a sud e da 30 a 50 cm a nord (al massimo circa un metro). In alcuni oceani supera anche i 10 metri.",
 			},
 			{
 				type: "text",
