@@ -33,6 +33,7 @@ export interface IModel {
 		engineStopped: boolean;
 	};
 	limits?: number[];
+	lane?: boolean;
 }
 export interface IFrame {
 	radio?: {

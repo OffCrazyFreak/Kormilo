@@ -1,16 +1,24 @@
 import { useTranslations } from "use-intl";
 import Stage from "@/components/custom/visuals/shared/offshore/stage";
+
 /** For questions: a boat at a fuel dock with a pump. No steps and no text, so it gives no answer away. */
-export default function FuelDockDrawing() {
+interface IFuelDockDrawingProps {
+	placed?: number;
+}
+export default function FuelDockDrawing({ placed }: IFuelDockDrawingProps) {
 	const t = useTranslations("visuals.fuelling-order");
 
 	return (
-		<Stage model={{ id: "fuelling-order" }}>
+		<Stage
+			model={{ id: "fuelling-order" }}
+			frame={{ value: placed }}
+			label={t("drawingLabel")}
+		>
 			<svg
 				viewBox="0 0 360 200"
 				role="img"
 				aria-label={t("drawingLabel")}
-				className="block h-auto w-full max-w-md dark:rounded-2xl dark:bg-[#f6fafe]"
+				className="mx-auto block h-auto w-full max-w-md rounded-xl bg-[#f6fafe]"
 			>
 				<rect x="0" y="120" width="360" height="80" fill="#cfe8fb" />
 				<path
@@ -67,6 +75,21 @@ export default function FuelDockDrawing() {
 					strokeWidth="3"
 					strokeLinecap="round"
 				/>
+				{placed !== undefined && (
+					<g>
+						{Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
+							<rect
+								key={n}
+								x={12 + (n - 1) * 34}
+								y={179}
+								width="29"
+								height="8"
+								rx="3"
+								fill={placed >= n ? "#047965" : "#90b8cc"}
+							/>
+						))}
+					</g>
+				)}
 			</svg>
 		</Stage>
 	);

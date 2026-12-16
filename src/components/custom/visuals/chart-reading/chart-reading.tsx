@@ -39,7 +39,7 @@ export default function ChartReading({ view = "colours" }: IChartReadingProps) {
 	const t = useTranslations("visuals.chart-reading");
 
 	return (
-		<div className="grid gap-4 md:grid-cols-2 md:items-start">
+		<div className="grid gap-4">
 			{symbols ? (
 				<ChartSymbolsFigure
 					active={symbol}

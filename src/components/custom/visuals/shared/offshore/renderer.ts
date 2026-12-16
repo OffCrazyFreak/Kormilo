@@ -72,6 +72,12 @@ export function mount(
 		const center = new Vector3(...(view.center ?? [0, 0, 0]));
 		const compact = [
 			"wave-heading",
+			"boat-types",
+			"overtaking-zone",
+			"fire-wind",
+			"pressure-systems",
+			"battery-wiring",
+			"coast-distance",
 			"ship-lights-viewer",
 			"four-stroke-engine",
 			"light-characteristic-reader",

@@ -240,13 +240,29 @@ export function compass({
 			);
 		}
 	}
-	if (pressure) tickMarks();
+	if (pressure) {
+		tickMarks();
+		for (const radius of [0.85, 1.48, 2.1, 2.72])
+			ring(scene, flat(0x99cad7, 0.53), 0, 0.499, 0, radius, 0.017);
+		const north = display(
+			scene,
+			"N",
+			0,
+			0.54,
+			-2.61,
+			0.39,
+			0.39,
+			"#163a50",
+			"#f7c861",
+		);
+		if (north) north.rotation.x = -PI / 2;
+	}
 	if (pressure) {
 		function pressureArrows() {
 			const high = kind === "anticiklona";
 			for (let i = 0; i < 4; i++) {
 				const points = arr(19, (j) => {
-					const a = (i * PI) / 2 + j * 0.106 * (high ? 1 : -1),
+					const a = ((i + 0.35) * PI) / 2 + j * 0.106 * (high ? 1 : -1),
 						r = high ? 0.77 + j * 0.097 : 2.51 - j * 0.097;
 					return [sin(a) * r, 0.65, -cos(a) * r];
 				});
@@ -287,7 +303,7 @@ export function compass({
 	return {
 		distance: pressure ? 11.42 : 10.96,
 		yaw: 0,
-		pitch: pressure ? 67 : 89.94,
+		pitch: pressure ? 80 : 89.94,
 		fixed: true,
 		draw({ value = 0, track, norths: angles }) {
 			refs.forEach((g, i) => {

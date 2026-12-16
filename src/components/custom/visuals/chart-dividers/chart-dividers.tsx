@@ -21,7 +21,7 @@ export default function ChartDividers() {
 	const [step, setStep] = useState<DividersStep>(0);
 
 	return (
-		<div className="grid gap-4 md:grid-cols-2 md:items-start">
+		<div className="grid gap-4">
 			<DividersFigure step={step} />
 
 			<div className="space-y-3">

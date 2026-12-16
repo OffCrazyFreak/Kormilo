@@ -36,7 +36,7 @@ export function ropes({ scene, model }: IWorld): IView {
 		rod(scene, metal, [0, 1.54, -4.23], [0, 1.54, -5.7], 0.3);
 	}
 	function strand(start: number[][], idx: number, radius: number) {
-		const { path, total, progress } = strandPath(def.id, idx, start);
+		const { path, total, progress, tighten } = strandPath(def.id, idx, start);
 		const n = 640,
 			geo = new T.TubeGeometry(path, n, radius, 14),
 			colors = [];
@@ -79,6 +79,15 @@ export function ropes({ scene, model }: IWorld): IView {
 			0.003,
 		);
 		return function draw(v: number) {
+			if (tighten(v)) {
+				const next = new T.TubeGeometry(path, n, radius, 14);
+				for (const name of ["position", "normal"]) {
+					const attribute = geo.getAttribute(name);
+					attribute.array.set(next.getAttribute(name).array);
+					attribute.needsUpdate = true;
+				}
+				next.dispose();
+			}
 			const { amount, hi } = progress(v);
 			pointer.visible = hi - amount > 0.018;
 			const ahead = amount + (hi - amount) * 0.74;

@@ -10,7 +10,7 @@ Thirty-eight components, including the plotting triangles on their flat chart, c
 
 | Part | What the app does automatically | What you set up |
 | --- | --- | --- |
-| Visibility | `shared/offshore/stage.tsx` loads the renderer when a scene comes into view. It pauses offscreen and releases the canvas, geometry, textures and materials after 1.5 seconds away or immediately on unmount. | Wrap the lesson diagram in `Stage`. Use `diagramFirst` for precise readings. |
+| Visibility | `shared/offshore/stage.tsx` loads the renderer when a scene comes into view. It pauses offscreen and releases the canvas, geometry, textures and materials after 1.5 seconds away or immediately on unmount. | Wrap the lesson diagram in `Stage`. Keep measured chart surfaces flat. |
 | Scene | Studio models get a plain background. Outdoor scenes share the water, lighting and coastline. Controls within a lesson reuse the canvas. A changed model rebuilds the scene while a changed frame updates the existing objects. | Register the builder in `shared/offshore/assemble.ts`. Put geometry changes in `model` and live slider values or playback in `frame`. |
 | Questions | `VisualFrame` keeps the 3D scene out of unanswered questions. | Supply a diagram or text that hides the answer. Check both states in the gallery. |
 
@@ -22,9 +22,11 @@ The [Sunwake development notes](https://developers.openai.com/showcase/sunwake) 
 
 ## Offshore lessons
 
-Thirty visual components use one set of lesson controls. The first ten in `shared/offshore/lessons/offshore-lessons.ts` cover wave heading, vessel lights, engine cycles, speed over ground, bearing fixes, lighthouse characteristics, IALA marks, anchoring, knots and boat dimensions. The question bank, gallery and course all render them through `VisualFrame`. The app needs no extra service, environmental setting or stored preference for this.
+All 43 visual components use one set of lesson controls. The first ten in `shared/offshore/lessons/offshore-lessons.ts` cover wave heading, vessel lights, engine cycles, speed over ground, bearing fixes, lighthouse characteristics, IALA marks, anchoring, knots and boat dimensions. The question bank, gallery and course all render them through `VisualFrame`. The app needs no extra service, environmental setting or stored preference for this.
 
 The next twenty follow the order of the gallery after skipping those ten. They cover cardinal marks, day shapes, sound signals, collisions, compass courses, radio calls, spelling, Adriatic winds, Beaufort force, navigation areas, plotting triangles, wind and current directions, propeller walk, person overboard, bilge ventilation, cooling, Adriatic circulation, harbour entry, first aid and distress scenarios.
+
+The final thirteen cover battery connections, Adriatic boats, chart dividers, chart reading, scale, coastal clearance, fire and wind, fuelling, manoeuvring signals, mooring, overtaking, pressure systems and VHF channels. Keep the three paper exercises flat. On the coastal display, the ruler, boat and distance arrows must use the same zero. On the overtaking display check both the light sectors and the lane. Compare the number of lines and attachment points in both mooring views. Moving the fire heading or selecting a radio channel should update the existing scene.
 
 When resuming work, including after a conversation summary, first reread the linked research and inspect both approved examples, Offshore v3 and Offshore-10-r180. Follow [Sunwake](https://developers.openai.com/showcase/sunwake) for water, motion and spray, [GPU Gems](https://developer.nvidia.com/gpugems/gpugems/part-i-natural-effects/chapter-1-effective-water-simulation-physical-models) for surface detail and [Velocity Loop](https://developers.openai.com/showcase/velocity-loop) for repeated playtests. Compare the actual app against the first ten at the same camera angle, lighting and control settings. Check model details, readable instruments and the effect of each control. Test each new scene with and without WebGL at 375 and 1440 pixels. Keep these instructions in this document.
 
@@ -47,6 +49,12 @@ The owner chose “Interaktivni 2D za svih deset, uz više posla za izradu i pro
 - The [Three.js material guide](https://threejs.org/docs/pages/MeshStandardMaterial.html) recommends environment lighting. `assemble.ts` creates a small reflection map for the active scene. The renderer releases it on unmount. Its drawing buffer has a pixel budget following the [responsive rendering guide](https://threejs.org/manual/en/responsive.html).
 - For the two-bearing exercise, open `/vizuali?v=bearing-fix&i=3`. The first variant teaches the 45° and 90° rule. In the speed exercise, select the cross current for the harbour run. In anchoring, switch to the overhead view to turn the wind.
 - For visual checks, open the gallery at 375 and 1440 pixels. Compare against the Offshore reference at the same angle and height. In a local test tab, change a control, trigger `webglcontextlost` on the active Three.js canvas and use the same control again. Also test with WebGL 2 disabled before opening the scene. Check the stern width arrow, every knot, the heading stops and the light quiz in particular.
+
+## Checking the knots
+
+The owner asked for the final pull to show the finished shape. Both views use `knot-steps/strand.ts`. After the last pass, the control points move to their dressed positions in 1.85 seconds at normal speed. The two-second hold is independent of playback speed. Seek to 100 percent to inspect a finished knot, then scrub backwards to check the same crossing while loose. Question illustrations use the final shape without captions. The animation illustrates the path and tightening. It does not simulate loads or friction.
+
+Check the later strand against the earlier one at each crossing from overhead. Keep the [bowline](https://www.animatedknots.com/bowline-knot) eye open, the [figure eight](https://www.animatedknots.com/figure-8-knot) lobes distinct and the [clove hitch](https://www.animatedknots.com/clove-hitch-knot-rope-end) turns outside the rail. In the [reef knot](https://www.animatedknots.com/square-knot), the orange strand goes under, over and under from left to right in each row. The [sheet bend](https://www.animatedknots.com/sheet-bend-knot) returns under its own diagonal. The [anchor hitch](https://www.animatedknots.com/anchor-hitch-knot) passes under both turns before the final half hitch. When changing coordinates, sample both curves at intermediate times and compare the separation of nonadjacent segments with the sum of their radii, including the ring and rail.
 
 ## Limits
 

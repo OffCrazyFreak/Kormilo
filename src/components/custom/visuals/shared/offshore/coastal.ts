@@ -18,6 +18,7 @@ import {
 	mat,
 	max,
 	mesh,
+	metal,
 	min,
 	PI,
 	red,
@@ -29,7 +30,7 @@ import {
 	tube,
 	white,
 } from "./parts";
-import { boat, dock } from "./seamanship";
+import { boat, channelBanks, dock } from "./seamanship";
 import type { IFrame, IView, IWorld } from "./spec";
 export function traditional({ scene, model: { kind } }: IWorld): IView {
 	const flatHull = kind === "batana",
@@ -101,12 +102,48 @@ export function traditional({ scene, model: { kind } }: IWorld): IView {
 			stations.map((t) => [side * breadth(t), crest(t), t * 6.67 - 3.34]),
 			0.048,
 		);
+	function fittings() {
+		for (const side of [-1, 1]) {
+			const w = breadth(0.49);
+			cyl(scene, metal, side * w, 0.64, 0, 0.038, 0.21);
+			ring(scene, metal, side * w, 0.77, 0, 0.075, 0.016).rotation.x = 0;
+			rod(
+				scene,
+				teak,
+				[side * 0.19, 0.64, -2.14],
+				[side * 0.61, 0.64, 1.93],
+				0.044,
+			);
+			box(
+				scene,
+				0xae7542,
+				side * 0.64,
+				0.64,
+				2.1,
+				0.18,
+				0.061,
+				0.55,
+			).rotation.y = side * 0.09;
+		}
+		for (const t of [0.12, 0.87]) {
+			const z = t * 6.67 - 3.34;
+			box(scene, teak, 0, crest(t) - 0.05, z, breadth(t) * 1.76, 0.11, 0.24);
+			cyl(scene, metal, 0, crest(t) + 0.05, z, 0.053, 0.17);
+			box(scene, metal, 0, crest(t) + 0.15, z, 0.34, 0.044, 0.058);
+		}
+	}
+	fittings();
 	if (kind === "leut")
 		box(scene, teak, 0, 0.91, -3.36, 0.196, 0.146, 1.58).rotation.x = 0.15;
 	if (kind === "pasara")
 		box(scene, 0x306782, 0, 0.85, -0.71, 1.39, 0.62, 0.067).rotation.x = 0.29;
 	if (transom) box(scene, teak, 0, 0.35, 3.32, breadth(1) * 2, 0.69, 0.067);
-	return { distance: 10.4, pitch: 26, yaw: 111, center: [0, 0.34, 0] };
+	return {
+		distance: kind === "leut" ? 12.6 : 10.85,
+		pitch: 26,
+		yaw: 111,
+		center: [0, 0.34, 0],
+	};
 }
 const teak = 0x9b5b39;
 function beaconIsland(scene: T.Scene, x: number, z: number, church = false) {
@@ -314,6 +351,7 @@ export function shore(world: IWorld): IView {
 		model: { id, kind },
 	} = world;
 	if (id === "manoeuvre-signals") {
+		channelBanks(scene);
 		const front = boat(world, "large", 0.54);
 		front.position.z = -2;
 		const own = boat(world, undefined, 0.49);
@@ -326,11 +364,12 @@ export function shore(world: IWorld): IView {
 				[
 					[0, 0.17, 3],
 					[x, 0.17, 1],
-					[x, 0.17, -4],
+					[x, 0.17, -3.72],
+					[0, 0.17, -5.24],
 				],
 				0.047,
 			);
-			arrow(scene, flat(gold), [x, 0.17, -3], [x, 0.17, -4.18], 0.099);
+			arrow(scene, flat(gold), [x, 0.17, -2.43], [x, 0.17, -3.45], 0.099);
 		} else
 			for (const s of [-1, 1])
 				rod(
@@ -340,7 +379,7 @@ export function shore(world: IWorld): IView {
 					[0.47 * s, 0.2, 1.16],
 					0.074,
 				);
-		return { distance: 16, yaw: 0, pitch: 64 };
+		return { distance: 17.4, yaw: 0, pitch: 72, fixed: true };
 	}
 	if (id === "fuelling-order") {
 		dock(scene, 0, -1.7, 9);
@@ -360,7 +399,7 @@ export function shore(world: IWorld): IView {
 			],
 			0.054,
 		);
-		return { distance: 9.84, yaw: -20, pitch: 29, center: [0, 1, -0.38] };
+		return fuelStation(scene);
 	}
 	const area = id === "navigation-areas-map";
 	const craft = boat(world, undefined, 0.47);
@@ -368,6 +407,7 @@ export function shore(world: IWorld): IView {
 	function shoreline() {
 		box(scene, 0x788655, 0, -0.17, -10.65, 33, 1.04, 12);
 		headland(scene, 0, -4.89, 22);
+		for (const x of [-10, 0, 10]) hillside(scene, x, -8.32);
 		waterfront(scene, 0, -6.22, 0.35, 17, 1.29);
 	}
 	distanceLines(world);
@@ -375,22 +415,28 @@ export function shore(world: IWorld): IView {
 	else shoreline();
 	return {
 		distance: area ? 18.18 : 18.5,
-		pitch: area ? 60 : 53,
+		pitch: area ? 60 : 71,
 		yaw: 0,
-		center: [0, 0.6, area ? -1.98 : -1.62],
+		center: [0, 0.6, area ? -1.98 : -1.36],
 		fixed: true,
-		draw({ value = 0 }) {
+		draw({ value = 0, lift = 0 }) {
 			if (area && value === 0) {
 				craft.position.set(3.8, 0, -2.91);
 				return;
 			}
+			if (!area) craft.scale.setScalar(0.32 + lift * 0.009);
 			craft.position.x = 0;
-			craft.position.z = -3.3 + 6.84 * min(1, value);
+			craft.position.z = area
+				? -3.3 + 6.84 * min(1, value)
+				: coastZ(value * 400);
 		},
 	};
 }
 const cream = 0xfff1d0;
 
+function coastZ(metres: number) {
+	return -4.32 + metres * 0.022;
+}
 function distanceLines(world: IWorld) {
 	const {
 		scene,
@@ -400,15 +446,19 @@ function distanceLines(world: IWorld) {
 	if (area) highlightAreas(world);
 	const { units, width, height, last, rotation } = area
 		? { units: " NM", width: 3.12, height: 1.08, last: 3, rotation: -PI / 3 }
-		: { units: " m", width: 2.54, height: 0.78, last: 6, rotation: -PI / 2 };
+		: { units: " m", width: 2.64, height: 1.02, last: 6, rotation: -PI / 2 };
 	for (const d of world.model.limits ?? []) {
-		const z = -3.3 + 6.84 * (area ? Math.sqrt(d / 25) : d / 400);
+		const z = area ? -3.3 + 6.84 * Math.sqrt(d / 25) : coastZ(d);
+		if (!area) {
+			const x = 2.29 + d / 110;
+			arrow(scene, flat(gold), [x, 0.16, coastZ(0)], [x, 0.16, z], 0.05);
+		}
 		for (let j = -4; j <= last; j++)
 			rod(scene, flat(0xacf1ed), [j, 0.092, z], [j + 0.56, 0.092, z], 0.021);
 		const face = display(
 			scene,
 			d + units,
-			area ? areaLabelX(d) : -5.64,
+			area ? areaLabelX(d) : -4.91,
 			0.36,
 			z,
 			width,
@@ -483,4 +533,36 @@ function highlightAreas(world: IWorld) {
 			);
 		inner = outer;
 	}
+}
+
+function fuelStation(scene: T.Scene): IView {
+	box(scene, 0x897e68, 0, 0.03, -8.25, 44, 0.9, 12);
+	for (const x of [-10, 0, 10]) hillside(scene, x, -8.74);
+	headland(scene, -9.6, -2.46, 9.3);
+	headland(scene, 9.6, -2.46, 9.3);
+	waterfront(scene, 0, -6.45, 0.48, 18, 1.36);
+	for (const x of [-3.6, 3.6]) {
+		cyl(scene, ink, x, 0.74, -1.69, 0.122, 0.46);
+		cyl(scene, gold, x, 1, -1.69, 0.151, 0.079);
+	}
+	for (const x of [-1.76, -0.76])
+		box(scene, 0x8c2826, x, 1.4, -1.28, 0.045, 1.45, 0.03);
+	box(scene, metal, -1.26, 0.63, -1.7, 1.33, 0.16, 0.98);
+	box(scene, 0x9fe5d6, -1.26, 2, -1.2, 0.67, 0.26, 0.02);
+	for (let i = 0; i < 5; i++)
+		box(scene, ink, -1.51 + i * 0.12, 2, -1.18, 0.045, 0.147, 0.031);
+	const segments = arr(10, (i) =>
+		box(scene, flat(0x63ffe4), -1.71 + i * 0.1, 1.75, -1.27, 0.079, 0.13, 0.06),
+	);
+	return {
+		distance: 11.2,
+		yaw: -14,
+		pitch: 32,
+		center: [0, 1, -0.38],
+		draw({ value = 0 }) {
+			segments.forEach((lamp, i) => {
+				lamp.visible = i < value;
+			});
+		},
+	};
 }

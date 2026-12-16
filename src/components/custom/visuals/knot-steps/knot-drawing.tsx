@@ -10,8 +10,8 @@ interface IKnotDrawingProps {
 }
 
 interface IPiece {
-	a: { x: number; z: number };
-	b: { x: number; z: number };
+	a: { y: number; x: number; z: number };
+	b: { y: number; x: number; z: number };
 	i: number;
 	j: number;
 	y: number;
@@ -22,30 +22,41 @@ function drawPiece(
 	width: number,
 	tip: number,
 ) {
-	c.beginPath();
-	const x = b.x - a.x,
-		z = b.z - a.z;
-	c.moveTo(a.x - x * 0.42, a.z - z * 0.42);
-	c.lineTo(b.x + x * 0.42, b.z + z * 0.42);
-
-	c.lineWidth = width;
-	const rim = i ? "#19739a" : "#9d551e";
-	const marker = i ? "#008fe2" : "#ff6817";
-	c.strokeStyle = tip < 10 ? (tip === 8 ? "#fff" : marker) : rim;
-	c.stroke();
-	c.lineWidth = width * 0.69;
-	c.strokeStyle = tip < 10 ? "#ffffff2e" : i ? "#59c8ed" : "#ffda94";
-	c.stroke();
-	if (tip >= 10 && j % 4 === 0) {
-		const dx = (b.x - a.x) * width * 7,
-			dz = (b.z - a.z) * width * 7;
+	const dx = b.x - a.x,
+		dz = b.z - a.z,
+		h = Math.hypot(dx, dz),
+		r = width / 2;
+	c.save();
+	c.translate(a.x, a.z);
+	c.rotate(Math.atan2(dz, dx));
+	const gradient = c.createLinearGradient(0, -r, 0, r);
+	const colors = palette(i, tip);
+	colors.forEach((color, k) => {
+		gradient.addColorStop(k / 2, color);
+	});
+	c.fillStyle = "#041d29";
+	c.fillRect(-h * 0.42, -r - 0.036, h * 1.84, width + 0.092);
+	c.fillStyle = gradient;
+	c.fillRect(-h * 0.42, -r, h * 1.84, width);
+	if (j % 4 === 0 && tip > 10) {
 		c.beginPath();
-		c.moveTo(a.x - dz - dx * 0.4, a.z + dx - dz * 0.4);
-		c.lineTo(a.x + dz + dx * 0.4, a.z - dx + dz * 0.4);
-		c.lineWidth = 0.039;
-		c.strokeStyle = "#48240850";
+		c.moveTo(-0.067, -r);
+		c.lineTo(0.079, r);
+		c.strokeStyle = "#04142156";
+		c.lineWidth = 0.024;
 		c.stroke();
 	}
+	c.restore();
+}
+function palette(i: number, tip: number) {
+	if (tip === 9 || tip === 10) return ["#b0c7d7", "#ffffff", "#b0c7d7"];
+	if (tip < 9)
+		return i
+			? ["#0c609e", "#1ccffe", "#0088c5"]
+			: ["#bf3411", "#ff9045", "#df4213"];
+	return i
+		? ["#155575", "#81e1ff", "#238bbb"]
+		: ["#935019", "#ffe4a3", "#c77c31"];
 }
 function hardware(c: CanvasRenderingContext2D, knot: KnotId) {
 	c.beginPath();
@@ -60,7 +71,12 @@ function hardware(c: CanvasRenderingContext2D, knot: KnotId) {
 		c.arc(0, -2.61, 1.63, 0, Math.PI * 2);
 		c.lineWidth = 0.49;
 	} else return;
-	c.strokeStyle = "#7596a9dc";
+	const steel = c.createLinearGradient(0, -0.84, 0, 0.84);
+	steel.addColorStop(0, "#456171");
+	steel.addColorStop(0.33, "#cbdfeb");
+	steel.addColorStop(0.78, "#688894");
+	steel.addColorStop(1, "#314856");
+	c.strokeStyle = paths[knot].rail ? steel : "#94aebd";
 	c.stroke();
 	c.lineWidth = 0.08;
 	c.strokeStyle = "#d1eaf2";
@@ -70,11 +86,18 @@ function drawing(knot: KnotId) {
 	const def = paths[knot];
 	const strands = [def.base, ...(def.second ? [def.second] : [])].map(
 		(start, i) => {
-			const { path, total, progress } = strandPath(knot, i, start);
+			const { path, total, progress, tighten } = strandPath(knot, i, start);
 			const points = path.getSpacedPoints(Math.ceil(total * 22));
 			return {
 				points,
 				progress,
+				update(value: number) {
+					if (!tighten(value)) return false;
+					points.forEach((point, i) => {
+						path.getPointAt(i / (points.length - 1), point);
+					});
+					return true;
+				},
 				width: knot === "zastavni" ? (i ? 0.436 : 0.292) : 0.348,
 			};
 		},
@@ -88,20 +111,23 @@ function drawing(knot: KnotId) {
 			}),
 		)
 		.sort((a, b) => a.y - b.y);
-	return function paint(c: CanvasRenderingContext2D, value: number) {
-		c.setTransform(90, 0, 0, 90, 540, 495);
-		c.fillStyle = "#0d293a";
-		c.fillRect(-6, -5.5, 12, 11);
-		c.lineWidth = 0.012;
-		c.strokeStyle = "#265061";
-		c.beginPath();
-		for (let i = -6; i <= 6; i++) {
-			c.moveTo(i, -6);
-			c.lineTo(i, 6);
-			c.moveTo(-6, i);
-			c.lineTo(6, i);
+	function reshape(value: number) {
+		let changed = false;
+		for (const strand of strands) if (strand.update(value)) changed = true;
+		if (changed) {
+			for (const piece of pieces) piece.y = (piece.a.y + piece.b.y) / 2;
+			pieces.sort((a, b) => a.y - b.y);
 		}
-		c.stroke();
+	}
+	return function paint(c: CanvasRenderingContext2D, value: number) {
+		reshape(value);
+		const scale = knot === "osmica" ? 104 : 95;
+		c.setTransform(scale, 0, 0, scale, 540, 495);
+		const bg = c.createRadialGradient(0, 0, 0, 0, 0, 7);
+		bg.addColorStop(0, "#1b4754");
+		bg.addColorStop(1, "#041b28");
+		c.fillStyle = bg;
+		c.fillRect(-6, -6, 12, 12);
 		const ends = strands.map(({ progress, points }, i) => {
 			const { amount, hi } = progress(value);
 			const end = Math.round(amount * (points.length - 1));
@@ -140,7 +166,7 @@ export default function KnotDrawing({ knot, value, label }: IKnotDrawingProps) {
 	const paint = useMemo(() => drawing(knot), [knot]);
 	useEffect(() => {
 		const c = ref.current?.getContext("2d");
-		if (c) paint(c, value ?? paths[knot].moves.length);
+		if (c) paint(c, value ?? paths[knot].moves.length + 1);
 	}, [paint, value, knot]);
 	return (
 		<canvas

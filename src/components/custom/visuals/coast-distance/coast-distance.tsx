@@ -57,7 +57,7 @@ export default function CoastDistance({
 				onChange={setValue}
 			/>
 
-			<div className="grid gap-4 md:grid-cols-2 md:items-start">
+			<div className="grid gap-4">
 				<CoastScene
 					length={value}
 					minDistance={distance}

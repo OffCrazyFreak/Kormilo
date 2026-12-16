@@ -13,6 +13,7 @@ interface ITyingViewProps {
 	knot: KnotId;
 }
 const MOVE_MS = 3350;
+const TIGHTEN_MS = 1850;
 const REST_MS = 2000;
 export default function TyingView({ knot }: ITyingViewProps) {
 	const t = useTranslations("visuals.knot-steps");
@@ -24,7 +25,8 @@ export default function TyingView({ knot }: ITyingViewProps) {
 	const host = useRef<HTMLDivElement>(null);
 	const visible = useInView(host);
 	const count = paths[knot].moves.length;
-	const duration = count * MOVE_MS;
+	const tying = count * MOVE_MS;
+	const duration = tying + TIGHTEN_MS;
 	useAnimationFrame((_, dt) => {
 		if (!playing || !visible) return;
 		setElapsed(
@@ -33,11 +35,18 @@ export default function TyingView({ knot }: ITyingViewProps) {
 				(duration + REST_MS),
 		);
 	});
-	const value = Math.min(count, elapsed / MOVE_MS);
+	const value =
+		elapsed < tying
+			? elapsed / MOVE_MS
+			: count + Math.min(1, (elapsed - tying) / TIGHTEN_MS);
+	const fraction = Math.min(1, elapsed / duration);
 	const instructions = useMessages().visuals["knot-steps"].tying[
 		knot
 	] as Record<string, string>;
-	const caption = instructions[`part${Math.floor(value)}`];
+	const caption =
+		elapsed >= tying && elapsed < duration
+			? t("tighten")
+			: instructions[`part${Math.min(count, Math.floor(value))}`];
 	return (
 		<div ref={host} className="space-y-3">
 			<Stage
@@ -62,10 +71,10 @@ export default function TyingView({ knot }: ITyingViewProps) {
 			</p>
 			<LabelledSlider
 				label={t("progress")}
-				value={Math.round((value * 100) / count)}
+				value={Math.round(fraction * 100)}
 				min={0}
 				max={100}
-				display={format.number(value / count, { style: "percent" })}
+				display={format.number(fraction, { style: "percent" })}
 				onChange={(v) => {
 					setPlaying(false);
 					setElapsed((duration * v) / 100);

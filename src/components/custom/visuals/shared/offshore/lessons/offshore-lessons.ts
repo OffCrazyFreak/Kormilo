@@ -31,6 +31,19 @@ const lessons = new Set<VisualId>([
 	"harbour-entry",
 	"first-aid-flow",
 	"pan-pan-scenarios",
+	"battery-wiring",
+	"boat-types",
+	"chart-dividers",
+	"chart-reading",
+	"chart-scale",
+	"coast-distance",
+	"fire-wind",
+	"fuelling-order",
+	"manoeuvre-signals",
+	"mooring-lines",
+	"overtaking-zone",
+	"pressure-systems",
+	"vhf-channels",
 ]);
 
 export function isOffshoreLesson(id: VisualId) {

@@ -33,7 +33,10 @@ export function fire(world: IWorld): IView {
 		model: { kind },
 	} = world;
 	const jet = kind === "jet";
+	const plume = group(scene);
+	const view = jet ? undefined : crew(world);
 	if (jet) {
+		extinguisherDetails(scene);
 		box(scene, 0x51707d, 0, -0.184, 0, 9, 0.36, 3.62);
 		cyl(scene, red, -2.41, 1, 0, 0.516, 2);
 		ball(scene, red, -2.41, 1.98, 0, 0.52, 0.52);
@@ -51,22 +54,21 @@ export function fire(world: IWorld): IView {
 		);
 		rod(scene, ink, [-1.21, 1.58, 0.1], [-0.88, 1.66, 0.1], 0.099, 0.19);
 	} else {
-		const craft = boat(world);
-		crew(world);
-		craft.rotation.y = -(world.model.weight ?? 0) * D;
-		arrow(scene, flat(white), [-3, 0.26, -2], [-3, 0.26, 2], 0.109);
-	}
-	const at = jet
-		? V(1.48, 0, 0)
-		: V(0, 1.16, 2.32).applyAxisAngle(
-				V(0, 1, 0),
-				-(world.model.weight ?? 0) * D,
+		for (const side of [-1, 1])
+			arrow(
+				scene,
+				flat(white),
+				[4 * side, 0.26, -3],
+				[4 * side, 0.26, 1],
+				0.106,
 			);
+	}
+	const at = jet ? V(1.48, 0, 0) : V(0, 1.16, 0);
 	function flamesAndSmoke() {
 		for (let i = 0; i < 13; i++) {
 			const h = rnd(i) * 1.62 + 0.49;
 			cyl(
-				scene,
+				plume,
 				flat(i % 3 ? 0xff532a : gold),
 				at.x + 0.83 * (rnd(i + 44) - 0.5),
 				at.y + h / 2,
@@ -79,7 +81,7 @@ export function fire(world: IWorld): IView {
 		if (jet)
 			for (let i = 0; i < 8; i++)
 				rod(
-					scene,
+					plume,
 					flat(white, 0.65),
 					[-0.88, 1.68, 0.1],
 					[
@@ -92,7 +94,7 @@ export function fire(world: IWorld): IView {
 		else
 			for (let i = 0; i < 10; i++)
 				ball(
-					scene,
+					plume,
 					flat(0x343342, 0.43),
 					at.x + 0.55 * (rnd(i) - 0.5),
 					at.y + 1 + i * 0.11,
@@ -102,11 +104,19 @@ export function fire(world: IWorld): IView {
 	}
 	flamesAndSmoke();
 	return {
-		distance: jet ? 10 : 17,
-		pitch: jet ? 14 : 67,
+		distance: jet ? 12.5 : 18.5,
+
+		pitch: jet ? 14 : 83,
 		yaw: 0,
 		center: [0, jet ? 1.14 : 0.57, 0],
 		fixed: !jet,
+		draw({ value = 0 }) {
+			if (!view) return;
+			view(value);
+			plume.position
+				.set(0, 0, FIRE_LOCAL.y * 0.048)
+				.applyAxisAngle(V(0, 1, 0), -value * D);
+		},
 	};
 }
 function compressionHands(scene: IWorld["scene"]) {
@@ -218,17 +228,42 @@ export function aid(world: IWorld): IView {
 	};
 }
 
-function crew({ scene, model: { weight = 0 } }: IWorld) {
-	const flame = placeOnBoat(FIRE_LOCAL, weight);
-	const deck = group(scene);
-	deck.rotation.y = -weight * D;
-	for (const local of PEOPLE_LOCAL) {
-		const exposed = isInSmoke(flame, placeOnBoat(local, weight));
+function crew(world: IWorld) {
+	const craft = boat(world);
+	const deck = group(world.scene);
+	const markers = PEOPLE_LOCAL.map((local) => {
 		const x = local.x * 0.048,
 			z = local.y * 0.048;
-		const y = local.y === -16 ? 2.54 : 1.04;
+		const y = local.y === -16 && !world.small ? 2.54 : 1.04;
 		ball(deck, 0xff8826, x, y + 0.31, z, 0.225, 1.45);
 		ball(deck, 0xffce97, x, y + 0.63, z, 0.164);
-		if (exposed) ring(deck, flat(red), x, y + 0.77, z, 0.414, 0.056);
-	}
+		for (const side of [-1, 1])
+			rod(
+				deck,
+				0x18334b,
+				[x + side * 0.17, y + 0.39, z],
+				[x + side * 0.23, y + 0.18, z - 0.06],
+				0.067,
+			);
+		return {
+			local,
+			marker: ring(deck, flat(red), x, y + 0.77, z, 0.414, 0.056),
+		};
+	});
+	return function orient(heading: number) {
+		const flame = placeOnBoat(FIRE_LOCAL, heading);
+		deck.rotation.y = craft.rotation.y = -heading * D;
+		for (const { marker, local } of markers)
+			marker.visible = isInSmoke(flame, placeOnBoat(local, heading));
+	};
+}
+function extinguisherDetails(scene: IWorld["scene"]) {
+	for (const y of [0.086, 1.84]) ring(scene, ink, -2.41, y, 0, 0.51, 0.034);
+	cyl(scene, white, -2.41, 1.15, 0, 0.521, 0.78);
+	for (const y of [0.91, 1.03, 1.15, 1.27])
+		box(scene, ink, -2.41, y, 0.523, 0.41, 0.031, 0.016);
+	cyl(scene, metal, -2.41, 2.27, 0.216, 0.145, 0.09).rotation.x = Math.PI / 2;
+	cyl(scene, white, -2.41, 2.27, 0.27, 0.112, 0.026).rotation.x = Math.PI / 2;
+	rod(scene, red, [-2.41, 2.27, 0.289], [-2.36, 2.34, 0.289], 0.012);
+	box(scene, ink, -2.62, 2.61, 0, 0.64, 0.057, 0.137).rotation.z = -0.22;
 }

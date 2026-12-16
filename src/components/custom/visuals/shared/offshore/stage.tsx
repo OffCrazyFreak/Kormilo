@@ -1,12 +1,10 @@
 import { type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import useProgress from "@/lib/progress/use-progress";
-import { useAutoplay } from "../use-autoplay";
 import { isOffshoreLesson } from "./lessons/offshore-lessons";
 import SceneSurface from "./lessons/scene-surface";
 import { QuestionContext } from "./question";
 import type { IFrame, IModel } from "./spec";
-import ViewControls from "./view-controls";
 
 interface IStageProps {
 	model: IModel;
@@ -15,8 +13,6 @@ interface IStageProps {
 	children?: ReactNode;
 	unavailable?: string;
 	caption?: string;
-	diagramFirst?: boolean;
-	animate?: boolean;
 	moving?: boolean;
 	disabled?: boolean;
 	onDiagram?: (flat: boolean) => void;
@@ -26,8 +22,6 @@ export default function Stage({
 	frame = {},
 	label,
 	children,
-	diagramFirst,
-	animate = false,
 	moving = false,
 	disabled,
 	onDiagram,
@@ -37,46 +31,24 @@ export default function Stage({
 	const [reset, setReset] = useState(0);
 	const offshore = isOffshoreLesson(model.id);
 
-	const { diagram, setDiagram, running, setRunning, host, fallback } = useStage(
-		{
-			model,
-			frame,
-			animate,
-			moving,
-			disabled,
-			onDiagram,
-			diagramFirst,
-		},
+	const { host, fallback } = useStage(
+		{ model, frame, moving, disabled, onDiagram },
 		reset,
 	);
-
 	const title = useTranslations("visualGallery.titles");
 	if (fallback) return children ?? unavailable;
 
 	return (
 		<div className="min-w-0 space-y-2">
-			{children && !offshore && (
-				<ViewControls
-					diagram={diagram}
-					setDiagram={setDiagram}
-					animate={animate}
-					running={running}
-					setRunning={setRunning}
-				/>
-			)}
-			{diagram ? (
-				children
-			) : (
-				<SceneSurface
-					host={host}
-					id={model.id}
-					diagram={children}
-					label={label ?? title(model.id)}
-					offshore={offshore}
-					caption={caption}
-					onReset={() => setReset((n) => n + 1)}
-				/>
-			)}
+			<SceneSurface
+				host={host}
+				id={model.id}
+				diagram={children}
+				label={label ?? title(model.id)}
+				offshore={offshore}
+				caption={caption}
+				onReset={() => setReset((n) => n + 1)}
+			/>
 		</div>
 	);
 }
@@ -126,39 +98,26 @@ function observeScene(
 }
 
 function useStage(
-	{
-		model,
-		frame = {},
-		animate = false,
-		moving = false,
-		disabled,
-		onDiagram,
-		diagramFirst,
-	}: IStageProps,
+	{ model, frame = {}, moving = false, disabled, onDiagram }: IStageProps,
 	reset: number,
 ) {
 	const question = useContext(QuestionContext);
 	const { level } = useProgress();
 
-	const [diagram, setDiagram] = useState(
-		Boolean(diagramFirst && !isOffshoreLesson(model.id)),
-	);
 	const [failed, setFailed] = useState(false);
 	const host = useRef<HTMLDivElement>(null);
 	const key = JSON.stringify(model);
 	const latest = useRef({ key, frame, moving, reset });
-	const [running, setRunning] = useAutoplay(true);
-	const playing = moving || (animate && running);
 	const fallback = [question, disabled, failed].some(Boolean);
 	useEffect(() => {
-		onDiagram?.(fallback || diagram);
-	}, [onDiagram, diagram, fallback]);
+		onDiagram?.(fallback);
+	}, [onDiagram, fallback]);
 	useEffect(() => {
-		latest.current = { key, frame, moving: playing, reset };
-	}, [key, frame, playing, reset]);
+		latest.current = { key, frame, moving, reset };
+	}, [key, frame, moving, reset]);
 	useEffect(() => {
 		const node = host.current;
-		if (!node || diagram || fallback) return;
+		if (!node || fallback) return;
 		return observeScene(
 			node,
 			model.id,
@@ -166,6 +125,6 @@ function useStage(
 			() => latest.current,
 			() => setFailed(true),
 		);
-	}, [level, fallback, diagram, model.id]);
-	return { diagram, setDiagram, running, setRunning, host, fallback };
+	}, [level, fallback, model.id]);
+	return { host, fallback };
 }

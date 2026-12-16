@@ -8,6 +8,7 @@ import {
 	SceneLabel,
 } from "@/components/custom/visuals/mooring-lines/scene-parts";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import SurveyWater from "../shared/sea/survey-water";
 
 interface IFourMooringSceneProps {
 	end: "buoy" | "anchor";
@@ -56,6 +57,7 @@ export default function FourMooringScene({
 	return (
 		<g>
 			<rect y={QUAY_EDGE} width="340" height="260" fill={PALETTE.sea} />
+			<SurveyWater top={QUAY_EDGE} width={340} height={260} />
 			<Quay edge={QUAY_EDGE} />
 
 			<Hull x={74} y={130} heading={180} faded />
