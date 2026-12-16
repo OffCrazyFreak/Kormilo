@@ -62,3 +62,54 @@ body:has(header[data-riva]) [data-back-to-top]:hover {
 [data-riva-menu] button .truncate.text-xs {
 	color: #fff7e2c9;
 }
+
+.riva-dropdown {
+	--foreground: #fff7e2;
+	--popover-foreground: #fff7e2;
+	--muted-foreground: #ffefd5;
+	--muted: #071e2e;
+	--accent: #ffcf8029;
+	--accent-foreground: #fff7e2;
+	--border: #fff7e232;
+	background: linear-gradient(145deg, #193c49, #082537);
+	border-radius: 19px;
+	box-shadow: 0 6px 20px #02182630;
+	& [role="menuitem"] {
+		color: #fff7e2;
+		border-radius: 10px;
+	}
+	& [data-slot="dropdown-menu-item"]:focus-visible {
+		outline: 2px solid #ffd390;
+		outline-offset: -2px;
+	}
+	& [hreflang] {
+		font:
+			italic 17px Georgia,
+			serif;
+	}
+	& [aria-current="true"] {
+		background: #ffcf801a;
+		color: #ffd390;
+	}
+	& [data-slot="dropdown-menu-label"] > :first-child {
+		color: #ffd390;
+		font:
+			italic 20px Georgia,
+			serif;
+	}
+	& [aria-checked="true"] {
+		background: #ffd390;
+		color: #082638;
+	}
+	& svg {
+		color: #ffd390;
+	}
+	& [aria-checked="true"] svg {
+		color: inherit;
+	}
+}
+
+body:has(.riva-dropdown[data-state="open"])
+	[data-sonner-toaster][data-x-position="right"][data-y-position="top"] {
+	visibility: hidden;
+}

@@ -11,17 +11,19 @@ export default function HeroSection() {
 	const nav = useTranslations("layout.header.nav");
 	return (
 		<section id="hero">
-			<h1>
+			<span className="riva-wordmark">
 				<Wordmark className="text-inherit!" />
-			</h1>
+			</span>
 			<div>
-				<small>{t("hero.eyebrow")}</small>
-				<h2>
-					{t.rich("hero.title", {
-						br: () => <br />,
-						accent: (chunks) => <em>{chunks}</em>,
-					})}
-				</h2>
+				<h1>
+					<small>{t("hero.eyebrow")}</small>
+					<span className="riva-slogan">
+						{t.rich("hero.title", {
+							br: () => <br />,
+							accent: (chunks) => <em>{chunks}</em>,
+						})}
+					</span>
+				</h1>
 			</div>
 			<div className="cta">
 				<LandingCtas />

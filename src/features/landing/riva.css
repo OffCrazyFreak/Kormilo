@@ -41,7 +41,7 @@
 		padding: 6vw var(--pad);
 		scroll-margin-top: 70px;
 	}
-	& h1 {
+	& .riva-wordmark {
 		position: absolute;
 		inset: 31% 0 auto;
 		transform: translateY(-50%);
@@ -51,10 +51,11 @@
 			serif;
 		text-shadow: 0 2px 6px #001c32;
 	}
-	&[data-live] h1 {
+	&[data-live] .riva-wordmark {
 		opacity: 0;
 		text-shadow: none;
 	}
+	& .riva-slogan,
 	& h2,
 	& h3 {
 		font:
@@ -92,7 +93,8 @@
 		padding: 0 5% calc(var(--h) * 0.05);
 		gap: 24px;
 	}
-	& #hero h2 {
+	& .riva-slogan {
+		display: block;
 		font-size: clamp(38px, 4.7vw, 100px);
 	}
 	& .cta {
@@ -298,7 +300,7 @@
 		margin: 15px 0 22px;
 	}
 	@media (max-width: 767px) {
-		& h1 {
+		& .riva-wordmark {
 			top: 28%;
 		}
 		& .seascape {
@@ -316,7 +318,7 @@
 			gap: 14px;
 			padding-bottom: 105px;
 		}
-		& #hero h2 {
+		& .riva-slogan {
 			font-size: clamp(28px, 5vw, 36px);
 		}
 		& small {
@@ -403,7 +405,7 @@
 }
 
 .riva #hero {
-	& h1 svg {
+	& .riva-wordmark svg {
 		color: inherit;
 		width: 0.665em;
 		height: 0.665em;
@@ -494,5 +496,71 @@
 			gap: 6px;
 			min-height: 44px;
 		}
+	}
+}
+
+.force-light
+	[data-sonner-toaster][data-y-position="top"][data-x-position="right"] {
+	@media (min-width: 768px) {
+		margin-top: 18px;
+	}
+	@layer components {
+		& [data-cancel],
+		& [data-close-button] {
+			/* biome-ignore lint/complexity/noImportantStyles: The shared Toaster fixes both backgrounds with important utilities. */
+			background: transparent !important;
+		}
+	}
+
+	& [data-sonner-toast] {
+		--normal-bg: #092437;
+		--normal-text: #fff9ed;
+		--normal-border: transparent;
+		background: linear-gradient(145deg, #183d47, #092437);
+		border-radius: 19px;
+		padding: 16px;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 12px;
+	}
+	& [data-icon] {
+		margin: 0;
+		width: 22px;
+		height: 22px;
+		color: #ffd390;
+	}
+	& [data-content] {
+		flex: 1 1 calc(100% - 34px);
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+	& [data-title] {
+		font:
+			italic 17px / 1.35 Georgia,
+			serif;
+	}
+	& [data-button],
+	& [data-close-button] {
+		margin: 0;
+		height: auto;
+		min-height: 44px;
+		max-width: 100%;
+		padding: 8px 12px;
+		border-radius: 999px;
+		font-size: 14px;
+		overflow-wrap: anywhere;
+	}
+	& [data-close-button] {
+		position: static;
+		transform: none;
+		width: 44px;
+		order: 1;
+	}
+	& [data-action] {
+		order: 2;
+		background: #ffd390;
+		color: #082638;
+		font-weight: 700;
+		padding-inline: 18px;
 	}
 }

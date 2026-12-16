@@ -12,7 +12,10 @@ export default function LanguageMenuContent() {
 			side="bottom"
 			align="end"
 			// The menu is drawn outside the landing's light wrapper, so it needs the class itself.
-			className={cn("min-w-44 rounded-2xl p-1.5", isLanding && "force-light")}
+			className={cn(
+				"min-w-44 rounded-2xl p-1.5",
+				isLanding && "force-light riva-dropdown",
+			)}
 		>
 			<LanguageMenuItems />
 		</DropdownMenuContent>
