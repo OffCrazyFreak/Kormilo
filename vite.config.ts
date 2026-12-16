@@ -303,6 +303,7 @@ function buildServiceWorker(): Plugin {
 
 const config = defineConfig({
 	resolve: { tsconfigPaths: true },
+	ssr: { external: ["@sentry/server-runtime-injection"] },
 	build: {
 		rolldownOptions: {
 			output: {

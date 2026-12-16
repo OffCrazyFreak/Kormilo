@@ -1,3 +1,6 @@
+# The server loads Sentry’s Node hook at runtime from the app root.
+publicHoistPattern:
+  - '@sentry/server-runtime-injection'
 onlyBuiltDependencies:
   - esbuild
   - lightningcss
