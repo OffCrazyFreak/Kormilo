@@ -97,4 +97,5 @@ export function profile(
 		c.stroke();
 	}
 	c.restore();
+	return { x: x - 116 * k, y: y + 39 * k, size: Math.min(1.35, k) };
 }

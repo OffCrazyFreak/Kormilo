@@ -308,9 +308,12 @@
 		margin: 0 auto 26px;
 	}
 	& #end {
-		min-height: var(--h);
+		min-height: calc(var(--h) + var(--foot, 0px));
 		text-align: center;
-		padding-top: calc(var(--h) * 0.055);
+		padding-top: max(90px, 10svh);
+		& > div {
+			align-items: center;
+		}
 	}
 	& #end h2 {
 		scroll-margin-top: 70px;

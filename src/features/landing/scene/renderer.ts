@@ -1,6 +1,7 @@
 import * as T from "three";
 import { ocean } from "@/components/custom/visuals/shared/offshore/ocean";
 import { rnd } from "@/components/custom/visuals/shared/offshore/parts";
+import { companion } from "./companion";
 import { chartRoute, positionCamera } from "./journey";
 import { scenery } from "./scenery";
 import { titleLayer } from "./title-layer";
@@ -101,6 +102,7 @@ export function mount(sea: HTMLCanvasElement, context: WebGL2RenderingContext) {
 		const illuminate = daylight(scene);
 		const { world, signal } = scenery(scene, u);
 		const sail = vessel(scene);
+		const swim = companion(scene);
 		const move = chartRoute(world);
 		const paint = titleLayer(layer, renderer, scene, camera);
 		let width = 0,
@@ -109,7 +111,7 @@ export function mount(sea: HTMLCanvasElement, context: WebGL2RenderingContext) {
 		function draw(progress: number, time: number, heroOffset: number) {
 			const w = sea.clientWidth,
 				h = sea.clientHeight;
-			if (w * h === 0) return;
+			if (w * h === 0) return false;
 			if (w !== width || h !== height) {
 				width = w;
 				height = h;
@@ -143,9 +145,17 @@ export function mount(sea: HTMLCanvasElement, context: WebGL2RenderingContext) {
 			illuminate(night);
 			sail(progress, time, yaw, amplitude, speed, night);
 			positionCamera(camera, progress, w, h);
+			swim(camera, progress, time, amplitude, w < 768);
 			paint(w, h, heroOffset);
+			return true;
 		}
-		return { draw, dispose };
+		return {
+			draw,
+			dispose,
+			releaseContext() {
+				if (!context.isContextLost()) renderer.forceContextLoss();
+			},
+		};
 	} catch (error) {
 		dispose();
 		throw error;

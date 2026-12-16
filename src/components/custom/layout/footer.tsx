@@ -8,18 +8,29 @@ import {
 	LinkedinIcon,
 	type LinkedinIconHandle,
 } from "@/components/ui/linkedin-icon";
+import useIsLanding from "./use-is-landing";
+import Wordmark from "./wordmark";
 
 export default function Footer() {
+	const landing = useIsLanding();
 	const year = new Date().getFullYear();
 	const linkedinRef = useRef<LinkedinIconHandle>(null);
 	const githubRef = useRef<GithubIconHandle>(null);
 	const t = useTranslations("layout.footer");
 
 	return (
-		<footer className="relative overflow-hidden border-t border-border bg-background px-4 pt-1.5 pb-5 sm:pb-1.5">
-			<FooterWaves />
-			<FloatingDuck />
+		<footer
+			data-riva={landing || undefined}
+			className="relative overflow-hidden border-t border-border bg-background px-4 pt-1.5 pb-5 sm:pb-1.5"
+		>
+			{!landing && (
+				<>
+					<FooterWaves />
+					<FloatingDuck />
+				</>
+			)}
 			<div className="page-wrap relative z-10 flex flex-wrap items-center justify-between gap-x-4 text-xs text-muted-foreground">
+				{landing && <Wordmark />}
 				<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
 					<p>Kormilo © Jakov Jakovac {year}</p>
 					<nav aria-label={t("siteNav")} className="flex gap-3">

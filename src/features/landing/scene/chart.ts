@@ -124,4 +124,5 @@ export function chart(
 	);
 	launch(c);
 	c.restore();
+	return { x: x - 44 * k, y: y + 72 * k, size: k * 0.59 };
 }

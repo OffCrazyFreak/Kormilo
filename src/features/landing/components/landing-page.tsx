@@ -14,6 +14,7 @@ import ReadinessSection from "@/features/landing/components/sections/readiness-s
 import { startVoyage } from "../scene/voyage";
 import "../riva.css";
 import "../landing-header.css";
+import "../landing-footer.css";
 
 export default function LandingPage() {
 	const page = useRef<HTMLDivElement>(null);

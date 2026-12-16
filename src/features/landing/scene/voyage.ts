@@ -1,3 +1,4 @@
+import { frameCadence } from "@/lib/animation/frame-cadence";
 import type { illustrate } from "./illustration";
 import type { mount } from "./renderer";
 import { shade } from "./shade";
@@ -58,6 +59,7 @@ export function startVoyage(page: HTMLElement) {
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 	let scene: ReturnType<typeof mount> | undefined;
 	let drawing: ReturnType<typeof illustrate>;
+	const cadence = frameCadence();
 	let attempted = false;
 	let lastStill = -1;
 	let active = true,
@@ -70,11 +72,12 @@ export function startVoyage(page: HTMLElement) {
 		if (!active || attempted) return;
 		attempted = true;
 		scene?.dispose();
+		scene?.releaseContext();
 		scene = undefined;
 		import("./illustration")
 			.then(({ illustrate }) => {
 				if (!active) return;
-				drawing = illustrate(view);
+				drawing = illustrate(view, switchToStills);
 				request();
 			})
 			.catch(() => {
@@ -98,8 +101,19 @@ export function startVoyage(page: HTMLElement) {
 				return;
 			lastStill = reduced.matches && offset <= -view.clientHeight ? point : -1;
 			animate(scene, now, point, offset);
-		} else if (drawing) drawing.draw(point);
-		else showStill(point);
+		} else if (drawing) {
+			try {
+				drawing.draw(point, reduced.matches);
+			} catch {
+				switchToStills();
+			}
+		} else showStill(point);
+	}
+	function switchToStills() {
+		drawing?.dispose();
+		drawing = undefined;
+		current = -1;
+		request();
 	}
 	function showStill(point: number) {
 		const index = Math.round(point / 3);
@@ -122,7 +136,9 @@ export function startVoyage(page: HTMLElement) {
 		time += Math.min(0.055, (now - last) / 1000);
 		last = now;
 		try {
-			model.draw(point, reduced.matches ? 1 : time, offset);
+			if (!model.draw(point, reduced.matches ? 1 : time, offset)) return;
+			if (reduced.matches) cadence.reset();
+			else if (cadence.tooSlow(now)) return fallback();
 			if (page.dataset.live === undefined) page.dataset.live = "";
 		} catch {
 			fallback();
@@ -138,11 +154,20 @@ export function startVoyage(page: HTMLElement) {
 		if (active && !frame) frame = requestAnimationFrame(paint);
 	}
 	function measure() {
+		cadence.reset();
 		lastStill = -1;
 		stops = stopsFor(page, view.clientHeight);
 		shade(page, mask);
 		request();
 	}
+	const footer = document.querySelector<HTMLElement>("footer[data-riva]");
+	const footerSize = new ResizeObserver(() => {
+		if (!footer) return;
+		const height = `${footer.offsetHeight}px`;
+		page.style.setProperty("--foot", height);
+		footer.style.setProperty("--foot", height);
+	});
+	if (footer) footerSize.observe(footer);
 	const heroObserver = new IntersectionObserver(([entry]) => {
 		page.toggleAttribute("data-departed", !entry?.isIntersecting);
 	});
@@ -168,8 +193,11 @@ export function startVoyage(page: HTMLElement) {
 	loadScene().catch(fallback);
 	return function cleanup() {
 		active = false;
+		cadence.dispose();
 		cancelAnimationFrame(frame);
 		heroObserver.disconnect();
+		footerSize.disconnect();
+		footer?.style.removeProperty("--foot");
 		observer.disconnect();
 		window.removeEventListener("scroll", request);
 		document.removeEventListener("visibilitychange", request);
