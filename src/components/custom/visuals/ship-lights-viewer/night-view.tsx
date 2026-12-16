@@ -11,7 +11,7 @@ import {
 } from "@/components/custom/visuals/ship-lights-viewer/vessel-lights";
 import Horizon from "../shared/light/horizon";
 import { LAMP_COLORS } from "../shared/light/light-colors";
-import NightHull from "./night-hull";
+import NightHull, { hullMount } from "./night-hull";
 
 interface INightViewProps {
 	vessel: VesselId;
@@ -54,8 +54,8 @@ export default function NightView({
 
 	return (
 		<Stage
-			model={{ id: "ship-lights-viewer", kind: vessel }}
-			frame={{ value: bearing, lightSet: visible, elevation }}
+			model={{ id: "ship-lights-viewer", vessel, variant: tow }}
+			frame={{ value: bearing, elevation }}
 			label={label}
 			disabled={lightsOnly || hideTowSignals}
 		>
@@ -82,16 +82,13 @@ export default function NightView({
 						/>
 					)}
 					{visible.map((light) => {
-						const mount =
-							lightsOnly || !light.across
-								? light
-								: { ...light, across: Math.sign(light.across) * 0.19 };
+						const mount = lightsOnly ? light : hullMount(vessel, light);
 						const x = WIDTH / 2 + screenX(mount, bearing) * HALF_LENGTH;
 						const depth =
-							mount.across * Math.sin(az) + light.along * Math.cos(az);
+							mount.across * Math.sin(az) + mount.along * Math.cos(az);
 						const y =
 							WATERLINE -
-							light.height * MAST_HEIGHT * Math.cos(pitch) +
+							mount.height * MAST_HEIGHT * Math.cos(pitch) +
 							depth * HALF_LENGTH * Math.sin(pitch);
 
 						return (

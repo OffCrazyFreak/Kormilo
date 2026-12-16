@@ -468,11 +468,12 @@ function sailPlan(p: T.Object3D) {
 	rod(p, steel, [0, 0.94, -3.67], [0, 7.49, -0.7], 0.012);
 }
 
+export function wheelhouseLayout(tug: boolean) {
+	return tug ? { z: -0.69, w: 1.06, y: 2.45 } : { z: -1.08, w: 0.91, y: 2.09 };
+}
 function wheelhouse(p: T.Object3D, tug: boolean) {
 	const glass = mat(0x154461, { metalness: 0.28, roughness: 0.16 });
-	const z = tug ? -0.69 : -1.08,
-		w = tug ? 1.06 : 0.91,
-		y = tug ? 2.45 : 2.09;
+	const { z, w, y } = wheelhouseLayout(tug);
 	box(p, cream, 0, (y + 0.56) / 2, z, w * 1.77, y - 1.23, 1.98);
 	box(p, tar, 0, y - 0.42, z, w * 2.08, 0.115, 1.94);
 	box(p, cream, 0, y - 0.34, z, w * 2, 0.17, 1.86);

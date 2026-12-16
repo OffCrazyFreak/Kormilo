@@ -1,7 +1,11 @@
 import * as T from "three";
-import { LAMP_COLORS } from "../light/light-colors";
 import {
-	arr,
+	isVisibleFrom,
+	vesselLights,
+} from "../../ship-lights-viewer/vessel-lights";
+import { LAMP_COLORS } from "../light/light-colors";
+import { nightVessel, runningLights } from "./lessons/running-lights";
+import {
 	ball,
 	box,
 	cos,
@@ -222,19 +226,17 @@ export function day(world: IWorld): IView {
 }
 const steel = 0x9aa8b3;
 export function lookout(world: IWorld): IView {
-	const {
-		scene,
-		model: { kind = "" },
-	} = world;
+	const { vessel: kind = "power-12-50m", variant } = world.model;
 	const vessel = nightVessel(kind);
 	const sail = vessel === "sail";
 	const craft = boat(world, vessel);
 	const cabin = kind === "power-12-50m";
 	const open = vessel === "open";
-	if (cabin) rod(craft, metal, [0, 2.54, -0.24], [0, 3.02, -0.24], 0.032);
-	const lamps = arr(6, () =>
-		glow(scene, 0, 0, 0, vessel === "tug" ? 0.175 : 0.113),
-	);
+	const specs = vesselLights(kind, variant === "long" ? "long" : "short");
+	const lamps = runningLights(craft, kind, specs).map(({ spec, x, y, z }) => ({
+		spec,
+		...glow(craft, x, y, z, vessel === "tug" ? 0.175 : 0.113),
+	}));
 	let tilt = 12;
 
 	return {
@@ -244,39 +246,19 @@ export function lookout(world: IWorld): IView {
 		pitch: 12,
 		elevation: () => tilt,
 		fixed: true,
-		draw({ lightSet = [], value = 0, elevation = 12 }) {
+		draw({ value = 0, elevation = 12 }) {
 			tilt = elevation;
 			craft.rotation.y = value * D;
 			if (vessel === "tug")
 				craft.position.set(0, 0, -4.6).applyQuaternion(craft.quaternion);
-			lamps.forEach(({ bulb, light }, i) => {
-				const spec = lightSet[i];
-				if (!spec) {
-					bulb.visible = false;
-					reflect(world.ocean, i, bulb, "#fff", 0);
-					return;
-				}
-				const side = spec.kind.startsWith("side");
-				const point = bulb.position;
-				if (open)
-					point.set(
-						side ? Math.sign(spec.across) * 0.96 : 0,
-						side ? 0.97 : 2.52,
-						-1.46,
-					);
-				else if (cabin && side)
-					point.set(Math.sign(spec.across) * 0.95, 2.17, -0.87);
-				else if (cabin && spec.kind === "masthead") point.set(0, 3.02, -0.24);
-				else
-					point.set(
-						side ? Math.sign(spec.across) * 1.12 : spec.across * 2,
-						side ? 1.14 : spec.height * 5.7,
-						-spec.along * 3.23,
-					);
-				point.applyQuaternion(craft.quaternion).add(craft.position);
-				light(LAMP_COLORS[spec.color], true);
-				reflect(world.ocean, i, bulb, LAMP_COLORS[spec.color], 3);
-			});
+			let index = 0;
+			for (const { spec, bulb, light } of lamps) {
+				const color = LAMP_COLORS[spec.color];
+				light(color, isVisibleFrom(spec, value));
+				if (bulb.visible) reflect(world.ocean, index++, bulb, color, 3);
+			}
+			for (const target of world.ocean?.lights.value.slice(index) ?? [])
+				target.w = 0;
 		},
 	};
 }
@@ -344,12 +326,4 @@ export function beacon({ scene, ocean }: IWorld): IView {
 			cone.visible = !!lit;
 		},
 	};
-}
-
-function nightVessel(kind: string) {
-	if (kind.includes("sailing")) return "sail";
-	if (kind === "fishing" || kind === "trawler") return "fish";
-	if (kind === "towing") return "tug";
-	if (kind.includes("under-") || kind === "rowing") return "open";
-	return "large";
 }

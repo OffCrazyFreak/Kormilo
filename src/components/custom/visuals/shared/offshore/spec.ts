@@ -1,7 +1,7 @@
 import type { Scene } from "three";
 import type { VisualId } from "@/content/types";
 import type { KnotId } from "../../knot-steps/knots";
-import type { vesselLights } from "../../ship-lights-viewer/vessel-lights";
+import type { VesselId } from "../../ship-lights-viewer/vessel-lights";
 import type { IMark } from "../buoy/buoy-marks";
 
 interface IPose {
@@ -14,6 +14,7 @@ export interface IModel {
 	id: VisualId;
 	knot?: KnotId;
 	kind?: string;
+	vessel?: VesselId;
 	variant?: string;
 	mark?: IMark;
 	shapes?: readonly string[];
@@ -52,7 +53,6 @@ export interface IFrame {
 	track?: number;
 	color?: string;
 	lit?: boolean;
-	lightSet?: ReturnType<typeof vesselLights>;
 	boats?: IPose[];
 	lines?: { x: number; y: number }[];
 	lift?: number;

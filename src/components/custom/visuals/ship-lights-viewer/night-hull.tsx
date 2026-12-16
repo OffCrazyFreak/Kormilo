@@ -35,6 +35,17 @@ const roof: Corners = [
 	[-0.14, 0.36, 0.38],
 ];
 
+export function hullMount(
+	vessel: VesselId,
+	light: ReturnType<typeof vesselLights>[number],
+) {
+	const along = Math.max(-0.89, light.along);
+	const width = along > 0.65 ? 0.09 : along === 0.65 ? 0.16 : 0.19;
+	const height =
+		vessel === "restricted" && light.kind === "masthead" ? 0.49 : light.height;
+	return { ...light, height, along, across: Math.sign(light.across) * width };
+}
+
 export default function NightHull({
 	vessel,
 	bearing,
@@ -56,11 +67,9 @@ export default function NightHull({
 	function panel(points: Position[]) {
 		return `M${points.map(point).join("L")}Z`;
 	}
-	const masts = new Map<number, number>();
-	for (const lamp of vesselLights(vessel, tow)) {
-		if (lamp.across === 0 && lamp.height > 0.3)
-			masts.set(lamp.along, Math.max(masts.get(lamp.along) ?? 0, lamp.height));
-	}
+	const mounts = vesselLights(vessel, tow).map((light) =>
+		hullMount(vessel, light),
+	);
 	const bottom = bow.map(([x, z]): Position => [x * 0.86, z * 0.85, -0.03]);
 	const body = [...bow, ...bottom].map((p) => point(p));
 	const windows = ([0, 1, 2, 3] as const)
@@ -163,12 +172,13 @@ export default function NightHull({
 					stroke="#b2c1ca"
 				/>
 			)}
-			{[...masts].map(([z, y]) => {
-				const base = hull === "power" && Math.abs(z) <= 0.36 ? 0.38 : 0.16;
+			{mounts.map(({ across: x, along: z, height: y }) => {
+				const base =
+					hull === "power" && !x && Math.abs(z) <= 0.36 ? 0.38 : 0.15;
 				return (
 					<path
-						key={z}
-						d={`M${point([0, z, base])}L${point([0, z, y])}m-6 4h12`}
+						key={[x, z, y].join()}
+						d={`M${point([x, z, base])}L${point([x, z, y])}`}
 						stroke="#b8cbd3"
 						strokeWidth="1.7"
 						fill="none"

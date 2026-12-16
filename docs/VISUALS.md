@@ -28,6 +28,7 @@ The next twenty follow the order of the gallery after skipping those ten. They c
 
 When resuming work, including after a conversation summary, first revisit the linked research and the approved Offshore v3 reference. Compare the actual app against the first ten at the same camera angle, lighting and control settings. Check model details, readable instruments and the effect of each control. Test each new scene with and without WebGL at 375 and 1440 pixels. Keep these instructions in this document.
 
+- Navigation lamps and their posts share local coordinates on each hull. Check the bow, beam and stern at different elevations, including both tow lengths. In 2D the hull and lamps share the same mounting points. Lights-only questions keep their separate signal layout.
 - The plotting exercise keeps the paper in SVG and overlays two [extruded](https://threejs.org/docs/pages/ExtrudeGeometry.html) set squares with an [orthographic camera](https://threejs.org/docs/pages/OrthographicCamera.html). The same coordinates drive the SVG fallback and pointer targets. Check the slide and reciprocal bearing in both views.
 - Wind and circulation use the same illustrative Adriatic shoreline. The navigation area bands use a square root scale to keep the nearshore distances visible. Beaufort force controls the appearance of the sea and sky. The simulated amplitude is illustrative.
 - The VHF display follows the selected channel, letter or scenario. Check radio actions, including transmission and feedback, without changing the learner's answer when graphics support is lost.
