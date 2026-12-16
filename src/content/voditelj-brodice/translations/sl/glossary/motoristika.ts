@@ -265,7 +265,7 @@ const terms: IGlossaryTerm[] = [
 		area: "motoristika",
 		term: "kazalnik goriva",
 		definition:
-			"Instrument, ki kaže, koliko goriva je v rezervoarju. Izplutij z dovolj goriva in rezervo.",
+			"Instrument, ki kaže, koliko goriva je v rezervoarju. Izpluj z dovolj goriva in rezervo.",
 		lesson: "priprema-upucivanje-i-nadzor",
 	},
 	{

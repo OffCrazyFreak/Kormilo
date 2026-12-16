@@ -600,7 +600,7 @@ const translation: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					'Az 5-től 7-szeresig terjedő nagyobb arányok nem vizsgaértékek. A horgony tömegéhez a szabályzat (NN 13/20) táblázatát használd a "méterenként egy kilogramm" szabály helyett.\n\nA homok csak tartósan nyugodt időben tart jól.',
+					'Az 5-től 7-szeresig terjedő nagyobb arányok nem vizsgaértékek. A horgony tömegéhez a szabályzat (NN 13/20) táblázatát használd a "méterenként egy kilogramm" szabály helyett.\n\nA kavicsos fenék csak tartósan nyugodt időben tart jól.',
 			},
 			{
 				type: "remember",
@@ -690,7 +690,7 @@ const translation: ILesson[] = [
 				items: [
 					"Kisebb sebességgel, kis szögben fogadd a hullámot orral.",
 					"Az oldalról érkező hullám a legveszélyesebb.",
-					"Vegyétek fel a mentőmellényeket, rögzítsétek a rakományt, és zárjátok le a nyílásokat.",
+					"Vedd fel a mentőmellényt, és ellenőrizd, hogy mindenkin van-e. Rögzítsd a rakományt, és zárd le a nyílásokat.",
 				],
 			},
 			{

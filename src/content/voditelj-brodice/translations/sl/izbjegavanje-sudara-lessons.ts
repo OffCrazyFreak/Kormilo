@@ -455,7 +455,7 @@ const translation: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"Na izpitu se učiš, da ima **plovilo, ki izpluje iz pristanišča, prednost** pred plovilom, ki vpluje. Pravilo je zapisano v predpisu Pravilnik o sigurnosti pomorske plovidbe (NN 52/25, 46. člen, 2. odstavek): plovila, ki vplujejo, ne smejo ovirati tistih, ki izplujejo. COLREG tega pravila ne vsebuje. Izjema velja zaradi velikosti: plovilo do **20 m** dolžine se mora v pristanišču in v polkrogu **1 NM** od vhoda umakniti večjemu plovilu (46. člen, 1. odstavek). Če s čolnom izpluješ, zato spusti naprej velik trajekt, ki vpluje. Plovilo s prednostjo lahko opozori z najmanj petimi kratkimi in hitrimi zvoki.",
+					"Na izpitu se učiš, da ima **plovilo, ki izpluje iz pristanišča, prednost** pred plovilom, ki vpluje. Pravilo je zapisano v predpisu Pravilnik o sigurnosti pomorske plovidbe (NN 52/25, 46. člen, 2. odstavek): plovila, ki vplujejo, ne smejo ovirati tistih, ki izplujejo. COLREG tega pravila ne vsebuje. Izjema velja zaradi velikosti: plovilo do **20 m** dolžine se mora v pristanišču in v polkrogu **1 NM** od vhoda umakniti večjemu plovilu (46. člen, 1. odstavek). Če s čolnom izpluješ, zato spusti naprej velik trajekt, ki vpluje. Če plovilo s prednostjo presodi, da drugo plovilo ne upošteva teh pravil, ga mora opozoriti z najmanj petimi kratkimi in hitrimi zvočnimi signali.",
 			},
 			{
 				type: "visual",

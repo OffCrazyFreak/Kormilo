@@ -919,7 +919,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Csak akkor mehetsz el, ha meggyőződtél róla, hogy a másik járművön mindenki biztonságban van. Segíts, amennyire tudsz, és mindenképp cseréljetek adatot.",
+			"Csak akkor mehetsz el, ha meggyőződtél róla, hogy a másik járművön mindenki biztonságban van. Segíts, amennyire tudsz, és mindenképp cserélj adatot a másik jármű vezetőjével.",
 		difficulty: 1,
 		source: "original",
 	},

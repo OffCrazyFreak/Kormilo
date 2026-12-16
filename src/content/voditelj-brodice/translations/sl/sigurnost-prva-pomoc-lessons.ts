@@ -512,7 +512,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Kaj storiš:\n\n- **takoj si nadeni rešilni jopič** in ga napihni;\n- prve trenutke v mrzli vodi dihaj počasi in ostani miren;\n- **ne slači oblačil**, saj tudi mokra zadržujejo toploto. Če lahko, si pokrij glavo;\n- **ne plavaj brez cilja**, saj s premikanjem porabljaš moč in ohlajaš telo;\n- oprimi se česar koli, kar plava. Če čoln plava, ostani ob njem, saj ga reševalci lažje opazijo;\n- skrči se, da zadržiš toploto: potegni kolena k prsim in prekrižaj roke na prsih;\n- če vas je več, se stisnite skupaj.",
+					"Kaj storiš:\n\n- **takoj si nadeni rešilni jopič** in ga napihni;\n- prve trenutke v mrzli vodi dihaj počasi in brez panike;\n- **ne slači oblačil**, saj tudi mokra zadržujejo toploto. Če lahko, si pokrij glavo;\n- **ne plavaj brez cilja**, saj s premikanjem porabljaš moč in ohlajaš telo;\n- oprimi se česar koli, kar plava. Če čoln plava, ostani ob njem, saj ga reševalci lažje opazijo;\n- skrči se, da zadržiš toploto: potegni kolena k prsim in prekrižaj roke na prsih;\n- če vas je več, se stisnite skupaj.",
 			},
 			{
 				type: "warning",
@@ -526,7 +526,7 @@ const translation: ILesson[] = [
 				title: "Zapomni si",
 				items: [
 					"Takoj si nadeni rešilni jopič.",
-					"Ostani oblečen in si pokrij glavo.",
+					"Ne sleci oblačil in si pokrij glavo.",
 					"Čim manj se premikaj in se skrči. Če vas je več, se stisnite skupaj.",
 					"Ostani ob čolnu, če plava.",
 				],
@@ -587,7 +587,7 @@ const translation: ILesson[] = [
 				level: "B",
 				title: "Zapomni si",
 				items: [
-					"Z vozniškim dovoljenjem si oproščen izpita iz prve pomoči.",
+					"Če imaš vozniško dovoljenje, ti izpita iz prve pomoči ni treba opravljati.",
 					"Poškodbe: toplotne, mehanske, kemične.",
 					"Komplet prve pomoči naj bo suh in dostopen. Preveri roke uporabnosti.",
 				],
@@ -644,7 +644,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Podhladitev (hipotermija):** osebo previdno in brez sunkovitih gibov umakni z vetra in iz vode. Sleci ji mokra oblačila, zavij jo v odeje ali toplotno folijo in ji pokrij glavo. Če je pri zavesti in lahko požira, ji daj topel, sladek napitek.\n\n**Ozebline:** ogrevaj jih počasi. Kože ne drgni in je ne približuj močnemu ognju.",
+					"**Podhladitev (hipotermija):** osebo previdno in brez sunkovitih gibov umakni z vetra in iz vode. Sleci ji mokra oblačila, zavij jo v odeje ali toplotno folijo in ji pokrij glavo. Če je pri zavesti in lahko požira, ji daj topel, sladek napitek.\n\n**Omrzline:** ogrevaj jih počasi. Kože ne drgni in je ne približuj močnemu ognju.",
 			},
 			{
 				type: "text",

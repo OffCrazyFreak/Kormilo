@@ -79,7 +79,7 @@ const translation: IGlossaryTerm[] = [
 		term: "a csónak elhagyása",
 		aka: ["elhagyni a csónakot"],
 		definition:
-			"Az utolsó lépés, miután minden mást megpróbáltatok. A csónakvezető rendeli el. Előtte mindenki felveszi a mentőmellényét, leadjátok a vészjelzést, és magatokhoz veszitek, ami úszik.",
+			"A csónakvezető csak végső esetben rendeli el, amikor a legénység már minden mást megpróbált. Előtte mindenki felveszi a mentőmellényét, a legénység pedig vészjelzést ad le és magához vesz mindent, ami úszik.",
 		lesson: "prodor-nasukavanje-sudar",
 	},
 	{

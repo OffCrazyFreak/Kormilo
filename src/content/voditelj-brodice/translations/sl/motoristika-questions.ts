@@ -520,7 +520,7 @@ const translation: IQuestion[] = [
 		lesson: "priprema-upucivanje-i-nadzor",
 		level: "B",
 		type: "single",
-		prompt: "Pravkar si zagnal hladen motor. Kako pluješ, dokler se ne ogreje?",
+		prompt: "Zaženeš hladen motor. Kako pluješ, dokler se ne ogreje?",
 		options: [
 			{
 				id: "a",
@@ -710,7 +710,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Olje iz mešanice pri dvotaktnem motorju lahko zamasti svečko, zato ne iskri dobro. Vbrizgalno šobo ima dizelski motor, ne bencinski.",
+			"Olje iz mešanice pri dvotaktnem motorju lahko zamasti svečko, zato ne iskri dobro. Pri takih težavah najprej preveri svečko.",
 		ruleRef: "Pravilnik o brodicama i jahtama, dodatek 7, področje 2",
 		difficulty: 2,
 		source: "original",

@@ -849,7 +849,7 @@ const translation: IQuestion[] = [
 			},
 			{
 				id: "d",
-				text: "Koliko goriva si porabil na poti",
+				text: "Kolikšna je bila poraba goriva na poti",
 				correct: false,
 			},
 		],
@@ -988,7 +988,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Gibanje v vodi telo hitreje ohlaja. Oblačila in skrčen položaj ohranjajo toploto. Rešilni jopič te drži na površju, ne da bi porabljal moč.",
+			"Gibanje v vodi telo hitreje ohlaja. Oblačila in skrčen položaj ohranjajo toploto. Rešilni jopič te drži na površju, brez napora.",
 		difficulty: 2,
 		source: "original",
 	},
@@ -1126,7 +1126,7 @@ const translation: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Oseba, ki si jo potegnil iz morja, je nezavestna, vendar normalno diha. Kaj storiš?",
+			"Po reševanju iz morja je oseba nezavestna, vendar normalno diha. Kaj storiš?",
 		options: [
 			{
 				id: "a",

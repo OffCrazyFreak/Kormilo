@@ -295,7 +295,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Pri slabi zvezi ali težko razumljivi besedi (imenu čolna, otoka ali klicnem znaku) besedo **črkuješ**. Vsako črko nadomestiš z dogovorjeno besedo, da sogovornik ne zamenja B in P ali M in N. Uporablja se **mednarodna preglednica ITU**. Na izpitu boš verjetno črkoval svoje ime ali ime otoka.",
+					"Pri slabi zvezi ali težko razumljivi besedi (imenu čolna, otoka ali klicnem znaku) besedo **črkuješ**. Vsako črko nadomestiš z dogovorjeno besedo, da sogovornik ne zamenja B in P ali M in N. Uporablja se **mednarodna preglednica ITU**. Na izpitu pogosto zahtevajo, da črkuješ svoje ime ali ime otoka.",
 			},
 			{
 				type: "visual",
@@ -463,7 +463,7 @@ const translation: ILesson[] = [
 				level: "B",
 				title: "Če prejmeš MAYDAY",
 				markdown:
-					'Zapiši podatke in potrdi sprejem. Blizu obale najprej na kratko počakaj, da se oglasi obalna postaja. Odpluj na pomoč, plovilu v stiski sporoči, da prihajaš, in povej predvideni čas prihoda. Kapitanijo obvesti neposredno ali prek obalne postaje. Na pomoč ti ni treba odpluti le, če bi s tem ogrozil svoje plovilo in ljudi na njem. To moraš znati dokazati (z radijskim dnevnikom ali pričami).\n\n**Potrditev sprejema:**\n\n"MAYDAY, Galeb, Galeb, Galeb.\n\nTukaj čoln Luna, Luna, Luna.\n\nSprejet MAYDAY (RECEIVED MAYDAY).\n\nSmo dve milji severno od Galeba in plujemo proti njemu. Prispemo čez približno 15 minut.\n\nSprejem."',
+					'Zapiši podatke in potrdi sprejem. Blizu obale najprej na kratko počakaj, da se oglasi obalna postaja. Odpluj na pomoč, plovilu v stiski sporoči, da prihajaš, in povej predvideni čas prihoda. Kapitanijo obvesti neposredno ali prek obalne postaje. Na pomoč ti ni treba odpluti le, če bi bilo zaradi tega ogroženo tvoje plovilo z ljudmi na njem. To moraš znati dokazati (z radijskim dnevnikom ali pričami).\n\n**Potrditev sprejema:**\n\n"MAYDAY, Galeb, Galeb, Galeb.\n\nTukaj čoln Luna, Luna, Luna.\n\nSprejet MAYDAY (RECEIVED MAYDAY).\n\nSmo dve milji severno od Galeba in plujemo proti njemu. Prispemo čez približno 15 minut.\n\nSprejem."',
 			},
 			{
 				type: "example",
@@ -583,7 +583,7 @@ const translation: ILesson[] = [
 				level: "B",
 				title: "SECURITE: plavajoče deblo",
 				markdown:
-					'**SECURITE** (izgovor: sekurite) napovej na kanalu 16 in takoj povej, na katerem delovnem kanalu boš oddal obvestilo. Na tem kanalu sporoči, kaj si opazil, kje in kdaj.\n\n*Kanal 16, napoved:*\n\n"SECURITE, SECURITE, SECURITE.\n\nVsem postajam, vsem postajam, vsem postajam.\n\nTukaj čoln Galeb, Galeb, Galeb.\n\nNavigacijsko opozorilo sledi na kanalu 72.\n\nKonec."\n\n*Kanal 72, obvestilo:*\n\n"SECURITE, SECURITE, SECURITE.\n\nVsem postajam, tukaj čoln Galeb.\n\nOb 10. uri in 15 minut smo na sredini Splitskega kanala opazili plavajoče deblo, dolgo okoli 5 metrov. Položaj: 43 stopinj in 25 minut severno, 016 stopinj in 20 minut vzhodno. Nevarnost za plovbo.\n\nKonec."',
+					'**SECURITE** (izgovor: sekurite) napovej na kanalu 16 in takoj povej, na katerem delovnem kanalu sledi obvestilo. Na tem kanalu sporoči, kaj se je zgodilo, kje in kdaj.\n\n*Kanal 16, napoved:*\n\n"SECURITE, SECURITE, SECURITE.\n\nVsem postajam, vsem postajam, vsem postajam.\n\nTukaj čoln Galeb, Galeb, Galeb.\n\nNavigacijsko opozorilo sledi na kanalu 72.\n\nKonec."\n\n*Kanal 72, obvestilo:*\n\n"SECURITE, SECURITE, SECURITE.\n\nVsem postajam, tukaj čoln Galeb.\n\nOb 10. uri in 15 minut smo na sredini Splitskega kanala opazili plavajoče deblo, dolgo okoli 5 metrov. Položaj: 43 stopinj in 25 minut severno, 016 stopinj in 20 minut vzhodno. Nevarnost za plovbo.\n\nKonec."',
 			},
 			{
 				type: "visual",
@@ -665,7 +665,7 @@ const translation: ILesson[] = [
 				items: [
 					'Največ trikrat ime klicane postaje, nato "tukaj" in svoje ime.',
 					"Na kanalu 16 samo pokličeš, pogovor pa nadaljuješ na delovnem kanalu.",
-					"Sprejem (OVER): ti si končal, zdaj govori sogovornik.",
+					"Sprejem (OVER): tvoja oddaja je končana, zdaj govori sogovornik.",
 					"Konec (OUT): pogovor je končan.",
 					"Za bližnje postaje uporabi majhno moč (1 W).",
 				],

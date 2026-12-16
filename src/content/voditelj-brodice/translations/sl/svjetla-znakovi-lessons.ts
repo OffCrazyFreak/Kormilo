@@ -236,7 +236,7 @@ const translation: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"Ko jadrnica vključi motor, postane **motorno plovilo**. Prižge jamborno luč, podnevi pa izobesi črn stožec s konico navzdol. S tem izgubi tudi prednost, ki jo ima jadrnica pred motornimi plovili.",
+					"Ko jadrnico poganja motor, postane **motorno plovilo**. Prižge jamborno luč, podnevi pa izobesi črn stožec s konico navzdol. S tem izgubi tudi prednost, ki jo ima jadrnica pred motornimi plovili.",
 			},
 			{
 				type: "remember",

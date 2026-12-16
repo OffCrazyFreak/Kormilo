@@ -266,7 +266,7 @@ const translation: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"Ha a vitorlás elindítja a motort, **gépi meghajtású járműnek** számít. Felkapcsolja az árbócfényt, nappal pedig lefelé mutató fekete kúpot visel. Elveszti a vitorlások elsőbbségét a gépi meghajtású vízi járművekkel szemben.",
+					"Ha a vitorlást a motor hajtja, **gépi meghajtású járműnek** számít. Felkapcsolja az árbócfényt, nappal pedig lefelé mutató fekete kúpot visel. Elveszti a vitorlások elsőbbségét a gépi meghajtású vízi járművekkel szemben.",
 			},
 			{
 				type: "remember",

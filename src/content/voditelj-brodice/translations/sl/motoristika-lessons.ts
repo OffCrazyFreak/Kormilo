@@ -15,7 +15,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Motorje na čolnih delimo na več načinov:\n\n- po namestitvi: **vgrajeni** (v trupu) in **izvenkrmni** (nameščeni na krmi)\n- po gorivu: **bencinski** (Ottovi) in **dizelski**\n- po delovanju: **dvotaktni** in **štiritaktni**\n- po številu valjev: enovaljni in večvaljni\n\nVse pogosteje boš videl tudi električne motorje, na izpitu pa so vprašanja o motorjih z notranjim zgorevanjem.",
+					"Motorje na čolnih delimo na več načinov:\n\n- po namestitvi: **vgrajeni** (v trupu) in **izvenkrmni** (nameščeni na krmi)\n- po gorivu: **bencinski** (Ottovi) in **dizelski**\n- po delovanju: **dvotaktni** in **štiritaktni**\n- po številu valjev: enovaljni in večvaljni\n\nElektrični motorji so vse pogostejši, na izpitu pa so vprašanja o motorjih z notranjim zgorevanjem.",
 			},
 			{
 				type: "table",
@@ -317,7 +317,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Okvaro običajno napovedujejo opozorilni znaki. Pozoren bodi na:\n\n- padec napetosti, vrtljajev ali **tlaka olja**\n- dvig **temperature**\n- izginotje kontrolnega curka vode\n- spremembo zvoka, močne tresljaje ali nenavaden dim",
+					"Okvaro običajno napovedujejo opozorilni znaki. Pazi na naslednje znake:\n\n- padec napetosti, vrtljajev ali **tlaka olja**\n- dvig **temperature**\n- izginotje kontrolnega curka vode\n- spremembo zvoka, močne tresljaje ali nenavaden dim",
 			},
 			{
 				type: "table",

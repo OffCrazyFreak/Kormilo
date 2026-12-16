@@ -319,7 +319,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"A legkisebb és lassú motoros kishajókhoz elég egy körben látható fehér fény. Ha felszerelhetők, oldalfények is ajánlottak.",
+			"A 7 m-nél rövidebb, legfeljebb 7 csomós végsebességű motoros kishajó mutathat körben látható fehér fényt. Ha lehetséges, oldalfényeket is kell mutatnia.",
 		ruleRef: "COLREG, 23. szabály",
 		difficulty: 1,
 		source: "original",
@@ -366,7 +366,8 @@ const translation: IQuestion[] = [
 		lesson: "svjetla-motornih-plovila",
 		level: "common",
 		type: "single",
-		prompt: "Milyen fényeket mutat menetben egy 30 m hosszú motoros hajó?",
+		prompt:
+			"Milyen fényeket kell legalább mutatnia menetben egy 30 m hosszú motoros hajónak?",
 		options: [
 			{
 				id: "a",
@@ -622,7 +623,8 @@ const translation: IQuestion[] = [
 		lesson: "svjetla-jedrilica-i-vesla",
 		level: "common",
 		type: "single",
-		prompt: "Melyik vitorlás használhat háromszínű lámpát az árbóc csúcsán?",
+		prompt:
+			"Milyen hosszúsághatár alatt használhat a vitorlás háromszínű lámpát az árbóc csúcsán?",
 		options: [
 			{
 				id: "a",
@@ -658,7 +660,7 @@ const translation: IQuestion[] = [
 		level: "common",
 		type: "true-false",
 		prompt:
-			"A felhúzott vitorlákkal és járó motorral haladó vitorlás gépi meghajtású vízi járműnek számít.",
+			"Ha a vitorlást a motor hajtja, felhúzott vitorlákkal is gépi meghajtású vízi járműnek számít.",
 		options: [
 			{
 				id: "t",

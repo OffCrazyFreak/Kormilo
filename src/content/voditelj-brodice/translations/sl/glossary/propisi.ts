@@ -72,7 +72,7 @@ const terms: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "motorno plovilo",
 		definition:
-			"Plovilo, ki ga poganja motor. Jadrnica z motorjem je prav tako motorno plovilo, tudi ko so jadra dvignjena.",
+			"Plovilo, ki ga poganja motor. Jadrnica, ki jo poganja motor, je prav tako motorno plovilo, tudi ko so jadra dvignjena.",
 		lesson: "svjetla-motornih-plovila",
 	},
 	{

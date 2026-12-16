@@ -329,7 +329,7 @@ const translation: IGlossaryTerm[] = [
 		term: "sprejem",
 		aka: ["OVER"],
 		definition:
-			"Beseda, s katero predaš besedo sogovorniku in počakaš na odgovor. Svoj govor si končal, pogovor pa še traja.",
+			"Beseda, s katero predaš besedo sogovorniku in počakaš na odgovor. Tvoj govor je končan, pogovor pa še traja.",
 		lesson: "rutinski-poziv",
 	},
 	{

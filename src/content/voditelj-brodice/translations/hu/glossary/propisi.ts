@@ -449,7 +449,7 @@ const translation: IGlossaryTerm[] = [
 		area: "propisi",
 		term: "időszakos szemle",
 		definition:
-			"Előírt időközönként végzett szemle. Legfeljebb 20 éves üzleti és közcélú csónakoknál 2 évente, 7 m-nél hosszabb vagy 15 kW-nál erősebb magáncsónakoknál például vécé vagy gázkonyha esetén 5 évente szükséges.",
+			"Előírt időközönként végzett szemle. A legfeljebb 20 éves csónakoknál az üzleti és közcélúakat 2 évente, a 7 m-nél hosszabb vagy 15 kW-nál erősebb, például vécével vagy gázkonyhával felszerelt magáncsónakokat 5 évente kell vizsgálni.",
 		lesson: "pregledi",
 	},
 	{

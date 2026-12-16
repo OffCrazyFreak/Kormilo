@@ -375,7 +375,7 @@ const translation: ILesson[] = [
 				level: "B",
 				title: "A tűzoltás lépései",
 				markdown:
-					"1. Állítsd le a motort, és zárd el az üzemanyag- és gázellátást.\n2. Fordítsd úgy a csónakot, hogy a szél az emberektől elfelé vigye a lángot és a füstöt.\n3. A készülék sugarát a **láng tövére** irányítsd, ne a tetejére.\n4. Ha a géptér ég, ne nyisd fel teljesen a fedelet, mert azzal levegőt engedsz be. Ha van oltónyílás, azon át olts.\n5. Ha nem sikerül eloltani a tüzet, vegyétek fel a mentőmellényt, adjatok le vészjelzést, és a vezető utasítására hagyjátok el a csónakot.",
+					"1. Állítsd le a motort, és zárd el az üzemanyag- és gázellátást.\n2. Fordítsd úgy a csónakot, hogy a szél az emberektől elfelé vigye a lángot és a füstöt.\n3. A készülék sugarát a **láng tövére** irányítsd, ne a tetejére.\n4. Ha a géptér ég, ne nyisd fel teljesen a fedelet, mert azzal levegőt engedsz be. Ha van oltónyílás, azon át olts.\n5. Ha nem sikerül eloltani a tüzet, vedd fel a mentőmellényt, adj le vészjelzést, és a vezető utasítására hagyd el a csónakot.",
 			},
 			{
 				type: "visual",
@@ -447,13 +447,13 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Ütközés:** csak akkor hagyhatod el a helyszínt, ha meggyőződtél róla, hogy a másik járművön mindenki biztonságban van. Ha a te csónakod kevésbé sérült, segíts a másiknak. Először az **embereket** mentsd, utána a vagyontárgyakat. Mindenképpen **cseréljetek adatot**.\n\nEmberek mentéséért **nem jár díj**. Vagyontárgyak mentéséért **méltányos díj** jár, legfeljebb a megmentett vagyontárgy értékéig.",
+					"**Ütközés:** csak akkor hagyhatod el a helyszínt, ha meggyőződtél róla, hogy a másik járművön mindenki biztonságban van. Ha a te csónakod kevésbé sérült, segíts a másiknak. Először az **embereket** mentsd, utána a vagyontárgyakat. Mindenképpen **cserélj adatot a másik jármű vezetőjével**.\n\nEmberek mentéséért **nem jár díj**. Vagyontárgyak mentéséért **méltányos díj** jár, legfeljebb a megmentett vagyontárgy értékéig.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"A **csónak elhagyását** a vezető rendeli el, csak miután minden mást megpróbáltatok. Előtte mindenki felveszi a mellényét, leadjátok a vészjelzést, és magatokkal viszitek, ami úszik és elvihető. A rendkívüli eseményt vagy balesetet utólag jelentsd a kikötőkapitányságnak.",
+					"A **csónak elhagyását** a vezető rendeli el, csak miután a legénység minden mást megpróbált. Előtte mindenki felveszi a mellényét, a legénység pedig leadja a vészjelzést és magával viszi, ami úszik és elvihető. A rendkívüli eseményt vagy balesetet utólag jelentsd a kikötőkapitányságnak.",
 			},
 			{
 				type: "remember",
@@ -462,7 +462,7 @@ const translation: ILesson[] = [
 				items: [
 					"Vízbetörésnél távolítsd el a vizet, és zárd le a nyílást.",
 					"Megfeneklésnél először ellenőrizd a feneket, a károkat és az esetleges vízbetörést.",
-					"Ütközésnél maradj a helyszínen, segíts, és cseréljetek adatot.",
+					"Ütközésnél maradj a helyszínen, segíts, és cserélj adatot a másik jármű vezetőjével.",
 					"Az emberek mentése megelőzi a vagyontárgyakét. Személymentésért nem jár díj.",
 				],
 			},
@@ -481,7 +481,7 @@ const translation: ILesson[] = [
 			"Vízbetörésnél távolítsd el a vizet, és zárd le a lyukat.",
 			"Ha süllyed a csónak, vidd ki a hajóútból, és fenekeltesd meg alkalmas helyen.",
 			"Megfeneklésnél ellenőrizd a feneket, a károkat és az esetleges vízbetörést.",
-			"Ütközésnél maradj ott, segíts, és cseréljetek adatot.",
+			"Ütközésnél maradj ott, segíts, és cserélj adatot a másik jármű vezetőjével.",
 			"Emberek mentéséért nem jár díj. Vagyontárgyak mentéséért méltányos díj jár.",
 		],
 		source: "original",
@@ -505,7 +505,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"A teendőid:\n\n- **Azonnal vedd fel a mentőmellényt**, és fújd fel.\n- Amikor a hideg vízbe kerülsz, az első pillanatokban lélegezz lassan, és ne ess pánikba.\n- **Ne vedd le a ruháidat**, mert vizesen is szigetelnek. Ha tudod, takard be a fejed.\n- **Ne ússz céltalanul**. A mozgás fáraszt és hűti a tested.\n- Kapaszkodj bármibe, ami úszik. Ha a csónak a felszínen maradt, maradj mellette, mert könnyebb észrevenni.\n- Húzd a térded a mellkasodhoz, és fond keresztbe a karodat a mellkasodon, hogy kevesebb hőt veszíts.\n- Ha többen vagytok, húzódjatok össze.",
+					"A teendőid:\n\n- **Azonnal vedd fel a mentőmellényt**, és fújd fel.\n- Amikor a hideg vízbe kerülsz, az első pillanatokban lélegezz lassan, és ne ess pánikba.\n- **Ne vedd le a ruháidat**, mert vizesen is szigetelnek. Ha tudod, takard be a fejed.\n- **Ne ússz céltalanul**. A mozgás fáraszt és hűti a tested.\n- Kapaszkodj bármibe, ami úszik. Ha a csónak a felszínen maradt, maradj mellette, mert könnyebb észrevenni.\n- Húzd a térded a mellkasodhoz, és fond keresztbe a karodat a mellkasodon, hogy kevesebb hőt veszíts.\n- Ha mások is vannak a vízben, húzódj hozzájuk.",
 			},
 			{
 				type: "warning",
@@ -520,7 +520,7 @@ const translation: ILesson[] = [
 				items: [
 					"Azonnal vedd fel a mentőmellényt.",
 					"Maradjon rajtad a ruha, és legyen betakarva a fejed.",
-					"Mozogj minél kevesebbet, gömbölyödj össze. Ha többen vagytok, húzódjatok össze.",
+					"Mozogj minél kevesebbet, gömbölyödj össze. Ha mások is vannak a vízben, húzódj hozzájuk.",
 					"Maradj a csónak mellett, ha a felszínen van.",
 				],
 			},
@@ -534,7 +534,7 @@ const translation: ILesson[] = [
 			"Azonnal vedd fel a mentőmellényt.",
 			"Ne vedd le a ruhád, takard be a fejed.",
 			"Ne ússz céltalanul, őrizd meg a testhődet.",
-			"Húzd a térded a mellkasodhoz. Ha többen vagytok, húzódjatok össze.",
+			"Húzd a térded a mellkasodhoz. Ha mások is vannak a vízben, húzódj hozzájuk.",
 			"Maradj a felszínen úszó csónak mellett.",
 		],
 		source: "original",

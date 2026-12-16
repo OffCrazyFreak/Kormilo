@@ -410,7 +410,7 @@ const translation: IGlossaryTerm[] = [
 	{
 		id: "barometar",
 		area: "meteorologija",
-		term: "barometar",
+		term: "barométer",
 		definition:
 			"A légnyomást hPa-ban mérő műszer. A hajón figyeld a légnyomás változását, mert a hirtelen esés rosszabb időt és erős szelet jelez.",
 		lesson: "elementi-vremena",

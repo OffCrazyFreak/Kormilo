@@ -218,7 +218,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Na izpitu boš verjetno zavezal enega ali dva vozla, najpogosteje **bowline (pašnjak)**. Dober pomorski vozel drži pod obremenitvijo, po razbremenitvi pa ga zlahka razvežeš.\n\nSlišal boš dve poimenovanji: **prosti konec** je konec vrvi, s katerim vežeš, **stoječi del** pa je preostanek vrvi.",
+					"Na izpitu običajno vežeš enega ali dva vozla, najpogosteje **bowline (pašnjak)**. Dober pomorski vozel drži pod obremenitvijo, po razbremenitvi pa ga zlahka razvežeš.\n\nPri vezanju uporabljamo dve poimenovanji: **prosti konec** je konec vrvi, s katerim vežeš, **stoječi del** pa je preostanek vrvi.",
 			},
 			{
 				type: "visual",

@@ -469,7 +469,7 @@ const translation: ILesson[] = [
 				type: "warning",
 				level: "common",
 				markdown:
-					"A vizsgán azt tanulod, hogy **a kikötőből kifelé tartó vízi járműnek elsőbbsége van** a befelé tartóval szemben. Ezt a horvát tengeri hajózásbiztonsági szabályzat írja elő (NN 52/25, 46. cikk, 2. bekezdés). A befelé tartó jármű nem akadályozhatja a kifelé tartót. Külön szabály vonatkozik a méretre: **20 m**-es hosszig a kikötőben és a bejárata körüli **1 NM** sugarú félkörön belül ki kell térned a nagyobb jármű előtt (46. cikk, 1. bekezdés). Ha a kishajóddal kifelé tartasz, engedd be a nagy kompot. Az elsőbbséggel rendelkező vízi jármű legalább öt rövid, gyors hangjelzéssel figyelmeztethet.",
+					"A vizsgán azt tanulod, hogy **a kikötőből kifelé tartó vízi járműnek elsőbbsége van** a befelé tartóval szemben. Ezt a horvát tengeri hajózásbiztonsági szabályzat írja elő (NN 52/25, 46. cikk, 2. bekezdés). A befelé tartó jármű nem akadályozhatja a kifelé tartót. Külön szabály vonatkozik a méretre: **20 m**-es hosszig a kikötőben és a bejárata körüli **1 NM** sugarú félkörön belül ki kell térned a nagyobb jármű előtt (46. cikk, 1. bekezdés). Ha a kishajóddal kifelé tartasz, engedd be a nagy kompot. Ha az elsőbbséggel rendelkező vízi jármű úgy látja, hogy a másik nem tartja be a szabályt, legalább öt rövid, gyors hangjelzéssel kell figyelmeztetnie.",
 			},
 			{
 				type: "visual",

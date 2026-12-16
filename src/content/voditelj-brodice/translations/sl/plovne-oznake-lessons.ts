@@ -50,7 +50,7 @@ const translation: ILesson[] = [
 						"lekcija Osamljena nevarnost, varne vode in posebne oznake",
 					],
 					[
-						"Nova opasnost",
+						"Nova nevarnost",
 						"lekcija Osamljena nevarnost, varne vode in posebne oznake",
 					],
 				],
@@ -108,10 +108,10 @@ const translation: ILesson[] = [
 				type: "table",
 				level: "common",
 				caption: "Lateralne oznake v regiji A",
-				columns: ["", "Leva stran", "Desna strana"],
+				columns: ["", "Leva stran", "Desna stran"],
 				rows: [
-					["Boja", "rdeča", "zelena"],
-					["Oblik", "valj, steber ali drog", "stožec, steber ali drog"],
+					["Barva", "rdeča", "zelena"],
+					["Oblika", "valj, steber ali drog", "stožec, steber ali drog"],
 					["Vršni znak", "rdeč valj", "zelen stožec s konico navzgor"],
 					["Luč", "rdeče", "zeleno"],
 				],
@@ -304,7 +304,7 @@ const translation: ILesson[] = [
 						"območje posebnega namena",
 					],
 					[
-						"Nova opasnost",
+						"Nova nevarnost",
 						"navpične modre in rumene proge",
 						"rumeni pokončni križ",
 						"nevarnost, ki je še ni na kartah",
@@ -342,7 +342,7 @@ const translation: ILesson[] = [
 						"rumena, z ritmom, ki ga ni mogoče zamenjati z belimi lučmi drugih oznak",
 					],
 					[
-						"Nova opasnost",
+						"Nova nevarnost",
 						"izmenično modra in rumena (vsaka po 1 s, premor 0,5 s), po odločitvi kapitanije tudi racon Morse D",
 					],
 				],

@@ -149,7 +149,7 @@ const translation: IGlossaryTerm[] = [
 		area: "izbjegavanje-sudara",
 		term: "szél alatti oldal",
 		definition:
-			"A vitorlásnak a széllel szemközti oldala, ahol a nagyvitorla áll. Ha mindkét vitorlásnak ugyanarról az oldalról fúj a szél, a széltől távolabbi hajó tartja az útirányát, a szél felőli hajó kitér.",
+			"A vitorlásnak a széltől távolabbi oldala, ahol a nagyvitorla áll. Ha mindkét vitorlásnak ugyanarról az oldalról fúj a szél, a széltől távolabbi hajó tartja az útirányát, a szél felőli hajó kitér.",
 		lesson: "jedrilice-medusobno",
 	},
 	{

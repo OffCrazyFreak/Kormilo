@@ -319,7 +319,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Za najmanjše in počasne motorne čolne zadostuje ena bela krožna luč. Če je vgradnja mogoča, so priporočene tudi bočne luči.",
+			"Motorni čoln, krajši od 7 m, z največjo hitrostjo do 7 vozlov lahko kaže belo krožno luč. Če je mogoče, mora kazati tudi bočni luči.",
 		ruleRef: "COLREG, pravilo 23",
 		difficulty: 1,
 		source: "original",
@@ -366,7 +366,8 @@ const translation: IQuestion[] = [
 		lesson: "svjetla-motornih-plovila",
 		level: "common",
 		type: "single",
-		prompt: "Katere luči kaže motorna ladja, dolga 30 m, ko pluje?",
+		prompt:
+			"Katere luči mora med plovbo obvezno kazati 30 m dolga motorna ladja?",
 		options: [
 			{
 				id: "a",
@@ -623,7 +624,7 @@ const translation: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Katera jadrnica sme uporabljati tribarvno svetilko na vrhu jambora?",
+			"Pod katero dolžino sme jadrnica uporabljati tribarvno svetilko na vrhu jambora?",
 		options: [
 			{
 				id: "a",
@@ -659,7 +660,7 @@ const translation: IQuestion[] = [
 		level: "common",
 		type: "true-false",
 		prompt:
-			"Jadrnica, ki pluje z dvignjenimi jadri in prižganim motorjem, se šteje za motorno plovilo.",
+			"Jadrnica, ki jo poganja motor, se šteje za motorno plovilo tudi z dvignjenimi jadri.",
 		options: [
 			{
 				id: "t",

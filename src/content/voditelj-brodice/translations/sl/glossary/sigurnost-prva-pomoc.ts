@@ -52,7 +52,7 @@ const terms: IGlossaryTerm[] = [
 		term: "termozaščitna sredstva",
 		aka: ["termozaščita", "termo folija"],
 		definition:
-			"Osebna sredstva, ki varujejo telo pred ohlajanjem, na primer termo folija. Prehlajeno osebo zavij vanjo ali v odeje in ji pokrij glavo.",
+			"Osebna sredstva, ki varujejo telo pred ohlajanjem, na primer termo folija. Podhlajeno osebo zavij vanjo ali v odeje in ji pokrij glavo.",
 		lesson: "sredstva-za-spasavanje",
 	},
 	{
@@ -207,7 +207,7 @@ const terms: IGlossaryTerm[] = [
 		id: "pothladenost",
 		area: "sigurnost-prva-pomoc",
 		term: "podhladitev",
-		aka: ["hipotermija", "prehlajanje"],
+		aka: ["hipotermija", "podhlajanje"],
 		definition:
 			"Nevarno izgubljanje telesne toplote, zlasti v morju: tresenje, nato zmedenost in zaspanost. V vodi takoj obleci jopič, ne slači oblačil in pokrij glavo.",
 		lesson: "prezivljavanje-u-moru",

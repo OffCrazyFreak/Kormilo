@@ -540,7 +540,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Črka J je Juliett (izgovor Džulijet). Jenki je Y, Juniform pa U, čeprav se obe besedi izgovarjata z glasom j.",
+			"Črka J je Juliett (izgovor Džulijet). Yankee (izgovor Jenki) je Y, Uniform (izgovor Juniform) pa U, čeprav se obe besedi izgovarjata z glasom j.",
 		ruleRef: "Radijski pravilnik ITU, dodatek 14 (preglednica za črkovanje)",
 		difficulty: 2,
 		source: "original",
@@ -957,7 +957,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Na kanalu 16 samo napovej opozorilo in povej, kateri delovni kanal boš uporabil, da kanal 16 ostane prost. Podrobnosti, vključno s položajem in časom, sporoči na delovnem kanalu.",
+			"Na kanalu 16 samo napovej opozorilo in povej, na katerem delovnem kanalu sledi sporočilo, da kanal 16 ostane prost. Podrobnosti, vključno s položajem in časom, sporoči na delovnem kanalu.",
 		ruleRef:
 			"Radijski pravilnik ITU (postopki v sili, ob nujnosti in za varnost)",
 		difficulty: 3,
@@ -973,7 +973,7 @@ const translation: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "Končal sem, zdaj govori ti",
+				text: "Moja oddaja je končana, zdaj govori ti",
 				correct: true,
 			},
 			{

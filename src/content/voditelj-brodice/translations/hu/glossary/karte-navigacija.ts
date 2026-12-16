@@ -121,8 +121,7 @@ const translation: IGlossaryTerm[] = [
 		id: "hrid",
 		area: "karte-navigacija",
 		term: "kiemelkedő szikla",
-		definition:
-			"A tengerből kiálló szikla. A hajózási térképen a szikla jeléhez tartozik.",
+		definition: "A tengerből kiálló szikla. Nem fenéktípus.",
 		lesson: "pomorska-karta",
 	},
 	{
