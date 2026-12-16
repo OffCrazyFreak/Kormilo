@@ -4,7 +4,9 @@ import {
 	pistonLift,
 	strokeIndexAt,
 } from "@/components/custom/visuals/four-stroke-engine/engine-cycles";
+import Viewport from "@/components/custom/visuals/shared/stage/viewport";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import { cutaway } from "./cutaway";
 
 interface IEngineCylinderProps {
 	mode: EngineMode;
@@ -49,132 +51,158 @@ export default function EngineCylinder({
 	const goingUp = mode === "two-stroke" ? index === 0 : index % 2 === 1;
 
 	return (
-		<svg
-			viewBox="0 0 240 300"
-			className="mx-auto block w-full max-w-64"
-			role="img"
-			aria-label={label}
+		<Viewport
+			label={label}
+			disabled={mode === "two-stroke"}
+			orbit={18}
+			draw={(s) =>
+				cutaway(
+					s,
+					crankAngle,
+					GAS[mode][index] ?? PALETTE.sea,
+					intakeOpen,
+					exhaustOpen,
+					igniting,
+					[
+						t("intake"),
+						t("exhaust"),
+						mode === "diesel" ? t("injector") : t("sparkPlug"),
+					],
+				)
+			}
 		>
-			<rect width="240" height="300" rx="16" fill={PALETTE.light} />
-			<rect
-				x="70"
-				y={HEAD}
-				width="100"
-				height={pistonTop - HEAD}
-				fill={GAS[mode][index] ?? PALETTE.sea}
-				opacity="0.85"
-			/>
-			<path
-				d={`M62 ${HEAD - 18} H178 V232 H170 V${HEAD} H70 V232 H62 z`}
-				fill="#5b6475"
-			/>
-
-			{mode === "two-stroke" ? (
-				<g fill={portsOpen ? PALETTE.sun : "#3a4253"}>
-					<rect x="62" y="166" width="8" height="22" />
-					<rect x="170" y="160" width="8" height="22" />
-				</g>
-			) : (
-				<g stroke="#1d2433" strokeWidth="3" fill="#1d2433">
-					<line x1="92" y1={HEAD - 30} x2="92" y2={HEAD + intakeOpen - 2} />
-					<rect x="82" y={HEAD - 3 + intakeOpen} width="20" height="4" />
-					<line x1="148" y1={HEAD - 30} x2="148" y2={HEAD + exhaustOpen - 2} />
-					<rect x="138" y={HEAD - 3 + exhaustOpen} width="20" height="4" />
-				</g>
-			)}
-
-			{mode === "diesel" ? (
-				<g>
-					<rect
-						x="114"
-						y={HEAD - 34}
-						width="12"
-						height="30"
-						rx="3"
-						fill="#3a4253"
-					/>
-					{igniting && (
-						<path
-							d={`M120 ${HEAD} l-14 26 h28 z`}
-							fill="#ff8a3c"
-							opacity="0.8"
-						/>
-					)}
-				</g>
-			) : (
-				<g>
-					<rect
-						x="115"
-						y={HEAD - 36}
-						width="10"
-						height="32"
-						rx="2"
-						fill="#eaf3ff"
-						stroke="#1d2433"
-					/>
-					{igniting && (
-						<circle
-							cx="120"
-							cy={HEAD + 6}
-							r="10"
-							fill={PALETTE.sunPale}
-							stroke={PALETTE.sun}
-							strokeWidth="3"
-						/>
-					)}
-				</g>
-			)}
-
-			<rect
-				x="72"
-				y={pistonTop}
-				width="96"
-				height="40"
-				rx="4"
-				fill="#8a94a6"
-				stroke="#1d2433"
-			/>
-			<line
-				x1="120"
-				y1={pistonTop + 26}
-				x2={pin.x}
-				y2={pin.y}
-				stroke="#1d2433"
-				strokeWidth="8"
-				strokeLinecap="round"
-			/>
-			<circle
-				cx={CRANK.x}
-				cy={CRANK.y}
-				r={CRANK.r + 6}
-				fill="none"
-				stroke="#5b6475"
-				strokeWidth="2"
-				strokeDasharray="3 4"
-			/>
-			<circle cx={pin.x} cy={pin.y} r="6" fill="#1d2433" />
-			<circle cx={CRANK.x} cy={CRANK.y} r="5" fill="#5b6475" />
-
-			<g
-				transform={`translate(206 ${(HEAD + BDC_TOP) / 2}) rotate(${goingUp ? 0 : 180})`}
+			<svg
+				viewBox="0 0 240 300"
+				className="mx-auto block w-full max-w-64"
+				role="img"
+				aria-label={label}
 			>
-				<path d="M0 -26 L12 -8 H4 V26 H-4 V-8 H-12 z" fill={PALETTE.navy} />
-			</g>
-			<g fontSize="9" fill={PALETTE.navy} textAnchor="middle">
-				{mode !== "two-stroke" && (
-					<text x="72" y="16">
-						{t("intake")}
-					</text>
+				<rect width="240" height="300" rx="16" fill={PALETTE.light} />
+				<rect
+					x="70"
+					y={HEAD}
+					width="100"
+					height={pistonTop - HEAD}
+					fill={GAS[mode][index] ?? PALETTE.sea}
+					opacity="0.85"
+				/>
+				<path
+					d={`M62 ${HEAD - 18} H178 V232 H170 V${HEAD} H70 V232 H62 z`}
+					fill="#5b6475"
+				/>
+
+				{mode === "two-stroke" ? (
+					<g fill={portsOpen ? PALETTE.sun : "#3a4253"}>
+						<rect x="62" y="166" width="8" height="22" />
+						<rect x="170" y="160" width="8" height="22" />
+					</g>
+				) : (
+					<g stroke="#1d2433" strokeWidth="3" fill="#1d2433">
+						<line x1="92" y1={HEAD - 30} x2="92" y2={HEAD + intakeOpen - 2} />
+						<rect x="82" y={HEAD - 3 + intakeOpen} width="20" height="4" />
+						<line
+							x1="148"
+							y1={HEAD - 30}
+							x2="148"
+							y2={HEAD + exhaustOpen - 2}
+						/>
+						<rect x="138" y={HEAD - 3 + exhaustOpen} width="20" height="4" />
+					</g>
 				)}
-				{mode !== "two-stroke" && (
-					<text x="168" y="16">
-						{t("exhaust")}
-					</text>
+
+				{mode === "diesel" ? (
+					<g>
+						<rect
+							x="114"
+							y={HEAD - 34}
+							width="12"
+							height="30"
+							rx="3"
+							fill="#3a4253"
+						/>
+						{igniting && (
+							<path
+								d={`M120 ${HEAD} l-14 26 h28 z`}
+								fill="#ff8a3c"
+								opacity="0.8"
+							/>
+						)}
+					</g>
+				) : (
+					<g>
+						<rect
+							x="115"
+							y={HEAD - 36}
+							width="10"
+							height="32"
+							rx="2"
+							fill="#eaf3ff"
+							stroke="#1d2433"
+						/>
+						{igniting && (
+							<circle
+								cx="120"
+								cy={HEAD + 6}
+								r="10"
+								fill={PALETTE.sunPale}
+								stroke={PALETTE.sun}
+								strokeWidth="3"
+							/>
+						)}
+					</g>
 				)}
-				<text x="120" y="16">
-					{mode === "diesel" ? t("injector") : t("sparkPlug")}
-				</text>
-			</g>
-		</svg>
+
+				<rect
+					x="72"
+					y={pistonTop}
+					width="96"
+					height="40"
+					rx="4"
+					fill="#8a94a6"
+					stroke="#1d2433"
+				/>
+				<line
+					x1="120"
+					y1={pistonTop + 26}
+					x2={pin.x}
+					y2={pin.y}
+					stroke="#1d2433"
+					strokeWidth="8"
+					strokeLinecap="round"
+				/>
+				<circle
+					cx={CRANK.x}
+					cy={CRANK.y}
+					r={CRANK.r + 6}
+					fill="none"
+					stroke="#5b6475"
+					strokeWidth="2"
+					strokeDasharray="3 4"
+				/>
+				<circle cx={pin.x} cy={pin.y} r="6" fill="#1d2433" />
+				<circle cx={CRANK.x} cy={CRANK.y} r="5" fill="#5b6475" />
+
+				<g
+					transform={`translate(206 ${(HEAD + BDC_TOP) / 2}) rotate(${goingUp ? 0 : 180})`}
+				>
+					<path d="M0 -26 L12 -8 H4 V26 H-4 V-8 H-12 z" fill={PALETTE.navy} />
+				</g>
+				<g fontSize="9" fill={PALETTE.navy} textAnchor="middle">
+					{mode !== "two-stroke" && (
+						<text x="72" y="16">
+							{t("intake")}
+						</text>
+					)}
+					{mode !== "two-stroke" && (
+						<text x="168" y="16">
+							{t("exhaust")}
+						</text>
+					)}
+					<text x="120" y="16">
+						{mode === "diesel" ? t("injector") : t("sparkPlug")}
+					</text>
+				</g>
+			</svg>
+		</Viewport>
 	);
 }

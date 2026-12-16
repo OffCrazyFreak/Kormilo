@@ -2,6 +2,25 @@
 
 The Vizualizacije tab on `/pitanja` lists the interactive lesson blocks by course area. Each row opens the visual with the captions and configurations used in the lessons. New lesson visuals appear there automatically.
 
+## Ten-scene 3D preview
+
+Open a lesson through the Vizualizacije tab or use the gallery links below. The preview covers waves, vessel lights, the four-stroke cylinder, speed over ground, a fix from two bearings, lighthouse flashes, buoy marks, anchoring, knots and boat dimensions.
+
+The existing controls still select the lesson state. The scene projects points in three dimensions onto a canvas. Drag horizontally on waves, the cylinder, the lighthouse, the buoy or a knot to change the view. Vessel lights follow the bearing control. Plotting and measurement views keep a fixed camera so the scale and angles stay meaningful.
+
+| File under `src/components/custom/visuals/shared/stage/` | Role |
+| --- | --- |
+| `viewport.tsx` | Draws the selected view and pauses the wave animation off screen. |
+| `scene.ts` | Projects points, orders faces by depth and draws lines and labels. |
+| `harbour.ts` | Shares the boat, sea, sky and lighthouse between lessons. |
+
+| Automatic | Check by hand |
+| --- | --- |
+| Lessons, the public tab and the gallery share the same visual components. | Confirm each lesson variant in the gallery, including question views that hide answers. |
+| Existing message keys supply labels in Croatian, English, German and Italian. | Check the longest labels on a phone. Text inside a canvas cannot wrap like HTML. |
+
+The preview needs no new package or environment setting. It keeps the original drawings for browsers without a canvas context, for selected question views and for other lesson modes such as the two-stroke cycle and the single-landmark bearing rule. The boat and seabed are schematic. The lesson calculations supply the numbers.
+
 ## Adding a prop or a visual
 
 When you add a prop or a visual, add the prop combination to `src/features/visual-gallery/constants/gallery-variants.ts` too; nothing enforces it.
@@ -23,7 +42,7 @@ Depth is the page background, then one surface, then at most one tint-only inset
 
 ## Conventions
 
-- Mobile first at 375 px, SVG drawings, Motion for animation. Animations start on their own unless the reader asked for reduced motion; then they wait for the play button.
+- Mobile first at 375 px, SVG drawings or projected canvas scenes, Motion for playback controls. Animations start on their own unless the reader asked for reduced motion; then they wait for the play button.
 - On iPhone the silent switch mutes the signal player's sound.
 - A player calls `takeOverSound` (`shared/current-sound.ts`) before it starts, so two sounds never play over each other.
 - Questions reuse visuals as media. Render question media with `<VisualFrame hideAnswer>` until the learner answers: every visual then leaves out the names, labels, worked results and built-in quizzes that would give the answer away, and shows only the drawing. Drop `hideAnswer` after answering to show the full visual.
