@@ -1,4 +1,4 @@
-import { useReducedMotion, useScroll } from "motion/react";
+import { useEffect, useRef } from "react";
 import AreasSection from "@/features/landing/components/sections/areas-section";
 import CategoriesSection from "@/features/landing/components/sections/categories-section";
 import FaqSection from "@/features/landing/components/sections/faq-section";
@@ -11,47 +11,34 @@ import ProcedureSection from "@/features/landing/components/sections/procedure-s
 import PwaSection from "@/features/landing/components/sections/pwa-section";
 import QuoteSection from "@/features/landing/components/sections/quote-section";
 import ReadinessSection from "@/features/landing/components/sections/readiness-section";
-import Moon from "@/features/landing/components/sky/moon";
-import SkyGradient from "@/features/landing/components/sky/sky-gradient";
-import StarField from "@/features/landing/components/sky/star-field";
-import Sun from "@/features/landing/components/sky/sun";
-import { NAVY, NIGHT } from "@/features/landing/constants/palette";
+import { startVoyage } from "../scene/voyage";
+import "../riva.css";
+import "../landing-header.css";
 
-/**
- * The "Zlatni sat" landing concept.
- * A live sky that starts pure white and light blue and, as you scroll, dives
- * into deep navy. A warm sun crosses left to right and sets behind the right
- * edge; once it is dark a moon rises on the left and crosses too.
- */
 export default function LandingPage() {
-	const reduce = !!useReducedMotion();
-	const { scrollYProgress } = useScroll();
-
+	const page = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		if (page.current) return startVoyage(page.current);
+	}, []);
 	return (
-		<div
-			className="relative min-h-svh overflow-hidden font-sans"
-			style={{ color: NAVY }}
-		>
-			<SkyGradient reduce={reduce} scrollYProgress={scrollYProgress} />
-			<StarField reduce={reduce} scrollYProgress={scrollYProgress} />
-			<Sun reduce={reduce} scrollYProgress={scrollYProgress} />
-			{!reduce && <Moon scrollYProgress={scrollYProgress} />}
-
-			<HeroSection reduce={reduce} />
-			<IntroSection reduce={reduce} />
-			<CategoriesSection reduce={reduce} />
-			<ProcedureSection reduce={reduce} />
-			<AreasSection reduce={reduce} />
-			<PillarsSection reduce={reduce} />
-			<ReadinessSection reduce={reduce} />
-			<FreeSection reduce={reduce} />
-			<PwaSection reduce={reduce} />
-			{/* Without the scroll-driven sky these sections need their own night background for their light text. */}
-			<div style={reduce ? { background: NIGHT } : undefined}>
-				<QuoteSection />
-				<FaqSection />
-				<FinalCtaSection />
+		<div ref={page} className="riva">
+			<div className="seascape" aria-hidden>
+				<canvas />
+				<div className="chart-grid" />
 			</div>
+			<canvas aria-hidden className="shade" />
+			<HeroSection />
+			<IntroSection />
+			<CategoriesSection />
+			<ProcedureSection />
+			<AreasSection />
+			<PillarsSection />
+			<ReadinessSection />
+			<FreeSection />
+			<PwaSection />
+			<QuoteSection />
+			<FaqSection />
+			<FinalCtaSection />
 		</div>
 	);
 }

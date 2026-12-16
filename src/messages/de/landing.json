@@ -6,7 +6,8 @@
 		"freeNote": "Ohne Registrierung. Dein Fortschritt bleibt in deinem Browser, bis du dich anmeldest."
 	},
 	"hero": {
-		"eyebrow": "SKIPPER / DEIN SOMMER AUF DEM MEER",
+		"eyebrow": "Skipper · Dein Sommer auf dem Meer",
+		"try": "Probier’s aus",
 		"title": "Segle ruhig los,<br></br><accent>komm bereit</accent> im Hafen an.",
 		"description": "Kormilo führt dich durch die ganze Prüfung zum Skipper (voditelj brodice), ruhig und klar, vom hellen Morgen bis zur Sternennacht. Während die Sonne über den Himmel zieht, wird dir der Lernstoff immer klarer."
 	},
@@ -15,7 +16,7 @@
 		"description": "Für den Skipper brauchst du kein Talent, nur ein bisschen Ordnung. Wir teilen den Lernstoff in kleine Teile, üben deine schwachen Stellen und simulieren die echte Prüfung. Der Rest ist Genuss auf dem Meer."
 	},
 	"categories": {
-		"title": "Zwei Kategorien, ein Meer",
+		"title": "Zwei Kategorien, <accent>ein Meer</accent>",
 		"minAge": "ab {age, plural, one {# Jahr} other {# Jahren}}",
 		"footnote": "Nach dem Pravilnik o brodicama i jahtama (Verordnung über Boote und Yachten). Die Vorschriften können sich ändern. Zuletzt geprüft: {date}",
 		"a": {
@@ -30,7 +31,7 @@
 		}
 	},
 	"procedure": {
-		"title": "Acht Schritte bis zum Meer",
+		"title": "Acht Schritte <accent>bis zum Meer</accent>",
 		"weAreHere": "HIER SIND WIR",
 		"steps": {
 			"category": {
@@ -72,7 +73,7 @@
 		"count": "{count, plural, one {# Bereich} other {# Bereiche}} Lernstoff, 5 Prüfungsfächer für B"
 	},
 	"pillars": {
-		"title": "So führt dich Kormilo",
+		"title": "So <accent>führt dich Kormilo</accent>",
 		"learn": {
 			"name": "Lernen",
 			"tagline": "Kurze visuelle Lektionen",
@@ -109,7 +110,7 @@
 		}
 	},
 	"pricing": {
-		"title": "Alles ist kostenlos. Für immer.",
+		"title": "Alles ist kostenlos.",
 		"description": "Die ganze App funktioniert ohne Registrierung. Mit der Anmeldung über Google speicherst du Fortschritt und schwache Themen auf allen Geräten, mit einem Klick und ohne Passwort.",
 		"noAds": "keine Werbung und keine Zahlungen",
 		"footnote": "Der Betrag für die Prüfung B steht auf dem Formular des Ministeriums; der Betrag für die Prüfung A und der Kurspreis stammen von Webseiten von Schulen, lass sie dir also beim Hafenkapitanat bestätigen. Die Beträge können sich ändern, besonders wenn die angekündigten neuen Regeln kommen. Zuletzt geprüft: {date}",
@@ -159,7 +160,7 @@
 		"source": "ADRIATISCHE WEISHEIT"
 	},
 	"faq": {
-		"title": "Häufige Fragen",
+		"title": "Häufige <accent>Fragen</accent>",
 		"items": {
 			"languages": {
 				"question": "Kann ich die Prüfung auf Englisch oder Deutsch ablegen?",

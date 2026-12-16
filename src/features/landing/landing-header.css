@@ -1,0 +1,92 @@
+header[data-riva] {
+	& > div > a {
+		color: inherit;
+	}
+	background: transparent;
+	border: 0;
+	backdrop-filter: none;
+	color: #092b3c;
+	& > div {
+		height: 63px;
+		max-width: none;
+		padding-inline: 6vw;
+		position: relative;
+	}
+	& > div:after {
+		content: "";
+		position: absolute;
+		inset: auto 4vw 0;
+		height: 1px;
+		background: currentColor;
+		opacity: 0.32;
+	}
+	& nav {
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		gap: clamp(22px, 4vw, 82px);
+	}
+	& nav a {
+		color: inherit;
+		font-size: 17px;
+	}
+	& button svg {
+		width: 21px;
+		height: 21px;
+	}
+	& > div > a svg,
+	& .text-ink {
+		color: inherit;
+	}
+	& button:is([aria-haspopup="dialog"], [aria-haspopup="menu"]) {
+		background: none;
+		border: none;
+		color: inherit;
+		padding: 0;
+		width: auto;
+		gap: 8px;
+		min-width: 36px;
+	}
+	& button .ml-auto {
+		display: none;
+	}
+	&:not([data-away]) > div > a > span:first-child {
+		display: block;
+	}
+	&:not([data-away]) > div > a > span:first-child svg {
+		width: 36px;
+		height: 36px;
+	}
+	&:not([data-away]) > div > a > span:nth-child(2) {
+		display: none;
+	}
+	@media (min-width: 768px) {
+		& > div {
+			height: 82px;
+			padding-inline: 4vw;
+		}
+		& > div > .ml-auto {
+			gap: 16px;
+		}
+		&:not([data-away]) > div > a > span:first-child svg {
+			width: 45px;
+			height: 45px;
+		}
+	}
+	&[data-away] {
+		background: #05293b;
+		color: #fff9ed;
+	}
+	&[data-away] > div {
+		height: 62px;
+	}
+	&[data-away] > div:after {
+		opacity: 0;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		transition: background 0.18s;
+		& > div {
+			transition: height 0.3s;
+		}
+	}
+}

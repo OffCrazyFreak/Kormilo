@@ -1,0 +1,148 @@
+import type { mount } from "./renderer";
+import { shade } from "./shade";
+
+function stopsFor(page: HTMLElement, height: number) {
+	function at(id: string, fraction = 0.5) {
+		const section = page.querySelector<HTMLElement>(`#${id}`);
+		if (!section) throw new Error(`Missing landing section ${id}`);
+		return section.offsetTop + section.offsetHeight * fraction - height * 0.5;
+	}
+	const stops = [
+		0,
+		at("intro"),
+		at("categories"),
+		at("route"),
+		at("route", 0.87),
+		at("areas"),
+		at("lessons", 0.2),
+		at("lessons", 0.73),
+		at("ready", 0.12),
+		at("ready"),
+		at("price"),
+		at("phone"),
+		at("quote"),
+		at("faq"),
+		at("end", 0.12),
+		page.clientHeight - height,
+	];
+	let limit = page.clientHeight - height;
+	return stops
+		.reverse()
+		.map((stop) => {
+			limit = Math.min(stop, limit);
+			const y = limit;
+			limit -= 100;
+			return y;
+		})
+		.reverse();
+}
+function progressAt(stops: number[], y: number) {
+	let start = 0;
+	for (const [i, end] of stops.entries()) {
+		if (i && y <= end) return i - 1 + Math.max(0, (y - start) / (end - start));
+		start = end;
+	}
+	return stops.length - 1;
+}
+function required<T extends HTMLElement>(page: HTMLElement, selector: string) {
+	const node = page.querySelector<T>(selector);
+	if (!node) throw new Error(`Missing ${selector}`);
+	return node;
+}
+export function startVoyage(page: HTMLElement) {
+	const view = required(page, ".seascape");
+	const mask = required<HTMLCanvasElement>(page, ".shade");
+	const sea = required<HTMLCanvasElement>(view, "canvas");
+	const grid = required(view, ".chart-grid");
+	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+	let scene: ReturnType<typeof mount> | undefined;
+	let active = true,
+		frame = 0,
+		last = 0,
+		time = 1,
+		stops: number[] = [],
+		current = -1;
+	function fallback() {
+		scene?.dispose();
+		scene = undefined;
+		page.removeAttribute("data-live");
+		request();
+	}
+	function paint(now: number) {
+		frame = 0;
+		if (document.hidden) return;
+		const offset = page.getBoundingClientRect().top;
+		const progress = progressAt(stops, -offset);
+		const point = reduced.matches ? Math.round(progress) : progress;
+		if (scene) animate(scene, now, point, offset);
+		else showStill(point);
+	}
+	function showStill(point: number) {
+		const index = Math.round(point / 3);
+		if (index !== current)
+			view.style.backgroundImage =
+				index === 0 ? "" : `url(/riva/${index}.webp)`;
+		current = index;
+	}
+	function animate(
+		model: ReturnType<typeof mount>,
+		now: number,
+		point: number,
+		offset: number,
+	) {
+		const overlay = Math.max(
+			0,
+			Math.min(1, (point - 1.05) / 1.16, (4.36 - point) / 0.92),
+		);
+		grid.style.opacity = String(overlay * overlay * (3 - 2 * overlay) * 0.6);
+		time += Math.min(0.055, (now - last) / 1000);
+		last = now;
+		try {
+			model.draw(point, reduced.matches ? 1 : time, offset);
+			if (page.dataset.live === undefined) page.dataset.live = "";
+		} catch {
+			fallback();
+			return;
+		}
+		if (!reduced.matches) frame = requestAnimationFrame(idle);
+	}
+	function idle(now: number) {
+		if (now - last < 32) frame = requestAnimationFrame(idle);
+		else paint(now);
+	}
+	function request() {
+		if (active && !frame) frame = requestAnimationFrame(paint);
+	}
+	function measure() {
+		stops = stopsFor(page, view.clientHeight);
+		shade(page, mask);
+		request();
+	}
+	const observer = new ResizeObserver(measure);
+	observer.observe(page);
+	observer.observe(view);
+	for (const section of page.querySelectorAll("section"))
+		observer.observe(section);
+	window.addEventListener("scroll", request, { passive: true });
+	document.addEventListener("visibilitychange", request);
+	reduced.addEventListener("change", request);
+	sea.addEventListener("webglcontextlost", fallback);
+	measure();
+	import("./renderer")
+		.then(({ mount }) => {
+			if (!active) return;
+			scene = mount(sea);
+			request();
+		})
+		.catch(fallback);
+	return function cleanup() {
+		active = false;
+		cancelAnimationFrame(frame);
+		observer.disconnect();
+		window.removeEventListener("scroll", request);
+		document.removeEventListener("visibilitychange", request);
+		reduced.removeEventListener("change", request);
+		sea.removeEventListener("webglcontextlost", fallback);
+		scene?.dispose();
+	};
+}

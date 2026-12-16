@@ -1,0 +1,16 @@
+# Public landing page
+
+The public route renders the translated sections in `src/features/landing/components/landing-page.tsx` before the 3D module loads. It uses the same study destinations as the header. Below 768 px the hero also exposes them outside the menu. The header starts transparent and switches to the full wordmark on navy after 38 px of scrolling. Other routes keep their normal header.
+
+## How scrolling drives the scene
+
+- `scene/voyage.ts` measures the real sections and maps scroll position to a continuous journey. Check its stops when adding or moving a section. Opening a question, changing viewport size or loading a font can change their positions. The shade canvas follows the text boxes across section boundaries.
+- `scene/journey.ts` moves the coast past the boat and frames the marina, the overhead chart, the lighthouse and the anchorage. The same progress controls daylight, wake and anchor depth. Scrolling back reverses the journey.
+- `scene/renderer.ts` loads on the client and reuses the [Offshore lesson models](./VISUALS.md). The water and hull share the wave amplitude and clock. The title uses the official wheel paths between the background and vessel render passes. The real heading remains available to screen readers.
+- With reduced motion the scene holds still between scroll positions. If WebGL fails or the context is lost, the page selects stills from `public/riva` using the same progress. Keep the hero stills free of lettering so the HTML heading appears once.
+
+## Check a change
+
+Open the public route signed out at 375 and 1440 px. Compare the boat, wheel and shoreline against the approved Riva at the same scroll position. Follow each study link, open search and the mobile menu, expand a question, scroll to the anchor and back, then repeat with reduced motion and WebGL disabled. Check all six locales for wrapping. Course facts and dates follow [SEO.md](./SEO.md).
+
+The design uses [The Pudding's sticky graphic approach](https://pudding.cool/process/scrollytelling-sticky/) so normal document scrolling controls a single backdrop. [Wally](https://www.wally.com/en-us/) and [Riva Yacht](https://www.riva-yacht.com/en-us/) informed the open navigation above the boat.

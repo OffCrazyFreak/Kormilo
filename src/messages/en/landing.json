@@ -6,7 +6,8 @@
 		"freeNote": "No sign-up needed. Your progress stays in your browser until you sign in."
 	},
 	"hero": {
-		"eyebrow": "BOAT SKIPPER / YOUR SUMMER AT SEA",
+		"eyebrow": "Boat skipper · Your summer at sea",
+		"try": "Try it",
 		"title": "Set sail calmly,<br></br><accent>arrive ready</accent> in port.",
 		"description": "Kormilo guides you through the whole boat skipper exam, calm and clear, from a bright morning to a starry night. As the sun crosses the sky, the material gets clearer and clearer."
 	},
@@ -15,7 +16,7 @@
 		"description": "To be a boat skipper you do not need talent, just a little order. We split the material into small parts, practise your weak spots and simulate the real exam. The rest is enjoying the sea."
 	},
 	"categories": {
-		"title": "Two categories, one sea",
+		"title": "Two categories, <accent>one sea</accent>",
 		"minAge": "from {age, plural, one {# year} other {# years}} of age",
 		"footnote": "Based on the Pravilnik o brodicama i jahtama (Ordinance on Boats and Yachts). Rules can change. Last checked {date}",
 		"a": {
@@ -30,7 +31,7 @@
 		}
 	},
 	"procedure": {
-		"title": "Eight steps to the sea",
+		"title": "Eight steps <accent>to the sea</accent>",
 		"weAreHere": "WE ARE HERE",
 		"steps": {
 			"category": {
@@ -72,7 +73,7 @@
 		"count": "{count, plural, one {# area} other {# areas}} of material, 5 exam subjects for B"
 	},
 	"pillars": {
-		"title": "How Kormilo guides you",
+		"title": "How <accent>Kormilo guides you</accent>",
 		"learn": {
 			"name": "Learning",
 			"tagline": "Short visual lessons",
@@ -109,7 +110,7 @@
 		}
 	},
 	"pricing": {
-		"title": "Everything is free. Forever.",
+		"title": "Everything is free.",
 		"description": "The whole app works without sign-up. Signing in with Google keeps your progress and weak topics on all your devices, with one click and no password.",
 		"noAds": "no ads and no payments",
 		"footnote": "The B exam amount is from the Ministry's form; the A exam amount and the course price are from school websites, so confirm them with the harbour master's office. Amounts may change, especially when the announced new rules arrive. Last checked {date}",
@@ -159,7 +160,7 @@
 		"source": "ADRIATIC WISDOM"
 	},
 	"faq": {
-		"title": "Frequently asked questions",
+		"title": "Frequently asked <accent>questions</accent>",
 		"items": {
 			"languages": {
 				"question": "Can I sit the exam in English or German?",

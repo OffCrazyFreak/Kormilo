@@ -1,55 +1,48 @@
+import { Link } from "@tanstack/react-router";
+import { BookOpen, ClipboardCheck, PencilLine } from "lucide-react";
 import { useTranslations } from "use-intl";
-import FreeChip from "@/features/landing/components/free-chip";
-import LandingCtas from "@/features/landing/components/landing-ctas";
-import Sailboat from "@/features/landing/components/sailboat";
-import { MUTE, OCEAN } from "@/features/landing/constants/palette";
+import BrandMark from "@/components/custom/layout/brand-mark";
+import { studyLinks } from "@/components/custom/layout/header";
+import LandingCtas from "../landing-ctas";
 
-interface IHeroSectionProps {
-	reduce: boolean;
-}
-
-export default function HeroSection({ reduce }: IHeroSectionProps) {
+const icons = { lessons: BookOpen, practice: PencilLine, exam: ClipboardCheck };
+export default function HeroSection() {
 	const t = useTranslations("landing");
-
+	const nav = useTranslations("layout.header.nav");
 	return (
-		<section className="relative flex min-h-svh flex-col justify-center px-5 pt-24 pb-10 md:px-12">
-			<div className="mx-auto w-full max-w-6xl">
-				<p
-					className="font-mono text-[0.76rem] tracking-[0.24em]"
-					style={{ color: OCEAN }}
-				>
-					{t("hero.eyebrow")}
-				</p>
-				<h1 className="mt-4 max-w-4xl font-serif text-[2.7rem] leading-[1.02] sm:text-6xl md:text-7xl">
+		<section id="hero">
+			<h1>
+				<span className="sr-only">Kormilo</span>
+				<span aria-hidden>
+					K<BrandMark className="inline-block" />
+					rmilo
+				</span>
+			</h1>
+			<div>
+				<small>{t("hero.eyebrow")}</small>
+				<h2>
 					{t.rich("hero.title", {
 						br: () => <br />,
-						accent: (chunks) => (
-							<span className="italic" style={{ color: OCEAN }}>
-								{chunks}
-							</span>
-						),
+						accent: (chunks) => <em>{chunks}</em>,
 					})}
-				</h1>
-				<p
-					className="mt-4 max-w-lg text-[1.1rem] leading-relaxed"
-					style={{ color: MUTE }}
-				>
-					{t("hero.description")}
-				</p>
-				<div className="mt-8">
-					<LandingCtas />
-				</div>
-				<div className="mt-4 flex flex-wrap items-center gap-3">
-					<FreeChip />
-					<span className="text-[0.86rem]" style={{ color: MUTE }}>
-						{t("cta.freeNote")}
-					</span>
-				</div>
+				</h2>
 			</div>
-			<Sailboat
-				reduce={reduce}
-				className="absolute bottom-10 right-6 w-24 opacity-80 md:right-24 md:w-32"
-			/>
+			<div className="cta">
+				<LandingCtas />
+				<span>{t("cta.freeNote")}</span>
+			</div>
+			<nav className="shortcuts" aria-label={t("hero.try")}>
+				<strong>{t("hero.try")}</strong>
+				{studyLinks.map(({ to, labelKey }) => {
+					const Icon = icons[labelKey];
+					return (
+						<Link key={to} to={to}>
+							<Icon aria-hidden size={17} />
+							{nav(labelKey)}
+						</Link>
+					);
+				})}
+			</nav>
 		</section>
 	);
 }
