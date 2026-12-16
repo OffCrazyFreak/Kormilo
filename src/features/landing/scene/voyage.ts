@@ -128,12 +128,7 @@ export function startVoyage(page: HTMLElement) {
 				index === 0 ? "" : `url(/riva/${index}.webp)`;
 		current = index;
 	}
-	function animate(
-		model: ReturnType<typeof mount>,
-		now: number,
-		point: number,
-		offset: number,
-	) {
+	function updateGrid(point: number) {
 		const overlay = Math.max(
 			0,
 			Math.min(1, (point - 1.05) / 1.16, (4.36 - point) / 0.92),
@@ -142,6 +137,14 @@ export function startVoyage(page: HTMLElement) {
 			grid.style.opacity = String(overlay * overlay * (3 - 2 * overlay) * 0.6);
 			lastOverlay = overlay;
 		}
+	}
+	function animate(
+		model: ReturnType<typeof mount>,
+		now: number,
+		point: number,
+		offset: number,
+	) {
+		updateGrid(point);
 		time += Math.min(0.055, (now - last) / 1000);
 		last = now;
 		try {
