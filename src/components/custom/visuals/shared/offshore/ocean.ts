@@ -67,19 +67,8 @@ float stars=hash(floor(d.xy*410.));c+=night*step(.997,stars)*smoothstep(.06,.4,d
 gl_FragColor=vec4(c,1.);}`,
 		}),
 	);
-	const geo = new T.PlaneGeometry(250, 250, 220, 220);
-	geo.rotateX(-PI / 2);
-	const pos = geo.getAttribute("position");
-	for (let i = 0; i < pos.count; i++) {
-		const x = pos.getX(i),
-			z = pos.getZ(i);
-		pos.setXYZ(
-			i,
-			x * (0.19 + (0.81 * abs(x)) / 125),
-			0,
-			z * (0.19 + (0.81 * abs(z)) / 125),
-		);
-	}
+	waterSurface ??= buildWater();
+	const geo = waterSurface.clone();
 	mesh(
 		root,
 		geo,
@@ -120,6 +109,38 @@ gl_FragColor=vec4(c,1.);}`,
 	return { sky, u };
 }
 export function coast(root: T.Scene, night = false) {
+	coastSurface ??= buildCoast();
+	const ridges = coastSurface.clone();
+	mesh(
+		root,
+		ridges,
+		new T.MeshStandardMaterial({
+			color: night ? 0x19304b : 0x5d8291,
+			side: T.DoubleSide,
+		}),
+	);
+}
+
+let waterSurface: T.PlaneGeometry | undefined;
+function buildWater() {
+	const geo = new T.PlaneGeometry(250, 250, 220, 220);
+	geo.rotateX(-PI / 2);
+	const pos = geo.getAttribute("position");
+	for (let i = 0; i < pos.count; i++) {
+		const x = pos.getX(i),
+			z = pos.getZ(i);
+		pos.setXYZ(
+			i,
+			x * (0.19 + (0.81 * abs(x)) / 125),
+			0,
+			z * (0.19 + (0.81 * abs(z)) / 125),
+		);
+	}
+	return geo;
+}
+
+let coastSurface: T.PlaneGeometry | undefined;
+function buildCoast() {
 	const ridges = new T.PlaneGeometry(1, 1, 320, 18);
 	const points = ridges.getAttribute("position");
 	for (let i = 0; i < points.count; i++) {
@@ -136,12 +157,5 @@ export function coast(root: T.Scene, night = false) {
 		points.setXYZ(i, r * sin(a), y, r * cos(a));
 	}
 	ridges.computeVertexNormals();
-	mesh(
-		root,
-		ridges,
-		new T.MeshStandardMaterial({
-			color: night ? 0x19304b : 0x5d8291,
-			side: T.DoubleSide,
-		}),
-	);
+	return ridges;
 }
