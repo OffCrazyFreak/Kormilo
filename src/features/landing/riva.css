@@ -515,3 +515,67 @@
 		}
 	}
 }
+
+.force-light
+	[data-sonner-toaster][data-y-position="top"][data-x-position="right"] {
+	margin-top: 18px;
+	@layer components {
+		& [data-cancel],
+		& [data-close-button] {
+			/* biome-ignore lint/complexity/noImportantStyles: The shared Toaster fixes both backgrounds with important utilities. */
+			background: transparent !important;
+		}
+	}
+
+	& [data-sonner-toast] {
+		--normal-bg: #092437;
+		--normal-text: #fff9ed;
+		--normal-border: transparent;
+		background: linear-gradient(145deg, #183d47, #092437);
+		border-radius: 19px;
+		padding: 16px;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 12px;
+	}
+	& [data-icon] {
+		margin: 0;
+		width: 22px;
+		height: 22px;
+		color: #ffd390;
+	}
+	& [data-content] {
+		flex: 1 1 calc(100% - 34px);
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+	& [data-title] {
+		font:
+			italic 17px / 1.35 Georgia,
+			serif;
+	}
+	& [data-button],
+	& [data-close-button] {
+		margin: 0;
+		height: auto;
+		min-height: 44px;
+		max-width: 100%;
+		padding: 8px 12px;
+		border-radius: 999px;
+		font-size: 14px;
+		overflow-wrap: anywhere;
+	}
+	& [data-close-button] {
+		position: static;
+		transform: none;
+		width: 44px;
+		order: 1;
+	}
+	& [data-action] {
+		order: 2;
+		background: #ffd390;
+		color: #082638;
+		font-weight: 700;
+		padding-inline: 18px;
+	}
+}
