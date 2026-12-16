@@ -22,16 +22,12 @@ function chainRange(depth: number): IChainRange {
 	return { min: depth * SCOPE_MIN, max: depth * SCOPE_MAX };
 }
 
-/** Horizontal distance from anchor to bow in metres, treating the drawn chain as a straight line. */
-export function anchorDistance(depth: number, weather: Weather): number {
-	const scope = DRAWN_SCOPE[weather];
-
-	return depth * Math.sqrt(scope * scope - 1);
+export function chainLength(depth: number, weather: Weather) {
+	return depth * DRAWN_SCOPE[weather];
 }
 
-/** Pixels per metre, the same for both weathers so the wind chain looks longer at the same depth. */
-export function sideScale(depth: number, width: number): number {
-	return Math.min(9, width / anchorDistance(depth, "wind"));
+export function anchorDistance(depth: number, length: number) {
+	return Math.sqrt(Math.max(0, length ** 2 - depth ** 2));
 }
 
 /** The two ends of the chain rule as shown: "15" and "20 m" for a 5 m depth. */
@@ -53,6 +49,6 @@ function formatNumber(value: number): string {
 /** Schematic boat length for the top view; the lesson gives none, so it is never labelled. */
 const BOAT_METRES = 8;
 
-export function boatShareOfRadius(depth: number, weather: Weather): number {
-	return BOAT_METRES / (anchorDistance(depth, weather) + BOAT_METRES);
+export function boatShareOfRadius(depth: number, length: number): number {
+	return BOAT_METRES / (anchorDistance(depth, length) + BOAT_METRES);
 }

@@ -69,6 +69,7 @@ export default function SogFigure({
 				water: speeds.water.y,
 				reach: speeds.ground.x,
 			}}
+			disabled={hideGround}
 			label={label}
 		>
 			<svg
@@ -77,7 +78,21 @@ export default function SogFigure({
 				aria-label={label}
 				className="block h-auto w-full rounded-[0.6rem] border border-ink/15"
 			>
-				<rect width="320" height="300" fill={PALETTE.sea} />
+				<rect width="320" height="300" fill="#b5e4e6" />
+				{Array.from({ length: 12 }, (_, i) => (
+					<path
+						key={String(i * 24)}
+						d={`M0 ${i * 24}h320 M${i * 26} 0v300`}
+						stroke="#4aa5b2"
+						opacity=".25"
+					/>
+				))}
+				<path
+					d="M0 164L26 192L23 223L47 253L39 300H0ZM320 300H277L288 261L277 237L320 195Z"
+					fill="#d9c790"
+					stroke="#79c5b7"
+					strokeWidth="7"
+				/>
 
 				<path
 					d={`M${CX} ${BOW_Y + 2} C${CX + 12} ${BOW_Y + 14} ${CX + 14} ${BOW_Y + 30} ${CX + 12} ${BOW_Y + 52} H${CX - 12} C${CX - 14} ${BOW_Y + 30} ${CX - 12} ${BOW_Y + 14} ${CX} ${BOW_Y + 2} Z`}
@@ -86,6 +101,11 @@ export default function SogFigure({
 					strokeWidth="1.6"
 				/>
 
+				<g transform={`translate(${CX} ${BOW_Y})`}>
+					<path d="M-9 19Q0 11 9 19L8 32H-8Z" fill="#083655" />
+					<path d="M-7 21H7V30H-7Z" fill="#fff6da" />
+					<rect x="-8" y="35" width="16" height="13" fill="#bf8445" />
+				</g>
 				{!beam && (
 					<path
 						d={`M${waterTo.x} ${waterTo.y} H${currentFrom.x}${hideGround ? "" : ` M${currentTo.x} ${currentTo.y} H${groundTo.x}`}`}

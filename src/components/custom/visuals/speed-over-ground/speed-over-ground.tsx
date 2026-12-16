@@ -22,6 +22,7 @@ import {
 	summaryLine,
 } from "@/components/custom/visuals/speed-over-ground/sog-summary";
 import { useFormatKnots } from "@/components/custom/visuals/speed-over-ground/use-format-knots";
+import HarbourRun from "./harbour-run";
 
 interface ISpeedOverGroundProps {
 	current?: CurrentSide;
@@ -51,7 +52,9 @@ export default function SpeedOverGround({
 }: ISpeedOverGroundProps) {
 	const t = useTranslations("visuals.speed-over-ground");
 	const formatKnots = useFormatKnots();
-	const [side, setSide] = useState<CurrentSide>(current ?? "pramac");
+	const [side, setSide] = useState<CurrentSide>(
+		current ?? (hideAnswer ? "pramac" : "bok"),
+	);
 	const [log, setLog] = useState(speed ?? 6);
 	const [drift, setDrift] = useState(currentSpeed ?? 2);
 	const speeds = computeSpeeds(log, drift, side);
@@ -71,6 +74,7 @@ export default function SpeedOverGround({
 	return (
 		<div className="space-y-4">
 			<OptionButtons
+				tone="night"
 				label={t("currentFrom")}
 				options={CURRENT_SIDES.map((id) => ({
 					value: id,
@@ -80,15 +84,19 @@ export default function SpeedOverGround({
 				onChange={setSide}
 			/>
 
-			<div className="grid gap-4 md:grid-cols-2 md:items-center">
-				<SogFigure
-					speeds={speeds}
-					side={side}
-					hideGround={false}
-					label={figureLabel(t, formatKnots, readings, speeds)}
-				/>
+			<div className="space-y-3">
+				{side === "bok" ? (
+					<HarbourRun log={log} drift={drift} />
+				) : (
+					<SogFigure
+						speeds={speeds}
+						side={side}
+						hideGround={false}
+						label={figureLabel(t, formatKnots, readings, speeds)}
+					/>
+				)}
 
-				<div className="space-y-3">
+				<div className="grid gap-3 md:grid-cols-2">
 					<LabelledSlider
 						label={t("logSlider")}
 						value={log}
@@ -104,14 +112,15 @@ export default function SpeedOverGround({
 						onChange={setDrift}
 					/>
 
-					<StatusBox className="text-[0.9rem] leading-relaxed">
-						<p className="font-semibold">
-							{summaryLine(t, formatKnots, readings, speeds)}
-						</p>
-						{side !== "bok" && (
+					{side !== "bok" && (
+						<StatusBox className="text-[0.9rem] leading-relaxed md:col-span-2">
+							<p className="font-semibold">
+								{summaryLine(t, formatKnots, readings, speeds)}
+							</p>
+
 							<p className="mt-1 text-ink/70">{t("logNote")}</p>
-						)}
-					</StatusBox>
+						</StatusBox>
+					)}
 				</div>
 			</div>
 		</div>

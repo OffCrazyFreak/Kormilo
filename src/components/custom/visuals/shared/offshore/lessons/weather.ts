@@ -1,4 +1,5 @@
 import * as T from "three";
+import { hullMotion } from "../../../wave-heading/motion";
 import {
 	arrow,
 	ball,
@@ -16,42 +17,28 @@ import {
 } from "../parts";
 import { boat } from "../seamanship";
 import type { IView, IWorld } from "../spec";
+import { bowSpray } from "./bow-spray";
 
 export function seaState(world: IWorld): IView {
 	const {
 		model: { id, weight = 0 },
 	} = world;
 	const craft = boat(world);
-	const amplitude = id === "wave-heading" ? 0.52 : 0.018 + weight * 0.073;
+	const wave = id === "wave-heading";
+	const spray = wave ? bowSpray(world.scene, craft) : undefined;
 	return {
 		distance: 11.72,
 		yaw: -32,
 		pitch: 11,
-		center: [0, 1, 0],
-		draw({ value = 0 }, t) {
-			const yaw = -value * D;
-			function sample(u: number, v: number) {
-				const x = u * cos(yaw) + v * sin(yaw),
-					z = v * cos(yaw) - u * sin(yaw);
-				return (
-					amplitude *
-					(sin(z * 0.68 - t * 1.63) +
-						0.32 * sin(x * 1.12 + z * 0.65 - t * 1.24) +
-						0.14 * sin(z * 1.36 - t * 3.26))
-				);
-			}
-			const fore = sample(0, -2.95),
-				aft = sample(0, 2.95),
-				left = sample(-1, 0),
-				right = sample(1, 0);
-			craft.position.y =
-				(sample(0, 0) + 3 * fore + 3 * aft + left + right) / 9 - 0.04;
-			craft.rotation.set(
-				Math.atan2(fore - aft, 5.9),
-				yaw,
-				Math.atan2(right - left, 2),
-				"YXZ",
-			);
+		center: [0, 1.05, 0],
+		draw({ value = 0, waveHeight = 1.15, onMotion }, t) {
+			const yaw = (wave ? value : -value) * D;
+			const amplitude = wave ? waveHeight / 2 : 0.018 + weight * 0.073;
+			const { heave, pitch, roll } = hullMotion(yaw, t, amplitude);
+			craft.position.y = wave ? heave : heave + 0.04;
+			craft.rotation.set(pitch, yaw, roll, "YXZ");
+			spray?.(t, amplitude);
+			onMotion?.(pitch / D, roll / D);
 		},
 	};
 }

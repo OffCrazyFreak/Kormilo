@@ -10,6 +10,7 @@ import {
 	gold,
 	group,
 	ink,
+	mat,
 	max,
 	mesh,
 	metal,
@@ -27,70 +28,125 @@ import {
 } from "./parts";
 import type { IView, IWorld } from "./spec";
 
-export function cylinder({ scene, model: { kind } }: IWorld): IView {
+function cylinderHousing(
+	scene: T.Scene,
+	kind: string | undefined,
+	steel: T.Material,
+	copper: T.Material,
+) {
 	const two = kind === "two-stroke";
 	const dark = 0x28455a;
+	const grid = new T.GridHelper(40, 40, 0x346071, 0x244456);
+	grid.position.y = -3.48;
+	scene.add(grid);
+	mesh(
+		scene,
+		new T.CylinderGeometry(1.13, 1.13, 3.8, 56, 1, true, 1.5, 3.28),
+		mat(0x244867, { side: T.DoubleSide }),
+		0,
+		1.5,
+		0,
+	);
+
 	for (const sign of [-1, 1]) {
 		const x = 1.28 * sign;
 		box(scene, dark, x, 1.58, 0, 0.29, 4.35, 1.48);
 		for (let i = 0; i < 10; i++)
 			box(scene, metal, x, 1.04 + i * 0.28, 0, 0.51, 0.063, 1.76);
-		tube(
-			scene,
-			sign < 0 ? 0x1777b1 : 0xaa462d,
-			[
-				[sign * 0.64, 3.54, 0],
-				[sign * 1.1, 3.92, 0],
-				[sign * 2.14, 3.75, 0],
-				[sign * 2.6, 3.56, 0],
-			],
-			0.265,
-		);
-		if (two) box(scene, sign < 0 ? teal : red, x, 0.92, 0.79, 0.52, 0.45, 0.12);
+		if (two)
+			tube(
+				scene,
+				sign < 0 ? teal : red,
+				[
+					[sign * 1.1, 1.14, 0],
+					[sign * 1.5, 1.14, 0],
+					[sign * 2.35, 1.38, 0],
+				],
+				0.19,
+			);
+		else {
+			tube(
+				scene,
+				sign < 0 ? 0x1777b1 : 0xaa462d,
+				[
+					[sign * 0.64, 3.54, 0],
+					[sign * 1.1, 3.92, 0],
+					[sign * 2.14, 3.75, 0],
+					[sign * 2.6, 3.56, 0],
+				],
+				0.265,
+			);
+
+			cyl(scene, steel, x, 2.1, 0.78, 0.062, 3.32);
+			cyl(scene, copper, x, 3.77, 0.78, 0.14, 0.12, 0.14, 6);
+		}
 	}
 	box(scene, ink, 0, 3.48, 0, 2.9, 0.27, 1.84);
 	cyl(scene, white, 0, 3.81, 0, 0.139, 0.94);
+	const finish = kind === "diesel" ? gold : metal;
 	for (let i = 0; i < 4; i++)
-		ring(
-			scene,
-			kind === "diesel" ? gold : metal,
-			0,
-			3.75 + 0.115 * i,
-			0,
-			0.141,
-			0.032,
-		);
+		ring(scene, finish, 0, 3.75 + 0.115 * i, 0, 0.141, 0.032);
+}
+export function cylinder({ scene, model: { kind } }: IWorld): IView {
+	const two = kind === "two-stroke";
+	const dark = 0x28455a;
+	const steel = mat(0xc3dce6, { metalness: 0.48, roughness: 0.27 });
+	const copper = mat(0xe38a41, { metalness: 0.32, roughness: 0.29 });
+	cylinderHousing(scene, kind, steel, copper);
 	const piston = group(scene);
-	cyl(piston, metal, 0, 0, 0, 1.076, 0.87);
+	cyl(piston, steel, 0, 0, 0, 1.076, 0.87);
 	for (const y of [0.32, 0.17, 0.028])
 		ring(piston, dark, 0, y, 0, 1.063, 0.043);
 	const valves = [-1, 1].map((s) => {
 		const v = group(scene, 0.65 * s, 3.31, 0);
 		cyl(v, steelTint, 0, 0.48, 0, 0.068, 1.05);
 		cyl(v, s < 0 ? teal : red, 0, 0, 0, 0.267, 0.13, 0.106);
-		for (let j = 0; j < 7; j++)
-			ring(v, ink, 0, 0.41 + j * 0.085, 0, 0.144, 0.029);
+		tube(
+			v,
+			copper,
+			arr(104, (i) => [
+				0.151 * sin(i * 0.36),
+				0.41 + i * 0.005,
+				0.151 * cos(i * 0.36),
+			]),
+			0.031,
+			115,
+		);
+		cyl(v, steel, 0, 0.96, 0, 0.195, 0.07);
 		v.visible = !two;
 		return v;
 	});
 	const gas = mesh(
 		scene,
 		new T.CylinderGeometry(1.074, 1.074, 1, 38),
-		flat(0xff9611, 0.64),
+		flat(0xff9611, 0.43),
 	);
-	const crank = cyl(scene, 0x44637c, 0, -1.62, -0.57, 1.22, 0.39);
+	const axle = -1.984;
+	const crank = cyl(scene, 0x44637c, 0, axle, -0.57, 1.22, 0.39);
+	ring(scene, copper, 0, axle, -0.34, 1.2, 0.072).rotation.x = 0;
+	rod(scene, steel, [0, axle, -0.8], [0, axle, 1.05], 0.22, 0.22, 32);
+	const arm = group(scene, 0, axle, 0);
+	rod(arm, dark, [0, -0.35, 0.67], [0, 1.12, 0.67], 0.27, 0.22, 28);
+	const bubbles = new T.InstancedMesh(
+		new T.SphereGeometry(0.029, 6, 4),
+		flat(white, 0.72),
+		64,
+	);
+	bubbles.frustumCulled = false;
+	scene.add(bubbles);
+	const matrix = new T.Matrix4();
 	crank.rotation.x = PI / 2;
-	const link = cyl(scene, metal, 0, 0, 0, 0.168, 1);
+	const link = cyl(scene, steel, 0, 0, 0, 0.168, 1);
 	const pin = cyl(scene, gold, 0, 0, 0, 0.31, 1.47);
 	pin.rotation.x = PI / 2;
 	const head = cyl(scene, ink, 0, 0, 0.65, 0.272, 1.12);
 	head.rotation.x = PI / 2;
 	const spark = ball(scene, flat(0xffde60), 0, 3.12, 0.42, 0.26, 0.81, 1);
 	return {
-		yaw: 10,
-		pitch: 6,
-		distance: 10.74,
-		center: [0, 0.69, 0],
+		yaw: 21,
+		pitch: 9,
+		distance: 12.8,
+		center: [0, 0.51, 0],
 		draw({ value = 0, lift = 0, lit, intake = 0, exhaust = 0, color }) {
 			piston.position.y = 0.48 + lift * 2.24;
 			head.position.y = piston.position.y;
@@ -99,7 +155,19 @@ export function cylinder({ scene, model: { kind } }: IWorld): IView {
 			gas.position.y = 3.33 - height / 2;
 			if (gas.material instanceof T.MeshBasicMaterial)
 				gas.material.color.set(color ?? white);
-			pin.position.set(1.12 * sin(value), -1.62 + 1.12 * cos(value), 0.13);
+			arm.rotation.z = -value;
+			for (let i = 0; i < 64; i++) {
+				const r = Math.sqrt(rnd(2 + i)),
+					theta = i * 2.399 + value;
+				matrix.makeTranslation(
+					r * cos(theta),
+					3.33 - height * (0.04 + 0.92 * rnd(73 + i)),
+					r * sin(theta),
+				);
+				bubbles.setMatrixAt(i, matrix);
+			}
+			bubbles.instanceMatrix.needsUpdate = true;
+			pin.position.set(1.12 * sin(value), axle + 1.12 * cos(value), 0.13);
 			const upper = V(0, piston.position.y, 0.13);
 			link.position.copy(pin.position).lerp(upper, 0.5);
 			link.scale.y = pin.position.distanceTo(upper);

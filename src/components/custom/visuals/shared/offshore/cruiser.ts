@@ -1,5 +1,5 @@
 import * as T from "three";
-import { batchBoat } from "./fleet";
+import { batchBoat, rescueRing } from "./fleet";
 import {
 	ball,
 	box,
@@ -10,6 +10,7 @@ import {
 	max,
 	mesh,
 	PI,
+	ring,
 	rod,
 	teal,
 	tube,
@@ -17,7 +18,7 @@ import {
 } from "./parts";
 export function cruiser() {
 	const p = new T.Group(),
-		glass = mat(0x134056, { roughness: 0.14, metalness: 0.3 }),
+		glass = mat(0x134056, { roughness: 0.075, metalness: 0.48 }),
 		wood = 0xb97844,
 		rail = mat(0xc8d7dc, { metalness: 0.38, roughness: 0.24 });
 	const profile: [number, number][] = [
@@ -47,19 +48,26 @@ export function cruiser() {
 		b: [number, number, number][],
 		c: number,
 	) {
-		const pts: number[] = [];
-		a.forEach((v, i) => {
-			const j = (i + 1) % a.length;
-			pts.push(
-				...v,
-				...(a[j] ?? []),
-				...(b[j] ?? []),
-				...v,
-				...(b[j] ?? []),
-				...(b[i] ?? []),
-			);
-		});
-		const geo = new T.BufferGeometry();
+		const geo = new T.BufferGeometry(),
+			pts: number[] = [],
+			indices: number[] = [];
+		// Keep the transom and the bow sharp while smoothing the sides.
+		function strip(start: number, end: number) {
+			for (let i = start; i <= end; i++) {
+				const j = i % a.length;
+				const low = a[j],
+					high = b[j];
+				if (!low || !high) continue;
+				const base = pts.length / 3;
+				pts.push(...low, ...high);
+				if (i > start)
+					indices.push(base - 2, base, base + 1, base - 2, base + 1, base - 1);
+			}
+		}
+		strip(0, 6);
+		strip(6, 7);
+		strip(7, 13);
+		geo.setIndex(indices);
 		geo.setAttribute("position", new T.Float32BufferAttribute(pts, 3));
 		geo.computeVertexNormals();
 		mesh(p, geo, mat(c, { side: T.DoubleSide }));
@@ -133,5 +141,75 @@ export function cruiser() {
 	rod(p, ink, [0.34, 2.66, -0.24], [0.34, 3.24, -0.24], 0.014);
 	for (const sign of [-1, 1])
 		cyl(p, ink, sign * 0.95, 2.09, -0.87, 0.074, 0.115);
+
+	deckFittings(p, rail);
 	return batchBoat(p);
+}
+function deckFittings(p: T.Group, rail: T.Material) {
+	for (const sign of [-1, 1]) {
+		for (const z of [-1.23, 1.48, 2.77]) {
+			const x = sign * (z > 2 ? 0.925 : 0.98);
+			box(p, rail, x, 0.89, z, 0.074, 0.04, 0.18);
+			rod(p, rail, [x, 0.94, z - 0.13], [x, 0.94, z + 0.13], 0.023);
+		}
+		for (let i = 0; i < 5; i++) {
+			const z = -1.24 + i * 0.67;
+			const rim = ring(
+				p,
+				rail,
+				sign * (1.09 + 0.053 * cos(z)),
+				0.602,
+				z,
+				0.104,
+				0.012,
+			);
+			rim.rotation.set(0, PI / 2, 0);
+			rim.scale.set(1.7, 0.87, 1);
+		}
+		for (let i = 0; i < 9; i++)
+			box(
+				p,
+				0x345069,
+				sign * 0.366,
+				2.097,
+				0.23 + (i - 4) * 0.154,
+				0.701,
+				0.012,
+				0.14,
+			);
+		for (let i = 0; i < 2; i++)
+			box(
+				p,
+				0x13777d,
+				sign * 0.39,
+				1.258,
+				2.43 + i * 0.135,
+				0.738,
+				0.067,
+				0.117,
+			);
+		rod(p, rail, [sign * 0.77, 1.49, 2.82], [sign * 0.77, 0.58, 3.2], 0.023);
+	}
+	swimPlatform(p, rail);
+}
+function swimPlatform(p: T.Group, rail: T.Material) {
+	for (let j = 0; j < 4; j++)
+		box(p, 0x6a483d, 0, 0.554, 3.02 + j * 0.084, 1.89, 0.008, 0.01);
+	for (let i = 0; i < 2; i++)
+		rod(
+			p,
+			rail,
+			[0.32 + i * 0.34, 0.57, 3.26],
+			[0.32 + i * 0.34, 0.12, 3.29],
+			0.018,
+		);
+	for (let i = 0; i < 3; i++)
+		rod(
+			p,
+			rail,
+			[0.32, 0.18 + i * 0.15, 3.29],
+			[0.66, 0.18 + i * 0.15, 3.29],
+			0.018,
+		);
+	rescueRing(p, -0.47, 1.27, 2.87);
 }

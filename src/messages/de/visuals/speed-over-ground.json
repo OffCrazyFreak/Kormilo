@@ -21,5 +21,14 @@
 		"log": "Logge, im Wasser",
 		"current": "Strömung",
 		"ground": "GPS, über Grund"
+	},
+	"run": {
+		"goal": "Fahre zwischen den Marken hindurch. Die Strömung trägt dich nach Westen. Stelle den Kurs ein und starte.",
+		"key": "Weiß zeigt die Bugrichtung, Gelb den Weg über Grund.",
+		"heading": "Kurs östlich von Nord",
+		"error": "Abstand zur Mitte der Einfahrt {distance} m.",
+		"inside": "Du fährst zwischen den Marken hindurch.",
+		"east": "Zu weit westlich. Dreh nach rechts.",
+		"west": "Zu weit östlich. Dreh nach links."
 	}
 }

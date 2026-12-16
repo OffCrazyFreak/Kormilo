@@ -1,4 +1,5 @@
 import * as T from "three";
+import { direction, landmarks } from "../../bearing-fix/plot";
 import { display } from "./instruments";
 import {
 	abs,
@@ -18,6 +19,7 @@ import {
 	min,
 	PI,
 	red,
+	ring,
 	rnd,
 	rod,
 	sin,
@@ -105,55 +107,162 @@ export function traditional({ scene, model: { kind } }: IWorld): IView {
 	return { distance: 10.4, pitch: 26, yaw: 111, center: [0, 0.34, 0] };
 }
 const teak = 0x9b5b39;
-export function fix(world: IWorld): IView {
-	const {
-		scene,
-		model: { weight = 0, kind },
-	} = world;
-	const craft = boat(world, undefined, 0.4);
-	craft.position.z = 3.62;
-	craft.visible = kind === "fixed";
-	for (const [i, angle] of [40, -50].entries()) {
-		const a = angle * D,
-			d = i ? 8.4 : 9;
-		const x = sin(a) * d,
-			z = 3.62 - cos(a) * d;
-		cyl(scene, 0x917455, x, 0.085, z, 2.25, 1.35, 1.38, 15);
-		for (let j = 0; j < 12; j++) {
-			const v = (j * PI) / 6;
-			mesh(
+function beaconIsland(scene: T.Scene, x: number, z: number, church = false) {
+	cyl(scene, 0x897957, x, 0.06, z, 2.1, 1.08, 1.4, 15);
+	cyl(scene, 0x639159, x, 0.58, z, 1.42, 0.25, 1.29, 18);
+	for (let i = 0; i < 15; i++) {
+		const a = (i * PI * 2) / 15;
+		mesh(
+			scene,
+			new T.DodecahedronGeometry(0.32 + 0.28 * rnd(i)),
+			i % 2 ? 0xa98b69 : 0xc2b59b,
+			x + 1.89 * sin(a),
+			0,
+			z + 1.89 * cos(a),
+		).rotation.y = a;
+	}
+	for (let i = 0; i < 5; i++) {
+		const a = PI + i * 0.6;
+		const tx = x + sin(a),
+			tz = z + cos(a);
+		cyl(scene, 0x254e45, tx, 0.98, tz, 0.2, 0.77 + 0.44 * rnd(i), 0.03, 7);
+	}
+	if (church) {
+		box(scene, white, x, 1.51, z, 1.04, 2.37, 1.04);
+		box(scene, cream, x + 0.56, 1, z, 1.3, 1, 0.9);
+		cyl(scene, red, x, 3.24, z, 0.91, 1.11, 0, 4).rotation.y = PI / 4;
+		rod(scene, ink, [x, 3.7, z], [x, 4.41, z], 0.05);
+		rod(scene, ink, [x - 0.19, 4.13, z], [x + 0.19, 4.13, z], 0.04);
+		for (const side of [-1, 1])
+			box(scene, ink, x + side * 0.19, 2.24, z + 0.53, 0.18, 0.48, 0.03);
+	} else {
+		cyl(scene, white, x, 1.98, z, 0.59, 2.6, 0.41);
+		for (const y of [1.32, 2.42])
+			cyl(scene, red, x, y, z, y < 2 ? 0.58 : 0.535, 0.39);
+		cyl(scene, ink, x, 3.29, z, 0.64, 0.19);
+		cyl(scene, flat(gold), x, 3.62, z, 0.34, 0.49);
+		cyl(scene, red, x, 4, z, 0.59, 0.33, 0);
+		ring(scene, ink, x, 3.58, z, 0.61, 0.025);
+		for (let j = 0; j < 8; j++)
+			cyl(
 				scene,
-				new T.DodecahedronGeometry(0.48),
-				0xb4a089,
-				x + 1.94 * sin(v),
-				0.04,
-				z + 1.94 * cos(v),
-			);
-		}
-		if (i) {
-			box(scene, white, x, 1.51, z, 1.04, 2.37, 1.04);
-			cyl(scene, red, x, 3.24, z, 0.91, 1.11, 0, 4).rotation.y = PI / 4;
-			rod(scene, ink, [x, 3.7, z], [x, 4.41, z], 0.05);
-			rod(scene, ink, [x - 0.19, 4.13, z], [x + 0.19, 4.13, z], 0.04);
-		} else {
-			cyl(scene, white, x, 1.98, z, 0.59, 2.6, 0.41);
-			cyl(scene, red, x, 2.42, z, 0.535, 0.44);
-			cyl(scene, ink, x, 3.29, z, 0.64, 0.19);
-			cyl(scene, flat(gold), x, 3.62, z, 0.34, 0.49);
-			cyl(scene, red, x, 4, z, 0.59, 0.33, 0);
-		}
-		if (i < weight)
-			rod(
-				scene,
-				flat(i ? gold : 0x84ffde),
-				[x, 0.8, z],
-				[-sin(a) * 2, 0.21, 3.62 + cos(a) * 2],
-				0.062,
+				ink,
+				x + 0.6 * cos((j * PI) / 4),
+				3.46,
+				z + 0.6 * sin((j * PI) / 4),
+				0.024,
+				0.32,
 			);
 	}
-	return { distance: 21.5, yaw: 0, pitch: 48, center: [0, 0.55, 0.73] };
+}
+function passingFix(world: IWorld): IView {
+	const {
+		scene,
+		model: { weight = 3 },
+	} = world;
+	const craft = boat(world, undefined, 0.31);
+	craft.rotation.y = -PI / 2;
+	beaconIsland(scene, 4, 4);
+	for (let i = -9; i < 10; i++)
+		box(scene, flat(white), i, 0.12, -4, 0.59, 0.025, 0.056);
+	for (let i = 0; i <= weight; i++)
+		box(scene, flat(white), -4 + (8 * i) / weight, 0.13, -4, 0.065, 0.03, 0.48);
+	const first = rod(scene, flat(0x99ffe5), [-4, 0.17, -4], [4, 0.17, 4], 0.04);
+	const second = rod(scene, flat(0x99ffe5), [4, 0.17, -4], [4, 0.17, 4], 0.04);
+	const sight = group(scene);
+	box(sight, flat(gold), 0, 0.22, 0.5, 0.083, 0.045, 1);
+	return {
+		distance: 21,
+		pitch: 78,
+		yaw: 0,
+		fixed: true,
+		draw({ value = 0 }) {
+			const x = -4 + 8 * value;
+			craft.position.set(x, 0, -4);
+			first.visible = value >= 0;
+			second.visible = value >= 1;
+			sight.position.copy(craft.position);
+			sight.rotation.y = Math.atan2(4 - x, 8);
+			sight.scale.set(1, 1, Math.hypot(4 - x, 8));
+		},
+	};
+}
+export function fix(world: IWorld): IView {
+	if (world.model.kind === "rule") return passingFix(world);
+	const { scene } = world;
+	const craft = boat(world, undefined, 0.31);
+	craft.position.z = 3.5;
+	const pins = landmarks.map(({ id, bearing }, i) => {
+		const d = direction(bearing);
+		const x = d.x * 10,
+			z = d.y * 10 + 3.5;
+		beaconIsland(scene, x, z, id === "church");
+		const pin = group(scene, x, 0.18, z);
+		box(pin, flat(i ? 0x8bffec : gold), 0, 0, 7.9, 0.09, 0.04, 15.8);
+		return pin;
+	});
+	const cross = ring(scene, flat(white), 0, 0.25, 0, 0.53, 0.06);
+	return {
+		distance: 24,
+		pitch: 53,
+		yaw: 0,
+		center: [0, 0.2, -0.55],
+		draw({ value = 0, track = 0, lines, lit }) {
+			craft.visible = !!lit;
+			cross.position.set(value * 10, 0.25, 3.5 + track * 10);
+			pins.forEach((pin, i) => {
+				const d = lines?.[i];
+				if (d) pin.rotation.y = Math.atan2(-d.x, -d.y);
+			});
+		},
+	};
+}
+function harbourRun(world: IWorld): IView {
+	const { scene } = world;
+	const craft = boat(world, undefined, 0.31);
+	for (const side of [-1, 1]) {
+		dock(scene, side * 7.5, -6, 12);
+		const color = side < 0 ? red : 0x00b675;
+		cyl(scene, color, side * 1.6, 0.93, -6, 0.23, 1.05);
+		cyl(scene, flat(white), side * 1.6, 1.5, -6, 0.17, 0.1);
+		box(scene, 0xe3c583, 8 * side, -0.36, -11, 11, 1, 9);
+		for (let i = 0; i < 6; i++) {
+			const x = (3.6 + 1.79 * i) * side,
+				z = -7.55 - rnd(i) * 1.5;
+			const h = 1.1 + 0.75 * rnd(18 + i);
+			box(scene, cream, x, h / 2, z, 1.41, h, 1.54);
+			cyl(scene, 0xaf422f, x, h + 0.19, z, 1.22, 0.58, 0.21, 4).rotation.y =
+				PI / 4;
+			for (const k of [-0.35, 0.35])
+				box(scene, ink, x + k, h * 0.65, z + 0.78, 0.25, 0.37, 0.036);
+			cyl(scene, 0x32734d, x + 0.84, 0.73, z + 0.48, 0.24, 1.6, 0.044);
+		}
+	}
+	for (let i = 0; i < 17; i++)
+		box(scene, flat(white), 0, 0.1, 5.7 - i * 0.68, 0.04, 0.034, 0.31);
+	for (const x of [-7, 6])
+		for (const z of [-3, 1, 4])
+			arrow(scene, flat(0x90ffff), [x + 1, 0.18, z], [x - 0.4, 0.18, z], 0.05);
+	const course = group(scene, 0, 0.2, 6),
+		path = group(scene, 0, 0.14, 6);
+	arrow(course, flat(white), [0, 0, 0], [0, 0, -6], 0.051);
+	arrow(path, flat(gold), [0, 0, 0], [0, 0, -12], 0.069);
+	return {
+		distance: 24,
+		pitch: 54,
+		yaw: 0,
+		draw({ track = 0, value = 0, lift = 0 }) {
+			path.rotation.y = -Math.atan2(track, 12);
+			path.scale.z = Math.hypot(track, 12) / 12;
+			course.rotation.y = -lift * D;
+			craft.rotation.y = course.rotation.y;
+			craft.position.set(track * value, 0, 6 - 12 * value);
+		},
+	};
 }
 export function streams(world: IWorld): IView {
+	if (world.model.kind === "harbour") return harbourRun(world);
+
 	const {
 		scene,
 		model: { id, weight = 0, reach = 0, water = 0 },

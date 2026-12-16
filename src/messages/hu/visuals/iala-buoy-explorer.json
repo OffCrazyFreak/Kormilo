@@ -32,5 +32,7 @@
 	"passTitle": "Merre haladsz el",
 	"passLabel": "Merre haladsz el: {pass}",
 	"lateralPass": "{direction, select, inbound {{side, select, port {Befutsz: hagyd a bal oldaladon.} other {Befutsz: hagyd a jobb oldaladon.}}} other {{side, select, port {Kifutsz: hagyd a bal oldaladon.} other {Kifutsz: hagyd a jobb oldaladon.}}}}",
-	"harbour": "KIKÖTŐ"
+	"harbour": "KIKÖTŐ",
+	"daylight": "Nappali fény",
+	"prompt": "Melyik kardinális jelet látod?"
 }

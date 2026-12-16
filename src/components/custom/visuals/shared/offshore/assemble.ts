@@ -1,6 +1,7 @@
 import * as T from "three";
 import { fix, shore, streams, traditional } from "./coastal";
 import { compass, radio, sound } from "./instruments";
+import { isOffshoreLesson } from "./lessons/offshore-lessons";
 import { ropes } from "./lessons/ropes";
 import { aid, fire } from "./lessons/safety";
 import { adriatic, seaState } from "./lessons/weather";
@@ -61,6 +62,9 @@ export function assemble(w: IWorld): IView {
 		scene,
 		model: { id, weight = 0 },
 	} = w;
+	const night =
+		id === "ship-lights-viewer" || id === "light-characteristic-reader";
+	if (isOffshoreLesson(id)) ambience(scene, night);
 	const indoor =
 		id === "fire-wind" && w.model.kind === "jet" ? fire(w) : studio[id]?.(w);
 	if (indoor) {
@@ -69,8 +73,7 @@ export function assemble(w: IWorld): IView {
 		scene.background = new T.Color(0x102e44);
 		return indoor;
 	}
-	const night =
-		id === "ship-lights-viewer" || id === "light-characteristic-reader";
+
 	const wave = id === "wave-heading",
 		amp = wave
 			? 0.52
@@ -78,6 +81,7 @@ export function assemble(w: IWorld): IView {
 				? 0.018 + weight * 0.073
 				: 0.031;
 	const { u } = ocean(scene, night, amp);
+	w.ocean = u;
 	coast(scene, night);
 	const build = atSea[id];
 	if (!build) throw new Error(id);
@@ -86,9 +90,38 @@ export function assemble(w: IWorld): IView {
 		...view,
 		draw(frame, t) {
 			u.t.value = t;
+			if (frame.daylight !== undefined)
+				scene.environmentIntensity = 0.1 + 0.43 * frame.daylight;
 			u.wake.value = wave ? 1 : 0;
-			u.yaw.value = -(frame.value ?? 0) * D;
+			if (wave) u.amp.value = (frame.waveHeight ?? 1.15) / 2;
+			u.yaw.value = (frame.value ?? 0) * D;
 			view.draw?.(frame, t);
 		},
 	};
+}
+
+function ambience(scene: T.Scene, night: boolean) {
+	const texture = document.createElement("canvas");
+	texture.width = 512;
+	texture.height = 256;
+	const g = texture.getContext("2d");
+	if (!g) return;
+	const bg = g.createLinearGradient(0, 0, 0, 256);
+	const palette = night
+		? ["#1b2a57", "#30456e", "#9485ac", "#173655", "#08152b"]
+		: ["#328bd2", "#9edaed", "#ffc390", "#237e91", "#0b344b"];
+	palette.forEach((color, index) => {
+		bg.addColorStop([0, 0.34, 0.494, 0.51, 1][index] ?? 1, color);
+	});
+	g.fillStyle = bg;
+	g.fillRect(0, 0, 512, 256);
+	g.fillStyle = night ? "#b9d8ff" : "#fff3d4";
+	g.fillRect(150, 85, 56, 35);
+	g.fillRect(415, 62, 18, 53);
+	g.fillRect(36, 102, 72, 8);
+	const map = new T.CanvasTexture(texture);
+	map.mapping = T.EquirectangularReflectionMapping;
+	map.colorSpace = T.SRGBColorSpace;
+	scene.environment = map;
+	scene.environmentIntensity = night ? 0.34 : 0.53;
 }

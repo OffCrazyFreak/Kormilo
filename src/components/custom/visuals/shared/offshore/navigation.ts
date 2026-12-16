@@ -47,6 +47,23 @@ function glow(parent: T.Object3D, x: number, y: number, z: number, r: number) {
 		},
 	};
 }
+function reflect(
+	ocean: IWorld["ocean"],
+	index: number,
+	lamp: T.Group,
+	color: string,
+	power: number,
+) {
+	const target = ocean?.lights.value[index];
+	const tint = ocean?.colors.value[index];
+	if (!target || !tint) return;
+	target.w = lamp.visible ? power : 0;
+	if (!lamp.visible) return;
+	const { x, y, z } = lamp.getWorldPosition(new T.Vector3());
+	target.set(x, y, z, power);
+	tint.fromArray(new T.Color(color).toArray());
+}
+
 function shape(parent: T.Object3D, kind: string, y: number, color: string) {
 	const dark = mat(color);
 	const cone = (up: boolean, h: number) =>
@@ -84,7 +101,11 @@ function shape(parent: T.Object3D, kind: string, y: number, color: string) {
 			);
 	}
 }
-export function markScene({ scene, model }: IWorld): IView {
+export function markScene({ scene: world, model, ocean }: IWorld): IView {
+	const scene = group(world);
+	const sky = world.children.find((o) => o instanceof T.HemisphereLight);
+	const sun = world.children.find((o) => o instanceof T.DirectionalLight);
+
 	const mark = model.mark;
 	if (!mark) throw Error("mark");
 	const { paint, topmark, shape: body } = mark;
@@ -132,12 +153,45 @@ export function markScene({ scene, model }: IWorld): IView {
 	cyl(scene, metal, 0, height + 0.72, 0, 0.12, 0.26);
 	shape(scene, topmark, height + 1.53, mark.topmarkColor);
 	const lamp = glow(scene, 0, height + 0.74, 0, 0.119);
+	for (let i = 0; i < 12; i++) {
+		const a = (i * TAU) / 12;
+		cyl(
+			scene,
+			metal,
+			0.87 * cos(a),
+			0.26,
+			0.87 * sin(a),
+			0.034,
+			0.046,
+			0.032,
+			6,
+		);
+	}
+	ring(scene, ink, 0, height + 0.9, 0, 0.16, 0.022);
+	ring(scene, metal, 0, height + 0.6, 0, 0.15, 0.014);
+	for (const k of [-1, 1])
+		rod(
+			scene,
+			ink,
+			[k * 0.15, height + 0.6, 0],
+			[k * 0.15, height + 0.9, 0],
+			0.014,
+		);
+
 	return {
 		distance: 7.95,
 		yaw: 12,
 		pitch: 7,
 		center: [0, 1.99, 0],
-		draw: ({ lit, color }) => lamp.light(color ?? "#fff", !!lit),
+		draw({ lit, color = "#fff", daylight = 1 }, t) {
+			if (ocean) ocean.night.value = 1 - daylight;
+			if (sky) sky.intensity = 0.64 + daylight * 1.11;
+			if (sun) sun.intensity = 0.6 + daylight * 1.95;
+			scene.position.y = 0.031 * sin(-1.63 * t);
+			scene.rotation.z = 0.034 * sin(1.17 * t);
+			lamp.light(color, !!lit);
+			reflect(ocean, 0, lamp.bulb, color, 3);
+		},
 	};
 }
 export function day(world: IWorld): IView {
@@ -161,25 +215,26 @@ export function lookout(world: IWorld): IView {
 		scene,
 		model: { kind = "" },
 	} = world;
-	const sail = kind.includes("sailing");
-	const vessel = sail
-		? "sail"
-		: ["fishing", "trawler"].includes(kind)
-			? "fish"
-			: kind === "towing"
-				? "tug"
-				: kind.includes("under-") || kind === "rowing"
-					? "open"
-					: "large";
+	const vessel = nightVessel(kind);
+	const sail = vessel === "sail";
 	const craft = boat(world, vessel);
-	const lamps = arr(10, () => glow(scene, 0, 0, 0, 0.125));
+	const cabin = kind === "power-12-50m";
+	const open = vessel === "open";
+	if (cabin) rod(craft, metal, [0, 2.54, -0.24], [0, 3.02, -0.24], 0.032);
+	const lamps = arr(6, () =>
+		glow(scene, 0, 0, 0, vessel === "tug" ? 0.175 : 0.113),
+	);
+	let tilt = 12;
+
 	return {
-		distance: vessel === "tug" ? 24 : sail ? 14.5 : 11.42,
-		center: [0, sail ? 3.2 : 2, 0],
+		distance: vessel === "tug" ? 27 : sail ? 15.5 : 11.42,
+		center: [0, sail ? 3.2 : cabin || open ? 1.32 : 2, 0],
 		yaw: 180,
-		pitch: 5,
+		pitch: 12,
+		elevation: () => tilt,
 		fixed: true,
-		draw({ lightSet = [], value = 0 }) {
+		draw({ lightSet = [], value = 0, elevation = 12 }) {
+			tilt = elevation;
 			craft.rotation.y = value * D;
 			if (vessel === "tug")
 				craft.position.set(0, 0, -4.6).applyQuaternion(craft.quaternion);
@@ -187,23 +242,34 @@ export function lookout(world: IWorld): IView {
 				const spec = lightSet[i];
 				if (!spec) {
 					bulb.visible = false;
+					reflect(world.ocean, i, bulb, "#fff", 0);
 					return;
 				}
 				const side = spec.kind.startsWith("side");
-				bulb.position
-					.set(
+				const point = bulb.position;
+				if (open)
+					point.set(
+						side ? Math.sign(spec.across) * 0.96 : 0,
+						side ? 0.97 : 2.52,
+						-1.46,
+					);
+				else if (cabin && side)
+					point.set(Math.sign(spec.across) * 0.95, 2.17, -0.87);
+				else if (cabin && spec.kind === "masthead") point.set(0, 3.02, -0.24);
+				else
+					point.set(
 						side ? Math.sign(spec.across) * 1.12 : spec.across * 2,
 						side ? 1.14 : spec.height * 5.7,
 						-spec.along * 3.23,
-					)
-					.applyQuaternion(craft.quaternion)
-					.add(craft.position);
+					);
+				point.applyQuaternion(craft.quaternion).add(craft.position);
 				light(LAMP_COLORS[spec.color], true);
+				reflect(world.ocean, i, bulb, LAMP_COLORS[spec.color], 3);
 			});
 		},
 	};
 }
-export function beacon({ scene }: IWorld): IView {
+export function beacon({ scene, ocean }: IWorld): IView {
 	cyl(scene, 0x897666, 0, 0.03, 0, 4.23, 1.55, 3.04, 13);
 	for (let i = 0; i < 32; i++) {
 		const a = (TAU * i) / 32;
@@ -247,18 +313,32 @@ export function beacon({ scene }: IWorld): IView {
 		box(wall, ink, 0, 5, 1.116, 0.37, 0.57, 0.103);
 	}
 	const lamp = glow(scene, 0, 6.88, 0, 0.43);
-	const cone = flat(white, 0.15);
+	const cone = flat(white, 0.11);
+	const beams = group(scene);
+	cone.blending = T.AdditiveBlending;
+
 	for (const k of [-1, 1])
-		rod(scene, cone, [0, 6.85, 0], [k * 16, 6.85, 0], 0.24, 2.18, 26);
+		rod(beams, cone, [0, 6.85, 0], [k * 16, 6.85, 0], 0.24, 2.18, 26);
 	return {
 		distance: 15.42,
 		yaw: 18,
 		pitch: 10,
 		center: [0, 3.7, 0],
-		draw({ lit, color = "#fff" }) {
+		draw({ lit, color = "#fff" }, t) {
+			beams.rotation.y = sin(t * 0.72) * 0.43;
+
 			lamp.light(color, !!lit);
+			reflect(ocean, 0, lamp.bulb, color, 4);
 			cone.color.set(color);
 			cone.visible = !!lit;
 		},
 	};
+}
+
+function nightVessel(kind: string) {
+	if (kind.includes("sailing")) return "sail";
+	if (kind === "fishing" || kind === "trawler") return "fish";
+	if (kind === "towing") return "tug";
+	if (kind.includes("under-") || kind === "rowing") return "open";
+	return "large";
 }

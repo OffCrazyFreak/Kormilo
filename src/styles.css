@@ -500,3 +500,28 @@ body:has([data-slot="sheet-content"][data-state="open"])
   [data-sonner-toaster][data-x-position="right"][data-y-position="top"] {
   visibility: hidden;
 }
+
+.offshore-lesson {
+  --ink: #edf8ff;
+  --paper: #103848;
+  --brand: #076f7d;
+  --tint: #103442;
+  --emphasis: #ffc078;
+  --slider-accent: #ffba68;
+  --background: #103848;
+  --foreground: #f0f9ff;
+  --muted-foreground: #bcdae9;
+  --accent: #18536a;
+  --accent-foreground: #ffffff;
+  color-scheme: dark;
+}
+.offshore-lesson fieldset button[aria-pressed="true"] {
+  background-color: #ffbd76;
+  border-color: #ffbd76;
+  color: #042131;
+}
+.offshore-lesson code {
+  color: #ffcd91;
+  background: #051d28;
+  border-color: #315564;
+}

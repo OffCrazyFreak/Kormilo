@@ -32,5 +32,7 @@
 	"passTitle": "Where you pass",
 	"passLabel": "Where you pass: {pass}",
 	"lateralPass": "{direction, select, inbound {{side, select, port {You are entering: leave it on your port side.} other {You are entering: leave it on your starboard side.}}} other {{side, select, port {You are leaving: leave it on your port side.} other {You are leaving: leave it on your starboard side.}}}}",
-	"harbour": "HARBOUR"
+	"harbour": "HARBOUR",
+	"daylight": "Daylight",
+	"prompt": "Which cardinal mark is this?"
 }

@@ -10,6 +10,9 @@
 	},
 	"frame": {
 		"error": "Ovaj prikaz se nije učitao. Osvježi stranicu ili nastavi s lekcijom.",
-		"loading": "Učitavam prikaz"
+		"loading": "Učitavam prikaz",
+		"camera": "Vrati pogled",
+		"expand": "Cijeli zaslon",
+		"exit": "Zatvori cijeli zaslon"
 	}
 }

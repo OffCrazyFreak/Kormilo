@@ -14,7 +14,9 @@
 		"back": "Vissza",
 		"next": "Tovább",
 		"repeat": "Ismétlés",
-		"note": "Az iránytű-pelést előbb javítsd deviációval (devijacija) és mágneses elhajlással (varijacija), és csak utána rajzolj. A legjobb, ha a vonalak közel derékszögben metszik egymást, mint itt."
+		"note": "Az iránytű-pelést előbb javítsd deviációval (devijacija) és mágneses elhajlással (varijacija), és csak utána rajzolj. A legjobb, ha a vonalak közel derékszögben metszik egymást, mint itt.",
+		"task": "A hajóról a templomtorony iránya 310°, a világítótoronyé 040°. Állítsd be mindkét irányt.",
+		"error": "Eltérés a hajó helyétől {error, number} m"
 	},
 	"rule": {
 		"figureLabel": "Egy hajó egyenes irányban halad el egy világítótorony mellett. Az orrszög most {angle}°.",

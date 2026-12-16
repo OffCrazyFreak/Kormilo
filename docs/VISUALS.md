@@ -20,6 +20,21 @@ The other 39 components can render a scene with Three.js, a JavaScript library f
 
 The [Sunwake development notes](https://developers.openai.com/showcase/sunwake) informed how the model samples water height at the bow, stern and sides. The [PhET interviews](https://phet.colorado.edu/publications/archive/Phet%20Interview%20Paper.htm) informed the use of sliders with immediate visual feedback. Keep the lesson's own state authoritative for lights, vessel positions and instruments.
 
+## Offshore lessons
+
+Ten visual components use one set of lesson controls. The registry in `shared/offshore/lessons/offshore-lessons.ts` selects wave heading, vessel lights, engine cycles, speed over ground, bearing fixes, lighthouse characteristics, IALA marks, anchoring, knots and boat dimensions. The question bank, gallery and course all render them through `VisualFrame`. The app needs no extra service, environmental setting or stored preference for this.
+
+The owner chose “Interaktivni 2D za svih deset, uz više posla za izradu i provjeru”. The scene starts in 3D without a mode switch. If WebGL 2 cannot start or its context is lost, `Stage` replaces only the scene with its interactive SVG or canvas view. Keep the lesson state above `Stage` so the same sliders, buttons and playback positions drive either view. Tests that count canvases alone will misidentify the 2D knot and wave drawings. Look for `canvas[data-engine]` to identify a Three.js scene.
+
+- On waves, the hull and the two 2D cross sections sample the same surface in `wave-heading/motion.ts`. If the formula changes, update the water shader and slope in `shared/offshore/ocean.ts` too. The instrument readings follow the hull, and [instanced droplets](https://github.com/mrdoob/three.js/blob/r180/src/objects/InstancedMesh.js) follow the water at the bow.
+- The [Three.js material guide](https://threejs.org/docs/pages/MeshStandardMaterial.html) recommends environment lighting. `assemble.ts` creates a small reflection map for the active scene. The renderer releases it on unmount. Its drawing buffer has a pixel budget following the [responsive rendering guide](https://threejs.org/manual/en/responsive.html).
+- For the two-bearing exercise, open `/vizuali?v=bearing-fix&i=3`. The first variant teaches the 45° and 90° rule. In the speed exercise, select the cross current for the harbour run. In anchoring, switch to the overhead view to turn the wind.
+- For visual checks, open the gallery at 375 and 1440 pixels. Compare against the Offshore reference at the same angle and height. In a local test tab, change a control, trigger `webglcontextlost` on the active Three.js canvas and use the same control again. Also test with WebGL 2 disabled before opening the scene. Check the stern width arrow, every knot, the heading stops and the light quiz in particular.
+
+## Limits
+
+The 2D views illustrate the same task from fixed directions. Camera orbit and 3D reflections are specific to the 3D scene. The instrument panel, answer-hidden drawings and some quizzes use dedicated views. The remaining visuals keep their existing controls and chart behavior. These exercises simplify motion and distances for study.
+
 ## Adding a prop or a visual
 
 When you add a prop or a visual, add the prop combination to `src/features/visual-gallery/constants/gallery-variants.ts` too; nothing enforces it.

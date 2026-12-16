@@ -1,4 +1,5 @@
 import {
+	InstancedMesh,
 	Line,
 	Mesh,
 	PerspectiveCamera,
@@ -15,7 +16,7 @@ export function mount(
 	node: HTMLDivElement,
 	model: IModel,
 	small: boolean,
-	read: () => { frame: IFrame; moving: boolean },
+	read: () => { frame: IFrame; moving: boolean; reset: number },
 	failed: () => void,
 ) {
 	const canvas = document.createElement("canvas");
@@ -26,6 +27,7 @@ export function mount(
 	const camera = new PerspectiveCamera(39, 1, 0.04, 320);
 	let animation = 0,
 		elapsed = 0,
+		lastReset = 0,
 		prev = 0,
 		yaw = 0,
 		pitch = 0,
@@ -39,6 +41,7 @@ export function mount(
 		canvas.remove();
 		scene.traverse((o) => {
 			if (o instanceof Mesh || o instanceof Line || o instanceof Sprite) {
+				if (o instanceof InstancedMesh) o.dispose();
 				o.geometry?.dispose();
 				for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
 					if ("map" in m && m.map instanceof Texture) m.map.dispose();
@@ -46,19 +49,30 @@ export function mount(
 				}
 			}
 		});
+		scene.environment?.dispose();
 		renderer.dispose();
 		renderer.forceContextLoss();
 	}
 	try {
 		const view = assemble({ scene, model, small });
 		const center = new Vector3(...(view.center ?? [0, 0, 0]));
-		renderer.setPixelRatio(min(devicePixelRatio, 1.6));
+		const compact = [
+			"wave-heading",
+			"ship-lights-viewer",
+			"four-stroke-engine",
+			"light-characteristic-reader",
+			"iala-buoy-explorer",
+			"knot-steps",
+		].includes(model.id);
 		function resize() {
 			const w = node.clientWidth,
 				h = node.clientHeight;
 			if (!w || !h) return;
 			camera.aspect = w / h;
 			camera.updateProjectionMatrix();
+			renderer.setPixelRatio(
+				min(devicePixelRatio, 1.8, Math.sqrt(1900000 / (w * h))),
+			);
 			renderer.setSize(w, h, false);
 			dirty = true;
 		}
@@ -66,7 +80,13 @@ export function mount(
 		function paint(now: number) {
 			animation = requestAnimationFrame(paint);
 			if (!dirty && now - prev < 33) return;
-			const { frame, moving } = read();
+			const { frame, moving, reset } = read();
+			if (reset !== lastReset) {
+				yaw = pitch = 0;
+				zoom = 1;
+				dirty = true;
+				lastReset = reset;
+			}
 			const state = JSON.stringify(frame);
 			const delta = Math.min((now - prev) / 1000, 0.065);
 			prev = now;
@@ -76,8 +96,9 @@ export function mount(
 			if (moving) elapsed += delta;
 			view.draw?.(frame, elapsed);
 			const a = D * (yaw + view.yaw),
-				b = D * max(-5, min(89.95, pitch + view.pitch));
-			const d = view.distance * zoom * max(1, 1.49 / camera.aspect);
+				b = D * max(-5, min(89.95, pitch + (view.elevation?.() ?? view.pitch)));
+			const d =
+				view.distance * zoom * max(1, (compact ? 1.21 : 1.49) / camera.aspect);
 			camera.position
 				.copy(center)
 				.addScaledVector(

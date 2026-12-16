@@ -184,90 +184,208 @@ export function dimensions(world: IWorld): IView {
 		draft = kind === "gaz",
 		height = kind === "visina";
 	boat(world);
-	box(scene, flat(0x10a1cc, 0.12), 0, -0.055, 0, 10, 0.03, 10);
+	const water = flat(0x10a1cc, 0.21);
+	box(scene, water, 0, -0.055, 0, 10, 0.03, 10);
+	const grid = new T.GridHelper(40, 40, 0x346071, 0x244456);
+	grid.position.y = -1.38;
+	scene.add(grid);
 	const x = 1.34;
 	const vertical = draft || height;
 	const pairs = measurement(width, vertical, height, x);
+	if (vertical)
+		rod(scene, flat(0x55ffff), [x, -0.04, -3.65], [x, -0.04, 3.98], 0.022);
+	const weight = draft ? 0.035 : 0.055;
 	const mid = V(...pairs[0])
 		.lerp(V(...pairs[1]), 0.5)
 		.toArray();
 	for (const end of pairs) {
-		arrow(scene, flat(0xffab35), mid, end, 0.065);
-		if (vertical) rod(scene, flat(white), end, [x, end[1], -2.8], 0.014);
-		else if (width) rod(scene, flat(white), end, [end[0], 0.69, 1.3], 0.019);
+		arrow(scene, flat(0xffab35), mid, end, weight);
+		if (vertical && (height || end[1] < -0.1))
+			rod(scene, flat(white), end, [x, end[1], -2.8], 0.014);
+		else if (width) {
+			rod(scene, flat(white), end, [end[0], 0.83, -0.25], 0.019);
+			rod(
+				scene,
+				flat(0xffab35),
+				[end[0], 0.4, 3.98],
+				[end[0], 0.97, 3.98],
+				0.03,
+			);
+		}
 	}
 	if (!width && !vertical)
 		for (const z of [-3.65, 3.04])
 			rod(scene, flat(white), [x, -0.55, z], [x, 1.26, z], 0.016);
 	return {
-		distance: width ? 9.8 : 11.2,
-		yaw: width ? 0 : 90,
-		pitch: width ? 22 : 5,
-		center: [0, 0.59, width ? 1.13 : 0.12],
-		fixed: true,
+		...(width
+			? {
+					distance: 8.7,
+					yaw: 0,
+					pitch: 22,
+					center: [0, 0.59, 1.13] as [number, number, number],
+				}
+			: {
+					distance: 11.2,
+					yaw: 90,
+					pitch: 5,
+					center: [0, 0.59, 0.12] as [number, number, number],
+				}),
+		draw({ value = 0.21 }) {
+			water.opacity = value;
+		},
 	};
 }
+const hullScale = 0.47;
+const bowOffset = 3.65 * hullScale;
+function seabed(scene: T.Scene, top: boolean) {
+	const bed = group(scene);
+
+	const floor = top ? 0x176983 : 0x766246;
+	box(bed, floor, 0, -0.22, 0, 24, 0.4, 20);
+	for (let i = 0; i < 38; i++) {
+		const x = rnd(i) * 20 - 10,
+			z = rnd(i + 120) * 15 - 7;
+		if (!top && Math.abs(z) < 0.86) continue;
+		ball(
+			bed,
+			i % 3 ? 0x74634f : 0x70816a,
+			x,
+			0.018,
+			z,
+			0.08 + rnd(i + 87) * 0.24,
+			0.5,
+		);
+		if (i % 4 === 0)
+			for (let k = -1; k <= 1; k++)
+				rod(
+					bed,
+					0x276d53,
+					[x, 0, z],
+					[x + k * 0.21, 0.48 + rnd(i + k) * 0.28, z + 0.13],
+					0.05,
+					0.006,
+				);
+	}
+	box(scene, flat(0x2cb6da, top ? 0.35 : 0.19), 0, 0, 0, 24, 0.036, 20);
+
+	return bed;
+}
+function anchorGear(bed: T.Group, origin: number) {
+	const shank = group(bed, origin, 0.25, 0);
+	const steel = flat(white);
+	const bronze = flat(gold);
+	ring(shank, bronze, 0, 0, 0, 0.138, 0.049).rotation.x = 0.74;
+	rod(shank, steel, [-0.12, 0, 0], [-1.21, -0.055, 0], 0.081);
+	rod(shank, bronze, [-0.33, 0, -0.52], [-0.33, 0, 0.52], 0.058);
+	for (const sign of [-1, 1]) {
+		const root = [-1.23, -0.055, sign * 0.59];
+		const point = [-0.55, 0.36, sign * 0.59];
+		rod(shank, steel, [-1.21, -0.055, 0], root, 0.082);
+		rod(shank, bronze, root, point, 0.18, 0.012);
+	}
+}
+function swingingHull(
+	{ scene, model: { variant } }: IWorld,
+	hull: T.Object3D,
+	wind: T.Group,
+): IView {
+	const circle = ring(scene, flat(gold), 0, 0.12, 0, 5.6, 0.044);
+	const chain = box(scene, flat(white), 0, 0.17, 0, 0.082, 0.062, 1);
+	const shallows = group(scene, 6.1, 0, -4);
+	for (let i = 0; i < 6; i++)
+		ball(shallows, 0xd7b67a, rnd(i), 0.04, rnd(i + 20), 0.31 + i * 0.09, 0.5);
+	const tracks = [-1, 1].map((side) => {
+		const x = side * 6.7;
+		box(scene, 0x918056, x, 0, -7, 4, 0.63, 2);
+		box(scene, white, x, 1, -7, 0.93, 1.52, 0.93);
+		cyl(scene, red, x, 2, -7, 0.79, 0.69, 0, 4);
+		const line = group(scene, x, 0.24, -7);
+		line.visible = variant === "provjeri";
+		box(line, flat(0x97ffdf), 0, 0, 0.5, 0.054, 0.03, 1);
+		return line;
+	});
+	return {
+		distance: 23,
+		pitch: 87,
+		yaw: 0,
+		draw({ value = 90, track = 0.3 }) {
+			const a = value * D;
+			wind.rotation.y = PI / 2 - a;
+			const length = bowOffset + 3.04 * hullScale;
+			const reach = length * track;
+			circle.scale.setScalar((reach + length) / 5.6);
+			hull.position.set(
+				(reach + bowOffset) * sin(a),
+				0,
+				-(reach + bowOffset) * cos(a),
+			);
+			hull.rotation.y = PI - a;
+			chain.position.set(reach * 0.5 * sin(a), 0.17, -reach * 0.5 * cos(a));
+			chain.rotation.y = -a;
+			chain.scale.z = reach;
+			for (const mark of tracks) {
+				const dx = hull.position.x - mark.position.x,
+					dz = hull.position.z - mark.position.z;
+				mark.rotation.y = Math.atan2(dx, dz);
+				mark.scale.z = Math.hypot(dx, dz);
+			}
+		},
+	};
+}
+
 export function anchor(world: IWorld): IView {
 	const {
 		scene,
-		model: { weight = 2, reach = 4, kind },
+		model: { kind, variant },
 	} = world;
-	const hull = boat(world, undefined, 0.47);
-	hull.rotation.y = PI / 2;
-	const x = -4.5 + reach;
-	hull.position.x = x + 1.71;
-	box(scene, flat(0x2cb6da, 0.21), 0, 0, 0, 22, 0.036, 10);
-	box(scene, 0x514b44, 0, -weight - 0.19, 0, 22, 0.36, 10);
-	for (let i = 0; i < 68; i++)
-		ball(
-			scene,
-			0x7b7264,
-			rnd(i) * 16 - 8,
-			-weight,
-			rnd(i + 120) * 8 - 4,
-			0.053 + rnd(i + 87) * 0.12,
-			0.47,
-		);
-	if (kind === "down") {
-		const path = new T.CatmullRomCurve3([
-			V(x, 0.32, 0),
-			V(x - reach * 0.29, -weight * 0.78, 0.02),
-			V(x - reach * 0.67, -weight + 0.07, 0),
-			V(-4.5, -weight + 0.08, 0),
-		]);
-		const n = Math.ceil(path.getLength() * 6);
-		for (let i = 0; i < n; i++) {
-			const v = path.getPointAt(i / n);
-			const link = ring(
-				scene,
-				i % 2 ? flat(gold) : flat(white),
-				v.x,
-				v.y,
-				v.z,
-				0.111,
-				0.042,
-			);
-			link.rotation.set(i % 2 ? PI / 2 : 0.51, 0, 0);
-		}
-		rod(
-			scene,
-			flat(white),
-			[-4.5, -weight + 0.1, 0],
-			[-5.29, -weight + 0.02, 0],
-			0.069,
-		);
-		for (const k of [-1, 1])
-			rod(
-				scene,
-				flat(white),
-				[-5.29, -weight + 0.02, 0],
-				[-4.88, -weight + 0.32, k * 0.21],
-				0.12,
-				0.013,
-			);
+	const top = kind === "top";
+	const hull = boat(world, undefined, hullScale);
+	const origin = top ? 0 : -4.6;
+	const bed = seabed(scene, top);
+	if (kind !== "up") anchorGear(bed, origin);
+	const wind = group(scene, origin, 1.55, 0);
+	arrow(wind, flat(0x9dffff), [-1.3, 0, 0], [1.3, 0, 0], 0.082);
+
+	if (top) {
+		wind.position.set(-9, 0.39, 0);
+		bed.position.y = -0.32;
+		return swingingHull(world, hull, wind);
 	}
-	arrow(scene, flat(white), [-5.32, 1, 0], [-3, 1, 0], 0.06);
-	return { distance: 14.5, yaw: 0, pitch: 9, center: [0, -weight * 0.33, 0] };
+	hull.rotation.y = PI / 2;
+	const links = arr(66, (i) =>
+		ring(scene, i % 2 ? flat(gold) : flat(white), 0, 0, 0, 0.107, 0.04),
+	);
+	const movement = group(scene);
+	movement.visible = variant === "prilaz" || variant === "krmom";
+	const sign = variant === "prilaz" ? -1 : 1;
+	arrow(movement, flat(gold), [-sign, 0, 0], [sign, 0, 0], 0.08);
+	return {
+		distance: 14.5,
+		yaw: 4,
+		pitch: 11,
+		center: [0, -0.35, 0],
+		draw({ value = 2, track = 4 }) {
+			bed.position.y = -value;
+			hull.position.x = origin + track + bowOffset;
+			movement.position.set(hull.position.x, 2.1, 0);
+			const start = -value + 0.25;
+			const path = new T.CatmullRomCurve3([
+				V(origin, start, 0),
+				V(origin + track * 0.36, start + 0.04, 0),
+				V(origin + track * 0.71, start + value * 0.24, 0),
+				V(origin + track, 0.37, 0),
+			]);
+			const n = Math.min(links.length, Math.ceil(path.getLength() * 6));
+			links.forEach((link, i) => {
+				link.visible = kind === "down" && i < n;
+				if (!link.visible) return;
+				const t = i / (n - 1);
+				link.position.copy(path.getPointAt(t));
+				const d = path.getTangentAt(t);
+				link.rotation.set(i % 2 ? PI / 2 : 0, 0, Math.atan2(d.y, d.x), "ZXY");
+			});
+		},
+	};
 }
 export function mooring(world: IWorld): IView {
 	const {

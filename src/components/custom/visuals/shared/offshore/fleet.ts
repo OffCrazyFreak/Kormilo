@@ -48,7 +48,7 @@ function railRun(
 			k === 1 ? thickness : 0.011,
 		);
 }
-function rescueRing(p: T.Object3D, x: number, y: number, z: number) {
+export function rescueRing(p: T.Object3D, x: number, y: number, z: number) {
 	const g = group(p, x, y, z);
 	g.rotation.z = PI / 2;
 	ring(g, signal, 0, 0, 0, 0.179, 0.054);
@@ -859,6 +859,9 @@ export function batchBoat(p: T.Object3D) {
 		const m = o.material,
 			g = o.geometry;
 		const key = [
+			m.type,
+			m.map?.uuid,
+			m.opacity,
 			m.color.getHex(),
 			m.metalness,
 			m.roughness,

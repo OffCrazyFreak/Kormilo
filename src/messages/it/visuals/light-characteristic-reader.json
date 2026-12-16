@@ -10,5 +10,11 @@
 	"sectorChart": {
 		"label": "La barca si trova sul rilevamento {degrees}° dal faro.",
 		"shallows": "secca"
-	}
+	},
+	"speed": "Velocità di riproduzione",
+	"time": "Tempo",
+	"hiddenLabel": "Lampi del faro",
+	"quiz": "Quiz",
+	"explore": "Esplora",
+	"prompt": "Quale sigla corrisponde ai lampi?"
 }

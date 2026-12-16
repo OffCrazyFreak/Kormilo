@@ -61,5 +61,8 @@
 		"shallows": "shallows",
 		"radius": "radius: anchor to stern"
 	},
-	"shorePoint": "point {number}"
+	"shorePoint": "point {number}",
+	"view": "View",
+	"chainSlider": "Chain length",
+	"direction": "Direction the wind blows towards"
 }

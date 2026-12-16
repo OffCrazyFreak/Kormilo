@@ -2,6 +2,8 @@ import { type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import useProgress from "@/lib/progress/use-progress";
 import { useAutoplay } from "../use-autoplay";
+import { isOffshoreLesson } from "./lessons/offshore-lessons";
+import SceneSurface from "./lessons/scene-surface";
 import { QuestionContext } from "./question";
 import type { IFrame, IModel } from "./spec";
 import ViewControls from "./view-controls";
@@ -32,16 +34,27 @@ export default function Stage({
 	unavailable,
 	caption,
 }: IStageProps) {
+	const [reset, setReset] = useState(0);
+	const offshore = isOffshoreLesson(model.id);
 	const { diagram, setDiagram, running, setRunning, host, fallback } = useStage(
-		{ model, frame, animate, moving, disabled, onDiagram, diagramFirst },
+		{
+			model,
+			frame,
+			animate,
+			moving,
+			disabled,
+			onDiagram,
+			diagramFirst,
+		},
+		reset,
 	);
-	const t = useTranslations("visuals.shared");
+
 	const title = useTranslations("visualGallery.titles");
 	if (fallback) return children ?? unavailable;
 
 	return (
 		<div className="min-w-0 space-y-2">
-			{children && (
+			{children && !offshore && (
 				<ViewControls
 					diagram={diagram}
 					setDiagram={setDiagram}
@@ -53,19 +66,13 @@ export default function Stage({
 			{diagram ? (
 				children
 			) : (
-				<div
-					ref={host}
-					role="img"
-					aria-label={label ?? title(model.id)}
-					className="relative aspect-[1.24] w-full overflow-hidden rounded-xl bg-[#082638] sm:aspect-[1.64] [&_canvas]:size-full [&_canvas]:touch-pan-y"
-				>
-					<span className="absolute inset-0 grid place-items-center text-white text-sm">
-						{t("frame.loading")}
-					</span>
-					<span className="empty:hidden pointer-events-none absolute top-2 left-2 z-10 rounded-md bg-[#082638]/90 px-2 py-1 font-semibold text-sm text-white">
-						{caption}
-					</span>
-				</div>
+				<SceneSurface
+					host={host}
+					label={label ?? title(model.id)}
+					offshore={offshore}
+					caption={caption}
+					onReset={() => setReset((n) => n + 1)}
+				/>
 			)}
 		</div>
 	);
@@ -75,7 +82,7 @@ function observeScene(
 	node: HTMLDivElement,
 	key: string,
 	small: boolean,
-	read: () => { frame: IFrame; moving: boolean },
+	read: () => { frame: IFrame; moving: boolean; reset: number },
 	failed: () => void,
 ) {
 	let stop: (() => void) | undefined;
@@ -105,22 +112,27 @@ function observeScene(
 	};
 }
 
-function useStage({
-	model,
-	frame = {},
-	animate = false,
-	moving = false,
-	disabled,
-	onDiagram,
-	diagramFirst,
-}: IStageProps) {
+function useStage(
+	{
+		model,
+		frame = {},
+		animate = false,
+		moving = false,
+		disabled,
+		onDiagram,
+		diagramFirst,
+	}: IStageProps,
+	reset: number,
+) {
 	const question = useContext(QuestionContext);
 	const { level } = useProgress();
 
-	const [diagram, setDiagram] = useState(Boolean(diagramFirst));
+	const [diagram, setDiagram] = useState(
+		Boolean(diagramFirst && !isOffshoreLesson(model.id)),
+	);
 	const [failed, setFailed] = useState(false);
 	const host = useRef<HTMLDivElement>(null);
-	const latest = useRef({ frame, moving });
+	const latest = useRef({ frame, moving, reset });
 	const key = JSON.stringify(model);
 	const [running, setRunning] = useAutoplay(true);
 	const playing = moving || (animate && running);
@@ -129,8 +141,8 @@ function useStage({
 		onDiagram?.(fallback || diagram);
 	}, [onDiagram, diagram, fallback]);
 	useEffect(() => {
-		latest.current = { frame, moving: playing };
-	}, [frame, playing]);
+		latest.current = { frame, moving: playing, reset };
+	}, [frame, playing, reset]);
 	useEffect(() => {
 		const node = host.current;
 		if (!node || diagram || fallback) return;

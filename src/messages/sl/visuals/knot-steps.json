@@ -1,9 +1,5 @@
 {
-	"back": "Nazaj",
-	"next": "Naslednji korak",
-	"stepCount": "Korak {step} od {total}",
-	"hiddenDrawingLabel": "Vozel, korak {step} od {total}",
-	"drawingLabel": "{name}, korak {step} od {total}: {caption}",
+	"hiddenDrawingLabel": "Zavezan vozel",
 	"names": {
 		"pasnjak": "Bowline (pašnjak)",
 		"muski": "Ravni vozel (muški uzao)",
@@ -23,27 +19,6 @@
 	"mnemonics": {
 		"pasnjak": "Zajec pride iz luknje, obkroži drevo in se vrne v luknjo.",
 		"muski": "Levi čez desnega, nato desni čez levega."
-	},
-	"captions": {
-		"pasnjakLoop": "Na stoječem delu naredi majhno zanko (luknjo), tako da del proti prostemu koncu leži čez stoječi del.",
-		"pasnjakThrough": "Prosti konec potegni skozi luknjo od spodaj navzgor.",
-		"pasnjakBehind": "Konec potegni za stoječim delom.",
-		"pasnjakBack": "Konec vrni skozi isto luknjo navzdol, ob delu, s katerim je prišel ven, in zategni.",
-		"muskiFirstHitch": "Levi konec položi čez desnega, ga ovij okoli njega in potegni gor. To je prvi polvozel.",
-		"muskiSecondHitch": "Zdaj desni konec položi čez levega in ga spet ovij. Dobiš dve zanki, ki se držita druga druge.",
-		"muskiTighten": "Zategni. Konec in stoječi del vsake vrvi izhajata skupaj, z iste strani. Če ne, je nastal babji vozel, ki popušča.",
-		"zastavniBight": "Na debelejši vrvi naredi zavoj v obliki črke U.",
-		"zastavniAround": "Tanjšo vrv potegni skozi zavoj in jo vodi za obema krakoma zavoja.",
-		"zastavniTighten": "Konec potegni čez oba kraka in pod samega sebe ter zategni. Oba kratka konca ostaneta na isti strani.",
-		"vrzniFirstTurn": "Vrv vrzi čez drog in jo enkrat ovij.",
-		"vrzniSecondTurn": "Konec položi poševno čez prvi ovoj in drog ovij še enkrat, malo dlje.",
-		"vrzniTighten": "Konec potegni pod poševni ovoj in zategni. Konca izhajata na nasprotni strani. Za daljši privez dodaj še en polvozel.",
-		"sidreniTurns": "Konec dvakrat potegni skozi obroč sidra, tako da sta okoli obroča dva ovoja. Drugi ovoj pusti malo ohlapen.",
-		"sidreniFirstHitch": "Konec položi čez stoječi del in ga potegni pod oba ovoja. To je prvi polvozel.",
-		"sidreniSecondHitch": "Konec še enkrat obkroži okoli stoječega dela in ga potegni skozi zanko: drugi polvozel. Zategni in konec privezi ob stoječi del.",
-		"osmicaLoop": "Na koncu vrvi naredi zanko: prosti konec položi čez stoječi del.",
-		"osmicaUnder": "Konec potegni pod stoječi del in ga vrni navzgor.",
-		"osmicaThrough": "Konec potegni skozi zanko od zgoraj in zategni. Vozel je videti kot številka 8."
 	},
 	"tying": {
 		"pasnjak": {
@@ -94,5 +69,6 @@
 		}
 	},
 	"progress": "Potek vezanja",
-	"speed": "Hitrost"
+	"speed": "Hitrost",
+	"choose": "Izberi vozel"
 }

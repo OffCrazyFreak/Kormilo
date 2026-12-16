@@ -1,5 +1,6 @@
 import * as T from "three";
 import { paths } from "../../../knot-steps/paths";
+import { strandPath } from "../../../knot-steps/strand";
 import {
 	ball,
 	cos,
@@ -17,6 +18,9 @@ import {
 import type { IView, IWorld } from "../spec";
 export function ropes({ scene, model }: IWorld): IView {
 	const def = paths[model.knot ?? "pasnjak"];
+	const floor = new T.GridHelper(40, 40, 0x346071, 0x244456);
+	floor.position.y = -0.16;
+	scene.add(floor);
 	if (def.rail)
 		rod(
 			scene,
@@ -32,17 +36,7 @@ export function ropes({ scene, model }: IWorld): IView {
 		rod(scene, metal, [0, 1.54, -4.23], [0, 1.54, -5.7], 0.3);
 	}
 	function strand(start: number[][], idx: number, radius: number) {
-		const coords = [...start],
-			stops = [start.length - 1];
-		for (const row of def.moves) {
-			coords.push(...(row[idx] ?? []));
-			stops.push(coords.length - 1);
-		}
-		const path = new T.CatmullRomCurve3(coords.map((a) => V(...a)));
-		path.arcLengthDivisions = 1200;
-		const lengths = path.getLengths((coords.length - 1) * 32);
-		const total = lengths.at(-1) ?? 1;
-		const steps = stops.map((i) => (lengths[i * 32] ?? 0) / total);
+		const { path, total, progress } = strandPath(def.id, idx, start);
 		const n = 640,
 			geo = new T.TubeGeometry(path, n, radius, 14),
 			colors = [];
@@ -75,11 +69,24 @@ export function ropes({ scene, model }: IWorld): IView {
 		);
 		outline.computeLineDistances();
 		scene.add(outline);
+		const pointer = group(scene);
+		rod(
+			pointer,
+			idx ? 0x28b7e9 : 0xff650f,
+			[0, -0.22, 0],
+			[0, 0.22, 0],
+			0.17,
+			0.003,
+		);
 		return function draw(v: number) {
-			const index = Math.floor(v),
-				lo = steps[index] ?? 1,
-				hi = steps[index + 1] ?? 1;
-			const amount = lo + (hi - lo) * (v - index);
+			const { amount, hi } = progress(v);
+			pointer.visible = hi - amount > 0.018;
+			const ahead = amount + (hi - amount) * 0.74;
+			pointer.position.copy(path.getPointAt(ahead));
+			pointer.quaternion.setFromUnitVectors(
+				V(0, 1, 0),
+				path.getTangentAt(ahead),
+			);
 			geo.setDrawRange(0, Math.floor(amount * n) * 14 * 6);
 			const backwards = idx === 1 && def.id === "zastavni";
 			tip.position.copy(path.getPointAt(backwards ? 0 : amount));

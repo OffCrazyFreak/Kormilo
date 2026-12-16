@@ -14,7 +14,9 @@
 		"back": "Nazaj",
 		"next": "Naprej",
 		"repeat": "Ponovi",
-		"note": "Kompasni azimut najprej popravi za deviacijo in variacijo, nato riši. Najboljše je, kadar se črti sekata blizu pravega kota, kot tukaj."
+		"note": "Kompasni azimut najprej popravi za deviacijo in variacijo, nato riši. Najboljše je, kadar se črti sekata blizu pravega kota, kot tukaj.",
+		"task": "S čolna vidiš zvonik na 310° in svetilnik na 040°. Nastavi oba azimuta.",
+		"error": "Odmik od čolna {error, number} m"
 	},
 	"rule": {
 		"figureLabel": "Čoln pluje po ravnem kurzu mimo svetilnika. Premčni kot je zdaj {angle}°.",

@@ -14,7 +14,9 @@
 		"back": "Natrag",
 		"next": "Dalje",
 		"repeat": "Ponovi",
-		"note": "Kompasni azimut prvo ispravi za devijaciju i varijaciju, pa crtaj. Najbolje je kad se crte sijeku blizu pravog kuta, kao ovdje."
+		"note": "Kompasni azimut prvo ispravi za devijaciju i varijaciju, pa crtaj. Najbolje je kad se crte sijeku blizu pravog kuta, kao ovdje.",
+		"task": "S brodice vidiš zvonik na 310° i svjetionik na 040°. Namjesti oba azimuta.",
+		"error": "Odstupanje od položaja brodice {error, number} m"
 	},
 	"rule": {
 		"figureLabel": "Brodica plovi ravnim kursom pokraj svjetionika. Pramčani kut je sada {angle}°.",

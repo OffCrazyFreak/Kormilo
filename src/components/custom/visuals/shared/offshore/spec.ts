@@ -35,6 +35,10 @@ export interface IModel {
 	reach?: number;
 }
 export interface IFrame {
+	daylight?: number;
+	elevation?: number;
+	waveHeight?: number;
+	onMotion?: (pitch: number, roll: number) => void;
 	value?: number;
 	track?: number;
 	color?: string;
@@ -47,6 +51,7 @@ export interface IFrame {
 	exhaust?: number;
 }
 export interface IView {
+	elevation?: () => number;
 	distance: number;
 	yaw: number;
 	pitch: number;
@@ -55,6 +60,7 @@ export interface IView {
 	draw?: (frame: IFrame, elapsed: number) => void;
 }
 export interface IWorld {
+	ocean?: ReturnType<typeof import("./ocean").ocean>["u"];
 	scene: Scene;
 	model: IModel;
 	small: boolean;

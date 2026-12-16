@@ -11,6 +11,7 @@ import { VISUALS } from "@/components/custom/visuals/visual-registry";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { VisualId } from "@/content/types";
 import { cn } from "@/lib/utils";
+import { isOffshoreLesson } from "./shared/offshore/lessons/offshore-lessons";
 import { QuestionContext } from "./shared/offshore/question";
 
 interface IVisualFrameProps {
@@ -45,6 +46,7 @@ export default function VisualFrame({
 			className={cn(
 				"min-w-0 text-ink",
 				!flat &&
+					!isOffshoreLesson(visual) &&
 					"rounded-[0.9rem] border border-ink/12 bg-white/85 p-3 shadow-[0_10px_30px_-18px_rgba(0,44,120,0.45)] dark:bg-card dark:shadow-none sm:p-4",
 				className,
 			)}
@@ -67,7 +69,14 @@ export default function VisualFrame({
 					<QuestionContext.Provider
 						value={readBoolean(shownProps, "hideAnswer")}
 					>
-						<Visual props={shownProps} />
+						{isOffshoreLesson(visual) &&
+						!readBoolean(shownProps, "hideAnswer") ? (
+							<div className="offshore-lesson min-w-0 overflow-hidden rounded-xl bg-[#082431] p-2 text-[#f4fbff] sm:p-4">
+								<Visual props={shownProps} />
+							</div>
+						) : (
+							<Visual props={shownProps} />
+						)}
 					</QuestionContext.Provider>
 				</Suspense>
 			</VisualErrorBoundary>
