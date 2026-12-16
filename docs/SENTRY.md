@@ -12,6 +12,12 @@ Sentry shows errors from real visitors, in the browser and on the server, with t
 
 Session Replay, logs and metrics are off on purpose: replay records what a visitor does, which needs a privacy text first, and the free plan has 50 replays a month.
 
+## Server packaging
+
+On Node 22 the [Sentry runtime hook](https://github.com/getsentry/sentry-javascript/tree/11.27.0/packages/server-runtime-injection) loads files beside its own module. Vite leaves that package external. pnpm exposes the copy supplied by Sentry at the app root so [Netlify](https://docs.netlify.com/build/configure-builds/file-based-configuration/#functions) can include it with the generated server function. Keep the framework adapter bundled so it can name routes.
+
+After changing the SDK or server build, package `.netlify/v1/functions/netlify-vite-plugin.mjs` with Netlify’s function bundler. Unpack it outside the checkout, run on Node 22 with a local test DSN and debug logging, and request `/ispit`. Check for registration through `Module.register()`, a successful page response and no missing runtime hook warning. Check the first server requests in Netlify’s function logs after deployment.
+
 ## Where it is wired
 
 | File | What it does |
