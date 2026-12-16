@@ -193,7 +193,8 @@ export async function renewSubscription(
 		(endpoint) =>
 			createHash("sha256").update(endpoint).digest("hex") === previous,
 	);
-	if (!oldAddress) return false;
+	// A response can be lost after a successful renewal.
+	if (!oldAddress) return addresses.includes(subscription.endpoint);
 
 	const updated = await db
 		.update(pushSubscription)

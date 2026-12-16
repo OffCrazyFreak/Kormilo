@@ -1,6 +1,7 @@
 import {
 	and,
 	eq,
+	exists,
 	inArray,
 	isNull,
 	like,
@@ -162,33 +163,37 @@ async function recordDeliveries(
 	const gone = attempts
 		.filter((a) => a.result === "gone")
 		.map((a) => a.endpoint);
-	const failed = attempts.filter((a) => a.result === "failed");
-	if (failed.length) {
-		// Renewal changes the endpoint in place. Restore each failed browser's own date before releasing the account.
-		const restore = failed.map((browser) =>
-			db
-				.update(pushSubscription)
-				.set({ lastSentOn: browser.previous })
-				.where(
-					and(
-						owner,
-						eq(sql`rowid`, browser.rowId),
-						eq(pushSubscription.lastSentOn, reminder.day),
-					),
+	const undelivered = attempts.filter((a) => a.result !== "sent");
+	if (!undelivered.length) return false;
+	// Delete only the refused address. A replacement in the same row can still receive a retry.
+	const cleanup = gone.length
+		? [
+				db
+					.delete(pushSubscription)
+					.where(and(owner, inArray(pushSubscription.endpoint, gone))),
+			]
+		: [];
+	const restore = undelivered.map((browser) =>
+		db
+			.update(pushSubscription)
+			.set({ lastSentOn: browser.previous })
+			.where(
+				and(
+					owner,
+					eq(sql`rowid`, browser.rowId),
+					eq(pushSubscription.lastSentOn, reminder.day),
 				),
-		);
-		const [first, ...rest] = restore;
-		if (first) {
-			const statements = [first, ...rest, releaseDay(db, reminder)] as const;
-			await db.batch([...statements]).catch(() => db.batch([...statements]));
-		}
+			),
+	);
+	const release = releaseDay(db, reminder, undelivered);
+	async function settle() {
+		const [first, ...rest] = [...cleanup, release, ...restore];
+		if (!first) return false;
+		const results = await db.batch([first, ...rest]);
+		const released = results[cleanup.length];
+		return Array.isArray(released) && released.length > 0;
 	}
-	if (gone.length) {
-		await db
-			.delete(pushSubscription)
-			.where(and(owner, inArray(pushSubscription.endpoint, gone)))
-			.catch(() => console.error("Subscription cleanup failed"));
-	}
+	return settle().catch(settle);
 }
 
 // The day is recorded before the send, so a run that crashes or overlaps another one cannot send twice; only one run changes the row.
@@ -261,18 +266,37 @@ async function claimDay(db: AppDatabase, reminder: IDueReminder) {
 	return claimed.length ? subscriptions : null;
 }
 
-function releaseDay(db: AppDatabase, reminder: IDueReminder) {
+function releaseDay(
+	db: AppDatabase,
+	reminder: IDueReminder,
+	undelivered: IAttempt[],
+) {
+	// Settings can change in flight. Only retry if this account still owns a browser claimed by this run.
+	const claimedBrowser = db
+		.select({ id: pushSubscription.userId })
+		.from(pushSubscription)
+		.where(
+			and(
+				eq(pushSubscription.userId, reminder.userId),
+				inArray(
+					sql`rowid`,
+					undelivered.map((a) => a.rowId),
+				),
+				eq(pushSubscription.lastSentOn, reminder.day),
+			),
+		);
 	return db
 		.update(studyReminder)
 		.set({ lastSentOn: reminder.lastSentOn })
 		.where(
 			and(
 				eq(studyReminder.userId, reminder.userId),
+				eq(studyReminder.enabled, true),
 				eq(studyReminder.lastSentOn, reminder.day),
-				eq(studyReminder.timeOfDay, reminder.timeOfDay),
-				eq(studyReminder.timeZone, reminder.timeZone),
+				exists(claimedBrowser),
 			),
-		);
+		)
+		.returning({ id: studyReminder.userId });
 }
 
 async function remindOne(
@@ -287,12 +311,19 @@ async function remindOne(
 	const ttl = Math.floor(
 		(reminder.expiresAt - (Date.now() + clockOffset)) / 1000,
 	);
-	if (ttl <= 0) return "skipped";
+	if (ttl <= 0) {
+		await recordDeliveries(
+			db,
+			reminder,
+			pending.map((browser) => ({ ...browser, result: "failed" })),
+		);
+		return "failed";
+	}
 
 	const attempts = await deliver(send, pending, reminder.locale, ttl);
-	await recordDeliveries(db, reminder, attempts);
+	const retry = await recordDeliveries(db, reminder, attempts);
 
-	if (attempts.some((a) => a.result === "failed")) {
+	if (retry || attempts.some((a) => a.result === "failed")) {
 		return "failed";
 	}
 	return attempts.some((a) => a.result === "sent") ? "sent" : "dead";
