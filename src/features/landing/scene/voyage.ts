@@ -107,14 +107,20 @@ export function startVoyage(page: HTMLElement) {
 		previousFrame = now;
 		return target - remaining;
 	}
+	function voyagePoint(target: number, now: number) {
+		if (!scene && !drawing) {
+			previousFrame = 0;
+			displayed = target;
+		} else displayed = followScroll(target, now);
+		const progress = progressAt(stops, displayed);
+		return reduced.matches ? Math.round(progress) : progress;
+	}
 	function paint(now: number) {
 		frame = 0;
 		requested = false;
 		if (document.hidden || !stops.length) return;
 		const offset = page.getBoundingClientRect().top;
-		displayed = scene || drawing ? followScroll(-offset, now) : -offset;
-		const progress = progressAt(stops, displayed);
-		const point = reduced.matches ? Math.round(progress) : progress;
+		const point = voyagePoint(-offset, now);
 		if (scene) {
 			if (
 				reduced.matches &&
@@ -131,7 +137,7 @@ export function startVoyage(page: HTMLElement) {
 				switchToStills();
 			}
 		} else showStill(point);
-		if (displayed !== -offset) request();
+		if (previousFrame) request();
 	}
 	function switchToStills() {
 		drawing?.dispose();
@@ -187,6 +193,7 @@ export function startVoyage(page: HTMLElement) {
 	}
 	function resetMotion() {
 		displayed = undefined;
+		previousFrame = 0;
 		cadence.reset();
 		request();
 	}
