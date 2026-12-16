@@ -10,12 +10,12 @@
 	"support": {
 		"later": "Morda pozneje",
 		"passed": {
-			"body": "Želimo ti mirno morje! Če ti je Kormilo pomagalo na poti do dovoljenja, lahko podpreš pripravo novih lekcij.",
+			"body": "Želimo ti mirno morje! S kavo za {amount, number} € podpreš Kormilo in vse naše druge aplikacije.",
 			"title": "Čestitamo za opravljen izpit!"
 		},
 		"tip": "Časti nam kavo (Ko-fi)",
 		"weekly": {
-			"body": "Če ti vaje olajšajo pripravo na izpit, nam lahko pomagaš, da Kormilo ostane brezplačno za vse.",
+			"body": "S kavo za {amount, number} € podpreš Kormilo in vse naše druge aplikacije.",
 			"title": "Ti Kormilo pomaga?"
 		}
 	},

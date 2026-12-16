@@ -50,7 +50,7 @@ export default function SupportDialog({
 						{t(`support.${occasion}.title`)}
 					</DialogTitle>
 					<DialogDescription className="mx-auto mt-2 mb-4 max-w-[315px] text-[15px] leading-normal">
-						{t(`support.${occasion}.body`)}
+						{t(`support.${occasion}.body`, { amount: 3 })}
 					</DialogDescription>
 					<Button
 						asChild

@@ -10,12 +10,12 @@
 	"support": {
 		"later": "Maybe later",
 		"passed": {
-			"body": "Wishing you smooth sailing! If Kormilo helped you earn your licence, you can support the next set of lessons.",
+			"body": "Wishing you smooth sailing! A €{amount, number} coffee supports Kormilo and all our other apps.",
 			"title": "Congratulations on passing your exam!"
 		},
 		"tip": "Buy us a coffee (Ko-fi)",
 		"weekly": {
-			"body": "If practice makes preparing for your exam easier, you can help us keep Kormilo free for everyone.",
+			"body": "A €{amount, number} coffee supports Kormilo and all our other apps.",
 			"title": "Finding Kormilo helpful?"
 		}
 	},

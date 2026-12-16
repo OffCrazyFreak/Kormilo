@@ -10,12 +10,12 @@
 	"support": {
 		"later": "Talán később",
 		"passed": {
-			"body": "Jó szelet kívánunk! Ha a Kormilo segített a jogosítvány megszerzésében, támogathatod az új leckék elkészítését.",
+			"body": "Jó szelet kívánunk! Egy {amount, number} eurós kávéval a Kormilót és az összes többi alkalmazásunkat is támogatod.",
 			"title": "Gratulálunk a sikeres vizsgához!"
 		},
 		"tip": "Hívj meg minket egy kávéra (Ko-fi)",
 		"weekly": {
-			"body": "Ha a gyakorlatok megkönnyítik a felkészülést, segíthetsz, hogy a Kormilo mindenki számára ingyenes maradjon.",
+			"body": "Egy {amount, number} eurós kávéval a Kormilót és az összes többi alkalmazásunkat is támogatod.",
 			"title": "Segít a Kormilo?"
 		}
 	},

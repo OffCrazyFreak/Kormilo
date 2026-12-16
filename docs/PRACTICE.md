@@ -42,6 +42,6 @@ The document often lists only a topic heading or a note ("Kompas", "Rad na karti
 
 ## Project support
 
-After a question set or an oral round, the first support prompt waits for a week of history since an answer, lesson, card review or the first recorded practice finish. The next prompt waits at least seven days from the previous showing. It skips offline practice and learners who marked their real exam as passed. A practice result offers either support or sign-in, so closing one never opens the other.
+With the shared creator link configured, the first support prompt after a question set or an oral round waits for a week of history since an answer, lesson, card review or the first recorded practice finish. The next prompt waits at least seven days from the previous showing. It skips offline practice and learners who marked their real exam as passed. A practice result offers either support or sign-in, so closing one never opens the other.
 
-The browser keeps these times in the existing progress field `dismissedNudges`. They stay on this device. Opening Ko-fi sends the learner to a new tab and tells Kormilo nothing about payment.
+The browser keeps these times in the existing progress field `dismissedNudges`. They stay on this device. Both dialogs explain that a €3 coffee supports Kormilo and all the creator’s other apps. Opening Ko-fi sends the learner to a new tab and tells Kormilo nothing about payment.

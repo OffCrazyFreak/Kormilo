@@ -10,12 +10,12 @@
 	"support": {
 		"later": "Magari più tardi",
 		"passed": {
-			"body": "Buon vento! Se Kormilo ti ha aiutato a ottenere la patente nautica, puoi sostenere la creazione di nuove lezioni.",
+			"body": "Buon vento! Con un caffè da {amount, number} € sostieni Kormilo e tutte le nostre altre app.",
 			"title": "Complimenti, hai superato l’esame!"
 		},
 		"tip": "Offrici un caffè (Ko-fi)",
 		"weekly": {
-			"body": "Se gli esercizi ti aiutano a prepararti, puoi darci una mano a mantenere Kormilo gratis per tutti.",
+			"body": "Con un caffè da {amount, number} € sostieni Kormilo e tutte le nostre altre app.",
 			"title": "Kormilo ti è utile?"
 		}
 	},

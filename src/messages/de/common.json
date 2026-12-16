@@ -10,12 +10,12 @@
 	"support": {
 		"later": "Vielleicht später",
 		"passed": {
-			"body": "Wir wünschen dir gute Fahrt! Wenn Kormilo dir auf dem Weg zum Bootsführerschein geholfen hat, kannst du neue Lektionen unterstützen.",
+			"body": "Wir wünschen dir gute Fahrt! Mit einem Kaffee für {amount, number} € unterstützt du Kormilo und alle unsere anderen Apps.",
 			"title": "Glückwunsch zur bestandenen Prüfung!"
 		},
 		"tip": "Spendier uns einen Kaffee (Ko-fi)",
 		"weekly": {
-			"body": "Wenn dir die Übungen die Vorbereitung erleichtern, kannst du uns helfen, Kormilo für alle kostenlos zu halten.",
+			"body": "Mit einem Kaffee für {amount, number} € unterstützt du Kormilo und alle unsere anderen Apps.",
 			"title": "Hilft dir Kormilo?"
 		}
 	},
