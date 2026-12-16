@@ -27,7 +27,6 @@ export default function SignalExercise<T extends string>({
 			<button
 				className="min-h-11 rounded-xl bg-[#0c5468] px-4 font-medium text-white hover:bg-[#137287]"
 				type="button"
-				aria-pressed={!!signal}
 				onClick={() => (signal ? setSignal(undefined) : next())}
 			>
 				{signal ? t("explore") : t("quiz")}

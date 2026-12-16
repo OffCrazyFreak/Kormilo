@@ -81,10 +81,7 @@ export function cruiser() {
 	surface.rotation.x = -PI / 2;
 	for (const sign of [-1, 1]) {
 		const side = top.filter(([x]) => sign * x >= 0).sort((a, b) => a[2] - b[2]);
-		const rails = side.map(([x, y, z]) => [x, y + 0.37, z]);
-		tube(p, rail, rails, 0.022);
-		for (const [x, y, z] of side)
-			rod(p, rail, [x, y, z], [x, y + 0.37, z], 0.017);
+		railing(p, rail, side, sign);
 		for (let i = 0; i < 5; i++) {
 			const z = -1.24 + i * 0.67;
 			ball(p, glass, sign * (1.055 + 0.053 * cos(z)), 0.602, z, 0.1, 0.9, 1.85);
@@ -193,4 +190,21 @@ function swimPlatform(p: T.Group, rail: T.Material) {
 			0.018,
 		);
 	rescueRing(p, -0.47, 1.27, 2.87);
+}
+
+function railing(
+	p: T.Group,
+	rail: T.Material,
+	side: [number, number, number][],
+	sign: number,
+) {
+	const rails = side.map(([x, y, z]) => [x, y + 0.37, z]);
+	tube(p, rail, rails, 0.022);
+	// Both sides share the bow. Keep post spacing independent of hull tessellation.
+	const intervals = 30;
+	for (let post = sign === 1 ? 1 : 0; post <= intervals; post++) {
+		const point = side[Math.round((post * (side.length - 1)) / intervals)];
+		if (point)
+			rod(p, rail, point, [point[0], point[1] + 0.37, point[2]], 0.017);
+	}
 }

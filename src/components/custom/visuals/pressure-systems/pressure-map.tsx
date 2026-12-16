@@ -1,5 +1,4 @@
-import { useReducedMotion } from "motion/react";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { useTranslations } from "use-intl";
 import PlayToggle from "../shared/play-toggle";
 import sea from "../shared/sea/adriatic.webp";
@@ -22,9 +21,16 @@ const PORTS = [
 export default function PressureMap({ system, hideArrows }: IPressureMapProps) {
 	const t = useTranslations("visuals.pressure-systems");
 	const id = useId();
-	const reduce = useReducedMotion();
-	const [override, setOverride] = useState<boolean>();
-	const playing = override ?? !reduce;
+	const [playing, setPlaying] = useState(false);
+	useEffect(() => {
+		const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+		setPlaying(!preference.matches);
+		function pauseIfReduced() {
+			if (preference.matches) setPlaying(false);
+		}
+		preference.addEventListener("change", pauseIfReduced);
+		return () => preference.removeEventListener("change", pauseIfReduced);
+	}, []);
 	const high = system === "anticiklona";
 	const color = high ? "#ffcd70" : "#94f4ff";
 	const { arrows, trails } = WIND[system];
@@ -183,7 +189,7 @@ export default function PressureMap({ system, hideArrows }: IPressureMapProps) {
 					<p className="text-sm">{t("map.hemisphere")}</p>
 					<PlayToggle
 						playing={playing}
-						onToggle={() => setOverride(!playing)}
+						onToggle={() => setPlaying(!playing)}
 						tone="night"
 					/>
 				</div>

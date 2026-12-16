@@ -1,6 +1,11 @@
 import { useState } from "react";
-import { useTranslations } from "use-intl";
-import { type ChartPart, type Seabed, SOUNDINGS } from "./chart-parts";
+import { useFormatter, useTranslations } from "use-intl";
+import {
+	type ChartPart,
+	DEPTH_MARKS,
+	type Seabed,
+	SOUNDINGS,
+} from "./chart-parts";
 import ChartWindow from "./chart-window";
 
 interface IChartFigureProps {
@@ -26,27 +31,44 @@ export default function ChartFigure({
 	onPickSeabed,
 }: IChartFigureProps) {
 	const t = useTranslations("visuals.chart-reading");
-	const [clicked, setClicked] = useState<Seabed>("sand");
-	const point = SOUNDINGS.find(
-		(item) =>
-			item.bottom ===
-			(showSeabed ? activeSeabed : active === "sounding" ? clicked : undefined),
+	const format = useFormatter();
+	const [clicked, setClicked] = useState<Seabed | number>("sand");
+	const { focus, highlight, radius } = selection(
+		active,
+		showSeabed,
+		activeSeabed,
+		clicked,
 	);
-	function pickDepth(bottom: Seabed) {
+	function pickDepth(bottom: Seabed | number) {
 		setClicked(bottom);
 		if (active !== "sounding" || clicked === bottom) onPickPart("sounding");
 	}
-	const focus = point
-		? ([point.x, point.y] as const)
-		: marks[active ?? "sounding"];
 	return (
 		<>
 			<ChartWindow focus={focus} onRegion={showSeabed ? undefined : onPickPart}>
-				{((showSeabed && point) || (!showSeabed && active)) && (
+				{DEPTH_MARKS.map(({ x, y, depth, decimal }, i) => (
+					<text
+						key={`${x}-${y}`}
+						x={x - 6}
+						y={y + 4}
+						fontStyle="italic"
+						fontSize="14"
+						className={showSeabed ? "pointer-events-none" : "cursor-pointer"}
+						onPointerUp={() => pickDepth(i)}
+					>
+						{depth}
+						{decimal > 0 && (
+							<tspan dy="3" fontSize="10">
+								{decimal}
+							</tspan>
+						)}
+					</text>
+				))}
+				{highlight && (
 					<ellipse
 						cx={focus[0]}
 						cy={focus[1]}
-						rx={point?.bottom === "coral" ? 35 : 26}
+						rx={radius}
 						ry={active === "shallow" ? 13 : 19}
 						fill="#fb793416"
 						stroke="#cb411c"
@@ -96,6 +118,21 @@ export default function ChartFigure({
 			</ChartWindow>
 			{!showSeabed && active === "sounding" && (
 				<div className="flex flex-wrap gap-1">
+					<select
+						aria-label={t("parts.sounding.label")}
+						className="sr-only focus:not-sr-only focus:bg-paper"
+						value={typeof clicked === "number" ? clicked : ""}
+						onChange={(event) => setClicked(Number(event.target.value))}
+					>
+						<option disabled value="">
+							{t("parts.sounding.label")}
+						</option>
+						{DEPTH_MARKS.map(({ x, y, depth, decimal }, i) => (
+							<option key={`${x}-${y}`} value={i}>
+								{format.number(depth + decimal / 10)} m
+							</option>
+						))}
+					</select>
 					{SOUNDINGS.map(({ depth, bottom }) => (
 						<button
 							type="button"
@@ -111,4 +148,31 @@ export default function ChartFigure({
 			)}
 		</>
 	);
+}
+
+function selection(
+	active: ChartPart | undefined,
+	showSeabed: boolean,
+	seabed: Seabed | undefined,
+	clicked: Seabed | number,
+) {
+	const depth = showSeabed ? seabed : clicked;
+	const named = SOUNDINGS.find((item) => item.bottom === depth);
+	const point = typeof depth === "number" ? DEPTH_MARKS[depth] : named;
+	const focus =
+		active === "sounding" && point
+			? ([point.x, point.y] as const)
+			: marks[active ?? "sounding"];
+	return {
+		focus,
+		highlight: showSeabed ? !!seabed : !!active,
+		radius:
+			active === "sounding"
+				? typeof depth === "number"
+					? 15
+					: depth === "coral"
+						? 35
+						: 26
+				: 26,
+	};
 }

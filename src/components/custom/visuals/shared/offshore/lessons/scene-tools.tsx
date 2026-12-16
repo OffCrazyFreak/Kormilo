@@ -12,6 +12,16 @@ export default function SceneTools({ host, onReset }: ISceneToolsProps) {
 	const [supported, setSupported] = useState(false);
 	const [full, setFull] = useState(false);
 	const [orbit, setOrbit] = useState(false);
+	async function toggleFullscreen() {
+		const shell = host.current?.parentElement;
+		if (!shell) return;
+		try {
+			if (document.fullscreenElement === shell) await document.exitFullscreen();
+			else await shell.requestFullscreen();
+		} catch {
+			setFull(document.fullscreenElement === shell);
+		}
+	}
 	useEffect(() => {
 		const node = host.current;
 		if (!node) return;
@@ -22,6 +32,7 @@ export default function SceneTools({ host, onReset }: ISceneToolsProps) {
 		function syncOrbit() {
 			setOrbit(!!node?.querySelector("canvas[tabindex]"));
 		}
+		sync();
 		syncOrbit();
 		const observer = new MutationObserver(syncOrbit);
 		observer.observe(node, {
@@ -53,11 +64,7 @@ export default function SceneTools({ host, onReset }: ISceneToolsProps) {
 					type="button"
 					aria-label={label}
 					title={label}
-					onClick={() => {
-						const shell = host.current?.parentElement;
-						if (full) void document.exitFullscreen();
-						else if (shell) void shell.requestFullscreen();
-					}}
+					onClick={toggleFullscreen}
 				>
 					{full ? <Minimize size={18} /> : <Maximize size={18} />}
 				</button>
