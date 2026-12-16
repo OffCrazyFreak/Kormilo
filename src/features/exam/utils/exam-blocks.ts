@@ -4,7 +4,12 @@ import {
 	A_SUBJECT_ID,
 	type ReadinessSubjectId,
 } from "@/content/voditelj-brodice/subjects";
-import { getQuestions, subjectOfArea } from "@/lib/content/course-selectors";
+import {
+	getQuestions,
+	matchesLevel,
+	subjectOfArea,
+} from "@/lib/content/course-selectors";
+import type { IExamSession } from "@/lib/progress/progress-schema";
 
 export interface IExamBlock {
 	subjectId: ReadinessSubjectId;
@@ -64,18 +69,34 @@ export function blockOfIndex(
 	);
 }
 
-// A session whose stored ids no longer match the content (a removed question or subject) cannot be scored fairly.
-export function isPlayableExam(
+export function playableExamBlocks(
 	course: ICourse,
-	level: ExamLevel,
-	blocks: IExamBlock[],
-): boolean {
-	if (blocks.length === 0) {
-		return false;
-	}
+	{ level, questionIds }: IExamSession,
+): IExamBlock[] | undefined {
+	if (new Set(questionIds).size !== questionIds.length) return;
 
-	return (
-		level === "A" ||
-		blocks.length === new Set(course.areas.map((area) => area.subject)).size
-	);
+	const blocks = examBlocks(course, level, questionIds);
+	const questions = blockQuestions(blocks);
+	if (
+		questions.length !== questionIds.length ||
+		questions.some((question) => !matchesLevel(question.level, level))
+	)
+		return;
+
+	if (level === "A")
+		return questions.length === course.examFormats.A.questions
+			? blocks
+			: undefined;
+
+	const subjects = new Set(course.areas.map((area) => area.subject));
+	if (!subjects.size || blocks.length !== subjects.size) return;
+
+	return blocks.every(
+		(block) =>
+			block.subjectId !== A_SUBJECT_ID &&
+			subjects.has(block.subjectId) &&
+			block.questions.length === course.examFormats.B.questionsPerSubject,
+	)
+		? blocks
+		: undefined;
 }
