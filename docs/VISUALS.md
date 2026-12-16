@@ -18,7 +18,7 @@ Thirty-seven components, including the plotting triangles on their flat chart, c
 
 | Part | What the app does automatically | What you set up |
 | --- | --- | --- |
-| Visibility | `shared/offshore/stage.tsx` loads the renderer when a scene comes into view. It pauses offscreen and releases the canvas, geometry, textures and materials after 1.5 seconds away or immediately on unmount. | Wrap the lesson diagram in `Stage`. Keep measured chart surfaces flat. |
+| Visibility | `shared/offshore/stage.tsx` loads the renderer when a scene comes into view. If a later frame fails, drawing stops and the diagram takes over. The wave exercise shares the last rendered time with its diagram so that a paused hull stays in place. It pauses offscreen and releases the canvas, geometry, textures and materials after 1.5 seconds away or immediately on unmount. | Wrap the lesson diagram in `Stage`. Keep measured chart surfaces flat. |
 | Scene | Studio models get a plain background. Outdoor scenes share the water, lighting and coastline. Controls within a lesson reuse the canvas. A changed model rebuilds the scene while a changed frame updates the existing objects. | Register the builder in `shared/offshore/assemble.ts`. Put geometry changes in `model` and live slider values or playback in `frame`. |
 | Questions | `VisualFrame` keeps the 3D scene out of unanswered questions. | Supply a diagram or text that hides the answer. Check both states in the gallery. |
 
