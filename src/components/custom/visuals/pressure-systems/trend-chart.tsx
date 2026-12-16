@@ -46,7 +46,16 @@ export default function TrendChart({ trend, hideAnswer }: ITrendChartProps) {
 				viewBox="0 0 700 170"
 				fill="#ddf3f5"
 				role="img"
-				aria-label={hideAnswer ? t("hiddenLabel") : t("label", { trend })}
+				aria-label={
+					hideAnswer
+						? [
+								t("hiddenLabel"),
+								...data.map(
+									(n, i) => `${i + 9}:00 · ${reading(n)} ${t("pressure")}`,
+								),
+							].join(", ")
+						: t("label", { trend })
+				}
 			>
 				<defs>
 					<linearGradient id={shade} x2="0" y2="1">

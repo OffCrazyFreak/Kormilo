@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { type PointerEvent, useRef } from "react";
 import { useTranslations } from "use-intl";
 import ChartPaper from "../shared/offshore/chart-paper";
 import BrassDividers from "./brass-dividers";
@@ -29,6 +29,15 @@ export default function DividersFigure({
 }: IDividersFigureProps) {
 	const t = useTranslations("visuals.chart-dividers");
 	const svg = useRef<SVGSVGElement>(null);
+	const grab = useRef(new Map<number, { x: number; y: number }>());
+	function chartPosition(event: PointerEvent<HTMLButtonElement>) {
+		const matrix = svg.current?.getScreenCTM();
+		return matrix
+			? new DOMPoint(event.clientX, event.clientY).matrixTransform(
+					matrix.inverse(),
+				)
+			: undefined;
+	}
 	const { A, B } = route;
 	const { upperY, span } = measure(route);
 	return (
@@ -163,18 +172,21 @@ export default function DividersFigure({
 						top: `${((route[pin].y + 46) / HEIGHT) * 100}%`,
 					}}
 					aria-label={t("pin", { pin })}
-					onPointerDown={(event) =>
-						event.currentTarget.setPointerCapture(event.pointerId)
-					}
+					onPointerDown={(event) => {
+						const point = chartPosition(event);
+						if (!point) return;
+						grab.current.set(event.pointerId, {
+							x: point.x - route[pin].x,
+							y: point.y - route[pin].y,
+						});
+						event.currentTarget.setPointerCapture(event.pointerId);
+					}}
+					onLostPointerCapture={(event) => grab.current.delete(event.pointerId)}
 					onPointerMove={(event) => {
-						if (!event.currentTarget.hasPointerCapture(event.pointerId)) return;
-						const matrix = svg.current?.getScreenCTM();
-						if (!matrix) return;
-						const point = new DOMPoint(
-							event.clientX,
-							event.clientY,
-						).matrixTransform(matrix.inverse());
-						move(pin, point.x, point.y);
+						const offset = grab.current.get(event.pointerId);
+						if (!offset) return;
+						const point = chartPosition(event);
+						if (point) move(pin, point.x - offset.x, point.y - offset.y);
 					}}
 					onKeyDown={(event) => {
 						if (!(event.key in keys)) return;
