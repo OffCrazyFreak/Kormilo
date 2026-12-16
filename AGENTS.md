@@ -22,7 +22,7 @@ Add a rule here only for a mistake agents repeat, cannot learn from the code, an
 
 ## Tech stack
 
-- TanStack Start (full-stack React, file-based routing) and TanStack Router, React 19 with the React Compiler, Vite 8, TypeScript 6, pnpm.
+- TanStack Start (full-stack React, file-based routing) and TanStack Router, React 19 with the React Compiler, Vite 8, TypeScript 7 for the app and service worker, TypeScript 6 for the translation and layout checks, pnpm.
 - Auth: better-auth with the Google provider only, `tanstackStartCookies()` as the last plugin, Drizzle adapter on SQLite.
 - Database: libSQL through `@libsql/client` and Drizzle ORM / Drizzle Kit. Local development uses a SQLite file created by `pnpm db:seed`; production runs on Turso.
 - UI: Tailwind CSS 4, shadcn/ui on Radix (new-york, zinc), lucide-react icons, Motion (`motion/react`), Sonner toasts, fonts self-hosted through `@fontsource-variable`.

@@ -5,7 +5,7 @@
   "automerge": false,
   "packageRules": [
     {
-      "matchPackageNames": ["@types/node"],
+      "matchPackageNames": ["node", "@types/node"],
       "allowedVersions": "22.x"
     }
   ]
