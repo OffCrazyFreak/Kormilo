@@ -24,6 +24,7 @@ export function illustrate(view: HTMLElement, onLoss: () => void) {
 	view.append(canvas);
 	view.style.backgroundImage = "";
 	let previous = -1;
+	let wasReduced = false;
 	function draw(point: number, reduced: boolean) {
 		const w = view.clientWidth,
 			h = view.clientHeight;
@@ -31,7 +32,8 @@ export function illustrate(view: HTMLElement, onLoss: () => void) {
 		if (canvas.width !== w || canvas.height !== h) {
 			canvas.width = w;
 			canvas.height = h;
-		} else if (point === previous) return;
+		} else if (point === previous && reduced === wasReduced) return;
+		wasReduced = reduced;
 		previous = point;
 		canvas.style.opacity = String(
 			Math.max(0, Math.min(1, (point - 0.1) / 0.9)),

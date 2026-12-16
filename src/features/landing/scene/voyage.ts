@@ -57,6 +57,7 @@ export function startVoyage(page: HTMLElement) {
 	const sea = required<HTMLCanvasElement>(view, "canvas");
 	const grid = required(view, ".chart-grid");
 	const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+	let context: WebGL2RenderingContext | null = null;
 	let scene: ReturnType<typeof mount> | undefined;
 	let drawing: ReturnType<typeof illustrate>;
 	const cadence = frameCadence();
@@ -72,7 +73,9 @@ export function startVoyage(page: HTMLElement) {
 		if (!active || attempted) return;
 		attempted = true;
 		scene?.dispose();
-		scene?.releaseContext();
+		if (context && !context.isContextLost())
+			context.getExtension("WEBGL_lose_context")?.loseContext();
+		context = null;
 		scene = undefined;
 		import("./illustration")
 			.then(({ illustrate }) => {
@@ -182,7 +185,7 @@ export function startVoyage(page: HTMLElement) {
 	reduced.addEventListener("change", request);
 	sea.addEventListener("webglcontextlost", fallback);
 	async function loadScene() {
-		const context = sea.getContext("webgl2", { antialias: true, alpha: false });
+		context = sea.getContext("webgl2", { antialias: true, alpha: false });
 		if (!context) return fallback();
 		const { mount } = await import("./renderer");
 		if (!active || attempted) return;

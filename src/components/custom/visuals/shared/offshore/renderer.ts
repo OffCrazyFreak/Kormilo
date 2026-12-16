@@ -11,6 +11,7 @@ import {
 	WebGLRenderer,
 } from "three";
 import { frameCadence } from "@/lib/animation/frame-cadence";
+import { throwShaderError } from "@/lib/animation/shader-error";
 import { assemble } from "./assemble";
 import { cos, D, max, min, sin } from "./parts";
 import type { IFrame, IModel } from "./spec";
@@ -34,6 +35,7 @@ export function mount(
 		antialias: true,
 		alpha: chart,
 	});
+	renderer.debug.onShaderError = throwShaderError;
 	let scene = new Scene();
 	const camera = chart
 		? new OrthographicCamera(-170, 170, 170, -170, 0.1, 500)

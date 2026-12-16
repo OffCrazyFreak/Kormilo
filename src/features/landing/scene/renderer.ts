@@ -1,6 +1,7 @@
 import * as T from "three";
 import { ocean } from "@/components/custom/visuals/shared/offshore/ocean";
 import { rnd } from "@/components/custom/visuals/shared/offshore/parts";
+import { throwShaderError } from "@/lib/animation/shader-error";
 import { companion } from "./companion";
 import { chartRoute, positionCamera } from "./journey";
 import { scenery } from "./scenery";
@@ -87,6 +88,7 @@ export function mount(sea: HTMLCanvasElement, context: WebGL2RenderingContext) {
 		context,
 		antialias: true,
 	});
+	renderer.debug.onShaderError = throwShaderError;
 	const scene = new T.Scene(),
 		layer = new T.Scene();
 	const camera = new T.PerspectiveCamera(39, 1, 0.04, 320);
@@ -149,13 +151,7 @@ export function mount(sea: HTMLCanvasElement, context: WebGL2RenderingContext) {
 			paint(w, h, heroOffset);
 			return true;
 		}
-		return {
-			draw,
-			dispose,
-			releaseContext() {
-				if (!context.isContextLost()) renderer.forceContextLoss();
-			},
-		};
+		return { draw, dispose };
 	} catch (error) {
 		dispose();
 		throw error;
