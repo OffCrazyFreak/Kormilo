@@ -133,7 +133,11 @@ MCP servers (connections that let an agent read a service directly) are listed t
 
 ## Dependency updates and build inputs
 
-[Renovate](https://docs.renovatebot.com/configuration-options/#basebranchpatterns) reads the configuration on main and opens updates against dev once the GitHub app has access. Review and merge each update manually. Keep the action pins at full commit hashes. Check the package scripts and lockfile before running code from a contributor.
+[Renovate](https://docs.renovatebot.com/configuration-options/#basebranchpatterns) reads the configuration on main and opens updates against dev once the GitHub app has access.
+
+Renovate [waits at least 24 hours](https://docs.renovatebot.com/configuration-options/#minimumreleaseage) before proposing routine npm updates. Its default strict filter skips versions still in that window. This uses the same 24-hour window as pnpm. A newer indirect dependency can still block installation. In that case, rerun the check after the newest blocked package is 24 hours old.
+
+Review and merge each update manually. Keep the action pins at full commit hashes. Check the package scripts and lockfile before running code from a contributor.
 
 Local Vite development disables Netlify edge functions. GitHub checks install the locked packages and build the submitted code on pull requests and the pushed code on dev and main. Netlify previews and releases build their respective source revisions. Package installation and cache restoration have their own archive readers. A clean project audit does not cover the hosting service or its caches.
 
