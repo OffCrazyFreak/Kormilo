@@ -88,7 +88,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Was machst du, wenn der Motor überhitzt?",
 		answer:
-			"Nimm das Gas auf Standgas zurück, beobachte die Temperatur und prüfe den Seewassereinlass: Ist das Seewasserventil offen, und gibt es beim Außenbordmotor einen Kontrollstrahl an der Seite des Gehäuses.\nKommt kein Wasser heraus (kein Strahl) oder steigt die Temperatur weiter, stelle den Motor ab und suche die Ursache. Oft ist es ein abgenutzter Impeller oder ein verstopfter Seewassereinlass (Tüte, Algen).\nStelle den Motor nicht ab, solange der Wasserstrahl austritt, denn die Kühlung arbeitet noch. Fällt der Öldruck plötzlich ab, stelle den Motor sofort ab.",
+			"Nimm das Gas auf Standgas zurück, beobachte die Temperatur und prüfe den Seewassereinlass: Ist das Seewasserventil offen, und gibt es beim Außenbordmotor einen Kontrollstrahl an der Seite des Gehäuses.\nWenn kein Wasser austritt (kein Strahl), die Temperatur weiter steigt oder der Überhitzungsalarm aktiv bleibt, stelle den Motor ab und suche die Ursache. Oft ist es ein abgenutzter Impeller oder ein verstopfter Seewassereinlass (Tüte, Algen).\nDer Motor kann auch bei einem gleichmäßigen Kontrollstrahl überhitzen. Fällt der Öldruck plötzlich ab, stelle den Motor sofort ab.",
 		ref: "Übung 8",
 		source: "qa-doc-question",
 	},
