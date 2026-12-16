@@ -3,13 +3,13 @@
 	"cta": {
 		"start": "Inizia gratis",
 		"continue": "Continua",
-		"freeNote": "Senza registrazione. I tuoi progressi restano nel tuo browser finché non accedi."
+		"freeNote": "Senza registrazione."
 	},
 	"hero": {
 		"eyebrow": "Skipper · La tua estate in mare",
 		"try": "Prova",
 		"title": "Salpa con calma,<br></br>arriva in porto <accent>con le idee chiare</accent>.",
-		"description": "Kormilo ti accompagna in tutto l'esame da skipper (voditelj brodice), con calma e chiarezza, dalla mattina serena alla notte stellata. Mentre il sole attraversa il cielo, la materia ti diventa sempre più chiara."
+		"description": "Kormilo ti accompagna in tutto l'esame da skipper (voditelj brodice), con calma e chiarezza, dalla mattina serena alla notte stellata."
 	},
 	"intro": {
 		"title": "La licenza non è un pezzo di carta. È l'estate in cui tu<accent> governi</accent> la barca.",
@@ -18,11 +18,10 @@
 	"categories": {
 		"title": "Due categorie, <accent>un solo mare</accent>",
 		"minAge": "da {age, plural, one {# anno} other {# anni}}",
-		"footnote": "Secondo il Pravilnik o brodicama i jahtama (regolamento sulle imbarcazioni e sugli yacht). Le norme possono cambiare. Ultima verifica: {date}",
 		"a": {
 			"title": "Categoria A",
 			"summary": "Livello base, barca piccola vicino alla costa",
-			"detail": "Da 15 anni. Barca (brodica) per uso personale fino a 7 m e fino a 15 kW, entro 6 NM dalla costa. Basta per un'estate tranquilla vicino al porto."
+			"detail": "Da 15 anni. Barca (brodica) per uso personale fino a 7 m e fino a 15 kW, entro 6 NM dalla costa."
 		},
 		"b": {
 			"title": "Categoria B",
@@ -96,18 +95,7 @@
 		"description": "L'indicatore della preparazione sale man mano che padroneggi le aree, e l'app ti riporta sugli argomenti in cui sbagli.",
 		"gaugeLabel": "PREPARAZIONE",
 		"gaugeValue": "{value}%",
-		"gaugeAria": "Preparazione all'esame {value} per cento",
-		"badges": {
-			"uvod-gotov": {
-				"name": "Introduzione completata"
-			},
-			"prvi-polozen-ispit": {
-				"name": "Prima simulazione superata"
-			},
-			"sve-lekcije": {
-				"name": "Tutte le lezioni"
-			}
-		}
+		"gaugeAria": "Preparazione all'esame {value} per cento"
 	},
 	"pricing": {
 		"title": "Tutto è gratis.",
@@ -143,10 +131,6 @@
 	"pwa": {
 		"title": "L'app sempre a portata di mano",
 		"perks": {
-			"home": {
-				"title": "Si apre con un tocco",
-				"description": "Ha una sua icona nella schermata iniziale e si apre a schermo intero, senza barra degli indirizzi."
-			},
 			"offline": {
 				"title": "Funziona anche senza rete",
 				"description": "Lezioni, esercizi e simulazione d'esame funzionano anche senza internet. Accesso e sincronizzazione aspettano che torni online."

@@ -1,9 +1,6 @@
-import { Fragment } from "react";
 import { useTranslations } from "use-intl";
 import InstallCard from "@/components/custom/pwa/install-card";
 import InstallPerk from "@/components/custom/pwa/install-perk";
-
-const perks = ["home", "offline"] as const;
 
 export default function PwaSection() {
 	const t = useTranslations("landing.pwa");
@@ -15,12 +12,8 @@ export default function PwaSection() {
 				<div className="install-perk">
 					<InstallPerk />
 				</div>
-				{perks.map((id) => (
-					<Fragment key={id}>
-						<b>{t(`perks.${id}.title`)}</b>
-						<p>{t(`perks.${id}.description`)}</p>
-					</Fragment>
-				))}
+				<b>{t("perks.offline.title")}</b>
+				<p>{t("perks.offline.description")}</p>
 				<div className="install-card">
 					<InstallCard permanent />
 				</div>
