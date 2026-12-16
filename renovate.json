@@ -5,6 +5,10 @@
   "automerge": false,
   "packageRules": [
     {
+      "matchDatasources": ["npm"],
+      "minimumReleaseAge": "24 hours"
+    },
+    {
       "matchPackageNames": ["node", "@types/node"],
       "allowedVersions": "22.x"
     }
