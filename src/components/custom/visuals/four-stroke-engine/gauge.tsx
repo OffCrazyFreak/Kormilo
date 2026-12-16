@@ -3,6 +3,7 @@ import {
 	PALETTE,
 	SIGNAL,
 } from "@/components/custom/visuals/shared/visual-palette";
+import { dialPoint } from "../shared/bearing";
 
 interface IGaugeProps {
 	name: string;
@@ -17,9 +18,7 @@ const START = -120;
 const SWEEP = 240;
 
 function polar(fraction: number, radius: number): [number, number] {
-	const radians = ((START + fraction * SWEEP) * Math.PI) / 180;
-
-	return [50 + radius * Math.sin(radians), 52 - radius * Math.cos(radians)];
+	return dialPoint(50, 52, START + fraction * SWEEP, radius);
 }
 
 function arc(from: number, to: number, radius: number): string {

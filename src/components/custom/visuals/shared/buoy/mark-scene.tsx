@@ -5,7 +5,9 @@ import { buildLightSequence } from "@/components/custom/visuals/shared/light/lig
 import LightTimeline from "@/components/custom/visuals/shared/light/light-timeline";
 import { parseLightCode } from "@/components/custom/visuals/shared/light/parse-light-code";
 import { useLightPlayback } from "@/components/custom/visuals/shared/light/use-light-playback";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
+import { LAMP_COLORS } from "../light/light-colors";
 
 interface IMarkSceneProps {
 	mark: IMark;
@@ -28,37 +30,46 @@ export default function MarkScene({ mark, hideName = false }: IMarkSceneProps) {
 
 	return (
 		<div className="flex flex-col gap-2 self-start rounded-2xl bg-[linear-gradient(180deg,#0c2550_0%,#3a4f86_46%,#ffb43c_78%,#ffe89a_100%)] p-3">
-			<svg
-				viewBox="0 0 200 210"
-				className="mx-auto block h-56 w-full max-w-xs"
-				role="img"
-				aria-label={
-					hideName
-						? t("scene.hiddenLabel")
-						: t("scene.label", {
-								name: t(`marks.${mark.id}.name`),
-								color: t(`marks.${mark.id}.color`),
-								topmark: t(`marks.${mark.id}.topmark`),
-							})
-				}
+			<Stage
+				model={{ id: "iala-buoy-explorer", mark }}
+				frame={{
+					lit,
+					color: LAMP_COLORS[segment?.color ?? light.colors[0] ?? "white"],
+				}}
+				disabled={hideName}
 			>
-				<circle cx="160" cy="162" r="22" fill="#ffe89a" opacity="0.9" />
-				<BuoyFigure
-					mark={mark}
-					lit={lit}
-					lampColor={segment?.color ?? light.colors[0] ?? "white"}
-					transform="translate(40 4)"
-				/>
-				<path
-					d="M0 186 q12 -5 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V210 H0 z"
-					fill="#0a63b0"
-				/>
-				<path
-					d="M0 194 q12 -4 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V210 H0 z"
-					fill="#002c78"
-					opacity="0.75"
-				/>
-			</svg>
+				<svg
+					viewBox="0 0 200 210"
+					className="mx-auto block h-56 w-full max-w-xs"
+					role="img"
+					aria-label={
+						hideName
+							? t("scene.hiddenLabel")
+							: t("scene.label", {
+									name: t(`marks.${mark.id}.name`),
+									color: t(`marks.${mark.id}.color`),
+									topmark: t(`marks.${mark.id}.topmark`),
+								})
+					}
+				>
+					<circle cx="160" cy="162" r="22" fill="#ffe89a" opacity="0.9" />
+					<BuoyFigure
+						mark={mark}
+						lit={lit}
+						lampColor={segment?.color ?? light.colors[0] ?? "white"}
+						transform="translate(40 4)"
+					/>
+					<path
+						d="M0 186 q12 -5 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V210 H0 z"
+						fill="#0a63b0"
+					/>
+					<path
+						d="M0 194 q12 -4 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V210 H0 z"
+						fill="#002c78"
+						opacity="0.75"
+					/>
+				</svg>
+			</Stage>
 
 			{!hideName && (
 				<div className="rounded-xl bg-[#04142e]/80 p-3">

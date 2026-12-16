@@ -44,5 +44,55 @@
 		"osmicaLoop": "A kötél végén készíts hurkot: fektesd a szabad véget az álló rész fölé.",
 		"osmicaUnder": "Vezesd a véget az álló rész alatt, és hozd vissza felfelé.",
 		"osmicaThrough": "Vezesd a véget fentről lefelé a hurkon át, és húzd meg. A csomó úgy néz ki, mint a 8-as szám."
-	}
+	},
+	"tying": {
+		"pasnjak": {
+			"part0": "Készíts jobbra kis hurkot. Tedd a narancssárga véget a hosszú szál FÖLÉ.",
+			"part1": "Hagyj nagy fület a kikötéshez. Alulról közelíts a kis hurokhoz.",
+			"part2": "Húzd magad felé a véget a kis nyíláson át. A nagy fület hagyd a helyén.",
+			"part3": "Kerüld meg a hosszú szálat balra felette, majd jobbra ALATTA.",
+			"part4": "Vidd vissza a véget a kis hurok pereme fölött. Bújtasd LE ugyanott az első szál mellé.",
+			"part5": "A vég a nagy fülben van. Fogd össze a mellette futó szárral, és húzd meg a hosszú szálat."
+		},
+		"muski": {
+			"part0": "A narancssárga vég balra, a kék jobbra legyen. Tedd a narancssárgát a kék FÖLÉ.",
+			"part1": "Vidd át a narancssárgát a kék alatt. Húzd szét a végeket. A narancssárga most jobbra van.",
+			"part2": "Jobbról tedd ismét a narancssárgát a kék FÖLÉ.",
+			"part3": "Bújtasd a narancssárgát a kék alatt balra. Húzd meg mind a négy szárat.",
+			"part4": "Mindkét narancssárga vég balra, a kékek jobbra vannak. Csak könnyű tárgyakhoz. Terhelt köteleket ne köss így össze."
+		},
+		"zastavni": {
+			"part0": "Hajtsd U alakba a vastagabb kék kötelet. A rövid szár balra legyen. A vékonyabbat alulról vezesd fel.",
+			"part1": "Húzd át magad felé a narancssárga véget az U-n, majd tedd a bal szár fölé.",
+			"part2": "Vidd a véget balról jobbra MINDKÉT kék szár alatt.",
+			"part3": "Térj vissza balra a kék szárak FELETT, a ferde narancssárga szál ALATT.",
+			"part4": "Mindkét rövid vég balra áll. Húzd meg a hosszú szálakat."
+		},
+		"vrzni": {
+			"part0": "Tedd át a véget a rúdon, majd engedd le mögötte.",
+			"part1": "Hozd vissza a véget a rúd alatt magad felé, a hosszú száltól balra.",
+			"part2": "Vidd ferdén jobbra a hosszú szál FELETT. Hagyj helyet a ferde szál alatt.",
+			"part3": "Kerüld meg újra a rudat ugyanúgy, mögötte, majd alatta.",
+			"part4": "Bújtasd a véget a rúd és a ferde szál közé. Húzd ki a másik oldalon.",
+			"part5": "A végek ellentétes irányba állnak. Változó terhelésnél a csomó megcsúszhat."
+		},
+		"sidreni": {
+			"part0": "Felülről bújtasd át a véget a gyűrűn. Hozd vissza a perem alatt magad felé.",
+			"part1": "Ismételd meg ugyanabban az irányban. Mindkét menet maradjon laza.",
+			"part2": "Vidd a véget jobbról balra a hosszú szál fölött.",
+			"part3": "Bújtasd a véget MINDKÉT menet alá a gyűrűnél. Húzd ki jobbra.",
+			"part4": "Kerüld meg ismét a hosszú szálat. Alatta térj vissza.",
+			"part5": "Húzd át a véget az új hurkon, majd húzd meg mindkét félcsomót.",
+			"part6": "Ellenőrizd a két menetet a gyűrűn. Kösd a rövid véget vékony zsinórral a hosszú szálhoz."
+		},
+		"osmica": {
+			"part0": "Készíts jobbra hurkot. Tedd a narancssárga véget a hosszú szál FÖLÉ.",
+			"part1": "Kerüld meg balról a hosszú szálat. Alatta haladj jobbra.",
+			"part2": "Vidd vissza a véget a hurokhoz, és emeld át a peremén.",
+			"part3": "Bújtasd LE a véget az első nyíláson, és húzd szét a végeket.",
+			"part4": "Két hurkot és középen kereszteződést látsz, mint egy nyolcasban."
+		}
+	},
+	"progress": "Kötés menete",
+	"speed": "Sebesség"
 }

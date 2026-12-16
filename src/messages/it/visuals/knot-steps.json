@@ -44,5 +44,55 @@
 		"osmicaLoop": "All'estremità della cima fai un'asola: porta il corrente sopra il dormiente.",
 		"osmicaUnder": "Passa il corrente sotto il dormiente e riportalo in alto.",
 		"osmicaThrough": "Passa il corrente nell'asola dall'alto e stringi. Il nodo ha la forma del numero 8."
-	}
+	},
+	"tying": {
+		"pasnjak": {
+			"part0": "Forma un occhiello a destra. Passa la punta arancione SOPRA la parte lunga.",
+			"part1": "Lascia un grande anello. Riporta la punta sotto l’occhiello.",
+			"part2": "Fai SALIRE la punta dall’occhiello verso di te. Lascia fermo l’anello grande.",
+			"part3": "Gira intorno alla parte lunga. Vai a sinistra sopra la cima e torna a destra SOTTO.",
+			"part4": "Porta la punta sopra il bordo dell’occhiello. Scendi nello STESSO foro accanto al primo passaggio.",
+			"part5": "La punta è dentro l’anello grande. Tienila insieme al tratto vicino e tira la parte lunga."
+		},
+		"muski": {
+			"part0": "Parti con l’arancione a sinistra e il blu a destra. Passa l’arancione SOPRA il blu.",
+			"part1": "Avvolgi l’arancione sotto il blu. Separa le punte. Ora l’arancione è a destra.",
+			"part2": "Da destra passa di nuovo l’arancione SOPRA il blu.",
+			"part3": "Infila l’arancione sotto il blu verso sinistra. Stringi tutti e quattro i capi.",
+			"part4": "Entrambi i capi arancioni escono a sinistra e i blu a destra. Solo per legature leggere. Non unire cime sotto carico."
+		},
+		"zastavni": {
+			"part0": "Piega la cima blu più grossa a U, con il capo corto a sinistra. Porta la cima sottile da sotto.",
+			"part1": "Solleva la punta arancione nella U verso di te, poi sopra il lato sinistro.",
+			"part2": "Passa la punta SOTTO ENTRAMBI i lati blu, da sinistra a destra.",
+			"part3": "Torna a sinistra SOPRA i due lati blu ma SOTTO il tratto arancione obliquo.",
+			"part4": "I capi corti escono entrambi a sinistra. Tira le parti lunghe."
+		},
+		"vrzni": {
+			"part0": "Passa la punta sopra la barra e falla scendere dietro.",
+			"part1": "Riporta la punta verso di te sotto la barra, a sinistra della parte lunga.",
+			"part2": "Incrocia in diagonale verso destra SOPRA la parte lunga. Lascia spazio sotto la diagonale.",
+			"part3": "Fai un altro giro nello stesso senso, dietro e sotto la barra.",
+			"part4": "Infila la punta TRA la barra e il tratto diagonale. Estraila dal lato opposto.",
+			"part5": "I capi escono da lati opposti della barra. Il nodo può scorrere se cambia la tensione."
+		},
+		"sidreni": {
+			"part0": "Passa dall’alto nell’anello. Riporta la punta sotto il bordo vicino.",
+			"part1": "Ripassa nello stesso senso. Lascia entrambi i giri allentati.",
+			"part2": "Passa SOPRA la parte lunga da destra a sinistra.",
+			"part3": "Infila la punta SOTTO ENTRAMBI i giri vicino all’anello. Estraila a destra.",
+			"part4": "Gira ancora intorno alla parte lunga. Torna sotto di essa.",
+			"part5": "Infila la punta nella nuova asola e stringi i due mezzi colli.",
+			"part6": "Controlla i due giri sull’anello. Lega il capo corto alla parte lunga con un cordino."
+		},
+		"osmica": {
+			"part0": "Forma un occhiello a destra. Passa la punta arancione SOPRA la parte lunga.",
+			"part1": "Gira a sinistra della parte lunga. Passa SOTTO verso destra.",
+			"part2": "Riporta la punta verso l’occhiello e sollevala sopra il bordo.",
+			"part3": "Spingi la punta IN BASSO nel primo occhiello. Tira i capi in direzioni opposte.",
+			"part4": "Cerca due occhielli e un incrocio centrale, come il numero 8."
+		}
+	},
+	"progress": "Avanzamento",
+	"speed": "Velocità"
 }

@@ -16,6 +16,7 @@ import {
 	turnsClockwise,
 } from "@/components/custom/visuals/propeller-walk/propeller-walk-logic";
 import WalkControls from "@/components/custom/visuals/propeller-walk/walk-controls";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import RouteArrowMarker from "@/components/custom/visuals/shared/sea/route-arrow-marker";
 import StatusBox from "@/components/custom/visuals/shared/status-box";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
@@ -67,32 +68,43 @@ export default function PropellerWalk(props: IPropellerWalkProps) {
 		: t("drawingLabel.propeller", { propeller, gear });
 
 	const drawing = (
-		<svg
-			viewBox={isRudder ? "0 0 232 304" : "0 0 340 304"}
-			role="img"
-			aria-label={label}
-			className={`mx-auto block w-full ${isRudder ? "max-w-[18rem]" : "max-w-md"}`}
+		<Stage
+			model={{
+				id: "propeller-walk",
+				kind: propeller,
+				variant: isRudder ? rudder : undefined,
+			}}
+			frame={{ value: turnsClockwise(propeller, gear) ? -1 : 1 }}
+			label={label}
+			animate
 		>
-			<defs>
-				<RouteArrowMarker id={arrowId} color={PALETTE.navy} />
-				<RouteArrowMarker id={flowArrowId} color={PALETTE.ocean} />
-			</defs>
-			<rect width="100%" height="304" rx="16" fill={PALETTE.sea} />
-			<BoatScene
-				gear={gear}
-				rudder={isRudder ? rudder : undefined}
-				swing={hideAnswer ? undefined : swing}
-				arrowId={arrowId}
-				flowArrowId={flowArrowId}
-			/>
-			{!isRudder && (
-				<PropInset
-					clockwise={turnsClockwise(propeller, gear)}
+			<svg
+				viewBox={isRudder ? "-15 0 262 304" : "-15 0 370 304"}
+				role="img"
+				aria-label={label}
+				className={`mx-auto block w-full ${isRudder ? "max-w-[18rem]" : "max-w-md"}`}
+			>
+				<defs>
+					<RouteArrowMarker id={arrowId} color={PALETTE.navy} />
+					<RouteArrowMarker id={flowArrowId} color={PALETTE.ocean} />
+				</defs>
+				<rect width="100%" height="304" rx="16" fill={PALETTE.sea} />
+				<BoatScene
+					gear={gear}
+					rudder={isRudder ? rudder : undefined}
+					swing={hideAnswer ? undefined : swing}
 					arrowId={arrowId}
-					showLabels={!hideAnswer}
+					flowArrowId={flowArrowId}
 				/>
-			)}
-		</svg>
+				{!isRudder && (
+					<PropInset
+						clockwise={turnsClockwise(propeller, gear)}
+						arrowId={arrowId}
+						showLabels={!hideAnswer}
+					/>
+				)}
+			</svg>
+		</Stage>
 	);
 
 	if (hideAnswer) {

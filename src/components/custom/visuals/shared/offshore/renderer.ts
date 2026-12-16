@@ -1,0 +1,176 @@
+import {
+	Line,
+	Mesh,
+	PerspectiveCamera,
+	Scene,
+	Sprite,
+	Vector3,
+	WebGLRenderer,
+} from "three";
+import { assemble } from "./assemble";
+import { cos, D, max, min, sin } from "./parts";
+import type { IFrame, IModel } from "./spec";
+export function mount(
+	node: HTMLDivElement,
+	model: IModel,
+	small: boolean,
+	read: () => { frame: IFrame; moving: boolean },
+	failed: () => void,
+) {
+	const canvas = document.createElement("canvas");
+	const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+	if (!gl) throw new Error("WebGL2");
+	const renderer = new WebGLRenderer({ canvas, context: gl, antialias: true });
+	const scene = new Scene();
+	const camera = new PerspectiveCamera(39, 1, 0.04, 320);
+	let animation = 0,
+		elapsed = 0,
+		prev = 0,
+		yaw = 0,
+		pitch = 0,
+		zoom = 1,
+		dirty = true,
+		last = "",
+		pointer: { x: number; y: number } | undefined;
+	function dispose() {
+		cancelAnimationFrame(animation);
+		canvas.removeEventListener("webglcontextlost", failed);
+		canvas.remove();
+		scene.traverse((o) => {
+			if (o instanceof Mesh || o instanceof Line || o instanceof Sprite) {
+				o.geometry?.dispose();
+				for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+					m.map?.dispose();
+					m.dispose();
+				}
+			}
+		});
+		renderer.dispose();
+		renderer.forceContextLoss();
+	}
+	try {
+		const view = assemble({ scene, model, small });
+		const center = new Vector3(...(view.center ?? [0, 0, 0]));
+		renderer.setPixelRatio(min(devicePixelRatio, 1.6));
+		function resize() {
+			const w = node.clientWidth,
+				h = node.clientHeight;
+			if (!w || !h) return;
+			camera.aspect = w / h;
+			camera.updateProjectionMatrix();
+			renderer.setSize(w, h, false);
+			dirty = true;
+		}
+		const observer = new ResizeObserver(resize);
+		function paint(now: number) {
+			animation = requestAnimationFrame(paint);
+			if (!dirty && now - prev < 33) return;
+			const { frame, moving } = read();
+			const state = JSON.stringify(frame);
+			const delta = Math.min((now - prev) / 1000, 0.065);
+			prev = now;
+			if (last === state && !dirty && !moving) return;
+			last = state;
+			dirty = false;
+			if (moving) elapsed += delta;
+			view.draw?.(frame, elapsed);
+			const a = D * (yaw + view.yaw),
+				b = D * max(-5, min(89.95, pitch + view.pitch));
+			const d = view.distance * zoom * max(1, 1.49 / camera.aspect);
+			camera.position
+				.copy(center)
+				.addScaledVector(
+					new Vector3(sin(a) * cos(b), sin(b), cos(a) * cos(b)),
+					d,
+				);
+			camera.lookAt(center);
+			renderer.render(scene, camera);
+		}
+		if (!view.fixed) {
+			canvas.style.cursor = "grab";
+			canvas.tabIndex = 0;
+			canvas.setAttribute(
+				"aria-label",
+				node.getAttribute("aria-label") ?? "3D",
+			);
+			canvas.onkeydown = (e) => {
+				switch (e.key) {
+					case "ArrowRight":
+						yaw -= 10;
+						break;
+					case "ArrowLeft":
+						yaw += 10;
+						break;
+					case "ArrowUp":
+						pitch = min(88 - view.pitch, pitch + 6);
+						break;
+					case "ArrowDown":
+						pitch = max(4 - view.pitch, pitch - 6);
+						break;
+					case "+":
+					case "=":
+						zoom = max(0.66, zoom * 0.9);
+						break;
+					case "-":
+						zoom = min(1.6, zoom * 1.1);
+						break;
+					case "Home":
+						yaw = pitch = 0;
+						zoom = 1;
+						break;
+					default:
+						return;
+				}
+				dirty = true;
+				e.preventDefault();
+			};
+			canvas.onpointerdown = (e) => {
+				canvas.setPointerCapture(e.pointerId);
+				pointer = { x: e.clientX, y: e.clientY };
+			};
+			canvas.onpointermove = (e) => {
+				if (!pointer || !canvas.hasPointerCapture(e.pointerId)) return;
+				yaw -= ((e.clientX - pointer.x) * 190) / canvas.clientWidth;
+				pitch = max(
+					4 - view.pitch,
+					min(
+						88 - view.pitch,
+						pitch + ((e.clientY - pointer.y) * 95) / canvas.clientHeight,
+					),
+				);
+				pointer = { x: e.clientX, y: e.clientY };
+				dirty = true;
+			};
+			canvas.onlostpointercapture = () => {
+				pointer = undefined;
+			};
+			canvas.onwheel = (e) => {
+				if (!e.shiftKey) return;
+				e.preventDefault();
+				zoom = min(
+					1.6,
+					max(0.66, zoom * Math.exp((e.deltaY || e.deltaX) * 0.001)),
+				);
+				dirty = true;
+			};
+			canvas.ondblclick = () => {
+				yaw = pitch = 0;
+				zoom = 1;
+				dirty = true;
+			};
+		}
+		canvas.addEventListener("webglcontextlost", failed);
+		resize();
+		paint(performance.now());
+		node.append(canvas);
+		canvas.className = "absolute inset-0";
+		observer.observe(node);
+		return () => {
+			observer.disconnect();
+			dispose();
+		};
+	} catch (error) {
+		dispose();
+		throw error;
+	}
+}

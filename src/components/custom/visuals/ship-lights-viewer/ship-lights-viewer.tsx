@@ -37,6 +37,7 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
+import useProgress from "@/lib/progress/use-progress";
 
 const FOCUSES = ["sectors", "power-driven", "sailing", "special"] as const;
 const VIEWS = ["bow", "starboard", "port", "stern", "beam"] as const;
@@ -81,8 +82,8 @@ const VIEW_BEARINGS: Record<View, number> = {
 const VIEW_OPTIONS = [
 	{ value: "0", labelKey: "views.bow" },
 	{ value: "90", labelKey: "views.starboard" },
-	{ value: "270", labelKey: "views.port" },
 	{ value: "180", labelKey: "views.stern" },
+	{ value: "270", labelKey: "views.port" },
 ] as const;
 
 export default function ShipLightsViewer({
@@ -95,9 +96,10 @@ export default function ShipLightsViewer({
 }: IShipLightsViewerProps) {
 	const t = useTranslations("visuals.ship-lights-viewer");
 	const selectId = useId();
+	const { level } = useProgress();
 	const startVessel = vessel ?? (tow ? "towing" : undefined);
 	const [vesselId, setVesselId] = useState<VesselId>(
-		startVessel ?? "power-12-50m",
+		startVessel ?? (level === "A" ? "power-under-7m" : "power-12-50m"),
 	);
 	const [towLength, setTowLength] = useState<TowLength>(tow ?? "short");
 	const [bearing, setBearing] = useState(view ? VIEW_BEARINGS[view] : 0);
@@ -189,16 +191,6 @@ export default function ShipLightsViewer({
 				/>
 			)}
 
-			<OptionButtons
-				label={t("viewpointLabel")}
-				options={VIEW_OPTIONS.map(({ value, labelKey }) => ({
-					value,
-					label: t(labelKey),
-				}))}
-				value={String(bearing)}
-				onChange={(value) => setBearing(Number(value))}
-			/>
-
 			<div className="grid gap-x-4 gap-y-2 rounded-2xl bg-[#04142e] p-3 text-[#eaf3ff] md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-center">
 				<NightView
 					vessel={vesselId}
@@ -216,9 +208,30 @@ export default function ShipLightsViewer({
 					min={0}
 					max={359}
 					display={`${Math.round(bearing)}°`}
-					onChange={setBearing}
+					onChange={(v) => {
+						const nearest = Math.round(v / 90) * 90;
+						setBearing(
+							Math.abs(v - bearing) > 1 && Math.abs(v - nearest) <= 3
+								? nearest % 360
+								: v,
+						);
+					}}
 					className="[--slider-accent:#ffb43c] md:col-span-2"
 				/>
+				<div className="grid grid-cols-4 md:col-span-2">
+					{VIEW_OPTIONS.map(({ value, labelKey }) => (
+						<button
+							type="button"
+							className="min-h-11 cursor-pointer wrap-anywhere px-0.5 text-xs aria-pressed:text-[#ffb43c]"
+							key={value}
+							aria-pressed={bearing === Number(value)}
+							onClick={() => setBearing(Number(value))}
+						>
+							{value}°<br />
+							{t(labelKey)}
+						</button>
+					))}
+				</div>
 			</div>
 
 			<StatusBox className="text-[0.9rem] leading-relaxed">

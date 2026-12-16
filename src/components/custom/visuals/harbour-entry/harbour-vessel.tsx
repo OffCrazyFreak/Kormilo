@@ -7,6 +7,7 @@ interface IHarbourVesselProps {
 	y: number;
 	heading: number;
 	large: boolean;
+	outbound: boolean;
 	name: string;
 	/** null leaves the tag and the ring out, for question media and the start of the animation. */
 	role: "give-way" | "stand-on" | null;
@@ -21,6 +22,7 @@ export default function HarbourVessel({
 	y,
 	heading,
 	large,
+	outbound,
 	name,
 	role,
 	named,
@@ -28,8 +30,8 @@ export default function HarbourVessel({
 }: IHarbourVesselProps) {
 	const t = useTranslations("visuals.harbour-entry.roles");
 	// The long hull blocks the harbour mouth, so its label goes beside it instead of below.
-	const labelX = large ? x + 60 : x;
-	const labelY = large ? y - 4 : y + 32;
+	const labelX = outbound ? 48 : 252;
+	const labelY = Math.max(large ? 172 : 128, y);
 
 	if (layer === "hull") {
 		return (
@@ -62,6 +64,14 @@ export default function HarbourVessel({
 
 	return (
 		<g fontSize="10" fontWeight="700" textAnchor="middle">
+			<line
+				x1={x}
+				y1={y}
+				x2={labelX}
+				y2={labelY}
+				stroke={PALETTE.navy}
+				strokeDasharray="2 3"
+			/>
 			<rect
 				x={labelX - 38}
 				y={labelY - 11}

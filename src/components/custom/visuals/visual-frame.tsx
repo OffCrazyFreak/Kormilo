@@ -8,6 +8,7 @@ import { VISUALS } from "@/components/custom/visuals/visual-registry";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { VisualId } from "@/content/types";
 import { cn } from "@/lib/utils";
+import { QuestionContext } from "./shared/offshore/question";
 
 interface IVisualFrameProps {
 	visual: VisualId;
@@ -60,7 +61,9 @@ export default function VisualFrame({
 						</Skeleton>
 					}
 				>
-					<Visual props={shownProps} />
+					<QuestionContext.Provider value={hideAnswer}>
+						<Visual props={shownProps} />
+					</QuestionContext.Provider>
 				</Suspense>
 			</VisualErrorBoundary>
 

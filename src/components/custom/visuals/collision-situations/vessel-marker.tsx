@@ -53,7 +53,12 @@ export default function VesselMarker({
 					/>
 				</g>
 			)}
-			<g fontSize="10" fontWeight="700" textAnchor="middle">
+			<g
+				transform={`translate(${Math.min(264, Math.max(36, vessel.x)) - vessel.x} ${vessel.y > 248 ? -73 : 0})`}
+				fontSize="10"
+				fontWeight="700"
+				textAnchor="middle"
+			>
 				<rect
 					x={vessel.x - 34}
 					y={vessel.y + 24}

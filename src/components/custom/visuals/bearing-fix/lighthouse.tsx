@@ -23,7 +23,8 @@ export default function Lighthouse({ x, y, label }: ILighthouseProps) {
 			<circle cx={x} cy={y} r="3.2" fill={PALETTE.sun} stroke={PALETTE.navy} />
 			{label && (
 				<text
-					x={x + 9}
+					x={x - 9}
+					textAnchor="end"
 					y={y + 4}
 					fontSize="11"
 					fontWeight="600"

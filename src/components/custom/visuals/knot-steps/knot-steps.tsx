@@ -14,6 +14,7 @@ import {
 	type VisualProps,
 } from "@/components/custom/visuals/shared/visual-props";
 import { cn } from "@/lib/utils";
+import TyingView from "./tying-view";
 
 interface IKnotStepsProps {
 	knot?: KnotId;
@@ -41,8 +42,9 @@ export default function KnotSteps({
 	const t = useTranslations("visuals.knot-steps");
 	const [selected, setSelected] = useState<KnotId>(knot);
 
+	if (hideName) return <KnotStepper knot={knot} hideName />;
 	if (compare.length < 2) {
-		return <KnotStepper knot={knot} hideName={hideName} />;
+		return <TyingView knot={knot} key={knot} />;
 	}
 
 	return (
@@ -71,7 +73,7 @@ export default function KnotSteps({
 					</button>
 				))}
 			</div>
-			<KnotStepper key={selected} knot={selected} hideName={false} />
+			<TyingView key={selected} knot={selected} />
 		</div>
 	);
 }

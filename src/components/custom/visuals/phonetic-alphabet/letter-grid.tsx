@@ -6,6 +6,7 @@ import {
 	LETTERS,
 	say,
 } from "@/components/custom/visuals/phonetic-alphabet/phonetic-data";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import { cn } from "@/lib/utils";
 
 /** All 26 letters and 10 digits; tap one to see how it is said on the radio. */
@@ -15,6 +16,7 @@ export default function LetterGrid() {
 
 	return (
 		<div className="space-y-4">
+			<Stage model={{ id: "phonetic-alphabet", kind: say(selected) }} />
 			<div aria-live="polite" className="rounded-xl bg-tint px-4 py-3 text-ink">
 				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
 					{t("symbolHeading", {

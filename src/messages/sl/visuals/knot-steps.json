@@ -44,5 +44,55 @@
 		"osmicaLoop": "Na koncu vrvi naredi zanko: prosti konec položi čez stoječi del.",
 		"osmicaUnder": "Konec potegni pod stoječi del in ga vrni navzgor.",
 		"osmicaThrough": "Konec potegni skozi zanko od zgoraj in zategni. Vozel je videti kot številka 8."
-	}
+	},
+	"tying": {
+		"pasnjak": {
+			"part0": "Naredi majhno zanko v desno. Oranžni konec položi ČEZ dolgi del.",
+			"part1": "Pusti veliko zanko za privez. Konico od spodaj približaj mali zanki.",
+			"part2": "Potegni konico skozi odprtino proti sebi. Velike zanke ne premikaj.",
+			"part3": "Obidi dolgi del. Pojdi čezenj levo in se vrni desno POD njim.",
+			"part4": "Vrni konico čez rob male zanke. Potisni jo NAVZDOL skozi isto odprtino ob prvem prehodu.",
+			"part5": "Konica je v veliki zanki. Primi jo skupaj s sosednjim krakom in napni dolgi del."
+		},
+		"muski": {
+			"part0": "Oranžni konec naj bo levo, modri desno. Oranžnega položi ČEZ modrega.",
+			"part1": "Ovij oranžni konec pod modrega. Razmakni konici. Oranžna je zdaj desno.",
+			"part2": "Z desne znova položi oranžni konec ČEZ modrega.",
+			"part3": "Potisni oranžni konec pod modrega in ga potegni levo. Zategni vse štiri konce.",
+			"part4": "Oba oranžna konca sta levo, modra desno. Samo za lahke predmete. Ne spajaj obremenjenih vrvi."
+		},
+		"zastavni": {
+			"part0": "Debelejšo modro vrv prepogni v U. Krajši krak naj bo levo. Tanjšo vrv približaj od spodaj.",
+			"part1": "Potegni oranžno konico skozi U proti sebi in jo položi čez levi krak.",
+			"part2": "Vodi konico pod OBEMA modrima krakoma od leve proti desni.",
+			"part3": "Vrni se levo ČEZ oba modra kraka in POD poševno oranžno nitjo.",
+			"part4": "Oba kratka konca gledata levo. Potegni dolga dela."
+		},
+		"vrzni": {
+			"part0": "Položi konico čez prečko in jo spusti za njo.",
+			"part1": "Vrni konico pod prečko proti sebi levo od dolgega dela.",
+			"part2": "Pojdi poševno desno ČEZ dolgi del. Pod diagonalo pusti prostor.",
+			"part3": "Še enkrat obidi prečko v isti smeri, za njo in pod njo.",
+			"part4": "Konico potisni med prečko in poševno vrv. Izvleci na drugi strani.",
+			"part5": "Konca gledata vsak na svojo stran. Vozel lahko zdrsne, če se napetost spreminja."
+		},
+		"sidreni": {
+			"part0": "Potisni konico skozi obroč od zgoraj. Vrni jo pod robom proti sebi.",
+			"part1": "Ponovi v isti smeri. Oba ovoja naj ostaneta ohlapna.",
+			"part2": "Položi konico čez dolgi del z desne proti levi.",
+			"part3": "Potisni konico pod OBA ovoja tik ob obroču. Izvleci jo desno.",
+			"part4": "Še enkrat obidi dolgi del. Vrni se pod njim.",
+			"part5": "Potegni konico skozi novo zanko in zategni oba polvozla.",
+			"part6": "Preveri oba ovoja v obroču. Kratki konec s tanko vrvico priveži ob dolgega."
+		},
+		"osmica": {
+			"part0": "Naredi zanko v desno. Oranžno konico položi ČEZ dolgi del.",
+			"part1": "Obidi dolgi del z leve. Pojdi POD njim v desno.",
+			"part2": "Vrni konico k zanki in jo dvigni čez rob.",
+			"part3": "Potisni konico NAVZDOL skozi prvo odprtino in potegni konca narazen.",
+			"part4": "Vidiš dve zanki in križanje v sredini kot pri številki 8."
+		}
+	},
+	"progress": "Potek vezanja",
+	"speed": "Hitrost"
 }

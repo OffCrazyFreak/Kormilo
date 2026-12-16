@@ -15,6 +15,7 @@ import {
 	type SignalId,
 	useSignalLevels,
 } from "@/components/custom/visuals/pan-pan-scenarios/signal-levels";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import {
 	readBoolean,
 	readOption,
@@ -105,6 +106,13 @@ export default function PanPanScenarios({
 			</div>
 
 			<ScenarioCard scenarioId={currentId} />
+			<Stage
+				model={{
+					id: "pan-pan-scenarios",
+					kind: "16",
+					variant: picked ? "tx" : "rx",
+				}}
+			/>
 			<SignalLadder answer={current.answer} picked={picked} onPick={pick} />
 			<ScenarioFeedback scenarioId={currentId} picked={picked} />
 

@@ -7,6 +7,7 @@ import {
 } from "@/components/custom/visuals/collision-situations/collision-rules";
 import type { IScenario } from "@/components/custom/visuals/collision-situations/collision-scenarios";
 import VesselMarker from "@/components/custom/visuals/collision-situations/vessel-marker";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import PlayRow from "@/components/custom/visuals/shared/play-row";
 import RouteArrowMarker from "@/components/custom/visuals/shared/sea/route-arrow-marker";
 import { useAutoplay } from "@/components/custom/visuals/shared/use-autoplay";
@@ -90,88 +91,107 @@ export default function CollisionScene({
 	const onScreen = useInView(rootRef);
 
 	useAnimationFrame((_, delta) => {
-		if (playing && onScreen) {
-			setProgress((previous) => (previous + delta / 1000 / LOOP_SECONDS) % 1);
-		}
+		if (!playing || !onScreen) return;
+		setProgress((previous) => (previous + delta / 1000 / LOOP_SECONDS) % 1);
 	});
 
 	return (
 		<div ref={rootRef} className="space-y-2">
-			<svg
-				viewBox="0 0 300 300"
-				className="block w-full"
-				role="img"
-				aria-label={
-					hideAnswer
-						? t("scene.hiddenLabel")
-						: t("scene.label", {
-								title: t(`titles.${scenario.id}`),
-								explanation: t(`explanations.${scenario.explanationId}`),
-							})
-				}
+			<Stage
+				model={{
+					id: "collision-situations",
+					kind: scenario.own.kind,
+					variant: scenario.other.kind,
+				}}
+				frame={{
+					boats: [
+						positionAt(scenario.own, ownSpeed, progress, ownTurns),
+						positionAt(scenario.other, otherSpeed, progress, otherTurns),
+					],
+				}}
+				moving={playing}
 			>
-				<defs>
-					<RouteArrowMarker id={arrowId} />
-				</defs>
-				<rect width="300" height="300" rx="16" fill={PALETTE.sea} />
+				<svg
+					viewBox="0 0 300 300"
+					className="block w-full"
+					role="img"
+					aria-label={
+						hideAnswer
+							? t("scene.hiddenLabel")
+							: t("scene.label", {
+									title: t(`titles.${scenario.id}`),
+									explanation: t(`explanations.${scenario.explanationId}`),
+								})
+					}
+				>
+					<defs>
+						<RouteArrowMarker id={arrowId} />
+					</defs>
+					<rect width="300" height="300" rx="16" fill={PALETTE.sea} />
 
-				{scenario.windFrom !== undefined && (
-					<g transform={`rotate(${scenario.windFrom} 270 32)`}>
-						<line
-							x1="270"
-							y1="12"
-							x2="270"
-							y2="48"
-							stroke={PALETTE.navy}
-							strokeWidth="3"
-						/>
-						<path d="M262 40 L270 54 L278 40 z" fill={PALETTE.navy} />
-					</g>
-				)}
-				{scenario.windFrom !== undefined && (
-					<text
-						x="270"
-						y="70"
-						textAnchor="middle"
-						fontSize="10"
-						fill={PALETTE.navy}
-					>
-						{t("scene.wind")}
-					</text>
-				)}
+					{scenario.windFrom !== undefined && (
+						<g transform={`rotate(${scenario.windFrom} 270 32)`}>
+							<line
+								x1="270"
+								y1="12"
+								x2="270"
+								y2="48"
+								stroke={PALETTE.navy}
+								strokeWidth="3"
+							/>
+							<path d="M262 40 L270 54 L278 40 z" fill={PALETTE.navy} />
+						</g>
+					)}
+					{scenario.windFrom !== undefined && (
+						<text
+							x="270"
+							y="70"
+							textAnchor="middle"
+							fontSize="10"
+							fill={PALETTE.navy}
+						>
+							{t("scene.wind")}
+						</text>
+					)}
 
-				<path
-					d={trackPath(scenario.own, ownSpeed, ownTurns)}
-					fill="none"
-					stroke={PALETTE.navy}
-					strokeOpacity="0.4"
-					strokeWidth="2"
-					strokeDasharray="3 5"
-					markerEnd={`url(#${arrowId})`}
-				/>
-				<path
-					d={trackPath(scenario.other, otherSpeed, otherTurns)}
-					fill="none"
-					stroke={PALETTE.ocean}
-					strokeOpacity="0.4"
-					strokeWidth="2"
-					strokeDasharray="3 5"
-					markerEnd={`url(#${arrowId})`}
-				/>
+					<path
+						d={trackPath(scenario.own, ownSpeed, ownTurns)}
+						fill="none"
+						stroke={PALETTE.navy}
+						strokeOpacity="0.4"
+						strokeWidth="2"
+						strokeDasharray="3 5"
+						markerEnd={`url(#${arrowId})`}
+					/>
+					<path
+						d={trackPath(scenario.other, otherSpeed, otherTurns)}
+						fill="none"
+						stroke={PALETTE.ocean}
+						strokeOpacity="0.4"
+						strokeWidth="2"
+						strokeDasharray="3 5"
+						markerEnd={`url(#${arrowId})`}
+					/>
 
-				<VesselMarker
-					vessel={positionAt(scenario.other, otherSpeed, progress, otherTurns)}
-					label={t("scene.otherVessel")}
-					role={hideAnswer ? null : otherTurns ? "give-way" : "stand-on"}
-					own={false}
-				/>
-				<VesselMarker
-					vessel={positionAt(scenario.own, ownSpeed, progress, ownTurns)}
-					label={t("scene.you")}
-					role={hideAnswer ? null : ownTurns ? "give-way" : "stand-on"}
-					own
-				/>
-			</svg>
+					<VesselMarker
+						vessel={positionAt(
+							scenario.other,
+							otherSpeed,
+							progress,
+							otherTurns,
+						)}
+						label={t("scene.otherVessel")}
+						role={hideAnswer ? null : otherTurns ? "give-way" : "stand-on"}
+						own={false}
+					/>
+					<VesselMarker
+						vessel={positionAt(scenario.own, ownSpeed, progress, ownTurns)}
+						label={t("scene.you")}
+						role={hideAnswer ? null : ownTurns ? "give-way" : "stand-on"}
+						own
+					/>
+				</svg>
+			</Stage>
 
 			<PlayRow playing={playing} onToggle={() => setPlaying(!playing)}>
 				<p className="text-[0.8rem] text-ink/70">

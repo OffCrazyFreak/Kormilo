@@ -9,6 +9,7 @@ import {
 	plumeEdge,
 } from "@/components/custom/visuals/fire-wind/fire-wind-geometry";
 import FlameIcon from "@/components/custom/visuals/fire-wind/flame-icon";
+import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import {
 	PALETTE,
 	SIGNAL,
@@ -35,88 +36,97 @@ export default function FirePlan({
 	const right = plumeEdge(fire, PLUME_HALF_ANGLE);
 
 	return (
-		<svg
-			viewBox="0 0 340 330"
-			className="block w-full rounded-2xl"
-			role="img"
-			aria-label={label}
-		>
-			<rect width="340" height="330" fill={PALETTE.sea} />
+		<Stage model={{ id: "fire-wind", weight: heading }} label={label}>
+			<svg
+				viewBox="0 0 340 330"
+				className="block w-full rounded-2xl"
+				role="img"
+				aria-label={label}
+			>
+				<rect width="340" height="330" fill={PALETTE.sea} />
 
-			{[28, 312].map((x) => (
-				<g key={x}>
-					<line
-						x1={x}
-						y1="40"
-						x2={x}
-						y2="104"
+				{[28, 312].map((x) => (
+					<g key={x}>
+						<line
+							x1={x}
+							y1="40"
+							x2={x}
+							y2="104"
+							stroke={PALETTE.navy}
+							strokeWidth="3"
+							strokeLinecap="round"
+						/>
+						<path
+							d={`M${x - 9} 98 L${x} 114 L${x + 9} 98 Z`}
+							fill={PALETTE.navy}
+						/>
+					</g>
+				))}
+				<text
+					x="170"
+					y="22"
+					textAnchor="middle"
+					fontSize="12"
+					fontWeight="600"
+					fill={PALETTE.navy}
+				>
+					{t("wind")}
+				</text>
+
+				<g transform={`translate(${CENTER.x} ${CENTER.y}) rotate(${heading})`}>
+					<path
+						d={HULL}
+						fill="white"
 						stroke={PALETTE.navy}
 						strokeWidth="3"
-						strokeLinecap="round"
+						strokeLinejoin="round"
 					/>
-					<path
-						d={`M${x - 9} 98 L${x} 114 L${x + 9} 98 Z`}
+					<rect
+						x="-9"
+						y="68"
+						width="18"
+						height="12"
+						rx="3"
 						fill={PALETTE.navy}
 					/>
 				</g>
-			))}
-			<text
-				x="170"
-				y="22"
-				textAnchor="middle"
-				fontSize="12"
-				fontWeight="600"
-				fill={PALETTE.navy}
-			>
-				{t("wind")}
-			</text>
 
-			<g transform={`translate(${CENTER.x} ${CENTER.y}) rotate(${heading})`}>
 				<path
-					d={HULL}
-					fill="white"
-					stroke={PALETTE.navy}
-					strokeWidth="3"
-					strokeLinejoin="round"
+					d={`M${fire.x} ${fire.y} L${left.x} ${left.y} L${right.x} ${right.y} Z`}
+					fill="#5b6472"
+					fillOpacity="0.38"
 				/>
-				<rect x="-9" y="68" width="18" height="12" rx="3" fill={PALETTE.navy} />
-			</g>
 
-			<path
-				d={`M${fire.x} ${fire.y} L${left.x} ${left.y} L${right.x} ${right.y} Z`}
-				fill="#5b6472"
-				fillOpacity="0.38"
-			/>
+				{PEOPLE_LOCAL.map((local) => {
+					const person = placeOnBoat(local, heading);
+					const exposed = !hideAnswer && isInSmoke(fire, person);
 
-			{PEOPLE_LOCAL.map((local) => {
-				const person = placeOnBoat(local, heading);
-				const exposed = !hideAnswer && isInSmoke(fire, person);
-
-				return (
-					<g key={`${local.x}-${local.y}`}>
-						{exposed && (
+					return (
+						<g key={`${local.x}-${local.y}`}>
+							{exposed && (
+								<circle
+									cx={person.x}
+									cy={person.y}
+									r="12"
+									fill="none"
+									stroke={SIGNAL.red}
+									strokeWidth="3"
+								/>
+							)}
 							<circle
 								cx={person.x}
 								cy={person.y}
-								r="12"
-								fill="none"
-								stroke={SIGNAL.red}
-								strokeWidth="3"
+								r="7"
+								fill={PALETTE.ocean}
+								stroke="white"
+								strokeWidth="2"
 							/>
-						)}
-						<circle
-							cx={person.x}
-							cy={person.y}
-							r="7"
-							fill={PALETTE.ocean}
-							stroke="white"
-							strokeWidth="2"
-						/>
-					</g>
-				);
-			})}
+						</g>
+					);
+				})}
 
-			<FlameIcon x={fire.x} y={fire.y + 8} scale={1.4} />
-		</svg>
+				<FlameIcon x={fire.x} y={fire.y + 8} scale={1.4} />
+			</svg>
+		</Stage>
 	);
 }

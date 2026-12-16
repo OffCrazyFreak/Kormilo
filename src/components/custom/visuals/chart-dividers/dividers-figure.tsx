@@ -1,12 +1,13 @@
 import { useTranslations } from "use-intl";
 import type { DividersStep } from "@/components/custom/visuals/chart-dividers/dividers-steps";
+import ChartPaper from "../shared/offshore/chart-paper";
 
 interface IDividersFigureProps {
 	step: DividersStep;
 }
 
 const X0 = 52;
-const Y0 = 20;
+const Y0 = 31;
 const WIDTH = 290;
 const HEIGHT = 200;
 /** One minute of latitude is one nautical mile. */
@@ -20,9 +21,9 @@ const SPAN = Math.hypot(B.x - A.x, B.y - A.y);
 const ANGLE = (Math.atan2(B.y - A.y, B.x - A.x) * 180) / Math.PI;
 
 const INK = "#0b2a5b";
-const LAND = "#f1d98c";
+
 const ROUTE = "#d9304f";
-const METAL = "#475569";
+const METAL = "#a76c2a";
 
 function dividersTransform(step: DividersStep): string {
 	if (step === 0) {
@@ -45,7 +46,7 @@ export default function DividersFigure({ step }: IDividersFigureProps) {
 
 	return (
 		<svg
-			viewBox="0 0 360 250"
+			viewBox="0 0 360 262"
 			role="img"
 			aria-label={t("label")}
 			className="block h-auto w-full rounded-[0.6rem] border border-ink/15 bg-white"
@@ -59,13 +60,54 @@ export default function DividersFigure({ step }: IDividersFigureProps) {
 				stroke={INK}
 				strokeWidth="1.4"
 			/>
-			<path
-				d={`M${X0} ${Y0 + 150} C${X0 + 40} ${Y0 + 140} ${X0 + 60} ${Y0 + 190} ${X0 + 90} ${Y0 + HEIGHT} H${X0} Z`}
-				fill={LAND}
-				stroke={INK}
-				strokeWidth="1"
-			/>
-
+			<g transform={`translate(${X0} ${Y0})`}>
+				<ChartPaper
+					width={WIDTH}
+					height={HEIGHT}
+					corner="ne"
+					edgeTicks={false}
+				/>
+				{[1, 2, 3, 4].map((n) => (
+					<path
+						key={n}
+						d={`M${n * 4 * PX_PER_LON_MINUTE} 0v${HEIGHT}M0 ${n * 2 * PX_PER_MINUTE}h${WIDTH}`}
+						stroke={INK}
+						strokeWidth=".45"
+						opacity=".3"
+					/>
+				))}
+				{[
+					[34, 32, 41],
+					[98, 60, 32],
+					[174, 26, 19],
+					[259, 90, 16],
+					[152, 151, 35],
+					[234, 130, 28],
+				].map(([x, y, d]) => (
+					<text
+						key={d}
+						x={x}
+						y={y}
+						fontSize="9"
+						fontStyle="italic"
+						fill="#435971"
+					>
+						{d}
+					</text>
+				))}
+				{[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+					<g key={n}>
+						{[1, 2, 3, 4].map((tick) => (
+							<path
+								key={tick}
+								d={`M0 ${n * 20 + tick * 4} h-2.8`}
+								stroke={INK}
+								strokeWidth=".65"
+							/>
+						))}
+					</g>
+				))}
+			</g>
 			{MINUTES.map((minute) => (
 				<g key={minute}>
 					<path
@@ -94,7 +136,7 @@ export default function DividersFigure({ step }: IDividersFigureProps) {
 						stroke={INK}
 						strokeWidth="1"
 					/>
-					{minute % 4 === 0 && (
+					{minute % 4 === 0 && minute < 20 && (
 						<text
 							x={X0 + minute * PX_PER_LON_MINUTE}
 							y={Y0 - 12}
@@ -111,7 +153,14 @@ export default function DividersFigure({ step }: IDividersFigureProps) {
 			<text x="6" y="14" fontSize="11" fill={INK}>
 				43°N
 			</text>
-			<text x="338" y="14" fontSize="11" textAnchor="end" fill={INK}>
+			<text
+				x="358"
+				y="14"
+				fontSizeAdjust="0.4"
+				fontSize="11"
+				textAnchor="end"
+				fill={INK}
+			>
 				16°E
 			</text>
 
@@ -132,7 +181,10 @@ export default function DividersFigure({ step }: IDividersFigureProps) {
 					<circle cx={point.x} cy={point.y} r="4" fill={ROUTE} />
 					<text
 						x={point.x + 8}
-						y={point.y - 6}
+						y={point.y + 14}
+						paintOrder="stroke"
+						stroke="#fffdf0"
+						strokeWidth="3"
 						fontSize="13"
 						fontWeight="700"
 						fill={ROUTE}
@@ -153,8 +205,12 @@ export default function DividersFigure({ step }: IDividersFigureProps) {
 						opacity="0.25"
 					/>
 					<text
-						x={X0 + 14}
-						y={Y0 + HEIGHT / 2}
+						x={X0 + WIDTH / 2}
+						textAnchor="middle"
+						paintOrder="stroke"
+						stroke="#fffdf0"
+						strokeWidth="5"
+						y={Y0 + HEIGHT - 12}
 						fontSize="13"
 						fontWeight="700"
 						fill={INK}
@@ -170,17 +226,25 @@ export default function DividersFigure({ step }: IDividersFigureProps) {
 					transformOrigin: "0 0",
 					transition: "transform 800ms cubic-bezier(0.16, 1, 0.3, 1)",
 				}}
-				opacity={step === 0 ? 0.35 : 1}
+				className="motion-reduce:transition-none!"
+				opacity={step === 0 ? 0 : 1}
 			>
 				<path
-					d={`M0 0 L${SPAN / 2} -40 L${SPAN} 0`}
+					d={`M0 0 L${SPAN / 2} 62 L${SPAN} 0`}
 					fill="none"
 					stroke={METAL}
-					strokeWidth="3"
+					strokeWidth="6"
 					strokeLinecap="round"
 					strokeLinejoin="round"
 				/>
-				<circle cx={SPAN / 2} cy="-40" r="4" fill={METAL} />
+				<circle
+					cx={SPAN / 2}
+					cy={62}
+					r="7"
+					stroke="#643e1d"
+					strokeWidth="2"
+					fill="#e2bb70"
+				/>
 				<circle cx="0" cy="0" r="2.5" fill={INK} />
 				<circle cx={SPAN} cy="0" r="2.5" fill={INK} />
 			</g>

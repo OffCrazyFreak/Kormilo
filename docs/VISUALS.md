@@ -2,6 +2,19 @@
 
 The Vizualizacije tab on `/pitanja` lists the interactive lesson blocks by course area. Each row opens the visual with the captions and configurations used in the lessons. New lesson visuals appear there automatically.
 
+## Scenes, diagrams and charts
+
+The same 43 lesson components run in the course, the question bank and the gallery. The four chart exercises use flat SVG artwork so that a camera cannot change a measured angle or distance. Their coastlines, depth bands and landmarks are original teaching examples. Never use these charts for navigation.
+
+The other 39 components can render a Three.js scene. `shared/offshore/stage.tsx` connects the lesson to the renderer. It loads the renderer only when the scene comes into view and releases the canvas, geometry, textures and materials when it leaves. Hidden answers and browsers without WebGL 2 use the lesson diagram or text. Keep the diagrams available for precise readings. A diagram can open first with `diagramFirst`.
+
+- Register scene builders in `shared/offshore/assemble.ts`. Studio models use a plain background. Outdoor scenes share the water, lighting and coastline. Use `model` for changes that need new geometry and `frame` for playback or slider values that can update the existing model.
+- Use the learner's A or B setting for the default boat. An explicit vessel in an exercise takes precedence. Open the fleet under collision situations to inspect the sailboat, trawler and tow separately.
+- Drag to rotate a free camera. Shift plus the wheel zooms and a double click resets the view. With the canvas focused, use the arrows, plus, minus and Home. Fixed cameras keep viewing sectors and measurements aligned with the controls.
+- Knot paths are in `knot-steps/paths.ts`. Each movement ends at a path point with a matching instruction in each locale. Playback holds the finished knot for two seconds. Check pause, scrubbing, reduced motion and changing knots while paused.
+
+The [Sunwake development notes](https://developers.openai.com/showcase/sunwake) informed how the model samples water height at the bow, stern and sides. The [PhET interviews](https://phet.colorado.edu/publications/archive/Phet%20Interview%20Paper.htm) informed the use of sliders with immediate visual feedback. Keep the lesson's own state authoritative for lights, vessel positions and instruments.
+
 ## Adding a prop or a visual
 
 When you add a prop or a visual, add the prop combination to `src/features/visual-gallery/constants/gallery-variants.ts` too; nothing enforces it.
@@ -23,7 +36,7 @@ Depth is the page background, then one surface, then at most one tint-only inset
 
 ## Conventions
 
-- Mobile first at 375 px, SVG drawings, Motion for animation. Animations start on their own unless the reader asked for reduced motion; then they wait for the play button.
+- Check at 375 px first and then at 1440 px. Animations start on their own unless the reader asked for reduced motion; then they wait for the play button.
 - On iPhone the silent switch mutes the signal player's sound.
 - A player calls `takeOverSound` (`shared/current-sound.ts`) before it starts, so two sounds never play over each other.
 - Questions reuse visuals as media. Render question media with `<VisualFrame hideAnswer>` until the learner answers: every visual then leaves out the names, labels, worked results and built-in quizzes that would give the answer away, and shows only the drawing. Drop `hideAnswer` after answering to show the full visual.

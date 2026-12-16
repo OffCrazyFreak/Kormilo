@@ -8,6 +8,7 @@ import {
 	PALETTE,
 	SIGNAL,
 } from "@/components/custom/visuals/shared/visual-palette";
+import ChartPaper from "../shared/offshore/chart-paper";
 
 interface IScaleSheetProps {
 	scale: ScaleId;
@@ -59,6 +60,9 @@ export default function ScaleSheet({
 				height={SHEET_PX}
 				fill={PALETTE.sea}
 			/>
+			<g transform={`translate(${LEFT} ${TOP})`}>
+				<ChartPaper width={SHEET_PX} height={SHEET_PX} />
+			</g>
 
 			{gridLines.map((index) => (
 				<g key={index} stroke={PALETTE.seaDeep} strokeWidth="1" opacity="0.8">

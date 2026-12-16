@@ -1,19 +1,18 @@
 import { useTranslations } from "use-intl";
 import {
-	bearingVector,
 	CENTER,
 	RING_INNER,
 	RING_OUTER,
 } from "@/components/custom/visuals/chart-triangles/triangles-geometry";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import { dialPoint } from "../shared/bearing";
 
 const TICKS = Array.from({ length: 72 }, (_, index) => index * 5);
 const NUMBERS = Array.from({ length: 12 }, (_, index) => index * 30);
 
 function onRing(bearing: number, radius: number) {
-	const vector = bearingVector(bearing);
-
-	return { x: CENTER.x + vector.x * radius, y: CENTER.y + vector.y * radius };
+	const [x, y] = dialPoint(CENTER.x, CENTER.y, bearing, radius);
+	return { x, y };
 }
 
 /** The chart's compass rose: a degree ring from 0 at true north, clockwise. */

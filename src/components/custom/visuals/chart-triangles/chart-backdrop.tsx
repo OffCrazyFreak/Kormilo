@@ -3,6 +3,7 @@ import {
 	PALETTE,
 	SIGNAL,
 } from "@/components/custom/visuals/shared/visual-palette";
+import ChartPaper from "../shared/offshore/chart-paper";
 
 interface IChartBackdropProps {
 	/** Id of the arrowhead marker the course line and the bow use. */
@@ -28,7 +29,7 @@ export default function ChartBackdrop({ arrowId }: IChartBackdropProps) {
 					<path d="M0 0 L10 5 L0 10 Z" fill={SIGNAL.red} />
 				</marker>
 			</defs>
-			<rect width={SIZE} height={SIZE} fill={PALETTE.sea} />
+			<ChartPaper width={SIZE} height={SIZE} />
 			{GRID.map((position) => (
 				<g key={position} stroke={PALETTE.navy} strokeOpacity="0.15">
 					<line x1={position} y1="0" x2={position} y2={SIZE} />
