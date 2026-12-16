@@ -79,6 +79,12 @@ The English version, light theme, signed in as the demo learner: a few lessons i
 
 **Created by: Jakov Jakovac**
 
+## Support
+
+If Kormilo helps you prepare for your exam, you can [buy us a coffee on Ko-fi](https://ko-fi.com/jakovjakovac). Your tip supports Kormilo and our other apps. Kormilo stays free for everyone.
+
+[![Support Kormilo on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/jakovjakovac)
+
 ## License [![License: PolyForm NC 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](./LICENSE)
 
 This work is licensed under the [PolyForm Noncommercial License 1.0.0](./LICENSE): everyone may use, fork, modify, and contribute for **noncommercial** purposes only.
