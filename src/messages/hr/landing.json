@@ -3,13 +3,13 @@
 	"cta": {
 		"start": "Počni besplatno",
 		"continue": "Nastavi",
-		"freeNote": "Bez registracije. Napredak ostaje u tvom pregledniku dok se ne prijaviš."
+		"freeNote": "Bez registracije."
 	},
 	"hero": {
-		"eyebrow": "Voditelj brodice · Tvoje ljeto na moru",
+		"eyebrow": "Ispit za voditelja brodice A i B u Hrvatskoj",
 		"try": "Isprobaj",
 		"title": "Zaplovi mirno,<br></br><accent>stigni spremno</accent> u luku.",
-		"description": "Kormilo te vodi kroz cijeli ispit za voditelja brodice, mirno i jasno, od vedrog jutra do zvjezdane noći. Dok sunce prelazi nebo, gradivo ti postaje sve jasnije."
+		"description": "Kormilo te vodi kroz cijeli ispit za voditelja brodice, mirno i jasno, od vedrog jutra do zvjezdane noći."
 	},
 	"intro": {
 		"title": "Dozvola nije papir. To je ljeto u kojem ti<accent> upravljaš</accent> brodom.",
@@ -18,11 +18,10 @@
 	"categories": {
 		"title": "Dvije kategorije, <accent>jedno more</accent>",
 		"minAge": "od {age, plural, one {# godine} few {# godine} other {# godina}}",
-		"footnote": "Prema Pravilniku o brodicama i jahtama. Propisi se mogu promijeniti. Zadnje provjereno {date}",
 		"a": {
 			"title": "Kategorija A",
 			"summary": "Osnovna, mala brodica uz obalu",
-			"detail": "Od 15 godina. Brodica za osobne potrebe do 7 m i do 15 kW, do 6 NM od obale. Dovoljno za mirno ljeto blizu luke."
+			"detail": "Od 15 godina. Brodica za osobne potrebe do 7 m i do 15 kW, do 6 NM od obale."
 		},
 		"b": {
 			"title": "Kategorija B",
@@ -96,18 +95,7 @@
 		"description": "Brzinomjer spremnosti raste kako svladavaš područja, a aplikacija te vraća na teme na kojima griješiš.",
 		"gaugeLabel": "SPREMNOST",
 		"gaugeValue": "{value}%",
-		"gaugeAria": "Spremnost za ispit {value} posto",
-		"badges": {
-			"uvod-gotov": {
-				"name": "Uvod gotov"
-			},
-			"prvi-polozen-ispit": {
-				"name": "Prvi položen probni ispit"
-			},
-			"sve-lekcije": {
-				"name": "Sve lekcije"
-			}
-		}
+		"gaugeAria": "Spremnost za ispit {value} posto"
 	},
 	"pricing": {
 		"title": "Sve je besplatno.",
@@ -143,10 +131,6 @@
 	"pwa": {
 		"title": "Aplikacija uvijek pri ruci",
 		"perks": {
-			"home": {
-				"title": "Otvaraš je jednim dodirom",
-				"description": "Ima vlastitu ikonu na početnom zaslonu i otvara se preko cijelog ekrana, bez adresne trake."
-			},
 			"offline": {
 				"title": "Radi i bez signala",
 				"description": "Lekcije, vježba i probni ispit rade i bez interneta. Prijava i sinkronizacija čekaju da se vratiš na mrežu."

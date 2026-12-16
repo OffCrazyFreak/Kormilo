@@ -39,13 +39,18 @@ export default function ChartFigure({
 		activeSeabed,
 		clicked,
 	);
+	const region = selectedRegion(active);
 	function pickDepth(bottom: Seabed | number) {
 		setClicked(bottom);
 		if (active !== "sounding" || clicked === bottom) onPickPart("sounding");
 	}
 	return (
 		<>
-			<ChartWindow focus={focus} onRegion={showSeabed ? undefined : onPickPart}>
+			<ChartWindow
+				region={region}
+				focus={focus}
+				onRegion={showSeabed ? undefined : onPickPart}
+			>
 				{DEPTH_MARKS.map(({ x, y, depth, decimal }, i) => (
 					<text
 						key={`${x}-${y}`}
@@ -64,12 +69,12 @@ export default function ChartFigure({
 						)}
 					</text>
 				))}
-				{highlight && (
+				{highlight && !region && (
 					<ellipse
 						cx={focus[0]}
 						cy={focus[1]}
 						rx={radius}
-						ry={active === "shallow" ? 13 : 19}
+						ry="19"
 						fill="#fb793416"
 						stroke="#cb411c"
 						strokeWidth="3"
@@ -175,4 +180,10 @@ function selection(
 						: 26
 				: 26,
 	};
+}
+
+function selectedRegion(active?: ChartPart) {
+	return active === "land" || active === "shallow" || active === "deep"
+		? active
+		: undefined;
 }

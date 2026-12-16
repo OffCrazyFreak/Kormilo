@@ -1,3 +1,4 @@
+import { RefreshCw } from "lucide-react";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
@@ -18,6 +19,8 @@ export default function AppUpdatePrompt() {
 
 		toast(t("message"), {
 			id: APP_UPDATE_TOAST_ID,
+			icon: <RefreshCw size={22} aria-hidden />,
+			classNames: { icon: "[&:not(.force-light_*)]:hidden!" },
 			// The top right list sits below the header, and shares it with the language suggestion.
 			position: "top-right",
 			duration: Number.POSITIVE_INFINITY,

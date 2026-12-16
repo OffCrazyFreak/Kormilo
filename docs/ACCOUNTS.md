@@ -1,5 +1,7 @@
 # Accounts and sign-in
 
+If a network failure interrupts the return from Google, the active worker opens the [offline recovery page](./PWA.md) without the callback parameters. The tab remembers only the sign-in language for this recovery. The home link lets the learner start a fresh sign-in. Test with a local production build and an active worker by stopping the local server before navigating to the bare callback path. Never reuse a real callback URL.
+
 Everything works without an account. Google sign-in only adds progress kept on the account and carried to other devices ([SYNC.md](./SYNC.md)). There is no email or password sign-in.
 
 ## Sign-in
@@ -29,6 +31,8 @@ The login nudge (`src/components/custom/login-nudge/`) is a bottom sheet that of
 The sheet promises only what is built. A dismissed trigger stays quiet for 7 days, the sheet opens at most 3 times in total (`nudge-rules.ts`) and at most once per browser tab session (`nudge-session.ts`).
 
 ## Preference and Postavke
+
+The visual mode under Preparation uses the same segmented control as the theme. Each browser remembers its own choice in `kormilo:visual-mode`, including for guests. A blocked storage write keeps the choice in memory until the page closes.
 
 `/preference` and `/postavke` are the settings pages for everyone; the viewer comes from the client session (`useAuthStatus`), not from a server guard, so no page looks up the session on the server during navigation and the page HTML never carries a name or e-mail. `/racun` redirects to `/postavke`, where the account deletion lives; sign-in and sign-out are in the account menu. Every account server function checks the session itself.
 

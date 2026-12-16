@@ -5,6 +5,9 @@
 		"label": "Preferences and settings"
 	},
 	"preference": {
+		"visuals": "Visualizations",
+		"flat": "Scenes open in 2D without loading 3D models.",
+		"spatial": "If 3D is too slow or unavailable, the view switches to 2D.",
 		"title": "Preferences",
 		"lede": "What you study and when you take the exam."
 	},

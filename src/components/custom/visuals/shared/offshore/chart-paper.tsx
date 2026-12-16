@@ -1,7 +1,41 @@
 import { useId } from "react";
 import { useTranslations } from "use-intl";
 
+export type ChartRegion = "land" | "shallow" | "deep";
+
+const normal = {
+	land: "#f3df9e",
+	shallow: "#bce6ed",
+	deep: "#fffdf0",
+	coast: "#19282d",
+	contour: "#365d69",
+	contourWidth: 1,
+};
+const muted = {
+	...normal,
+	land: "#e3d6af",
+	shallow: "#b8d3d9",
+	deep: "#e9e9df",
+};
+const highlights = {
+	land: { ...muted, land: "#ffda77", coast: "#b93b13" },
+	shallow: {
+		...muted,
+		shallow: "#74def3",
+		coast: "#00748c",
+		contour: "#00748c",
+		contourWidth: 3,
+	},
+	deep: { ...muted, deep: "#fff", contour: "#bd471e", contourWidth: 3 },
+};
+
+function coastWidth(region: ChartRegion | undefined, coverage?: number) {
+	if (region === "land" || region === "shallow") return 3;
+	return coverage && coverage <= 500 ? 0.25 : 1.7;
+}
+
 interface IChartPaperProps {
+	region?: ChartRegion;
 	width: number;
 	height: number;
 	coverage?: number;
@@ -19,10 +53,12 @@ export default function ChartPaper({
 	height,
 	coverage,
 	reading = false,
+	region,
 	showLabels = true,
 }: IChartPaperProps) {
 	const t = useTranslations("visuals.chart-reading");
 	const dry = useId();
+	const ink = region ? highlights[region] : normal;
 	const span = coverage ? (coverage * 136) / 1852 : 420;
 	const view = coverage
 		? [111 - span / 2, 181 - span / 2, span, span]
@@ -45,7 +81,7 @@ export default function ChartPaper({
 				y="-4500"
 				width="9000"
 				height="9000"
-				fill="#fffdf0"
+				fill={ink.deep}
 			/>
 			<defs>
 				<clipPath id={dry}>
@@ -63,8 +99,9 @@ export default function ChartPaper({
 			<path
 				data-region="shallow"
 				d="M-620 1025L-467 773 -294 545 -140 557 -25 416Q39 393 57 369T116 344Q178 330 195 310T261 283Q279 272 289 256T336 231Q405 224 394 166Q392 138 435 134T489 100Q520 43 463 39Q425 44 398 83T356 115Q326 130 300 125L234 135Q218 137 222 126T276 91L363 47 387 -25L559 -316 935 -780 550 -355 -210 -70 -468 750Z M372 420Q400 363 459 343T546 295T633 252T730 212L912 170 890 322 540 580 330 520Z"
-				fill="#bce6ed"
-				stroke="#365d69"
+				fill={ink.shallow}
+				stroke={ink.contour}
+				strokeWidth={ink.contourWidth}
 				strokeDasharray="3 2"
 			/>
 			{[coast, island, rocks].map((d, i) => (
@@ -80,9 +117,9 @@ export default function ChartPaper({
 					/>
 					<path
 						d={d}
-						fill="#f3df9e"
-						stroke="#19282d"
-						strokeWidth={coverage && coverage <= 500 ? 0.25 : 1.7}
+						fill={ink.land}
+						stroke={ink.coast}
+						strokeWidth={coastWidth(region, coverage)}
 						strokeLinejoin="round"
 					/>
 				</g>

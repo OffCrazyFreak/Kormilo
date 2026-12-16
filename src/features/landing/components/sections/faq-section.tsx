@@ -9,7 +9,7 @@ export default function FaqSection() {
 			<h2>{t.rich("title", { accent: (chunks) => <em>{chunks}</em> })}</h2>
 			<div>
 				{faqs.map((item) => (
-					<details key={item}>
+					<details name="landing-faq" key={item}>
 						<summary>{t(`items.${item}.question`)}</summary>
 						<p>{t(`items.${item}.answer`)}</p>
 					</details>

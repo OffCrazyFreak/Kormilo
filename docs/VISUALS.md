@@ -4,11 +4,15 @@ The Vizualizacije tab on `/pitanja` lists the interactive lesson blocks by cours
 
 ## Scenes, diagrams and charts
 
+The browser preference on `/preference` applies to lessons, the gallery and the landing page. In 2D, Stage uses the interactive diagram without mounting the renderer. The default 3D option keeps automatic recovery. Fixed charts and question diagrams keep their original presentation. The plotting tools use their SVG version in 2D.
+
 The same 43 lesson components run in the course, the question bank and the gallery. The four chart exercises use flat SVG artwork so that a camera cannot change a measured angle or distance. Their coastlines, depth bands and landmarks are original teaching examples. Never use these charts for navigation.
 
 Dividers have two pointed legs. Set the tips on two chart positions, then move them to the latitude scale without changing the opening to read the distance.
 
 Chart reading, scale, dividers and plotting triangles share the harbour in `shared/offshore/chart-paper.tsx`. The user asked to bring back the original Offshore dividers, “tamo isto imaš i kartu pa možeš to sve spojiti da je konzistentno”. The artwork follows the conventions in [Croatian Hydrographic Institute chart symbols](https://www.hhi.hr/Portals/0/adam/HHI/6e1t08WED06ac5q2gmn8Qg/PdfView/ZIK.pdf). Keep Croatian chart abbreviations and place names on the paper while translating the explanations. Tap a mark and zoom to check its position. The blue band ends at the 10 m contour. Changing scale keeps the same 500 m square near the piers centred. The triangle view crops to open water.
+
+In the colour exercise, selecting land, shallow water or deep water highlights every matching shape on the same chart, including separate islands and bays. Point symbols and individual numbers keep the ring.
 
 Choose a sounding by tapping its number or use the keyboard to pick a depth from the number controls. Drag A or B, or focus a pin and use the arrow keys. Transfer the unchanged divider span to the right edge. The chart uses 136 drawing units per minute of latitude. Check that the two displayed readings subtract to the displayed distance, including at the drag limits.
 
@@ -22,7 +26,7 @@ Thirty-seven components, including the plotting triangles on their flat chart, c
 | Scene | Studio models get a plain background. Outdoor scenes share the water, lighting and coastline. Controls within a lesson reuse the canvas. A changed model rebuilds the scene while a changed frame updates the existing objects. | Register the builder in `shared/offshore/assemble.ts`. Put geometry changes in `model` and live slider values or playback in `frame`. |
 | Questions | `VisualFrame` keeps the 3D scene out of unanswered questions. | Supply a diagram or text that hides the answer. Check both states in the gallery. |
 
-The landing page and each mounted 3D lesson use separate instances of `src/lib/animation/frame-cadence.ts`. After two warm-up intervals, three consecutive gaps of at least 250 ms or six of eight gaps of at least 100 ms switch that scene to its existing diagram. This measures the time between draw callbacks, including browser scheduling. It does not time the GPU. Hidden tabs, scene changes, resizing, pauses and idle draws restart the sample. The normal 30 fps cap skips callbacks without recording them. A question still follows its answer visibility rules.
+The landing page and each mounted 3D lesson use separate instances of `src/lib/animation/frame-cadence.ts`. After two warm-up intervals, three consecutive gaps of at least 250 ms or six of eight gaps of at least 100 ms switch that scene to its existing diagram. This measures the time between draw callbacks, including browser scheduling. It does not time the GPU. Hidden tabs, scene changes, resizing, pauses and idle draws restart the sample. Lesson animation and idle landing waves skip callbacks under the 30 fps cap. While following scroll, the voyage can draw on every browser frame. A question still follows its answer visibility rules.
 
 We compared [GitHub's globe](https://github.blog/engineering/engineering-principles/how-we-built-the-github-globe/) and [Drei’s interval sampling](https://github.com/pmndrs/drei/blob/master/src/core/PerformanceMonitor.tsx) with our lower frame cap. In local Chromium at 375 and 1440 CSS pixels, median intervals on a GTX 1060 were 33 to 34 ms. With software rendering they were 378 and 666 ms on Riva, and 226 and 320.5 ms in the wave lesson. Replaying these traces switched only the software runs. The cutoffs aim to catch sustained stalls and leave isolated pauses alone. Retest on physical phones before tuning for smaller delays.
 
@@ -33,6 +37,12 @@ We compared [GitHub's globe](https://github.blog/engineering/engineering-princip
 The [Sunwake development notes](https://developers.openai.com/showcase/sunwake) informed how the model samples water height at the bow, stern and sides. The [PhET interviews](https://phet.colorado.edu/publications/archive/Phet%20Interview%20Paper.htm) informed the use of sliders with immediate visual feedback. Keep the lesson's own state authoritative for lights, vessel positions and instruments.
 
 ## Offshore lessons
+
+The first sea scene builds the water and coastal meshes. Each of the five hull types is prepared on first use, after merging its parts. These templates stay in memory for the page lifetime and never enter a scene. Each scene gets its own geometry and materials so closing one view cannot dispose another view’s resources. Keep navigation lights, transforms, weather and animation state on the individual scene. See the [Three.js resource lifetime guide](https://github.com/mrdoob/three.js/blob/r180/manual/en/how-to-dispose-of-objects.html).
+
+The water shader uses world positions and computes its own normals. Build the 220 by 220 grid directly into position and index buffers. Keep the 16-bit indices within 65,536 vertices. Restart frame timing on every resize notification. Resize the drawing buffer only when its dimensions or pixel ratio change.
+
+For a repeatable comparison, open the wave exercise at 26° with a wave height of 1.15 m. Compare the first open and repeated opens separately, with playback paused at the same time. Check both boat categories and compare the resulting pixels at the same viewport size.
 
 All 43 visual components use one set of lesson controls. The first ten in `shared/offshore/lessons/offshore-lessons.ts` cover wave heading, vessel lights, engine cycles, speed over ground, bearing fixes, lighthouse characteristics, IALA marks, anchoring, knots and boat dimensions. The question bank, gallery and course all render them through `VisualFrame`. The app needs no extra service, environmental setting or stored preference for this.
 
@@ -55,7 +65,7 @@ The first aid and rescue scenes share the person model. Compare the poses with [
 
 Inspect curved hulls from the bow and the beam. The surface shares normals along each side while retaining a distinct transom. Look for floating rails, lamps and visible facets on nearby islands. In the speed lesson, switch between the harbour run and both inline currents. Confirm that the canvas stays mounted and the run resets.
 
-The owner chose “Interaktivni 2D za svih deset, uz više posla za izradu i provjeru”. The scene starts in 3D without a mode switch. If WebGL 2 cannot start or its context is lost, `Stage` replaces only the scene with its interactive SVG or canvas view. Keep the lesson state above `Stage` so the same sliders, buttons and playback positions drive either view. Tests that count canvases alone will misidentify the 2D knot and wave drawings. Look for `canvas[data-engine]` to identify a Three.js scene.
+The owner chose “Interaktivni 2D za svih deset, uz više posla za izradu i provjeru”. The scene follows the browser preference at startup, with 3D as the default. There is no separate switch inside the lesson. If a lesson has already fallen back after a rendering failure, reopen it to try 3D again. Changing the preference in a different tab does not clear that failure for the open lesson. If WebGL 2 cannot start or its context is lost, `Stage` replaces only the scene with its interactive SVG or canvas view. Keep the lesson state above `Stage` so the same sliders, buttons and playback positions drive either view. Tests that count canvases alone will misidentify the 2D knot and wave drawings. Look for `canvas[data-engine]` to identify a Three.js scene.
 
 - On waves, the hull and the two 2D cross sections sample the same surface in `wave-heading/motion.ts`. If the formula changes, update the water shader and slope in `shared/offshore/ocean.ts` too. The instrument readings follow the hull, and [instanced droplets](https://github.com/mrdoob/three.js/blob/r180/src/objects/InstancedMesh.js) follow the water at the bow.
 - The [Three.js material guide](https://threejs.org/docs/pages/MeshStandardMaterial.html) recommends environment lighting. `assemble.ts` creates a small reflection map for the active scene. The renderer releases it on unmount. Its drawing buffer has a pixel budget following the [responsive rendering guide](https://threejs.org/manual/en/responsive.html).

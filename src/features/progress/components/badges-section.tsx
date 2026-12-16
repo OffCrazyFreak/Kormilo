@@ -73,7 +73,7 @@ export default function BadgesSection({ context }: IBadgesSectionProps) {
 
 			{rest.length > 0 && (
 				<details className="group mt-4">
-					<summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-border px-4 font-semibold text-ocean hover:bg-accent dark:text-[#4cc2ff] [&::-webkit-details-marker]:hidden">
+					<summary className="inline-flex action-pill cursor-pointer list-none items-center gap-2 border border-border font-semibold text-ocean hover:bg-accent dark:text-[#4cc2ff] [&::-webkit-details-marker]:hidden">
 						{t("all", { count: rest.length })}
 						<ChevronDown
 							className="size-4 transition-transform group-open:rotate-180"

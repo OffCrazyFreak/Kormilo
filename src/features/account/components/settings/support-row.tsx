@@ -12,12 +12,7 @@ export default function SupportRow() {
 
 	return (
 		<SettingRow title={tContact("menuLabel")} description={t("description")}>
-			<Button
-				type="button"
-				variant="outline"
-				onClick={() => setOpen(true)}
-				className="px-4"
-			>
+			<Button type="button" variant="outline" onClick={() => setOpen(true)}>
 				{t("action")}
 			</Button>
 

@@ -1,4 +1,5 @@
 import { frameCadence } from "@/lib/animation/frame-cadence";
+import type { VisualMode } from "@/lib/animation/visual-mode";
 import type { illustrate } from "./illustration";
 import type { mount } from "./renderer";
 import { shade } from "./shade";
@@ -51,7 +52,7 @@ function required<T extends HTMLElement>(page: HTMLElement, selector: string) {
 	if (!node) throw new Error(`Missing ${selector}`);
 	return node;
 }
-export function startVoyage(page: HTMLElement) {
+export function startVoyage(page: HTMLElement, mode: VisualMode) {
 	const view = required(page, ".seascape");
 	const mask = required<HTMLCanvasElement>(page, ".shade");
 	const sea = required<HTMLCanvasElement>(view, "canvas");
@@ -62,6 +63,11 @@ export function startVoyage(page: HTMLElement) {
 	let drawing: ReturnType<typeof illustrate>;
 	const cadence = frameCadence();
 	let attempted = false;
+	let requested = false;
+	let lastOverlay = -1;
+	let displayed: number | undefined;
+	let previousFrame = 0;
+	let viewportHeight = 0;
 	let lastStill = -1;
 	let active = true,
 		frame = 0,
@@ -69,14 +75,17 @@ export function startVoyage(page: HTMLElement) {
 		time = 1,
 		stops: number[] = [],
 		current = -1;
-	function fallback() {
-		if (!active || attempted) return;
-		attempted = true;
+	function releaseScene(releaseContext: boolean) {
 		scene?.dispose();
-		if (context && !context.isContextLost())
+		if (releaseContext && context && !context.isContextLost())
 			context.getExtension("WEBGL_lose_context")?.loseContext();
 		context = null;
 		scene = undefined;
+	}
+	function fallback() {
+		if (!active || attempted) return;
+		attempted = true;
+		releaseScene(true);
 		import("./illustration")
 			.then(({ illustrate }) => {
 				if (!active) return;
@@ -89,12 +98,33 @@ export function startVoyage(page: HTMLElement) {
 		page.removeAttribute("data-live");
 		request();
 	}
+	function followScroll(target: number, now: number) {
+		const gap = target - (displayed ?? target);
+		const delta = now - previousFrame;
+		const elapsed = previousFrame ? Math.max(0, delta) : 16;
+		previousFrame = 0;
+		if (reduced.matches || Math.abs(gap) > viewportHeight * 0.75) return target;
+
+		// Start a new step with a short interval even after the 2D canvas has been idle.
+		const remaining = gap * Math.exp(-elapsed / 46);
+		if (Math.abs(remaining) < 0.75) return target;
+		previousFrame = now;
+		return target - remaining;
+	}
+	function voyagePoint(target: number, now: number) {
+		if (!scene && !drawing) {
+			previousFrame = 0;
+			displayed = target;
+		} else displayed = followScroll(target, now);
+		const progress = progressAt(stops, displayed);
+		return reduced.matches ? Math.round(progress) : progress;
+	}
 	function paint(now: number) {
 		frame = 0;
+		requested = false;
 		if (document.hidden || !stops.length) return;
 		const offset = page.getBoundingClientRect().top;
-		const progress = progressAt(stops, -offset);
-		const point = reduced.matches ? Math.round(progress) : progress;
+		const point = voyagePoint(-offset, now);
 		if (scene) {
 			if (
 				reduced.matches &&
@@ -111,6 +141,7 @@ export function startVoyage(page: HTMLElement) {
 				switchToStills();
 			}
 		} else showStill(point);
+		if (previousFrame) request();
 	}
 	function switchToStills() {
 		drawing?.dispose();
@@ -125,17 +156,23 @@ export function startVoyage(page: HTMLElement) {
 				index === 0 ? "" : `url(/riva/${index}.webp)`;
 		current = index;
 	}
+	function updateGrid(point: number) {
+		const overlay = Math.max(
+			0,
+			Math.min(1, (point - 1.05) / 1.16, (4.36 - point) / 0.92),
+		);
+		if (overlay !== lastOverlay) {
+			grid.style.opacity = String(overlay * overlay * (3 - 2 * overlay) * 0.6);
+			lastOverlay = overlay;
+		}
+	}
 	function animate(
 		model: ReturnType<typeof mount>,
 		now: number,
 		point: number,
 		offset: number,
 	) {
-		const overlay = Math.max(
-			0,
-			Math.min(1, (point - 1.05) / 1.16, (4.36 - point) / 0.92),
-		);
-		grid.style.opacity = String(overlay * overlay * (3 - 2 * overlay) * 0.6);
+		updateGrid(point);
 		time += Math.min(0.055, (now - last) / 1000);
 		last = now;
 		try {
@@ -150,18 +187,26 @@ export function startVoyage(page: HTMLElement) {
 		if (!reduced.matches) frame = requestAnimationFrame(idle);
 	}
 	function idle(now: number) {
-		if (now - last < 32) frame = requestAnimationFrame(idle);
+		if (!requested && now - last < 32) frame = requestAnimationFrame(idle);
 		else paint(now);
 	}
 	function request() {
-		if (active && !frame) frame = requestAnimationFrame(paint);
+		if (!active) return;
+		requested = true;
+		if (!frame) frame = requestAnimationFrame(paint);
+	}
+	function resetMotion() {
+		displayed = undefined;
+		previousFrame = 0;
+		cadence.reset();
+		request();
 	}
 	function measure() {
-		cadence.reset();
+		viewportHeight = view.clientHeight;
 		lastStill = -1;
-		stops = stopsFor(page, view.clientHeight);
+		stops = stopsFor(page, viewportHeight);
 		shade(page, mask);
-		request();
+		resetMotion();
 	}
 	const footer = document.querySelector<HTMLElement>("footer[data-riva]");
 	const footerSize = new ResizeObserver(() => {
@@ -181,8 +226,8 @@ export function startVoyage(page: HTMLElement) {
 	for (const section of page.querySelectorAll("section"))
 		observer.observe(section);
 	window.addEventListener("scroll", request, { passive: true });
-	document.addEventListener("visibilitychange", request);
-	reduced.addEventListener("change", request);
+	document.addEventListener("visibilitychange", resetMotion);
+	reduced.addEventListener("change", resetMotion);
 	sea.addEventListener("webglcontextlost", fallback);
 	async function loadScene() {
 		context = sea.getContext("webgl2", { antialias: true, alpha: false });
@@ -193,7 +238,8 @@ export function startVoyage(page: HTMLElement) {
 		scene = mount(sea, context);
 		request();
 	}
-	loadScene().catch(fallback);
+	if (mode === "2D") fallback();
+	else loadScene().catch(fallback);
 	return function cleanup() {
 		active = false;
 		cadence.dispose();
@@ -203,10 +249,11 @@ export function startVoyage(page: HTMLElement) {
 		footer?.style.removeProperty("--foot");
 		observer.disconnect();
 		window.removeEventListener("scroll", request);
-		document.removeEventListener("visibilitychange", request);
-		reduced.removeEventListener("change", request);
+		document.removeEventListener("visibilitychange", resetMotion);
+		reduced.removeEventListener("change", resetMotion);
 		sea.removeEventListener("webglcontextlost", fallback);
-		scene?.dispose();
+		// A remounted effect can reuse a connected canvas, while a mode change replaces it.
+		releaseScene(!sea.isConnected);
 		drawing?.dispose();
 	};
 }

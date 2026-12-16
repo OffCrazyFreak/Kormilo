@@ -1,4 +1,5 @@
 import { useRouterState } from "@tanstack/react-router";
+import { Languages } from "lucide-react";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
@@ -44,6 +45,8 @@ export default function LanguageSuggestion() {
 		const timer = window.setTimeout(() => {
 			toast(t(`${target}.text`), {
 				id: SUGGESTION_ID,
+				icon: <Languages size={22} aria-hidden />,
+				classNames: { icon: "[&:not(.force-light_*)]:hidden!" },
 				// Top right, below the header (see the Toaster), so it stays clear of the header buttons, the breadcrumb and the install banner.
 				position: "top-right",
 				duration: Number.POSITIVE_INFINITY,

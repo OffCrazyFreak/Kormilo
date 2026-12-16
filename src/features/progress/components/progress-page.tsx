@@ -81,7 +81,7 @@ export default function ProgressPage() {
 							<Button
 								size="primary"
 								asChild
-								className="mt-4 w-full sm:w-auto sm:px-8"
+								className="mt-4 w-full sm:w-auto sm:px-4"
 							>
 								<Link
 									to="/vjezba/serija"

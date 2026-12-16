@@ -39,14 +39,34 @@ import {
 } from "./parts";
 import type { IView, IWorld } from "./spec";
 
+type Craft = Parameters<typeof workboat>[0] | "cruiser";
+const hulls = new Map<Craft, T.Object3D>();
+
+function preparedBoat(kind: Craft) {
+	let template = hulls.get(kind);
+	if (!template) {
+		template = kind === "cruiser" ? cruiser() : workboat(kind);
+		hulls.set(kind, template);
+	}
+	// The renderer disposes each scene independently, including simultaneous lesson variants.
+	const craft = template.clone();
+	craft.traverse((part) => {
+		if (!(part instanceof T.Mesh)) return;
+		part.geometry = part.geometry.clone();
+		part.material = part.material.clone();
+	});
+	return craft;
+}
+
 export function boat(world: IWorld, kind?: string, scale = 1) {
 	const { scene, small } = world;
-	const craft =
+	const craft = preparedBoat(
 		kind === "sail" || kind === "fish" || kind === "tug" || kind === "open"
-			? workboat(kind)
+			? kind
 			: small && kind !== "large"
-				? workboat("open")
-				: cruiser();
+				? "open"
+				: "cruiser",
+	);
 	scene.add(craft);
 	craft.scale.setScalar(scale);
 	return craft;

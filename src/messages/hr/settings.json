@@ -5,6 +5,9 @@
 		"label": "Preference i postavke"
 	},
 	"preference": {
+		"visuals": "Vizualizacije",
+		"flat": "Prikazi se otvaraju u 2D bez učitavanja 3D modela.",
+		"spatial": "Ako je 3D prespor ili nedostupan, prikaz se prebacuje na 2D.",
 		"title": "Preference",
 		"lede": "Što učiš i kada polažeš."
 	},

@@ -3,13 +3,13 @@
 	"cta": {
 		"start": "Začni brezplačno",
 		"continue": "Nadaljuj",
-		"freeNote": "Brez registracije. Napredek ostane v tvojem brskalniku, dokler se ne prijaviš."
+		"freeNote": "Brez registracije."
 	},
 	"hero": {
-		"eyebrow": "Voditelj čolna · Tvoje poletje na morju",
+		"eyebrow": "Izpit za voditelja čolna na Hrvaškem (A in B)",
 		"try": "Preizkusi",
 		"title": "Zaplovi mirno,<br></br>v pristanišče <accent>prispi z znanjem</accent>.",
-		"description": "Kormilo te vodi skozi ves izpit za voditelja čolna, mirno in jasno, od svetlega jutra do zvezdnate noči. Medtem ko sonce potuje čez nebo, ti gradivo postaja vse jasnejše."
+		"description": "Kormilo te vodi skozi ves izpit za voditelja čolna, mirno in jasno, od svetlega jutra do zvezdnate noči."
 	},
 	"intro": {
 		"title": "Dovoljenje ni papir. To je poletje, v katerem ti<accent> upravljaš</accent> čoln.",
@@ -18,11 +18,10 @@
 	"categories": {
 		"title": "Dve kategoriji, <accent>eno morje</accent>",
 		"minAge": "od {age, plural, one {# leta} two {# let} few {# let} other {# let}}",
-		"footnote": "Po hrvaškem Pravilniku o brodicama i jahtama (pravilnik o čolnih in jahtah). Predpisi se lahko spremenijo. Nazadnje preverjeno {date}",
 		"a": {
 			"title": "Kategorija A",
 			"summary": "Osnovna, majhen čoln ob obali",
-			"detail": "Od 15 let. Čoln za osebne potrebe do 7 m in do 15 kW, do 6 NM od obale. Dovolj za mirno poletje blizu pristanišča."
+			"detail": "Od 15 let. Čoln za osebne potrebe do 7 m in do 15 kW, do 6 NM od obale."
 		},
 		"b": {
 			"title": "Kategorija B",
@@ -96,18 +95,7 @@
 		"description": "Merilnik pripravljenosti raste, ko obvladuješ področja, aplikacija pa te vrača k temam, pri katerih delaš napake.",
 		"gaugeLabel": "PRIPRAVLJENOST",
 		"gaugeValue": "{value}%",
-		"gaugeAria": "Pripravljenost na izpit {value} odstotkov",
-		"badges": {
-			"uvod-gotov": {
-				"name": "Uvod končan"
-			},
-			"prvi-polozen-ispit": {
-				"name": "Prvi opravljen poskusni izpit"
-			},
-			"sve-lekcije": {
-				"name": "Vse lekcije"
-			}
-		}
+		"gaugeAria": "Pripravljenost na izpit {value} odstotkov"
 	},
 	"pricing": {
 		"title": "Vse je brezplačno.",
@@ -143,10 +131,6 @@
 	"pwa": {
 		"title": "Aplikacija vedno pri roki",
 		"perks": {
-			"home": {
-				"title": "Odpreš jo z enim dotikom",
-				"description": "Ima svojo ikono na začetnem zaslonu in se odpre čez cel zaslon, brez naslovne vrstice."
-			},
 			"offline": {
 				"title": "Deluje tudi brez signala",
 				"description": "Lekcije, vadba in poskusni izpit delujejo tudi brez interneta. Prijava in sinhronizacija počakata, da se vrneš na splet."

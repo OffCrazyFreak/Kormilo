@@ -43,7 +43,7 @@ export function shade(page: HTMLElement, canvas: HTMLCanvasElement) {
 	add(".paths", 0.91, 1.12);
 	add("#route ol", 0.76, 0.83);
 	add(
-		"#categories h2,.pair article,#categories aside,#route h2,#lessons h2,#ready>div,#quote h2,#quote small,#end h2,#end p",
+		"#categories h2,.pair article,#route h2,#lessons h2,#ready>div,#quote h2,#quote small,#end h2,#end p",
 		0.78,
 	);
 	const ctx = canvas.getContext("2d");

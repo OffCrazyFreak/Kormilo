@@ -1,5 +1,5 @@
 import * as T from "three";
-import { abs, arr, cos, mesh, PI, sin, TAU, V } from "./parts";
+import { abs, arr, cos, mesh, sin, TAU, V } from "./parts";
 export function light(root: T.Scene, night = false) {
 	root.background = new T.Color(night ? 0x061126 : 0x9bdce3);
 	root.fog = new T.FogExp2(night ? 0x152640 : 0xf9d3a6, night ? 0.012 : 0.007);
@@ -67,19 +67,8 @@ float stars=hash(floor(d.xy*410.));c+=night*step(.997,stars)*smoothstep(.06,.4,d
 gl_FragColor=vec4(c,1.);}`,
 		}),
 	);
-	const geo = new T.PlaneGeometry(250, 250, 220, 220);
-	geo.rotateX(-PI / 2);
-	const pos = geo.getAttribute("position");
-	for (let i = 0; i < pos.count; i++) {
-		const x = pos.getX(i),
-			z = pos.getZ(i);
-		pos.setXYZ(
-			i,
-			x * (0.19 + (0.81 * abs(x)) / 125),
-			0,
-			z * (0.19 + (0.81 * abs(z)) / 125),
-		);
-	}
+	waterSurface ??= buildWater();
+	const geo = waterSurface.clone();
 	mesh(
 		root,
 		geo,
@@ -120,6 +109,54 @@ gl_FragColor=vec4(c,1.);}`,
 	return { sky, u };
 }
 export function coast(root: T.Scene, night = false) {
+	coastSurface ??= buildCoast();
+	const ridges = coastSurface.clone();
+	mesh(
+		root,
+		ridges,
+		new T.MeshStandardMaterial({
+			color: night ? 0x19304b : 0x5d8291,
+			side: T.DoubleSide,
+		}),
+	);
+}
+
+let waterSurface: T.BufferGeometry | undefined;
+function buildWater() {
+	// The wave shader calculates its own normals and samples world coordinates.
+	const segments = 220;
+	const stride = segments + 1;
+	const axis = new Float32Array(stride);
+	for (let i = 0; i < stride; i++) {
+		const x = Math.fround(i * (250 / segments) - 125);
+		axis[i] = x * (0.19 + (0.81 * abs(x)) / 125);
+	}
+	const positions = new Float32Array(stride * stride * 3);
+	const indices = new Uint16Array(segments * segments * 6);
+	let cursor = 0;
+	for (const [row, z] of axis.entries()) {
+		for (const [column, x] of axis.entries()) {
+			const corner = row * stride + column;
+			positions[corner * 3] = x;
+			positions[corner * 3 + 2] = z;
+			if (column === segments || row === segments) continue;
+			const below = corner + stride;
+			indices[cursor++] = corner;
+			indices[cursor++] = below;
+			indices[cursor++] = corner + 1;
+			indices[cursor++] = below;
+			indices[cursor++] = below + 1;
+			indices[cursor++] = corner + 1;
+		}
+	}
+	const geometry = new T.BufferGeometry();
+	geometry.setAttribute("position", new T.BufferAttribute(positions, 3));
+	geometry.setIndex(new T.BufferAttribute(indices, 1));
+	return geometry;
+}
+
+let coastSurface: T.PlaneGeometry | undefined;
+function buildCoast() {
 	const ridges = new T.PlaneGeometry(1, 1, 320, 18);
 	const points = ridges.getAttribute("position");
 	for (let i = 0; i < points.count; i++) {
@@ -136,12 +173,5 @@ export function coast(root: T.Scene, night = false) {
 		points.setXYZ(i, r * sin(a), y, r * cos(a));
 	}
 	ridges.computeVertexNormals();
-	mesh(
-		root,
-		ridges,
-		new T.MeshStandardMaterial({
-			color: night ? 0x19304b : 0x5d8291,
-			side: T.DoubleSide,
-		}),
-	);
+	return ridges;
 }

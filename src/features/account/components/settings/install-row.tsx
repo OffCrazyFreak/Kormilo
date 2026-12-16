@@ -29,12 +29,7 @@ export default function InstallRow() {
 	return (
 		<>
 			<SettingRow title={t("title")} description={t("description")}>
-				<Button
-					type="button"
-					variant="outline"
-					onClick={handleInstall}
-					className="px-4"
-				>
+				<Button type="button" variant="outline" onClick={handleInstall}>
 					{canInstall ? t("now") : t("how")}
 				</Button>
 			</SettingRow>
