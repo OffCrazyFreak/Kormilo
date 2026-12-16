@@ -87,3 +87,7 @@ Elsewhere, toasts follow the theme too (`src/components/ui/sonner.tsx`): a plain
 - Open sheets (`src/styles.css`) and landing dropdowns (`src/features/landing/landing-menu.css`) temporarily hide the top-right language and update notices. Closing the menu restores them. Only `/` and `/ucenje` offer a language switch.
 - `ExamPassedSwitch` sits next to the exam date in Priprema; the Napredak page has no copy. Theme (`ThemeSwitch`) is three text segments that never wrap inside a word; the account menu keeps its own theme row.
 - The category and exam date links on Početna go to `/preference`; the iPhone hint of the reminder links to the install row (`/postavke#aplikacija`).
+
+## Passing the real exam
+
+The first time a learner turns on "Ispit je položen" in Preference, the switch saves the result and opens a congratulations dialog with an optional Ko-fi link. This request is independent of the weekly practice prompt. The browser remembers it in `dismissedNudges`, so switching off and on again does not repeat it. Loading a saved result, syncing it or passing a mock exam never opens the dialog.

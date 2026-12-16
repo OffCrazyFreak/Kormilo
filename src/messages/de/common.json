@@ -7,5 +7,17 @@
 	"sidebarMenuDescription": "Hauptnavigation.",
 	"sidebarMenuTitle": "Menü",
 	"signIn": "Anmelden",
+	"support": {
+		"later": "Vielleicht später",
+		"passed": {
+			"body": "Wir wünschen dir gute Fahrt! Wenn Kormilo dir auf dem Weg zum Bootsführerschein geholfen hat, kannst du neue Lektionen unterstützen.",
+			"title": "Glückwunsch zur bestandenen Prüfung!"
+		},
+		"tip": "Spendier uns einen Kaffee (Ko-fi)",
+		"weekly": {
+			"body": "Wenn dir die Übungen die Vorbereitung erleichtern, kannst du uns helfen, Kormilo für alle kostenlos zu halten.",
+			"title": "Hilft dir Kormilo?"
+		}
+	},
 	"toggleSidebar": "Seitenleiste öffnen oder schließen"
 }

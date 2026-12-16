@@ -7,5 +7,17 @@
 	"sidebarMenuDescription": "Glavna navigacija.",
 	"sidebarMenuTitle": "Meni",
 	"signIn": "Prijava",
+	"support": {
+		"later": "Morda pozneje",
+		"passed": {
+			"body": "Želimo ti mirno morje! Če ti je Kormilo pomagalo na poti do dovoljenja, lahko podpreš pripravo novih lekcij.",
+			"title": "Čestitamo za opravljen izpit!"
+		},
+		"tip": "Časti nam kavo (Ko-fi)",
+		"weekly": {
+			"body": "Če ti vaje olajšajo pripravo na izpit, nam lahko pomagaš, da Kormilo ostane brezplačno za vse.",
+			"title": "Ti Kormilo pomaga?"
+		}
+	},
 	"toggleSidebar": "Odpri ali zapri stransko vrstico"
 }

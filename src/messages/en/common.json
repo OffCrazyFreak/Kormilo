@@ -7,5 +7,17 @@
 	"sidebarMenuDescription": "Main navigation.",
 	"sidebarMenuTitle": "Menu",
 	"signIn": "Sign in",
+	"support": {
+		"later": "Maybe later",
+		"passed": {
+			"body": "Wishing you smooth sailing! If Kormilo helped you earn your licence, you can support the next set of lessons.",
+			"title": "Congratulations on passing your exam!"
+		},
+		"tip": "Buy us a coffee (Ko-fi)",
+		"weekly": {
+			"body": "If practice makes preparing for your exam easier, you can help us keep Kormilo free for everyone.",
+			"title": "Finding Kormilo helpful?"
+		}
+	},
 	"toggleSidebar": "Open or close the sidebar"
 }

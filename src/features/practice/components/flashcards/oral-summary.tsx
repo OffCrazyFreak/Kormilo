@@ -4,9 +4,11 @@ import { useEffect, useRef } from "react";
 import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
+import PracticePrompt from "@/features/practice/components/session/practice-prompt";
 import SessionActionBar from "@/features/practice/components/session/session-action-bar";
 
 interface IOralSummaryProps {
+	initialState: { phase: string; round: number } | undefined;
 	round: number;
 	known: number;
 	missed: number;
@@ -14,12 +16,15 @@ interface IOralSummaryProps {
 }
 
 export default function OralSummary({
+	initialState,
 	round,
 	known,
 	missed,
 	onRepeat,
 }: IOralSummaryProps) {
 	const t = useTranslations("practice");
+	const resumed =
+		initialState?.phase === "summary" && initialState.round === round;
 	const allKnown = missed === 0;
 	const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -67,6 +72,7 @@ export default function OralSummary({
 				<p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
 					{allKnown ? t("summary.allKnownNote") : t("summary.missedNote")}
 				</p>
+				{!resumed && <PracticePrompt />}
 			</PageShell>
 
 			<SessionActionBar>

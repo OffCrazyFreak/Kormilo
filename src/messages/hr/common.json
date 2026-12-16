@@ -7,5 +7,17 @@
 	"sidebarMenuDescription": "Glavna navigacija.",
 	"sidebarMenuTitle": "Izbornik",
 	"signIn": "Prijava",
+	"support": {
+		"later": "Možda kasnije",
+		"passed": {
+			"body": "Želimo ti mirno more! Ako ti je Kormilo pomoglo na putu do dozvole, možeš podržati izradu novih lekcija.",
+			"title": "Čestitamo na položenom ispitu!"
+		},
+		"tip": "Počasti nas kavom (Ko-fi)",
+		"weekly": {
+			"body": "Ako ti vježbe olakšavaju pripremu, tvoja podrška pomaže da Kormilo ostane besplatno za sve.",
+			"title": "Pomaže li ti Kormilo?"
+		}
+	},
 	"toggleSidebar": "Otvori ili zatvori bočnu traku"
 }
