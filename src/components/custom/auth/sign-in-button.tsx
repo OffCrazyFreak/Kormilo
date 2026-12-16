@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 const VARIANT_CLASS = {
 	row: "w-full",
 	primary: "px-2.5",
-	pill: `h-8 md:h-9 ${HEADER_PILL_HIT_AREA}`,
+	pill: `h-8 px-3 md:h-9 ${HEADER_PILL_HIT_AREA}`,
 	icon: "size-8 p-0",
 } as const;
 
