@@ -129,6 +129,7 @@ export default function Header({ onSearch }: IHeaderProps) {
 							</button>
 						</SheetTrigger>
 						<SheetContent
+							data-riva-menu={isLanding || undefined}
 							side="right"
 							onCloseAutoFocus={(event) => {
 								if (linkChosen.current) {

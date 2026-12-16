@@ -188,10 +188,8 @@ header[data-riva]::before {
 	inset: 0 0 -70%;
 	z-index: -1;
 	pointer-events: none;
-	background: linear-gradient(#0c223bbe, #0c223b97 55%, transparent);
-	mask-image: linear-gradient(#000 43%, transparent);
+	background: linear-gradient(#0c223bf7, #0c223be6 45%, transparent);
+	mask-image: linear-gradient(#000 50%, transparent);
 	backdrop-filter: blur(24px);
-}
-header[data-riva]::before {
 	opacity: var(--glass-opacity, 0);
 }

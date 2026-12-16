@@ -144,6 +144,7 @@ export default function BackToTopButton() {
 			<Tooltip>
 				<TooltipTrigger asChild>
 					<Button
+						data-back-to-top=""
 						type="button"
 						size="icon"
 						aria-label={t("backToTop")}
