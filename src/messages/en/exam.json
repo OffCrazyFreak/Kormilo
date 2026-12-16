@@ -42,6 +42,11 @@
 			"current": "It is {percent}% now."
 		},
 		"resume": {
+			"saved": "SAVED EXAM · CATEGORY {level}",
+			"outdatedTitle": "We can no longer grade this exam",
+			"outdatedNote": "The questions have changed. Your answers stay saved until you give up this exam.",
+			"view": "View",
+			"viewSaved": "View saved exam",
 			"eyebrow": "EXAM IN PROGRESS · CATEGORY {level}",
 			"timeUpTitle": "Time is up",
 			"waitingTitle": "Your exam is waiting",
