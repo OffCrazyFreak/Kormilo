@@ -100,6 +100,8 @@ Depth is the page background, then one surface, then at most one tint-only inset
 - Containers inside a visual follow the rule under "Containers" below.
 - The tinted status note under a drawing is `shared/status-box.tsx` (`StatusBox`, a tinted note without a border, with `as` for a paragraph, definition list or fold) and a play button with its note is `shared/play-row.tsx` (`PlayRow`); use them instead of copying the classes.
 
+The heading slider snaps after a pointer drag. Keyboard arrows keep one-degree precision, including near a cardinal direction, and the named buttons select exact directions. Snapping on every arrow key would trap the thumb near the same mark. Fullscreen follows the browser state even when the browser refuses a request. The light timeline clamps seeks to the selected period.
+
 ## Limits
 
 The 2D views illustrate the same task from fixed directions. Camera orbit and 3D reflections are specific to the 3D scene. The instrument panel, answer-hidden drawings and some quizzes use dedicated views. The remaining visuals keep their existing controls and chart behavior. These exercises simplify motion and distances for study.

@@ -37,6 +37,7 @@ export function mount(
 	const camera = chart
 		? new OrthographicCamera(-170, 170, 170, -170, 0.1, 500)
 		: new PerspectiveCamera(39, 1, 0.04, 320);
+	let stopped = false;
 	let animation = 0,
 		lastReset = 0,
 		prev = 0,
@@ -46,9 +47,16 @@ export function mount(
 		dirty = true,
 		last = "",
 		pointer: { x: number; y: number } | undefined;
-	function dispose() {
+	function fail() {
+		if (stopped) return;
+		stopped = true;
 		cancelAnimationFrame(animation);
-		canvas.removeEventListener("webglcontextlost", failed);
+		failed();
+	}
+	function dispose() {
+		stopped = true;
+		cancelAnimationFrame(animation);
+		canvas.removeEventListener("webglcontextlost", fail);
 		canvas.remove();
 		releaseScene();
 		renderer.dispose();
@@ -122,11 +130,12 @@ export function mount(
 			dirty = true;
 		}
 		function paint(now: number) {
+			if (stopped) return;
 			try {
 				drawFrame(now);
-				animation = requestAnimationFrame(paint);
+				if (!stopped) animation = requestAnimationFrame(paint);
 			} catch {
-				failed();
+				fail();
 			}
 		}
 		function drawFrame(now: number) {
@@ -259,7 +268,7 @@ export function mount(
 			};
 		}
 		controls();
-		canvas.addEventListener("webglcontextlost", failed);
+		canvas.addEventListener("webglcontextlost", fail);
 		resize();
 		paint(performance.now());
 		node.append(canvas);
@@ -270,6 +279,7 @@ export function mount(
 				cancelAnimationFrame(animation);
 			},
 			resume() {
+				if (stopped) return;
 				cancelAnimationFrame(animation);
 				dirty = true;
 				prev = performance.now();
