@@ -89,6 +89,10 @@ Elsewhere, toasts follow the theme too (`src/components/ui/sonner.tsx`): a plain
 - `ExamPassedSwitch` sits next to the exam date in Priprema; the Napredak page has no copy. Theme (`ThemeSwitch`) is three text segments that never wrap inside a word; the account menu keeps its own theme row.
 - The category and exam date links on Početna go to `/preference`; the iPhone hint of the reminder links to the install row (`/postavke#aplikacija`).
 
+## Repository support links
+
+The [README coffee button](../README.md#support) and [GitHub Sponsor configuration](../.github/FUNDING.yml) point to the same creator as the sidebar and automatic prompts. Keep both in sync with `SUPPORT_URL` in `src/components/custom/support/support-rules.ts`. After a change reaches the default branch, check the repository’s Sponsor button and the README link against the in-app destination.
+
 ## Passing the real exam
 
 Both support prompts open the same [creator page](https://ko-fi.com/jakovjakovac) in a new tab.
