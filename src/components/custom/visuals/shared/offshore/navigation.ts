@@ -263,7 +263,7 @@ export function lookout(world: IWorld): IView {
 		},
 	};
 }
-export function beacon({ scene, ocean }: IWorld): IView {
+export function lighthouse(scene: T.Object3D, ocean: IWorld["ocean"]) {
 	cyl(scene, 0x897666, 0, 0.03, 0, 4.23, 1.55, 3.04, 13);
 	for (let i = 0; i < 32; i++) {
 		const a = (TAU * i) / 32;
@@ -307,6 +307,15 @@ export function beacon({ scene, ocean }: IWorld): IView {
 		box(wall, ink, 0, 5, 1.116, 0.37, 0.57, 0.103);
 	}
 	const lamp = glow(scene, 0, 6.88, 0, 0.43);
+	return function signal(lit: boolean, color: string) {
+		lamp.light(color, lit);
+		reflect(ocean, 0, lamp.bulb, color, 4);
+	};
+}
+
+export function beacon({ scene, ocean }: IWorld): IView {
+	const signal = lighthouse(scene, ocean);
+
 	const cone = flat(white, 0.11);
 	const beams = group(scene);
 	cone.blending = T.AdditiveBlending;
@@ -321,8 +330,7 @@ export function beacon({ scene, ocean }: IWorld): IView {
 		draw({ lit, color = "#fff" }, t) {
 			beams.rotation.y = sin(t * 0.72) * 0.43;
 
-			lamp.light(color, !!lit);
-			reflect(ocean, 0, lamp.bulb, color, 4);
+			signal(!!lit, color);
 			cone.color.set(color);
 			cone.visible = !!lit;
 		},

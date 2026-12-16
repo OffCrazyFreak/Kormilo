@@ -6,7 +6,8 @@
 		"freeNote": "Bez registracije. Napredak ostaje u tvom pregledniku dok se ne prijaviš."
 	},
 	"hero": {
-		"eyebrow": "VODITELJ BRODICE / TVOJE LJETO NA MORU",
+		"eyebrow": "Voditelj brodice · Tvoje ljeto na moru",
+		"try": "Isprobaj",
 		"title": "Zaplovi mirno,<br></br><accent>stigni spremno</accent> u luku.",
 		"description": "Kormilo te vodi kroz cijeli ispit za voditelja brodice, mirno i jasno, od vedrog jutra do zvjezdane noći. Dok sunce prelazi nebo, gradivo ti postaje sve jasnije."
 	},
@@ -15,7 +16,7 @@
 		"description": "Za voditelja brodice ne treba talent, nego malo reda. Podijelimo gradivo na male dijelove, vježbamo tvoje slabe točke i simuliramo pravi ispit. Ostalo je uživanje na moru."
 	},
 	"categories": {
-		"title": "Dvije kategorije, jedno more",
+		"title": "Dvije kategorije, <accent>jedno more</accent>",
 		"minAge": "od {age, plural, one {# godine} few {# godine} other {# godina}}",
 		"footnote": "Prema Pravilniku o brodicama i jahtama. Propisi se mogu promijeniti. Zadnje provjereno {date}",
 		"a": {
@@ -30,7 +31,7 @@
 		}
 	},
 	"procedure": {
-		"title": "Osam koraka do mora",
+		"title": "Osam koraka <accent>do mora</accent>",
 		"weAreHere": "TU SMO MI",
 		"steps": {
 			"category": {
@@ -72,7 +73,7 @@
 		"count": "{count, plural, one {# područje} few {# područja} other {# područja}} gradiva, 5 ispitnih predmeta za B"
 	},
 	"pillars": {
-		"title": "Kako te Kormilo vodi",
+		"title": "Kako <accent>te Kormilo vodi</accent>",
 		"learn": {
 			"name": "Učenje",
 			"tagline": "Kratke vizualne lekcije",
@@ -109,7 +110,7 @@
 		}
 	},
 	"pricing": {
-		"title": "Sve je besplatno. Zauvijek.",
+		"title": "Sve je besplatno.",
 		"description": "Cijela aplikacija radi bez registracije. Prijavom Googleom čuvaš napredak i slabe teme na svim uređajima, jednim klikom i bez lozinke.",
 		"noAds": "bez oglasa i bez plaćanja",
 		"footnote": "Iznos za ispit B je s obrasca Ministarstva; iznos za ispit A i cijena tečaja su sa stranica škola, pa ih potvrdi u lučkoj kapetaniji. Iznosi se mogu promijeniti, posebno kad stignu najavljena nova pravila. Zadnje provjereno {date}",
@@ -159,7 +160,7 @@
 		"source": "JADRANSKA MUDROST"
 	},
 	"faq": {
-		"title": "Česta pitanja",
+		"title": "Česta <accent>pitanja</accent>",
 		"items": {
 			"languages": {
 				"question": "Mogu li polagati na engleskom ili njemačkom?",

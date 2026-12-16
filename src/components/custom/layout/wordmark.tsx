@@ -1,14 +1,21 @@
 import BrandMark from "@/components/custom/layout/brand-mark";
 
-// The wheel stands in for the first "o", so screen readers get the plain name instead of "K rmilo".
-export default function Wordmark() {
-	return (
-		<span className="flex h-7 items-center text-[1.75rem] leading-none font-semibold md:h-8 md:text-[2rem] tracking-tight text-ink">
-			<span className="sr-only">Kormilo</span>
+interface IWordmarkProps {
+	className?: string;
+}
 
+export default function Wordmark({
+	className = "text-[1.75rem] md:text-[2rem]",
+}: IWordmarkProps) {
+	return (
+		<span
+			className={`inline-flex items-center font-[Georgia,serif] font-bold leading-none text-[#05293b] dark:text-[#fffae8] ${className}`}
+			data-wordmark
+		>
+			<span className="sr-only">Kormilo</span>
 			<span aria-hidden="true" className="inline-flex items-center">
-				<span className="text-[#00aef3]">K</span>
-				<BrandMark className="-mx-[0.1em] size-[1em]" />
+				K
+				<BrandMark className="size-[0.665em] translate-y-[0.065em] text-inherit!" />
 				rmilo
 			</span>
 		</span>

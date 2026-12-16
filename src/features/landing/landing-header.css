@@ -1,0 +1,130 @@
+header[data-riva] {
+	& > div > a {
+		color: inherit;
+	}
+	background: transparent;
+	border: 0;
+	backdrop-filter: none;
+	color: #102f36;
+	& > div {
+		height: 63px;
+		max-width: none;
+		padding-inline: 6vw;
+		position: relative;
+	}
+	& nav {
+		gap: 28px;
+		margin-left: clamp(0px, 2vw, 28px);
+	}
+	& nav a {
+		color: inherit;
+		font:
+			italic 22px Georgia,
+			serif;
+	}
+	& nav a + a:before {
+		content: "";
+		background: #ab6b31;
+		width: 4px;
+		height: 4px;
+		transform: rotate(45deg);
+		margin-right: 28px;
+	}
+	& button:last-child:has(svg path[fill]) {
+		background: #fffcf1;
+		border: 1px solid #14333749;
+		color: #13313b;
+	}
+	@media (max-width: 1100px) {
+		& nav {
+			margin-left: 0;
+			gap: 12px;
+		}
+		& nav a {
+			font-size: 18px;
+		}
+		& nav a + a:before {
+			margin-right: 12px;
+		}
+		& > div {
+			gap: 12px;
+		}
+	}
+	& button svg {
+		width: 21px;
+		height: 21px;
+	}
+	& > div > a svg,
+	& [data-wordmark] {
+		color: inherit;
+	}
+	& button:is([aria-haspopup="dialog"], [aria-haspopup="menu"]) {
+		background: none;
+		border: none;
+		color: inherit;
+		padding: 0;
+		width: auto;
+		gap: 8px;
+		min-width: 36px;
+	}
+	& button .ml-auto {
+		display: none;
+	}
+	&:not([data-away]) > div > a > span:first-child {
+		display: block;
+	}
+	&:not([data-away]) > div > a > span:first-child svg {
+		width: 36px;
+		height: 36px;
+	}
+	&:not([data-away]) > div > a > span:nth-child(2) {
+		display: none;
+	}
+	@media (min-width: 768px) {
+		& > div {
+			height: 82px;
+			padding-inline: 4vw;
+		}
+		& > div > .ml-auto {
+			gap: 16px;
+		}
+		&:not([data-away]) > div > a > span:first-child svg {
+			width: 45px;
+			height: 45px;
+		}
+	}
+	&[data-away] {
+		color: #fff7e2;
+		text-shadow:
+			0 1px 5px #031426,
+			0 1px 11px #031426;
+		& nav a + a:before {
+			background: #ffcf80;
+		}
+		--glass-opacity: 1;
+	}
+	&[data-away] > div {
+		height: 62px;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		&::before {
+			transition: opacity 0.24s;
+		}
+		& > div {
+			transition: height 0.3s;
+		}
+	}
+}
+
+header[data-riva]::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 -70%;
+	z-index: -1;
+	pointer-events: none;
+	background: linear-gradient(#0c223bf7, #0c223be6 45%, transparent);
+	mask-image: linear-gradient(#000 50%, transparent);
+	backdrop-filter: blur(24px);
+	opacity: var(--glass-opacity, 0);
+}

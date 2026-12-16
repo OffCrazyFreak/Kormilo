@@ -10,6 +10,8 @@ import {
 	Vector3,
 	WebGLRenderer,
 } from "three";
+import { frameCadence } from "@/lib/animation/frame-cadence";
+import { throwShaderError } from "@/lib/animation/shader-error";
 import { assemble } from "./assemble";
 import { cos, D, max, min, sin } from "./parts";
 import type { IFrame, IModel } from "./spec";
@@ -33,10 +35,12 @@ export function mount(
 		antialias: true,
 		alpha: chart,
 	});
+	renderer.debug.onShaderError = throwShaderError;
 	let scene = new Scene();
 	const camera = chart
 		? new OrthographicCamera(-170, 170, 170, -170, 0.1, 500)
 		: new PerspectiveCamera(39, 1, 0.04, 320);
+	const cadence = frameCadence();
 	let stopped = false;
 	let animation = 0,
 		lastReset = 0,
@@ -54,6 +58,7 @@ export function mount(
 		failed();
 	}
 	function dispose() {
+		cadence.dispose();
 		stopped = true;
 		cancelAnimationFrame(animation);
 		canvas.removeEventListener("webglcontextlost", fail);
@@ -101,6 +106,7 @@ export function mount(
 			"chart-triangles",
 		].includes(id);
 		function resize() {
+			cadence.reset();
 			const w = node.clientWidth,
 				h = node.clientHeight;
 			if (!w || !h) return;
@@ -114,6 +120,7 @@ export function mount(
 		}
 		const observer = new ResizeObserver(resize);
 		function replaceScene(nextKey: string) {
+			cadence.reset();
 			releaseScene();
 			scene = new Scene();
 			key = nextKey;
@@ -152,7 +159,7 @@ export function mount(
 			const state = JSON.stringify(frame);
 			const delta = Math.min((now - prev) / 1000, 0.065);
 			prev = now;
-			if (last === state && !dirty && !moving) return;
+			if (last === state && !dirty && !moving) return cadence.reset();
 			last = state;
 			dirty = false;
 			const elapsed = clock.current + (moving ? delta : 0);
@@ -180,6 +187,7 @@ export function mount(
 			camera.lookAt(center);
 			renderer.render(scene, camera);
 			clock.current = elapsed;
+			if (cadence.tooSlow(now)) fail();
 		}
 		function controls() {
 			if (view.fixed) {
@@ -276,6 +284,7 @@ export function mount(
 		observer.observe(node);
 		return {
 			pause() {
+				cadence.reset();
 				cancelAnimationFrame(animation);
 			},
 			resume() {

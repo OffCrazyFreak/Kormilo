@@ -51,7 +51,7 @@ export function boat(world: IWorld, kind?: string, scale = 1) {
 	craft.scale.setScalar(scale);
 	return craft;
 }
-export function dock(scene: T.Scene, x: number, z: number, length: number) {
+export function dock(scene: T.Object3D, x: number, z: number, length: number) {
 	box(scene, 0x697f83, x, 0.05, z, length, 0.8, 1.1);
 	for (let i = 0; i < length * 3; i++)
 		box(

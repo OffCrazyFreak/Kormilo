@@ -1,0 +1,64 @@
+[data-riva-menu] {
+	background: linear-gradient(160deg, #031c2aa8, #062338ed);
+	backdrop-filter: blur(22px) saturate(0.8);
+	color: #fff7e2;
+	border-color: #fff7e236;
+	width: min(88vw, 370px);
+	padding: 14px 10px 24px;
+	overflow: auto;
+	gap: 12px;
+}
+[data-riva-menu] [data-wordmark] {
+	color: #fff7e2;
+	font-size: 32px;
+}
+[data-riva-menu] nav a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font:
+		italic 35px Georgia,
+		serif;
+	color: #fff7e2;
+	border-radius: 0;
+	border-bottom: 1px solid #fff4d63d;
+	padding: 16px 8px;
+}
+[data-riva-menu] nav a:after {
+	content: "↗" / "";
+	color: #ffd390;
+	font:
+		24px Georgia,
+		serif;
+}
+[data-riva-menu] button {
+	color: #fff7e2;
+}
+[data-riva-menu] button.absolute {
+	top: 26px;
+	right: 18px;
+}
+[data-riva-menu] button:hover,
+[data-riva-menu] nav a:hover {
+	background: #ffffff14;
+}
+body:has(header[data-riva]) [data-back-to-top] {
+	background: #09243496;
+	color: #ffe1ad;
+	border: 1px solid #ffedc275;
+	backdrop-filter: blur(14px);
+	box-shadow: 0 2px 8px #06162333;
+}
+body:has(header[data-riva]) [data-back-to-top]:hover {
+	background: #122c38d9;
+}
+[data-slot="sheet-overlay"]:has(+ [data-riva-menu]) {
+	background: #00182678;
+	backdrop-filter: blur(5px);
+}
+[data-riva-menu] button .truncate {
+	color: #fff7e2;
+}
+[data-riva-menu] button .truncate.text-xs {
+	color: #fff7e2c9;
+}

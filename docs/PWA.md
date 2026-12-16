@@ -6,7 +6,7 @@ Kormilo installs to the home screen or desktop and keeps working without signal.
 
 | Thing | Value |
 | --- | --- |
-| Colours | `background_color` and `theme_color` both `#04122a` (the dark app background, because an installed app takes the system bar colour from the manifest alone and cannot follow the theme; the generated iOS launch screens use the same `#04122a`, while the icons put the wood wheel on a cream `#fbf6ec` tile; the page head still has a light and a dark `theme-color`). The bars along the screen edge (bottom tabs, exam and practice action bars) follow the theme, so in light mode an installed app can show a dark system bar under a light bottom bar; `ThemeSync` sets the page's `theme-color` to match the theme |
+| Colours | `background_color` and `theme_color` both `#04122a` (the dark app background, because an installed app takes the system bar colour from the manifest alone and cannot follow the theme; the generated iOS launch screens use the same `#04122a`, while the icons put the ivory wheel and gold arrow on the same navy tile; the page head still has a light and a dark `theme-color`). The bars along the screen edge (bottom tabs, exam and practice action bars) follow the theme, so in light mode an installed app can show a dark system bar under a light bottom bar; `ThemeSync` sets the page's `theme-color` to match the theme |
 | Worker source | `src/sw/sw.ts`, type-checked on its own with `tsc -p src/sw` (the DOM and WebWorker types clash, so the root `tsconfig.json` excludes it) |
 
 ## How the worker is built

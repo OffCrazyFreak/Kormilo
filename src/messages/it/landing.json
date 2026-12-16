@@ -6,7 +6,8 @@
 		"freeNote": "Senza registrazione. I tuoi progressi restano nel tuo browser finché non accedi."
 	},
 	"hero": {
-		"eyebrow": "SKIPPER / LA TUA ESTATE IN MARE",
+		"eyebrow": "Skipper · La tua estate in mare",
+		"try": "Prova",
 		"title": "Salpa con calma,<br></br>arriva in porto <accent>con le idee chiare</accent>.",
 		"description": "Kormilo ti accompagna in tutto l'esame da skipper (voditelj brodice), con calma e chiarezza, dalla mattina serena alla notte stellata. Mentre il sole attraversa il cielo, la materia ti diventa sempre più chiara."
 	},
@@ -15,7 +16,7 @@
 		"description": "Per fare da skipper non serve talento, serve un po' di ordine. Dividiamo la materia in piccole parti, ripassiamo i tuoi punti deboli e simuliamo l'esame vero. Il resto è il piacere di stare in mare."
 	},
 	"categories": {
-		"title": "Due categorie, un solo mare",
+		"title": "Due categorie, <accent>un solo mare</accent>",
 		"minAge": "da {age, plural, one {# anno} other {# anni}}",
 		"footnote": "Secondo il Pravilnik o brodicama i jahtama (regolamento sulle imbarcazioni e sugli yacht). Le norme possono cambiare. Ultima verifica: {date}",
 		"a": {
@@ -30,7 +31,7 @@
 		}
 	},
 	"procedure": {
-		"title": "Otto passi verso il mare",
+		"title": "Otto passi <accent>verso il mare</accent>",
 		"weAreHere": "SIAMO QUI",
 		"steps": {
 			"category": {
@@ -72,7 +73,7 @@
 		"count": "{count, plural, one {# area} other {# aree}} di materia, 5 materie d'esame per la B"
 	},
 	"pillars": {
-		"title": "Come ti guida Kormilo",
+		"title": "Come <accent>ti guida Kormilo</accent>",
 		"learn": {
 			"name": "Studio",
 			"tagline": "Brevi lezioni visive",
@@ -109,7 +110,7 @@
 		}
 	},
 	"pricing": {
-		"title": "Tutto è gratis. Per sempre.",
+		"title": "Tutto è gratis.",
 		"description": "L'intera app funziona senza registrazione. Accedendo con Google conservi progressi e argomenti deboli su tutti i dispositivi, con un clic e senza password.",
 		"noAds": "senza pubblicità e senza pagamenti",
 		"footnote": "L'importo dell'esame B è quello del modulo del Ministero; l'importo dell'esame A e il prezzo del corso vengono dai siti delle scuole, quindi fattelo confermare dalla capitaneria di porto. Gli importi possono cambiare, soprattutto quando arriveranno le nuove regole annunciate. Ultima verifica: {date}",
@@ -159,7 +160,7 @@
 		"source": "SAGGEZZA ADRIATICA"
 	},
 	"faq": {
-		"title": "Domande frequenti",
+		"title": "Domande <accent>frequenti</accent>",
 		"items": {
 			"languages": {
 				"question": "Posso sostenere l'esame in inglese o tedesco?",
