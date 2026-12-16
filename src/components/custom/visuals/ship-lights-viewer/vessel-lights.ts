@@ -192,12 +192,7 @@ export function lightSignature(
 }
 
 type SectorNote =
-	| "masthead"
-	| "sides"
-	| "stern"
-	| "towing"
-	| "allRound"
-	| "together";
+	"masthead" | "sides" | "stern" | "towing" | "allRound" | "together";
 
 /** Which arc facts apply to the lights this vessel carries, in reading order; the texts are `sectorsNote.<key>`. */
 export function sectorNotes(vessel: VesselId, tow?: TowLength): SectorNote[] {

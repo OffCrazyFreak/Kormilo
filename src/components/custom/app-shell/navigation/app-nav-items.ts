@@ -8,11 +8,7 @@ import {
 } from "lucide-react";
 
 export type AppNavPath =
-	| "/pocetna"
-	| "/ucenje"
-	| "/vjezba"
-	| "/ispit"
-	| "/napredak";
+	"/pocetna" | "/ucenje" | "/vjezba" | "/ispit" | "/napredak";
 
 export interface IAppNavItem {
 	to: AppNavPath;
