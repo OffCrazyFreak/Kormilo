@@ -28,10 +28,7 @@ const EDGE =
 const PADDING = /^p-(?:3|4|5|6|8)$/;
 
 /** One file per entry, each with the reason it may hold a nested surface. */
-const ALLOWED = {
-	"src/features/landing/components/sections/pwa-section.tsx":
-		"owner decision 2026-12-13: install pitch stays in the glass panel",
-};
+const ALLOWED = {};
 
 function sourceFiles(dir) {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

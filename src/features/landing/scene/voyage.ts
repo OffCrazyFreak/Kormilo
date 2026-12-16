@@ -118,6 +118,10 @@ export function startVoyage(page: HTMLElement) {
 		shade(page, mask);
 		request();
 	}
+	const heroObserver = new IntersectionObserver(([entry]) => {
+		page.toggleAttribute("data-departed", !entry?.isIntersecting);
+	});
+	heroObserver.observe(required(page, "#hero"));
 	const observer = new ResizeObserver(measure);
 	observer.observe(page);
 	observer.observe(view);
@@ -128,16 +132,19 @@ export function startVoyage(page: HTMLElement) {
 	reduced.addEventListener("change", request);
 	sea.addEventListener("webglcontextlost", fallback);
 	measure();
-	import("./renderer")
-		.then(({ mount }) => {
-			if (!active) return;
-			scene = mount(sea);
-			request();
-		})
-		.catch(fallback);
+	async function loadScene() {
+		const context = sea.getContext("webgl2", { antialias: true, alpha: false });
+		if (!context) return;
+		const { mount } = await import("./renderer");
+		if (!active || context.isContextLost()) return;
+		scene = mount(sea, context);
+		request();
+	}
+	loadScene().catch(fallback);
 	return function cleanup() {
 		active = false;
 		cancelAnimationFrame(frame);
+		heroObserver.disconnect();
 		observer.disconnect();
 		window.removeEventListener("scroll", request);
 		document.removeEventListener("visibilitychange", request);

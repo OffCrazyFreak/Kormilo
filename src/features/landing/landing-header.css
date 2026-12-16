@@ -90,3 +90,7 @@ header[data-riva] {
 		}
 	}
 }
+
+main:has(.riva:not([data-departed])) ~ [data-slot="install-banner"] {
+	display: none;
+}

@@ -80,7 +80,7 @@ What it detects, read from literal class strings in `.tsx` files under `src/` (n
 
 Limits: it cannot see classes that come from props, `cva` variants or computed names, and it cannot see that `VisualFrame` drops its own border inside a `FlatSurface`, because that is decided at render time. Variant classes (`sm:`, `dark:`, `hover:`) are ignored. A class inside a `cn()` branch counts as always on. Two components with the same name in different files are treated as one. Inset media frames, quiz options and dark device or scene screens that the rule allows are not detected as such.
 
-A legitimate finding goes into the `ALLOWED` list at the top of the script: one file per entry (not one line), with a one-line reason. The script warns when an entry no longer has a finding, so a stale entry is removed. Today the list holds the landing page's install card in its glass panel (`pwa-section.tsx`, an owner decision of 2026-12-13).
+A legitimate finding goes into the `ALLOWED` list at the top of the script: one file per entry (not one line), with a one-line reason. The script warns when an entry no longer has a finding, so a stale entry is removed. The list is currently empty.
 
 ## Tests
 

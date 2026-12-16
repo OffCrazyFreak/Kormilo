@@ -80,8 +80,12 @@ function release(scene: T.Scene) {
 	});
 }
 
-export function mount(sea: HTMLCanvasElement) {
-	const renderer = new T.WebGLRenderer({ canvas: sea, antialias: true });
+export function mount(sea: HTMLCanvasElement, context: WebGL2RenderingContext) {
+	const renderer = new T.WebGLRenderer({
+		canvas: sea,
+		context,
+		antialias: true,
+	});
 	const scene = new T.Scene(),
 		layer = new T.Scene();
 	const camera = new T.PerspectiveCamera(39, 1, 0.04, 320);
