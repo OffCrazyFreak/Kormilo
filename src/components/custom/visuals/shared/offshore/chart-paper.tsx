@@ -129,6 +129,7 @@ export default function ChartPaper({
 				))}
 			</g>
 			<path
+				pointerEvents="none"
 				d="M81 202l-4 -14 19 -11 M117 207l-4 -19 M132 198l-7 -12"
 				stroke="#302e28"
 				strokeWidth={coverage && coverage <= 500 ? 1 : 3}
