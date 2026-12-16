@@ -4,7 +4,7 @@ Learners look up a term or a lesson in the search box, or read the glossary page
 
 ## Glossary content
 
-- The terms are in `src/content/voditelj-brodice/glossary/`, one file per area, and in `translations/<locale>/glossary/`. The type is `IGlossaryTerm` (`src/content/types.ts`). A new term needs the same `id` in every language; `pnpm check` fails when one is missing or when the Croatian text changed after the translation (then translate again and run `node scripts/check-content-i18n.mjs --update-hashes`).
+- The terms are in `src/content/voditelj-brodice/glossary/`, one file per area, and in `translations/<locale>/glossary/`. The type is `IGlossaryTerm` (`src/content/types.ts`). A new term needs the same `id` in every language; `pnpm check` fails when one is missing or when the Croatian text changed after the translation (then translate again and run `node scripts/checks/check-content-i18n.mjs --update-hashes`).
 - `id` is the anchor in the address (`/ucenje/pojmovnik#bura`), so keep it once it is published.
 - `aka` holds other names and irregular forms people type, such as "čunj" for "stožac" and "prsluci" for "prsluk". Each language has its own list, so the check does not compare it. It is searched and not shown.
 - A definition must agree with the lesson it links to, and it stands on its own for someone who reads only that entry. Write it in our own words; dictionaries and encyclopedias are not free to copy.
