@@ -56,7 +56,7 @@ export default function BilgeVentilation({
 			/>
 
 			<StatusBox className="min-h-24" aria-live="polite">
-				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-ocean uppercase">
+				<p className="font-mono text-[0.72rem] tracking-[0.14em] text-[#ffbd76] uppercase">
 					{t("progress", progress)}
 				</p>
 				<p className="mt-1 text-[0.92rem] leading-relaxed">{stepText}</p>
@@ -64,6 +64,7 @@ export default function BilgeVentilation({
 
 			<div className="flex items-start gap-2">
 				<OptionButtons
+					tone="night"
 					className="flex-1"
 					label={t("pickerLabel")}
 					options={BILGE_STEPS.map(({ id }, position) => ({

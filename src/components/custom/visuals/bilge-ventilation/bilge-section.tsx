@@ -55,7 +55,8 @@ export default function BilgeSection({
 			}}
 			frame={{ lit: blowerOn }}
 			label={label}
-			animate={blowerOn}
+			moving={blowerOn && !reduce}
+			disabled={drawingOnly}
 		>
 			<svg
 				viewBox="0 0 360 230"
@@ -64,6 +65,10 @@ export default function BilgeSection({
 				aria-label={label}
 			>
 				<defs>
+					<linearGradient id={`${ids}sky`} x2="0" y2="100%">
+						<stop stopColor="#066799" />
+						<stop offset="1" stopColor="#ffd190" />
+					</linearGradient>
 					<clipPath id={frameId}>
 						<rect width="360" height="230" rx="16" />
 					</clipPath>
@@ -85,8 +90,8 @@ export default function BilgeSection({
 				</defs>
 
 				<g clipPath={`url(#${frameId})`}>
-					<rect width="360" height="230" fill={PALETTE.light} />
-					<rect y="150" width="360" height="80" fill={PALETTE.sea} />
+					<rect width="360" height="230" fill={`url(#${ids}sky)`} />
+					<rect y="150" width="360" height="80" fill="#14657e" />
 					<path
 						d="M0 150 H31 M329 150 H360"
 						stroke={PALETTE.seaDeep}
@@ -95,9 +100,16 @@ export default function BilgeSection({
 				</g>
 
 				<path
+					d="M21 57 H110V38H248V57H339 M124 52H229 M37 59V69M318 59V69"
+					stroke="#e8e7d7"
+					strokeWidth="6"
+					fill="none"
+				/>
+				<path d="M32 58H327" stroke="#6e422b" strokeWidth="2" />
+				<path
 					d={HULL}
-					fill={PALETTE.foam}
-					stroke={PALETTE.navy}
+					fill="#22465b"
+					stroke="#acd5dc"
 					strokeWidth="3"
 					strokeLinejoin="round"
 				/>
@@ -121,14 +133,7 @@ export default function BilgeSection({
 				<g aria-hidden>
 					<rect x="120" y="170" width="118" height="6" fill={PALETTE.navy} />
 					<rect x="130" y="160" width="100" height="10" fill={PALETTE.navy} />
-					<rect
-						x="126"
-						y="94"
-						width="108"
-						height="66"
-						rx="6"
-						fill={PALETTE.ocean}
-					/>
+					<rect x="126" y="94" width="108" height="66" rx="6" fill="#057778" />
 					<rect
 						x="134"
 						y="84"
@@ -145,6 +150,24 @@ export default function BilgeSection({
 						stroke="white"
 						strokeWidth="2"
 					/>
+					{[141, 164, 187, 210].map((x) => (
+						<g key={x}>
+							<rect x={x} y="86" width="17" height="8" fill="#9ab4c2" />
+							<path
+								d={`M${x + 8} 93q-6 10 5 17v6`}
+								stroke="#ffc658"
+								strokeWidth="2.5"
+								fill="none"
+							/>
+							<circle
+								cx={x + 8}
+								cy="148"
+								r="4"
+								fill="#12273c"
+								stroke="#b8d3dd"
+							/>
+						</g>
+					))}
 					{!drawingOnly && (
 						<text
 							x="180"
@@ -163,7 +186,10 @@ export default function BilgeSection({
 					<motion.g
 						initial={false}
 						animate={{ opacity: vapour ? 1 : 0 }}
-						transition={{ duration: reduce ? 0 : 3.5, ease: "easeOut" }}
+						transition={{
+							duration: reduce || vapour ? 0 : 3.5,
+							ease: "easeOut",
+						}}
 					>
 						<path
 							d="M30 148 q16 -8 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V204 H30 z"
@@ -197,22 +223,25 @@ export default function BilgeSection({
 						<BilgeBlower running={blowerOn} arrowId={arrowId} />
 						<g
 							aria-hidden
-							fontSize="11"
-							fill={PALETTE.navy}
+							fontSize="12"
+							stroke="#102737"
+							strokeWidth="3"
+							paintOrder="stroke"
+							fill="#f3fcff"
 							fontFamily="var(--font-serif)"
 						>
 							{vapour && (
-								<text x="178" y="190" textAnchor="middle" fontWeight="600">
+								<text x="178" y="185" textAnchor="middle" fontWeight="600">
 									{t("vapour")}
 								</text>
 							)}
 							<text x="180" y="221" textAnchor="middle">
 								{t("bilge")}
 							</text>
-							<text x="247" y="138" textAnchor="middle" fontWeight="600">
+							<text x="245" y="118" textAnchor="middle" fontWeight="600">
 								{t("spark")}
 							</text>
-							<text x="296" y="83" textAnchor="middle" fontWeight="600">
+							<text x="300" y="83" textAnchor="middle" fontWeight="600">
 								{t("blower")}
 							</text>
 						</g>

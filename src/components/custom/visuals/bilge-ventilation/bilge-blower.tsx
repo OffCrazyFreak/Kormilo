@@ -28,11 +28,11 @@ export default function BilgeBlower({ running, arrowId }: IBilgeBlowerProps) {
 				width="40"
 				height="38"
 				rx="9"
-				fill={PALETTE.foam}
-				stroke={PALETTE.navy}
+				fill="#12293c"
+				stroke="#adced2"
 				strokeWidth="2.5"
 			/>
-			<g fill={running ? PALETTE.ocean : PALETTE.mute}>
+			<g fill={running ? PALETTE.sun : "#8098a6"}>
 				{[0, 120, 240].map((angle) => (
 					<ellipse
 						key={angle}

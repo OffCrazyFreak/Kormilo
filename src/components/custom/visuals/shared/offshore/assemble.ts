@@ -1,10 +1,12 @@
 import * as T from "three";
 import { fix, shore, streams, traditional } from "./coastal";
 import { compass, radio, sound } from "./instruments";
+import { adriatic } from "./lessons/basin";
 import { isOffshoreLesson } from "./lessons/offshore-lessons";
+import { plottingTools } from "./lessons/plotting-tools";
 import { ropes } from "./lessons/ropes";
 import { aid, fire } from "./lessons/safety";
-import { adriatic, seaState } from "./lessons/weather";
+import { seaState } from "./lessons/weather";
 import { batteries, cylinder, equipment } from "./mechanics";
 import { beacon, day, lookout, markScene } from "./navigation";
 import { coast, light, ocean } from "./ocean";
@@ -60,11 +62,17 @@ const atSea: Partial<Record<IWorld["model"]["id"], (world: IWorld) => IView>> =
 export function assemble(w: IWorld): IView {
 	const {
 		scene,
-		model: { id, weight = 0 },
+		model: { id },
 	} = w;
 	const night =
 		id === "ship-lights-viewer" || id === "light-characteristic-reader";
 	if (isOffshoreLesson(id)) ambience(scene, night);
+	if (id === "chart-triangles") {
+		light(scene);
+		scene.fog = null;
+		scene.background = null;
+		return plottingTools(w);
+	}
 	const indoor =
 		id === "fire-wind" && w.model.kind === "jet" ? fire(w) : studio[id]?.(w);
 	if (indoor) {
@@ -75,11 +83,7 @@ export function assemble(w: IWorld): IView {
 	}
 
 	const wave = id === "wave-heading",
-		amp = wave
-			? 0.52
-			: id === "beaufort-scale"
-				? 0.018 + weight * 0.073
-				: 0.031;
+		amp = wave ? 0.52 : 0.031;
 	const { u } = ocean(scene, night, amp);
 	w.ocean = u;
 	coast(scene, night);
@@ -93,7 +97,9 @@ export function assemble(w: IWorld): IView {
 			if (frame.daylight !== undefined)
 				scene.environmentIntensity = 0.1 + 0.43 * frame.daylight;
 			u.wake.value = wave ? 1 : 0;
-			if (wave) u.amp.value = (frame.waveHeight ?? 1.15) / 2;
+			if (id === "beaufort-scale") u.force.value = frame.value ?? 0;
+			if (wave || id === "beaufort-scale")
+				u.amp.value = (frame.waveHeight ?? 1.15) / 2;
 			u.yaw.value = (frame.value ?? 0) * D;
 			view.draw?.(frame, t);
 		},

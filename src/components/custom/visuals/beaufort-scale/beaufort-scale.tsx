@@ -44,14 +44,14 @@ export default function BeaufortScale({
 	if (hideAnswer) {
 		return (
 			<div className="space-y-4">
-				<SeaState force={force} label={t("seaLabel", { force })} />
+				<SeaState frozen force={force} label={t("seaLabel", { force })} />
 				<p className="font-serif text-2xl">{t("forceValue", { force })}</p>
 			</div>
 		);
 	}
 
 	return (
-		<div className="grid gap-4 md:grid-cols-2 md:items-center">
+		<div className="space-y-4">
 			<SeaState
 				force={force}
 				label={t("seaDescription", {
@@ -91,7 +91,7 @@ export default function BeaufortScale({
 					{t(`levels.${level}.sea`)}
 				</p>
 				<p
-					className="rounded-xl bg-[#ffe89a]/60 p-3 text-[0.9rem] leading-relaxed dark:bg-amber-400/15 dark:text-amber-200"
+					className="rounded-xl bg-amber-400/15 text-amber-200 p-3 text-[0.9rem] leading-relaxed dark:bg-amber-400/15 dark:text-amber-200"
 					aria-live="polite"
 				>
 					<span className="font-semibold">{t("adviceHeading")}</span>

@@ -502,6 +502,8 @@ body:has([data-slot="sheet-content"][data-state="open"])
 }
 
 .offshore-lesson {
+  --ocean: #83dcea;
+  --sky: #90e7ff;
   --ink: #edf8ff;
   --paper: #103848;
   --brand: #076f7d;
@@ -524,4 +526,8 @@ body:has([data-slot="sheet-content"][data-state="open"])
   color: #ffcd91;
   background: #051d28;
   border-color: #315564;
+}
+
+.offshore-lesson .plotting-sheet:has(+ div canvas[data-engine]) .set-square {
+  opacity: 0;
 }

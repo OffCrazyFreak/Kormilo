@@ -29,7 +29,7 @@ export default function ControlsTour() {
 	const squelchTooHigh = control === "squelch" && radio.squelch >= 9;
 
 	return (
-		<div className="grid gap-4 md:grid-cols-2 md:items-start">
+		<div className="space-y-3">
 			<RadioFace
 				state={radio}
 				highlight={control}
@@ -49,7 +49,7 @@ export default function ControlsTour() {
 					{t(`controls.${control}.what`)}
 				</p>
 				{squelchTooHigh && (
-					<p className="text-[0.9rem] font-semibold text-[#b02a22] dark:text-red-300">
+					<p className="text-[0.9rem] font-semibold text-red-300">
 						{t("tour.squelchWarning")}
 					</p>
 				)}

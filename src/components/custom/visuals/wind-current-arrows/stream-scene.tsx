@@ -1,6 +1,5 @@
 import Stage from "@/components/custom/visuals/shared/offshore/stage";
-
-import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
+import DeckPlan from "@/components/custom/visuals/shared/sea/deck-plan";
 import {
 	PALETTE,
 	SIGNAL,
@@ -14,6 +13,7 @@ import {
 	movingAngle,
 	type StreamKind,
 } from "@/components/custom/visuals/wind-current-arrows/wind-current-logic";
+import SurveyWater from "../shared/sea/survey-water";
 
 const CENTER = 120;
 
@@ -58,7 +58,17 @@ export default function StreamScene({
 				role="img"
 				aria-label={label}
 			>
-				<rect width="240" height="240" fill={PALETTE.sea} />
+				<SurveyWater width={240} height={240} />
+				<circle cx={120} cy={120} r={93} fill="none" stroke="#1b6179" />
+				<circle
+					cx={120}
+					cy={120}
+					r={89}
+					fill="none"
+					stroke="#296876"
+					strokeDasharray="1 6"
+					strokeWidth={4}
+				/>
 				<g stroke={PALETTE.seaDeep} strokeWidth="1" strokeDasharray="3 5">
 					<line x1={CENTER} x2={CENTER} y1="28" y2="212" />
 					<line x1="28" x2="212" y1={CENTER} y2={CENTER} />
@@ -106,7 +116,7 @@ export default function StreamScene({
 					</g>
 				)}
 
-				<BoatIcon x={CENTER} y={CENTER} heading={BOAT_HEADING} scale={2} />
+				<DeckPlan x={CENTER} y={CENTER} heading={BOAT_HEADING} scale={2} />
 			</svg>
 		</Stage>
 	);

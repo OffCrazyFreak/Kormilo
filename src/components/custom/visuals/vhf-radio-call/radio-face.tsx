@@ -4,6 +4,7 @@ import type { ControlId } from "@/components/custom/visuals/vhf-radio-call/radio
 import RadioKey from "@/components/custom/visuals/vhf-radio-call/radio-key";
 import SquelchSlider from "@/components/custom/visuals/vhf-radio-call/squelch-slider";
 import { cn } from "@/lib/utils";
+import RadioStage from "./radio-stage";
 
 export interface IRadioState {
 	on: boolean;
@@ -53,51 +54,37 @@ export default function RadioFace({
 
 	return (
 		<div className="rounded-[1rem] bg-[#1d2433] p-3 text-[#eaf3ff] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-			<div
-				className={cn(
-					"flex items-end justify-between rounded-xl px-3 py-2 font-mono text-[#04142e]",
-					state.on
-						? state.dim
-							? "bg-[#b9a25a]"
-							: "bg-[#ffe89a]"
-						: "bg-[#3a4253]",
-				)}
-			>
-				{state.on ? (
-					<>
-						<div className="text-[0.7rem] leading-tight">
-							<p>{state.power === "25 W" ? "HI 25W" : "LO 1W"}</p>
-							<p>{state.dualWatch ? "DW 16" : " "}</p>
-						</div>
-						<p
-							className="text-5xl leading-none font-bold tabular-nums"
-							aria-live="polite"
-						>
-							<span className="sr-only">{t("channelPrefix")}</span>
-							{String(state.channel).padStart(2, "0")}
-						</p>
-						<p
-							className={cn(
-								"rounded px-1 text-[0.75rem] font-bold",
-								state.transmitting ? "bg-[#e0322b] text-white" : "opacity-30",
-							)}
-						>
-							{t("transmitIndicator")}
-						</p>
-					</>
-				) : (
-					<p className="w-full py-3 text-center text-[0.8rem] text-[#eaf3ff]/60">
-						{t("off")}
-					</p>
-				)}
-			</div>
-
+			<RadioStage
+				id="vhf-radio-call"
+				radio={{
+					text: state.on ? String(state.channel).padStart(2, "0") : t("off"),
+					indicator: state.on
+						? [state.power, state.dualWatch ? "DW 16" : ""].join(" ")
+						: "",
+					tx: state.on && state.transmitting,
+					dim: state.dim,
+					on: state.on,
+					squelch: state.squelch,
+				}}
+			/>
+			<p className="sr-only" aria-live="polite">
+				{state.on
+					? [
+							t("channelPrefix"),
+							state.channel,
+							state.power,
+							state.transmitting ? t("transmitIndicator") : "",
+						].join(" ")
+					: t("off")}
+			</p>
 			<div className="mt-3 grid grid-cols-4 gap-2">
 				<RadioKey
 					label={t("volumeKey")}
 					active={highlight === "volume"}
 					pressed={state.on}
-					onClick={() => set({ on: !state.on, channel: 16 }, "volume")}
+					onClick={() =>
+						set({ on: !state.on, channel: 16, transmitting: false }, "volume")
+					}
 				>
 					{state.on ? "ON" : "OFF"}
 				</RadioKey>
@@ -174,13 +161,17 @@ export default function RadioFace({
 				/>
 				<button
 					type="button"
-					onPointerDown={() => set({ transmitting: true }, "ptt")}
+					onPointerDown={() => set({ transmitting: state.on }, "ptt")}
 					onPointerUp={() => onChange({ ...state, transmitting: false })}
+					onPointerCancel={() => onChange({ ...state, transmitting: false })}
+					onBlur={() =>
+						state.transmitting && onChange({ ...state, transmitting: false })
+					}
 					onPointerLeave={() =>
 						state.transmitting && onChange({ ...state, transmitting: false })
 					}
 					onKeyDown={(event) =>
-						event.key === " " && set({ transmitting: true }, "ptt")
+						event.key === " " && set({ transmitting: state.on }, "ptt")
 					}
 					onKeyUp={() => onChange({ ...state, transmitting: false })}
 					aria-label={t("talkKey")}

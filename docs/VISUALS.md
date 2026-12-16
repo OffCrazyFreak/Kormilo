@@ -6,7 +6,7 @@ The Vizualizacije tab on `/pitanja` lists the interactive lesson blocks by cours
 
 The same 43 lesson components run in the course, the question bank and the gallery. The four chart exercises use flat SVG artwork so that a camera cannot change a measured angle or distance. Their coastlines, depth bands and landmarks are original teaching examples. Never use these charts for navigation.
 
-The other 39 components can render a scene with Three.js, a JavaScript library for building and drawing 3D models. It uses WebGL 2, the browser interface for drawing with the graphics processor. If the browser cannot provide it, the lesson still works with a diagram or text.
+Forty components, including the plotting triangles on their flat chart, can render a scene with Three.js, a JavaScript library for building and drawing 3D models. It uses WebGL 2, the browser interface for drawing with the graphics processor. If the browser cannot provide it, the lesson still works with a diagram or text.
 
 | Part | What the app does automatically | What you set up |
 | --- | --- | --- |
@@ -22,7 +22,15 @@ The [Sunwake development notes](https://developers.openai.com/showcase/sunwake) 
 
 ## Offshore lessons
 
-Ten visual components use one set of lesson controls. The registry in `shared/offshore/lessons/offshore-lessons.ts` selects wave heading, vessel lights, engine cycles, speed over ground, bearing fixes, lighthouse characteristics, IALA marks, anchoring, knots and boat dimensions. The question bank, gallery and course all render them through `VisualFrame`. The app needs no extra service, environmental setting or stored preference for this.
+Thirty visual components use one set of lesson controls. The first ten in `shared/offshore/lessons/offshore-lessons.ts` cover wave heading, vessel lights, engine cycles, speed over ground, bearing fixes, lighthouse characteristics, IALA marks, anchoring, knots and boat dimensions. The question bank, gallery and course all render them through `VisualFrame`. The app needs no extra service, environmental setting or stored preference for this.
+
+The next twenty follow the order of the gallery after skipping those ten. They cover cardinal marks, day shapes, sound signals, collisions, compass courses, radio calls, spelling, Adriatic winds, Beaufort force, navigation areas, plotting triangles, wind and current directions, propeller walk, person overboard, bilge ventilation, cooling, Adriatic circulation, harbour entry, first aid and distress scenarios.
+
+When resuming work, including after a conversation summary, first revisit the linked research and the approved Offshore v3 reference. Compare the actual app against the first ten at the same camera angle, lighting and control settings. Check model details, readable instruments and the effect of each control. Test each new scene with and without WebGL at 375 and 1440 pixels. Keep these instructions in this document.
+
+- The plotting exercise keeps the paper in SVG and overlays two [extruded](https://threejs.org/docs/pages/ExtrudeGeometry.html) set squares with an [orthographic camera](https://threejs.org/docs/pages/OrthographicCamera.html). The same coordinates drive the SVG fallback and pointer targets. Check the slide and reciprocal bearing in both views.
+- Wind and circulation use the same illustrative Adriatic shoreline. The navigation area bands use a square root scale to keep the nearshore distances visible. Beaufort force controls the appearance of the sea and sky. The simulated amplitude is illustrative.
+- The VHF display follows the selected channel, letter or scenario. Check radio actions, including transmission and feedback, without changing the learner's answer when graphics support is lost.
 
 The owner chose “Interaktivni 2D za svih deset, uz više posla za izradu i provjeru”. The scene starts in 3D without a mode switch. If WebGL 2 cannot start or its context is lost, `Stage` replaces only the scene with its interactive SVG or canvas view. Keep the lesson state above `Stage` so the same sliders, buttons and playback positions drive either view. Tests that count canvases alone will misidentify the 2D knot and wave drawings. Look for `canvas[data-engine]` to identify a Three.js scene.
 

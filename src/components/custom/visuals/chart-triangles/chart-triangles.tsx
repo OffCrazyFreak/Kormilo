@@ -46,9 +46,15 @@ export default function ChartTriangles({
 	const from = reverse ? "B" : "A";
 	const to = reverse ? "A" : "B";
 
-	useSlideAnimation(step === 3 && !hideAnswer, setOffset);
+	const [manual, setManual] = useState(false);
+	useSlideAnimation(step === 3 && !hideAnswer && !manual, setOffset);
+	function slide(value: number) {
+		setManual(true);
+		setOffset(value);
+	}
 
 	function goTo(next: number) {
+		setManual(false);
 		setStep(next);
 		setOffset(next === 4 ? SLIDE : 0);
 	}
@@ -61,7 +67,7 @@ export default function ChartTriangles({
 				endLabel={to}
 				step={0}
 				offset={0}
-				onOffsetChange={setOffset}
+				onOffsetChange={slide}
 				label={t("figure.hiddenLabel", { from, to })}
 			/>
 		);
@@ -75,7 +81,7 @@ export default function ChartTriangles({
 				endLabel={to}
 				step={step}
 				offset={offset}
-				onOffsetChange={setOffset}
+				onOffsetChange={slide}
 				label={t("figure.label", {
 					from,
 					to,
@@ -88,7 +94,7 @@ export default function ChartTriangles({
 				step={step}
 				onStepChange={goTo}
 				offset={offset}
-				onOffsetChange={setOffset}
+				onOffsetChange={slide}
 			/>
 		</div>
 	);

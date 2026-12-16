@@ -2,6 +2,7 @@ import { useTranslations } from "use-intl";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
 interface IPropInsetProps {
+	playing: boolean;
 	clockwise: boolean;
 	arrowId: string;
 	showLabels: boolean;
@@ -11,6 +12,7 @@ const BLADE_ANGLES = [0, 120, 240];
 
 /** The propeller seen from astern, port on the left like in the top view, with its turning arrow. */
 export default function PropInset({
+	playing,
 	clockwise,
 	arrowId,
 	showLabels,
@@ -42,26 +44,25 @@ export default function PropInset({
 			<circle r={36} fill={PALETTE.seaDeep} opacity={0.45} />
 
 			<g
-				className="origin-center motion-safe:animate-spin [transform-box:fill-box]"
+				className="origin-center animate-spin [transform-box:fill-box]"
 				style={{
+					animationPlayState: playing ? "running" : "paused",
 					animationDuration: "1.6s",
 					animationDirection: clockwise ? "normal" : "reverse",
 				}}
 			>
 				<circle r={30} fill="transparent" />
 				{BLADE_ANGLES.map((angle) => (
-					<ellipse
+					<path
 						key={angle}
-						cy={-15}
-						rx={7}
-						ry={15}
+						d="M-3 -1 Q-18 -26 0 -30 C16 -30 11 -9 3 -2Z"
 						fill={PALETTE.sun}
 						stroke={PALETTE.navy}
 						strokeWidth={1.2}
 						transform={`rotate(${angle})`}
 					/>
 				))}
-				<circle r={5} fill={PALETTE.navy} />
+				<circle r={5} fill="#b87627" stroke="#ffe0a6" strokeWidth="2" />
 			</g>
 
 			<path

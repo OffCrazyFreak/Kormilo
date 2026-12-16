@@ -36,6 +36,7 @@ export default function Stage({
 }: IStageProps) {
 	const [reset, setReset] = useState(0);
 	const offshore = isOffshoreLesson(model.id);
+
 	const { diagram, setDiagram, running, setRunning, host, fallback } = useStage(
 		{
 			model,
@@ -68,6 +69,8 @@ export default function Stage({
 			) : (
 				<SceneSurface
 					host={host}
+					id={model.id}
+					diagram={children}
 					label={label ?? title(model.id)}
 					offshore={offshore}
 					caption={caption}

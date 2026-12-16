@@ -1,4 +1,5 @@
 import * as T from "three";
+import { ferry, portDetails } from "../../harbour-entry/port-model";
 import { LINE_COLORS } from "../../mooring-lines/mooring-data";
 import { cruiser } from "./cruiser";
 import { workboat } from "./fleet";
@@ -12,7 +13,6 @@ import {
 	D,
 	flat,
 	gold,
-	green,
 	group,
 	ink,
 	mesh,
@@ -62,7 +62,112 @@ export function dock(scene: T.Scene, x: number, z: number, length: number) {
 			ring(scene, ink, dx, 0.26, z + side * 0.62, 0.235, 0.09).rotation.x = 0;
 		}
 }
-export function encounter(world: IWorld): IView {
+function channelBanks(scene: T.Scene) {
+	for (const side of [-1, 1]) {
+		for (let i = 0; i < 16; i++) {
+			const z = -10 + i * 1.3;
+			box(scene, 0xdac297, side * 6, 0.01, z, 4.6, 0.5, 1.31);
+			ball(
+				scene,
+				0xc3b89e,
+				side * (3.74 + rnd(i) * 0.45),
+				0.02,
+				z,
+				0.55,
+				0.72,
+				1.46,
+			);
+			ball(
+				scene,
+				0x538251,
+				side * (4.4 + rnd(i) * 0.55),
+				0.32,
+				z,
+				0.55,
+				0.92,
+				1.32,
+			);
+			rod(
+				scene,
+				flat(white),
+				[side * 1.41, 0.11, z],
+				[side * 1.41, 0.11, z + 0.6],
+				0.034,
+			);
+		}
+	}
+}
+function approachMarkers(scene: T.Scene, harbour: boolean, passing: boolean) {
+	if (harbour) {
+		for (const side of [-1, 1]) {
+			dock(scene, side * 4.25, -2.42, 5.25);
+			box(scene, 0x9a9672, side * 6.37, -0.1, -6, 5.1, 0.8, 6.1);
+			portDetails(scene, side);
+		}
+		tube(
+			scene,
+			flat(white),
+			arr(49, (i) => [
+				5.28 * cos((i * PI) / 48),
+				0.09,
+				5.28 * sin((i * PI) / 48) - 2.42,
+			]),
+			0.024,
+		);
+	}
+	if (passing) {
+		const sector = mesh(
+			scene,
+			new T.CircleGeometry(7.5, 64, (-90 - 67.5) * D, 135 * D),
+			flat(0xff9842, 0.42),
+			0,
+			0.074,
+			0,
+		);
+		sector.rotation.x = -PI / 2;
+	}
+}
+function survivor(
+	world: IWorld,
+	person: T.Group,
+	a: T.Object3D,
+	cx: number,
+	cz: number,
+	scale: number,
+) {
+	const { scene } = world;
+
+	person.scale.setScalar(1.15);
+	for (const side of [-1, 1]) {
+		const x = side * 0.51,
+			y = side === 1 ? 0.79 : 0.12;
+		rod(
+			person,
+			signalOrange,
+			[side * 0.19, 0.22, 0],
+			[side * 0.39, 0.27, 0.12],
+			0.095,
+		);
+		rod(person, 0xdd9759, [side * 0.39, 0.27, 0.12], [x, y, 0.04], 0.071);
+		ball(person, 0xdd9759, x, y, 0.04, 0.087);
+	}
+	ball(person, 0x44291d, 0, 0.49, -0.035, 0.199, 0.65, 1);
+	for (const x of [-0.18, 0.18])
+		box(person, white, x, 0.275, 0.055, 0.092, 0.04, 0.19);
+	for (const x of [-0.4, 0, 0.4])
+		arrow(
+			scene,
+			flat(0x9af9ff),
+			[x - 4.9, 0.13, -4.6],
+			[x - 4.9, 0.13, -2.36],
+			0.072,
+		);
+	ring(person, flat(white), 0, 0.07, 0, 0.56, 0.016);
+	ball(person, 0xdd9759, 0, 0.37, 0, 0.21);
+	ball(person, signalOrange, 0, 0.12, 0, 0.4, 0.46, 0.66);
+	rescueMarkers(world, person, a, cx, cz, scale);
+}
+function vesselPair(world: IWorld) {
 	const {
 		scene,
 		model: { id, kind, variant },
@@ -70,63 +175,71 @@ export function encounter(world: IWorld): IView {
 	const harbour = id === "harbour-entry",
 		mob = id === "man-overboard",
 		passing = id === "overtaking-zone";
+	const channel = kind === "channel",
+		bearing = kind === "bearing";
+	const size = mob ? 0.33 : bearing ? 0.18 : passing ? 0.49 : 0.38;
+	const a = boat(world, kind, size),
+		b = mob
+			? null
+			: variant === "large" && (harbour || channel)
+				? ferry(scene)
+				: boat(world, variant, passing ? 0.74 : size);
+
+	return { a, b, harbour, mob, passing, bearing, channel };
+}
+function harbourRing(world: IWorld, a: T.Object3D, b: T.Object3D) {
+	if (world.model.id !== "harbour-entry") return null;
+	return ring(
+		world.model.tracks?.[0]?.giveWay ? a : b,
+		flat(gold),
+		0,
+		0.24,
+		0,
+		3.8,
+		0.14,
+	);
+}
+export function encounter(world: IWorld): IView {
+	const {
+		scene,
+		model: { id, kind },
+	} = world;
 	if (kind === "inspection") return inspection(world);
 	const { cx, cz, distance, pitch } = framing(id);
-	const a = boat(world, kind, 0.49),
-		b = mob ? null : boat(world, variant, variant === "large" ? 0.74 : 0.49);
-	const scale = 0.044;
-	function approachMarkers() {
-		if (harbour) {
-			for (const side of [-1, 1]) {
-				dock(scene, side * 4.25, -2.42, 5.25);
-				box(scene, 0x9a9672, side * 6.37, -0.1, -6, 5.1, 0.8, 6.1);
-				cyl(scene, white, side * 1.9, 1, -2.43, 0.17, 1.1);
-				cyl(scene, side < 0 ? red : green, side * 1.9, 1.62, -2.43, 0.22, 0.35);
-			}
-			tube(
-				scene,
-				flat(white),
-				arr(49, (i) => [
-					5.28 * cos((i * PI) / 48),
-					0.09,
-					5.28 * sin((i * PI) / 48) - 2.42,
-				]),
-				0.024,
-			);
-		}
-		if (passing) {
-			const sector = mesh(
-				scene,
-				new T.CircleGeometry(7.5, 64, (-90 - 67.5) * D, 135 * D),
-				flat(0xff9842, 0.42),
-				0,
-				0.074,
-				0,
-			);
-			sector.rotation.x = -PI / 2;
-		}
-	}
-	approachMarkers();
+	const { a, b, harbour, mob, passing, bearing, channel } = vesselPair(world);
+	const scale = mob ? 0.061 : 0.044;
+	if (channel) channelBanks(scene);
+	approachMarkers(scene, harbour, passing);
 	const person = group(scene);
-	if (mob) {
-		person.scale.setScalar(1.48);
-		ring(person, flat(gold), 0, 0.1, 0, 0.68, 0.032);
-		ball(person, 0xdd9759, 0, 0.37, 0, 0.21);
-		ball(person, signalOrange, 0, 0.12, 0, 0.4, 0.46, 0.66);
-		rescueMarkers(world, person, a, cx, cz, scale);
-	}
+	if (mob) survivor(world, person, a, cx, cz, scale);
 	const trail = mob ? group(scene) : null;
-	if (b && !harbour) courseMarkers(world, [a, b], scale, cx, cz);
+	if (b && !bearing) courseMarkers(world, [a, b], scale, cx, cz);
+	const sight = bearing
+		? box(scene, flat(gold), 0, 0.22, 0, 0.062, 0.07, 1)
+		: null;
+	const role = harbourRing(world, a, b ?? a);
 	return {
 		distance,
 		yaw: 0,
-		pitch,
-		draw({ boats, lines }) {
+		pitch: bearing ? 89.95 : pitch,
+		center: harbour ? [0, 0, 0.92] : undefined,
+		fixed: bearing,
+		draw({ boats, lines, value }) {
 			boats?.forEach((pose, i) => {
 				const target = i === 0 ? a : (b ?? person);
 				target.position.set((pose.x - cx) * scale, 0, (pose.y - cz) * scale);
 				target.rotation.y = -pose.heading * D;
 			});
+			if (role) role.visible = Boolean(value);
+			if (sight && b) {
+				sight.position.lerpVectors(a.position, b.position, 0.5);
+				sight.position.y = 0.23;
+				sight.scale.z = a.position.distanceTo(b.position);
+				sight.rotation.y = Math.atan2(
+					b.position.x - a.position.x,
+					b.position.z - a.position.z,
+				);
+			}
 			if (trail && !trail.children.length && lines && lines.length > 1)
 				tube(
 					trail,
@@ -153,9 +266,19 @@ function courseMarkers(
 	}
 	craft.forEach((vessel, i) => {
 		const track = model.tracks?.[i];
-		arrow(vessel, flat(white), [0, 0.21, -3.9], [0, 0.21, -5.17], 0.092);
+		const large = i === 1 && model.variant === "large";
+		if (!large || model.id === "overtaking-zone")
+			arrow(
+				vessel,
+				flat(i === 0 ? 0x5dffff : white),
+				[0, 0.21, -3.9],
+				[0, 0.21, -5.17],
+				0.092,
+			);
+		else arrow(vessel, flat(white), [0, 0.21, -2.85], [0, 0.21, -3.45], 0.048);
 		if (!track) return;
-		if (track.giveWay) ring(vessel, flat(0xff9827), 0, 0.22, 0, 3.8, 0.106);
+		if (track.giveWay && model.id !== "harbour-entry")
+			ring(vessel, flat(0xff9827), 0, 0.22, 0, 3.8, 0.106);
 		const points = track.points.map((p) =>
 			V((p.x - cx) * scale, 0.115, (p.y - cz) * scale),
 		);
@@ -453,11 +576,11 @@ function framing(id: string) {
 		case "overtaking-zone":
 			return { cx: 180, cz: 180, distance: 25, pitch: 62 };
 		case "man-overboard":
-			return { cx: 160, cz: 205, distance: 22, pitch: 55 };
+			return { cx: 160, cz: 205, distance: 17.5, pitch: 56 };
 		case "harbour-entry":
-			return { cx: 150, cz: 175, distance: 30, pitch: 66 };
+			return { cx: 150, cz: 175, distance: 25.8, pitch: 60 };
 		default:
-			return { cx: 150, cz: 150, distance: 23, pitch: 55 };
+			return { cx: 150, cz: 150, distance: 21.7, pitch: 55 };
 	}
 }
 function inspection(world: IWorld): IView {

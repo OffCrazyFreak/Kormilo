@@ -42,6 +42,7 @@ export default function CardinalQuadrant({
 	mark = "N",
 	hideAnswer = false,
 }: ICardinalQuadrantProps) {
+	const [daylight, setDaylight] = useState(82);
 	const [quadrant, setQuadrant] = useState<Quadrant>(mark);
 	const t = useTranslations("visuals.cardinal-quadrant");
 	const tMarks = useTranslations("visuals.shared-buoy.marks");
@@ -67,6 +68,7 @@ export default function CardinalQuadrant({
 			<p className="text-[0.92rem] leading-relaxed">{t("intro")}</p>
 
 			<OptionButtons
+				tone="night"
 				label={t("quadrantGroup")}
 				options={QUADRANTS.map((option) => ({
 					value: option,
@@ -80,7 +82,12 @@ export default function CardinalQuadrant({
 				<QuadrantChart selected={quadrant} onSelect={setQuadrant} />
 
 				<div className="space-y-4">
-					<MarkScene key={quadrant} mark={selected} />
+					<MarkScene
+						key={quadrant}
+						mark={selected}
+						daylight={daylight}
+						onDaylight={setDaylight}
+					/>
 
 					<StatusBox className="text-[0.9rem] leading-relaxed">
 						<p className="font-serif text-lg">

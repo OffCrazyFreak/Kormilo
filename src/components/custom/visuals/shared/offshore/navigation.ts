@@ -196,18 +196,29 @@ export function markScene({ scene: world, model, ocean }: IWorld): IView {
 }
 export function day(world: IWorld): IView {
 	const {
-		scene,
 		model: { shapes = [] },
 	} = world;
-	boat(world, undefined, 0.62);
-	cyl(scene, metal, 0, 2.44, 0, 0.028, 4.84);
-	box(scene, steel, 0, 4.78, 0, 1.64, 0.045, 0.045);
-	rod(scene, ink, [0.69, 4.78, 0], [0.69, 1.43, 0], 0.015);
-	const p = group(scene, 0.69, 0, 0);
+	const hull = boat(world, "large", 0.68);
+	const mast = group(hull, 0, 0, -1.62);
+	mast.scale.setScalar(1 / 0.68);
+	cyl(mast, metal, 0, 3.03, 0, 0.051, 5.02, 0.029);
+	box(mast, steel, 0, 5.44, 0, 2.25, 0.056, 0.075);
+	for (const d of [-1, 1]) {
+		rod(mast, steel, [0, 4.76, 0], [d * 0.96, 5.44, 0], 0.022);
+		rod(mast, metal, [0, 4.26, 0], [d * 0.62, 0.58, 0.67], 0.012);
+		cyl(mast, ink, d * 1.04, 5.44, 0, 0.071, 0.085);
+	}
+	cyl(mast, white, 0, 5.58, 0, 0.064, 0.13);
+	rod(mast, ink, [1.04, 5.44, 0], [1.04, 1.49, 0], 0.011);
+	rod(mast, ink, [1.04, 1.49, 0], [0.5, 0.71, 0], 0.011);
+	const p = group(mast, 1.04, 0, 0);
 	shapes.forEach((s, i) => {
-		shape(p, s, 4.03 - i * 0.9, "#080c10");
+		const y = 4.61 - i * 1.19;
+		const piece = group(p, 0, y, 0);
+		if (s === "hourglass" || s === "diamond") piece.scale.set(1, 0.74, 1);
+		shape(piece, s, 0, "#06080b");
 	});
-	return { distance: 8.81, yaw: 24, pitch: 6, center: [0, 2.38, 0] };
+	return { distance: 9.78, yaw: 25, pitch: 4, center: [0, 2.78, -0.44] };
 }
 const steel = 0x9aa8b3;
 export function lookout(world: IWorld): IView {

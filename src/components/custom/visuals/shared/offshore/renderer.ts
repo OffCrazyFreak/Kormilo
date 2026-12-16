@@ -2,6 +2,7 @@ import {
 	InstancedMesh,
 	Line,
 	Mesh,
+	OrthographicCamera,
 	PerspectiveCamera,
 	Scene,
 	Sprite,
@@ -20,11 +21,19 @@ export function mount(
 	failed: () => void,
 ) {
 	const canvas = document.createElement("canvas");
-	const gl = canvas.getContext("webgl2", { antialias: true, alpha: false });
+	const chart = model.id === "chart-triangles";
+	const gl = canvas.getContext("webgl2", { antialias: true, alpha: chart });
 	if (!gl) throw new Error("WebGL2");
-	const renderer = new WebGLRenderer({ canvas, context: gl, antialias: true });
+	const renderer = new WebGLRenderer({
+		canvas,
+		context: gl,
+		antialias: true,
+		alpha: chart,
+	});
 	const scene = new Scene();
-	const camera = new PerspectiveCamera(39, 1, 0.04, 320);
+	const camera = chart
+		? new OrthographicCamera(-170, 170, 170, -170, 0.1, 500)
+		: new PerspectiveCamera(39, 1, 0.04, 320);
 	let animation = 0,
 		elapsed = 0,
 		lastReset = 0,
@@ -63,12 +72,23 @@ export function mount(
 			"light-characteristic-reader",
 			"iala-buoy-explorer",
 			"knot-steps",
+			"compass-course-calculator",
+			"sound-signal-player",
+			"day-shapes",
+			"man-overboard",
+			"collision-situations",
+			"harbour-entry",
+			"beaufort-scale",
+			"adriatic-current",
+			"adriatic-winds",
+			"wind-current-arrows",
+			"chart-triangles",
 		].includes(model.id);
 		function resize() {
 			const w = node.clientWidth,
 				h = node.clientHeight;
 			if (!w || !h) return;
-			camera.aspect = w / h;
+			if (camera instanceof PerspectiveCamera) camera.aspect = w / h;
 			camera.updateProjectionMatrix();
 			renderer.setPixelRatio(
 				min(devicePixelRatio, 1.8, Math.sqrt(1900000 / (w * h))),
@@ -98,13 +118,23 @@ export function mount(
 			const a = D * (yaw + view.yaw),
 				b = D * max(-5, min(89.95, pitch + (view.elevation?.() ?? view.pitch)));
 			const d =
-				view.distance * zoom * max(1, (compact ? 1.21 : 1.49) / camera.aspect);
+				view.distance *
+				zoom *
+				max(
+					1,
+					(compact ? 1.21 : 1.49) /
+						(camera instanceof PerspectiveCamera ? camera.aspect : 1.5),
+				);
 			camera.position
 				.copy(center)
 				.addScaledVector(
 					new Vector3(sin(a) * cos(b), sin(b), cos(a) * cos(b)),
 					d,
 				);
+			if (chart) {
+				camera.position.set(0, 200, 0);
+				camera.up.set(0, 0, -1);
+			}
 			camera.lookAt(center);
 			renderer.render(scene, camera);
 		}

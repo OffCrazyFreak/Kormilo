@@ -14,7 +14,7 @@ export default function ScenarioCard({ scenarioId }: IScenarioCardProps) {
 
 	return (
 		<div className="flex items-center gap-3 rounded-xl bg-tint px-4 py-3">
-			<span className="grid size-10 shrink-0 place-items-center rounded-full bg-paper text-brand dark:text-ink">
+			<span className="grid size-10 shrink-0 place-items-center rounded-full bg-paper text-ocean">
 				<Icon className="size-5" aria-hidden />
 			</span>
 			<p className="font-serif text-[1.05rem] leading-snug">

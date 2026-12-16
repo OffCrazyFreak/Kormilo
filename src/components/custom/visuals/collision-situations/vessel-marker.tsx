@@ -1,24 +1,22 @@
-import { useTranslations } from "use-intl";
 import type { IVesselState } from "@/components/custom/visuals/collision-situations/collision-rules";
-import BoatIcon from "@/components/custom/visuals/shared/sea/boat-icon";
+import DeckPlan from "@/components/custom/visuals/shared/sea/deck-plan";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
 
 interface IVesselMarkerProps {
 	vessel: IVesselState;
-	label: string;
+
 	/** null hides the role tag, for question media. */
 	role: "give-way" | "stand-on" | null;
 	own: boolean;
 }
 
-/** Vessel seen from above with its role tag; a sail is drawn for sailing vessels. */
+/** Vessel seen from above with its course marker; a sail is drawn for sailing vessels. */
 export default function VesselMarker({
 	vessel,
-	label,
+
 	role,
 	own,
 }: IVesselMarkerProps) {
-	const t = useTranslations("visuals.collision-situations.roles");
 	const fill = own ? PALETTE.navy : PALETTE.ocean;
 
 	return (
@@ -34,53 +32,21 @@ export default function VesselMarker({
 					strokeDasharray="4 3"
 				/>
 			)}
-			<BoatIcon
+			<DeckPlan
 				x={vessel.x}
 				y={vessel.y}
 				heading={vessel.heading}
+				sail={vessel.kind === "sail"}
 				scale={1.25}
 				fill={fill}
 			/>
-			{vessel.kind === "sail" && (
-				<g
-					transform={`translate(${vessel.x} ${vessel.y}) rotate(${vessel.heading})`}
-				>
-					<path
-						d="M0 -8 Q9 2 0 10"
-						fill="#eaf3ff"
-						stroke={PALETTE.navy}
-						strokeWidth="1.2"
-					/>
-				</g>
-			)}
-			<g
-				transform={`translate(${Math.min(264, Math.max(36, vessel.x)) - vessel.x} ${vessel.y > 248 ? -73 : 0})`}
-				fontSize="10"
-				fontWeight="700"
-				textAnchor="middle"
-			>
-				<rect
-					x={vessel.x - 34}
-					y={vessel.y + 24}
-					width="68"
-					height={role ? 28 : 16}
-					rx="6"
-					fill="white"
-					opacity="0.9"
-				/>
-				<text x={vessel.x} y={vessel.y + 35} fill={PALETTE.navy}>
-					{label}
-				</text>
-				{role && (
-					<text
-						x={vessel.x}
-						y={vessel.y + 47}
-						fill={role === "give-way" ? "#b46a00" : "#0b7a43"}
-					>
-						{role === "give-way" ? t("giveWay") : t("standOn")}
-					</text>
-				)}
-			</g>
+			<path
+				transform={`translate(${vessel.x} ${vessel.y}) rotate(${vessel.heading})`}
+				d="M-4 -24L0 -31L4 -24Z"
+				fill={own ? "#54ffff" : "#fff7df"}
+				stroke="#123543"
+				strokeWidth="1"
+			/>
 		</g>
 	);
 }

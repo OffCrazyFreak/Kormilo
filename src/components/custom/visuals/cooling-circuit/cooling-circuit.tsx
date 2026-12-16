@@ -50,6 +50,7 @@ export default function CoolingCircuit({
 			{!hideAnswer && (
 				<div className="flex items-start justify-between gap-3">
 					<OptionButtons
+						tone="night"
 						label={t("modeLabel")}
 						options={COOLING_MODES.map((id) => ({
 							value: id,
@@ -59,6 +60,7 @@ export default function CoolingCircuit({
 						onChange={setSelected}
 					/>
 					<PlayToggle
+						tone="night"
 						playing={playing}
 						onToggle={() => setPlaying((value) => !value)}
 						playLabel={t("play")}

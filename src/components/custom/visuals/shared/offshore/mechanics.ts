@@ -1,5 +1,5 @@
 import * as T from "three";
-import { PALETTE, SIGNAL } from "../visual-palette";
+import { drive } from "./lessons/drive";
 import {
 	arr,
 	ball,
@@ -229,76 +229,21 @@ export function batteries({ scene, model: { kind } }: IWorld): IView {
 				],
 				0.078,
 			);
-	return { distance: 8.51, yaw: 16, pitch: 33, center: [0, 1, 0] };
+	return { distance: 8.51, yaw: 11, pitch: 33, center: [0, 1, 0] };
 }
-export function equipment({
-	scene,
-	model: { id, kind, variant },
-}: IWorld): IView {
-	if (id === "propeller-walk") return propeller();
-	function propeller(): IView {
-		rod(scene, steelTint, [0, 0, -4], [0, 0, 0.7], 0.26);
-		const p = group(scene);
-		ball(p, 0xb27832, 0, 0, 0.38, 0.55, 1, 1.51);
-		for (let i = 0; i < 3; i++) {
-			const blade = group(p);
-			blade.rotation.z = (TAU * i) / 3;
-			ball(blade, 0xe39c42, 0.34, 1.12, 0.284, 0.62, 1.66, 0.25).rotation.set(
-				0.46,
-				kind === "desnokretni" ? 0.6 : -0.6,
-				-0.36,
-			);
-		}
-		const rudder = group(scene, 0, 0, 1.62);
-		box(rudder, teal, 0, 0.26, 0.45, 0.145, 3.78, 1.1);
-		cyl(rudder, metal, 0, 1.32, 0, 0.112, 2.36);
-		rudder.rotation.y =
-			variant === "lijevo" ? -0.5 : variant === "desno" ? 0.5 : 0;
-		return {
-			distance: 9.6,
-			yaw: 36,
-			pitch: 18,
-			draw({ value = 1 }, t) {
-				p.rotation.z = value * t * 2.2;
-			},
-		};
-	}
+export function equipment(world: IWorld): IView {
+	const {
+		scene,
+		model: { id, kind, variant },
+	} = world;
+	if (id === "propeller-walk") return drive(world);
 	const bilge = id === "bilge-ventilation";
-	function engineBlock() {
-		if (bilge)
-			ball(
-				scene,
-				flat(variant === "safe" ? 0x36ee95 : 0xff3521),
-				1.08,
-				1.19,
-				0.88,
-				0.182,
-			);
-		box(scene, 0x34475c, 0, -0.96, 0, 6.6, 0.24, 3.22);
-		box(scene, teal, 0, 0.12, 0, 2.59, 1.88, 1.66);
-		for (let j = 0; j < 4; j++) {
-			const x = j * 0.613 - 0.92;
-			box(scene, 0x406474, x, 1.13, 0, 0.53, 0.43, 1.64);
-			cyl(scene, metal, x, 1.43, 0, 0.127, 0.21);
-			tube(
-				scene,
-				gold,
-				[
-					[x, 1.51, 0],
-					[x, 1.75, 0.71],
-					[x, 0.83, 1.04],
-				],
-				0.036,
-			);
-		}
-	}
-	engineBlock();
-	const fan = group(scene, 0, 0.063, 1.17);
-	cyl(fan, metal, 0, 0, 0, 0.187, 0.42).rotation.x = PI / 2;
-	for (let i = 0; i < 5; i++) {
-		const lever = group(fan);
-		lever.rotation.z = (TAU * i) / 5;
-		ball(lever, ink, 0, 0.44, 0, 0.12, 2.57, 0.64).rotation.z = 0.34;
+	const fan = machinery(scene, bilge);
+	if (bilge) {
+		const lamp = variant === "safe" ? 0x36ee95 : 0xff3521;
+		cyl(scene, ink, 1.14, 1.46, 0.65, 0.225, 0.13);
+		ball(scene, flat(lamp), 1.14, 1.61, 0.65, 0.17);
+		ring(scene, flat(lamp, 0.3), 1.14, 1.57, 0.65, 0.23, 0.041);
 	}
 	const paths =
 		kind === "indirect" ? heatExchanger(scene) : ducts(scene, bilge);
@@ -320,67 +265,156 @@ export function equipment({
 		arr(6, (i) => ({ path, i, o: ball(scene, flat(white), 0, 0, 0, 0.092) })),
 	);
 	return {
-		distance: 9.1,
-		yaw: 16,
+		distance: 8.6,
+		yaw: 11,
 		pitch: 17,
 		center: [0, 0.44, 0],
 		draw({ lit = true }, t) {
-			fan.rotation.z = t * 4;
+			fan.rotation.z = lit ? t * 4 : 0;
 			for (const { path, i, o } of beads) {
 				o.visible = lit;
 				o.position.copy(path.getPointAt((i / 6 + t * 0.36) % 1));
-				o.position.z += 0.218;
+				o.position.z += bilge ? 0.224 : 0.162;
 			}
 		},
 	};
 }
 
+function machinery(scene: T.Scene, bilge: boolean) {
+	const steel = mat(0xbdced6, { metalness: 0.65, roughness: 0.27 });
+	box(scene, 0x293f51, 0, -1.03, 0, 6.83, 0.24, 3.54);
+	for (let i = 0; i < 16; i++)
+		box(scene, 0x416578, -3.18 + i * 0.42, -0.9, 0, 0.39, 0.042, 3.38);
+	for (const side of [-1, 1]) {
+		const foot = side * 0.99;
+		box(scene, metal, foot, -0.78, 0, 0.37, 0.31, 1.83);
+		box(scene, ink, foot, -0.89, 0, 0.5, 0.1, 2.1);
+		for (const z of [-0.93, 0.93])
+			cyl(scene, gold, foot, -0.8, z, 0.074, 0.084, 0.074, 6);
+	}
+	box(scene, teal, 0, 0.16, 0, 2.59, 1.61, 1.66);
+	for (let j = 0; j < 4; j++) {
+		const x = j * 0.613 - 0.92;
+		box(scene, 0x38556a, x, 1.13, 0, 0.53, 0.43, 1.64);
+		for (const z of [-0.6, 0.6])
+			cyl(scene, steel, x, 1.38, z, 0.07, 0.07, 0.07, 6);
+		cyl(scene, metal, x, 1.43, 0, 0.127, 0.21);
+		tube(
+			scene,
+			gold,
+			[
+				[x, 1.51, 0],
+				[x, 1.75, 0.71],
+				[x, 0.83, 1.04],
+			],
+			0.036,
+		);
+	}
+	for (let i = 0; i < 6; i++)
+		box(scene, 0x294859, 0, -0.43 + i * 0.2, 0.865, 2.46, 0.052, 0.09);
+	for (const x of [-1.12, 1.12])
+		for (const y of [-0.52, 0.83])
+			rod(scene, steel, [x, y, 0.85], [x, y, 0.99], 0.077, 0.077, 6);
+	return impeller(scene, bilge, steel);
+}
+function impeller(scene: T.Scene, bilge: boolean, steel: T.Material) {
+	const mount = group(
+		scene,
+		bilge ? 2.45 : 0,
+		bilge ? 0.83 : 0.09,
+		bilge ? 0.27 : 1.04,
+	);
+	const radius = bilge ? 0.57 : 0.66;
+	cyl(mount, ink, 0, 0, 0, radius, 0.21).rotation.x = PI / 2;
+	ring(mount, steel, 0, 0, 0.13, radius, 0.055).rotation.x = 0;
+	const fan = group(mount, 0, 0, 0.18);
+	cyl(fan, metal, 0, 0, 0.03, 0.127, 0.18).rotation.x = PI / 2;
+	for (let i = 0; i < 6; i++) {
+		const blade = group(fan);
+		blade.rotation.z = (TAU * i) / 6;
+		ball(
+			blade,
+			bilge ? gold : metal,
+			0,
+			radius * 0.55,
+			0,
+			0.1,
+			radius * 3.94,
+			0.37,
+		).rotation.z = 0.34;
+	}
+	return fan;
+}
+
 function ducts(scene: T.Scene, bilge: boolean) {
+	if (!bilge) {
+		const path = [
+			[1.92, -1.24, 1.16],
+			[1.92, -0.42, 1.16],
+			[1.55, -0.33, 1.16],
+			[0.98, -0.31, 1.16],
+			[0.96, -0.31, 0.45],
+			[-0.96, 0.6, 0.45],
+			[-0.96, 0.6, 1.08],
+			[-2.35, 0.61, 1.08],
+			[-2.51, 0.12, 1.08],
+			[-2.54, -1.26, 1.08],
+		];
+		tube(scene, 0x138bdd, path, 0.16, 72);
+		valve(scene, 1.92, 1.16);
+		return [new T.CatmullRomCurve3(path.map((v) => V(...v)))];
+	}
 	const paths = [];
 	for (const side of [-1, 1]) {
-		const points = bilge
-			? [
-					[side * 2.5, 2.22, 0],
-					[side * 2.49, -0.41, 0],
-					[side * 1.48, -0.52, 0],
-				]
-			: [
-					[side * 3.51, -0.89, 0],
-					[side * 2.21, -0.57, 0],
-					[side * 2.04, 1.14, 0],
-					[side * 1.17, 0.72, 0],
-				];
+		const x = 2.45 * side;
+		const points = [
+			[side * 3.22, 2.25, 0],
+			[x, 2.22, 0],
+			[x, 1.84, 0],
+			[x, -0.15, 0],
+			[x, -0.39, 0.26],
+			[side * 1.72, -0.55, 1.24],
+		];
 		if (side > 0) points.reverse();
-		tube(scene, bilge && side > 0 ? 0xb7cdd0 : PALETTE.ocean, points, 0.212);
+		tube(scene, side > 0 ? 0x9caab5 : 0x138bdd, points, 0.212);
+		for (let i = 0; i < 9; i++)
+			ring(scene, ink, x, -0.08 + i * 0.23, 0, 0.214, 0.022);
+		rod(scene, ink, [side * 3.21, 2.25, 0], [side * 3.25, 2.25, 0], 0.245);
 		paths.push(new T.CatmullRomCurve3(points.map((v) => V(...v))));
 	}
 	return paths;
 }
+function valve(scene: T.Scene, x: number, z: number) {
+	cyl(scene, gold, x, -0.66, z, 0.233, 0.31);
+	rod(scene, metal, [x, -0.66, z], [x, -0.66, z + 0.36], 0.068);
+	box(scene, red, x, -0.66, z + 0.36, 0.099, 0.6, 0.11);
+}
 function heatExchanger(scene: T.Scene) {
-	box(scene, metal, 2.14, 0.36, 0, 1.09, 2.08, 1.1);
+	valve(scene, 2.19, 1);
+	box(scene, metal, 2.18, 0.36, 0, 1.63, 2.08, 1.1);
 	for (let i = 0; i < 5; i++)
-		box(scene, ink, 2.14, -0.31 + i * 0.33, 0.56, 0.91, 0.048, 0.03);
+		box(scene, ink, 2.18, -0.31 + i * 0.33, 0.56, 1.52, 0.048, 0.03);
 	const sea = new T.CatmullRomCurve3([
-		V(1.76, -0.8, 1),
-		V(1.88, -0.37, 0.74),
-		V(1.96, 0.97, 0.74),
-		V(2.44, 1, 0.74),
-		V(2.61, -0.46, 0.74),
-		V(3.43, -0.78, 0.74),
+		V(2.19, -1.25, 1),
+		V(2.19, -0.37, 0.83),
+		V(2.19, 0.97, 0.74),
+		V(2.73, 1, 0.74),
+		V(2.81, -0.46, 0.74),
+		V(3.22, -1.26, 0.74),
 	]);
 	const fresh = new T.CatmullRomCurve3(
 		[
-			V(-1.26, -0.46, 1.05),
-			V(-1.48, 0.9, 1.05),
-			V(-0.61, 1.68, 1.04),
-			V(0.92, 1.65, 1.02),
-			V(1.58, 1.04, 0.68),
-			V(1.57, -0.38, 0.67),
-			V(0.62, -0.74, 1.05),
+			V(-0.98, -0.38, 1.1),
+			V(-0.98, 0.65, 1.1),
+			V(-0.73, 0.84, 1.17),
+			V(0.91, 0.84, 1.17),
+			V(1.66, 0.84, 0.83),
+			V(1.66, -0.42, 0.83),
+			V(0.6, -0.62, 1.12),
 		],
 		true,
 	);
-	mesh(scene, new T.TubeGeometry(sea, 60, 0.134, 12), PALETTE.ocean);
-	mesh(scene, new T.TubeGeometry(fresh, 72, 0.136, 12, true), SIGNAL.red);
+	mesh(scene, new T.TubeGeometry(sea, 60, 0.134, 12), 0x138bdd);
+	mesh(scene, new T.TubeGeometry(fresh, 72, 0.136, 12, true), 0xf04838);
 	return [sea, fresh];
 }

@@ -35,6 +35,15 @@ export interface IModel {
 	reach?: number;
 }
 export interface IFrame {
+	radio?: {
+		text: string;
+		indicator: string;
+		tx: boolean;
+		dim?: boolean;
+		on?: boolean;
+		squelch?: number;
+	};
+	norths?: IModel["norths"];
 	daylight?: number;
 	elevation?: number;
 	waveHeight?: number;

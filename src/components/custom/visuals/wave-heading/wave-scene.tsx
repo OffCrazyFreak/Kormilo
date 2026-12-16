@@ -8,7 +8,8 @@ interface IWaveSceneProps {
 	height: number;
 	moving: boolean;
 	label: string;
-	onMotion: (pitch: number, roll: number) => void;
+	force?: number;
+	onMotion?: (pitch: number, roll: number) => void;
 }
 
 export default function WaveScene({
@@ -17,6 +18,7 @@ export default function WaveScene({
 	moving,
 	label,
 	onMotion,
+	force,
 }: IWaveSceneProps) {
 	const canvas = useRef<HTMLCanvasElement>(null);
 	const time = useRef(0);
@@ -56,9 +58,10 @@ export default function WaveScene({
 				waveHeight: height,
 				side,
 				aft,
+				force,
 				small: level === "A",
 			});
-			onMotion(motion.pitch, motion.roll);
+			onMotion?.(motion.pitch, motion.roll);
 		}
 		const observer = new IntersectionObserver(([entry]) => {
 			cancelAnimationFrame(id);
@@ -80,7 +83,7 @@ export default function WaveScene({
 			resize.disconnect();
 			cancelAnimationFrame(id);
 		};
-	}, [heading, height, moving, onMotion, level, side, aft]);
+	}, [heading, height, moving, onMotion, force, level, side, aft]);
 	return (
 		<canvas
 			ref={canvas}

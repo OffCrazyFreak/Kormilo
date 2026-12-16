@@ -10,10 +10,11 @@ interface ICrossSection {
 	side: string;
 	aft: string;
 	small: boolean;
+	force?: number;
 }
 export function crossSection(
 	c: CanvasRenderingContext2D,
-	{ w, h, t, heading, waveHeight, side, aft, small }: ICrossSection,
+	{ w, h, t, heading, waveHeight, side, aft, small, force = 0 }: ICrossSection,
 ) {
 	const {
 		sample: water,
@@ -61,6 +62,22 @@ export function crossSection(
 		c.fillStyle = Math.abs(x - sx) < w * 0.085 ? "#ffde9980" : "#b7fff738";
 		c.fillRect(x + 6 * sin(i + t), z, 4 + (i % 24), 1);
 	}
+	if (force > 3) {
+		c.fillStyle = `rgba(32,55,72,${(force - 3) / 12})`;
+		c.fillRect(0, 0, w, horizon);
+	}
+	if (force > 6) {
+		c.strokeStyle = "#f1ffff55";
+		c.lineWidth = 1;
+		c.beginPath();
+		for (let i = 0; i < force * 9; i++) {
+			const x = w * ((i * 0.618 + t * 0.26) % 1),
+				z = horizon * ((i * 0.47 + t * 1.6) % 1);
+			c.moveTo(x, z);
+			c.lineTo(x + force, z + 5);
+		}
+		c.stroke();
+	}
 	const cut = w * 0.606,
 		scale = Math.min(w / 636, h / 367);
 	function panel(left: number, right: number, stern: boolean) {
@@ -103,6 +120,19 @@ export function crossSection(
 		surf(0, grad(base - 36, h, "#80f6e86b", "#006883bd", "#002439"));
 		surf(0, "#d7ffec", 2);
 		surf(5, "#cfffff80", 1);
+		if (force >= 3) {
+			c.fillStyle = "#e5ffffce";
+			for (let i = 0; i < force * 14; i++) {
+				const x = left + (right - left) * ((i * 0.618 + t * 0.1) % 1);
+				if (line(x) > base) continue;
+				c.fillRect(
+					x,
+					line(x) + Math.sin(i * 9 + t * 2) * force * 0.65,
+					2 + (i % 6),
+					1 + (i % 2),
+				);
+			}
+		}
 		c.setLineDash([5, 6]);
 		c.strokeStyle = "#ffffffa3";
 		c.lineWidth = 1;

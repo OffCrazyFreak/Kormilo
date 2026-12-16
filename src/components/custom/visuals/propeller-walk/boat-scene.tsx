@@ -67,6 +67,20 @@ export default function BoatScene({
 					stroke={PALETTE.navy}
 					strokeWidth={2}
 				/>
+				<path
+					d="M115 53 Q85 89 89 171V240H141V173Q144 86 115 53Z"
+					fill="#dfb880"
+					stroke="#945a2c"
+				/>
+				<path d="M96 105 H134L137 190H93Z" fill="#f3f5e8" stroke="#697888" />
+				<path
+					d="M96 105L103 87 Q114 81 127 87L134 105Z"
+					fill="#153d55"
+					stroke="#7993a5"
+				/>
+				<path d="M99 117V177M131 117V177" stroke="#41718e" strokeWidth="4" />
+				<path d="M90 217H140V238H90Z" fill="#fef8e6" stroke="#875133" />
+				<path d="M96 231H134" stroke="#194956" strokeWidth="4" />
 				<rect
 					x={101}
 					y={255}
@@ -103,6 +117,9 @@ export default function BoatScene({
 				<text
 					x={115}
 					y={ahead ? 208 : 98}
+					stroke="#fffbea"
+					strokeWidth="3"
+					paintOrder="stroke"
 					textAnchor="middle"
 					fontSize="12"
 					fontWeight="600"

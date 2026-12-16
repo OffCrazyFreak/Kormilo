@@ -31,8 +31,8 @@
 		"hiddenLabel": "Dve plovili na kurzih, ki se križata",
 		"label": "{title}. {explanation}",
 		"wind": "veter",
-		"otherVessel": "drugo plovilo",
-		"you": "Ti",
+		"otherVessel": "Drugo plovilo",
+		"you": "Tvoje plovilo",
 		"legend": "Prekinjena črta je pot.",
 		"legendRoles": " Oranžni krog: plovilo, ki se umika. Pravilo: {rule}."
 	},
@@ -63,10 +63,10 @@
 		"explanation": "V ozkem kanalu se drži desnega roba kanala. Čoln ne sme ovirati velike ladje, ki lahko pluje samo po sredini kanala, prehitevanje pa se napove z zvočnimi signali in počaka na soglasje."
 	},
 	"fleet": {
-		"inspect": "Oglej si plovila v 3D",
+		"inspect": "Oglej si plovila",
 		"sail": "Jadrnica",
 		"fish": "Ribiška ladja",
-		"tug": "Vlačilec s tovorno barko",
-		"fallback": "Za ogled plovil v brskalniku omogoči WebGL."
-	}
+		"tug": "Vlačilec s tovorno barko"
+	},
+	"progress": "Potek srečanja"
 }

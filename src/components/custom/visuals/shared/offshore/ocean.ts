@@ -25,6 +25,7 @@ export function ocean(root: T.Scene, night = false, amp = 0.08) {
 	const u = {
 		t: { value: 0 },
 		amp: { value: amp },
+		force: { value: 0 },
 		night: { value: night ? 1 : 0 },
 		sun: { value: V(0.47, night ? 0.29 : 0.18, -0.9).normalize() },
 		wake: { value: 0 },
@@ -33,7 +34,7 @@ export function ocean(root: T.Scene, night = false, amp = 0.08) {
 		colors: { value: arr(4, () => V()) },
 	};
 	const common = `
-uniform float t,amp,night,wake,yaw;
+uniform float t,amp,night,wake,yaw,force;
 uniform vec3 sun,colors[4];
 uniform vec4 lights[4];
 varying vec3 world;
@@ -60,6 +61,8 @@ return c;}
 vec3 d=normalize(world);vec3 c=atm(d);vec2 uv=d.xz/max(.015,d.y)*1.1;
 float clouds=noise(uv+vec2(.01*t,0.))*.56+noise(uv*2.4)*.26+noise(uv*6.)*.12+noise(uv*17.)*.06;
 c=mix(c,mix(vec3(1.,.92,.8),vec3(.16,.19,.3),night),smoothstep(.51,.81,clouds)*smoothstep(.03,.16,d.y)*.77);
+float storm=smoothstep(3.,12.,force);
+c=mix(c,vec3(.18,.26,.34)+.27*clouds,storm);
 float stars=hash(floor(d.xy*410.));c+=night*step(.997,stars)*smoothstep(.06,.4,d.y)*.8;
 gl_FragColor=vec4(c,1.);}`,
 		}),
@@ -101,6 +104,8 @@ c=mix(c,atm(r),.085+.75*fres);
 float spec=pow(max(0.,dot(r,sun)),240.);
 c+=spec*mix(vec3(1.6,1.2,.7),vec3(.5,.71,.96),night);
 float foam=smoothstep(.86,1.17,sin(a)+.15*small)*smoothstep(.18,.52,amp)*smoothstep(.58,1.3,small);
+foam+=smoothstep(4.,12.,force)*smoothstep(.85,1.42,small+.38*sin(a));
+c=mix(c,vec3(.12,.29,.34)*(.69+small*.35),smoothstep(3.,12.,force)*.65);
 vec2 local=mat2(cos(yaw),sin(yaw),-sin(yaw),cos(yaw))*p;float wakeEdge=abs(abs(local.x)-(.98+.19*local.y));
 float trail=smoothstep(-1.9,1.,local.y)*(1.-smoothstep(2.,14.,local.y))*(1.-smoothstep(.06,.69,wakeEdge))*(.4+noise(p*4.-vec2(0,t*4.)));
 c=mix(c,vec3(.83,.99,1.),clamp(foam+wake*trail,0.,.9));

@@ -4,12 +4,11 @@ import { useTranslations } from "use-intl";
 import {
 	CURRENT_LEGS,
 	type ICurrentLeg,
-	ISLANDS,
-	SEA_PATH,
 } from "@/components/custom/visuals/adriatic-current/current-legs";
 import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import RouteArrowMarker from "@/components/custom/visuals/shared/sea/route-arrow-marker";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import AdriaticBasin from "../shared/sea/adriatic-basin";
 
 interface ICurrentMapProps {
 	label: string;
@@ -32,7 +31,16 @@ export default function CurrentMap({
 	const activeId = `${ids}-active`;
 
 	return (
-		<Stage model={{ id: "adriatic-current", kind: active }} label={label}>
+		<Stage
+			model={{
+				id: "adriatic-current",
+				kind: active,
+				shapes: [t("croatia"), t("italy"), t("otranto")],
+			}}
+			label={label}
+			moving={!reduce}
+			disabled={!showNames}
+		>
 			<svg
 				viewBox="0 0 320 340"
 				className="mx-auto block w-full max-w-md"
@@ -48,20 +56,7 @@ export default function CurrentMap({
 				</defs>
 
 				<g clipPath={`url(#${frameId})`}>
-					<rect width="320" height="340" fill={PALETTE.land} />
-					<path d={SEA_PATH} fill={PALETTE.sea} />
-					<g fill={PALETTE.land} stroke={PALETTE.landEdge}>
-						{ISLANDS.map(({ cx, cy, rx, ry, angle }) => (
-							<ellipse
-								key={`${cx}-${cy}`}
-								cx={cx}
-								cy={cy}
-								rx={rx}
-								ry={ry}
-								transform={`rotate(${angle} ${cx} ${cy})`}
-							/>
-						))}
-					</g>
+					<AdriaticBasin />
 				</g>
 
 				<g aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -118,7 +113,7 @@ export default function CurrentMap({
 						fill={PALETTE.navy}
 						fontFamily="var(--font-serif)"
 					>
-						<text x="278" textAnchor="middle" y="166" fontWeight="600">
+						<text x="264" textAnchor="middle" y="99" fontWeight="600">
 							{t("croatia")}
 						</text>
 						<text x="26" y="206" fontWeight="600">

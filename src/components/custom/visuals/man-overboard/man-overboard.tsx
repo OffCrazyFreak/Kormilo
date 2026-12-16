@@ -47,7 +47,7 @@ export default function ManOverboard({
 		: t("scene.label", { ...progress, side, step: stepText });
 
 	return (
-		<div className="grid gap-4 md:grid-cols-2 md:items-center">
+		<div className="grid gap-4">
 			<MobScene
 				side={side}
 				step={step}
@@ -58,6 +58,7 @@ export default function ManOverboard({
 			<div className="space-y-3">
 				{!hideAnswer && (
 					<OptionButtons
+						tone="night"
 						label={t("sidePickerLabel")}
 						options={FALL_SIDES.map((value) => ({
 							value,

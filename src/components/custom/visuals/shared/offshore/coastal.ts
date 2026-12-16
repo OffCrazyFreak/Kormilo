@@ -1,5 +1,6 @@
 import * as T from "three";
 import { direction, landmarks } from "../../bearing-fix/plot";
+import { AREA_IDS, AREAS } from "../../navigation-areas-map/navigation-areas";
 import { display } from "./instruments";
 import {
 	abs,
@@ -368,6 +369,7 @@ export function shore(world: IWorld): IView {
 		);
 		return { distance: 9.84, yaw: -20, pitch: 29, center: [0, 1, -0.38] };
 	}
+	const area = id === "navigation-areas-map";
 	const craft = boat(world, undefined, 0.47);
 	craft.rotation.y = -PI / 2;
 	function shoreline() {
@@ -399,14 +401,20 @@ export function shore(world: IWorld): IView {
 		}
 	}
 	distanceLines(world);
-	shoreline();
+	if (area) portVillage(scene);
+	else shoreline();
 	return {
-		distance: 18.5,
-		pitch: 53,
+		distance: area ? 16.95 : 18.5,
+		pitch: area ? 60 : 53,
 		yaw: 0,
 		center: [0, 0.6, -1.62],
 		fixed: true,
 		draw({ value = 0 }) {
+			if (area && value === 0) {
+				craft.position.set(3.8, 0, -2.91);
+				return;
+			}
+			craft.position.x = 0;
 			craft.position.z = -3.3 + 6.84 * min(1, value);
 		},
 	};
@@ -419,30 +427,43 @@ function distanceLines(world: IWorld) {
 		model: { id },
 	} = world;
 	const area = id === "navigation-areas-map";
-	if (area && world.model.reach) {
-		const width = 6.84 * Math.sqrt(world.model.reach / 25);
-		box(scene, flat(gold, 0.28), 0, 0.068, -3.3 + width / 2, 14, 0.01, width);
-	}
+	if (area) highlightAreas(world);
+	const { units, width, height, last, rotation } = area
+		? { units: " NM", width: 3.12, height: 1.08, last: 3, rotation: -PI / 3 }
+		: { units: " m", width: 2.54, height: 0.78, last: 6, rotation: -PI / 2 };
 	for (const d of world.model.limits ?? []) {
 		const z = -3.3 + 6.84 * (area ? Math.sqrt(d / 25) : d / 400);
-		for (let j = -4; j <= 6; j++)
+		for (let j = -4; j <= last; j++)
 			rod(scene, flat(0xacf1ed), [j, 0.092, z], [j + 0.56, 0.092, z], 0.021);
 		const face = display(
 			scene,
-			d + (area ? " NM" : " m"),
-			-5.64,
-			0.15,
+			d + units,
+			area ? areaLabelX(d) : -5.64,
+			0.36,
 			z,
-			2.54,
-			0.78,
+			width,
+			height,
 			"#0d3950",
 			"#ffffff",
 		);
-		if (face) face.rotation.x = -PI / 2;
+		if (face) face.rotation.x = rotation;
 	}
 }
 
 function compassLetters(scene: T.Scene) {
+	ring(scene, flat(0xbafff7, 0.69), 0, 0.14, 0, 4, 0.028);
+	for (let i = 0; i < 36; i++) {
+		const a = i * 10 * D,
+			r = i % 3 === 0 ? 3.79 : 3.91;
+		rod(
+			scene,
+			flat(white, 0.84),
+			[r * sin(a), 0.16, r * cos(a)],
+			[4 * sin(a), 0.16, 4 * cos(a)],
+			0.019,
+		);
+	}
+
 	for (const [i, name] of ["N", "E", "S", "W"].entries()) {
 		const angle = (i * PI) / 2;
 		const face = display(
@@ -457,5 +478,77 @@ function compassLetters(scene: T.Scene) {
 			"#ffffff",
 		);
 		if (face) face.rotation.x = -PI / 2;
+	}
+}
+
+function portVillage(scene: T.Scene) {
+	box(scene, 0x928e73, 0, 0.03, -9.22, 40, 0.54, 9.3);
+	box(scene, 0xd7c3a3, 0, 0.24, -4.88, 40, 0.22, 0.85);
+	for (let i = -12; i <= 12; i++) {
+		const x = i * 1.14;
+		const height = 0.72 + rnd(i) * 0.78;
+		const z = -5.91 - rnd(90 + i) * 0.76;
+		box(
+			scene,
+			i % 3 === 0 ? 0xf9cd8d : cream,
+			x,
+			0.3 + height / 2,
+			z,
+			1.02,
+			height,
+			1.04,
+		);
+		for (const side of [-1, 1]) {
+			box(
+				scene,
+				0xac4420,
+				x + side * 0.28,
+				height + 0.44,
+				z,
+				0.65,
+				0.1,
+				1.19,
+			).rotation.z = -side * 0.44;
+			box(
+				scene,
+				0x22505d,
+				x + side * 0.29,
+				height + 0.04,
+				z + 0.53,
+				0.18,
+				0.27,
+				0.03,
+			);
+		}
+		box(scene, ink, x, 0.58, z + 0.54, 0.21, 0.53, 0.04);
+		box(scene, cream, x + 0.26, height + 0.68, z - 0.18, 0.14, 0.45, 0.16);
+		if (i % 3 === 0) {
+			cyl(scene, 0x354f35, x - 0.46, 1.04, -5.24, 0.23, 1.48, 0.02);
+			cyl(scene, ink, x, 0.43, -4.57, 0.097, 0.25);
+		}
+	}
+	dock(scene, 3.8, -4.12, 3);
+}
+
+function areaLabelX(d: number) {
+	return d === 3 || d === 12 ? 5.05 : -5.05;
+}
+function highlightAreas(world: IWorld) {
+	const { scene } = world;
+	let inner = 0;
+	for (const name of AREA_IDS) {
+		const outer = 6.84 * Math.sqrt(Math.min(25, AREAS[name].limit) / 25);
+		if (world.model.shapes?.includes(name) && outer > inner)
+			box(
+				scene,
+				flat(gold, 0.32),
+				0,
+				0.066,
+				-3.3 + (inner + outer) / 2,
+				14,
+				0.01,
+				outer - inner,
+			);
+		inner = outer;
 	}
 }

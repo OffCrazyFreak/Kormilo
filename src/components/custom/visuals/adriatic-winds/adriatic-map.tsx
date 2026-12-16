@@ -7,6 +7,7 @@ import {
 } from "@/components/custom/visuals/adriatic-winds/winds";
 import Stage from "@/components/custom/visuals/shared/offshore/stage";
 import { PALETTE } from "@/components/custom/visuals/shared/visual-palette";
+import AdriaticBasin from "../shared/sea/adriatic-basin";
 
 interface IAdriaticMapProps {
 	selected: readonly WindId[];
@@ -41,7 +42,7 @@ export default function AdriaticMap({
 				shapes: selected.map((id) => String(WINDS[id].from)),
 			}}
 			disabled={hideNames}
-			diagramFirst
+			animate
 		>
 			<svg
 				viewBox="0 0 320 300"
@@ -59,41 +60,8 @@ export default function AdriaticMap({
 					</clipPath>
 				</defs>
 
-				<rect width="320" height="300" rx="16" fill={PALETTE.land} />
-				<path
-					d="M20 30 L95 8 L170 48 L238 118 L300 196 L320 232 V300 H262 L208 246 L140 188 L72 124 L30 76 z"
-					fill={PALETTE.sea}
-					clipPath={`url(#${clipId})`}
-				/>
-				<g fill={PALETTE.land} stroke={PALETTE.landEdge}>
-					<ellipse
-						cx="160"
-						cy="70"
-						rx="9"
-						ry="4"
-						transform="rotate(40 160 70)"
-					/>
-					<ellipse
-						cx="190"
-						cy="104"
-						rx="12"
-						ry="4"
-						transform="rotate(40 190 104)"
-					/>
-					<ellipse
-						cx="226"
-						cy="150"
-						rx="14"
-						ry="4"
-						transform="rotate(30 226 150)"
-					/>
-					<ellipse
-						cx="258"
-						cy="186"
-						rx="10"
-						ry="3.5"
-						transform="rotate(35 258 186)"
-					/>
+				<g clipPath={`url(#${clipId})`}>
+					<AdriaticBasin />
 				</g>
 				<g
 					fontSize="10"
@@ -101,10 +69,10 @@ export default function AdriaticMap({
 					opacity="0.7"
 					fontFamily="var(--font-serif)"
 				>
-					<text x="246" y="124">
+					<text x="225" y="31">
 						{t("map.croatia")}
 					</text>
-					<text x="40" y="200">
+					<text x="32" y="201">
 						{t("map.italy")}
 					</text>
 				</g>
@@ -112,9 +80,9 @@ export default function AdriaticMap({
 				{WIND_IDS.map((id) => {
 					const wind = WINDS[id];
 					const active = selected.includes(id);
-					const [tailX, tailY] = polar(wind.from, 118);
+					const [tailX, tailY] = polar(wind.from, 105);
 					const [headX, headY] = polar(wind.from, 36);
-					const [labelX, labelY] = polar(wind.from, 126);
+					const [labelX, labelY] = polar(wind.from, 124);
 
 					return (
 						<g
@@ -133,24 +101,24 @@ export default function AdriaticMap({
 								strokeWidth={active ? 6 : 3}
 								strokeLinecap="round"
 							/>
-							<circle
-								cx={headX}
-								cy={headY}
-								r={active ? 6 : 4}
-								fill={active ? PALETTE.sun : PALETTE.navy}
-								fillOpacity={active ? 1 : 0.35}
+							<path
+								d="M-7 -9 L0 4 L7 -9 Z"
+								transform={`translate(${headX} ${headY}) rotate(${wind.from})`}
+								fill={active ? "#a4480b" : PALETTE.navy}
+								opacity={active ? 1 : 0.6}
 							/>
 							<text
 								x={labelX}
 								y={labelY + 4}
 								textAnchor="middle"
-								fontSize="11"
+								fontSize="13"
+								stroke="#f3faf5"
+								strokeWidth="3"
+								paintOrder="stroke"
 								fontWeight={active ? 700 : 500}
 								fill={PALETTE.navy}
 							>
-								{hideNames
-									? wind.direction
-									: `${t(`names.${id}`)} ${wind.direction}`}
+								{wind.direction}
 							</text>
 						</g>
 					);

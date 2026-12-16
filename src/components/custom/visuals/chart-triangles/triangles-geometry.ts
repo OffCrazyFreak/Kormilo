@@ -79,3 +79,18 @@ export function slideFromDrag(
 
 	return Math.min(SLIDE, Math.max(0, startOffset + moved));
 }
+
+export function triangleOpening(points: IPoint[]) {
+	const center = points.reduce(
+		(sum, p) => ({ x: sum.x + p.x / 3, y: sum.y + p.y / 3 }),
+		{ x: 0, y: 0 },
+	);
+	return points.map((p) => ({
+		x: p.x + (center.x - p.x) * 0.52,
+		y: p.y + (center.y - p.y) * 0.52,
+	}));
+}
+
+export function triangleOutline(points: IPoint[]) {
+	return `M${toPoints(points)}Z M${toPoints(triangleOpening(points))}Z`;
+}
