@@ -3,11 +3,11 @@ import { ListRestart, RotateCcw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
-import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { Button } from "@/components/ui/button";
 import type { IQuestion } from "@/content/types";
 import AreaSplit from "@/features/practice/components/session/area-split";
 import MistakesReview from "@/features/practice/components/session/mistakes-review";
+import PracticePrompt from "@/features/practice/components/session/practice-prompt";
 import SessionActionBar from "@/features/practice/components/session/session-action-bar";
 import SessionTopBar from "@/features/practice/components/session/session-top-bar";
 import { sessionSummary } from "@/features/practice/utils/session-summary";
@@ -110,7 +110,7 @@ export default function SessionEnd({
 					<MistakesReview questions={questions} answers={answers} />
 				)}
 
-				<LoginNudgeSlot trigger="practice-set" />
+				<PracticePrompt offerLogin />
 			</PageShell>
 
 			<SessionActionBar>

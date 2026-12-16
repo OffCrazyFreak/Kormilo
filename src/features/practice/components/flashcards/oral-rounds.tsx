@@ -160,6 +160,7 @@ export default function OralRounds({
 
 			{!card ? (
 				<OralSummary
+					initialState={resume?.state}
 					round={state.round}
 					known={state.known.length}
 					missed={state.missed.length}
