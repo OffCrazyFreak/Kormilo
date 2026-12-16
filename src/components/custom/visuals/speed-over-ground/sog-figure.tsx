@@ -1,5 +1,4 @@
 import { useTranslations } from "use-intl";
-import Viewport from "@/components/custom/visuals/shared/stage/viewport";
 import {
 	PALETTE,
 	SIGNAL,
@@ -12,7 +11,6 @@ import type {
 	IVector,
 } from "@/components/custom/visuals/speed-over-ground/sog-math";
 import { useFormatKnots } from "@/components/custom/visuals/speed-over-ground/use-format-knots";
-import { tracks } from "./tracks";
 
 interface ISogFigureProps {
 	speeds: ISpeeds;
@@ -63,76 +61,62 @@ export default function SogFigure({
 	const currentMidX = (currentFrom.x + currentTo.x) / 2;
 
 	return (
-		<Viewport
-			label={label}
-			disabled={hideGround}
-			draw={(s) =>
-				tracks(s, speeds, beam, [
-					`${t("log")} ${formatKnots(-speeds.water.y)}`,
-					t("current") +
-						" " +
-						formatKnots(Math.hypot(speeds.current.x, speeds.current.y)),
-					`${t("ground")} ${formatKnots(speeds.groundSpeed)}`,
-				])
-			}
+		<svg
+			viewBox="0 0 320 300"
+			role="img"
+			aria-label={label}
+			className="block h-auto w-full rounded-[0.6rem] border border-ink/15"
 		>
-			<svg
-				viewBox="0 0 320 300"
-				role="img"
-				aria-label={label}
-				className="block h-auto w-full rounded-[0.6rem] border border-ink/15"
-			>
-				<rect width="320" height="300" fill={PALETTE.sea} />
+			<rect width="320" height="300" fill={PALETTE.sea} />
 
+			<path
+				d={`M${CX} ${BOW_Y + 2} C${CX + 12} ${BOW_Y + 14} ${CX + 14} ${BOW_Y + 30} ${CX + 12} ${BOW_Y + 52} H${CX - 12} C${CX - 14} ${BOW_Y + 30} ${CX - 12} ${BOW_Y + 14} ${CX} ${BOW_Y + 2} Z`}
+				fill={SIGNAL.white}
+				stroke={PALETTE.navy}
+				strokeWidth="1.6"
+			/>
+
+			{!beam && (
 				<path
-					d={`M${CX} ${BOW_Y + 2} C${CX + 12} ${BOW_Y + 14} ${CX + 14} ${BOW_Y + 30} ${CX + 12} ${BOW_Y + 52} H${CX - 12} C${CX - 14} ${BOW_Y + 30} ${CX - 12} ${BOW_Y + 14} ${CX} ${BOW_Y + 2} Z`}
-					fill={SIGNAL.white}
-					stroke={PALETTE.navy}
-					strokeWidth="1.6"
+					d={`M${waterTo.x} ${waterTo.y} H${currentFrom.x}${hideGround ? "" : ` M${currentTo.x} ${currentTo.y} H${groundTo.x}`}`}
+					stroke={PALETTE.mute}
+					strokeWidth="1.2"
+					strokeDasharray="2 4"
 				/>
+			)}
 
-				{!beam && (
-					<path
-						d={`M${waterTo.x} ${waterTo.y} H${currentFrom.x}${hideGround ? "" : ` M${currentTo.x} ${currentTo.y} H${groundTo.x}`}`}
-						stroke={PALETTE.mute}
-						strokeWidth="1.2"
-						strokeDasharray="2 4"
-					/>
-				)}
+			<SogArrow from={waterFrom} to={waterTo} color={PALETTE.navy} />
+			<SogArrow from={currentFrom} to={currentTo} color={SIGNAL.green} />
+			{!hideGround && (
+				<SogArrow from={groundFrom} to={groundTo} color={SIGNAL.red} />
+			)}
 
-				<SogArrow from={waterFrom} to={waterTo} color={PALETTE.navy} />
-				<SogArrow from={currentFrom} to={currentTo} color={SIGNAL.green} />
-				{!hideGround && (
-					<SogArrow from={groundFrom} to={groundTo} color={SIGNAL.red} />
-				)}
-
+			<SogLabel
+				x={beam ? CX + 12 : waterFrom.x - 12}
+				y={waterMidY}
+				anchor={beam ? "start" : "end"}
+				color={PALETTE.navy}
+				title={t("log")}
+				value={formatKnots(-speeds.water.y)}
+			/>
+			<SogLabel
+				x={currentMidX}
+				y={currentTopY - 12}
+				anchor="middle"
+				color={SIGNAL.green}
+				title={t("current")}
+				value={formatKnots(Math.hypot(speeds.current.x, speeds.current.y))}
+			/>
+			{!hideGround && (
 				<SogLabel
-					x={beam ? CX + 12 : waterFrom.x - 12}
-					y={waterMidY}
-					anchor={beam ? "start" : "end"}
-					color={PALETTE.navy}
-					title={t("log")}
-					value={formatKnots(-speeds.water.y)}
+					x={beam ? groundMid.x - 12 : groundFrom.x + 12}
+					y={groundMid.y}
+					anchor={beam ? "end" : "start"}
+					color={SIGNAL.red}
+					title={t("ground")}
+					value={beam ? undefined : formatKnots(speeds.groundSpeed)}
 				/>
-				<SogLabel
-					x={currentMidX}
-					y={currentTopY - 12}
-					anchor="middle"
-					color={SIGNAL.green}
-					title={t("current")}
-					value={formatKnots(Math.hypot(speeds.current.x, speeds.current.y))}
-				/>
-				{!hideGround && (
-					<SogLabel
-						x={beam ? groundMid.x - 12 : groundFrom.x + 12}
-						y={groundMid.y}
-						anchor={beam ? "end" : "start"}
-						color={SIGNAL.red}
-						title={t("ground")}
-						value={beam ? undefined : formatKnots(speeds.groundSpeed)}
-					/>
-				)}
-			</svg>
-		</Viewport>
+			)}
+		</svg>
 	);
 }

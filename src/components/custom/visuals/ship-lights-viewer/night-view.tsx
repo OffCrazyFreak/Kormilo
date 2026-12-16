@@ -1,7 +1,6 @@
 import { useId } from "react";
 import { useTranslations } from "use-intl";
 import Lamp from "@/components/custom/visuals/shared/light/lamp";
-import Viewport from "@/components/custom/visuals/shared/stage/viewport";
 import type { TowLength } from "@/components/custom/visuals/ship-lights-viewer/tow-length";
 import {
 	isVisibleFrom,
@@ -11,7 +10,6 @@ import {
 	vesselLights,
 } from "@/components/custom/visuals/ship-lights-viewer/vessel-lights";
 import { VESSELS } from "@/components/custom/visuals/ship-lights-viewer/vessels";
-import { lookout } from "./lookout";
 
 interface INightViewProps {
 	vessel: VesselId;
@@ -53,90 +51,84 @@ export default function NightView({
 	const mast = VESSELS[vessel].hull === "sail";
 
 	return (
-		<Viewport
-			label={label}
-			disabled={[lightsOnly, hideTowSignals].includes(true)}
-			draw={(s) => lookout(s, bearing, visible, mast)}
+		<svg
+			viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+			className="block w-full"
+			role="img"
+			aria-label={label}
 		>
-			<svg
-				viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-				className="block w-full"
-				role="img"
-				aria-label={label}
-			>
-				<defs>
-					<linearGradient id={skyId} x1="0" x2="0" y1="0" y2="1">
-						<stop offset="0" stopColor="#020b1c" />
-						<stop offset="0.75" stopColor="#0c2550" />
-						<stop offset="1" stopColor="#123466" />
-					</linearGradient>
-				</defs>
-				<rect width={WIDTH} height={HEIGHT} rx="14" fill={`url(#${skyId})`} />
-				<g fill="#eaf3ff" opacity="0.5">
-					<circle cx="34" cy="24" r="1" />
-					<circle cx="96" cy="40" r="0.8" />
-					<circle cx="262" cy="18" r="1.1" />
-					<circle cx="210" cy="52" r="0.7" />
-					<circle cx="292" cy="70" r="0.9" />
+			<defs>
+				<linearGradient id={skyId} x1="0" x2="0" y1="0" y2="1">
+					<stop offset="0" stopColor="#020b1c" />
+					<stop offset="0.75" stopColor="#0c2550" />
+					<stop offset="1" stopColor="#123466" />
+				</linearGradient>
+			</defs>
+			<rect width={WIDTH} height={HEIGHT} rx="14" fill={`url(#${skyId})`} />
+			<g fill="#eaf3ff" opacity="0.5">
+				<circle cx="34" cy="24" r="1" />
+				<circle cx="96" cy="40" r="0.8" />
+				<circle cx="262" cy="18" r="1.1" />
+				<circle cx="210" cy="52" r="0.7" />
+				<circle cx="292" cy="70" r="0.9" />
+			</g>
+			<rect
+				y={WATERLINE + 6}
+				width={WIDTH}
+				height={HEIGHT - WATERLINE - 6}
+				fill="#061a3a"
+			/>
+
+			{!lightsOnly && (
+				<g opacity="0.35" fill="none" stroke="#8cc2ee" strokeWidth="1.5">
+					<path
+						d={`M${WIDTH / 2 - hullHalf} ${WATERLINE - 14} H${WIDTH / 2 + hullHalf} l-10 20 H${WIDTH / 2 - hullHalf + 10} z`}
+					/>
+					{mast ? (
+						<line
+							x1={WIDTH / 2}
+							y1={WATERLINE - 14}
+							x2={WIDTH / 2}
+							y2={WATERLINE - MAST_HEIGHT - 6}
+						/>
+					) : (
+						<rect
+							x={WIDTH / 2 - hullHalf * 0.35}
+							y={WATERLINE - 34}
+							width={hullHalf * 0.6}
+							height="20"
+						/>
+					)}
 				</g>
-				<rect
-					y={WATERLINE + 6}
-					width={WIDTH}
-					height={HEIGHT - WATERLINE - 6}
-					fill="#061a3a"
-				/>
+			)}
 
-				{!lightsOnly && (
-					<g opacity="0.35" fill="none" stroke="#8cc2ee" strokeWidth="1.5">
-						<path
-							d={`M${WIDTH / 2 - hullHalf} ${WATERLINE - 14} H${WIDTH / 2 + hullHalf} l-10 20 H${WIDTH / 2 - hullHalf + 10} z`}
-						/>
-						{mast ? (
-							<line
-								x1={WIDTH / 2}
-								y1={WATERLINE - 14}
-								x2={WIDTH / 2}
-								y2={WATERLINE - MAST_HEIGHT - 6}
-							/>
-						) : (
-							<rect
-								x={WIDTH / 2 - hullHalf * 0.35}
-								y={WATERLINE - 34}
-								width={hullHalf * 0.6}
-								height="20"
-							/>
-						)}
-					</g>
-				)}
+			{visible.map((light) => {
+				const x = WIDTH / 2 + screenX(light, bearing) * HALF_LENGTH;
+				const y = WATERLINE - light.height * MAST_HEIGHT;
 
-				{visible.map((light) => {
-					const x = WIDTH / 2 + screenX(light, bearing) * HALF_LENGTH;
-					const y = WATERLINE - light.height * MAST_HEIGHT;
+				return (
+					<Lamp
+						key={`${light.kind}-${light.color}-${light.height}-${light.along}`}
+						cx={x}
+						cy={y}
+						r={4.5}
+						color={light.color}
+						lit
+					/>
+				);
+			})}
 
-					return (
-						<Lamp
-							key={`${light.kind}-${light.color}-${light.height}-${light.along}`}
-							cx={x}
-							cy={y}
-							r={4.5}
-							color={light.color}
-							lit
-						/>
-					);
-				})}
-
-				{visible.length === 0 && (
-					<text
-						x={WIDTH / 2}
-						y={HEIGHT / 2}
-						textAnchor="middle"
-						fill="#eaf3ff"
-						fontSize="12"
-					>
-						{t("noLights")}
-					</text>
-				)}
-			</svg>
-		</Viewport>
+			{visible.length === 0 && (
+				<text
+					x={WIDTH / 2}
+					y={HEIGHT / 2}
+					textAnchor="middle"
+					fill="#eaf3ff"
+					fontSize="12"
+				>
+					{t("noLights")}
+				</text>
+			)}
+		</svg>
 	);
 }
