@@ -41,7 +41,7 @@
 		padding: 6vw var(--pad);
 		scroll-margin-top: 70px;
 	}
-	& h1 {
+	& .riva-wordmark {
 		position: absolute;
 		inset: 31% 0 auto;
 		transform: translateY(-50%);
@@ -51,10 +51,11 @@
 			serif;
 		text-shadow: 0 2px 6px #001c32;
 	}
-	&[data-live] h1 {
+	&[data-live] .riva-wordmark {
 		opacity: 0;
 		text-shadow: none;
 	}
+	& .riva-slogan,
 	& h2,
 	& h3 {
 		font:
@@ -92,7 +93,8 @@
 		padding: 0 5% calc(var(--h) * 0.05);
 		gap: 24px;
 	}
-	& #hero h2 {
+	& .riva-slogan {
+		display: block;
 		font-size: clamp(38px, 4.7vw, 100px);
 	}
 	& .cta {
@@ -318,7 +320,7 @@
 		margin: 15px 0 22px;
 	}
 	@media (max-width: 767px) {
-		& h1 {
+		& .riva-wordmark {
 			top: 28%;
 		}
 		& .seascape {
@@ -336,7 +338,7 @@
 			gap: 14px;
 			padding-bottom: 105px;
 		}
-		& #hero h2 {
+		& .riva-slogan {
 			font-size: clamp(28px, 5vw, 36px);
 		}
 		& small {
@@ -422,7 +424,7 @@
 }
 
 .riva #hero {
-	& h1 svg {
+	& .riva-wordmark svg {
 		color: inherit;
 		width: 0.665em;
 		height: 0.665em;

@@ -11,6 +11,8 @@
 - Area titles read "{area}: lekcije za ispit za voditelja brodice" and lesson titles "{lesson}: ispit za voditelja brodice" (`seo.json`), so the search title carries the topic.
 - Lesson block titles (`Zapamti`, `Primjer`, table captions) are `h2` under the lesson's `h1`, styled as before.
 
+The landing page names the Croatian boat skipper exam and categories A and B in each translated title and in its visible main heading. The slogan is part of that heading. The wordmark remains separate so drawing it on the canvas does not hide the heading. The [site name](https://developers.google.com/search/docs/appearance/site-names) uses one root URL across languages while each translation retains its own canonical URL. Google can [choose a different title](https://developers.google.com/search/docs/appearance/title-link) for a search result.
+
 ## Sample question pages
 
 - `/pitanja` lists the areas and `/pitanja/<area>` shows six questions of one area with every option, the right answer marked and the explanation, in the page itself, so search engines and visitors without scripts can read them. They sit in the site layout, are indexed and are in the sitemap.

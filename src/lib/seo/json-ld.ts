@@ -24,7 +24,7 @@ export function webSiteJsonLd(locale: Locale) {
 		"@context": "https://schema.org",
 		"@type": "WebSite",
 		name: SITE_NAME,
-		url: absoluteUrl(withLocale("/", locale)),
+		url: absoluteUrl("/"),
 		inLanguage: locale,
 	});
 }
