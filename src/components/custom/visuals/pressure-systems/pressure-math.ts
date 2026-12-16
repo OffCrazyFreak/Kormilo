@@ -9,87 +9,72 @@ interface IPoint {
 	y: number;
 }
 
-export const MAP_CENTER: IPoint = { x: 160, y: 150 };
+export const TREND_READINGS = {
+	raste: [1011, 1011.4, 1012, 1013, 1013.4, 1014, 1014.8],
+	pada: [1019, 1018.6, 1017.8, 1017.4, 1017, 1016.3, 1016],
+	nagli: [1019, 1018.9, 1018.5, 1018, 1016, 1013, 1010],
+} as const;
 
-/** Angle grows counter-clockwise on the map (north up), like a compass seen from above. */
-function polar(angleDeg: number, radius: number): IPoint {
-	const angle = (angleDeg * Math.PI) / 180;
-
-	return {
-		x: MAP_CENTER.x + radius * Math.cos(angle),
-		y: MAP_CENTER.y - radius * Math.sin(angle),
-	};
+// Contours and wind share the same distortion so the flow follows the local isobars.
+function point(radius: number, angle: number): IPoint {
+	const distance =
+		radius *
+		(1 +
+			0.1 * Math.sin(angle * 3 + 0.4) +
+			0.04 * Math.sin(angle * 5) +
+			0.07 * Math.cos(angle * 2));
+	const x = distance * Math.cos(angle);
+	return { x: 317 + x, y: 198 + distance * 0.76 * Math.sin(angle) + x * 0.2 };
 }
 
-interface ISpiralArrow {
-	line: string;
-	head: string;
+function line(length: number, sample: (index: number) => IPoint) {
+	return (
+		"M" +
+		Array.from({ length }, (_, index) => {
+			const { x, y } = sample(index);
+			return `${x.toFixed(1)},${y.toFixed(1)}`;
+		}).join("L")
+	);
 }
 
-const ARM_COUNT = 5;
-const INNER_RADIUS = 52;
-const OUTER_RADIUS = 128;
-const TURN_DEGREES = 75;
-const STEPS = 16;
-const HEAD_LENGTH = 11;
-const HEAD_HALF_WIDTH = 5;
+const CONTOURS = [
+	[66, 0.22],
+	[125, -0.68],
+	[190, 0.06],
+	[255, -0.68],
+	[325, 3.57],
+	[403, -0.68],
+] as const;
+export const ISOBARS = CONTOURS.map(([radius, angle]) => ({
+	...point(radius, angle),
+	path: `${line(180, (i) => point(radius, (i * Math.PI) / 90))}Z`,
+}));
 
-function toPath(points: IPoint[]): string {
-	return points
-		.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
-		.join(" ");
-}
-
-function arrowHead(from: IPoint, tip: IPoint): string {
-	const dx = tip.x - from.x;
-	const dy = tip.y - from.y;
-	const length = Math.hypot(dx, dy);
-	const ux = dx / length;
-	const uy = dy / length;
-	const base = { x: tip.x - ux * HEAD_LENGTH, y: tip.y - uy * HEAD_LENGTH };
-	const left = {
-		x: base.x - uy * HEAD_HALF_WIDTH,
-		y: base.y + ux * HEAD_HALF_WIDTH,
-	};
-	const right = {
-		x: base.x + uy * HEAD_HALF_WIDTH,
-		y: base.y - ux * HEAD_HALF_WIDTH,
-	};
-
-	return `${toPath([left, tip, right])} Z`;
-}
-
-/** Ciklona: inward and counter-clockwise. Anticiklona: outward and clockwise (northern hemisphere). */
-export function spiralArrows(system: PressureSystem): ISpiralArrow[] {
-	const inward = system === "ciklona";
-
-	return Array.from({ length: ARM_COUNT }, (_, arm) => {
-		const startAngle = (360 / ARM_COUNT) * arm + 90;
-		const points = Array.from({ length: STEPS + 1 }, (_, step) => {
-			const t = step / STEPS;
-			const radius = inward
-				? OUTER_RADIUS - (OUTER_RADIUS - INNER_RADIUS) * t
-				: INNER_RADIUS + (OUTER_RADIUS - INNER_RADIUS) * t;
-			const turn = inward ? TURN_DEGREES * t : -TURN_DEGREES * t;
-
-			return polar(startAngle + turn, radius);
-		});
-
-		const tip = points.at(-1) ?? MAP_CENTER;
-		const beforeTip = points.at(-2) ?? MAP_CENTER;
-
+function wind(direction: number) {
+	const arrows = [0.92, 2.1, 3.54, 5.05].map((angle) => {
+		function sample(i: number) {
+			const step = (i - 15) * direction;
+			return point(154 + step * 0.65, angle + step * 0.017);
+		}
+		const tip = sample(29),
+			prev = sample(28);
+		const rotation =
+			(Math.atan2(tip.y - prev.y, tip.x - prev.x) * 180) / Math.PI;
 		return {
-			line: toPath(points.slice(0, -1)),
-			head: arrowHead(beforeTip, tip),
+			path: line(30, sample),
+			head: `translate(${tip.x} ${tip.y}) rotate(${rotation})`,
 		};
 	});
+	const trails = Array.from({ length: 145 }, (_, i) => {
+		const radius = 49 + Math.sqrt(i / 145) * 392;
+		const angle = i * 2.399;
+		return line(14, (j) =>
+			point(
+				radius + j * direction * 0.67,
+				angle + (direction * j * 2.8) / radius,
+			),
+		);
+	});
+	return { arrows, trails };
 }
-
-export const ISOBAR_RADII = [34, 68, 102, 136] as const;
-
-/** Barometer readings, higher y is lower pressure; the numbers are a sketch, not hPa. */
-export const TREND_READINGS: Record<PressureTrend, number[]> = {
-	raste: [100, 92, 84, 76, 68, 60],
-	pada: [60, 68, 76, 84, 92, 100],
-	nagli: [60, 62, 66, 78, 104, 140],
-};
+export const WIND = { anticiklona: wind(1), ciklona: wind(-1) };

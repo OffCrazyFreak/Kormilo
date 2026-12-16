@@ -16,7 +16,7 @@
 		},
 		"deep": {
 			"label": "Weißes Meer",
-			"meaning": "Tieferes Wasser, sicher zum Befahren."
+			"meaning": "Hier ist das Wasser tiefer als 10 m. Prüfe Tiefen und Gefahren auf deiner Route."
 		},
 		"reef": {
 			"label": "Punktierter Kreis mit Kreuz",
@@ -98,5 +98,15 @@
 			"label": "Tafel am Ufer",
 			"meaning": "Eine weiße Tafel mit einem schwarzen, auf dem Kopf stehenden Anker steht am Ufer dort, wo ein Seekabel, eine Pipeline oder eine Einleitung ins Meer führt. Sie bedeutet: Hier nicht ankern."
 		}
+	},
+	"practice": "Übungskarte. Nicht zur Navigation.",
+	"whole": "Ganze Karte",
+	"zoom": "Vergrößern",
+	"chart": {
+		"village": "Punta",
+		"island": "O. VELA",
+		"cape": "Rt Bor",
+		"bay": "U. Mirna",
+		"light": "B Bl 5s 12m 7M"
 	}
 }

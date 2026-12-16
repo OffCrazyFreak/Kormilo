@@ -19,6 +19,7 @@ export function mount(
 	small: boolean,
 	read: () => { key: string; frame: IFrame; moving: boolean; reset: number },
 	failed: () => void,
+	clock = { current: 0 },
 ) {
 	const canvas = document.createElement("canvas");
 	let key = read().key;
@@ -37,7 +38,6 @@ export function mount(
 		? new OrthographicCamera(-170, 170, 170, -170, 0.1, 500)
 		: new PerspectiveCamera(39, 1, 0.04, 320);
 	let animation = 0,
-		elapsed = 0,
 		lastReset = 0,
 		prev = 0,
 		yaw = 0,
@@ -75,7 +75,6 @@ export function mount(
 			"boat-types",
 			"overtaking-zone",
 			"fire-wind",
-			"pressure-systems",
 			"battery-wiring",
 			"coast-distance",
 			"ship-lights-viewer",
@@ -107,33 +106,33 @@ export function mount(
 		}
 		const observer = new ResizeObserver(resize);
 		function replaceScene(nextKey: string) {
-			try {
-				releaseScene();
-				scene = new Scene();
-				key = nextKey;
-				model = JSON.parse(key);
-				const previousFixed = view.fixed;
-				view = assemble({ scene, model, small });
-				if (previousFixed !== view.fixed) {
-					yaw = pitch = 0;
-					zoom = 1;
-				}
-				center.set(...(view.center ?? [0, 0, 0]));
-				controls();
-				elapsed = 0;
-				dirty = true;
-				return true;
-			} catch {
-				cancelAnimationFrame(animation);
-				failed();
-				return false;
+			releaseScene();
+			scene = new Scene();
+			key = nextKey;
+			model = JSON.parse(key);
+			const previousFixed = view.fixed;
+			view = assemble({ scene, model, small });
+			if (previousFixed !== view.fixed) {
+				yaw = pitch = 0;
+				zoom = 1;
 			}
+			center.set(...(view.center ?? [0, 0, 0]));
+			controls();
+			clock.current = 0;
+			dirty = true;
 		}
 		function paint(now: number) {
-			animation = requestAnimationFrame(paint);
+			try {
+				drawFrame(now);
+				animation = requestAnimationFrame(paint);
+			} catch {
+				failed();
+			}
+		}
+		function drawFrame(now: number) {
 			if (!dirty && now - prev < 33) return;
 			const stateNow = read();
-			if (key !== stateNow.key && !replaceScene(stateNow.key)) return;
+			if (key !== stateNow.key) replaceScene(stateNow.key);
 			const { frame, moving, reset } = stateNow;
 			if (reset !== lastReset) {
 				yaw = pitch = 0;
@@ -147,7 +146,7 @@ export function mount(
 			if (last === state && !dirty && !moving) return;
 			last = state;
 			dirty = false;
-			if (moving) elapsed += delta;
+			const elapsed = clock.current + (moving ? delta : 0);
 			view.draw?.(frame, elapsed);
 			const a = D * (yaw + view.yaw),
 				b = D * max(-5, min(89.95, pitch + (view.elevation?.() ?? view.pitch)));
@@ -171,6 +170,7 @@ export function mount(
 			}
 			camera.lookAt(center);
 			renderer.render(scene, camera);
+			clock.current = elapsed;
 		}
 		function controls() {
 			if (view.fixed) {

@@ -17,30 +17,32 @@
 		}
 	},
 	"map": {
-		"hiddenLabel": "Tlačna karta severne poloble: središče {letter} s krožnimi izobarami",
+		"hiddenLabel": "Izobare okoli središča {letter} nad Jadranom.",
 		"label": "Tlačna karta severne poloble: {system, select, anticiklona {anticiklona (H), puščice vetra krožijo v smeri urnega kazalca in gredo od središča} other {ciklona (L), puščice vetra krožijo v nasprotni smeri urnega kazalca in gredo proti središču}}",
 		"north": "S",
-		"hemisphere": "severna polobla"
+		"hemisphere": "Severna polobla · primer za vajo",
+		"interval": "Izobare na 4 hPa"
 	},
 	"trendGroup": "Gibanje tlaka",
 	"trends": {
 		"raste": {
 			"label": "Tlak narašča",
-			"text": "Približuje se anticiklona: večinoma lepo vreme."
+			"text": "Rast tlaka pogosto spremlja bolj ustaljeno vreme."
 		},
 		"pada": {
 			"label": "Tlak pada",
-			"text": "Približuje se ciklona: oblaki, dež, veter."
+			"text": "Padec tlaka lahko napoveduje poslabšanje vremena."
 		},
 		"nagli": {
 			"label": "Hiter padec",
-			"text": "Poslabšanje in močan veter. Hitreje ko pada, bližje in močnejše je."
+			"text": "Nenaden padec tlaka lahko opozarja na močan veter. Preveri napoved."
 		}
 	},
-	"trendNote": "Risba je okvirna, brez natančnih vrednosti. Spremljaj, kako se tlak spreminja, ne kolikšen je: barometer beleži vsakih nekaj ur.",
+	"trendNote": "Premakni drsnik za odčitek barometra. Od 12. ure vidiš tudi spremembo v zadnjih 3 urah. Podatki so primer za vajo.",
 	"chart": {
 		"label": "Krivulja zračnega tlaka skozi nekaj ur, odčitki barometra: {trend, select, raste {tlak postopoma narašča} pada {tlak postopoma pada} other {tlak je najprej skoraj raven, nato hitro pade}}",
-		"pressure": "tlak",
-		"hours": "ure"
+		"pressure": "hPa",
+		"hours": "Ura meritve",
+		"hiddenLabel": "Urne meritve zračnega tlaka od 9. do 15. ure v hPa."
 	}
 }

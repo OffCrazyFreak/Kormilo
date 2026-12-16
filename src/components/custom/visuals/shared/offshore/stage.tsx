@@ -8,6 +8,7 @@ import type { IFrame, IModel } from "./spec";
 
 interface IStageProps {
 	model: IModel;
+	clock?: { current: number };
 	frame?: IFrame;
 	label?: string;
 	children?: ReactNode;
@@ -19,6 +20,7 @@ interface IStageProps {
 }
 export default function Stage({
 	model,
+	clock,
 	frame = {},
 	label,
 	children,
@@ -32,7 +34,7 @@ export default function Stage({
 	const offshore = isOffshoreLesson(model.id);
 
 	const { host, fallback } = useStage(
-		{ model, frame, moving, disabled, onDiagram },
+		{ model, clock, frame, moving, disabled, onDiagram },
 		reset,
 	);
 	const title = useTranslations("visualGallery.titles");
@@ -59,6 +61,7 @@ function observeScene(
 	small: boolean,
 	read: () => { key: string; frame: IFrame; moving: boolean; reset: number },
 	failed: () => void,
+	clock?: { current: number },
 ) {
 	let session: ReturnType<typeof import("./renderer").mount> | undefined;
 	let release: number | undefined;
@@ -82,7 +85,7 @@ function observeScene(
 		import("./renderer")
 			.then(({ mount }) => {
 				if (!cancelled && visible && !session)
-					session = mount(node, id, small, read, failed);
+					session = mount(node, id, small, read, failed, clock);
 			})
 			.catch(() => {
 				if (!cancelled) failed();
@@ -98,7 +101,14 @@ function observeScene(
 }
 
 function useStage(
-	{ model, frame = {}, moving = false, disabled, onDiagram }: IStageProps,
+	{
+		model,
+		clock,
+		frame = {},
+		moving = false,
+		disabled,
+		onDiagram,
+	}: IStageProps,
 	reset: number,
 ) {
 	const question = useContext(QuestionContext);
@@ -124,7 +134,8 @@ function useStage(
 			level === "A",
 			() => latest.current,
 			() => setFailed(true),
+			clock,
 		);
-	}, [level, fallback, model.id]);
+	}, [level, fallback, model.id, clock]);
 	return { host, fallback };
 }

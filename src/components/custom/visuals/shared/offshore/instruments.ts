@@ -216,79 +216,14 @@ export function sound({ scene, model: { kind } }: IWorld): IView {
 		},
 	};
 }
-export function compass({
-	scene,
-	model: { kind, variant, norths },
-}: IWorld): IView {
-	const pressure = kind === "ciklona" || kind === "anticiklona";
+export function compass({ scene, model: { norths } }: IWorld): IView {
 	cyl(scene, ink, 0, 0, 0, 3.41, 0.7);
 	ring(scene, 0xe5ac4e, 0, 0.36, 0, 3.25, 0.148);
 	cyl(scene, 0x163a50, 0, 0.39, 0, 3.08, 0.12);
-	function tickMarks() {
-		for (let j = 0; j < 72; j++) {
-			const a = group(scene);
-			a.rotation.y = -j * 5 * D;
-			box(
-				a,
-				j % 18 === 0 ? gold : white,
-				0,
-				0.49,
-				-2.87,
-				0.025,
-				0.04,
-				j % 6 === 0 ? 0.34 : 0.145,
-			);
-		}
-	}
-	if (pressure) {
-		tickMarks();
-		for (const radius of [0.85, 1.48, 2.1, 2.72])
-			ring(scene, flat(0x99cad7, 0.53), 0, 0.499, 0, radius, 0.017);
-		const north = display(
-			scene,
-			"N",
-			0,
-			0.54,
-			-2.61,
-			0.39,
-			0.39,
-			"#163a50",
-			"#f7c861",
-		);
-		if (north) north.rotation.x = -PI / 2;
-	}
-	if (pressure) {
-		function pressureArrows() {
-			const high = kind === "anticiklona";
-			for (let i = 0; i < 4; i++) {
-				const points = arr(19, (j) => {
-					const a = ((i + 0.35) * PI) / 2 + j * 0.106 * (high ? 1 : -1),
-						r = high ? 0.77 + j * 0.097 : 2.51 - j * 0.097;
-					return [sin(a) * r, 0.65, -cos(a) * r];
-				});
-				tube(scene, high ? gold : 0x53e6ee, points, 0.048);
-				arrow(scene, flat(white), points[15] ?? [], points[18] ?? [], 0.082);
-			}
-			const face = display(
-				scene,
-				variant ?? "",
-				0,
-				0.56,
-				0,
-				1.1,
-				0.94,
-				"#163a50",
-				"#ffffff",
-			);
-			if (face) face.rotation.x = -PI / 2;
-		}
-		pressureArrows();
-	} else {
-		compassCard(scene);
-	}
+	compassCard(scene);
 	const { track: drift, refs } = courseReferences(scene, norths);
 	const needle = group(scene);
-	needle.visible = !pressure;
+
 	for (const side of [-1, 1])
 		rod(
 			needle,
@@ -301,9 +236,9 @@ export function compass({
 		);
 	cyl(needle, gold, 0, 0.84, 0, 0.146, 0.11);
 	return {
-		distance: pressure ? 11.42 : 10.96,
+		distance: 10.96,
 		yaw: 0,
-		pitch: pressure ? 80 : 89.94,
+		pitch: 89.94,
 		fixed: true,
 		draw({ value = 0, track, norths: angles }) {
 			refs.forEach((g, i) => {

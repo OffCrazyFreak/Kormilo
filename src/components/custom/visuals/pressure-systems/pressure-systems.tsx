@@ -98,7 +98,7 @@ export default function PressureSystems({
 						/>
 					)}
 
-					<div className="mx-auto max-w-md">
+					<div className="mx-auto max-w-2xl">
 						<TrendChart trend={selectedTrend} hideAnswer={hideAnswer} />
 					</div>
 

@@ -16,7 +16,7 @@
 		},
 		"deep": {
 			"label": "White sea",
-			"meaning": "Deeper water, safe for navigation."
+			"meaning": "Water here is deeper than 10 m. Check depths and hazards along your route."
 		},
 		"reef": {
 			"label": "Dotted circle with a cross",
@@ -98,5 +98,15 @@
 			"label": "Sign on the shore",
 			"meaning": "A white board with a black upside-down anchor stands on the shore where a submarine cable, pipeline or outfall enters the sea. It means: do not anchor here."
 		}
+	},
+	"practice": "Practice chart. Do not use for navigation.",
+	"whole": "Whole chart",
+	"zoom": "Zoom in",
+	"chart": {
+		"village": "Punta",
+		"island": "O. VELA",
+		"cape": "Rt Bor",
+		"bay": "U. Mirna",
+		"light": "B Bl 5s 12m 7M"
 	}
 }

@@ -17,30 +17,32 @@
 		}
 	},
 	"map": {
-		"hiddenLabel": "Druckkarte der Nordhalbkugel: Mittelpunkt {letter} mit kreisförmigen Isobaren",
+		"hiddenLabel": "Isobaren um das Zentrum {letter} über der Adria.",
 		"label": "Druckkarte der Nordhalbkugel: {system, select, anticiklona {Hochdruckgebiet (H), die Windpfeile kreisen im Uhrzeigersinn und gehen vom Mittelpunkt weg} other {Tiefdruckgebiet (T), die Windpfeile kreisen gegen den Uhrzeigersinn und gehen zum Mittelpunkt hin}}",
 		"north": "N",
-		"hemisphere": "Nordhalbkugel"
+		"hemisphere": "Nordhalbkugel · Übungsbeispiel",
+		"interval": "Isobaren alle 4 hPa"
 	},
 	"trendGroup": "Druckverlauf",
 	"trends": {
 		"raste": {
 			"label": "Druck steigt",
-			"text": "Ein Hochdruckgebiet nähert sich: meist schönes Wetter."
+			"text": "Steigender Luftdruck geht oft mit stabilerem Wetter einher."
 		},
 		"pada": {
 			"label": "Druck fällt",
-			"text": "Ein Tiefdruckgebiet nähert sich: Wolken, Regen, Wind."
+			"text": "Sinkender Luftdruck kann auf eine Wetterverschlechterung hinweisen."
 		},
 		"nagli": {
 			"label": "Rascher Fall",
-			"text": "Das Wetter wird schlechter, starker Wind. Je schneller der Druck fällt, desto näher und stärker."
+			"text": "Ein starker Druckabfall kann vor starkem Wind warnen. Prüfe die Vorhersage."
 		}
 	},
-	"trendNote": "Die Zeichnung ist nur ein grober Anhaltspunkt, ohne genaue Werte. Achte darauf, wie sich der Druck ändert, nicht wie hoch er ist: Lies das Barometer alle paar Stunden ab und notiere es.",
+	"trendNote": "Bewege den Regler, um das Barometer abzulesen. Ab 12 Uhr siehst du auch die Änderung der letzten 3 Stunden. Die Werte sind ein Übungsbeispiel.",
 	"chart": {
 		"label": "Kurve des Luftdrucks über mehrere Stunden, Barometerablesungen: {trend, select, raste {der Druck steigt allmählich} pada {der Druck fällt allmählich} other {der Druck ist zuerst fast gleichbleibend und fällt dann plötzlich}}",
-		"pressure": "Druck",
-		"hours": "Std."
+		"pressure": "hPa",
+		"hours": "Uhrzeit",
+		"hiddenLabel": "Stündliche Luftdruckwerte von 9 bis 15 Uhr in hPa."
 	}
 }
