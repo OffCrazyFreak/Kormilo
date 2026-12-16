@@ -7,5 +7,17 @@
 	"sidebarMenuDescription": "Glavna navigacija.",
 	"sidebarMenuTitle": "Meni",
 	"signIn": "Prijava",
+	"support": {
+		"later": "Morda pozneje",
+		"passed": {
+			"body": "Želimo ti mirno morje! S kavo za {amount, number} € podpreš Kormilo in vse naše druge aplikacije.",
+			"title": "Čestitamo za opravljen izpit!"
+		},
+		"tip": "Časti nam kavo (Ko-fi)",
+		"weekly": {
+			"body": "S kavo za {amount, number} € podpreš Kormilo in vse naše druge aplikacije.",
+			"title": "Ti Kormilo pomaga?"
+		}
+	},
 	"toggleSidebar": "Odpri ali zapri stransko vrstico"
 }

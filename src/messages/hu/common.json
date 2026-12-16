@@ -7,5 +7,17 @@
 	"sidebarMenuDescription": "Főmenü.",
 	"sidebarMenuTitle": "Menü",
 	"signIn": "Bejelentkezés",
+	"support": {
+		"later": "Talán később",
+		"passed": {
+			"body": "Jó szelet kívánunk! Egy {amount, number} eurós kávéval a Kormilót és az összes többi alkalmazásunkat is támogatod.",
+			"title": "Gratulálunk a sikeres vizsgához!"
+		},
+		"tip": "Hívj meg minket egy kávéra (Ko-fi)",
+		"weekly": {
+			"body": "Egy {amount, number} eurós kávéval a Kormilót és az összes többi alkalmazásunkat is támogatod.",
+			"title": "Segít a Kormilo?"
+		}
+	},
 	"toggleSidebar": "Az oldalsáv megnyitása vagy bezárása"
 }
