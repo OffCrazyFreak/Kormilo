@@ -56,3 +56,9 @@ body:has(header[data-riva]) [data-back-to-top]:hover {
 	background: #00182678;
 	backdrop-filter: blur(5px);
 }
+[data-riva-menu] button .truncate {
+	color: #fff7e2;
+}
+[data-riva-menu] button .truncate.text-xs {
+	color: #fff7e2c9;
+}

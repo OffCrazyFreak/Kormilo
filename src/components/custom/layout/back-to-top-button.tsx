@@ -118,7 +118,11 @@ export default function BackToTopButton() {
 
 		// A bottom bar such as the install banner can appear or go while the page is idle.
 		const observer = new MutationObserver(onScroll);
-		observer.observe(document.body, { childList: true, subtree: true });
+		observer.observe(document.body, {
+			childList: true,
+			subtree: true,
+			attributeFilter: ["data-departed"],
+		});
 
 		return () => {
 			observer.disconnect();
