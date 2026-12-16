@@ -135,7 +135,7 @@ MCP servers (connections that let an agent read a service directly) are listed t
 
 [Renovate](https://docs.renovatebot.com/configuration-options/#basebranchpatterns) reads the configuration on main and opens updates against dev once the GitHub app has access.
 
-Renovate [waits at least 24 hours](https://docs.renovatebot.com/configuration-options/#minimumreleaseage) before proposing a new npm version. Its default strict filter skips versions still in that window. This matches pnpm’s age check. A newer indirect dependency can still block installation. In that case, rerun the check after the newest blocked package is 24 hours old.
+Renovate [waits at least 24 hours](https://docs.renovatebot.com/configuration-options/#minimumreleaseage) before proposing routine npm updates. Its default strict filter skips versions still in that window. This uses the same 24-hour window as pnpm. A newer indirect dependency can still block installation. In that case, rerun the check after the newest blocked package is 24 hours old.
 
 Review and merge each update manually. Keep the action pins at full commit hashes. Check the package scripts and lockfile before running code from a contributor.
 
