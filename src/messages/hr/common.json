@@ -8,6 +8,7 @@
 	"sidebarMenuTitle": "Izbornik",
 	"signIn": "Prijava",
 	"support": {
+		"coffee": "Počasti kavom",
 		"later": "Možda kasnije",
 		"passed": {
 			"body": "Želimo ti mirno more! Kavom od {amount, number} € podržavaš Kormilo i sve naše druge aplikacije.",
