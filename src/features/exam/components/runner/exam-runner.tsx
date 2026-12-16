@@ -20,7 +20,11 @@ import {
 	setExamAnswer,
 	toggleExamFlag,
 } from "@/lib/progress/exam-session-actions";
-import { isAnswered, isFlagged } from "@/lib/progress/exam-session-selectors";
+import {
+	findExamSession,
+	isAnswered,
+	isFlagged,
+} from "@/lib/progress/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import useProgress from "@/lib/progress/use-progress";
 import randomId from "@/lib/random-id";
@@ -89,17 +93,21 @@ export default function ExamRunner({
 	}
 
 	function finish(finishedAt: number) {
-		trackExamSubmitted(course, session, finishedAt);
+		let submitted: IExamSession | undefined;
 		setConfirmOpen(false);
 		setGridOpen(false);
 
-		update((current) =>
-			submitExam(course, current, session.id, {
+		update((current) => {
+			const next = submitExam(course, current, session.id, {
 				finishedAt,
 				answeredAt: Date.now(),
 				makeId: randomId,
-			}),
-		);
+			});
+			if (next !== current) submitted = findExamSession(next, session.id);
+			return next;
+		});
+
+		if (submitted) trackExamSubmitted(submitted);
 	}
 
 	// A hand-in that races the clock's next tick is stamped at the deadline, the same as the clock would.

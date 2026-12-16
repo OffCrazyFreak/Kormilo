@@ -5,7 +5,7 @@ import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import ExamRunner from "@/features/exam/components/runner/exam-runner";
 import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
-import { examBlocks, isPlayableExam } from "@/features/exam/utils/exam-blocks";
+import { playableExamBlocks } from "@/features/exam/utils/exam-blocks";
 import useCourse from "@/lib/content/course-context";
 import { discardExamSession } from "@/lib/progress/exam-session-actions";
 import { findExamSession } from "@/lib/progress/exam-session-selectors";
@@ -84,13 +84,7 @@ export default function ExamRunnerPage({
 		);
 	}
 
-	if (
-		!isPlayableExam(
-			course,
-			session.level,
-			examBlocks(course, session.level, session.questionIds),
-		)
-	) {
+	if (!playableExamBlocks(course, session)) {
 		return (
 			<MissingExam
 				title={t("outdated.title")}
