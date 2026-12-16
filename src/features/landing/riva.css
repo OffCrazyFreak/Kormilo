@@ -520,7 +520,9 @@
 
 .force-light
 	[data-sonner-toaster][data-y-position="top"][data-x-position="right"] {
-	margin-top: 18px;
+	@media (min-width: 768px) {
+		margin-top: 18px;
+	}
 	@layer components {
 		& [data-cancel],
 		& [data-close-button] {

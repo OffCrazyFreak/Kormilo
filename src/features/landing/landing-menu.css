@@ -75,7 +75,12 @@ body:has(header[data-riva]) [data-back-to-top]:hover {
 	border-radius: 19px;
 	box-shadow: 0 6px 20px #02182630;
 	& [role="menuitem"] {
+		color: #fff7e2;
 		border-radius: 10px;
+	}
+	& [data-slot="dropdown-menu-item"]:focus-visible {
+		outline: 2px solid #ffd390;
+		outline-offset: -2px;
 	}
 	& [hreflang] {
 		font:
@@ -102,4 +107,9 @@ body:has(header[data-riva]) [data-back-to-top]:hover {
 	& [aria-checked="true"] svg {
 		color: inherit;
 	}
+}
+
+body:has(.riva-dropdown[data-state="open"])
+	[data-sonner-toaster][data-x-position="right"][data-y-position="top"] {
+	visibility: hidden;
 }
