@@ -8,7 +8,7 @@
 
 [![Live](https://img.shields.io/badge/live-kormilo.eu-00aef3)](https://kormilo.eu) [![License: PolyForm NC 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](./LICENSE) ![TanStack Start](https://img.shields.io/badge/TanStack%20Start-black) ![React](https://img.shields.io/badge/React-149eca) ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6) ![Turso](https://img.shields.io/badge/Turso-4ff8d2)
 
-[Kormilo logos](public/brand/README.md) · [Download SVG and PNG files](public/brand/kormilo-logos.zip)
+[Kormilo logos in SVG and PNG](public/brand/)
 
 ## Description
 

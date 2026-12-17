@@ -1,6 +1,6 @@
 # Kormilo logos
 
-[Download all 16 files](./kormilo-logos.zip) or choose a single file below. Start with the [navy logo on transparent PNG](./png/kormilo-logo-navy.png) for a light background. The wheel alone fits a profile picture or a small space where the name is already visible.
+Start with the [navy logo on transparent PNG](./png/kormilo-logo-navy.png) for a light background. The wheel alone fits a profile picture or a small space where the name is already visible.
 
 | Background | Full logo | Wheel only |
 | --- | --- | --- |
@@ -15,4 +15,4 @@ SVG files scale with the design. Letters are paths, so the recipient needs no fo
 
 The colours are navy `#05293B`, ivory `#FFFAE8` and gold `#E0AB45`, `#D39C3C`, `#B07D22`. For one-colour reproduction use solid black or white. The arrow remains visible in both versions.
 
-When updating the artwork, keep the corresponding PNG and SVG together. Rebuild the archive from this directory with `zip -X -FS kormilo-logos.zip png/kormilo-*.png svg/kormilo-*.svg`. The app uses separate icons, shortcuts and a shared wheel.
+When updating the artwork, keep the corresponding PNG and SVG together. The app uses separate icons, shortcuts and a shared wheel.
