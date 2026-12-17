@@ -30,8 +30,9 @@ footer[data-riva] {
 	& [data-wordmark] {
 		color: #fff7e2;
 		display: inline-flex;
-		font-size: clamp(54px, 6.6vw, 120px);
-		letter-spacing: -0.05em;
+		font-size: clamp(30px, 10vw, 44px);
+		white-space: nowrap;
+		letter-spacing: -0.04em;
 	}
 	& :where(a, a svg) {
 		color: #fff7e2;

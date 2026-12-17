@@ -43,17 +43,15 @@
 	}
 	& .riva-wordmark {
 		position: absolute;
-		inset: 31% 0 auto;
-		transform: translateY(-50%);
-		text-align: center;
-		font:
-			bold min(24vw, 48svh) / 1 Georgia,
-			serif;
-		text-shadow: 0 2px 6px #001c32;
+		top: calc(var(--h) * 0.31);
+		left: 50%;
+		transform: translate(-50%, -50%);
+		width: min(100%, var(--h) * 2.03);
+		height: auto;
+		pointer-events: none;
 	}
 	&[data-live] .riva-wordmark {
 		opacity: 0;
-		text-shadow: none;
 	}
 	& .riva-slogan,
 	& h2,
@@ -301,7 +299,7 @@
 	}
 	@media (max-width: 767px) {
 		& .riva-wordmark {
-			top: 28%;
+			top: calc(var(--h) * 0.28);
 		}
 		& .seascape {
 			background-image: url(/riva/marina-mobile.webp);
@@ -376,6 +374,10 @@
 		& #ready {
 			align-items: end;
 		}
+		& #end {
+			min-height: 100svh;
+			padding-top: 96px;
+		}
 		& #end h2 {
 			font-size: clamp(30px, 9.5vw, 39px);
 		}
@@ -405,12 +407,6 @@
 }
 
 .riva #hero {
-	& .riva-wordmark svg {
-		color: inherit;
-		width: 0.665em;
-		height: 0.665em;
-		vertical-align: baseline;
-	}
 	& small {
 		letter-spacing: 0;
 		text-transform: none;

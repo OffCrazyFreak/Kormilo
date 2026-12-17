@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { BookOpen, ClipboardCheck, PencilLine } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { studyLinks } from "@/components/custom/layout/header";
-import Wordmark from "@/components/custom/layout/wordmark";
+import { HERO_WORDMARK } from "../../constants/hero-wordmark";
 import LandingCtas from "../landing-ctas";
 
 const icons = { lessons: BookOpen, practice: PencilLine, exam: ClipboardCheck };
@@ -11,9 +11,13 @@ export default function HeroSection() {
 	const nav = useTranslations("layout.header.nav");
 	return (
 		<section id="hero">
-			<span className="riva-wordmark">
-				<Wordmark className="text-inherit!" />
-			</span>
+			<img
+				className="riva-wordmark"
+				src={HERO_WORDMARK}
+				alt="Kormilo"
+				width={2560}
+				height={1152}
+			/>
 			<div>
 				<h1>
 					<small>{t("hero.eyebrow")}</small>

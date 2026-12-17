@@ -19,7 +19,7 @@ Scroll events request the next [browser frame](https://developer.mozilla.org/en-
 
 ## Check a change
 
-Open the public route signed out at 375 and 1440 px. Compare the boat, wheel and shoreline against the approved Riva at the same scroll position. Follow each study link, open search and the mobile menu, expand a question, scroll to the anchor and back, then repeat with reduced motion and WebGL disabled. Check all six locales for wrapping. Course facts and dates follow [SEO.md](./SEO.md).
+Open the public route signed out at 320, 375 and 1440 px. Compare the first paint with the first 3D frame. Both use the same SVG image with fixed letter widths, also used in 2D. Check that the footer name fits beside the social links on one line and that the closing title clears the mobile header at the end of the page. Compare the boat, wheel and shoreline against the approved Riva at the same scroll position. Follow each study link, open search and the mobile menu, expand a question, scroll to the anchor and back, then repeat with reduced motion and WebGL disabled. Check all six locales for wrapping. Course facts and dates follow [SEO.md](./SEO.md).
 
 The design uses [The Pudding's sticky graphic approach](https://pudding.cool/process/scrollytelling-sticky/) so normal document scrolling controls a single backdrop. [Wally](https://www.wally.com/en-us/) and [Riva Yacht](https://www.riva-yacht.com/en-us/) informed the open navigation above the boat.
 
