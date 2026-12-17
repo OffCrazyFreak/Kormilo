@@ -1,8 +1,15 @@
 import * as T from "three";
 
 function titleTexture(image: HTMLImageElement) {
-	const texture = new T.Texture(image);
-	texture.needsUpdate = true;
+	// Some browsers upload the SVG at its CSS size into a full-size texture.
+	const canvas = document.createElement("canvas");
+	canvas.width = image.naturalWidth;
+	canvas.height = image.naturalHeight;
+	const context = canvas.getContext("2d");
+	if (!context) throw new Error("Cannot draw the landing wordmark");
+	context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+	const texture = new T.CanvasTexture(canvas);
 	texture.colorSpace = T.SRGBColorSpace;
 	texture.minFilter = T.LinearMipmapNearestFilter;
 	return texture;
