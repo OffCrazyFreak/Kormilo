@@ -406,23 +406,26 @@
 			font-size: 36px;
 		}
 		& #phone figure {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			gap: 14px;
-			margin: 12px 0 0;
+			aspect-ratio: 20 / 17;
+			width: min(100%, 28rem);
+			margin: 12px auto 0;
 		}
 		& #phone figure img:first-child {
-			width: 44%;
-			object-fit: cover;
-			object-position: 25% 35%;
-			height: 220px;
+			position: absolute;
+			right: 0;
+			bottom: 6%;
+			z-index: 1;
+			width: 70%;
+			transform: rotate(2deg);
+			border: 1px solid #82919d;
+			border-radius: 12px;
 		}
 		& #phone figure img + img {
-			position: relative;
-			inset: auto;
-			width: 51%;
-			order: -1;
+			inset: 0 auto auto 0;
+			width: 36%;
+			transform: rotate(-2deg);
+			border: 4px solid #142337;
+			border-radius: 8px;
 		}
 	}
 }
