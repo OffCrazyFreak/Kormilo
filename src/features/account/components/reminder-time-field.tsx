@@ -84,14 +84,14 @@ export default function ReminderTimeField({
 	}
 
 	return (
-		<fieldset className="min-w-0 py-3">
-			<legend className="text-[0.95rem] leading-6 font-semibold">
+		<fieldset className="min-w-0 pb-3">
+			<legend className="mx-auto pt-3 text-center text-[0.95rem] leading-6 font-semibold">
 				{t("timeLabel")}
 			</legend>
 
 			<WheelPickerWrapper
 				className={cn(
-					"mt-2 w-full max-w-[40rem]",
+					"mx-auto mt-2 w-full max-w-[40rem]",
 					disabled && "pointer-events-none opacity-60",
 				)}
 			>
@@ -117,7 +117,7 @@ export default function ReminderTimeField({
 				/>
 			</WheelPickerWrapper>
 
-			<p className="mt-2 text-[0.85rem] text-muted-foreground">
+			<p className="mt-2 text-center text-[0.85rem] text-muted-foreground">
 				{t("timeZone", { zone: timeZone })}
 			</p>
 		</fieldset>
