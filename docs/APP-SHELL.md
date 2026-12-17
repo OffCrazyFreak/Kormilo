@@ -54,6 +54,10 @@ On the landing page, only dialog triggers use automatic width. The desktop accou
 
 The site header (`layout/header.tsx`) shows the logo with the Lekcije, Vježba and Ispit links right after it; on the right it has the search field from `lg` (a magnifier button next to the menu button below `lg`), the language menu and the account menu or Prijava. On a phone the order is search, menu button, Prijava (the same pill as the in-app top bar, which shows search, Preference, Prijava); once signed in the phone header holds only search and the menu button, and the account row (`MenuAccountRow`: photo, name and e-mail like the sidebar footer, opening the account menu) sits in the menu sheet under the language row, while from `md` the avatar stays in the header. The active link in the site header uses the `ocean` colour for its text and underline (6:1 on the paper header; the dark theme value is a lighter blue), instead of `#00aef3`, which was about 2.5:1. The header links `/ucenje`, `/vjezba` and `/ispit` live in the app layout, so on the public pages they only show this state if a public route is added under them.
 
+## Footer year
+
+The shared site footer uses the Croatian calendar for the copyright year in all languages. The year changes at midnight in Zagreb on January 1 without a reload. Returning to a tab or restoring a cached page also checks the year. To verify, advance a test browser clock across midnight without navigating and check the visible year and the time element.
+
 ## Motion
 
 All motion comes from tokens and a few classes in `src/styles.css`.

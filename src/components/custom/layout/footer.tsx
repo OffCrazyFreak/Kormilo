@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { useTranslations } from "use-intl";
 import FloatingDuck from "@/components/custom/layout/floating-duck";
 import FooterWaves from "@/components/custom/layout/footer-waves";
@@ -11,9 +11,54 @@ import {
 import useIsLanding from "./use-is-landing";
 import Wordmark from "./wordmark";
 
+const zagrebYear = new Intl.DateTimeFormat("en", {
+	timeZone: "Europe/Zagreb",
+	year: "numeric",
+});
+
+function copyrightYear() {
+	return zagrebYear.format(new Date());
+}
+
+// An offline copy may still contain last year's server-rendered date.
+function initialYear() {
+	if (typeof document === "undefined") return copyrightYear();
+	return (
+		document.querySelector<HTMLTimeElement>("time[data-copyright-year]")
+			?.dateTime || copyrightYear()
+	);
+}
+
+function subscribeToYearChange(update: () => void) {
+	let timer: number;
+	function refresh() {
+		window.clearTimeout(timer);
+		// Zagreb is on CET on January 1. Browser timers accept at most 2^31 - 1 ms.
+		const nextYear = Number(copyrightYear()) + 1;
+		const midnight = Date.parse(`${nextYear}-01-01T00:00:00+01:00`);
+		timer = window.setTimeout(
+			refresh,
+			Math.max(0, Math.min(midnight - Date.now(), 2_147_483_647)),
+		);
+		update();
+	}
+	refresh();
+	document.addEventListener("visibilitychange", refresh);
+	window.addEventListener("pageshow", refresh);
+	return () => {
+		window.clearTimeout(timer);
+		document.removeEventListener("visibilitychange", refresh);
+		window.removeEventListener("pageshow", refresh);
+	};
+}
+
 export default function Footer() {
 	const landing = useIsLanding();
-	const year = new Date().getFullYear();
+	const year = useSyncExternalStore(
+		subscribeToYearChange,
+		copyrightYear,
+		initialYear,
+	);
 	const linkedinRef = useRef<LinkedinIconHandle>(null);
 	const githubRef = useRef<GithubIconHandle>(null);
 	const t = useTranslations("layout.footer");
@@ -32,7 +77,12 @@ export default function Footer() {
 			<div className="page-wrap relative z-10 flex flex-wrap items-center justify-between gap-x-4 text-xs text-muted-foreground">
 				{landing && <Wordmark />}
 				<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-					<p>Kormilo © Jakov Jakovac {year}</p>
+					<p>
+						Kormilo © Jakov Jakovac{" "}
+						<time data-copyright-year dateTime={year}>
+							{year}
+						</time>
+					</p>
 					<nav aria-label={t("siteNav")} className="flex gap-3">
 						<Link
 							to="/pitanja"
