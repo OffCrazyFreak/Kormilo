@@ -64,7 +64,7 @@ export function createPushSender(
 				{
 					TTL: Math.min(ttl, TTL_SECONDS),
 					timeout: REQUEST_TIMEOUT_MS,
-					urgency: "normal",
+					urgency: "high",
 					vapidDetails: {
 						subject: config.subject,
 						publicKey: config.publicKey,
