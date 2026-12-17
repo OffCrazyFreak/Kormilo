@@ -82,7 +82,11 @@ function release(scene: T.Scene) {
 	});
 }
 
-export function mount(sea: HTMLCanvasElement, context: WebGL2RenderingContext) {
+export function mount(
+	sea: HTMLCanvasElement,
+	context: WebGL2RenderingContext,
+	wordmark: HTMLImageElement,
+) {
 	const renderer = new T.WebGLRenderer({
 		canvas: sea,
 		context,
@@ -106,7 +110,7 @@ export function mount(sea: HTMLCanvasElement, context: WebGL2RenderingContext) {
 		const sail = vessel(scene);
 		const swim = companion(scene);
 		const move = chartRoute(world);
-		const paint = titleLayer(layer, renderer, scene, camera);
+		const paint = titleLayer(layer, renderer, scene, camera, wordmark);
 		let width = 0,
 			height = 0,
 			pixelRatio = 0;
@@ -115,7 +119,7 @@ export function mount(sea: HTMLCanvasElement, context: WebGL2RenderingContext) {
 			const w = sea.clientWidth,
 				h = sea.clientHeight;
 			if (w * h === 0) return false;
-			const title = visibleTitle(w, h, heroOffset);
+			const title = visibleTitle(w, h, heroOffset + wordmark.offsetTop);
 			const budget = title ? 2073600 : 1040000;
 			const ratio = Math.min(
 				1.6,
