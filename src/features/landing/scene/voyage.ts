@@ -232,10 +232,15 @@ export function startVoyage(page: HTMLElement, mode: VisualMode) {
 	async function loadScene() {
 		context = sea.getContext("webgl2", { antialias: true, alpha: false });
 		if (!context) return fallback();
-		const { mount } = await import("./renderer");
+		const wordmark = page.querySelector<HTMLImageElement>(".riva-wordmark");
+		if (!wordmark) return fallback();
+		const [{ mount }] = await Promise.all([
+			import("./renderer"),
+			wordmark.decode(),
+		]);
 		if (!active || attempted) return;
 		if (context.isContextLost()) return fallback();
-		scene = mount(sea, context);
+		scene = mount(sea, context, wordmark);
 		request();
 	}
 	if (mode === "2D") fallback();
