@@ -8,6 +8,8 @@
 
 [![Live](https://img.shields.io/badge/live-kormilo.eu-00aef3)](https://kormilo.eu) [![License: PolyForm NC 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue.svg)](./LICENSE) ![TanStack Start](https://img.shields.io/badge/TanStack%20Start-black) ![React](https://img.shields.io/badge/React-149eca) ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6) ![Turso](https://img.shields.io/badge/Turso-4ff8d2)
 
+[Kormilo logos](public/brand/README.md) · [Download SVG and PNG files](public/brand/kormilo-logos.zip)
+
 ## Description
 
 The licence exam is oral, and the usual material is a long script. Kormilo splits the course into small lessons written in plain words, with interactive drawings for the parts that are visual (lights, buoys, right of way, radio), then lets you practise with questions and rehearse the oral exam with study cards. A readiness meter shows how close you are to passing.
