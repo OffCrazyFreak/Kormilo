@@ -93,4 +93,9 @@ footer[data-riva] {
 			padding-inline: 5vw;
 		}
 	}
+	@media (max-width: 767px) and (max-height: 570px) {
+		& .page-wrap {
+			padding-block: 12px;
+		}
+	}
 }
