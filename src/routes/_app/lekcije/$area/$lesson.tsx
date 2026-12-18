@@ -16,7 +16,7 @@ function findLesson(content: ICourse, area: string, slug: string) {
 	return lesson?.area === area ? lesson : undefined;
 }
 
-export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
+export const Route = createFileRoute("/_app/lekcije/$area/$lesson")({
 	staticData: { immersive: true },
 	// Loaders are not code-split, so the course loads lazily here; only the head text goes into the page payload.
 	loader: async ({ params, context, location }) => {
@@ -42,7 +42,8 @@ export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 
 		return pageHead({
 			t,
-			path: `/ucenje/${params.area}/${params.lesson}`,
+			path: `/lekcije/${params.area}/${params.lesson}`,
+			tabTitle: loaderData?.title,
 			title: loaderData
 				? t("lesson.title", { lesson: loaderData.title })
 				: t("lesson.fallbackTitle"),
@@ -51,18 +52,18 @@ export const Route = createFileRoute("/_app/ucenje/$area/$lesson")({
 				? [
 						breadcrumbJsonLd(
 							[
-								{ name: t("breadcrumb.learn"), path: "/ucenje" },
+								{ name: t("breadcrumb.learn"), path: "/lekcije" },
 								...(loaderData.areaTitle
 									? [
 											{
 												name: loaderData.areaTitle,
-												path: `/ucenje/${params.area}`,
+												path: `/lekcije/${params.area}`,
 											},
 										]
 									: []),
 								{
 									name: loaderData.title,
-									path: `/ucenje/${params.area}/${params.lesson}`,
+									path: `/lekcije/${params.area}/${params.lesson}`,
 								},
 							],
 							t.locale,

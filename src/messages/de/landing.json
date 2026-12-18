@@ -6,7 +6,7 @@
 		"freeNote": "Ohne Registrierung."
 	},
 	"hero": {
-		"eyebrow": "Skipper-Prüfung in Kroatien (A und B)",
+		"eyebrow": "Vorbereitung auf die Skipper-Prüfung in Kroatien (A und B)",
 		"try": "Probier’s aus",
 		"title": "Segle ruhig los,<br></br><accent>komm bereit</accent> im Hafen an.",
 		"description": "Kormilo führt dich durch die ganze Prüfung zum Skipper (voditelj brodice), ruhig und klar, vom hellen Morgen bis zur Sternennacht."
@@ -74,7 +74,7 @@
 	"pillars": {
 		"title": "So <accent>führt dich Kormilo</accent>",
 		"learn": {
-			"name": "Lernen",
+			"name": "Lektionen",
 			"tagline": "Kurze visuelle Lektionen",
 			"detail": "Der Lernstoff in kleine, klare Teile zerlegt. Keine Textwand."
 		},

@@ -14,7 +14,7 @@ function findArea(areas: IArea[], slug: string) {
 	return areas.find((area) => area.slug === slug);
 }
 
-export const Route = createFileRoute("/_app/ucenje/$area/")({
+export const Route = createFileRoute("/_app/lekcije/$area/")({
 	loader: async ({ params, context, location }) => {
 		const area = findArea(await loadAreas(context.getLocale()), params.area);
 
@@ -29,7 +29,8 @@ export const Route = createFileRoute("/_app/ucenje/$area/")({
 
 		return pageHead({
 			t,
-			path: `/ucenje/${params.area}`,
+			path: `/lekcije/${params.area}`,
+			tabTitle: loaderData?.title,
 			title: loaderData
 				? t("area.title", { area: loaderData.title })
 				: t("area.fallbackTitle"),
@@ -38,8 +39,8 @@ export const Route = createFileRoute("/_app/ucenje/$area/")({
 				? [
 						breadcrumbJsonLd(
 							[
-								{ name: t("breadcrumb.learn"), path: "/ucenje" },
-								{ name: loaderData.title, path: `/ucenje/${params.area}` },
+								{ name: t("breadcrumb.learn"), path: "/lekcije" },
+								{ name: loaderData.title, path: `/lekcije/${params.area}` },
 							],
 							t.locale,
 						),

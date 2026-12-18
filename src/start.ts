@@ -8,6 +8,7 @@ import {
 	createStart,
 } from "@tanstack/react-start";
 import { canonicalSearchUrl } from "@/lib/http/canonical-search";
+import { localeOfPath, stripLocale, withLocale } from "@/lib/i18n/locales";
 import { applySecurityHeaders } from "@/lib/security-headers";
 
 // Netlify applies the netlify.toml headers to static files only; pages, server functions and /api/auth come from this middleware.
@@ -18,10 +19,32 @@ const securityHeadersMiddleware = createMiddleware().server(
 	},
 );
 
+function legacyLessonPath(path: string) {
+	const segment = path.split("/", 2)[1];
+	if (!segment) return null;
+	try {
+		if (decodeURIComponent(segment).toLowerCase() === "ucenje") {
+			return `/lekcije${path.slice(segment.length + 1)}`;
+		}
+	} catch {
+		// Leave malformed escape sequences to the router.
+	}
+	return null;
+}
+
 // Pages are redirected to the query form the router writes itself; see canonical-search.ts for why.
 const canonicalSearchMiddleware = createMiddleware().server(
 	async ({ next, request }) => {
 		const url = new URL(request.url);
+		const nextPath = legacyLessonPath(stripLocale(url.pathname));
+		if (nextPath && (request.method === "GET" || request.method === "HEAD")) {
+			url.pathname = withLocale(nextPath, localeOfPath(url.pathname));
+			return new Response(null, {
+				status: 308,
+				headers: { Location: (canonicalSearchUrl(url) ?? url).toString() },
+			});
+		}
+
 		const isPage =
 			request.method === "GET" &&
 			request.headers.get("accept")?.includes("text/html") &&

@@ -18,6 +18,7 @@ export const Route = createFileRoute("/_app/vjezba/")({
 		return pageHead({
 			t,
 			path: "/vjezba",
+			tabTitle: headTranslator(matches, "appShell")("nav.practice"),
 			title: t("practice.title"),
 			description: t("practice.description"),
 			noindex: true,

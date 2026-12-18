@@ -3,7 +3,7 @@ import { courseLessonOrder } from "@/lib/content/lesson-order";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 
-/** Lessons finished and in all for the level, the intro lesson included, as on the progress page and /ucenje. */
+/** Lessons finished and in all for the level, the intro lesson included, as on the progress page and /lekcije. */
 export function lessonProgress(
 	course: ICourse,
 	progress: IProgressState,

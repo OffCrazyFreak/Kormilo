@@ -21,7 +21,7 @@ export default function ContinueCard({
 
 	return (
 		<Link
-			to="/ucenje/$area/$lesson"
+			to="/lekcije/$area/$lesson"
 			params={{ area: lesson.area, lesson: lesson.slug }}
 			className="group relative block overflow-hidden rounded-[1rem] bg-brand dark:ring-1 dark:ring-white/15 p-4 text-[#eaf3ff] focus-visible:outline-hidden hover:text-[#eaf3ff] focus-visible:ring-[3px] focus-visible:ring-ring"
 		>

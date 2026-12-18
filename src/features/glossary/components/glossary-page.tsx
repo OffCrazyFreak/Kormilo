@@ -50,7 +50,7 @@ export default function GlossaryPage({
 		<PageShell width="reading">
 			<Breadcrumbs
 				items={[
-					{ label: tLearn("title"), link: linkOptions({ to: "/ucenje" }) },
+					{ label: tLearn("title"), link: linkOptions({ to: "/lekcije" }) },
 					{ label: t("title") },
 				]}
 			/>

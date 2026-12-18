@@ -1,5 +1,5 @@
 {
-	"title": "Lernen",
+	"title": "Lektionen",
 	"done": "Erledigt",
 	"minutes": "{minutes} min",
 	"overview": {
@@ -51,7 +51,7 @@
 		"nextLesson": "Nächste Lektion, {minutes} min",
 		"areaDone": "Bereich abgeschlossen",
 		"areaDoneNamed": "Bereich abgeschlossen: {area}",
-		"backToLearn": "Zurück zum Lernen",
+		"backToLearn": "Zurück zu den Lektionen",
 		"practiceTopic": "Dieses Thema üben",
 		"areaCheatSheet": "Schnellübersicht des Bereichs",
 		"markUnread": "Als ungelesen markieren"

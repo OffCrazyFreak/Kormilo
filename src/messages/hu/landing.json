@@ -6,7 +6,7 @@
 		"freeNote": "Nem kell regisztrálni."
 	},
 	"hero": {
-		"eyebrow": "Horvát kishajó-vezetői vizsga (A és B)",
+		"eyebrow": "Felkészülés a horvát kishajó-vezetői vizsgára (A és B)",
 		"try": "Próbáld ki",
 		"title": "Indulj nyugodtan,<br></br><accent>érkezz felkészülten</accent> a kikötőbe.",
 		"description": "A Kormilo végigvezet a teljes kishajó-vezetői vizsgán, nyugodtan és érthetően, a világos reggeltől a csillagos éjszakáig."
@@ -74,7 +74,7 @@
 	"pillars": {
 		"title": "Hogyan <accent>vezet végig a Kormilo</accent>",
 		"learn": {
-			"name": "Tanulás",
+			"name": "Leckék",
 			"tagline": "Rövid, szemléletes leckék",
 			"detail": "Az anyag kis, világos részekre bontva. Nincs szövegfal."
 		},

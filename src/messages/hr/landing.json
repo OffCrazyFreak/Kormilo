@@ -6,7 +6,7 @@
 		"freeNote": "Bez registracije."
 	},
 	"hero": {
-		"eyebrow": "Ispit za voditelja brodice A i B u Hrvatskoj",
+		"eyebrow": "Priprema za ispit za voditelja brodice A i B u Hrvatskoj",
 		"try": "Isprobaj",
 		"title": "Zaplovi mirno,<br></br><accent>stigni spremno</accent> u luku.",
 		"description": "Kormilo te vodi kroz cijeli ispit za voditelja brodice, mirno i jasno, od vedrog jutra do zvjezdane noći."
@@ -74,7 +74,7 @@
 	"pillars": {
 		"title": "Kako <accent>te Kormilo vodi</accent>",
 		"learn": {
-			"name": "Učenje",
+			"name": "Lekcije",
 			"tagline": "Kratke vizualne lekcije",
 			"detail": "Gradivo razbijeno na male, jasne dijelove. Bez zida teksta."
 		},

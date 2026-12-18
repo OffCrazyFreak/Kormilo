@@ -15,7 +15,7 @@ const SUGGESTION_DELAY_MS = 1500;
 const SUGGESTION_ID = "language-suggestion";
 
 /** Only the landing page and the lesson list: the places where a visitor picks what to read, never inside a lesson, practice or the exam. */
-const SUGGESTION_PATHS: readonly string[] = ["/", "/ucenje"];
+const SUGGESTION_PATHS: readonly string[] = ["/", "/lekcije"];
 
 function isSuggestionPath(pathname: string): boolean {
 	return SUGGESTION_PATHS.includes(

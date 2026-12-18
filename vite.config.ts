@@ -75,10 +75,10 @@ const BASE_MANIFEST = {
 	],
 	shortcuts: [
 		{
-			name: "Učenje",
-			short_name: "Učenje",
+			name: "Lekcije",
+			short_name: "Lekcije",
 			description: "Lekcije po područjima",
-			url: "/ucenje",
+			url: "/lekcije",
 			icons: [
 				{
 					src: "/brand/shortcuts/ucenje.png",
@@ -155,7 +155,7 @@ const MANIFEST_TEXTS: Record<
 			"Free preparation for the boat skipper exam, categories A and B: lessons, practice, mock exam and oral exam.",
 		screenshots: ["Lessons on a phone", "Lessons on a computer"],
 		shortcuts: [
-			["Learn", "Lessons by area"],
+			["Lessons", "Lessons by area"],
 			["Practice", "Questions and the oral exam"],
 			["Exam", "Mock exam"],
 		],
@@ -166,7 +166,7 @@ const MANIFEST_TEXTS: Record<
 			"Kostenlose Vorbereitung auf die Skipper-Prüfung der Kategorien A und B: Lektionen, Übungen, Probeprüfung und mündliche Prüfung.",
 		screenshots: ["Lektionen auf dem Handy", "Lektionen am Computer"],
 		shortcuts: [
-			["Lernen", "Lektionen nach Bereichen"],
+			["Lektionen", "Lektionen nach Bereichen"],
 			["Üben", "Fragen und mündliche Prüfung"],
 			["Prüfung", "Probeprüfung"],
 		],
@@ -177,7 +177,7 @@ const MANIFEST_TEXTS: Record<
 			"Preparazione gratuita all'esame da skipper (voditelj brodice), categorie A e B: lezioni, esercizi, simulazione d'esame ed esame orale.",
 		screenshots: ["Lezioni sul telefono", "Lezioni sul computer"],
 		shortcuts: [
-			["Impara", "Lezioni per argomento"],
+			["Lezioni", "Lezioni per argomento"],
 			["Esercitati", "Domande ed esame orale"],
 			["Esame", "Simulazione d'esame"],
 		],
@@ -188,7 +188,7 @@ const MANIFEST_TEXTS: Record<
 			"Brezplačna priprava na hrvaški izpit za voditelja čolna kategorij A in B: lekcije, vaje, poskusni in ustni izpit.",
 		screenshots: ["Lekcije na telefonu", "Lekcije na računalniku"],
 		shortcuts: [
-			["Učenje", "Lekcije po področjih"],
+			["Lekcije", "Lekcije po področjih"],
 			["Vadba", "Vprašanja in ustni izpit"],
 			["Izpit", "Poskusni izpit"],
 		],
@@ -199,7 +199,7 @@ const MANIFEST_TEXTS: Record<
 			"Ingyenes felkészülés az A és B kategóriás horvát tengeri hajóvezetői vizsgára: leckék, gyakorlás, próbavizsga és szóbeli vizsga.",
 		screenshots: ["Leckék telefonon", "Leckék számítógépen"],
 		shortcuts: [
-			["Tanulás", "Leckék témakörönként"],
+			["Leckék", "Leckék témakörönként"],
 			["Gyakorlás", "Kérdések és szóbeli vizsga"],
 			["Vizsga", "Próbavizsga"],
 		],

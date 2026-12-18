@@ -10,6 +10,7 @@ export const Route = createFileRoute("/_site/pitanja/")({
 		return pageHead({
 			t,
 			path: "/pitanja",
+			tabTitle: headTranslator(matches, "layout")("footer.samples"),
 			title: t("samples.title"),
 			description: t("samples.description"),
 		});
