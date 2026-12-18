@@ -85,7 +85,7 @@ export default function SearchResults({
 								onSelect={() =>
 									leave(() =>
 										navigate({
-											to: "/ucenje/pojmovnik",
+											to: "/lekcije/pojmovnik",
 											hash: term.id,
 											state: { pickedAt: Date.now() },
 										}),
@@ -106,7 +106,7 @@ export default function SearchResults({
 								onSelect={() =>
 									leave(() =>
 										navigate({
-											to: "/ucenje/$area/$lesson",
+											to: "/lekcije/$area/$lesson",
 											params: { area: lesson.area, lesson: lesson.slug },
 										}),
 									)
@@ -119,7 +119,7 @@ export default function SearchResults({
 
 			{/* Not a row of the list: cmdk would keep it selected while the first results come in and scroll down to it. */}
 			<Link
-				to="/ucenje/pojmovnik"
+				to="/lekcije/pojmovnik"
 				onClick={() => onOpenChange(false)}
 				onKeyDown={keepEnterFromResults}
 				className="flex min-h-12 items-center gap-3 border-t px-4 text-sm font-medium text-ocean focus-visible:outline-hidden hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/60 focus-visible:-outline-offset-2 focus-visible:ring-inset dark:text-[#4cc2ff]"

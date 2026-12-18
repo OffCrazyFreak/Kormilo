@@ -10,6 +10,7 @@ export const Route = createFileRoute("/_app/ispit/")({
 		return pageHead({
 			t,
 			path: "/ispit",
+			tabTitle: headTranslator(matches, "appShell")("nav.exam"),
 			title: t("exam.title"),
 			description: t("exam.description"),
 			noindex: true,

@@ -31,7 +31,7 @@ In the two plan tiers the weakest subject is already a plan row, so the left col
 ## Sections
 
 - "Što vježbati" (`PracticeFocusSection`): the overall label, the weakest subject as a shared `SubjectLinkRow`, an outline button that practises it, and under it the areas below 70 % with at least 5 answers (`weakGroups`, at most 3, across all subjects). The five-bar list is on Napredak only.
-- "Ovaj tjedan" (`WeekSection`): the seven dots (`StudyWeek`, shared with Napredak), the lessons count and a thin line for the share done. The counts include the intro lesson, so they match Napredak and /ucenje.
+- "Ovaj tjedan" (`WeekSection`): the seven dots (`StudyWeek`, shared with Napredak), the lessons count and a thin line for the share done. The counts include the intro lesson, so they match Napredak and /lekcije.
 - Office notes (`OfficeNotes`): only for a chosen office and only from 14 days before the exam to the exam day.
 
 ## Desktop

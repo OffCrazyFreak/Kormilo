@@ -20,7 +20,7 @@ export default function LandingCtas() {
 					</Link>
 				) : (
 					<Link
-						to="/ucenje/$area/$lesson"
+						to="/lekcije/$area/$lesson"
 						params={{ area: lectureZero.area, lesson: lectureZero.slug }}
 					>
 						{t("start")}

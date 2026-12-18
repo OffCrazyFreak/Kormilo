@@ -48,7 +48,7 @@ export default function LessonEndCard({
 
 			{next ? (
 				<Link
-					to="/ucenje/$area/$lesson"
+					to="/lekcije/$area/$lesson"
 					params={{ area: next.area, lesson: next.slug }}
 					onClick={onFinish}
 					className={FORWARD_LINK_CLASS}
@@ -62,7 +62,7 @@ export default function LessonEndCard({
 					<ArrowRight className="size-5 shrink-0" aria-hidden="true" />
 				</Link>
 			) : (
-				<Link to="/ucenje" onClick={onFinish} className={FORWARD_LINK_CLASS}>
+				<Link to="/lekcije" onClick={onFinish} className={FORWARD_LINK_CLASS}>
 					<span className="min-w-0 flex-1">
 						<span className="block text-[0.8rem] text-[#eaf3ff]/75">
 							{areaTitle
@@ -106,7 +106,7 @@ export default function LessonEndCard({
 						className="text-[0.95rem] text-[#eaf3ff] hover:bg-white/10 hover:text-white"
 					>
 						<Link
-							to="/ucenje/$area"
+							to="/lekcije/$area"
 							params={{ area: cheatSheetArea }}
 							hash="brzi-pregled"
 						>

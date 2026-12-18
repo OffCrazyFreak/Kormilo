@@ -22,7 +22,7 @@ export default function AppNotFoundPage() {
 			</p>
 
 			<Button size="primary" asChild className="text-[1rem] mt-8 px-3">
-				<Link to="/ucenje">{t("lessonsLink")}</Link>
+				<Link to="/lekcije">{t("lessonsLink")}</Link>
 			</Button>
 		</PageShell>
 	);

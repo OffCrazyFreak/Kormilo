@@ -39,7 +39,7 @@ export default function GlossaryEntry({ term, opened }: IGlossaryEntryProps) {
 				{term.definition}
 				{lesson && (
 					<Link
-						to="/ucenje/$area/$lesson"
+						to="/lekcije/$area/$lesson"
 						params={{ area: lesson.area, lesson: lesson.slug }}
 						aria-label={t("lessonLabel", { lesson: lesson.title })}
 						className="mt-1 flex min-h-11 w-fit items-center text-[0.86rem] font-semibold text-ocean hover:text-emphasis dark:text-[#4cc2ff]"

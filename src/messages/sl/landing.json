@@ -6,7 +6,7 @@
 		"freeNote": "Brez registracije."
 	},
 	"hero": {
-		"eyebrow": "Izpit za voditelja čolna na Hrvaškem (A in B)",
+		"eyebrow": "Priprava na izpit za voditelja čolna na Hrvaškem (A in B)",
 		"try": "Preizkusi",
 		"title": "Zaplovi mirno,<br></br>v pristanišče <accent>prispi z znanjem</accent>.",
 		"description": "Kormilo te vodi skozi ves izpit za voditelja čolna, mirno in jasno, od svetlega jutra do zvezdnate noči."
@@ -74,7 +74,7 @@
 	"pillars": {
 		"title": "Kako <accent>te vodi Kormilo</accent>",
 		"learn": {
-			"name": "Učenje",
+			"name": "Lekcije",
 			"tagline": "Kratke vizualne lekcije",
 			"detail": "Gradivo, razdeljeno na majhne, jasne dele. Brez stene besedila."
 		},

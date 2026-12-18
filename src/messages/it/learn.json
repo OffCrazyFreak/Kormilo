@@ -1,5 +1,5 @@
 {
-	"title": "Studio",
+	"title": "Lezioni",
 	"done": "Fatto",
 	"minutes": "{minutes} min",
 	"overview": {
@@ -51,7 +51,7 @@
 		"nextLesson": "Lezione successiva, {minutes} min",
 		"areaDone": "Area completata",
 		"areaDoneNamed": "Area completata: {area}",
-		"backToLearn": "Torna allo studio",
+		"backToLearn": "Torna alle lezioni",
 		"practiceTopic": "Esercitati su questo argomento",
 		"areaCheatSheet": "Ripasso veloce dell'area",
 		"markUnread": "Segna come non letta"

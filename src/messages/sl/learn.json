@@ -1,5 +1,5 @@
 {
-	"title": "Učenje",
+	"title": "Lekcije",
 	"done": "Končano",
 	"minutes": "{minutes} min",
 	"overview": {
@@ -51,7 +51,7 @@
 		"nextLesson": "Naslednja lekcija, {minutes} min",
 		"areaDone": "Področje končano",
 		"areaDoneNamed": "Področje končano: {area}",
-		"backToLearn": "Nazaj na učenje",
+		"backToLearn": "Nazaj na lekcije",
 		"practiceTopic": "Vadi to temo",
 		"areaCheatSheet": "Hiter pregled področja",
 		"markUnread": "Vrni med neprebrane"

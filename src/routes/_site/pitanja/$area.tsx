@@ -25,6 +25,9 @@ export const Route = createFileRoute("/_site/pitanja/$area")({
 		return pageHead({
 			t,
 			path: `/pitanja/${params.area}`,
+			tabTitle: loaderData
+				? `${headTranslator(matches, "layout")("footer.samples")} - ${loaderData.area.title}`
+				: undefined,
 			title: loaderData
 				? t("sampleArea.title", { area: loaderData.area.title })
 				: t("sampleArea.fallbackTitle"),

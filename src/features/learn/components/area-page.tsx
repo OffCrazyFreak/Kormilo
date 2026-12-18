@@ -57,7 +57,7 @@ export default function AreaPage({ area }: IAreaPageProps) {
 		<PageShell width="reading">
 			<Breadcrumbs
 				items={[
-					{ label: t("title"), link: linkOptions({ to: "/ucenje" }) },
+					{ label: t("title"), link: linkOptions({ to: "/lekcije" }) },
 					{ label: area.title },
 				]}
 			/>
