@@ -62,13 +62,16 @@ export default function LessonReader({ lesson }: ILessonReaderProps) {
 			: 0;
 
 	const trail: IBreadcrumbItem[] = [
-		{ label: t("title"), link: linkOptions({ to: "/ucenje" }) },
+		{ label: t("title"), link: linkOptions({ to: "/lekcije" }) },
 	];
 
 	if (!isIntro && area) {
 		trail.push({
 			label: area.title,
-			link: linkOptions({ to: "/ucenje/$area", params: { area: lesson.area } }),
+			link: linkOptions({
+				to: "/lekcije/$area",
+				params: { area: lesson.area },
+			}),
 		});
 	}
 

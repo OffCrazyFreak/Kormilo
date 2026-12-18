@@ -20,6 +20,10 @@ function opacity(zones: IZone[], x: number, y: number) {
 // One low-resolution mask follows the actual text bounds, including expanded answers.
 export function shade(page: HTMLElement, canvas: HTMLCanvasElement) {
 	const unit = 9;
+	const w = Math.ceil(page.clientWidth / unit),
+		h = Math.ceil(page.clientHeight / unit);
+	if (!w || !h) return;
+
 	const origin = page.getBoundingClientRect();
 	const radius = Math.min(235, page.clientWidth * 0.21) * 1.65;
 	const zones: IZone[] = [];
@@ -48,8 +52,6 @@ export function shade(page: HTMLElement, canvas: HTMLCanvasElement) {
 	);
 	const ctx = canvas.getContext("2d");
 	if (!ctx) return;
-	const w = Math.ceil(page.clientWidth / unit),
-		h = Math.ceil(page.clientHeight / unit);
 	canvas.width = w;
 	canvas.height = h;
 	const image = ctx.createImageData(w, h);

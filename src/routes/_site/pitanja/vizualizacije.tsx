@@ -19,6 +19,7 @@ export const Route = createFileRoute("/_site/pitanja/vizualizacije")({
 		return pageHead({
 			t,
 			path: "/pitanja/vizualizacije",
+			tabTitle: headTranslator(matches, "samples")("tabs.visuals"),
 			title: t("sampleVisuals.title"),
 			description: t("sampleVisuals.description"),
 			noindex: true,

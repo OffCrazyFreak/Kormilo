@@ -9,8 +9,8 @@ import { absoluteUrl } from "@/lib/seo/site";
 
 const STATIC_PATHS = [
 	"/",
-	"/ucenje",
-	"/ucenje/pojmovnik",
+	"/lekcije",
+	"/lekcije/pojmovnik",
 	"/pitanja",
 	"/pravila-privatnosti",
 	"/uvjeti-koristenja",
@@ -37,10 +37,10 @@ function escapeXml(value: string): string {
 }
 
 export function sitemapPaths({ areas, lessons }: ISitemapContent): string[] {
-	const areaPaths = areas.map((area) => `/ucenje/${area.slug}`);
+	const areaPaths = areas.map((area) => `/lekcije/${area.slug}`);
 
 	const lessonPaths = lessons.map(
-		(lesson) => `/ucenje/${lesson.area}/${lesson.slug}`,
+		(lesson) => `/lekcije/${lesson.area}/${lesson.slug}`,
 	);
 
 	const samplePaths = areas.map((area) => `/pitanja/${area.slug}`);

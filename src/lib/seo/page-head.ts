@@ -17,6 +17,7 @@ interface IPageHeadInput {
 	t: ReturnType<typeof headTranslator<"seo">>;
 	path: string;
 	title: string;
+	tabTitle?: string;
 	description: string;
 	noindex?: boolean;
 	jsonLd?: IJsonLdScript[];
@@ -42,6 +43,7 @@ export default function pageHead({
 	t,
 	path,
 	title,
+	tabTitle = title,
 	description,
 	noindex = false,
 	jsonLd = [],
@@ -52,7 +54,7 @@ export default function pageHead({
 
 	return {
 		meta: [
-			{ title: `${title} | ${SITE_NAME}` },
+			{ title: path === "/" ? SITE_NAME : `${SITE_NAME} - ${tabTitle}` },
 			{ name: "description", content: description },
 
 			{ property: "og:type", content: "website" },

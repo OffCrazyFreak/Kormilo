@@ -25,7 +25,7 @@ export default function LessonRow({
 
 	return (
 		<Link
-			to="/ucenje/$area/$lesson"
+			to="/lekcije/$area/$lesson"
 			params={{ area: lesson.area, lesson: lesson.slug }}
 			className={cn(
 				"flex min-h-16 items-center gap-3 rounded-lg px-1 py-3 text-foreground focus-visible:outline-hidden hover:bg-muted/60 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60",

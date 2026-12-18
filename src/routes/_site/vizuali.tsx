@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_site/vizuali")({
 
 		return {
 			meta: [
-				{ title: `${t("visuals.title")} | ${SITE_NAME}` },
+				{ title: `${SITE_NAME} - ${t("visuals.title")}` },
 				{ name: "robots", content: "noindex, nofollow" },
 			],
 		};

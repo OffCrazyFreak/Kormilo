@@ -23,7 +23,7 @@ function lessonAction(
 	return {
 		label: t(target.percent > 0 ? "continueLesson" : "startLesson"),
 		link: linkOptions({
-			to: "/ucenje/$area/$lesson",
+			to: "/lekcije/$area/$lesson",
 			params: { area: target.lesson.area, lesson: target.lesson.slug },
 		}),
 	};

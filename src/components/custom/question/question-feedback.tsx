@@ -75,7 +75,7 @@ export default function QuestionFeedback({
 
 			{showLessonLink && question.lesson && (
 				<Link
-					to="/ucenje/$area/$lesson"
+					to="/lekcije/$area/$lesson"
 					params={{ area: question.area, lesson: question.lesson }}
 					className="mt-3 inline-flex min-h-11 items-center gap-2 text-[0.95rem] font-semibold text-ocean hover:text-ink dark:text-[#4cc2ff] dark:hover:text-white"
 				>
