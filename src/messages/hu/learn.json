@@ -1,5 +1,5 @@
 {
-	"title": "Tanulás",
+	"title": "Leckék",
 	"done": "Kész",
 	"minutes": "{minutes} perc",
 	"overview": {
@@ -51,7 +51,7 @@
 		"nextLesson": "Következő lecke, {minutes} perc",
 		"areaDone": "Témakör kész",
 		"areaDoneNamed": "Témakör kész: {area}",
-		"backToLearn": "Vissza a tanuláshoz",
+		"backToLearn": "Vissza a leckékhez",
 		"practiceTopic": "Gyakorold ezt a témát",
 		"areaCheatSheet": "A témakör gyors átismétlése",
 		"markUnread": "Megjelölés olvasatlanként"

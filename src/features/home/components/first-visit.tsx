@@ -50,7 +50,7 @@ export default function FirstVisit({
 					<BandLink
 						variant="primary"
 						link={linkOptions({
-							to: "/ucenje/$area/$lesson",
+							to: "/lekcije/$area/$lesson",
 							params: { area: intro.area, lesson: intro.slug },
 						})}
 					>

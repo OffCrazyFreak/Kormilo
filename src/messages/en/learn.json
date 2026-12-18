@@ -1,5 +1,5 @@
 {
-	"title": "Learn",
+	"title": "Lessons",
 	"done": "Done",
 	"minutes": "{minutes} min",
 	"overview": {
@@ -51,7 +51,7 @@
 		"nextLesson": "Next lesson, {minutes} min",
 		"areaDone": "Area done",
 		"areaDoneNamed": "Area done: {area}",
-		"backToLearn": "Back to learning",
+		"backToLearn": "Back to lessons",
 		"practiceTopic": "Practise this topic",
 		"areaCheatSheet": "Area quick review",
 		"markUnread": "Mark as unread"

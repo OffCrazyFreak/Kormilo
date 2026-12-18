@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 
 export type AppNavPath =
-	"/pocetna" | "/ucenje" | "/vjezba" | "/ispit" | "/napredak";
+	"/pocetna" | "/lekcije" | "/vjezba" | "/ispit" | "/napredak";
 
 export interface IAppNavItem {
 	to: AppNavPath;
@@ -20,7 +20,7 @@ export interface IAppNavItem {
 /** Sidebar order: the home page first, then the learning path. */
 export const APP_NAV_ITEMS: IAppNavItem[] = [
 	{ to: "/pocetna", labelKey: "home", icon: House },
-	{ to: "/ucenje", labelKey: "learn", icon: BookOpen },
+	{ to: "/lekcije", labelKey: "learn", icon: BookOpen },
 	{ to: "/vjezba", labelKey: "practice", icon: ListChecks },
 	{ to: "/ispit", labelKey: "exam", icon: ClipboardCheck },
 	{ to: "/napredak", labelKey: "progress", icon: Gauge },
@@ -29,7 +29,7 @@ export const APP_NAV_ITEMS: IAppNavItem[] = [
 /** Phone order: Početna in the middle, learning and progress on the left, practice and exam on the right. */
 const BOTTOM_NAV_ORDER: AppNavPath[] = [
 	"/napredak",
-	"/ucenje",
+	"/lekcije",
 	"/pocetna",
 	"/vjezba",
 	"/ispit",

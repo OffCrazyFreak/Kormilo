@@ -6,7 +6,7 @@
 		"freeNote": "No sign-up needed."
 	},
 	"hero": {
-		"eyebrow": "Boat skipper exam in Croatia (A and B)",
+		"eyebrow": "Prepare for the Croatian boat skipper exam (A and B)",
 		"try": "Try it",
 		"title": "Set sail calmly,<br></br><accent>arrive ready</accent> in port.",
 		"description": "Kormilo guides you through the whole boat skipper exam, calm and clear, from a bright morning to a starry night."
@@ -74,7 +74,7 @@
 	"pillars": {
 		"title": "How <accent>Kormilo guides you</accent>",
 		"learn": {
-			"name": "Learning",
+			"name": "Lessons",
 			"tagline": "Short visual lessons",
 			"detail": "The material broken into small, clear parts. No wall of text."
 		},

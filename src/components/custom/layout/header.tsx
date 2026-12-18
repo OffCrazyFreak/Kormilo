@@ -31,7 +31,7 @@ import { cn } from "@/lib/utils";
 
 // Real routes instead of landing anchors, so the links work on the legal pages and the gallery too.
 export const studyLinks = [
-	{ labelKey: "lessons", to: "/ucenje" },
+	{ labelKey: "lessons", to: "/lekcije" },
 	{ labelKey: "practice", to: "/vjezba" },
 	{ labelKey: "exam", to: "/ispit" },
 ] as const;

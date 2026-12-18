@@ -5,7 +5,7 @@ Learners look up a term or a lesson in the search box, or read the glossary page
 ## Glossary content
 
 - The terms are in `src/content/voditelj-brodice/glossary/`, one file per area, and in `translations/<locale>/glossary/`. The type is `IGlossaryTerm` (`src/content/types.ts`). A new term needs the same `id` in every language; `pnpm check` fails when one is missing or when the Croatian text changed after the translation (then translate again and run `node scripts/checks/check-content-i18n.mjs --update-hashes`).
-- `id` is the anchor in the address (`/ucenje/pojmovnik#bura`), so keep it once it is published.
+- `id` is the anchor in the address (`/lekcije/pojmovnik#bura`), so keep it once it is published.
 - `aka` holds other names and irregular forms people type, such as "čunj" for "stožac" and "prsluci" for "prsluk". Each language has its own list, so the check does not compare it. It is searched and not shown.
 - A definition must agree with the lesson it links to, and it stands on its own for someone who reads only that entry. Write it in our own words; dictionaries and encyclopedias are not free to copy.
 - In every translation, `localizeCourse` adds the Croatian term (`croatian`), because the exam and the signs use it.
@@ -13,7 +13,7 @@ Learners look up a term or a lesson in the search box, or read the glossary page
 
 ## Glossary page
 
-`/ucenje/pojmovnik` (`src/features/glossary/`) is one indexed page per language, with every term in the HTML. There is no page per term, because pages with two sentences each would be thin. Each letter that has an ITU code word shows it. The learn overview and the sidebar link to it.
+`/lekcije/pojmovnik` (`src/features/glossary/`) is one indexed page per language, with every term in the HTML. There is no page per term, because pages with two sentences each would be thin. Each letter that has an ITU code word shows it. The learn overview and the sidebar link to it.
 
 ## Search box
 

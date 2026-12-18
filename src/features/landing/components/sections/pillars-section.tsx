@@ -3,7 +3,7 @@ import { useTranslations } from "use-intl";
 import { pillars } from "@/features/landing/constants/landing-content";
 
 const destinations = {
-	learn: "/ucenje",
+	learn: "/lekcije",
 	practice: "/vjezba",
 	exam: "/ispit",
 } as const;

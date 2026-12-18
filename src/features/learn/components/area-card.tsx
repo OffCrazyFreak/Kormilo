@@ -14,7 +14,7 @@ interface IAreaCardProps {
 export default function AreaCard({ area, done, total, ready }: IAreaCardProps) {
 	return (
 		<Link
-			to="/ucenje/$area"
+			to="/lekcije/$area"
 			params={{ area: area.slug }}
 			className="flex h-full flex-col rounded-[0.9rem] border border-border bg-card p-4 text-foreground focus-visible:outline-hidden transition-colors hover:border-ocean/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/60 dark:hover:border-[#4cc2ff]/50"
 		>

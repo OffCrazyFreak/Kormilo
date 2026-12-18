@@ -61,21 +61,21 @@ const LEARN_LINKS: IAppNavLink[] = [
 	{
 		label: { lesson: lectureZero.slug },
 		link: {
-			to: "/ucenje/$area/$lesson",
+			to: "/lekcije/$area/$lesson",
 			params: { area: lectureZero.area, lesson: lectureZero.slug },
 		},
-		matchKey: `/ucenje/${lectureZero.area}/${lectureZero.slug}`,
+		matchKey: `/lekcije/${lectureZero.area}/${lectureZero.slug}`,
 	},
 	...areasIndex.map((area) => ({
 		label: { area: area.slug },
-		link: { to: "/ucenje/$area", params: { area: area.slug } } as LinkProps,
-		matchKey: `/ucenje/${area.slug}`,
+		link: { to: "/lekcije/$area", params: { area: area.slug } } as LinkProps,
+		matchKey: `/lekcije/${area.slug}`,
 		badge: { kind: "area-progress", area: area.slug } as NavBadgeKey,
 	})),
 	{
 		label: { page: "glossary" },
-		link: { to: "/ucenje/pojmovnik" },
-		matchKey: "/ucenje/pojmovnik",
+		link: { to: "/lekcije/pojmovnik" },
+		matchKey: "/lekcije/pojmovnik",
 	},
 ];
 
@@ -96,7 +96,7 @@ const PRACTICE_LINKS: IAppNavLink[] = [
 
 /** Sections that open as an accordion in the sidebar; Početna, Ispit and Napredak are plain links. The label of each goes to its overview page, the chevron opens the subpages. */
 export const APP_NAV_SECTIONS: Partial<Record<AppNavPath, IAppNavSection>> = {
-	"/ucenje": { overview: { to: "/ucenje" }, links: LEARN_LINKS },
+	"/lekcije": { overview: { to: "/lekcije" }, links: LEARN_LINKS },
 	"/vjezba": { overview: { to: "/vjezba" }, links: PRACTICE_LINKS },
 };
 

@@ -26,8 +26,8 @@ import { Route as ApiSignOutRouteImport } from './routes/api/sign-out'
 import { Route as AppIspitIndexRouteImport } from './routes/_app/ispit/index'
 import { Route as AppIspitSessionIdRouteImport } from './routes/_app/ispit/$sessionId'
 import { Route as AppIspitPovijestRouteImport } from './routes/_app/ispit/povijest'
-import { Route as AppUcenjeIndexRouteImport } from './routes/_app/ucenje/index'
-import { Route as AppUcenjePojmovnikRouteImport } from './routes/_app/ucenje/pojmovnik'
+import { Route as AppLekcijeIndexRouteImport } from './routes/_app/lekcije/index'
+import { Route as AppLekcijePojmovnikRouteImport } from './routes/_app/lekcije/pojmovnik'
 import { Route as AppVjezbaIndexRouteImport } from './routes/_app/vjezba/index'
 import { Route as AppVjezbaSerijaRouteImport } from './routes/_app/vjezba/serija'
 import { Route as SitePitanjaIndexRouteImport } from './routes/_site/pitanja/index'
@@ -36,8 +36,8 @@ import { Route as SitePitanjaVizualizacijeRouteImport } from './routes/_site/pit
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiRemindersRunRouteImport } from './routes/api/reminders/run'
 import { Route as AppIspitRezultatSessionIdRouteImport } from './routes/_app/ispit/rezultat/$sessionId'
-import { Route as AppUcenjeAreaIndexRouteImport } from './routes/_app/ucenje/$area/index'
-import { Route as AppUcenjeAreaLessonRouteImport } from './routes/_app/ucenje/$area/$lesson'
+import { Route as AppLekcijeAreaIndexRouteImport } from './routes/_app/lekcije/$area/index'
+import { Route as AppLekcijeAreaLessonRouteImport } from './routes/_app/lekcije/$area/$lesson'
 import { Route as AppVjezbaUsmenoIndexRouteImport } from './routes/_app/vjezba/usmeno/index'
 import { Route as AppVjezbaUsmenoDeckRouteImport } from './routes/_app/vjezba/usmeno/$deck'
 
@@ -124,14 +124,14 @@ const AppIspitPovijestRoute = AppIspitPovijestRouteImport.update({
   path: '/ispit/povijest',
   getParentRoute: () => AppRoute,
 } as any)
-const AppUcenjeIndexRoute = AppUcenjeIndexRouteImport.update({
-  id: '/ucenje/',
-  path: '/ucenje/',
+const AppLekcijeIndexRoute = AppLekcijeIndexRouteImport.update({
+  id: '/lekcije/',
+  path: '/lekcije/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppUcenjePojmovnikRoute = AppUcenjePojmovnikRouteImport.update({
-  id: '/ucenje/pojmovnik',
-  path: '/ucenje/pojmovnik',
+const AppLekcijePojmovnikRoute = AppLekcijePojmovnikRouteImport.update({
+  id: '/lekcije/pojmovnik',
+  path: '/lekcije/pojmovnik',
   getParentRoute: () => AppRoute,
 } as any)
 const AppVjezbaIndexRoute = AppVjezbaIndexRouteImport.update({
@@ -176,14 +176,14 @@ const AppIspitRezultatSessionIdRoute =
     path: '/ispit/rezultat/$sessionId',
     getParentRoute: () => AppRoute,
   } as any)
-const AppUcenjeAreaIndexRoute = AppUcenjeAreaIndexRouteImport.update({
-  id: '/ucenje/$area/',
-  path: '/ucenje/$area/',
+const AppLekcijeAreaIndexRoute = AppLekcijeAreaIndexRouteImport.update({
+  id: '/lekcije/$area/',
+  path: '/lekcije/$area/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppUcenjeAreaLessonRoute = AppUcenjeAreaLessonRouteImport.update({
-  id: '/ucenje/$area/$lesson',
-  path: '/ucenje/$area/$lesson',
+const AppLekcijeAreaLessonRoute = AppLekcijeAreaLessonRouteImport.update({
+  id: '/lekcije/$area/$lesson',
+  path: '/lekcije/$area/$lesson',
   getParentRoute: () => AppRoute,
 } as any)
 const AppVjezbaUsmenoIndexRoute = AppVjezbaUsmenoIndexRouteImport.update({
@@ -212,20 +212,20 @@ export interface FileRoutesByFullPath {
   '/api/sign-out': typeof ApiSignOutRoute
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
-  '/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
+  '/lekcije/pojmovnik': typeof AppLekcijePojmovnikRoute
   '/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/pitanja/$area': typeof SitePitanjaAreaRoute
   '/pitanja/vizualizacije': typeof SitePitanjaVizualizacijeRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/reminders/run': typeof ApiRemindersRunRoute
   '/ispit/': typeof AppIspitIndexRoute
-  '/ucenje/': typeof AppUcenjeIndexRoute
+  '/lekcije/': typeof AppLekcijeIndexRoute
   '/vjezba/': typeof AppVjezbaIndexRoute
   '/pitanja/': typeof SitePitanjaIndexRoute
   '/ispit/rezultat/$sessionId': typeof AppIspitRezultatSessionIdRoute
-  '/ucenje/$area/$lesson': typeof AppUcenjeAreaLessonRoute
+  '/lekcije/$area/$lesson': typeof AppLekcijeAreaLessonRoute
   '/vjezba/usmeno/$deck': typeof AppVjezbaUsmenoDeckRoute
-  '/ucenje/$area/': typeof AppUcenjeAreaIndexRoute
+  '/lekcije/$area/': typeof AppLekcijeAreaIndexRoute
   '/vjezba/usmeno/': typeof AppVjezbaUsmenoIndexRoute
 }
 export interface FileRoutesByTo {
@@ -243,20 +243,20 @@ export interface FileRoutesByTo {
   '/api/sign-out': typeof ApiSignOutRoute
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
-  '/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
+  '/lekcije/pojmovnik': typeof AppLekcijePojmovnikRoute
   '/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/pitanja/$area': typeof SitePitanjaAreaRoute
   '/pitanja/vizualizacije': typeof SitePitanjaVizualizacijeRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/reminders/run': typeof ApiRemindersRunRoute
   '/ispit': typeof AppIspitIndexRoute
-  '/ucenje': typeof AppUcenjeIndexRoute
+  '/lekcije': typeof AppLekcijeIndexRoute
   '/vjezba': typeof AppVjezbaIndexRoute
   '/pitanja': typeof SitePitanjaIndexRoute
   '/ispit/rezultat/$sessionId': typeof AppIspitRezultatSessionIdRoute
-  '/ucenje/$area/$lesson': typeof AppUcenjeAreaLessonRoute
+  '/lekcije/$area/$lesson': typeof AppLekcijeAreaLessonRoute
   '/vjezba/usmeno/$deck': typeof AppVjezbaUsmenoDeckRoute
-  '/ucenje/$area': typeof AppUcenjeAreaIndexRoute
+  '/lekcije/$area': typeof AppLekcijeAreaIndexRoute
   '/vjezba/usmeno': typeof AppVjezbaUsmenoIndexRoute
 }
 export interface FileRoutesById {
@@ -277,20 +277,20 @@ export interface FileRoutesById {
   '/_site/': typeof SiteIndexRoute
   '/_app/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/_app/ispit/povijest': typeof AppIspitPovijestRoute
-  '/_app/ucenje/pojmovnik': typeof AppUcenjePojmovnikRoute
+  '/_app/lekcije/pojmovnik': typeof AppLekcijePojmovnikRoute
   '/_app/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/_site/pitanja/$area': typeof SitePitanjaAreaRoute
   '/_site/pitanja/vizualizacije': typeof SitePitanjaVizualizacijeRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/reminders/run': typeof ApiRemindersRunRoute
   '/_app/ispit/': typeof AppIspitIndexRoute
-  '/_app/ucenje/': typeof AppUcenjeIndexRoute
+  '/_app/lekcije/': typeof AppLekcijeIndexRoute
   '/_app/vjezba/': typeof AppVjezbaIndexRoute
   '/_site/pitanja/': typeof SitePitanjaIndexRoute
   '/_app/ispit/rezultat/$sessionId': typeof AppIspitRezultatSessionIdRoute
-  '/_app/ucenje/$area/$lesson': typeof AppUcenjeAreaLessonRoute
+  '/_app/lekcije/$area/$lesson': typeof AppLekcijeAreaLessonRoute
   '/_app/vjezba/usmeno/$deck': typeof AppVjezbaUsmenoDeckRoute
-  '/_app/ucenje/$area/': typeof AppUcenjeAreaIndexRoute
+  '/_app/lekcije/$area/': typeof AppLekcijeAreaIndexRoute
   '/_app/vjezba/usmeno/': typeof AppVjezbaUsmenoIndexRoute
 }
 export interface FileRouteTypes {
@@ -310,20 +310,20 @@ export interface FileRouteTypes {
     | '/api/sign-out'
     | '/ispit/$sessionId'
     | '/ispit/povijest'
-    | '/ucenje/pojmovnik'
+    | '/lekcije/pojmovnik'
     | '/vjezba/serija'
     | '/pitanja/$area'
     | '/pitanja/vizualizacije'
     | '/api/auth/$'
     | '/api/reminders/run'
     | '/ispit/'
-    | '/ucenje/'
+    | '/lekcije/'
     | '/vjezba/'
     | '/pitanja/'
     | '/ispit/rezultat/$sessionId'
-    | '/ucenje/$area/$lesson'
+    | '/lekcije/$area/$lesson'
     | '/vjezba/usmeno/$deck'
-    | '/ucenje/$area/'
+    | '/lekcije/$area/'
     | '/vjezba/usmeno/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -341,20 +341,20 @@ export interface FileRouteTypes {
     | '/api/sign-out'
     | '/ispit/$sessionId'
     | '/ispit/povijest'
-    | '/ucenje/pojmovnik'
+    | '/lekcije/pojmovnik'
     | '/vjezba/serija'
     | '/pitanja/$area'
     | '/pitanja/vizualizacije'
     | '/api/auth/$'
     | '/api/reminders/run'
     | '/ispit'
-    | '/ucenje'
+    | '/lekcije'
     | '/vjezba'
     | '/pitanja'
     | '/ispit/rezultat/$sessionId'
-    | '/ucenje/$area/$lesson'
+    | '/lekcije/$area/$lesson'
     | '/vjezba/usmeno/$deck'
-    | '/ucenje/$area'
+    | '/lekcije/$area'
     | '/vjezba/usmeno'
   id:
     | '__root__'
@@ -374,20 +374,20 @@ export interface FileRouteTypes {
     | '/_site/'
     | '/_app/ispit/$sessionId'
     | '/_app/ispit/povijest'
-    | '/_app/ucenje/pojmovnik'
+    | '/_app/lekcije/pojmovnik'
     | '/_app/vjezba/serija'
     | '/_site/pitanja/$area'
     | '/_site/pitanja/vizualizacije'
     | '/api/auth/$'
     | '/api/reminders/run'
     | '/_app/ispit/'
-    | '/_app/ucenje/'
+    | '/_app/lekcije/'
     | '/_app/vjezba/'
     | '/_site/pitanja/'
     | '/_app/ispit/rezultat/$sessionId'
-    | '/_app/ucenje/$area/$lesson'
+    | '/_app/lekcije/$area/$lesson'
     | '/_app/vjezba/usmeno/$deck'
-    | '/_app/ucenje/$area/'
+    | '/_app/lekcije/$area/'
     | '/_app/vjezba/usmeno/'
   fileRoutesById: FileRoutesById
 }
@@ -522,18 +522,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIspitPovijestRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/ucenje/': {
-      id: '/_app/ucenje/'
-      path: '/ucenje'
-      fullPath: '/ucenje/'
-      preLoaderRoute: typeof AppUcenjeIndexRouteImport
+    '/_app/lekcije/': {
+      id: '/_app/lekcije/'
+      path: '/lekcije'
+      fullPath: '/lekcije/'
+      preLoaderRoute: typeof AppLekcijeIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/ucenje/pojmovnik': {
-      id: '/_app/ucenje/pojmovnik'
-      path: '/ucenje/pojmovnik'
-      fullPath: '/ucenje/pojmovnik'
-      preLoaderRoute: typeof AppUcenjePojmovnikRouteImport
+    '/_app/lekcije/pojmovnik': {
+      id: '/_app/lekcije/pojmovnik'
+      path: '/lekcije/pojmovnik'
+      fullPath: '/lekcije/pojmovnik'
+      preLoaderRoute: typeof AppLekcijePojmovnikRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/vjezba/': {
@@ -592,18 +592,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIspitRezultatSessionIdRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/ucenje/$area/': {
-      id: '/_app/ucenje/$area/'
-      path: '/ucenje/$area'
-      fullPath: '/ucenje/$area/'
-      preLoaderRoute: typeof AppUcenjeAreaIndexRouteImport
+    '/_app/lekcije/$area/': {
+      id: '/_app/lekcije/$area/'
+      path: '/lekcije/$area'
+      fullPath: '/lekcije/$area/'
+      preLoaderRoute: typeof AppLekcijeAreaIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/ucenje/$area/$lesson': {
-      id: '/_app/ucenje/$area/$lesson'
-      path: '/ucenje/$area/$lesson'
-      fullPath: '/ucenje/$area/$lesson'
-      preLoaderRoute: typeof AppUcenjeAreaLessonRouteImport
+    '/_app/lekcije/$area/$lesson': {
+      id: '/_app/lekcije/$area/$lesson'
+      path: '/lekcije/$area/$lesson'
+      fullPath: '/lekcije/$area/$lesson'
+      preLoaderRoute: typeof AppLekcijeAreaLessonRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/vjezba/usmeno/': {
@@ -631,15 +631,15 @@ interface AppRouteChildren {
   AppRacunRoute: typeof AppRacunRoute
   AppIspitSessionIdRoute: typeof AppIspitSessionIdRoute
   AppIspitPovijestRoute: typeof AppIspitPovijestRoute
-  AppUcenjePojmovnikRoute: typeof AppUcenjePojmovnikRoute
+  AppLekcijePojmovnikRoute: typeof AppLekcijePojmovnikRoute
   AppVjezbaSerijaRoute: typeof AppVjezbaSerijaRoute
   AppIspitIndexRoute: typeof AppIspitIndexRoute
-  AppUcenjeIndexRoute: typeof AppUcenjeIndexRoute
+  AppLekcijeIndexRoute: typeof AppLekcijeIndexRoute
   AppVjezbaIndexRoute: typeof AppVjezbaIndexRoute
   AppIspitRezultatSessionIdRoute: typeof AppIspitRezultatSessionIdRoute
-  AppUcenjeAreaLessonRoute: typeof AppUcenjeAreaLessonRoute
+  AppLekcijeAreaLessonRoute: typeof AppLekcijeAreaLessonRoute
   AppVjezbaUsmenoDeckRoute: typeof AppVjezbaUsmenoDeckRoute
-  AppUcenjeAreaIndexRoute: typeof AppUcenjeAreaIndexRoute
+  AppLekcijeAreaIndexRoute: typeof AppLekcijeAreaIndexRoute
   AppVjezbaUsmenoIndexRoute: typeof AppVjezbaUsmenoIndexRoute
 }
 
@@ -651,15 +651,15 @@ const AppRouteChildren: AppRouteChildren = {
   AppRacunRoute: AppRacunRoute,
   AppIspitSessionIdRoute: AppIspitSessionIdRoute,
   AppIspitPovijestRoute: AppIspitPovijestRoute,
-  AppUcenjePojmovnikRoute: AppUcenjePojmovnikRoute,
+  AppLekcijePojmovnikRoute: AppLekcijePojmovnikRoute,
   AppVjezbaSerijaRoute: AppVjezbaSerijaRoute,
   AppIspitIndexRoute: AppIspitIndexRoute,
-  AppUcenjeIndexRoute: AppUcenjeIndexRoute,
+  AppLekcijeIndexRoute: AppLekcijeIndexRoute,
   AppVjezbaIndexRoute: AppVjezbaIndexRoute,
   AppIspitRezultatSessionIdRoute: AppIspitRezultatSessionIdRoute,
-  AppUcenjeAreaLessonRoute: AppUcenjeAreaLessonRoute,
+  AppLekcijeAreaLessonRoute: AppLekcijeAreaLessonRoute,
   AppVjezbaUsmenoDeckRoute: AppVjezbaUsmenoDeckRoute,
-  AppUcenjeAreaIndexRoute: AppUcenjeAreaIndexRoute,
+  AppLekcijeAreaIndexRoute: AppLekcijeAreaIndexRoute,
   AppVjezbaUsmenoIndexRoute: AppVjezbaUsmenoIndexRoute,
 }
 
