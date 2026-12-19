@@ -22,7 +22,7 @@ Android only hides the address bar when the site says the app is its own. Chrome
 1. The upload key, which signs the builds made on this machine (for the emulator and sideloaded tests).
 2. Google's app signing key, which signs what Play delivers. Copy it from Play Console, Test and release, App integrity, App signing, after the first upload, and add it next to the first one.
 
-When the address bar shows inside the installed app, a fingerprint is missing or wrong; `adb logcat | grep OriginVerifier` says which. The file must be live on `main` before testers install the Play build.
+When the address bar shows inside the installed app, a fingerprint is missing or wrong; `adb logcat | grep OriginVerifier` says which. The file must be live on `main` before testers install the Play build, and every later deploy must keep it: a Netlify rollback to a deploy without it (or without Google's fingerprint) brings the address bar back on installed phones, so check `curl https://kormilo.eu/.well-known/assetlinks.json` after a rollback.
 
 ## Building
 
