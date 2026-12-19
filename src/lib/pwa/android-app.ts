@@ -1,5 +1,8 @@
 const ANDROID_APP_KEY = "kormilo:android-app";
 
+// Chrome gives any Android app that opens a link a referrer like this, so only our own package counts.
+const PLAY_APP_REFERRER = "android-app://eu.kormilo.app";
+
 // Only the first page of an Android app launch carries the android-app:// referrer, so the tab remembers it for later reloads.
 let inAndroidAppMemory = false;
 
@@ -15,7 +18,7 @@ function sessionStore(): Storage | null {
 export default function isInAndroidApp(): boolean {
 	if (typeof document === "undefined") return false;
 
-	if (document.referrer.startsWith("android-app://")) {
+	if (document.referrer.startsWith(PLAY_APP_REFERRER)) {
 		inAndroidAppMemory = true;
 
 		try {

@@ -99,10 +99,6 @@ function reportPath(pathname: string): string {
 	return stripLocale(pathname).replace(UUID, ":id");
 }
 
-/**
- * Runs on every PostHog event before it leaves the browser.
- * Search strings (the exam moves between questions with one) and the full address of the page someone came from stay in the browser; posthog-js sends the campaign tags (utm_*) separately, on purpose.
- */
 // A Google Play app also matches display-mode standalone, so it is checked first to keep the two apart.
 function displayMode(): "twa" | "standalone" | "browser" {
 	if (isInAndroidApp()) return "twa";
@@ -112,6 +108,10 @@ function displayMode(): "twa" | "standalone" | "browser" {
 		: "browser";
 }
 
+/**
+ * Runs on every PostHog event before it leaves the browser.
+ * Search strings (the exam moves between questions with one) and the full address of the page someone came from stay in the browser; posthog-js sends the campaign tags (utm_*) separately, on purpose.
+ */
 export function scrubEvent(
 	event: CaptureResult,
 	signedIn: boolean,
