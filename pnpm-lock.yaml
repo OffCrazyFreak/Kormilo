@@ -188,7 +188,7 @@ overrides:
   '@netlify/zip-it-and-ship-it>minimatch': 11.0.13
   filelist>minimatch: 11.0.13
   readdir-glob>minimatch: 11.0.13
-  '@netlify/edge-bundler>tar': 8.1.9
+  '@netlify/edge-bundler>tar': 8.1.10
   '@mapbox/node-pre-gyp>tar': 8.1.9
 
 patchedDependencies:
@@ -6596,6 +6596,10 @@ packages:
   tar-stream@3.3.0:
     resolution: {integrity: sha512-rQZZfW2Q4YDCFJyP8KFDG+gfMzcOHaMYq0gb9jzH2gsK0P5qXVpu+UoKE1qaZcs3/R6QVkJr2228nlZoM1V5PA==}
 
+  tar@8.1.10:
+    resolution: {integrity: sha512-2IlAw0dLp0+kNuJYBrd8mqvIWu7TBJUY3+C0iJW2FvjIKGlzxwVVGN37xrdjvMzCmwxBgDSSYUjJa5LvAvw5Cg==}
+    engines: {node: '>=22'}
+
   tar@8.1.9:
     resolution: {integrity: sha512-Plyss5boVYRxjz6MJKWsEvXdCsIHqIheY/E/ZqbNIbsPhh0IBIvfumnSHzjeZT3tNV3k5+37+YR5sGoFi9ZIBg==}
     engines: {node: '>=22'}
@@ -8622,7 +8626,7 @@ snapshots:
       p-retry: 6.2.1
       parse-imports: 2.2.1
       semver: 7.8.6
-      tar: 8.1.9
+      tar: 8.1.10
       urlpattern-polyfill: 8.0.2
 
   '@netlify/edge-functions-bootstrap@2.16.0': {}
@@ -13254,6 +13258,8 @@ snapshots:
       - bare-abort-controller
       - bare-buffer
       - react-native-b4a
+
+  tar@8.1.10: {}
 
   tar@8.1.9: {}
 
