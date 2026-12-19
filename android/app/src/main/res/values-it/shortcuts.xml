@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher shortcut labels in this language; Bubblewrap writes only the Croatian defaults (docs/ANDROID.md). -->
+<resources>
+    <string name="shortcut_name_0">Lezioni</string>
+    <string name="shortcut_short_name_0">Lezioni</string>
+    <string name="shortcut_name_1">Esercitati</string>
+    <string name="shortcut_short_name_1">Esercitati</string>
+    <string name="shortcut_name_2">Esame</string>
+    <string name="shortcut_short_name_2">Esame</string>
+</resources>
