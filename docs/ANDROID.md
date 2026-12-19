@@ -17,7 +17,7 @@ Kormilo ships to Google Play as a Trusted Web Activity (TWA): a small Android ap
 
 ## How the app trusts the site
 
-Android only hides the address bar when the site says the app is its own. Chrome reads `https://kormilo.eu/.well-known/assetlinks.json` and compares the SHA-256 fingerprints listed there with the certificate of the installed app. The file must list two fingerprints:
+Android only hides the address bar when the site says the app is its own. Chrome reads `https://kormilo.eu/.well-known/assetlinks.json` and compares the SHA-256 fingerprints listed there with the certificate of the installed app. The file lists the upload key today; Google's key joins it after the first upload, so in the end it holds two fingerprints:
 
 1. The upload key, which signs the builds made on this machine (for the emulator and sideloaded tests).
 2. Google's app signing key, which signs what Play delivers. Copy it from Play Console, Test and release, App integrity, App signing, after the first upload, and add it next to the first one.
