@@ -2,6 +2,8 @@
 
 Kormilo installs to the home screen or desktop and keeps working without signal. The setup is a manifest, a service worker, one shared install hook and the install surfaces in `src/components/custom/pwa/`. The app is TanStack Start on Vite, so the worker is built with vite-plugin-pwa and Workbox.
 
+The same site also ships to Google Play as a Trusted Web Activity; that wrapper, its asset links file and its release steps are in [ANDROID.md](./ANDROID.md).
+
 ## Quick reference
 
 | Thing | Value |
