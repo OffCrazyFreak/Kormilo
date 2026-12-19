@@ -189,7 +189,7 @@ overrides:
   filelist>minimatch: 11.0.13
   readdir-glob>minimatch: 11.0.13
   '@netlify/edge-bundler>tar': 8.1.9
-  '@mapbox/node-pre-gyp>tar': 8.1.9
+  '@mapbox/node-pre-gyp>tar': 8.1.10
 
 patchedDependencies:
   '@mapbox/node-pre-gyp@2.0.3': e9ce3eb0f4b2a8ac6462e46c2c655b0bede9905317e63ecfd4a4a2589ee30426
@@ -6596,6 +6596,10 @@ packages:
   tar-stream@3.3.0:
     resolution: {integrity: sha512-rQZZfW2Q4YDCFJyP8KFDG+gfMzcOHaMYq0gb9jzH2gsK0P5qXVpu+UoKE1qaZcs3/R6QVkJr2228nlZoM1V5PA==}
 
+  tar@8.1.10:
+    resolution: {integrity: sha512-2IlAw0dLp0+kNuJYBrd8mqvIWu7TBJUY3+C0iJW2FvjIKGlzxwVVGN37xrdjvMzCmwxBgDSSYUjJa5LvAvw5Cg==}
+    engines: {node: '>=22'}
+
   tar@8.1.9:
     resolution: {integrity: sha512-Plyss5boVYRxjz6MJKWsEvXdCsIHqIheY/E/ZqbNIbsPhh0IBIvfumnSHzjeZT3tNV3k5+37+YR5sGoFi9ZIBg==}
     engines: {node: '>=22'}
@@ -8443,7 +8447,7 @@ snapshots:
       node-fetch: 2.7.0
       nopt: 8.1.0
       semver: 7.8.6
-      tar: 8.1.9
+      tar: 8.1.10
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -13254,6 +13258,8 @@ snapshots:
       - bare-abort-controller
       - bare-buffer
       - react-native-b4a
+
+  tar@8.1.10: {}
 
   tar@8.1.9: {}
 
