@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { track } from "@/lib/analytics/track";
+import isInAndroidApp from "@/lib/pwa/android-app";
 
 interface IBeforeInstallPromptEvent extends Event {
 	prompt: () => Promise<void>;
@@ -28,8 +29,7 @@ const INSTALLED_DISPLAY_MODES = [
 
 function detectStandalone(): boolean {
 	return (
-		// Trusted Web Activities identify their Android app launch through the referrer.
-		document.referrer.startsWith("android-app://") ||
+		isInAndroidApp() ||
 		INSTALLED_DISPLAY_MODES.some(
 			(mode) => window.matchMedia(`(display-mode: ${mode})`).matches,
 		) ||

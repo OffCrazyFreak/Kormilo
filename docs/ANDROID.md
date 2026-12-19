@@ -17,12 +17,12 @@ Kormilo ships to Google Play as a Trusted Web Activity (TWA): a small Android ap
 
 ## How the app trusts the site
 
-Android only hides the address bar when the site says the app is its own. Chrome reads `https://kormilo.eu/.well-known/assetlinks.json` and compares the SHA-256 fingerprints listed there with the certificate of the installed app. The file lists the upload key today; Google's key joins it after the first upload, so in the end it holds two fingerprints:
+Android only hides the address bar when the site says the app is its own. Chrome reads `https://kormilo.eu/.well-known/assetlinks.json` and compares the SHA-256 fingerprints listed there with the certificate of the installed app. The file lists the upload key today. Play signs new apps with hybrid signing, which gives three Google keys ([Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756)), so after the first upload the file holds four fingerprints:
 
 1. The upload key, which signs the builds made on this machine (for the emulator and sideloaded tests).
-2. Google's app signing key, which signs what Play delivers. Copy it from Play Console, Test and release, App integrity, App signing, after the first upload, and add it next to the first one.
+2. Google's three app signing keys, which sign what Play delivers. After the first upload copy them all with "Copy all certificate fingerprints" on the Play app signing page; the Digital Asset Links snippet there shows only one of them.
 
-When the address bar shows inside the installed app, a fingerprint is missing or wrong; `adb logcat | grep OriginVerifier` says which. The file must be live on `main` before testers install the Play build, and every later deploy must keep it: a Netlify rollback to a deploy without it (or without Google's fingerprint) brings the address bar back on installed phones, so check `curl https://kormilo.eu/.well-known/assetlinks.json` after a rollback.
+When the address bar shows inside the installed app, a fingerprint is missing or wrong; `adb logcat | grep OriginVerifier` says which. The file must be live on `main` before testers install the Play build, and every later deploy must keep it: a Netlify rollback to a deploy without it (or without Google's fingerprints) brings the address bar back on installed phones, so check `curl https://kormilo.eu/.well-known/assetlinks.json` after a rollback.
 
 ## Building
 
@@ -51,7 +51,7 @@ The upload key is a file plus a password, kept outside the repo with two backups
 On Linux the Android emulator with a Google Play system image works (KVM). From `android/`, install with `adb install -r app-release-signed.apk`, open with `adb shell am start -n eu.kormilo.app/.LauncherActivity`. Check that:
 
 - the address bar is hidden (it shows until `assetlinks.json` with this key's fingerprint is live);
-- Google sign-in opens Google's page and returns into the app;
+- Google sign-in opens Google's page with a small toolbar and returns into the app (the callback stays in the app because it is inside the verified scope);
 - the daily reminder arrives as a Kormilo notification after it is switched on in Preference;
 - lessons opened before still open offline;
 - a link to a kormilo.eu lesson opens in the app.
