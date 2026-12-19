@@ -1,0 +1,53 @@
+name: iOS trial build
+
+# Throwaway branch only: builds an unsigned simulator app on GitHub's free macOS runner and saves a screenshot.
+on:
+  workflow_dispatch:
+  push:
+    branches: [chore/ios-trial]
+
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec cap sync ios
+      - name: Show Xcode and simulators
+        run: |
+          xcodebuild -version
+          xcrun simctl list devices available | head -40
+      - name: Build for the simulator
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -30
+      - name: Run in a simulator and take screenshots
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -E 'iPhone 1[5-9]|iPhone 2' | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          echo "device $DEVICE"
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          APP=$(find build/Build/Products -name 'App.app' -maxdepth 3 | head -1)
+          xcrun simctl install "$DEVICE" "$APP"
+          xcrun simctl launch "$DEVICE" eu.kormilo.app
+          sleep 30
+          mkdir -p shots
+          xcrun simctl io "$DEVICE" screenshot shots/launch.png
+          xcrun simctl openurl "$DEVICE" "https://kormilo.eu/lekcije" || true
+          sleep 10
+          xcrun simctl io "$DEVICE" screenshot shots/lessons.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-trial
+          path: |
+            shots
+            build/Build/Products/**/App.app
+          if-no-files-found: warn
