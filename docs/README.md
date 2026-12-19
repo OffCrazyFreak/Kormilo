@@ -15,6 +15,7 @@
 - [ACCOUNTS.md](./ACCOUNTS.md): Google sign-in, the remembered viewer and session cache, the login nudge, the Preference and Postavke pages, account deletion and the server function guards.
 - [REMINDERS.md](./REMINDERS.md): the daily study reminder: Web Push, the scheduler, the two tables, the keys and the limits.
 - [PWA.md](./PWA.md): the manifest colours, the service worker and how to regenerate the icons.
+- [ANDROID.md](./ANDROID.md): the Google Play app (Trusted Web Activity), the asset links file, building with Bubblewrap, the signing key and the closed test.
 - [SYNC.md](./SYNC.md): how browser progress and the account are merged, what is sent, the conflict rules, the baseline and the limits.
 - [SENTRY.md](./SENTRY.md): error monitoring in the browser and on the server, the variables, source maps and how to test it.
 - [CONTACT.md](./CONTACT.md): the contact dialog, the support row in the sidebar and the report button on every question.

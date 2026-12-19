@@ -1,0 +1,74 @@
+{
+  "packageId": "eu.kormilo.app",
+  "host": "kormilo.eu",
+  "name": "Kormilo: voditelj brodice",
+  "launcherName": "Kormilo",
+  "display": "standalone",
+  "themeColor": "#04122A",
+  "themeColorDark": "#04122A",
+  "navigationColor": "#04122A",
+  "navigationColorDark": "#04122A",
+  "navigationDividerColor": "#04122A",
+  "navigationDividerColorDark": "#04122A",
+  "backgroundColor": "#04122A",
+  "enableNotifications": true,
+  "startUrl": "/pocetna",
+  "iconUrl": "https://kormilo.eu/brand/icons/icon-512.png",
+  "maskableIconUrl": "https://kormilo.eu/brand/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./upload-keystore.jks",
+    "alias": "upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Lekcije",
+      "shortName": "Lekcije",
+      "url": "https://kormilo.eu/lekcije",
+      "chosenIconUrl": "https://kormilo.eu/brand/shortcuts/ucenje-any.png",
+      "chosenMaskableIconUrl": "https://kormilo.eu/brand/shortcuts/ucenje.png"
+    },
+    {
+      "name": "Vježba",
+      "shortName": "Vježba",
+      "url": "https://kormilo.eu/vjezba",
+      "chosenIconUrl": "https://kormilo.eu/brand/shortcuts/vjezba-any.png",
+      "chosenMaskableIconUrl": "https://kormilo.eu/brand/shortcuts/vjezba.png"
+    },
+    {
+      "name": "Ispit",
+      "shortName": "Ispit",
+      "url": "https://kormilo.eu/ispit",
+      "chosenIconUrl": "https://kormilo.eu/brand/shortcuts/ispit-any.png",
+      "chosenMaskableIconUrl": "https://kormilo.eu/brand/shortcuts/ispit.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://kormilo.eu/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://kormilo.eu/",
+  "minSdkVersion": 24,
+  "orientation": "default",
+  "fingerprints": [
+    {
+      "name": "upload",
+      "value": "31:79:B1:B5:9E:BC:D7:50:74:80:35:49:0C:9F:AF:63:3A:97:73:DA:54:9B:30:6E:10:99:19:A0:43:11:62:F2"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "navigate-existing",
+  "displayOverride": [],
+  "appVersion": "1.0.0"
+}

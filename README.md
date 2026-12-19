@@ -48,7 +48,7 @@ The first course is the voditelj brodice exam. Course content is typed data in `
 - **Analytics:** PostHog EU in cookieless mode (posthog-js in the browser, posthog-node for a few server events)
 - **Infra:** Netlify, Cloudflare DNS (DNS only, DNSSEC) and Email Routing, Sentry for error monitoring
 
-Exact versions are in `package.json`. Deeper references live in [docs/](docs/README.md): [accounts](docs/ACCOUNTS.md), [analytics](docs/ANALYTICS.md), [app shell](docs/APP-SHELL.md), [content](docs/CONTENT.md), [database](docs/DATABASE.md), [development and domain](docs/DEVELOPMENT.md), [the exam](docs/EXAM.md), [translations](docs/I18N.md), [practice](docs/PRACTICE.md), [progress](docs/PROGRESS.md), [PWA](docs/PWA.md), [SEO](docs/SEO.md), [Sentry](docs/SENTRY.md), [sync](docs/SYNC.md) and [visuals](docs/VISUALS.md).
+Exact versions are in `package.json`. Deeper references live in [docs/](docs/README.md): [accounts](docs/ACCOUNTS.md), [analytics](docs/ANALYTICS.md), [Android app](docs/ANDROID.md), [app shell](docs/APP-SHELL.md), [content](docs/CONTENT.md), [database](docs/DATABASE.md), [development and domain](docs/DEVELOPMENT.md), [the exam](docs/EXAM.md), [translations](docs/I18N.md), [practice](docs/PRACTICE.md), [progress](docs/PROGRESS.md), [PWA](docs/PWA.md), [SEO](docs/SEO.md), [Sentry](docs/SENTRY.md), [sync](docs/SYNC.md) and [visuals](docs/VISUALS.md).
 
 ## Link
 

@@ -18,7 +18,8 @@
 			"!**/src/messages/*/index.ts",
 			"!**/src/styles.css",
 			"!**/.agents",
-			"!**/.claude"
+			"!**/.claude",
+			"!**/android"
 		]
 	},
 	"formatter": {

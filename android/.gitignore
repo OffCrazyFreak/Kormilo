@@ -1,0 +1,10 @@
+# Build output and the signing key, which lives outside the repo (docs/ANDROID.md).
+*.apk
+*.aab
+*.idsig
+*.jks
+*.keystore
+.gradle/
+app/build/
+build/
+local.properties

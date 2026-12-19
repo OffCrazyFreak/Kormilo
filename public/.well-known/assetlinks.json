@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "eu.kormilo.app",
+      "sha256_cert_fingerprints": [
+        "31:79:B1:B5:9E:BC:D7:50:74:80:35:49:0C:9F:AF:63:3A:97:73:DA:54:9B:30:6E:10:99:19:A0:43:11:62:F2"
+      ]
+    }
+  }
+]
