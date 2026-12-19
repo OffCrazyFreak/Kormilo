@@ -1,6 +1,6 @@
 # Android app (Google Play)
 
-Kormilo ships to Google Play as a Trusted Web Activity (TWA): a small Android app that opens kormilo.eu in the phone's Chrome, full screen and without an address bar. The website stays the app. A deploy of the site updates the Android app at once, so a new Play release is only needed when something in `android/` changes (name, icon, colours, version, Android settings).
+Kormilo ships to Google Play as a Trusted Web Activity (TWA): a small Android app that opens kormilo.eu in the phone's Chrome, full screen and without an address bar. The website stays the app. A deploy of the site reaches the Android app the same way it reaches the browser (the update prompt from the service worker, see [PWA.md](./PWA.md)), so a new Play release is only needed when something in `android/` changes (name, icon, colours, version, Android settings).
 
 ## Quick reference
 
@@ -38,6 +38,8 @@ npx @bubblewrap/cli@1.28.1 build --skipPwaValidation      # writes app-release-b
 
 `update` rewrites the Gradle project from `twa-manifest.json`, so change `twa-manifest.json` and never the generated files by hand. For a Play release raise `appVersionCode` (and `appVersionName`) first, or `bubblewrap update` without `--skipVersionUpgrade` does it. Upload `app-release-bundle.aab`; the `.apk` is for the emulator. Build output and the key are ignored by `android/.gitignore`.
 
+Bubblewrap writes the launcher shortcut labels only in Croatian. The other languages live in `app/src/main/res/values-<lang>/shortcuts.xml`. `update` deletes these files, so restore them after it with `git checkout -- app/src/main/res/values-*`, and keep them in step with the shortcuts in the web manifests.
+
 Keep `enableSiteSettingsShortcut: true`. With `false`, android-browser-helper 2.8.0 still enables its site settings activity on launch, the generated manifest no longer declares it, and the app crashes at start with "Component class ... does not exist" (seen with Bubblewrap 1.28.1 on 2026-12-19).
 
 ## The signing key
@@ -46,7 +48,7 @@ The upload key is a file plus a password, kept outside the repo with two backups
 
 ## Testing
 
-On Linux the Android emulator with a Google Play system image works (KVM). Install with `adb install -r android/app-release-signed.apk`, open with `adb shell am start -n eu.kormilo.app/.LauncherActivity`. Check that:
+On Linux the Android emulator with a Google Play system image works (KVM). From `android/`, install with `adb install -r app-release-signed.apk`, open with `adb shell am start -n eu.kormilo.app/.LauncherActivity`. Check that:
 
 - the address bar is hidden (it shows until `assetlinks.json` with this key's fingerprint is live);
 - Google sign-in opens Google's page and returns into the app;
