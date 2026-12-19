@@ -82,6 +82,13 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# Android reads this file to trust the Google Play app (docs/ANDROID.md); it must be JSON and fresh after a key change.
+[[headers]]
+  for = "/.well-known/assetlinks.json"
+  [headers.values]
+    Content-Type = "application/json"
+    Cache-Control = "public, max-age=3600"
+
 [[headers]]
   for = "/manifest.webmanifest"
   [headers.values]
