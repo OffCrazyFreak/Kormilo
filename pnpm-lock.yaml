@@ -265,8 +265,8 @@ importers:
         specifier: 1.462.0
         version: 1.462.0(@types/react@19.3.4)(react@19.3.1)
       posthog-node:
-        specifier: 6.10.0
-        version: 6.10.0(@opentelemetry/api@1.10.0)
+        specifier: 6.13.1
+        version: 6.13.1(@opentelemetry/api@1.10.0)
       radix-ui:
         specifier: ^1.8.4
         version: 1.8.4(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2517,8 +2517,14 @@ packages:
   '@posthog/core@1.73.4':
     resolution: {integrity: sha512-1m9ePRLT5iVVUElUEGTTUVtIKrBhoPkQuSt0H9vwLziwT4w4BLk6Rb33gKFg2BzFM7yT1tE6sXBSIZsr6yUK9Q==}
 
+  '@posthog/core@1.74.0':
+    resolution: {integrity: sha512-QQpSwEfm7rV/ZLx+/u73T42FBfzGsbqH6A5KixApnWm6qFvfssSSTHq9kCM87s5FsYUw0R02NllrWsCrSqPLcQ==}
+
   '@posthog/types@1.429.1':
     resolution: {integrity: sha512-+LyEf1t7t2y/8XGijKA4Rbt+1AsHXfVShPmabiBiIxQnHdzGy3wk3dB0ex3LPxsG8/B09cnQeVHjKY7hHFimIg==}
+
+  '@posthog/types@1.430.2':
+    resolution: {integrity: sha512-lArG9BNKELOS0nf2POs5muxeouUjc8ZkLx/Dy5dVk0dLoL5v8UygaySyGfMdTlw9GsbLRspNVw+0Ctz86rYwCA==}
 
   '@radix-ui/react-accessible-icon@1.2.3':
     resolution: {integrity: sha512-ZhLTtj/qy90MCEH3iP0kkLiV1IfTtDNm2tonJaz7Jx5UIMTk2Tuf7zc89l7RGI7OYmHnqJRxViKB9wZNRtQ+Vw==}
@@ -6057,8 +6063,8 @@ packages:
       react:
         optional: true
 
-  posthog-node@6.10.0:
-    resolution: {integrity: sha512-nv7uqNV40UGlNiS+9IJyY1WV0Ip4Nq0gF7Gme2axewZI5La6zZDzCbBkbDiH/wxETpsPEWkERrmsjLanPzD+jw==}
+  posthog-node@6.13.1:
+    resolution: {integrity: sha512-8OhT2eJda54PXazcsz7OvZj53uCsbvjzWsT652kufP8RcpBuZi4SHjeIQVLzqu6RWwKaOCf2dDuNHc4f9J8egw==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       '@opentelemetry/api': ^1.2.0
@@ -9060,7 +9066,13 @@ snapshots:
     dependencies:
       '@posthog/types': 1.429.1
 
+  '@posthog/core@1.74.0':
+    dependencies:
+      '@posthog/types': 1.430.2
+
   '@posthog/types@1.429.1': {}
+
+  '@posthog/types@1.430.2': {}
 
   '@radix-ui/react-accessible-icon@1.2.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -12573,9 +12585,9 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  posthog-node@6.10.0(@opentelemetry/api@1.10.0):
+  posthog-node@6.13.1(@opentelemetry/api@1.10.0):
     dependencies:
-      '@posthog/core': 1.73.4
+      '@posthog/core': 1.74.0
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
 
