@@ -20,7 +20,7 @@ Kormilo ships to Google Play as a Trusted Web Activity (TWA): a small Android ap
 Android only hides the address bar when the site says the app is its own. Chrome reads `https://kormilo.eu/.well-known/assetlinks.json` and compares the SHA-256 fingerprints listed there with the certificate of the installed app. The file lists the upload key today. Play signs new apps with hybrid signing, which gives three Google keys ([Play App Signing](https://support.google.com/googleplay/android-developer/answer/9842756)), so after the first upload the file holds four fingerprints:
 
 1. The upload key, which signs the builds made on this machine (for the emulator and sideloaded tests).
-2. Google's three app signing keys, which sign what Play delivers. After the first upload copy them all with "Copy all certificate fingerprints" on the Play app signing page; the Digital Asset Links snippet there shows only one of them.
+2. Google's three app signing keys, which sign what Play delivers. After the first upload copy them all with "Copy all certificate fingerprints" on the Play app signing page; the Digital Asset Links snippet there shows only one of them. Add the three to `sha256_cert_fingerprints` in `public/.well-known/assetlinks.json` next to the upload key and release that file to `main` before anyone tests the Play build.
 
 When the address bar shows inside the installed app, a fingerprint is missing or wrong; `adb logcat | grep OriginVerifier` says which. The file must be live on `main` before testers install the Play build, and every later deploy must keep it: a Netlify rollback to a deploy without it (or without Google's fingerprints) brings the address bar back on installed phones, so check `curl https://kormilo.eu/.well-known/assetlinks.json` after a rollback.
 
@@ -36,7 +36,7 @@ npx @bubblewrap/cli@1.28.1 update --skipVersionUpgrade   # after editing twa-man
 npx @bubblewrap/cli@1.28.1 build --skipPwaValidation      # writes app-release-bundle.aab and app-release-signed.apk
 ```
 
-`update` rewrites the Gradle project from `twa-manifest.json`, so change `twa-manifest.json` and never the generated files by hand. For a Play release raise `appVersionCode` (and `appVersionName`) first, or `bubblewrap update` without `--skipVersionUpgrade` does it. Upload `app-release-bundle.aab`; the `.apk` is for the emulator. Build output and the key are ignored by `android/.gitignore`.
+`update` downloads the icons from the URLs in `twa-manifest.json`, so deploy a changed icon to kormilo.eu first. It rewrites the Gradle project from `twa-manifest.json`, so change `twa-manifest.json` and never the generated files by hand. For a Play release raise `appVersionCode` (and `appVersionName`) first, or `bubblewrap update` without `--skipVersionUpgrade` does it. Upload `app-release-bundle.aab`; the `.apk` is for the emulator. Build output and the key are ignored by `android/.gitignore`.
 
 Bubblewrap writes the launcher shortcut labels only in Croatian. The other languages live in `app/src/main/res/values-<lang>/shortcuts.xml`. `update` deletes these files, so restore them after it with `git checkout -- app/src/main/res/values-*`, and keep them in step with the shortcuts in the web manifests.
 
