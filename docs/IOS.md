@@ -63,6 +63,7 @@ The Capacitor command line needs Node 24 (`npx node@24` works where the default 
 
 ```sh
 pnpm build:ios            # KORMILO_TARGET=ios vite build && cap sync ios
+pnpm build:ios:simulator  # the same in Vite's simulator mode: use it for test runs, they never count as visits
 ```
 
 To try the app files in a desktop browser, serve `dist/client` with every unknown path answered by `index.html` (what Capacitor does). Server calls then go to kormilo.eu.

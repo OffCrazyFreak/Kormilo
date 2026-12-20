@@ -64,7 +64,7 @@ export function canTrackHere(): boolean {
 
 	return canTrack({
 		isBrowser,
-		// A simulator build (CI, Xcode) is a production build too, so the app counts only when built in the production mode.
+		// A simulator build is a production build too, so the app counts only when built in the production mode (`build:ios`, never `build:ios:simulator`).
 		isProduction:
 			isProductionRuntime() &&
 			(!IS_IOS_APP || import.meta.env.MODE === "production"),
