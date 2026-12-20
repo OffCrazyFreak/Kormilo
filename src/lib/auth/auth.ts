@@ -55,6 +55,11 @@ function appleProvider(env: ServerEnv) {
 	}
 }
 
+/** Whether the Apple provider really starts: a key that cannot sign turns Apple off, so the sheet must not offer it. */
+export function isAppleProviderReady(env: ServerEnv): boolean {
+	return "apple" in appleProvider(env);
+}
+
 function socialProviders(env: ServerEnv) {
 	return { ...googleProvider(env), ...appleProvider(env) };
 }

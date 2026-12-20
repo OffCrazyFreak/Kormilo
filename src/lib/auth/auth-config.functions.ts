@@ -1,8 +1,8 @@
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
+import { isAppleProviderReady } from "@/lib/auth/auth";
 import {
 	getSignInSettings,
-	isAppleSignInAvailable,
 	isGoogleSignInAvailable,
 } from "@/lib/auth/sign-in-settings";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
@@ -21,7 +21,8 @@ const getAuthConfig = createServerFn({ method: "GET" }).handler(
 	(): IAuthConfig => {
 		const settings = getSignInSettings();
 		const googleSignIn = isGoogleSignInAvailable(settings);
-		const appleSignIn = isAppleSignInAvailable(settings);
+		const appleSignIn =
+			settings.available && isAppleProviderReady(settings.env);
 		const iosClientId = settings.available
 			? settings.env.GOOGLE_IOS_CLIENT_ID
 			: undefined;

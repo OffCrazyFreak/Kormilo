@@ -3,10 +3,10 @@
 interface IAppleIdToken {
 	token: string;
 	nonce: string;
-	user?: { name: { firstName?: string; lastName?: string } };
+	user: { name?: { firstName?: string; lastName?: string } };
 }
 
-export interface INativeAppleSignIn {
+interface INativeAppleSignIn {
 	idToken: IAppleIdToken;
 	// Apple's one-time code, which the server trades for a token it can revoke when the account is deleted.
 	authorizationCode: string | null;
@@ -51,7 +51,7 @@ export async function nativeAppleIdToken(): Promise<INativeAppleSignIn | null> {
 			idToken: {
 				token: result.idToken,
 				nonce,
-				...nameOf(givenName, familyName),
+				user: nameOf(givenName, familyName),
 			},
 			// Without proper token exchange the plugin hands Apple's authorization code over as its access token.
 			authorizationCode: result.accessToken?.token ?? null,
