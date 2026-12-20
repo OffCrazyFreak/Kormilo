@@ -151,15 +151,18 @@ function init() {
 
 	const isInstalled = detectStandalone();
 	// Only a browser tab needs to ask; inside an installed app the answer is already known.
-	const lookup = isInstalled
-		? undefined
-		: (window.navigator as IExtendedNavigator).getInstalledRelatedApps;
+	const platform = detectPlatform();
+	// Only a browser tab on Android can have the Play app beside it; everywhere else the answer is known.
+	const lookup =
+		isInstalled || platform !== "android"
+			? undefined
+			: (window.navigator as IExtendedNavigator).getInstalledRelatedApps;
 
 	setState({
 		deferredPrompt: window.__installPrompt ?? null,
 		isInstalled,
 		isIOSInstallCapable: detectIOSInstallCapable(),
-		platform: detectPlatform(),
+		platform,
 		hasInstallRoute: !detectNoInstallRoute(),
 		// Held back where the Play app lookup exists, so no install offer flashes before it answers.
 		ready: !lookup,

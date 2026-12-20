@@ -1,11 +1,12 @@
 import { CircleCheck, CircleX, TimerOff } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useFormatter, useTranslations } from "use-intl";
 import CelebrationBurst from "@/components/custom/celebration/celebration-burst";
 import { durationMinutes } from "@/features/exam/utils/exam-dates";
 import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
 import { timerMinutes } from "@/lib/exam/exam-timer";
+import passedJustNow from "@/lib/exam/just-finished";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import { endedByClock } from "@/lib/progress/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
@@ -16,22 +17,19 @@ interface IVerdictCardProps {
 	total: number;
 }
 
-const JUST_FINISHED_MS = 90_000;
 const CELEBRATED_KEY = "kormilo:celebrated-exam";
 
 // Going to the review and back remounts the card, so the tab remembers which exam already had its moment.
-function celebrateOnce(sessionId: string, eligible: boolean): boolean {
-	if (!eligible) return false;
-
+function alreadyCelebrated(sessionId: string): boolean {
 	try {
 		if (window.sessionStorage.getItem(CELEBRATED_KEY) === sessionId)
-			return false;
+			return true;
 		window.sessionStorage.setItem(CELEBRATED_KEY, sessionId);
 	} catch {
 		// Without storage a quick revisit may celebrate twice, which is harmless.
 	}
 
-	return true;
+	return false;
 }
 
 /** Laid out like the commission's record: the official grading writes POLOŽIO or NIJE POLOŽIO, so the verdict is a stamp. */
@@ -44,13 +42,14 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 	const passed = session.passed === true;
 	const finishedAt = session.finishedAt ?? session.startedAt;
 	const Icon = passed ? CircleCheck : CircleX;
-	// Celebrates only the moment of handing in, never a revisit from the history.
-	const [justPassed] = useState(() =>
-		celebrateOnce(
-			session.id,
-			passed && Date.now() - finishedAt < JUST_FINISHED_MS,
-		),
-	);
+	const [justPassed, setJustPassed] = useState(false);
+
+	// Decided once after mount, so a render React throws away never spends the celebration.
+	useEffect(() => {
+		if (passedJustNow(session) && !alreadyCelebrated(session.id)) {
+			setJustPassed(true);
+		}
+	}, [session]);
 	const minutes = durationMinutes(session.startedAt, finishedAt);
 	// An untimed exam left open for days would read as thousands of minutes; no timer allows longer than the extended one.
 	const showDuration =
