@@ -1,0 +1,31 @@
+{
+	"notFound": {
+		"title": "Tu ni ne boje ne pristanišča",
+		"description": "Ta stran ne obstaja ali se je preselila. Vrni se na začetno stran in nadaljuj plovbo."
+	},
+	"fact": {
+		"heading": "Pomorska zanimivost",
+		"f1": "Rdeča bočna luč je na levem boku plovila, zelena na desnem.",
+		"f2": "Vozel je ena navtična milja na uro, navtična milja pa meri 1852 metrov.",
+		"f3": "Kanal VHF 16 je za klice v sili in za prvi klic drugi postaji.",
+		"f4": "Maestral piha s severozahoda, z morja proti kopnemu, večinoma poleti podnevi.",
+		"f5": "Burja piha v sunkih s kopnega na morje, zato je najnevarnejša ob obali pod gorami."
+	},
+	"seasonal": {
+		"christmas": "Vesel božič in mirno morje!",
+		"newYear": "Srečno novo leto! Naj bo to leto tvojega dovoljenja."
+	},
+	"list": {
+		"title": "Za radovedne",
+		"description": "Drobnarije, ki smo jih dodali v Kormilo.",
+		"action": "Poglej",
+		"sheetTitle": "Za radovedne",
+		"sheetDescription": "Vse drobnarije na enem mestu.",
+		"items": {
+			"facts": "Brez interneta in na strani, ki ne obstaja, te čaka pomorska zanimivost, vsakič druga.",
+			"seasonal": "Za božič in novo leto ima začetna stran praznično voščilo.",
+			"celebration": "Ko opraviš poskusni izpit ali pravega označiš kot opravljenega, zaplapolajo zastavice.",
+			"console": "Kdor razvija, v konzoli brskalnika najde pozdrav in povezavo do izvorne kode."
+		}
+	}
+}

@@ -23,7 +23,11 @@
 	"appearance": {
 		"title": "Darstellung",
 		"hint": "Nur dieses Gerät",
-		"theme": "Design"
+		"theme": "Design",
+		"haptics": {
+			"title": "Vibration",
+			"description": "Kurzes Vibrieren, wenn du eine Antwort prüfst: einmal für richtig, zweimal für falsch."
+		}
 	},
 	"notifications": {
 		"title": "Benachrichtigungen",
@@ -40,6 +44,12 @@
 		"support": {
 			"description": "Eine Frage, ein Fehler oder eine Idee? Schreib uns.",
 			"action": "Schreib uns"
+		},
+		"share": {
+			"title": "Kormilo teilen",
+			"description": "Kennst du jemanden, der die Skipper-Prüfung macht? Schick den Link weiter.",
+			"action": "Teilen",
+			"text": "Kormilo: kostenlose Vorbereitung auf den kroatischen Bootsführerschein, A und B, ohne Anmeldung."
 		}
 	},
 	"data": {

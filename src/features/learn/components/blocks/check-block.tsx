@@ -7,6 +7,7 @@ import { FlatSurface } from "@/components/custom/surface/flat-surface";
 import { Button } from "@/components/ui/button";
 import useCourse from "@/lib/content/course-context";
 import { getQuestions } from "@/lib/content/course-selectors";
+import { answerHaptic } from "@/lib/haptics";
 import { recordAnswer } from "@/lib/progress/progress-actions";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 import useProgress from "@/lib/progress/use-progress";
@@ -61,13 +62,16 @@ export default function CheckBlock({
 			return;
 		}
 
+		const correct = isCorrectSelection(question, selected);
+
 		setAnswer({ selected, revealed: true });
+		answerHaptic(correct);
 
 		update((progress) =>
 			recordAnswer(progress, {
 				id: randomId(),
 				questionId: question.id,
-				correct: isCorrectSelection(question, selected),
+				correct,
 				selected,
 				mode: "check",
 				sessionId,

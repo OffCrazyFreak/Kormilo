@@ -5,11 +5,12 @@ import { isPushSupported } from "@/lib/pwa/push-support";
 
 /** What this browser can do with push right now; read at render, so call it only after the page has hydrated. */
 export default function useBrowserPush(): IBrowserPush {
-	const { platform, canShowInstallUI } = useInstallPrompt();
+	const { platform, canInstallFromBrowser } = useInstallPrompt();
 
 	return {
 		pushSupported: isPushSupported(),
 		blocked: isNotificationBlocked(),
-		needsInstall: platform === "ios" && canShowInstallUI,
+		// Push on iPhone needs the web app on the home screen, whatever the store offers.
+		needsInstall: platform === "ios" && canInstallFromBrowser,
 	};
 }

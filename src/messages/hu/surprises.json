@@ -1,0 +1,31 @@
+{
+	"notFound": {
+		"title": "Itt se bója, se kikötő",
+		"description": "Ez az oldal nem létezik, vagy elköltözött. Térj vissza a kezdőlapra, és hajózz tovább."
+	},
+	"fact": {
+		"heading": "Hajós érdekesség",
+		"f1": "A piros oldalfény a hajó bal oldalán van, a zöld a jobb oldalán.",
+		"f2": "Egy csomó óránként egy tengeri mérföld, a tengeri mérföld pedig 1852 méter.",
+		"f3": "A 16-os VHF-csatorna a vészhívásokra és egy másik állomás első hívására szolgál.",
+		"f4": "A maestral északnyugatról fúj, a tenger felől a szárazföld felé, főleg nyári nappalokon.",
+		"f5": "A bóra lökésekben fúj a szárazföld felől a tenger felé, ezért a hegyek alatti partszakaszon a legveszélyesebb."
+	},
+	"seasonal": {
+		"christmas": "Boldog karácsonyt és nyugodt tengert!",
+		"newYear": "Boldog új évet! Legyen ez a hajós jogosítványod éve."
+	},
+	"list": {
+		"title": "Kíváncsiaknak",
+		"description": "Apróságok, amelyeket a Kormilóba tettünk.",
+		"action": "Megnézem",
+		"sheetTitle": "Kíváncsiaknak",
+		"sheetDescription": "Minden apróság egy helyen.",
+		"items": {
+			"facts": "Internet nélkül és egy nem létező oldalon egy hajós érdekesség vár rád, minden alkalommal más.",
+			"seasonal": "Karácsonykor és újévkor a kezdőlapon ünnepi köszöntő van.",
+			"celebration": "Ha átmész egy próbavizsgán, vagy az igazit sikeresnek jelölöd, kis zászlók lobognak.",
+			"console": "A fejlesztők a böngésző konzoljában egy köszöntést és a forráskód linkjét találják."
+		}
+	}
+}

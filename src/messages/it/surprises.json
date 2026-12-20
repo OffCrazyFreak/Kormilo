@@ -1,0 +1,31 @@
+{
+	"notFound": {
+		"title": "Qui non c'è né boa né porto",
+		"description": "Questa pagina non esiste o ha cambiato indirizzo. Torna alla home e continua la navigazione."
+	},
+	"fact": {
+		"heading": "Curiosità marinara",
+		"f1": "Il fanale laterale rosso è a sinistra della barca, quello verde a dritta.",
+		"f2": "Un nodo è un miglio nautico all'ora, e un miglio nautico misura 1.852 metri.",
+		"f3": "Il canale VHF 16 serve per le chiamate di soccorso e per la prima chiamata a un'altra stazione.",
+		"f4": "Il maestrale soffia da nord-ovest, dal mare verso terra, soprattutto nei giorni d'estate.",
+		"f5": "La bora soffia a raffiche da terra verso il mare, ed è più pericolosa lungo la costa sotto i monti."
+	},
+	"seasonal": {
+		"christmas": "Buon Natale e mare calmo!",
+		"newYear": "Buon anno! Che sia l'anno della tua patente."
+	},
+	"list": {
+		"title": "Per i curiosi",
+		"description": "Piccole cose che abbiamo aggiunto in Kormilo.",
+		"action": "Guarda",
+		"sheetTitle": "Per i curiosi",
+		"sheetDescription": "Tutte le piccole cose, in un posto solo.",
+		"items": {
+			"facts": "Offline e su una pagina che non esiste ti aspetta una curiosità marinara, ogni volta diversa.",
+			"seasonal": "A Natale e a Capodanno la home ha un augurio per le feste.",
+			"celebration": "Quando superi una simulazione d'esame o segni come superato quello vero, sventolano delle bandierine.",
+			"console": "Chi sviluppa trova nella console del browser un saluto e il link al codice sorgente."
+		}
+	}
+}

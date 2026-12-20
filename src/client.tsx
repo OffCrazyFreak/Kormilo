@@ -4,6 +4,7 @@ import "./instrument.client";
 import { StartClient } from "@tanstack/react-start/client";
 import { StrictMode, startTransition } from "react";
 import { hydrateRoot } from "react-dom/client";
+import greetConsole from "@/lib/console-greeting";
 import { loadCourse } from "@/lib/content/load-course";
 import { needsCourse } from "@/lib/content/site-paths";
 import { LOCALES } from "@/lib/i18n/locales";
@@ -17,6 +18,8 @@ if (locale && needsCourse(window.location.pathname)) {
 	// A failed download must not stop the page from starting; the app route then loads the course again and shows its error page.
 	await loadCourse(locale).catch(() => undefined);
 }
+
+greetConsole();
 
 startTransition(() => {
 	hydrateRoot(

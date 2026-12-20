@@ -20,5 +20,9 @@
 			"title": "Hilft dir Kormilo?"
 		}
 	},
-	"toggleSidebar": "Seitenleiste öffnen oder schließen"
+	"toggleSidebar": "Seitenleiste öffnen oder schließen",
+	"share": {
+		"copied": "Link kopiert.",
+		"failed": "Teilen hat nicht geklappt. Versuch es noch einmal."
+	}
 }

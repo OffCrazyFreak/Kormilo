@@ -23,6 +23,9 @@ Kormilo counts visits and learning steps with PostHog (EU Cloud, project id 3952
 | `sign_in_started` | Google sign-in button, once per press: every sign-in button is disabled from the press until Google's page takes over or the sign-in fails | `provider` |
 | `install_prompt_answered` | the browser's install prompt | `outcome` |
 | `app_installed` | the `appinstalled` browser event | none |
+| `install_store_opened` | an install button that leads to a store listing | `store` (`googlePlay` or `appStore`) |
+| `content_shared` | a share button (Postavke, Podijeli Kormilo; the passed mock exam result) after the share sheet reported success or the copy worked (some desktop sheets report success with no target, so `sheet` is an upper bound) | `subject` (`app` or `exam_result`), `method` (`sheet` or `copy`) |
+| `play_rating_opened` | the rating link to the Google Play listing, inside the Play app only | `from` (`settings` or `exam_result`) |
 | `account_created`, `signed_in`, `account_deleted` | better-auth database hooks, account deletion (server) | none |
 | `progress_sync_failed` | sync server function (server) | `error_name` |
 

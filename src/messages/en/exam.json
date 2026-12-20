@@ -133,7 +133,8 @@
 			"reviewAll": "Review questions",
 			"practice": "Go to practice",
 			"newExam": "New exam",
-			"history": "Exam history"
+			"history": "Exam history",
+			"share": "Share result"
 		},
 		"subjects": {
 			"heading": "By subject",
@@ -171,7 +172,8 @@
 				"wrong": "Wrong",
 				"empty": "Unanswered"
 			}
-		}
+		},
+		"shareText": "Boat skipper mock exam, category {level}, on Kormilo: {score}/{total} correct. Passed!"
 	},
 	"history": {
 		"back": "Mock exam",

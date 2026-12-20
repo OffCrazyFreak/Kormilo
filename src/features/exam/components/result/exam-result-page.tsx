@@ -5,15 +5,18 @@ import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { Button } from "@/components/ui/button";
 import type { ICourse } from "@/content/course-types";
+import ExamResultShare from "@/features/exam/components/result/exam-result-share";
 import ExamReview, {
 	type ReviewFilter,
 } from "@/features/exam/components/result/exam-review";
+import RateOnPlayCard from "@/features/exam/components/result/rate-on-play-card";
 import SubjectResultCard from "@/features/exam/components/result/subject-result-card";
 import VerdictCard from "@/features/exam/components/result/verdict-card";
 import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
 import { storedSubjectScores } from "@/features/exam/utils/stored-subject-scores";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 import useCourse from "@/lib/content/course-context";
+import passedJustNow from "@/lib/exam/just-finished";
 import {
 	findExamSession,
 	totalQuestions,
@@ -152,7 +155,11 @@ export default function ExamResultPage({
 								{t("actions.history")}
 							</Link>
 						</Button>
+
+						<ExamResultShare session={session} />
 					</div>
+
+					<RateOnPlayCard justPassed={passedJustNow(session)} />
 				</div>
 
 				<section aria-labelledby="subjects-title">
