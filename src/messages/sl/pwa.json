@@ -52,5 +52,11 @@
 		"description": "Izberi, kako želiš namestiti Kormilo. Oba načina dasta isto aplikacijo.",
 		"storeHint": "Namesti se kot vsaka druga aplikacija.",
 		"browserHint": "Brez trgovine: Kormilo dodaš neposredno iz brskalnika."
+	},
+	"rate": {
+		"title": "Oceni Kormilo",
+		"description": "Ocena v trgovini Google Play pomaga drugim najti Kormilo.",
+		"action": "Oceni v trgovini Google Play",
+		"later": "Ne zdaj"
 	}
 }

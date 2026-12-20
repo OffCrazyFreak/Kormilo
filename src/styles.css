@@ -400,6 +400,25 @@ pre code {
   interpolate-size: allow-keywords;
 }
 
+@keyframes celebration-burst {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--burst-x)), calc(-50% + var(--burst-y) + 40px)) rotate(var(--burst-turn));
+  }
+}
+
+.celebration-piece {
+  opacity: 0;
+  animation: celebration-burst 1400ms var(--motion-ease-out) both;
+}
+
 @keyframes motion-fade-in {
   from {
     opacity: 0;

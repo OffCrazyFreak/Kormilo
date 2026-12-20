@@ -23,7 +23,11 @@
 	"appearance": {
 		"title": "Videz",
 		"hint": "Samo ta naprava",
-		"theme": "Tema"
+		"theme": "Tema",
+		"haptics": {
+			"title": "Vibriranje",
+			"description": "Kratko zavibrira, ko preveriš odgovor: enkrat za pravilno, dvakrat za napačno."
+		}
 	},
 	"notifications": {
 		"title": "Obvestila",
