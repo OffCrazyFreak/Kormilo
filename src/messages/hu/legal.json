@@ -63,7 +63,7 @@
 						"pages": "melyik oldalt nyitod meg (a címet a kérdőjel utáni rész nélkül, kivéve a kampánycímkéket, mint az utm_source, utm_medium és utm_campaign, amelyeket megtartunk, ha a hivatkozásban vannak), az oldal nyelvét, annak az oldalnak a nevét, ahonnan jöttél, és hogy a telepített alkalmazást vagy a Google Playről letöltött Kormilo-alkalmazást használod-e",
 						"device": "a böngésző, az operációs rendszer és az eszköz típusát, a képernyő és az ablak méretét, valamint azt, hogy meddig görgettél le az oldalon",
 						"clicks": "mire és hol kattintasz az oldalon, kattintási térképekhez; nem rögzítjük a kattintásokat és a szöveget ott, ahol a neved vagy az e-mail-címed látszik",
-						"steps": "lépések a tanulásban: befejezett lecke, gyakorlási eredmény, a próbavizsga indítása és eredménye, a bejelentkezés megkezdése és az alkalmazás telepítése, jelöléssel arról, hogy használsz-e fiókot (igen vagy nem)",
+						"steps": "lépések a tanulásban: befejezett lecke, gyakorlási eredmény, a próbavizsga indítása és eredménye, a bejelentkezés megkezdése és az alkalmazás telepítése, a Kormilo vagy egy vizsgaeredmény megosztása (csak hogy mit és hogyan, a szöveg nélkül), jelöléssel arról, hogy használsz-e fiókot (igen vagy nem)",
 						"speed": "milyen gyorsan töltődött be az oldal",
 						"country": "az országodat (két betű), amelyet a Cloudflare az IP-címedből állapít meg az oldal betöltésekor; az IP-címet nem tároljuk"
 					},

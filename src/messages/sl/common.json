@@ -20,5 +20,9 @@
 			"title": "Ti Kormilo pomaga?"
 		}
 	},
-	"toggleSidebar": "Odpri ali zapri stransko vrstico"
+	"toggleSidebar": "Odpri ali zapri stransko vrstico",
+	"share": {
+		"copied": "Povezava je kopirana.",
+		"failed": "Deljenje ni uspelo. Poskusi znova."
+	}
 }

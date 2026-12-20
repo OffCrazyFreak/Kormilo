@@ -20,5 +20,9 @@
 			"title": "Finding Kormilo helpful?"
 		}
 	},
-	"toggleSidebar": "Open or close the sidebar"
+	"toggleSidebar": "Open or close the sidebar",
+	"share": {
+		"copied": "Link copied.",
+		"failed": "Sharing didn't work. Try again."
+	}
 }

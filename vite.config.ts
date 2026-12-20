@@ -31,6 +31,14 @@ const BASE_MANIFEST = {
 	background_color: "#04122a",
 	theme_color: "#04122a",
 	categories: ["education"],
+	// Lets Chrome on Android tell the site that the Google Play app is installed; the app's asset statement confirms the link.
+	related_applications: [
+		{
+			platform: "play",
+			id: "eu.kormilo.app",
+			url: "https://play.google.com/store/apps/details?id=eu.kormilo.app",
+		},
+	],
 	icons: [
 		{
 			src: "/brand/icons/icon-192.png",

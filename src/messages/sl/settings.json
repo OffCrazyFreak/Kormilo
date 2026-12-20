@@ -44,6 +44,12 @@
 		"support": {
 			"description": "Vprašanje, napaka ali predlog? Piši nam.",
 			"action": "Piši nam"
+		},
+		"share": {
+			"title": "Deli Kormilo",
+			"description": "Poznaš koga, ki dela izpit za voditelja čolna? Pošlji povezavo.",
+			"action": "Deli",
+			"text": "Kormilo: brezplačna priprava na hrvaški izpit za voditelja čolna, A in B, brez registracije."
 		}
 	},
 	"data": {

@@ -44,6 +44,12 @@
 		"support": {
 			"description": "Pitanje, greška ili prijedlog? Piši nam.",
 			"action": "Piši nam"
+		},
+		"share": {
+			"title": "Podijeli Kormilo",
+			"description": "Znaš nekoga tko polaže za voditelja brodice? Pošalji poveznicu.",
+			"action": "Podijeli",
+			"text": "Kormilo: besplatna priprema za ispit za voditelja brodice A i B, bez registracije."
 		}
 	},
 	"data": {
