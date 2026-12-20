@@ -3,7 +3,7 @@ import SettingRow from "@/components/custom/settings-list/setting-row";
 import ShareButton from "@/components/custom/share/share-button";
 import { withLocale } from "@/lib/i18n/locales";
 import useAppLocale from "@/lib/i18n/use-app-locale";
-import { SITE_ORIGIN } from "@/lib/seo/site";
+import { SITE_NAME, SITE_ORIGIN } from "@/lib/seo/site";
 
 /** Lets a learner pass Kormilo on to someone else who is taking the exam. */
 export default function ShareRow() {
@@ -16,7 +16,7 @@ export default function ShareRow() {
 				variant="outline"
 				subject="app"
 				label={t("action")}
-				title="Kormilo"
+				title={SITE_NAME}
 				text={t("text")}
 				url={`${SITE_ORIGIN}${withLocale("/", locale)}`}
 			/>
