@@ -2,7 +2,7 @@ import type { ExamLevel, ICourse } from "@/content/course-types";
 import type { IArea } from "@/content/types";
 import { getArea } from "@/lib/content/course-selectors";
 import { areaGroups } from "@/lib/content/question-groups";
-import { measuredAttempts, weakGroups } from "@/lib/progress/accuracy";
+import { measuredAttempts, weakGroups } from "@/lib/progress/metrics/accuracy";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 
 export interface IWeakArea {

@@ -3,7 +3,7 @@ import {
 	type IQuestionGroup,
 	measuredAttempts,
 	recentAccuracy,
-} from "@/lib/progress/accuracy";
+} from "@/lib/progress/metrics/accuracy";
 import type { IAttempt } from "@/lib/progress/progress-schema";
 
 // Owner-approved thresholds (UX research section 7): a margin above the 75 percent mock pass rule, tuned once real data exists.

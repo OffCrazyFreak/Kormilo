@@ -3,8 +3,8 @@ import { useTranslations } from "use-intl";
 import {
 	DAILY_QUESTION_GOAL,
 	type ITodayActivity,
-} from "@/lib/progress/daily-goal";
-import type { IStreak } from "@/lib/progress/streak";
+} from "@/lib/progress/metrics/daily-goal";
+import type { IStreak } from "@/lib/progress/metrics/streak";
 
 interface IDailyChipsProps {
 	today: ITodayActivity;

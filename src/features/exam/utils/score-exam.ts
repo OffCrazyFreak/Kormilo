@@ -2,7 +2,7 @@ import { isCorrectSelection } from "@/components/custom/question/grade-answer";
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
 import type { IExamBlock } from "@/features/exam/utils/exam-blocks";
-import type { IExamOutcome } from "@/lib/progress/exam-session-actions";
+import type { IExamOutcome } from "@/lib/progress/exam/exam-session-actions";
 
 export interface ISubjectScore {
 	subjectId: ReadinessSubjectId;

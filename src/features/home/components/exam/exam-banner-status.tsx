@@ -1,6 +1,6 @@
 import { useTranslations } from "use-intl";
 import { formatClock } from "@/lib/exam/exam-timer";
-import { answeredCount } from "@/lib/progress/exam-session-selectors";
+import { answeredCount } from "@/lib/progress/exam/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 
 interface IExamBannerStatusProps {

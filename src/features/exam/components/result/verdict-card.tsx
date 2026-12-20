@@ -8,7 +8,7 @@ import { formatDay } from "@/lib/dates/format-day";
 import { timerMinutes } from "@/lib/exam/exam-timer";
 import passedJustNow from "@/lib/exam/just-finished";
 import useAppLocale from "@/lib/i18n/use-app-locale";
-import { endedByClock } from "@/lib/progress/exam-session-selectors";
+import { endedByClock } from "@/lib/progress/exam/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
 

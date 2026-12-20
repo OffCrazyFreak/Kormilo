@@ -2,7 +2,7 @@ import { type LinkProps, linkOptions } from "@tanstack/react-router";
 import type { useTranslations } from "use-intl";
 import type { PlanTier } from "@/features/home/utils/plan-tier";
 import { subjectPracticeLink } from "@/features/home/utils/practice-links";
-import type { ISubjectReadiness } from "@/lib/progress/readiness";
+import type { ISubjectReadiness } from "@/lib/progress/metrics/readiness";
 
 export interface IPlanRow {
 	id: "review" | "weakest" | "warmUp" | "mock" | "oral";

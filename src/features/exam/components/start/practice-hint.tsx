@@ -2,7 +2,7 @@ import { Lightbulb } from "lucide-react";
 import { useTranslations } from "use-intl";
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import { examPool } from "@/lib/content/exam-questions";
-import { recentAccuracy } from "@/lib/progress/accuracy";
+import { recentAccuracy } from "@/lib/progress/metrics/accuracy";
 import type { IAttempt } from "@/lib/progress/progress-schema";
 
 interface IPracticeHintProps {

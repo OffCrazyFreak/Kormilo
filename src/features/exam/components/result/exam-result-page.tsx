@@ -20,7 +20,7 @@ import passedJustNow from "@/lib/exam/just-finished";
 import {
 	findExamSession,
 	totalQuestions,
-} from "@/lib/progress/exam-session-selectors";
+} from "@/lib/progress/exam/exam-session-selectors";
 import useProgress from "@/lib/progress/use-progress";
 
 interface IExamResultPageProps {

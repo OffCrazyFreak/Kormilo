@@ -9,8 +9,8 @@ import HomeBand from "@/features/home/components/band/home-band";
 import useBandCopy from "@/features/home/hooks/use-band-copy";
 import { bandStage } from "@/features/home/utils/band-stage";
 import type { PlanTier } from "@/features/home/utils/plan-tier";
-import type { ITodayActivity } from "@/lib/progress/daily-goal";
-import type { IStreak } from "@/lib/progress/streak";
+import type { ITodayActivity } from "@/lib/progress/metrics/daily-goal";
+import type { IStreak } from "@/lib/progress/metrics/streak";
 
 interface IDashboardBandProps {
 	level: ExamLevel;

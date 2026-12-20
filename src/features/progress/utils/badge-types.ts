@@ -1,5 +1,8 @@
 import type { ExamLevel, ICourse } from "@/content/course-types";
-import { firstAttempts, measuredAttempts } from "@/lib/progress/accuracy";
+import {
+	firstAttempts,
+	measuredAttempts,
+} from "@/lib/progress/metrics/accuracy";
 import type { IAttempt, IProgressState } from "@/lib/progress/progress-schema";
 
 export interface IBadgeContext {

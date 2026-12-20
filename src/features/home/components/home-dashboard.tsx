@@ -18,12 +18,12 @@ import { getExamOffice } from "@/lib/content/course-selectors";
 import { subjectGroups } from "@/lib/content/question-groups";
 import { daysBetween, toStudyDay } from "@/lib/dates/study-day";
 import { continueTarget } from "@/lib/progress/continue-target";
-import { todayActivity } from "@/lib/progress/daily-goal";
-import { activeExamSession } from "@/lib/progress/exam-session-selectors";
+import { activeExamSession } from "@/lib/progress/exam/exam-session-selectors";
+import { todayActivity } from "@/lib/progress/metrics/daily-goal";
+import { readiness } from "@/lib/progress/metrics/readiness";
+import { streak } from "@/lib/progress/metrics/streak";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import type { IProgressState } from "@/lib/progress/progress-schema";
-import { readiness } from "@/lib/progress/readiness";
-import { streak } from "@/lib/progress/streak";
 
 interface IHomeDashboardProps {
 	progress: IProgressState;

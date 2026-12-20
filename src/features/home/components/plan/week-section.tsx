@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "use-intl";
 import StudyWeek from "@/components/custom/study/study-week";
-import type { IStreak } from "@/lib/progress/streak";
+import type { IStreak } from "@/lib/progress/metrics/streak";
 
 interface IWeekSectionProps {
 	studyDays: readonly string[];

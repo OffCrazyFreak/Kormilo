@@ -1,7 +1,7 @@
 import type { ExamLevel } from "@/content/course-types";
 import { toStudyDay } from "@/lib/dates/study-day";
-import { withStudyDay } from "@/lib/progress/daily-goal";
 import { nextLeitnerEntry } from "@/lib/progress/leitner";
+import { withStudyDay } from "@/lib/progress/metrics/daily-goal";
 import type {
 	AttemptMode,
 	IProgressState,

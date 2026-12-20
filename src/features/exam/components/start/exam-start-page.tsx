@@ -27,12 +27,12 @@ import {
 	type TimerChoice,
 	timerMinutes,
 } from "@/lib/exam/exam-timer";
-import { startExamSession } from "@/lib/progress/exam-session-actions";
+import { startExamSession } from "@/lib/progress/exam/exam-session-actions";
 import {
 	activeExamSession,
 	answeredCount,
 	finishedExamSessions,
-} from "@/lib/progress/exam-session-selectors";
+} from "@/lib/progress/exam/exam-session-selectors";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import useProgress from "@/lib/progress/use-progress";

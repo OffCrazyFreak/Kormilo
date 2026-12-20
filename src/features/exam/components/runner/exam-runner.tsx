@@ -19,12 +19,12 @@ import useCourse from "@/lib/content/course-context";
 import {
 	setExamAnswer,
 	toggleExamFlag,
-} from "@/lib/progress/exam-session-actions";
+} from "@/lib/progress/exam/exam-session-actions";
 import {
 	findExamSession,
 	isAnswered,
 	isFlagged,
-} from "@/lib/progress/exam-session-selectors";
+} from "@/lib/progress/exam/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import useProgress from "@/lib/progress/use-progress";
 import randomId from "@/lib/random-id";
