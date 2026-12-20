@@ -51,6 +51,7 @@
 					},
 					"sync": "Quando accedi, i progressi già presenti nel tuo browser passano al tuo account, e mentre l'accesso è attivo ogni modifica viene salvata anche nell'account qualche secondo dopo. Così li vedi su ogni dispositivo su cui accedi.",
 					"cookies": "Il cookie di sessione serve a far funzionare l'accesso. Vale 7 giorni e si prolunga mentre usi l'app. Accanto c'è un secondo cookie con una copia firmata dei dati della sessione (nome, e-mail, indirizzo dell'immagine, indirizzo IP, tipo di browser e ID della sessione), valido al massimo 5 minuti, così il sito non deve interrogare il database ogni volta. Non salviamo nessuna password perché non esiste: l'accesso funziona solo tramite Google.",
+					"iosApp": "Nell'app Kormilo per iPhone non c'è un cookie di sessione: l'app conserva il token di sessione nella propria memoria sul telefono finché non esci. Se lì attivi il promemoria, invece dell'indirizzo del browser conserviamo il token push Apple del tuo iPhone, e il servizio push di Apple inoltra la notifica (lo eliminiamo quando esci dall'app, disattivi il promemoria o elimini l'account).",
 					"basis": "La base giuridica è il servizio che chiedi quando accedi (articolo 6, paragrafo 1, lettera b) del Regolamento generale sulla protezione dei dati, GDPR).",
 					"optional": "L'accesso non è obbligatorio. Senza account puoi usare ogni lezione, ogni esercizio e la simulazione d'esame, solo senza salvare in un account e senza portare i progressi su altri dispositivi."
 				}

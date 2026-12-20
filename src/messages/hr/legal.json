@@ -51,6 +51,7 @@
 					},
 					"sync": "Kad se prijaviš, napredak koji je već u pregledniku prenosimo na račun, a dok si u računu, svaka promjena se nekoliko sekundi kasnije sprema i na račun. Tako ga vidiš na svakom uređaju na kojem se prijaviš.",
 					"cookies": "Kolačić sesije nužan je da bi prijava radila. Vrijedi 7 dana i produljuje se dok aplikaciju koristiš. Uz njega stoji drugi kolačić s potpisanom kopijom podataka sesije (ime, e-pošta, adresa slike, IP adresa, vrsta preglednika i oznaka sesije) koja vrijedi najviše 5 minuta, da stranica ne mora svaki put pitati bazu. Lozinku ne spremamo jer je nema: prijava ide samo preko Googlea.",
+					"iosApp": "U Kormilo aplikaciji za iPhone nema kolačića sesije: aplikacija čuva token sesije u vlastitoj pohrani na telefonu dok se ne odjaviš. Ako ondje uključiš podsjetnik, umjesto adrese preglednika čuvamo Appleov push token tvog iPhonea, a Appleova usluga za push obavijesti prosljeđuje obavijest (brišemo ga kad se odjaviš u aplikaciji, isključiš podsjetnik ili izbrišeš račun).",
 					"basis": "Pravna osnova je usluga koju tražiš kad se prijaviš (članak 6. stavak 1. točka (b) Opće uredbe o zaštiti podataka, GDPR).",
 					"optional": "Prijava nije obvezna. Bez računa možeš koristiti sve lekcije, vježbe i probni ispit, samo bez spremanja na račun i prijenosa na druge uređaje."
 				}
