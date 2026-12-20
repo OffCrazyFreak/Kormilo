@@ -48,15 +48,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:ios
-      # Debug only: shows script errors on screen, because the simulator gives no web console.
-      - name: Show script errors in the screenshot
-        run: |
-          node -e '
-            const fs = require("fs");
-            const file = "ios/App/App/public/index.html";
-            const probe = `<script>(function(){var out=[];function show(t){out.push(String(t).slice(0,400));var el=document.getElementById("__probe");if(!el){el=document.createElement("pre");el.id="__probe";el.style.cssText="position:fixed;z-index:99999;top:60px;left:0;right:0;background:#fff;color:#b00;font:11px monospace;white-space:pre-wrap;padding:6px";(document.body||document.documentElement).appendChild(el)}el.textContent=out.join("\\n")}window.addEventListener("error",function(e){show("error: "+e.message+" @ "+e.filename+":"+e.lineno)},true);window.addEventListener("unhandledrejection",function(e){show("rejection: "+(e.reason&&(e.reason.stack||e.reason.message)||e.reason))});var ce=console.error;console.error=function(){show("console.error: "+Array.prototype.join.call(arguments," "));ce.apply(console,arguments)};setTimeout(function(){show("after 8s: url="+location.href+" scripts="+document.scripts.length+" root="+(document.body&&document.body.children.length)+" vis="+document.documentElement.style.visibility)},8000)})()</script>`;
-            fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace("<head>", "<head>" + probe));
-          '
       - name: Build for the simulator
         shell: bash
         run: |
