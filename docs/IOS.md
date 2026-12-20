@@ -30,7 +30,7 @@ One flag, `__KORMILO_IOS_APP__`, set by `vite.config.ts` when `KORMILO_TARGET=io
 - Server functions go to `https://kormilo.eu` through `createStart({ serverFns: { fetch } })` in `src/start.ts` (`serverUrl` in `src/lib/native/ios-app.ts`).
 - The shell is prerendered once, in Croatian. On another language's address `useAppShellLanguage` loads the root again on the phone and hides the page meanwhile, so the launch colour shows instead of Croatian text.
 - The app opens on "/", where the website has its landing page; the app goes to Početna in the learner's chosen language, else the phone's (`launchLocale`).
-- The app counts as installed, so no install offer shows, registers no service worker (WebKit allows none on `capacitor://`) and offers no web push. Its reminders go through Apple's push service (issue #291, PR 2).
+- The app counts as installed, so no install offer shows, registers no service worker (WebKit allows none on `capacitor://`) and offers no web push. Its reminders go through Apple's push service ([REMINDERS.md](./REMINDERS.md#iphone-app)).
 - Analytics counts the app like kormilo.eu (`canTrackHere` in `src/lib/analytics/gate.ts`, with the same opt-out and Global Privacy Control rules) and reports `display_mode: "ios-app"`.
 
 ## Signing in inside the app
@@ -71,6 +71,5 @@ The icon (`AppIcon-512@2x.png`, 1024 pixels, opaque) and the launch image (`spla
 
 ## Still to come (issue #291)
 
-1. Reminders through Apple's push service.
-2. Sign in with Apple inside the app, after #276.
-3. Signing and TestFlight upload in CI, once the Apple keys exist.
+1. Sign in with Apple inside the app, after #276.
+2. Signing and TestFlight upload in CI, once the Apple keys exist.

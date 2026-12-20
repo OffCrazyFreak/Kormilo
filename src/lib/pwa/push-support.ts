@@ -1,17 +1,21 @@
 import { IS_IOS_APP } from "@/lib/native/ios-app";
+import {
+	forgetNativeEndpoint,
+	storedNativeEndpoint,
+} from "@/lib/native/native-push";
 
+/** Web push in a browser; the iPhone app gets its reminders through Apple's push service instead. */
 export function isPushSupported(): boolean {
-	// Web push never reaches an iPhone app; its reminders go through Apple's push service instead.
 	return (
-		!IS_IOS_APP &&
-		"serviceWorker" in navigator &&
-		"PushManager" in window &&
-		"Notification" in window
+		IS_IOS_APP ||
+		("serviceWorker" in navigator &&
+			"PushManager" in window &&
+			"Notification" in window)
 	);
 }
 
 export async function currentSubscription(): Promise<PushSubscription | null> {
-	if (!isPushSupported()) {
+	if (IS_IOS_APP || !isPushSupported()) {
 		return null;
 	}
 
@@ -20,8 +24,12 @@ export async function currentSubscription(): Promise<PushSubscription | null> {
 	return (await registration?.pushManager.getSubscription()) ?? null;
 }
 
-/** The push address of this browser, or null when it holds no subscription. */
+/** The push address of this browser or iPhone app, or null when it holds none. */
 export async function localPushEndpoint(): Promise<string | null> {
+	if (IS_IOS_APP) {
+		return storedNativeEndpoint();
+	}
+
 	return (await currentSubscription())?.endpoint ?? null;
 }
 
@@ -32,6 +40,14 @@ export async function unsubscribeFromPush(): Promise<void> {
 	} catch {
 		// Storage may be disabled even when notifications are allowed.
 	}
+
+	// The app keeps its Apple registration: with the address gone from the server, nothing more reaches this phone.
+	if (IS_IOS_APP) {
+		await forgetNativeEndpoint();
+
+		return;
+	}
+
 	await (await currentSubscription())?.unsubscribe();
 }
 

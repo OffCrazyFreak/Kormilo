@@ -15,6 +15,7 @@ import {
 	readViewerHintRaw,
 	restoreViewerHintRaw,
 } from "@/lib/auth/viewer-hint";
+import { forgetPushAddress } from "@/lib/native/forget-push-address.functions";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
 import {
 	clearSessionToken,
@@ -31,9 +32,27 @@ import { REMINDER_SETTINGS_KEY } from "@/lib/query/reminder-query-keys";
 const SIGN_OUT_TIMEOUT_MS = 10_000;
 
 /** One request deletes this browser's push row and ends the session, in that order; keepalive lets it finish when the tab closes meanwhile. */
-// The iPhone app has no session cookie and no web push row, so it ends the session the token names and forgets the token.
+// Best effort and bounded by the sign-out's own timeout: a row left behind is removed when Apple answers that the address is gone.
+async function forgetAppPushAddress(signal: AbortSignal) {
+	const endpoint = await localPushEndpoint().catch(() => null);
+
+	if (!endpoint) {
+		return;
+	}
+
+	await Promise.race([
+		forgetPushAddress({ data: { endpoint } }),
+		new Promise((resolve) =>
+			signal.addEventListener("abort", resolve, { once: true }),
+		),
+	]).catch(() => undefined);
+}
+
+// The iPhone app has no session cookie, so it removes its push address, ends the session the token names and forgets the token.
 async function endAppSession(signal: AbortSignal): Promise<boolean> {
 	const token = await readSessionToken();
+
+	await forgetAppPushAddress(signal);
 
 	try {
 		const { error } = await authClient.signOut({ fetchOptions: { signal } });
