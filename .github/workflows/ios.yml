@@ -71,7 +71,8 @@ jobs:
           sleep 20
           xcrun simctl io "$DEVICE" screenshot shots/home-later.png
           # A crash at launch would otherwise still leave a green run with a home screen screenshot.
-          xcrun simctl spawn "$DEVICE" launchctl list | grep -q eu.kormilo.app || { echo "The app is not running"; exit 1; }
+          JOBS=$(xcrun simctl spawn "$DEVICE" launchctl list)
+          echo "$JOBS" | awk '$3 ~ /eu\.kormilo\.app/ && $1 != "-"' | grep -q . || { echo "The app is not running"; exit 1; }
           # WebKit's own messages (script and network errors) from the app and its web content process.
           xcrun simctl spawn "$DEVICE" log show --last 5m --style compact \
             --predicate 'process == "App" OR process CONTAINS "WebContent" OR process CONTAINS "Networking"' > shots/system.log || true
