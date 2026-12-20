@@ -52,5 +52,12 @@
 		"description": "Válaszd ki, hogyan telepítenéd a Kormilót. Mindkét módon ugyanazt az alkalmazást kapod.",
 		"storeHint": "Úgy települ, mint bármely más alkalmazás.",
 		"browserHint": "Bolt nélkül: a Kormilót közvetlenül a böngészőből adod hozzá."
+	},
+	"rate": {
+		"title": "Értékeld a Kormilót",
+		"description": "Egy értékelés a Google Playen segít másoknak megtalálni a Kormilót.",
+		"action": "Értékelés a Google Playen",
+		"card": "Ha a Kormilo segít neked, egy értékelés a Google Playen segít másoknak megtalálni.",
+		"later": "Most nem"
 	}
 }

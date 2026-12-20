@@ -3,6 +3,7 @@ import { History, ListChecks, RotateCcw, SearchCheck } from "lucide-react";
 import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
+import RateOnPlayCard from "@/components/custom/rate/rate-on-play-card";
 import { Button } from "@/components/ui/button";
 import type { ICourse } from "@/content/course-types";
 import ExamResultShare from "@/features/exam/components/result/exam-result-share";
@@ -156,6 +157,8 @@ export default function ExamResultPage({
 
 						<ExamResultShare session={session} />
 					</div>
+
+					<RateOnPlayCard after={session.passed === true} />
 				</div>
 
 				<section aria-labelledby="subjects-title">

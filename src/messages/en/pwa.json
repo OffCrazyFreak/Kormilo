@@ -52,5 +52,12 @@
 		"description": "Choose how to install Kormilo. Both give you the same app.",
 		"storeHint": "Installs like any other app.",
 		"browserHint": "No store: you add Kormilo straight from the browser."
+	},
+	"rate": {
+		"title": "Rate Kormilo",
+		"description": "A rating on Google Play helps others find Kormilo.",
+		"action": "Rate on Google Play",
+		"card": "If Kormilo helps you, a rating on Google Play helps others find it.",
+		"later": "Not now"
 	}
 }
