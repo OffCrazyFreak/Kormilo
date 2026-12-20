@@ -20,7 +20,7 @@ allowBuilds:
   core-js: false
 overrides:
   '@esbuild-kit/core-utils>esbuild': 0.28.2
-  workbox-build>glob: 14.0.9
+  workbox-build>glob: 15.0.9
   '@vercel/nft>glob': 14.0.9
   '@netlify/zip-it-and-ship-it>minimatch': 11.0.13
   filelist>minimatch: 11.0.13
