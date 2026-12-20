@@ -1,5 +1,6 @@
 import type { CaptureResult } from "posthog-js";
 import { localeOfPath, stripLocale } from "@/lib/i18n/locales";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 import isInAndroidApp from "@/lib/pwa/android-app";
 
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
@@ -10,16 +11,18 @@ const REFERRER_KEYS = [
 	"$initial_referrer",
 ];
 
-const ABSOLUTE_URL = /^https?:\/\//i;
+// capacitor:// is the iPhone app's own address.
+const ABSOLUTE_URL = /^(?:https?|capacitor):\/\//i;
 
 // Autocapture writes clicked links as attr__href="..." inside one string, often as relative addresses.
 const HREF_QUERY = /(attr__href="[^"?#]*)[?#][^"]*"/g;
 
 function withoutQuery(url: string): string {
 	try {
-		const parsed = new URL(url);
+		const { protocol, host, pathname } = new URL(url);
 
-		return parsed.origin + parsed.pathname;
+		// Built from the parts, because a capacitor:// address has the origin "null".
+		return `${protocol}//${host}${pathname}`;
 	} catch {
 		return url;
 	}
@@ -100,7 +103,8 @@ function reportPath(pathname: string): string {
 }
 
 // A Google Play app also matches display-mode standalone, so it is checked first to keep the two apart.
-function displayMode(): "twa" | "standalone" | "browser" {
+function displayMode(): "ios-app" | "twa" | "standalone" | "browser" {
+	if (IS_IOS_APP) return "ios-app";
 	if (isInAndroidApp()) return "twa";
 
 	return window.matchMedia("(display-mode: standalone)").matches

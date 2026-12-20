@@ -8,7 +8,13 @@ import {
 	createStart,
 } from "@tanstack/react-start";
 import { canonicalSearchUrl } from "@/lib/http/canonical-search";
+import {
+	allowIosAppToRead,
+	iosAppPreflight,
+	isIosAppApiRequest,
+} from "@/lib/http/ios-app-cors";
 import { localeOfPath, stripLocale, withLocale } from "@/lib/i18n/locales";
+import { IOS_APP_ORIGIN, IS_IOS_APP, serverUrl } from "@/lib/native/ios-app";
 import { applySecurityHeaders } from "@/lib/security-headers";
 
 // Netlify applies the netlify.toml headers to static files only; pages, server functions and /api/auth come from this middleware.
@@ -66,12 +72,39 @@ const canonicalSearchMiddleware = createMiddleware().server(
 	},
 );
 
+// The iPhone app runs at capacitor://localhost and calls the server functions and /api here across origins.
+const iosAppCorsMiddleware = createMiddleware().server(
+	async ({ next, request }) => {
+		if (!isIosAppApiRequest(request)) {
+			return next();
+		}
+
+		if (request.method === "OPTIONS") {
+			return iosAppPreflight(request);
+		}
+
+		const result = await next();
+
+		return { ...result, response: allowIosAppToRead(result.response) };
+	},
+);
+
+// The app is the one cross-site caller allowed: no website can send its Origin, and the app's web view has a cookie store of its own, so its requests never carry a learner's browser cookies.
+function isIosAppRequest(request: Request): boolean {
+	return request.headers.get("Origin") === IOS_APP_ORIGIN;
+}
+
 // Start adds this check by itself only while src/start.ts defines no middleware, so it is listed here to keep it.
 // Every unsafe request is checked, not only server functions, because a cross-site form post to /api/sign-out would otherwise clear the session cookies even though SameSite withholds the session cookie itself. The router decodes the path (/api/sign%2Dout), so a list of paths to check can be dodged; a list of paths to skip cannot, because those routes guard themselves: better-auth checks the origin of /api/auth, and the reminder run needs a bearer token.
 const SELF_GUARDED_PATHS = ["/api/auth/", "/api/reminders/run"];
 const SAFE_METHODS = ["GET", "HEAD", "OPTIONS"];
 
 const csrfMiddleware = createCsrfMiddleware({
+	secFetchSite: (site, ctx) =>
+		site === "same-origin" ||
+		(site === "cross-site" && isIosAppRequest(ctx.request)),
+	origin: (origin, ctx) =>
+		origin === new URL(ctx.request.url).origin || origin === IOS_APP_ORIGIN,
 	filter: (ctx) =>
 		ctx.handlerType === "serverFn" ||
 		(!SAFE_METHODS.includes(ctx.request.method) &&
@@ -80,13 +113,21 @@ const csrfMiddleware = createCsrfMiddleware({
 			)),
 });
 
-// Sentry goes first so it sees every error; headers follow so they also reach the 403 that the CSRF check returns.
+// Sentry goes first so it sees every error; headers follow so they also reach the 403 that the CSRF check returns. The app's CORS answer comes before the CSRF check so a preflight never reaches it.
 export const startInstance = createStart(() => ({
 	requestMiddleware: [
 		sentryGlobalRequestMiddleware,
 		securityHeadersMiddleware,
 		canonicalSearchMiddleware,
+		iosAppCorsMiddleware,
 		csrfMiddleware,
 	],
 	functionMiddleware: [sentryGlobalFunctionMiddleware],
+	// The app's files live on the phone, so its server function calls go to the site by full address.
+	...(IS_IOS_APP && {
+		serverFns: {
+			fetch: (input: RequestInfo | URL, init?: RequestInit) =>
+				fetch(typeof input === "string" ? serverUrl(input) : input, init),
+		},
+	}),
 }));

@@ -1,4 +1,5 @@
 import {
+	DEFAULT_LOCALE,
 	ENABLED_LOCALES,
 	type Locale,
 	preferredLocale,
@@ -45,4 +46,13 @@ export function suggestedLocale(current: Locale): Locale | undefined {
 		ENABLED_LOCALES.includes(preferred)
 		? preferred
 		: undefined;
+}
+
+/** The language an app launch opens in: the one the learner picked, else the phone's, else Croatian. */
+export function launchLocale(): Locale {
+	const chosen = ENABLED_LOCALES.find((locale) => locale === read(CHOICE_KEY));
+
+	return (
+		chosen ?? preferredLocale(window.navigator.languages) ?? DEFAULT_LOCALE
+	);
 }
