@@ -30,8 +30,9 @@ export default function useAppShellLanguage(loadedLocale: Locale) {
 
 		reloaded.current = true;
 		page.style.visibility = "hidden";
-		void router.invalidate({
-			filter: (match) => match.routeId === rootRouteId,
-		});
+		// Shown again whatever the reload gives, because a failed one leaves the loaded language unchanged and this effect would not run again.
+		void router
+			.invalidate({ filter: (match) => match.routeId === rootRouteId })
+			.finally(() => page.style.removeProperty("visibility"));
 	}, [loadedLocale, router]);
 }

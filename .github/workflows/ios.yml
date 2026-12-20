@@ -5,6 +5,8 @@ on:
   pull_request:
     paths:
       - "src/**"
+      - "public/**"
+      - "scripts/**"
       - "ios/**"
       - "capacitor.config.ts"
       - "vite.config.ts"
@@ -15,6 +17,8 @@ on:
     branches: [dev]
     paths:
       - "src/**"
+      - "public/**"
+      - "scripts/**"
       - "ios/**"
       - "capacitor.config.ts"
       - "vite.config.ts"
@@ -45,13 +49,16 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:ios
       - name: Build for the simulator
+        shell: bash
         run: |
+          set -o pipefail
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -30
       - name: Open the app in a simulator
         run: |
           DEVICE=$(xcrun simctl list devices available | grep -m1 -E 'iPhone 1[5-9]|iPhone 2' | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          if [ -z "$DEVICE" ]; then echo "No iPhone simulator found"; xcrun simctl list devices available; exit 1; fi
           xcrun simctl boot "$DEVICE"
           xcrun simctl bootstatus "$DEVICE" -b
           xcrun simctl install "$DEVICE" "$(find build/Build/Products -name 'App.app' -maxdepth 3 | head -1)"

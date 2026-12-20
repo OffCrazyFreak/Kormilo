@@ -8,10 +8,15 @@ import { webSiteJsonLd } from "@/lib/seo/json-ld";
 import pageHead from "@/lib/seo/page-head";
 
 // The iPhone app opens on "/", where the website has its landing page; the app goes straight to Početna instead.
+let launched = false;
+
 function openAppHome(): Promise<never> {
 	const locale = launchLocale();
+	const firstLoad = !launched;
+	launched = true;
 
-	if (locale === DEFAULT_LOCALE) {
+	// Later visits (the logo links to "/") stay in the language the app already shows.
+	if (!firstLoad || locale === DEFAULT_LOCALE) {
 		throw redirect({ to: "/pocetna", replace: true });
 	}
 
@@ -23,8 +28,8 @@ function openAppHome(): Promise<never> {
 }
 
 export const Route = createFileRoute("/_site/")({
-	beforeLoad: () => {
-		if (IS_IOS_APP && typeof window !== "undefined") {
+	beforeLoad: ({ preload }) => {
+		if (IS_IOS_APP && !preload && typeof window !== "undefined") {
 			return openAppHome();
 		}
 	},
