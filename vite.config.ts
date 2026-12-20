@@ -14,6 +14,7 @@ import {
 	type Locale,
 	withLocale,
 } from "./src/lib/i18n/locales";
+import { SENTRY_APPLICATION_KEY } from "./src/lib/monitoring/application-key";
 
 // The manifest of the default language; the others are written from it by `localizedManifests`.
 const BASE_MANIFEST = {
@@ -372,6 +373,8 @@ const config = defineConfig({
 			project: "kormilo",
 			authToken: process.env.SENTRY_AUTH_TOKEN,
 			telemetry: false,
+			// Marks every file of our own build, so the browser can drop errors that come only from code a browser, an in-app browser or an extension put into the page.
+			applicationKey: SENTRY_APPLICATION_KEY,
 			// A failed upload only warns; Sentry must never stop a deploy.
 			errorHandler: (error) => console.warn(error),
 		}),
