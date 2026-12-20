@@ -1,3 +1,4 @@
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { localPushEndpoint, unsubscribeFromPush } from "@/lib/pwa/push-support";
 
 /**
@@ -6,6 +7,11 @@ import { localPushEndpoint, unsubscribeFromPush } from "@/lib/pwa/push-support";
  * Resolves once the request is on its way; the server answer is not awaited and is ignored.
  */
 export default async function endAbandonedSignOut(): Promise<void> {
+	// The iPhone app's sign-out carries the cancel signal itself and keeps no cookie or web push row to clean up.
+	if (IS_IOS_APP) {
+		return;
+	}
+
 	const endpoint = await localPushEndpoint().catch(() => null);
 
 	void fetch("/api/sign-out", {

@@ -21,6 +21,8 @@ import AuthStatusProvider from "@/lib/auth/auth-status-provider";
 import { loadAreas } from "@/lib/content/load-course";
 import loadMessages from "@/lib/i18n/load-messages";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/locales";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
+import useAppShellLanguage from "@/lib/native/use-app-shell-language";
 import { iosStartupImages } from "@/lib/pwa/ios-startup-images";
 import manifestHref from "@/lib/pwa/manifest-href";
 import fallbackMessages from "@/messages/fallback.json";
@@ -103,7 +105,14 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 	}),
 	// The auth config is cached for the whole visit, so client navigations never call the server for it again. The messages are one chunk per language (see vite.config.ts), named so the service worker leaves the other languages out of its precache.
 	loader: async ({ context }) => {
-		await context.queryClient.ensureQueryData(authConfigQueryOptions());
+		// The iPhone app starts from its own files, so it never waits for the server before the first screen. Its build has no sign-in settings, so the answer is fetched on the phone, never baked into the prerendered shell.
+		if (IS_IOS_APP) {
+			if (typeof window !== "undefined") {
+				void context.queryClient.prefetchQuery(authConfigQueryOptions());
+			}
+		} else {
+			await context.queryClient.ensureQueryData(authConfigQueryOptions());
+		}
 
 		const locale = context.getLocale();
 		const [messages, areas] = await Promise.all([
@@ -116,13 +125,21 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 	shellComponent: RootDocument,
 });
 
-// A tap during a running page transition rejects the browser's transition promises with an AbortError that TanStack Router does not catch (TanStack/router#8776); it is harmless, so it is kept out of the console and error reports.
+// A tap during a running page transition rejects the browser's transition promises with an AbortError that TanStack Router does not catch (TanStack/router#8776), and a resize or a hidden tab skips the transition with an InvalidStateError; both are harmless, so they are kept out of the console and error reports.
+const SKIPPED_TRANSITION = /transition/i;
+
+function isSkippedTransition(reason: unknown): boolean {
+	return (
+		reason instanceof DOMException &&
+		(reason.name === "AbortError" ||
+			(reason.name === "InvalidStateError" &&
+				SKIPPED_TRANSITION.test(reason.message)))
+	);
+}
+
 function ignoreTransitionAborts() {
 	function handle(event: PromiseRejectionEvent) {
-		if (
-			event.reason instanceof DOMException &&
-			event.reason.name === "AbortError"
-		) {
+		if (isSkippedTransition(event.reason)) {
 			event.preventDefault();
 		}
 	}
@@ -142,6 +159,7 @@ function RootDocument({ children }: IRootDocumentProps) {
 	const locale = loaderData?.locale ?? DEFAULT_LOCALE;
 	// A few Croatian texts are bundled for the error page that shows when the loader failed.
 	const messages = loaderData?.messages ?? fallbackMessages;
+	useAppShellLanguage(locale);
 
 	return (
 		<html lang={locale} suppressHydrationWarning>

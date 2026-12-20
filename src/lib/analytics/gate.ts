@@ -1,4 +1,5 @@
 import { isProductionRuntime } from "@/lib/is-production-runtime";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { SITE_ORIGIN } from "@/lib/seo/site";
 
 const ANALYTICS_OPT_OUT_KEY = "kormilo:analytics-off";
@@ -59,12 +60,17 @@ export function hasGlobalPrivacyControl(): boolean {
 
 export function canTrackHere(): boolean {
 	const isBrowser = typeof window !== "undefined";
+	const siteHost = new URL(SITE_ORIGIN).host;
 
 	return canTrack({
 		isBrowser,
-		isProduction: isProductionRuntime(),
-		host: isBrowser ? window.location.host : "",
-		siteHost: new URL(SITE_ORIGIN).host,
+		// A simulator build is a production build too, so the app counts only when built in the production mode (`build:ios`, never `build:ios:simulator`).
+		isProduction:
+			isProductionRuntime() &&
+			(!IS_IOS_APP || import.meta.env.MODE === "production"),
+		// The iPhone app runs at capacitor://localhost but is the site itself, so it counts like kormilo.eu.
+		host: isBrowser && !IS_IOS_APP ? window.location.host : siteHost,
+		siteHost,
 		optedOut: isBrowser && isAnalyticsOptedOut(),
 		globalPrivacyControl: isBrowser && hasGlobalPrivacyControl(),
 	});

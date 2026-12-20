@@ -4,5 +4,6 @@
   "ignoreExports": [
     { "file": "src/components/ui/**", "exports": ["*"] },
     { "file": "src/components/custom/visuals/**/*.tsx", "exports": ["fromVisualProps"] }
-  ]
+  ],
+  "ignoreDependencies": ["@capacitor/ios"]
 }

@@ -13,6 +13,8 @@ const serverEnvSchema = z.object({
 	BETTER_AUTH_SECRET: optionalString,
 	GOOGLE_CLIENT_ID: optionalString,
 	GOOGLE_CLIENT_SECRET: optionalString,
+	// The iPhone app's own Google client; its ID tokens carry it as their audience. Optional: without it the app stays signed out.
+	GOOGLE_IOS_CLIENT_ID: optionalString,
 });
 
 // Without a base URL better-auth trusts the request host, so the Google redirect and trusted origins would follow it.
