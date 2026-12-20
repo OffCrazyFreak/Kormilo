@@ -1,6 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
 import { isGoogleSignInAvailable } from "@/lib/auth/sign-in-settings";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 
 interface IAuthConfig {
 	/** False without Google credentials (local dev) or without the sign-in and database settings (any server). */
@@ -15,7 +16,9 @@ const getAuthConfig = createServerFn({ method: "GET" }).handler(
 export function authConfigQueryOptions() {
 	return queryOptions({
 		queryKey: ["auth-config"],
-		queryFn: () => getAuthConfig(),
+		// Google refuses its web sign-in inside an app, so the iPhone app stays signed out until it signs in natively.
+		queryFn: (): Promise<IAuthConfig> | IAuthConfig =>
+			IS_IOS_APP ? { googleSignIn: false } : getAuthConfig(),
 		staleTime: Number.POSITIVE_INFINITY,
 	});
 }

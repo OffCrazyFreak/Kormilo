@@ -1,5 +1,9 @@
+import { IS_IOS_APP } from "@/lib/native/ios-app";
+
 export function isPushSupported(): boolean {
+	// Web push never reaches an iPhone app; its reminders go through Apple's push service instead.
 	return (
+		!IS_IOS_APP &&
 		"serviceWorker" in navigator &&
 		"PushManager" in window &&
 		"Notification" in window

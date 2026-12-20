@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { track } from "@/lib/analytics/track";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 import isInAndroidApp from "@/lib/pwa/android-app";
 import { storeListingFor } from "@/lib/pwa/app-stores";
 
@@ -31,6 +32,7 @@ const INSTALLED_DISPLAY_MODES = [
 
 function detectStandalone(): boolean {
 	return (
+		IS_IOS_APP ||
 		isInAndroidApp() ||
 		INSTALLED_DISPLAY_MODES.some(
 			(mode) => window.matchMedia(`(display-mode: ${mode})`).matches,

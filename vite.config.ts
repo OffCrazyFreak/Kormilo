@@ -316,7 +316,11 @@ function buildServiceWorker(): Plugin {
 	};
 }
 
+// `pnpm build:ios` writes every screen as static files for the iPhone app, which calls kormilo.eu only for sign-in, sync and reminders.
+const IOS_APP = process.env.KORMILO_TARGET === "ios";
+
 const config = defineConfig({
+	define: { __KORMILO_IOS_APP__: JSON.stringify(IOS_APP) },
 	resolve: { tsconfigPaths: true },
 	ssr: { external: ["@sentry/server-runtime-injection"] },
 	build: {
@@ -358,14 +362,20 @@ const config = defineConfig({
 	plugins: [
 		devtools(),
 		// Netlify's Deno emulator passes a flag newer Deno rejects (netlify/primitives PR 790); we have no edge functions.
-		netlify({ dev: { edgeFunctions: { enabled: false } } }),
+		...(IOS_APP
+			? []
+			: [netlify({ dev: { edgeFunctions: { enabled: false } } })]),
 		tailwindcss(),
-		tanstackStart(),
+		tanstackStart(
+			IOS_APP
+				? { spa: { enabled: true, prerender: { outputPath: "/index.html" } } }
+				: {},
+		),
 		viteReact(),
 		babel({ presets: [reactCompilerPreset()] }),
+		// The app registers no service worker, but the registration module still has to resolve.
 		...pwaPlugins,
-		localizedManifests(),
-		buildServiceWorker(),
+		...(IOS_APP ? [] : [localizedManifests(), buildServiceWorker()]),
 		// Uploads source maps so production errors show real file names and lines; it skips the upload without a token. It must be the last plugin.
 		sentryTanstackStart({
 			org: "kormilo",

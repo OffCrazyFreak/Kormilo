@@ -1,5 +1,6 @@
 import type { CaptureResult } from "posthog-js";
 import { localeOfPath, stripLocale } from "@/lib/i18n/locales";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 import isInAndroidApp from "@/lib/pwa/android-app";
 
 const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
@@ -100,7 +101,8 @@ function reportPath(pathname: string): string {
 }
 
 // A Google Play app also matches display-mode standalone, so it is checked first to keep the two apart.
-function displayMode(): "twa" | "standalone" | "browser" {
+function displayMode(): "ios-app" | "twa" | "standalone" | "browser" {
+	if (IS_IOS_APP) return "ios-app";
 	if (isInAndroidApp()) return "twa";
 
 	return window.matchMedia("(display-mode: standalone)").matches
