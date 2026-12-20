@@ -45,7 +45,5 @@ export default function useAppShellLanguage(loadedLocale: Locale) {
 		void router
 			.invalidate({ filter: (match) => match.routeId === rootRouteId })
 			.finally(show);
-
-		return show;
 	}, [loadedLocale, router]);
 }
