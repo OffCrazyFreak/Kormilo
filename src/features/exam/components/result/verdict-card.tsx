@@ -46,7 +46,14 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 
 	// Decided once after mount, so a render React throws away never spends the celebration.
 	useEffect(() => {
-		if (passedJustNow(session) && !alreadyCelebrated(session.id)) {
+		if (!passedJustNow(session)) {
+			setJustPassed(false);
+
+			return;
+		}
+
+		// A second run for the same exam (Strict Mode) keeps the first answer instead of switching it off.
+		if (!alreadyCelebrated(session.id)) {
 			setJustPassed(true);
 		}
 	}, [session]);
