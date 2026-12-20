@@ -1,7 +1,7 @@
 import { createPrivateKey, sign } from "node:crypto";
 import type { IApnsConfig } from "@/features/account/server/reminders/apns-config.server";
 
-// APNs refuses a token older than an hour and one renewed more often than every 20 minutes. Every 15-minute run starts a fresh server, so the issue time is rounded to a 30-minute step: runs in one step send the same token.
+// APNs refuses a token older than an hour and one renewed more often than every 20 minutes. Every 15-minute run starts a fresh server, so the issue time is rounded to a 30-minute step: runs in one step send tokens with the same issue time (each signature still differs; whether Apple counts the time or the string is not documented).
 const STEP_MS = 30 * 60 * 1000;
 
 let cached: { keyId: string; token: string; issuedAt: number } | null = null;

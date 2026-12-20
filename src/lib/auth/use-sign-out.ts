@@ -32,7 +32,7 @@ import { REMINDER_SETTINGS_KEY } from "@/lib/query/reminder-query-keys";
 const SIGN_OUT_TIMEOUT_MS = 10_000;
 
 // Its own short limit, so a slow removal never eats the sign-out's time.
-const FORGET_TIMEOUT_MS = 3000;
+const FORGET_TIMEOUT_MS = 5000;
 
 // The app keeps its Apple registration after Odjava, so Apple never reports this address gone: the row must go now, or the next person on the phone gets this learner's reminders. False stops the sign-out, which the learner can try again.
 async function forgetAppPushAddress(): Promise<boolean> {

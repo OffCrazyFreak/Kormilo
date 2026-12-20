@@ -12,6 +12,7 @@ import {
 	nativePushEndpoint,
 	nativePushGranted,
 	saveNativeEndpoint,
+	storedNativeEndpoint,
 } from "@/lib/native/native-push";
 import {
 	addressFingerprint,
@@ -44,6 +45,17 @@ async function currentAddress(): Promise<DeviceSubscription | null> {
 	return parsed.success ? parsed.data : null;
 }
 
+// The app records the new token before the server does, so a renewal that succeeds with a lost answer is still removed at Odjava; a failed one puts the old token back, which the server still holds.
+async function renewInApp(previous: string, current: DeviceSubscription) {
+	const old = await storedNativeEndpoint();
+	await saveNativeEndpoint(current.endpoint);
+	const renewed = await renewBrowserSubscription({
+		data: { previous, subscription: current },
+	}).catch(() => false);
+	if (!renewed && old) await saveNativeEndpoint(old);
+	return renewed;
+}
+
 // A browser may rotate its address without a pushsubscriptionchange event, and iOS may hand the app a new token. Never ask for permission in the background.
 async function reconcileAddress() {
 	const previous = previousFingerprint();
@@ -52,11 +64,11 @@ async function reconcileAddress() {
 	if (!current || (await addressFingerprint(current.endpoint)) === previous)
 		return false;
 	if (previousFingerprint() !== previous) return false;
-	// Saved before the server holds it, so Odjava always removes the address the server may have; a dead old token there is reported gone by Apple.
-	if (IS_IOS_APP) await saveNativeEndpoint(current.endpoint);
-	const renewed = await renewBrowserSubscription({
-		data: { previous, subscription: current },
-	});
+	const renewed = IS_IOS_APP
+		? await renewInApp(previous, current)
+		: await renewBrowserSubscription({
+				data: { previous, subscription: current },
+			});
 	if (renewed && previousFingerprint() === previous)
 		await rememberAddress(current.endpoint);
 	return renewed;
