@@ -63,7 +63,7 @@
 						"pages": "koju stranicu otvaraš (adresa bez dijela iza upitnika, osim oznaka kampanje poput utm_source, utm_medium i utm_campaign, koje zadržavamo ako ih poveznica ima), jezik stranice, naziv web mjesta s kojeg dolaziš i koristiš li instaliranu aplikaciju ili aplikaciju s Google Playa",
 						"device": "vrstu preglednika, operacijskog sustava i uređaja, veličinu zaslona i prozora te koliko je stranica pomaknuta",
 						"clicks": "na što klikneš i gdje na stranici, za karte klikova; klikove i tekst na mjestima gdje piše tvoje ime ili e-mail ne bilježimo",
-						"steps": "korake u učenju: završenu lekciju, rezultat vježbe, početak i rezultat probnog ispita, početak prijave i instalaciju aplikacije, uz oznaku koristiš li račun (da ili ne)",
+						"steps": "korake u učenju: završenu lekciju, rezultat vježbe, početak i rezultat probnog ispita, početak prijave i instalaciju aplikacije, dijeljenje Kormila ili rezultata ispita (samo što je podijeljeno i kako, bez teksta), uz oznaku koristiš li račun (da ili ne)",
 						"speed": "koliko se brzo stranica učitala",
 						"country": "tvoja država (dva slova), koju Cloudflare određuje iz tvoje IP adrese kad se stranica učita; IP adresu ne spremamo"
 					},

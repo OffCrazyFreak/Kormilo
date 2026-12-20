@@ -20,5 +20,9 @@
 			"title": "Segít a Kormilo?"
 		}
 	},
-	"toggleSidebar": "Az oldalsáv megnyitása vagy bezárása"
+	"toggleSidebar": "Az oldalsáv megnyitása vagy bezárása",
+	"share": {
+		"copied": "Link másolva.",
+		"failed": "A megosztás nem sikerült. Próbáld újra."
+	}
 }

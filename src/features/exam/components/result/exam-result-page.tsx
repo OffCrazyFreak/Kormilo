@@ -5,6 +5,7 @@ import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { Button } from "@/components/ui/button";
 import type { ICourse } from "@/content/course-types";
+import ExamResultShare from "@/features/exam/components/result/exam-result-share";
 import ExamReview, {
 	type ReviewFilter,
 } from "@/features/exam/components/result/exam-review";
@@ -152,6 +153,8 @@ export default function ExamResultPage({
 								{t("actions.history")}
 							</Link>
 						</Button>
+
+						<ExamResultShare session={session} />
 					</div>
 				</div>
 

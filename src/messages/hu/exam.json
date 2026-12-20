@@ -133,7 +133,8 @@
 			"reviewAll": "Kérdések áttekintése",
 			"practice": "Irány a gyakorlás",
 			"newExam": "Új vizsga",
-			"history": "Vizsgatörténet"
+			"history": "Vizsgatörténet",
+			"share": "Eredmény megosztása"
 		},
 		"subjects": {
 			"heading": "Tantárgyanként",
@@ -171,7 +172,8 @@
 				"wrong": "Hibás",
 				"empty": "Megválaszolatlan"
 			}
-		}
+		},
+		"shareText": "Kishajó-vezetői próbavizsga {level} a Kormilón: {score}/{total} helyes. Sikerült!"
 	},
 	"history": {
 		"back": "Próbavizsga",

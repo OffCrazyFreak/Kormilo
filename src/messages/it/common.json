@@ -20,5 +20,9 @@
 			"title": "Kormilo ti è utile?"
 		}
 	},
-	"toggleSidebar": "Apri o chiudi la barra laterale"
+	"toggleSidebar": "Apri o chiudi la barra laterale",
+	"share": {
+		"copied": "Link copiato.",
+		"failed": "Condivisione non riuscita. Riprova."
+	}
 }

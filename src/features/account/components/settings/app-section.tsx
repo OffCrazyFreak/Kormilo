@@ -1,6 +1,7 @@
 import { useTranslations } from "use-intl";
 import SettingsSection from "@/components/custom/settings-list/settings-section";
 import InstallRow from "@/features/account/components/settings/install-row";
+import ShareRow from "@/features/account/components/settings/share-row";
 import SupportRow from "@/features/account/components/settings/support-row";
 
 export default function AppSection() {
@@ -9,6 +10,7 @@ export default function AppSection() {
 	return (
 		<SettingsSection id="aplikacija" title={t("title")}>
 			<InstallRow />
+			<ShareRow />
 			<SupportRow />
 		</SettingsSection>
 	);

@@ -133,7 +133,8 @@
 			"reviewAll": "Pregledaj pitanja",
 			"practice": "Idi na vježbu",
 			"newExam": "Novi ispit",
-			"history": "Povijest ispita"
+			"history": "Povijest ispita",
+			"share": "Podijeli rezultat"
 		},
 		"subjects": {
 			"heading": "Po predmetima",
@@ -171,7 +172,8 @@
 				"wrong": "Netočno",
 				"empty": "Bez odgovora"
 			}
-		}
+		},
+		"shareText": "Probni ispit za voditelja brodice {level} na Kormilu: {score}/{total} točnih. Položeno!"
 	},
 	"history": {
 		"back": "Probni ispit",

@@ -40,6 +40,12 @@
 		"support": {
 			"description": "Una domanda, un errore o un'idea? Scrivici.",
 			"action": "Scrivici"
+		},
+		"share": {
+			"title": "Condividi Kormilo",
+			"description": "Conosci qualcuno che fa l'esame da skipper? Invia il link.",
+			"action": "Condividi",
+			"text": "Kormilo: preparazione gratuita all'esame da skipper in Croazia, A e B, senza registrazione."
 		}
 	},
 	"data": {

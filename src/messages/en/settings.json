@@ -40,6 +40,12 @@
 		"support": {
 			"description": "A question, a bug or an idea? Write to us.",
 			"action": "Write to us"
+		},
+		"share": {
+			"title": "Share Kormilo",
+			"description": "Know someone taking the boat skipper exam? Send them the link.",
+			"action": "Share",
+			"text": "Kormilo: free prep for the Croatian boat skipper exam, A and B, no sign-up."
 		}
 	},
 	"data": {

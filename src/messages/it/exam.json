@@ -133,7 +133,8 @@
 			"reviewAll": "Rivedi le domande",
 			"practice": "Agli esercizi",
 			"newExam": "Nuovo esame",
-			"history": "Cronologia degli esami"
+			"history": "Cronologia degli esami",
+			"share": "Condividi il risultato"
 		},
 		"subjects": {
 			"heading": "Per materia",
@@ -171,7 +172,8 @@
 				"wrong": "Errata",
 				"empty": "Senza risposta"
 			}
-		}
+		},
+		"shareText": "Simulazione d'esame da skipper {level} su Kormilo: {score}/{total} corrette. Superato!"
 	},
 	"history": {
 		"back": "Simulazione",
