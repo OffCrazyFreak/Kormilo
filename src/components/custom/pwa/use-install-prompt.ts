@@ -149,7 +149,8 @@ function init() {
 		setState({ isInstalled: true });
 	});
 
-	void detectPlayApp();
+	const lookup = (window.navigator as IExtendedNavigator)
+		.getInstalledRelatedApps;
 
 	setState({
 		deferredPrompt: window.__installPrompt ?? null,
@@ -157,16 +158,21 @@ function init() {
 		isIOSInstallCapable: detectIOSInstallCapable(),
 		platform: detectPlatform(),
 		hasInstallRoute: !detectNoInstallRoute(),
-		ready: true,
+		// Held back where the Play app lookup exists, so no install offer flashes before it answers.
+		ready: !lookup,
 	});
+
+	if (lookup) {
+		void detectPlayApp(lookup);
+		// A lookup that never answers must not hide the install offer for good.
+		window.setTimeout(() => setState({ ready: true }), 2000);
+	}
 }
 
 // Someone with the Google Play app has Kormilo already, so the browser stops offering to install it.
-async function detectPlayApp() {
-	const lookup = (window.navigator as IExtendedNavigator)
-		.getInstalledRelatedApps;
-	if (!lookup) return;
-
+async function detectPlayApp(
+	lookup: NonNullable<IExtendedNavigator["getInstalledRelatedApps"]>,
+) {
 	try {
 		const apps = await lookup.call(window.navigator);
 
@@ -175,6 +181,8 @@ async function detectPlayApp() {
 		}
 	} catch {
 		// Unsupported contexts reject; the install offer simply stays.
+	} finally {
+		setState({ ready: true });
 	}
 }
 
