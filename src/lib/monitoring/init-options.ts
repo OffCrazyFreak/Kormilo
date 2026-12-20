@@ -64,6 +64,8 @@ export function sharedInitOptions() {
 		ignoreErrors: [
 			// A tap during a page transition rejects with this; the root route already treats it as harmless (TanStack/router#8776), but Sentry's own handler runs before that one.
 			/^AbortError/,
+			// The browser skips a page transition when the window is resized or hidden during it; the page still changes, only without the animation.
+			/^(Error: )?InvalidStateError: (Transition was aborted because of invalid state|Skipping view transition)/,
 			// A visitor whose session ended is a normal case that the screen already handles. A server function error reaches the browser as a plain Error with only its message, so the name alone is not enough.
 			/^UnauthorizedError/,
 			/^(Error: )?Prijava je potrebna$/,

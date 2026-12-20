@@ -3,7 +3,7 @@ import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { readSessionToken, saveSessionToken } from "@/lib/native/session-token";
 import { SITE_ORIGIN } from "@/lib/seo/site";
 
-// The iPhone app calls kormilo.eu across origins and carries its session as a bearer token, which the server hands over in set-auth-token.
+// better-auth takes the page's origin as its address and refuses capacitor://localhost, so the iPhone app names the site; it calls across origins and carries its session as a bearer token, which the server hands over in set-auth-token.
 export const authClient = createAuthClient(
 	IS_IOS_APP
 		? {

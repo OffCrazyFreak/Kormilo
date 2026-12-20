@@ -123,13 +123,21 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 	shellComponent: RootDocument,
 });
 
-// A tap during a running page transition rejects the browser's transition promises with an AbortError that TanStack Router does not catch (TanStack/router#8776); it is harmless, so it is kept out of the console and error reports.
+// A tap during a running page transition rejects the browser's transition promises with an AbortError that TanStack Router does not catch (TanStack/router#8776), and a resize or a hidden tab skips the transition with an InvalidStateError; both are harmless, so they are kept out of the console and error reports.
+const SKIPPED_TRANSITION = /transition/i;
+
+function isSkippedTransition(reason: unknown): boolean {
+	return (
+		reason instanceof DOMException &&
+		(reason.name === "AbortError" ||
+			(reason.name === "InvalidStateError" &&
+				SKIPPED_TRANSITION.test(reason.message)))
+	);
+}
+
 function ignoreTransitionAborts() {
 	function handle(event: PromiseRejectionEvent) {
-		if (
-			event.reason instanceof DOMException &&
-			event.reason.name === "AbortError"
-		) {
+		if (isSkippedTransition(event.reason)) {
 			event.preventDefault();
 		}
 	}
