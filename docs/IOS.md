@@ -12,7 +12,7 @@ The work is tracked in issue #291. Everything waits for the Apple Developer acco
 | Generator | Capacitor 9.2 (`capacitor.config.ts`, the Xcode project in `ios/`) |
 | App files | `dist/client` from `KORMILO_TARGET=ios vite build`, copied into the app by `cap sync ios` |
 | Address inside the app | `capacitor://localhost` (`IOS_APP_ORIGIN` in `src/lib/native/ios-app.ts`) |
-| Devices | iPhone only (`TARGETED_DEVICE_FAMILY = 1`), iOS 16 and later |
+| Devices | iPhone only (`TARGETED_DEVICE_FAMILY = 1`), iOS 16.4 and later, the oldest WebKit the web code supports (docs/DEVELOPMENT.md) |
 | Languages | `CFBundleLocalizations` lists the six site languages |
 | Native features | haptics, the share sheet (copying the link when it fails) and the status bar through `@capacitor/haptics`, `@capacitor/share` and `@capacitor/status-bar` |
 | CI | `.github/workflows/ios.yml` builds for the simulator and saves a screenshot of the first screen |

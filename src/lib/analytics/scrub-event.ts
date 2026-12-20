@@ -11,16 +11,18 @@ const REFERRER_KEYS = [
 	"$initial_referrer",
 ];
 
-const ABSOLUTE_URL = /^https?:\/\//i;
+// capacitor:// is the iPhone app's own address.
+const ABSOLUTE_URL = /^(?:https?|capacitor):\/\//i;
 
 // Autocapture writes clicked links as attr__href="..." inside one string, often as relative addresses.
 const HREF_QUERY = /(attr__href="[^"?#]*)[?#][^"]*"/g;
 
 function withoutQuery(url: string): string {
 	try {
-		const parsed = new URL(url);
+		const { protocol, host, pathname } = new URL(url);
 
-		return parsed.origin + parsed.pathname;
+		// Built from the parts, because a capacitor:// address has the origin "null".
+		return `${protocol}//${host}${pathname}`;
 	} catch {
 		return url;
 	}

@@ -2,21 +2,17 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import LandingPage from "@/features/landing/components/landing-page";
 import headTranslator from "@/lib/i18n/head-translator";
 import { launchLocale } from "@/lib/i18n/language-preference";
-import { DEFAULT_LOCALE, withLocale } from "@/lib/i18n/locales";
+import { type Locale, withLocale } from "@/lib/i18n/locales";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { webSiteJsonLd } from "@/lib/seo/json-ld";
 import pageHead from "@/lib/seo/page-head";
 
 // The iPhone app opens on "/", where the website has its landing page; the app goes straight to Početna instead.
-let launched = false;
-
-function openAppHome(): Promise<never> {
+function openAppHome(shownLocale: Locale): Promise<never> {
 	const locale = launchLocale();
-	const firstLoad = !launched;
-	launched = true;
 
-	// Later visits (the logo links to "/") stay in the language the app already shows.
-	if (!firstLoad || locale === DEFAULT_LOCALE) {
+	// The logo links to "/" too; a visit in the language already shown stays inside the router.
+	if (locale === shownLocale) {
 		throw redirect({ to: "/pocetna", replace: true });
 	}
 
@@ -28,9 +24,9 @@ function openAppHome(): Promise<never> {
 }
 
 export const Route = createFileRoute("/_site/")({
-	beforeLoad: ({ preload }) => {
+	beforeLoad: ({ context, preload }) => {
 		if (IS_IOS_APP && !preload && typeof window !== "undefined") {
-			return openAppHome();
+			return openAppHome(context.getLocale());
 		}
 	},
 	head: ({ matches }) => {
