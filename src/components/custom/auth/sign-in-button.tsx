@@ -1,4 +1,5 @@
-import type { ComponentProps } from "react";
+import { LoaderCircle } from "lucide-react";
+import { type ComponentProps, useSyncExternalStore } from "react";
 import { useTranslations } from "use-intl";
 import {
 	HEADER_CONTROL_SURFACE,
@@ -8,6 +9,7 @@ import {
 import GoogleIcon from "@/components/custom/icons/google-icon";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics/track";
+import { isSigningIn, subscribeSigningIn } from "@/lib/auth/sign-in-state";
 import signInWithGoogle from "@/lib/auth/sign-in-with-google";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 import { cn } from "@/lib/utils";
@@ -37,6 +39,11 @@ export default function SignInButton({
 }: ISignInButtonProps) {
 	const { googleSignIn } = useAuthStatus();
 	const t = useTranslations("common");
+	const pending = useSyncExternalStore(
+		subscribeSigningIn,
+		isSigningIn,
+		() => false,
+	);
 
 	if (!googleSignIn) {
 		return null;
@@ -53,6 +60,9 @@ export default function SignInButton({
 			}
 			type="button"
 			variant="outline"
+			// The first request after an idle spell can take about 12 s, so every sign-in button shows work and a press counts once.
+			disabled={pending}
+			aria-busy={pending}
 			onClick={(event) => {
 				// Kept so a wrapper such as `SheetClose asChild` still runs its own handler.
 				onClick?.(event);
@@ -68,7 +78,13 @@ export default function SignInButton({
 			)}
 			{...props}
 		>
-			<GoogleIcon className={HEADER_ICON} />
+			{pending ? (
+				<LoaderCircle
+					className={cn(HEADER_ICON, "animate-spin motion-reduce:animate-none")}
+				/>
+			) : (
+				<GoogleIcon className={HEADER_ICON} />
+			)}
 			{variant !== "icon" && t("signIn")}
 		</Button>
 	);
