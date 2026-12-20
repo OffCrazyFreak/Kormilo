@@ -52,5 +52,11 @@
 		"description": "Wähle, wie du Kormilo installierst. Beide Wege führen zur selben App.",
 		"storeHint": "Installiert sich wie jede andere App.",
 		"browserHint": "Ohne Store: Du fügst Kormilo direkt aus dem Browser hinzu."
+	},
+	"rate": {
+		"title": "Kormilo bewerten",
+		"description": "Eine Bewertung bei Google Play hilft anderen, Kormilo zu finden.",
+		"action": "Bei Google Play bewerten",
+		"later": "Nicht jetzt"
 	}
 }

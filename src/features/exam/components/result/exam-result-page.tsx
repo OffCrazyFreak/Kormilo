@@ -9,6 +9,7 @@ import ExamResultShare from "@/features/exam/components/result/exam-result-share
 import ExamReview, {
 	type ReviewFilter,
 } from "@/features/exam/components/result/exam-review";
+import RateOnPlayCard from "@/features/exam/components/result/rate-on-play-card";
 import SubjectResultCard from "@/features/exam/components/result/subject-result-card";
 import VerdictCard from "@/features/exam/components/result/verdict-card";
 import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
@@ -20,6 +21,20 @@ import {
 	totalQuestions,
 } from "@/lib/progress/exam-session-selectors";
 import useProgress from "@/lib/progress/use-progress";
+
+const JUST_FINISHED_MS = 90_000;
+
+// Only the moment of handing in asks for a rating; reading through the history never does.
+function passedJustNow(session: {
+	passed?: boolean | null;
+	finishedAt: number | null;
+}): boolean {
+	return (
+		session.passed === true &&
+		session.finishedAt !== null &&
+		Date.now() - session.finishedAt < JUST_FINISHED_MS
+	);
+}
 
 interface IExamResultPageProps {
 	sessionId: string;
@@ -156,6 +171,8 @@ export default function ExamResultPage({
 
 						<ExamResultShare session={session} />
 					</div>
+
+					<RateOnPlayCard justPassed={passedJustNow(session)} />
 				</div>
 
 				<section aria-labelledby="subjects-title">
