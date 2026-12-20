@@ -64,7 +64,10 @@ export function canTrackHere(): boolean {
 
 	return canTrack({
 		isBrowser,
-		isProduction: isProductionRuntime(),
+		// A simulator build is a production build too, so the app counts only when built in the production mode (`build:ios`, never `build:ios:simulator`).
+		isProduction:
+			isProductionRuntime() &&
+			(!IS_IOS_APP || import.meta.env.MODE === "production"),
 		// The iPhone app runs at capacitor://localhost but is the site itself, so it counts like kormilo.eu.
 		host: isBrowser && !IS_IOS_APP ? window.location.host : siteHost,
 		siteHost,

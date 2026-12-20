@@ -143,10 +143,20 @@ export const startInstance = createStart(() => ({
 					headers.set(name, value);
 				}
 
-				return fetch(typeof input === "string" ? serverUrl(input) : input, {
-					...init,
-					headers,
-				});
+				// A Request or URL would keep the app's own capacitor:// address, so only its path and query go to the site.
+				const address =
+					typeof input === "string"
+						? input
+						: input instanceof URL
+							? input.href
+							: input.url;
+				const { pathname, search } = new URL(address, IOS_APP_ORIGIN);
+				const target = serverUrl(`${pathname}${search}`);
+
+				return fetch(
+					input instanceof Request ? new Request(target, input) : target,
+					{ ...init, headers },
+				);
 			},
 		},
 	}),
