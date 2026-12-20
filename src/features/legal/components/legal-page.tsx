@@ -28,7 +28,7 @@ export default function LegalPage({ page }: ILegalPageProps) {
 				</h1>
 				<p className="mt-3 text-sm text-ink/65">
 					{t("updatedOn", {
-						date: formatWrittenDay(LEGAL_UPDATED_ON, locale),
+						date: formatWrittenDay(LEGAL_UPDATED_ON[page], locale),
 					})}
 				</p>
 

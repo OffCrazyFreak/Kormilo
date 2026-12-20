@@ -70,5 +70,6 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "navigate-existing",
   "displayOverride": [],
-  "appVersion": "1.0.0"
+  "appVersion": "1.0.0",
+  "monochromeIconUrl": "https://kormilo.eu/brand/icons/icon-monochrome-512.png"
 }

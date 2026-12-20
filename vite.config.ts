@@ -56,6 +56,13 @@ const BASE_MANIFEST = {
 			type: "image/png",
 			purpose: "maskable",
 		},
+		// Android draws notification and status bar icons from transparency only, so the full-colour icon would show as a square.
+		{
+			src: "/brand/icons/icon-monochrome-512.png",
+			sizes: "512x512",
+			type: "image/png",
+			purpose: "monochrome",
+		},
 	],
 	screenshots: [
 		{
