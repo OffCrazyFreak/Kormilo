@@ -23,7 +23,11 @@
 	"appearance": {
 		"title": "Megjelenés",
 		"hint": "Csak ezen az eszközön",
-		"theme": "Téma"
+		"theme": "Téma",
+		"haptics": {
+			"title": "Rezgés",
+			"description": "Rövid rezgés, amikor ellenőrzöl egy választ: egy a helyesre, kettő a hibásra."
+		}
 	},
 	"notifications": {
 		"title": "Értesítések",

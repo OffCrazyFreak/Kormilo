@@ -23,7 +23,11 @@
 	"appearance": {
 		"title": "Darstellung",
 		"hint": "Nur dieses Gerät",
-		"theme": "Design"
+		"theme": "Design",
+		"haptics": {
+			"title": "Vibration",
+			"description": "Kurzes Vibrieren, wenn du eine Antwort prüfst: einmal für richtig, zweimal für falsch."
+		}
 	},
 	"notifications": {
 		"title": "Benachrichtigungen",
