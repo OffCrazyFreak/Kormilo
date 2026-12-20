@@ -1,4 +1,6 @@
 import { useSyncExternalStore } from "react";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
+import { matchStatusBar } from "@/lib/native/native-features";
 
 export const THEME_MODES = ["light", "auto", "dark"] as const;
 
@@ -42,6 +44,10 @@ export function applyThemeMode(mode: ThemeMode): void {
 	root.classList.remove("light", "dark");
 	root.classList.add(resolved);
 	root.style.colorScheme = resolved;
+
+	if (IS_IOS_APP) {
+		void matchStatusBar(resolved).catch(() => undefined);
+	}
 
 	if (mode === "auto") {
 		root.removeAttribute("data-theme");

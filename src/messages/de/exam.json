@@ -133,7 +133,8 @@
 			"reviewAll": "Fragen ansehen",
 			"practice": "Zur Übung",
 			"newExam": "Neue Prüfung",
-			"history": "Prüfungsverlauf"
+			"history": "Prüfungsverlauf",
+			"share": "Ergebnis teilen"
 		},
 		"subjects": {
 			"heading": "Nach Fächern",
@@ -171,7 +172,8 @@
 				"wrong": "Falsch",
 				"empty": "Unbeantwortet"
 			}
-		}
+		},
+		"shareText": "Skipper-Probeprüfung, Kategorie {level}, auf Kormilo: {score}/{total} richtig. Bestanden!"
 	},
 	"history": {
 		"back": "Probeprüfung",

@@ -20,5 +20,9 @@
 			"title": "Pomaže li ti Kormilo?"
 		}
 	},
-	"toggleSidebar": "Otvori ili zatvori bočnu traku"
+	"toggleSidebar": "Otvori ili zatvori bočnu traku",
+	"share": {
+		"copied": "Poveznica je kopirana.",
+		"failed": "Dijeljenje nije uspjelo. Pokušaj ponovno."
+	}
 }

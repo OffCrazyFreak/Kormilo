@@ -1,15 +1,18 @@
 import { useSyncExternalStore } from "react";
 import { track } from "@/lib/analytics/track";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 import isInAndroidApp from "@/lib/pwa/android-app";
+import { storeListingFor } from "@/lib/pwa/app-stores";
 
 interface IBeforeInstallPromptEvent extends Event {
 	prompt: () => Promise<void>;
 	userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-// iOS Safari exposes a non-standard `navigator.standalone` flag.
-interface IOSNavigator extends Navigator {
+// iOS Safari exposes a non-standard `navigator.standalone` flag; Chrome on Android adds getInstalledRelatedApps.
+interface IExtendedNavigator extends Navigator {
 	standalone?: boolean;
+	getInstalledRelatedApps?: () => Promise<{ platform: string }[]>;
 }
 
 // Where the beforeInteractive script in the root layout stashes the event it catches before hydration.
@@ -29,11 +32,12 @@ const INSTALLED_DISPLAY_MODES = [
 
 function detectStandalone(): boolean {
 	return (
+		IS_IOS_APP ||
 		isInAndroidApp() ||
 		INSTALLED_DISPLAY_MODES.some(
 			(mode) => window.matchMedia(`(display-mode: ${mode})`).matches,
 		) ||
-		(window.navigator as IOSNavigator).standalone === true
+		(window.navigator as IExtendedNavigator).standalone === true
 	);
 }
 
@@ -75,6 +79,14 @@ function detectMacSafari(): boolean {
 /** Four because these are different things to press, and naming the wrong one misleads. */
 export type InstallPlatform = "ios" | "macSafari" | "android" | "desktop";
 
+// Chrome's desktop site mode drops Android from the user agent, but client hints still tell.
+function runsOnAndroid(platform: InstallPlatform): boolean {
+	const hints = (window.navigator as { userAgentData?: { platform?: string } })
+		.userAgentData;
+
+	return platform === "android" || hints?.platform === "Android";
+}
+
 function detectPlatform(): InstallPlatform {
 	if (detectIOS()) return "ios";
 	if (detectMacSafari()) return "macSafari";
@@ -96,7 +108,7 @@ function detectNoInstallRoute(): boolean {
 // Module scope so both banners share one prompt; ready stays false so first paint shows no install UI.
 interface IInstallState {
 	deferredPrompt: IBeforeInstallPromptEvent | null;
-	isStandalone: boolean;
+	isInstalled: boolean;
 	isIOSInstallCapable: boolean;
 	platform: InstallPlatform;
 	hasInstallRoute: boolean;
@@ -105,7 +117,7 @@ interface IInstallState {
 
 const SERVER_STATE: IInstallState = {
 	deferredPrompt: null,
-	isStandalone: false,
+	isInstalled: false,
 	isIOSInstallCapable: false,
 	platform: "desktop",
 	// Assumed until detection runs, so nothing flashes an unsupported notice.
@@ -144,17 +156,50 @@ function init() {
 	window.addEventListener("appinstalled", () => {
 		track("app_installed", {});
 		clearPrompt();
-		setState({ isStandalone: true });
+		setState({ isInstalled: true });
 	});
+
+	const isInstalled = detectStandalone();
+	const platform = detectPlatform();
+	// Only a browser tab on Android can have the Play app beside it; inside an installed app or elsewhere the answer is known.
+	const lookup =
+		isInstalled || !runsOnAndroid(platform)
+			? undefined
+			: (window.navigator as IExtendedNavigator).getInstalledRelatedApps;
 
 	setState({
 		deferredPrompt: window.__installPrompt ?? null,
-		isStandalone: detectStandalone(),
+		isInstalled,
 		isIOSInstallCapable: detectIOSInstallCapable(),
-		platform: detectPlatform(),
+		platform,
 		hasInstallRoute: !detectNoInstallRoute(),
-		ready: true,
+		// Held back where the Play app lookup exists, so no install offer flashes before it answers.
+		ready: !lookup,
 	});
+
+	if (lookup) {
+		void detectPlayApp(lookup);
+		// A lookup that never answers must not hide the install offer for good.
+		window.setTimeout(() => setState({ ready: true }), 2000);
+	}
+}
+
+// Someone with the Google Play app has Kormilo already, so the browser stops offering to install it.
+async function detectPlayApp(
+	lookup: NonNullable<IExtendedNavigator["getInstalledRelatedApps"]>,
+) {
+	try {
+		const apps = await lookup.call(window.navigator);
+
+		// An answer after the fallback is dropped, so an install sheet already open is never pulled away.
+		if (!state.ready && apps.some((app) => app.platform === "play")) {
+			setState({ isInstalled: true });
+		}
+	} catch {
+		// Unsupported contexts reject; the install offer simply stays.
+	} finally {
+		setState({ ready: true });
+	}
 }
 
 function subscribe(onChange: () => void) {
@@ -201,7 +246,7 @@ async function promptInstall() {
 export function useInstallPrompt() {
 	const {
 		deferredPrompt,
-		isStandalone,
+		isInstalled,
 		isIOSInstallCapable,
 		platform,
 		hasInstallRoute,
@@ -209,20 +254,28 @@ export function useInstallPrompt() {
 	} = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
 	const canInstall = deferredPrompt !== null;
-	const notInstalled = ready && !isStandalone;
+	const notInstalled = ready && !isInstalled;
+	// A store opens from any browser, webviews included, so it counts as an install route on its own.
+	const listing = storeListingFor(platform);
+	const hasRoute = hasInstallRoute || listing !== undefined;
 
 	// Ignores the prompt event, because macOS Safari and Firefox on Android still install without it.
-	const canShowInstallUI = notInstalled && (canInstall || isIOSInstallCapable);
-	const canPromoteInstall = notInstalled && hasInstallRoute;
-	const showUnsupportedNotice = notInstalled && !hasInstallRoute;
+	const canShowInstallUI =
+		notInstalled &&
+		(canInstall || isIOSInstallCapable || listing !== undefined);
+	const canPromoteInstall = notInstalled && hasRoute;
+	const showUnsupportedNotice = notInstalled && !hasRoute;
+	const canInstallFromBrowser = notInstalled && hasInstallRoute;
 
 	return {
 		ready,
 		canInstall,
 		canShowInstallUI,
 		canPromoteInstall,
+		canInstallFromBrowser,
 		showUnsupportedNotice,
 		platform,
+		listing,
 		promptInstall,
 	};
 }

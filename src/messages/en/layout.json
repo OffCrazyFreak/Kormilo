@@ -7,7 +7,6 @@
 		"description": "Try again, and if it happens again, go back to the home page.",
 		"retry": "Try again"
 	},
-	"notFoundTitle": "Page not found",
 	"footer": {
 		"legalNav": "Legal pages",
 		"privacy": "Privacy Policy",

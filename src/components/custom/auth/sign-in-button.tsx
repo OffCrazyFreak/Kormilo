@@ -1,13 +1,16 @@
-import { type ComponentProps, useContext } from "react";
+import { LoaderCircle } from "lucide-react";
+import { type ComponentProps, useContext, useSyncExternalStore } from "react";
 import { useTranslations } from "use-intl";
 import {
 	HEADER_CONTROL_SURFACE,
+	HEADER_ICON,
 	HEADER_PILL_HIT_AREA,
 } from "@/components/custom/app-shell/header/header-control";
 import { SignInChooserContext } from "@/components/custom/auth/sign-in-chooser-context";
 import SignInIcon from "@/components/custom/auth/sign-in-icon";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics/track";
+import { isSigningIn, subscribeSigningIn } from "@/lib/auth/sign-in-state";
 import signInWithProvider from "@/lib/auth/sign-in-with-provider";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 import { cn } from "@/lib/utils";
@@ -38,6 +41,11 @@ export default function SignInButton({
 	const { googleSignIn, appleSignIn } = useAuthStatus();
 	const openChooser = useContext(SignInChooserContext);
 	const t = useTranslations("common");
+	const pending = useSyncExternalStore(
+		subscribeSigningIn,
+		isSigningIn,
+		() => false,
+	);
 
 	function startSignIn() {
 		if (appleSignIn) {
@@ -65,6 +73,9 @@ export default function SignInButton({
 			}
 			type="button"
 			variant="outline"
+			// The first request after an idle spell can take about 12 s, so every sign-in button shows work and a press counts once.
+			disabled={pending}
+			aria-busy={pending}
 			onClick={(event) => {
 				// Kept so a wrapper such as `SheetClose asChild` still runs its own handler.
 				onClick?.(event);
@@ -79,7 +90,13 @@ export default function SignInButton({
 			)}
 			{...props}
 		>
-			<SignInIcon appleSignIn={appleSignIn} iconOnly={variant === "icon"} />
+			{pending ? (
+				<LoaderCircle
+					className={cn(HEADER_ICON, "animate-spin motion-reduce:animate-none")}
+				/>
+			) : (
+				<SignInIcon appleSignIn={appleSignIn} iconOnly={variant === "icon"} />
+			)}
 			{variant !== "icon" && t("signIn")}
 		</Button>
 	);

@@ -1,0 +1,31 @@
+{
+	"notFound": {
+		"title": "Ovdje nema ni bove ni luke",
+		"description": "Ova stranica ne postoji ili je promijenila adresu. Vrati se na početnu i nastavi plovidbu."
+	},
+	"fact": {
+		"heading": "Pomorska sitnica",
+		"f1": "Crveno bočno svjetlo je na lijevom boku broda, a zeleno na desnom.",
+		"f2": "Čvor je jedna nautička milja na sat, a nautička milja ima 1852 metra.",
+		"f3": "VHF kanal 16 služi za pozive u pomoć i za prvi poziv drugoj stanici.",
+		"f4": "Maestral puše sa sjeverozapada, s mora prema kopnu, uglavnom ljeti danju.",
+		"f5": "Bura puše s kopna na more na mahove, pa je najopasnija uz obalu podno planina."
+	},
+	"seasonal": {
+		"christmas": "Sretan Božić i mirno more!",
+		"newYear": "Sretna Nova godina! Neka bude godina tvoje dozvole."
+	},
+	"list": {
+		"title": "Za znatiželjne",
+		"description": "Sitnice koje smo dodali po Kormilu.",
+		"action": "Pogledaj",
+		"sheetTitle": "Za znatiželjne",
+		"sheetDescription": "Sve sitnice, na jednom mjestu.",
+		"items": {
+			"facts": "Bez interneta i na stranici koja ne postoji čeka te pomorska sitnica, svaki put druga.",
+			"seasonal": "Za Božić i Novu godinu Početna ima blagdansku čestitku.",
+			"celebration": "Kad položiš probni ispit ili označiš pravi kao položen, zalepršaju zastavice.",
+			"console": "Tko programira, u konzoli preglednika nađe pozdrav i poveznicu na izvorni kod."
+		}
+	}
+}

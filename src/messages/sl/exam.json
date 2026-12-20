@@ -133,7 +133,8 @@
 			"reviewAll": "Preglej vprašanja",
 			"practice": "Pojdi na vadbo",
 			"newExam": "Nov izpit",
-			"history": "Zgodovina izpitov"
+			"history": "Zgodovina izpitov",
+			"share": "Deli rezultat"
 		},
 		"subjects": {
 			"heading": "Po predmetih",
@@ -171,7 +172,8 @@
 				"wrong": "Napačno",
 				"empty": "Brez odgovora"
 			}
-		}
+		},
+		"shareText": "Poskusni izpit za voditelja čolna, kategorija {level}, na Kormilu: {score}/{total} pravilnih. Opravljeno!"
 	},
 	"history": {
 		"back": "Poskusni izpit",

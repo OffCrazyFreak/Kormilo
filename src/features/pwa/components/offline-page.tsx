@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { WifiOff } from "lucide-react";
 import { useTranslations } from "use-intl";
+import NauticalFact from "@/components/custom/surprises/nautical-fact";
 import { Button } from "@/components/ui/button";
 
 /** What the service worker shows for a page that is neither online nor opened before. */
@@ -36,6 +37,8 @@ export default function OfflinePage() {
 					<Link to="/pocetna">{t("home")}</Link>
 				</Button>
 			</div>
+
+			<NauticalFact />
 		</main>
 	);
 }

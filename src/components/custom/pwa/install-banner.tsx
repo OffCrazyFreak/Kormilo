@@ -1,9 +1,8 @@
 import { Plus, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslations } from "use-intl";
-import installDevice from "@/components/custom/pwa/install-copy";
 import InstallInstructionsSheet from "@/components/custom/pwa/install-instructions-sheet";
-import { useInstallPrompt } from "@/components/custom/pwa/use-install-prompt";
+import { useInstallAction } from "@/components/custom/pwa/use-install-action";
 import { Button } from "@/components/ui/button";
 import {
 	isInstallBannerSnoozed,
@@ -20,10 +19,16 @@ interface IInstallBannerProps {
 export default function InstallBanner({
 	aboveTabBar = false,
 }: IInstallBannerProps) {
-	const { canShowInstallUI, canInstall, platform, promptInstall } =
-		useInstallPrompt();
+	const {
+		canShowInstallUI,
+		platform,
+		pitch,
+		actionLabel,
+		instructionsOpen,
+		setInstructionsOpen,
+		startInstall,
+	} = useInstallAction();
 	const [dismissed, setDismissed] = useState(true);
-	const [instructionsOpen, setInstructionsOpen] = useState(false);
 	const t = useTranslations("pwa");
 
 	useEffect(() => {
@@ -34,15 +39,6 @@ export default function InstallBanner({
 	function handleDismiss() {
 		setDismissed(true);
 		snoozeInstallBanner();
-	}
-
-	async function handleInstall() {
-		if (canInstall) {
-			await promptInstall();
-			return;
-		}
-
-		setInstructionsOpen(true);
 	}
 
 	if (dismissed || !canShowInstallUI) {
@@ -73,9 +69,7 @@ export default function InstallBanner({
 							className="size-12 shrink-0 rounded-lg"
 						/>
 
-						<p className="min-w-0 flex-1 text-sm leading-tight">
-							{t(`pitch.${installDevice(platform)}`)}
-						</p>
+						<p className="min-w-0 flex-1 text-sm leading-tight">{pitch}</p>
 
 						<Button
 							size="icon"
@@ -91,10 +85,10 @@ export default function InstallBanner({
 					<Button
 						size="primary"
 						className="w-full text-[0.95rem]"
-						onClick={handleInstall}
+						onClick={startInstall}
 					>
 						<Plus aria-hidden="true" className="size-4" />
-						{t(`action.${installDevice(platform)}`)}
+						{actionLabel}
 					</Button>
 				</div>
 			</div>

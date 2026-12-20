@@ -1,9 +1,7 @@
 import { CircleAlert, Plus } from "lucide-react";
-import { useState } from "react";
 import { useTranslations } from "use-intl";
-import installDevice from "@/components/custom/pwa/install-copy";
 import InstallInstructionsSheet from "@/components/custom/pwa/install-instructions-sheet";
-import { useInstallPrompt } from "@/components/custom/pwa/use-install-prompt";
+import { useInstallAction } from "@/components/custom/pwa/use-install-action";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -18,11 +16,13 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 		canShowInstallUI,
 		canPromoteInstall,
 		showUnsupportedNotice,
-		canInstall,
 		platform,
-		promptInstall,
-	} = useInstallPrompt();
-	const [instructionsOpen, setInstructionsOpen] = useState(false);
+		pitch,
+		actionLabel,
+		instructionsOpen,
+		setInstructionsOpen,
+		startInstall,
+	} = useInstallAction();
 	const t = useTranslations("pwa");
 
 	// The landing page promises installation, so it owes an explanation where it is not possible.
@@ -47,15 +47,6 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 
 	if (!shouldShow) {
 		return null;
-	}
-
-	async function handleInstall() {
-		if (canInstall) {
-			await promptInstall();
-			return;
-		}
-
-		setInstructionsOpen(true);
 	}
 
 	return (
@@ -84,17 +75,17 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 							!permanent && "text-muted-foreground",
 						)}
 					>
-						{t(`pitch.${installDevice(platform)}`)}
+						{pitch}
 					</p>
 				</div>
 
 				<Button
 					size="primary"
 					className="w-full text-[0.95rem]"
-					onClick={handleInstall}
+					onClick={startInstall}
 				>
 					<Plus aria-hidden="true" className="size-4" />
-					{t(`action.${installDevice(platform)}`)}
+					{actionLabel}
 				</Button>
 			</div>
 

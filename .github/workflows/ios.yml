@@ -1,0 +1,98 @@
+name: iPhone app
+
+# Builds the iPhone app for the simulator and saves a screenshot of its first screen. Runs only when the app's files can have changed, because a macOS run takes about ten minutes.
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "public/**"
+      - "scripts/**"
+      - "ios/**"
+      - "capacitor.config.ts"
+      - "vite.config.ts"
+      - "tsconfig.json"
+      - "pnpm-workspace.yaml"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/ios.yml"
+  push:
+    branches: [dev]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "scripts/**"
+      - "ios/**"
+      - "capacitor.config.ts"
+      - "vite.config.ts"
+      - "tsconfig.json"
+      - "pnpm-workspace.yaml"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - ".github/workflows/ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      # The Capacitor command line needs Node 24; the website builds on the .nvmrc version.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # The simulator mode keeps these test runs out of the site's visit counts.
+      - run: pnpm build:ios:simulator
+      - name: Build for the simulator
+        shell: bash
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -30
+      - name: Open the app in a simulator
+        run: |
+          DEVICE=$(xcrun simctl list devices available | grep -m1 -E 'iPhone 1[5-9]|iPhone 2' | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
+          if [ -z "$DEVICE" ]; then echo "No iPhone simulator found"; xcrun simctl list devices available; exit 1; fi
+          xcrun simctl boot "$DEVICE"
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" "$(find build/Build/Products -name 'App.app' -maxdepth 3 | head -1)"
+          mkdir -p shots
+          # A crash or a refused launch would otherwise still leave a green run with a home screen screenshot.
+          running() {
+            JOBS=$(xcrun simctl spawn "$DEVICE" launchctl list)
+            echo "$JOBS" | awk '$3 ~ /eu\.kormilo\.app/ && $1 != "-"' | grep -q .
+          }
+          # A simulator that is still settling after boot can refuse or drop the first launch, so it gets three tries.
+          RUNNING=
+          for TRY in 1 2 3; do
+            xcrun simctl launch "$DEVICE" eu.kormilo.app || echo "Launch $TRY was refused"
+            sleep 15
+            if running; then RUNNING=1; break; fi
+            echo "The app is not running after launch $TRY"
+          done
+          [ -n "$RUNNING" ] || { echo "The app did not stay open in three launches"; exit 1; }
+          sleep 5
+          xcrun simctl io "$DEVICE" screenshot shots/home.png
+          sleep 20
+          xcrun simctl io "$DEVICE" screenshot shots/home-later.png
+          running || { echo "The app closed after launch"; exit 1; }
+          # WebKit's own messages (script and network errors) from the app and its web content process.
+          xcrun simctl spawn "$DEVICE" log show --last 5m --style compact \
+            --predicate 'process == "App" OR process CONTAINS "WebContent" OR process CONTAINS "Networking"' > shots/system.log || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: iphone-simulator
+          path: shots
+          if-no-files-found: warn

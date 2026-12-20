@@ -1,9 +1,12 @@
 import { CircleCheck, CircleX, TimerOff } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useFormatter, useTranslations } from "use-intl";
+import CelebrationBurst from "@/components/custom/celebration/celebration-burst";
 import { durationMinutes } from "@/features/exam/utils/exam-dates";
 import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
 import { timerMinutes } from "@/lib/exam/exam-timer";
+import passedJustNow from "@/lib/exam/just-finished";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 import { endedByClock } from "@/lib/progress/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
@@ -12,6 +15,21 @@ import { cn } from "@/lib/utils";
 interface IVerdictCardProps {
 	session: IExamSession;
 	total: number;
+}
+
+const CELEBRATED_KEY = "kormilo:celebrated-exam";
+
+// Going to the review and back remounts the card, so the tab remembers which exam already had its moment.
+function alreadyCelebrated(sessionId: string): boolean {
+	try {
+		if (window.sessionStorage.getItem(CELEBRATED_KEY) === sessionId)
+			return true;
+		window.sessionStorage.setItem(CELEBRATED_KEY, sessionId);
+	} catch {
+		// Without storage a quick revisit may celebrate twice, which is harmless.
+	}
+
+	return false;
 }
 
 /** Laid out like the commission's record: the official grading writes POLOŽIO or NIJE POLOŽIO, so the verdict is a stamp. */
@@ -24,6 +42,21 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 	const passed = session.passed === true;
 	const finishedAt = session.finishedAt ?? session.startedAt;
 	const Icon = passed ? CircleCheck : CircleX;
+	const [justPassed, setJustPassed] = useState(false);
+
+	// Decided once after mount, so a render React throws away never spends the celebration.
+	useEffect(() => {
+		if (!passedJustNow(session)) {
+			setJustPassed(false);
+
+			return;
+		}
+
+		// A second run for the same exam (Strict Mode) keeps the first answer instead of switching it off.
+		if (!alreadyCelebrated(session.id)) {
+			setJustPassed(true);
+		}
+	}, [session]);
 	const minutes = durationMinutes(session.startedAt, finishedAt);
 	// An untimed exam left open for days would read as thousands of minutes; no timer allows longer than the extended one.
 	const showDuration =
@@ -38,6 +71,8 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 			aria-labelledby="verdict-title"
 			className="relative overflow-hidden rounded-[1rem] bg-brand p-4 text-[#eaf3ff] dark:ring-1 dark:ring-white/15"
 		>
+			{justPassed && <CelebrationBurst className="top-[-20%]" />}
+
 			<p className="font-mono text-[0.72rem] tracking-[0.2em] text-[#8fd3f7]">
 				{t("eyebrow", { level: session.level })}
 			</p>

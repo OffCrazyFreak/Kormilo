@@ -1,8 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { authConfigQueryOptions } from "@/lib/auth/auth-config.functions";
-import { AuthStatusContext } from "@/lib/auth/auth-status-context";
+import {
+	AuthStatusContext,
+	type ViewerState,
+} from "@/lib/auth/auth-status-context";
 import SessionStatusProvider from "@/lib/auth/session-status-provider";
+import useViewerHint from "@/lib/auth/use-viewer-hint";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 
 interface IAuthStatusProviderProps {
 	children: ReactNode;
@@ -13,6 +18,7 @@ export default function AuthStatusProvider({
 	children,
 }: IAuthStatusProviderProps) {
 	const config = useQuery(authConfigQueryOptions());
+	const hint = useViewerHint();
 
 	if (config.data?.googleSignIn) {
 		return (
@@ -22,13 +28,15 @@ export default function AuthStatusProvider({
 		);
 	}
 
+	// The iPhone app asks for the config on the phone, so until it answers the viewer is unknown, not anonymous: analytics then waits instead of counting a returning learner as signed out.
+	const viewer: ViewerState =
+		IS_IOS_APP && config.isPending
+			? { status: "loading", hint }
+			: { status: "anonymous" };
+
 	return (
 		<AuthStatusContext
-			value={{
-				googleSignIn: false,
-				appleSignIn: false,
-				viewer: { status: "anonymous" },
-			}}
+			value={{ googleSignIn: false, appleSignIn: false, viewer }}
 		>
 			{children}
 		</AuthStatusContext>

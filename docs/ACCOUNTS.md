@@ -6,7 +6,7 @@ Everything works without an account. Google sign-in only adds progress kept on t
 
 ## Sign-in
 
-Sign-in is Google only, through better-auth (`src/lib/auth/`); `useAuthStatus()` gives an anonymous, loading or signed-in viewer. The sign-in call passes `additionalParams: { hl }` so Google's screen speaks the page's language.
+Sign-in is Google only, through better-auth (`src/lib/auth/`); `useAuthStatus()` gives an anonymous, loading or signed-in viewer. The sign-in call passes `additionalParams: { hl }` so Google's screen speaks the page's language. The iPhone app signs in through Google's iOS SDK and keeps its session as a bearer token (the signed session token, sent in each request's `Authorization` header) instead of a cookie ([IOS.md](./IOS.md)).
 
 While the viewer from `useAuthStatus()` is `loading` it carries a `hint` (name and photo address) kept in localStorage (`viewer-hint.ts`), so the app's top bar and sidebar show the avatar before the session answers. The hint is saved when the session answers signed in and cleared on sign-out, on account deletion and on a clean anonymous answer; a failed session request keeps it, because it says nothing about sign-out. When that request fails before any answer, a learner with a hint stays `loading` (avatar shown, no sign-in button) and the session is asked again after 2, 6 and 15 seconds; a learner without a hint is treated as anonymous. The header and the landing calls to action share one rule: `canOfferSignIn()` offers Google sign-in only when `showsAccountMenu()` is false. The server render never has it (`useViewerHint()` gives a null server snapshot), so the client switches after hydration.
 

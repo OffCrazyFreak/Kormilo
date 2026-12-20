@@ -1,5 +1,6 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { bearer } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import { getDb } from "@/db";
 import * as schema from "@/db/schema";
@@ -8,6 +9,7 @@ import { trackServerEvent } from "@/lib/analytics/server-events.server";
 import appleClientSecret from "@/lib/auth/apple-client-secret.server";
 import { appleKeyOf } from "@/lib/auth/apple-key";
 import { getSignInSettings } from "@/lib/auth/sign-in-settings";
+import { IOS_APP_ORIGIN } from "@/lib/native/ios-app";
 import type { ServerEnv } from "@/lib/server-env";
 
 const APPLE_ORIGIN = "https://appleid.apple.com";
@@ -16,7 +18,10 @@ function googleProvider(env: ServerEnv) {
 	return env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
 		? {
 				google: {
-					clientId: env.GOOGLE_CLIENT_ID,
+					// The first is the web client (redirect sign-in); the iPhone app's ID tokens name its own client as their audience.
+					clientId: env.GOOGLE_IOS_CLIENT_ID
+						? [env.GOOGLE_CLIENT_ID, env.GOOGLE_IOS_CLIENT_ID]
+						: env.GOOGLE_CLIENT_ID,
 					clientSecret: env.GOOGLE_CLIENT_SECRET,
 				},
 			}
@@ -55,6 +60,10 @@ function socialProviders(env: ServerEnv) {
 function createAuth(env: ServerEnv, db: AppDatabase) {
 	return betterAuth({
 		baseURL: env.BETTER_AUTH_URL,
+		// The iPhone app's web view (no website can send this Origin, and the app signs its requests with a bearer token, never a browser cookie), and Apple's page, which posts its answer back (form_post).
+		trustedOrigins: appleKeyOf(env)
+			? [IOS_APP_ORIGIN, APPLE_ORIGIN]
+			: [IOS_APP_ORIGIN],
 		secret: env.BETTER_AUTH_SECRET,
 		database: drizzleAdapter(db, {
 			provider: "sqlite", // Turso/libSQL je SQLite-kompatibilan
@@ -62,8 +71,6 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 		}),
 		// Google, and Apple once its settings exist (docs/ACCOUNTS.md); no email or password.
 		socialProviders: socialProviders(env),
-		// Apple posts its answer back from its own page (form_post), so better-auth must accept that origin.
-		trustedOrigins: appleKeyOf(env) ? [APPLE_ORIGIN] : [],
 		// The server sits far from the database, so each query costs a long round trip: the sign-in state rides in an encrypted cookie, and Google's tokens, which the app never uses, are not rewritten on every sign-in.
 		// With Apple on, each sign-in keeps the newest tokens, because account deletion must revoke the current Apple one.
 		account: {
@@ -89,8 +96,8 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 			"/list-accounts",
 			"/list-sessions",
 		],
-		// tanstackStartCookies MORA biti zadnji plugin.
-		plugins: [tanstackStartCookies()],
+		// bearer lets the iPhone app send its session as a header, because its web view keeps no cookies for kormilo.eu; only the signed token it was given counts, never a raw database value. tanstackStartCookies MORA biti zadnji plugin.
+		plugins: [bearer({ requireSignature: true }), tanstackStartCookies()],
 	});
 }
 

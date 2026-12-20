@@ -1,6 +1,8 @@
 import { authClient } from "@/lib/auth/auth-client";
+import { getAppAuthConfig } from "@/lib/auth/auth-config.functions";
 import endAbandonedSignOut from "@/lib/auth/end-abandoned-sign-out";
 import { safeRedirect } from "@/lib/auth/safe-redirect";
+import { isSigningIn, setSigningIn } from "@/lib/auth/sign-in-state";
 import {
 	abandonSignOut,
 	restoreAbandonedViewerHint,
@@ -8,6 +10,8 @@ import {
 } from "@/lib/auth/sign-out-state";
 import toastError from "@/lib/errors/toast-error";
 import { localeOfPath } from "@/lib/i18n/locales";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
+import { nativeGoogleIdToken } from "@/lib/native/native-google-sign-in";
 import { writeSnapshot } from "@/lib/session/session-snapshot";
 
 function currentPath(): string {
@@ -24,7 +28,19 @@ function askSessionAgain() {
 	authClient.$store.notify("$sessionSignal");
 }
 
+// A closed Google sheet is no error, but a sign-out it abandoned still has to be put back.
+function cancelSignIn(signOutAbandoned: boolean) {
+	setSigningIn(false);
+
+	if (signOutAbandoned) {
+		restoreAbandonedViewerHint();
+	}
+
+	askSessionAgain();
+}
+
 function failSignIn(signOutAbandoned: boolean) {
+	setSigningIn(false);
 	toastError("signInFailed");
 
 	if (signOutAbandoned) {
@@ -49,24 +65,84 @@ function restoreOnReturnFromCache() {
 
 export type SignInProvider = "google" | "apple";
 
-/** Starts the Google or Apple sign-in flow and comes back to `returnTo`, by default the page the learner is on. */
+interface INativeSignIn {
+	idToken: Parameters<typeof authClient.signIn.social>[0]["idToken"];
+}
+
+/** The ID token from the phone's own Google or Apple sheet, or null when the learner closed it. */
+async function nativeSignIn(
+	provider: SignInProvider,
+): Promise<INativeSignIn | null> {
+	if (provider === "apple") {
+		throw new Error("Sign in with Apple is not built into the app yet");
+	}
+
+	const { iosGoogle } = await getAppAuthConfig();
+
+	if (!iosGoogle) {
+		throw new Error("Native Google sign-in is not configured");
+	}
+
+	const idToken = await nativeGoogleIdToken(iosGoogle);
+
+	return idToken && { idToken };
+}
+
+/** The iPhone app signs in with the phone's own Google or Apple sheet; a fresh load then shows the signed-in app, as the website's return from the provider does. False when the learner closed the sheet. */
+async function signInInApp(provider: SignInProvider): Promise<boolean> {
+	const signIn = await nativeSignIn(provider);
+
+	if (!signIn) {
+		return false;
+	}
+
+	const { error } = await authClient.signIn.social({
+		provider,
+		idToken: signIn.idToken,
+	});
+
+	if (error) {
+		throw new Error("The server refused the ID token");
+	}
+
+	window.location.reload();
+
+	return true;
+}
+
+/** Starts the Google or Apple sign-in flow and comes back to `returnTo`, by default the page the learner is on. A second call while one is running does nothing. */
 export default async function signInWithProvider(
 	provider: SignInProvider,
 	returnTo: string = currentPath(),
 ): Promise<void> {
-	const callbackURL = safeRedirect(returnTo) ?? "/";
-
-	// A quick sign-out gets its answer first; a slow one is cancelled, because its cookie-clearing answer must not land on the new session.
-	await whenSignOutDone(SIGN_OUT_GRACE_MS);
-
-	const signOutAbandoned = abandonSignOut();
-
-	if (signOutAbandoned) {
-		restoreOnReturnFromCache();
-		await endAbandonedSignOut();
+	if (isSigningIn()) {
+		return;
 	}
 
+	setSigningIn(true);
+
+	const callbackURL = safeRedirect(returnTo) ?? "/";
+	let signOutAbandoned = false;
+
 	try {
+		// A quick sign-out gets its answer first; a slow one is cancelled, because its cookie-clearing answer must not land on the new session.
+		await whenSignOutDone(SIGN_OUT_GRACE_MS);
+
+		signOutAbandoned = abandonSignOut();
+
+		if (signOutAbandoned) {
+			restoreOnReturnFromCache();
+			await endAbandonedSignOut();
+		}
+
+		if (IS_IOS_APP) {
+			if (!(await signInInApp(provider))) {
+				cancelSignIn(signOutAbandoned);
+			}
+
+			return;
+		}
+
 		const locale = localeOfPath(window.location.pathname);
 		writeSnapshot("sign-in-language", locale);
 		const { error } = await authClient.signIn.social({

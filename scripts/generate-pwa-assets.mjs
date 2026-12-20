@@ -157,6 +157,34 @@ for (const device of devices) {
 		.toFile(path.join(splash, `apple-splash-${pxWidth}-${pxHeight}.png`));
 }
 
+// The iPhone app: App Store icons must be opaque and full bleed (iOS draws the corners), and Capacitor's launch image is one 2732 px square cropped to the screen, so its wheel is small enough to stay whole.
+const iosAssets = path.join(ROOT, "ios/App/App/Assets.xcassets");
+await (await iconTile(1024, { rounded: false, markRatio: 0.62 }))
+	.flatten({ background: APP_NAVY })
+	.removeAlpha()
+	.toFile(path.join(iosAssets, "AppIcon.appiconset/AppIcon-512@2x.png"));
+
+const launchMark = Math.round(2732 * 0.16);
+const launchImage = await sharp({
+	create: { width: 2732, height: 2732, channels: 3, background: APP_NAVY },
+})
+	.composite([
+		{
+			input: await sharp(markSvg(launchMark)).png().toBuffer(),
+			left: Math.round((2732 - launchMark) / 2),
+			top: Math.round((2732 - launchMark) / 2),
+		},
+	])
+	.png({ palette: true })
+	.toBuffer();
+
+for (const suffix of ["", "-1", "-2"]) {
+	await writeFile(
+		path.join(iosAssets, `Splash.imageset/splash-2732x2732${suffix}.png`),
+		launchImage,
+	);
+}
+
 // Shortcut tiles: the same lucide icons as the navigation, ivory on navy; a masked tile is full bleed, an unmasked one keeps the corner radius.
 const shortcuts = path.join(ROOT, "public/brand/shortcuts");
 await mkdir(shortcuts, { recursive: true });
@@ -193,4 +221,6 @@ for (const [id, iconName] of Object.entries(SHORTCUTS)) {
 	}
 }
 
-console.log("Generated favicons, icons, launch screens and shortcut tiles.");
+console.log(
+	"Generated favicons, icons, launch screens, shortcut tiles and the iPhone app's icon and launch image.",
+);
