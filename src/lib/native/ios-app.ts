@@ -14,3 +14,6 @@ export function serverUrl(path: string): string {
 
 /** The iPhone app's bundle ID: the audience of its Apple ID tokens and the client its Apple tokens belong to. */
 export const IOS_APP_BUNDLE_ID = "eu.kormilo.app";
+
+/** Marks an iPhone app's Apple push token where the reminder tables keep web push addresses, so the two can never collide. */
+export const APNS_ENDPOINT_PREFIX = "apns:";

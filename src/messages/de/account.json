@@ -9,6 +9,7 @@
 		"unsupported": "Dieser Browser unterstützt keine Benachrichtigungen.",
 		"needsInstall": "Auf iPhone und iPad kommen Benachrichtigungen nur in einer App an, die zum Home-Bildschirm hinzugefügt wurde. <link>So geht es in den Einstellungen.</link>",
 		"denied": "Benachrichtigungen sind für diese Seite blockiert. Schalte sie in den Browsereinstellungen ein und versuche es erneut.",
+		"deniedApp": "Benachrichtigungen für Kormilo sind ausgeschaltet. Schalte sie in den iPhone-Einstellungen ein und versuche es erneut.",
 		"unavailable": "Erinnerungen sind gerade nicht verfügbar.",
 		"passed": "Die Prüfung ist als bestanden markiert, deshalb kommen keine Erinnerungen mehr. Glückwunsch!",
 		"enabled": "Erinnerung ist eingeschaltet.",
@@ -17,6 +18,7 @@
 		"failed": "Speichern hat nicht geklappt. Prüfe deine Verbindung und versuche es erneut.",
 		"loadFailed": "Die Erinnerung konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.",
 		"notHere": "Die Erinnerung ist für dein Konto eingeschaltet, aber nicht in diesem Browser, deshalb kommt hier nichts an.",
+		"notHereApp": "Die Erinnerung ist für dein Konto eingeschaltet, aber nicht in dieser App, deshalb kommt hier nichts an.",
 		"enableHere": "Auch hier einschalten",
 		"push": {
 			"title": "Zeit zum Lernen",

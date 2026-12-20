@@ -16,6 +16,10 @@ const config: CapacitorConfig = {
 		SocialLogin: {
 			providers: { google: true, apple: true, facebook: false, twitter: false },
 		},
+		// A reminder that arrives while the app is open still shows as a banner, as it does on the website.
+		PushNotifications: {
+			presentationOptions: ["banner", "list", "sound"],
+		},
 	},
 };
 

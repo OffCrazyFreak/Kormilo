@@ -9,6 +9,7 @@
 		"unsupported": "Ta brskalnik ne podpira obvestil.",
 		"needsInstall": "Na iPhonu in iPadu obvestila prispejo samo v aplikaciji, dodani na začetni zaslon. <link>Kako se doda, poglej v Nastavitvah.</link>",
 		"denied": "Obvestila so za to stran blokirana. Vklopi jih v nastavitvah brskalnika in poskusi znova.",
+		"deniedApp": "Obvestila za Kormilo so izklopljena. Vklopi jih v nastavitvah iPhona in poskusi znova.",
 		"unavailable": "Opomniki trenutno niso na voljo.",
 		"passed": "Izpit je označen kot opravljen, zato opomniki ne prihajajo več. Čestitamo!",
 		"enabled": "Opomnik je vklopljen.",
@@ -17,6 +18,7 @@
 		"failed": "Shranjevanje ni uspelo. Preveri povezavo in poskusi znova.",
 		"loadFailed": "Opomnika trenutno ni mogoče naložiti. Preveri povezavo in osveži stran.",
 		"notHere": "Opomnik je vklopljen na računu, ne pa v tem brskalniku, zato tukaj nič ne prispe.",
+		"notHereApp": "Opomnik je vklopljen na računu, ne pa v tej aplikaciji, zato tukaj nič ne prispe.",
 		"enableHere": "Vklopi še tukaj",
 		"push": {
 			"title": "Čas je za učenje",
