@@ -19,7 +19,7 @@ export default function LegalSections({ page }: ILegalSectionsProps) {
 	>;
 
 	return Object.entries(sections).map(([sectionId, section]) => (
-		<LegalSection key={sectionId} title={section.title}>
+		<LegalSection key={sectionId} id={sectionId} title={section.title}>
 			{Object.entries(section.blocks).map(([blockId, block]) => {
 				const key = `sections.${sectionId}.blocks.${blockId}`;
 
