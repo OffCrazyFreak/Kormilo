@@ -134,7 +134,10 @@ export const startInstance = createStart(() => ({
 	...(IS_IOS_APP && {
 		serverFns: {
 			fetch: async (input: RequestInfo | URL, init?: RequestInit) => {
-				const headers = new Headers(init?.headers);
+				const headers = new Headers(
+					init?.headers ??
+						(input instanceof Request ? input.headers : undefined),
+				);
 
 				for (const [name, value] of Object.entries(await sessionAuthHeader())) {
 					headers.set(name, value);
