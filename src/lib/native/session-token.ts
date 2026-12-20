@@ -9,11 +9,20 @@ async function preferences() {
 }
 
 export async function readSessionToken(): Promise<string | undefined> {
-	current ??= preferences().then(
+	const read = (current ??= preferences().then(
 		async (store) => (await store.get({ key: TOKEN_KEY })).value,
-	);
+	));
 
-	return (await current) ?? undefined;
+	try {
+		return (await read) ?? undefined;
+	} catch (error) {
+		// A failed read is tried again next time instead of failing every later call.
+		if (current === read) {
+			current = undefined;
+		}
+
+		throw error;
+	}
 }
 
 export async function saveSessionToken(token: string): Promise<void> {
