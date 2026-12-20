@@ -7,7 +7,12 @@
 			"title": "Nešto je pošlo po krivu",
 			"description": "Pokušaj ponovno, a ako se ponovi, vrati se na početnu.",
 			"retry": "Pokušaj ponovno"
-		},
-		"notFoundTitle": "Stranica nije pronađena"
+		}
+	},
+	"surprises": {
+		"notFound": {
+			"title": "Ovdje nema ni bove ni luke",
+			"description": "Ova stranica ne postoji ili je promijenila adresu. Vrati se na početnu i nastavi plovidbu."
+		}
 	}
 }

@@ -13,7 +13,7 @@
 	},
 	"seasonal": {
 		"christmas": "Sretan Božić i mirno more!",
-		"newYear": "Sretna Nova godina! Neka bude godina dozvole."
+		"newYear": "Sretna Nova godina! Neka bude godina tvoje dozvole."
 	},
 	"list": {
 		"title": "Za znatiželjne",
@@ -25,7 +25,7 @@
 			"facts": "Bez interneta i na stranici koja ne postoji čeka te pomorska sitnica, svaki put druga.",
 			"seasonal": "Za Božić i Novu godinu Početna ima blagdansku čestitku.",
 			"celebration": "Kad položiš probni ispit ili označiš pravi kao položen, zalepršaju zastavice.",
-			"console": "Programeri u konzoli preglednika nađu pozdrav i poveznicu na izvorni kod."
+			"console": "Tko programira, u konzoli preglednika nađe pozdrav i poveznicu na izvorni kod."
 		}
 	}
 }
