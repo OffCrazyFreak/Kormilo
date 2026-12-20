@@ -173,7 +173,7 @@
 				"empty": "Unanswered"
 			}
 		},
-		"shareText": "Boat skipper mock exam {level} on Kormilo: {score}/{total} correct. Passed!"
+		"shareText": "Boat skipper mock exam, category {level}, on Kormilo: {score}/{total} correct. Passed!"
 	},
 	"history": {
 		"back": "Mock exam",

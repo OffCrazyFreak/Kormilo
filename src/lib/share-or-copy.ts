@@ -8,7 +8,6 @@ interface IShareContent {
 
 type ShareOutcome = "shared" | "copied" | "cancelled" | "failed";
 
-// Closing the sheet rejects with AbortError, which is a choice, so it is not retried as a copy.
 async function shareNatively(
 	content: IShareContent,
 ): Promise<ShareOutcome | null> {
@@ -20,10 +19,12 @@ async function shareNatively(
 
 		return "shared";
 	} catch (error) {
-		const aborted =
-			error instanceof DOMException && error.name === "AbortError";
+		// A closed sheet, or one still open from an earlier tap, is no reason to copy instead.
+		const name = error instanceof DOMException ? error.name : "";
 
-		return aborted ? "cancelled" : null;
+		return name === "AbortError" || name === "InvalidStateError"
+			? "cancelled"
+			: null;
 	}
 }
 

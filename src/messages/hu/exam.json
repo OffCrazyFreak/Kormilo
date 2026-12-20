@@ -173,7 +173,7 @@
 				"empty": "Megválaszolatlan"
 			}
 		},
-		"shareText": "Kishajó-vezetői próbavizsga {level} a Kormilón: {score}/{total} helyes. Sikerült!"
+		"shareText": "Kishajó-vezetői próbavizsga, {level} kategória, a Kormilón: {score}/{total} helyes. Sikerült!"
 	},
 	"history": {
 		"back": "Próbavizsga",

@@ -1,5 +1,5 @@
 import { Share2 } from "lucide-react";
-import type { ComponentProps } from "react";
+import { type ComponentProps, useRef } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,10 @@ import { track } from "@/lib/analytics/track";
 import shareOrCopy from "@/lib/share-or-copy";
 
 interface IShareButtonProps
-	extends Omit<ComponentProps<typeof Button>, "onClick" | "children"> {
+	extends Omit<
+		ComponentProps<typeof Button>,
+		"onClick" | "children" | "asChild"
+	> {
 	label: string;
 	/** What is shared, for the analytics event only. */
 	subject: "app" | "exam_result";
@@ -26,9 +29,16 @@ export default function ShareButton({
 	...buttonProps
 }: IShareButtonProps) {
 	const t = useTranslations("common.share");
+	const pending = useRef(false);
 
 	async function handleShare() {
-		const outcome = await shareOrCopy({ title, text, url });
+		// One tap, one share: a second tap while the sheet is open would copy and count twice.
+		if (pending.current) return;
+
+		pending.current = true;
+		const outcome = await shareOrCopy({ title, text, url }).finally(() => {
+			pending.current = false;
+		});
 
 		if (outcome === "copied") toast(t("copied"));
 		if (outcome === "failed") toast.error(t("failed"));

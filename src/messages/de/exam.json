@@ -173,7 +173,7 @@
 				"empty": "Unbeantwortet"
 			}
 		},
-		"shareText": "Skipper-Probeprüfung {level} auf Kormilo: {score}/{total} richtig. Bestanden!"
+		"shareText": "Skipper-Probeprüfung, Kategorie {level}, auf Kormilo: {score}/{total} richtig. Bestanden!"
 	},
 	"history": {
 		"back": "Probeprüfung",

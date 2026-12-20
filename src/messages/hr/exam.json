@@ -173,7 +173,7 @@
 				"empty": "Bez odgovora"
 			}
 		},
-		"shareText": "Probni ispit za voditelja brodice {level} na Kormilu: {score}/{total} točnih. Položeno!"
+		"shareText": "Probni ispit za voditelja brodice, kategorija {level}, na Kormilu: {score}/{total} točnih. Položeno!"
 	},
 	"history": {
 		"back": "Probni ispit",

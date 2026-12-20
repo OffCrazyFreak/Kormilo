@@ -173,7 +173,7 @@
 				"empty": "Senza risposta"
 			}
 		},
-		"shareText": "Simulazione d'esame da skipper {level} su Kormilo: {score}/{total} corrette. Superato!"
+		"shareText": "Simulazione d'esame da skipper, categoria {level}, su Kormilo: {score}/{total} corrette. Superato!"
 	},
 	"history": {
 		"back": "Simulazione",

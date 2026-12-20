@@ -173,7 +173,7 @@
 				"empty": "Brez odgovora"
 			}
 		},
-		"shareText": "Poskusni izpit za voditelja čolna {level} na Kormilu: {score}/{total} pravilnih. Opravljeno!"
+		"shareText": "Poskusni izpit za voditelja čolna, kategorija {level}, na Kormilu: {score}/{total} pravilnih. Opravljeno!"
 	},
 	"history": {
 		"back": "Poskusni izpit",
