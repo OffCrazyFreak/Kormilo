@@ -11,6 +11,12 @@ const config: CapacitorConfig = {
 		// The pages pad themselves with env(safe-area-inset-*), as they do in an installed web app.
 		contentInset: "never",
 	},
+	plugins: {
+		// Only Google and Apple are offered; leaving the others out keeps the Facebook SDK out of the app, which App Review flags as tracking.
+		SocialLogin: {
+			providers: { google: true, apple: true, facebook: false, twitter: false },
+		},
+	},
 };
 
 export default config;

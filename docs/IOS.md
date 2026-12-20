@@ -14,6 +14,7 @@ The work is tracked in issue #291. Everything waits for the Apple Developer acco
 | Address inside the app | `capacitor://localhost` (`IOS_APP_ORIGIN` in `src/lib/native/ios-app.ts`) |
 | Devices | iPhone only (`TARGETED_DEVICE_FAMILY = 1`), iOS 16.4 and later, the oldest WebKit the web code supports (docs/DEVELOPMENT.md) |
 | Languages | `CFBundleLocalizations` lists the six site languages |
+| Sign-in | Google's iOS SDK, session as a bearer token (see below) |
 | Native features | haptics, the share sheet (copying the link when it fails) and the status bar through `@capacitor/haptics`, `@capacitor/share` and `@capacitor/status-bar` |
 | CI | `.github/workflows/ios.yml` builds for the simulator and saves a screenshot of the first screen |
 
@@ -30,12 +31,29 @@ One flag, `__KORMILO_IOS_APP__`, set by `vite.config.ts` when `KORMILO_TARGET=io
 - The shell is prerendered once, in Croatian. On another language's address `useAppShellLanguage` loads the root again on the phone and hides the page meanwhile, so the launch colour shows instead of Croatian text.
 - The app opens on "/", where the website has its landing page; the app goes to Početna in the learner's chosen language, else the phone's (`launchLocale`).
 - The app counts as installed, so no install offer shows, registers no service worker (WebKit allows none on `capacitor://`) and offers no web push. Its reminders go through Apple's push service (issue #291, PR 2).
-- Sign-in stays off in the app until native sign-in lands (issue #291, PR 3), because Google refuses its web sign-in inside an app's web view ([Google policy](https://developers.google.com/identity/protocols/oauth2/policies)).
 - Analytics counts the app like kormilo.eu (`canTrackHere` in `src/lib/analytics/gate.ts`, with the same opt-out and Global Privacy Control rules) and reports `display_mode: "ios-app"`.
+
+## Signing in inside the app
+
+Google refuses its web sign-in inside an app's web view ([Google policy](https://developers.google.com/identity/protocols/oauth2/policies)), and the web view keeps no cookies for kormilo.eu, so the app signs in natively and carries its session as a bearer token.
+
+1. The root asks `getAuthConfig` without waiting for it, so the app starts offline too. The server returns the iPhone app's Google client IDs only when `GOOGLE_IOS_CLIENT_ID` is set; without them the app shows no Prijava.
+2. Prijava opens Google's own iOS sheet through `@capgo/capacitor-social-login` (`src/lib/native/native-google-sign-in.ts`). A closed sheet is no error.
+3. The ID token goes to better-auth's `signIn.social({ provider: "google", idToken })`. The Google provider accepts the web and the iOS client as audiences (`src/lib/auth/auth.ts`).
+4. better-auth's `bearer` plugin answers with the session token in `set-auth-token`; the app keeps it with `@capacitor/preferences` (`src/lib/native/session-token.ts`) and sends `Authorization: Bearer` with every better-auth call (`authClient`) and server function call (`src/start.ts`). Then the app loads again, as the website does after Google's redirect.
+5. Odjava ends that session with `authClient.signOut()` and forgets the token.
+
+`capacitor.config.ts` turns off the plugin's Facebook and Twitter providers, so the Facebook SDK never ships (App Review flags it as tracking). Sign in with Apple joins once #276 is merged.
+
+### Owner steps for Google in the app
+
+1. In the Google Cloud project of the website's client, create an OAuth client of type iOS with bundle ID `eu.kormilo.app` (free, needs no Apple account).
+2. Set its client ID as `GOOGLE_IOS_CLIENT_ID` in Netlify (production).
+3. Add the reversed client ID (`com.googleusercontent.apps.<number>-<id>`) as a URL scheme under `CFBundleURLTypes` in `ios/App/App/Info.plist`; Google's SDK needs it to return to the app. Client IDs are public, so this goes in the repo.
 
 ## What the server allows the app
 
-The app calls across origins, from `capacitor://localhost` to kormilo.eu. `src/lib/http/ios-app-cors.ts` answers its preflight and lets it read answers, only for `/_serverFn/` and `/api/`, and only for that exact Origin. The CSRF check in `src/start.ts` accepts the app's cross-site requests by the same Origin. No website can send `capacitor://localhost` as its Origin, and the app's web view has a cookie store of its own, so these requests never carry a learner's browser cookies.
+The app calls across origins, from `capacitor://localhost` to kormilo.eu. `src/lib/http/ios-app-cors.ts` answers its preflight and lets it read answers, only for `/_serverFn/` and `/api/`, and only for that exact Origin. The CSRF check in `src/start.ts` accepts the app's cross-site requests by the same Origin. No website can send `capacitor://localhost` as its Origin, and the app's web view has a cookie store of its own, so these requests never carry a learner's browser cookies. better-auth trusts the same Origin (`trustedOrigins`) and the CORS answer exposes `set-auth-token`. Every Capacitor app on a phone has this Origin, so it proves nothing about who calls: only the bearer token does.
 
 ## Building
 
@@ -52,5 +70,5 @@ The icon (`AppIcon-512@2x.png`, 1024 pixels, opaque) and the launch image (`spla
 ## Still to come (issue #291)
 
 1. Reminders through Apple's push service.
-2. Native Google and Apple sign-in with bearer tokens.
+2. Sign in with Apple inside the app, after #276.
 3. Signing and TestFlight upload in CI, once the Apple keys exist.

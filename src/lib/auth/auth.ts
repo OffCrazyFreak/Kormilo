@@ -1,16 +1,20 @@
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { bearer } from "better-auth/plugins";
 import { tanstackStartCookies } from "better-auth/tanstack-start";
 import { getDb } from "@/db";
 import * as schema from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import { trackServerEvent } from "@/lib/analytics/server-events.server";
 import { getSignInSettings } from "@/lib/auth/sign-in-settings";
+import { IOS_APP_ORIGIN } from "@/lib/native/ios-app";
 import type { ServerEnv } from "@/lib/server-env";
 
 function createAuth(env: ServerEnv, db: AppDatabase) {
 	return betterAuth({
 		baseURL: env.BETTER_AUTH_URL,
+		// The iPhone app's web view; no website can send this Origin, and the app signs its requests with a bearer token, never a browser cookie.
+		trustedOrigins: [IOS_APP_ORIGIN],
 		secret: env.BETTER_AUTH_SECRET,
 		database: drizzleAdapter(db, {
 			provider: "sqlite", // Turso/libSQL je SQLite-kompatibilan
@@ -21,7 +25,10 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 			env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
 				? {
 						google: {
-							clientId: env.GOOGLE_CLIENT_ID,
+							// The first is the web client (redirect sign-in); the iPhone app's ID tokens name its own client as their audience.
+							clientId: env.GOOGLE_IOS_CLIENT_ID
+								? [env.GOOGLE_CLIENT_ID, env.GOOGLE_IOS_CLIENT_ID]
+								: env.GOOGLE_CLIENT_ID,
 							clientSecret: env.GOOGLE_CLIENT_SECRET,
 						},
 					}
@@ -47,8 +54,8 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 			"/list-accounts",
 			"/list-sessions",
 		],
-		// tanstackStartCookies MORA biti zadnji plugin.
-		plugins: [tanstackStartCookies()],
+		// bearer lets the iPhone app send its session as a header, because its web view keeps no cookies for kormilo.eu. tanstackStartCookies MORA biti zadnji plugin.
+		plugins: [bearer(), tanstackStartCookies()],
 	});
 }
 

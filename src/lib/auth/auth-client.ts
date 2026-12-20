@@ -1,3 +1,23 @@
 import { createAuthClient } from "better-auth/react";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
+import { readSessionToken, saveSessionToken } from "@/lib/native/session-token";
+import { SITE_ORIGIN } from "@/lib/seo/site";
 
-export const authClient = createAuthClient();
+// The iPhone app calls kormilo.eu across origins and carries its session as a bearer token, which the server hands over in set-auth-token.
+export const authClient = createAuthClient(
+	IS_IOS_APP
+		? {
+				baseURL: SITE_ORIGIN,
+				fetchOptions: {
+					auth: { type: "Bearer", token: readSessionToken },
+					onSuccess: async ({ response }) => {
+						const token = response.headers.get("set-auth-token");
+
+						if (token) {
+							await saveSessionToken(token);
+						}
+					},
+				},
+			}
+		: undefined,
+);

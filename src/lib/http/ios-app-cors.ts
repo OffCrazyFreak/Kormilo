@@ -3,8 +3,8 @@ import { IOS_APP_ORIGIN } from "@/lib/native/ios-app";
 // Only the server's own APIs answer the app; pages and files stay same-origin.
 const APP_API_PREFIXES = ["/_serverFn/", "/api/"];
 
-// The client reads these on server function answers; everything else it needs is a CORS-safelisted header.
-const EXPOSED_HEADERS = ["x-tss-serialized", "x-tss-raw"];
+// The client reads the x-tss headers on server function answers and better-auth's bearer plugin hands over the session in set-auth-token; everything else it needs is a CORS-safelisted header.
+const EXPOSED_HEADERS = ["x-tss-serialized", "x-tss-raw", "set-auth-token"];
 
 // Server functions and /api answer only these.
 const ALLOWED_METHODS = ["GET", "POST"];
