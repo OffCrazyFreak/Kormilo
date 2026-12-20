@@ -40,6 +40,12 @@
 		"support": {
 			"description": "Kérdésed, hibát találtál vagy ötleted van? Írj nekünk.",
 			"action": "Írj nekünk"
+		},
+		"share": {
+			"title": "A Kormilo megosztása",
+			"description": "Ismersz valakit, aki kishajó-vezetői vizsgára készül? Küldd el neki a linket.",
+			"action": "Megosztás",
+			"text": "Kormilo: ingyenes felkészülés a horvát kishajó-vezetői vizsgára, A és B, regisztráció nélkül."
 		}
 	},
 	"data": {

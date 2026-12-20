@@ -22,3 +22,7 @@ The exam lives in the local progress store (see [PROGRESS.md](./PROGRESS.md)). F
 The hint on the start page ("Preporučeno kad ti točnost u vježbi prijeđe 80 %") compares with practice answers only (`mode: "practice"`); readiness, by contrast, counts practice and exam answers.
 
 A stored session matches `exam_session` and `question_attempt.exam_session_id` in the database. While signed in, finished exams sync to the account with their answers and grades, so the result and the review open on another device; a running exam and its flags stay on the device ([SYNC.md](./SYNC.md)).
+
+## Sharing a passed result
+
+A passed mock exam shows "Podijeli rezultat" under the result actions. It shares the level, the score and a link to the home page in the current language through `ShareButton`, which uses the system share sheet where there is one (phones and the Play app) and copies the text with a toast elsewhere. A failed exam offers no sharing.

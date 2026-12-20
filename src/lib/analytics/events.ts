@@ -20,6 +20,7 @@ export interface IAnalyticsEvents {
 	install_prompt_answered: { outcome: "accepted" | "dismissed" };
 	app_installed: Record<string, never>;
 	install_store_opened: { store: AppStore };
+	content_shared: { subject: "app" | "exam_result"; method: "sheet" | "copy" };
 }
 
 export type AnalyticsEventName = keyof IAnalyticsEvents;
