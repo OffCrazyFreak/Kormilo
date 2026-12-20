@@ -23,6 +23,7 @@ Kormilo counts visits and learning steps with PostHog (EU Cloud, project id 3952
 | `sign_in_started` | Google sign-in button, once per press: every sign-in button is disabled from the press until Google's page takes over or the sign-in fails | `provider` |
 | `install_prompt_answered` | the browser's install prompt | `outcome` |
 | `app_installed` | the `appinstalled` browser event | none |
+| `install_store_opened` | an install button that leads to a store listing | `store` (`googlePlay` or `appStore`) |
 | `account_created`, `signed_in`, `account_deleted` | better-auth database hooks, account deletion (server) | none |
 | `progress_sync_failed` | sync server function (server) | `error_name` |
 

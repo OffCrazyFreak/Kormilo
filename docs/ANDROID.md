@@ -58,4 +58,6 @@ On Linux the Android emulator with a Google Play system image works (KVM). From 
 
 ## Play Console
 
+When the app reaches production, turn on the store link for Android in `src/lib/pwa/app-stores.ts` (see [PWA.md](./PWA.md#installing-from-a-store)), so the website's install buttons send Android visitors to Google Play.
+
 The developer account is a personal account. Google requires personal accounts made after 2023-11-13 to run a closed test with at least 12 testers opted in for 14 days in a row before the first production release ([Play Console Help](https://support.google.com/googleplay/android-developer/answer/14151465)); testers have to use the app and give feedback, and an update during the test helps. The listing needs a privacy policy link (`https://kormilo.eu/pravila-privatnosti`), the Data safety form, the content rating questionnaire, the target audience, an account deletion link that works without the app (`https://kormilo.eu/pravila-privatnosti#deletion`, the "Brisanje računa" section; every legal section has its key as an anchor) and a note for reviewers that everything works without an account.

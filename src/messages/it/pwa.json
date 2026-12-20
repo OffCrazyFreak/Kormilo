@@ -17,7 +17,8 @@
 		"text": {
 			"desktop": "Senza scaricare da uno store di app: installa Kormilo direttamente dal browser.",
 			"mobile": "Senza scaricare da uno store di app: aggiungi Kormilo alla schermata Home direttamente dal browser."
-		}
+		},
+		"store": "Scarica Kormilo dal negozio di app del tuo telefono."
 	},
 	"sheetDescription": {
 		"desktop": "Installa Kormilo sul computer in pochi passaggi.",
@@ -38,5 +39,18 @@
 	"update": {
 		"message": "È disponibile una nuova versione dell'app Kormilo.",
 		"action": "Aggiorna"
+	},
+	"store": {
+		"pitch": "Scarica Kormilo come app per il tuo telefono.",
+		"action": {
+			"googlePlay": "Scarica da Google Play",
+			"appStore": "Scarica dall'App Store"
+		}
+	},
+	"choice": {
+		"title": "Installa Kormilo",
+		"description": "Scegli come installare Kormilo. In entrambi i modi ottieni la stessa app.",
+		"storeHint": "Si installa come qualsiasi altra app.",
+		"browserHint": "Senza negozio: aggiungi Kormilo direttamente dal browser."
 	}
 }

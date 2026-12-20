@@ -17,7 +17,8 @@
 		"text": {
 			"desktop": "Brez prenosa iz trgovine z aplikacijami: namesti Kormilo neposredno iz brskalnika.",
 			"mobile": "Brez prenosa iz trgovine z aplikacijami: dodaj Kormilo na začetni zaslon neposredno iz brskalnika."
-		}
+		},
+		"store": "Prenesi Kormilo iz trgovine z aplikacijami na svojem telefonu."
 	},
 	"sheetDescription": {
 		"desktop": "Namesti Kormilo na računalnik v nekaj korakih.",
@@ -38,5 +39,18 @@
 	"update": {
 		"message": "Na voljo je nova različica aplikacije Kormilo.",
 		"action": "Osveži"
+	},
+	"store": {
+		"pitch": "Prenesi Kormilo kot aplikacijo za svoj telefon.",
+		"action": {
+			"googlePlay": "Prenesi iz trgovine Google Play",
+			"appStore": "Prenesi iz trgovine App Store"
+		}
+	},
+	"choice": {
+		"title": "Namesti Kormilo",
+		"description": "Izberi, kako želiš namestiti Kormilo. Oba načina dasta isto aplikacijo.",
+		"storeHint": "Namesti se kot vsaka druga aplikacija.",
+		"browserHint": "Brez trgovine: Kormilo dodaš neposredno iz brskalnika."
 	}
 }

@@ -17,7 +17,8 @@
 		"text": {
 			"desktop": "No download from an app store: install Kormilo straight from your browser.",
 			"mobile": "No download from an app store: add Kormilo to your home screen straight from your browser."
-		}
+		},
+		"store": "Get Kormilo from the app store on your phone."
 	},
 	"sheetDescription": {
 		"desktop": "Install Kormilo on your computer in a few steps.",
@@ -38,5 +39,18 @@
 	"update": {
 		"message": "A new version of Kormilo is available.",
 		"action": "Refresh"
+	},
+	"store": {
+		"pitch": "Get Kormilo as an app for your phone.",
+		"action": {
+			"googlePlay": "Get it on Google Play",
+			"appStore": "Download on the App Store"
+		}
+	},
+	"choice": {
+		"title": "Install Kormilo",
+		"description": "Choose how to install Kormilo. Both give you the same app.",
+		"storeHint": "Installs like any other app.",
+		"browserHint": "No store: you add Kormilo straight from the browser."
 	}
 }

@@ -17,7 +17,8 @@
 		"text": {
 			"desktop": "Nincs letöltés áruházból: telepítsd a Kormilót közvetlenül a böngésződből.",
 			"mobile": "Nincs letöltés áruházból: add hozzá a Kormilót a kezdőképernyődhöz közvetlenül a böngésződből."
-		}
+		},
+		"store": "Töltsd le a Kormilót a telefonod alkalmazásboltjából."
 	},
 	"sheetDescription": {
 		"desktop": "Telepítsd a Kormilót a számítógépedre néhány lépésben.",
@@ -38,5 +39,18 @@
 	"update": {
 		"message": "Elérhető a Kormilo új verziója.",
 		"action": "Frissítés"
+	},
+	"store": {
+		"pitch": "Töltsd le a Kormilót alkalmazásként a telefonodra.",
+		"action": {
+			"googlePlay": "Letöltés a Google Playről",
+			"appStore": "Letöltés az App Store-ból"
+		}
+	},
+	"choice": {
+		"title": "A Kormilo telepítése",
+		"description": "Válaszd ki, hogyan telepítenéd a Kormilót. Mindkét módon ugyanazt az alkalmazást kapod.",
+		"storeHint": "Úgy települ, mint bármely más alkalmazás.",
+		"browserHint": "Bolt nélkül: a Kormilót közvetlenül a böngészőből adod hozzá."
 	}
 }
