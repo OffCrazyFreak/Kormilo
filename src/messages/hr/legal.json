@@ -33,7 +33,7 @@
 						"answers": "odgovori na pitanja, završene lekcije i označena pitanja",
 						"exams": "probni ispiti, značke, dani učenja, oznaka da je ispit položen i zatvorene obavijesti"
 					},
-					"browserMemory": "U sessionStorage bilježimo je li ti se ponuda za prijavu već prikazala, da je ne vidiš više puta u istom posjetu, i serije pitanja ili kartice u tijeku, da ih možeš nastaviti nakon povratka na stranicu. To nestaje kad zatvoriš karticu preglednika. Dok si u računu, preglednik pamti i što je već spremljeno na račun, da šalje samo promjene. Pamti i tvoje ime i adresu Google slike, da se tvoj avatar prikaže odmah pri sljedećem otvaranju; to se briše kad se odjaviš ili obrišeš račun. Ako se sesija završi na drugom uređaju, ostaje do sljedećeg posjeta, pa avatar može nakratko prikazati staro ime i sliku.",
+					"browserMemory": "U sessionStorage bilježimo je li ti se ponuda za prijavu već prikazala, da je ne vidiš više puta u istom posjetu, i serije pitanja ili kartice u tijeku, da ih možeš nastaviti nakon povratka na stranicu. Ako Kormilo otvoriš iz aplikacije s Google Playa, bilježimo i to, da ti ne nudimo instalaciju koju već imaš. To nestaje kad zatvoriš karticu preglednika. Dok si u računu, preglednik pamti i što je već spremljeno na račun, da šalje samo promjene. Pamti i tvoje ime i adresu Google slike, da se tvoj avatar prikaže odmah pri sljedećem otvaranju; to se briše kad se odjaviš ili obrišeš račun. Ako se sesija završi na drugom uređaju, ostaje do sljedećeg posjeta, pa avatar može nakratko prikazati staro ime i sliku.",
 					"notSent": "Taj napredak ne šaljemo nikamo. Obrišeš ga tako da u pregledniku očistiš podatke ove stranice.",
 					"basis": "Preglednik sprema samo ono što aplikacija treba da radi onako kako tražiš i da pamti tvoje postavke, a ništa od toga ne služi praćenju, pa za to ne treba privola (članak 43. stavak 4. Zakona o elektroničkim komunikacijama)."
 				}
@@ -60,7 +60,7 @@
 				"blocks": {
 					"intro": "Da znamo koje lekcije i pitanja pomažu, a gdje ljudi zapnu, na kormilo.eu brojimo posjete i korake u aplikaciji preko PostHoga. To radimo bez kolačića i bez ičega spremljenog u tvom pregledniku, i nikoga ne prepoznajemo, ni dok si u računu. Šaljemo:",
 					"list": {
-						"pages": "koju stranicu otvaraš (adresa bez dijela iza upitnika, osim oznaka kampanje poput utm_source, utm_medium i utm_campaign, koje zadržavamo ako ih poveznica ima), jezik stranice, naziv web mjesta s kojeg dolaziš i koristiš li instaliranu aplikaciju",
+						"pages": "koju stranicu otvaraš (adresa bez dijela iza upitnika, osim oznaka kampanje poput utm_source, utm_medium i utm_campaign, koje zadržavamo ako ih poveznica ima), jezik stranice, naziv web mjesta s kojeg dolaziš i koristiš li instaliranu aplikaciju ili aplikaciju s Google Playa",
 						"device": "vrstu preglednika, operacijskog sustava i uređaja, veličinu zaslona i prozora te koliko je stranica pomaknuta",
 						"clicks": "na što klikneš i gdje na stranici, za karte klikova; klikove i tekst na mjestima gdje piše tvoje ime ili e-mail ne bilježimo",
 						"steps": "korake u učenju: završenu lekciju, rezultat vježbe, početak i rezultat probnog ispita, početak prijave i instalaciju aplikacije, uz oznaku koristiš li račun (da ili ne)",
