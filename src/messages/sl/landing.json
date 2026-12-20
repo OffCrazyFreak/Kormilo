@@ -99,7 +99,7 @@
 	},
 	"pricing": {
 		"title": "Vse je brezplačno.",
-		"description": "Vsa aplikacija deluje brez registracije. S prijavo z Googlom ohraniš napredek in šibke teme na vseh napravah, z enim klikom in brez gesla.",
+		"description": "Vsa aplikacija deluje brez registracije. S prijavo z Googlom ali Applom ohraniš napredek in šibke teme na vseh napravah, z enim klikom in brez gesla.",
 		"noAds": "brez oglasov in brez plačevanja",
 		"footnote": "Znesek za izpit B je z obrazca ministrstva; znesek za izpit A in cena tečaja sta s spletnih strani šol, zato ju potrdi na pristaniški kapitaniji (lučka kapetanija). Zneski se lahko spremenijo, zlasti ko pridejo napovedana nova pravila. Nazadnje preverjeno {date}",
 		"exact": "{amount} EUR",

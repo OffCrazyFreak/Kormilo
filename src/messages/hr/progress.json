@@ -40,7 +40,7 @@
 	},
 	"localOnly": {
 		"title": "Napredak je samo u ovom pregledniku",
-		"description": "Ako očistiš podatke preglednika, nestaje. Prijava Googleom sprema ga na račun i prenosi na drugi uređaj, a što je već riješeno, ostaje. Besplatno je i ostaje."
+		"description": "Ako očistiš podatke preglednika, nestaje. Prijava Googleom ili Appleom sprema ga na račun i prenosi na drugi uređaj, a što je već riješeno, ostaje. Besplatno je i ostaje."
 	},
 	"badgeSection": {
 		"title": "Značke",

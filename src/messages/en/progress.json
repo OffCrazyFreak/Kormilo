@@ -40,7 +40,7 @@
 	},
 	"localOnly": {
 		"title": "Progress is only in this browser",
-		"description": "If you clear your browser data, it disappears. Signing in with Google saves it to your account and carries it to another device, and what you have already solved stays. It is free and stays free."
+		"description": "If you clear your browser data, it disappears. Signing in with Google or Apple saves it to your account and carries it to another device, and what you have already solved stays. It is free and stays free."
 	},
 	"badgeSection": {
 		"title": "Badges",

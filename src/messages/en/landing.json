@@ -99,7 +99,7 @@
 	},
 	"pricing": {
 		"title": "Everything is free.",
-		"description": "The whole app works without sign-up. Signing in with Google keeps your progress and weak topics on all your devices, with one click and no password.",
+		"description": "The whole app works without sign-up. Signing in with Google or Apple keeps your progress and weak topics on all your devices, with one click and no password.",
 		"noAds": "no ads and no payments",
 		"footnote": "The B exam amount is from the Ministry's form; the A exam amount and the course price are from school websites, so confirm them with the harbour master's office. Amounts may change, especially when the announced new rules arrive. Last checked {date}",
 		"exact": "{amount} EUR",

@@ -99,7 +99,7 @@
 	},
 	"pricing": {
 		"title": "Tutto è gratis.",
-		"description": "L'intera app funziona senza registrazione. Accedendo con Google conservi progressi e argomenti deboli su tutti i dispositivi, con un clic e senza password.",
+		"description": "L'intera app funziona senza registrazione. Accedendo con Google o Apple conservi progressi e argomenti deboli su tutti i dispositivi, con un clic e senza password.",
 		"noAds": "senza pubblicità e senza pagamenti",
 		"footnote": "L'importo dell'esame B è quello del modulo del Ministero; l'importo dell'esame A e il prezzo del corso vengono dai siti delle scuole, quindi fattelo confermare dalla capitaneria di porto. Gli importi possono cambiare, soprattutto quando arriveranno le nuove regole annunciate. Ultima verifica: {date}",
 		"exact": "{amount} EUR",

@@ -40,7 +40,7 @@
 				}
 			},
 			"signedIn": {
-				"title": "A Google-lal való bejelentkezéssel",
+				"title": "Bejelentkezéssel",
 				"blocks": {
 					"intro": "A bejelentkezés önkéntes, és csak arra szolgál, hogy megőrizze a haladásodat, és átvigye más eszközökre. Amikor a Google-lal jelentkezel be, az adatbázisunkban elmentjük:",
 					"list": {
@@ -52,7 +52,7 @@
 					},
 					"apple": "Ha az Apple-lel jelentkezel be, elmentjük a neved (az Apple csak az első bejelentkezéskor küldi el), az e-mail-címed, vagy az Apple továbbítási címét, ha az E-mail-cím elrejtése lehetőséget választod, az Apple-fiókod azonosítóját és az Apple által kiadott bejelentkezési tokeneket. Profilkép ilyenkor nincs.",
 					"sync": "Bejelentkezéskor a böngésződben már meglévő haladást átvisszük a fiókodba, és amíg be vagy jelentkezve, minden változás néhány másodperccel később a fiókba is mentődik. Így minden eszközön látod, ahol bejelentkezel.",
-					"cookies": "A munkamenet-süti a bejelentkezés működéséhez kell. 7 napig érvényes, és meghosszabbodik, amíg használod az alkalmazást. Mellette van egy második süti a munkamenet-adatok aláírt másolatával (név, e-mail-cím, a kép címe, IP-cím, böngészőtípus és munkamenet-azonosító), legfeljebb 5 percig érvényes, hogy az oldalnak ne kelljen minden alkalommal az adatbázist kérdeznie. Jelszót nem tárolunk, mert nincs: a bejelentkezés csak a Google-n keresztül működik.",
+					"cookies": "A munkamenet-süti a bejelentkezés működéséhez kell. 7 napig érvényes, és meghosszabbodik, amíg használod az alkalmazást. Mellette van egy második süti a munkamenet-adatok aláírt másolatával (név, e-mail-cím, a kép címe, IP-cím, böngészőtípus és munkamenet-azonosító), legfeljebb 5 percig érvényes, hogy az oldalnak ne kelljen minden alkalommal az adatbázist kérdeznie. Jelszót nem tárolunk, mert nincs: a bejelentkezés csak a Google-n vagy az Apple-en keresztül működik.",
 					"basis": "A jogalap a szolgáltatás, amelyet bejelentkezéskor kérsz (az általános adatvédelmi rendelet, a GDPR 6. cikk (1) bekezdés b) pontja).",
 					"optional": "A bejelentkezés nem kötelező. Fiók nélkül is használhatod az összes leckét, gyakorlókört és a próbavizsgát, csak a fiókba mentés és a haladás más eszközökre vitele nélkül."
 				}
@@ -129,7 +129,7 @@
 				"blocks": {
 					"list": {
 						"browser": "a böngészőben lévő adatok: amíg nem törlöd őket, vagy amíg nem törlöd az oldal adatait a böngészőben",
-						"account": "fiókadatok: amíg megvan a fiókod; a törlés után csak a tanulási adatok (válaszok, leckék, próbavizsgák, megjelölések, jelvények és tanulónapok) maradnak meg, név, e-mail-cím és Google-fiókhoz kötés nélkül. Az adatbázis-mentéseket legfeljebb egy napig őrizzük.",
+						"account": "fiókadatok: amíg megvan a fiókod; a törlés után csak a tanulási adatok (válaszok, leckék, próbavizsgák, megjelölések, jelvények és tanulónapok) maradnak meg, név, e-mail-cím és Google- vagy Apple-fiókhoz kötés nélkül. Az adatbázis-mentéseket legfeljebb egy napig őrizzük.",
 						"session": "munkamenet-süti: 7 nap, meghosszabbodik, amíg használod az alkalmazást; a munkamenet-adatok aláírt másolata: 5 perc",
 						"reminder": "a tanulási emlékeztető beállításai: amíg nem törlöd a fiókodat; az értesítési címek: amíg ki nem kapcsolod az emlékeztetőt, vagy nem törlöd a fiókodat",
 						"analytics": "látogatási adatok: legfeljebb egy év",
@@ -144,21 +144,21 @@
 				"blocks": {
 					"intro": "Miután bejelentkeztél, a fiókodat a <account>Beállítások</account> oldalon a „Fiók törlése” gombbal törölheted. A törlés azonnal:",
 					"list": {
-						"unlinksGoogle": "megszünteti a Google-lal való kapcsolatot: a Google-fiókod azonosítóját és a bejelentkezési tokeneket (hozzáférési, frissítési és azonosító token)",
+						"unlinksGoogle": "megszünteti a Google-lal vagy az Apple-lel való kapcsolatot: a fiókod azonosítóját és a bejelentkezési tokeneket (hozzáférési, frissítési és azonosító token)",
 						"revokesApple": "kéri az Apple-t, hogy vonja vissza a bejelentkezési tokeneket, ha a fiókot Apple-bejelentkezéssel nyitották",
 						"removesSessions": "törli az összes munkamenetet, így minden eszközön kijelentkeztet, és a függőben lévő ellenőrzési kéréseket",
 						"removesProfile": "törli a kategóriát, a vizsga időpontját, a hivatalt, a jogosítványra vonatkozó adatot és a vizsga letételének jelölését",
 						"removesReminder": "törli a tanulási emlékeztetőt és az értesítési címeket",
 						"anonymises": "a nevet, az e-mail-címet és a képet anonim adatokra cseréli; egy adatbázis-mentés legfeljebb még egy napig visszahozhatja őket, utána soha"
 					},
-					"whatStays": "A kérdésekre adott válaszok, a leckék, a próbavizsgák, a megjelölések, a jelvények és a tanulónapok név, e-mail-cím és Google-fiókhoz kötés nélkül maradnak az adatbázisban, statisztikaként arról, mely kérdések nehezek. A haladást ebben a böngészőben csak akkor töröljük, ha ugyanabban a lépésben ezt választod. Ha később újra bejelentkezel ugyanazzal a Google-fiókkal, új fiókot kapsz a régi adatok nélkül; a böngészőben még meglévő haladás ilyenkor átkerül abba.",
+					"whatStays": "A kérdésekre adott válaszok, a leckék, a próbavizsgák, a megjelölések, a jelvények és a tanulónapok név, e-mail-cím és Google- vagy Apple-fiókhoz kötés nélkül maradnak az adatbázisban, statisztikaként arról, mely kérdések nehezek. A haladást ebben a böngészőben csak akkor töröljük, ha ugyanabban a lépésben ezt választod. Ha később újra bejelentkezel ugyanazzal a Google- vagy Apple-fiókkal, új fiókot kapsz a régi adatok nélkül; a böngészőben még meglévő haladás ilyenkor átkerül abba.",
 					"noAccess": "Ha nem tudsz belépni a fiókodba, a törlést a <contact>contact@kormilo.eu</contact> címen kérheted."
 				}
 			},
 			"storage": {
 				"title": "Sütik és böngészőtár",
 				"blocks": {
-					"body": "Csak a bejelentkezéshez szükséges sütiket használjuk, amelyeket fent leírtunk, rövid élettartamú sütiket (legfeljebb 10 percig) a Google-lal való bejelentkezés folyamata alatt, és böngészőtárat a haladásodhoz és a beállításaidhoz. Nincsenek követő vagy hirdetési sütijeink, és a PostHog és a Sentry semmit sem tárol a böngésződben. Ha kikapcsolod a látogatásszámlálást, ezt a választást megjegyezzük a böngésződben."
+					"body": "Csak a bejelentkezéshez szükséges sütiket használjuk, amelyeket fent leírtunk, rövid élettartamú sütiket (legfeljebb 10 percig) a Google-lal vagy az Apple-lel való bejelentkezés folyamata alatt, és böngészőtárat a haladásodhoz és a beállításaidhoz. Nincsenek követő vagy hirdetési sütijeink, és a PostHog és a Sentry semmit sem tárol a böngésződben. Ha kikapcsolod a látogatásszámlálást, ezt a választást megjegyezzük a böngésződben."
 				}
 			},
 			"rights": {

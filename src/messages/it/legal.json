@@ -40,7 +40,7 @@
 				}
 			},
 			"signedIn": {
-				"title": "Con l'accesso Google",
+				"title": "Con l'accesso",
 				"blocks": {
 					"intro": "L'accesso è facoltativo e serve solo a conservare i tuoi progressi e a portarli su altri dispositivi. Quando accedi con Google, salviamo nel nostro database:",
 					"list": {
@@ -52,7 +52,7 @@
 					},
 					"apple": "Se accedi con Apple, salviamo il nome (Apple lo invia solo al primo accesso), l'indirizzo e-mail, oppure l'indirizzo di inoltro di Apple se scegli Nascondi la mia email, l'ID del tuo account Apple e i token di accesso che Apple rilascia. In questo caso non c'è un'immagine del profilo.",
 					"sync": "Quando accedi, i progressi già presenti nel tuo browser passano al tuo account, e mentre l'accesso è attivo ogni modifica viene salvata anche nell'account qualche secondo dopo. Così li vedi su ogni dispositivo su cui accedi.",
-					"cookies": "Il cookie di sessione serve a far funzionare l'accesso. Vale 7 giorni e si prolunga mentre usi l'app. Accanto c'è un secondo cookie con una copia firmata dei dati della sessione (nome, e-mail, indirizzo dell'immagine, indirizzo IP, tipo di browser e ID della sessione), valido al massimo 5 minuti, così il sito non deve interrogare il database ogni volta. Non salviamo nessuna password perché non esiste: l'accesso funziona solo tramite Google.",
+					"cookies": "Il cookie di sessione serve a far funzionare l'accesso. Vale 7 giorni e si prolunga mentre usi l'app. Accanto c'è un secondo cookie con una copia firmata dei dati della sessione (nome, e-mail, indirizzo dell'immagine, indirizzo IP, tipo di browser e ID della sessione), valido al massimo 5 minuti, così il sito non deve interrogare il database ogni volta. Non salviamo nessuna password perché non esiste: l'accesso funziona solo tramite Google o Apple.",
 					"basis": "La base giuridica è il servizio che chiedi quando accedi (articolo 6, paragrafo 1, lettera b) del Regolamento generale sulla protezione dei dati, GDPR).",
 					"optional": "L'accesso non è obbligatorio. Senza account puoi usare ogni lezione, ogni esercizio e la simulazione d'esame, solo senza salvare in un account e senza portare i progressi su altri dispositivi."
 				}
@@ -129,7 +129,7 @@
 				"blocks": {
 					"list": {
 						"browser": "dati nel tuo browser: finché non li elimini o non cancelli i dati di questo sito nel browser",
-						"account": "dati dell'account: finché hai l'account; dopo l'eliminazione restano solo i dati di studio (risposte, lezioni, simulazioni d'esame, contrassegni, badge e giorni di studio) senza nome, e-mail né collegamento a un account Google. I backup del database si conservano fino a un giorno.",
+						"account": "dati dell'account: finché hai l'account; dopo l'eliminazione restano solo i dati di studio (risposte, lezioni, simulazioni d'esame, contrassegni, badge e giorni di studio) senza nome, e-mail né collegamento a un account Google o Apple. I backup del database si conservano fino a un giorno.",
 						"session": "cookie di sessione: 7 giorni, prolungati mentre usi l'app; la copia firmata dei dati della sessione: 5 minuti",
 						"reminder": "impostazioni del promemoria di studio: finché non elimini l'account; indirizzi per le notifiche: finché non disattivi il promemoria o elimini l'account",
 						"analytics": "dati sulle visite: al massimo un anno",
@@ -144,21 +144,21 @@
 				"blocks": {
 					"intro": "Dopo aver effettuato l'accesso, elimini l'account nella pagina <account>Impostazioni</account> con il pulsante \"Elimina account\". L'eliminazione subito:",
 					"list": {
-						"unlinksGoogle": "rimuove il collegamento con Google: l'ID del tuo account Google e i token di accesso (access, refresh e ID token)",
+						"unlinksGoogle": "rimuove il collegamento con Google o Apple: l'ID del tuo account e i token di accesso (access, refresh e ID token)",
 						"revokesApple": "chiede ad Apple di revocare i token di accesso, se l'account è stato aperto con l'accesso Apple",
 						"removesSessions": "elimina tutte le sessioni, quindi ti disconnette su tutti i dispositivi, e le richieste di verifica in sospeso",
 						"removesProfile": "elimina la categoria, la data dell'esame, l'ufficio, l'informazione sulla patente di guida e l'indicazione che hai superato l'esame",
 						"removesReminder": "cancella il promemoria di studio e gli indirizzi per le notifiche",
 						"anonymises": "sostituisce nome, e-mail e immagine con dati anonimi; un backup del database potrebbe recuperarli al massimo per un altro giorno, e poi mai più"
 					},
-					"whatStays": "Le risposte alle domande, le lezioni, le simulazioni d'esame, i contrassegni, i badge e i giorni di studio restano nel database senza nome, e-mail né collegamento a un account Google, come statistica su quali domande sono difficili. Eliminiamo i progressi in questo browser solo se lo scegli nello stesso passaggio. Se in seguito accedi di nuovo con lo stesso account Google, ottieni un account nuovo senza i vecchi dati; i progressi rimasti in questo browser vengono allora trasferiti lì.",
+					"whatStays": "Le risposte alle domande, le lezioni, le simulazioni d'esame, i contrassegni, i badge e i giorni di studio restano nel database senza nome, e-mail né collegamento a un account Google o Apple, come statistica su quali domande sono difficili. Eliminiamo i progressi in questo browser solo se lo scegli nello stesso passaggio. Se in seguito accedi di nuovo con lo stesso account Google o Apple, ottieni un account nuovo senza i vecchi dati; i progressi rimasti in questo browser vengono allora trasferiti lì.",
 					"noAccess": "Se non riesci a entrare nell'account, chiedi l'eliminazione a <contact>contact@kormilo.eu</contact>."
 				}
 			},
 			"storage": {
 				"title": "Cookie e memoria del browser",
 				"blocks": {
-					"body": "Usiamo solo i cookie necessari per l'accesso, descritti sopra, cookie di breve durata (fino a 10 minuti) mentre è in corso un accesso con Google e la memoria del browser per i tuoi progressi e le tue impostazioni. Non abbiamo cookie di tracciamento o pubblicitari, e PostHog e Sentry non salvano nulla nel tuo browser. Se disattivi il conteggio delle visite, ricordiamo questa scelta nel tuo browser."
+					"body": "Usiamo solo i cookie necessari per l'accesso, descritti sopra, cookie di breve durata (fino a 10 minuti) mentre è in corso un accesso con Google o Apple e la memoria del browser per i tuoi progressi e le tue impostazioni. Non abbiamo cookie di tracciamento o pubblicitari, e PostHog e Sentry non salvano nulla nel tuo browser. Se disattivi il conteggio delle visite, ricordiamo questa scelta nel tuo browser."
 				}
 			},
 			"rights": {

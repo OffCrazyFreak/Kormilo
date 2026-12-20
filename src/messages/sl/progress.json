@@ -40,7 +40,7 @@
 	},
 	"localOnly": {
 		"title": "Napredek je samo v tem brskalniku",
-		"description": "Če izbrišeš podatke brskalnika, izgine. Prijava z Googlom ga shrani na račun in prenese na drugo napravo, kar je že rešeno, pa ostane. Brezplačno je in tako ostane."
+		"description": "Če izbrišeš podatke brskalnika, izgine. Prijava z Googlom ali Applom ga shrani na račun in prenese na drugo napravo, kar je že rešeno, pa ostane. Brezplačno je in tako ostane."
 	},
 	"badgeSection": {
 		"title": "Značke",
