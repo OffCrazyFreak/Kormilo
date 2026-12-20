@@ -1,6 +1,7 @@
 import { authClient } from "@/lib/auth/auth-client";
 import endAbandonedSignOut from "@/lib/auth/end-abandoned-sign-out";
 import { safeRedirect } from "@/lib/auth/safe-redirect";
+import { isSigningIn, setSigningIn } from "@/lib/auth/sign-in-state";
 import {
 	abandonSignOut,
 	restoreAbandonedViewerHint,
@@ -25,6 +26,7 @@ function askSessionAgain() {
 }
 
 function failSignIn(signOutAbandoned: boolean) {
+	setSigningIn(false);
 	toastError("signInFailed");
 
 	if (signOutAbandoned) {
@@ -47,23 +49,30 @@ function restoreOnReturnFromCache() {
 	window.addEventListener("pageshow", onPageShow);
 }
 
-/** Starts the Google sign-in flow and comes back to `returnTo`, by default the page the learner is on. */
+/** Starts the Google sign-in flow and comes back to `returnTo`, by default the page the learner is on. A second call while one is running does nothing. */
 export default async function signInWithGoogle(
 	returnTo: string = currentPath(),
 ): Promise<void> {
-	const callbackURL = safeRedirect(returnTo) ?? "/";
-
-	// A quick sign-out gets its answer first; a slow one is cancelled, because its cookie-clearing answer must not land on the new session.
-	await whenSignOutDone(SIGN_OUT_GRACE_MS);
-
-	const signOutAbandoned = abandonSignOut();
-
-	if (signOutAbandoned) {
-		restoreOnReturnFromCache();
-		await endAbandonedSignOut();
+	if (isSigningIn()) {
+		return;
 	}
 
+	setSigningIn(true);
+
+	const callbackURL = safeRedirect(returnTo) ?? "/";
+	let signOutAbandoned = false;
+
 	try {
+		// A quick sign-out gets its answer first; a slow one is cancelled, because its cookie-clearing answer must not land on the new session.
+		await whenSignOutDone(SIGN_OUT_GRACE_MS);
+
+		signOutAbandoned = abandonSignOut();
+
+		if (signOutAbandoned) {
+			restoreOnReturnFromCache();
+			await endAbandonedSignOut();
+		}
+
 		const locale = localeOfPath(window.location.pathname);
 		writeSnapshot("sign-in-language", locale);
 		const { error } = await authClient.signIn.social({
