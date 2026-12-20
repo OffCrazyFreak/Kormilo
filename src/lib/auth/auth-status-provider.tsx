@@ -20,9 +20,14 @@ export default function AuthStatusProvider({
 	const config = useQuery(authConfigQueryOptions());
 	const hint = useViewerHint();
 
-	if (config.data?.googleSignIn) {
+	const { googleSignIn = false, appleSignIn = false } = config.data ?? {};
+
+	if (googleSignIn || appleSignIn) {
 		return (
-			<SessionStatusProvider appleSignIn={config.data.appleSignIn}>
+			<SessionStatusProvider
+				googleSignIn={googleSignIn}
+				appleSignIn={appleSignIn}
+			>
 				{children}
 			</SessionStatusProvider>
 		);
@@ -36,7 +41,12 @@ export default function AuthStatusProvider({
 
 	return (
 		<AuthStatusContext
-			value={{ googleSignIn: false, appleSignIn: false, viewer }}
+			value={{
+				signInAvailable: false,
+				googleSignIn: false,
+				appleSignIn: false,
+				viewer,
+			}}
 		>
 			{children}
 		</AuthStatusContext>

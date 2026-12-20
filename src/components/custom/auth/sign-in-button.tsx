@@ -38,7 +38,7 @@ export default function SignInButton({
 	onClick,
 	...props
 }: ISignInButtonProps) {
-	const { googleSignIn, appleSignIn } = useAuthStatus();
+	const { signInAvailable, appleSignIn } = useAuthStatus();
 	const openChooser = useContext(SignInChooserContext);
 	const t = useTranslations("common");
 	const pending = useSyncExternalStore(
@@ -58,7 +58,7 @@ export default function SignInButton({
 		signInWithProvider("google", returnTo);
 	}
 
-	if (!googleSignIn && !appleSignIn) {
+	if (!signInAvailable) {
 		return null;
 	}
 

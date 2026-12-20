@@ -8,6 +8,7 @@ import { browserBaselineStorage } from "@/features/account/utils/sync-baseline";
 import { authClient } from "@/lib/auth/auth-client";
 import { clearViewerHint } from "@/lib/auth/viewer-hint";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
+import { forgetNativeAppleSignIn } from "@/lib/native/native-apple-sign-in";
 import { clearSessionToken } from "@/lib/native/session-token";
 import { EMPTY_PROGRESS } from "@/lib/progress/progress-schema";
 import useProgress from "@/lib/progress/use-progress";
@@ -57,6 +58,7 @@ export default function useDeleteAccount() {
 
 		if (IS_IOS_APP) {
 			await clearSessionToken().catch(() => undefined);
+			await forgetNativeAppleSignIn();
 		}
 
 		await unsubscribeFromPush().catch(() => undefined);

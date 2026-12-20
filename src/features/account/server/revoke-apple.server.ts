@@ -46,11 +46,11 @@ export async function revokeAppleTokens(tokens: IAppleToken[]): Promise<void> {
 
 		if (!key) return;
 
-		// A website token belongs to the service ID, an iPhone app token to the bundle ID; the account row does not say which, so the other is tried when Apple refuses.
+		// A website token belongs to the service ID, an iPhone app token to the bundle ID; the account row does not say which, so both are asked every time.
 		const clients = [key, { ...key, clientId: IOS_APP_BUNDLE_ID }];
 
 		for (const { token, hint } of tokens) {
-			let status = 0;
+			let revoked = false;
 
 			for (const client of clients) {
 				const response = await fetch(REVOKE_URL, {
@@ -65,13 +65,11 @@ export async function revokeAppleTokens(tokens: IAppleToken[]): Promise<void> {
 					signal: AbortSignal.timeout(5000),
 				});
 
-				status = response.status;
-
-				if (response.ok) break;
+				revoked ||= response.ok;
 			}
 
-			if (status !== 200) {
-				console.error(`Apple token revoke failed with ${status}`);
+			if (!revoked) {
+				console.error("Apple token revoke failed for both client IDs");
 			}
 		}
 	} catch (error) {

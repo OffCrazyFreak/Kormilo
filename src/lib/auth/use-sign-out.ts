@@ -17,6 +17,7 @@ import {
 } from "@/lib/auth/viewer-hint";
 import { forgetPushAddress } from "@/lib/native/forget-push-address.functions";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
+import { forgetNativeAppleSignIn } from "@/lib/native/native-apple-sign-in";
 import {
 	clearSessionToken,
 	readSessionToken,
@@ -82,6 +83,7 @@ async function endAppSession(signal: AbortSignal): Promise<boolean> {
 		// A sign-in that took over meanwhile saved a new token, which must stay.
 		if ((await readSessionToken()) === token) {
 			await clearSessionToken();
+			await forgetNativeAppleSignIn();
 		}
 
 		return true;

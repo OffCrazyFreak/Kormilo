@@ -64,3 +64,15 @@ export async function nativeAppleIdToken(): Promise<INativeAppleSignIn | null> {
 		throw error;
 	}
 }
+
+/** Removes what the plugin keeps on the phone from an Apple sign-in, the ID token and the first-time name, so the next person on the phone finds neither. Best effort. */
+export async function forgetNativeAppleSignIn(): Promise<void> {
+	try {
+		const { SocialLogin } = await import("@capgo/capacitor-social-login");
+
+		await SocialLogin.initialize({ apple: { redirectUrl: "" } });
+		await SocialLogin.logout({ provider: "apple", clearCachedUserInfo: true });
+	} catch {
+		// Nobody signed in with Apple on this phone, so there is nothing to remove.
+	}
+}

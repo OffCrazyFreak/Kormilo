@@ -12,6 +12,22 @@ import { IOS_APP_BUNDLE_ID } from "@/lib/native/ios-app";
 
 const TOKEN_URL = "https://appleid.apple.com/auth/token";
 
+function subjectOf(idToken: string): string | undefined {
+	const payload = idToken.split(".")[1] ?? "";
+
+	try {
+		const { sub } = JSON.parse(
+			Buffer.from(payload, "base64url").toString(),
+		) as {
+			sub?: unknown;
+		};
+
+		return typeof sub === "string" ? sub : undefined;
+	} catch {
+		return undefined;
+	}
+}
+
 /** Trades the iPhone app's one-time Apple code for a refresh token and keeps it on the learner's Apple account, so deleting the account can revoke it as Apple asks. Best effort: a failure only logs. */
 export const saveAppleAppToken = createServerFn({ method: "POST" })
 	.validator(z.object({ code: z.string().min(1).max(512) }))
@@ -23,7 +39,13 @@ export const saveAppleAppToken = createServerFn({ method: "POST" })
 			query: { disableCookieCache: true },
 		});
 
-		if (!key || !session) {
+		if (!key) {
+			return false;
+		}
+
+		if (!session) {
+			console.error("Apple code exchange skipped: no session");
+
 			return false;
 		}
 
@@ -48,11 +70,15 @@ export const saveAppleAppToken = createServerFn({ method: "POST" })
 				return false;
 			}
 
-			const { refresh_token: refreshToken } = (await response.json()) as {
-				refresh_token?: string;
-			};
+			const { refresh_token: refreshToken, id_token: idToken } =
+				(await response.json()) as {
+					refresh_token?: string;
+					id_token?: string;
+				};
+			// Read straight from Apple over TLS, so the signature needs no check; it ties the token to one Apple identity.
+			const appleUserId = idToken ? subjectOf(idToken) : undefined;
 
-			if (!refreshToken) {
+			if (!refreshToken || !appleUserId) {
 				return false;
 			}
 
@@ -63,6 +89,8 @@ export const saveAppleAppToken = createServerFn({ method: "POST" })
 					and(
 						eq(account.userId, session.user.id),
 						eq(account.providerId, "apple"),
+						// Only the Apple account the code belongs to, never another one of this learner's.
+						eq(account.accountId, appleUserId),
 					),
 				);
 

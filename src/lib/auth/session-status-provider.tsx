@@ -13,6 +13,7 @@ const RETRY_DELAYS_MS = [2_000, 6_000, 15_000];
 
 interface ISessionStatusProviderProps {
 	children: ReactNode;
+	googleSignIn: boolean;
 	appleSignIn: boolean;
 }
 
@@ -78,6 +79,7 @@ function useViewerState(): ViewerState {
 /** Provides the viewer from the better-auth session; mounted only while sign-in is on, because the session hook calls /api/auth. */
 export default function SessionStatusProvider({
 	children,
+	googleSignIn,
 	appleSignIn,
 }: ISessionStatusProviderProps) {
 	const viewer = useViewerState();
@@ -91,7 +93,8 @@ export default function SessionStatusProvider({
 	return (
 		<AuthStatusContext
 			value={{
-				googleSignIn: true,
+				signInAvailable: true,
+				googleSignIn,
 				appleSignIn,
 				viewer: signingOut ? { status: "anonymous" } : viewer,
 			}}

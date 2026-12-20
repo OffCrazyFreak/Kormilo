@@ -14,7 +14,7 @@ import useAuthStatus from "@/lib/auth/use-auth-status";
 export default function SidebarSignedOutAccount() {
 	const t = useTranslations("settings");
 	const tCommon = useTranslations("common");
-	const { googleSignIn } = useAuthStatus();
+	const { signInAvailable } = useAuthStatus();
 
 	return (
 		<div className="flex items-center gap-2 group-data-[collapsible=icon]:flex-col">
@@ -25,7 +25,7 @@ export default function SidebarSignedOutAccount() {
 
 			<PreferenceLink />
 
-			{!googleSignIn && (
+			{!signInAvailable && (
 				<IconLink to="/postavke" icon={Settings} label={t("title")} />
 			)}
 
