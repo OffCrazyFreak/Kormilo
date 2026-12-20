@@ -8,6 +8,7 @@
 		"summary": {
 			"local": "Senza account i tuoi progressi restano nel tuo browser e non li inviamo da nessuna parte.",
 			"google": "Con l'accesso Google salviamo il tuo nome, l'e-mail, l'immagine del profilo e i progressi, così li vedi su ogni dispositivo. Puoi eliminare l'account quando vuoi.",
+			"apple": "Con l'accesso Apple salviamo il tuo nome, l'e-mail o l'indirizzo di inoltro di Apple e i progressi. In questo caso non c'è un'immagine del profilo.",
 			"analytics": "Contiamo le visite con PostHog, senza cookie e senza riconoscere nessuno, e puoi disattivare il conteggio.",
 			"errors": "Quando qualcosa si rompe, Sentry riceve una descrizione tecnica dell'errore, senza il tuo nome, la tua e-mail e i dati dell'account, e non conserviamo il tuo indirizzo IP.",
 			"noTracking": "Non abbiamo pubblicità, non vendiamo dati e non usiamo cookie di tracciamento."
@@ -49,6 +50,7 @@
 						"session": "i dati della sessione: il cookie di sessione, l'indirizzo IP e il tipo di browser da cui accedi",
 						"reminder": "se attivi il promemoria giornaliero: l'ora scelta, il fuso orario e la lingua, più l'indirizzo e le chiavi del servizio push del tuo browser, così possiamo mandarti la notifica (cancelliamo gli indirizzi quando disattivi il promemoria o elimini l'account)"
 					},
+					"apple": "Se accedi con Apple, salviamo il nome (Apple lo invia solo al primo accesso), l'indirizzo e-mail, oppure l'indirizzo di inoltro di Apple se scegli Nascondi la mia email, l'ID del tuo account Apple e i token di accesso che Apple rilascia. In questo caso non c'è un'immagine del profilo.",
 					"sync": "Quando accedi, i progressi già presenti nel tuo browser passano al tuo account, e mentre l'accesso è attivo ogni modifica viene salvata anche nell'account qualche secondo dopo. Così li vedi su ogni dispositivo su cui accedi.",
 					"cookies": "Il cookie di sessione serve a far funzionare l'accesso. Vale 7 giorni e si prolunga mentre usi l'app. Accanto c'è un secondo cookie con una copia firmata dei dati della sessione (nome, e-mail, indirizzo dell'immagine, indirizzo IP, tipo di browser e ID della sessione), valido al massimo 5 minuti, così il sito non deve interrogare il database ogni volta. Non salviamo nessuna password perché non esiste: l'accesso funziona solo tramite Google.",
 					"basis": "La base giuridica è il servizio che chiedi quando accedi (articolo 6, paragrafo 1, lettera b) del Regolamento generale sulla protezione dei dati, GDPR).",
@@ -110,6 +112,7 @@
 					"intro": "Lavoriamo con questi fornitori, ciascuno solo per il proprio scopo:",
 					"list": {
 						"google": "Google (USA): accesso; per l'accesso Google è un titolare autonomo, e da lui riceviamo nome, e-mail, immagine e ID dell'account",
+						"apple": "Apple (USA): accesso, solo se scegli Apple; per l'accesso Apple è un titolare autonomo, e da lui riceviamo nome, e-mail o indirizzo di inoltro e ID dell'account",
 						"netlify": "Netlify (USA): hosting dell'app",
 						"turso": "Turso (USA): il database per account e progressi, su un server in Irlanda (UE)",
 						"sentry": "Sentry (USA): segnalazioni di errori, con i dati a Francoforte (UE)",
@@ -142,6 +145,7 @@
 					"intro": "Dopo aver effettuato l'accesso, elimini l'account nella pagina <account>Impostazioni</account> con il pulsante \"Elimina account\". L'eliminazione subito:",
 					"list": {
 						"unlinksGoogle": "rimuove il collegamento con Google: l'ID del tuo account Google e i token di accesso (access, refresh e ID token)",
+						"revokesApple": "chiede ad Apple di revocare i token di accesso, se l'account è stato aperto con l'accesso Apple",
 						"removesSessions": "elimina tutte le sessioni, quindi ti disconnette su tutti i dispositivi, e le richieste di verifica in sospeso",
 						"removesProfile": "elimina la categoria, la data dell'esame, l'ufficio, l'informazione sulla patente di guida e l'indicazione che hai superato l'esame",
 						"removesReminder": "cancella il promemoria di studio e gli indirizzi per le notifiche",
@@ -253,7 +257,7 @@
 					"list": {
 						"decisions": "Le decisioni che prendi in base ai contenuti dell'app, all'esame e in mare, sono una tua responsabilità.",
 						"check": "Prima dell'esame verifica regole, tasse e procedura con la capitaneria di porto o con il Ministero.",
-						"device": "Proteggi il tuo dispositivo e il tuo account Google: chi può accedervi può accedere anche ai tuoi progressi su Kormilo.",
+						"device": "Proteggi il tuo dispositivo e il tuo account Google o Apple: chi può accedervi può accedere anche ai tuoi progressi su Kormilo.",
 						"browser": "I progressi senza account esistono solo nel tuo browser. Se cancelli i dati del browser o cambi dispositivo, vanno persi."
 					}
 				}
@@ -262,7 +266,7 @@
 				"title": "Account",
 				"blocks": {
 					"list": {
-						"optional": "L'account è facoltativo e lo apri con l'accesso Google.",
+						"optional": "L'account è facoltativo e lo apri con l'accesso Google o Apple.",
 						"delete": "Puoi eliminare l'account quando vuoi, nella pagina <account>Impostazioni</account>.",
 						"suspend": "Possiamo bloccare o eliminare un account usato per abusi o attacchi all'app. Quando possibile, prima scriviamo all'indirizzo e-mail dell'account."
 					}

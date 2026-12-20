@@ -8,6 +8,7 @@
 		"summary": {
 			"local": "Brez računa napredek ostane v tvojem brskalniku in ga ne pošiljamo nikamor.",
 			"google": "Pri prijavi z Googlom shranjujemo tvoje ime, e-pošto, profilno sliko in napredek, da jih vidiš na vsaki napravi. Račun lahko izbrišeš, kadar koli želiš.",
+			"apple": "Pri prijavi z Applom shranjujemo tvoje ime, e-pošto ali Applov naslov za posredovanje in napredek. Profilne slike takrat ni.",
 			"analytics": "Obiske štejemo prek PostHoga, brez piškotkov in brez prepoznavanja, štetje pa lahko izklopiš.",
 			"errors": "Ko kaj odpove, Sentry prejme tehnični opis napake, brez tvojega imena, e-pošte in podatkov o računu, tvojega naslova IP pa ne shranjujemo.",
 			"noTracking": "Nimamo oglasov, ne prodajamo podatkov in nimamo piškotkov za sledenje."
@@ -49,6 +50,7 @@
 						"session": "podatke o seji: piškotek seje, naslov IP in vrsto brskalnika, s katerega se prijavljaš",
 						"reminder": "če vklopiš dnevni opomnik: izbran čas, časovni pas in jezik ter naslov in ključe push storitve tvojega brskalnika, da ti lahko pošljemo obvestilo (naslove izbrišemo, ko opomnik izklopiš ali izbrišeš račun)"
 					},
+					"apple": "Če se prijaviš z Applom, shranimo ime (Apple ga pošlje samo ob prvi prijavi), naslov e-pošte ali Applov naslov za posredovanje, če izbereš Skrij moj e-poštni naslov, Applov ID tvojega računa in ključe za prijavo, ki jih izda Apple. Profilne slike takrat ni.",
 					"sync": "Ko se prijaviš, napredek, ki je že v brskalniku, prenesemo na račun, dokler pa si v računu, se vsaka sprememba nekaj sekund pozneje shrani tudi na račun. Tako ga vidiš na vsaki napravi, na kateri se prijaviš.",
 					"cookies": "Piškotek seje je nujen, da prijava deluje. Velja 7 dni in se podaljšuje, dokler aplikacijo uporabljaš. Ob njem je drugi piškotek s podpisano kopijo podatkov seje (ime, e-pošta, naslov slike, naslov IP, vrsta brskalnika in oznaka seje), ki velja največ 5 minut, da stran ne mora vsakič spraševati zbirke podatkov. Gesla ne shranjujemo, ker ga ni: prijava poteka samo prek Googla.",
 					"basis": "Pravna podlaga je storitev, ki jo zahtevaš, ko se prijaviš (člen 6. odstavek 1. točka (b) Splošne uredbe o varstvu podatkov, GDPR).",
@@ -110,6 +112,7 @@
 					"intro": "S temi ponudniki storitev sodelujemo, vsak samo za svoj namen:",
 					"list": {
 						"google": "Google (ZDA): prijava; pri prijavi je Google samostojen upravljavec, od njega pa prejmemo ime, e-pošto, sliko in ID računa",
+						"apple": "Apple (ZDA): prijava, samo če izbereš Apple; pri prijavi je Apple samostojen upravljavec, od njega pa prejmemo ime, e-pošto ali naslov za posredovanje in ID računa",
 						"netlify": "Netlify (ZDA): gostovanje aplikacije",
 						"turso": "Turso (ZDA): zbirka podatkov za račune in napredek, na strežniku na Irskem (EU)",
 						"sentry": "Sentry (ZDA): poročila o napakah, s podatki v Frankfurtu (EU)",
@@ -142,6 +145,7 @@
 					"intro": "Ko se prijaviš, račun izbrišeš na strani <account>Nastavitve</account> z gumbom \"Izbriši račun\". Brisanje takoj:",
 					"list": {
 						"unlinksGoogle": "odstrani povezavo z Googlom: Googlov ID tvojega računa in ključe za prijavo (access, refresh in ID token)",
+						"revokesApple": "sporoči Applu, naj prekliče ključe za prijavo, če je bil račun odprt s prijavo z Applom",
 						"removesSessions": "izbriše vse seje, zato te odjavi na vseh napravah, in zahteve za potrditev, ki še čakajo",
 						"removesProfile": "izbriše kategorijo, datum izpita, urad, podatek o vozniškem dovoljenju in oznako, da je izpit opravljen",
 						"removesReminder": "izbriše opomnik za učenje in naslove za obvestila",
@@ -253,7 +257,7 @@
 					"list": {
 						"decisions": "Odločitve, ki jih sprejmeš na podlagi vsebine aplikacije, na izpitu in na morju, so tvoja odgovornost.",
 						"check": "Pred izpitom preveri pravila, pristojbine in postopek pri pristaniški kapitaniji ali ministrstvu.",
-						"device": "Pazi na svojo napravo in Googlov račun: kdor ima dostop do njiju, ima dostop tudi do tvojega napredka v Kormilu.",
+						"device": "Pazi na svojo napravo in Googlov ali Applov račun: kdor ima dostop do njiju, ima dostop tudi do tvojega napredka v Kormilu.",
 						"browser": "Napredek brez računa obstaja samo v tvojem brskalniku. Če počistiš podatke brskalnika ali zamenjaš napravo, izgine."
 					}
 				}
@@ -262,7 +266,7 @@
 				"title": "Račun",
 				"blocks": {
 					"list": {
-						"optional": "Račun ni obvezen in ga odpreš s prijavo z Googlom.",
+						"optional": "Račun ni obvezen in ga odpreš s prijavo z Googlom ali Applom.",
 						"delete": "Račun lahko izbrišeš, kadar koli želiš, na strani <account>Nastavitve</account>.",
 						"suspend": "Račun lahko zaklenemo ali izbrišemo, če se uporablja za zlorabo ali napade na aplikacijo. Kadar je mogoče, ti pred tem pišemo na e-naslov računa."
 					}

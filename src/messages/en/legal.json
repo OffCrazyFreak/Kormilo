@@ -8,6 +8,7 @@
 		"summary": {
 			"local": "Without an account, your progress stays in your browser and we send it nowhere.",
 			"google": "With Google sign-in we save your name, email, profile picture and progress, so you see them on every device. You can delete your account whenever you want.",
+			"apple": "With Apple sign-in we save your name, your email or Apple's relay address, and your progress. There is no profile picture then.",
 			"analytics": "We count visits with PostHog, without cookies and without recognising anyone, and you can switch counting off.",
 			"errors": "When something breaks, Sentry gets a technical description of the error, without your name, email or account data, and we do not store your IP address.",
 			"noTracking": "We have no ads, we do not sell data and we have no tracking cookies."
@@ -49,6 +50,7 @@
 						"session": "session data: the session cookie, the IP address and the type of browser you sign in from",
 						"reminder": "if you turn on the daily reminder: the chosen time, timezone and language, plus the address and keys of your browser's push service, so we can send you the notification (we delete the addresses when you switch the reminder off or delete your account)"
 					},
+					"apple": "If you sign in with Apple, we save your name (Apple sends it only on the first sign-in), your email address, or Apple's relay address if you choose Hide My Email, your Apple account ID and the sign-in tokens Apple issues. There is no profile picture then.",
 					"sync": "When you sign in, the progress already in your browser is moved to your account, and while you are signed in every change is also saved to the account a few seconds later. That way you see it on every device where you sign in.",
 					"cookies": "The session cookie is needed for sign-in to work. It is valid for 7 days and is extended while you use the app. Next to it is a second cookie with a signed copy of the session data (name, email, picture address, IP address, browser type and session ID), valid for at most 5 minutes, so the site does not have to ask the database every time. We store no password because there is none: sign-in works only through Google.",
 					"basis": "The legal basis is the service you ask for when you sign in (Article 6(1)(b) of the General Data Protection Regulation, GDPR).",
@@ -110,6 +112,7 @@
 					"intro": "We work with these providers, each only for its own purpose:",
 					"list": {
 						"google": "Google (USA): sign-in; for sign-in Google is a separate controller, and we receive the name, email, picture and account ID from it",
+						"apple": "Apple (USA): sign-in, only if you choose Apple; for sign-in Apple is a separate controller, and we receive the name, email or relay address and account ID from it",
 						"netlify": "Netlify (USA): hosting of the app",
 						"turso": "Turso (USA): the database for accounts and progress, on a server in Ireland (EU)",
 						"sentry": "Sentry (USA): error reports, with data in Frankfurt (EU)",
@@ -142,6 +145,7 @@
 					"intro": "Once you have signed in, you delete your account on the <account>Settings</account> page with the \"Delete account\" button. Deleting immediately:",
 					"list": {
 						"unlinksGoogle": "removes the link to Google: your Google account ID and the sign-in tokens (access, refresh and ID token)",
+						"revokesApple": "tells Apple to revoke the sign-in tokens, if the account was opened with Apple sign-in",
 						"removesSessions": "deletes all sessions, so it signs you out on all devices, and any pending verification requests",
 						"removesProfile": "deletes the category, exam date, office, driving licence information and the mark that you passed the exam",
 						"removesReminder": "deletes the study reminder and the notification addresses",
@@ -253,7 +257,7 @@
 					"list": {
 						"decisions": "The decisions you make based on the app's content, at the exam and at sea, are your responsibility.",
 						"check": "Before the exam, check the rules, fees and procedure with the harbour master's office or the Ministry.",
-						"device": "Look after your device and Google account: whoever can access them can also access your progress in Kormilo.",
+						"device": "Look after your device and Google or Apple account: whoever can access them can also access your progress in Kormilo.",
 						"browser": "Progress without an account exists only in your browser. If you clear your browser data or change devices, it is gone."
 					}
 				}
@@ -262,7 +266,7 @@
 				"title": "Account",
 				"blocks": {
 					"list": {
-						"optional": "An account is optional, and you open it with Google sign-in.",
+						"optional": "An account is optional, and you open it with Google or Apple sign-in.",
 						"delete": "You can delete your account whenever you want, on the <account>Settings</account> page.",
 						"suspend": "We may lock or delete an account that is used for abuse or attacks on the app. When possible, we write to the account's email address first."
 					}

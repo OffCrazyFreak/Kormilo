@@ -8,6 +8,7 @@
 		"summary": {
 			"local": "Bez računa napredak ostaje u tvom pregledniku i ne šaljemo ga nikamo.",
 			"google": "S Google prijavom spremamo tvoje ime, e-mail, sliku profila i napredak, da ih vidiš na svakom uređaju. Račun možeš obrisati kad god želiš.",
+			"apple": "S Apple prijavom spremamo tvoje ime, e-mail ili Appleovu adresu za prosljeđivanje i napredak. Slike profila tada nema.",
 			"analytics": "Posjete brojimo preko PostHoga, bez kolačića i bez prepoznavanja, a brojanje možeš isključiti.",
 			"errors": "Kad nešto pukne, Sentry dobije tehnički opis greške, bez tvog imena, e-maila i podataka o računu, a tvoju IP adresu ne spremamo.",
 			"noTracking": "Nemamo oglase, ne prodajemo podatke i nemamo kolačiće za praćenje."
@@ -49,6 +50,7 @@
 						"session": "podatke o sesiji: kolačić sesije, IP adresu i vrstu preglednika s kojeg se prijavljuješ",
 						"reminder": "ako uključiš dnevni podsjetnik: odabrano vrijeme, vremensku zonu i jezik, te adresu i ključeve push usluge tvog preglednika, da ti možemo poslati obavijest (adrese brišemo kad isključiš podsjetnik ili obrišeš račun)"
 					},
+					"apple": "Ako se prijaviš Appleom, spremamo ime (Apple ga šalje samo pri prvoj prijavi), e-mail adresu ili Appleovu adresu za prosljeđivanje ako odabereš Sakrij moj e-mail, Appleov ID tvog računa i ključeve za prijavu koje Apple izdaje. Slike profila tada nema.",
 					"sync": "Kad se prijaviš, napredak koji je već u pregledniku prenosimo na račun, a dok si u računu, svaka promjena se nekoliko sekundi kasnije sprema i na račun. Tako ga vidiš na svakom uređaju na kojem se prijaviš.",
 					"cookies": "Kolačić sesije nužan je da bi prijava radila. Vrijedi 7 dana i produljuje se dok aplikaciju koristiš. Uz njega stoji drugi kolačić s potpisanom kopijom podataka sesije (ime, e-pošta, adresa slike, IP adresa, vrsta preglednika i oznaka sesije) koja vrijedi najviše 5 minuta, da stranica ne mora svaki put pitati bazu. Lozinku ne spremamo jer je nema: prijava ide samo preko Googlea.",
 					"basis": "Pravna osnova je usluga koju tražiš kad se prijaviš (članak 6. stavak 1. točka (b) Opće uredbe o zaštiti podataka, GDPR).",
@@ -110,6 +112,7 @@
 					"intro": "S ovim pružateljima usluga radimo, svaki samo za svoju svrhu:",
 					"list": {
 						"google": "Google (SAD): prijava; za prijavu je Google zaseban voditelj obrade, a od njega dobivamo ime, e-mail, sliku i ID računa",
+						"apple": "Apple (SAD): prijava, samo ako odabereš Apple; za prijavu je Apple zaseban voditelj obrade, a od njega dobivamo ime, e-mail ili adresu za prosljeđivanje i ID računa",
 						"netlify": "Netlify (SAD): hosting aplikacije",
 						"turso": "Turso (SAD): baza podataka za račune i napredak, na poslužitelju u Irskoj (EU)",
 						"sentry": "Sentry (SAD): prijave grešaka, s podacima u Frankfurtu (EU)",
@@ -142,6 +145,7 @@
 					"intro": "Kad se prijaviš, račun brišeš na stranici <account>Postavke</account> gumbom \"Obriši račun\". Brisanje odmah:",
 					"list": {
 						"unlinksGoogle": "uklanja vezu s Googleom: Googleov ID tvog računa i ključeve za prijavu (access, refresh i ID token)",
+						"revokesApple": "javlja Appleu da poništi ključeve za prijavu, ako je račun otvoren Apple prijavom",
 						"removesSessions": "briše sve sesije, pa te odjavljuje na svim uređajima, i zahtjeve za potvrdu koji još čekaju",
 						"removesProfile": "briše kategoriju, datum ispita, ured, podatak o vozačkoj dozvoli i oznaku da je ispit položen",
 						"removesReminder": "briše podsjetnik za učenje i adrese za obavijesti",
@@ -253,7 +257,7 @@
 					"list": {
 						"decisions": "Odluke koje donosiš na temelju sadržaja aplikacije, na ispitu i na moru, tvoja su odgovornost.",
 						"check": "Prije ispita provjeri pravila, naknade i postupak kod lučke kapetanije ili Ministarstva.",
-						"device": "Pazi na svoj uređaj i Google račun: tko ima pristup njima, ima pristup i tvom napretku u Kormilu.",
+						"device": "Pazi na svoj uređaj i Google ili Apple račun: tko ima pristup njima, ima pristup i tvom napretku u Kormilu.",
 						"browser": "Napredak bez računa postoji samo u tvom pregledniku. Ako očistiš podatke preglednika ili promijeniš uređaj, nestaje."
 					}
 				}
@@ -262,7 +266,7 @@
 				"title": "Račun",
 				"blocks": {
 					"list": {
-						"optional": "Račun nije obvezan i otvaraš ga Google prijavom.",
+						"optional": "Račun nije obvezan i otvaraš ga Google ili Apple prijavom.",
 						"delete": "Račun možeš obrisati kad god želiš, na stranici <account>Postavke</account>.",
 						"suspend": "Račun možemo zaključati ili obrisati ako se koristi za zlouporabu ili napade na aplikaciju. Kad je moguće, prije toga ti pišemo na e-adresu računa."
 					}
