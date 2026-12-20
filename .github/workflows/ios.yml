@@ -47,7 +47,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build:ios
+      # The simulator mode keeps these test runs out of the site's visit counts.
+      - run: KORMILO_TARGET=ios pnpm exec vite build --mode simulator && pnpm exec cap sync ios
       - name: Build for the simulator
         shell: bash
         run: |

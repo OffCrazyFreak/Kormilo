@@ -16,7 +16,7 @@ The work is tracked in issue #291. Everything waits for the Apple Developer acco
 | Languages | `CFBundleLocalizations` lists the six site languages |
 | Sign-in | Google's iOS SDK, session as a bearer token (see below) |
 | Native features | haptics, the share sheet (copying the link when it fails) and the status bar through `@capacitor/haptics`, `@capacitor/share` and `@capacitor/status-bar` |
-| CI | `.github/workflows/ios.yml` builds for the simulator and saves a screenshot of the first screen |
+| CI | `.github/workflows/ios.yml` builds for the simulator (Vite `--mode simulator`, so its runs never reach the visit counts) and saves a screenshot of the first screen |
 
 ## Why the screens ship inside the app
 

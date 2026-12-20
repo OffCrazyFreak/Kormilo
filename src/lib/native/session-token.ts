@@ -1,4 +1,4 @@
-// The iPhone app's web view keeps no cookies for kormilo.eu, so the session token from better-auth's bearer plugin is kept in the app's own storage (iOS UserDefaults, private to the app).
+// The iPhone app's web view keeps no cookies for kormilo.eu, so the session token from better-auth's bearer plugin is kept in the app's own storage (iOS UserDefaults: other apps cannot read it, but it is plain text and goes into device backups).
 const TOKEN_KEY = "kormilo.session-token";
 
 let cached: string | null | undefined;
