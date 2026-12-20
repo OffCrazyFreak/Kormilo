@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { getReminderSettings } from "@/features/account/server/reminders/reminder.functions";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { localPushEndpoint } from "@/lib/pwa/push-support";
 import {
 	REMINDER_SETTINGS_KEY,
@@ -15,7 +16,10 @@ export const PREFETCH_FRESH_MS = 30_000;
 export function reminderSettingsQueryOptions() {
 	return queryOptions({
 		queryKey: REMINDER_SETTINGS_KEY,
-		queryFn: () => getReminderSettings(),
+		queryFn: () =>
+			getReminderSettings({
+				data: { client: IS_IOS_APP ? "ios-app" : "web" },
+			}),
 		gcTime: KEEP_AFTER_UNMOUNT_MS,
 	});
 }

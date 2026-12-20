@@ -6,6 +6,7 @@ import { dueReminder } from "@/features/account/server/reminders/due-reminders";
 import {
 	DEFAULT_REMINDER_TIME,
 	DEFAULT_TIME_ZONE,
+	type DeviceSubscription,
 	type SaveReminderInput,
 } from "@/features/account/utils/reminder-schema";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/locales";
@@ -110,12 +111,18 @@ function reminderStatement(
 		});
 }
 
+// The table needs keys, and an Apple push token has none: its rows hold empty ones, never read.
+function subscriptionKeys(subscription: DeviceSubscription) {
+	return "keys" in subscription ? subscription.keys : { p256dh: "", auth: "" };
+}
+
 function subscriptionStatements(
 	db: AppDatabase,
 	userId: string,
 	subscription: NonNullable<SaveReminderInput["subscription"]>,
 ) {
-	const { endpoint, keys } = subscription;
+	const { endpoint } = subscription;
+	const keys = subscriptionKeys(subscription);
 
 	return [
 		db
@@ -201,7 +208,7 @@ export async function renewSubscription(
 		.update(pushSubscription)
 		.set({
 			endpoint: subscription.endpoint,
-			...subscription.keys,
+			...subscriptionKeys(subscription),
 			createdAt: new Date(),
 		})
 		.where(

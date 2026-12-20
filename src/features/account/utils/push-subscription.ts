@@ -1,16 +1,23 @@
-import type { z } from "zod";
-import { pushSubscriptionSchema } from "@/features/account/utils/reminder-schema";
+import {
+	type DeviceSubscription,
+	pushSubscriptionSchema,
+} from "@/features/account/utils/reminder-schema";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
+import { subscribeNative } from "@/lib/native/native-push";
 import { isPushSupported } from "@/lib/pwa/push-support";
 
-type PushSubscriptionInput = z.infer<typeof pushSubscriptionSchema>;
-
 type SubscribeResult =
-	| { status: "subscribed"; subscription: PushSubscriptionInput }
+	| { status: "subscribed"; subscription: DeviceSubscription }
 	| { status: "denied" }
 	| { status: "failed" };
 
+// The app's permission lives in iOS and is read asynchronously; a refusal there answers the tap with the denied toast instead.
 export function isNotificationBlocked(): boolean {
-	return "Notification" in window && Notification.permission === "denied";
+	return (
+		!IS_IOS_APP &&
+		"Notification" in window &&
+		Notification.permission === "denied"
+	);
 }
 
 // The browser wants the public key as bytes, and the server hands it over as base64url text.
@@ -76,11 +83,19 @@ async function permissionGranted(): Promise<boolean> {
 	return permission === "granted";
 }
 
+async function subscribeInApp(): Promise<SubscribeResult> {
+	const result = await subscribeNative();
+
+	return result.status === "subscribed"
+		? { status: "subscribed", subscription: { endpoint: result.endpoint } }
+		: result;
+}
+
 /** Asks for permission directly from a tap, before waiting for worker activation. */
-export async function subscribeToPush(
-	publicKey: string,
+async function subscribeInBrowser(
+	publicKey: string | null,
 ): Promise<SubscribeResult> {
-	if (!isPushSupported()) return { status: "failed" };
+	if (!isPushSupported() || !publicKey) return { status: "failed" };
 	try {
 		if (!(await permissionGranted())) return { status: "denied" };
 		const registration = await activeRegistration();
@@ -93,4 +108,11 @@ export async function subscribeToPush(
 		return { status: "failed" };
 	}
 	return { status: "failed" };
+}
+
+/** The iPhone app asks iOS and needs no key; a browser subscribes with the site's web push key. */
+export function subscribeToPush(
+	publicKey: string | null,
+): Promise<SubscribeResult> {
+	return IS_IOS_APP ? subscribeInApp() : subscribeInBrowser(publicKey);
 }
