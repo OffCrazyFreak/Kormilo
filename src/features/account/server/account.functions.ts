@@ -5,6 +5,7 @@ import { getDb } from "@/db";
 import { deleteAccountData } from "@/features/account/server/delete-account.server";
 import { lookupRequestSession } from "@/features/account/server/request-session.server";
 import { requireUser } from "@/features/account/server/require-user";
+import revokeAppleTokens from "@/features/account/server/revoke-apple.server";
 import { trackServerEvent } from "@/lib/analytics/server-events.server";
 import { getAuth } from "@/lib/auth/auth";
 
@@ -15,6 +16,9 @@ export const deleteAccount = createServerFn({ method: "POST" })
 	.validator(deleteAccountSchema)
 	.handler(async () => {
 		const user = await requireUser(lookupRequestSession);
+
+		// The tokens live in the account rows, so Apple hears about it before the batch deletes them.
+		await revokeAppleTokens(getDb(), user.id);
 
 		// Data goes first: if the batch fails the session still works and the learner can retry; the batch also removes every session.
 		try {

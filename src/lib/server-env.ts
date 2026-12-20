@@ -13,6 +13,11 @@ const serverEnvSchema = z.object({
 	BETTER_AUTH_SECRET: optionalString,
 	GOOGLE_CLIENT_ID: optionalString,
 	GOOGLE_CLIENT_SECRET: optionalString,
+	// Sign in with Apple stays off until all four exist (docs/ACCOUNTS.md).
+	APPLE_CLIENT_ID: optionalString,
+	APPLE_TEAM_ID: optionalString,
+	APPLE_KEY_ID: optionalString,
+	APPLE_PRIVATE_KEY: optionalString,
 });
 
 // Without a base URL better-auth trusts the request host, so the Google redirect and trusted origins would follow it.

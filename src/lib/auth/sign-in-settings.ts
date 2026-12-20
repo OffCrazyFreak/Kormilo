@@ -1,4 +1,5 @@
 import { findMissingDbEnv } from "@/db/config";
+import { appleKeyOf } from "@/lib/auth/apple-key";
 import { isProductionRuntime } from "@/lib/is-production-runtime";
 import {
 	findMissingServerEnv,
@@ -53,4 +54,11 @@ export function isGoogleSignInAvailable(
 		settings.available &&
 		Boolean(settings.env.GOOGLE_CLIENT_ID && settings.env.GOOGLE_CLIENT_SECRET)
 	);
+}
+
+/** False until all four Apple settings exist; Google stays the only option then. */
+export function isAppleSignInAvailable(
+	settings: SignInSettings = getSignInSettings(),
+): boolean {
+	return settings.available && appleKeyOf(settings.env) !== null;
 }
