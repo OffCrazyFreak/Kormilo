@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getDb } from "@/db";
+import { getApnsConfig } from "@/features/account/server/reminders/apns-config.server";
 import { isReminderRunAuthorized } from "@/features/account/server/reminders/cron-token.server";
-import { createPushSender } from "@/features/account/server/reminders/push-sender.server";
+import { createReminderSender } from "@/features/account/server/reminders/reminder-sender.server";
 import { sendDueReminders } from "@/features/account/server/reminders/send-due-reminders.server";
 import { getVapidConfig } from "@/features/account/server/reminders/vapid.server";
 
@@ -14,20 +15,20 @@ export const Route = createFileRoute("/api/reminders/run")({
 					return new Response(null, { status: 401 });
 				}
 
-				const vapid = getVapidConfig();
+				const sender = createReminderSender(getVapidConfig(), getApnsConfig());
 
-				if (!vapid) {
+				if (!sender) {
 					return new Response(null, { status: 503 });
 				}
 
 				try {
-					return Response.json(
-						await sendDueReminders(getDb(), createPushSender(vapid)),
-					);
+					return Response.json(await sendDueReminders(getDb(), sender.send));
 				} catch {
 					console.error("sendDueReminders failed");
 
 					return new Response(null, { status: 500 });
+				} finally {
+					sender.close();
 				}
 			},
 		},
