@@ -179,7 +179,8 @@ async function detectPlayApp(
 	try {
 		const apps = await lookup.call(window.navigator);
 
-		if (apps.some((app) => app.platform === "play")) {
+		// An answer after the fallback is dropped, so an install sheet already open is never pulled away.
+		if (!state.ready && apps.some((app) => app.platform === "play")) {
 			setState({ isInstalled: true });
 		}
 	} catch {
