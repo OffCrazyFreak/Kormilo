@@ -52,13 +52,13 @@ async function reconcileAddress() {
 	if (!current || (await addressFingerprint(current.endpoint)) === previous)
 		return false;
 	if (previousFingerprint() !== previous) return false;
+	// Saved before the server holds it, so Odjava always removes the address the server may have; a dead old token there is reported gone by Apple.
+	if (IS_IOS_APP) await saveNativeEndpoint(current.endpoint);
 	const renewed = await renewBrowserSubscription({
 		data: { previous, subscription: current },
 	});
-	if (renewed && previousFingerprint() === previous) {
-		if (IS_IOS_APP) await saveNativeEndpoint(current.endpoint);
+	if (renewed && previousFingerprint() === previous)
 		await rememberAddress(current.endpoint);
-	}
 	return renewed;
 }
 
