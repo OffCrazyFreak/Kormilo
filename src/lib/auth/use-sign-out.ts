@@ -33,9 +33,8 @@ const SIGN_OUT_TIMEOUT_MS = 10_000;
 /** One request deletes this browser's push row and ends the session, in that order; keepalive lets it finish when the tab closes meanwhile. */
 // The iPhone app has no session cookie and no web push row, so it ends the session the token names and forgets the token.
 async function endAppSession(signal: AbortSignal): Promise<boolean> {
-	const token = await readSessionToken();
-
 	try {
+		const token = await readSessionToken();
 		const { error } = await authClient.signOut({ fetchOptions: { signal } });
 
 		if (error) {

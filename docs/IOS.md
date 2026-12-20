@@ -40,10 +40,10 @@ Google refuses its web sign-in inside an app's web view ([Google policy](https:/
 1. The root asks `getAuthConfig` without waiting for it, so the app starts offline too. The server returns the iPhone app's Google client IDs only when `GOOGLE_IOS_CLIENT_ID` is set; without them the app shows no Prijava.
 2. Prijava opens Google's own iOS sheet through `@capgo/capacitor-social-login` (`src/lib/native/native-google-sign-in.ts`) with a fresh nonce, so the sheet shows every time (no silent return of the last account after Odjava) and the token is bound to that sign-in. A closed sheet is no error.
 3. The ID token goes to better-auth's `signIn.social({ provider: "google", idToken })`. The Google provider accepts the web and the iOS client as audiences (`src/lib/auth/auth.ts`).
-4. better-auth's `bearer` plugin (with `requireSignature`, so only the signed token counts) answers with the session token in `set-auth-token`, which the server strips from every answer not meant for the app, so no page script can read it; the app keeps it with `@capacitor/preferences` (`src/lib/native/session-token.ts`) and sends `Authorization: Bearer` with every better-auth call (`authClient`) and server function call (`src/start.ts`). Then the app loads again, as the website does after Google's redirect.
+4. better-auth's `bearer` plugin (with `requireSignature`, so only the signed token counts) answers with the session token in `set-auth-token`, which the server strips from every answer not meant for the app, so no script on the website can read it (inside the app, its own page code holds the token); the app keeps it with `@capacitor/preferences` (`src/lib/native/session-token.ts`) and sends `Authorization: Bearer` with every better-auth call (`authClient`) and server function call (`src/start.ts`). Then the app loads again, as the website does after Google's redirect.
 5. Odjava ends that session with `authClient.signOut()` (with the same timeout and cancel as the website) and forgets the token unless a newer sign-in replaced it; account deletion forgets it too. The app's better-auth calls send no cookies (`credentials: "omit"`).
 
-The token sits in iOS UserDefaults, which device backups include, so a restored backup carries the session to the new phone; the Keychain would not.
+The token sits in iOS UserDefaults as plain text, which device backups include, so a restored backup carries the session to the new phone. A Keychain item with a `ThisDeviceOnly` setting would stay on the phone; the default Keychain setting migrates through an encrypted backup too.
 
 `capacitor.config.ts` turns off the plugin's Facebook and Twitter providers, so the Facebook SDK never ships (App Review flags it as tracking). Sign in with Apple joins once #276 is merged.
 
@@ -66,7 +66,7 @@ pnpm build:ios            # KORMILO_TARGET=ios vite build && cap sync ios
 pnpm build:ios:simulator  # the same in Vite's simulator mode: use it for test runs, they never count as visits
 ```
 
-To try the app files in a desktop browser, serve `dist/client` with every unknown path answered by `index.html` (what Capacitor does). Server calls then go to kormilo.eu.
+To try the app files in a desktop browser, serve `dist/client` with every unknown path answered by `index.html` (what Capacitor does). The screens work, but server calls to kormilo.eu fail: the server answers only the Origin `capacitor://localhost`, and a desktop page has an `http://localhost` one. Test sign-in, sync and reminders in the simulator.
 
 The icon (`AppIcon-512@2x.png`, 1024 pixels, opaque) and the launch image (`splash-2732x2732*.png`) come from `scripts/generate-pwa-assets.mjs` with the rest of the icons ([PWA.md](./PWA.md)).
 
