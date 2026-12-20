@@ -1,4 +1,5 @@
 import { authClient } from "@/lib/auth/auth-client";
+import { getAppAuthConfig } from "@/lib/auth/auth-config.functions";
 import endAbandonedSignOut from "@/lib/auth/end-abandoned-sign-out";
 import { safeRedirect } from "@/lib/auth/safe-redirect";
 import { isSigningIn, setSigningIn } from "@/lib/auth/sign-in-state";
@@ -9,6 +10,8 @@ import {
 } from "@/lib/auth/sign-out-state";
 import toastError from "@/lib/errors/toast-error";
 import { localeOfPath } from "@/lib/i18n/locales";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
+import { nativeGoogleIdToken } from "@/lib/native/native-google-sign-in";
 import { writeSnapshot } from "@/lib/session/session-snapshot";
 
 function currentPath(): string {
@@ -23,6 +26,17 @@ const SIGN_OUT_GRACE_MS = 1500;
 function askSessionAgain() {
 	// An abandoned sign-out left the session unknown, so the app asks for it again.
 	authClient.$store.notify("$sessionSignal");
+}
+
+// A closed Google sheet is no error, but a sign-out it abandoned still has to be put back.
+function cancelSignIn(signOutAbandoned: boolean) {
+	setSigningIn(false);
+
+	if (signOutAbandoned) {
+		restoreAbandonedViewerHint();
+	}
+
+	askSessionAgain();
 }
 
 function failSignIn(signOutAbandoned: boolean) {
@@ -49,6 +63,34 @@ function restoreOnReturnFromCache() {
 	window.addEventListener("pageshow", onPageShow);
 }
 
+/** The iPhone app signs in with Google's iOS SDK; a fresh load then shows the signed-in app, as the website's return from Google does. False when the learner closed Google's sheet. */
+async function signInInApp(): Promise<boolean> {
+	const { iosGoogle } = await getAppAuthConfig();
+
+	if (!iosGoogle) {
+		throw new Error("Native Google sign-in is not configured");
+	}
+
+	const idToken = await nativeGoogleIdToken(iosGoogle);
+
+	if (!idToken) {
+		return false;
+	}
+
+	const { error } = await authClient.signIn.social({
+		provider: "google",
+		idToken,
+	});
+
+	if (error) {
+		throw new Error("The server refused the Google ID token");
+	}
+
+	window.location.reload();
+
+	return true;
+}
+
 /** Starts the Google sign-in flow and comes back to `returnTo`, by default the page the learner is on. A second call while one is running does nothing. */
 export default async function signInWithGoogle(
 	returnTo: string = currentPath(),
@@ -71,6 +113,14 @@ export default async function signInWithGoogle(
 		if (signOutAbandoned) {
 			restoreOnReturnFromCache();
 			await endAbandonedSignOut();
+		}
+
+		if (IS_IOS_APP) {
+			if (!(await signInInApp())) {
+				cancelSignIn(signOutAbandoned);
+			}
+
+			return;
 		}
 
 		const locale = localeOfPath(window.location.pathname);

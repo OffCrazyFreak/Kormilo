@@ -12,9 +12,11 @@ import {
 	allowIosAppToRead,
 	iosAppPreflight,
 	isIosAppApiRequest,
+	withoutSessionTokenHeader,
 } from "@/lib/http/ios-app-cors";
 import { localeOfPath, stripLocale, withLocale } from "@/lib/i18n/locales";
 import { IOS_APP_ORIGIN, IS_IOS_APP, serverUrl } from "@/lib/native/ios-app";
+import { sessionAuthHeader } from "@/lib/native/session-token";
 import { applySecurityHeaders } from "@/lib/security-headers";
 
 // Netlify applies the netlify.toml headers to static files only; pages, server functions and /api/auth come from this middleware.
@@ -76,7 +78,12 @@ const canonicalSearchMiddleware = createMiddleware().server(
 const iosAppCorsMiddleware = createMiddleware().server(
 	async ({ next, request }) => {
 		if (!isIosAppApiRequest(request)) {
-			return next();
+			const result = await next();
+
+			return {
+				...result,
+				response: withoutSessionTokenHeader(result.response),
+			};
 		}
 
 		if (request.method === "OPTIONS") {
@@ -123,11 +130,24 @@ export const startInstance = createStart(() => ({
 		csrfMiddleware,
 	],
 	functionMiddleware: [sentryGlobalFunctionMiddleware],
-	// The app's files live on the phone, so its server function calls go to the site by full address.
+	// The app's files live on the phone, so its server function calls go to the site by full address, signed with its session token.
 	...(IS_IOS_APP && {
 		serverFns: {
-			fetch: (input: RequestInfo | URL, init?: RequestInit) =>
-				fetch(typeof input === "string" ? serverUrl(input) : input, init),
+			fetch: async (input: RequestInfo | URL, init?: RequestInit) => {
+				const headers = new Headers(
+					init?.headers ??
+						(input instanceof Request ? input.headers : undefined),
+				);
+
+				for (const [name, value] of Object.entries(await sessionAuthHeader())) {
+					headers.set(name, value);
+				}
+
+				return fetch(typeof input === "string" ? serverUrl(input) : input, {
+					...init,
+					headers,
+				});
+			},
 		},
 	}),
 }));

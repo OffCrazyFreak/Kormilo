@@ -7,6 +7,8 @@ import { stopAllProgressSyncs } from "@/features/account/utils/progress-sync";
 import { browserBaselineStorage } from "@/features/account/utils/sync-baseline";
 import { authClient } from "@/lib/auth/auth-client";
 import { clearViewerHint } from "@/lib/auth/viewer-hint";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
+import { clearSessionToken } from "@/lib/native/session-token";
 import { EMPTY_PROGRESS } from "@/lib/progress/progress-schema";
 import useProgress from "@/lib/progress/use-progress";
 import { unsubscribeFromPush } from "@/lib/pwa/push-support";
@@ -52,6 +54,10 @@ export default function useDeleteAccount() {
 
 		// The server already ended every session; this only tells the client, so it may fail without harm.
 		await authClient.signOut().catch(() => undefined);
+
+		if (IS_IOS_APP) {
+			await clearSessionToken().catch(() => undefined);
+		}
 
 		await unsubscribeFromPush().catch(() => undefined);
 
