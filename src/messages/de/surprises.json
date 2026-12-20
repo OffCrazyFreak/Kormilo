@@ -1,0 +1,31 @@
+{
+	"notFound": {
+		"title": "Hier gibt es weder Tonne noch Hafen",
+		"description": "Diese Seite gibt es nicht, oder sie ist umgezogen. Geh zurück zur Startseite und segle weiter."
+	},
+	"fact": {
+		"heading": "Seemännisches am Rande",
+		"f1": "Das rote Seitenlicht ist an Backbord, das grüne an Steuerbord.",
+		"f2": "Ein Knoten ist eine Seemeile pro Stunde, und eine Seemeile hat 1.852 Meter.",
+		"f3": "UKW-Kanal 16 ist für Notrufe und den ersten Anruf an eine andere Station.",
+		"f4": "Der Maestral weht aus Nordwest, von See zum Land, meist an Sommertagen.",
+		"f5": "Die Bora weht in Böen vom Land aufs Meer und ist an der Küste unter den Bergen am gefährlichsten."
+	},
+	"seasonal": {
+		"christmas": "Frohe Weihnachten und ruhige See!",
+		"newYear": "Frohes neues Jahr! Möge es das Jahr deines Scheins werden."
+	},
+	"list": {
+		"title": "Für Neugierige",
+		"description": "Kleinigkeiten, die wir in Kormilo versteckt haben.",
+		"action": "Ansehen",
+		"sheetTitle": "Für Neugierige",
+		"sheetDescription": "Alle Kleinigkeiten an einem Ort.",
+		"items": {
+			"facts": "Ohne Internet und auf einer Seite, die es nicht gibt, wartet etwas Seemännisches auf dich, jedes Mal etwas anderes.",
+			"seasonal": "Zu Weihnachten und Neujahr hat die Startseite einen Festtagsgruß.",
+			"celebration": "Wenn du eine Probeprüfung bestehst oder die echte als bestanden markierst, flattern kleine Flaggen.",
+			"console": "Entwickler finden in der Browserkonsole einen Gruß und einen Link zum Quellcode."
+		}
+	}
+}

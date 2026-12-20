@@ -102,3 +102,12 @@ The [README coffee button](../README.md#support) and [GitHub Sponsor configurati
 Both support prompts open the same [creator page](https://ko-fi.com/jakovjakovac) in a new tab.
 
 The first time a learner turns on "Ispit je položen" in Preference, the switch saves the result and opens a congratulations dialog with an optional link to the shared Ko-fi page. A €3 coffee supports all the creator’s apps. This request is independent of the weekly practice prompt. The browser remembers it in `dismissedNudges`, so switching off and on again does not repeat it. Loading a saved result, syncing it or passing a mock exam never opens the dialog.
+
+## Little surprises
+
+Google Play forbids "hidden, dormant, or undocumented features" ([policy](https://support.google.com/googleplay/android-developer/answer/17006354)), so every small extra is listed in Postavke, Aplikacija, "Za znatiželjne" (`CuriousRow`). Keep that list in step with this section:
+
+- A nautical fact on the 404 page (`NotFoundPage`, a lifebuoy and "Ovdje nema ni bove ni luke") and the offline page (`NauticalFact`, `src/components/custom/surprises/`), one of five, picked after mount so the server and browser agree. The facts are in `surprises.fact` and repeat what the lessons teach.
+- A holiday line under the Početna title on 24 to 26 December and 31 December to 1 January, by the learner's local date (`SeasonalGreeting`).
+- The celebration on a passed exam (see "Celebrations and vibration").
+- A greeting in the browser console with the source code link and the contact address (`greetConsole`, called once in `src/client.tsx`).

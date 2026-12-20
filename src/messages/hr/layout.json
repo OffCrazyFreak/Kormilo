@@ -7,7 +7,6 @@
 		"description": "Pokušaj ponovno, a ako se ponovi, vrati se na početnu.",
 		"retry": "Pokušaj ponovno"
 	},
-	"notFoundTitle": "Stranica nije pronađena",
 	"footer": {
 		"legalNav": "Pravne stranice",
 		"privacy": "Pravila privatnosti",
