@@ -102,3 +102,9 @@ The [README coffee button](../README.md#support) and [GitHub Sponsor configurati
 Both support prompts open the same [creator page](https://ko-fi.com/jakovjakovac) in a new tab.
 
 The first time a learner turns on "Ispit je položen" in Preference, the switch saves the result and opens a congratulations dialog with an optional link to the shared Ko-fi page. A €3 coffee supports all the creator’s apps. This request is independent of the weekly practice prompt. The browser remembers it in `dismissedNudges`, so switching off and on again does not repeat it. Loading a saved result, syncing it or passing a mock exam never opens the dialog.
+
+## Celebrations and vibration
+
+Two real milestones celebrate, each with `CelebrationBurst` (`src/components/custom/celebration/`): a mock exam passed within the last 90 seconds (the verdict card, never a result opened later from the history) and the real exam marked as passed (the support dialog's picture). It is 22 small flags in the brand colours, CSS only (`celebration-burst` in `src/styles.css`), played once, `aria-hidden`, and hidden for anyone whose system asks for less motion. Badges keep their toast and get no burst, so the burst stays rare.
+
+Checking an answer in practice (when feedback is immediate) and in a lesson question vibrates once for right and twice for wrong (`answerHaptic`, `src/lib/haptics.ts`). Only devices with `navigator.vibrate` feel it (Android browsers and the Play app; iPhones and desktops have none), and Postavke, Izgled shows a "Vibracija" switch only there. The choice is stored per device under `kormilo:haptics`.

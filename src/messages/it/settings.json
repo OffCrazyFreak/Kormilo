@@ -23,7 +23,11 @@
 	"appearance": {
 		"title": "Aspetto",
 		"hint": "Solo questo dispositivo",
-		"theme": "Tema"
+		"theme": "Tema",
+		"haptics": {
+			"title": "Vibrazione",
+			"description": "Una breve vibrazione quando controlli una risposta: una per giusta, due per sbagliata."
+		}
 	},
 	"notifications": {
 		"title": "Notifiche",

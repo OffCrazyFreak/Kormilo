@@ -11,6 +11,7 @@ import SessionActionBar from "@/features/practice/components/session/session-act
 import SessionEnd from "@/features/practice/components/session/session-end";
 import SessionTopBar from "@/features/practice/components/session/session-top-bar";
 import { DOUBLE_TAP_GUARD_MS } from "@/features/practice/constants/double-tap";
+import { answerHaptic } from "@/lib/haptics";
 import {
 	type ISessionAnswer,
 	practiceSessionReducer,
@@ -114,6 +115,11 @@ export default function PracticeSet({
 		const correct = isCorrectSelection(question, state.selected);
 
 		dispatch({ type: "check", correct });
+
+		// The answer is felt only when it is shown; a deferred set keeps it for the end.
+		if (!deferFeedback) {
+			answerHaptic(correct);
+		}
 
 		update((current) =>
 			recordAnswer(current, {

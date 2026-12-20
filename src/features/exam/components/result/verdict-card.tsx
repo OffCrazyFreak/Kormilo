@@ -1,5 +1,7 @@
 import { CircleCheck, CircleX, TimerOff } from "lucide-react";
+import { useState } from "react";
 import { useFormatter, useTranslations } from "use-intl";
+import CelebrationBurst from "@/components/custom/celebration/celebration-burst";
 import { durationMinutes } from "@/features/exam/utils/exam-dates";
 import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
@@ -14,6 +16,8 @@ interface IVerdictCardProps {
 	total: number;
 }
 
+const JUST_FINISHED_MS = 90_000;
+
 /** Laid out like the commission's record: the official grading writes POLOŽIO or NIJE POLOŽIO, so the verdict is a stamp. */
 export default function VerdictCard({ session, total }: IVerdictCardProps) {
 	const course = useCourse();
@@ -24,6 +28,10 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 	const passed = session.passed === true;
 	const finishedAt = session.finishedAt ?? session.startedAt;
 	const Icon = passed ? CircleCheck : CircleX;
+	// Celebrates only the moment of handing in, never a revisit from the history.
+	const [justPassed] = useState(
+		() => passed && Date.now() - finishedAt < JUST_FINISHED_MS,
+	);
 	const minutes = durationMinutes(session.startedAt, finishedAt);
 	// An untimed exam left open for days would read as thousands of minutes; no timer allows longer than the extended one.
 	const showDuration =
@@ -38,6 +46,8 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 			aria-labelledby="verdict-title"
 			className="relative overflow-hidden rounded-[1rem] bg-brand p-4 text-[#eaf3ff] dark:ring-1 dark:ring-white/15"
 		>
+			{justPassed && <CelebrationBurst className="top-[-20%]" />}
+
 			<p className="font-mono text-[0.72rem] tracking-[0.2em] text-[#8fd3f7]">
 				{t("eyebrow", { level: session.level })}
 			</p>

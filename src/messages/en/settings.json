@@ -23,7 +23,11 @@
 	"appearance": {
 		"title": "Appearance",
 		"hint": "This device only",
-		"theme": "Theme"
+		"theme": "Theme",
+		"haptics": {
+			"title": "Vibration",
+			"description": "A short buzz when you check an answer: once for right, twice for wrong."
+		}
 	},
 	"notifications": {
 		"title": "Notifications",
