@@ -1,4 +1,4 @@
-import BrandMark from "@/components/custom/layout/brand-mark";
+import BrandMark from "@/components/custom/layout/brand/brand-mark";
 
 interface IWordmarkProps {
 	className?: string;

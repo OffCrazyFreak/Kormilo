@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { BookOpen, ClipboardCheck, PencilLine } from "lucide-react";
 import { useTranslations } from "use-intl";
-import { studyLinks } from "@/components/custom/layout/header";
+import { studyLinks } from "@/components/custom/layout/header/header";
 import { HERO_WORDMARK } from "../../constants/hero-wordmark";
 import LandingCtas from "../landing-ctas";
 

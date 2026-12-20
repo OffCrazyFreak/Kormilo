@@ -1,6 +1,6 @@
 import { ChevronsUpDown, Languages } from "lucide-react";
 import { useTranslations } from "use-intl";
-import LanguageMenuContent from "@/components/custom/layout/language-menu-content";
+import LanguageMenuContent from "@/components/custom/layout/language/language-menu-content";
 import {
 	DropdownMenu,
 	DropdownMenuTrigger,

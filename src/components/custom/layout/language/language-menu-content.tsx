@@ -1,4 +1,4 @@
-import LanguageMenuItems from "@/components/custom/layout/language-menu-items";
+import LanguageMenuItems from "@/components/custom/layout/language/language-menu-items";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
 import { DropdownMenuContent } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";

@@ -3,7 +3,7 @@ import { useTranslations } from "use-intl";
 import AccountMenu from "@/components/custom/app-shell/account-menu/account-menu";
 import PreferenceLink from "@/components/custom/app-shell/header/preference-link";
 import SearchButton from "@/components/custom/app-shell/header/search-button";
-import Logo from "@/components/custom/layout/logo";
+import Logo from "@/components/custom/layout/brand/logo";
 import useAuthStatus, { showsAccountMenu } from "@/lib/auth/use-auth-status";
 import useHideOnScroll from "@/lib/use-hide-on-scroll";
 

@@ -9,13 +9,13 @@ import {
 } from "@/components/custom/app-shell/header/header-control";
 import SearchButton from "@/components/custom/app-shell/header/search-button";
 import SignInButton from "@/components/custom/auth/sign-in-button";
-import HeaderSearchField from "@/components/custom/layout/header-search-field";
-import LanguageMenu from "@/components/custom/layout/language-menu";
-import Logo from "@/components/custom/layout/logo";
-import MenuAccountRow from "@/components/custom/layout/menu-account-row";
-import MenuLanguageRow from "@/components/custom/layout/menu-language-row";
+import Logo from "@/components/custom/layout/brand/logo";
+import Wordmark from "@/components/custom/layout/brand/wordmark";
+import HeaderSearchField from "@/components/custom/layout/header/header-search-field";
+import MenuAccountRow from "@/components/custom/layout/header/menu-account-row";
+import LanguageMenu from "@/components/custom/layout/language/language-menu";
+import MenuLanguageRow from "@/components/custom/layout/language/menu-language-row";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
-import Wordmark from "@/components/custom/layout/wordmark";
 import {
 	Sheet,
 	SheetClose,

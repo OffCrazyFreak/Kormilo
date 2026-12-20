@@ -12,8 +12,8 @@ import SidebarCoffeeButton from "@/components/custom/app-shell/sidebar/sidebar-c
 import SidebarNavItem from "@/components/custom/app-shell/sidebar/sidebar-nav-item";
 import SidebarSearchButton from "@/components/custom/app-shell/sidebar/sidebar-search-button";
 import SidebarSupportButton from "@/components/custom/app-shell/sidebar/sidebar-support-button";
-import BrandMark from "@/components/custom/layout/brand-mark";
-import Wordmark from "@/components/custom/layout/wordmark";
+import BrandMark from "@/components/custom/layout/brand/brand-mark";
+import Wordmark from "@/components/custom/layout/brand/wordmark";
 import ScrollFade from "@/components/custom/scroll-fade/scroll-fade";
 import {
 	Sidebar,

@@ -1,5 +1,5 @@
-import BrandMark from "@/components/custom/layout/brand-mark";
-import Wordmark from "@/components/custom/layout/wordmark";
+import BrandMark from "@/components/custom/layout/brand/brand-mark";
+import Wordmark from "@/components/custom/layout/brand/wordmark";
 
 // Literal class names, because Tailwind cannot read a breakpoint built at run time.
 const SWITCH_CLASSES = {

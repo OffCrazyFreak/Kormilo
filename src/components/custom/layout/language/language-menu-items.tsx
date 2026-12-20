@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
 import { useLocale } from "use-intl";
-import useLocaleHref from "@/components/custom/layout/use-locale-href";
+import useLocaleHref from "@/components/custom/layout/language/use-locale-href";
 import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
 import { saveLanguageChoice } from "@/lib/i18n/language-preference";
 import {
