@@ -4,7 +4,9 @@ import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query
 import ErrorPage from "@/components/custom/layout/error-page";
 import NotFoundPage from "@/components/custom/layout/not-found-page";
 import { createLocaleRewrite } from "@/lib/i18n/locale-rewrite";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { getContext } from "@/lib/query/get-context";
+import { SITE_ORIGIN } from "@/lib/seo/site";
 import { routeTree } from "@/routeTree.gen";
 
 export function getRouter() {
@@ -15,6 +17,8 @@ export function getRouter() {
 		routeTree,
 		context,
 		rewrite: localeRewrite.rewrite,
+		// With a rewrite the router treats every address on a non-http scheme as external, which is every address of the iPhone app (capacitor://localhost); it only needs an origin to resolve paths against.
+		...(IS_IOS_APP && { origin: SITE_ORIGIN }),
 		scrollRestoration: true,
 		defaultPreload: "intent",
 		defaultPreloadStaleTime: 0,
