@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { track } from "@/lib/analytics/track";
 import isInAndroidApp from "@/lib/pwa/android-app";
+import { storeListingFor } from "@/lib/pwa/app-stores";
 
 interface IBeforeInstallPromptEvent extends Event {
 	prompt: () => Promise<void>;
@@ -210,19 +211,27 @@ export function useInstallPrompt() {
 
 	const canInstall = deferredPrompt !== null;
 	const notInstalled = ready && !isStandalone;
+	// A store opens from any browser, webviews included, so it counts as an install route on its own.
+	const listing = storeListingFor(platform);
+	const hasRoute = hasInstallRoute || listing !== undefined;
 
 	// Ignores the prompt event, because macOS Safari and Firefox on Android still install without it.
-	const canShowInstallUI = notInstalled && (canInstall || isIOSInstallCapable);
-	const canPromoteInstall = notInstalled && hasInstallRoute;
-	const showUnsupportedNotice = notInstalled && !hasInstallRoute;
+	const canShowInstallUI =
+		notInstalled &&
+		(canInstall || isIOSInstallCapable || listing !== undefined);
+	const canPromoteInstall = notInstalled && hasRoute;
+	const showUnsupportedNotice = notInstalled && !hasRoute;
+	const canInstallFromBrowser = notInstalled && hasInstallRoute;
 
 	return {
 		ready,
 		canInstall,
 		canShowInstallUI,
 		canPromoteInstall,
+		canInstallFromBrowser,
 		showUnsupportedNotice,
 		platform,
+		listing,
 		promptInstall,
 	};
 }
