@@ -1,4 +1,6 @@
 import copyToClipboard from "@/lib/copy-to-clipboard";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
+import { nativeShare } from "@/lib/native/native-features";
 
 interface IShareContent {
 	title: string;
@@ -8,7 +10,7 @@ interface IShareContent {
 
 type ShareOutcome = "shared" | "copied" | "cancelled" | "failed";
 
-async function shareNatively(
+async function shareFromBrowser(
 	content: IShareContent,
 ): Promise<ShareOutcome | null> {
 	if (typeof navigator.share !== "function") return null;
@@ -28,11 +30,13 @@ async function shareNatively(
 	}
 }
 
-/** Opens the system share sheet where there is one (phones, the Play app), else copies the text and link. */
+/** Opens the system share sheet where there is one (phones, the Play and iPhone apps), else copies the text and link. */
 export default async function shareOrCopy(
 	content: IShareContent,
 ): Promise<ShareOutcome> {
-	const native = await shareNatively(content);
+	const native = IS_IOS_APP
+		? await nativeShare(content)
+		: await shareFromBrowser(content);
 	if (native) return native;
 
 	const copied = await copyToClipboard(`${content.text} ${content.url}`);
