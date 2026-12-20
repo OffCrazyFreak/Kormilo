@@ -28,6 +28,17 @@ function askSessionAgain() {
 	authClient.$store.notify("$sessionSignal");
 }
 
+// A closed Google sheet is no error, but a sign-out it abandoned still has to be put back.
+function cancelSignIn(signOutAbandoned: boolean) {
+	setSigningIn(false);
+
+	if (signOutAbandoned) {
+		restoreAbandonedViewerHint();
+	}
+
+	askSessionAgain();
+}
+
 function failSignIn(signOutAbandoned: boolean) {
 	setSigningIn(false);
 	toastError("signInFailed");
@@ -52,8 +63,8 @@ function restoreOnReturnFromCache() {
 	window.addEventListener("pageshow", onPageShow);
 }
 
-/** The iPhone app signs in with Google's iOS SDK; a fresh load then shows the signed-in app, as the website's return from Google does. */
-async function signInInApp(): Promise<void> {
+/** The iPhone app signs in with Google's iOS SDK; a fresh load then shows the signed-in app, as the website's return from Google does. False when the learner closed Google's sheet. */
+async function signInInApp(): Promise<boolean> {
 	const { iosGoogle } = await getAppAuthConfig();
 
 	if (!iosGoogle) {
@@ -63,14 +74,12 @@ async function signInInApp(): Promise<void> {
 	const idToken = await nativeGoogleIdToken(iosGoogle);
 
 	if (!idToken) {
-		setSigningIn(false);
-
-		return;
+		return false;
 	}
 
 	const { error } = await authClient.signIn.social({
 		provider: "google",
-		idToken: { token: idToken },
+		idToken,
 	});
 
 	if (error) {
@@ -78,6 +87,8 @@ async function signInInApp(): Promise<void> {
 	}
 
 	window.location.reload();
+
+	return true;
 }
 
 /** Starts the Google sign-in flow and comes back to `returnTo`, by default the page the learner is on. A second call while one is running does nothing. */
@@ -105,7 +116,9 @@ export default async function signInWithGoogle(
 		}
 
 		if (IS_IOS_APP) {
-			await signInInApp();
+			if (!(await signInInApp())) {
+				cancelSignIn(signOutAbandoned);
+			}
 
 			return;
 		}

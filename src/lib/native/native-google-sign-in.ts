@@ -5,10 +5,15 @@ interface IIosGoogleClients {
 	webClientId: string;
 }
 
+interface IGoogleIdToken {
+	token: string;
+	nonce: string;
+}
+
 /** Google's ID token for the learner, or null when they closed the Google sheet. */
 export async function nativeGoogleIdToken(
 	clients: IIosGoogleClients,
-): Promise<string | null> {
+): Promise<IGoogleIdToken | null> {
 	const { SocialLogin } = await import("@capgo/capacitor-social-login");
 
 	await SocialLogin.initialize({
@@ -20,10 +25,13 @@ export async function nativeGoogleIdToken(
 		},
 	});
 
+	// A fresh nonce makes Google show its sheet every time (no silent return of the last account after Odjava) and binds the token to this one sign-in.
+	const nonce = crypto.randomUUID();
+
 	try {
 		const { result } = await SocialLogin.login({
 			provider: "google",
-			options: { scopes: ["email", "profile"] },
+			options: { scopes: ["email", "profile"], nonce },
 		});
 		const idToken = "idToken" in result ? result.idToken : null;
 
@@ -31,7 +39,7 @@ export async function nativeGoogleIdToken(
 			throw new Error("Google returned no ID token");
 		}
 
-		return idToken;
+		return { token: idToken, nonce };
 	} catch (error) {
 		if ((error as { code?: string }).code === "USER_CANCELLED") {
 			return null;

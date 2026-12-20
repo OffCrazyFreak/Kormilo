@@ -38,10 +38,12 @@ One flag, `__KORMILO_IOS_APP__`, set by `vite.config.ts` when `KORMILO_TARGET=io
 Google refuses its web sign-in inside an app's web view ([Google policy](https://developers.google.com/identity/protocols/oauth2/policies)), and the web view keeps no cookies for kormilo.eu, so the app signs in natively and carries its session as a bearer token.
 
 1. The root asks `getAuthConfig` without waiting for it, so the app starts offline too. The server returns the iPhone app's Google client IDs only when `GOOGLE_IOS_CLIENT_ID` is set; without them the app shows no Prijava.
-2. Prijava opens Google's own iOS sheet through `@capgo/capacitor-social-login` (`src/lib/native/native-google-sign-in.ts`). A closed sheet is no error.
+2. Prijava opens Google's own iOS sheet through `@capgo/capacitor-social-login` (`src/lib/native/native-google-sign-in.ts`) with a fresh nonce, so the sheet shows every time (no silent return of the last account after Odjava) and the token is bound to that sign-in. A closed sheet is no error.
 3. The ID token goes to better-auth's `signIn.social({ provider: "google", idToken })`. The Google provider accepts the web and the iOS client as audiences (`src/lib/auth/auth.ts`).
-4. better-auth's `bearer` plugin answers with the session token in `set-auth-token`; the app keeps it with `@capacitor/preferences` (`src/lib/native/session-token.ts`) and sends `Authorization: Bearer` with every better-auth call (`authClient`) and server function call (`src/start.ts`). Then the app loads again, as the website does after Google's redirect.
-5. Odjava ends that session with `authClient.signOut()` and forgets the token.
+4. better-auth's `bearer` plugin (with `requireSignature`, so only the signed token counts) answers with the session token in `set-auth-token`, which the server strips from every answer not meant for the app, so no page script can read it; the app keeps it with `@capacitor/preferences` (`src/lib/native/session-token.ts`) and sends `Authorization: Bearer` with every better-auth call (`authClient`) and server function call (`src/start.ts`). Then the app loads again, as the website does after Google's redirect.
+5. Odjava ends that session with `authClient.signOut()` (with the same timeout and cancel as the website) and forgets the token unless a newer sign-in replaced it; account deletion forgets it too. The app's better-auth calls send no cookies (`credentials: "omit"`).
+
+The token sits in iOS UserDefaults, which device backups include, so a restored backup carries the session to the new phone; the Keychain would not.
 
 `capacitor.config.ts` turns off the plugin's Facebook and Twitter providers, so the Facebook SDK never ships (App Review flags it as tracking). Sign in with Apple joins once #276 is merged.
 

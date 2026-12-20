@@ -31,22 +31,17 @@ const getAuthConfig = createServerFn({ method: "GET" }).handler(
 	},
 );
 
-// Google refuses its web sign-in inside an app, so the iPhone app offers Google only with its native client; offline it simply stays signed out.
+// Google refuses its web sign-in inside an app, so the iPhone app offers Google only with its native client. Offline the query fails and is asked again, so no "no sign-in" answer is kept.
 export async function getAppAuthConfig(): Promise<IAuthConfig> {
-	try {
-		const config = await getAuthConfig();
+	const config = await getAuthConfig();
 
-		return { ...config, googleSignIn: Boolean(config.iosGoogle) };
-	} catch {
-		return { googleSignIn: false };
-	}
+	return { ...config, googleSignIn: Boolean(config.iosGoogle) };
 }
 
 export function authConfigQueryOptions() {
 	return queryOptions({
 		queryKey: ["auth-config"],
 		queryFn: IS_IOS_APP ? getAppAuthConfig : () => getAuthConfig(),
-		// The app may start offline, so it asks again later instead of keeping "no sign-in" for the whole visit.
-		staleTime: IS_IOS_APP ? 60_000 : Number.POSITIVE_INFINITY,
+		staleTime: Number.POSITIVE_INFINITY,
 	});
 }

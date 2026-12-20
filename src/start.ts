@@ -12,6 +12,7 @@ import {
 	allowIosAppToRead,
 	iosAppPreflight,
 	isIosAppApiRequest,
+	withoutSessionTokenHeader,
 } from "@/lib/http/ios-app-cors";
 import { localeOfPath, stripLocale, withLocale } from "@/lib/i18n/locales";
 import { IOS_APP_ORIGIN, IS_IOS_APP, serverUrl } from "@/lib/native/ios-app";
@@ -77,7 +78,12 @@ const canonicalSearchMiddleware = createMiddleware().server(
 const iosAppCorsMiddleware = createMiddleware().server(
 	async ({ next, request }) => {
 		if (!isIosAppApiRequest(request)) {
-			return next();
+			const result = await next();
+
+			return {
+				...result,
+				response: withoutSessionTokenHeader(result.response),
+			};
 		}
 
 		if (request.method === "OPTIONS") {

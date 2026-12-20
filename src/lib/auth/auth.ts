@@ -54,8 +54,8 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 			"/list-accounts",
 			"/list-sessions",
 		],
-		// bearer lets the iPhone app send its session as a header, because its web view keeps no cookies for kormilo.eu. tanstackStartCookies MORA biti zadnji plugin.
-		plugins: [bearer(), tanstackStartCookies()],
+		// bearer lets the iPhone app send its session as a header, because its web view keeps no cookies for kormilo.eu; only the signed token it was given counts, never a raw database value. tanstackStartCookies MORA biti zadnji plugin.
+		plugins: [bearer({ requireSignature: true }), tanstackStartCookies()],
 	});
 }
 

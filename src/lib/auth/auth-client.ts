@@ -9,6 +9,8 @@ export const authClient = createAuthClient(
 		? {
 				baseURL: SITE_ORIGIN,
 				fetchOptions: {
+					// The token is the session; a credentialed cross-origin call would need CORS to allow credentials, which the server does not.
+					credentials: "omit",
 					auth: { type: "Bearer", token: readSessionToken },
 					onSuccess: async ({ response }) => {
 						const token = response.headers.get("set-auth-token");

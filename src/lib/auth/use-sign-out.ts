@@ -16,7 +16,10 @@ import {
 	restoreViewerHintRaw,
 } from "@/lib/auth/viewer-hint";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
-import { clearSessionToken } from "@/lib/native/session-token";
+import {
+	clearSessionToken,
+	readSessionToken,
+} from "@/lib/native/session-token";
 import { localPushEndpoint, unsubscribeFromPush } from "@/lib/pwa/push-support";
 import {
 	cancelReminderQueries,
@@ -29,15 +32,20 @@ const SIGN_OUT_TIMEOUT_MS = 10_000;
 
 /** One request deletes this browser's push row and ends the session, in that order; keepalive lets it finish when the tab closes meanwhile. */
 // The iPhone app has no session cookie and no web push row, so it ends the session the token names and forgets the token.
-async function endAppSession(): Promise<boolean> {
+async function endAppSession(signal: AbortSignal): Promise<boolean> {
+	const token = await readSessionToken();
+
 	try {
-		const { error } = await authClient.signOut();
+		const { error } = await authClient.signOut({ fetchOptions: { signal } });
 
 		if (error) {
 			return false;
 		}
 
-		await clearSessionToken();
+		// A sign-in that took over meanwhile saved a new token, which must stay.
+		if ((await readSessionToken()) === token) {
+			await clearSessionToken();
+		}
 
 		return true;
 	} catch {
@@ -46,10 +54,6 @@ async function endAppSession(): Promise<boolean> {
 }
 
 async function endSessionOnServer(cancel: AbortSignal): Promise<boolean> {
-	if (IS_IOS_APP) {
-		return endAppSession();
-	}
-
 	// One controller for both the timeout and the sign-in's cancel; AbortSignal.any is missing on Safari before 17.4.
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), SIGN_OUT_TIMEOUT_MS);
@@ -59,6 +63,14 @@ async function endSessionOnServer(cancel: AbortSignal): Promise<boolean> {
 	}
 
 	cancel.addEventListener("abort", () => controller.abort(), { once: true });
+
+	if (IS_IOS_APP) {
+		try {
+			return await endAppSession(controller.signal);
+		} finally {
+			clearTimeout(timer);
+		}
+	}
 
 	try {
 		const endpoint = await localPushEndpoint().catch(() => null);

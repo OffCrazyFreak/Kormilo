@@ -39,6 +39,18 @@ export function iosAppPreflight(request: Request): Response {
 	return new Response(null, { status: 204, headers });
 }
 
+/** better-auth's bearer plugin puts the session token in set-auth-token on every answer that sets the session cookie; only the app needs it, and a page script must not read what the HttpOnly cookie hides. */
+export function withoutSessionTokenHeader(response: Response): Response {
+	if (!response.headers.has("set-auth-token")) {
+		return response;
+	}
+
+	const copy = new Response(response.body, response);
+	copy.headers.delete("set-auth-token");
+
+	return copy;
+}
+
 /** Lets the app read an answer; a copy, because a fetched response's headers can be immutable. */
 export function allowIosAppToRead(response: Response): Response {
 	const copy = new Response(response.body, response);
