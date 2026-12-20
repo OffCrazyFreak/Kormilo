@@ -149,12 +149,15 @@ function init() {
 		setState({ isInstalled: true });
 	});
 
-	const lookup = (window.navigator as IExtendedNavigator)
-		.getInstalledRelatedApps;
+	const isInstalled = detectStandalone();
+	// Only a browser tab needs to ask; inside an installed app the answer is already known.
+	const lookup = isInstalled
+		? undefined
+		: (window.navigator as IExtendedNavigator).getInstalledRelatedApps;
 
 	setState({
 		deferredPrompt: window.__installPrompt ?? null,
-		isInstalled: detectStandalone(),
+		isInstalled,
 		isIOSInstallCapable: detectIOSInstallCapable(),
 		platform: detectPlatform(),
 		hasInstallRoute: !detectNoInstallRoute(),
