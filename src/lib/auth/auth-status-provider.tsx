@@ -15,12 +15,20 @@ export default function AuthStatusProvider({
 	const config = useQuery(authConfigQueryOptions());
 
 	if (config.data?.googleSignIn) {
-		return <SessionStatusProvider>{children}</SessionStatusProvider>;
+		return (
+			<SessionStatusProvider appleSignIn={config.data.appleSignIn}>
+				{children}
+			</SessionStatusProvider>
+		);
 	}
 
 	return (
 		<AuthStatusContext
-			value={{ googleSignIn: false, viewer: { status: "anonymous" } }}
+			value={{
+				googleSignIn: false,
+				appleSignIn: false,
+				viewer: { status: "anonymous" },
+			}}
 		>
 			{children}
 		</AuthStatusContext>

@@ -1,14 +1,14 @@
-import type { ComponentProps } from "react";
+import { type ComponentProps, useContext } from "react";
 import { useTranslations } from "use-intl";
 import {
 	HEADER_CONTROL_SURFACE,
-	HEADER_ICON,
 	HEADER_PILL_HIT_AREA,
 } from "@/components/custom/app-shell/header/header-control";
-import GoogleIcon from "@/components/custom/icons/google-icon";
+import { SignInChooserContext } from "@/components/custom/auth/sign-in-chooser-context";
+import SignInIcon from "@/components/custom/auth/sign-in-icon";
 import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics/track";
-import signInWithGoogle from "@/lib/auth/sign-in-with-google";
+import signInWithProvider from "@/lib/auth/sign-in-with-provider";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +27,7 @@ interface ISignInButtonProps
 	returnTo?: string;
 }
 
-/** The one Google sign-in button of the app: the Google logo and "Prijava" (the logo alone as `icon`, named for screen readers). Nothing while sign-in is off. */
+/** The one sign-in button of the app: the Google logo and "Prijava" (the logo alone as `icon`, named for screen readers), or, once Apple is on, "Prijava" that opens the Google or Apple sheet. Nothing while sign-in is off. */
 export default function SignInButton({
 	variant,
 	returnTo,
@@ -35,8 +35,20 @@ export default function SignInButton({
 	onClick,
 	...props
 }: ISignInButtonProps) {
-	const { googleSignIn } = useAuthStatus();
+	const { googleSignIn, appleSignIn } = useAuthStatus();
+	const openChooser = useContext(SignInChooserContext);
 	const t = useTranslations("common");
+
+	function startSignIn() {
+		if (appleSignIn) {
+			openChooser(returnTo);
+
+			return;
+		}
+
+		track("sign_in_started", { provider: "google" });
+		signInWithProvider("google", returnTo);
+	}
 
 	if (!googleSignIn) {
 		return null;
@@ -56,8 +68,7 @@ export default function SignInButton({
 			onClick={(event) => {
 				// Kept so a wrapper such as `SheetClose asChild` still runs its own handler.
 				onClick?.(event);
-				track("sign_in_started", { provider: "google" });
-				signInWithGoogle(returnTo);
+				startSignIn();
 			}}
 			aria-label={variant === "icon" ? t("signIn") : undefined}
 			className={cn(
@@ -68,7 +79,7 @@ export default function SignInButton({
 			)}
 			{...props}
 		>
-			<GoogleIcon className={HEADER_ICON} />
+			<SignInIcon appleSignIn={appleSignIn} iconOnly={variant === "icon"} />
 			{variant !== "icon" && t("signIn")}
 		</Button>
 	);

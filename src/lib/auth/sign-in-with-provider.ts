@@ -47,8 +47,11 @@ function restoreOnReturnFromCache() {
 	window.addEventListener("pageshow", onPageShow);
 }
 
-/** Starts the Google sign-in flow and comes back to `returnTo`, by default the page the learner is on. */
-export default async function signInWithGoogle(
+export type SignInProvider = "google" | "apple";
+
+/** Starts the Google or Apple sign-in flow and comes back to `returnTo`, by default the page the learner is on. */
+export default async function signInWithProvider(
+	provider: SignInProvider,
 	returnTo: string = currentPath(),
 ): Promise<void> {
 	const callbackURL = safeRedirect(returnTo) ?? "/";
@@ -67,11 +70,11 @@ export default async function signInWithGoogle(
 		const locale = localeOfPath(window.location.pathname);
 		writeSnapshot("sign-in-language", locale);
 		const { error } = await authClient.signIn.social({
-			provider: "google",
+			provider,
 			callbackURL,
 			errorCallbackURL: callbackURL,
-			// Google's sign-in screen follows the page's language.
-			additionalParams: { hl: locale },
+			// Google's sign-in screen follows the page's language; Apple's follows the browser.
+			additionalParams: provider === "google" ? { hl: locale } : undefined,
 		});
 
 		if (error) {

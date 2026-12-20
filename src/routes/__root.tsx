@@ -9,6 +9,7 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { type ReactNode, useEffect } from "react";
 import { IntlProvider } from "use-intl";
 import ThemeSync from "@/components/custom/app-shell/account-menu/theme-sync";
+import SignInChooserProvider from "@/components/custom/auth/sign-in-chooser-provider";
 import TanStackQueryDevtools from "@/components/custom/devtools/query-devtools-plugin";
 import BackToTopButton from "@/components/custom/layout/back-to-top-button";
 import RouteFocus from "@/components/custom/layout/route-focus";
@@ -161,15 +162,17 @@ function RootDocument({ children }: IRootDocumentProps) {
 					timeZone="Europe/Zagreb"
 				>
 					<AuthStatusProvider>
-						<TooltipProvider>
-							<AnalyticsBridge />
-							<ThemeSync />
-							<RouteFocus />
-							{children}
-							<BackToTopButton />
-							<ServiceWorkerRegistration />
-							<RequestPersistentStorage />
-						</TooltipProvider>
+						<SignInChooserProvider>
+							<TooltipProvider>
+								<AnalyticsBridge />
+								<ThemeSync />
+								<RouteFocus />
+								{children}
+								<BackToTopButton />
+								<ServiceWorkerRegistration />
+								<RequestPersistentStorage />
+							</TooltipProvider>
+						</SignInChooserProvider>
 					</AuthStatusProvider>
 				</IntlProvider>
 				<TanStackDevtools

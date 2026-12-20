@@ -14,7 +14,7 @@ export interface IAnalyticsEvents {
 		answered: number;
 		ended_by_clock: boolean;
 	};
-	sign_in_started: { provider: "google" };
+	sign_in_started: { provider: "google" | "apple" };
 	install_prompt_answered: { outcome: "accepted" | "dismissed" };
 	app_installed: Record<string, never>;
 }

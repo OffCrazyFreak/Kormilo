@@ -16,11 +16,14 @@ export type ViewerState =
 export interface IAuthStatus {
 	/** Whether Google sign-in is configured on this server. */
 	googleSignIn: boolean;
+	/** Whether Sign in with Apple is configured too; then Prijava offers a choice. */
+	appleSignIn: boolean;
 	viewer: ViewerState;
 }
 
 // Without a provider the app is anonymous with sign-in off.
 export const AuthStatusContext = createContext<IAuthStatus>({
 	googleSignIn: false,
+	appleSignIn: false,
 	viewer: { status: "anonymous" },
 });

@@ -20,7 +20,7 @@ Kormilo counts visits and learning steps with PostHog (EU Cloud, project id 3952
 | `practice_finished` | practice set end screen | `total`, `correct` |
 | `exam_started` | exam start page | `level` |
 | `exam_submitted` | exam runner (hand-in or clock), or the start page when it hands in an exam whose time ran out while the learner was away | `level`, `passed`, `correct`, `total`, `answered`, `ended_by_clock` |
-| `sign_in_started` | Google sign-in button | `provider` |
+| `sign_in_started` | Google or Apple sign-in button | `provider` (`google` or `apple`) |
 | `install_prompt_answered` | the browser's install prompt | `outcome` |
 | `app_installed` | the `appinstalled` browser event | none |
 | `account_created`, `signed_in`, `account_deleted` | better-auth database hooks, account deletion (server) | none |
