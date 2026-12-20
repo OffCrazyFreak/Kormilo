@@ -55,9 +55,8 @@
 	},
 	"rate": {
 		"title": "Oceni Kormilo",
-		"description": "Ocena v Googlu Play pomaga drugim najti Kormilo.",
-		"action": "Oceni v Googlu Play",
-		"card": "Če ti Kormilo pomaga, ocena v Googlu Play pomaga drugim, da ga najdejo.",
+		"description": "Ocena v trgovini Google Play pomaga drugim najti Kormilo.",
+		"action": "Oceni v trgovini Google Play",
 		"later": "Ne zdaj"
 	}
 }

@@ -63,7 +63,7 @@
 						"pages": "welche Seite du öffnest (die Adresse ohne den Teil nach dem Fragezeichen, außer Kampagnen-Markierungen wie utm_source, utm_medium und utm_campaign, die wir behalten, wenn der Link welche hat), die Sprache der Seite, den Namen der Website, von der du kommst, und ob du die installierte App oder die App aus Google Play nutzt",
 						"device": "die Art des Browsers, des Betriebssystems und des Geräts, die Größe von Bildschirm und Fenster und wie weit du auf der Seite gescrollt hast",
 						"clicks": "was du anklickst und wo auf der Seite, für Klickkarten; Klicks und Text an Stellen mit deinem Namen oder deiner E-Mail-Adresse erfassen wir nicht",
-						"steps": "Schritte beim Lernen: eine abgeschlossene Lektion, ein Übungsergebnis, Start und Ergebnis einer Probeprüfung, den Beginn der Anmeldung und die Installation der App, das Teilen von Kormilo oder eines Prüfungsergebnisses, das Öffnen der Bewertung bei Google Play (nur was und wie geteilt wurde, ohne den Text), mit der Angabe, ob du ein Konto nutzt (ja oder nein)",
+						"steps": "Schritte beim Lernen: eine abgeschlossene Lektion, ein Übungsergebnis, Start und Ergebnis einer Probeprüfung, den Beginn der Anmeldung und die Installation der App, das Teilen von Kormilo oder eines Prüfungsergebnisses (nur was und wie geteilt wurde, ohne den Text), das Öffnen der Bewertung bei Google Play, mit der Angabe, ob du ein Konto nutzt (ja oder nein)",
 						"speed": "wie schnell die Seite geladen hat",
 						"country": "dein Land (zwei Buchstaben), das Cloudflare beim Laden der Seite aus deiner IP-Adresse bestimmt; die IP-Adresse speichern wir nicht"
 					},

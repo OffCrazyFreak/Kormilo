@@ -63,7 +63,7 @@
 						"pages": "which page you open (the address without the part after the question mark, except campaign tags such as utm_source, utm_medium and utm_campaign, which we keep if the link has them), the page language, the name of the site you came from and whether you use the installed app or the Kormilo app from Google Play",
 						"device": "the type of browser, operating system and device, the screen and window size and how far you scrolled down the page",
 						"clicks": "what you click and where on the page, for click maps; we do not record clicks or text where your name or email is shown",
-						"steps": "steps in learning: a finished lesson, a practice result, the start and result of a mock exam, starting to sign in and installing the app, sharing Kormilo or an exam result, opening the rating page on Google Play (only what was shared and how, without the text), with a mark for whether you use an account (yes or no)",
+						"steps": "steps in learning: a finished lesson, a practice result, the start and result of a mock exam, starting to sign in and installing the app, sharing Kormilo or an exam result (only what was shared and how, without the text), opening the rating page on Google Play, with a mark for whether you use an account (yes or no)",
 						"speed": "how fast the page loaded",
 						"country": "your country (two letters), which Cloudflare works out from your IP address when the page loads; we do not store the IP address"
 					},

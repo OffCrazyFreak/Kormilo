@@ -3,13 +3,13 @@ import { History, ListChecks, RotateCcw, SearchCheck } from "lucide-react";
 import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
-import RateOnPlayCard from "@/components/custom/rate/rate-on-play-card";
 import { Button } from "@/components/ui/button";
 import type { ICourse } from "@/content/course-types";
 import ExamResultShare from "@/features/exam/components/result/exam-result-share";
 import ExamReview, {
 	type ReviewFilter,
 } from "@/features/exam/components/result/exam-review";
+import RateOnPlayCard from "@/features/exam/components/result/rate-on-play-card";
 import SubjectResultCard from "@/features/exam/components/result/subject-result-card";
 import VerdictCard from "@/features/exam/components/result/verdict-card";
 import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
@@ -21,6 +21,20 @@ import {
 	totalQuestions,
 } from "@/lib/progress/exam-session-selectors";
 import useProgress from "@/lib/progress/use-progress";
+
+const JUST_FINISHED_MS = 90_000;
+
+// Only the moment of handing in asks for a rating; reading through the history never does.
+function passedJustNow(session: {
+	passed?: boolean | null;
+	finishedAt: number | null;
+}): boolean {
+	return (
+		session.passed === true &&
+		session.finishedAt !== null &&
+		Date.now() - session.finishedAt < JUST_FINISHED_MS
+	);
+}
 
 interface IExamResultPageProps {
 	sessionId: string;
@@ -158,7 +172,7 @@ export default function ExamResultPage({
 						<ExamResultShare session={session} />
 					</div>
 
-					<RateOnPlayCard after={session.passed === true} />
+					<RateOnPlayCard justPassed={passedJustNow(session)} />
 				</div>
 
 				<section aria-labelledby="subjects-title">

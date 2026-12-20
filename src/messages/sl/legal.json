@@ -63,7 +63,7 @@
 						"pages": "katero stran odpiraš (naslov brez dela za vprašajem, razen oznak kampanje, kot so utm_source, utm_medium in utm_campaign, ki jih obdržimo, če jih povezava vsebuje), jezik strani, ime spletnega mesta, s katerega prihajaš, in ali uporabljaš nameščeno aplikacijo ali aplikacijo iz Google Play",
 						"device": "vrsto brskalnika, operacijskega sistema in naprave, velikost zaslona in okna ter koliko je stran premaknjena",
 						"clicks": "na kaj klikneš in kje na strani, za zemljevide klikov; klikov in besedila na mestih, kjer piše tvoje ime ali e-pošta, ne beležimo",
-						"steps": "korake pri učenju: končano lekcijo, rezultat vadbe, začetek in rezultat poskusnega izpita, začetek prijave in namestitev aplikacije, deljenje Kormila ali rezultata izpita, odpiranje ocenjevanja v Googlu Play (samo kaj in kako, brez besedila), z oznako, ali uporabljaš račun (da ali ne)",
+						"steps": "korake pri učenju: končano lekcijo, rezultat vadbe, začetek in rezultat poskusnega izpita, začetek prijave in namestitev aplikacije, deljenje Kormila ali rezultata izpita (samo kaj in kako, brez besedila), odpiranje ocenjevanja v trgovini Google Play, z oznako, ali uporabljaš račun (da ali ne)",
 						"speed": "kako hitro se je stran naložila",
 						"country": "tvojo državo (dve črki), ki jo Cloudflare določi iz tvojega naslova IP, ko se stran naloži; naslova IP ne shranjujemo"
 					},

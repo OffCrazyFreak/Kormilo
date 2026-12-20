@@ -10,22 +10,27 @@ import {
 	playRatingAsked,
 } from "@/lib/pwa/play-rating";
 
-/** Asks once, after a passed mock exam and only in the Play app, with no question first (Play's own guidance). */
+/** Asks once per device, right after a passed mock exam and only in the Play app, with no question and no reward (Play's own guidance). */
 interface IRateOnPlayCardProps {
-	/** The success that earns the question; without it the card stays away. */
-	after: boolean;
+	/** Whether this result is a pass handed in moments ago; an old result from the history never asks. */
+	justPassed: boolean;
 }
 
-export default function RateOnPlayCard({ after }: IRateOnPlayCardProps) {
+export default function RateOnPlayCard({ justPassed }: IRateOnPlayCardProps) {
 	const t = useTranslations("pwa.rate");
 	const [visible, setVisible] = useState(false);
 
 	useEffect(() => {
-		if (after && canRateOnPlay() && !playRatingAsked()) {
-			markPlayRatingAsked();
+		if (justPassed && canRateOnPlay() && !playRatingAsked()) {
 			setVisible(true);
 		}
-	}, [after]);
+	}, [justPassed]);
+
+	// Counted as asked only once the learner answers, so a card scrolled past or hidden by a sheet comes back.
+	function answer() {
+		markPlayRatingAsked();
+		setVisible(false);
+	}
 
 	if (!visible) {
 		return null;
@@ -38,13 +43,16 @@ export default function RateOnPlayCard({ after }: IRateOnPlayCardProps) {
 					aria-hidden="true"
 					className="mt-1 size-5 shrink-0 text-emphasis"
 				/>
-				{t("card")}
+				{t("description")}
 			</p>
 			<div className="flex gap-2">
 				<Button asChild className="flex-1">
 					<a
 						href={PLAY_LISTING_URL}
-						onClick={() => track("play_rating_opened", { from: "exam_result" })}
+						onClick={() => {
+							track("play_rating_opened", { from: "exam_result" });
+							markPlayRatingAsked();
+						}}
 					>
 						{t("action")}
 					</a>
@@ -53,7 +61,7 @@ export default function RateOnPlayCard({ after }: IRateOnPlayCardProps) {
 					type="button"
 					variant="ghost"
 					className="flex-1"
-					onClick={() => setVisible(false)}
+					onClick={answer}
 				>
 					{t("later")}
 				</Button>
