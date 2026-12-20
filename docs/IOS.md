@@ -14,7 +14,7 @@ The work is tracked in issue #291. Everything waits for the Apple Developer acco
 | Address inside the app | `capacitor://localhost` (`IOS_APP_ORIGIN` in `src/lib/native/ios-app.ts`) |
 | Devices | iPhone only (`TARGETED_DEVICE_FAMILY = 1`), iOS 16 and later |
 | Languages | `CFBundleLocalizations` lists the six site languages |
-| Native features | haptics, the share sheet and the status bar through `@capacitor/haptics`, `@capacitor/share` and `@capacitor/status-bar` |
+| Native features | haptics, the share sheet (copying the link when it fails) and the status bar through `@capacitor/haptics`, `@capacitor/share` and `@capacitor/status-bar` |
 | CI | `.github/workflows/ios.yml` builds for the simulator and saves a screenshot of the first screen |
 
 ## Why the screens ship inside the app
@@ -31,7 +31,7 @@ One flag, `__KORMILO_IOS_APP__`, set by `vite.config.ts` when `KORMILO_TARGET=io
 - The app opens on "/", where the website has its landing page; the app goes to Početna in the learner's chosen language, else the phone's (`launchLocale`).
 - The app counts as installed, so no install offer shows, registers no service worker (WebKit allows none on `capacitor://`) and offers no web push. Its reminders go through Apple's push service (issue #291, PR 2).
 - Sign-in stays off in the app until native sign-in lands (issue #291, PR 3), because Google refuses its web sign-in inside an app's web view ([Google policy](https://developers.google.com/identity/protocols/oauth2/policies)).
-- Analytics reports `display_mode: "ios-app"`.
+- Analytics counts the app like kormilo.eu (`canTrackHere` in `src/lib/analytics/gate.ts`, with the same opt-out and Global Privacy Control rules) and reports `display_mode: "ios-app"`.
 
 ## What the server allows the app
 

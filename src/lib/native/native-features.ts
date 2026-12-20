@@ -11,21 +11,28 @@ export async function nativeAnswerHaptic(correct: boolean): Promise<void> {
 		: Haptics.notification({ type: NotificationType.Error }));
 }
 
-/** iOS's share sheet. */
+const SHARE_CLOSED_MESSAGES = [
+	"Share canceled", // The plugin's own error text, never shown. i18n-ignore
+	"Can't share while sharing is in progress", // i18n-ignore
+];
+
+/** iOS's share sheet; null when it failed, so the caller can copy instead. */
 export async function nativeShare(content: {
 	title: string;
 	text: string;
 	url: string;
-}): Promise<"shared" | "cancelled"> {
+}): Promise<"shared" | "cancelled" | null> {
 	const { Share } = await import("@capacitor/share");
 
 	try {
 		await Share.share(content);
 
 		return "shared";
-	} catch {
-		// The plugin rejects a closed sheet ("Share canceled") the same way as a failure, and both leave nothing to retry.
-		return "cancelled";
+	} catch (error) {
+		// A closed sheet, or one still open from an earlier tap, is no reason to copy instead; the plugin tells them apart only by message.
+		const message = error instanceof Error ? error.message : "";
+
+		return SHARE_CLOSED_MESSAGES.includes(message) ? "cancelled" : null;
 	}
 }
 
