@@ -1,5 +1,8 @@
 const STORAGE_KEY = "kormilo:haptics";
 
+// Holds the choice for this tab when storage refuses the write.
+let unsavedChoice: boolean | undefined;
+
 const PATTERNS = {
 	correct: 12,
 	wrong: [18, 60, 18],
@@ -17,6 +20,8 @@ export function canVibrate(): boolean {
 
 /** On unless the learner switched it off on this device. */
 export function hapticsEnabled(): boolean {
+	if (unsavedChoice !== undefined) return unsavedChoice;
+
 	try {
 		return window.localStorage.getItem(STORAGE_KEY) !== "off";
 	} catch {
@@ -27,8 +32,9 @@ export function hapticsEnabled(): boolean {
 export function setHapticsEnabled(enabled: boolean) {
 	try {
 		window.localStorage.setItem(STORAGE_KEY, enabled ? "on" : "off");
+		unsavedChoice = undefined;
 	} catch {
-		// Without storage the choice lasts until the tab closes.
+		unsavedChoice = enabled;
 	}
 }
 

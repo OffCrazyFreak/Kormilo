@@ -10,12 +10,12 @@ import {
 	playRatingAsked,
 } from "@/lib/pwa/play-rating";
 
-/** Asks once per device, right after a passed mock exam and only in the Play app, with no question and no reward (Play's own guidance). */
 interface IRateOnPlayCardProps {
 	/** Whether this result is a pass handed in moments ago; an old result from the history never asks. */
 	justPassed: boolean;
 }
 
+/** Asks once per device, right after a passed mock exam and only in the Play app, with no question and no reward (Play's own guidance). */
 export default function RateOnPlayCard({ justPassed }: IRateOnPlayCardProps) {
 	const t = useTranslations("pwa.rate");
 	const [visible, setVisible] = useState(false);
