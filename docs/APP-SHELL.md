@@ -108,3 +108,12 @@ The first time a learner turns on "Ispit je položen" in Preference, the switch 
 Two real milestones celebrate, each with `CelebrationBurst` (`src/components/custom/celebration/`): a mock exam passed within the last 90 seconds (the verdict card, once per exam in a tab, so going to the review and back does not replay it, and never for a result opened later from the history) and the real exam marked as passed (the support dialog's picture). It is 22 small flags in the brand colours, CSS only (`celebration-burst` in `src/styles.css`), played once, `aria-hidden`, and hidden for anyone whose system asks for less motion. Badges keep their toast and get no burst, so the burst stays rare.
 
 Checking an answer in practice (when feedback is immediate) and in a lesson question vibrates once for right and twice for wrong (`answerHaptic`, `src/lib/haptics.ts`). Only devices with `navigator.vibrate` feel it (Android browsers and the Play app; iPhones and desktops have none), and Postavke, Izgled shows a "Vibracija" switch only there. The choice is stored per device under `kormilo:haptics`.
+
+## Little surprises
+
+Google Play forbids "hidden, dormant, or undocumented features" ([policy](https://support.google.com/googleplay/android-developer/answer/17006354)), so every small extra is listed in Postavke, Aplikacija, "Za znatiželjne" (`CuriousRow`). Keep that list in step with this section:
+
+- A nautical fact on both 404 pages (`NotFoundPage`, a lifebuoy and "Ovdje nema ni bove ni luke", and `AppNotFoundPage` inside the app) and the offline page (`NauticalFact`, `src/components/custom/surprises/`), one of five, picked after mount so the server and browser agree. The facts are in `surprises.fact` and repeat what the lessons teach.
+- A holiday line under the Početna title on 24 to 26 December and 31 December to 1 January, by the learner's local date (`SeasonalGreeting`).
+- The celebration on a passed exam (see "Celebrations and vibration").
+- A greeting in the browser console with the source code link and the contact address (`greetConsole`, called once in `src/client.tsx`).

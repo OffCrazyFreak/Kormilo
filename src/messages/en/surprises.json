@@ -1,0 +1,31 @@
+{
+	"notFound": {
+		"title": "No buoy, no harbour here",
+		"description": "This page doesn't exist or has moved. Head back to the home page and keep sailing."
+	},
+	"fact": {
+		"heading": "Nautical trivia",
+		"f1": "The red sidelight is on a boat's port side, the green one on starboard.",
+		"f2": "A knot is one nautical mile per hour, and a nautical mile is 1,852 metres.",
+		"f3": "VHF channel 16 is for distress calls and the first call to another station.",
+		"f4": "The maestral blows from the northwest, from sea to land, mostly on summer days.",
+		"f5": "The bura blows from land to sea in gusts, so it is most dangerous along the coast below the mountains."
+	},
+	"seasonal": {
+		"christmas": "Merry Christmas and calm seas!",
+		"newYear": "Happy New Year! May it be the year of your licence."
+	},
+	"list": {
+		"title": "For the curious",
+		"description": "Little things we tucked away in Kormilo.",
+		"action": "See them",
+		"sheetTitle": "For the curious",
+		"sheetDescription": "Every little extra, in one place.",
+		"items": {
+			"facts": "Offline and on a page that doesn't exist, a piece of nautical trivia waits for you, a different one each time.",
+			"seasonal": "At Christmas and New Year, the home page has a holiday greeting.",
+			"celebration": "When you pass a mock exam or mark the real one as passed, little flags fly.",
+			"console": "If you build software, the browser console has a greeting and a link to the source code."
+		}
+	}
+}

@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Compass } from "lucide-react";
 import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
+import NauticalFact from "@/components/custom/surprises/nautical-fact";
 import { Button } from "@/components/ui/button";
 
 export default function AppNotFoundPage() {
@@ -24,6 +25,8 @@ export default function AppNotFoundPage() {
 			<Button size="primary" asChild className="text-[1rem] mt-8 px-3">
 				<Link to="/lekcije">{t("lessonsLink")}</Link>
 			</Button>
+
+			<NauticalFact />
 		</PageShell>
 	);
 }
