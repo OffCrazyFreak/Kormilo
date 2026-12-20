@@ -1,27 +1,39 @@
-// The iPhone app's web view keeps no cookies for kormilo.eu, so the session token from better-auth's bearer plugin is kept in the app's own storage (iOS UserDefaults, private to the app).
+// The iPhone app's web view keeps no cookies for kormilo.eu, so the session token from better-auth's bearer plugin is kept in the app's own storage (iOS UserDefaults: other apps cannot read it, but it is plain text and goes into device backups).
 const TOKEN_KEY = "kormilo.session-token";
 
-let cached: string | null | undefined;
+// One read from storage for the whole run; a save or clear replaces it, so a read still on its way can never bring back an older token.
+let current: Promise<string | null> | undefined;
 
 async function preferences() {
 	return (await import("@capacitor/preferences")).Preferences;
 }
 
 export async function readSessionToken(): Promise<string | undefined> {
-	if (cached === undefined) {
-		cached = (await (await preferences()).get({ key: TOKEN_KEY })).value;
-	}
+	current ??= preferences().then(
+		async (store) => (await store.get({ key: TOKEN_KEY })).value,
+	);
 
-	return cached ?? undefined;
+	const read = current;
+
+	try {
+		return (await read) ?? undefined;
+	} catch (error) {
+		// A failed read is tried again next time instead of failing every later call.
+		if (current === read) {
+			current = undefined;
+		}
+
+		throw error;
+	}
 }
 
 export async function saveSessionToken(token: string): Promise<void> {
-	cached = token;
+	current = Promise.resolve(token);
 	await (await preferences()).set({ key: TOKEN_KEY, value: token });
 }
 
 export async function clearSessionToken(): Promise<void> {
-	cached = null;
+	current = Promise.resolve(null);
 	await (await preferences()).remove({ key: TOKEN_KEY });
 }
 

@@ -10,6 +10,8 @@ on:
       - "ios/**"
       - "capacitor.config.ts"
       - "vite.config.ts"
+      - "tsconfig.json"
+      - "pnpm-workspace.yaml"
       - "package.json"
       - "pnpm-lock.yaml"
       - ".github/workflows/ios.yml"
@@ -22,6 +24,8 @@ on:
       - "ios/**"
       - "capacitor.config.ts"
       - "vite.config.ts"
+      - "tsconfig.json"
+      - "pnpm-workspace.yaml"
       - "package.json"
       - "pnpm-lock.yaml"
       - ".github/workflows/ios.yml"
@@ -47,7 +51,8 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm build:ios
+      # The simulator mode keeps these test runs out of the site's visit counts.
+      - run: pnpm build:ios:simulator
       - name: Build for the simulator
         shell: bash
         run: |
@@ -69,6 +74,9 @@ jobs:
           xcrun simctl io "$DEVICE" screenshot shots/home.png
           sleep 20
           xcrun simctl io "$DEVICE" screenshot shots/home-later.png
+          # A crash at launch would otherwise still leave a green run with a home screen screenshot.
+          JOBS=$(xcrun simctl spawn "$DEVICE" launchctl list)
+          echo "$JOBS" | awk '$3 ~ /eu\.kormilo\.app/ && $1 != "-"' | grep -q . || { echo "The app is not running"; exit 1; }
           # WebKit's own messages (script and network errors) from the app and its web content process.
           xcrun simctl spawn "$DEVICE" log show --last 5m --style compact \
             --predicate 'process == "App" OR process CONTAINS "WebContent" OR process CONTAINS "Networking"' > shots/system.log || true

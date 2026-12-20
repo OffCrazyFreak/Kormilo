@@ -10,12 +10,13 @@ const EXPOSED_HEADERS = ["x-tss-serialized", "x-tss-raw", "set-auth-token"];
 const ALLOWED_METHODS = ["GET", "POST"];
 
 export function isIosAppApiRequest(request: Request): boolean {
-	return (
-		request.headers.get("Origin") === IOS_APP_ORIGIN &&
-		APP_API_PREFIXES.some((prefix) =>
-			new URL(request.url).pathname.startsWith(prefix),
-		)
-	);
+	if (request.headers.get("Origin") !== IOS_APP_ORIGIN) {
+		return false;
+	}
+
+	const { pathname } = new URL(request.url);
+
+	return APP_API_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 }
 
 function withCorsHeaders(headers: Headers): Headers {

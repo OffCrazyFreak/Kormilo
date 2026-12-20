@@ -105,9 +105,11 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 	}),
 	// The auth config is cached for the whole visit, so client navigations never call the server for it again. The messages are one chunk per language (see vite.config.ts), named so the service worker leaves the other languages out of its precache.
 	loader: async ({ context }) => {
-		// The iPhone app starts from its own files, so it never waits for the server before the first screen.
+		// The iPhone app starts from its own files, so it never waits for the server before the first screen. Its build has no sign-in settings, so the answer is fetched on the phone, never baked into the prerendered shell.
 		if (IS_IOS_APP) {
-			void context.queryClient.prefetchQuery(authConfigQueryOptions());
+			if (typeof window !== "undefined") {
+				void context.queryClient.prefetchQuery(authConfigQueryOptions());
+			}
 		} else {
 			await context.queryClient.ensureQueryData(authConfigQueryOptions());
 		}
