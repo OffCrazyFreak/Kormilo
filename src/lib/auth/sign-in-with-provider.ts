@@ -10,7 +10,9 @@ import {
 } from "@/lib/auth/sign-out-state";
 import toastError from "@/lib/errors/toast-error";
 import { localeOfPath } from "@/lib/i18n/locales";
+import { saveAppleAppToken } from "@/lib/native/apple-code.functions";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
+import { nativeAppleIdToken } from "@/lib/native/native-apple-sign-in";
 import { nativeGoogleIdToken } from "@/lib/native/native-google-sign-in";
 import { writeSnapshot } from "@/lib/session/session-snapshot";
 
@@ -67,6 +69,7 @@ export type SignInProvider = "google" | "apple";
 
 interface INativeSignIn {
 	idToken: Parameters<typeof authClient.signIn.social>[0]["idToken"];
+	authorizationCode?: string | null;
 }
 
 /** The ID token from the phone's own Google or Apple sheet, or null when the learner closed it. */
@@ -74,7 +77,7 @@ async function nativeSignIn(
 	provider: SignInProvider,
 ): Promise<INativeSignIn | null> {
 	if (provider === "apple") {
-		throw new Error("Sign in with Apple is not built into the app yet");
+		return nativeAppleIdToken();
 	}
 
 	const { iosGoogle } = await getAppAuthConfig();
@@ -103,6 +106,12 @@ async function signInInApp(provider: SignInProvider): Promise<boolean> {
 
 	if (error) {
 		throw new Error("The server refused the ID token");
+	}
+
+	if (signIn.authorizationCode) {
+		await saveAppleAppToken({ data: { code: signIn.authorizationCode } }).catch(
+			() => false,
+		);
 	}
 
 	window.location.reload();

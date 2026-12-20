@@ -45,7 +45,7 @@ Google refuses its web sign-in inside an app's web view ([Google policy](https:/
 
 The token sits in iOS UserDefaults as plain text, which device backups include, so a restored backup carries the session to the new phone. A Keychain item with a `ThisDeviceOnly` setting would stay on the phone; the default Keychain setting migrates through an encrypted backup too.
 
-`capacitor.config.ts` turns off the plugin's Facebook and Twitter providers, so the Facebook SDK never ships (App Review flags it as tracking). Sign in with Apple joins once #276 is merged.
+`capacitor.config.ts` turns off the plugin's Facebook and Twitter providers, so the Facebook SDK never ships (App Review flags it as tracking). Sign in with Apple uses Apple's own sheet with the same server settings as the website ([ACCOUNTS.md](./ACCOUNTS.md#sign-in-with-apple)); the App ID needs the Sign in with Apple capability and the `com.apple.developer.applesignin` entitlement.
 
 ### Owner steps for Google in the app
 
@@ -73,5 +73,4 @@ The icon (`AppIcon-512@2x.png`, 1024 pixels, opaque) and the launch image (`spla
 ## Still to come (issue #291)
 
 1. Reminders through Apple's push service.
-2. Sign in with Apple inside the app, after #276.
-3. Signing and TestFlight upload in CI, once the Apple keys exist.
+2. Signing and TestFlight upload in CI, once the Apple keys exist.

@@ -11,3 +11,6 @@ export const IS_IOS_APP =
 export function serverUrl(path: string): string {
 	return IS_IOS_APP ? new URL(path, SITE_ORIGIN).href : path;
 }
+
+/** The iPhone app's bundle ID: the audience of its Apple ID tokens and the client its Apple tokens belong to. */
+export const IOS_APP_BUNDLE_ID = "eu.kormilo.app";

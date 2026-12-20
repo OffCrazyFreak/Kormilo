@@ -4,6 +4,7 @@ import type { AppDatabase } from "@/db/types";
 import appleClientSecret from "@/lib/auth/apple-client-secret.server";
 import { appleKeyOf } from "@/lib/auth/apple-key";
 import { getSignInSettings } from "@/lib/auth/sign-in-settings";
+import { IOS_APP_BUNDLE_ID } from "@/lib/native/ios-app";
 
 const REVOKE_URL = "https://appleid.apple.com/auth/revoke";
 
@@ -45,23 +46,32 @@ export async function revokeAppleTokens(tokens: IAppleToken[]): Promise<void> {
 
 		if (!key) return;
 
-		const clientSecret = appleClientSecret(key);
+		// A website token belongs to the service ID, an iPhone app token to the bundle ID; the account row does not say which, so the other is tried when Apple refuses.
+		const clients = [key, { ...key, clientId: IOS_APP_BUNDLE_ID }];
 
 		for (const { token, hint } of tokens) {
-			const response = await fetch(REVOKE_URL, {
-				method: "POST",
-				headers: { "Content-Type": "application/x-www-form-urlencoded" },
-				body: new URLSearchParams({
-					client_id: key.clientId,
-					client_secret: clientSecret,
-					token,
-					token_type_hint: hint,
-				}),
-				signal: AbortSignal.timeout(5000),
-			});
+			let status = 0;
 
-			if (!response.ok) {
-				console.error(`Apple token revoke failed with ${response.status}`);
+			for (const client of clients) {
+				const response = await fetch(REVOKE_URL, {
+					method: "POST",
+					headers: { "Content-Type": "application/x-www-form-urlencoded" },
+					body: new URLSearchParams({
+						client_id: client.clientId,
+						client_secret: appleClientSecret(client),
+						token,
+						token_type_hint: hint,
+					}),
+					signal: AbortSignal.timeout(5000),
+				});
+
+				status = response.status;
+
+				if (response.ok) break;
+			}
+
+			if (status !== 200) {
+				console.error(`Apple token revoke failed with ${status}`);
 			}
 		}
 	} catch (error) {

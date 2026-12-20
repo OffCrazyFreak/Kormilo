@@ -9,7 +9,7 @@ import { trackServerEvent } from "@/lib/analytics/server-events.server";
 import appleClientSecret from "@/lib/auth/apple-client-secret.server";
 import { appleKeyOf } from "@/lib/auth/apple-key";
 import { getSignInSettings } from "@/lib/auth/sign-in-settings";
-import { IOS_APP_ORIGIN } from "@/lib/native/ios-app";
+import { IOS_APP_BUNDLE_ID, IOS_APP_ORIGIN } from "@/lib/native/ios-app";
 import type { ServerEnv } from "@/lib/server-env";
 
 const APPLE_ORIGIN = "https://appleid.apple.com";
@@ -38,6 +38,8 @@ function appleProvider(env: ServerEnv) {
 			apple: {
 				clientId: key.clientId,
 				clientSecret: appleClientSecret(key),
+				// The website's tokens name the service ID as their audience, the iPhone app's own tokens name the app.
+				audience: [key.clientId, IOS_APP_BUNDLE_ID],
 				// Apple sends the name only once and the learner may clear it, so the email's first part stands in.
 				mapProfileToUser: (profile: { name?: string; email?: string }) =>
 					profile.name ? {} : { name: profile.email?.split("@")[0] ?? "" },

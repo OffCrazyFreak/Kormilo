@@ -58,7 +58,7 @@ export default function SignInButton({
 		signInWithProvider("google", returnTo);
 	}
 
-	if (!googleSignIn) {
+	if (!googleSignIn && !appleSignIn) {
 		return null;
 	}
 

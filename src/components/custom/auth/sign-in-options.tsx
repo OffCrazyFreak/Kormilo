@@ -7,6 +7,7 @@ import { track } from "@/lib/analytics/track";
 import signInWithProvider, {
 	type SignInProvider,
 } from "@/lib/auth/sign-in-with-provider";
+import useAuthStatus from "@/lib/auth/use-auth-status";
 import { cn } from "@/lib/utils";
 
 interface ISignInOptionsProps {
@@ -21,6 +22,8 @@ export default function SignInOptions({
 	className,
 }: ISignInOptionsProps) {
 	const t = useTranslations("auth");
+	// The iPhone app may offer Apple before its own Google client exists.
+	const { googleSignIn } = useAuthStatus();
 	// Sign-in can wait for a running sign-out first, so a second tap must not start a second flow.
 	const [starting, setStarting] = useState(false);
 
@@ -33,16 +36,18 @@ export default function SignInOptions({
 
 	return (
 		<div className={cn("grid gap-2", className)}>
-			<Button
-				type="button"
-				variant="outline"
-				disabled={starting}
-				className="w-full font-semibold"
-				onClick={() => start("google")}
-			>
-				<GoogleIcon className="size-4" />
-				{t("continueWithGoogle")}
-			</Button>
+			{googleSignIn && (
+				<Button
+					type="button"
+					variant="outline"
+					disabled={starting}
+					className="w-full font-semibold"
+					onClick={() => start("google")}
+				>
+					<GoogleIcon className="size-4" />
+					{t("continueWithGoogle")}
+				</Button>
+			)}
 			{/* Apple's rules: black on light, white on dark, never smaller than the other buttons. */}
 			<Button
 				type="button"
