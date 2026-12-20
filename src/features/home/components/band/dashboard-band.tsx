@@ -1,11 +1,11 @@
 import type { ExamLevel } from "@/content/course-types";
 import type { ILesson } from "@/content/types";
-import BandActions from "@/features/home/components/band-actions";
-import BandDateLink from "@/features/home/components/band-date-link";
-import type { IBandAction } from "@/features/home/components/band-link";
-import CategoryButton from "@/features/home/components/category-button";
-import DailyChips from "@/features/home/components/daily-chips";
-import HomeBand from "@/features/home/components/home-band";
+import BandActions from "@/features/home/components/band/band-actions";
+import BandDateLink from "@/features/home/components/band/band-date-link";
+import type { IBandAction } from "@/features/home/components/band/band-link";
+import CategoryButton from "@/features/home/components/band/category-button";
+import DailyChips from "@/features/home/components/band/daily-chips";
+import HomeBand from "@/features/home/components/band/home-band";
 import useBandCopy from "@/features/home/hooks/use-band-copy";
 import { bandStage } from "@/features/home/utils/band-stage";
 import type { PlanTier } from "@/features/home/utils/plan-tier";

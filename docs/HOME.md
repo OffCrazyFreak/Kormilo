@@ -1,6 +1,6 @@
 # Početna
 
-Početna (`/pocetna`) answers "what now?". The proof (every subject, exams, badges) lives on Napredak ([PROGRESS.md](./PROGRESS.md)). The page is a flat column of sections on the page background, divided by hairlines; the only surfaces are the dark band and the amber banner of a running exam. Code: `src/features/home/`.
+Početna (`/pocetna`) answers "what now?". The proof (every subject, exams, badges) lives on Napredak ([PROGRESS.md](./PROGRESS.md)). The page is a flat column of sections on the page background, divided by hairlines; the only surfaces are the dark band and the amber banner of a running exam. The page, dashboard and skeleton live directly in `src/features/home/components/`. That folder groups the band and its controls in `band/`, the exam banner and date controls in `exam/` with the office notes, and the plan rows and weekly study section in `plan/`.
 
 ## States
 

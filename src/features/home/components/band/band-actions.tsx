@@ -1,6 +1,6 @@
 import BandLink, {
 	type IBandAction,
-} from "@/features/home/components/band-link";
+} from "@/features/home/components/band/band-link";
 
 interface IBandActionsProps {
 	primary: IBandAction;

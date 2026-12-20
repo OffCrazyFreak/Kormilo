@@ -1,11 +1,11 @@
 import type { ExamLevel } from "@/content/course-types";
-import DashboardBand from "@/features/home/components/dashboard-band";
-import ExamBanner from "@/features/home/components/exam-banner";
-import OfficeNotes from "@/features/home/components/office-notes";
-import PlanSection from "@/features/home/components/plan-section";
+import DashboardBand from "@/features/home/components/band/dashboard-band";
+import ExamBanner from "@/features/home/components/exam/exam-banner";
+import OfficeNotes from "@/features/home/components/exam/office-notes";
+import PlanSection from "@/features/home/components/plan/plan-section";
+import WeekSection from "@/features/home/components/plan/week-section";
 import PracticeFocusSection from "@/features/home/components/practice-focus-section";
 import ReadinessVerdictSection from "@/features/home/components/readiness-verdict-section";
-import WeekSection from "@/features/home/components/week-section";
 import useBandActions from "@/features/home/hooks/use-band-actions";
 import usePlanRows from "@/features/home/hooks/use-plan-rows";
 import { isExpired } from "@/features/home/utils/exam-expiry";

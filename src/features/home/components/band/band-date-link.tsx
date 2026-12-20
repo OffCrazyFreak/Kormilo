@@ -3,7 +3,7 @@ import { CalendarDays } from "lucide-react";
 import { useTranslations } from "use-intl";
 import ExamDateLink, {
 	BAND_TEXT_BUTTON,
-} from "@/features/home/components/exam-date-link";
+} from "@/features/home/components/exam/exam-date-link";
 import type { BandStage } from "@/features/home/utils/band-stage";
 
 interface IBandDateLinkProps {
