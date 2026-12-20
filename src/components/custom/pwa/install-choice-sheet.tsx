@@ -19,6 +19,7 @@ interface IInstallChoiceSheetProps {
 	store: AppStore;
 	onStore: () => void;
 	onBrowser: () => void;
+	onClosed: (event: Event) => void;
 }
 
 /** Lets the learner pick the store app or the web app; laid out like the install steps sheet. */
@@ -29,6 +30,7 @@ export default function InstallChoiceSheet({
 	store,
 	onStore,
 	onBrowser,
+	onClosed,
 }: IInstallChoiceSheetProps) {
 	const t = useTranslations("pwa");
 
@@ -37,6 +39,7 @@ export default function InstallChoiceSheet({
 			<SheetContent
 				side="bottom"
 				className="mx-auto max-h-[90svh] max-w-xl gap-0 overflow-hidden rounded-t-[1.6rem] p-0"
+				onCloseAutoFocus={onClosed}
 			>
 				<SheetScrollBody>
 					<SheetTitle className="font-serif text-xl">

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import InstallChoiceSheet from "@/components/custom/pwa/install-choice-sheet";
 import InstallInstructionsSheet from "@/components/custom/pwa/install-instructions-sheet";
@@ -20,6 +20,7 @@ export default function InstallRow() {
 		openStore,
 	} = useInstallAction();
 	const [choiceOpen, setChoiceOpen] = useState(false);
+	const browserChosen = useRef(false);
 	const t = useTranslations("settings.app.install");
 
 	if (!canPromoteInstall) {
@@ -43,8 +44,22 @@ export default function InstallRow() {
 		await installFromBrowser();
 	}
 
-	async function handleBrowser() {
+	function handleStore() {
 		setChoiceOpen(false);
+		openStore();
+	}
+
+	function handleBrowser() {
+		browserChosen.current = true;
+		setChoiceOpen(false);
+	}
+
+	// The steps sheet opens once the choice sheet has finished closing, so the two never fight over focus.
+	async function handleChoiceClosed(event: Event) {
+		if (!browserChosen.current) return;
+
+		browserChosen.current = false;
+		event.preventDefault();
 		await installFromBrowser();
 	}
 
@@ -62,8 +77,9 @@ export default function InstallRow() {
 					onOpenChange={setChoiceOpen}
 					platform={platform}
 					store={listing.store}
-					onStore={openStore}
+					onStore={handleStore}
 					onBrowser={handleBrowser}
+					onClosed={handleChoiceClosed}
 				/>
 			)}
 
