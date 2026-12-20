@@ -9,9 +9,11 @@ async function preferences() {
 }
 
 export async function readSessionToken(): Promise<string | undefined> {
-	const read = (current ??= preferences().then(
+	current ??= preferences().then(
 		async (store) => (await store.get({ key: TOKEN_KEY })).value,
-	));
+	);
+
+	const read = current;
 
 	try {
 		return (await read) ?? undefined;
