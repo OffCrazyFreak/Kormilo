@@ -60,7 +60,9 @@ export async function nativePushEndpoint(): Promise<string | null> {
 			clearTimeout(timer);
 
 			for (const handle of handles) {
-				void handle.then((listener) => listener.remove());
+				void handle
+					.then((listener) => listener.remove())
+					.catch(() => undefined);
 			}
 
 			resolve(endpoint);

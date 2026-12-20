@@ -22,8 +22,8 @@ const REQUEST_TIMEOUT_MS = 5000;
 
 const DEVICE_TOKEN = /^[0-9a-f]{64,200}$/;
 
-// 410 means the app was removed or the token expired; a token of another app can never work either.
-const GONE_REASONS = ["BadDeviceToken", "DeviceTokenNotForTopic"];
+// 410 means the app was removed or the token expired. DeviceTokenNotForTopic stays a failure: a wrong bundle id in one deploy must not delete every iPhone address.
+const GONE_REASONS = ["BadDeviceToken"];
 
 interface IApnsAnswer {
 	status: number;
@@ -52,10 +52,13 @@ function post(
 		const request = session.request({ ":method": "POST", ...headers });
 		let status = 0;
 		let answer = "";
+		// A stream still waiting for a connection ignores close(), so the promise has its own deadline.
+		const deadline = setTimeout(() => {
+			request.close(constants.NGHTTP2_CANCEL);
+			reject(new Error("APNs timeout"));
+		}, REQUEST_TIMEOUT_MS);
 
-		request.setTimeout(REQUEST_TIMEOUT_MS, () =>
-			request.close(constants.NGHTTP2_CANCEL),
-		);
+		request.on("close", () => clearTimeout(deadline));
 		request.setEncoding("utf8");
 		request.on("response", (response) => {
 			status = Number(response[":status"]);
@@ -108,6 +111,11 @@ export function createApnsSender(
 		// A broken connection is dropped here and opened again by the next send.
 		created.on("error", () => sessions.delete(host));
 		created.on("goaway", () => sessions.delete(host));
+		// A handshake that never finishes is torn down, so its waiting streams fail instead of hanging.
+		created.setTimeout(REQUEST_TIMEOUT_MS, () => {
+			sessions.delete(host);
+			created.destroy();
+		});
 		created.unref();
 		sessions.set(host, created);
 
@@ -163,15 +171,16 @@ export function createApnsSender(
 
 			return outcome(production);
 		} catch {
-			console.error("apns send failed", "network");
+			console.error("apns send failed", "network or timeout");
 
 			return "failed";
 		}
 	}
 
 	function close() {
+		// destroy, not close: close waits for streams that may never end.
 		for (const open of sessions.values()) {
-			open.close();
+			open.destroy();
 		}
 
 		sessions.clear();
