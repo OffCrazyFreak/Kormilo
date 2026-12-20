@@ -78,7 +78,7 @@ The icon (`AppIcon-512@2x.png`, 1024 pixels, opaque) and the launch image (`spla
 | Data | Linked to the learner | Used for |
 | --- | --- | --- |
 | Name, email address, user ID | Yes (only with an account) | App functionality |
-| Other user content (profile fields, reminder time and zone) | Yes | App functionality |
+| Other user content (profile fields, reminder time, zone and language) | Yes | App functionality |
 | Product interaction (progress synced to the account; PostHog counts) | Yes | App functionality, analytics |
 | Device ID (the Apple push token, only with the reminder on) | Yes | App functionality |
 | Coarse location (country for PostHog) | No | Analytics |
@@ -92,9 +92,9 @@ Nothing is used for tracking. The privacy page names the iPhone app in the signe
 2. In Certificates, Identifiers & Profiles, register the App ID `eu.kormilo.app` with Push Notifications (and Sign in with Apple for #276): https://developer.apple.com/account/resources/identifiers/list
 3. Create a key with Apple Push Notifications service (APNs), environment "Sandbox & Production": https://developer.apple.com/account/resources/authkeys/list . Set `APPLE_TEAM_ID`, `APNS_KEY_ID` and `APNS_PRIVATE_KEY` in Netlify ([REMINDERS.md](./REMINDERS.md#iphone-app)).
 4. In App Store Connect, create the app with bundle ID `eu.kormilo.app`: https://appstoreconnect.apple.com/apps
-5. Create an App Store Connect API key with the App Manager role: https://appstoreconnect.apple.com/access/integrations/api
+5. Create a team App Store Connect API key with the Admin role, which can create the cloud-managed distribution certificate a fresh GitHub runner needs (App Manager keys are reported to fail there; unverified until the first run): https://appstoreconnect.apple.com/access/integrations/api
 6. In the repository's `app-store` environment (already created: you are its required reviewer and it runs only from `main`), add the secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (the key file's text) and `APPLE_TEAM_ID`: https://github.com/OffCrazyFreak/kormilo/settings/environments
-7. Run "iPhone app to TestFlight" from the Actions tab on `main`, approve it, then add testers in TestFlight.
+7. Run "iPhone app to TestFlight" from the Actions tab on `main` and approve it; the key check comes after the approval, so a run without the secrets ends with a notice. Then add testers in TestFlight. If the archive fails with "no devices" for the provisioning profile, register one iPhone in the developer account and run it again.
 
 ## Still to come (issue #291)
 
