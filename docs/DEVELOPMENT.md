@@ -38,12 +38,23 @@ A production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLI
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Vite dev server on port 3000; it stops instead of moving to another port when 3000 is taken, because local sign-in expects that URL |
-| `pnpm check` | Biome, the type checks (app and service worker), the spacing check (`scripts/checks/check-spacing.mjs`, which fails on a `gap`, `gap-x`, `gap-y`, `space-y`, `mt` or `mb` class that is not on the five spacing steps, see Spacing below), the nested surface check (`scripts/checks/check-nested-surfaces.mjs`, warnings only, see Nested surface check below), the messages index check, `check:i18n`, `check:messages` and the course translation check (`scripts/checks/check-content-i18n.mjs`); `pnpm check:spacing`, `pnpm check:surfaces`, `pnpm check:i18n` and `pnpm check:messages` run one each |
+| `pnpm check` | Biome, the type checks (app and service worker), `check:architecture`, the spacing check (`scripts/checks/check-spacing.mjs`, which fails on a `gap`, `gap-x`, `gap-y`, `space-y`, `mt` or `mb` class that is not on the five spacing steps, see Spacing below), the nested surface check (`scripts/checks/check-nested-surfaces.mjs`, warnings only, see Nested surface check below), the messages index check, `check:i18n`, `check:messages` and the course translation check (`scripts/checks/check-content-i18n.mjs`); `pnpm check:spacing`, `pnpm check:surfaces`, `pnpm check:i18n` and `pnpm check:messages` run one each |
+| `pnpm check:architecture` | Fallow check for [feature import boundaries](#feature-import-boundaries). It reports the source file and line for each forbidden import |
 | `pnpm dead-code` / `pnpm code-audit` | Fallow: unused files, exports, types and dependencies, and an audit of what a change adds (complexity, duplication). CI runs `pnpm dead-code` after `pnpm check` and fails the PR on unused code; on a pull request it also runs `pnpm code-audit --base origin/<target branch>`, which judges only the files the PR changes (the checkout is a full clone so the base exists), and locally you pass the same `--base origin/dev` or the audit compares nothing. `.fallowrc.json` skips the shadcn `src/components/ui` folder, the visuals' `fromVisualProps` convention, and adds the manual PWA asset script as an entry point |
 | `pnpm db:push` | Apply `src/db/schema/` to the selected database without a migration, for quick local experiments |
 | `pnpm db:generate` / `pnpm db:migrate` | Write a SQL migration and apply it; Turso gets it only with a deliberate `DB_MODE=turso pnpm db:migrate` |
 
 TypeScript scripts in `scripts/` run with plain Node through `scripts/alias-loader.mjs`; see [scripts/README.md](../scripts/README.md).
+
+## Feature import boundaries
+
+Fallow reads the groups and allowed import directions from `.fallowrc.json`. Continuous integration runs the check through `pnpm check`. The same rules apply to static imports, type imports and lazy `import()` calls with a resolvable path.
+
+- Routes under `src/routes/` and TypeScript files directly under `src/` can import other app files, features and shared code. The single asterisk in `src/*.ts` and `src/*.tsx` matches only that level.
+- Each immediate folder under `src/features/` can import its own files and shared code. Fallow discovers new feature folders automatically.
+- Shared code in `src/components/`, `src/content/`, `src/db/`, `src/hooks/`, `src/lib/`, `src/messages/`, `src/sw/` and any future `src/utils/` can import other shared files.
+
+Run `pnpm exec fallow list --boundaries` to see which groups Fallow discovered. See the [Fallow boundary configuration reference](https://fallow.tools/docs/configuration/boundaries/) for the rule syntax.
 
 ## UI components
 
