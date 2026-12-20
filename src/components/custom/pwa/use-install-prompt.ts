@@ -8,9 +8,10 @@ interface IBeforeInstallPromptEvent extends Event {
 	userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 }
 
-// iOS Safari exposes a non-standard `navigator.standalone` flag.
-interface IOSNavigator extends Navigator {
+// iOS Safari exposes a non-standard `navigator.standalone` flag; Chrome on Android adds getInstalledRelatedApps.
+interface IExtendedNavigator extends Navigator {
 	standalone?: boolean;
+	getInstalledRelatedApps?: () => Promise<{ platform: string }[]>;
 }
 
 // Where the beforeInteractive script in the root layout stashes the event it catches before hydration.
@@ -34,7 +35,7 @@ function detectStandalone(): boolean {
 		INSTALLED_DISPLAY_MODES.some(
 			(mode) => window.matchMedia(`(display-mode: ${mode})`).matches,
 		) ||
-		(window.navigator as IOSNavigator).standalone === true
+		(window.navigator as IExtendedNavigator).standalone === true
 	);
 }
 
@@ -97,7 +98,7 @@ function detectNoInstallRoute(): boolean {
 // Module scope so both banners share one prompt; ready stays false so first paint shows no install UI.
 interface IInstallState {
 	deferredPrompt: IBeforeInstallPromptEvent | null;
-	isStandalone: boolean;
+	isInstalled: boolean;
 	isIOSInstallCapable: boolean;
 	platform: InstallPlatform;
 	hasInstallRoute: boolean;
@@ -106,7 +107,7 @@ interface IInstallState {
 
 const SERVER_STATE: IInstallState = {
 	deferredPrompt: null,
-	isStandalone: false,
+	isInstalled: false,
 	isIOSInstallCapable: false,
 	platform: "desktop",
 	// Assumed until detection runs, so nothing flashes an unsupported notice.
@@ -145,17 +146,36 @@ function init() {
 	window.addEventListener("appinstalled", () => {
 		track("app_installed", {});
 		clearPrompt();
-		setState({ isStandalone: true });
+		setState({ isInstalled: true });
 	});
+
+	void detectPlayApp();
 
 	setState({
 		deferredPrompt: window.__installPrompt ?? null,
-		isStandalone: detectStandalone(),
+		isInstalled: detectStandalone(),
 		isIOSInstallCapable: detectIOSInstallCapable(),
 		platform: detectPlatform(),
 		hasInstallRoute: !detectNoInstallRoute(),
 		ready: true,
 	});
+}
+
+// Someone with the Google Play app has Kormilo already, so the browser stops offering to install it.
+async function detectPlayApp() {
+	const lookup = (window.navigator as IExtendedNavigator)
+		.getInstalledRelatedApps;
+	if (!lookup) return;
+
+	try {
+		const apps = await lookup.call(window.navigator);
+
+		if (apps.some((app) => app.platform === "play")) {
+			setState({ isInstalled: true });
+		}
+	} catch {
+		// Unsupported contexts reject; the install offer simply stays.
+	}
 }
 
 function subscribe(onChange: () => void) {
@@ -202,7 +222,7 @@ async function promptInstall() {
 export function useInstallPrompt() {
 	const {
 		deferredPrompt,
-		isStandalone,
+		isInstalled,
 		isIOSInstallCapable,
 		platform,
 		hasInstallRoute,
@@ -210,7 +230,7 @@ export function useInstallPrompt() {
 	} = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
 	const canInstall = deferredPrompt !== null;
-	const notInstalled = ready && !isStandalone;
+	const notInstalled = ready && !isInstalled;
 	// A store opens from any browser, webviews included, so it counts as an install route on its own.
 	const listing = storeListingFor(platform);
 	const hasRoute = hasInstallRoute || listing !== undefined;
