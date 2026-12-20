@@ -68,8 +68,12 @@ jobs:
           xcrun simctl bootstatus "$DEVICE" -b
           xcrun simctl install "$DEVICE" "$(find build/Build/Products -name 'App.app' -maxdepth 3 | head -1)"
           mkdir -p shots
-          # The app's console (Capacitor prints the web view's console.log and errors) goes to shots/app.log.
-          xcrun simctl launch --console-pty "$DEVICE" eu.kormilo.app > shots/app.log 2>&1 &
+          # A simulator that is still migrating data after boot can refuse the first launch, so it gets three tries.
+          for TRY in 1 2 3; do
+            xcrun simctl launch "$DEVICE" eu.kormilo.app && break
+            echo "Launch $TRY failed, trying again"
+            sleep 15
+          done
           sleep 20
           xcrun simctl io "$DEVICE" screenshot shots/home.png
           sleep 20
