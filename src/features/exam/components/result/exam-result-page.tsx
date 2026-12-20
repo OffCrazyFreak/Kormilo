@@ -16,25 +16,12 @@ import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
 import { storedSubjectScores } from "@/features/exam/utils/stored-subject-scores";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 import useCourse from "@/lib/content/course-context";
+import passedJustNow from "@/lib/exam/just-finished";
 import {
 	findExamSession,
 	totalQuestions,
 } from "@/lib/progress/exam-session-selectors";
 import useProgress from "@/lib/progress/use-progress";
-
-const JUST_FINISHED_MS = 90_000;
-
-// Only the moment of handing in asks for a rating; reading through the history never does.
-function passedJustNow(session: {
-	passed?: boolean | null;
-	finishedAt: number | null;
-}): boolean {
-	return (
-		session.passed === true &&
-		session.finishedAt !== null &&
-		Date.now() - session.finishedAt < JUST_FINISHED_MS
-	);
-}
 
 interface IExamResultPageProps {
 	sessionId: string;

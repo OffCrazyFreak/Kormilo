@@ -7,8 +7,11 @@ const PATTERNS = {
 
 /** Vibration works on Android browsers and the Play app; iPhones and desktops have none. */
 export function canVibrate(): boolean {
+	// Desktop Chrome has vibrate() as a no-op, so a touch screen is required too.
 	return (
-		typeof navigator !== "undefined" && typeof navigator.vibrate === "function"
+		typeof navigator !== "undefined" &&
+		typeof navigator.vibrate === "function" &&
+		navigator.maxTouchPoints > 0
 	);
 }
 

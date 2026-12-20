@@ -77,6 +77,14 @@ function detectMacSafari(): boolean {
 /** Four because these are different things to press, and naming the wrong one misleads. */
 export type InstallPlatform = "ios" | "macSafari" | "android" | "desktop";
 
+// Chrome's desktop site mode drops Android from the user agent, but client hints still tell.
+function runsOnAndroid(platform: InstallPlatform): boolean {
+	const hints = (window.navigator as { userAgentData?: { platform?: string } })
+		.userAgentData;
+
+	return platform === "android" || hints?.platform === "Android";
+}
+
 function detectPlatform(): InstallPlatform {
 	if (detectIOS()) return "ios";
 	if (detectMacSafari()) return "macSafari";
@@ -150,16 +158,18 @@ function init() {
 	});
 
 	const isInstalled = detectStandalone();
-	// Only a browser tab needs to ask; inside an installed app the answer is already known.
-	const lookup = isInstalled
-		? undefined
-		: (window.navigator as IExtendedNavigator).getInstalledRelatedApps;
+	const platform = detectPlatform();
+	// Only a browser tab on Android can have the Play app beside it; inside an installed app or elsewhere the answer is known.
+	const lookup =
+		isInstalled || !runsOnAndroid(platform)
+			? undefined
+			: (window.navigator as IExtendedNavigator).getInstalledRelatedApps;
 
 	setState({
 		deferredPrompt: window.__installPrompt ?? null,
 		isInstalled,
 		isIOSInstallCapable: detectIOSInstallCapable(),
-		platform: detectPlatform(),
+		platform,
 		hasInstallRoute: !detectNoInstallRoute(),
 		// Held back where the Play app lookup exists, so no install offer flashes before it answers.
 		ready: !lookup,
