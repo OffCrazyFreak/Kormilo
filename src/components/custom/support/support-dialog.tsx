@@ -46,7 +46,7 @@ export default function SupportDialog({
 					aria-hidden="true"
 					className="relative h-[124px] bg-muted bg-[url('/riva/marina-mobile.webp')] bg-cover bg-position-[center_43%]"
 				>
-					{occasion === "passed" && <CelebrationBurst />}
+					{occasion === "passed" && <CelebrationBurst reach={40} />}
 				</div>
 				<div className="px-[22px] pt-5 pb-4">
 					<DialogTitle className="pr-0 text-[23px] leading-tight font-bold tracking-tight">

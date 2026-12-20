@@ -21,6 +21,7 @@ export default function HapticsRow() {
 
 	return (
 		<SwitchRow
+			className="py-3"
 			title={t("title")}
 			description={t("description")}
 			checked={state.on}

@@ -17,6 +17,22 @@ interface IVerdictCardProps {
 }
 
 const JUST_FINISHED_MS = 90_000;
+const CELEBRATED_KEY = "kormilo:celebrated-exam";
+
+// Going to the review and back remounts the card, so the tab remembers which exam already had its moment.
+function celebrateOnce(sessionId: string, eligible: boolean): boolean {
+	if (!eligible) return false;
+
+	try {
+		if (window.sessionStorage.getItem(CELEBRATED_KEY) === sessionId)
+			return false;
+		window.sessionStorage.setItem(CELEBRATED_KEY, sessionId);
+	} catch {
+		// Without storage a quick revisit may celebrate twice, which is harmless.
+	}
+
+	return true;
+}
 
 /** Laid out like the commission's record: the official grading writes POLOŽIO or NIJE POLOŽIO, so the verdict is a stamp. */
 export default function VerdictCard({ session, total }: IVerdictCardProps) {
@@ -29,8 +45,11 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 	const finishedAt = session.finishedAt ?? session.startedAt;
 	const Icon = passed ? CircleCheck : CircleX;
 	// Celebrates only the moment of handing in, never a revisit from the history.
-	const [justPassed] = useState(
-		() => passed && Date.now() - finishedAt < JUST_FINISHED_MS,
+	const [justPassed] = useState(() =>
+		celebrateOnce(
+			session.id,
+			passed && Date.now() - finishedAt < JUST_FINISHED_MS,
+		),
 	);
 	const minutes = durationMinutes(session.startedAt, finishedAt);
 	// An untimed exam left open for days would read as thousands of minutes; no timer allows longer than the extended one.

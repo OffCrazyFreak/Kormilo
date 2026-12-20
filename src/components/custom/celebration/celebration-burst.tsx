@@ -7,11 +7,14 @@ const PIECES = 22;
 
 interface ICelebrationBurstProps {
 	className?: string;
+	/** How far the flags fly, in pixels; a short picture needs a short throw to stay visible. */
+	reach?: number;
 }
 
 /** A one-off burst of small flags for a real milestone; CSS only, and hidden for anyone who asks for less motion. */
 export default function CelebrationBurst({
 	className,
+	reach = 70,
 }: ICelebrationBurstProps) {
 	return (
 		<div
@@ -23,7 +26,7 @@ export default function CelebrationBurst({
 		>
 			{Array.from({ length: PIECES }, (_, index) => {
 				const angle = (index / PIECES) * 360;
-				const distance = 70 + ((index * 37) % 60);
+				const distance = reach + ((index * 37) % Math.round(reach * 0.85));
 				const style = {
 					"--burst-x": `${Math.cos((angle * Math.PI) / 180) * distance}px`,
 					"--burst-y": `${Math.sin((angle * Math.PI) / 180) * distance}px`,
