@@ -54,5 +54,3 @@ export function isGoogleSignInAvailable(
 		Boolean(settings.env.GOOGLE_CLIENT_ID && settings.env.GOOGLE_CLIENT_SECRET)
 	);
 }
-
-/** False until all four Apple settings exist; Google stays the only option then. */

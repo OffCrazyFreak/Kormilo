@@ -56,8 +56,15 @@ function appleProvider(env: ServerEnv) {
 }
 
 /** Whether the Apple provider really starts: a key that cannot sign turns Apple off, so the sheet must not offer it. */
+let appleReady: { env: ServerEnv; ready: boolean } | undefined;
+
 export function isAppleProviderReady(env: ServerEnv): boolean {
-	return "apple" in appleProvider(env);
+	// The settings are read once per server instance, so one signing attempt (and one log line for a broken key) is enough.
+	if (appleReady?.env !== env) {
+		appleReady = { env, ready: "apple" in appleProvider(env) };
+	}
+
+	return appleReady.ready;
 }
 
 function socialProviders(env: ServerEnv) {
