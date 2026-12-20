@@ -93,7 +93,7 @@ Nothing is used for tracking. The privacy page names the iPhone app in the signe
 3. Create a key with Apple Push Notifications service (APNs), environment "Sandbox & Production": https://developer.apple.com/account/resources/authkeys/list . Set `APPLE_TEAM_ID`, `APNS_KEY_ID` and `APNS_PRIVATE_KEY` in Netlify ([REMINDERS.md](./REMINDERS.md#iphone-app)).
 4. In App Store Connect, create the app with bundle ID `eu.kormilo.app`: https://appstoreconnect.apple.com/apps
 5. Create an App Store Connect API key with the App Manager role: https://appstoreconnect.apple.com/access/integrations/api
-6. In the repository's settings, create the environment `app-store` with yourself as required reviewer, and add the secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (the key file's text) and `APPLE_TEAM_ID`: https://github.com/OffCrazyFreak/kormilo/settings/environments
+6. In the repository's `app-store` environment (already created: you are its required reviewer and it runs only from `main`), add the secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (the key file's text) and `APPLE_TEAM_ID`: https://github.com/OffCrazyFreak/kormilo/settings/environments
 7. Run "iPhone app to TestFlight" from the Actions tab on `main`, approve it, then add testers in TestFlight.
 
 ## Still to come (issue #291)
