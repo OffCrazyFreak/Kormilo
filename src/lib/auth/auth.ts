@@ -26,11 +26,26 @@ function googleProvider(env: ServerEnv) {
 function appleProvider(env: ServerEnv) {
 	const key = appleKeyOf(env);
 
-	return key
-		? {
-				apple: { clientId: key.clientId, clientSecret: appleClientSecret(key) },
-			}
-		: {};
+	if (!key) return {};
+
+	try {
+		return {
+			apple: {
+				clientId: key.clientId,
+				clientSecret: appleClientSecret(key),
+				// Apple sends the name only once and the learner may clear it, so the email's first part stands in.
+				mapProfileToUser: (profile: { name?: string; email?: string }) =>
+					profile.name ? {} : { name: profile.email?.split("@")[0] ?? "" },
+			},
+		};
+	} catch (error) {
+		// A broken Apple key must not take Google sign-in down with it; only the error name is logged.
+		console.error(
+			`Sign in with Apple is off: the key could not sign (${error instanceof Error ? error.name : "unknown error"})`,
+		);
+
+		return {};
+	}
 }
 
 function socialProviders(env: ServerEnv) {
@@ -50,7 +65,11 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 		// Apple posts its answer back from its own page (form_post), so better-auth must accept that origin.
 		trustedOrigins: appleKeyOf(env) ? [APPLE_ORIGIN] : [],
 		// The server sits far from the database, so each query costs a long round trip: the sign-in state rides in an encrypted cookie, and Google's tokens, which the app never uses, are not rewritten on every sign-in.
-		account: { storeStateStrategy: "cookie", updateAccountOnSignIn: false },
+		// With Apple on, each sign-in keeps the newest tokens, because account deletion must revoke the current Apple one.
+		account: {
+			storeStateStrategy: "cookie",
+			updateAccountOnSignIn: appleKeyOf(env) !== null,
+		},
 		// A signed copy of the session in a cookie, so the page's "who is signed in" call skips the database; a session revoked elsewhere stays valid here for at most five minutes.
 		session: { cookieCache: { enabled: true, maxAge: 5 * 60 } },
 		databaseHooks: {

@@ -7,16 +7,16 @@ import { getSignInSettings } from "@/lib/auth/sign-in-settings";
 
 const REVOKE_URL = "https://appleid.apple.com/auth/revoke";
 
-/** Apple asks apps to revoke the learner's tokens when the account is deleted; a failure is logged and never blocks the deletion. */
-export default async function revokeAppleTokens(
+interface IAppleToken {
+	token: string;
+	hint: "refresh_token" | "access_token";
+}
+
+/** The learner's Apple tokens, read before the deletion removes the account rows that hold them. */
+export async function readAppleTokens(
 	db: AppDatabase,
 	userId: string,
-): Promise<void> {
-	const settings = getSignInSettings();
-	const key = settings.available ? appleKeyOf(settings.env) : null;
-
-	if (!key) return;
-
+): Promise<IAppleToken[]> {
 	const rows = await db
 		.select({
 			refreshToken: account.refreshToken,
@@ -25,14 +25,29 @@ export default async function revokeAppleTokens(
 		.from(account)
 		.where(and(eq(account.userId, userId), eq(account.providerId, "apple")));
 
-	const clientSecret = appleClientSecret(key);
+	return rows.flatMap((row): IAppleToken[] => {
+		if (row.refreshToken)
+			return [{ token: row.refreshToken, hint: "refresh_token" }];
+		if (row.accessToken)
+			return [{ token: row.accessToken, hint: "access_token" }];
 
-	for (const row of rows) {
-		const token = row.refreshToken ?? row.accessToken;
+		return [];
+	});
+}
 
-		if (!token) continue;
+/** Apple asks apps to revoke the tokens of a deleted account; runs after the deletion and only logs a failure. */
+export async function revokeAppleTokens(tokens: IAppleToken[]): Promise<void> {
+	if (tokens.length === 0) return;
 
-		try {
+	try {
+		const settings = getSignInSettings();
+		const key = settings.available ? appleKeyOf(settings.env) : null;
+
+		if (!key) return;
+
+		const clientSecret = appleClientSecret(key);
+
+		for (const { token, hint } of tokens) {
 			const response = await fetch(REVOKE_URL, {
 				method: "POST",
 				headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -40,7 +55,7 @@ export default async function revokeAppleTokens(
 					client_id: key.clientId,
 					client_secret: clientSecret,
 					token,
-					token_type_hint: row.refreshToken ? "refresh_token" : "access_token",
+					token_type_hint: hint,
 				}),
 				signal: AbortSignal.timeout(5000),
 			});
@@ -48,10 +63,10 @@ export default async function revokeAppleTokens(
 			if (!response.ok) {
 				console.error(`Apple token revoke failed with ${response.status}`);
 			}
-		} catch (error) {
-			console.error(
-				`Apple token revoke failed (${error instanceof Error ? error.name : "unknown error"})`,
-			);
 		}
+	} catch (error) {
+		console.error(
+			`Apple token revoke failed (${error instanceof Error ? error.name : "unknown error"})`,
+		);
 	}
 }

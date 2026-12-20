@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useState } from "react";
+import { type ReactNode, useCallback, useRef, useState } from "react";
 import { SignInChooserContext } from "@/components/custom/auth/sign-in-chooser-context";
 import SignInSheet from "@/components/custom/auth/sign-in-sheet";
 
@@ -12,8 +12,14 @@ export default function SignInChooserProvider({
 }: ISignInChooserProviderProps) {
 	const [open, setOpen] = useState(false);
 	const [returnTo, setReturnTo] = useState<string | undefined>();
+	// The sheet has no trigger of its own, so focus goes back by hand to the Prijava that opened it.
+	const opener = useRef<HTMLElement | null>(null);
 
 	const openChooser = useCallback((to?: string) => {
+		opener.current =
+			document.activeElement instanceof HTMLElement
+				? document.activeElement
+				: null;
 		setReturnTo(to);
 		setOpen(true);
 	}, []);
@@ -21,7 +27,15 @@ export default function SignInChooserProvider({
 	return (
 		<SignInChooserContext value={openChooser}>
 			{children}
-			<SignInSheet open={open} onOpenChange={setOpen} returnTo={returnTo} />
+			<SignInSheet
+				open={open}
+				onOpenChange={setOpen}
+				returnTo={returnTo}
+				onCloseAutoFocus={(event) => {
+					event.preventDefault();
+					opener.current?.focus({ preventScroll: true });
+				}}
+			/>
 		</SignInChooserContext>
 	);
 }

@@ -16,6 +16,7 @@ interface ISignInSheetProps {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 	returnTo?: string;
+	onCloseAutoFocus?: (event: Event) => void;
 }
 
 // The same sheet as the login nudge, so choosing Google or Apple looks like every other choice in the app.
@@ -23,6 +24,7 @@ export default function SignInSheet({
 	open,
 	onOpenChange,
 	returnTo,
+	onCloseAutoFocus,
 }: ISignInSheetProps) {
 	const tCommon = useTranslations("common");
 	const tNudge = useTranslations("loginNudge");
@@ -31,6 +33,7 @@ export default function SignInSheet({
 		<Sheet open={open} onOpenChange={onOpenChange}>
 			<SheetContent
 				side="bottom"
+				onCloseAutoFocus={onCloseAutoFocus}
 				className="mx-auto max-h-[90svh] max-w-xl gap-0 overflow-hidden rounded-t-[1.6rem] p-0"
 			>
 				<SheetScrollBody>

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useTranslations } from "use-intl";
 import AppleIcon from "@/components/custom/icons/apple-icon";
 import GoogleIcon from "@/components/custom/icons/google-icon";
@@ -20,10 +21,14 @@ export default function SignInOptions({
 	className,
 }: ISignInOptionsProps) {
 	const t = useTranslations("auth");
+	// Sign-in can wait for a running sign-out first, so a second tap must not start a second flow.
+	const [starting, setStarting] = useState(false);
 
-	function start(provider: SignInProvider) {
+	async function start(provider: SignInProvider) {
+		setStarting(true);
 		track("sign_in_started", { provider });
-		signInWithProvider(provider, returnTo);
+		await signInWithProvider(provider, returnTo);
+		setStarting(false);
 	}
 
 	return (
@@ -31,6 +36,7 @@ export default function SignInOptions({
 			<Button
 				type="button"
 				variant="outline"
+				disabled={starting}
 				className="w-full font-semibold"
 				onClick={() => start("google")}
 			>
@@ -40,6 +46,7 @@ export default function SignInOptions({
 			{/* Apple's rules: black on light, white on dark, never smaller than the other buttons. */}
 			<Button
 				type="button"
+				disabled={starting}
 				className="w-full bg-black font-semibold text-white hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/85"
 				onClick={() => start("apple")}
 			>

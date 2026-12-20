@@ -7,6 +7,13 @@ export interface IAppleKey {
 	clientId: string;
 }
 
+// A pasted key with its newlines turned into spaces cannot sign, so it counts as missing instead of breaking Google sign-in too.
+function looksLikeP8(privateKey: string): boolean {
+	return /-----BEGIN PRIVATE KEY-----(\n|\\n)[A-Za-z0-9+/=\n\\]+-----END PRIVATE KEY-----/.test(
+		privateKey.trim(),
+	);
+}
+
 interface IAppleEnv {
 	APPLE_CLIENT_ID?: string;
 	APPLE_TEAM_ID?: string;
@@ -21,6 +28,8 @@ export function appleKeyOf(env: IAppleEnv): IAppleKey | null {
 
 	if (!APPLE_CLIENT_ID || !APPLE_TEAM_ID || !APPLE_KEY_ID || !APPLE_PRIVATE_KEY)
 		return null;
+
+	if (!looksLikeP8(APPLE_PRIVATE_KEY)) return null;
 
 	return {
 		clientId: APPLE_CLIENT_ID,
