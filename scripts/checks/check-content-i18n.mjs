@@ -141,6 +141,30 @@ function repeatedText(item, copy) {
 	);
 }
 
+function becameBlank(item, copy) {
+	return typeof item === "string" && item.trim() && !copy.trim();
+}
+
+function checkBlankTexts(item, copy, path, problems, isText = false) {
+	if (isText && becameBlank(item, copy)) {
+		problems.push(`${path}: translation must contain text`);
+	}
+
+	if (item && typeof item === "object") {
+		for (const [key, value] of Object.entries(item)) {
+			if (!OWN_KEYS.has(key)) {
+				checkBlankTexts(
+					value,
+					copy[key],
+					`${path}/${key}`,
+					problems,
+					isText || TEXT_KEYS.has(key),
+				);
+			}
+		}
+	}
+}
+
 function checkItem(id, item, copy, check) {
 	if (!copy) {
 		check.pending.push(id);
@@ -151,6 +175,8 @@ function checkItem(id, item, copy, check) {
 
 	if (!sameShape(item, copy)) {
 		check.problems.push(`${id}: structure differs from the Croatian original`);
+	} else {
+		checkBlankTexts(item, copy, id, check.problems);
 	}
 
 	recordRepeatedText(id, repeatedText(item, copy), check);
