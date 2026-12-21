@@ -3,23 +3,32 @@ import { ALL_DECKS, deckCards, deckStats } from "@/lib/practice/flashcard-deck";
 import { modeQuestionIds } from "@/lib/practice/practice-pool";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 
-/** Questions to review and oral cards on the schedule today. */
+export interface IPlanReviews {
+	dueQuestions: number;
+	dueCards: number;
+	hasOralCards: boolean;
+}
+
+/** Questions and cards to review today, plus whether there are any oral cards. */
 export function dueCounts(
 	course: ICourse,
 	progress: IProgressState,
 	level: ExamLevel,
 	today: string,
-): { dueQuestions: number; dueCards: number } {
+): IPlanReviews {
+	const cards = deckStats(
+		deckCards(course, level, ALL_DECKS),
+		progress.cardBoxes,
+		today,
+	);
+
 	return {
 		dueQuestions: modeQuestionIds(
 			course,
 			{ mode: "ponavljanje", level },
 			{ progress, today },
 		).length,
-		dueCards: deckStats(
-			deckCards(course, level, ALL_DECKS),
-			progress.cardBoxes,
-			today,
-		).toReview,
+		dueCards: cards.toReview,
+		hasOralCards: cards.total > 0,
 	};
 }

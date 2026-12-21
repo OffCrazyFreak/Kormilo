@@ -5,6 +5,7 @@ import type { IAppNavItem } from "@/components/custom/app-shell/navigation/app-n
 import {
 	APP_NAV_SECTIONS,
 	activeNavLink,
+	availableNavLinks,
 	type IAppNavLink,
 } from "@/components/custom/app-shell/navigation/app-nav-links";
 import useNavBadges from "@/components/custom/app-shell/navigation/use-nav-badges";
@@ -23,6 +24,7 @@ import {
 } from "@/components/ui/sidebar";
 import useCourse from "@/lib/content/course-context";
 import useAreas from "@/lib/content/use-areas";
+import useProgress from "@/lib/progress/use-progress";
 
 // The global link colour would otherwise tint every row blue.
 const LINK_COLOR =
@@ -48,7 +50,8 @@ export default function SidebarNavItem({
 	const t = useTranslations("appShell");
 	const label = t(`nav.${labelKey}`);
 	const section = APP_NAV_SECTIONS[to];
-	const badgeFor = useNavBadges();
+	const progressState = useProgress();
+	const badgeFor = useNavBadges(progressState);
 	const course = useCourse();
 	const areas = useAreas();
 
@@ -87,7 +90,8 @@ export default function SidebarNavItem({
 		);
 	}
 
-	const activeLink = active ? activeNavLink(section.links, current) : undefined;
+	const links = availableNavLinks(section.links, course, progressState.level);
+	const activeLink = active ? activeNavLink(links, current) : undefined;
 
 	return (
 		<Collapsible
@@ -125,7 +129,7 @@ export default function SidebarNavItem({
 
 				<CollapsibleContent className="overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down motion-reduce:animate-none">
 					<SidebarMenuSub>
-						{section.links.map((entry) => {
+						{links.map((entry) => {
 							const badge = badgeFor(entry);
 							const entryLabel = linkTitle(entry.label);
 
