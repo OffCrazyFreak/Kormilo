@@ -59,7 +59,7 @@ The app calls across origins, from `capacitor://localhost` to kormilo.eu. `src/l
 
 ## Building
 
-The Capacitor command line needs Node 24 (`npx node@24` works where the default is older).
+The Capacitor command line needs Node 24 or newer. Both iPhone workflows use Node 26. The website still uses the version in `.nvmrc`.
 
 ```sh
 pnpm build:ios            # KORMILO_TARGET=ios vite build && cap sync ios
