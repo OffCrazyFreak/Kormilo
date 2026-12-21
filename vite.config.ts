@@ -328,11 +328,12 @@ const config = defineConfig({
 		rolldownOptions: {
 			output: {
 				// All files of one language become one chunk with a predictable name, which the service worker uses to leave the other languages out of its precache.
-				advancedChunks: {
+				codeSplitting: {
 					groups: [
-						// The area names are small and every page needs them; the rest of a language's course is one larger chunk that only the app screens load.
+						// Shared dependencies must stay outside language chunks or the offline cache can skip them.
 						{
-							test: /voditelj-brodice\/translations\/\w+\/areas\.ts/,
+							test: /src\/content\/[^/]+\/translations\/\w+\/areas\.ts/,
+							includeDependenciesRecursively: false,
 							name: (moduleId) => {
 								const locale = moduleId.match(/translations\/(\w+)\//)?.[1];
 
@@ -340,7 +341,8 @@ const config = defineConfig({
 							},
 						},
 						{
-							test: /voditelj-brodice\/translations\/\w+\//,
+							test: /src\/content\/[^/]+\/translations\/\w+\//,
+							includeDependenciesRecursively: false,
 							name: (moduleId) => {
 								const locale = moduleId.match(/translations\/(\w+)\//)?.[1];
 

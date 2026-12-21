@@ -8,7 +8,7 @@ Practice reads questions and study cards from `src/content` through `src/lib/con
 
 An unknown value in a set's search params falls back instead of failing, so an old or hand-edited link still opens a set.
 
-The area list is written out in `practice-search.ts` and the subject ids come from `voditelj-brodice/subjects.ts`, because route validation runs in the main bundle and importing the course there would ship every question with it. TypeScript only checks that each entry in that list is a real area slug, so add a new area to it by hand.
+Practice links use the area and subject IDs from `src/content/active-course.ts`. Route validation needs only these IDs, so it can reject an unknown area without loading questions. A mistyped area falls back to an unspecified area as before.
 
 ## Modes
 

@@ -1,6 +1,6 @@
 # Scripts
 
-The `.mjs` scripts are plain Node with no `src/` imports:
+The `.mjs` scripts run in Node. The translation scripts also read TypeScript through the alias loader.
 
 - `local-setup.mjs` backs `pnpm local:setup`: copies `.env.example` to `.env.local`, fills `BETTER_AUTH_SECRET` and runs `seed.ts` (migrations).
 - `preview.mjs` backs `pnpm preview`: the production build on port 3000 with the local database unless `DB_MODE` says otherwise.
@@ -11,7 +11,7 @@ The `.mjs` scripts are plain Node with no `src/` imports:
 - `checks/check-content-i18n.mjs`: checks that course translations keep the structure of the Croatian originals; `pnpm check` runs it.
 - `generate-messages-index.mjs`: writes `src/messages/<locale>/index.ts`; run it after adding or removing a message file (`--check` runs in `pnpm check`).
 - `dump-translation-packs.mjs` backs `pnpm i18n:packs`: writes review packs of one language to a folder.
-- `lib-load-content.mjs`: bundles the course and its translations so the check and pack scripts can read them.
+- `lib-load-content.mjs` uses `alias-loader.mjs` to read the selected course and each raw translation. Both the checker and review packs use the same source.
 - `generate-pwa-assets.mjs`: one-off generator for app icons, launch screens and shortcut tiles; needs `sharp` installed outside the app.
 - `alias-loader.mjs`: the loader that runs the TypeScript scripts below.
 

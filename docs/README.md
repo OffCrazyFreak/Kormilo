@@ -1,7 +1,7 @@
 # Docs
 
 - [DEVELOPMENT.md](./DEVELOPMENT.md): local setup, the database switch, scripts, git hooks, the Netlify dev workaround and the coding agent setup (skills and MCP servers).
-- [CONTENT.md](./CONTENT.md): how course content is stored as typed data, the rules to keep by hand and the selectors that read it.
+- [CONTENT.md](./CONTENT.md): how the app selects a course, how to add an area, the rules to keep by hand and the selectors that read it.
 - [DATABASE.md](./DATABASE.md): the user progress tables, migrations and the seed script.
 - [VISUALS.md](./VISUALS.md): 3D scenes, interactive 2D fallback, charts, question diagrams and the /vizuali gallery.
 - [LANDING.md](./LANDING.md) explains the public landing page, the voyage and the fallback images.

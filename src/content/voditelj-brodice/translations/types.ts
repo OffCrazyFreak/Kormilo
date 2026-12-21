@@ -1,3 +1,4 @@
+import type { ReadinessSubjectId } from "@/content/active-course";
 import type { IExamOffice, IRecurringTopic } from "@/content/course-types";
 import type {
 	IArea,
@@ -6,7 +7,6 @@ import type {
 	IQuestion,
 	IStudyCard,
 } from "@/content/types";
-import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
 
 /**
  * One language's version of the course texts. Every item has the shape of its Croatian original: the same ids, ranks, block types, visuals and options, with only the texts translated.

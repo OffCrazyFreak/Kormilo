@@ -1,14 +1,15 @@
-// Checks the course translations (src/content/voditelj-brodice/translations/<locale>/): every translated item has the structure of its Croatian original, and only its texts differ.
+// Compare raw translations before the course loader fills missing items with Croatian.
 // `--update-hashes` records which Croatian text each translation was made from; a later Croatian change then shows up as stale.
 // `--report` lists what is missing without failing; by default only a language that is live (ENABLED_LOCALES) must be complete.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
+import { ENABLED_LOCALES } from "../../src/lib/i18n/locales.ts";
 import {
-	LOCALES,
 	loadModules,
 	OWN_KEYS,
 	ROOT,
 	TEXT_KEYS,
+	TRANSLATED_LOCALES,
 } from "../lib-load-content.mjs";
 
 // A translation that is the same as its Croatian text is only suspicious above this length.
@@ -24,13 +25,6 @@ const SAME_ON_PURPOSE = new Set([
 
 const updateHashes = process.argv.includes("--update-hashes");
 const reportOnly = process.argv.includes("--report");
-
-function liveLocales() {
-	const source = readFileSync("src/lib/i18n/locales.ts", "utf8");
-	const list = source.match(/ENABLED_LOCALES[^=]*=\s*\[([^\]]*)\]/)?.[1] ?? "";
-
-	return LOCALES.filter((locale) => list.includes(`"${locale}"`));
-}
 
 function blank(value) {
 	if (typeof value === "string") {
@@ -131,10 +125,10 @@ const ENTITIES = [
 ];
 
 const modules = await loadModules();
-const live = liveLocales();
+
 let failed = false;
 
-for (const locale of LOCALES) {
+for (const locale of TRANSLATED_LOCALES) {
 	const translation = modules[locale];
 	const hashPath = `${ROOT}/translations/${locale}/source-hashes.json`;
 	let recorded = {};
@@ -229,7 +223,7 @@ for (const locale of LOCALES) {
 		writeFileSync(hashPath, `${JSON.stringify(next, null, "\t")}\n`);
 	}
 
-	const isLive = live.includes(locale);
+	const isLive = ENABLED_LOCALES.includes(locale);
 	const missing = pending.length;
 
 	console.log(

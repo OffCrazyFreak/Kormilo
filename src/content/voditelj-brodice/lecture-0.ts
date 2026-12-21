@@ -1,8 +1,8 @@
+import { INTRO_LESSON } from "@/content/active-course";
 import type { ILesson } from "@/content/types";
 
 const lesson: ILesson = {
-	slug: "kako-do-dozvole",
-	area: "propisi",
+	...INTRO_LESSON,
 	order: 0,
 	title: "Kako do dozvole",
 	summary:

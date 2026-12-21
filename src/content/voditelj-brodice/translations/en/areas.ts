@@ -1,14 +1,14 @@
+import { orderAreas } from "@/content/voditelj-brodice/areas-index";
 import type { IAreasTranslation } from "@/content/voditelj-brodice/translations/types";
 
 const translation: IAreasTranslation = {
-	areas: [
+	areas: orderAreas([
 		{
 			slug: "karte-navigacija",
 			title: "Charts and navigation",
 			summary:
 				"Reading a nautical chart, course, distance, compass and fixing your position.",
 			subject: "pomorska-plovidba",
-			order: 1,
 			icon: "Map",
 		},
 		{
@@ -17,7 +17,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"IALA marks at sea, lateral and cardinal buoys and reading a light characteristic.",
 			subject: "pomorska-plovidba",
-			order: 2,
 			icon: "Signpost",
 		},
 		{
@@ -26,7 +25,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Navigation lights, day shapes and sound signals that tell you which kind of vessel you are looking at.",
 			subject: "manevriranje-sigurnost-prva-pomoc",
-			order: 3,
 			icon: "Lightbulb",
 		},
 		{
@@ -35,7 +33,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Who is the stand-on vessel, who gives way and how to do it in good time.",
 			subject: "manevriranje-sigurnost-prva-pomoc",
-			order: 4,
 			icon: "ShieldAlert",
 		},
 		{
@@ -44,7 +41,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Winds of the Adriatic, signs of changing weather and where to find the forecast.",
 			subject: "pomorstvo-propisi-meteorologija",
-			order: 5,
 			icon: "Wind",
 		},
 		{
@@ -53,7 +49,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Types of boats, stability, ropes and knots, anchoring, berthing and recovering a person overboard.",
 			subject: "manevriranje-sigurnost-prva-pomoc",
-			order: 6,
 			icon: "Anchor",
 		},
 		{
@@ -62,7 +57,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Equipment, distress signals, the search and rescue service, fire and flooding, survival and first aid.",
 			subject: "manevriranje-sigurnost-prva-pomoc",
-			order: 7,
 			icon: "LifeBuoy",
 		},
 		{
@@ -71,7 +65,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Definitions, areas of navigation, authorisations A, B and C, documents, surveys and the rules along the coast and in harbour.",
 			subject: "pomorstvo-propisi-meteorologija",
-			order: 8,
 			icon: "Scale",
 		},
 		{
@@ -80,7 +73,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"How a boat engine works, how to prepare, monitor and repair it, how to refuel safely and how to protect the sea.",
 			subject: "motoristika",
-			order: 9,
 			icon: "Cog",
 		},
 		{
@@ -89,10 +81,9 @@ const translation: IAreasTranslation = {
 			summary:
 				"The VHF set, channels, spelling, MAYDAY, PAN PAN and SECURITE calls and routine radio conversation.",
 			subject: "radiotelefonija",
-			order: 10,
 			icon: "Radio",
 		},
-	],
+	]),
 };
 
 export default translation;

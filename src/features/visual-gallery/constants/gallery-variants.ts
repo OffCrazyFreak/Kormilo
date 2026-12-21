@@ -1,6 +1,6 @@
 import type { VisualProps } from "@/components/custom/visuals/shared/visual-props";
+import course from "@/content/base-course";
 import type { VisualId } from "@/content/types";
-import course from "@/content/voditelj-brodice";
 
 interface IGalleryVisual {
 	/** The title is in the messages under visualGallery.titles.<id>. */

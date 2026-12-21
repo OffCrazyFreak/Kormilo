@@ -1,7 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import AppNotFoundPage from "@/components/custom/app-shell/app-not-found-page";
-import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
+import { EXAM_SUBJECT_IDS } from "@/content/active-course";
 import OralSession from "@/features/practice/components/flashcards/oral-session";
 import { deckTitle } from "@/features/practice/utils/deck-title";
 import { loadCourse } from "@/lib/content/load-course";

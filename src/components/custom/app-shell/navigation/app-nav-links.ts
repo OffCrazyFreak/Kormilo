@@ -1,8 +1,7 @@
 import type { LinkProps } from "@tanstack/react-router";
 import type { AppNavPath } from "@/components/custom/app-shell/navigation/app-nav-items";
+import { AREA_SLUGS, INTRO_LESSON } from "@/content/active-course";
 import type { AreaSlug } from "@/content/types";
-import areasIndex from "@/content/voditelj-brodice/areas-index";
-import lectureZero from "@/content/voditelj-brodice/lecture-0";
 import type { PracticeMode } from "@/lib/practice/practice-search";
 
 /** A lesson or an area of the course (its title is read in the language of the page), a page of the learn section, or the name of a practice mode in `appShell.practiceLinks`. */
@@ -59,19 +58,21 @@ function practiceLink(
 
 const LEARN_LINKS: IAppNavLink[] = [
 	{
-		label: { lesson: lectureZero.slug },
+		label: { lesson: INTRO_LESSON.slug },
 		link: {
 			to: "/lekcije/$area/$lesson",
-			params: { area: lectureZero.area, lesson: lectureZero.slug },
+			params: { area: INTRO_LESSON.area, lesson: INTRO_LESSON.slug },
 		},
-		matchKey: `/lekcije/${lectureZero.area}/${lectureZero.slug}`,
+		matchKey: `/lekcije/${INTRO_LESSON.area}/${INTRO_LESSON.slug}`,
 	},
-	...areasIndex.map((area) => ({
-		label: { area: area.slug },
-		link: { to: "/lekcije/$area", params: { area: area.slug } } as LinkProps,
-		matchKey: `/lekcije/${area.slug}`,
-		badge: { kind: "area-progress", area: area.slug } as NavBadgeKey,
-	})),
+	...AREA_SLUGS.map(
+		(area): IAppNavLink => ({
+			label: { area },
+			link: { to: "/lekcije/$area", params: { area } },
+			matchKey: `/lekcije/${area}`,
+			badge: { kind: "area-progress", area },
+		}),
+	),
 	{
 		label: { page: "glossary" },
 		link: { to: "/lekcije/pojmovnik" },

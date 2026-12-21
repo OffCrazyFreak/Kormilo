@@ -1,6 +1,5 @@
 import { z } from "zod";
-import type { AreaSlug } from "@/content/types";
-import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
+import { AREA_SLUGS, EXAM_SUBJECT_IDS } from "@/content/active-course";
 
 const PRACTICE_MODES = [
 	"podrucje",
@@ -14,20 +13,6 @@ const PRACTICE_MODES = [
 export const practiceModeSchema = z.enum(PRACTICE_MODES);
 
 export type PracticeMode = z.output<typeof practiceModeSchema>;
-
-// Listed here instead of read from the course, so route validation does not pull every question into the main bundle; keep them in step with the course areas.
-const AREA_SLUGS = [
-	"karte-navigacija",
-	"plovne-oznake",
-	"svjetla-znakovi",
-	"izbjegavanje-sudara",
-	"meteorologija",
-	"pomorstvo-manevriranje",
-	"sigurnost-prva-pomoc",
-	"propisi",
-	"motoristika",
-	"vhf-radio",
-] as const satisfies readonly AreaSlug[];
 
 const SESSION_LENGTHS = [10, 20, "sve"] as const;
 
