@@ -1,5 +1,6 @@
 # Docs
 
+- [REUSE.md](./REUSE.md) explains how to export the reader, add product rules and verify independent builds.
 - [DEVELOPMENT.md](./DEVELOPMENT.md): local setup, the database switch, scripts, git hooks, the Netlify dev workaround and the coding agent setup (skills and MCP servers).
 - [CONTENT.md](./CONTENT.md): how the app selects a course, how to add an area, what the publication check covers and the selectors that read it.
 - [DATABASE.md](./DATABASE.md): the user progress tables, migrations and the seed script.
