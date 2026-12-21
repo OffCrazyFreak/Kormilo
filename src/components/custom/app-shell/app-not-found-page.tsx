@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 
 export default function AppNotFoundPage() {
 	const t = useTranslations("appShell.notFound");
+	const tSurprises = useTranslations("surprises.notFound");
+	const tLayout = useTranslations("layout");
 
 	return (
 		<PageShell width="narrow">
@@ -19,11 +21,11 @@ export default function AppNotFoundPage() {
 			</p>
 			<h1 className="mt-2 font-serif text-3xl leading-tight">{t("title")}</h1>
 			<p className="mt-3 text-[1rem] leading-relaxed text-muted-foreground">
-				{t("description")}
+				{tSurprises("description")}
 			</p>
 
 			<Button size="primary" asChild className="text-[1rem] mt-8 px-3">
-				<Link to="/lekcije">{t("lessonsLink")}</Link>
+				<Link to="/pocetna">{tLayout("backHome")}</Link>
 			</Button>
 
 			<NauticalFact />

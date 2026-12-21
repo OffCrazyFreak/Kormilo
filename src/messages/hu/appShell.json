@@ -23,9 +23,7 @@
 		"triggerLabel": "Fiók: {name}"
 	},
 	"notFound": {
-		"title": "Ez az oldal nem létezik",
-		"description": "Lehet, hogy a leckét áthelyeztük, vagy elírtad a címet. Az összes lecke egy helyen van.",
-		"lessonsLink": "Irány a leckék"
+		"title": "Ez az oldal nem létezik"
 	},
 	"categoryName": "{level} kategória",
 	"levelForm": {
