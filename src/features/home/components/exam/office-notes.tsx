@@ -19,6 +19,8 @@ export default function OfficeNotes({ office }: IOfficeNotesProps) {
 	const locale = useAppLocale();
 	const { examOfficesCheckedOn } = useCourse();
 
+	if (!examOfficesCheckedOn) return null;
+
 	return (
 		<details className="group border-y border-border">
 			<summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 py-2 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">

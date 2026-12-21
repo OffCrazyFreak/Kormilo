@@ -2,6 +2,7 @@ import { CircleCheck, CircleX, TimerOff } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useFormatter, useTranslations } from "use-intl";
 import CelebrationBurst from "@/components/custom/celebration/celebration-burst";
+import { examResultReason } from "@/content/active-assessment";
 import { durationMinutes } from "@/features/exam/utils/exam-dates";
 import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
@@ -40,6 +41,7 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 	const format = useFormatter();
 	const locale = useAppLocale();
 	const passed = session.passed === true;
+	const reason = examResultReason(course, session.level, passed);
 	const finishedAt = session.finishedAt ?? session.startedAt;
 	const Icon = passed ? CircleCheck : CircleX;
 	const [justPassed, setJustPassed] = useState(false);
@@ -108,15 +110,9 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 			</div>
 
 			<p className="mt-4 text-[0.98rem] leading-relaxed">
-				{passed
-					? session.level === "B"
-						? t("passedB")
-						: t("passedA")
-					: session.level === "B"
-						? t("failedB")
-						: t("failedA", {
-								percent: course.examFormats.A.passPercent,
-							})}
+				{reason.key === "failedA"
+					? t(reason.key, { percent: reason.percent })
+					: t(reason.key)}
 			</p>
 
 			{endedByClock(session) && (

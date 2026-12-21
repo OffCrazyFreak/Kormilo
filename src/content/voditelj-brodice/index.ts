@@ -1,5 +1,5 @@
 import { AREA_SLUGS, COURSE_SLUG, INTRO_LESSON } from "@/content/active-course";
-import type { ICourse } from "@/content/course-types";
+import { defineCourse } from "@/content/define-course";
 import type { AreaSlug, ILesson, IQuestion } from "@/content/types";
 import izbjegavanjeSudaraLessons from "./areas/izbjegavanje-sudara/lessons";
 import izbjegavanjeSudaraQuestions from "./areas/izbjegavanje-sudara/questions";
@@ -73,7 +73,7 @@ const contentByArea = {
 };
 
 // The app's own mock exam: the real exam is oral and has no official question count or pass mark.
-const course: ICourse = {
+const course = defineCourse({
 	slug: COURSE_SLUG,
 	title: "Voditelj brodice",
 	subjectLabels: SUBJECT_LABELS,
@@ -104,6 +104,6 @@ const course: ICourse = {
 		A: { questions: 20, minutes: 20, passPercent: 70, perSubject: false },
 		B: { questionsPerSubject: 8, minutes: 45, passPerSubject: 6 },
 	},
-};
+});
 
 export default course;

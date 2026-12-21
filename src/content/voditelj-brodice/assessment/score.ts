@@ -1,34 +1,15 @@
-import { isCorrectSelection } from "@/components/custom/question/grade-answer";
-import type { ReadinessSubjectId } from "@/content/active-course";
 import type { ExamLevel, ICourse } from "@/content/course-types";
-import type { IExamBlock } from "@/features/exam/utils/exam-blocks";
-import type { IExamOutcome } from "@/lib/progress/exam/exam-session-actions";
-
-export interface ISubjectScore {
-	subjectId: ReadinessSubjectId;
-	label: string;
-	correct: number;
-	total: number;
-	passed: boolean;
-}
+import { subjectPassed } from "@/content/voditelj-brodice/assessment/rules";
+import type {
+	IExamBlock,
+	IExamOutcome,
+	ISubjectScore,
+} from "@/lib/exam/exam-types";
+import { isCorrectSelection } from "@/lib/exam/grade-selection";
 
 interface IExamScore extends IExamOutcome {
 	total: number;
 	subjects: ISubjectScore[];
-}
-
-// A is one pool passed at a share of correct answers, B passes each subject at a count; integer maths keeps 14 of 20 exactly at 70 percent.
-function subjectPassed(
-	course: ICourse,
-	level: ExamLevel,
-	correct: number,
-	total: number,
-): boolean {
-	if (level === "A") {
-		return correct * 100 >= course.examFormats.A.passPercent * total;
-	}
-
-	return correct >= course.examFormats.B.passPerSubject;
 }
 
 /** Unanswered questions count as wrong and are not recorded as attempts. */

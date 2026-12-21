@@ -32,6 +32,14 @@ export const EXAM_SUBJECT_IDS = [
 	"radiotelefonija",
 ] as const;
 
+export const ALL_DECKS = "sve";
+export const RECURRING_DECK = "redovito";
+export const ORAL_DECK_IDS = [
+	ALL_DECKS,
+	RECURRING_DECK,
+	...EXAM_SUBJECT_IDS,
+] as const;
+
 export type ExamSubjectId = (typeof EXAM_SUBJECT_IDS)[number];
 export type ReadinessSubjectId = ExamSubjectId | typeof A_SUBJECT_ID;
 

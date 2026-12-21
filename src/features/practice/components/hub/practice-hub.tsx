@@ -136,16 +136,20 @@ export default function PracticeHub() {
 				})}
 			</ul>
 
-			<h2 className="mt-8 font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
-				{t("hub.oralHeading")}
-			</h2>
+			{cards.length > 0 && (
+				<>
+					<h2 className="mt-8 font-mono text-[0.74rem] tracking-[0.2em] text-ocean dark:text-[#4cc2ff]">
+						{t("hub.oralHeading")}
+					</h2>
 
-			<div className="mt-3">
-				<OralExamCard
-					total={cards.length}
-					dueCount={ready ? cardStats.toReview : null}
-				/>
-			</div>
+					<div className="mt-3">
+						<OralExamCard
+							total={cards.length}
+							dueCount={ready ? cardStats.toReview : null}
+						/>
+					</div>
+				</>
+			)}
 
 			<ModeSheet
 				mode={openMode}

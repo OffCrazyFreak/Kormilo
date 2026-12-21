@@ -81,6 +81,17 @@ export function recentAccuracy(
 	return { answered: relevant.length, accuracy: correct / recent.length };
 }
 
+export function measureQuestionGroups(
+	groups: readonly IQuestionGroup[],
+	attempts: readonly IAttempt[],
+) {
+	return groups.map(({ id, questionIds }) => ({
+		id,
+		...recentAccuracy(attempts, questionIds),
+		coverage: coverage(attempts, questionIds),
+	}));
+}
+
 interface IWeakGroup extends IGroupAccuracy {
 	id: string;
 	accuracy: number;

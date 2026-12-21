@@ -1,12 +1,12 @@
 import { CircleHelp } from "lucide-react";
 import { useState } from "react";
 import { useTranslations } from "use-intl";
-import { isCorrectSelection } from "@/components/custom/question/grade-answer";
-import QuestionView from "@/components/custom/question/question-view";
+import CourseQuestionView from "@/components/custom/question/course-question-view";
 import { FlatSurface } from "@/components/custom/surface/flat-surface";
 import { Button } from "@/components/ui/button";
 import useCourse from "@/lib/content/course-context";
 import { getQuestions } from "@/lib/content/course-selectors";
+import { isCorrectSelection } from "@/lib/exam/grade-selection";
 import { answerHaptic } from "@/lib/haptics";
 import { recordAnswer } from "@/lib/progress/progress-actions";
 import type { IProgressState } from "@/lib/progress/progress-schema";
@@ -91,7 +91,7 @@ export default function CheckBlock({
 			</p>
 
 			<FlatSurface value>
-				<QuestionView
+				<CourseQuestionView
 					question={question}
 					selected={selected}
 					onSelectedChange={(next) =>

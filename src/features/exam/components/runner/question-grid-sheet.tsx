@@ -8,7 +8,7 @@ import {
 	SheetDescription,
 	SheetTitle,
 } from "@/components/ui/sheet";
-import type { IExamBlock } from "@/features/exam/utils/exam-blocks";
+import type { IExamBlock } from "@/lib/exam/exam-types";
 import { cn } from "@/lib/utils";
 
 interface IQuestionGridSheetProps {
