@@ -3,14 +3,22 @@
 // `--report` lists what is missing without failing; by default only a language that is live (ENABLED_LOCALES) must be complete.
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { ENABLED_LOCALES } from "../../src/lib/i18n/locales.ts";
+import { isDeepStrictEqual } from "node:util";
+import { DEFAULT_LOCALE, ENABLED_LOCALES } from "../../src/lib/i18n/locales.ts";
 import {
+	COURSE_SLUG,
 	loadModules,
 	OWN_KEYS,
 	ROOT,
 	TEXT_KEYS,
 	TRANSLATED_LOCALES,
 } from "../lib-load-content.mjs";
+
+import {
+	ENTITIES,
+	identifierProblems,
+	localeIdentifierProblems,
+} from "./course-identifiers.mjs";
 
 // A translation that is the same as its Croatian text is only suspicious above this length.
 const SAME_TEXT_LENGTH = 40;
@@ -22,9 +30,6 @@ const SAME_ON_PURPOSE = new Set([
 	"A Alfa, B Bravo, C Charlie, D Delta, E Echo ... Z Zulu.",
 	"9AS Split radio, 9AR Rijeka radio, 9AD Dubrovnik radio",
 ]);
-
-const updateHashes = process.argv.includes("--update-hashes");
-const reportOnly = process.argv.includes("--report");
 
 function blank(value) {
 	if (typeof value === "string") {
@@ -57,20 +62,24 @@ function skeleton(value) {
 /** Only the texts of the item, in a stable order. */
 function texts(value, found = []) {
 	if (Array.isArray(value)) {
-		for (const inner of value) {
-			texts(inner, found);
-		}
+		value.forEach((item) => {
+			texts(item, found);
+		});
 	} else if (value && typeof value === "object") {
-		for (const [key, inner] of Object.entries(value)) {
-			if (TEXT_KEYS.has(key)) {
-				flat(inner, found);
-			} else if (!OWN_KEYS.has(key)) {
-				texts(inner, found);
-			}
-		}
+		Object.entries(value).forEach(([key, item]) => {
+			collectTextField(key, item, found);
+		});
 	}
 
 	return found;
+}
+
+function collectTextField(key, value, found) {
+	if (TEXT_KEYS.has(key)) {
+		flat(value, found);
+	} else if (!OWN_KEYS.has(key)) {
+		texts(value, found);
+	}
 }
 
 function flat(value, found) {
@@ -114,120 +123,111 @@ function sameShape(first, second) {
 	);
 }
 
-const ENTITIES = [
-	{ name: "areas", key: (item) => item.slug },
-	{ name: "lessons", key: (item) => item.slug },
-	{ name: "questions", key: (item) => item.id },
-	{ name: "studyCards", key: (item) => item.id },
-	{ name: "glossary", key: (item) => item.id },
-	{ name: "recurringTopics", key: (item) => item.id },
-	{ name: "examOffices", key: (item) => item.id },
-];
-
-const modules = await loadModules();
-
-let failed = false;
-
-for (const locale of TRANSLATED_LOCALES) {
-	const translation = modules[locale];
-	const hashPath = `${ROOT}/translations/${locale}/source-hashes.json`;
-	let recorded = {};
-
+function readHashes(path) {
 	try {
-		recorded = JSON.parse(readFileSync(hashPath, "utf8"));
+		return JSON.parse(readFileSync(path, "utf8"));
 	} catch {
-		recorded = {};
+		return {};
+	}
+}
+
+function repeatedText(item, copy) {
+	const target = texts(copy);
+	return texts(item).find(
+		(text, index) =>
+			text.length >= SAME_TEXT_LENGTH &&
+			text === target[index] &&
+			!SAME_ON_PURPOSE.has(text),
+	);
+}
+
+function checkItem(id, item, copy, check) {
+	if (!copy) {
+		check.pending.push(id);
+		return;
 	}
 
-	const next = {};
-	const problems = [];
-	const pending = [];
-	const sameAsCroatian = [];
-	let done = 0;
-	let total = 0;
+	check.done += 1;
 
-	for (const { name, key } of ENTITIES) {
-		const original = new Map(
-			modules.base[name].map((item) => [key(item), item]),
-		);
-		const translated = new Map(
-			translation[name].map((item) => [key(item), item]),
-		);
+	if (!sameShape(item, copy)) {
+		check.problems.push(`${id}: structure differs from the Croatian original`);
+	}
 
-		total += original.size;
+	recordRepeatedText(id, repeatedText(item, copy), check);
+	const current = hash(item);
+	check.next[id] = current;
+	checkHash(id, current, check);
+}
 
-		for (const id of translated.keys()) {
-			if (!original.has(id)) {
-				problems.push(`${name}/${id}: has no Croatian original`);
-			}
-		}
+function recordRepeatedText(id, text, check) {
+	if (!text) {
+		return;
+	}
 
-		for (const [id, item] of original) {
-			const copy = translated.get(id);
+	check.sameAsCroatian.push(id);
 
-			if (!copy) {
-				pending.push(`${name}/${id}`);
-				continue;
-			}
+	if (check.showSame) {
+		console.log(`  same: ${id}: ${text.slice(0, 120)}`);
+	}
+}
 
-			done += 1;
+function checkHash(id, current, { updateHashes, recorded, problems }) {
+	if (updateHashes || recorded[id] === current) {
+		return;
+	}
 
-			if (!sameShape(item, copy)) {
-				problems.push(
-					`${name}/${id}: structure differs from the Croatian original`,
-				);
-			}
+	problems.push(
+		recorded[id]
+			? `${id}: the Croatian text changed after it was translated`
+			: `${id}: no recorded source hash (run with --update-hashes)`,
+	);
+}
 
-			const source = texts(item);
-			const target = texts(copy);
+function checkEntities(name, field, base, translation, check) {
+	const original = new Map(base[name].map((item) => [item[field], item]));
+	const translated = new Map(
+		translation[name].map((item) => [item[field], item]),
+	);
+	check.total += original.size;
 
-			for (let index = 0; index < source.length; index += 1) {
-				const text = source[index];
-
-				if (
-					text.length >= SAME_TEXT_LENGTH &&
-					text === target[index] &&
-					!SAME_ON_PURPOSE.has(text)
-				) {
-					sameAsCroatian.push(`${name}/${id}`);
-					if (process.argv.includes("--show-same")) {
-						console.log(`  same: ${name}/${id}: ${text.slice(0, 120)}`);
-					}
-					break;
-				}
-			}
-
-			const current = hash(item);
-
-			next[`${name}/${id}`] = current;
-
-			if (!updateHashes && recorded[`${name}/${id}`] !== current) {
-				problems.push(
-					recorded[`${name}/${id}`]
-						? `${name}/${id}: the Croatian text changed after it was translated`
-						: `${name}/${id}: no recorded source hash (run with --update-hashes)`,
-				);
-			}
+	for (const id of translated.keys()) {
+		if (!original.has(id)) {
+			check.problems.push(
+				`${name}/${id}: has no Croatian original. Use an existing ID`,
+			);
 		}
 	}
 
-	if (
-		!translation.subjectLabels ||
-		Object.keys(translation.subjectLabels).length !==
-			Object.keys(modules.base.subjectLabels).length
-	) {
-		problems.push("subjectLabels: keys differ from Croatian");
+	for (const [id, item] of original) {
+		checkItem(`${name}/${id}`, item, translated.get(id), check);
+	}
+}
+
+function checkSubjectLabels(base, translation, problems) {
+	const source = new Set(Object.keys(base.subjectLabels));
+	const target = new Set(Object.keys(translation.subjectLabels ?? {}));
+
+	if (!isDeepStrictEqual(source, target)) {
+		problems.push(
+			`subjectLabels: use the same keys as Croatian (${[...source].join(", ")})`,
+		);
+	}
+}
+
+function printProblems(problems) {
+	if (problems.length === 0) {
+		return;
 	}
 
-	if (updateHashes) {
-		writeFileSync(hashPath, `${JSON.stringify(next, null, "\t")}\n`);
+	console.error(`  ${problems.length} problems:`);
+	for (const problem of problems.slice(0, 30)) {
+		console.error(`    ${problem}`);
 	}
+}
 
-	const isLive = ENABLED_LOCALES.includes(locale);
-	const missing = pending.length;
-
+function printStats(label, isLive, { done, total, sameAsCroatian }) {
 	console.log(
-		`${locale}: ${done} of ${total} items translated${isLive ? " (live)" : ""}`,
+		`${label}: ${done} of ${total} items translated${isLive ? " (live)" : ""}`,
 	);
 
 	if (sameAsCroatian.length > 0) {
@@ -235,24 +235,141 @@ for (const locale of TRANSLATED_LOCALES) {
 			`  ${sameAsCroatian.length} items still contain Croatian text of 40 characters or more, for example ${sameAsCroatian.slice(0, 3).join(", ")}`,
 		);
 	}
+}
 
-	if (problems.length > 0) {
-		failed = true;
-		console.error(`  ${problems.length} problems:`);
+function reportTranslation(label, isLive, check) {
+	printStats(label, isLive, check);
+	printProblems(check.problems);
 
-		for (const problem of problems.slice(0, 30)) {
-			console.error(`    ${problem}`);
-		}
+	if (check.reportOnly) {
+		return true;
 	}
 
-	if (missing > 0 && isLive && !reportOnly) {
-		failed = true;
+	if (isLive && check.pending.length > 0) {
 		console.error(
-			`  ${missing} items are missing, for example ${pending.slice(0, 5).join(", ")}`,
+			`  ${check.pending.length} items are missing, for example ${check.pending.slice(0, 5).join(", ")}`,
 		);
+		return false;
+	}
+
+	return check.problems.length === 0;
+}
+
+function checkTranslation(base, translation, locale, options) {
+	const hashPath = `${ROOT}/translations/${locale}/source-hashes.json`;
+	const check = {
+		...options,
+		recorded: readHashes(hashPath),
+		next: {},
+		problems: [],
+		pending: [],
+		sameAsCroatian: [],
+		done: 0,
+		total: 0,
+	};
+
+	for (const { name, field } of ENTITIES) {
+		checkEntities(name, field, base, translation, check);
+	}
+
+	checkSubjectLabels(base, translation, check.problems);
+
+	if (check.updateHashes) {
+		writeFileSync(hashPath, `${JSON.stringify(check.next, null, "\t")}\n`);
+	}
+
+	return reportTranslation(
+		`${COURSE_SLUG}/${locale}`,
+		ENABLED_LOCALES.includes(locale),
+		check,
+	);
+}
+
+export function checkContentTranslations(
+	modules,
+	{ updateHashes = false, reportOnly = false, showSame = false } = {},
+) {
+	return TRANSLATED_LOCALES.filter((locale) => Object.hasOwn(modules, locale))
+		.map((locale) =>
+			checkTranslation(modules.base, modules[locale], locale, {
+				updateHashes,
+				reportOnly,
+				showSame,
+			}),
+		)
+		.every(Boolean);
+}
+
+function printIdentifierProblems(problems) {
+	for (const problem of problems) {
+		console.error(problem);
 	}
 }
 
-if (failed && !reportOnly) {
-	process.exit(1);
+function reportableModules(modules) {
+	const baseProblems = localeIdentifierProblems(
+		modules.base,
+		`${COURSE_SLUG}/${DEFAULT_LOCALE}`,
+	);
+
+	if (baseProblems.length > 0) {
+		printIdentifierProblems(baseProblems);
+		return { base: modules.base };
+	}
+
+	return {
+		base: modules.base,
+		...validTranslations(modules),
+	};
+}
+
+function validTranslations(modules) {
+	const valid = {};
+
+	for (const locale of TRANSLATED_LOCALES) {
+		const problems = localeIdentifierProblems(
+			modules[locale],
+			`${COURSE_SLUG}/${locale}`,
+		);
+
+		if (problems.length > 0) {
+			printIdentifierProblems(problems);
+		} else {
+			valid[locale] = modules[locale];
+		}
+	}
+
+	return valid;
+}
+
+function checkStandalone(modules, { updateHashes, reportOnly, showSame }) {
+	if (reportOnly && !updateHashes) {
+		return checkContentTranslations(reportableModules(modules), {
+			reportOnly,
+			showSame,
+		});
+	}
+
+	const problems = identifierProblems(modules);
+	if (problems.length > 0) {
+		printIdentifierProblems(problems);
+		return false;
+	}
+
+	return checkContentTranslations(modules, {
+		updateHashes,
+		reportOnly,
+		showSame,
+	});
+}
+
+if (import.meta.main) {
+	const modules = await loadModules();
+	process.exitCode = checkStandalone(modules, {
+		updateHashes: process.argv.includes("--update-hashes"),
+		reportOnly: process.argv.includes("--report"),
+		showSame: process.argv.includes("--show-same"),
+	})
+		? 0
+		: 1;
 }
