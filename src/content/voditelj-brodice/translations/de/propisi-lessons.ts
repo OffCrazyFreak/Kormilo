@@ -306,7 +306,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Flagge:** Ein kroatisches Boot ist grundsätzlich verpflichtet, die kroatische Flagge zu führen. Die Verordnung für Schiffe und Yachten beschreibt den Heckflaggenstock, die Gaffel bei Segelfahrzeugen und wann die Flagge tagsüber geführt werden muss. Inwieweit diese Vorgaben zum Anbringungsort und zu den Tageszeiten für Boote gelten, ist offen.\n\nEin **ausländisches Boot** führt im kroatischen Küstenmeer und in den Binnengewässern die Flagge seines Staates und die kroatische Flagge, außer bei friedlicher Durchfahrt (Seegesetzbuch, Pomorski zakonik, Art. 66 Abs. 2, NN 17/19). Üblich ist, die eigene Flagge am Heck und die kroatische vorn an einer erhöhten Stelle zu führen. Dasselbe gilt für dich: In fremden Gewässern führst du deren Flagge.\n\nMit den Flaggen des Signalbuchs wird ein Boot zu festlichen Anlässen **über die Toppen geflaggt**.",
+					"**Flagge:** Art. 1003 Abs. 2 des Seegesetzbuchs sieht eine Geldbuße vor, wenn ein kroatisches Boot die kroatische Flagge nicht vorschriftsgemäß führt. Daraus ergibt sich die grundsätzliche Pflicht, sie zu führen. Die Verordnung für Schiffe und Yachten beschreibt den Heckflaggenstock, die Gaffel bei Segelfahrzeugen und wann die Flagge tagsüber geführt werden muss. Inwieweit diese Vorgaben zum Anbringungsort und zu den Tageszeiten für Boote gelten, ist offen.\n\nEin **ausländisches Boot** führt im kroatischen Küstenmeer und in den Binnengewässern die Flagge seines Staates und die kroatische Flagge, außer bei friedlicher Durchfahrt (Seegesetzbuch, Pomorski zakonik, Art. 66 Abs. 2, NN 17/19). Üblich ist, die eigene Flagge am Heck und die kroatische vorn an einer erhöhten Stelle zu führen. Richte dich in fremden Gewässern beim Führen der Gastlandflagge nach den Regeln und Gepflogenheiten des Küstenstaats.\n\nMit den Flaggen des Signalbuchs wird ein Boot zu festlichen Anlässen **über die Toppen geflaggt**.",
 			},
 			{
 				type: "source-note",
@@ -490,12 +490,12 @@ const lessons: ILesson[] = [
 				columns: ["Fahrzeug", "Nicht näher als"],
 				rows: [
 					["Fahrzeuge ab 30 m Länge, Wasserflugzeuge (vom Ufer)", "300 m"],
-					["Fahrzeuge von 15 m bis 30 m (vom Ufer)", "150 m"],
+					["Fahrzeuge von 15 m bis unter 30 m (vom Ufer)", "150 m"],
 					["Fahrzeuge kürzer als 15 m (vom Ufer)", "50 m"],
 					["Gleitfahrt (Gleitboote, Wassermotorräder)", "nur weiter als 300 m"],
 					[
 						"Zaun eines ausgewiesenen Badebereichs (vom Zaun)",
-						"50 m (kürzer als 15 m), 100 m (15 m bis 30 m und Wasserflugzeuge), 300 m (ab 30 m Länge)",
+						"50 m (kürzer als 15 m), 100 m (15 m bis unter 30 m und Wasserflugzeuge), 300 m (ab 30 m Länge)",
 					],
 				],
 			},
@@ -503,19 +503,19 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Beim Ein- oder Auslaufen, beim Ankern, beim Anlegen am Ufer oder wenn es der Verlauf des Fahrwassers erfordert, darfst du näher ans Ufer fahren. Fahr so langsam, dass du leicht und schnell drehen und anhalten kannst. Ruderboote, Kajaks, Kanus, Tretboote und Boards dürfen auch näher als 50 m heran.\n\n**Geschwindigkeit:** Wenn nichts anderes vorgeschrieben ist, fährst du im Streifen bis **300 m** vom Ufer, in engen Kanälen sowie auf den Zufahrten zu Häfen und Ankerplätzen höchstens **8 Knoten**, mit besonderer Aufmerksamkeit (NN 52/25, Art. 50 Abs. 1). An manchen Stellen (z. B. Pelješki kanal, Mali Ždrelac) gelten besondere Beschränkungen.\n\n**Ankern:** Ankere nicht näher als **150 m** am Ufer eines natürlichen Badebereichs und nicht näher als **50 m** am Zaun eines ausgewiesenen Badebereichs (NN 52/25, Art. 53 Abs. 9).\n\n**Festmachen am Ufer:** Kein Teil des Fahrzeugs, auch keine ausgebrachte Ankerkette und keine Leine, darf **70 m oder mehr** vom Ufer entfernt sein. Gemessen wird vom äußersten Punkt von Bug oder Heck bis zu der Stelle, an der die Kette oder die Leine ins Wasser eintaucht (Art. 53 Abs. 7; die Änderung NN 40/26 hat die Grenze von 50 m auf 70 m angehoben).",
+					"Beim Ein- oder Auslaufen, beim Ankern, beim Anlegen am Ufer oder wenn es der Verlauf des Fahrwassers erfordert, darfst du näher ans Ufer fahren. Fahr so langsam, dass du leicht und schnell drehen und anhalten kannst. Ruderboote, Kajaks, Kanus, Tretboote und Boards dürfen auch näher als 50 m heran.\n\n**Geschwindigkeit:** Wenn nichts anderes vorgeschrieben ist, fährst du im Streifen bis **300 m** vom Ufer, in engen Kanälen sowie auf den Zufahrten zu Häfen und Ankerplätzen höchstens **8 Knoten**, mit besonderer Aufmerksamkeit (NN 52/25, Art. 50 Abs. 1). An manchen Stellen (z. B. Pelješki kanal, Mali Ždrelac) gelten besondere Beschränkungen.\n\n**Ankern:** Ankere mindestens **150 m** vom Ufer eines natürlichen Badebereichs entfernt. Wähle neben einem ausgewiesenen Badebereich den Ankerplatz so, dass dein Fahrzeug beim Schwojen durchgehend mindestens **50 m** Abstand zur Absperrung hält (NN 52/25, Art. 53 Abs. 9 Nr. 4 und 5).\n\n**Festmachen am Ufer:** Kein Teil des Fahrzeugs, auch keine ausgebrachte Ankerkette und keine Leine, darf **70 m oder mehr** vom Ufer entfernt sein. Gemessen wird vom äußersten Punkt von Bug oder Heck bis zu der Stelle, an der die Kette oder die Leine ins Wasser eintaucht (Art. 53 Abs. 7; die Änderung NN 40/26 hat die Grenze von 50 m auf 70 m angehoben).",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Wassermotorräder (skuteri, Jet-Skis)** sind Boote, daher gelten für sie dieselben Regeln zum Abstand vom Ufer und zur Gleitfahrt wie für andere Boote (Verordnung NN 52/25, Art. 49 und 50).\n\nSchwimm im ausgewiesenen Badebereich innerhalb der Absperrung aus Bojen und Leine. In einem natürlichen Badebereich gilt grundsätzlich eine Grenze von 100 m ab dem Ufer. Du darfst weiter hinausschwimmen, wenn etwa Untiefen oder Riffe das Befahren des Badebereichs unmöglich machen. Das Hafenamt kann auch eine organisierte Sportveranstaltung jenseits dieser Grenze genehmigen.\n\nWenn du von einem Fahrzeug ins Wasser gehst, darfst du unmittelbar daneben baden, sofern es sicher vor Anker liegt, der Propeller außer Betrieb ist und weder der Schiffsverkehr noch Badende gefährdet werden (NN 72/21, Art. 53).\n\nIm Bereich eines ausgewiesenen Badebereichs ist die Fahrt von Fahrzeugen verboten, erlaubt sind nur ein Tretboot und ein Paddleboard (Verordnung NN 72/21, Art. 50 Abs. 2; NN 52/25, Art. 49 Abs. 5). Für Fahrzeuge gilt auch die allgemeine Pflicht: Du darfst niemanden gefährden (Art. 49 Abs. 8 der Verordnung NN 52/25), also fahr bei Badenden langsam und halte Abstand.",
+					"**Wassermotorräder (skuteri, Jet-Skis)** sind Boote, daher gelten für sie dieselben Regeln zum Abstand vom Ufer und zur Gleitfahrt wie für andere Boote (Verordnung NN 52/25, Art. 49 und 50).\n\nSchwimm im ausgewiesenen Badebereich innerhalb der Absperrung aus Bojen und Leine. In einem natürlichen Badebereich gilt grundsätzlich eine Grenze von 100 m ab dem Ufer. Du darfst weiter hinausschwimmen, wenn etwa Untiefen oder Riffe das Befahren des Badebereichs unmöglich machen. Das Hafenamt kann auch eine organisierte sportliche Aktivität jenseits dieser Grenze genehmigen.\n\nWenn du von einem Fahrzeug ins Wasser gehst, darfst du unmittelbar daneben baden, sofern es sicher vor Anker liegt, der Propeller außer Betrieb ist und weder der Schiffsverkehr noch Badende gefährdet werden (NN 72/21, Art. 53).\n\nIm Bereich eines ausgewiesenen Badebereichs ist die Fahrt von Fahrzeugen verboten, erlaubt sind nur ein Tretboot und ein Paddleboard (Verordnung NN 72/21, Art. 50 Abs. 2; NN 52/25, Art. 49 Abs. 5). Für Fahrzeuge gilt auch die allgemeine Pflicht: Du darfst niemanden gefährden (Art. 49 Abs. 8 der Verordnung NN 52/25), also fahr bei Badenden langsam und halte Abstand.",
 			},
 			{
 				type: "warning",
 				level: "B",
 				markdown:
-					"**Vorsicht bei alten Lernunterlagen.** Ältere Unterlagen (zum Beispiel von 2013) lehren andere Regeln: Yachten 150 m, andere Boote 50 m vom Ufer. Heute zählt die Länge des Fahrzeugs (kürzer als 15 m: 50 m, 15 bis 30 m: 150 m, ab 30 m: 300 m) und höchstens 8 Knoten bis 300 m vom Ufer (Verordnung NN 52/25, Art. 49 und 50). Nennt dir eine Prüfperson die alte Zahl, antworte nach der geltenden Vorschrift und sag, dass sie sich geändert hat.",
+					"**Vorsicht bei alten Lernunterlagen.** Ältere Unterlagen (zum Beispiel von 2013) lehren andere Regeln: Yachten 150 m, andere Boote 50 m vom Ufer. Heute zählt die Länge des Fahrzeugs (kürzer als 15 m: 50 m, 15 m bis unter 30 m: 150 m, ab 30 m: 300 m) und höchstens 8 Knoten bis 300 m vom Ufer (Verordnung NN 52/25, Art. 49 und 50). Nennt dir eine Prüfperson die alte Zahl, antworte nach der geltenden Vorschrift und sag, dass sie sich geändert hat.",
 			},
 			{
 				type: "visual",
@@ -564,8 +564,8 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "propisi-043" },
 		],
 		cheatSheet: [
-			"Vom Ufer: kürzer als 15 m: 50 m, 15 bis 30 m: 150 m, ab 30 m: 300 m.",
-			"Zaun eines ausgewiesenen Badebereichs: mit einem Fahrzeug kürzer als 15 m nicht näher als 50 m, weder in Fahrt noch vor Anker.",
+			"Vom Ufer: kürzer als 15 m: 50 m, 15 m bis unter 30 m: 150 m, ab 30 m: 300 m.",
+			"Abstand zur Absperrung eines ausgewiesenen Badebereichs in Fahrt: 50 m für Fahrzeuge unter 15 m, 100 m für Fahrzeuge von 15 m bis unter 30 m und Wasserflugzeuge sowie 300 m für Fahrzeuge ab 30 m. Vor Anker muss das Fahrzeug beim Schwojen durchgehend mindestens 50 m Abstand halten.",
 			"Schwimm im ausgewiesenen Badebereich innerhalb der Absperrung. Im natürlichen Badebereich gilt grundsätzlich eine Grenze von 100 m ab dem Ufer.",
 			"Natürlicher Badebereich: nicht näher als 150 m vom Ufer ankern.",
 			"Gleitfahrt nur weiter als 300 m vom Ufer.",

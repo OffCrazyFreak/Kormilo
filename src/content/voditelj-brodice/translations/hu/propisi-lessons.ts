@@ -328,7 +328,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Zászló:** Horvát csónakon általános kötelezettség a horvát lobogó viselése. A hajókra és jachtokra vonatkozó rendelet ír a taton lévő zászlórúdról, a vitorlások csúcsrúdjáról és arról, mikor kell nappal felvonni a lobogót. Tisztázatlan, hogy ezek az elhelyezési és időbeli szabályok milyen mértékben vonatkoznak a csónakokra.\n\n**Külföldi csónaknak** horvát parti tengeren és belső vizeken a saját országa zászlaját és a horvát zászlót kell viselnie, kivéve békés áthaladáskor (Pomorski zakonik, 66. cikk, 2. bekezdés, NN 17/19). A szokás szerint a saját zászló a tatra, a horvát zászló előre, magasabb pontra kerül. Ugyanez vonatkozik rád is: külföldi vizeken a fogadó ország zászlaját viseld.\n\nÜnnepi alkalmakkor a csónakot a jelzőkód zászlóival **díszítik fel**.",
+					"**Zászló:** A tengerhajózási törvénykönyv 1003. cikkének 2. bekezdése bírságot ír elő, ha a horvát csónak nem az előírt módon viseli a horvát lobogót. Ebből következik az általános lobogóviselési kötelezettség. A hajókra és jachtokra vonatkozó rendelet ír a taton lévő zászlórúdról, a vitorlások csúcsrúdjáról és arról, mikor kell nappal felvonni a lobogót. Tisztázatlan, hogy ezek az elhelyezési és időbeli szabályok milyen mértékben vonatkoznak a csónakokra.\n\n**Külföldi csónaknak** horvát parti tengeren és belső vizeken a saját országa zászlaját és a horvát zászlót kell viselnie, kivéve békés áthaladáskor (Pomorski zakonik, 66. cikk, 2. bekezdés, NN 17/19). A szokás szerint a saját zászló a tatra, a horvát zászló előre, magasabb pontra kerül. Külföldi vizeken a parti állam szabályai és szokásai szerint viseld a vendéglobogót.\n\nÜnnepi alkalmakkor a csónakot a jelzőkód zászlóival **díszítik fel**.",
 			},
 			{
 				type: "source-note",
@@ -369,7 +369,7 @@ const translation: ILesson[] = [
 			"Lajstromozás: 2,5 m-nél hosszabb vagy 5 kW-nál erősebb csónak.",
 			"Magánhasználatú: ST 123456. Üzleti célú: 123456 ST. Közcélú: RH 123456 ST.",
 			"15 kW fölött kötelező biztosítási kötvény.",
-			"A horvát csónak horvát lobogót visel. A hajókra és jachtokra vonatkozó rendelet írja le a lobogó helyét és használatának idejét. Külföldi csónak horvát vizeken mindkét lobogót viseli, kivéve ártalmatlan áthaladáskor.",
+			"A horvát csónak horvát lobogót visel. A hajókra és jachtokra vonatkozó rendelet írja le a lobogó helyét és használatának idejét. Külföldi csónak horvát vizeken mindkét lobogót viseli, kivéve békés áthaladáskor.",
 		],
 		source: "original",
 	},
@@ -535,7 +535,10 @@ const translation: ILesson[] = [
 						"30 m hosszú és hosszabb járművek, hidroplánok (a parttól)",
 						"300 m",
 					],
-					["15 és 30 m közötti járművek (a parttól)", "150 m"],
+					[
+						"legalább 15 m-es, de 30 m-nél rövidebb járművek (a parttól)",
+						"150 m",
+					],
 					["15 m-nél rövidebb járművek (a parttól)", "50 m"],
 					[
 						"Sikló üzemmód (sikló motorcsónakok, vízi robogók)",
@@ -543,7 +546,7 @@ const translation: ILesson[] = [
 					],
 					[
 						"Kiépített fürdőhely vízi határa (a határtól mérve)",
-						"50 m (15 m-nél rövidebb), 100 m (15 és 30 m közötti hajók és hidroplánok), 300 m (30 m hosszú és hosszabb)",
+						"50 m (15 m-nél rövidebb), 100 m (legalább 15 m-es, de 30 m-nél rövidebb hajók és hidroplánok), 300 m (30 m hosszú és hosszabb)",
 					],
 				],
 			},
@@ -551,7 +554,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Közelebb mehetsz a parthoz a kikötőbe be- vagy onnan kihajózáskor, horgonyzáskor, a partnál kikötéskor vagy ha ezt a hajóút vonala megköveteli. Lassíts annyira, hogy könnyen és gyorsan tudj fordulni és megállni. Evezős csónakkal, kajakkal, kenuval, vízibiciklivel és deszkával 50 m-nél közelebb is mehetsz.\n\n**Sebesség:** eltérő előírás hiányában a parttól számított **300 m-es** sávban, szűk csatornákban, valamint kikötők és horgonyzóhelyek megközelítésekor legfeljebb **8 csomóval**, fokozott figyelemmel hajózhatsz (NN 52/25, 50. cikk, 1. bekezdés). Egyes helyeken, például a Pelješaci-csatornában és a Mali Ždrelac-szorosban külön korlátozások érvényesek.\n\n**Horgonyzás:** természetes fürdőhely partjától **150 m-nél**, kiépített fürdőhely kijelölt határától **50 m-nél** közelebb ne horgonyozz (NN 52/25, 53. cikk, 9. bekezdés).\n\n**Part menti kikötés:** a jármű egyetlen része, a leengedett horgonylánc vagy kötél sem lehet **70 m-re vagy távolabb** a parttól. A mérés az orr vagy a tat legszélső pontjától addig a helyig tart, ahol a lánc vagy a kötél a tengerbe ér (53. cikk, 7. bekezdés, az NN 40/26 módosítás 50 m-ről 70 m-re emelte a határt).",
+					"Közelebb mehetsz a parthoz a kikötőbe be- vagy onnan kihajózáskor, horgonyzáskor, a partnál kikötéskor vagy ha ezt a hajóút vonala megköveteli. Lassíts annyira, hogy könnyen és gyorsan tudj fordulni és megállni. Evezős csónakkal, kajakkal, kenuval, vízibiciklivel és deszkával 50 m-nél közelebb is mehetsz.\n\n**Sebesség:** eltérő előírás hiányában a parttól számított **300 m-es** sávban, szűk csatornákban, valamint kikötők és horgonyzóhelyek megközelítésekor legfeljebb **8 csomóval**, fokozott figyelemmel hajózhatsz (NN 52/25, 50. cikk, 1. bekezdés). Egyes helyeken, például a Pelješaci-csatornában és a Mali Ždrelac-szorosban külön korlátozások érvényesek.\n\n**Horgonyzás:** Természetes fürdőhely partjától legalább **150 m-re** horgonyozz. Kiépített fürdőhely mellett úgy válassz horgonyzóhelyet, hogy a jármű a horgony körül elfordulva is végig legalább **50 m-re** maradjon a fürdőhely határától (NN 52/25, 53. cikk, 9. bekezdés, 4. és 5. pont).\n\n**Part menti kikötés:** a jármű egyetlen része, a leengedett horgonylánc vagy kötél sem lehet **70 m-re vagy távolabb** a parttól. A mérés az orr vagy a tat legszélső pontjától addig a helyig tart, ahol a lánc vagy a kötél a tengerbe ér (53. cikk, 7. bekezdés, az NN 40/26 módosítás 50 m-ről 70 m-re emelte a határt).",
 			},
 			{
 				type: "text",
@@ -563,7 +566,7 @@ const translation: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"**Figyelj a régi jegyzetekre.** A régebbi, például 2013-as anyagokban a jachtok parttávolsága 150 m, a többi csónaké 50 m. Ma a hajó hosszúsága számít: 15 m alatt 50 m, 15 és 30 m között 150 m, 30 m-től 300 m. A parttól 300 m-ig legfeljebb 8 csomóval haladhatsz (NN 52/25, 49. és 50. cikk). Ha a vizsgáztató régi számot mond, válaszolj a hatályos előírás szerint, és jelezd, hogy megváltozott a szabály.",
+					"**Figyelj a régi jegyzetekre.** A régebbi, például 2013-as anyagokban a jachtok parttávolsága 150 m, a többi csónaké 50 m. Ma a hajó hosszúsága számít: 15 m alatt 50 m, 15 m-től 30 m alatti hosszig 150 m, 30 m-től 300 m. A parttól 300 m-ig legfeljebb 8 csomóval haladhatsz (NN 52/25, 49. és 50. cikk). Ha a vizsgáztató régi számot mond, válaszolj a hatályos előírás szerint, és jelezd, hogy megváltozott a szabály.",
 			},
 			{
 				type: "visual",
@@ -635,8 +638,8 @@ const translation: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"Parttávolság: 15 m alatt 50 m, 15 és 30 m között 150 m, 30 m-től 300 m.",
-			"15 m-nél rövidebb járművel menetben és horgonyzáskor is maradj legalább 50 m-re a kiépített fürdőhely kijelölt határától.",
+			"Parttávolság: 15 m alatt 50 m, 15 m-től 30 m alatti hosszig 150 m, 30 m-től 300 m.",
+			"Távolság a kiépített fürdőhely határától menetben: 50 m a 15 m-nél rövidebb járműveknek, 100 m a legalább 15 m-es, de 30 m-nél rövidebb járműveknek és a hidroplánoknak, 300 m a 30 m-es vagy hosszabb járműveknek. Horgonyzáskor a járműnek a horgony körüli elfordulás közben végig legalább 50 m-re kell maradnia a határtól.",
 			"Kiépített fürdőhelyen az elkerített területen belül ússz. Természetes fürdőhelyen a parttól mért 100 m az általános határ.",
 			"Természetes fürdőhely partjától legalább 150 m-re horgonyozz.",
 			"Siklásban csak a parttól 300 m-nél távolabb haladhatsz.",

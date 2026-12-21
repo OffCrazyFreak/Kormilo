@@ -50,7 +50,7 @@ const lessons: ILesson[] = [
 					["Erste-Hilfe-Kasten", "IIIc bis III"],
 					[
 						"Radarreflektor",
-						"Ein Boot mit einer Höchstgeschwindigkeit von mehr als 20 Knoten braucht in den Fahrtgebieten IIIc bis I einen Radarreflektor. Bei Nacht oder verminderter Sicht braucht ihn jedes Boot.",
+						"Ein Boot mit einer Höchstgeschwindigkeit von mehr als 20 Knoten braucht in den Fahrtgebieten IIIc bis I einen Radarreflektor. Nimm zur Sicherheit in jedem Fahrtgebiet einen Radarreflektor mit, wenn du nachts oder bei verminderter Sicht fährst.",
 					],
 					["Reserveanker, Schallsignalgerät", "ab IIIb"],
 					["Notsteuerung (Segelboot oder ein eingebauter Motor)", "ab IIIa"],
@@ -95,7 +95,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Verordnung über Boote, kleine Fahrzeuge und Yachten (NN 13/20), Anhang 10, Punkte 4.1.12 und 4.1.23 bis 4.1.28 sowie Tabellen 4.2-1 und 4.2-2, geändert durch Art. 5 und 6 in NN 52/20. Zuletzt geprüft am 21.12.2026. Die Vorschriften können sich ändern.",
+					'Verordnung über Boote, kleine Fahrzeuge und Yachten (NN 13/20), Anhang 10, Punkte 4.1.12 und 4.1.23 bis 4.1.28 sowie Tabellen 4.2-1 und 4.2-2, geändert durch Art. 5 und 6 in NN 52/20.\n\nPunkt 4.1.12(7) verlangt den Reflektor auch für alle Boote bei Fahrt "nachts und bei verminderter Sicht". Dieser Satz nennt kein Fahrtgebiet. In den Tabellen 4.2-1 und 4.2-2 bleibt IV leer. Nimm zur Sicherheit in jedem Fahrtgebiet einen Reflektor mit, wenn du nachts oder bei verminderter Sicht fährst.\n\nZuletzt geprüft am 21.12.2026. Die Vorschriften können sich ändern.',
 			},
 			{
 				type: "text",

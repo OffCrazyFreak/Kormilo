@@ -306,7 +306,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Bandiera:** Una barca croata ha l'obbligo generale di battere la bandiera croata. Il regolamento per navi e yacht indica l'asta di poppa, il picco sulle unità a vela e quando la bandiera va esposta di giorno. Resta da chiarire in che misura queste regole sulla posizione e sugli orari si applichino alle barche.\n\nUna **barca straniera** nel mare territoriale croato e nelle acque interne espone la bandiera del proprio Stato e la bandiera croata, tranne nel passaggio inoffensivo (Pomorski zakonik, art. 66, comma 2, NN 17/19). Per consuetudine espone la propria bandiera a poppa e quella croata a prua, in un punto rialzato. Lo stesso vale per te: nelle acque altrui esponi la loro bandiera.\n\nCon le bandiere del Codice internazionale dei segnali la barca si **pavesa** nelle occasioni di festa.",
+					"**Bandiera:** L'art. 1003, comma 2, del Codice marittimo prevede una sanzione se una barca croata non batte la bandiera croata come prescritto. Da qui si ricava l'obbligo generale di esporla. Il regolamento per navi e yacht indica l'asta di poppa, il picco sulle unità a vela e quando la bandiera va esposta di giorno. Resta da chiarire in che misura queste regole sulla posizione e sugli orari si applichino alle barche.\n\nUna **barca straniera** nel mare territoriale croato e nelle acque interne espone la bandiera del proprio Stato e la bandiera croata, tranne nel passaggio inoffensivo (Pomorski zakonik, art. 66, comma 2, NN 17/19). Per consuetudine espone la propria bandiera a poppa e quella croata a prua, in un punto rialzato. Nelle acque straniere segui le regole e le usanze dello Stato costiero per esporre la bandiera di cortesia.\n\nCon le bandiere del Codice internazionale dei segnali la barca si **pavesa** nelle occasioni di festa.",
 			},
 			{
 				type: "source-note",
@@ -490,12 +490,12 @@ const lessons: ILesson[] = [
 				columns: ["Unità", "Non più vicino di"],
 				rows: [
 					["Unità lunghe 30 m e più, idrovolanti (dalla costa)", "300 m"],
-					["Unità da 15 m a 30 m (dalla costa)", "150 m"],
+					["Unità da 15 m a meno di 30 m (dalla costa)", "150 m"],
 					["Unità più corte di 15 m (dalla costa)", "50 m"],
 					["Planata (scafi plananti, moto d'acqua)", "solo oltre 300 m"],
 					[
 						"Recinto di una zona di balneazione attrezzata (dal recinto)",
-						"50 m (più corte di 15 m), 100 m (da 15 m a 30 m e idrovolanti), 300 m (30 m e più)",
+						"50 m (più corte di 15 m), 100 m (da 15 m a meno di 30 m e idrovolanti), 300 m (30 m e più)",
 					],
 				],
 			},
@@ -503,7 +503,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Puoi avvicinarti di più alla costa per entrare o uscire dal porto, ancorare o accostare a riva, oppure se lo richiede la conformazione della via navigabile. Rallenta quanto basta per poter virare e fermarti facilmente e in fretta. Barche a remi, kayak, canoe, pedalò e tavole possono stare anche più vicino di 50 m.\n\n**Velocità:** se non è prescritto altrimenti, nella fascia fino a **300 m** dalla costa, nei canali stretti e negli accessi a porti e ancoraggi si naviga al massimo a **8 kn**, con particolare attenzione (NN 52/25, art. 50 comma 1). In alcuni punti (per esempio Pelješki kanal (Canale di Sabbioncello), Mali Ždrelac) valgono limitazioni particolari.\n\n**Ancoraggio:** non ancorarti più vicino di **150 m** dalla costa di una zona di balneazione naturale né più vicino di **50 m** dal recinto di una zona di balneazione attrezzata (NN 52/25, art. 53 comma 9).\n\n**Ormeggio alla costa:** nessuna parte dell'unità, nemmeno la catena dell'ancora o la cima calate, può trovarsi a **70 m o più** dalla costa. Si misura dal punto estremo di prua o di poppa fino al punto in cui la catena o la cima entra in mare (art. 53 comma 7; la modifica NN 40/26 ha alzato il limite da 50 m a 70 m).",
+					"Puoi avvicinarti di più alla costa per entrare o uscire dal porto, ancorare o accostare a riva, oppure se lo richiede la conformazione della via navigabile. Rallenta quanto basta per poter virare e fermarti facilmente e in fretta. Barche a remi, kayak, canoe, pedalò e tavole possono stare anche più vicino di 50 m.\n\n**Velocità:** se non è prescritto altrimenti, nella fascia fino a **300 m** dalla costa, nei canali stretti e negli accessi a porti e ancoraggi si naviga al massimo a **8 kn**, con particolare attenzione (NN 52/25, art. 50 comma 1). In alcuni punti (per esempio Pelješki kanal (Canale di Sabbioncello), Mali Ždrelac) valgono limitazioni particolari.\n\n**Ancoraggio:** Non ancorarti a meno di **150 m** dalla costa di una zona di balneazione naturale. Vicino a una zona attrezzata scegli il punto di ancoraggio in modo che l'unità resti sempre ad almeno **50 m** dal recinto mentre ruota attorno all'ancora (NN 52/25, art. 53, comma 9, punti 4 e 5).\n\n**Ormeggio alla costa:** nessuna parte dell'unità, nemmeno la catena dell'ancora o la cima calate, può trovarsi a **70 m o più** dalla costa. Si misura dal punto estremo di prua o di poppa fino al punto in cui la catena o la cima entra in mare (art. 53 comma 7; la modifica NN 40/26 ha alzato il limite da 50 m a 70 m).",
 			},
 			{
 				type: "text",
@@ -515,7 +515,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"**Attenzione alle vecchie dispense.** Le dispense più vecchie (per esempio quelle del 2013) insegnano regole diverse: yacht 150 m, altre barche 50 m dalla costa. Oggi conta la lunghezza dell'unità (sotto i 15 m: 50 m, da 15 m a 30 m: 150 m, 30 m e più: 300 m) e al massimo 8 kn fino a 300 m dalla costa (Pravilnik NN 52/25, art. 49 e 50). Se chi ti interroga cita il vecchio numero, rispondi secondo la norma in vigore e di' che è cambiata.",
+					"**Attenzione alle vecchie dispense.** Le dispense più vecchie (per esempio quelle del 2013) insegnano regole diverse: yacht 150 m, altre barche 50 m dalla costa. Oggi conta la lunghezza dell'unità (sotto i 15 m: 50 m, da 15 m a meno di 30 m: 150 m, 30 m e più: 300 m) e al massimo 8 kn fino a 300 m dalla costa (Pravilnik NN 52/25, art. 49 e 50). Se chi ti interroga cita il vecchio numero, rispondi secondo la norma in vigore e di' che è cambiata.",
 			},
 			{
 				type: "visual",
@@ -565,8 +565,8 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "propisi-043" },
 		],
 		cheatSheet: [
-			"Dalla costa: più corte di 15 m 50 m, da 15 m a 30 m 150 m, 30 m e più 300 m.",
-			"Recinto di una zona di balneazione attrezzata: con un'unità più corta di 15 m non più vicino di 50 m, né in navigazione né all'ancora.",
+			"Dalla costa: più corte di 15 m 50 m, da 15 m a meno di 30 m 150 m, 30 m e più 300 m.",
+			"Distanza dal recinto di una zona di balneazione attrezzata in navigazione: 50 m per le unità sotto i 15 m, 100 m per quelle da 15 m a meno di 30 m e per gli idrovolanti, 300 m per quelle di 30 m o più. All'ancora l'unità deve restare sempre a 50 m o più dal recinto mentre ruota attorno all'ancora.",
 			"Nelle zone di balneazione attrezzate nuota dentro il recinto. In quelle naturali il limite generale è di 100 m dalla costa.",
 			"Zona di balneazione naturale: non ancorarti più vicino di 150 m dalla costa.",
 			"Planata solo oltre 300 m dalla costa.",

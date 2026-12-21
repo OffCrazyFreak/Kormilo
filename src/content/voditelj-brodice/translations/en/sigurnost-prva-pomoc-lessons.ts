@@ -47,7 +47,7 @@ const lessons: ILesson[] = [
 					["First-aid kit", "IIIc to III"],
 					[
 						"Radar reflector",
-						"A boat with a maximum speed above 20 knots needs a radar reflector in areas IIIc through I. Every boat also needs one when navigating at night or in reduced visibility.",
+						"A boat with a maximum speed above 20 knots needs a radar reflector in areas IIIc through I. For safety, carry one in any area when navigating at night or in reduced visibility.",
 					],
 					["Spare anchor, sound signalling device", "from IIIb onwards"],
 					[
@@ -92,7 +92,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Ordinance on Boats, Small Craft and Yachts (NN 13/20), Annex 10, points 4.1.12 and 4.1.23 to 4.1.28 and tables 4.2-1 and 4.2-2, amended by Arts. 5 and 6 in NN 52/20. Last checked 2026-12-21. Rules can change.",
+					'Ordinance on Boats, Small Craft and Yachts (NN 13/20), Annex 10, points 4.1.12 and 4.1.23 to 4.1.28 and tables 4.2-1 and 4.2-2, amended by Arts. 5 and 6 in NN 52/20.\n\nPoint 4.1.12(7) also requires a reflector for all boats navigating "at night and in conditions of reduced visibility". That wording gives no area, while tables 4.2-1 and 4.2-2 leave IV blank. For safety, carry one in any area when navigating at night or in reduced visibility.\n\nLast checked 2026-12-21. Rules can change.',
 			},
 			{
 				type: "text",

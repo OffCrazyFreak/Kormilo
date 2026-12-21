@@ -306,7 +306,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Flag:** A Croatian boat has a general duty to fly the Croatian flag. The regulation for ships and yachts describes the stern flagstaff, the gaff on a sailing vessel and when the flag must fly by day. It leaves the application of those placement and daylight rules to small boats unclear.\n\nA **foreign boat** in our territorial sea and internal waters flies the flag of its own state and the Croatian flag, except in innocent passage (Maritime Code, Pomorski zakonik, Art. 66(2), NN 17/19). By custom it flies its own flag at the stern and the Croatian one at the front, in a raised position. The same applies to you: in foreign waters you fly their flag.\n\nA boat is **dressed** with signal code flags for festive occasions.",
+					"**Flag:** Art. 1003(2) of the Maritime Code provides for a fine if a Croatian boat fails to fly the Croatian flag as prescribed. This implies a general duty to fly the flag. The regulation for ships and yachts describes the stern flagstaff, the gaff on a sailing vessel and when the flag must fly by day. It leaves the application of those placement and daylight rules to small boats unclear.\n\nA **foreign boat** in our territorial sea and internal waters flies the flag of its own state and the Croatian flag, except in innocent passage (Maritime Code, Pomorski zakonik, Art. 66(2), NN 17/19). By custom it flies its own flag at the stern and the Croatian one at the front, in a raised position. In foreign waters, follow the coastal state's rules and customs on flying its courtesy flag.\n\nA boat is **dressed** with signal code flags for festive occasions.",
 			},
 			{
 				type: "source-note",
@@ -490,12 +490,12 @@ const lessons: ILesson[] = [
 				columns: ["Vessel", "No closer than"],
 				rows: [
 					["Vessels 30 m and longer, seaplanes (from the shore)", "300 m"],
-					["Vessels from 15 m to 30 m (from the shore)", "150 m"],
+					["Vessels from 15 m to under 30 m (from the shore)", "150 m"],
 					["Vessels shorter than 15 m (from the shore)", "50 m"],
 					["Planing (planing boats, personal watercraft)", "only beyond 300 m"],
 					[
 						"Fence of a designated bathing area (from the fence)",
-						"50 m (shorter than 15 m), 100 m (15 m to 30 m and seaplanes), 300 m (30 m and longer)",
+						"50 m (shorter than 15 m), 100 m (15 m to under 30 m and seaplanes), 300 m (30 m and longer)",
 					],
 				],
 			},
@@ -503,7 +503,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"You may come closer to shore to enter or leave a harbour, to anchor or come alongside the shore, or where the shape of the fairway requires it. Slow down enough to turn and stop easily and quickly. Rowing boats, kayaks, canoes, pedal boats and boards may also go closer than 50 m.\n\n**Speed:** unless otherwise prescribed, in the belt up to **300 m** from the shore, in narrow channels and on the approaches to harbours and anchorages you sail at most **8 knots**, with special care (NN 52/25, Art. 50(1)). In some places (for example the Pelješki kanal, Mali Ždrelac) special limits apply.\n\n**Anchoring:** do not anchor closer than **150 m** to the shore of a natural bathing area or closer than **50 m** to the fence of a designated bathing area (NN 52/25, Art. 53(9)).\n\n**Mooring to the shore:** no part of the vessel, including a lowered anchor chain or rope, may be **70 m or more** from the shore. It is measured from the end point of the bow or stern to the place where the chain or rope enters the sea (Art. 53(7); the amendment NN 40/26 raised the limit from 50 m to 70 m).",
+					"You may come closer to shore to enter or leave a harbour, to anchor or come alongside the shore, or where the shape of the fairway requires it. Slow down enough to turn and stop easily and quickly. Rowing boats, kayaks, canoes, pedal boats and boards may also go closer than 50 m.\n\n**Speed:** unless otherwise prescribed, in the belt up to **300 m** from the shore, in narrow channels and on the approaches to harbours and anchorages you sail at most **8 knots**, with special care (NN 52/25, Art. 50(1)). In some places (for example the Pelješki kanal, Mali Ždrelac) special limits apply.\n\n**Anchoring:** Do not anchor closer than **150 m** to the shore of a natural bathing area. Near a designated bathing area, choose a spot that keeps the vessel at least **50 m** from the fence throughout its swing at anchor (NN 52/25, Art. 53(9), points 4 and 5).\n\n**Mooring to the shore:** no part of the vessel, including a lowered anchor chain or rope, may be **70 m or more** from the shore. It is measured from the end point of the bow or stern to the place where the chain or rope enters the sea (Art. 53(7); the amendment NN 40/26 raised the limit from 50 m to 70 m).",
 			},
 			{
 				type: "text",
@@ -515,7 +515,7 @@ const lessons: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"**Beware of old study materials.** Older materials (for example those from 2013) teach different rules: yachts 150 m, other boats 50 m from the shore. Today the length of the vessel counts (shorter than 15 m 50 m, 15 to 30 m 150 m, 30 m and longer 300 m) and at most 8 knots up to 300 m from the shore (Ordinance NN 52/25, Art. 49 and 50). If the examiner mentions the old figure, answer according to the valid regulation and say that it has changed.",
+					"**Beware of old study materials.** Older materials (for example those from 2013) teach different rules: yachts 150 m, other boats 50 m from the shore. Today the length of the vessel counts (shorter than 15 m 50 m, 15 m to under 30 m 150 m, 30 m and longer 300 m) and at most 8 knots up to 300 m from the shore (Ordinance NN 52/25, Art. 49 and 50). If the examiner mentions the old figure, answer according to the valid regulation and say that it has changed.",
 			},
 			{
 				type: "visual",
@@ -564,8 +564,8 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "propisi-043" },
 		],
 		cheatSheet: [
-			"From the shore: shorter than 15 m 50 m, 15 to 30 m 150 m, 30 m and longer 300 m.",
-			"Fence of a designated bathing area: with a vessel shorter than 15 m no closer than 50 m, whether sailing or at anchor.",
+			"From the shore: shorter than 15 m 50 m, 15 m to under 30 m 150 m, 30 m and longer 300 m.",
+			"From a designated bathing area fence while underway: 50 m for vessels under 15 m, 100 m for vessels from 15 m to under 30 m and for seaplanes, and 300 m for vessels 30 m or longer. At anchor, keep the vessel at least 50 m from the fence throughout its swing.",
 			"Swim inside the fence at designated bathing areas. At natural bathing areas the general limit is 100 m from shore.",
 			"Natural bathing area: do not anchor closer than 150 m to the shore.",
 			"Planing only beyond 300 m from the shore.",

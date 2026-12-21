@@ -49,7 +49,7 @@ const translation: ILesson[] = [
 					["Komplet prve pomoči", "IIIc do III"],
 					[
 						"Radarski reflektor",
-						"Čoln z največjo hitrostjo nad 20 vozlov potrebuje radarski reflektor na območjih od IIIc do I. Potrebuje ga tudi vsak čoln, ki pluje ponoči ali ob zmanjšani vidljivosti.",
+						"Čoln z največjo hitrostjo nad 20 vozlov potrebuje radarski reflektor na območjih od IIIc do I. Zaradi varnosti ga imej na čolnu na vsakem območju, kadar pluješ ponoči ali ob zmanjšani vidljivosti.",
 					],
 					[
 						"Rezervno sidro, sredstvo za zvočno signalizacijo",
@@ -100,7 +100,7 @@ const translation: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Pravilnik o brodicama, čamcima i jahtama (NN 13/20), dodatek 10, točke 4.1.12 in 4.1.23 do 4.1.28 ter preglednici 4.2-1 in 4.2-2, spremenjeni s 5. in 6. členom v NN 52/20. Nazadnje preverjeno 21. 12. 2026. Pravila se lahko spremenijo.",
+					"Pravilnik o brodicama, čamcima i jahtama (NN 13/20), dodatek 10, točke 4.1.12 in 4.1.23 do 4.1.28 ter preglednici 4.2-1 in 4.2-2, spremenjeni s 5. in 6. členom v NN 52/20.\n\nTočka 4.1.12(7) zahteva reflektor tudi za vse čolne, ki plujejo ponoči in v razmerah zmanjšane vidljivosti. Pri tem ne navede območja, v preglednicah 4.2-1 in 4.2-2 pa je polje za IV prazno. Zaradi varnosti ga imej na čolnu na vsakem območju, kadar pluješ ponoči ali ob zmanjšani vidljivosti.\n\nNazadnje preverjeno 21. 12. 2026. Pravila se lahko spremenijo.",
 			},
 			{
 				type: "text",

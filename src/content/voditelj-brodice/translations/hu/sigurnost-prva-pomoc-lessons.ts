@@ -46,7 +46,7 @@ const translation: ILesson[] = [
 					["Elsősegélydoboz", "IIIc körzettől a III. körzetig"],
 					[
 						"Radarreflektor",
-						"Ha a csónak végsebessége 20 csomó fölött van, a IIIc-től az I. körzetig radarreflektor kell. Éjszaka vagy csökkent látási viszonyok között minden csónakra kell.",
+						"Ha a csónak végsebessége 20 csomó fölött van, a IIIc-től az I. körzetig radarreflektor kell. A biztonság kedvéért minden körzetben legyen nálad radarreflektor, ha éjszaka vagy csökkent látási viszonyok között hajózol.",
 					],
 					["Tartalék horgony és hangjelző eszköz", "IIIb körzettől felfelé"],
 					[
@@ -94,7 +94,7 @@ const translation: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"A csónakokról, kis vízi járművekről és jachtokról szóló rendelet (NN 13/20) 10. mellékletének 4.1.12. és 4.1.23. és 4.1.28. közötti pontjai és 4.2-1., 4.2-2. táblázata, az NN 52/20 5. és 6. cikke szerinti módosítással. Ellenőrzés dátuma 2026. 12. 21. A szabályok változhatnak.",
+					"A csónakokról, kis vízi járművekről és jachtokról szóló rendelet (NN 13/20) 10. mellékletének 4.1.12. és 4.1.23. és 4.1.28. közötti pontjai és 4.2-1., 4.2-2. táblázata, az NN 52/20 5. és 6. cikke szerinti módosítással.\n\nA 4.1.12(7) pont az éjszaka és csökkent látási viszonyok között hajózó összes csónakra előírja a radarreflektort. Ennél a mondatnál nem jelöl meg körzetet, a 4.2-1. és 4.2-2. táblázatban pedig üres a IV. körzet mezője. A biztonság kedvéért minden körzetben legyen nálad radarreflektor, ha éjszaka vagy csökkent látási viszonyok között hajózol.\n\nEllenőrzés dátuma 2026. 12. 21. A szabályok változhatnak.",
 			},
 			{
 				type: "text",

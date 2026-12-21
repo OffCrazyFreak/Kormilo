@@ -1396,7 +1396,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Schwimm im ausgewiesenen Badebereich innerhalb der Absperrung aus Bojen und Leine. In einem natürlichen Badebereich gilt grundsätzlich eine Grenze von 100 m ab dem Ufer. Du darfst weiter hinausschwimmen, wenn etwa Untiefen oder Riffe das Befahren des Badebereichs unmöglich machen. Das Hafenamt kann auch eine organisierte Sportveranstaltung jenseits dieser Grenze genehmigen. Wenn du von einem Fahrzeug ins Wasser gehst, darfst du unmittelbar daneben baden, sofern es sicher vor Anker liegt, der Propeller außer Betrieb ist und weder der Schiffsverkehr noch Badende gefährdet werden (NN 72/21, Art. 53).",
+			"Schwimm im ausgewiesenen Badebereich innerhalb der Absperrung aus Bojen und Leine. In einem natürlichen Badebereich gilt grundsätzlich eine Grenze von 100 m ab dem Ufer. Du darfst weiter hinausschwimmen, wenn etwa Untiefen oder Riffe das Befahren des Badebereichs unmöglich machen. Das Hafenamt kann auch eine organisierte sportliche Aktivität jenseits dieser Grenze genehmigen. Wenn du von einem Fahrzeug ins Wasser gehst, darfst du unmittelbar daneben baden, sofern es sicher vor Anker liegt, der Propeller außer Betrieb ist und weder der Schiffsverkehr noch Badende gefährdet werden (NN 72/21, Art. 53).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama (Verordnung über die Bedingungen und die Art der Aufrechterhaltung der Ordnung in den Häfen), Art. 53 (NN 72/21)",
 		difficulty: 1,
@@ -1459,7 +1459,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Das Verbot gilt für alle Badegäste, egal wie gut sie schwimmen: Außerhalb des abgegrenzten Wasserbereichs eines eingerichteten Badeplatzes darf nicht geschwommen werden (NN 72/21, Art. 53 Abs. 1). Eine",
+			"Das Verbot gilt für alle Badegäste, egal wie gut sie schwimmen: Außerhalb des abgegrenzten Wasserbereichs eines eingerichteten Badeplatzes darf nicht geschwommen werden (NN 72/21, Art. 53 Abs. 1).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama (Verordnung über die Bedingungen und die Art der Aufrechterhaltung der Ordnung in den Häfen), Art. 53 (NN 72/21)",
 		difficulty: 1,

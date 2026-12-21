@@ -46,7 +46,7 @@ const lessons: ILesson<"sigurnost-prva-pomoc">[] = [
 					["Kutija prve pomoći", "IIIc do III"],
 					[
 						"Radarski reflektor",
-						"Radarski reflektor treba brodici čija je najveća brzina veća od 20 čvorova u područjima od IIIc do I. Treba ga i svaka brodica koja plovi noću ili u smanjenoj vidljivosti.",
+						"Radarski reflektor treba brodici čija je najveća brzina veća od 20 čvorova u područjima od IIIc do I. Za sigurnost ga nosi kad ploviš noću ili u smanjenoj vidljivosti, u svakom području.",
 					],
 					["Rezervno sidro, sredstvo za zvučno oglašavanje", "od IIIb dalje"],
 					[
@@ -94,7 +94,7 @@ const lessons: ILesson<"sigurnost-prva-pomoc">[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Pravilnik o brodicama, čamcima i jahtama (NN 13/20), Dodatak 10, točke 4.1.12 i 4.1.23 do 4.1.28 te tablice 4.2-1 i 4.2-2, izmijenjeni čl. 5. i 6. u NN 52/20. Zadnje provjereno 21.12.2026. Pravila se mogu promijeniti.",
+					'Pravilnik o brodicama, čamcima i jahtama (NN 13/20), Dodatak 10, točke 4.1.12 i 4.1.23 do 4.1.28 te tablice 4.2-1 i 4.2-2, izmijenjeni čl. 5. i 6. u NN 52/20.\n\nTočka 4.1.12(7) radarski reflektor traži i za sve brodice koje plove "noću i u uvjetima smanjene vidljivosti". Tu ne navodi područje, a tablice 4.2-1 i 4.2-2 za IV nemaju oznaku. Za sigurnost ga nosi u svakom području kad ploviš noću ili u smanjenoj vidljivosti.\n\nZadnje provjereno 21.12.2026. Pravila se mogu promijeniti.',
 			},
 			{
 				type: "text",

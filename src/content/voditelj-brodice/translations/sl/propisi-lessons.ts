@@ -327,7 +327,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Zastava:** Za hrvaški čoln velja splošna obveznost izobešanja hrvaške zastave. Pravilnik za ladje in jahte opisuje krmni drog, gafelj pri jadrnicah in primere, ko mora biti zastava izobešena podnevi. V kolikšni meri pravila o mestu in urah veljajo za čolne, ni izrecno določeno.\n\n**Tuj čoln** v hrvaškem teritorialnem morju in notranjih vodah izobeša zastavo svoje države in hrvaško zastavo, razen pri neškodljivem prehodu (Pomorski zakonik, 66. člen, drugi odstavek, NN 17/19). Običajno izobesi svojo zastavo na krmi, hrvaško pa spredaj na dvignjenem mestu. Enako ravnaj tudi ti: v tujih vodah izobesi zastavo države, v kateri pluješ.\n\nOb slovesnih priložnostih čoln **okrasiš** z zastavami signalnega kodeksa.",
+					"**Zastava:** Drugi odstavek 1003. člena Pomorskega zakonika določa globo, če hrvaški čoln zastave ne izobesi na predpisani način. Iz tega izhaja splošna obveznost izobešanja hrvaške zastave. Pravilnik za ladje in jahte opisuje krmni drog, gafelj pri jadrnicah in primere, ko mora biti zastava izobešena podnevi. V kolikšni meri pravila o mestu in urah veljajo za čolne, ni izrecno določeno.\n\n**Tuj čoln** v hrvaškem teritorialnem morju in notranjih vodah izobeša zastavo svoje države in hrvaško zastavo, razen pri neškodljivem prehodu (Pomorski zakonik, 66. člen, drugi odstavek, NN 17/19). Običajno izobesi svojo zastavo na krmi, hrvaško pa spredaj na dvignjenem mestu. V tujih vodah pri izobešanju zastave države gostiteljice upoštevaj njena pravila in običaje.\n\nOb slovesnih priložnostih čoln **okrasiš** z zastavami signalnega kodeksa.",
 			},
 			{
 				type: "source-note",
@@ -531,7 +531,7 @@ const translation: ILesson[] = [
 				columns: ["Plovilo", "Najmanjša oddaljenost"],
 				rows: [
 					["Plovila dolžine 30 m ali več in hidroplani (od obale)", "300 m"],
-					["Plovila od 15 m do 30 m (od obale)", "150 m"],
+					["Plovila od 15 m do manj kot 30 m (od obale)", "150 m"],
 					["Plovila, krajša od 15 m (od obale)", "50 m"],
 					[
 						"Glisiranje (gliserji, vodni skuterji)",
@@ -539,7 +539,7 @@ const translation: ILesson[] = [
 					],
 					[
 						"Ograja urejenega kopališča (od ograje)",
-						"50 m (krajša od 15 m), 100 m (od 15 do 30 m in hidroplani), 300 m (30 m in daljša)",
+						"50 m (krajša od 15 m), 100 m (od 15 m do manj kot 30 m in hidroplani), 300 m (30 m in daljša)",
 					],
 				],
 			},
@@ -547,7 +547,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Obali se smeš približati pri vplutju v pristanišče ali izplutju iz njega, pri sidranju ali pristajanju ob obali ali če to zahteva potek plovne poti. Upočasni toliko, da lahko hitro in brez težav zaviješ in se ustaviš. Čolni na vesla, kajaki, kanuji, vodna kolesa in deske smejo tudi bliže kot 50 m.\n\n**Hitrost:** če ni določeno drugače, v pasu do **300 m** od obale, v ozkih kanalih, na pristopih k pristaniščem in sidriščem pluj posebno previdno in največ z **8 vozli** (NN 52/25, 50. člen, 1. odstavek). Ponekod (npr. Pelješki kanal, Mali Ždrelac) veljajo posebne omejitve.\n\n**Sidranje:** ne sidraj bliže kot **150 m** od obale naravnega kopališča ali bliže kot **50 m** od ograje urejenega kopališča (NN 52/25, 53. člen, 9. odstavek).\n\n**Privez ob obali:** noben del plovila, tudi spuščena sidrna veriga ali vrv, ne sme biti od obale oddaljen **70 m ali več**. Dolžino spuščene verige ali vrvi meri od skrajne točke premca ali krme do mesta, kjer veriga ali vrv vstopi v morje (53. člen, 7. odstavek. Sprememba NN 40/26 je mejo zvišala s 50 m na 70 m).",
+					"Obali se smeš približati pri vplutju v pristanišče ali izplutju iz njega, pri sidranju ali pristajanju ob obali ali če to zahteva potek plovne poti. Upočasni toliko, da lahko hitro in brez težav zaviješ in se ustaviš. Čolni na vesla, kajaki, kanuji, vodna kolesa in deske smejo tudi bliže kot 50 m.\n\n**Hitrost:** če ni določeno drugače, v pasu do **300 m** od obale, v ozkih kanalih, na pristopih k pristaniščem in sidriščem pluj posebno previdno in največ z **8 vozli** (NN 52/25, 50. člen, 1. odstavek). Ponekod (npr. Pelješki kanal, Mali Ždrelac) veljajo posebne omejitve.\n\n**Sidranje:** Ne sidraj bliže kot **150 m** od obale naravnega kopališča. Ob urejenem kopališču izberi sidrišče tako, da plovilo med obračanjem okoli sidra ves čas ostane vsaj **50 m** od ograje (NN 52/25, 53. člen, deveti odstavek, 4. in 5. točka).\n\n**Privez ob obali:** noben del plovila, tudi spuščena sidrna veriga ali vrv, ne sme biti od obale oddaljen **70 m ali več**. Dolžino spuščene verige ali vrvi meri od skrajne točke premca ali krme do mesta, kjer veriga ali vrv vstopi v morje (53. člen, 7. odstavek. Sprememba NN 40/26 je mejo zvišala s 50 m na 70 m).",
 			},
 			{
 				type: "text",
@@ -559,7 +559,7 @@ const translation: ILesson[] = [
 				type: "warning",
 				level: "B",
 				markdown:
-					"**Pazi na stara gradiva.** Starejša gradiva (na primer iz leta 2013) učijo drugačna pravila: jahte 150 m, drugi čolni 50 m od obale. Danes se upošteva dolžina plovila (krajša od 15 m: 50 m, od 15 do 30 m: 150 m, 30 m in daljša: 300 m), v pasu do 300 m od obale pa je največja hitrost 8 vozlov (pravilnik NN 52/25, 49. in 50. člen). Če izpraševalec omeni staro številko, odgovori po veljavnem predpisu in povej, da se je spremenil.",
+					"**Pazi na stara gradiva.** Starejša gradiva (na primer iz leta 2013) učijo drugačna pravila: jahte 150 m, drugi čolni 50 m od obale. Danes se upošteva dolžina plovila (krajša od 15 m: 50 m, od 15 m do manj kot 30 m: 150 m, 30 m in daljša: 300 m), v pasu do 300 m od obale pa je največja hitrost 8 vozlov (pravilnik NN 52/25, 49. in 50. člen). Če izpraševalec omeni staro številko, odgovori po veljavnem predpisu in povej, da se je spremenil.",
 			},
 			{
 				type: "visual",
@@ -630,8 +630,8 @@ const translation: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"Od obale: krajša od 15 m 50 m, od 15 do 30 m 150 m, 30 m in daljša 300 m.",
-			"Ograji urejenega kopališča se s plovilom, krajšim od 15 m, ne približaj na manj kot 50 m, niti med plovbo niti na sidru.",
+			"Od obale: krajša od 15 m 50 m, od 15 m do manj kot 30 m 150 m, 30 m in daljša 300 m.",
+			"Od ograje urejenega kopališča med plovbo: 50 m za plovila pod 15 m, 100 m za plovila od 15 m do manj kot 30 m in hidroplane ter 300 m za plovila dolžine 30 m ali več. Na sidru mora biti plovilo med obračanjem okoli sidra ves čas vsaj 50 m od ograje.",
 			"Na urejenem kopališču plavaj znotraj ograde. Na naravnem kopališču je splošna meja 100 m od obale.",
 			"Naravno kopališče: ne sidraj bliže kot 150 m od obale.",
 			"Glisiranje samo več kot 300 m od obale.",

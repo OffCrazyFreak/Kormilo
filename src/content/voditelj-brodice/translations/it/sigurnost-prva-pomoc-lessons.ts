@@ -50,7 +50,7 @@ const lessons: ILesson[] = [
 					["Cassetta di pronto soccorso", "da IIIc a III"],
 					[
 						"Riflettore radar",
-						"Una barca con velocità massima superiore a 20 nodi deve avere un riflettore radar nelle zone da IIIc a I. Serve anche a ogni barca che naviga di notte o con visibilità ridotta.",
+						"Una barca con velocità massima superiore a 20 nodi deve avere un riflettore radar nelle zone da IIIc a I. Per sicurezza portalo in ogni zona quando navighi di notte o con visibilità ridotta.",
 					],
 					[
 						"Ancora di riserva, dispositivo per segnali sonori",
@@ -101,7 +101,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Regolamento su barche, piccole barche e yacht (NN 13/20), allegato 10, punti 4.1.12 e da 4.1.23 a 4.1.28 e tabelle 4.2-1 e 4.2-2, modificati dagli artt. 5 e 6 in NN 52/20. Ultima verifica il 21/12/2026. Le regole possono cambiare.",
+					"Regolamento su barche, piccole barche e yacht (NN 13/20), allegato 10, punti 4.1.12 e da 4.1.23 a 4.1.28 e tabelle 4.2-1 e 4.2-2, modificati dagli artt. 5 e 6 in NN 52/20.\n\nIl punto 4.1.12(7) richiede il riflettore anche a tutte le barche che navigano di notte e in condizioni di visibilità ridotta, senza indicare una zona. La casella della zona IV è vuota nelle tabelle 4.2-1 e 4.2-2. Per sicurezza porta il riflettore in ogni zona quando navighi di notte o con visibilità ridotta.\n\nUltima verifica il 21/12/2026. Le regole possono cambiare.",
 			},
 			{
 				type: "text",
