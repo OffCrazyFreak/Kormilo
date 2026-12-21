@@ -13,7 +13,7 @@ import {
 	modeQuestionIds,
 } from "@/lib/practice/practice-pool";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
-import useProgress from "@/lib/progress/use-progress";
+import type useProgress from "@/lib/progress/use-progress";
 
 interface INavBadgeContext {
 	progress: ReturnType<typeof useProgress>["progress"];
@@ -58,8 +58,11 @@ function countText(key: NavBadgeKey, context: INavBadgeContext): string | null {
 }
 
 /** The count to show on a sidebar link, such as "3/8" lessons done or the questions to repeat today; null shows nothing, and so does the server render. */
-export default function useNavBadges(): (link: IAppNavLink) => string | null {
-	const { progress, ready, level } = useProgress();
+export default function useNavBadges({
+	progress,
+	ready,
+	level,
+}: ReturnType<typeof useProgress>): (link: IAppNavLink) => string | null {
 	const course = useCourse();
 	const context: INavBadgeContext = {
 		course,
