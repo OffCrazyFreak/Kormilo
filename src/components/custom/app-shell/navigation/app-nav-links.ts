@@ -1,7 +1,9 @@
 import type { LinkProps } from "@tanstack/react-router";
 import type { AppNavPath } from "@/components/custom/app-shell/navigation/app-nav-items";
 import { AREA_SLUGS, INTRO_LESSON } from "@/content/active-course";
+import type { ExamLevel, ICourse } from "@/content/course-types";
 import type { AreaSlug } from "@/content/types";
+import { ALL_DECKS, deckCards } from "@/lib/practice/flashcard-deck";
 import type { PracticeMode } from "@/lib/practice/practice-search";
 
 /** A lesson or an area of the course (its title is read in the language of the page), a page of the learn section, or the name of a practice mode in `appShell.practiceLinks`. */
@@ -100,6 +102,18 @@ export const APP_NAV_SECTIONS: Partial<Record<AppNavPath, IAppNavSection>> = {
 	"/lekcije": { overview: { to: "/lekcije" }, links: LEARN_LINKS },
 	"/vjezba": { overview: { to: "/vjezba" }, links: PRACTICE_LINKS },
 };
+
+export function availableNavLinks(
+	links: IAppNavLink[],
+	course: ICourse,
+	level: ExamLevel,
+): IAppNavLink[] {
+	return links.filter(
+		(entry) =>
+			entry.link.to !== "/vjezba/usmeno" ||
+			deckCards(course, level, ALL_DECKS).length > 0,
+	);
+}
 
 function matches(key: string, current: string) {
 	return current === key || current.startsWith(`${key}/`);
