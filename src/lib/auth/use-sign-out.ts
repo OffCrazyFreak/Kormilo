@@ -42,8 +42,6 @@ async function forgetAppPushAddresses(signal: AbortSignal): Promise<boolean> {
 	const endpoints = await storedNativeEndpoints();
 	signal.throwIfAborted();
 
-	if (!endpoints.length) return true;
-
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	try {
 		return await Promise.race([
@@ -57,7 +55,7 @@ async function forgetAppPushAddresses(signal: AbortSignal): Promise<boolean> {
 	}
 }
 
-// The iPhone app has no session cookie, so it removes its push address, ends the session the token names and forgets the token.
+// The app revokes its bearer session with the push cleanup, then clears the local credentials.
 async function endAppSession(signal: AbortSignal): Promise<boolean> {
 	try {
 		signal.throwIfAborted();
@@ -67,17 +65,13 @@ async function endAppSession(signal: AbortSignal): Promise<boolean> {
 			return false;
 		}
 
-		signal.throwIfAborted();
-		await unsubscribeFromPush();
-		const { error } = await authClient.signOut({ fetchOptions: { signal } });
-
-		if (error) {
-			return false;
-		}
-
-		// A sign-in that took over meanwhile saved a new token, which must stay.
+		// Revocation has committed. Still tell Better Auth so its client hooks run.
+		await authClient
+			.signOut({ fetchOptions: { signal } })
+			.catch(() => undefined);
 		if ((await readSessionToken()) === token) {
-			await clearSessionToken();
+			await clearSessionToken().catch(() => undefined);
+			await unsubscribeFromPush().catch(() => undefined);
 		}
 
 		return true;
@@ -100,7 +94,7 @@ async function endSessionOnServer(cancel: AbortSignal): Promise<boolean> {
 
 	if (IS_IOS_APP) {
 		try {
-			return await withNativePushLock(() => endAppSession(controller.signal));
+			return await endAppSession(controller.signal);
 		} finally {
 			clearTimeout(timer);
 		}
@@ -201,7 +195,10 @@ export default function useSignOut() {
 		// A reply still on its way for this learner must not land in the next learner's card.
 		await cancelReminderQueries(queryClient);
 
-		if (!(await endSessionOnServer(cancel))) {
+		const ended = IS_IOS_APP
+			? await withNativePushLock(() => endSessionOnServer(cancel))
+			: await endSessionOnServer(cancel);
+		if (!ended) {
 			// A sign-in took over and the page is on its way to Google, so there is nothing to restore.
 			if (!wasSignOutAbandoned()) {
 				restoreSession(hintBefore);

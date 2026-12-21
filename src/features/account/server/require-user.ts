@@ -16,14 +16,20 @@ class UnauthorizedError extends Error {
 }
 
 // Route guards are only UX; every server function that touches account data calls this itself.
-export async function requireUser(
-	lookup: SessionLookup,
-): Promise<ISessionUser> {
+export async function requireSession<T>(
+	lookup: () => Promise<T | null>,
+): Promise<T> {
 	const session = await lookup();
 
 	if (!session) {
 		throw new UnauthorizedError();
 	}
 
-	return session.user;
+	return session;
+}
+
+export async function requireUser(
+	lookup: SessionLookup,
+): Promise<ISessionUser> {
+	return (await requireSession(lookup)).user;
 }

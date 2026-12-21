@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { and, desc, eq, exists, max, notInArray, sql } from "drizzle-orm";
-import { pushSubscription, studyReminder, user } from "@/db/schema";
+import { and, desc, eq, exists, gt, max, notInArray, sql } from "drizzle-orm";
+import { pushSubscription, session, studyReminder, user } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import { dueReminder } from "@/features/account/server/reminders/due-reminders";
 import {
@@ -75,8 +75,10 @@ export async function saveReminderLocale(
 // A learner never keeps more browsers than this; the oldest go first.
 const MAX_SUBSCRIPTIONS_PER_USER = 5;
 
+type ReminderWriter = Pick<AppDatabase, "delete" | "insert" | "select">;
+
 function reminderStatement(
-	db: AppDatabase,
+	db: ReminderWriter,
 	userId: string,
 	input: SaveReminderInput,
 	now: Date,
@@ -117,7 +119,7 @@ function subscriptionKeys(subscription: DeviceSubscription) {
 }
 
 function subscriptionStatements(
-	db: AppDatabase,
+	db: ReminderWriter,
 	userId: string,
 	subscription: NonNullable<SaveReminderInput["subscription"]>,
 ) {
@@ -167,8 +169,37 @@ export async function saveReminder(
 	db: AppDatabase,
 	userId: string,
 	input: SaveReminderInput,
+	sessionId: string,
 	now: Date = new Date(),
 ): Promise<void> {
+	const subscription = input.subscription;
+	if (input.enabled && subscription && !("keys" in subscription)) {
+		await db.transaction(async (tx) => {
+			// A native request may still reach the database after its client signed out.
+			const [active] = await tx
+				.select({ id: session.id })
+				.from(session)
+				.where(
+					and(
+						eq(session.id, sessionId),
+						eq(session.userId, userId),
+						gt(session.expiresAt, new Date()),
+					),
+				);
+			if (!active) throw new Error("The native reminder session has ended");
+
+			await reminderStatement(tx, userId, input, now);
+			for (const statement of subscriptionStatements(
+				tx,
+				userId,
+				subscription,
+			)) {
+				await statement;
+			}
+		});
+		return;
+	}
+
 	const reminder = reminderStatement(db, userId, input, now);
 
 	if (!input.enabled) {
