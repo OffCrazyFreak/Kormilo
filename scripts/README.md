@@ -8,7 +8,8 @@ The `.mjs` scripts run in Node. The translation scripts also read TypeScript thr
 - `checks/check-nested-surfaces.mjs` backs `pnpm check:surfaces`: warns, never fails, about a bordered, ringed or shadowed surface inside another one.
 - `checks/check-i18n.mjs` backs `pnpm check:i18n`: fails on interface text written in code instead of `src/messages`.
 - `checks/check-messages.mjs` backs `pnpm check:messages`: every message is valid ICU and every language has the keys and placeholders of Croatian.
-- `checks/check-content-i18n.mjs`: checks that course translations keep the structure of the Croatian originals; `pnpm check` runs it.
+- `pnpm check:course` runs `checks/check-course.mjs` and the `checks/course-*.mjs` helpers. See [course invariants](../docs/CONTENT.md#invariants) for the catalog, answer, sync and exam checks. This includes translation validation and runs once in `pnpm check`.
+- `checks/check-content-i18n.mjs` compares raw translations and source hashes. Use `--report` for progress and [the translation workflow](../docs/I18N.md#course-content) for manual hash updates.
 - `generate-messages-index.mjs`: writes `src/messages/<locale>/index.ts`; run it after adding or removing a message file (`--check` runs in `pnpm check`).
 - `dump-translation-packs.mjs` backs `pnpm i18n:packs`: writes review packs of one language to a folder.
 - `lib-load-content.mjs` uses `alias-loader.mjs` to read the selected course and each raw translation. Both the checker and review packs use the same source.

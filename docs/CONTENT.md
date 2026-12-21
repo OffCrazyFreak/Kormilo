@@ -61,7 +61,15 @@ The list drives the badge "Redovito na ispitu" on those questions and cards, the
 
 ## Invariants
 
-`tsc` rejects a visual that is not a `VisualId`, a level other than `A`, `B` or `common` and a source that is not allowed (`src/content/types.ts`), and `check-content-i18n` compares the translations with their originals. The area maps also check membership at compile time. Keep these rules by hand: no duplicate ids or slugs, a `check` block points at an existing question, a single or true-false question has exactly one correct option, a multi question has at least two, a true-false question has exactly the options `t` and `f`, a question's `lesson` exists, a `check` block's question is visible at the block's level (a `common` block needs a `common` question), no long dash (en, em, minus sign or horizontal bar), every area has questions for each level it teaches, and enough questions exist to build both mock exams.
+Run `pnpm check:course` before publishing. It loads the original and translation files without a database or browser. The same check runs once inside `pnpm check`. Fix the first reported item and rerun. The checker stops before building lookup tables when raw IDs collide and before drawing exams when references are broken.
+
+- Keep unique IDs or slugs within each collection and unique option IDs within a question. Keep the area order, subjects, common introduction and server sync IDs consistent with the active course.
+- Give each area practice questions for each level it teaches. A lesson check must link back to its lesson and be visible at the block's level. A common block needs a common question. Glossary entries can point across areas. Use registered visuals and the allowed source and level tags.
+- Single and true-false questions have exactly one correct answer. True-false options are `t` then `f`. Multi questions have at least two correct answers. Keep question and option IDs, selectable answers and exam totals within the account sync limits.
+- Give a recurring topic questions from one area. Its cards can come from several areas. No question or card may belong to two topics. Reserve fewer places than the draw size. A topic with no candidates for a category has no quota there. An exemption cannot reduce an applicable topic below its quota.
+- The checker uses the selected course rules to count distinct eligible questions for A, each B subject and B with the first aid exemption. It also draws each scenario twice with seeds 1, 2, 42 and 100 to compare order, membership, group sizes and quotas.
+
+Review facts, answer meaning, sources, wording and translations by hand. Avoid long dashes in copy, including the minus sign and horizontal bar. A structural check cannot tell when a changed question under an existing ID would change a saved answer's meaning.
 
 ## Writing lessons
 

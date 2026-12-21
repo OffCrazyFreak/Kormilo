@@ -4,6 +4,8 @@ import { DEFAULT_LOCALE, LOCALES } from "../src/lib/i18n/locales.ts";
 
 const { COURSE_SLUG } = await import("@/content/active-course");
 
+export { COURSE_SLUG };
+
 export const ROOT = resolve("src/content", COURSE_SLUG);
 export const TRANSLATED_LOCALES = LOCALES.filter(
 	(locale) => locale !== DEFAULT_LOCALE,
