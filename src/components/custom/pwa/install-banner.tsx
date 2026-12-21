@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl";
 import InstallInstructionsSheet from "@/components/custom/pwa/install-instructions-sheet";
 import { useInstallAction } from "@/components/custom/pwa/use-install-action";
 import { Button } from "@/components/ui/button";
+import { APP_ICONS, SITE_NAME } from "@/lib/product/identity";
 import {
 	isInstallBannerSnoozed,
 	snoozeInstallBanner,
@@ -62,8 +63,8 @@ export default function InstallBanner({
 				<div className="flex flex-col gap-3 rounded-xl border bg-card p-3 shadow-lg">
 					<div className="flex items-center gap-3">
 						<img
-							src="/brand/icons/icon-192.png"
-							alt="Kormilo"
+							src={APP_ICONS.regular192}
+							alt={SITE_NAME}
 							width={48}
 							height={48}
 							className="size-12 shrink-0 rounded-lg"

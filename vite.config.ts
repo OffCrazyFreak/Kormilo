@@ -15,11 +15,18 @@ import {
 	withLocale,
 } from "./src/lib/i18n/locales";
 import { SENTRY_APPLICATION_KEY } from "./src/lib/monitoring/application-key";
+import {
+	APP_ICONS,
+	APP_ID,
+	PLAY_LISTING_URL,
+	SHORTCUT_ICONS,
+	SITE_NAME,
+} from "./src/lib/product/identity";
 
 // The manifest of the default language; the others are written from it by `localizedManifests`.
 const BASE_MANIFEST = {
-	name: "Kormilo: priprema za ispit za voditelja brodice",
-	short_name: "Kormilo",
+	name: `${SITE_NAME}: priprema za ispit za voditelja brodice`,
+	short_name: SITE_NAME,
 	description:
 		"Besplatna priprema za ispit za voditelja brodice A i B kategorije: lekcije, vježba, probni ispit i usmeni ispit.",
 	id: "/",
@@ -36,38 +43,38 @@ const BASE_MANIFEST = {
 	related_applications: [
 		{
 			platform: "play",
-			id: "eu.kormilo.app",
-			url: "https://play.google.com/store/apps/details?id=eu.kormilo.app",
+			id: APP_ID,
+			url: PLAY_LISTING_URL,
 		},
 	],
 	icons: [
 		{
-			src: "/brand/icons/icon-192.png",
+			src: APP_ICONS.regular192,
 			sizes: "192x192",
 			type: "image/png",
 			purpose: "any",
 		},
 		{
-			src: "/brand/icons/icon-512.png",
+			src: APP_ICONS.regular512,
 			sizes: "512x512",
 			type: "image/png",
 			purpose: "any",
 		},
 		{
-			src: "/brand/icons/icon-maskable-192.png",
+			src: APP_ICONS.maskable192,
 			sizes: "192x192",
 			type: "image/png",
 			purpose: "maskable",
 		},
 		{
-			src: "/brand/icons/icon-maskable-512.png",
+			src: APP_ICONS.maskable512,
 			sizes: "512x512",
 			type: "image/png",
 			purpose: "maskable",
 		},
 		// Android draws notification and status bar icons from transparency only, so the full-colour icon would show as a square.
 		{
-			src: "/brand/icons/icon-monochrome-512.png",
+			src: APP_ICONS.monochrome512,
 			sizes: "512x512",
 			type: "image/png",
 			purpose: "monochrome",
@@ -97,13 +104,13 @@ const BASE_MANIFEST = {
 			url: "/lekcije",
 			icons: [
 				{
-					src: "/brand/shortcuts/ucenje.png",
+					src: SHORTCUT_ICONS.lessons.maskable,
 					sizes: "192x192",
 					type: "image/png",
 					purpose: "maskable",
 				},
 				{
-					src: "/brand/shortcuts/ucenje-any.png",
+					src: SHORTCUT_ICONS.lessons.regular,
 					sizes: "192x192",
 					type: "image/png",
 					purpose: "any",
@@ -117,13 +124,13 @@ const BASE_MANIFEST = {
 			url: "/vjezba",
 			icons: [
 				{
-					src: "/brand/shortcuts/vjezba.png",
+					src: SHORTCUT_ICONS.practice.maskable,
 					sizes: "192x192",
 					type: "image/png",
 					purpose: "maskable",
 				},
 				{
-					src: "/brand/shortcuts/vjezba-any.png",
+					src: SHORTCUT_ICONS.practice.regular,
 					sizes: "192x192",
 					type: "image/png",
 					purpose: "any",
@@ -137,13 +144,13 @@ const BASE_MANIFEST = {
 			url: "/ispit",
 			icons: [
 				{
-					src: "/brand/shortcuts/ispit.png",
+					src: SHORTCUT_ICONS.exam.maskable,
 					sizes: "192x192",
 					type: "image/png",
 					purpose: "maskable",
 				},
 				{
-					src: "/brand/shortcuts/ispit-any.png",
+					src: SHORTCUT_ICONS.exam.regular,
 					sizes: "192x192",
 					type: "image/png",
 					purpose: "any",
@@ -166,7 +173,7 @@ const MANIFEST_TEXTS: Record<
 	}
 > = {
 	en: {
-		name: "Kormilo: preparation for the boat skipper exam",
+		name: `${SITE_NAME}: preparation for the boat skipper exam`,
 		description:
 			"Free preparation for the boat skipper exam, categories A and B: lessons, practice, mock exam and oral exam.",
 		screenshots: ["Lessons on a phone", "Lessons on a computer"],
@@ -177,7 +184,7 @@ const MANIFEST_TEXTS: Record<
 		],
 	},
 	de: {
-		name: "Kormilo: Vorbereitung auf die Skipper-Prüfung",
+		name: `${SITE_NAME}: Vorbereitung auf die Skipper-Prüfung`,
 		description:
 			"Kostenlose Vorbereitung auf die Skipper-Prüfung der Kategorien A und B: Lektionen, Übungen, Probeprüfung und mündliche Prüfung.",
 		screenshots: ["Lektionen auf dem Handy", "Lektionen am Computer"],
@@ -188,7 +195,7 @@ const MANIFEST_TEXTS: Record<
 		],
 	},
 	it: {
-		name: "Kormilo: preparazione all'esame da skipper",
+		name: `${SITE_NAME}: preparazione all'esame da skipper`,
 		description:
 			"Preparazione gratuita all'esame da skipper (voditelj brodice), categorie A e B: lezioni, esercizi, simulazione d'esame ed esame orale.",
 		screenshots: ["Lezioni sul telefono", "Lezioni sul computer"],
@@ -199,7 +206,7 @@ const MANIFEST_TEXTS: Record<
 		],
 	},
 	sl: {
-		name: "Kormilo: priprava na izpit za voditelja čolna",
+		name: `${SITE_NAME}: priprava na izpit za voditelja čolna`,
 		description:
 			"Brezplačna priprava na hrvaški izpit za voditelja čolna kategorij A in B: lekcije, vaje, poskusni in ustni izpit.",
 		screenshots: ["Lekcije na telefonu", "Lekcije na računalniku"],
@@ -210,7 +217,7 @@ const MANIFEST_TEXTS: Record<
 		],
 	},
 	hu: {
-		name: "Kormilo: felkészülés a kishajó-vezetői vizsgára",
+		name: `${SITE_NAME}: felkészülés a kishajó-vezetői vizsgára`,
 		description:
 			"Ingyenes felkészülés az A és B kategóriás horvát tengeri hajóvezetői vizsgára: leckék, gyakorlás, próbavizsga és szóbeli vizsga.",
 		screenshots: ["Leckék telefonon", "Leckék számítógépen"],

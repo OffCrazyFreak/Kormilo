@@ -1,10 +1,10 @@
 import toastError from "@/lib/errors/toast-error";
+import { PROGRESS_STORAGE_KEY } from "@/lib/product/storage";
 import {
 	EMPTY_PROGRESS,
 	type IProgressState,
 	parseProgress,
 } from "@/lib/progress/progress-schema";
-import { PROGRESS_STORAGE_KEY } from "@/lib/progress/storage-key";
 
 export type ProgressUpdate = (progress: IProgressState) => IProgressState;
 

@@ -1,6 +1,6 @@
 # Local progress
 
-Progress is stored in the browser under `PROGRESS_STORAGE_KEY` (`src/lib/progress/storage-key.ts`) for every learner. It is the single source every screen reads; while signed in, the account sync ([SYNC.md](./SYNC.md)) merges it with the account in the background.
+Progress is stored in the browser under `PROGRESS_STORAGE_KEY` (`src/lib/product/storage.ts`) for every learner. It is the single source every screen reads; while signed in, the account sync ([SYNC.md](./SYNC.md)) merges it with the account in the background.
 
 In `src/lib/progress/`, `exam/` holds mock exam session actions and selectors, `metrics/` holds accuracy, readiness, daily goals and streaks, and `practice/` holds practice actions and selectors. The store, schema and hooks are available directly in `src/lib/progress/`.
 

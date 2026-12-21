@@ -1,7 +1,6 @@
 import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { nativeAnswerHaptic } from "@/lib/native/native-features";
-
-const STORAGE_KEY = "kormilo:haptics";
+import { HAPTICS_STORAGE_KEY } from "@/lib/product/storage";
 
 // Holds the choice for this tab when storage refuses the write.
 let unsavedChoice: boolean | undefined;
@@ -28,7 +27,7 @@ export function hapticsEnabled(): boolean {
 	if (unsavedChoice !== undefined) return unsavedChoice;
 
 	try {
-		return window.localStorage.getItem(STORAGE_KEY) !== "off";
+		return window.localStorage.getItem(HAPTICS_STORAGE_KEY) !== "off";
 	} catch {
 		return true;
 	}
@@ -36,7 +35,7 @@ export function hapticsEnabled(): boolean {
 
 export function setHapticsEnabled(enabled: boolean) {
 	try {
-		window.localStorage.setItem(STORAGE_KEY, enabled ? "on" : "off");
+		window.localStorage.setItem(HAPTICS_STORAGE_KEY, enabled ? "on" : "off");
 		unsavedChoice = undefined;
 	} catch {
 		unsavedChoice = enabled;

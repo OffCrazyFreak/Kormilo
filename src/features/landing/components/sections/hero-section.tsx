@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { BookOpen, ClipboardCheck, PencilLine } from "lucide-react";
 import { useTranslations } from "use-intl";
 import { studyLinks } from "@/components/custom/layout/header/header";
+import { SITE_NAME } from "@/lib/product/identity";
 import { HERO_WORDMARK } from "../../constants/hero-wordmark";
 import LandingCtas from "../landing-ctas";
 
@@ -14,7 +15,7 @@ export default function HeroSection() {
 			<img
 				className="riva-wordmark"
 				src={HERO_WORDMARK}
-				alt="Kormilo"
+				alt={SITE_NAME}
 				width={2560}
 				height={1152}
 			/>
