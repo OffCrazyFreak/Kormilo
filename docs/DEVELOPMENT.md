@@ -2,7 +2,7 @@
 
 ## Setup
 
-1. Use Node 22.18 or newer and pnpm 12 (`.nvmrc` is 22; `packageManager` in `package.json` pins the exact pnpm). Scripts need Node 22.18 because that is the first Node 22 release that strips TypeScript types by default; the alias loader also needs `module.registerHooks` (22.15).
+1. Use Node 22.22.0 or newer and pnpm 12 (`.nvmrc` is 22; `packageManager` in `package.json` pins the exact pnpm). Node 22.22.0 meets the server analytics requirement and strips TypeScript types by default; the alias loader also needs `module.registerHooks` (22.15).
 2. Run `pnpm install`.
 3. Run `pnpm local:setup`. Every variable is optional for local work: without Google credentials the app runs and only sign-in is off (every sign-in button is hidden or replaced by a note, see [ACCOUNTS.md](./ACCOUNTS.md)).
 4. Run `pnpm dev` (http://localhost:3000). For sign-in, fill the Google values in `.env.local` and add `http://localhost:3000/api/auth/callback/google` to the Google OAuth client.
