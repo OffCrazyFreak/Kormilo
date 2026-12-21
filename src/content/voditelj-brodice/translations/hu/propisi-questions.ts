@@ -975,9 +975,9 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"A 15 m-nél rövidebb hajó legalább 50 m-re, a 15 és 30 m közötti hajó 150 m-re, a 30 m-nél hosszabb hajó 300 m-re maradjon a parttól. Közelebb csak behajózáskor vagy kikötéskor, csökkentett sebességgel mehetsz.",
+			"Szokásos hajózáskor 15 m-nél rövidebb járművel legalább 50 m, 15 m-től 30 m alatti járművel 150 m, 30 m-es vagy hosszabb járművel 300 m távolságot tarts a parttól. Közelebb mehetsz a parthoz a kikötőbe be- vagy onnan kihajózáskor, horgonyzáskor, a partnál kikötéskor vagy ha ezt a hajóút vonala megköveteli. Lassíts annyira, hogy könnyen és gyorsan tudj fordulni és megállni.",
 		ruleRef:
-			"Pravilnik o sigurnosti pomorske plovidbe, 49. cikk, 1. bekezdés (NN 52/25)",
+			"Pravilnik o sigurnosti pomorske plovidbe, 49. cikk, 1. és 2. bekezdés (NN 52/25)",
 		difficulty: 1,
 		source: "original",
 	},
@@ -1347,7 +1347,7 @@ const translation: IQuestion[] = [
 		lesson: "plovidba-uz-obalu",
 		level: "B",
 		type: "single",
-		prompt: "Meddig úszhatnak el a fürdőzők természetes fürdőhely partjától?",
+		prompt: "Mi a parttól mért általános úszási határ természetes fürdőhelyen?",
 		options: [
 			{
 				id: "a",
@@ -1371,7 +1371,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Természetes fürdőhely partjától 100 m-nél távolabb tilos úszni (NN 72/21, 53. cikk, 2. bekezdés). Kivétel a saját, biztonságosan lehorgonyzott jármű melletti úszás, ha a hajócsavar áll.",
+			"Kiépített fürdőhelyen a bójákkal és kötéllel elhatárolt területen belül ússz. Természetes fürdőhelyen az általános határ a parttól mért 100 m. Távolabb is úszhatsz, ha a fürdőhely adottságai, például sekély részek vagy zátonyok, lehetetlenné teszik a hajózást. A kikötőkapitányság szervezett sporttevékenységet is engedélyezhet ezen a határon túl. Ha vízi járműről mész a vízbe, közvetlenül mellette fürödhetsz, ha a jármű biztonságosan le van horgonyozva, a hajócsavar üzemen kívül van, és a fürdés nem veszélyezteti sem a hajózást, sem a fürdőzőket (NN 72/21, 53. cikk).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama, 53. cikk (NN 72/21)",
 		difficulty: 1,
@@ -1434,7 +1434,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"A tilalom úszástudástól függetlenül mindenkire érvényes. A kiépített fürdőhely elkerített vízterületén kívül tilos úszni (NN 72/21, 53. cikk, 1. bekezdés). Kivétel a saját, biztonságosan lehorgonyzott jármű melletti úszás, ha a hajócsavar áll.",
+			"A tilalom úszástudástól függetlenül mindenkire érvényes. A kiépített fürdőhely elkerített vízterületén kívül tilos úszni (NN 72/21, 53. cikk, 1. bekezdés).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama, 53. cikk (NN 72/21)",
 		difficulty: 1,

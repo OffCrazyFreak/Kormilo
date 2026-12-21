@@ -5,6 +5,7 @@ import { safeRedirect } from "@/lib/auth/safe-redirect";
 import { isSigningIn, setSigningIn } from "@/lib/auth/sign-in-state";
 import {
 	abandonSignOut,
+	blocksNativeSignIn,
 	restoreAbandonedViewerHint,
 	whenSignOutDone,
 } from "@/lib/auth/sign-out-state";
@@ -12,6 +13,7 @@ import toastError from "@/lib/errors/toast-error";
 import { localeOfPath } from "@/lib/i18n/locales";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { nativeGoogleIdToken } from "@/lib/native/native-google-sign-in";
+import { SIGN_IN_LANGUAGE_SNAPSHOT_KEY } from "@/lib/product/storage";
 import { writeSnapshot } from "@/lib/session/session-snapshot";
 
 function currentPath(): string {
@@ -95,7 +97,8 @@ async function signInInApp(): Promise<boolean> {
 export default async function signInWithGoogle(
 	returnTo: string = currentPath(),
 ): Promise<void> {
-	if (isSigningIn()) {
+	// Let native sign-out confirm removal before another learner can sign in.
+	if (isSigningIn() || (IS_IOS_APP && blocksNativeSignIn())) {
 		return;
 	}
 
@@ -124,7 +127,7 @@ export default async function signInWithGoogle(
 		}
 
 		const locale = localeOfPath(window.location.pathname);
-		writeSnapshot("sign-in-language", locale);
+		writeSnapshot(SIGN_IN_LANGUAGE_SNAPSHOT_KEY, locale);
 		const { error } = await authClient.signIn.social({
 			provider: "google",
 			callbackURL,

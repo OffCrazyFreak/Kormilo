@@ -11,3 +11,6 @@ export const IS_IOS_APP =
 export function serverUrl(path: string): string {
 	return IS_IOS_APP ? new URL(path, SITE_ORIGIN).href : path;
 }
+
+/** Marks an iPhone app's Apple push token where the reminder tables keep web push addresses, so the two can never collide. */
+export const APNS_ENDPOINT_PREFIX = "apns:";

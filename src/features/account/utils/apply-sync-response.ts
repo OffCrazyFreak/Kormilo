@@ -6,7 +6,7 @@ import type {
 	ISyncResponse,
 } from "@/features/account/utils/sync-schema";
 import { toStudyDay } from "@/lib/dates/study-day";
-import { MAX_STORED_EXAM_SESSIONS } from "@/lib/progress/exam-session-actions";
+import { MAX_STORED_EXAM_SESSIONS } from "@/lib/progress/exam/exam-session-actions";
 import { nextLeitnerEntry } from "@/lib/progress/leitner";
 import { MAX_STORED_ATTEMPTS } from "@/lib/progress/progress-actions";
 import type {

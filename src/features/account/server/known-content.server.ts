@@ -1,4 +1,4 @@
-import course from "@/content/voditelj-brodice";
+import course from "@/content/base-course";
 
 export const KNOWN_QUESTION_IDS: ReadonlySet<string> = new Set(
 	course.questions.map((question) => question.id),

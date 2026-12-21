@@ -3,7 +3,7 @@ import {
 	answeredCount,
 	endedByClock,
 	totalQuestions,
-} from "@/lib/progress/exam-session-selectors";
+} from "@/lib/progress/exam/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 
 export function trackExamSubmitted(session: IExamSession) {

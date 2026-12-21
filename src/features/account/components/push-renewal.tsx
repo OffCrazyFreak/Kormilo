@@ -1,11 +1,24 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { renewBrowserSubscription } from "@/features/account/server/reminders/reminder.functions";
-import { pushSubscriptionSchema } from "@/features/account/utils/reminder-schema";
+import {
+	apnsSubscriptionSchema,
+	type DeviceSubscription,
+	pushSubscriptionSchema,
+} from "@/features/account/utils/reminder-schema";
+import { isSigningOut } from "@/lib/auth/sign-out-state";
 import useAuthStatus from "@/lib/auth/use-auth-status";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
+import {
+	nativePushEndpoint,
+	nativePushGranted,
+	saveNativeEndpoint,
+	withNativePushLock,
+} from "@/lib/native/native-push";
 import {
 	addressFingerprint,
 	currentSubscription,
+	isPushSupported,
 	previousFingerprint,
 	rememberAddress,
 } from "@/lib/pwa/push-support";
@@ -14,18 +27,41 @@ import {
 	SUBSCRIBED_HERE_KEY,
 } from "@/lib/query/reminder-query-keys";
 
-// A browser may rotate its address without a pushsubscriptionchange event. Never ask for permission in the background.
+// The address this device would get pushes at now, without asking for permission.
+async function currentAddress(): Promise<DeviceSubscription | null> {
+	if (IS_IOS_APP) {
+		const endpoint = (await nativePushGranted())
+			? await nativePushEndpoint()
+			: null;
+		const parsed = apnsSubscriptionSchema.safeParse({ endpoint });
+
+		return parsed.success ? parsed.data : null;
+	}
+
+	if (Notification.permission !== "granted") return null;
+	const parsed = pushSubscriptionSchema.safeParse(
+		(await currentSubscription())?.toJSON(),
+	);
+
+	return parsed.success ? parsed.data : null;
+}
+
+// A browser may rotate its address without a pushsubscriptionchange event, and iOS may hand the app a new token. Never ask for permission in the background.
 async function reconcileAddress() {
+	if (IS_IOS_APP && isSigningOut()) return false;
 	const previous = previousFingerprint();
-	if (!previous || Notification.permission !== "granted") return false;
-	const current = await currentSubscription();
+	if (!previous) return false;
+	const current = await currentAddress();
 	if (!current || (await addressFingerprint(current.endpoint)) === previous)
 		return false;
-
-	const parsed = pushSubscriptionSchema.safeParse(current.toJSON());
-	if (!parsed.success || previousFingerprint() !== previous) return false;
+	if (previousFingerprint() !== previous) return false;
+	if (IS_IOS_APP) {
+		if (isSigningOut()) return false;
+		await saveNativeEndpoint(current.endpoint);
+	}
 	const renewed = await renewBrowserSubscription({
-		data: { previous, subscription: parsed.data },
+		data: { previous, subscription: current },
+		signal: IS_IOS_APP ? AbortSignal.timeout(10_000) : undefined,
 	});
 	if (renewed && previousFingerprint() === previous)
 		await rememberAddress(current.endpoint);
@@ -37,7 +73,8 @@ export default function PushRenewal() {
 	const userId = viewer.status === "signed-in" ? viewer.user.id : null;
 	const client = useQueryClient();
 	const { mutate } = useMutation({
-		mutationFn: reconcileAddress,
+		mutationFn: () =>
+			IS_IOS_APP ? withNativePushLock(reconcileAddress) : reconcileAddress(),
 		scope: { id: "reminder-save" },
 		retry: false,
 		onSuccess: async (renewed) => {
@@ -50,7 +87,7 @@ export default function PushRenewal() {
 	});
 
 	useEffect(() => {
-		if (!userId || !("Notification" in window)) return;
+		if (!userId || !isPushSupported()) return;
 		function refresh() {
 			if (document.visibilityState === "visible" && previousFingerprint())
 				mutate();

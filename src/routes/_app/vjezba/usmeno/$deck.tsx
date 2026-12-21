@@ -1,27 +1,17 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import AppNotFoundPage from "@/components/custom/app-shell/app-not-found-page";
-import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
+import { ORAL_DECK_IDS } from "@/content/active-course";
 import OralSession from "@/features/practice/components/flashcards/oral-session";
 import { deckTitle } from "@/features/practice/utils/deck-title";
 import { loadCourse } from "@/lib/content/load-course";
 import hasExtraSegments from "@/lib/has-extra-segments";
 import headTranslator from "@/lib/i18n/head-translator";
-import {
-	ALL_DECKS,
-	type DeckId,
-	RECURRING_DECK,
-} from "@/lib/practice/flashcard-deck";
+import type { DeckId } from "@/lib/practice/flashcard-deck";
 import pageHead from "@/lib/seo/page-head";
 
-const DECK_IDS: readonly string[] = [
-	ALL_DECKS,
-	RECURRING_DECK,
-	...EXAM_SUBJECT_IDS,
-];
-
 function isDeckId(value: string): value is DeckId {
-	return DECK_IDS.includes(value);
+	return ORAL_DECK_IDS.some((id) => id === value);
 }
 
 export const Route = createFileRoute("/_app/vjezba/usmeno/$deck")({

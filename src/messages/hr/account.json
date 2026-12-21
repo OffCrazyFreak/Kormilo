@@ -9,6 +9,7 @@
 		"unsupported": "Ovaj preglednik ne podržava obavijesti.",
 		"needsInstall": "Na iPhoneu i iPadu obavijesti stižu samo u aplikaciji dodanoj na početni zaslon. <link>Kako se dodaje, vidi u Postavkama.</link>",
 		"denied": "Obavijesti su blokirane za ovu stranicu. Uključi ih u postavkama preglednika pa pokušaj ponovno.",
+		"deniedApp": "Obavijesti za Kormilo su isključene. Uključi ih u postavkama iPhonea pa pokušaj ponovno.",
 		"unavailable": "Podsjetnici trenutačno nisu dostupni.",
 		"passed": "Ispit je označen kao položen, pa podsjetnici više ne stižu. Čestitamo!",
 		"enabled": "Podsjetnik je uključen.",
@@ -17,6 +18,7 @@
 		"failed": "Spremanje nije uspjelo. Provjeri vezu i pokušaj ponovno.",
 		"loadFailed": "Podsjetnik se trenutačno ne može učitati. Provjeri vezu i osvježi stranicu.",
 		"notHere": "Podsjetnik je uključen na računu, ali ne i u ovom pregledniku, pa ovdje ništa ne stiže.",
+		"notHereApp": "Podsjetnik je uključen na računu, ali ne i u ovoj aplikaciji, pa ovdje ništa ne stiže.",
 		"enableHere": "Uključi i ovdje",
 		"push": {
 			"title": "Vrijeme je za učenje",

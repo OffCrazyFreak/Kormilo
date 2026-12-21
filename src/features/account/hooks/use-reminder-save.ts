@@ -7,7 +7,13 @@ import type {
 	IReminderSettings,
 	SaveReminderInput,
 } from "@/features/account/utils/reminder-schema";
+import { isSigningOut } from "@/lib/auth/sign-out-state";
 import useAuthStatus from "@/lib/auth/use-auth-status";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
+import {
+	saveNativeEndpoint,
+	withNativePushLock,
+} from "@/lib/native/native-push";
 import {
 	REMINDER_SETTINGS_KEY as SETTINGS_KEY,
 	SUBSCRIBED_HERE_KEY,
@@ -54,19 +60,32 @@ export default function useReminderSave() {
 	const save = useMutation({
 		// One save at a time and in order, so the newest choice is the one the server ends with.
 		scope: { id: "reminder-save" },
-		mutationFn: async ({ input, id, userId }: ISaveRequest) => {
-			// Another learner is signed in now (another tab), and this save would write to their account.
-			if (userId !== currentUserId.current) {
-				throw new Error("The signed-in learner changed");
+		mutationFn: ({ input, id, userId }: ISaveRequest) => {
+			async function saveSettings() {
+				if (
+					userId !== currentUserId.current ||
+					(IS_IOS_APP && isSigningOut())
+				) {
+					throw new Error("The signed-in learner changed");
+				}
+
+				if (isTimeOnly(input) && isSuperseded(id)) {
+					return { skipped: true };
+				}
+
+				if (IS_IOS_APP && input.subscription) {
+					await saveNativeEndpoint(input.subscription.endpoint);
+				}
+
+				await saveReminderSettings({
+					data: input,
+					signal: IS_IOS_APP ? AbortSignal.timeout(10_000) : undefined,
+				});
+
+				return { skipped: false };
 			}
 
-			if (isTimeOnly(input) && isSuperseded(id)) {
-				return { skipped: true };
-			}
-
-			await saveReminderSettings({ data: input });
-
-			return { skipped: false };
+			return IS_IOS_APP ? withNativePushLock(saveSettings) : saveSettings();
 		},
 		onMutate: async ({ input, userId }) => {
 			if (pendingSaves.current === 0) {

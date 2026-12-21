@@ -1,13 +1,12 @@
 import { useSyncExternalStore } from "react";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { matchStatusBar } from "@/lib/native/native-features";
+import { THEME_STORAGE_KEY } from "@/lib/product/storage";
 
 export const THEME_MODES = ["light", "auto", "dark"] as const;
 
 type ThemeMode = (typeof THEME_MODES)[number];
 
-// The inline script in the root route reads this same key before the page is drawn.
-const STORAGE_KEY = "theme";
 const CHANGE_EVENT = "kormilo:theme";
 const THEME_COLORS = { light: "#f6fafe", dark: "#04122a" } as const;
 
@@ -24,7 +23,7 @@ export function readThemeMode(): ThemeMode {
 	}
 
 	try {
-		const stored = window.localStorage.getItem(STORAGE_KEY);
+		const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
 
 		return isThemeMode(stored) ? stored : "auto";
 	} catch {
@@ -68,7 +67,7 @@ export function saveThemeMode(mode: ThemeMode): void {
 	chosenMode = mode;
 
 	try {
-		window.localStorage.setItem(STORAGE_KEY, mode);
+		window.localStorage.setItem(THEME_STORAGE_KEY, mode);
 	} catch {
 		// The choice then lasts until the page closes, which is better than failing.
 	}

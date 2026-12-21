@@ -1,6 +1,6 @@
 import type { ILesson } from "@/content/types";
 
-const lessons: ILesson[] = [
+const lessons: ILesson<"propisi">[] = [
 	{
 		slug: "propisi-i-nadleznost",
 		area: "propisi",
@@ -301,13 +301,13 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Zastava:** hrvatska brodica vije zastavu Republike Hrvatske na **krmenom zastavnom koplju**. Na jedrilici ide na sošnjak ili do visine jedra koja odgovara vrhu sošnjaka. Obavezno je vijati je **danju, od izlaska do zalaska sunca**: u luci i na sidrištu, u unutarnjim morskim vodama i teritorijalnom moru i kad stupaš u vezu s drugim plovilima.\n\n**Strana brodica** u našem teritorijalnom moru i unutarnjim vodama vije zastavu svoje države i hrvatsku zastavu, osim u neškodljivom prolazu (Pomorski zakonik, čl. 66). Običaj je da svoju zastavu vije na krmi, a hrvatsku naprijed, na povišenom mjestu. Isto vrijedi za tebe: u tuđim vodama vijaš njihovu zastavu.\n\nZastavama signalnog kodeksa brodica se **kiti** za svečane prigode.",
+					"**Zastava:** Čl. 1003. st. 2. Pomorskog zakonika predviđa kaznu ako hrvatska brodica ne vije zastavu Republike Hrvatske na propisani način. Iz toga proizlazi opća dužnost vijanja zastave. Propis za brodove i jahte opisuje krmeno koplje, sošnjak na jedrilici i kada se zastava mora vijati danju. Koliko se ta pravila o mjestu i satima primjenjuju na brodice, nije izričito određeno.\n\n**Strana brodica** u našem teritorijalnom moru i unutarnjim vodama vije zastavu svoje države i hrvatsku zastavu, osim u neškodljivom prolazu (Pomorski zakonik, čl. 66. st. 2, NN 17/19). Običaj je da svoju zastavu vije na krmi, a hrvatsku naprijed, na povišenom mjestu. U tuđim vodama vijaj zastavu države domaćina prema njezinim pravilima i običajima.\n\nZastavama signalnog kodeksa brodica se **kiti** za svečane prigode.",
 			},
 			{
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Pravilnik o načinu vijanja zastave (NN 126/07, čl. 2 i 4) pisan je za brodove i jahte. Za brodice posebnog članka nema. Pomorski zakonik čl. 1003(2) kažnjava voditelja brodice hrvatske državne pripadnosti koji ne vije zastavu na propisani način (čl. 180(2)), pa se način vijanja za jahte primjenjuje i na brodicu. Doseg čl. 4 Pravilnika (vijanje danju) Zakonik za brodicu ne navodi.",
+					"Pomorski zakonik (čl. 1003. st. 2) predviđa kaznu ako hrvatska brodica ne vije zastavu na način propisan Zakonikom i propisom iz čl. 180. Pravilnik NN 126/07 (čl. 1, 2 i 4) izričito obuhvaća brodove i jahte. Zadnje provjereno 21.12.2026. Pravila se mogu promijeniti.",
 			},
 			{
 				type: "warning",
@@ -323,7 +323,7 @@ const lessons: ILesson[] = [
 					"Na brodici uvijek: upisni list i uvjerenje voditelja.",
 					"ST 123456 je osobna brodica, 123456 ST gospodarska.",
 					"Motor jači od 15 kW: obavezno osiguranje od odgovornosti.",
-					"Zastava RH na krmenom koplju, obavezno danju u luci i u našim vodama.",
+					"Hrvatska brodica vije zastavu RH. Propis za brodove i jahte opisuje mjesto i sate vijanja.",
 				],
 			},
 			{ type: "check", level: "B", questionId: "propisi-020" },
@@ -334,7 +334,7 @@ const lessons: ILesson[] = [
 			"Upis: brodica dulja od 2,5 m ili jača od 5 kW.",
 			"Osobna: ST 123456; gospodarska: 123456 ST; javna: RH 123456 ST.",
 			"Više od 15 kW: polica obveznog osiguranja.",
-			"Zastava RH na krmenom koplju, od izlaska do zalaska sunca; strana brodica vije svoju i hrvatsku.",
+			"Hrvatska brodica vije zastavu RH. Propis za brodove i jahte opisuje mjesto i sate vijanja. Strana brodica u hrvatskim vodama vije obje zastave, osim u neškodljivom prolazu.",
 		],
 		source: "original",
 	},
@@ -485,12 +485,12 @@ const lessons: ILesson[] = [
 				columns: ["Plovilo", "Ne bliže od"],
 				rows: [
 					["Plovila 30 m i dulja, hidroavioni (od obale)", "300 m"],
-					["Plovila od 15 m do 30 m (od obale)", "150 m"],
+					["Plovila od 15 m do manje od 30 m (od obale)", "150 m"],
 					["Plovila kraća od 15 m (od obale)", "50 m"],
 					["Glisiranje (gliseri, skuteri)", "samo dalje od 300 m"],
 					[
 						"Ograda uređenog kupališta (od ograde)",
-						"50 m (kraća od 15 m), 100 m (od 15 do 30 m i hidroavioni), 300 m (30 m i dulja)",
+						"50 m (kraća od 15 m), 100 m (od 15 m do manje od 30 m i hidroavioni), 300 m (30 m i dulja)",
 					],
 				],
 			},
@@ -498,19 +498,19 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Bliže smiješ samo kad uplovljavaš u luku, ulaziš na sidrište ili pristaješ, i tada moraš usporiti toliko da možeš brzo skrenuti ili stati. Brodice na vesla, kajaci, kanui, pedaline i daske smiju i bliže od 50 m.\n\n**Brzina:** ako nije drukčije propisano, u pojasu do **300 m** od obale, u uskim kanalima te na prilazima luka i sidrišta plovi se najviše **8 čvorova**, uz posebnu pažnju (NN 52/25, čl. 50. st. 1). Na nekim mjestima (npr. Pelješki kanal, Mali Ždrelac) vrijede posebna ograničenja.\n\n**Sidrenje:** ne sidri bliže od **150 m** od obale prirodnog kupališta ni bliže od **50 m** od ograde uređenog kupališta (NN 52/25, čl. 53. st. 9).\n\n**Privez uz obalu:** nijedan dio plovila, pa ni ispušteni sidreni lanac ili uže, ne smije biti udaljen **70 m ili više** od obale. Mjeri se od krajnje točke pramca ili krme do mjesta na kojem lanac ili uže ulazi u more (čl. 53. st. 7, izmjena NN 40/26 podigla je granicu s 50 m na 70 m).",
+					"Obali se smiješ približiti više pri ulasku u luku ili izlasku iz nje, pri sidrenju ili pristajanju uz obalu ili ako to zahtijeva oblik plovnog puta. Uspori tako da možeš lako i brzo skrenuti i stati. Brodice na vesla, kajaci, kanui, pedaline i daske smiju i bliže od 50 m.\n\n**Brzina:** ako nije drukčije propisano, u pojasu do **300 m** od obale, u uskim kanalima te na prilazima luka i sidrišta plovi se najviše **8 čvorova**, uz posebnu pažnju (NN 52/25, čl. 50. st. 1). Na nekim mjestima (npr. Pelješki kanal, Mali Ždrelac) vrijede posebna ograničenja.\n\n**Sidrenje:** Ne sidri bliže od **150 m** od obale prirodnog kupališta. Uz uređeno kupalište odaberi mjesto tako da plovilo pri okretanju oko sidra cijelo vrijeme ostane najmanje **50 m** od ograde (NN 52/25, čl. 53. st. 9. t. 4. i 5.).\n\n**Privez uz obalu:** nijedan dio plovila, pa ni ispušteni sidreni lanac ili uže, ne smije biti udaljen **70 m ili više** od obale. Mjeri se od krajnje točke pramca ili krme do mjesta na kojem lanac ili uže ulazi u more (čl. 53. st. 7, izmjena NN 40/26 podigla je granicu s 50 m na 70 m).",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Skuteri (jet ski)** su brodice, pa za njih vrijede ista pravila o udaljenosti od obale i o glisiranju kao za ostale brodice (Pravilnik NN 52/25, čl. 49. i 50.).\n\n**Kupači** smiju plivati samo unutar ograđenog uređenog kupališta (ograda od plutača i užeta), a na prirodnom kupalištu najviše 100 m od obale. Iznimka je plivanje uz vlastito sigurno usidreno plovilo kojemu je vijak zaustavljen (Pravilnik NN 72/21, čl. 53.). U području uređenog kupališta zabranjena je plovidba plovila, a dopuštene su samo pedalina i daska za veslanje (Pravilnik NN 72/21, čl. 50. st. 2; NN 52/25, čl. 49. st. 5). Za plovila vrijedi i opća dužnost: ne smiješ ugroziti nikoga (čl. 49. st. 8. Pravilnika NN 52/25), pa uz kupače plovi sporo i drži razmak.",
+					"**Skuteri (jet ski)** su brodice, pa za njih vrijede ista pravila o udaljenosti od obale i o glisiranju kao za ostale brodice (Pravilnik NN 52/25, čl. 49. i 50.).\n\nNa uređenom kupalištu plivaj unutar ograde od plutača i užeta. Na prirodnom kupalištu opća je granica 100 m od obale. Smiješ plivati dalje ako oblik kupališta onemogućuje plovidbu, primjerice zbog plićaka ili grebena. Lučka kapetanija može odobriti i organiziranu sportsku aktivnost izvan te granice.\n\nAko u more ulaziš s plovila, smiješ se kupati neposredno uz njega kad je sigurno usidreno, vijak mu je izvan pogona i kupanje ne ugrožava ni plovidbu ni kupače (NN 72/21, čl. 53.).\n\nU području uređenog kupališta zabranjena je plovidba plovila, a dopuštene su samo pedalina i daska za veslanje (Pravilnik NN 72/21, čl. 50. st. 2; NN 52/25, čl. 49. st. 5). Za plovila vrijedi i opća dužnost: ne smiješ ugroziti nikoga (čl. 49. st. 8. Pravilnika NN 52/25), pa uz kupače plovi sporo i drži razmak.",
 			},
 			{
 				type: "warning",
 				level: "B",
 				markdown:
-					"**Pozor na stare skripte.** Starije skripte (na primjer one iz 2013.) uče drukčija pravila: jahte 150 m, ostale brodice 50 m od obale. Danas vrijedi duljina plovila (kraće od 15 m 50 m, od 15 do 30 m 150 m, 30 m i dulje 300 m) i najviše 8 čvorova do 300 m od obale (Pravilnik NN 52/25, čl. 49. i 50.). Ako ispitivač spomene stari broj, odgovori po važećem propisu i reci da se promijenio.",
+					"**Pozor na stare skripte.** Starije skripte (na primjer one iz 2013.) uče drukčija pravila: jahte 150 m, ostale brodice 50 m od obale. Danas vrijedi duljina plovila (kraće od 15 m 50 m, od 15 m do manje od 30 m 150 m, 30 m i dulje 300 m) i najviše 8 čvorova do 300 m od obale (Pravilnik NN 52/25, čl. 49. i 50.). Ako ispitivač spomene stari broj, odgovori po važećem propisu i reci da se promijenio.",
 			},
 			{
 				type: "visual",
@@ -535,7 +535,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Vrijedi Pravilnik o sigurnosti pomorske plovidbe (NN 52/25, izmijenjen u NN 40/26).",
+					"Vrijedi Pravilnik o sigurnosti pomorske plovidbe (NN 52/25, izmijenjen u NN 40/26). Zadnje provjereno 21.12.2026. Pravila se mogu promijeniti.",
 			},
 			{
 				type: "remember",
@@ -548,7 +548,7 @@ const lessons: ILesson[] = [
 					"Balon koji ronilac vuče: žuti ili narančasti, najmanje 30 cm.",
 					"Plutača mjesta ronjenja: narančasta ili crvena, najmanje 30 cm.",
 					"Od ronilačke oznake ili zastave A drži najmanje 50 m.",
-					"Kupači: unutar ograde kupališta, a na prirodnom kupalištu do 100 m od obale.",
+					"Plivaj unutar ograde uređenog kupališta. Na prirodnom kupalištu opća je granica 100 m od obale.",
 					"Kroz uređeno kupalište ne ploviš, osim pedaline i daske za veslanje.",
 				],
 			},
@@ -559,9 +559,9 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "propisi-043" },
 		],
 		cheatSheet: [
-			"Od obale: kraće od 15 m 50 m, 15 do 30 m 150 m, 30 m i dulje 300 m.",
-			"Ograda uređenog kupališta: s plovilom kraćim od 15 m ne bliže od 50 m, ni u plovidbi ni na sidru.",
-			"Kupači plivaju samo unutar ograde kupališta, a na prirodnom do 100 m od obale.",
+			"Od obale: kraće od 15 m 50 m, 15 m do manje od 30 m 150 m, 30 m i dulje 300 m.",
+			"Ograda uređenog kupališta: u plovidbi najmanje 50 m za plovila ispod 15 m, 100 m za plovila od 15 m do manje od 30 m i hidroavione te 300 m za plovila od 30 m naviše. Na sidru plovilo mora ostati najmanje 50 m od ograde cijelo vrijeme dok se okreće oko sidra.",
+			"Plivaj unutar ograde uređenog kupališta. Na prirodnom kupalištu opća je granica 100 m od obale.",
 			"Prirodno kupalište: ne sidri bliže od 150 m od obale.",
 			"Glisiranje samo dalje od 300 m od obale.",
 			"Brzina: do 300 m od obale najviše 8 čv.",

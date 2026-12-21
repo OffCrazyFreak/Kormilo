@@ -1,5 +1,5 @@
-import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
-import type { ISubjectScore } from "@/features/exam/utils/score-exam";
+import type { ReadinessSubjectId } from "@/content/active-course";
+import type { ISubjectScore } from "@/lib/exam/exam-types";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 
 // The saved result is the record, so a later content change never rewrites an old exam's score.
@@ -9,7 +9,7 @@ export function storedSubjectScores(
 ): ISubjectScore[] {
 	return Object.entries(session.perSubject ?? {}).map(
 		([subjectId, result]) => ({
-			subjectId: subjectId as ReadinessSubjectId,
+			subjectId,
 			label: labels[subjectId as ReadinessSubjectId] ?? subjectId,
 			...result,
 		}),

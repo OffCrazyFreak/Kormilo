@@ -1,6 +1,6 @@
 import type { IQuestion } from "@/content/types";
 
-const questions: IQuestion[] = [
+const questions: IQuestion<"propisi">[] = [
 	{
 		id: "propisi-001",
 		area: "propisi",
@@ -597,9 +597,9 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "200 m", correct: false },
 		],
 		explanation:
-			"Plovila kraća od 15 m ne smiju ploviti bliže od 50 m od obale, plovila od 15 do 30 m 150 m, a duža od 30 m 300 m. Bliže smiješ samo radi uplovljavanja ili pristajanja, uz smanjenu brzinu.",
+			"U redovnoj plovidbi od obale drži najmanje 50 m s plovilom kraćim od 15 m, 150 m s plovilom od 15 m do manje od 30 m i 300 m s plovilom od 30 m ili duljim. Obali se smiješ približiti više pri ulasku u luku ili izlasku iz nje, pri sidrenju ili pristajanju uz obalu ili ako to zahtijeva oblik plovnog puta. Uspori tako da možeš lako i brzo skrenuti i stati.",
 		ruleRef:
-			"Pravilnik o sigurnosti pomorske plovidbe, čl. 49. st. 1 (NN 52/25)",
+			"Pravilnik o sigurnosti pomorske plovidbe, čl. 49. st. 1 i 2 (NN 52/25)",
 		difficulty: 1,
 		source: "original",
 	},
@@ -844,7 +844,8 @@ const questions: IQuestion[] = [
 		lesson: "plovidba-uz-obalu",
 		level: "B",
 		type: "single",
-		prompt: "Koliko daleko od obale prirodnog kupališta smiju plivati kupači?",
+		prompt:
+			"Koja je opća granica za plivanje na prirodnom kupalištu, mjereno od obale?",
 		options: [
 			{ id: "a", text: "Najviše 50 m", correct: false },
 			{ id: "b", text: "Najviše 100 m", correct: true },
@@ -852,7 +853,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Najviše 300 m", correct: false },
 		],
 		explanation:
-			"Kupačima je zabranjeno plivati na udaljenosti većoj od 100 m od obale prirodnog kupališta (NN 72/21, čl. 53. st. 2). Iznimka je plivanje uz vlastito sigurno usidreno plovilo kojemu je vijak zaustavljen.",
+			"Na uređenom kupalištu plivaj unutar ograde od plutača i užeta. Na prirodnom kupalištu opća je granica 100 m od obale. Smiješ plivati dalje ako oblik kupališta onemogućuje plovidbu, primjerice zbog plićaka ili grebena. Lučka kapetanija može odobriti i organiziranu sportsku aktivnost izvan te granice. Ako u more ulaziš s plovila, smiješ se kupati neposredno uz njega kad je sigurno usidreno, vijak mu je izvan pogona i kupanje ne ugrožava ni plovidbu ni kupače (NN 72/21, čl. 53.).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama, čl. 53. (NN 72/21)",
 		difficulty: 1,
@@ -895,7 +896,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "Netočno", correct: true },
 		],
 		explanation:
-			"Zabrana vrijedi za sve kupače, ma koliko dobro plivali: izvan ograđenog vodenog prostora uređenog kupališta plivati se ne smije (NN 72/21, čl. 53. st. 1). Iznimka je plivanje uz vlastito sigurno usidreno plovilo kojemu je vijak zaustavljen.",
+			"Zabrana vrijedi za sve kupače, ma koliko dobro plivali: izvan ograđenog vodenog prostora uređenog kupališta plivati se ne smije (NN 72/21, čl. 53. st. 1).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama, čl. 53. (NN 72/21)",
 		difficulty: 1,

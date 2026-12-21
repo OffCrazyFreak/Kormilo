@@ -1,7 +1,7 @@
 import { linkOptions } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 import type { ILesson } from "@/content/types";
-import type { IBandAction } from "@/features/home/components/band-link";
+import type { IBandAction } from "@/features/home/components/band/band-link";
 import type { IPlanRow } from "@/features/home/utils/plan-rows";
 
 type NextLesson = { lesson: ILesson; percent: number } | null;

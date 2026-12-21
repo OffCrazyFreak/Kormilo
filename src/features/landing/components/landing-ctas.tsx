@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useTranslations } from "use-intl";
 import SignInButton from "@/components/custom/auth/sign-in-button";
 import { Button } from "@/components/ui/button";
-import lectureZero from "@/content/voditelj-brodice/lecture-0";
+import { INTRO_LESSON } from "@/content/active-course";
 import useHasLocalProgress from "@/features/landing/hooks/use-has-local-progress";
 import useAuthStatus, { canOfferSignIn } from "@/lib/auth/use-auth-status";
 
@@ -21,7 +21,7 @@ export default function LandingCtas() {
 				) : (
 					<Link
 						to="/lekcije/$area/$lesson"
-						params={{ area: lectureZero.area, lesson: lectureZero.slug }}
+						params={{ area: INTRO_LESSON.area, lesson: INTRO_LESSON.slug }}
 					>
 						{t("start")}
 						<span aria-hidden>↗</span>

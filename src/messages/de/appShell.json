@@ -23,9 +23,7 @@
 		"triggerLabel": "Konto: {name}"
 	},
 	"notFound": {
-		"title": "Diese Seite gibt es nicht",
-		"description": "Vielleicht wurde die Lektion verschoben oder die Adresse falsch eingegeben. Alle Lektionen findest du an einem Ort.",
-		"lessonsLink": "Zu den Lektionen"
+		"title": "Diese Seite gibt es nicht"
 	},
 	"categoryName": "Kategorie {level}",
 	"levelForm": {

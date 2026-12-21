@@ -5,13 +5,14 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { LOCALES, withLocale } from "@/lib/i18n/locales";
 import useAppLocale from "@/lib/i18n/use-app-locale";
+import { SIGN_IN_LANGUAGE_SNAPSHOT_KEY } from "@/lib/product/storage";
 import { clearSnapshot, readSnapshot } from "@/lib/session/session-snapshot";
 
 export default function InterruptedSignIn() {
 	const current = useAppLocale();
 	useEffect(() => {
-		const locale = readSnapshot("sign-in-language", z.enum(LOCALES));
-		clearSnapshot("sign-in-language");
+		const locale = readSnapshot(SIGN_IN_LANGUAGE_SNAPSHOT_KEY, z.enum(LOCALES));
+		clearSnapshot(SIGN_IN_LANGUAGE_SNAPSHOT_KEY);
 		if (locale && locale !== current) {
 			window.location.replace(
 				withLocale("/offline?signIn=interrupted", locale),

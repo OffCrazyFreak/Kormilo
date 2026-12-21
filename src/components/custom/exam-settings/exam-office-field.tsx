@@ -26,6 +26,8 @@ export default function ExamOfficeField() {
 	const id = useId();
 	const t = useTranslations("examSettings.office");
 
+	if (!course.examOffices.length) return null;
+
 	function handleChange(value: string) {
 		update((current) =>
 			setExamOffice(current, value === NO_OFFICE ? null : value),

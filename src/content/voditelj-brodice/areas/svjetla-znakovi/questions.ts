@@ -1,6 +1,6 @@
 import type { IQuestion } from "@/content/types";
 
-const questions: IQuestion[] = [
+const questions: IQuestion<"svjetla-znakovi">[] = [
 	{
 		id: "svjetla-znakovi-001",
 		area: "svjetla-znakovi",

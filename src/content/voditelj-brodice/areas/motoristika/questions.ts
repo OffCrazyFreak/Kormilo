@@ -2,7 +2,7 @@ import type { IQuestion } from "@/content/types";
 
 const DODATAK_7 = "Pravilnik o brodicama i jahtama, Dodatak 7, područje 2";
 
-const questions: IQuestion[] = [
+const questions: IQuestion<"motoristika">[] = [
 	{
 		id: "motoristika-001",
 		area: "motoristika",

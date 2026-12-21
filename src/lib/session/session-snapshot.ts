@@ -1,6 +1,5 @@
 import type { ZodType } from "zod";
-
-const KEY_PREFIX = "kormilo:session:";
+import { SESSION_SNAPSHOT_PREFIX } from "@/lib/product/storage";
 
 function storage(): Storage | null {
 	try {
@@ -13,7 +12,7 @@ function storage(): Storage | null {
 /** Reads a saved session of this browser tab; null when there is none, it no longer parses, or storage is blocked. */
 export function readSnapshot<T>(key: string, schema: ZodType<T>): T | null {
 	try {
-		const raw = storage()?.getItem(KEY_PREFIX + key);
+		const raw = storage()?.getItem(SESSION_SNAPSHOT_PREFIX + key);
 		const parsed = raw ? schema.safeParse(JSON.parse(raw)) : null;
 
 		return parsed?.success ? parsed.data : null;
@@ -24,7 +23,7 @@ export function readSnapshot<T>(key: string, schema: ZodType<T>): T | null {
 
 export function writeSnapshot(key: string, value: unknown): void {
 	try {
-		storage()?.setItem(KEY_PREFIX + key, JSON.stringify(value));
+		storage()?.setItem(SESSION_SNAPSHOT_PREFIX + key, JSON.stringify(value));
 	} catch {
 		// A full or blocked storage only costs the resume, never the session itself.
 	}
@@ -32,7 +31,7 @@ export function writeSnapshot(key: string, value: unknown): void {
 
 export function clearSnapshot(key: string): void {
 	try {
-		storage()?.removeItem(KEY_PREFIX + key);
+		storage()?.removeItem(SESSION_SNAPSHOT_PREFIX + key);
 	} catch {
 		// Nothing to clear when storage is blocked.
 	}

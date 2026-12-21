@@ -1,6 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { useTranslations } from "use-intl";
-import LanguageMenuContent from "@/components/custom/layout/language-menu-content";
+import LanguageMenuContent from "@/components/custom/layout/language/language-menu-content";
 import SettingRow from "@/components/custom/settings-list/setting-row";
 import { SETTING_VALUE_CLASS } from "@/components/custom/settings-list/setting-value-class";
 import {

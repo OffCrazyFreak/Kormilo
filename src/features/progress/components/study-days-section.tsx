@@ -3,7 +3,7 @@ import { useTranslations } from "use-intl";
 import StudyWeek from "@/components/custom/study/study-week";
 import { formatDay } from "@/lib/dates/format-day";
 import useAppLocale from "@/lib/i18n/use-app-locale";
-import type { IStreak } from "@/lib/progress/streak";
+import type { IStreak } from "@/lib/progress/metrics/streak";
 
 interface IStudyDaysSectionProps {
 	streak: IStreak;

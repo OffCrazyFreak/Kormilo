@@ -1,3 +1,4 @@
+import { ALL_DECKS, RECURRING_DECK } from "@/content/active-course";
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import type { ExamSubjectId, IStudyCard } from "@/content/types";
 import { matchesLevel, subjectOfArea } from "@/lib/content/course-selectors";
@@ -5,10 +6,7 @@ import { isRecurring } from "@/lib/content/recurring";
 import { isDue } from "@/lib/progress/leitner";
 import type { ILeitnerEntry } from "@/lib/progress/progress-schema";
 
-export const ALL_DECKS = "sve";
-
-/** The cards the examiners ask at (nearly) every exam, across all subjects. */
-export const RECURRING_DECK = "redovito";
+export { ALL_DECKS, RECURRING_DECK };
 
 export type DeckId = ExamSubjectId | typeof ALL_DECKS | typeof RECURRING_DECK;
 

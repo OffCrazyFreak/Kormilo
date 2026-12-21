@@ -11,6 +11,7 @@ import type {
 	SaveReminderInput,
 } from "@/features/account/utils/reminder-schema";
 import useAppLocale from "@/lib/i18n/use-app-locale";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { ProgressContext } from "@/lib/progress/progress-context";
 import { rememberAddress, unsubscribeFromPush } from "@/lib/pwa/push-support";
 import { REMINDER_SETTINGS_KEY as SETTINGS_KEY } from "@/lib/query/reminder-query-keys";
@@ -19,6 +20,11 @@ type ReminderBase = Pick<
 	SaveReminderInput,
 	"timeOfDay" | "timeZone" | "locale"
 >;
+
+// The iPhone app needs no web push key, only Apple push keys on the server.
+function canSubscribe(settings: IReminderSettings): boolean {
+	return IS_IOS_APP ? settings.available : settings.publicKey !== null;
+}
 
 function browserTimeZone(): string {
 	return Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -97,12 +103,12 @@ export default function useReminderSettings() {
 		}
 	}
 
-	async function turnOn(base: ReminderBase, publicKey: string) {
+	async function turnOn(base: ReminderBase, publicKey: string | null) {
 		const result = await whileSubscribing(() => subscribeToPush(publicKey));
 
 		if (result.status === "denied") {
 			// With the reminder already on there is no blocked notice, so the toast is the only answer to the tap.
-			toast.error(t("denied"));
+			toast.error(t(IS_IOS_APP ? "deniedApp" : "denied"));
 			await queryClient.invalidateQueries({ queryKey: SETTINGS_KEY });
 
 			return;
@@ -149,7 +155,7 @@ export default function useReminderSettings() {
 			return turnOff(base);
 		}
 
-		if (current.publicKey) {
+		if (canSubscribe(current)) {
 			await turnOn(base, current.publicKey);
 		}
 	}

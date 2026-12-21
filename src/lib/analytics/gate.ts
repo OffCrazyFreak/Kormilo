@@ -1,8 +1,7 @@
 import { isProductionRuntime } from "@/lib/is-production-runtime";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
+import { ANALYTICS_OPT_OUT_KEY } from "@/lib/product/storage";
 import { SITE_ORIGIN } from "@/lib/seo/site";
-
-const ANALYTICS_OPT_OUT_KEY = "kormilo:analytics-off";
 
 /** Fired in this tab when the visitor changes the choice; other tabs hear the storage event instead. */
 export const ANALYTICS_CHOICE_EVENT = "kormilo:analytics-choice";

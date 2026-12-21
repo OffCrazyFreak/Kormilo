@@ -23,9 +23,7 @@
 		"triggerLabel": "Account: {name}"
 	},
 	"notFound": {
-		"title": "This page does not exist",
-		"description": "The lesson may have been moved, or the address may have been typed wrongly. All lessons are in one place.",
-		"lessonsLink": "Go to lessons"
+		"title": "This page does not exist"
 	},
 	"categoryName": "Category {level}",
 	"levelForm": {

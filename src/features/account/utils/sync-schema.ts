@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { isBadgeId } from "@/lib/progress/badge-ids";
-import { MAX_STORED_EXAM_SESSIONS } from "@/lib/progress/exam-session-actions";
+import { MAX_STORED_EXAM_SESSIONS } from "@/lib/progress/exam/exam-session-actions";
 import { MAX_STORED_ATTEMPTS } from "@/lib/progress/progress-actions";
 
 // Limits sit a little above what the browser store keeps, so an honest client never hits them and a bad one cannot flood the database.

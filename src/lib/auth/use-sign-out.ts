@@ -8,6 +8,8 @@ import {
 	beginSignOut,
 	finishSignOut,
 	isSigningOut,
+	requireSignOutRetry,
+	restoreAfterFailedSignOut,
 	wasSignOutAbandoned,
 } from "@/lib/auth/sign-out-state";
 import {
@@ -15,7 +17,12 @@ import {
 	readViewerHintRaw,
 	restoreViewerHintRaw,
 } from "@/lib/auth/viewer-hint";
+import { forgetPushAddress } from "@/lib/native/forget-push-address.functions";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
+import {
+	storedNativeEndpoints,
+	withNativePushLock,
+} from "@/lib/native/native-push";
 import {
 	clearSessionToken,
 	readSessionToken,
@@ -30,20 +37,43 @@ import { REMINDER_SETTINGS_KEY } from "@/lib/query/reminder-query-keys";
 // A request that hangs must not keep the learner on a signed-out screen for ever.
 const SIGN_OUT_TIMEOUT_MS = 10_000;
 
-/** One request deletes this browser's push row and ends the session, in that order; keepalive lets it finish when the tab closes meanwhile. */
-// The iPhone app has no session cookie and no web push row, so it ends the session the token names and forgets the token.
+// Its own short limit, so a slow removal never eats the sign-out's time.
+const FORGET_TIMEOUT_MS = 5000;
+
+async function forgetAppPushAddresses(signal: AbortSignal): Promise<boolean> {
+	const endpoints = await storedNativeEndpoints();
+	signal.throwIfAborted();
+
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	try {
+		return await Promise.race([
+			forgetPushAddress({ data: { endpoints }, signal }),
+			new Promise<false>((resolve) => {
+				timer = setTimeout(() => resolve(false), FORGET_TIMEOUT_MS);
+			}),
+		]);
+	} finally {
+		clearTimeout(timer);
+	}
+}
+
+// The app revokes its bearer session with the push cleanup, then clears the local credentials.
 async function endAppSession(signal: AbortSignal): Promise<boolean> {
 	try {
+		signal.throwIfAborted();
 		const token = await readSessionToken();
-		const { error } = await authClient.signOut({ fetchOptions: { signal } });
 
-		if (error) {
+		if (!(await forgetAppPushAddresses(signal))) {
 			return false;
 		}
 
-		// A sign-in that took over meanwhile saved a new token, which must stay.
+		// Revocation has committed. Still tell Better Auth so its client hooks run.
+		await authClient
+			.signOut({ fetchOptions: { signal } })
+			.catch(() => undefined);
 		if ((await readSessionToken()) === token) {
-			await clearSessionToken();
+			await clearSessionToken().catch(() => undefined);
+			await unsubscribeFromPush().catch(() => undefined);
 		}
 
 		return true;
@@ -52,6 +82,7 @@ async function endAppSession(signal: AbortSignal): Promise<boolean> {
 	}
 }
 
+/** One request deletes this browser's push row and ends the session, in that order; keepalive lets it finish when the tab closes meanwhile. */
 async function endSessionOnServer(cancel: AbortSignal): Promise<boolean> {
 	// One controller for both the timeout and the sign-in's cancel; AbortSignal.any is missing on Safari before 17.4.
 	const controller = new AbortController();
@@ -89,6 +120,28 @@ async function endSessionOnServer(cancel: AbortSignal): Promise<boolean> {
 	} finally {
 		clearTimeout(timer);
 	}
+}
+
+async function endQueuedAppSession(cancel: AbortSignal): Promise<boolean> {
+	let expired = false;
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const deadline = new Promise<false>((resolve) => {
+		timer = setTimeout(() => {
+			expired = true;
+			requireSignOutRetry();
+			resolve(false);
+		}, SIGN_OUT_TIMEOUT_MS);
+	});
+
+	const queued = withNativePushLock(async () => {
+		clearTimeout(timer);
+		// A stalled write may finish after recovery, even under a different learner.
+		if (expired || cancel.aborted) return false;
+
+		return endSessionOnServer(cancel);
+	});
+
+	return Promise.race([queued, deadline]);
 }
 
 // better-auth refetches the session a few milliseconds after a successful sign-out; releasing the flag before that answer would flash the loading state or the old learner.
@@ -140,7 +193,7 @@ export default function useSignOut() {
 	const t = useTranslations("errors");
 
 	function restoreSession(hintBefore: string | null) {
-		finishSignOut();
+		restoreAfterFailedSignOut();
 
 		if (hintBefore) {
 			restoreViewerHintRaw(hintBefore);
@@ -166,7 +219,10 @@ export default function useSignOut() {
 		// A reply still on its way for this learner must not land in the next learner's card.
 		await cancelReminderQueries(queryClient);
 
-		if (!(await endSessionOnServer(cancel))) {
+		const ended = IS_IOS_APP
+			? await endQueuedAppSession(cancel)
+			: await endSessionOnServer(cancel);
+		if (!ended) {
 			// A sign-in took over and the page is on its way to Google, so there is nothing to restore.
 			if (!wasSignOutAbandoned()) {
 				restoreSession(hintBefore);
@@ -192,7 +248,7 @@ export default function useSignOut() {
 
 		// The next person to use this browser must not get this learner's reminder.
 		await Promise.all([
-			unsubscribeFromPush().catch(() => undefined),
+			IS_IOS_APP ? undefined : unsubscribeFromPush().catch(() => undefined),
 			router.invalidate(),
 		]);
 	};

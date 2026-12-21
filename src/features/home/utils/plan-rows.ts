@@ -1,8 +1,9 @@
 import { type LinkProps, linkOptions } from "@tanstack/react-router";
 import type { useTranslations } from "use-intl";
+import type { IPlanReviews } from "@/features/home/utils/due-counts";
 import type { PlanTier } from "@/features/home/utils/plan-tier";
 import { subjectPracticeLink } from "@/features/home/utils/practice-links";
-import type { ISubjectReadiness } from "@/lib/progress/readiness";
+import type { ISubjectReadiness } from "@/lib/progress/metrics/readiness";
 
 export interface IPlanRow {
 	id: "review" | "weakest" | "warmUp" | "mock" | "oral";
@@ -13,11 +14,6 @@ export interface IPlanRow {
 
 type PlanTranslator = ReturnType<typeof useTranslations<"home.plan">>;
 
-interface IDue {
-	dueQuestions: number;
-	dueCards: number;
-}
-
 interface IPlanFacts {
 	t: PlanTranslator;
 	subjectLabel: (id: string) => string;
@@ -25,10 +21,13 @@ interface IPlanFacts {
 	/** No finished mock exam yet. */
 	firstMock: boolean;
 	/** Read only by the last-week plan, so the other tiers never compute it. */
-	due: () => IDue;
+	due: () => IPlanReviews;
 }
 
-function reviewRows({ t }: IPlanFacts, { dueQuestions }: IDue): IPlanRow[] {
+function reviewRows(
+	{ t }: IPlanFacts,
+	{ dueQuestions }: IPlanReviews,
+): IPlanRow[] {
 	return dueQuestions > 0
 		? [
 				{
@@ -67,7 +66,7 @@ function mockRow({ t, firstMock }: IPlanFacts): IPlanRow {
 	};
 }
 
-function oralRow({ t }: IPlanFacts, { dueCards }: IDue): IPlanRow {
+function oralRow({ t }: IPlanFacts, { dueCards }: IPlanReviews): IPlanRow {
 	return {
 		id: "oral",
 		title: t("oralCards"),
@@ -88,7 +87,7 @@ export const PLAN_ROWS: Partial<
 			...reviewRows(facts, due),
 			focusRow(facts),
 			mockRow(facts),
-			oralRow(facts, due),
+			...(due.hasOralCards ? [oralRow(facts, due)] : []),
 		];
 	},
 };

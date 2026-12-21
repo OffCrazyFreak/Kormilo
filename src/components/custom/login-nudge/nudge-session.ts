@@ -1,6 +1,5 @@
 import type { LoginNudgeTrigger } from "@/components/custom/login-nudge/nudge-rules";
-
-const SHOWN_KEY = "kormilo:login-nudge-shown";
+import { LOGIN_NUDGE_SHOWN_SESSION_KEY } from "@/lib/product/storage";
 
 // Falls back to the page's memory where sessionStorage is blocked, which still keeps it to once per visit.
 let shownInMemory = false;
@@ -18,7 +17,10 @@ function sessionStore(): Storage | null {
 /** True once the sheet has opened in this browser tab session. */
 export function wasShownThisSession(): boolean {
 	try {
-		return shownInMemory || sessionStore()?.getItem(SHOWN_KEY) === "1";
+		return (
+			shownInMemory ||
+			sessionStore()?.getItem(LOGIN_NUDGE_SHOWN_SESSION_KEY) === "1"
+		);
 	} catch {
 		return shownInMemory;
 	}
@@ -28,7 +30,7 @@ export function markShownThisSession(): void {
 	shownInMemory = true;
 
 	try {
-		sessionStore()?.setItem(SHOWN_KEY, "1");
+		sessionStore()?.setItem(LOGIN_NUDGE_SHOWN_SESSION_KEY, "1");
 	} catch {
 		// The memory flag above still holds for this visit.
 	}

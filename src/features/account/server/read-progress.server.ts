@@ -13,7 +13,7 @@ import type {
 	ISyncExamSession,
 	ISyncResponse,
 } from "@/features/account/utils/sync-schema";
-import { MAX_STORED_EXAM_SESSIONS } from "@/lib/progress/exam-session-actions";
+import { MAX_STORED_EXAM_SESSIONS } from "@/lib/progress/exam/exam-session-actions";
 import { MAX_STORED_ATTEMPTS } from "@/lib/progress/progress-actions";
 
 type IAccountSets = Pick<
