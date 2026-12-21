@@ -19,16 +19,53 @@ async function preferences() {
 	return (await import("@capacitor/preferences")).Preferences;
 }
 
-// The app's own record of the address the server holds for this phone, as a browser keeps its push subscription.
-export async function storedNativeEndpoint(): Promise<string | null> {
-	return (await (await preferences()).get({ key: NATIVE_PUSH_ENDPOINT_KEY }))
-		.value;
+let pendingAddressChange = Promise.resolve();
+
+// Sign-out and reminder writes share the addresses stored on this phone.
+export function withNativePushLock<T>(task: () => Promise<T>): Promise<T> {
+	const result = pendingAddressChange.then(task);
+	pendingAddressChange = result.then(
+		() => undefined,
+		() => undefined,
+	);
+	return result;
 }
 
+export async function storedNativeEndpoints(): Promise<string[]> {
+	const { value } = await (await preferences()).get({
+		key: NATIVE_PUSH_ENDPOINT_KEY,
+	});
+	if (!value) return [];
+	if (value.startsWith(APNS_ENDPOINT_PREFIX)) return [value];
+
+	const endpoints: unknown = JSON.parse(value);
+	if (
+		!Array.isArray(endpoints) ||
+		!endpoints.every(
+			(endpoint): endpoint is string =>
+				typeof endpoint === "string" &&
+				endpoint.startsWith(APNS_ENDPOINT_PREFIX),
+		)
+	) {
+		throw new Error("Invalid stored native push addresses");
+	}
+
+	return endpoints;
+}
+
+export async function storedNativeEndpoint(): Promise<string | null> {
+	return (await storedNativeEndpoints())[0] ?? null;
+}
+
+// Keep every address a write might have saved even if the server reply is lost.
 export async function saveNativeEndpoint(endpoint: string): Promise<void> {
+	const previous = await storedNativeEndpoints();
 	await (await preferences()).set({
 		key: NATIVE_PUSH_ENDPOINT_KEY,
-		value: endpoint,
+		value: JSON.stringify([
+			endpoint,
+			...previous.filter((old) => old !== endpoint),
+		]),
 	});
 }
 
@@ -87,7 +124,7 @@ export async function nativePushEndpoint(): Promise<string | null> {
 	});
 }
 
-/** Asks for permission from the tap, then registers with Apple and remembers the address. */
+/** Asks for permission from the tap, then registers with Apple. */
 export async function subscribeNative(): Promise<NativePushResult> {
 	try {
 		if (!(await permissionGranted())) {
@@ -99,8 +136,6 @@ export async function subscribeNative(): Promise<NativePushResult> {
 		if (!endpoint) {
 			return { status: "failed" };
 		}
-
-		await saveNativeEndpoint(endpoint);
 
 		return { status: "subscribed", endpoint };
 	} catch {
@@ -127,5 +162,5 @@ export async function onNativePushTap(
 		},
 	);
 
-	return () => void listener.remove();
+	return () => void listener.remove().catch(() => undefined);
 }

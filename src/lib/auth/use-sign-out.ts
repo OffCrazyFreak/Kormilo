@@ -18,6 +18,10 @@ import {
 import { forgetPushAddress } from "@/lib/native/forget-push-address.functions";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
 import {
+	storedNativeEndpoints,
+	withNativePushLock,
+} from "@/lib/native/native-push";
+import {
 	clearSessionToken,
 	readSessionToken,
 } from "@/lib/native/session-token";
@@ -34,31 +38,20 @@ const SIGN_OUT_TIMEOUT_MS = 10_000;
 // Its own short limit, so a slow removal never eats the sign-out's time.
 const FORGET_TIMEOUT_MS = 5000;
 
-// The app keeps its Apple registration after Odjava, so Apple never reports this address gone: the row must go now, or the next person on the phone gets this learner's reminders. False stops the sign-out, which the learner can try again.
-async function forgetAppPushAddress(): Promise<boolean> {
-	const endpoint = await localPushEndpoint().catch(() => null);
+async function forgetAppPushAddresses(signal: AbortSignal): Promise<boolean> {
+	const endpoints = await storedNativeEndpoints();
+	signal.throwIfAborted();
 
-	if (!endpoint) {
-		return true;
-	}
+	if (!endpoints.length) return true;
 
 	let timer: ReturnType<typeof setTimeout> | undefined;
-
 	try {
-		// A false answer means the session had already ended; the sign-out then goes ahead.
-		await Promise.race([
-			forgetPushAddress({ data: { endpoint } }),
-			new Promise((_, reject) => {
-				timer = setTimeout(
-					() => reject(new Error("timeout")),
-					FORGET_TIMEOUT_MS,
-				);
+		return await Promise.race([
+			forgetPushAddress({ data: { endpoints }, signal }),
+			new Promise<false>((resolve) => {
+				timer = setTimeout(() => resolve(false), FORGET_TIMEOUT_MS);
 			}),
 		]);
-
-		return true;
-	} catch {
-		return false;
 	} finally {
 		clearTimeout(timer);
 	}
@@ -67,12 +60,15 @@ async function forgetAppPushAddress(): Promise<boolean> {
 // The iPhone app has no session cookie, so it removes its push address, ends the session the token names and forgets the token.
 async function endAppSession(signal: AbortSignal): Promise<boolean> {
 	try {
+		signal.throwIfAborted();
 		const token = await readSessionToken();
 
-		if (!(await forgetAppPushAddress())) {
+		if (!(await forgetAppPushAddresses(signal))) {
 			return false;
 		}
 
+		signal.throwIfAborted();
+		await unsubscribeFromPush();
 		const { error } = await authClient.signOut({ fetchOptions: { signal } });
 
 		if (error) {
@@ -104,7 +100,7 @@ async function endSessionOnServer(cancel: AbortSignal): Promise<boolean> {
 
 	if (IS_IOS_APP) {
 		try {
-			return await endAppSession(controller.signal);
+			return await withNativePushLock(() => endAppSession(controller.signal));
 		} finally {
 			clearTimeout(timer);
 		}
@@ -231,7 +227,7 @@ export default function useSignOut() {
 
 		// The next person to use this browser must not get this learner's reminder.
 		await Promise.all([
-			unsubscribeFromPush().catch(() => undefined),
+			IS_IOS_APP ? undefined : unsubscribeFromPush().catch(() => undefined),
 			router.invalidate(),
 		]);
 	};
