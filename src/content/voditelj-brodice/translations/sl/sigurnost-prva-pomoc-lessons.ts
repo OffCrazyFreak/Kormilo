@@ -49,7 +49,7 @@ const translation: ILesson[] = [
 					["Komplet prve pomoči", "IIIc do III"],
 					[
 						"Radarski reflektor",
-						"od IIIc naprej, če je čoln hitrejši od 20 vozlov; počasnejši ga potrebuje v III, II in I",
+						"Čoln z največjo hitrostjo nad 20 vozlov potrebuje radarski reflektor na območjih od IIIc do I. Potrebuje ga tudi vsak čoln, ki pluje ponoči ali ob zmanjšani vidljivosti.",
 					],
 					[
 						"Rezervno sidro, sredstvo za zvočno signalizacijo",
@@ -88,7 +88,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					'Čoln z vgrajenim motorjem mora imeti tudi **posodo za odpadno olje** in sredstvo za vpijanje olja. Pri **detektorju ogljikovega monoksida (CO)** preglednica navaja "glej točke od 4.1.23 do 4.1.30". Te točke obravnavajo čolne za gospodarske namene: lesen čoln s prostorom pod palubo za potnike ali posadko, čoln iz drugega materiala z bencinskim motorjem pod palubo in vsak čoln s kuhinjo pod palubo, kjer je plinska napeljava. Detektor namestiš v spalne kabine, kuhinjo s pomivalnim koritom in zaprto stranišče. Za čolne za osebne namene preglednica napoti na iste točke.\n\n**Gasilnik:** čoln z bivalnim prostorom potrebuje prenosni gasilnik z najmanj 1 kg prahu, 3 kg CO2 ali 1,8 l pene. Odprt čoln z izvenkrmnim bencinskim motorjem, močnejšim od 25 kW, na krmnem zrcalu in s prenosnim rezervoarjem za gorivo na prostem potrebuje na vseh območjih gasilnik z najmanj 2 kg prahu, 5 kg CO2 ali 1,8 l pene.\n\n**Vodni skuter:** voditelj potrebuje varnostno zapestnico (vrvico okoli zapestja, povezano z izklopnim stikalom motorja). Vsi na skuterju nosijo **rešilni jopič in čelado**. Odprti čolni in gumenjaki, hitrejši od **20 vozlov**, prav tako potrebujejo varnostno zapestnico, voditelj pa jo mora imeti pripeto nase.',
+					"Čoln z vgrajenim motorjem mora imeti tudi **posodo za odpadno olje** in sredstvo za vpijanje olja.\n\nVsak čoln s prostorom pod palubo za bivanje potnikov ali posadke ali z zaprto kuhinjo pod palubo s plinsko napeljavo, pomivalnim koritom ali obojim potrebuje **sistem za zaznavanje ogljikovega monoksida (CO)**. Sistem namestiš v spalne kabine, kuhinje s plinsko napeljavo ali pomivalnim koritom in ločene zaprte sanitarne prostore, dostopne z glavne palube.\n\nNovi in obstoječi čolni s pogonsko napravo, vgrajeno pod palubo, morajo imeti na območjih I in II do 31. 12. 2026 vir električne energije v sili. Ta mora šest ur hkrati napajati predpisane vgrajene sisteme, na primer navigacijske luči in radijsko opremo.\n\n**Gasilnik:** čoln z bivalnim prostorom potrebuje prenosni gasilnik z najmanj 1 kg prahu, 3 kg CO2 ali 1,8 l pene. Odprt čoln z izvenkrmnim bencinskim motorjem, močnejšim od 25 kW, na krmnem zrcalu in s prenosnim rezervoarjem za gorivo na prostem potrebuje na vseh območjih gasilnik z najmanj 2 kg prahu, 5 kg CO2 ali 1,8 l pene.\n\n**Vodni skuter:** voditelj potrebuje varnostno zapestnico (vrvico okoli zapestja, povezano z izklopnim stikalom motorja). Vsi na skuterju nosijo **rešilni jopič in čelado**. Odprti čolni in gumenjaki, hitrejši od **20 vozlov**, prav tako potrebujejo varnostno zapestnico, voditelj pa jo mora imeti pripeto nase.",
 			},
 			{
 				type: "warning",
@@ -100,7 +100,7 @@ const translation: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Po preglednici iz pravilnika (NN 13/20) je za izbiro opreme odločilno **območje plovbe** in ne dolžina čolna.",
+					"Pravilnik o brodicama, čamcima i jahtama (NN 13/20), dodatek 10, točke 4.1.12 in 4.1.23 do 4.1.28 ter preglednici 4.2-1 in 4.2-2, spremenjeni s 5. in 6. členom v NN 52/20. Nazadnje preverjeno 21. 12. 2026. Pravila se lahko spremenijo.",
 			},
 			{
 				type: "text",

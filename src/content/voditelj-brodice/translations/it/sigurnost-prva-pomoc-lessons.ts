@@ -50,7 +50,7 @@ const lessons: ILesson[] = [
 					["Cassetta di pronto soccorso", "da IIIc a III"],
 					[
 						"Riflettore radar",
-						"da IIIc in poi se la barca va a più di 20 kn; una barca più lenta lo deve avere in III, II e I",
+						"Una barca con velocità massima superiore a 20 nodi deve avere un riflettore radar nelle zone da IIIc a I. Serve anche a ogni barca che naviga di notte o con visibilità ridotta.",
 					],
 					[
 						"Ancora di riserva, dispositivo per segnali sonori",
@@ -89,7 +89,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Una barca con motore entrobordo deve avere anche un **contenitore per l'olio esausto** e un materiale per assorbire l'olio. Il **rilevatore di monossido di carbonio (CO)** è richiesto dalla tabella con la nota «vedere i punti da 4.1.23 a 4.1.30». Questi punti riguardano le barche per uso commerciale: una barca di legno con un locale sottocoperta per passeggeri o equipaggio, una barca di altro materiale con un motore a benzina sottocoperta e ogni barca con una cucina sottocoperta con impianto a gas. Il rilevatore va nelle cabine per dormire, nella cucina con il lavello e nel bagno chiuso. Per una barca per uso personale la tabella rimanda agli stessi punti.\n\n**Estintore:** una barca con alloggio ha bisogno di un estintore portatile da almeno 1 kg di polvere, 3 kg di CO2 o 1,8 l di schiuma. Una barca aperta con un motore fuoribordo a benzina da più di 25 kW sullo specchio di poppa e un serbatoio del carburante portatile all'aperto ha bisogno di un estintore da almeno 2 kg di polvere, 5 kg di CO2 o 1,8 l di schiuma, in tutte le aree.\n\n**Moto d'acqua (skuter):** un cordino di sicurezza da polso (stacco di sicurezza: l'interruttore del motore collegato a un cordino legato al polso), e tutte le persone a bordo indossano **giubbotto di salvataggio e casco**. Anche le barche aperte e i gommoni più veloci di **20 kn** devono avere il cordino di sicurezza, e chi è al comando (skipper, voditelj brodice) deve portarlo agganciato a sé.",
+					"Una barca con motore entrobordo deve avere anche un **contenitore per l'olio esausto** e un materiale per assorbire l'olio.\n\nOgni barca con locali sottocoperta per passeggeri o equipaggio oppure con una cucina chiusa sottocoperta con impianto a gas, lavello o entrambi deve avere un **sistema di rilevazione del monossido di carbonio (CO)**. Va installato nelle cabine per dormire, nelle cucine con impianto a gas o lavello e nei locali sanitari separati e chiusi accessibili dal ponte principale.\n\nLe barche nuove ed esistenti con apparato di propulsione installato sottocoperta devono avere una fonte di alimentazione elettrica di emergenza nelle zone I e II entro il 31/12/2026. Deve poter alimentare per sei ore, contemporaneamente, i sistemi prescritti che sono installati, come luci di navigazione e apparati radio.\n\n**Estintore:** una barca con alloggio ha bisogno di un estintore portatile da almeno 1 kg di polvere, 3 kg di CO2 o 1,8 l di schiuma. Una barca aperta con un motore fuoribordo a benzina da più di 25 kW sullo specchio di poppa e un serbatoio del carburante portatile all'aperto ha bisogno di un estintore da almeno 2 kg di polvere, 5 kg di CO2 o 1,8 l di schiuma, in tutte le aree.\n\n**Moto d'acqua (skuter):** un cordino di sicurezza da polso (stacco di sicurezza: l'interruttore del motore collegato a un cordino legato al polso), e tutte le persone a bordo indossano **giubbotto di salvataggio e casco**. Anche le barche aperte e i gommoni più veloci di **20 kn** devono avere il cordino di sicurezza, e chi è al comando (skipper, voditelj brodice) deve portarlo agganciato a sé.",
 			},
 			{
 				type: "warning",
@@ -101,7 +101,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Secondo la tabella del Regolamento (NN 13/20) le dotazioni non dipendono dalla lunghezza della barca, ma dall'**area di navigazione**.",
+					"Regolamento su barche, piccole barche e yacht (NN 13/20), allegato 10, punti 4.1.12 e da 4.1.23 a 4.1.28 e tabelle 4.2-1 e 4.2-2, modificati dagli artt. 5 e 6 in NN 52/20. Ultima verifica il 21/12/2026. Le regole possono cambiare.",
 			},
 			{
 				type: "text",

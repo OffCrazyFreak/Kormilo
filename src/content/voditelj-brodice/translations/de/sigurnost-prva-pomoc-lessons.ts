@@ -50,7 +50,7 @@ const lessons: ILesson[] = [
 					["Erste-Hilfe-Kasten", "IIIc bis III"],
 					[
 						"Radarreflektor",
-						"ab IIIc, wenn das Boot schneller als 20 kn fährt; ein langsameres Boot braucht ihn in III, II und I",
+						"Ein Boot mit einer Höchstgeschwindigkeit von mehr als 20 Knoten braucht in den Fahrtgebieten IIIc bis I einen Radarreflektor. Bei Nacht oder verminderter Sicht braucht ihn jedes Boot.",
 					],
 					["Reserveanker, Schallsignalgerät", "ab IIIb"],
 					["Notsteuerung (Segelboot oder ein eingebauter Motor)", "ab IIIa"],
@@ -83,7 +83,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Ein Boot mit eingebautem Motor muss außerdem einen **Altölbehälter** und ein Ölbindemittel haben. Den **Kohlenmonoxid-Melder (CO)** verlangt die Tabelle mit dem Hinweis „siehe Punkte 4.1.23 bis 4.1.30“. Diese Punkte gelten für gewerbliche Boote: ein Holzboot mit einem Raum unter Deck für Fahrgäste oder Besatzung, ein Boot aus anderem Material mit einem Benzinmotor unter Deck und jedes Boot mit einer Kombüse unter Deck mit Gasanlage. Der Melder kommt in Schlafkabinen, in eine Kombüse mit Spüle und in eine geschlossene Toilette. Für ein Boot für den persönlichen Gebrauch verweist die Tabelle auf dieselben Punkte.\n\n**Feuerlöscher:** Ein Boot mit Wohnraum braucht einen tragbaren Feuerlöscher mit mindestens 1 kg Pulver, 3 kg CO2 oder 1,8 l Schaum. Ein offenes Boot mit einem Außenbord-Benzinmotor von mehr als 25 kW am Heckspiegel und einem tragbaren Kraftstofftank im Freien braucht einen Feuerlöscher mit mindestens 2 kg Pulver, 5 kg CO2 oder 1,8 l Schaum, in allen Gebieten.\n\n**Wassermotorrad (skuter):** ein Sicherheitsarmband (ein Motorstopp-Schalter an einer Leine um das Handgelenk), und alle darauf tragen **Rettungsweste und Helm**. Offene Boote und Schlauchboote, die schneller als **20 Knoten** (čvor) fahren, müssen ebenfalls ein Sicherheitsarmband haben, und der Skipper (voditelj) muss es an sich befestigt tragen.",
+					"Ein Boot mit eingebautem Motor muss außerdem einen **Altölbehälter** und ein Ölbindemittel haben.\n\nJedes Boot mit Aufenthaltsräumen unter Deck für Fahrgäste oder Besatzung oder mit einer geschlossenen Kombüse unter Deck mit Gasanlage, Spüle oder beidem braucht ein **Kohlenmonoxid-Meldesystem (CO)**. Es gehört in Schlafkabinen, Kombüsen mit Gasanlage oder Spüle und getrennte geschlossene Sanitärräume, die vom Hauptdeck aus zugänglich sind.\n\nNeue und bestehende Boote mit unter Deck eingebautem Antrieb brauchen in den Fahrtgebieten I und II bis zum 31.12.2026 eine Notstromquelle. Sie muss die vorgeschriebenen eingebauten Systeme wie Navigationslichter und Funkgeräte sechs Stunden lang gleichzeitig versorgen können.\n\n**Feuerlöscher:** Ein Boot mit Wohnraum braucht einen tragbaren Feuerlöscher mit mindestens 1 kg Pulver, 3 kg CO2 oder 1,8 l Schaum. Ein offenes Boot mit einem Außenbord-Benzinmotor von mehr als 25 kW am Heckspiegel und einem tragbaren Kraftstofftank im Freien braucht einen Feuerlöscher mit mindestens 2 kg Pulver, 5 kg CO2 oder 1,8 l Schaum, in allen Gebieten.\n\n**Wassermotorrad (skuter):** ein Sicherheitsarmband (ein Motorstopp-Schalter an einer Leine um das Handgelenk), und alle darauf tragen **Rettungsweste und Helm**. Offene Boote und Schlauchboote, die schneller als **20 Knoten** (čvor) fahren, müssen ebenfalls ein Sicherheitsarmband haben, und der Skipper (voditelj) muss es an sich befestigt tragen.",
 			},
 			{
 				type: "warning",
@@ -95,7 +95,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Laut der Tabelle in der Verordnung (NN 13/20) hängt die Ausrüstung nicht von der Länge des Bootes ab, sondern vom **Fahrtgebiet**.",
+					"Verordnung über Boote, kleine Fahrzeuge und Yachten (NN 13/20), Anhang 10, Punkte 4.1.12 und 4.1.23 bis 4.1.28 sowie Tabellen 4.2-1 und 4.2-2, geändert durch Art. 5 und 6 in NN 52/20. Zuletzt geprüft am 21.12.2026. Die Vorschriften können sich ändern.",
 			},
 			{
 				type: "text",

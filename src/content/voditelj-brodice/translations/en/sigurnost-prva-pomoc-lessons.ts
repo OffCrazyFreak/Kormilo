@@ -47,7 +47,7 @@ const lessons: ILesson[] = [
 					["First-aid kit", "IIIc to III"],
 					[
 						"Radar reflector",
-						"from IIIc onwards if the boat is faster than 20 knots; a slower boat needs it in III, II and I",
+						"A boat with a maximum speed above 20 knots needs a radar reflector in areas IIIc through I. Every boat also needs one when navigating at night or in reduced visibility.",
 					],
 					["Spare anchor, sound signalling device", "from IIIb onwards"],
 					[
@@ -80,7 +80,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					'A boat with an inboard engine must also have a **waste oil container** and an oil absorbent. For the **carbon monoxide (CO) detector** the table only says "see points 4.1.23 to 4.1.30". Those points are written for commercial boats (brodice za gospodarske namjene): a wooden boat with a below-deck space for passengers or crew, a boat made of another material with a petrol engine below deck, and every boat with a below-deck galley with a gas installation. The detector goes in sleeping cabins, in a galley with a sink and in an enclosed toilet. For a boat for personal use the table refers to the same points.\n\n**Fire extinguisher:** a boat with accommodation needs a portable extinguisher of at least 1 kg of powder, 3 kg of CO2 or 1.8 l of foam. An open boat with an outboard petrol engine of more than 25 kW on the transom and a portable fuel tank in the open needs an extinguisher of at least 2 kg of powder, 5 kg of CO2 or 1.8 l of foam, in all areas.\n\n**Personal watercraft (skuter):** a kill cord (a safety wristband: an engine cut-off switch on a cord around the wrist), and everyone on board wears a **lifejacket and a helmet**. Open boats and inflatables faster than **20 knots** (čvor) must also have a kill cord, and the skipper (voditelj) must wear it fastened to themselves.',
+					"A boat with an inboard engine must also have a **waste oil container** and an oil absorbent.\n\nEvery boat with accommodation below deck for passengers or crew, or with an enclosed below-deck galley with a gas installation, a sink or both, needs a **carbon monoxide (CO) detection system**. Fit it in sleeping cabins, galleys with a gas installation or sink, and separate enclosed sanitary compartments accessible from the main deck.\n\nNew and existing boats with propulsion equipment installed below deck must have an emergency power source in areas I and II by 2026-12-31. It must supply the required installed systems, such as navigation lights and radio equipment, simultaneously for six hours.\n\n**Fire extinguisher:** a boat with accommodation needs a portable extinguisher of at least 1 kg of powder, 3 kg of CO2 or 1.8 l of foam. An open boat with an outboard petrol engine of more than 25 kW on the transom and a portable fuel tank in the open needs an extinguisher of at least 2 kg of powder, 5 kg of CO2 or 1.8 l of foam, in all areas.\n\n**Personal watercraft (skuter):** a kill cord (a safety wristband: an engine cut-off switch on a cord around the wrist), and everyone on board wears a **lifejacket and a helmet**. Open boats and inflatables faster than **20 knots** (čvor) must also have a kill cord, and the skipper (voditelj) must wear it fastened to themselves.",
 			},
 			{
 				type: "warning",
@@ -92,7 +92,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"According to the table in the Ordinance (NN 13/20), the equipment does not depend on the length of the boat but on the **area of navigation**.",
+					"Ordinance on Boats, Small Craft and Yachts (NN 13/20), Annex 10, points 4.1.12 and 4.1.23 to 4.1.28 and tables 4.2-1 and 4.2-2, amended by Arts. 5 and 6 in NN 52/20. Last checked 2026-12-21. Rules can change.",
 			},
 			{
 				type: "text",

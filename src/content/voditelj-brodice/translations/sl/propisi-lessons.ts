@@ -327,13 +327,13 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Zastava:** hrvaški čoln izobeša zastavo Republike Hrvaške na **krmnem drogu za zastavo**. Na jadrnici gre na gafelj ali do višine jadra, ki ustreza vrhu gaflja. Obvezno jo izobešaš **podnevi, od sončnega vzhoda do zahoda**: v pristanišču in na sidrišču, v notranjih morskih vodah in teritorialnem morju ter ko vzpostavljaš zvezo z drugimi plovili.\n\n**Tuj čoln** v hrvaškem teritorialnem morju in notranjih vodah izobeša zastavo svoje države in hrvaško zastavo, razen pri neškodljivem prehodu (Pomorski zakonik, 66. člen). Običajno izobesi svojo zastavo na krmi, hrvaško pa spredaj na dvignjenem mestu. Enako ravnaj tudi ti: v tujih vodah izobesi zastavo države, v kateri pluješ.\n\nOb slovesnih priložnostih čoln **okrasiš** z zastavami signalnega kodeksa.",
+					"**Zastava:** Za hrvaški čoln velja splošna obveznost izobešanja hrvaške zastave. Pravilnik za ladje in jahte opisuje krmni drog, gafelj pri jadrnicah in primere, ko mora biti zastava izobešena podnevi. V kolikšni meri pravila o mestu in urah veljajo za čolne, ni izrecno določeno.\n\n**Tuj čoln** v hrvaškem teritorialnem morju in notranjih vodah izobeša zastavo svoje države in hrvaško zastavo, razen pri neškodljivem prehodu (Pomorski zakonik, 66. člen, drugi odstavek, NN 17/19). Običajno izobesi svojo zastavo na krmi, hrvaško pa spredaj na dvignjenem mestu. Enako ravnaj tudi ti: v tujih vodah izobesi zastavo države, v kateri pluješ.\n\nOb slovesnih priložnostih čoln **okrasiš** z zastavami signalnega kodeksa.",
 			},
 			{
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Pravilnik o načinu vijanja zastave (NN 126/07, 2. in 4. člen) je napisan za ladje in jahte. Za čolne nima posebnega člena. Pomorski zakonik v 1003. členu (2) kaznuje voditelja čolna hrvaške državne pripadnosti, ki zastave ne izobeša na predpisan način (180. člen (2)), zato se za čoln uporablja način izobešanja, ki velja za jahte. Zakonik pri čolnih ne določa dosega 4. člena pravilnika (izobešanje podnevi).",
+					"Pomorski zakonik (drugi odstavek 1003. člena) določa globo, če hrvaški čoln ne izobesi zastave v skladu z zakonikom in predpisom iz 180. člena. Pravilnik NN 126/07 (1., 2. in 4. člen) izrecno zajema ladje in jahte. Nazadnje preverjeno 21. 12. 2026. Pravila se lahko spremenijo.",
 			},
 			{
 				type: "warning",
@@ -349,7 +349,7 @@ const translation: ILesson[] = [
 					"Na čolnu vedno: vpisni list in potrdilo voditelja.",
 					"ST 123456 je oznaka čolna za osebno uporabo, 123456 ST pa za gospodarske namene.",
 					"Motor nad 15 kW: obvezno zavarovanje odgovornosti.",
-					"Hrvaška zastava na krmnem drogu, obvezno podnevi v pristanišču in hrvaških vodah.",
+					"Hrvaški čoln izobesi hrvaško zastavo. Pravilnik za ladje in jahte opisuje, kje in kdaj se zastava izobesi.",
 				],
 			},
 			{
@@ -368,7 +368,7 @@ const translation: ILesson[] = [
 			"Vpis: čoln, daljši od 2,5 m, ali moč nad 5 kW.",
 			"Osebni nameni: ST 123456. Gospodarski nameni: 123456 ST. Javni nameni: RH 123456 ST.",
 			"Več kot 15 kW: polica obveznega zavarovanja.",
-			"Hrvaška zastava na krmnem drogu od sončnega vzhoda do zahoda. Tuj čoln izobeša svojo in hrvaško zastavo.",
+			"Hrvaški čoln izobesi hrvaško zastavo. Pravilnik za ladje in jahte opisuje, kje in kdaj se zastava izobesi. Tuji čoln v hrvaških vodah izobesi obe zastavi, razen pri neškodljivem prehodu.",
 		],
 		source: "original",
 	},
@@ -547,13 +547,13 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Bliže smeš pluti samo, ko vpluješ v pristanišče, greš na sidrišče ali pristajaš. Takrat zmanjšaj hitrost toliko, da lahko hitro zaviješ ali se ustaviš. Čolni na vesla, kajaki, kanuji, vodna kolesa in deske smejo tudi bliže kot 50 m.\n\n**Hitrost:** če ni določeno drugače, v pasu do **300 m** od obale, v ozkih kanalih, na pristopih k pristaniščem in sidriščem pluj posebno previdno in največ z **8 vozli** (NN 52/25, 50. člen, 1. odstavek). Ponekod (npr. Pelješki kanal, Mali Ždrelac) veljajo posebne omejitve.\n\n**Sidranje:** ne sidraj bliže kot **150 m** od obale naravnega kopališča ali bliže kot **50 m** od ograje urejenega kopališča (NN 52/25, 53. člen, 9. odstavek).\n\n**Privez ob obali:** noben del plovila, tudi spuščena sidrna veriga ali vrv, ne sme biti od obale oddaljen **70 m ali več**. Dolžino spuščene verige ali vrvi meri od skrajne točke premca ali krme do mesta, kjer veriga ali vrv vstopi v morje (53. člen, 7. odstavek. Sprememba NN 40/26 je mejo zvišala s 50 m na 70 m).",
+					"Obali se smeš približati pri vplutju v pristanišče ali izplutju iz njega, pri sidranju ali pristajanju ob obali ali če to zahteva potek plovne poti. Upočasni toliko, da lahko hitro in brez težav zaviješ in se ustaviš. Čolni na vesla, kajaki, kanuji, vodna kolesa in deske smejo tudi bliže kot 50 m.\n\n**Hitrost:** če ni določeno drugače, v pasu do **300 m** od obale, v ozkih kanalih, na pristopih k pristaniščem in sidriščem pluj posebno previdno in največ z **8 vozli** (NN 52/25, 50. člen, 1. odstavek). Ponekod (npr. Pelješki kanal, Mali Ždrelac) veljajo posebne omejitve.\n\n**Sidranje:** ne sidraj bliže kot **150 m** od obale naravnega kopališča ali bliže kot **50 m** od ograje urejenega kopališča (NN 52/25, 53. člen, 9. odstavek).\n\n**Privez ob obali:** noben del plovila, tudi spuščena sidrna veriga ali vrv, ne sme biti od obale oddaljen **70 m ali več**. Dolžino spuščene verige ali vrvi meri od skrajne točke premca ali krme do mesta, kjer veriga ali vrv vstopi v morje (53. člen, 7. odstavek. Sprememba NN 40/26 je mejo zvišala s 50 m na 70 m).",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Vodni skuterji (jet ski)** sodijo med čolne, zato zanje veljajo ista pravila o oddaljenosti od obale in glisiranju kot za druge čolne (pravilnik NN 52/25, 49. in 50. člen).\n\n**Kopalci** smejo plavati samo znotraj ograje urejenega kopališča (iz boj in vrvi), na naravnem kopališču pa največ 100 m od obale. Izjema je plavanje ob lastnem varno zasidranem plovilu z ustavljenim propelerjem (pravilnik NN 72/21, 53. člen). Na urejenem kopališču je plovba prepovedana, dovoljena sta le vodno kolo in deska za veslanje (pravilnik NN 72/21, 50. člen, 2. odstavek; NN 52/25, 49. člen, 5. odstavek). Velja tudi splošna dolžnost, da s plovilom ne ogrožaš drugih (49. člen, 8. odstavek pravilnika NN 52/25), zato ob kopalcih pluj počasi in ohranjaj razdaljo.",
+					"**Vodni skuterji (jet ski)** sodijo med čolne, zato zanje veljajo ista pravila o oddaljenosti od obale in glisiranju kot za druge čolne (pravilnik NN 52/25, 49. in 50. člen).\n\nNa urejenem kopališču plavaj znotraj ograde iz boj in vrvi. Na naravnem kopališču je splošna meja 100 m od obale. Dlje lahko plavaš, če značilnosti kopališča, na primer plitvine ali grebeni, onemogočajo plovbo. Luška kapitanija lahko zunaj te meje odobri tudi organizirano športno dejavnost.\n\nČe greš v vodo s plovila, se lahko kopaš tik ob njem, če je varno zasidrano, je propeler izključen in kopanje ne ogroža plovbe ali kopalcev (NN 72/21, 53. člen).\n\nNa urejenem kopališču je plovba prepovedana, dovoljena sta le vodno kolo in deska za veslanje (pravilnik NN 72/21, 50. člen, 2. odstavek; NN 52/25, 49. člen, 5. odstavek). Velja tudi splošna dolžnost, da s plovilom ne ogrožaš drugih (49. člen, 8. odstavek pravilnika NN 52/25), zato ob kopalcih pluj počasi in ohranjaj razdaljo.",
 			},
 			{
 				type: "warning",
@@ -586,7 +586,7 @@ const translation: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Velja Pravilnik o sigurnosti pomorske plovidbe (NN 52/25, spremenjen z NN 40/26).",
+					"Velja Pravilnik o sigurnosti pomorske plovidbe (NN 52/25, spremenjen z NN 40/26). Nazadnje preverjeno 21. 12. 2026. Pravila se lahko spremenijo.",
 			},
 			{
 				type: "remember",
@@ -599,7 +599,7 @@ const translation: ILesson[] = [
 					"Boja, ki jo vleče potapljač: rumena ali oranžna, najmanj 30 cm.",
 					"Boja mesta potapljanja: oranžna ali rdeča, najmanj 30 cm.",
 					"Od potapljaške oznake ali zastave A ohranjaj najmanj 50 m razdalje.",
-					"Kopalci: znotraj ograje kopališča, na naravnem kopališču pa do 100 m od obale.",
+					"Na urejenem kopališču plavaj znotraj ograde. Na naravnem kopališču je splošna meja 100 m od obale.",
 					"Na urejenem kopališču je plovba dovoljena samo z vodnim kolesom ali desko za veslanje.",
 				],
 			},
@@ -632,7 +632,7 @@ const translation: ILesson[] = [
 		cheatSheet: [
 			"Od obale: krajša od 15 m 50 m, od 15 do 30 m 150 m, 30 m in daljša 300 m.",
 			"Ograji urejenega kopališča se s plovilom, krajšim od 15 m, ne približaj na manj kot 50 m, niti med plovbo niti na sidru.",
-			"Kopalci plavajo samo znotraj ograje kopališča, na naravnem kopališču pa do 100 m od obale.",
+			"Na urejenem kopališču plavaj znotraj ograde. Na naravnem kopališču je splošna meja 100 m od obale.",
 			"Naravno kopališče: ne sidraj bliže kot 150 m od obale.",
 			"Glisiranje samo več kot 300 m od obale.",
 			"Hitrost: do 300 m od obale največ 8 vozlov.",

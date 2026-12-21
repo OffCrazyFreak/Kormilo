@@ -971,9 +971,9 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Plovila, krajša od 15 m, ne smejo pluti bliže kot 50 m od obale, plovila od 15 do 30 m bliže kot 150 m, daljša od 30 m pa bliže kot 300 m. Bliže smeš pluti samo zaradi vplutja ali pristanka in z zmanjšano hitrostjo.",
+			"Pri običajni plovbi ohranjaj od obale vsaj 50 m s plovilom, krajšim od 15 m, 150 m s plovilom od 15 do manj kot 30 m in 300 m s plovilom dolžine 30 m ali več. Obali se smeš približati pri vplutju v pristanišče ali izplutju iz njega, pri sidranju ali pristajanju ob obali ali če to zahteva potek plovne poti. Upočasni toliko, da lahko hitro in brez težav zaviješ in se ustaviš.",
 		ruleRef:
-			"Pravilnik o sigurnosti pomorske plovidbe, 49. člen, 1. odstavek (NN 52/25)",
+			"Pravilnik o sigurnosti pomorske plovidbe, 49. člen, prvi in drugi odstavek (NN 52/25)",
 		difficulty: 1,
 		source: "original",
 	},
@@ -1342,7 +1342,8 @@ const translation: IQuestion[] = [
 		lesson: "plovidba-uz-obalu",
 		level: "B",
 		type: "single",
-		prompt: "Kako daleč od obale naravnega kopališča smejo plavati kopalci?",
+		prompt:
+			"Kakšna je splošna omejitev oddaljenosti od obale pri plavanju na naravnem kopališču?",
 		options: [
 			{
 				id: "a",
@@ -1366,7 +1367,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Na naravnem kopališču kopalci ne smejo plavati več kot 100 m od obale (NN 72/21, 53. člen, 2. odstavek). Izjema je plavanje ob lastnem varno zasidranem plovilu z ustavljenim propelerjem.",
+			"Na urejenem kopališču plavaj znotraj ograde iz boj in vrvi. Na naravnem kopališču je splošna meja 100 m od obale. Dlje lahko plavaš, če značilnosti kopališča, na primer plitvine ali grebeni, onemogočajo plovbo. Luška kapitanija lahko zunaj te meje odobri tudi organizirano športno dejavnost. Če greš v vodo s plovila, se lahko kopaš tik ob njem, če je varno zasidrano, je propeler izključen in kopanje ne ogroža plovbe ali kopalcev (NN 72/21, 53. člen).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama, 53. člen (NN 72/21)",
 		difficulty: 1,
@@ -1429,7 +1430,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Prepoved plavanja zunaj ograjenega vodnega prostora urejenega kopališča velja za vse, ne glede na plavalno znanje (NN 72/21, 53. člen, 1. odstavek). Izjema je plavanje ob lastnem varno zasidranem plovilu z ustavljenim propelerjem.",
+			"Prepoved plavanja zunaj ograjenega vodnega prostora urejenega kopališča velja za vse, ne glede na plavalno znanje (NN 72/21, 53. člen, 1. odstavek).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama, 53. člen (NN 72/21)",
 		difficulty: 1,
