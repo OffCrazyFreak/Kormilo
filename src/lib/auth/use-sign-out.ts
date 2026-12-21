@@ -8,6 +8,8 @@ import {
 	beginSignOut,
 	finishSignOut,
 	isSigningOut,
+	requireSignOutRetry,
+	restoreAfterFailedSignOut,
 	wasSignOutAbandoned,
 } from "@/lib/auth/sign-out-state";
 import {
@@ -126,6 +128,7 @@ async function endQueuedAppSession(cancel: AbortSignal): Promise<boolean> {
 	const deadline = new Promise<false>((resolve) => {
 		timer = setTimeout(() => {
 			expired = true;
+			requireSignOutRetry();
 			resolve(false);
 		}, SIGN_OUT_TIMEOUT_MS);
 	});
@@ -190,7 +193,7 @@ export default function useSignOut() {
 	const t = useTranslations("errors");
 
 	function restoreSession(hintBefore: string | null) {
-		finishSignOut();
+		restoreAfterFailedSignOut();
 
 		if (hintBefore) {
 			restoreViewerHintRaw(hintBefore);

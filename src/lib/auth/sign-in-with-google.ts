@@ -5,7 +5,7 @@ import { safeRedirect } from "@/lib/auth/safe-redirect";
 import { isSigningIn, setSigningIn } from "@/lib/auth/sign-in-state";
 import {
 	abandonSignOut,
-	isSigningOut,
+	blocksNativeSignIn,
 	restoreAbandonedViewerHint,
 	whenSignOutDone,
 } from "@/lib/auth/sign-out-state";
@@ -98,7 +98,7 @@ export default async function signInWithGoogle(
 	returnTo: string = currentPath(),
 ): Promise<void> {
 	// Let native sign-out confirm removal before another learner can sign in.
-	if (isSigningIn() || (IS_IOS_APP && isSigningOut())) {
+	if (isSigningIn() || (IS_IOS_APP && blocksNativeSignIn())) {
 		return;
 	}
 
