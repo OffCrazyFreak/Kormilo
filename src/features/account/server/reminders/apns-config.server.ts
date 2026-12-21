@@ -1,5 +1,4 @@
-// The iPhone app's bundle id, which APNs wants as the topic of every notification.
-const APP_BUNDLE_ID = "eu.kormilo.app";
+import { APP_ID } from "@/lib/product/identity";
 
 export interface IApnsConfig {
 	teamId: string;
@@ -25,6 +24,6 @@ export function getApnsConfig(
 		teamId,
 		keyId,
 		privateKey: privateKey.replaceAll("\\n", "\n"),
-		topic: APP_BUNDLE_ID,
+		topic: APP_ID,
 	};
 }

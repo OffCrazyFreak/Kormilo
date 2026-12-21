@@ -9,6 +9,7 @@ import { formatDay } from "@/lib/dates/format-day";
 import { timerMinutes } from "@/lib/exam/exam-timer";
 import passedJustNow from "@/lib/exam/just-finished";
 import useAppLocale from "@/lib/i18n/use-app-locale";
+import { CELEBRATED_EXAM_SESSION_KEY } from "@/lib/product/storage";
 import { endedByClock } from "@/lib/progress/exam/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
@@ -18,14 +19,14 @@ interface IVerdictCardProps {
 	total: number;
 }
 
-const CELEBRATED_KEY = "kormilo:celebrated-exam";
-
 // Going to the review and back remounts the card, so the tab remembers which exam already had its moment.
 function alreadyCelebrated(sessionId: string): boolean {
 	try {
-		if (window.sessionStorage.getItem(CELEBRATED_KEY) === sessionId)
+		if (
+			window.sessionStorage.getItem(CELEBRATED_EXAM_SESSION_KEY) === sessionId
+		)
 			return true;
-		window.sessionStorage.setItem(CELEBRATED_KEY, sessionId);
+		window.sessionStorage.setItem(CELEBRATED_EXAM_SESSION_KEY, sessionId);
 	} catch {
 		// Without storage a quick revisit may celebrate twice, which is harmless.
 	}

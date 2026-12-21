@@ -1,6 +1,6 @@
 # Contact and reporting a question
 
-Learners reach us by e-mail. The address lives in one place, `CONTACT_EMAIL` in `src/lib/contact.ts`, and is a role address (`contact@kormilo.eu`), never a person's.
+Learners reach us by e-mail. The address lives in one place, `CONTACT_EMAIL` in `src/lib/product/identity.ts`, exposed through `src/lib/contact.ts`, and is a role address (`contact@kormilo.eu`), never a person's.
 
 ## Pieces
 

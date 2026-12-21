@@ -1,9 +1,7 @@
 import { APNS_ENDPOINT_PREFIX } from "@/lib/native/ios-app";
+import { NATIVE_PUSH_ENDPOINT_KEY } from "@/lib/product/storage";
 
 // The plugin loads only inside the iPhone app; the website never downloads it.
-
-// The app's own record of the address the server holds for this phone, as a browser keeps its push subscription.
-const ENDPOINT_KEY = "kormilo.apns-endpoint";
 
 // iOS answers register() with the device token in an event; a phone offline at that moment never answers.
 const REGISTRATION_TIMEOUT_MS = 10_000;
@@ -21,16 +19,21 @@ async function preferences() {
 	return (await import("@capacitor/preferences")).Preferences;
 }
 
+// The app's own record of the address the server holds for this phone, as a browser keeps its push subscription.
 export async function storedNativeEndpoint(): Promise<string | null> {
-	return (await (await preferences()).get({ key: ENDPOINT_KEY })).value;
+	return (await (await preferences()).get({ key: NATIVE_PUSH_ENDPOINT_KEY }))
+		.value;
 }
 
 export async function saveNativeEndpoint(endpoint: string): Promise<void> {
-	await (await preferences()).set({ key: ENDPOINT_KEY, value: endpoint });
+	await (await preferences()).set({
+		key: NATIVE_PUSH_ENDPOINT_KEY,
+		value: endpoint,
+	});
 }
 
 export async function forgetNativeEndpoint(): Promise<void> {
-	await (await preferences()).remove({ key: ENDPOINT_KEY });
+	await (await preferences()).remove({ key: NATIVE_PUSH_ENDPOINT_KEY });
 }
 
 /** Whether iOS already lets the app show notifications, without asking. */

@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { PROGRESS_STORAGE_KEY } from "@/lib/progress/storage-key";
+import { PROGRESS_STORAGE_KEY } from "@/lib/product/storage";
 
 function subscribe(onChange: () => void) {
 	window.addEventListener("storage", onChange);

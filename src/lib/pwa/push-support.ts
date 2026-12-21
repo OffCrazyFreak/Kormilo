@@ -3,6 +3,7 @@ import {
 	forgetNativeEndpoint,
 	storedNativeEndpoint,
 } from "@/lib/native/native-push";
+import { PUSH_FINGERPRINT_STORAGE_KEY } from "@/lib/product/storage";
 
 /** Web push in a browser; the iPhone app gets its reminders through Apple's push service instead. */
 export function isPushSupported(): boolean {
@@ -36,7 +37,7 @@ export async function localPushEndpoint(): Promise<string | null> {
 /** Drops this browser's subscription, so a reminder cannot reach the next person who uses it; the server forgets the address when the push service answers that it is gone. */
 export async function unsubscribeFromPush(): Promise<void> {
 	try {
-		localStorage.removeItem(PUSH_FINGERPRINT);
+		localStorage.removeItem(PUSH_FINGERPRINT_STORAGE_KEY);
 	} catch {
 		// Storage may be disabled even when notifications are allowed.
 	}
@@ -51,8 +52,6 @@ export async function unsubscribeFromPush(): Promise<void> {
 	await (await currentSubscription())?.unsubscribe();
 }
 
-const PUSH_FINGERPRINT = "kormilo:push-address-hash";
-
 export async function addressFingerprint(endpoint: string) {
 	const digest = await crypto.subtle.digest(
 		"SHA-256",
@@ -65,7 +64,7 @@ export async function addressFingerprint(endpoint: string) {
 
 export function previousFingerprint() {
 	try {
-		return localStorage.getItem(PUSH_FINGERPRINT);
+		return localStorage.getItem(PUSH_FINGERPRINT_STORAGE_KEY);
 	} catch {
 		return null;
 	}
@@ -75,7 +74,7 @@ export async function rememberAddress(endpoint: string) {
 	try {
 		const fingerprint = await addressFingerprint(endpoint);
 		if ((await localPushEndpoint()) === endpoint)
-			localStorage.setItem(PUSH_FINGERPRINT, fingerprint);
+			localStorage.setItem(PUSH_FINGERPRINT_STORAGE_KEY, fingerprint);
 	} catch {
 		// The manual enable button remains available without persistent storage.
 	}
