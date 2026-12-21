@@ -78,7 +78,7 @@ export interface ICourse {
 	firstAidCardIds: string[];
 	/** Reports are unofficial and change with the examiner; nothing else in the course depends on the chosen office. */
 	examOffices: IExamOffice[];
-	examOfficesCheckedOn: string;
+	examOfficesCheckedOn?: string;
 	examFormats: {
 		A: IOverallExamFormat;
 		B: IPerSubjectExamFormat;

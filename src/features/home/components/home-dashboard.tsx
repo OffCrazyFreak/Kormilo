@@ -1,3 +1,4 @@
+import { subjectGroups } from "@/content/active-assessment";
 import type { ExamLevel } from "@/content/course-types";
 import DashboardBand from "@/features/home/components/band/dashboard-band";
 import ExamBanner from "@/features/home/components/exam/exam-banner";
@@ -15,7 +16,6 @@ import { planTier } from "@/features/home/utils/plan-tier";
 import { weakAreaList } from "@/features/home/utils/weak-area-list";
 import useCourse from "@/lib/content/course-context";
 import { getExamOffice } from "@/lib/content/course-selectors";
-import { subjectGroups } from "@/lib/content/question-groups";
 import { daysBetween, toStudyDay } from "@/lib/dates/study-day";
 import { continueTarget } from "@/lib/progress/continue-target";
 import { activeExamSession } from "@/lib/progress/exam/exam-session-selectors";

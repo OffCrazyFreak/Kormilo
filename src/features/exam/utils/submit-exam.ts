@@ -1,6 +1,5 @@
+import { playableExamBlocks, scoreExam } from "@/content/active-assessment";
 import type { ICourse } from "@/content/course-types";
-import { playableExamBlocks } from "@/features/exam/utils/exam-blocks";
-import { scoreExam } from "@/features/exam/utils/score-exam";
 import {
 	finishExamSession,
 	type IExamFinish,

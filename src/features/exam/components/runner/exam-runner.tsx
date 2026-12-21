@@ -1,7 +1,8 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import PageShell from "@/components/custom/layout/page-shell";
-import QuestionView from "@/components/custom/question/question-view";
+import CourseQuestionView from "@/components/custom/question/course-question-view";
+import { examBlocks } from "@/content/active-assessment";
 import ExamActionBar from "@/features/exam/components/runner/exam-action-bar";
 import ExamTopBar from "@/features/exam/components/runner/exam-top-bar";
 import QuestionGridSheet from "@/features/exam/components/runner/question-grid-sheet";
@@ -10,7 +11,6 @@ import SubmitDialog from "@/features/exam/components/runner/submit-dialog";
 import {
 	blockOfIndex,
 	blockQuestions,
-	examBlocks,
 } from "@/features/exam/utils/exam-blocks";
 import { submitExam } from "@/features/exam/utils/submit-exam";
 import { trackExamSubmitted } from "@/features/exam/utils/track-exam-submitted";
@@ -157,7 +157,7 @@ export default function ExamRunner({
 						positionInBlock={index - block.startIndex}
 					/>
 
-					<QuestionView
+					<CourseQuestionView
 						key={question.id}
 						question={question}
 						selected={session.answers?.[question.id] ?? []}

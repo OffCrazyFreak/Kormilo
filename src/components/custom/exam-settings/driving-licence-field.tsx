@@ -1,5 +1,6 @@
 import { useTranslations } from "use-intl";
 import SwitchRow from "@/components/custom/form/switch-row";
+import useCourse from "@/lib/content/course-context";
 import { setDrivingLicence } from "@/lib/progress/progress-actions";
 import useProgress from "@/lib/progress/use-progress";
 
@@ -12,9 +13,10 @@ export default function DrivingLicenceField({
 	className,
 }: IDrivingLicenceFieldProps) {
 	const { progress, level, update } = useProgress();
+	const course = useCourse();
 	const t = useTranslations("examSettings.drivingLicence");
 
-	if (level !== "B") {
+	if (level !== "B" || !course.firstAidLessonSlugs.length) {
 		return null;
 	}
 

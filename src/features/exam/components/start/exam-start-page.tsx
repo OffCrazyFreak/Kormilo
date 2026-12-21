@@ -5,6 +5,10 @@ import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import { Button } from "@/components/ui/button";
 import { RadioGroup } from "@/components/ui/radio-group";
+import {
+	playableExamBlocks,
+	questionsForExam,
+} from "@/content/active-assessment";
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
 import ChoiceCard from "@/features/exam/components/start/choice-card";
@@ -12,7 +16,6 @@ import ExamRules from "@/features/exam/components/start/exam-rules";
 import NewExamDialog from "@/features/exam/components/start/new-exam-dialog";
 import PracticeHint from "@/features/exam/components/start/practice-hint";
 import ResumeCard from "@/features/exam/components/start/resume-card";
-import { playableExamBlocks } from "@/features/exam/utils/exam-blocks";
 import {
 	isExpired,
 	submitActiveIfExpired,
@@ -20,7 +23,6 @@ import {
 import { trackExamSubmitted } from "@/features/exam/utils/track-exam-submitted";
 import { track } from "@/lib/analytics/track";
 import useCourse from "@/lib/content/course-context";
-import { questionsForExam } from "@/lib/content/exam-questions";
 import randomSeed from "@/lib/content/random-seed";
 import {
 	examEndsAt,

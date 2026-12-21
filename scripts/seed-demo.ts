@@ -1,10 +1,10 @@
 import type { drizzle } from "drizzle-orm/libsql";
+import { questionsForExam, subjectPassed } from "@/content/active-assessment";
 import course from "@/content/base-course";
 import type { IQuestion } from "@/content/types";
 import type { ISubjectResult } from "@/db/schema";
 import * as schema from "@/db/schema";
 import { getQuestions, subjectOfArea } from "@/lib/content/course-selectors";
-import { questionsForExam } from "@/lib/content/exam-questions";
 import { addDays, previousDay, toStudyDay } from "@/lib/dates/study-day";
 
 type Database = ReturnType<typeof drizzle<typeof schema>>;
@@ -103,7 +103,7 @@ function scoreBySubject(
 		const result = results[subject] ?? { correct: 0, total: 0, passed: false };
 		result.total += 1;
 		result.correct += attempt.correct ? 1 : 0;
-		result.passed = result.correct >= course.examFormats.B.passPerSubject;
+		result.passed = subjectPassed(course, "B", result.correct, result.total);
 		results[subject] = result;
 	}
 

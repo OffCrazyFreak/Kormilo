@@ -8,6 +8,8 @@ Practice reads questions and study cards from `src/content` through `src/lib/con
 
 An unknown value in a set's search params falls back instead of failing, so an old or hand-edited link still opens a set.
 
+The oral deck links and the route guard share `ORAL_DECK_IDS` in `src/content/active-course.ts`. The practice hub hides the oral deck entry when the course has no study cards.
+
 Practice links use the area and subject IDs from `src/content/active-course.ts`. Route validation needs only these IDs, so it can reject an unknown area without loading questions. A mistyped area falls back to an unspecified area as before.
 
 ## Modes

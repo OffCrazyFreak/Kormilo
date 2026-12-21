@@ -4,6 +4,7 @@ import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
 import LoginNudgeSlot from "@/components/custom/login-nudge/login-nudge-slot";
 import { Button } from "@/components/ui/button";
+import { examRules } from "@/content/active-assessment";
 import type { ICourse } from "@/content/course-types";
 import ExamResultShare from "@/features/exam/components/result/exam-result-share";
 import ExamReview, {
@@ -33,13 +34,15 @@ function requirementText(
 	level: "A" | "B",
 	t: ReturnType<typeof useTranslations<"exam.result">>,
 ): string {
-	return level === "A"
+	const rules = examRules(course, level);
+
+	return rules.level === "A"
 		? t("subjects.requirementA", {
-				percent: course.examFormats.A.passPercent,
+				percent: rules.percent,
 			})
 		: t("subjects.requirementB", {
-				needed: course.examFormats.B.passPerSubject,
-				total: course.examFormats.B.questionsPerSubject,
+				needed: rules.needed,
+				total: rules.perSubject,
 			});
 }
 

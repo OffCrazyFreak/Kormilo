@@ -1,7 +1,7 @@
 import { Lightbulb } from "lucide-react";
 import { useTranslations } from "use-intl";
+import { examPool } from "@/content/active-assessment";
 import type { ExamLevel, ICourse } from "@/content/course-types";
-import { examPool } from "@/lib/content/exam-questions";
 import { recentAccuracy } from "@/lib/progress/metrics/accuracy";
 import type { IAttempt } from "@/lib/progress/progress-schema";
 

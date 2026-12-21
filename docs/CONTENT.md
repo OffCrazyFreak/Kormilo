@@ -6,6 +6,8 @@ Course content is typed data in `src/content/`, so adding a topic needs no new U
 
 Each build has one course. Its small definition in `src/content/active-course.ts` supplies the folder name, ordered area IDs, introduction link, subject IDs and badge associations. Practice links and navigation can read it before a learner opens a lesson. No environment variable or database row selects a course.
 
+Use `defineCourse` to supply optional material. Missing study cards, recurring topics, first aid lesson and card IDs, and offices become empty lists. Supply an office list and its verification date together. Choose subject badge IDs and oral decks in `active-course.ts`. Preserve badge IDs that learners have earned. Select matching exam and readiness rules through `active-assessment.ts` (see [EXAM.md](./EXAM.md)).
+
 `base-course.ts` points to the original catalog for the seed, server checks, sitemap and visual gallery. `active-course-loaders.ts` lists the area and full translation files separately so [Vite can split downloads](https://vite.dev/guide/features.html#dynamic-import). When replacing the course folder, change those import paths along with the definition. Keep the area loader free of lessons and questions. The service worker separately caches the base course for offline reading.
 
 `src/lib/content/load-course.ts` shares pending downloads by language. If a download fails, the next request can retry. Search uses the loaded lessons and glossary. The server validates progress against the original lesson and question IDs, so translations must keep them unchanged.

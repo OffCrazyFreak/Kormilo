@@ -1,8 +1,8 @@
 import type { ExamLevel } from "@/content/course-types";
+import type { IExamOutcome } from "@/lib/exam/exam-types";
 import { recordAnswer } from "@/lib/progress/progress-actions";
 import type {
 	IExamSession,
-	IExamSubjectResult,
 	IProgressState,
 } from "@/lib/progress/progress-schema";
 
@@ -16,14 +16,6 @@ interface IExamStart {
 	questionIds: string[];
 	startedAt: number;
 	endsAt: number | null;
-}
-
-export interface IExamOutcome {
-	score: number;
-	passed: boolean;
-	perSubject: Record<string, IExamSubjectResult>;
-	/** Each answered question's grade, recorded as an exam attempt. */
-	graded: { questionId: string; correct: boolean }[];
 }
 
 export interface IExamFinish {

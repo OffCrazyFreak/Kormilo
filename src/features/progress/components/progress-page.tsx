@@ -4,6 +4,7 @@ import PageShell from "@/components/custom/layout/page-shell";
 import useReadinessVerdict from "@/components/custom/readiness/use-readiness-verdict";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { subjectGroups } from "@/content/active-assessment";
 import BadgesSection from "@/features/progress/components/badges-section";
 import ExamSection from "@/features/progress/components/exam-section";
 import ProgressSkeleton from "@/features/progress/components/progress-skeleton";
@@ -15,7 +16,6 @@ import { createBadgeContext } from "@/features/progress/utils/badge-types";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 import useCourse from "@/lib/content/course-context";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
-import { subjectGroups } from "@/lib/content/question-groups";
 import { toStudyDay } from "@/lib/dates/study-day";
 import { finishedExamSessions } from "@/lib/progress/exam/exam-session-selectors";
 import {
