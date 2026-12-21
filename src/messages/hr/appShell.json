@@ -23,9 +23,7 @@
 		"triggerLabel": "Račun: {name}"
 	},
 	"notFound": {
-		"title": "Ova stranica ne postoji",
-		"description": "Možda je lekcija premještena ili je adresa krivo upisana. Sve lekcije su na jednom mjestu.",
-		"lessonsLink": "Idi na lekcije"
+		"title": "Ova stranica ne postoji"
 	},
 	"categoryName": "Kategorija {level}",
 	"levelForm": {

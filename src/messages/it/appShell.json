@@ -23,9 +23,7 @@
 		"triggerLabel": "Account: {name}"
 	},
 	"notFound": {
-		"title": "Questa pagina non esiste",
-		"description": "Forse la lezione è stata spostata o l'indirizzo è sbagliato. Tutte le lezioni sono in un unico posto.",
-		"lessonsLink": "Vai alle lezioni"
+		"title": "Questa pagina non esiste"
 	},
 	"categoryName": "Categoria {level}",
 	"levelForm": {
