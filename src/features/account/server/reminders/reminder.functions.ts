@@ -11,7 +11,10 @@ import {
 } from "@/features/account/server/reminders/reminder-store.server";
 import { getVapidConfig } from "@/features/account/server/reminders/vapid.server";
 import { lookupRequestSession } from "@/features/account/server/request-session.server";
-import { requireUser } from "@/features/account/server/require-user";
+import {
+	requireSession,
+	requireUser,
+} from "@/features/account/server/require-user";
 import {
 	type DeviceSubscription,
 	type IReminderSettings,
@@ -43,12 +46,12 @@ function hasValidKeys(subscription: DeviceSubscription): boolean {
 export const saveReminderSettings = createServerFn({ method: "POST" })
 	.validator(saveReminderSchema)
 	.handler(async ({ data }) => {
-		const user = await requireUser(lookupRequestSession);
+		const { user, session } = await requireSession(lookupRequestSession);
 
 		try {
 			if (data.subscription && !hasValidKeys(data.subscription))
 				throw new Error("Invalid push keys");
-			await saveReminder(getDb(), user.id, data);
+			await saveReminder(getDb(), user.id, data, session.id);
 		} catch {
 			// Database errors can contain private subscription addresses.
 			console.error("saveReminderSettings failed");

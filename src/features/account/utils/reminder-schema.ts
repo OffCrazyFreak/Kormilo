@@ -88,9 +88,10 @@ export const saveReminderSchema = z.object({
 export const saveReminderLocaleSchema = z.object({ locale: z.enum(LOCALES) });
 
 // The iPhone app reaches Apple's push service, not web push, so the server answers whether that one has keys.
-export const reminderSettingsQuerySchema = z.object({
-	client: z.enum(["web", "ios-app"]),
-});
+// An older website tab sends no client field.
+export const reminderSettingsQuerySchema = z
+	.object({ client: z.enum(["web", "ios-app"]).default("web") })
+	.prefault({});
 
 export type SaveReminderInput = z.infer<typeof saveReminderSchema>;
 

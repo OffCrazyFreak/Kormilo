@@ -47,18 +47,22 @@ function post(
 	session: ClientHttp2Session,
 	headers: Record<string, string>,
 	body: string,
+	deadline: number,
 ): Promise<IApnsAnswer> {
+	const remaining = deadline - performance.now();
+	if (remaining <= 0) return Promise.reject(new Error("APNs timeout"));
+
 	return new Promise((resolve, reject) => {
 		const request = session.request({ ":method": "POST", ...headers });
 		let status = 0;
 		let answer = "";
 		// A stream still waiting for a connection ignores close(), so the promise has its own deadline.
-		const deadline = setTimeout(() => {
+		const timer = setTimeout(() => {
 			request.close(constants.NGHTTP2_CANCEL);
 			reject(new Error("APNs timeout"));
-		}, REQUEST_TIMEOUT_MS);
+		}, remaining);
 
-		request.on("close", () => clearTimeout(deadline));
+		request.on("close", () => clearTimeout(timer));
 		request.setEncoding("utf8");
 		request.on("response", (response) => {
 			status = Number(response[":status"]);
@@ -127,6 +131,7 @@ export function createApnsSender(
 		token: string,
 		body: string,
 		ttl: number,
+		deadline: number,
 	): Promise<IApnsAnswer> {
 		return post(
 			session(host),
@@ -140,6 +145,7 @@ export function createApnsSender(
 				"content-type": "application/json",
 			},
 			body,
+			deadline,
 		);
 	}
 
@@ -163,10 +169,11 @@ export function createApnsSender(
 		});
 
 		try {
-			const production = await sendTo("production", token, body, ttl);
+			const deadline = performance.now() + REQUEST_TIMEOUT_MS;
+			const production = await sendTo("production", token, body, ttl, deadline);
 
 			if (production.status === 400 && production.reason === "BadDeviceToken") {
-				return outcome(await sendTo("sandbox", token, body, ttl));
+				return outcome(await sendTo("sandbox", token, body, ttl, deadline));
 			}
 
 			return outcome(production);
