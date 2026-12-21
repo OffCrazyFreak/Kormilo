@@ -6,7 +6,7 @@ interface ISessionUser {
 }
 
 /** Reads the signed-in user for the current request; the real one asks better-auth. */
-export type SessionLookup = () => Promise<{ user: ISessionUser } | null>;
+type SessionLookup = () => Promise<{ user: ISessionUser } | null>;
 
 class UnauthorizedError extends Error {
 	constructor() {
