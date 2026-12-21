@@ -49,7 +49,6 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          cache: pnpm
       - run: pnpm install --frozen-lockfile
       # The simulator mode keeps these test runs out of the site's visit counts.
       - run: pnpm build:ios:simulator
