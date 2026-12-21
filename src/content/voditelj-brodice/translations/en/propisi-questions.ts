@@ -666,9 +666,9 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "200 m", correct: false },
 		],
 		explanation:
-			"Vessels shorter than 15 m must not navigate closer than 50 m from the shore, vessels from 15 to 30 m closer than 150 m, and vessels longer than 30 m closer than 300 m. You may go closer only to enter or to berth, at reduced speed.",
+			"In normal navigation, keep at least 50 m from shore in a vessel shorter than 15 m, 150 m in a vessel from 15 m to under 30 m, and 300 m in a vessel 30 m or longer. You may come closer to shore to enter or leave a harbour, to anchor or come alongside the shore, or where the shape of the fairway requires it. Slow down enough to turn and stop easily and quickly.",
 		ruleRef:
-			"Pravilnik o sigurnosti pomorske plovidbe (Ordinance on the Safety of Maritime Navigation), Art. 49, para. 1 (NN 52/25)",
+			"Pravilnik o sigurnosti pomorske plovidbe (Ordinance on the Safety of Maritime Navigation), Art. 49(1) and (2) (NN 52/25)",
 		difficulty: 1,
 		source: "original",
 	},
@@ -956,7 +956,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"How far from the shore of a natural bathing area may bathers swim?",
+			"What is the general swimming limit at a natural bathing area, measured from shore?",
 		options: [
 			{ id: "a", text: "At most 50 m", correct: false },
 			{ id: "b", text: "At most 100 m", correct: true },
@@ -964,7 +964,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "At most 300 m", correct: false },
 		],
 		explanation:
-			"Bathers are prohibited from swimming further than 100 m from the shore of a natural bathing area (NN 72/21, Art. 53, para. 2). The exception is swimming beside their own safely anchored vessel with its propeller stopped.",
+			"At a designated bathing area, swim inside the line of buoys and rope. At a natural bathing area the general limit is 100 m from shore. You may swim farther if the shape of the bathing area prevents navigation, for example because of shallows or reefs. The harbour master's office can also authorise an organised sports activity beyond that limit. If you enter the water from a vessel, you may swim right beside it when it is safely anchored, the propeller is out of operation and swimming poses no risk to navigation or swimmers (NN 72/21, Art. 53).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama (Ordinance on the Conditions and Manner of Maintaining Order in Ports), Art. 53 (NN 72/21)",
 		difficulty: 1,
@@ -1011,7 +1011,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "False", correct: true },
 		],
 		explanation:
-			"The ban applies to all bathers, however well they swim: swimming outside the fenced-off water area of a designated bathing area is not allowed (NN 72/21, Art. 53, para. 1). The exception is swimming beside their own safely anchored vessel with its propeller stopped.",
+			"The ban applies to all bathers, however well they swim: swimming outside the fenced-off water area of a designated bathing area is not allowed (NN 72/21, Art. 53, para. 1).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama (Ordinance on the Conditions and Manner of Maintaining Order in Ports), Art. 53 (NN 72/21)",
 		difficulty: 1,

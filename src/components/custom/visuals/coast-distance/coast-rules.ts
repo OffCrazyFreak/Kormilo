@@ -6,7 +6,7 @@ export const ZONE_LINES = [50, 150, 300] as const;
 export const SPEED_ZONE_M = 300;
 export const SPEED_LIMIT_KN = 8;
 
-/** The lesson table says "30 m i dulja" for 300 m and "od 15 m do 30 m" for 150 m, so exactly 30 m counts as long. */
+/** NN 52/25, art. 49(1), includes vessels of exactly 30 m in the 300 m band. */
 export function minDistance(length: number): number {
 	if (length >= 30) {
 		return 300;

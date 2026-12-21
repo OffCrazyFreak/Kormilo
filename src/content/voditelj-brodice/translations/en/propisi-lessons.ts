@@ -306,13 +306,13 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Flag:** a Croatian boat flies the flag of the Republic of Croatia on the **stern flagstaff**. On a sailing boat it goes on the gaff, or up to the height of the sail that matches the top of the gaff. You must fly it **by day, from sunrise to sunset**: in a harbour and at an anchorage, in internal waters and the territorial sea, and when you get in contact with other vessels.\n\nA **foreign boat** in our territorial sea and internal waters flies the flag of its own state and the Croatian flag, except in innocent passage (Maritime Code, Pomorski zakonik, Art. 66). By custom it flies its own flag at the stern and the Croatian one at the front, in a raised position. The same applies to you: in foreign waters you fly their flag.\n\nA boat is **dressed** with signal code flags for festive occasions.",
+					"**Flag:** Art. 1003(2) of the Maritime Code provides for a fine if a Croatian boat fails to fly the Croatian flag as prescribed. This implies a general duty to fly the flag. The regulation for ships and yachts describes the stern flagstaff, the gaff on a sailing vessel and when the flag must fly by day. It leaves the application of those placement and daylight rules to small boats unclear.\n\nA **foreign boat** in our territorial sea and internal waters flies the flag of its own state and the Croatian flag, except in innocent passage (Maritime Code, Pomorski zakonik, Art. 66(2), NN 17/19). By custom it flies its own flag at the stern and the Croatian one at the front, in a raised position. In foreign waters, follow the coastal state's rules and customs on flying its courtesy flag.\n\nA boat is **dressed** with signal code flags for festive occasions.",
 			},
 			{
 				type: "source-note",
 				level: "B",
 				markdown:
-					"The Pravilnik o načinu vijanja zastave (Ordinance on the Manner of Flying the Flag; NN 126/07, Art. 2 and 4) was written for ships and yachts. There is no special article for boats. Maritime Code Art. 1003(2) punishes the skipper of a boat of Croatian nationality who does not fly the flag in the prescribed way (Art. 180(2)), so the manner of flying the flag for yachts also applies to boats. The Code does not state for boats the scope of Art. 4 of the Ordinance (flying by day).",
+					"The Maritime Code (Art. 1003(2)) provides for a fine if a Croatian boat fails to fly the flag as prescribed by the Code and the regulation under Art. 180. The regulation NN 126/07 (Arts. 1, 2 and 4) expressly covers ships and yachts. Last checked 2026-12-21. Rules can change.",
 			},
 			{
 				type: "warning",
@@ -328,7 +328,7 @@ const lessons: ILesson[] = [
 					"Always on the boat: the registration certificate and the skipper's certificate.",
 					"ST 123456 is a personal boat, 123456 ST a commercial one.",
 					"Engine more powerful than 15 kW: compulsory liability insurance.",
-					"The flag of Croatia on the stern flagstaff, compulsory by day in harbour and in our waters.",
+					"A Croatian boat flies the Croatian flag. The regulation for ships and yachts describes where and when to fly it.",
 				],
 			},
 			{ type: "check", level: "B", questionId: "propisi-020" },
@@ -339,7 +339,7 @@ const lessons: ILesson[] = [
 			"Registration: a boat longer than 2.5 m or more powerful than 5 kW.",
 			"Personal: ST 123456; commercial: 123456 ST; public: RH 123456 ST.",
 			"More than 15 kW: compulsory insurance policy.",
-			"Flag of Croatia on the stern flagstaff, from sunrise to sunset; a foreign boat flies its own flag and the Croatian one.",
+			"A Croatian boat flies the Croatian flag. The regulation for ships and yachts describes where and when to fly it. A foreign boat in Croatian waters flies both flags except in innocent passage.",
 		],
 		source: "original",
 	},
@@ -490,12 +490,12 @@ const lessons: ILesson[] = [
 				columns: ["Vessel", "No closer than"],
 				rows: [
 					["Vessels 30 m and longer, seaplanes (from the shore)", "300 m"],
-					["Vessels from 15 m to 30 m (from the shore)", "150 m"],
+					["Vessels from 15 m to under 30 m (from the shore)", "150 m"],
 					["Vessels shorter than 15 m (from the shore)", "50 m"],
 					["Planing (planing boats, personal watercraft)", "only beyond 300 m"],
 					[
 						"Fence of a designated bathing area (from the fence)",
-						"50 m (shorter than 15 m), 100 m (15 m to 30 m and seaplanes), 300 m (30 m and longer)",
+						"50 m (shorter than 15 m), 100 m (15 m to under 30 m and seaplanes), 300 m (30 m and longer)",
 					],
 				],
 			},
@@ -503,19 +503,19 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"You may go closer only when you are entering a harbour, going into an anchorage or coming alongside, and then you must slow down enough to be able to turn away or stop quickly. Rowing boats, kayaks, canoes, pedal boats and boards may also go closer than 50 m.\n\n**Speed:** unless otherwise prescribed, in the belt up to **300 m** from the shore, in narrow channels and on the approaches to harbours and anchorages you sail at most **8 knots**, with special care (NN 52/25, Art. 50(1)). In some places (for example the Pelješki kanal, Mali Ždrelac) special limits apply.\n\n**Anchoring:** do not anchor closer than **150 m** to the shore of a natural bathing area or closer than **50 m** to the fence of a designated bathing area (NN 52/25, Art. 53(9)).\n\n**Mooring to the shore:** no part of the vessel, including a lowered anchor chain or rope, may be **70 m or more** from the shore. It is measured from the end point of the bow or stern to the place where the chain or rope enters the sea (Art. 53(7); the amendment NN 40/26 raised the limit from 50 m to 70 m).",
+					"You may come closer to shore to enter or leave a harbour, to anchor or come alongside the shore, or where the shape of the fairway requires it. Slow down enough to turn and stop easily and quickly. Rowing boats, kayaks, canoes, pedal boats and boards may also go closer than 50 m.\n\n**Speed:** unless otherwise prescribed, in the belt up to **300 m** from the shore, in narrow channels and on the approaches to harbours and anchorages you sail at most **8 knots**, with special care (NN 52/25, Art. 50(1)). In some places (for example the Pelješki kanal, Mali Ždrelac) special limits apply.\n\n**Anchoring:** Do not anchor closer than **150 m** to the shore of a natural bathing area. Near a designated bathing area, choose a spot that keeps the vessel at least **50 m** from the fence throughout its swing at anchor (NN 52/25, Art. 53(9), points 4 and 5).\n\n**Mooring to the shore:** no part of the vessel, including a lowered anchor chain or rope, may be **70 m or more** from the shore. It is measured from the end point of the bow or stern to the place where the chain or rope enters the sea (Art. 53(7); the amendment NN 40/26 raised the limit from 50 m to 70 m).",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Personal watercraft (jet skis)** are boats, so the same rules on the distance from the shore and on planing apply to them as to other boats (Ordinance NN 52/25, Art. 49 and 50).\n\n**Swimmers** may swim only inside a fenced designated bathing area (a fence of buoys and rope), and in a natural bathing area at most 100 m from the shore. The exception is swimming next to your own safely anchored vessel whose propeller is stopped (Ordinance NN 72/21, Art. 53). Vessels may not sail in the area of a designated bathing area; only a pedal boat and a paddle board are allowed (Ordinance NN 72/21, Art. 50(2); NN 52/25, Art. 49(5)). The general duty applies to vessels too: you must not endanger anyone (Art. 49(8) of the Ordinance NN 52/25), so near swimmers sail slowly and keep your distance.",
+					"**Personal watercraft (jet skis)** are boats, so the same rules on the distance from the shore and on planing apply to them as to other boats (Ordinance NN 52/25, Art. 49 and 50).\n\nAt a designated bathing area, swim inside the line of buoys and rope. At a natural bathing area the general limit is 100 m from shore. You may swim farther if the shape of the bathing area prevents navigation, for example because of shallows or reefs. The harbour master's office can also authorise an organised sports activity beyond that limit.\n\nIf you enter the water from a vessel, you may swim right beside it when it is safely anchored, the propeller is out of operation and swimming poses no risk to navigation or swimmers (NN 72/21, Art. 53).\n\nVessels may not sail in the area of a designated bathing area; only a pedal boat and a paddle board are allowed (Ordinance NN 72/21, Art. 50(2); NN 52/25, Art. 49(5)). The general duty applies to vessels too: you must not endanger anyone (Art. 49(8) of the Ordinance NN 52/25), so near swimmers sail slowly and keep your distance.",
 			},
 			{
 				type: "warning",
 				level: "B",
 				markdown:
-					"**Beware of old study materials.** Older materials (for example those from 2013) teach different rules: yachts 150 m, other boats 50 m from the shore. Today the length of the vessel counts (shorter than 15 m 50 m, 15 to 30 m 150 m, 30 m and longer 300 m) and at most 8 knots up to 300 m from the shore (Ordinance NN 52/25, Art. 49 and 50). If the examiner mentions the old figure, answer according to the valid regulation and say that it has changed.",
+					"**Beware of old study materials.** Older materials (for example those from 2013) teach different rules: yachts 150 m, other boats 50 m from the shore. Today the length of the vessel counts (shorter than 15 m 50 m, 15 m to under 30 m 150 m, 30 m and longer 300 m) and at most 8 knots up to 300 m from the shore (Ordinance NN 52/25, Art. 49 and 50). If the examiner mentions the old figure, answer according to the valid regulation and say that it has changed.",
 			},
 			{
 				type: "visual",
@@ -540,7 +540,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"The Pravilnik o sigurnosti pomorske plovidbe (Ordinance on the Safety of Maritime Navigation; NN 52/25, amended by NN 40/26) applies.",
+					"The Pravilnik o sigurnosti pomorske plovidbe (Ordinance on the Safety of Maritime Navigation; NN 52/25, amended by NN 40/26) applies. Last checked 2026-12-21. Rules can change.",
 			},
 			{
 				type: "remember",
@@ -553,7 +553,7 @@ const lessons: ILesson[] = [
 					"Balloon a diver tows: yellow or orange, at least 30 cm.",
 					"Dive-site buoy: orange or red, at least 30 cm.",
 					"Keep at least 50 m from a diving mark or flag A.",
-					"Swimmers: inside the bathing area fence, and in a natural bathing area up to 100 m from the shore.",
+					"Swim inside the fence at designated bathing areas. At natural bathing areas the general limit is 100 m from shore.",
 					"You do not sail through a designated bathing area, except a pedal boat and a paddle board.",
 				],
 			},
@@ -564,9 +564,9 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "propisi-043" },
 		],
 		cheatSheet: [
-			"From the shore: shorter than 15 m 50 m, 15 to 30 m 150 m, 30 m and longer 300 m.",
-			"Fence of a designated bathing area: with a vessel shorter than 15 m no closer than 50 m, whether sailing or at anchor.",
-			"Swimmers swim only inside the bathing area fence, and in a natural one up to 100 m from the shore.",
+			"From the shore: shorter than 15 m 50 m, 15 m to under 30 m 150 m, 30 m and longer 300 m.",
+			"From a designated bathing area fence while underway: 50 m for vessels under 15 m, 100 m for vessels from 15 m to under 30 m and for seaplanes, and 300 m for vessels 30 m or longer. At anchor, keep the vessel at least 50 m from the fence throughout its swing.",
+			"Swim inside the fence at designated bathing areas. At natural bathing areas the general limit is 100 m from shore.",
 			"Natural bathing area: do not anchor closer than 150 m to the shore.",
 			"Planing only beyond 300 m from the shore.",
 			"Speed: up to 300 m from the shore at most 8 kn.",

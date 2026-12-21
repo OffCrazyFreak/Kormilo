@@ -46,7 +46,7 @@ const lessons: ILesson<"sigurnost-prva-pomoc">[] = [
 					["Kutija prve pomoći", "IIIc do III"],
 					[
 						"Radarski reflektor",
-						"od IIIc dalje ako je brža od 20 čvorova; sporija ga treba u III, II i I",
+						"Radarski reflektor treba brodici čija je najveća brzina veća od 20 čvorova u područjima od IIIc do I. Za sigurnost ga nosi kad ploviš noću ili u smanjenoj vidljivosti, u svakom području.",
 					],
 					["Rezervno sidro, sredstvo za zvučno oglašavanje", "od IIIb dalje"],
 					[
@@ -82,7 +82,7 @@ const lessons: ILesson<"sigurnost-prva-pomoc">[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					'Brodica s ugrađenim motorom mora imati i **posudu za otpadno ulje** i sredstvo za upijanje ulja. **Detektor ugljičnog monoksida (CO)** tablica traži uz napomenu "vidjeti točke 4.1.23 do 4.1.30". Te točke pišu za brodice za gospodarske namjene: drvenu brodicu s potpalubnim prostorom za putnike ili posadu, brodicu od drugog materijala s benzinskim motorom ispod palube i svaku brodicu s potpalubnom kuhinjom s plinskom instalacijom. Detektor ide u kabine za spavanje, kuhinju sa sudoperom i zatvoreni zahod. Za brodicu za osobne potrebe tablica upućuje na iste točke.\n\n**Aparat za gašenje:** brodica s nastambom treba prijenosni aparat od najmanje 1 kg praha, 3 kg CO2 ili 1,8 l pjene. Otvorena brodica s izvanbrodskim benzinskim motorom jačim od 25 kW na krmenom zrcalu i prijenosnim spremnikom goriva na otvorenom treba aparat od najmanje 2 kg praha, 5 kg CO2 ili 1,8 l pjene, u svim područjima.\n\n**Skuter:** sigurnosna narukvica (prekidač motora na užetu oko ruke), a svi na njemu nose **prsluk i kacigu**. Otvorene brodice i gumenjaci brži od **20 čvorova** također moraju imati sigurnosnu narukvicu, i voditelj je mora nositi pričvršćenu na sebe.',
+					"Brodica s ugrađenim motorom mora imati i **posudu za otpadno ulje** i sredstvo za upijanje ulja.\n\n**Sustav za otkrivanje ugljičnog monoksida (CO)** treba svaka brodica s prostorom pod palubom za boravak putnika ili posade ili sa zatvorenom kuhinjom pod palubom koja ima plinsku instalaciju, sudoper ili oboje. Sustav se ugrađuje u kabine za spavanje, kuhinje s plinskom instalacijom ili sudoperom te odvojene zatvorene sanitarne prostore dostupne s glavne palube.\n\nNove i postojeće brodice s pogonskim uređajem ugrađenim pod palubom moraju u područjima I i II imati izvor struje za nuždu najkasnije do 31.12.2026. Mora moći istodobno napajati propisane ugrađene sustave, poput navigacijskih svjetala i radijske opreme, šest sati.\n\n**Aparat za gašenje:** brodica s nastambom treba prijenosni aparat od najmanje 1 kg praha, 3 kg CO2 ili 1,8 l pjene. Otvorena brodica s izvanbrodskim benzinskim motorom jačim od 25 kW na krmenom zrcalu i prijenosnim spremnikom goriva na otvorenom treba aparat od najmanje 2 kg praha, 5 kg CO2 ili 1,8 l pjene, u svim područjima.\n\n**Skuter:** sigurnosna narukvica (prekidač motora na užetu oko ruke), a svi na njemu nose **prsluk i kacigu**. Otvorene brodice i gumenjaci brži od **20 čvorova** također moraju imati sigurnosnu narukvicu, i voditelj je mora nositi pričvršćenu na sebe.",
 			},
 			{
 				type: "warning",
@@ -94,7 +94,7 @@ const lessons: ILesson<"sigurnost-prva-pomoc">[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Prema tablici u Pravilniku (NN 13/20) oprema ne ovisi o duljini brodice, nego o **području plovidbe**.",
+					'Pravilnik o brodicama, čamcima i jahtama (NN 13/20), Dodatak 10, točke 4.1.12 i 4.1.23 do 4.1.28 te tablice 4.2-1 i 4.2-2, izmijenjeni čl. 5. i 6. u NN 52/20.\n\nTočka 4.1.12(7) radarski reflektor traži i za sve brodice koje plove "noću i u uvjetima smanjene vidljivosti". Tu ne navodi područje, a tablice 4.2-1 i 4.2-2 za IV nemaju oznaku. Za sigurnost ga nosi u svakom području kad ploviš noću ili u smanjenoj vidljivosti.\n\nZadnje provjereno 21.12.2026. Pravila se mogu promijeniti.',
 			},
 			{
 				type: "text",

@@ -995,9 +995,9 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Fahrzeuge unter 15 m dürfen nicht näher als 50 m an der Küste fahren, Fahrzeuge von 15 bis 30 m nicht näher als 150 m und Fahrzeuge über 30 m nicht näher als 300 m. Näher darfst du nur zum Einlaufen oder Anlegen, mit verminderter Geschwindigkeit.",
+			"Halte bei normaler Fahrt mindestens 50 m Abstand zum Ufer mit einem Fahrzeug unter 15 m, 150 m mit einem Fahrzeug von 15 m bis unter 30 m und 300 m mit einem Fahrzeug ab 30 m. Beim Ein- oder Auslaufen, beim Ankern, beim Anlegen am Ufer oder wenn es der Verlauf des Fahrwassers erfordert, darfst du näher ans Ufer fahren. Fahr so langsam, dass du leicht und schnell drehen und anhalten kannst.",
 		ruleRef:
-			"Pravilnik o sigurnosti pomorske plovidbe (Verordnung über die Sicherheit der Seeschifffahrt), Art. 49 Abs. 1 (NN 52/25)",
+			"Pravilnik o sigurnosti pomorske plovidbe (Verordnung über die Sicherheit der Seeschifffahrt), Art. 49 Abs. 1 und 2 (NN 52/25)",
 		difficulty: 1,
 		source: "original",
 	},
@@ -1372,7 +1372,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Wie weit vom Ufer eines natürlichen Badeplatzes dürfen Badegäste schwimmen?",
+			"Welche allgemeine Entfernungsgrenze gilt beim Schwimmen in einem natürlichen Badebereich, gemessen ab dem Ufer?",
 		options: [
 			{
 				id: "a",
@@ -1396,7 +1396,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Badegästen ist es verboten, weiter als 100 m vom Ufer eines natürlichen Badeplatzes zu schwimmen (NN 72/21, Art. 53 Abs. 2). Eine Ausnahme ist das Schwimmen neben dem eigenen sicher geankerten Fahrzeug, dessen Propeller still steht.",
+			"Schwimm im ausgewiesenen Badebereich innerhalb der Absperrung aus Bojen und Leine. In einem natürlichen Badebereich gilt grundsätzlich eine Grenze von 100 m ab dem Ufer. Du darfst weiter hinausschwimmen, wenn etwa Untiefen oder Riffe das Befahren des Badebereichs unmöglich machen. Das Hafenamt kann auch eine organisierte sportliche Aktivität jenseits dieser Grenze genehmigen. Wenn du von einem Fahrzeug ins Wasser gehst, darfst du unmittelbar daneben baden, sofern es sicher vor Anker liegt, der Propeller außer Betrieb ist und weder der Schiffsverkehr noch Badende gefährdet werden (NN 72/21, Art. 53).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama (Verordnung über die Bedingungen und die Art der Aufrechterhaltung der Ordnung in den Häfen), Art. 53 (NN 72/21)",
 		difficulty: 1,
@@ -1459,7 +1459,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Das Verbot gilt für alle Badegäste, egal wie gut sie schwimmen: Außerhalb des abgegrenzten Wasserbereichs eines eingerichteten Badeplatzes darf nicht geschwommen werden (NN 72/21, Art. 53 Abs. 1). Eine Ausnahme ist das Schwimmen neben dem eigenen sicher geankerten Fahrzeug, dessen Propeller still steht.",
+			"Das Verbot gilt für alle Badegäste, egal wie gut sie schwimmen: Außerhalb des abgegrenzten Wasserbereichs eines eingerichteten Badeplatzes darf nicht geschwommen werden (NN 72/21, Art. 53 Abs. 1).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama (Verordnung über die Bedingungen und die Art der Aufrechterhaltung der Ordnung in den Häfen), Art. 53 (NN 72/21)",
 		difficulty: 1,
