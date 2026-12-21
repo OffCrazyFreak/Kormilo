@@ -16,7 +16,7 @@ The work is tracked in issue #291. Everything waits for the Apple Developer acco
 | Languages | `CFBundleLocalizations` lists the six site languages |
 | Sign-in | Google's iOS SDK, session as a bearer token (see below) |
 | Native features | haptics, the share sheet (copying the link when it fails) and the status bar through `@capacitor/haptics`, `@capacitor/share` and `@capacitor/status-bar` |
-| CI | `.github/workflows/ios.yml` builds for the simulator and saves a screenshot of the first screen |
+| CI | `.github/workflows/ios.yml` builds for the simulator (Vite `--mode simulator`, so its runs never reach the visit counts) and saves a screenshot of the first screen |
 
 ## Why the screens ship inside the app
 
@@ -30,7 +30,7 @@ One flag, `__KORMILO_IOS_APP__`, set by `vite.config.ts` when `KORMILO_TARGET=io
 - Server functions go to `https://kormilo.eu` through `createStart({ serverFns: { fetch } })` in `src/start.ts` (`serverUrl` in `src/lib/native/ios-app.ts`).
 - The shell is prerendered once, in Croatian. On another language's address `useAppShellLanguage` loads the root again on the phone and hides the page meanwhile, so the launch colour shows instead of Croatian text.
 - The app opens on "/", where the website has its landing page; the app goes to Početna in the learner's chosen language, else the phone's (`launchLocale`).
-- The app counts as installed, so no install offer shows, registers no service worker (WebKit allows none on `capacitor://`) and offers no web push. Its reminders go through Apple's push service (issue #291, PR 2).
+- The app counts as installed, so no install offer shows, registers no service worker (WebKit allows none on `capacitor://`) and offers no web push. Its reminders go through Apple's push service ([REMINDERS.md](./REMINDERS.md#iphone-app)).
 - Analytics counts the app like kormilo.eu (`canTrackHere` in `src/lib/analytics/gate.ts`, with the same opt-out and Global Privacy Control rules) and reports `display_mode: "ios-app"`.
 
 ## Signing in inside the app
@@ -40,10 +40,10 @@ Google refuses its web sign-in inside an app's web view ([Google policy](https:/
 1. The root asks `getAuthConfig` without waiting for it, so the app starts offline too. The server returns the iPhone app's Google client IDs only when `GOOGLE_IOS_CLIENT_ID` is set; without them the app shows no Prijava.
 2. Prijava opens Google's own iOS sheet through `@capgo/capacitor-social-login` (`src/lib/native/native-google-sign-in.ts`) with a fresh nonce, so the sheet shows every time (no silent return of the last account after Odjava) and the token is bound to that sign-in. A closed sheet is no error.
 3. The ID token goes to better-auth's `signIn.social({ provider: "google", idToken })`. The Google provider accepts the web and the iOS client as audiences (`src/lib/auth/auth.ts`).
-4. better-auth's `bearer` plugin (with `requireSignature`, so only the signed token counts) answers with the session token in `set-auth-token`, which the server strips from every answer not meant for the app, so no page script can read it; the app keeps it with `@capacitor/preferences` (`src/lib/native/session-token.ts`) and sends `Authorization: Bearer` with every better-auth call (`authClient`) and server function call (`src/start.ts`). Then the app loads again, as the website does after Google's redirect.
+4. better-auth's `bearer` plugin (with `requireSignature`, so only the signed token counts) answers with the session token in `set-auth-token`, which the server strips from every answer not meant for the app, so no script on the website can read it (inside the app, its own page code holds the token); the app keeps it with `@capacitor/preferences` (`src/lib/native/session-token.ts`) and sends `Authorization: Bearer` with every better-auth call (`authClient`) and server function call (`src/start.ts`). Then the app loads again, as the website does after Google's redirect.
 5. Odjava ends that session with `authClient.signOut()` (with the same timeout and cancel as the website) and forgets the token unless a newer sign-in replaced it; account deletion forgets it too. The app's better-auth calls send no cookies (`credentials: "omit"`).
 
-The token sits in iOS UserDefaults, which device backups include, so a restored backup carries the session to the new phone; the Keychain would not.
+The token sits in iOS UserDefaults as plain text, which device backups include, so a restored backup carries the session to the new phone. A Keychain item with a `ThisDeviceOnly` setting would stay on the phone; the default Keychain setting migrates through an encrypted backup too.
 
 `capacitor.config.ts` turns off the plugin's Facebook and Twitter providers, so the Facebook SDK never ships (App Review flags it as tracking). Sign in with Apple joins once #276 is merged.
 
@@ -63,14 +63,40 @@ The Capacitor command line needs Node 24 (`npx node@24` works where the default 
 
 ```sh
 pnpm build:ios            # KORMILO_TARGET=ios vite build && cap sync ios
+pnpm build:ios:simulator  # the same in Vite's simulator mode: use it for test runs, they never count as visits
 ```
 
-To try the app files in a desktop browser, serve `dist/client` with every unknown path answered by `index.html` (what Capacitor does). Server calls then go to kormilo.eu.
+To try the app files in a desktop browser, serve `dist/client` with every unknown path answered by `index.html` (what Capacitor does). The screens work, but server calls to kormilo.eu fail: the server answers only the Origin `capacitor://localhost`, and a desktop page has an `http://localhost` one. Test sign-in, sync and reminders in the simulator.
 
 The icon (`AppIcon-512@2x.png`, 1024 pixels, opaque) and the launch image (`splash-2732x2732*.png`) come from `scripts/generate-pwa-assets.mjs` with the rest of the icons ([PWA.md](./PWA.md)).
 
+## TestFlight and the App Store
+
+`.github/workflows/ios-release.yml` (started by hand, runs only after an owner approves the `app-store` GitHub environment) builds the app, archives it with automatic signing, sets the build number to the run number and uploads it to App Store Connect, where it appears in TestFlight. It stops with a notice while `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` or `APPLE_TEAM_ID` is missing from that environment's secrets. `ios/App/ExportOptions.plist` holds the export settings; the team id is added at run time.
+
+`ios/App/App/PrivacyInfo.xcprivacy` is the app's privacy manifest: no tracking, the reason `CA92.1` for UserDefaults (`@capacitor/preferences` keeps the session token and the push address there; Capacitor declares its own), and the data the app collects, matching the Play Data safety answers. The App Store privacy labels in App Store Connect must say the same:
+
+| Data | Linked to the learner | Used for |
+| --- | --- | --- |
+| Name, email address, user ID | Yes (only with an account) | App functionality |
+| Other user content (profile fields, reminder time, zone and language) | Yes | App functionality |
+| Product interaction (progress synced to the account; PostHog counts) | Yes | App functionality, analytics |
+| Device ID (the Apple push token, only with the reminder on) | Yes | App functionality |
+| Coarse location (country for PostHog) | No | Analytics |
+| Crash data and performance data (Sentry) | No | Analytics |
+
+Nothing is used for tracking. The privacy page names the iPhone app in the signed-in section (`privacy.sections.signedIn.blocks.iosApp`).
+
+### Owner steps for Apple
+
+1. Enroll in the Apple Developer Program (99 USD a year): https://developer.apple.com/programs/enroll/
+2. In Certificates, Identifiers & Profiles, register the App ID `eu.kormilo.app` with Push Notifications (and Sign in with Apple for #276): https://developer.apple.com/account/resources/identifiers/list
+3. Create a key with Apple Push Notifications service (APNs), environment "Sandbox & Production": https://developer.apple.com/account/resources/authkeys/list . Set `APPLE_TEAM_ID`, `APNS_KEY_ID` and `APNS_PRIVATE_KEY` in Netlify ([REMINDERS.md](./REMINDERS.md#iphone-app)).
+4. In App Store Connect, create the app with bundle ID `eu.kormilo.app`: https://appstoreconnect.apple.com/apps
+5. Create a team App Store Connect API key with the Admin role, which can create the cloud-managed distribution certificate a fresh GitHub runner needs (App Manager keys are reported to fail there; unverified until the first run): https://appstoreconnect.apple.com/access/integrations/api
+6. In the repository's `app-store` environment (already created: you are its required reviewer and it runs only from `main`), add the secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (the key file's text) and `APPLE_TEAM_ID`: https://github.com/OffCrazyFreak/kormilo/settings/environments
+7. Run "iPhone app to TestFlight" from the Actions tab on `main` and approve it; the key check comes after the approval, so a run without the secrets ends with a notice. Then add testers in TestFlight. If the archive fails with "no devices" for the provisioning profile, register one iPhone in the developer account and run it again.
+
 ## Still to come (issue #291)
 
-1. Reminders through Apple's push service.
-2. Sign in with Apple inside the app, after #276.
-3. Signing and TestFlight upload in CI, once the Apple keys exist.
+1. Sign in with Apple inside the app, after #276.

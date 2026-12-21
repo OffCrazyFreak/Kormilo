@@ -5,7 +5,7 @@ import { storedSubjectScores } from "@/features/exam/utils/stored-subject-scores
 import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
 import useAppLocale from "@/lib/i18n/use-app-locale";
-import { totalQuestions } from "@/lib/progress/exam-session-selectors";
+import { totalQuestions } from "@/lib/progress/exam/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
 

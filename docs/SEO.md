@@ -39,4 +39,4 @@ The landing page names the Croatian boat skipper exam and categories A and B in 
 ## Landing facts
 
 - Exam facts on the landing live in `src/features/landing/constants/landing-content.ts` and must match the intro lesson (`src/content/voditelj-brodice/lecture-0.ts`).
-- The area list on the landing comes from `use-areas`, which reads `src/content/voditelj-brodice/areas-index.ts` through `loadAreas` in `src/lib/content/load-course.ts`; the file is a second hand-kept list that keeps the bundle small (`load-course.ts`, `app-nav-links.ts` and the sitemap route import it directly). Add a new area there as well as in the course's `index.ts`.
+- The landing page reads only area metadata through `loadAreas`. The sidebar uses the ordered IDs from `src/content/active-course.ts`. The sitemap reads the same areas and lessons from the full base course on the server. [CONTENT.md](./CONTENT.md) explains how to add an area.

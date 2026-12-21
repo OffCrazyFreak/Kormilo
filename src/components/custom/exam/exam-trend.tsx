@@ -1,5 +1,5 @@
 import { useTranslations } from "use-intl";
-import { totalQuestions } from "@/lib/progress/exam-session-selectors";
+import { totalQuestions } from "@/lib/progress/exam/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
 

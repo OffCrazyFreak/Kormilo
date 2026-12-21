@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Flag, X } from "lucide-react";
 import { useTranslations } from "use-intl";
-import TopBarIconButton from "@/components/custom/layout/top-bar-icon-button";
+import TopBarIconButton from "@/components/custom/layout/header/top-bar-icon-button";
 import {
 	Tooltip,
 	TooltipContent,

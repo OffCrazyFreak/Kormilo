@@ -2,7 +2,7 @@ import { useTranslations } from "use-intl";
 import ShareButton from "@/components/custom/share/share-button";
 import { withLocale } from "@/lib/i18n/locales";
 import useAppLocale from "@/lib/i18n/use-app-locale";
-import { totalQuestions } from "@/lib/progress/exam-session-selectors";
+import { totalQuestions } from "@/lib/progress/exam/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { SITE_NAME, SITE_ORIGIN } from "@/lib/seo/site";
 

@@ -1,9 +1,7 @@
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/locales";
+import { SHARE_IMAGE_STEM, SITE_ORIGIN } from "@/lib/product/identity";
 
-// Canonical links and the sitemap use this fixed origin, never the request host, so previews cannot claim to be the real site.
-export const SITE_ORIGIN = "https://kormilo.eu";
-
-export const SITE_NAME = "Kormilo";
+export { SITE_NAME, SITE_ORIGIN } from "@/lib/product/identity";
 
 export const SHARE_IMAGE = {
 	width: 1200,
@@ -13,8 +11,8 @@ export const SHARE_IMAGE = {
 /** The Croatian image keeps the original file name; the other languages add a suffix. */
 export function shareImagePath(locale: Locale): string {
 	return locale === DEFAULT_LOCALE
-		? "/og-image.png"
-		: `/og-image-${locale}.png`;
+		? `${SHARE_IMAGE_STEM}.png`
+		: `${SHARE_IMAGE_STEM}-${locale}.png`;
 }
 
 export function absoluteUrl(path: string): string {

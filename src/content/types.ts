@@ -1,26 +1,10 @@
 // Content schema for Kormilo course data. Copied into the repo as src/content/types.ts by the content-model PR.
 
+import type { AreaSlug, ExamSubjectId } from "@/content/active-course";
+
+export type { AreaSlug, ExamSubjectId } from "@/content/active-course";
+
 export type Level = "A" | "B" | "common";
-
-/** The five official exam subjects of category B (Dodatak 7). Category A has one subject, "osnove-plovidbe" (Dodatak 6). */
-export type ExamSubjectId =
-	| "pomorska-plovidba"
-	| "motoristika"
-	| "pomorstvo-propisi-meteorologija"
-	| "manevriranje-sigurnost-prva-pomoc"
-	| "radiotelefonija";
-
-export type AreaSlug =
-	| "karte-navigacija"
-	| "plovne-oznake"
-	| "svjetla-znakovi"
-	| "izbjegavanje-sudara"
-	| "meteorologija"
-	| "motoristika"
-	| "vhf-radio"
-	| "sigurnost-prva-pomoc"
-	| "pomorstvo-manevriranje"
-	| "propisi";
 
 type ContentSource = "original" | "qa-doc";
 
@@ -73,8 +57,8 @@ export type VisualId =
 	| "chart-reading"
 	| "chart-dividers";
 
-export interface IArea {
-	slug: AreaSlug;
+export interface IArea<TArea extends AreaSlug = AreaSlug> {
+	slug: TArea;
 	title: string;
 	/** One short sentence for cards. */
 	summary: string;
@@ -95,9 +79,9 @@ export type LessonBlock =
 	| { type: "source-note"; level: Level; markdown: string }
 	| { type: "check"; level: Level; questionId: string };
 
-export interface ILesson {
+export interface ILesson<TArea extends AreaSlug = AreaSlug> {
 	slug: string;
-	area: AreaSlug;
+	area: TArea;
 	order: number;
 	title: string;
 	summary: string;
@@ -117,10 +101,10 @@ export interface IAnswerOption {
 	correct: boolean;
 }
 
-export interface IQuestion {
+export interface IQuestion<TArea extends AreaSlug = AreaSlug> {
 	/** Stable id, `<area>-<nnn>`, e.g. "plovne-oznake-012". */
 	id: string;
-	area: AreaSlug;
+	area: TArea;
 	lesson?: string;
 	level: Level;
 	type: QuestionType;

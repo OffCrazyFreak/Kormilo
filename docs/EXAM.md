@@ -2,6 +2,12 @@
 
 The real exam is oral and has no official question count, so the mock exam is the app's own simulation (`examFormats` in the course, see [CONTENT.md](./CONTENT.md#mock-exam-format)). The start and result screens say so.
 
+## Which rules apply
+
+`src/content/active-assessment.ts` selects the rules for this build. In `src/content/voditelj-brodice/assessment/`, `questions.ts` chooses eligible questions and applies recurring quotas before filling the remaining places. Keep the seed offsets and the subject order from the first occurrence of each subject in the area list stable. They determine which questions a saved seed produces.
+
+`blocks.ts` reconstructs groups for review. Its stricter `playableExamBlocks` check protects unfinished sessions. The saved draw does not record the original exemption setting. Changing a preference later must not invalidate an otherwise complete draw. `score.ts` grades it with the thresholds from `rules.ts`, which also supplies the figures and reason shown to the learner. A needs 14 of 20. B needs 6 of 8 in each subject, so even 37 of 40 can fail. The runner owns navigation and the clock. Submission records attempts only for answered questions.
+
 ## Running an exam
 
 - A B learner with a driving licence is exempt from first aid at the real exam (a driving licence counts as proof of first aid, as the lesson "Kako do dozvole" says), so the mock exam leaves out the first-aid lessons' questions. The subject still draws 8 questions from its other lessons, so the format and the per-subject results stay the same.
@@ -11,7 +17,7 @@ Resume, submission and expiry require the full saved draw. Each question must st
 
 ## Timer
 
-- At zero the clock hands the exam in once, with `finishedAt` set to the end time; an exam opened after its end is handed in at once, and its attempts and study day carry the time it was reopened. Starting a new exam hands in an expired one the same way (`submitIfExpired` in `src/features/exam/utils/submit-exam.ts`) instead of dropping it. An unfinished exam with time left is dropped only after the learner confirms in the `NewExamDialog` on the start screen (`startExamSession` in `src/lib/progress/exam-session-actions.ts`).
+- At zero the clock hands the exam in once, with `finishedAt` set to the end time; an exam opened after its end is handed in at once, and its attempts and study day carry the time it was reopened. Starting a new exam hands in an expired one the same way (`submitIfExpired` in `src/features/exam/utils/submit-exam.ts`) instead of dropping it. An unfinished exam with time left is dropped only after the learner confirms in the `NewExamDialog` on the start screen (`startExamSession` in `src/lib/progress/exam/exam-session-actions.ts`).
 - The clock trusts the device clock, so a learner who moves the device time can stretch or cut the exam; that is acceptable for a practice exam with no stakes.
 - The 45 and 20 minutes are not official, so per WCAG 2.2.1 the learner can switch the limit off or double it before starting.
 

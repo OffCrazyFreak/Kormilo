@@ -1,3 +1,4 @@
+import { subjectGroups } from "@/content/active-assessment";
 import {
 	badgeProgress,
 	type IBadgeContext,
@@ -7,7 +8,6 @@ import { subjectStanding } from "@/features/progress/utils/subject-standing";
 import { getLessonsByArea } from "@/lib/content/course-selectors";
 import { learnableLessons } from "@/lib/content/learnable-lessons";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
-import { subjectGroups } from "@/lib/content/question-groups";
 import { addDays } from "@/lib/dates/study-day";
 import { groupBy } from "@/lib/group-by";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";

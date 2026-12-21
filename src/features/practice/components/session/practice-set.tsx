@@ -2,8 +2,7 @@ import { Flag } from "lucide-react";
 import { useEffect, useReducer, useRef, useState } from "react";
 import { useTranslations } from "use-intl";
 import PageShell from "@/components/custom/layout/page-shell";
-import { isCorrectSelection } from "@/components/custom/question/grade-answer";
-import QuestionView from "@/components/custom/question/question-view";
+import CourseQuestionView from "@/components/custom/question/course-question-view";
 import { Button } from "@/components/ui/button";
 import type { IQuestion } from "@/content/types";
 import LeaveSetSheet from "@/features/practice/components/session/leave-set-sheet";
@@ -11,6 +10,7 @@ import SessionActionBar from "@/features/practice/components/session/session-act
 import SessionEnd from "@/features/practice/components/session/session-end";
 import SessionTopBar from "@/features/practice/components/session/session-top-bar";
 import { DOUBLE_TAP_GUARD_MS } from "@/features/practice/constants/double-tap";
+import { isCorrectSelection } from "@/lib/exam/grade-selection";
 import { answerHaptic } from "@/lib/haptics";
 import {
 	type ISessionAnswer,
@@ -185,7 +185,7 @@ export default function PracticeSet({
 					})}
 					className="-m-2 rounded-2xl p-2 focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring/60"
 				>
-					<QuestionView
+					<CourseQuestionView
 						key={question.id}
 						question={question}
 						selected={state.selected}

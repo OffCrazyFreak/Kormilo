@@ -1,7 +1,9 @@
 # Docs
 
+- [IDENTITY.md](./IDENTITY.md) covers public product settings, installed app identifiers and the storage keys that keep existing records readable.
+- [REUSE.md](./REUSE.md) explains how to export the reader, add product rules and verify independent builds.
 - [DEVELOPMENT.md](./DEVELOPMENT.md): local setup, the database switch, scripts, git hooks, the Netlify dev workaround and the coding agent setup (skills and MCP servers).
-- [CONTENT.md](./CONTENT.md): how course content is stored as typed data, the rules to keep by hand and the selectors that read it.
+- [CONTENT.md](./CONTENT.md): how the app selects a course, how to add an area, what the publication check covers and the selectors that read it.
 - [DATABASE.md](./DATABASE.md): the user progress tables, migrations and the seed script.
 - [VISUALS.md](./VISUALS.md): 3D scenes, interactive 2D fallback, charts, question diagrams and the /vizuali gallery.
 - [LANDING.md](./LANDING.md) explains the public landing page, the voyage and the fallback images.
@@ -11,7 +13,7 @@
 - [PROGRESS.md](./PROGRESS.md): the local progress store and the rules behind readiness and badges.
 - [HOME.md](./HOME.md): the Početna page: the welcome, the band, the plan tiers, the sections and when each one shows.
 - [PRACTICE.md](./PRACTICE.md): practice sets, answer order and the oral cards.
-- [EXAM.md](./EXAM.md): the mock exam's first-aid exemption, the end-time timer and how sessions are stored and synced.
+- [EXAM.md](./EXAM.md): where the course chooses questions and grades answers, the first-aid exemption, the end-time timer and how sessions are stored and synced.
 - [ACCOUNTS.md](./ACCOUNTS.md): Google sign-in, the remembered viewer and session cache, the login nudge, the Preference and Postavke pages, account deletion and the server function guards.
 - [REMINDERS.md](./REMINDERS.md): the daily study reminder: Web Push, the scheduler, the two tables, the keys and the limits.
 - [PWA.md](./PWA.md): the manifest colours, the service worker and how to regenerate the icons.

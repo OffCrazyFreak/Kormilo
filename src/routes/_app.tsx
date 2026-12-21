@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import AppLayout from "@/components/custom/app-shell/app-layout";
 import AppNotFoundPage from "@/components/custom/app-shell/app-not-found-page";
+import NativePushTaps from "@/features/account/components/native-push-taps";
 import ProgressSync from "@/features/account/components/progress-sync";
 import PushRenewal from "@/features/account/components/push-renewal";
 import BadgeAwarder from "@/features/progress/components/badge-awarder";
@@ -24,6 +25,7 @@ function AppRoute() {
 					<>
 						<ProgressSync />
 						<PushRenewal />
+						<NativePushTaps />
 						<BadgeAwarder />
 					</>
 				}

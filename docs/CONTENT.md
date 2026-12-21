@@ -2,6 +2,23 @@
 
 Course content is typed data in `src/content/`, so adding a topic needs no new UI code and no database change.
 
+## How the app selects a course
+
+Each build has one course. Its small definition in `src/content/active-course.ts` supplies the folder name, ordered area IDs, introduction link, subject IDs and badge associations. Practice links and navigation can read it before a learner opens a lesson. No environment variable or database row selects a course.
+
+Use `defineCourse` to supply optional material. Missing study cards, recurring topics, first aid lesson and card IDs, and offices become empty lists. Supply an office list and its verification date together. Choose subject badge IDs and oral decks in `active-course.ts`. Preserve badge IDs that learners have earned. Select matching exam and readiness rules through `active-assessment.ts` (see [EXAM.md](./EXAM.md)).
+
+`base-course.ts` points to the original catalog for the seed, server checks, sitemap and visual gallery. `active-course-loaders.ts` lists the area and full translation files separately so [Vite can split downloads](https://vite.dev/guide/features.html#dynamic-import). When replacing the course folder, change those import paths along with the definition. Keep the area loader free of lessons and questions. The service worker separately caches the base course for offline reading.
+
+`src/lib/content/load-course.ts` shares pending downloads by language. If a download fails, the next request can retry. Search uses the loaded lessons and glossary. The server validates progress against the original lesson and question IDs, so translations must keep them unchanged.
+
+## Adding an area
+
+1. Register the URL identifier once in `AREA_SLUGS` at the intended position. Its position determines the displayed order and the order in which questions enter the exam pool. Moving an existing entry can change a seeded draw.
+2. Supply the metadata in `areas/<slug>/area.ts` and bind it under that ID in `areas-index.ts`. Supply the lessons and questions in the same folder and bind both in `index.ts`. The base and translated lists derive each position from the same IDs. TypeScript checks that the two maps cover every ID and that the supplied data belongs to that area.
+3. Add the translated area to each language’s `areas.ts`, and include translated lessons and questions in the language’s `index.ts`. Follow [I18N.md](./I18N.md) for review and source hashes.
+4. Run `pnpm check`. Verify the sidebar link, a lesson title search, a practice link with the new area and the sitemap. None of these needs a new route for an existing lesson block type.
+
 ## Files
 
 - `types.ts`: Biome formatting is switched off for this file in `biome.json`, because it started as a copy of the shared schema.
@@ -44,7 +61,15 @@ The list drives the badge "Redovito na ispitu" on those questions and cards, the
 
 ## Invariants
 
-`tsc` rejects a visual that is not a `VisualId`, a level other than `A`, `B` or `common` and a source that is not allowed (`src/content/types.ts`), and `check-content-i18n` compares the translations with their originals. Nothing else is checked automatically since the tests were removed (2026-12-07), so keep these by hand: no duplicate ids or slugs, a `check` block points at an existing question, a single or true-false question has exactly one correct option, a multi question has at least two, a true-false question has exactly the options `t` and `f`, a question's `lesson` exists, a `check` block's question is visible at the block's level (a `common` block needs a `common` question), no long dash (en, em, minus sign or horizontal bar), every area has questions for each level it teaches, and enough questions exist to build both mock exams.
+Run `pnpm check:course` before publishing. It loads the original and translation files without a database or browser. The same check runs once inside `pnpm check`. Fix the first reported item and rerun. The checker stops before building lookup tables when raw IDs collide and before drawing exams when references are broken.
+
+- Keep unique IDs or slugs within each collection and unique option IDs within a question. Keep the area order, subjects, common introduction and server sync IDs consistent with the active course.
+- Give each area practice questions for each level it teaches. A lesson check must link back to its lesson and be visible at the block's level. A common block needs a common question. Glossary entries can point across areas. Use registered visuals and the allowed source and level tags.
+- Single and true-false questions have exactly one correct answer. True-false options are `t` then `f`. Multi questions have at least two correct answers. Keep question and option IDs, selectable answers and exam totals within the account sync limits.
+- Give a recurring topic questions from one area. Its cards can come from several areas. No question or card may belong to two topics. Reserve fewer places than the draw size. A topic with no candidates for a category has no quota there. An exemption cannot reduce an applicable topic below its quota.
+- The checker uses the selected course rules to count distinct eligible questions for A, each B subject and B with the first aid exemption. It also draws each scenario twice with seeds 1, 2, 42 and 100 to compare order, membership, group sizes and quotas.
+
+Review facts, answer meaning, sources, wording and translations by hand. Avoid long dashes in copy, including the minus sign and horizontal bar. A structural check cannot tell when a changed question under an existing ID would change a saved answer's meaning.
 
 ## Writing lessons
 

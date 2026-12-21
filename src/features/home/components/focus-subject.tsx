@@ -1,7 +1,7 @@
 import { useTranslations } from "use-intl";
 import SubjectLinkRow from "@/components/custom/readiness/subject-link-row";
 import useReadinessVerdict from "@/components/custom/readiness/use-readiness-verdict";
-import type { IReadiness } from "@/lib/progress/readiness";
+import type { IReadiness } from "@/lib/progress/metrics/readiness";
 
 interface IFocusSubjectProps {
 	readiness: IReadiness;

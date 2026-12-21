@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { IPracticeSearch } from "@/lib/practice/practice-search";
 import type { IPracticeSessionState } from "@/lib/practice/practice-session";
+import { PRACTICE_SNAPSHOT_PREFIX } from "@/lib/product/storage";
 import { clearSnapshot, readSnapshot } from "@/lib/session/session-snapshot";
 
 const stateSchema = z.object({
@@ -27,7 +28,7 @@ export type IPracticeSnapshot = z.infer<typeof snapshotSchema>;
 
 /** One set per set address, so "Promiješano" and one subject can be resumed independently. */
 export function practiceSnapshotKey(search: IPracticeSearch): string {
-	return `practice:${JSON.stringify(search)}`;
+	return `${PRACTICE_SNAPSHOT_PREFIX}${JSON.stringify(search)}`;
 }
 
 /** A finished set is not resumed: it has no question left to continue with. */

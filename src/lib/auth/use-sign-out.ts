@@ -15,6 +15,7 @@ import {
 	readViewerHintRaw,
 	restoreViewerHintRaw,
 } from "@/lib/auth/viewer-hint";
+import { forgetPushAddress } from "@/lib/native/forget-push-address.functions";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
 import {
 	clearSessionToken,
@@ -30,12 +31,48 @@ import { REMINDER_SETTINGS_KEY } from "@/lib/query/reminder-query-keys";
 // A request that hangs must not keep the learner on a signed-out screen for ever.
 const SIGN_OUT_TIMEOUT_MS = 10_000;
 
-/** One request deletes this browser's push row and ends the session, in that order; keepalive lets it finish when the tab closes meanwhile. */
-// The iPhone app has no session cookie and no web push row, so it ends the session the token names and forgets the token.
-async function endAppSession(signal: AbortSignal): Promise<boolean> {
-	const token = await readSessionToken();
+// Its own short limit, so a slow removal never eats the sign-out's time.
+const FORGET_TIMEOUT_MS = 5000;
+
+// The app keeps its Apple registration after Odjava, so Apple never reports this address gone: the row must go now, or the next person on the phone gets this learner's reminders. False stops the sign-out, which the learner can try again.
+async function forgetAppPushAddress(): Promise<boolean> {
+	const endpoint = await localPushEndpoint().catch(() => null);
+
+	if (!endpoint) {
+		return true;
+	}
+
+	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	try {
+		// A false answer means the session had already ended; the sign-out then goes ahead.
+		await Promise.race([
+			forgetPushAddress({ data: { endpoint } }),
+			new Promise((_, reject) => {
+				timer = setTimeout(
+					() => reject(new Error("timeout")),
+					FORGET_TIMEOUT_MS,
+				);
+			}),
+		]);
+
+		return true;
+	} catch {
+		return false;
+	} finally {
+		clearTimeout(timer);
+	}
+}
+
+// The iPhone app has no session cookie, so it removes its push address, ends the session the token names and forgets the token.
+async function endAppSession(signal: AbortSignal): Promise<boolean> {
+	try {
+		const token = await readSessionToken();
+
+		if (!(await forgetAppPushAddress())) {
+			return false;
+		}
+
 		const { error } = await authClient.signOut({ fetchOptions: { signal } });
 
 		if (error) {
@@ -53,6 +90,7 @@ async function endAppSession(signal: AbortSignal): Promise<boolean> {
 	}
 }
 
+/** One request deletes this browser's push row and ends the session, in that order; keepalive lets it finish when the tab closes meanwhile. */
 async function endSessionOnServer(cancel: AbortSignal): Promise<boolean> {
 	// One controller for both the timeout and the sign-in's cancel; AbortSignal.any is missing on Safari before 17.4.
 	const controller = new AbortController();

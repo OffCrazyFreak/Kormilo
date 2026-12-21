@@ -1,12 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import {
-	AZOP_URL,
-	CONTACT_EMAIL,
-	GPC_URL,
-	ISSUES_URL,
-	LICENSE_URL,
-} from "@/features/legal/constants/legal";
+import { AZOP_URL, GPC_URL } from "@/features/legal/constants/legal";
+import { CONTACT_EMAIL } from "@/lib/contact";
+import { ISSUES_URL, LICENSE_URL } from "@/lib/product/identity";
 
 type Chunks = ReactNode;
 

@@ -8,8 +8,9 @@ import {
 	LinkedinIcon,
 	type LinkedinIconHandle,
 } from "@/components/ui/linkedin-icon";
+import { REPOSITORY_URL, SITE_NAME } from "@/lib/product/identity";
+import Wordmark from "./brand/wordmark";
 import useIsLanding from "./use-is-landing";
-import Wordmark from "./wordmark";
 
 const zagrebYear = new Intl.DateTimeFormat("en", {
 	timeZone: "Europe/Zagreb",
@@ -78,7 +79,7 @@ export default function Footer() {
 				{landing && <Wordmark />}
 				<div className="flex flex-wrap items-center gap-x-4 gap-y-1">
 					<p>
-						Kormilo © Jakov Jakovac{" "}
+						{`${SITE_NAME} © Jakov Jakovac`}{" "}
 						<time data-copyright-year dateTime={year}>
 							{year}
 						</time>
@@ -127,7 +128,7 @@ export default function Footer() {
 						</span>
 					</a>
 					<a
-						href="https://github.com/OffCrazyFreak/kormilo"
+						href={REPOSITORY_URL}
 						target="_blank"
 						rel="noreferrer"
 						aria-label="GitHub"

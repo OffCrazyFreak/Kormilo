@@ -3,7 +3,7 @@ import type { IQuestion } from "@/content/types";
 const DODATAK_7 = "Pravilnik o brodicama i jahtama, Dodatak 7, područje 5";
 const ITU = "ITU Radijski propisi (postupci pogibelji, žurnosti i sigurnosti)";
 
-const questions: IQuestion[] = [
+const questions: IQuestion<"vhf-radio">[] = [
 	{
 		id: "vhf-radio-001",
 		area: "vhf-radio",

@@ -4,7 +4,7 @@ import {
 	type IReadiness,
 	READY_ACCURACY,
 	READY_COVERAGE,
-} from "@/lib/progress/readiness";
+} from "@/lib/progress/metrics/readiness";
 
 /** One sentence that says where the learner stands, for the line under a page title. */
 export default function useReadinessVerdict(readiness: IReadiness): string {

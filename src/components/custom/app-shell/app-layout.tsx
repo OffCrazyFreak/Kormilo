@@ -5,7 +5,7 @@ import useAppSearch from "@/components/custom/app-shell/header/use-app-search";
 import BottomNav from "@/components/custom/app-shell/navigation/bottom-nav";
 import AppSidebar from "@/components/custom/app-shell/sidebar/app-sidebar";
 import { SIDEBAR_OFFSET_CLASS } from "@/components/custom/app-shell/sidebar/sidebar-offset";
-import LanguageSuggestion from "@/components/custom/layout/language-suggestion";
+import LanguageSuggestion from "@/components/custom/layout/language/language-suggestion";
 import RouteProgress from "@/components/custom/layout/route-progress";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";

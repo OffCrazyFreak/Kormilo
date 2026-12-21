@@ -15,7 +15,7 @@
 | Local production build | `pnpm build`, then `pnpm preview`, port 3000 | `local.db` (`DB_MODE` defaults to `local` in the script) | Off until `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are all set in `.env.local`, because a production build requires all four (`src/lib/server-env.ts`) |
 | Netlify deploy preview | `deploy-preview-<PR>--<site>.netlify.app` | none | Off: the Netlify site settings hold the variables for the production context only (they are not in `netlify.toml`), and Google accepts only exact redirect URIs, so a changing preview URL cannot sign in |
 | Production | https://kormilo.eu | Turso | On |
-| iPhone app files | `pnpm build:ios` (Node 24 for the Capacitor step), see [IOS.md](./IOS.md) | the production server's, through kormilo.eu | Off until native sign-in (issue #291) |
+| iPhone app files | `pnpm build:ios` (Node 24 for the Capacitor step), see [IOS.md](./IOS.md) | the production server's, through kormilo.eu | Google only once `GOOGLE_IOS_CLIENT_ID` is set in Netlify and the reversed client ID is in `Info.plist` ([IOS.md](./IOS.md)) |
 
 ## Domain
 
@@ -38,12 +38,24 @@ A production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLI
 | Command | What it does |
 | --- | --- |
 | `pnpm dev` | Vite dev server on port 3000; it stops instead of moving to another port when 3000 is taken, because local sign-in expects that URL |
-| `pnpm check` | Biome, the type checks (app and service worker), the spacing check (`scripts/checks/check-spacing.mjs`, which fails on a `gap`, `gap-x`, `gap-y`, `space-y`, `mt` or `mb` class that is not on the five spacing steps, see Spacing below), the nested surface check (`scripts/checks/check-nested-surfaces.mjs`, warnings only, see Nested surface check below), the messages index check, `check:i18n`, `check:messages` and the course translation check (`scripts/checks/check-content-i18n.mjs`); `pnpm check:spacing`, `pnpm check:surfaces`, `pnpm check:i18n` and `pnpm check:messages` run one each |
+| `pnpm check` | Biome, the type checks (app and service worker), `check:architecture`, the spacing check (`scripts/checks/check-spacing.mjs`, which fails on a `gap`, `gap-x`, `gap-y`, `space-y`, `mt` or `mb` class that is not on the five spacing steps, see Spacing below), the nested surface check (`scripts/checks/check-nested-surfaces.mjs`, warnings only, see Nested surface check below), the messages index check, `check:i18n`, `check:messages` and `check:course`. `pnpm check:spacing`, `pnpm check:surfaces`, `pnpm check:i18n` and `pnpm check:messages` run one each |
+| `pnpm check:course` | Check the [course catalog](./CONTENT.md#invariants), exam draws and translations without starting the app or touching the database |
+| `pnpm check:architecture` | Fallow check for [feature import boundaries](#feature-import-boundaries). It reports the source file and line for each forbidden import |
 | `pnpm dead-code` / `pnpm code-audit` | Fallow: unused files, exports, types and dependencies, and an audit of what a change adds (complexity, duplication). CI runs `pnpm dead-code` after `pnpm check` and fails the PR on unused code; on a pull request it also runs `pnpm code-audit --base origin/<target branch>`, which judges only the files the PR changes (the checkout is a full clone so the base exists), and locally you pass the same `--base origin/dev` or the audit compares nothing. `.fallowrc.json` skips the shadcn `src/components/ui` folder, the visuals' `fromVisualProps` convention, and adds the manual PWA asset script as an entry point |
 | `pnpm db:push` | Apply `src/db/schema/` to the selected database without a migration, for quick local experiments |
 | `pnpm db:generate` / `pnpm db:migrate` | Write a SQL migration and apply it; Turso gets it only with a deliberate `DB_MODE=turso pnpm db:migrate` |
 
 TypeScript scripts in `scripts/` run with plain Node through `scripts/alias-loader.mjs`; see [scripts/README.md](../scripts/README.md).
+
+## Feature import boundaries
+
+Fallow reads the groups and allowed import directions from `.fallowrc.json`. Continuous integration runs the check through `pnpm check`. The same rules apply to static imports, type imports and lazy `import()` calls with a resolvable path.
+
+- Routes under `src/routes/` and TypeScript files directly under `src/` can import other app files, features and shared code. The single asterisk in `src/*.ts` and `src/*.tsx` matches only that level.
+- Each immediate folder under `src/features/` can import its own files and shared code. Fallow discovers new feature folders automatically.
+- Shared code in `src/components/`, `src/content/`, `src/db/`, `src/hooks/`, `src/lib/`, `src/messages/`, `src/sw/` and any future `src/utils/` can import other shared files.
+
+Run `pnpm exec fallow list --boundaries` to see which groups Fallow discovered. See the [Fallow boundary configuration reference](https://fallow.tools/docs/configuration/boundaries/) for the rule syntax.
 
 ## UI components
 
@@ -85,7 +97,7 @@ A legitimate finding goes into the `ALLOWED` list at the top of the script: one 
 
 ## Tests
 
-The repository has no automatic tests: the owner had them removed on 2026-12-07. `pnpm check` runs Biome, the type checks (the app, and the service worker with `tsc -p src/sw`) and the spacing, messages and translation checks, so check a change by running the app. Rules the old content test enforced (unique ids and slugs, one correct option per single or true-false question, a visible question behind every `check` block, no long dashes in copy) are now kept by hand, see [CONTENT.md](./CONTENT.md).
+The owner removed the automatic test suite on 2026-12-07. The content checks in [CONTENT.md](./CONTENT.md#invariants) catch invalid course data. Run the app to verify learner interactions and review copy by hand.
 
 ## Git hooks
 
@@ -145,6 +157,10 @@ Local Vite development disables Netlify edge functions. GitHub checks install th
 The [edge bundler](https://unpkg.com/@netlify/edge-bundler@16.2.0/dist/node/formats/tarball.js) packs local files. The [file tracer](https://unpkg.com/@vercel/nft@1.3.1/out/utils/binary-locators.js) uses Mapbox to locate native binaries without invoking its installer. No learner upload reaches either operation in this project. Recheck that assumption before enabling edge functions or adding archive imports. Workbox matches built assets against patterns from vite.config.ts. The database tooling uses esbuild to transform code and does not start its development server.
 
 The 2026-12-16 audit found 21 high and 7 moderate alerts in development tooling. Production dependencies had none. Updating the direct packages alone left the same alerts. The overrides in pnpm-workspace.yaml target the individual callers. Recheck them when those callers update and retire each override once the parent accepts a fixed version. Run pnpm why tar, pnpm audit and pnpm audit --prod alongside the normal checks.
+
+The 2026-12-21 refresh kept both audits at zero advisories. For a major glob override, build the same revision with each version. Compare the sorted URLs injected into dist/client/sw.js and the file list from running @vercel/nft on .netlify/v1/functions/netlify-vite-plugin.mjs. Compare both lists before changing other dependencies, since changes to bundled code can rename assets. The local trace covers file selection. Check the deployed function separately after release.
+
+Both posthog-node 6.10.0 and 6.13.1 declare Node 22.22.0 or newer. Use the latest Node 22 patch within the project’s runtime major to meet that requirement. For analytics updates, check preview exclusion, the saved opt-out and Global Privacy Control before testing the production proxy.
 
 Keep Node and @types/node together in the Renovate rule on the runtime major in .nvmrc so editor suggestions match the APIs available in CI. TypeScript 7 checks the app and service worker. The translation and nested surface scripts use @typescript/typescript6 because they need the earlier syntax tree API. Keep that development package until both scripts migrate.
 

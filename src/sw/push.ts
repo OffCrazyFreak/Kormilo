@@ -1,4 +1,4 @@
-export {};
+import { APP_ICONS, SITE_NAME } from "../lib/product/identity";
 
 declare const self: ServiceWorkerGlobalScope;
 
@@ -8,7 +8,7 @@ interface IPushMessage {
 	url: string;
 }
 
-const FALLBACK: IPushMessage = { title: "Kormilo", body: "", url: "/" };
+const FALLBACK: IPushMessage = { title: SITE_NAME, body: "", url: "/" };
 
 // The server builds the message, so a payload that cannot be read is a broken one and gets the fallback.
 function parseMessage(data: PushMessageData | null): IPushMessage {
@@ -26,7 +26,7 @@ self.addEventListener("push", (event) => {
 	event.waitUntil(
 		self.registration.showNotification(message.title, {
 			body: message.body,
-			icon: "/brand/icons/icon-192.png",
+			icon: APP_ICONS.regular192,
 			data: { url: message.url },
 		}),
 	);

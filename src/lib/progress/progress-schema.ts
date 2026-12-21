@@ -125,8 +125,6 @@ export type LeitnerBox = ILeitnerEntry["box"];
 
 export type IExamSession = z.infer<typeof examSessionSchema>;
 
-export type IExamSubjectResult = z.infer<typeof examSubjectResultSchema>;
-
 export const EMPTY_PROGRESS: IProgressState = Object.freeze(
 	progressSchema.parse({}),
 );

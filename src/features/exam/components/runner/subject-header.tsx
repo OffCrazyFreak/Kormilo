@@ -1,5 +1,5 @@
 import { useTranslations } from "use-intl";
-import type { IExamBlock } from "@/features/exam/utils/exam-blocks";
+import type { IExamBlock } from "@/lib/exam/exam-types";
 
 interface ISubjectHeaderProps {
 	block: IExamBlock;
