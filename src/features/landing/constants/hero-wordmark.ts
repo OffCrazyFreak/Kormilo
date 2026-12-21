@@ -2,7 +2,7 @@ import {
 	ARROW_FACES,
 	RIVA_WHITE,
 	WHEEL_PATH,
-} from "@/components/custom/layout/brand-mark-shape";
+} from "@/components/custom/layout/brand/brand-mark-shape";
 
 // Keep the letter widths fixed even when the device substitutes a wider serif.
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1152" viewBox="0 0 1000 450" fill="${RIVA_WHITE}">

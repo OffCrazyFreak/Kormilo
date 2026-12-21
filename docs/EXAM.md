@@ -11,7 +11,7 @@ Resume, submission and expiry require the full saved draw. Each question must st
 
 ## Timer
 
-- At zero the clock hands the exam in once, with `finishedAt` set to the end time; an exam opened after its end is handed in at once, and its attempts and study day carry the time it was reopened. Starting a new exam hands in an expired one the same way (`submitIfExpired` in `src/features/exam/utils/submit-exam.ts`) instead of dropping it. An unfinished exam with time left is dropped only after the learner confirms in the `NewExamDialog` on the start screen (`startExamSession` in `src/lib/progress/exam-session-actions.ts`).
+- At zero the clock hands the exam in once, with `finishedAt` set to the end time; an exam opened after its end is handed in at once, and its attempts and study day carry the time it was reopened. Starting a new exam hands in an expired one the same way (`submitIfExpired` in `src/features/exam/utils/submit-exam.ts`) instead of dropping it. An unfinished exam with time left is dropped only after the learner confirms in the `NewExamDialog` on the start screen (`startExamSession` in `src/lib/progress/exam/exam-session-actions.ts`).
 - The clock trusts the device clock, so a learner who moves the device time can stretch or cut the exam; that is acceptable for a practice exam with no stakes.
 - The 45 and 20 minutes are not official, so per WCAG 2.2.1 the learner can switch the limit off or double it before starting.
 

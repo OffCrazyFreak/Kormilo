@@ -16,7 +16,7 @@ const { createElement } = requireApp("react");
 const { renderToStaticMarkup } = requireApp("react-dom/server");
 const lucide = requireApp("lucide-react");
 const { ARROW_FACES, BRAND_MARK_VIEW_BOX, WHEEL_PATH, RIVA_WHITE } =
-	await import("../src/components/custom/layout/brand-mark-shape.ts");
+	await import("../src/components/custom/layout/brand/brand-mark-shape.ts");
 
 const APP_NAVY = "#04122a"; // the dark app background, also the manifest background_color
 const CORNER = 96 / 512; // brand corner radius, as a share of the tile

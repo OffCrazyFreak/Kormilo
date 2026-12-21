@@ -3,7 +3,7 @@ import {
 	type IBadgeContext,
 	type IBadgeProgress,
 } from "@/features/progress/utils/badge-types";
-import { totalQuestions } from "@/lib/progress/exam-session-selectors";
+import { totalQuestions } from "@/lib/progress/exam/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 
 const NEAR_PERFECT_PERCENT = 90;

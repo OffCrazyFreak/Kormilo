@@ -5,9 +5,9 @@ import { dueCounts } from "@/features/home/utils/due-counts";
 import { type IPlanRow, PLAN_ROWS } from "@/features/home/utils/plan-rows";
 import type { PlanTier } from "@/features/home/utils/plan-tier";
 import useCourse from "@/lib/content/course-context";
-import { finishedExamSessions } from "@/lib/progress/exam-session-selectors";
+import { finishedExamSessions } from "@/lib/progress/exam/exam-session-selectors";
+import type { ISubjectReadiness } from "@/lib/progress/metrics/readiness";
 import type { IProgressState } from "@/lib/progress/progress-schema";
-import type { ISubjectReadiness } from "@/lib/progress/readiness";
 
 interface IPlanInput {
 	tier: PlanTier | null;

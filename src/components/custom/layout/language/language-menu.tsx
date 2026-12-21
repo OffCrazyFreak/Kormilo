@@ -4,7 +4,7 @@ import {
 	HEADER_CIRCLE,
 	HEADER_ICON,
 } from "@/components/custom/app-shell/header/header-control";
-import LanguageMenuContent from "@/components/custom/layout/language-menu-content";
+import LanguageMenuContent from "@/components/custom/layout/language/language-menu-content";
 import {
 	DropdownMenu,
 	DropdownMenuTrigger,

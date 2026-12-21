@@ -2,7 +2,7 @@ import {
 	ARROW_FACES,
 	BRAND_MARK_VIEW_BOX,
 	WHEEL_PATH,
-} from "@/components/custom/layout/brand-mark-shape";
+} from "@/components/custom/layout/brand/brand-mark-shape";
 
 interface IBrandMarkProps {
 	className?: string;

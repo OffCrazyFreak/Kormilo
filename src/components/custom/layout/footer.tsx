@@ -8,8 +8,8 @@ import {
 	LinkedinIcon,
 	type LinkedinIconHandle,
 } from "@/components/ui/linkedin-icon";
+import Wordmark from "./brand/wordmark";
 import useIsLanding from "./use-is-landing";
-import Wordmark from "./wordmark";
 
 const zagrebYear = new Intl.DateTimeFormat("en", {
 	timeZone: "Europe/Zagreb",

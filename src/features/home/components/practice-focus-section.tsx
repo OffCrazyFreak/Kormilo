@@ -5,7 +5,10 @@ import FocusSubject from "@/features/home/components/focus-subject";
 import WeakAreaList from "@/features/home/components/weak-area-list";
 import { subjectPracticeLink } from "@/features/home/utils/practice-links";
 import type { IWeakArea } from "@/features/home/utils/weak-area-list";
-import type { IReadiness, ISubjectReadiness } from "@/lib/progress/readiness";
+import type {
+	IReadiness,
+	ISubjectReadiness,
+} from "@/lib/progress/metrics/readiness";
 
 interface IPracticeFocusSectionProps {
 	readiness: IReadiness;

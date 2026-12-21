@@ -4,11 +4,11 @@ import { scoreExam } from "@/features/exam/utils/score-exam";
 import {
 	finishExamSession,
 	type IExamFinish,
-} from "@/lib/progress/exam-session-actions";
+} from "@/lib/progress/exam/exam-session-actions";
 import {
 	activeExamSession,
 	findExamSession,
-} from "@/lib/progress/exam-session-selectors";
+} from "@/lib/progress/exam/exam-session-selectors";
 import type {
 	IExamSession,
 	IProgressState,

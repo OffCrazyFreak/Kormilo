@@ -7,8 +7,8 @@ import ExamRunner from "@/features/exam/components/runner/exam-runner";
 import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
 import { playableExamBlocks } from "@/features/exam/utils/exam-blocks";
 import useCourse from "@/lib/content/course-context";
-import { discardExamSession } from "@/lib/progress/exam-session-actions";
-import { findExamSession } from "@/lib/progress/exam-session-selectors";
+import { discardExamSession } from "@/lib/progress/exam/exam-session-actions";
+import { findExamSession } from "@/lib/progress/exam/exam-session-selectors";
 import useProgress from "@/lib/progress/use-progress";
 import { SITE_NAME } from "@/lib/seo/site";
 

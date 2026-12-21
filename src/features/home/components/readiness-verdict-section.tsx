@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useTranslations } from "use-intl";
 import useReadinessVerdict from "@/components/custom/readiness/use-readiness-verdict";
-import type { IReadiness } from "@/lib/progress/readiness";
+import type { IReadiness } from "@/lib/progress/metrics/readiness";
 
 interface IReadinessVerdictSectionProps {
 	readiness: IReadiness;

@@ -8,8 +8,8 @@ import type {
 	SessionLength,
 } from "@/lib/practice/practice-search";
 import type { ISessionAnswer } from "@/lib/practice/practice-session";
-import { measuredAttempts, weakGroups } from "@/lib/progress/accuracy";
 import { dueIds } from "@/lib/progress/leitner";
+import { measuredAttempts, weakGroups } from "@/lib/progress/metrics/accuracy";
 import {
 	flaggedIds,
 	wrongQuestionIds,

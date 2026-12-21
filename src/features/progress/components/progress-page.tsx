@@ -17,15 +17,15 @@ import useCourse from "@/lib/content/course-context";
 import { courseLessonOrder } from "@/lib/content/lesson-order";
 import { subjectGroups } from "@/lib/content/question-groups";
 import { toStudyDay } from "@/lib/dates/study-day";
+import { finishedExamSessions } from "@/lib/progress/exam/exam-session-selectors";
 import {
 	coverage,
 	measuredAttempts,
 	recentAccuracy,
-} from "@/lib/progress/accuracy";
-import { finishedExamSessions } from "@/lib/progress/exam-session-selectors";
+} from "@/lib/progress/metrics/accuracy";
+import { readiness } from "@/lib/progress/metrics/readiness";
+import { streak } from "@/lib/progress/metrics/streak";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";
-import { readiness } from "@/lib/progress/readiness";
-import { streak } from "@/lib/progress/streak";
 import useProgress from "@/lib/progress/use-progress";
 
 export default function ProgressPage() {

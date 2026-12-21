@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Timer } from "lucide-react";
 import { useTranslations } from "use-intl";
-import ExamBannerStatus from "@/features/home/components/exam-banner-status";
+import ExamBannerStatus from "@/features/home/components/exam/exam-banner-status";
 import useExamClock from "@/hooks/use-exam-clock";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 

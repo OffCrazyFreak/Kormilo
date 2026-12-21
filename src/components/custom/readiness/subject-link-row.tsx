@@ -8,7 +8,7 @@ import {
 	MIN_ANSWERS,
 	READY_ACCURACY,
 	READY_COVERAGE,
-} from "@/lib/progress/readiness";
+} from "@/lib/progress/metrics/readiness";
 import { cn } from "@/lib/utils";
 
 interface ISubjectLinkRowProps {

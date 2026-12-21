@@ -7,7 +7,7 @@ import HistoryItem from "@/features/exam/components/history/history-item";
 import TrendRow from "@/features/exam/components/history/trend-row";
 import ExamSkeleton from "@/features/exam/components/shared/exam-skeleton";
 import useAuthStatus from "@/lib/auth/use-auth-status";
-import { finishedExamSessions } from "@/lib/progress/exam-session-selectors";
+import { finishedExamSessions } from "@/lib/progress/exam/exam-session-selectors";
 import useProgress from "@/lib/progress/use-progress";
 
 export default function ExamHistoryPage() {

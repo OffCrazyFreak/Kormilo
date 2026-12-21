@@ -2,8 +2,8 @@ import { Outlet } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 import useAppSearch from "@/components/custom/app-shell/header/use-app-search";
 import Footer from "@/components/custom/layout/footer";
-import Header from "@/components/custom/layout/header";
-import LanguageSuggestion from "@/components/custom/layout/language-suggestion";
+import Header from "@/components/custom/layout/header/header";
+import LanguageSuggestion from "@/components/custom/layout/language/language-suggestion";
 import RouteProgress from "@/components/custom/layout/route-progress";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 // Its own chunk, fetched when the search is first opened; when it cannot load (no signal, an old tab after a release) the toast replaces it instead of the error page.
 const SiteSearchHost = lazy(() =>
-	import("@/components/custom/layout/site-search-host").catch(() => ({
+	import("@/components/custom/layout/header/site-search-host").catch(() => ({
 		default: SearchUnavailable,
 	})),
 );
