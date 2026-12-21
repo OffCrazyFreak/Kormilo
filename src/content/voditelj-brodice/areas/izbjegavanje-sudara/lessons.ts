@@ -1,6 +1,6 @@
 import type { ILesson } from "@/content/types";
 
-const lessons: ILesson[] = [
+const lessons: ILesson<"izbjegavanje-sudara">[] = [
 	{
 		slug: "osmatranje-i-rizik-sudara",
 		area: "izbjegavanje-sudara",

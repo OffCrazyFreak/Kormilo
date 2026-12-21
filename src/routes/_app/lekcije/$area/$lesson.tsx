@@ -30,7 +30,7 @@ export const Route = createFileRoute("/_app/lekcije/$area/$lesson")({
 		return {
 			title: lesson.title,
 			summary: lesson.summary,
-			// The intro lesson sits under "propisi" but is shown one level up, so its breadcrumb has no area.
+			// The intro lesson appears directly under the learn overview in the breadcrumb.
 			areaTitle:
 				lesson.slug === content.introLessonSlug
 					? undefined

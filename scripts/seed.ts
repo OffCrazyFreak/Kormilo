@@ -1,7 +1,7 @@
 import { createClient } from "@libsql/client";
 import { drizzle } from "drizzle-orm/libsql";
 import { migrate } from "drizzle-orm/libsql/migrator";
-import course from "@/content/voditelj-brodice";
+import course from "@/content/base-course";
 import { resolveDbConfig } from "@/db/config";
 import * as schema from "@/db/schema";
 import { seedDemoUser } from "./seed-demo";

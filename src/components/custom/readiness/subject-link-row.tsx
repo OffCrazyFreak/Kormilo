@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
 import { useTranslations } from "use-intl";
 import useSubjectLabel from "@/components/custom/readiness/use-subject-label";
-import { isExamSubjectId } from "@/content/voditelj-brodice/subjects";
+import { isExamSubjectId } from "@/content/active-course";
 import {
 	type ISubjectReadiness,
 	MIN_ANSWERS,

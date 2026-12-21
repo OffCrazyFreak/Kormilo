@@ -1,3 +1,4 @@
+import type { ReadinessSubjectId } from "@/content/active-course";
 import type {
 	IArea,
 	IGlossaryTerm,
@@ -6,7 +7,6 @@ import type {
 	IStudyCard,
 	Level,
 } from "@/content/types";
-import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
 
 /** The licence category a learner prepares for; content tagged "common" belongs to both. */
 export type ExamLevel = Exclude<Level, "common">;
@@ -78,6 +78,7 @@ export interface ICourse {
 	firstAidCardIds: string[];
 	/** Reports are unofficial and change with the examiner; nothing else in the course depends on the chosen office. */
 	examOffices: IExamOffice[];
+	examOfficesCheckedOn: string;
 	examFormats: {
 		A: IOverallExamFormat;
 		B: IPerSubjectExamFormat;

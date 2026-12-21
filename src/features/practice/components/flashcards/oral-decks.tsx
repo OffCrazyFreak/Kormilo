@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight, Layers } from "lucide-react";
 import { useTranslations } from "use-intl";
 import SwitchRow from "@/components/custom/form/switch-row";
 import PageShell from "@/components/custom/layout/page-shell";
-import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
+import { EXAM_SUBJECT_IDS } from "@/content/active-course";
 import { deckTitle } from "@/features/practice/utils/deck-title";
 import useCourse from "@/lib/content/course-context";
 import { toStudyDay } from "@/lib/dates/study-day";

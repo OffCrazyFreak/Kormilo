@@ -1,7 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import { useTranslations } from "use-intl";
 import type { IExamOffice } from "@/content/course-types";
-import { EXAM_OFFICES_CHECKED_ON } from "@/content/voditelj-brodice/exam-offices";
+import useCourse from "@/lib/content/course-context";
 import { formatWrittenDay } from "@/lib/dates/format-day";
 import useAppLocale from "@/lib/i18n/use-app-locale";
 
@@ -17,6 +17,7 @@ function sourceName(url: string): string {
 export default function OfficeNotes({ office }: IOfficeNotesProps) {
 	const t = useTranslations("home.officeNotes");
 	const locale = useAppLocale();
+	const { examOfficesCheckedOn } = useCourse();
 
 	return (
 		<details className="group border-y border-border">
@@ -59,7 +60,7 @@ export default function OfficeNotes({ office }: IOfficeNotesProps) {
 
 				<p className="mt-2 text-[0.78rem] text-muted-foreground">
 					{t("checkedOn", {
-						date: formatWrittenDay(EXAM_OFFICES_CHECKED_ON, locale),
+						date: formatWrittenDay(examOfficesCheckedOn, locale),
 					})}
 				</p>
 			</div>

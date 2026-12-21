@@ -1,14 +1,14 @@
+import { orderAreas } from "@/content/voditelj-brodice/areas-index";
 import type { IAreasTranslation } from "@/content/voditelj-brodice/translations/types";
 
 const translation: IAreasTranslation = {
-	areas: [
+	areas: orderAreas([
 		{
 			slug: "karte-navigacija",
 			title: "Térképek és navigáció",
 			summary:
 				"A tengeri térkép olvasása, az útirány és a távolság meghatározása, az iránytű használata és a helymeghatározás.",
 			subject: "pomorska-plovidba",
-			order: 1,
 			icon: "Map",
 		},
 		{
@@ -17,7 +17,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"IALA-jelek a tengeren, oldaljelek és kardinális bóják, a fényjelleg leolvasása.",
 			subject: "pomorska-plovidba",
-			order: 2,
 			icon: "Signpost",
 		},
 		{
@@ -26,7 +25,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Navigációs fények, nappali jelek és hangjelzések, amelyekről felismerheted a többi vízi járművet.",
 			subject: "manevriranje-sigurnost-prva-pomoc",
-			order: 3,
 			icon: "Lightbulb",
 		},
 		{
@@ -35,7 +33,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Kinek van elsőbbsége, kinek kell kitérnie, és hogyan térj ki időben.",
 			subject: "manevriranje-sigurnost-prva-pomoc",
-			order: 4,
 			icon: "ShieldAlert",
 		},
 		{
@@ -44,7 +41,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Az Adria szelei, az időjárás változásának jelei és az előrejelzés forrásai.",
 			subject: "pomorstvo-propisi-meteorologija",
-			order: 5,
 			icon: "Wind",
 		},
 		{
@@ -53,7 +49,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Kishajótípusok, stabilitás, kötelek és csomók, horgonyzás, kikötés és vízből mentés.",
 			subject: "manevriranje-sigurnost-prva-pomoc",
-			order: 6,
 			icon: "Anchor",
 		},
 		{
@@ -62,7 +57,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Felszerelés, vészjelzések, kutató-mentő szolgálat, tűz és vízbetörés, túlélés és elsősegély.",
 			subject: "manevriranje-sigurnost-prva-pomoc",
-			order: 7,
 			icon: "LifeBuoy",
 		},
 		{
@@ -71,7 +65,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Fogalmak, hajózási körzetek, az A, B és C kategória jogosultságai, okmányok, szemlék, valamint a part menti és kikötői szabályok.",
 			subject: "pomorstvo-propisi-meteorologija",
-			order: 8,
 			icon: "Scale",
 		},
 		{
@@ -80,7 +73,6 @@ const translation: IAreasTranslation = {
 			summary:
 				"Hogyan működik a kishajó motorja, hogyan készítsd elő, ellenőrizd és javítsd, hogyan tankolj biztonságosan és óvd a tengert.",
 			subject: "motoristika",
-			order: 9,
 			icon: "Cog",
 		},
 		{
@@ -89,10 +81,9 @@ const translation: IAreasTranslation = {
 			summary:
 				"A VHF-készülék, a csatornák, a betűzés, a MAYDAY, PAN PAN és SECURITE hívások, valamint a rutin rádióforgalmazás.",
 			subject: "radiotelefonija",
-			order: 10,
 			icon: "Radio",
 		},
-	],
+	]),
 };
 
 export default translation;

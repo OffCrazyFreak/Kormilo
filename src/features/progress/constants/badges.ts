@@ -21,8 +21,13 @@ import {
 	Trophy,
 	Wrench,
 } from "lucide-react";
+import {
+	A_SUBJECT_ID,
+	EXAM_SUBJECT_IDS,
+	type ReadinessSubjectId,
+	SUBJECT_BADGES,
+} from "@/content/active-course";
 import type { ExamLevel } from "@/content/course-types";
-import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
 import {
 	allLessonsDone,
 	answeredHundred,
@@ -61,6 +66,20 @@ interface IBadge {
 	subject?: ReadinessSubjectId;
 }
 
+const subjectIcons = { Ship, Navigation, Wrench, CloudSun, LifeBuoy, Radio };
+
+function subjectBadge(subject: ReadinessSubjectId) {
+	const { id, icon } = SUBJECT_BADGES[subject];
+
+	return {
+		id,
+		icon: subjectIcons[icon],
+		appliesTo: subject === A_SUBJECT_ID ? "A" : "B",
+		subject,
+		progress: subjectMaster(subject),
+	} as const;
+}
+
 // Every badge marks something the learner can do, never time spent or a login streak (UX research section 7). Titles and descriptions are in the messages under progress.badges.<id>, the subject badges share progress.badges.subjectMaster.
 export const BADGES = [
 	{ id: "uvod-gotov", icon: Compass, progress: introDone },
@@ -77,48 +96,8 @@ export const BADGES = [
 	},
 	{ id: "kutija-3", icon: Boxes, progress: topBoxItems },
 	{ id: "svi-predmeti-80", icon: Anchor, progress: everySubjectAt80 },
-	{
-		id: "majstor-osnove-plovidbe",
-		icon: Ship,
-		appliesTo: "A",
-		subject: "osnove-plovidbe",
-		progress: subjectMaster("osnove-plovidbe"),
-	},
-	{
-		id: "majstor-pomorska-plovidba",
-		icon: Navigation,
-		appliesTo: "B",
-		subject: "pomorska-plovidba",
-		progress: subjectMaster("pomorska-plovidba"),
-	},
-	{
-		id: "majstor-motoristika",
-		icon: Wrench,
-		appliesTo: "B",
-		subject: "motoristika",
-		progress: subjectMaster("motoristika"),
-	},
-	{
-		id: "majstor-pomorstvo-propisi-meteorologija",
-		icon: CloudSun,
-		appliesTo: "B",
-		subject: "pomorstvo-propisi-meteorologija",
-		progress: subjectMaster("pomorstvo-propisi-meteorologija"),
-	},
-	{
-		id: "majstor-manevriranje-sigurnost-prva-pomoc",
-		icon: LifeBuoy,
-		appliesTo: "B",
-		subject: "manevriranje-sigurnost-prva-pomoc",
-		progress: subjectMaster("manevriranje-sigurnost-prva-pomoc"),
-	},
-	{
-		id: "majstor-radiotelefonija",
-		icon: Radio,
-		appliesTo: "B",
-		subject: "radiotelefonija",
-		progress: subjectMaster("radiotelefonija"),
-	},
+	subjectBadge(A_SUBJECT_ID),
+	...EXAM_SUBJECT_IDS.map(subjectBadge),
 	{ id: "prvi-polozen-ispit", icon: Medal, progress: passedMockExam },
 	{ id: "dva-polozena-ispita", icon: Award, progress: passedTwoMockExams },
 	{ id: "gotovo-bez-greske", icon: Trophy, progress: nearlyPerfectExam },

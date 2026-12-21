@@ -1,4 +1,4 @@
-import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
+import type { ReadinessSubjectId } from "@/content/active-course";
 import {
 	badgeProgress,
 	type IBadgeContext,

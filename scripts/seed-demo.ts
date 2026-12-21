@@ -1,6 +1,6 @@
 import type { drizzle } from "drizzle-orm/libsql";
+import course from "@/content/base-course";
 import type { IQuestion } from "@/content/types";
-import course from "@/content/voditelj-brodice";
 import type { ISubjectResult } from "@/db/schema";
 import * as schema from "@/db/schema";
 import { getQuestions, subjectOfArea } from "@/lib/content/course-selectors";

@@ -1,9 +1,6 @@
+import { A_SUBJECT_ID, type ReadinessSubjectId } from "@/content/active-course";
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import type { IQuestion } from "@/content/types";
-import {
-	A_SUBJECT_ID,
-	type ReadinessSubjectId,
-} from "@/content/voditelj-brodice/subjects";
 import {
 	getQuestions,
 	matchesLevel,

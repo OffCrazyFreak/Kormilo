@@ -1,4 +1,4 @@
-import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
+import type { ReadinessSubjectId } from "@/content/active-course";
 import type { ISubjectScore } from "@/features/exam/utils/score-exam";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 

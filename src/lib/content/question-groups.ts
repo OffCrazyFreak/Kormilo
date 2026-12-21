@@ -1,6 +1,6 @@
+import { A_SUBJECT_ID } from "@/content/active-course";
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import type { AreaSlug } from "@/content/types";
-import { A_SUBJECT_ID } from "@/content/voditelj-brodice/subjects";
 import { subjectOfArea } from "@/lib/content/course-selectors";
 import { examPool, type IExamPoolOptions } from "@/lib/content/exam-questions";
 
