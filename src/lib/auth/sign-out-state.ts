@@ -3,6 +3,7 @@ import { restoreViewerHintRaw } from "@/lib/auth/viewer-hint";
 const listeners = new Set<() => void>();
 
 let signingOut = false;
+let queueRetryRequired = false;
 let requestController: AbortController | null = null;
 let abandoned = false;
 let abandonedHint: string | null = null;
@@ -30,7 +31,21 @@ export function beginSignOut(hintBefore: string | null): AbortSignal {
 	return requestController.signal;
 }
 
+// A sign-in sheet opened during sign-out can outlive the optimistic signed-out view.
+export function requireSignOutRetry(): void {
+	queueRetryRequired = true;
+}
+
+export function blocksNativeSignIn(): boolean {
+	return signingOut || queueRetryRequired;
+}
+
+export function restoreAfterFailedSignOut(): void {
+	setSigningOut(false);
+}
+
 export function finishSignOut(): void {
+	queueRetryRequired = false;
 	setSigningOut(false);
 }
 

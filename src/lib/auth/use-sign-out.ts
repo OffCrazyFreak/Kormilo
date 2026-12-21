@@ -8,6 +8,8 @@ import {
 	beginSignOut,
 	finishSignOut,
 	isSigningOut,
+	requireSignOutRetry,
+	restoreAfterFailedSignOut,
 	wasSignOutAbandoned,
 } from "@/lib/auth/sign-out-state";
 import {
@@ -120,6 +122,28 @@ async function endSessionOnServer(cancel: AbortSignal): Promise<boolean> {
 	}
 }
 
+async function endQueuedAppSession(cancel: AbortSignal): Promise<boolean> {
+	let expired = false;
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	const deadline = new Promise<false>((resolve) => {
+		timer = setTimeout(() => {
+			expired = true;
+			requireSignOutRetry();
+			resolve(false);
+		}, SIGN_OUT_TIMEOUT_MS);
+	});
+
+	const queued = withNativePushLock(async () => {
+		clearTimeout(timer);
+		// A stalled write may finish after recovery, even under a different learner.
+		if (expired || cancel.aborted) return false;
+
+		return endSessionOnServer(cancel);
+	});
+
+	return Promise.race([queued, deadline]);
+}
+
 // better-auth refetches the session a few milliseconds after a successful sign-out; releasing the flag before that answer would flash the loading state or the old learner.
 const SIGNAL_DELAY_MS = 50;
 const SETTLE_TIMEOUT_MS = 3000;
@@ -169,7 +193,7 @@ export default function useSignOut() {
 	const t = useTranslations("errors");
 
 	function restoreSession(hintBefore: string | null) {
-		finishSignOut();
+		restoreAfterFailedSignOut();
 
 		if (hintBefore) {
 			restoreViewerHintRaw(hintBefore);
@@ -196,7 +220,7 @@ export default function useSignOut() {
 		await cancelReminderQueries(queryClient);
 
 		const ended = IS_IOS_APP
-			? await withNativePushLock(() => endSessionOnServer(cancel))
+			? await endQueuedAppSession(cancel)
 			: await endSessionOnServer(cancel);
 		if (!ended) {
 			// A sign-in took over and the page is on its way to Google, so there is nothing to restore.
