@@ -46,7 +46,7 @@ const translation: ILesson[] = [
 					["Elsősegélydoboz", "IIIc körzettől a III. körzetig"],
 					[
 						"Radarreflektor",
-						"IIIc körzettől felfelé, ha 20 csomónál gyorsabb. A lassabb csónakon a III., II. és I. körzetben kell.",
+						"Ha a csónak végsebessége 20 csomó fölött van, a IIIc-től az I. körzetig radarreflektor kell. A biztonság kedvéért minden körzetben legyen nálad radarreflektor, ha éjszaka vagy csökkent látási viszonyok között hajózol.",
 					],
 					["Tartalék horgony és hangjelző eszköz", "IIIb körzettől felfelé"],
 					[
@@ -82,7 +82,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"A beépített motoros csónakra **fáradtolaj-tároló edény** és olajfelitató anyag is kell. A táblázat a **szén-monoxid-érzékelőnél (CO)** a 4.1.23 és 4.1.30 közötti pontokra hivatkozik. Ezek üzleti célú csónakokra vonatkoznak: fából épült csónakra, ha a fedélzet alatti térben utasok vagy a legénység tartózkodhat, más anyagból épült csónakra, ha a benzinmotor a fedélzet alatt van, és minden csónakra, ha a fedélzet alatti konyhában gázberendezés működik. Az érzékelőt a hálókabinokba, a mosogatóval felszerelt konyhába és a zárt vécébe kell felszerelni. Magánhasználatú csónaknál a táblázat ugyanezekre a pontokra utal.\n\n**Tűzoltó készülék:** lakótérrel ellátott csónakra legalább 1 kg porral, 3 kg CO2-vel vagy 1,8 l habbal töltött hordozható készülék kell. Ha a nyitott csónak fartükrére 25 kW-nál erősebb külmotoros benzinmotor van szerelve, és a hordozható üzemanyagtartály a szabadban van, minden körzetben legalább 2 kg porral, 5 kg CO2-vel vagy 1,8 l habbal töltött készülék kell.\n\n**Vízi robogó:** biztonsági csuklópánt kell (zsinór köti a motor leállítókapcsolóját a csuklódhoz), és rajta mindenki **mentőmellényt és védősisakot** visel. A **20 csomónál** gyorsabb nyitott csónakokon és gumicsónakokon szintén kötelező a biztonsági csuklópánt, amelyet a vezető magára rögzítve visel.",
+					"A beépített motoros csónakra **fáradtolaj-tároló edény** és olajfelitató anyag is kell.\n\n**Szén-monoxid-érzékelő rendszer (CO)** kell minden olyan csónakra, amelynek a fedélzete alatt az utasoknak vagy a legénységnek tartózkodóhelye van, vagy ahol a fedélzet alatti zárt konyhában gázberendezés, mosogató vagy mindkettő van. A rendszert a hálókabinokba, a gázberendezéssel vagy mosogatóval felszerelt konyhákba és a főfedélzetről megközelíthető, különálló zárt mosdóhelyiségekbe kell beépíteni.\n\nA fedélzet alá beépített meghajtással felszerelt új és meglévő csónakoknak az I. és II. körzetben 2026. 12. 31-ig vészáramforrással kell rendelkezniük. Ennek hat órán át egyszerre kell tudnia ellátni a csónakra felszerelt előírt rendszereket, például a navigációs fényeket és a rádióberendezést.\n\n**Tűzoltó készülék:** lakótérrel ellátott csónakra legalább 1 kg porral, 3 kg CO2-vel vagy 1,8 l habbal töltött hordozható készülék kell. Ha a nyitott csónak fartükrére 25 kW-nál erősebb külmotoros benzinmotor van szerelve, és a hordozható üzemanyagtartály a szabadban van, minden körzetben legalább 2 kg porral, 5 kg CO2-vel vagy 1,8 l habbal töltött készülék kell.\n\n**Vízi robogó:** biztonsági csuklópánt kell (zsinór köti a motor leállítókapcsolóját a csuklódhoz), és rajta mindenki **mentőmellényt és védősisakot** visel. A **20 csomónál** gyorsabb nyitott csónakokon és gumicsónakokon szintén kötelező a biztonsági csuklópánt, amelyet a vezető magára rögzítve visel.",
 			},
 			{
 				type: "warning",
@@ -94,7 +94,7 @@ const translation: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"A szabályzat (NN 13/20) táblázata szerint a felszerelést a **hajózási körzet** határozza meg, a csónak hosszától függetlenül.",
+					"A csónakokról, kis vízi járművekről és jachtokról szóló rendelet (NN 13/20) 10. mellékletének 4.1.12. és 4.1.23. és 4.1.28. közötti pontjai és 4.2-1., 4.2-2. táblázata, az NN 52/20 5. és 6. cikke szerinti módosítással.\n\nA 4.1.12(7) pont az éjszaka és csökkent látási viszonyok között hajózó összes csónakra előírja a radarreflektort. Ennél a mondatnál nem jelöl meg körzetet, a 4.2-1. és 4.2-2. táblázatban pedig üres a IV. körzet mezője. A biztonság kedvéért minden körzetben legyen nálad radarreflektor, ha éjszaka vagy csökkent látási viszonyok között hajózol.\n\nEllenőrzés dátuma 2026. 12. 21. A szabályok változhatnak.",
 			},
 			{
 				type: "text",
