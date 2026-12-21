@@ -15,7 +15,11 @@ export const authClient = createAuthClient(
 					onSuccess: async ({ response }) => {
 						const token = response.headers.get("set-auth-token");
 
-						if (token) {
+						// A session refresh can arrive after a sign-out or a new sign-in.
+						if (
+							token &&
+							new URL(response.url).pathname.endsWith("/sign-in/social")
+						) {
 							await saveSessionToken(token);
 						}
 					},

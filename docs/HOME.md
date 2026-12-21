@@ -24,7 +24,7 @@ In the plan tiers the next lesson stays as a second outline button all the way t
 
 - More than 14 days (`far`): the band says how many lessons are left and, only with a date, the pace (lessons left divided by days left, rounded up). The left column is "Što vježbati".
 - 8 to 14 days (`soon`): the first row is practice of the weakest subject, then "Nakon toga" lists the first mock exam.
-- 7 days or fewer (`final`): `PLAN_ROWS` gives due review (when something is due), the weakest subject, a mock exam and the oral cards. The first row is the band's button, the rest are numbered from 2 under "Nakon toga". The due counts are computed only in this tier.
+- 7 days or fewer (`final`): `PLAN_ROWS` gives due review (when something is due), the weakest subject, a mock exam and the oral cards if the learner's category has any. The first row is the band's button, the rest are numbered from 2 under "Nakon toga". The due counts are computed only in this tier.
 
 In the two plan tiers the weakest subject is already a plan row, so the left column does not repeat it and the right column shows "Spremnost" (the verdict sentence and a link to Napredak) above "Ovaj tjedan".
 

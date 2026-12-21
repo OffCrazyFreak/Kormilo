@@ -100,7 +100,7 @@ As the copyright holder, the owner reserves all commercial rights to the project
 
 ### Prerequisites
 
-- Node.js 22.18 or newer (`.nvmrc` says 22) and pnpm 12 (pinned by `packageManager` in `package.json`)
+- Node.js 22.22.0 or newer (`.nvmrc` says 22) and pnpm 12 (pinned by `packageManager` in `package.json`)
 
 ### Quick start
 
