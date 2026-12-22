@@ -15,7 +15,7 @@
 | Local production build | `pnpm build`, then `pnpm preview`, port 3000 | `local.db` (`DB_MODE` defaults to `local` in the script) | Off until `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are all set in `.env.local`, because a production build requires all four (`src/lib/server-env.ts`) |
 | Netlify deploy preview | `deploy-preview-<PR>--<site>.netlify.app` | none | Off: the Netlify site settings hold the variables for the production context only (they are not in `netlify.toml`), and Google accepts only exact redirect URIs, so a changing preview URL cannot sign in |
 | Production | https://kormilo.eu | Turso | On |
-| iPhone app files | `pnpm build:ios` (Node 24 for the Capacitor step), see [IOS.md](./IOS.md) | the production server's, through kormilo.eu | Google only once `GOOGLE_IOS_CLIENT_ID` is set in Netlify and the reversed client ID is in `Info.plist` ([IOS.md](./IOS.md)) |
+| iPhone app files | `pnpm build:ios` (Node 24 for the Capacitor step), see [IOS.md](./IOS.md) | the production server's, through kormilo.eu | Google, through the app's own iOS client ([IOS.md](./IOS.md)) |
 
 ## Domain
 
