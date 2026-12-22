@@ -10,7 +10,7 @@ import type { IRevocation } from "@/features/account/server/apple-revoke/pending
 import type { IAppleKey } from "@/lib/auth/apple-key";
 import { IOS_APP_BUNDLE_ID } from "@/lib/native/ios-app";
 
-export interface ISettleResult {
+interface ISettleResult {
 	finished: number;
 	kept: number;
 }

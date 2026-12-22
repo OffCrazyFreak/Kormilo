@@ -4,7 +4,7 @@ import { encryptToken } from "@/features/account/server/apple-revoke/token-ciphe
 import randomId from "@/lib/random-id";
 
 // Apple tokens stay valid until revoked; a week is long enough for an outage to end and short enough to keep little.
-export const REVOCATION_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
+const REVOCATION_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
 
 export interface IRevocation extends IAppleToken {
 	id: string;
@@ -12,7 +12,7 @@ export interface IRevocation extends IAppleToken {
 
 export type RevocationRow = typeof appleRevocation.$inferInsert;
 
-export interface IPreparedRevocations {
+interface IPreparedRevocations {
 	/** Every token to ask Apple about, whether or not it could be stored. */
 	revocations: IRevocation[];
 	/** Rows for the deletion batch; empty where the token could not be encrypted. */

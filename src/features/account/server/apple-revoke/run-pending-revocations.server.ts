@@ -14,7 +14,7 @@ const GROUP_SIZE = 4;
 const MAX_ROWS_PER_RUN = 24;
 const RUN_BUDGET_MS = 15_000;
 
-export interface IRevocationRunResult {
+interface IRevocationRunResult {
 	expired: number;
 	unreadable: number;
 	finished: number;
