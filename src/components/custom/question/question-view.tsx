@@ -1,19 +1,14 @@
-import { useId, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import { useTranslations } from "use-intl";
 import AnswerOption from "@/components/custom/question/answer-option";
-import {
-	isCorrectSelection,
-	optionFeedback,
-} from "@/components/custom/question/grade-answer";
+import { optionFeedback } from "@/components/custom/question/grade-answer";
 import QuestionFeedback from "@/components/custom/question/question-feedback";
-import RecurringBadge from "@/components/custom/question/recurring-badge";
-import ReportQuestionButton from "@/components/custom/question/report-question-button";
-import VisualFrame from "@/components/custom/visuals/visual-frame";
 import type { IQuestion } from "@/content/types";
 import { displayOptions } from "@/lib/content/option-order";
+import { isCorrectSelection } from "@/lib/exam/grade-selection";
 import { cn } from "@/lib/utils";
 
-interface IQuestionViewProps {
+export interface IQuestionViewProps {
 	question: IQuestion;
 	selected: string[];
 	onSelectedChange: (selected: string[]) => void;
@@ -25,6 +20,9 @@ interface IQuestionViewProps {
 	readOnly?: boolean;
 	/** The grade to show instead of grading the selection again; null shows the explanation with no verdict. */
 	correct?: boolean | null;
+	marker?: ReactNode;
+	reportControl?: ReactNode;
+	visual?: ReactNode;
 	className?: string;
 }
 
@@ -39,6 +37,9 @@ export default function QuestionView({
 	showLessonLink = true,
 	readOnly = false,
 	correct,
+	marker,
+	reportControl,
+	visual,
 	className,
 }: IQuestionViewProps) {
 	const baseId = useId();
@@ -76,24 +77,17 @@ export default function QuestionView({
 
 	return (
 		<div className={cn("space-y-4", className)}>
-			<RecurringBadge itemId={question.id} />
+			{marker}
 
 			<div className="flex items-start justify-between gap-2">
 				<p id={promptId} className="text-[1.08rem] leading-snug font-semibold">
 					{question.prompt}
 				</p>
 
-				<ReportQuestionButton questionId={question.id} />
+				{reportControl}
 			</div>
 
-			{question.media && (revealed || !question.media.revealOnly) && (
-				<VisualFrame
-					key={question.id}
-					visual={question.media.visual}
-					props={question.media.props}
-					hideAnswer={!revealed}
-				/>
-			)}
+			{visual}
 
 			{multiple && (
 				<p className="text-[0.88rem] text-muted-foreground">{t("selectAll")}</p>

@@ -1,7 +1,8 @@
-const ANDROID_APP_KEY = "kormilo:android-app";
+import { APP_ID } from "@/lib/product/identity";
+import { ANDROID_APP_SESSION_KEY } from "@/lib/product/storage";
 
 // Chrome gives any Android app that opens a link a referrer like this, so only our own package counts.
-const PLAY_APP_REFERRER = "android-app://eu.kormilo.app";
+const PLAY_APP_REFERRER = `android-app://${APP_ID}`;
 
 function openedFromPlayApp(): boolean {
 	const referrer = document.referrer;
@@ -31,7 +32,7 @@ export default function isInAndroidApp(): boolean {
 		inAndroidAppMemory = true;
 
 		try {
-			sessionStore()?.setItem(ANDROID_APP_KEY, "1");
+			sessionStore()?.setItem(ANDROID_APP_SESSION_KEY, "1");
 		} catch {
 			// The memory flag above still holds until the next reload.
 		}
@@ -39,7 +40,8 @@ export default function isInAndroidApp(): boolean {
 
 	try {
 		return (
-			inAndroidAppMemory || sessionStore()?.getItem(ANDROID_APP_KEY) === "1"
+			inAndroidAppMemory ||
+			sessionStore()?.getItem(ANDROID_APP_SESSION_KEY) === "1"
 		);
 	} catch {
 		return inAndroidAppMemory;

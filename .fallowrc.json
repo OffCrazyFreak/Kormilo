@@ -1,9 +1,25 @@
 {
   "$schema": "./node_modules/fallow/schema.json",
+  "minimumVersion": "3.34.0",
   "entry": ["scripts/generate-pwa-assets.mjs", "workers/visitor-country.js"],
   "ignoreExports": [
     { "file": "src/components/ui/**", "exports": ["*"] },
     { "file": "src/components/custom/visuals/**/*.tsx", "exports": ["fromVisualProps"] }
   ],
-  "ignoreDependencies": ["@capacitor/ios"]
+  "ignoreDependencies": ["@capacitor/ios"],
+  "boundaries": {
+    "zones": [
+      { "name": "app", "patterns": ["src/routes/**", "src/*.ts", "src/*.tsx"] },
+      { "name": "features", "autoDiscover": ["src/features"] },
+      {
+        "name": "shared",
+        "patterns": ["src/{components,content,db,hooks,lib,messages,sw,utils}/**"]
+      }
+    ],
+    "rules": [
+      { "from": "app", "allow": ["features", "shared"] },
+      { "from": "features", "allow": ["shared"] },
+      { "from": "shared", "allow": [] }
+    ]
+  }
 }

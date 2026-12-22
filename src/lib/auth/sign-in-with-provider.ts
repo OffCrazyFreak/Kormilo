@@ -5,6 +5,7 @@ import { safeRedirect } from "@/lib/auth/safe-redirect";
 import { isSigningIn, setSigningIn } from "@/lib/auth/sign-in-state";
 import {
 	abandonSignOut,
+	blocksNativeSignIn,
 	restoreAbandonedViewerHint,
 	whenSignOutDone,
 } from "@/lib/auth/sign-out-state";
@@ -14,6 +15,7 @@ import { saveAppleAppToken } from "@/lib/native/apple-code.functions";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { nativeAppleIdToken } from "@/lib/native/native-apple-sign-in";
 import { nativeGoogleIdToken } from "@/lib/native/native-google-sign-in";
+import { SIGN_IN_LANGUAGE_SNAPSHOT_KEY } from "@/lib/product/storage";
 import { writeSnapshot } from "@/lib/session/session-snapshot";
 
 function currentPath(): string {
@@ -124,7 +126,8 @@ export default async function signInWithProvider(
 	provider: SignInProvider,
 	returnTo: string = currentPath(),
 ): Promise<void> {
-	if (isSigningIn()) {
+	// Let native sign-out confirm removal before another learner can sign in.
+	if (isSigningIn() || (IS_IOS_APP && blocksNativeSignIn())) {
 		return;
 	}
 
@@ -153,7 +156,7 @@ export default async function signInWithProvider(
 		}
 
 		const locale = localeOfPath(window.location.pathname);
-		writeSnapshot("sign-in-language", locale);
+		writeSnapshot(SIGN_IN_LANGUAGE_SNAPSHOT_KEY, locale);
 		const { error } = await authClient.signIn.social({
 			provider,
 			callbackURL,

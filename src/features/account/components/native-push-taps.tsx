@@ -15,13 +15,15 @@ export default function NativePushTaps() {
 		let stop: (() => void) | undefined;
 		let unmounted = false;
 
-		void onNativePushTap((path) => router.history.push(path)).then((remove) => {
-			if (unmounted) {
-				remove();
-			} else {
-				stop = remove;
-			}
-		});
+		void onNativePushTap((path) => router.history.push(path))
+			.then((remove) => {
+				if (unmounted) {
+					remove();
+				} else {
+					stop = remove;
+				}
+			})
+			.catch(() => undefined);
 
 		return () => {
 			unmounted = true;

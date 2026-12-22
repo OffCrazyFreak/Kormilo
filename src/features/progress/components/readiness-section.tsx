@@ -4,8 +4,8 @@ import ReadinessExplainer from "@/components/custom/readiness/readiness-explaine
 import SubjectLinkRow from "@/components/custom/readiness/subject-link-row";
 import useSubjectLabel from "@/components/custom/readiness/use-subject-label";
 import { Button } from "@/components/ui/button";
-import { isExamSubjectId } from "@/content/voditelj-brodice/subjects";
-import type { IReadiness } from "@/lib/progress/readiness";
+import { isExamSubjectId } from "@/content/active-course";
+import type { IReadiness } from "@/lib/progress/metrics/readiness";
 
 interface IReadinessSectionProps {
 	readiness: IReadiness;

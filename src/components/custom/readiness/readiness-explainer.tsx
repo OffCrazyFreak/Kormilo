@@ -1,5 +1,5 @@
 import { useTranslations } from "use-intl";
-import { MIN_ANSWERS } from "@/lib/progress/readiness";
+import { MIN_ANSWERS } from "@/lib/progress/metrics/readiness";
 import { cn } from "@/lib/utils";
 
 interface IReadinessExplainerProps {

@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft } from "lucide-react";
 import { useTranslations } from "use-intl";
-import { isCorrectSelection } from "@/components/custom/question/grade-answer";
-import QuestionView from "@/components/custom/question/question-view";
+import CourseQuestionView from "@/components/custom/question/course-question-view";
 import { FlatSurface } from "@/components/custom/surface/flat-surface";
+import { examBlocks } from "@/content/active-assessment";
 import type { IQuestion } from "@/content/types";
-import { examBlocks } from "@/features/exam/utils/exam-blocks";
 import useCourse from "@/lib/content/course-context";
+import { isCorrectSelection } from "@/lib/exam/grade-selection";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
 
@@ -143,7 +143,7 @@ export default function ExamReview({ session, filter }: IExamReviewProps) {
 										</p>
 
 										<FlatSurface value>
-											<QuestionView
+											<CourseQuestionView
 												question={item.question}
 												selected={item.selected}
 												onSelectedChange={ignoreChange}

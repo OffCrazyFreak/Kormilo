@@ -1,6 +1,6 @@
 import { CircleCheck, CircleX } from "lucide-react";
 import { useTranslations } from "use-intl";
-import type { ISubjectScore } from "@/features/exam/utils/score-exam";
+import type { ISubjectScore } from "@/lib/exam/exam-types";
 import { cn } from "@/lib/utils";
 
 interface ISubjectResultCardProps {

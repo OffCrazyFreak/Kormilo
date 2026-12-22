@@ -1,5 +1,6 @@
 import { Info } from "lucide-react";
 import { useTranslations } from "use-intl";
+import { examRules } from "@/content/active-assessment";
 import type { ExamLevel, ICourse } from "@/content/course-types";
 
 interface IExamRulesProps {
@@ -14,46 +15,43 @@ function rulesFor(
 	firstAidExempt: boolean,
 	t: ReturnType<typeof useTranslations<"exam.start.rules">>,
 ): { id: string; text: string }[] {
-	if (level === "A") {
-		const format = course.examFormats.A;
-		const needed = Math.ceil((format.questions * format.passPercent) / 100);
+	const rules = examRules(course, level);
 
+	if (rules.level === "A") {
 		return [
-			{ id: "questions", text: t("questionsA", { count: format.questions }) },
-			{ id: "time", text: t("time", { minutes: format.minutes }) },
+			{ id: "questions", text: t("questionsA", { count: rules.total }) },
+			{ id: "time", text: t("time", { minutes: rules.minutes }) },
 			{
 				id: "pass",
 				text: t("passA", {
-					percent: format.passPercent,
-					needed,
-					total: format.questions,
+					percent: rules.percent,
+					needed: rules.needed,
+					total: rules.total,
 				}),
 			},
 		];
 	}
 
-	const format = course.examFormats.B;
-	const subjects = new Set(course.areas.map((area) => area.subject)).size;
-	const total = format.questionsPerSubject * subjects;
-
 	return [
 		{
 			id: "questions",
 			text: t("questionsB", {
-				total,
-				perSubject: format.questionsPerSubject,
-				subjects,
+				total: rules.total,
+				perSubject: rules.perSubject,
+				subjects: rules.subjects,
 			}),
 		},
-		{ id: "time", text: t("time", { minutes: format.minutes }) },
+		{ id: "time", text: t("time", { minutes: rules.minutes }) },
 		{
 			id: "pass",
 			text: t("passB", {
-				needed: format.passPerSubject,
-				total: format.questionsPerSubject,
+				needed: rules.needed,
+				total: rules.perSubject,
 			}),
 		},
-		...(firstAidExempt ? [{ id: "firstAid", text: t("firstAidExempt") }] : []),
+		...(firstAidExempt && course.firstAidLessonSlugs.length > 0
+			? [{ id: "firstAid", text: t("firstAidExempt") }]
+			: []),
 	];
 }
 

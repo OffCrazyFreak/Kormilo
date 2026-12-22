@@ -1,9 +1,9 @@
+import { VIEWER_HINT_STORAGE_KEY } from "@/lib/product/storage";
+
 export interface IViewerHint {
 	name: string;
 	image: string | null;
 }
-
-const STORAGE_KEY = "kormilo:viewer-hint";
 
 function store(): Storage | null {
 	try {
@@ -16,7 +16,7 @@ function store(): Storage | null {
 /** Remembers who was signed in, so the avatar can show before the session answers. */
 export function saveViewerHint(hint: IViewerHint): void {
 	try {
-		store()?.setItem(STORAGE_KEY, JSON.stringify(hint));
+		store()?.setItem(VIEWER_HINT_STORAGE_KEY, JSON.stringify(hint));
 	} catch {
 		// Storage full or blocked: the avatar then simply waits for the session.
 	}
@@ -24,7 +24,7 @@ export function saveViewerHint(hint: IViewerHint): void {
 
 export function clearViewerHint(): void {
 	try {
-		store()?.removeItem(STORAGE_KEY);
+		store()?.removeItem(VIEWER_HINT_STORAGE_KEY);
 	} catch {
 		// Nothing stored.
 	}
@@ -32,7 +32,7 @@ export function clearViewerHint(): void {
 
 export function readViewerHintRaw(): string | null {
 	try {
-		return store()?.getItem(STORAGE_KEY) ?? null;
+		return store()?.getItem(VIEWER_HINT_STORAGE_KEY) ?? null;
 	} catch {
 		return null;
 	}
@@ -66,7 +66,7 @@ export function parseViewerHint(raw: string | null): IViewerHint | null {
 /** Puts back a hint read with readViewerHintRaw, when a sign-out that cleared it failed. */
 export function restoreViewerHintRaw(raw: string): void {
 	try {
-		store()?.setItem(STORAGE_KEY, raw);
+		store()?.setItem(VIEWER_HINT_STORAGE_KEY, raw);
 	} catch {
 		// Storage full or blocked: the avatar then simply waits for the session.
 	}

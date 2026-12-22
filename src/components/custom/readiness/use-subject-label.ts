@@ -1,4 +1,4 @@
-import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
+import type { ReadinessSubjectId } from "@/content/active-course";
 import useCourse from "@/lib/content/course-context";
 
 /** The learner-facing name of a readiness subject, falling back to its id. */

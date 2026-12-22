@@ -1,34 +1,10 @@
+import { examPool, type IExamPoolOptions } from "@/content/active-assessment";
 import type { ExamLevel, ICourse } from "@/content/course-types";
 import type { AreaSlug } from "@/content/types";
-import { A_SUBJECT_ID } from "@/content/voditelj-brodice/subjects";
-import { subjectOfArea } from "@/lib/content/course-selectors";
-import { examPool, type IExamPoolOptions } from "@/lib/content/exam-questions";
 
-interface ICourseQuestionGroup<Id extends string = string> {
+interface ICourseQuestionGroup<Id extends string> {
 	id: Id;
 	questionIds: string[];
-}
-
-// Readiness follows the exam: one pool for A, the five subjects for B, both without the intro lesson questions and the exempt ones.
-export function subjectGroups(
-	course: ICourse,
-	level: ExamLevel,
-	options: IExamPoolOptions = {},
-): ICourseQuestionGroup[] {
-	const pool = examPool(course, level, options);
-
-	if (level === "A") {
-		return [{ id: A_SUBJECT_ID, questionIds: pool.map((q) => q.id) }];
-	}
-
-	const subjects = [...new Set(course.areas.map((area) => area.subject))];
-
-	return subjects.map((subject) => ({
-		id: subject,
-		questionIds: pool
-			.filter((question) => subjectOfArea(course, question.area) === subject)
-			.map((question) => question.id),
-	}));
 }
 
 export function areaGroups(

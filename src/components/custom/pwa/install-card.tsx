@@ -3,6 +3,7 @@ import { useTranslations } from "use-intl";
 import InstallInstructionsSheet from "@/components/custom/pwa/install-instructions-sheet";
 import { useInstallAction } from "@/components/custom/pwa/use-install-action";
 import { Button } from "@/components/ui/button";
+import { APP_ICONS, SITE_NAME } from "@/lib/product/identity";
 import { cn } from "@/lib/utils";
 
 interface IInstallCardProps {
@@ -59,8 +60,8 @@ export default function InstallCard({ permanent = false }: IInstallCardProps) {
 			>
 				<div className="flex items-center gap-3">
 					<img
-						src="/brand/icons/icon-192.png"
-						alt="Kormilo"
+						src={APP_ICONS.regular192}
+						alt={SITE_NAME}
 						width={permanent ? 48 : 40}
 						height={permanent ? 48 : 40}
 						className={cn(

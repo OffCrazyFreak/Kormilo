@@ -2,13 +2,15 @@ import { CircleCheck, CircleX, TimerOff } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useFormatter, useTranslations } from "use-intl";
 import CelebrationBurst from "@/components/custom/celebration/celebration-burst";
+import { examResultReason } from "@/content/active-assessment";
 import { durationMinutes } from "@/features/exam/utils/exam-dates";
 import useCourse from "@/lib/content/course-context";
 import { formatDay } from "@/lib/dates/format-day";
 import { timerMinutes } from "@/lib/exam/exam-timer";
 import passedJustNow from "@/lib/exam/just-finished";
 import useAppLocale from "@/lib/i18n/use-app-locale";
-import { endedByClock } from "@/lib/progress/exam-session-selectors";
+import { CELEBRATED_EXAM_SESSION_KEY } from "@/lib/product/storage";
+import { endedByClock } from "@/lib/progress/exam/exam-session-selectors";
 import type { IExamSession } from "@/lib/progress/progress-schema";
 import { cn } from "@/lib/utils";
 
@@ -17,14 +19,14 @@ interface IVerdictCardProps {
 	total: number;
 }
 
-const CELEBRATED_KEY = "kormilo:celebrated-exam";
-
 // Going to the review and back remounts the card, so the tab remembers which exam already had its moment.
 function alreadyCelebrated(sessionId: string): boolean {
 	try {
-		if (window.sessionStorage.getItem(CELEBRATED_KEY) === sessionId)
+		if (
+			window.sessionStorage.getItem(CELEBRATED_EXAM_SESSION_KEY) === sessionId
+		)
 			return true;
-		window.sessionStorage.setItem(CELEBRATED_KEY, sessionId);
+		window.sessionStorage.setItem(CELEBRATED_EXAM_SESSION_KEY, sessionId);
 	} catch {
 		// Without storage a quick revisit may celebrate twice, which is harmless.
 	}
@@ -40,6 +42,7 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 	const format = useFormatter();
 	const locale = useAppLocale();
 	const passed = session.passed === true;
+	const reason = examResultReason(course, session.level, passed);
 	const finishedAt = session.finishedAt ?? session.startedAt;
 	const Icon = passed ? CircleCheck : CircleX;
 	const [justPassed, setJustPassed] = useState(false);
@@ -108,15 +111,9 @@ export default function VerdictCard({ session, total }: IVerdictCardProps) {
 			</div>
 
 			<p className="mt-4 text-[0.98rem] leading-relaxed">
-				{passed
-					? session.level === "B"
-						? t("passedB")
-						: t("passedA")
-					: session.level === "B"
-						? t("failedB")
-						: t("failedA", {
-								percent: course.examFormats.A.passPercent,
-							})}
+				{reason.key === "failedA"
+					? t(reason.key, { percent: reason.percent })
+					: t(reason.key)}
 			</p>
 
 			{endedByClock(session) && (

@@ -33,10 +33,16 @@ cd android
 ln -s /path/to/backup/upload-keystore.jks upload-keystore.jks   # the key is never committed
 export BUBBLEWRAP_KEYSTORE_PASSWORD=...  BUBBLEWRAP_KEY_PASSWORD=...
 npx @bubblewrap/cli@1.28.1 update --skipVersionUpgrade   # after editing twa-manifest.json
+git diff -- build.gradle gradle/wrapper/gradle-wrapper.properties
+# Restore only the generator’s version downgrades after checking the diff.
+git restore --source=HEAD --patch -- build.gradle gradle/wrapper/gradle-wrapper.properties
+bash gradlew :app:assembleDebug
 npx @bubblewrap/cli@1.28.1 build --skipPwaValidation      # writes app-release-bundle.aab and app-release-signed.apk
 ```
 
 `update` downloads the icons from the URLs in `twa-manifest.json`, so deploy a changed icon to kormilo.eu first. It rewrites the Gradle project from `twa-manifest.json`, so change `twa-manifest.json` and never the generated files by hand. For a Play release raise `appVersionCode` (and `appVersionName`) first, or `bubblewrap update` without `--skipVersionUpgrade` does it. Upload `app-release-bundle.aab`; the `.apk` is for the emulator. Build output and the key are ignored by `android/.gitignore`.
+
+Start from a clean checkout. Bubblewrap 1.28.1 can restore Gradle 8.11.1 and Android Gradle plugin 8.9.1. Keep the reviewed versions when regenerating. [Android Gradle plugin 8.13.2](https://developer.android.com/build/releases/agp-8-13-0-release-notes) supports the project’s API level 36 and requires Gradle 8.13 or newer. The debug build passed with Gradle 8.14.9 on 2026-12-21. The website checks do not build this Android package.
 
 Bubblewrap writes the launcher shortcut labels only in Croatian. The other languages live in `app/src/main/res/values-<lang>/shortcuts.xml`. `update` deletes these files, so restore them after it with `git checkout -- app/src/main/res/values-*`, and keep them in step with the shortcuts in the web manifests.
 

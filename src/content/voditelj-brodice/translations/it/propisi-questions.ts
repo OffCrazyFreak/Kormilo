@@ -697,9 +697,9 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "200 m", correct: false },
 		],
 		explanation:
-			"Le unità più corte di 15 m non devono navigare più vicino di 50 m dalla costa, quelle da 15 m a 30 m più vicino di 150 m, quelle più lunghe di 30 m più vicino di 300 m. Puoi avvicinarti di più solo per entrare in porto o ormeggiare, con velocità ridotta.",
+			"In navigazione normale tieniti ad almeno 50 m dalla costa con un'unità sotto i 15 m, a 150 m con una da 15 a meno di 30 m e a 300 m con una da 30 m in su. Puoi avvicinarti di più alla costa per entrare o uscire dal porto, ancorare o accostare a riva, oppure se lo richiede la conformazione della via navigabile. Rallenta quanto basta per poter virare e fermarti facilmente e in fretta.",
 		ruleRef:
-			"Pravilnik o sigurnosti pomorske plovidbe (regolamento sulla sicurezza della navigazione marittima), art. 49 comma 1 (NN 52/25)",
+			"Pravilnik o sigurnosti pomorske plovidbe (regolamento sulla sicurezza della navigazione marittima), art. 49, commi 1 e 2 (NN 52/25)",
 		difficulty: 1,
 		source: "original",
 	},
@@ -996,7 +996,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"A che distanza dalla costa di una zona di balneazione naturale può nuotare chi fa il bagno?",
+			"Qual è il limite generale per il nuoto in una zona di balneazione naturale, misurato dalla costa?",
 		options: [
 			{ id: "a", text: "Al massimo 50 m", correct: false },
 			{ id: "b", text: "Al massimo 100 m", correct: true },
@@ -1004,7 +1004,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Al massimo 300 m", correct: false },
 		],
 		explanation:
-			"A chi fa il bagno è vietato nuotare a più di 100 m dalla costa di una zona di balneazione naturale (NN 72/21, art. 53 comma 2). L'eccezione è nuotare accanto alla propria unità ancorata in sicurezza, con l'elica ferma.",
+			"Nelle zone di balneazione attrezzate nuota all'interno del recinto di boe e cima. Nelle zone di balneazione naturali il limite generale è di 100 m dalla costa. Puoi nuotare più lontano se la conformazione della zona impedisce la navigazione, per esempio per la presenza di bassifondi o scogliere. La Capitaneria di porto può autorizzare anche un'attività sportiva organizzata oltre il limite. Se entri in acqua da un'unità, puoi fare il bagno nelle sue immediate vicinanze quando è ancorata in sicurezza, l'elica è ferma e il bagno non mette a rischio la navigazione né chi nuota (NN 72/21, art. 53).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama (regolamento sulle condizioni e sul modo di mantenere l'ordine nei porti), art. 53 (NN 72/21)",
 		difficulty: 1,
@@ -1056,7 +1056,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "Falso", correct: true },
 		],
 		explanation:
-			"Il divieto vale per tutti, per quanto bene si nuoti: fuori dallo specchio d'acqua recintato di una zona di balneazione attrezzata non si può nuotare (NN 72/21, art. 53 comma 1). L'eccezione è nuotare accanto alla propria unità ancorata in sicurezza, con l'elica ferma.",
+			"Il divieto vale per tutti, per quanto bene si nuoti: fuori dallo specchio d'acqua recintato di una zona di balneazione attrezzata non si può nuotare (NN 72/21, art. 53 comma 1).",
 		ruleRef:
 			"Pravilnik o uvjetima i načinu održavanja reda u lukama (regolamento sulle condizioni e sul modo di mantenere l'ordine nei porti), art. 53 (NN 72/21)",
 		difficulty: 1,

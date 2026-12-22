@@ -3,17 +3,14 @@ import { ChevronLeft, ChevronRight, Layers } from "lucide-react";
 import { useTranslations } from "use-intl";
 import SwitchRow from "@/components/custom/form/switch-row";
 import PageShell from "@/components/custom/layout/page-shell";
-import { EXAM_SUBJECT_IDS } from "@/content/voditelj-brodice/subjects";
+import { ORAL_DECK_IDS } from "@/content/active-course";
 import { deckTitle } from "@/features/practice/utils/deck-title";
 import useCourse from "@/lib/content/course-context";
 import { toStudyDay } from "@/lib/dates/study-day";
 import {
-	ALL_DECKS,
-	type DeckId,
 	deckCards,
 	deckStats,
 	type IDeckStats,
-	RECURRING_DECK,
 } from "@/lib/practice/flashcard-deck";
 import useProgress from "@/lib/progress/use-progress";
 
@@ -58,15 +55,13 @@ export default function OralDecks() {
 	const { izvorna } = useSearch({ from: "/_app/vjezba/usmeno/" });
 	const navigate = useNavigate({ from: "/vjezba/usmeno/" });
 
-	const decks = ([ALL_DECKS, RECURRING_DECK, ...EXAM_SUBJECT_IDS] as DeckId[])
-		.map((deck) => {
-			const cards = deckCards(course, level, deck, {
-				asAskedOnly: izvorna,
-			});
+	const decks = ORAL_DECK_IDS.map((deck) => {
+		const cards = deckCards(course, level, deck, {
+			asAskedOnly: izvorna,
+		});
 
-			return { deck, stats: deckStats(cards, progress.cardBoxes, today) };
-		})
-		.filter(({ stats }) => stats.total > 0);
+		return { deck, stats: deckStats(cards, progress.cardBoxes, today) };
+	}).filter(({ stats }) => stats.total > 0);
 
 	return (
 		<PageShell width="reading">

@@ -23,9 +23,7 @@
 		"triggerLabel": "Račun: {name}"
 	},
 	"notFound": {
-		"title": "Te strani ni",
-		"description": "Morda je bila lekcija premaknjena ali pa je naslov napačno vpisan. Vse lekcije so na enem mestu.",
-		"lessonsLink": "Pojdi na lekcije"
+		"title": "Te strani ni"
 	},
 	"categoryName": "Kategorija {level}",
 	"levelForm": {

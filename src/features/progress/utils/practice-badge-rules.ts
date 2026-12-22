@@ -1,12 +1,11 @@
-import type { ReadinessSubjectId } from "@/content/voditelj-brodice/subjects";
+import { examPool, subjectGroups } from "@/content/active-assessment";
+import type { ReadinessSubjectId } from "@/content/active-course";
 import {
 	badgeProgress,
 	type IBadgeContext,
 	type IBadgeProgress,
 } from "@/features/progress/utils/badge-types";
 import { subjectStanding } from "@/features/progress/utils/subject-standing";
-import { examPool } from "@/lib/content/exam-questions";
-import { subjectGroups } from "@/lib/content/question-groups";
 import { groupBy } from "@/lib/group-by";
 import { ALL_DECKS, deckCards } from "@/lib/practice/flashcard-deck";
 import { isFirstAidExempt } from "@/lib/progress/progress-actions";

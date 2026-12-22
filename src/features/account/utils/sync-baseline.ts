@@ -3,8 +3,7 @@ import {
 	EMPTY_SYNC_PROFILE,
 	syncProfileSchema,
 } from "@/features/account/utils/sync-schema";
-
-const SYNC_BASELINE_STORAGE_KEY = "kormilo:sync-baseline:v1";
+import { SYNC_BASELINE_STORAGE_KEY } from "@/lib/product/storage";
 
 // What the account held after the last sync from this browser; a difference from it is a change made here.
 const baselineSchema = z.object({

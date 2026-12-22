@@ -59,7 +59,7 @@ The app calls across origins, from `capacitor://localhost` to kormilo.eu. `src/l
 
 ## Building
 
-The Capacitor command line needs Node 24 (`npx node@24` works where the default is older).
+The Capacitor command line needs Node 24 or newer. Both iPhone workflows use Node 26. The website still uses the version in `.nvmrc`.
 
 ```sh
 pnpm build:ios            # KORMILO_TARGET=ios vite build && cap sync ios
@@ -72,7 +72,7 @@ The icon (`AppIcon-512@2x.png`, 1024 pixels, opaque) and the launch image (`spla
 
 ## TestFlight and the App Store
 
-`.github/workflows/ios-release.yml` (started by hand, runs only after an owner approves the `app-store` GitHub environment) builds the app, archives it with automatic signing, sets the build number to the run number and uploads it to App Store Connect, where it appears in TestFlight. It stops with a notice while `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` or `APPLE_TEAM_ID` is missing from that environment's secrets. `ios/App/ExportOptions.plist` holds the export settings; the team id is added at run time.
+`.github/workflows/ios-release.yml` (started by hand, runs only after an owner approves the `app-store` GitHub environment) builds the app, archives it with automatic signing, sets the build number to the [run number and attempt](https://docs.github.com/en/actions/reference/workflows-and-actions/variables) separated by a period and uploads it to App Store Connect, where it appears in TestFlight. For example, the first two attempts of run 17 use `17.1` and `17.2`. After a newer run has uploaded, start a new dispatch instead of retrying an older run. It stops with a notice while `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` or `APPLE_TEAM_ID` is missing from that environment's secrets. `ios/App/ExportOptions.plist` holds the export settings; the team id is added at run time.
 
 `ios/App/App/PrivacyInfo.xcprivacy` is the app's privacy manifest: no tracking, the reason `CA92.1` for UserDefaults (`@capacitor/preferences` keeps the session token and the push address there; Capacitor declares its own), and the data the app collects, matching the Play Data safety answers. The App Store privacy labels in App Store Connect must say the same:
 

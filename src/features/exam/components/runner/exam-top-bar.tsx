@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { Flag, X } from "lucide-react";
 import { useTranslations } from "use-intl";
-import TopBarIconButton from "@/components/custom/layout/top-bar-icon-button";
+import TopBarIconButton from "@/components/custom/layout/header/top-bar-icon-button";
 import ExamClock from "@/features/exam/components/runner/exam-clock";
-import type { IExamBlock } from "@/features/exam/utils/exam-blocks";
+import type { IExamBlock } from "@/lib/exam/exam-types";
 import { cn } from "@/lib/utils";
 
 interface IExamTopBarProps {

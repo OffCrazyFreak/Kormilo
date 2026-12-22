@@ -1,5 +1,5 @@
 import { linkOptions } from "@tanstack/react-router";
-import { isExamSubjectId } from "@/content/voditelj-brodice/subjects";
+import { isExamSubjectId } from "@/content/active-course";
 
 /** Ten mixed questions from one subject, or from all of them when the subject is unknown. */
 export function subjectPracticeLink(subjectId?: string) {

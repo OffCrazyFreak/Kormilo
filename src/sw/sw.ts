@@ -19,6 +19,11 @@ import {
 	localeOfPath,
 	withLocale,
 } from "../lib/i18n/locales";
+import {
+	LANGUAGE_CHUNKS_CACHE,
+	PAGES_CACHE,
+	STATIC_CACHE,
+} from "../lib/product/storage";
 import "./push";
 
 declare const self: ServiceWorkerGlobalScope & {
@@ -27,7 +32,6 @@ declare const self: ServiceWorkerGlobalScope & {
 
 const OFFLINE_PAGE_PATH = "/offline";
 const DAY_SECONDS = 24 * 60 * 60;
-const PAGES_CACHE = "pages";
 
 // The message, area and course chunks of each language: only Croatian is precached, the others are kept the first time a visitor loads them, so offline works for the languages that were opened.
 const LANGUAGE_CHUNK = new RegExp(
@@ -76,7 +80,7 @@ registerRoute(
 registerRoute(
 	({ url, sameOrigin }) => sameOrigin && LANGUAGE_CHUNK.test(url.pathname),
 	new CacheFirst({
-		cacheName: "language-chunks",
+		cacheName: LANGUAGE_CHUNKS_CACHE,
 		plugins: [
 			new CacheableResponsePlugin({ statuses: [200] }),
 			// Room for the chunks of every language across two deploys, so renamed files do not evict a language the visitor opened.
@@ -93,7 +97,7 @@ registerRoute(
 		sameOrigin &&
 		(request.destination === "image" || request.destination === "font"),
 	new StaleWhileRevalidate({
-		cacheName: "static",
+		cacheName: STATIC_CACHE,
 		plugins: [
 			new CacheableResponsePlugin({ statuses: [200] }),
 			new ExpirationPlugin({

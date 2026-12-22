@@ -1,4 +1,4 @@
-import { activeExamSession } from "@/lib/progress/exam-session-selectors";
+import { activeExamSession } from "@/lib/progress/exam/exam-session-selectors";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 
 /** True once the learner has done something: an answer, a finished lesson, a running mock exam or a passed mark. Choosing a category or a date does not count. */

@@ -24,6 +24,8 @@ import loadMessages from "@/lib/i18n/load-messages";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/locales";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
 import useAppShellLanguage from "@/lib/native/use-app-shell-language";
+import { APP_ICONS, SITE_NAME } from "@/lib/product/identity";
+import { THEME_STORAGE_KEY } from "@/lib/product/storage";
 import { iosStartupImages } from "@/lib/pwa/ios-startup-images";
 import manifestHref from "@/lib/pwa/manifest-href";
 import fallbackMessages from "@/messages/fallback.json";
@@ -38,7 +40,7 @@ interface IRootDocumentProps {
 	children: ReactNode;
 }
 
-const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem('theme');var mode=(stored==='light'||stored==='dark'||stored==='auto')?stored:'auto';var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=mode==='auto'?(prefersDark?'dark':'light'):mode;var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(resolved);if(mode==='auto'){root.removeAttribute('data-theme')}else{root.setAttribute('data-theme',mode)}root.style.colorScheme=resolved;}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var stored=window.localStorage.getItem('${THEME_STORAGE_KEY}');var mode=(stored==='light'||stored==='dark'||stored==='auto')?stored:'auto';var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var resolved=mode==='auto'?(prefersDark?'dark':'light'):mode;var root=document.documentElement;root.classList.remove('light','dark');root.classList.add(resolved);if(mode==='auto'){root.removeAttribute('data-theme')}else{root.setAttribute('data-theme',mode)}root.style.colorScheme=resolved;}catch(e){}})();`;
 
 // Chrome fires beforeinstallprompt before hydration and never again, so the event is kept on window for the install store to adopt.
 const INSTALL_CAPTURE_SCRIPT = `window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__installPrompt=e;});`;
@@ -69,13 +71,13 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 				media: "(prefers-color-scheme: dark)",
 			},
 			{ name: "apple-mobile-web-app-capable", content: "yes" },
-			{ name: "apple-mobile-web-app-title", content: "Kormilo" },
+			{ name: "apple-mobile-web-app-title", content: SITE_NAME },
 			{
 				name: "apple-mobile-web-app-status-bar-style",
 				content: "default",
 			},
 			{
-				title: "Kormilo",
+				title: SITE_NAME,
 			},
 		],
 		links: [
@@ -83,11 +85,11 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
 				rel: "stylesheet",
 				href: appCss,
 			},
-			{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-			{ rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+			{ rel: "icon", href: APP_ICONS.faviconSvg, type: "image/svg+xml" },
+			{ rel: "icon", href: APP_ICONS.faviconIco, sizes: "48x48" },
 			{
 				rel: "apple-touch-icon",
-				href: "/brand/icons/apple-touch-icon-180.png",
+				href: APP_ICONS.appleTouch,
 				sizes: "180x180",
 			},
 			{
