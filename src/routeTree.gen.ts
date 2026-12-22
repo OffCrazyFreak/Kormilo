@@ -33,6 +33,7 @@ import { Route as AppVjezbaSerijaRouteImport } from './routes/_app/vjezba/serija
 import { Route as SitePitanjaIndexRouteImport } from './routes/_site/pitanja/index'
 import { Route as SitePitanjaAreaRouteImport } from './routes/_site/pitanja/$area'
 import { Route as SitePitanjaVizualizacijeRouteImport } from './routes/_site/pitanja/vizualizacije'
+import { Route as ApiAppleRevocationsRunRouteImport } from './routes/api/apple-revocations/run'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiRemindersRunRouteImport } from './routes/api/reminders/run'
 import { Route as AppIspitRezultatSessionIdRouteImport } from './routes/_app/ispit/rezultat/$sessionId'
@@ -160,6 +161,11 @@ const SitePitanjaVizualizacijeRoute =
     path: '/pitanja/vizualizacije',
     getParentRoute: () => SiteRoute,
   } as any)
+const ApiAppleRevocationsRunRoute = ApiAppleRevocationsRunRouteImport.update({
+  id: '/api/apple-revocations/run',
+  path: '/api/apple-revocations/run',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -216,6 +222,7 @@ export interface FileRoutesByFullPath {
   '/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/pitanja/$area': typeof SitePitanjaAreaRoute
   '/pitanja/vizualizacije': typeof SitePitanjaVizualizacijeRoute
+  '/api/apple-revocations/run': typeof ApiAppleRevocationsRunRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/reminders/run': typeof ApiRemindersRunRoute
   '/ispit/': typeof AppIspitIndexRoute
@@ -247,6 +254,7 @@ export interface FileRoutesByTo {
   '/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/pitanja/$area': typeof SitePitanjaAreaRoute
   '/pitanja/vizualizacije': typeof SitePitanjaVizualizacijeRoute
+  '/api/apple-revocations/run': typeof ApiAppleRevocationsRunRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/reminders/run': typeof ApiRemindersRunRoute
   '/ispit': typeof AppIspitIndexRoute
@@ -281,6 +289,7 @@ export interface FileRoutesById {
   '/_app/vjezba/serija': typeof AppVjezbaSerijaRoute
   '/_site/pitanja/$area': typeof SitePitanjaAreaRoute
   '/_site/pitanja/vizualizacije': typeof SitePitanjaVizualizacijeRoute
+  '/api/apple-revocations/run': typeof ApiAppleRevocationsRunRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/reminders/run': typeof ApiRemindersRunRoute
   '/_app/ispit/': typeof AppIspitIndexRoute
@@ -314,6 +323,7 @@ export interface FileRouteTypes {
     | '/vjezba/serija'
     | '/pitanja/$area'
     | '/pitanja/vizualizacije'
+    | '/api/apple-revocations/run'
     | '/api/auth/$'
     | '/api/reminders/run'
     | '/ispit/'
@@ -345,6 +355,7 @@ export interface FileRouteTypes {
     | '/vjezba/serija'
     | '/pitanja/$area'
     | '/pitanja/vizualizacije'
+    | '/api/apple-revocations/run'
     | '/api/auth/$'
     | '/api/reminders/run'
     | '/ispit'
@@ -378,6 +389,7 @@ export interface FileRouteTypes {
     | '/_app/vjezba/serija'
     | '/_site/pitanja/$area'
     | '/_site/pitanja/vizualizacije'
+    | '/api/apple-revocations/run'
     | '/api/auth/$'
     | '/api/reminders/run'
     | '/_app/ispit/'
@@ -397,6 +409,7 @@ export interface RootRouteChildren {
   OfflineRoute: typeof OfflineRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiSignOutRoute: typeof ApiSignOutRoute
+  ApiAppleRevocationsRunRoute: typeof ApiAppleRevocationsRunRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiRemindersRunRoute: typeof ApiRemindersRunRoute
 }
@@ -571,6 +584,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitePitanjaVizualizacijeRouteImport
       parentRoute: typeof SiteRoute
     }
+    '/api/apple-revocations/run': {
+      id: '/api/apple-revocations/run'
+      path: '/api/apple-revocations/run'
+      fullPath: '/api/apple-revocations/run'
+      preLoaderRoute: typeof ApiAppleRevocationsRunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -693,6 +713,7 @@ const rootRouteChildren: RootRouteChildren = {
   OfflineRoute: OfflineRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiSignOutRoute: ApiSignOutRoute,
+  ApiAppleRevocationsRunRoute: ApiAppleRevocationsRunRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiRemindersRunRoute: ApiRemindersRunRoute,
 }
