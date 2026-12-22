@@ -56,11 +56,10 @@ export async function askApple(
 
 /**
  * Whether the token needs no more attempts. A web and an app sign-in can overwrite each other's token, so the row does not say which client issued it and every client is asked;
- * the token is done once none of the answers is worth repeating and at least one client did not call itself unknown. Two invalid_client answers mean our own key is broken.
+ * the token is done once a client revoked it or every client rejected it. An invalid_client next to a rejection may be the token's real client with a broken key, so the row stays until it expires.
  */
 export function isFinished(answers: AppleAnswer[]): boolean {
-	return (
-		answers.every((answer) => answer !== "retry") &&
-		answers.some((answer) => answer !== "invalid_client")
-	);
+	if (answers.includes("retry")) return false;
+
+	return answers.includes("revoked") || !answers.includes("invalid_client");
 }

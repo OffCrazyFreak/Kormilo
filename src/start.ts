@@ -102,8 +102,12 @@ function isIosAppRequest(request: Request): boolean {
 }
 
 // Start adds this check by itself only while src/start.ts defines no middleware, so it is listed here to keep it.
-// Every unsafe request is checked, not only server functions, because a cross-site form post to /api/sign-out would otherwise clear the session cookies even though SameSite withholds the session cookie itself. The router decodes the path (/api/sign%2Dout), so a list of paths to check can be dodged; a list of paths to skip cannot, because those routes guard themselves: better-auth checks the origin of /api/auth, and the reminder run needs a bearer token.
-const SELF_GUARDED_PATHS = ["/api/auth/", "/api/reminders/run"];
+// Every unsafe request is checked, not only server functions, because a cross-site form post to /api/sign-out would otherwise clear the session cookies even though SameSite withholds the session cookie itself. The router decodes the path (/api/sign%2Dout), so a list of paths to check can be dodged; a list of paths to skip cannot, because those routes guard themselves: better-auth checks the origin of /api/auth, and the two scheduled runs need a bearer token.
+const SELF_GUARDED_PATHS = [
+	"/api/auth/",
+	"/api/reminders/run",
+	"/api/apple-revocations/run",
+];
 const SAFE_METHODS = ["GET", "HEAD", "OPTIONS"];
 
 const csrfMiddleware = createCsrfMiddleware({
