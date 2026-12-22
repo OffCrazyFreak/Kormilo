@@ -8,7 +8,7 @@ import { requireUser } from "@/features/account/server/require-user";
 import {
 	readAppleTokens,
 	revokeAppleTokens,
-} from "@/features/account/server/revoke-apple.server";
+} from "@/features/account/server/apple-revoke/revoke-apple.server";
 import { trackServerEvent } from "@/lib/analytics/server-events.server";
 import { getAuth } from "@/lib/auth/auth";
 
