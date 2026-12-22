@@ -13,7 +13,7 @@ export const appleRevocation = sqliteTable(
 			enum: ["refresh_token", "access_token"],
 		}).notNull(),
 
-		// How many scheduled runs already asked Apple without finishing; fewer attempts go first.
+		// How many times Apple was already asked without finishing, the try at the deletion included; fewer attempts go first.
 		attempts: integer("attempts").notNull().default(0),
 
 		createdAt: integer("created_at", { mode: "timestamp" })

@@ -1,4 +1,4 @@
-import { eq, inArray, sql } from "drizzle-orm";
+import { eq, inArray, lte, sql } from "drizzle-orm";
 import { appleRevocation } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import {
@@ -63,7 +63,20 @@ export async function settleRevocations(
 	return result;
 }
 
-/** Removes rows that cannot be read or finished any more. */
+/** Removes rows past their time, whether or not Apple ever answered; returns how many. */
+export async function dropExpiredRevocations(
+	db: AppDatabase,
+	now: Date,
+): Promise<number> {
+	const rows = await db
+		.delete(appleRevocation)
+		.where(lte(appleRevocation.expiresAt, now))
+		.returning({ id: appleRevocation.id });
+
+	return rows.length;
+}
+
+/** Removes rows that cannot be read any more. */
 export async function dropRevocations(
 	db: AppDatabase,
 	ids: string[],

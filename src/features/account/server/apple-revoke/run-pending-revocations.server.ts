@@ -1,9 +1,10 @@
-import { asc, lte } from "drizzle-orm";
+import { asc } from "drizzle-orm";
 import { appleRevocation } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import { getAppleRevokeKey } from "@/features/account/server/apple-revoke/apple-revoke-key.server";
 import type { IRevocation } from "@/features/account/server/apple-revoke/pending-revocations.server";
 import {
+	dropExpiredRevocations,
 	dropRevocations,
 	settleRevocations,
 } from "@/features/account/server/apple-revoke/settle-revocations.server";
@@ -59,12 +60,7 @@ export async function runPendingRevocations(
 		kept: 0,
 	};
 
-	const expired = await db
-		.delete(appleRevocation)
-		.where(lte(appleRevocation.expiresAt, now))
-		.returning({ id: appleRevocation.id });
-
-	result.expired = expired.length;
+	result.expired = await dropExpiredRevocations(db, now);
 
 	const key = getAppleRevokeKey();
 

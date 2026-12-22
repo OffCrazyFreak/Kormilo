@@ -6,19 +6,19 @@ const REVOKE_URL = "https://appleid.apple.com/auth/revoke";
 
 const REQUEST_TIMEOUT_MS = 5000;
 
-// "revoked" is a 200, which Apple also sends for a token that was already invalid. "rejected" is a 400 that no retry changes (invalid_grant: invalid, expired or consumed; invalid_request: consent already withdrawn). "invalid_client" means this client ID or its secret does not fit. "retry" is a network error, a timeout, 429 or 5xx.
+// "revoked" is a 200, which Apple also sends for a token that was already invalid. "rejected" is any other 4xx, which no retry changes (invalid_grant: invalid, expired or consumed; invalid_request: consent already withdrawn). "invalid_client" means this client ID or its secret does not fit. "retry" is a network error, a timeout, 408, 429, 5xx or an answer that cannot be read.
 export type AppleAnswer = "revoked" | "rejected" | "invalid_client" | "retry";
 
-async function errorCodeOf(response: Response): Promise<string | null> {
-	try {
-		const body: unknown = await response.json();
+// Timeout and rate limit; everything from 500 up is Apple's own trouble.
+const RETRY_STATUSES = [408, 429];
 
-		return body && typeof body === "object" && "error" in body
-			? String(body.error)
-			: null;
-	} catch {
-		return null;
-	}
+// Throws when the body cannot be read, so an answer nobody understood is asked again.
+async function errorCodeOf(response: Response): Promise<string | null> {
+	const body: unknown = await response.json();
+
+	return body && typeof body === "object" && "error" in body
+		? String(body.error)
+		: null;
 }
 
 /** Asks Apple to revoke one token as one client. Never throws and never logs the token. */
@@ -41,11 +41,11 @@ export async function askApple(
 		});
 
 		if (response.ok) return "revoked";
-		if (response.status === 429 || response.status >= 500) return "retry";
+		if (RETRY_STATUSES.includes(response.status) || response.status >= 500)
+			return "retry";
+		if (response.status === 401) return "invalid_client";
 
-		const code = await errorCodeOf(response);
-
-		return code === "invalid_client" || response.status === 401
+		return (await errorCodeOf(response)) === "invalid_client"
 			? "invalid_client"
 			: "rejected";
 	} catch {

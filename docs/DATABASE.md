@@ -24,7 +24,7 @@ How the browser fills these tables, and the row caps and filters the server appl
 
 `pnpm db:push` applies the schema straight to the database without a migration. Use it only for a quick experiment on `local.db`, and delete `local.db` afterwards, because a database made by push and then migrated fails on tables that already exist.
 
-Turso gets the same migrations with a deliberate `DB_MODE=turso pnpm db:migrate`.
+Turso gets the same migrations with a deliberate `DB_MODE=turso pnpm db:migrate`. Run it before the deploy that needs it: without `apple_revocation`, deleting an account that uses Sign in with Apple fails.
 
 There are five migrations: `0000_init.sql`, `0001_exam-licence-and-office.sql`, which added `has_driving_licence` and `exam_office` to `user_profile`, `0002_study-reminders.sql`, which added `study_reminder` and `push_subscription` (see [REMINDERS.md](./REMINDERS.md)), and `0003_browser-delivery.sql`, which adds an optional local delivery date to each browser for retries, and `0004_apple-revocation.sql`, which adds `apple_revocation` (encrypted Apple tokens of deleted accounts whose revoke failed: id, token, token type hint, attempts, `created_at`, `expires_at` after 7 days, and no user id, email or name; see "Revoke retry" in [ACCOUNTS.md](./ACCOUNTS.md)).
 

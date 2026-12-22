@@ -3,8 +3,8 @@ import type { IAppleToken } from "@/features/account/server/apple-revoke/read-ap
 import { encryptToken } from "@/features/account/server/apple-revoke/token-cipher.server";
 import randomId from "@/lib/random-id";
 
-// Apple tokens stay valid until revoked; a week is long enough for an outage to end and short enough to keep little.
-const REVOCATION_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
+// The privacy page promises at most 7 days; half a day less leaves room for the hourly cleanup to run late or fail a few times.
+const REVOCATION_LIFETIME_MS = 6.5 * 24 * 60 * 60 * 1000;
 
 export interface IRevocation extends IAppleToken {
 	id: string;
