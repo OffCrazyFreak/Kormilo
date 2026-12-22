@@ -47,11 +47,12 @@ The token sits in iOS UserDefaults as plain text, which device backups include, 
 
 `capacitor.config.ts` turns off the plugin's Facebook and Twitter providers, so the Facebook SDK never ships (App Review flags it as tracking). Sign in with Apple joins once #276 is merged.
 
-### Owner steps for Google in the app
+### The app's Google client
 
-1. In the Google Cloud project of the website's client, create an OAuth client of type iOS with bundle ID `eu.kormilo.app` (free, needs no Apple account).
-2. Set its client ID as `GOOGLE_IOS_CLIENT_ID` in Netlify (production).
-3. Add the reversed client ID (`com.googleusercontent.apps.<number>-<id>`) as a URL scheme under `CFBundleURLTypes` in `ios/App/App/Info.plist`; Google's SDK needs it to return to the app. Client IDs are public, so this goes in the repo.
+The iOS client (bundle ID `eu.kormilo.app`) was created on 2026-12-22 in the Google Cloud project of the website's client. Its ID lives in two places that must name the same client:
+
+- `GOOGLE_IOS_CLIENT_ID` in Netlify (production), which the server hands to the app and accepts as a second audience. A changed value reaches the server with the next deploy.
+- The reversed ID as a URL scheme under `CFBundleURLTypes` in `ios/App/App/Info.plist`, which Google's SDK needs to return to the app. Client IDs are public, so this one is in the repo, and changing it needs a new App Store build.
 
 ## What the server allows the app
 
