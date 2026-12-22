@@ -52,7 +52,7 @@
 					},
 					"apple": "Ako se prijaviš Appleom, spremamo ime (Apple ga šalje samo pri prvoj prijavi), e-mail adresu ili Appleovu adresu za prosljeđivanje ako odabereš Sakrij moj e-mail, Appleov ID tvog računa i ključeve za prijavu koje Apple izdaje. Slike profila tada nema.",
 					"sync": "Kad se prijaviš, napredak koji je već u pregledniku prenosimo na račun, a dok si u računu, svaka promjena se nekoliko sekundi kasnije sprema i na račun. Tako ga vidiš na svakom uređaju na kojem se prijaviš.",
-					"cookies": "Kolačić sesije nužan je da bi prijava radila. Vrijedi 7 dana i produljuje se dok aplikaciju koristiš. Uz njega stoji drugi kolačić s potpisanom kopijom podataka sesije (ime, e-pošta, adresa slike, IP adresa, vrsta preglednika i oznaka sesije) koja vrijedi najviše 5 minuta, da stranica ne mora svaki put pitati bazu. Lozinku ne spremamo jer je nema: prijava ide samo preko Googlea ili Applea.",
+					"cookies": "Kolačić sesije nužan je da bi prijava radila. Vrijedi 7 dana i produljuje se dok aplikaciju koristiš. Uz njega stoji drugi kolačić s potpisanom kopijom podataka sesije (ime, e-pošta, adresa slike, ako je Google pošalje, IP adresa, vrsta preglednika i oznaka sesije) koja vrijedi najviše 5 minuta, da stranica ne mora svaki put pitati bazu. Lozinku ne spremamo jer je nema: prijava ide samo preko Googlea ili Applea.",
 					"iosApp": "U Kormilo aplikaciji za iPhone nema kolačića sesije: aplikacija čuva token sesije u vlastitoj pohrani na telefonu dok se ne odjaviš. Ako ondje uključiš podsjetnik, umjesto adrese preglednika čuvamo Appleov push token tvog iPhonea, a Appleova usluga za push obavijesti prosljeđuje obavijest (brišemo ga kad se odjaviš u aplikaciji, isključiš podsjetnik ili izbrišeš račun).",
 					"basis": "Pravna osnova je usluga koju tražiš kad se prijaviš (članak 6. stavak 1. točka (b) Opće uredbe o zaštiti podataka, GDPR).",
 					"optional": "Prijava nije obvezna. Bez računa možeš koristiti sve lekcije, vježbe i probni ispit, samo bez spremanja na račun i prijenosa na druge uređaje."
@@ -130,7 +130,7 @@
 				"blocks": {
 					"list": {
 						"browser": "podaci u pregledniku: dok ih ne obrišeš ili ne očistiš podatke stranice u pregledniku",
-						"account": "podaci računa: dok imaš račun; nakon brisanja ostaju samo podaci o učenju (odgovori, lekcije, probni ispiti, oznake, značke i dani učenja) bez imena, e-maila i veze s Google ili Apple računom. Sigurnosne kopije baze čuvaju se do jedan dan.",
+						"account": "podaci računa: dok imaš račun; nakon brisanja ostaju samo podaci o učenju (odgovori, lekcije, probni ispiti, oznake, značke i dani učenja) bez imena, e-maila i veze s Google ili Apple računom. Ako Apple nije bio dostupan kad si obrisao račun, najviše 7 dana ostaje šifrirani ključ bez imena i e-maila, samo da se dovrši poništavanje. Sigurnosne kopije baze čuvaju se do jedan dan.",
 						"session": "kolačić sesije: 7 dana, produljuje se dok aplikaciju koristiš; potpisana kopija podataka sesije: 5 minuta",
 						"reminder": "podsjetnik za učenje: dok ne obrišeš račun; adrese za obavijesti: dok ne isključiš podsjetnik ili ne obrišeš račun",
 						"analytics": "podaci o posjetima: najviše godinu dana",
@@ -146,7 +146,7 @@
 					"intro": "Kad se prijaviš, račun brišeš na stranici <account>Postavke</account> gumbom \"Obriši račun\". Brisanje odmah:",
 					"list": {
 						"unlinksGoogle": "uklanja vezu s Googleom ili Appleom: ID tvog računa i ključeve za prijavu (access, refresh i ID token)",
-						"revokesApple": "javlja Appleu da poništi ključeve za prijavu, ako je račun otvoren Apple prijavom",
+						"revokesApple": "javlja Appleu da poništi ključeve za prijavu, ako je račun otvoren Apple prijavom; ako Apple nije dostupan, najviše 7 dana čuvamo šifrirani ključ bez imena i e-maila, samo da dovršimo poništavanje",
 						"removesSessions": "briše sve sesije, pa te odjavljuje na svim uređajima, i zahtjeve za potvrdu koji još čekaju",
 						"removesProfile": "briše kategoriju, datum ispita, ured, podatak o vozačkoj dozvoli i oznaku da je ispit položen",
 						"removesReminder": "briše podsjetnik za učenje i adrese za obavijesti",

@@ -52,7 +52,7 @@
 					},
 					"apple": "If you sign in with Apple, we save your name (Apple sends it only on the first sign-in), your email address, or Apple's relay address if you choose Hide My Email, your Apple account ID and the sign-in tokens Apple issues. There is no profile picture then.",
 					"sync": "When you sign in, the progress already in your browser is moved to your account, and while you are signed in every change is also saved to the account a few seconds later. That way you see it on every device where you sign in.",
-					"cookies": "The session cookie is needed for sign-in to work. It is valid for 7 days and is extended while you use the app. Next to it is a second cookie with a signed copy of the session data (name, email, picture address, IP address, browser type and session ID), valid for at most 5 minutes, so the site does not have to ask the database every time. We store no password because there is none: sign-in works only through Google or Apple.",
+					"cookies": "The session cookie is needed for sign-in to work. It is valid for 7 days and is extended while you use the app. Next to it is a second cookie with a signed copy of the session data (name, email, picture address, if Google sends one, IP address, browser type and session ID), valid for at most 5 minutes, so the site does not have to ask the database every time. We store no password because there is none: sign-in works only through Google or Apple.",
 					"iosApp": "In the Kormilo iPhone app there is no session cookie: the app keeps the session token in its own storage on the phone until you sign out. If you turn on the reminder there, we keep your iPhone's Apple push token instead of a browser address, and Apple's push service passes the notification on (we delete it when you sign out in the app, switch the reminder off or delete your account).",
 					"basis": "The legal basis is the service you ask for when you sign in (Article 6(1)(b) of the General Data Protection Regulation, GDPR).",
 					"optional": "Signing in is not required. Without an account you can use every lesson, practice set and the mock exam, only without saving to an account and carrying progress to other devices."
@@ -130,7 +130,7 @@
 				"blocks": {
 					"list": {
 						"browser": "data in your browser: until you delete it or clear this site's data in your browser",
-						"account": "account data: as long as you have the account; after deletion only learning data (answers, lessons, mock exams, flags, badges and study days) without a name, email or link to a Google or Apple account remains. Database backups are kept for up to one day.",
+						"account": "account data: as long as you have the account; after deletion only learning data (answers, lessons, mock exams, flags, badges and study days) without a name, email or link to a Google or Apple account remains. If Apple could not be reached when you deleted the account, an encrypted token without name or email stays for at most 7 days, only to finish the revoke. Database backups are kept for up to one day.",
 						"session": "session cookie: 7 days, extended while you use the app; the signed copy of the session data: 5 minutes",
 						"reminder": "study reminder settings: until you delete your account; notification addresses: until you switch the reminder off or delete your account",
 						"analytics": "visit data: at most one year",
@@ -146,7 +146,7 @@
 					"intro": "Once you have signed in, you delete your account on the <account>Settings</account> page with the \"Delete account\" button. Deleting immediately:",
 					"list": {
 						"unlinksGoogle": "removes the link to Google or Apple: your account ID and the sign-in tokens (access, refresh and ID token)",
-						"revokesApple": "tells Apple to revoke the sign-in tokens, if the account was opened with Apple sign-in",
+						"revokesApple": "tells Apple to revoke the sign-in tokens, if the account was opened with Apple sign-in; if Apple cannot be reached, we keep an encrypted token without name or email for at most 7 days, only to finish the revoke",
 						"removesSessions": "deletes all sessions, so it signs you out on all devices, and any pending verification requests",
 						"removesProfile": "deletes the category, exam date, office, driving licence information and the mark that you passed the exam",
 						"removesReminder": "deletes the study reminder and the notification addresses",

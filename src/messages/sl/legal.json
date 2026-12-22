@@ -52,7 +52,7 @@
 					},
 					"apple": "Če se prijaviš z Applom, shranimo ime (Apple ga pošlje samo ob prvi prijavi), naslov e-pošte ali Applov naslov za posredovanje, če izbereš Skrij moj e-poštni naslov, Applov ID tvojega računa in ključe za prijavo, ki jih izda Apple. Profilne slike takrat ni.",
 					"sync": "Ko se prijaviš, napredek, ki je že v brskalniku, prenesemo na račun, dokler pa si v računu, se vsaka sprememba nekaj sekund pozneje shrani tudi na račun. Tako ga vidiš na vsaki napravi, na kateri se prijaviš.",
-					"cookies": "Piškotek seje je nujen, da prijava deluje. Velja 7 dni in se podaljšuje, dokler aplikacijo uporabljaš. Ob njem je drugi piškotek s podpisano kopijo podatkov seje (ime, e-pošta, naslov slike, naslov IP, vrsta brskalnika in oznaka seje), ki velja največ 5 minut, da stran ne mora vsakič spraševati zbirke podatkov. Gesla ne shranjujemo, ker ga ni: prijava poteka samo prek Googla ali Appla.",
+					"cookies": "Piškotek seje je nujen, da prijava deluje. Velja 7 dni in se podaljšuje, dokler aplikacijo uporabljaš. Ob njem je drugi piškotek s podpisano kopijo podatkov seje (ime, e-pošta, naslov slike, če ga Google pošlje, naslov IP, vrsta brskalnika in oznaka seje), ki velja največ 5 minut, da stran ne mora vsakič spraševati zbirke podatkov. Gesla ne shranjujemo, ker ga ni: prijava poteka samo prek Googla ali Appla.",
 					"iosApp": "V aplikaciji Kormilo za iPhone ni piškotka seje: aplikacija hrani žeton seje v svojem pomnilniku na telefonu, dokler se ne odjaviš. Če tam vklopiš opomnik, namesto naslova brskalnika hranimo Applov žeton za potisna obvestila tvojega iPhona, obvestilo pa posreduje Applova storitev za potisna obvestila (izbrišemo ga, ko se v aplikaciji odjaviš, izklopiš opomnik ali izbrišeš račun).",
 					"basis": "Pravna podlaga je storitev, ki jo zahtevaš, ko se prijaviš (člen 6. odstavek 1. točka (b) Splošne uredbe o varstvu podatkov, GDPR).",
 					"optional": "Prijava ni obvezna. Brez računa lahko uporabljaš vse lekcije, vadbo in poskusni izpit, samo brez shranjevanja na račun in prenosa na druge naprave."
@@ -130,7 +130,7 @@
 				"blocks": {
 					"list": {
 						"browser": "podatki v brskalniku: dokler jih ne izbrišeš ali ne počistiš podatkov strani v brskalniku",
-						"account": "podatki računa: dokler imaš račun; po brisanju ostanejo samo podatki o učenju (odgovori, lekcije, poskusni izpiti, oznake, značke in dnevi učenja) brez imena, e-pošte in povezave z Googlovim ali Applovim računom. Varnostne kopije zbirke podatkov se hranijo do en dan.",
+						"account": "podatki računa: dokler imaš račun; po brisanju ostanejo samo podatki o učenju (odgovori, lekcije, poskusni izpiti, oznake, značke in dnevi učenja) brez imena, e-pošte in povezave z Googlovim ali Applovim računom. Če Appla ob brisanju računa ni bilo mogoče doseči, največ 7 dni ostane šifriran ključ brez imena in e-pošte, samo da se dokonča preklic. Varnostne kopije zbirke podatkov se hranijo do en dan.",
 						"session": "piškotek seje: 7 dni, podaljšuje se, dokler aplikacijo uporabljaš; podpisana kopija podatkov seje: 5 minut",
 						"reminder": "opomnik za učenje: dokler ne izbrišeš računa; naslovi za obvestila: dokler ne izklopiš opomnika ali ne izbrišeš računa",
 						"analytics": "podatki o obiskih: največ eno leto",
@@ -146,7 +146,7 @@
 					"intro": "Ko se prijaviš, račun izbrišeš na strani <account>Nastavitve</account> z gumbom \"Izbriši račun\". Brisanje takoj:",
 					"list": {
 						"unlinksGoogle": "odstrani povezavo z Googlom ali Applom: ID tvojega računa in ključe za prijavo (access, refresh in ID token)",
-						"revokesApple": "sporoči Applu, naj prekliče ključe za prijavo, če je bil račun odprt s prijavo z Applom",
+						"revokesApple": "sporoči Applu, naj prekliče ključe za prijavo, če je bil račun odprt s prijavo z Applom; če Appla ne moremo doseči, največ 7 dni hranimo šifriran ključ brez imena in e-pošte, samo da dokončamo preklic",
 						"removesSessions": "izbriše vse seje, zato te odjavi na vseh napravah, in zahteve za potrditev, ki še čakajo",
 						"removesProfile": "izbriše kategorijo, datum izpita, urad, podatek o vozniškem dovoljenju in oznako, da je izpit opravljen",
 						"removesReminder": "izbriše opomnik za učenje in naslove za obvestila",

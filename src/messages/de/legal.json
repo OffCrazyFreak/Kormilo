@@ -52,7 +52,7 @@
 					},
 					"apple": "Wenn du dich mit Apple anmeldest, speichern wir deinen Namen (Apple sendet ihn nur bei der ersten Anmeldung), deine E-Mail-Adresse oder Apples Weiterleitungsadresse, wenn du „E-Mail-Adresse verbergen“ wählst, die ID deines Apple-Kontos und die Anmeldetoken, die Apple ausstellt. Ein Profilbild gibt es dann nicht.",
 					"sync": "Wenn du dich anmeldest, übertragen wir den Fortschritt, der schon im Browser ist, in dein Konto, und solange du angemeldet bist, wird jede Änderung ein paar Sekunden später auch im Konto gespeichert. So siehst du ihn auf jedem Gerät, auf dem du dich anmeldest.",
-					"cookies": "Das Sitzungs-Cookie ist nötig, damit die Anmeldung funktioniert. Es gilt 7 Tage und verlängert sich, solange du die App nutzt. Daneben gibt es ein zweites Cookie mit einer signierten Kopie der Sitzungsdaten (Name, E-Mail-Adresse, Bildadresse, IP-Adresse, Browsertyp und Sitzungskennung), die höchstens 5 Minuten gilt, damit die Seite nicht jedes Mal die Datenbank fragen muss. Ein Passwort speichern wir nicht, weil es keines gibt: Die Anmeldung läuft nur über Google oder Apple.",
+					"cookies": "Das Sitzungs-Cookie ist nötig, damit die Anmeldung funktioniert. Es gilt 7 Tage und verlängert sich, solange du die App nutzt. Daneben gibt es ein zweites Cookie mit einer signierten Kopie der Sitzungsdaten (Name, E-Mail-Adresse, Bildadresse, falls Google eine sendet, IP-Adresse, Browsertyp und Sitzungskennung), die höchstens 5 Minuten gilt, damit die Seite nicht jedes Mal die Datenbank fragen muss. Ein Passwort speichern wir nicht, weil es keines gibt: Die Anmeldung läuft nur über Google oder Apple.",
 					"iosApp": "In der Kormilo-App für iPhone gibt es kein Sitzungscookie: Die App bewahrt das Sitzungstoken in ihrem eigenen Speicher auf dem Telefon auf, bis du dich abmeldest. Wenn du dort die Erinnerung einschaltest, speichern wir statt einer Browseradresse das Apple-Push-Token deines iPhones, und Apples Push-Dienst leitet die Benachrichtigung weiter (wir löschen es, wenn du dich in der App abmeldest, die Erinnerung ausschaltest oder dein Konto löschst).",
 					"basis": "Rechtsgrundlage ist die Leistung, die du bei der Anmeldung anfragst (Artikel 6 Absatz 1 Buchstabe b der Datenschutz-Grundverordnung, DSGVO).",
 					"optional": "Die Anmeldung ist nicht erforderlich. Ohne Konto kannst du alle Lektionen, Übungen und die Probeprüfung nutzen, nur ohne Speicherung im Konto und Übertragung auf andere Geräte."
@@ -130,7 +130,7 @@
 				"blocks": {
 					"list": {
 						"browser": "Daten in deinem Browser: bis du sie löschst oder die Daten dieser Website im Browser löschst",
-						"account": "Kontodaten: solange du das Konto hast; nach dem Löschen bleiben nur Lerndaten (Antworten, Lektionen, Probeprüfungen, Markierungen, Abzeichen und Lerntage) ohne Namen, E-Mail-Adresse und Verbindung zu einem Google- oder Apple-Konto. Sicherungen der Datenbank werden bis zu einem Tag aufbewahrt.",
+						"account": "Kontodaten: solange du das Konto hast; nach dem Löschen bleiben nur Lerndaten (Antworten, Lektionen, Probeprüfungen, Markierungen, Abzeichen und Lerntage) ohne Namen, E-Mail-Adresse und Verbindung zu einem Google- oder Apple-Konto. War Apple beim Löschen des Kontos nicht erreichbar, bleibt höchstens 7 Tage lang ein verschlüsseltes Token ohne Namen und E-Mail-Adresse, nur um den Widerruf abzuschließen. Sicherungen der Datenbank werden bis zu einem Tag aufbewahrt.",
 						"session": "Sitzungs-Cookie: 7 Tage, verlängert sich, solange du die App nutzt; die signierte Kopie der Sitzungsdaten: 5 Minuten",
 						"reminder": "Einstellungen der Lernerinnerung: bis du dein Konto löschst; Benachrichtigungsadressen: bis du die Erinnerung ausschaltest oder dein Konto löschst",
 						"analytics": "Besuchsdaten: höchstens ein Jahr",
@@ -146,7 +146,7 @@
 					"intro": "Nach der Anmeldung löschst du dein Konto auf der Seite <account>Einstellungen</account> mit der Schaltfläche \"Konto löschen\". Das Löschen bewirkt sofort Folgendes:",
 					"list": {
 						"unlinksGoogle": "Es entfernt die Verbindung zu Google oder Apple: die ID deines Kontos und die Anmeldetoken (Access-, Refresh- und ID-Token)",
-						"revokesApple": "Es bittet Apple, die Anmeldetoken zu widerrufen, wenn das Konto mit der Apple-Anmeldung eröffnet wurde",
+						"revokesApple": "Es bittet Apple, die Anmeldetoken zu widerrufen, wenn das Konto mit der Apple-Anmeldung eröffnet wurde; ist Apple nicht erreichbar, bewahren wir höchstens 7 Tage lang ein verschlüsseltes Token ohne Namen und E-Mail-Adresse auf, nur um den Widerruf abzuschließen",
 						"removesSessions": "Es löscht alle Sitzungen, sodass du auf allen Geräten abgemeldet wirst, sowie noch ausstehende Bestätigungsanfragen",
 						"removesProfile": "Es löscht Kategorie, Prüfungsdatum, Amt, die Angabe zum Führerschein und die Markierung, dass die Prüfung bestanden ist",
 						"removesReminder": "löscht die Lernerinnerung und die Benachrichtigungsadressen",

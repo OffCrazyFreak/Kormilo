@@ -52,7 +52,7 @@
 					},
 					"apple": "Se accedi con Apple, salviamo il nome (Apple lo invia solo al primo accesso), l'indirizzo e-mail, oppure l'indirizzo di inoltro di Apple se scegli Nascondi la mia email, l'ID del tuo account Apple e i token di accesso che Apple rilascia. In questo caso non c'è un'immagine del profilo.",
 					"sync": "Quando accedi, i progressi già presenti nel tuo browser passano al tuo account, e mentre l'accesso è attivo ogni modifica viene salvata anche nell'account qualche secondo dopo. Così li vedi su ogni dispositivo su cui accedi.",
-					"cookies": "Il cookie di sessione serve a far funzionare l'accesso. Vale 7 giorni e si prolunga mentre usi l'app. Accanto c'è un secondo cookie con una copia firmata dei dati della sessione (nome, e-mail, indirizzo dell'immagine, indirizzo IP, tipo di browser e ID della sessione), valido al massimo 5 minuti, così il sito non deve interrogare il database ogni volta. Non salviamo nessuna password perché non esiste: l'accesso funziona solo tramite Google o Apple.",
+					"cookies": "Il cookie di sessione serve a far funzionare l'accesso. Vale 7 giorni e si prolunga mentre usi l'app. Accanto c'è un secondo cookie con una copia firmata dei dati della sessione (nome, e-mail, indirizzo dell'immagine, se Google ne invia uno, indirizzo IP, tipo di browser e ID della sessione), valido al massimo 5 minuti, così il sito non deve interrogare il database ogni volta. Non salviamo nessuna password perché non esiste: l'accesso funziona solo tramite Google o Apple.",
 					"iosApp": "Nell'app Kormilo per iPhone non c'è un cookie di sessione: l'app conserva il token di sessione nella propria memoria sul telefono finché non esci. Se lì attivi il promemoria, invece dell'indirizzo del browser conserviamo il token push Apple del tuo iPhone, e il servizio push di Apple inoltra la notifica (lo eliminiamo quando esci dall'app, disattivi il promemoria o elimini l'account).",
 					"basis": "La base giuridica è il servizio che chiedi quando accedi (articolo 6, paragrafo 1, lettera b) del Regolamento generale sulla protezione dei dati, GDPR).",
 					"optional": "L'accesso non è obbligatorio. Senza account puoi usare ogni lezione, ogni esercizio e la simulazione d'esame, solo senza salvare in un account e senza portare i progressi su altri dispositivi."
@@ -130,7 +130,7 @@
 				"blocks": {
 					"list": {
 						"browser": "dati nel tuo browser: finché non li elimini o non cancelli i dati di questo sito nel browser",
-						"account": "dati dell'account: finché hai l'account; dopo l'eliminazione restano solo i dati di studio (risposte, lezioni, simulazioni d'esame, contrassegni, badge e giorni di studio) senza nome, e-mail né collegamento a un account Google o Apple. I backup del database si conservano fino a un giorno.",
+						"account": "dati dell'account: finché hai l'account; dopo l'eliminazione restano solo i dati di studio (risposte, lezioni, simulazioni d'esame, contrassegni, badge e giorni di studio) senza nome, e-mail né collegamento a un account Google o Apple. Se Apple non era raggiungibile quando hai eliminato l'account, resta per al massimo 7 giorni un token cifrato, senza nome né e-mail, solo per concludere la revoca. I backup del database si conservano fino a un giorno.",
 						"session": "cookie di sessione: 7 giorni, prolungati mentre usi l'app; la copia firmata dei dati della sessione: 5 minuti",
 						"reminder": "impostazioni del promemoria di studio: finché non elimini l'account; indirizzi per le notifiche: finché non disattivi il promemoria o elimini l'account",
 						"analytics": "dati sulle visite: al massimo un anno",
@@ -146,7 +146,7 @@
 					"intro": "Dopo aver effettuato l'accesso, elimini l'account nella pagina <account>Impostazioni</account> con il pulsante \"Elimina account\". L'eliminazione subito:",
 					"list": {
 						"unlinksGoogle": "rimuove il collegamento con Google o Apple: l'ID del tuo account e i token di accesso (access, refresh e ID token)",
-						"revokesApple": "chiede ad Apple di revocare i token di accesso, se l'account è stato aperto con l'accesso Apple",
+						"revokesApple": "chiede ad Apple di revocare i token di accesso, se l'account è stato aperto con l'accesso Apple; se Apple non è raggiungibile, conserviamo per al massimo 7 giorni un token cifrato, senza nome né e-mail, solo per concludere la revoca",
 						"removesSessions": "elimina tutte le sessioni, quindi ti disconnette su tutti i dispositivi, e le richieste di verifica in sospeso",
 						"removesProfile": "elimina la categoria, la data dell'esame, l'ufficio, l'informazione sulla patente di guida e l'indicazione che hai superato l'esame",
 						"removesReminder": "cancella il promemoria di studio e gli indirizzi per le notifiche",
