@@ -48,6 +48,7 @@
 						"progress": "a haladást: válaszok, leckék, próbavizsgák, megjelölések, jelvények, tanulónapok, kategória, vizsga időpontja, a hivatal, ahol vizsgázol, hogy van-e jogosítványod, és azt a napot, amikor a vizsgát letettnek jelölted",
 						"tokens": "a Google-fiókod azonosítóját és a Google által kiadott bejelentkezési tokeneket (hozzáférési, frissítési és azonosító token)",
 						"session": "munkamenet-adatok: a munkamenet-süti, az IP-cím és a böngésző típusa, amelyből bejelentkezel",
+						"syncUsage": "hogy a fiókod ma mennyi adatot szinkronizált és hány választ tárol, hogy senki ne terhelhesse túl az alkalmazást (a fiókod törlésekor ezt is töröljük)",
 						"reminder": "ha bekapcsolod a napi emlékeztetőt: a választott időpontot, időzónát és nyelvet, valamint a böngésződ push-szolgáltatásának címét és kulcsait, hogy elküldhessük az értesítést (a címeket töröljük, amikor kikapcsolod az emlékeztetőt, vagy törlöd a fiókodat)"
 					},
 					"apple": "Ha az Apple-lel jelentkezel be, elmentjük a neved (az Apple csak az első bejelentkezéskor küldi el), az e-mail-címed, vagy az Apple továbbítási címét, ha az E-mail-cím elrejtése lehetőséget választod, az Apple-fiókod azonosítóját és az Apple által kiadott bejelentkezési tokeneket. Profilkép ilyenkor nincs.",

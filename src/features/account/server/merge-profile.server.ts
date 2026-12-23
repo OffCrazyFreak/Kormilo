@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { userProfile } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
-import { dropProfileIfDeleted } from "@/features/account/server/delete-account.server";
+import { dropSyncRowsIfDeleted } from "@/features/account/server/delete-account.server";
 import {
 	EMPTY_SYNC_PROFILE,
 	type ISyncProfile,
@@ -87,7 +87,7 @@ export async function mergeProfile(
 		})
 		.returning();
 
-	if (await dropProfileIfDeleted(db, userId)) {
+	if (await dropSyncRowsIfDeleted(db, userId)) {
 		return EMPTY_SYNC_PROFILE;
 	}
 

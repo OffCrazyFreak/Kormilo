@@ -48,6 +48,7 @@
 						"progress": "Fortschritt: Antworten, Lektionen, Probeprüfungen, Markierungen, Abzeichen, Lerntage, Kategorie, Prüfungsdatum, das Amt, bei dem du die Prüfung ablegst, ob du einen Führerschein hast, und den Tag, an dem die Prüfung als bestanden markiert wurde",
 						"tokens": "die ID deines Google-Kontos und die Anmeldetoken, die Google ausstellt (Access-, Refresh- und ID-Token)",
 						"session": "Sitzungsdaten: das Sitzungs-Cookie, die IP-Adresse und den Browsertyp, mit dem du dich anmeldest",
+						"syncUsage": "wie viele Daten dein Konto heute synchronisiert hat und wie viele Antworten es enthält, damit niemand die App überlasten kann (wir löschen das, wenn du dein Konto löschst)",
 						"reminder": "wenn du die tägliche Erinnerung einschaltest: die gewählte Uhrzeit, Zeitzone und Sprache sowie die Adresse und die Schlüssel des Push-Dienstes deines Browsers, damit wir dir die Benachrichtigung schicken können (die Adressen löschen wir, wenn du die Erinnerung ausschaltest oder dein Konto löschst)"
 					},
 					"apple": "Wenn du dich mit Apple anmeldest, speichern wir deinen Namen (Apple sendet ihn nur bei der ersten Anmeldung), deine E-Mail-Adresse oder Apples Weiterleitungsadresse, wenn du „E-Mail-Adresse verbergen“ wählst, die ID deines Apple-Kontos und die Anmeldetoken, die Apple ausstellt. Ein Profilbild gibt es dann nicht.",

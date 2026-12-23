@@ -12,7 +12,7 @@ The profile (level, exam date, passed time, driving licence, exam office) goes u
 
 An exam answer links to `exam_session_id` only when that exam belongs to the same user, so a client cannot attach rows to someone else's exam. Every insert is idempotent, so a retry, a double fire or two tabs sending the same rows change nothing and need no lock.
 
-A sync admitted just before the account was deleted cannot bring the profile back: after writing it, `mergeProfile` removes it again when the user row is already anonymized.
+A sync admitted just before the account was deleted cannot bring the profile or the sync counters back: after writing the profile, `mergeProfile` removes both again when the user row is already anonymized.
 
 ## What comes back
 

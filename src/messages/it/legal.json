@@ -48,6 +48,7 @@
 						"progress": "i progressi: risposte, lezioni, simulazioni d'esame, contrassegni, badge, giorni di studio, categoria, data dell'esame, l'ufficio in cui sostieni l'esame, se hai la patente di guida e il giorno in cui l'esame è stato segnato come superato",
 						"tokens": "l'ID del tuo account Google e i token di accesso che Google rilascia (access, refresh e ID token)",
 						"session": "i dati della sessione: il cookie di sessione, l'indirizzo IP e il tipo di browser da cui accedi",
+						"syncUsage": "quanti dati ha sincronizzato oggi il tuo account e quante risposte contiene, così nessuno può sovraccaricare l'app (li cancelliamo quando elimini l'account)",
 						"reminder": "se attivi il promemoria giornaliero: l'ora scelta, il fuso orario e la lingua, più l'indirizzo e le chiavi del servizio push del tuo browser, così possiamo mandarti la notifica (cancelliamo gli indirizzi quando disattivi il promemoria o elimini l'account)"
 					},
 					"apple": "Se accedi con Apple, salviamo il nome (Apple lo invia solo al primo accesso), l'indirizzo e-mail, oppure l'indirizzo di inoltro di Apple se scegli Nascondi la mia email, l'ID del tuo account Apple e i token di accesso che Apple rilascia. In questo caso non c'è un'immagine del profilo.",

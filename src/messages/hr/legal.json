@@ -48,6 +48,7 @@
 						"progress": "napredak: odgovore, lekcije, probne ispite, oznake, značke, dane učenja, kategoriju, datum ispita, ured gdje polažeš, imaš li vozačku dozvolu i dan kad je ispit označen kao položen",
 						"tokens": "Googleov ID tvog računa i ključeve za prijavu koje Google izdaje (access, refresh i ID token)",
 						"session": "podatke o sesiji: kolačić sesije, IP adresu i vrstu preglednika s kojeg se prijavljuješ",
+						"syncUsage": "koliko je podataka tvoj račun danas sinkronizirao i koliko odgovora ima, da nitko ne može preopteretiti aplikaciju (brišemo kad obrišeš račun)",
 						"reminder": "ako uključiš dnevni podsjetnik: odabrano vrijeme, vremensku zonu i jezik, te adresu i ključeve push usluge tvog preglednika, da ti možemo poslati obavijest (adrese brišemo kad isključiš podsjetnik ili obrišeš račun)"
 					},
 					"apple": "Ako se prijaviš Appleom, spremamo ime (Apple ga šalje samo pri prvoj prijavi), e-mail adresu ili Appleovu adresu za prosljeđivanje ako odabereš Sakrij moj e-mail, Appleov ID tvog računa i ključeve za prijavu koje Apple izdaje. Slike profila tada nema.",
