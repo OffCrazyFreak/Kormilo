@@ -35,7 +35,8 @@ jobs:
             ios/App/App/config.xml
           include-hidden-files: true
           if-no-files-found: error
-          retention-days: 1
+          # The owner may approve the next job days later.
+          retention-days: 7
   testflight:
     needs: build
     runs-on: macos-latest

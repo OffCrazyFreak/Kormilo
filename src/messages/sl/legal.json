@@ -150,7 +150,7 @@
 						"anonymises": "ime, e-pošto in sliko zamenja z anonimnimi podatki; iz varnostne kopije zbirke podatkov bi se lahko vrnili še največ en dan, potem pa nikakor več"
 					},
 					"whatStays": "Odgovori na vprašanja, lekcije, poskusni izpiti, oznake, značke in dnevi učenja ostanejo v zbirki brez imena, e-pošte in povezave z Googlovim računom, kot statistika o tem, katera vprašanja so težka. Napredek v tem brskalniku izbrišemo samo, če to izbereš v istem koraku. Če se pozneje spet prijaviš z istim Googlovim računom, dobiš nov račun brez starih podatkov; napredek, ki je ostal v tem brskalniku, se tedaj prenese vanj.",
-					"noAccess": "Če v račun ne moreš vstopiti, brisanje zahtevaj na <contact>contact@kormilo.eu</contact>."
+					"noAccess": "Če v račun ne moreš vstopiti, brisanje zahtevaj na <contact>contact@kormilo.eu</contact>. Če je bil tvoj naslov e-pošte medtem dodeljen drugi osebi in se je ta z njim prijavila, tvoj račun tega naslova nima več, zato nam napiši ime z računa."
 				}
 			},
 			"storage": {
