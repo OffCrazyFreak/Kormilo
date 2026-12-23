@@ -3,9 +3,12 @@ import { syncUsage } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import type { ISyncRequest } from "@/features/account/utils/sync-schema";
 
-// One account must not use up the free database plan (500 million rows read a month) for everyone; a sync reads up to about 9,000 rows, and an answer every 15 seconds for six hours is 1,440 syncs.
+// One account must not use up the free database plan (500 million rows read a month) for everyone; an answer every 15 seconds for six hours is 1,440 syncs.
 const MAX_SYNCS_PER_DAY = 1500;
 const MAX_ITEMS_PER_DAY = 100_000;
+
+// A full sync also reads up to 4,100 stored answers and exams, about four times a normal one, so it takes a larger share of the day: at most 200.
+const FULL_SYNC_ITEMS = 500;
 
 export class SyncAllowanceError extends Error {
 	constructor() {
@@ -16,6 +19,7 @@ export class SyncAllowanceError extends Error {
 
 function itemCount(request: ISyncRequest): number {
 	return (
+		(request.full ? FULL_SYNC_ITEMS : 0) +
 		request.attempts.length +
 		request.examSessions.length +
 		Object.keys(request.lessonsAdded).length +
