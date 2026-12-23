@@ -4,6 +4,7 @@ import {
 	AuthStatusContext,
 	type ViewerState,
 } from "@/lib/auth/auth-status-context";
+import { isReplacedEmail } from "@/lib/auth/replaced-email";
 import useResetRemindersOnUserChange from "@/lib/auth/use-reset-reminders-on-user-change";
 import useSigningOut from "@/lib/auth/use-signing-out";
 import useViewerHint from "@/lib/auth/use-viewer-hint";
@@ -67,7 +68,7 @@ function useViewerState(): ViewerState {
 				user: {
 					id: user.id,
 					name: user.name,
-					email: user.email,
+					email: isReplacedEmail(user.email) ? "" : user.email,
 					image: user.image ?? null,
 				},
 			}
