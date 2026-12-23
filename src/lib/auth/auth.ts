@@ -6,6 +6,7 @@ import { getDb } from "@/db";
 import * as schema from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import { trackServerEvent } from "@/lib/analytics/server-events.server";
+import releaseReusedEmail from "@/lib/auth/release-reused-email.server";
 import { getSignInSettings } from "@/lib/auth/sign-in-settings";
 import { isProductionRuntime } from "@/lib/is-production-runtime";
 import { IOS_APP_ORIGIN } from "@/lib/native/ios-app";
@@ -31,6 +32,12 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 								? [env.GOOGLE_CLIENT_ID, env.GOOGLE_IOS_CLIENT_ID]
 								: env.GOOGLE_CLIENT_ID,
 							clientSecret: env.GOOGLE_CLIENT_SECRET,
+							// Runs once Google's answer is verified and before better-auth looks for an account with the same email.
+							mapProfileToUser: async (profile) => {
+								await releaseReusedEmail(db, profile);
+
+								return {};
+							},
 						},
 					}
 				: {},
