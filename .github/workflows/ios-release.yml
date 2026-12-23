@@ -81,7 +81,7 @@ jobs:
           path: ${{ runner.temp }}/screens
       - name: Take the screens from the build job
         if: steps.keys.outputs.ready == 'true'
-        # Only plain files, and only these three, so the build job can change what the app shows but not how it is built and signed.
+        # Only plain files, and only these three, so the build job can change what the app shows and does but not how it is built and signed.
         run: |
           if [ -n "$(find "$RUNNER_TEMP/screens" ! -type f ! -type d)" ]; then echo "The screens contain a link"; exit 1; fi
           for NAME in public capacitor.config.json config.xml; do cp -R "$RUNNER_TEMP/screens/$NAME" ios/App/App/; done

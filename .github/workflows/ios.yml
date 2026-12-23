@@ -66,6 +66,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # The simulator mode keeps these test runs out of the site's visit counts.
       - run: pnpm build:ios:simulator
+      # The release builds with the committed list (ios-release.yml), so a plugin missing from it would be missing on phones; versions may differ.
+      - name: Check that the committed plugin list is complete
+        shell: bash
+        run: |
+          LIST=ios/App/CapApp-SPM/Package.swift
+          names() { sed -E 's#node_modules/\.pnpm/[^"]*/node_modules/#node_modules/#'; }
+          diff <(git show "HEAD:$LIST" | names) <(names < "$LIST") || { echo "Run pnpm build:ios and commit $LIST"; exit 1; }
       - name: Build for the simulator
         shell: bash
         run: |
