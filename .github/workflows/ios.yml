@@ -64,15 +64,12 @@ jobs:
         with:
           node-version: 26
       - run: pnpm install --frozen-lockfile
+      # The release prepares the plugins this way (ios-release.yml), so this run builds the same.
+      - run: node scripts/link-ios-plugins.mjs && cp ios/App/CapApp-SPM/Package.swift "$RUNNER_TEMP/Package.swift"
       # The simulator mode keeps these test runs out of the site's visit counts.
       - run: pnpm build:ios:simulator
-      # The release builds with the committed list (ios-release.yml), so a plugin missing from it would be missing on phones; versions may differ.
-      - name: Check that the committed plugin list is complete
-        shell: bash
-        run: |
-          LIST=ios/App/CapApp-SPM/Package.swift
-          names() { sed -E 's#node_modules/\.pnpm/[^"]*/node_modules/#node_modules/#'; }
-          diff <(git show "HEAD:$LIST" | names) <(names < "$LIST") || { echo "Run pnpm build:ios and commit $LIST"; exit 1; }
+      # `cap sync` just wrote the full list of plugins; one missing from the committed list would be missing on phones.
+      - run: diff "$RUNNER_TEMP/Package.swift" ios/App/CapApp-SPM/Package.swift || { echo "Commit the ios/App/CapApp-SPM/Package.swift that pnpm build:ios writes"; exit 1; }
       - name: Build for the simulator
         shell: bash
         run: |

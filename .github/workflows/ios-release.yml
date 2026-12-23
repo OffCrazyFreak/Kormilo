@@ -65,15 +65,11 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
-      # The native plugins come from the lockfile, never from the build job, whose dependencies could have changed them. No dependency may run its own code here, so nothing but pnpm runs.
+      # The native plugins come from the lockfile, never from the build job, whose dependencies could have changed them. No dependency may run its own code here, so only pnpm and our own script run.
       - if: steps.keys.outputs.ready == 'true'
         run: pnpm install --frozen-lockfile --ignore-scripts
-      - name: Point the Xcode project at the plugins
-        if: steps.keys.outputs.ready == 'true'
-        # Does by hand what `cap sync` does in the build job: finds the installed versions and leaves out the Facebook SDK (capacitor.config.ts).
-        run: |
-          sed -i '' -E 's#node_modules/\.pnpm/[^"]*/node_modules/#node_modules/#' ios/App/CapApp-SPM/Package.swift
-          sed -i '' '/facebook-ios-sdk/d' node_modules/@capgo/capacitor-social-login/Package.swift
+      - if: steps.keys.outputs.ready == 'true'
+        run: node scripts/link-ios-plugins.mjs
       - if: steps.keys.outputs.ready == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
