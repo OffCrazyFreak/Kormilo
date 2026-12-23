@@ -11,7 +11,7 @@ import {
 	DropdownMenu,
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { NO_CAPTURE_CLASS } from "@/lib/analytics/posthog-config";
+import { NO_CAPTURE_CLASS } from "@/lib/analytics/project-config";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 import { cn } from "@/lib/utils";
 

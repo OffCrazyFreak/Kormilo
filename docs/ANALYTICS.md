@@ -46,7 +46,7 @@ Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-eve
 
 | File | Role |
 | --- | --- |
-| `src/lib/analytics/posthog-config.ts` | Public project token, hosts and the no-capture class |
+| `src/lib/analytics/project-config.ts` | Public project token, hosts and the no-capture class |
 | `src/lib/analytics/gate.ts` | Where measuring is allowed |
 | `src/lib/analytics/start-posthog.ts` | SDK options and the `signed_in` flag |
 | `src/lib/analytics/scrub-event.ts` | What every event loses and gains before it is sent |
@@ -57,7 +57,7 @@ Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-eve
 
 ## Config
 
-No environment variables. The project token (`phc_...`) is public by design: it ships in every browser bundle and can only send events, never read them, so it lives in `posthog-config.ts`. The same token and the EU ingestion host serve the server events.
+No environment variables. The project token (`phc_...`) is public by design: it ships in every browser bundle and can only send events, never read them, so it lives in `project-config.ts`. The same token and the EU ingestion host serve the server events.
 
 ## Country
 
@@ -65,7 +65,7 @@ PostHog removes the visitor IP before its location lookup in cookieless mode, so
 
 `workers/visitor-country.js` is a Cloudflare Worker (free plan, 100,000 requests a day, name `kormilo-visitor-country`, custom domain `geo.kormilo.eu` in the kormilo.eu zone). It answers `{"country":"HR"}` from `request.cf.country`, or `null` for an unknown country or Tor, never returns or stores the IP, and allows only `https://kormilo.eu` and the iPhone app's `capacitor://localhost` in its CORS header. `lookUpVisitorCountry()` runs next to the SDK download, after the gate has passed, so a visitor who has opted out, or has Global Privacy Control on, when the page opens makes no request (a switch turned off during the lookup still stops every event in `before_send`, but that one request has already left). A blocked, failed or slow lookup (over 1 s) only leaves the country out, and a lookup that hangs delays the first page view by up to that second.
 
-Time zone (`$timezone`) is a separate property and is never used as a country. Events from before this change have no country and cannot get one, because PostHog never kept the IP. To redeploy the Worker, upload the file as an ES module with the Cloudflare API or dashboard and attach it to the custom domain. When PostHog fixes #48660, delete the Worker, the custom domain, `visitor-country.ts`, its import and the `Promise.all` lookup in `start-posthog.ts`, the `country` argument and line in `scrub-event.ts`, and `VISITOR_COUNTRY_URL` in `posthog-config.ts`.
+Time zone (`$timezone`) is a separate property and is never used as a country. Events from before this change have no country and cannot get one, because PostHog never kept the IP. To redeploy the Worker, upload the file as an ES module with the Cloudflare API or dashboard and attach it to the custom domain. When PostHog fixes #48660, delete the Worker, the custom domain, `visitor-country.ts`, its import and the `Promise.all` lookup in `start-posthog.ts`, the `country` argument and line in `scrub-event.ts`, and `VISITOR_COUNTRY_URL` in `project-config.ts`.
 
 ## Libraries
 
