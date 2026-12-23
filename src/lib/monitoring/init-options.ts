@@ -1,4 +1,4 @@
-import type { BrowserOptions } from "@sentry/tanstackstart-react";
+import type { BrowserOptions, ErrorEvent } from "@sentry/tanstackstart-react";
 import { isProductionRuntime } from "@/lib/is-production-runtime";
 
 // Drizzle puts query values, such as a user id, after "params:" in a failed query's message.
@@ -15,6 +15,24 @@ function redactArgument(argument: unknown) {
 		return redactQueryParams(`${argument.name}: ${argument.message}`);
 
 	return argument;
+}
+
+const EXTENSION_STACK = /[a-z]-extension:\/\//;
+
+const WALLET_EXTENSION_MESSAGE =
+	"The provider is disconnected from all chains."; // i18n-ignore
+
+// An extension can reject with a plain object. Sentry then sees no stack, so its third-party filter keeps the error, and the object's own fields arrive only here.
+function isFromExtension(event: ErrorEvent) {
+	const rejected = event.extra?.__serialized__ as
+		| { message?: unknown; stack?: unknown }
+		| undefined;
+
+	return (
+		rejected?.message === WALLET_EXTENSION_MESSAGE ||
+		(typeof rejected?.stack === "string" &&
+			EXTENSION_STACK.test(rejected.stack))
+	);
 }
 
 // The browser and the server start Sentry with the same settings; only the DSN source differs.
@@ -43,6 +61,8 @@ export function sharedInitOptions() {
 			frameContextLines: 5,
 		},
 		beforeSend(event) {
+			if (isFromExtension(event)) return null;
+
 			for (const exception of event.exception?.values ?? []) {
 				if (exception.value)
 					exception.value = redactQueryParams(exception.value);
