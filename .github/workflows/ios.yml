@@ -1,6 +1,6 @@
 name: iPhone app
 
-# Builds the iPhone app for the simulator and saves a screenshot of its first screen. Runs only when the app's files can have changed, because a macOS run takes about ten minutes.
+# Builds the iPhone app for the simulator and saves a screenshot of its first screen; a second job signs in, reopens the app and signs out in a desktop browser. Runs only when the app's files can have changed, because a macOS run takes about ten minutes.
 on:
   pull_request:
     paths:
@@ -39,6 +39,18 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  sign-in:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright-core install --with-deps --only-shell chromium
+      - run: pnpm check:iphone-sign-in
   simulator:
     runs-on: macos-latest
     timeout-minutes: 40

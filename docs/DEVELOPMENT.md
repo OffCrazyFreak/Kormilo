@@ -97,7 +97,7 @@ A legitimate finding goes into the `ALLOWED` list at the top of the script: one 
 
 ## Tests
 
-The owner removed the automatic test suite on 2026-12-07. The content checks in [CONTENT.md](./CONTENT.md#invariants) catch invalid course data. Run the app to verify learner interactions and review copy by hand.
+The owner removed the automatic test suite on 2026-12-07. The one exception is the iPhone app's [sign-in check](./IOS.md#sign-in-check). The content checks in [CONTENT.md](./CONTENT.md#invariants) catch invalid course data. Run the app to verify learner interactions and review copy by hand.
 
 ## Git hooks
 

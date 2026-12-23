@@ -7,6 +7,7 @@ The `.mjs` scripts run in Node. The translation scripts also read TypeScript thr
 - `checks/check-spacing.mjs` backs `pnpm check:spacing`: fails on a gap, stack or vertical margin off the five spacing steps.
 - `checks/check-nested-surfaces.mjs` backs `pnpm check:surfaces`: warns, never fails, about a bordered, ringed or shadowed surface inside another one.
 - `checks/check-i18n.mjs` backs `pnpm check:i18n`: fails on interface text written in code instead of `src/messages`.
+- `checks/check-iphone-sign-in.mjs` backs `pnpm check:iphone-sign-in`: signs in, reopens and signs out in the iPhone app's files, with `checks/iphone-bridge.mjs` standing in for the phone ([IOS.md](../docs/IOS.md#sign-in-check)).
 - `checks/check-messages.mjs` backs `pnpm check:messages`: every message is valid ICU and every language has the keys and placeholders of Croatian.
 - `pnpm check:course` runs `checks/check-course.mjs` and the `checks/course-*.mjs` helpers. See [course invariants](../docs/CONTENT.md#invariants) for the catalog, answer, sync and exam checks. This includes translation validation and runs once in `pnpm check`.
 - `checks/check-content-i18n.mjs` compares raw translations and source hashes. Use `--report` for progress and [the translation workflow](../docs/I18N.md#course-content) for manual hash updates.

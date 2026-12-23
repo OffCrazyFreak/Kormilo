@@ -16,7 +16,7 @@ The work is tracked in issue #291. Everything waits for the Apple Developer acco
 | Languages | `CFBundleLocalizations` lists the six site languages |
 | Sign-in | Google's iOS SDK, session as a bearer token (see below) |
 | Native features | haptics, the share sheet (copying the link when it fails) and the status bar through `@capacitor/haptics`, `@capacitor/share` and `@capacitor/status-bar` |
-| CI | `.github/workflows/ios.yml` builds for the simulator (Vite `--mode simulator`, so its runs never reach the visit counts) and saves a screenshot of the first screen |
+| CI | `.github/workflows/ios.yml` builds for the simulator (Vite `--mode simulator`, so its runs never reach the visit counts) and saves a screenshot of the first screen; its second job runs the [sign-in check](#sign-in-check) |
 
 ## Why the screens ship inside the app
 
@@ -60,7 +60,15 @@ The app calls across origins, from `capacitor://localhost` to kormilo.eu. `src/l
 
 ## Trap: never return a plugin from an async function
 
-A Capacitor plugin is a proxy that answers every property, `then` included. JavaScript takes a value with `then` for a promise, so `async () => (await import("@capacitor/preferences")).Preferences` never finishes on the phone, and nothing reports it except `"Preferences.then()" is not implemented`. Hand on the module and take the plugin out where it is used, as `phone-storage.ts` and `native-push.ts` do. The simulator check starts the app without a stored session, so it does not catch this.
+A Capacitor plugin is a proxy that answers every property, `then` included. JavaScript takes a value with `then` for a promise, so `async () => (await import("@capacitor/preferences")).Preferences` never finishes on the phone, and nothing reports it except `"Preferences.then()" is not implemented`. Hand on the module and take the plugin out where it is used, as `phone-storage.ts` and `native-push.ts` do. The simulator run starts the app without a stored session, so it does not catch this; the [sign-in check](#sign-in-check) does.
+
+## Sign-in check
+
+`pnpm check:iphone-sign-in` (`scripts/checks/check-iphone-sign-in.mjs`) builds the app and the website, starts the website on port 3100 with the local database, and opens the app's files in a desktop Chromium. It signs in, opens the app again and signs out, and fails when the session is not saved on the phone, not sent to the server or not removed. It needs the browser once: `pnpm exec playwright-core install --only-shell chromium`. It overwrites `dist` and adds a session for the demo learner to `local.db`.
+
+`scripts/checks/iphone-bridge.mjs` stands in for the phone: it answers the storage and Google plugins the way iOS does. The check passes the app's server calls to the local server with the app's Origin, and the server's own CORS answer must allow it. Google's sheet, the server's check of Google's token, WebKit and Apple push are made up or missing here, so a real iPhone still has to confirm sign-in.
+
+The owner removed automatic tests on 2026-12-07 and approved this one as an exception on 2026-12-23, because the app could never read its saved session and no check noticed.
 
 ## Building
 

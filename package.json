@@ -22,6 +22,7 @@
     "check:spacing": "node scripts/checks/check-spacing.mjs",
     "check:surfaces": "node scripts/checks/check-nested-surfaces.mjs",
     "check:i18n": "node scripts/checks/check-i18n.mjs",
+    "check:iphone-sign-in": "node scripts/checks/check-iphone-sign-in.mjs",
     "check:messages": "node scripts/checks/check-messages.mjs",
     "i18n:packs": "node scripts/dump-translation-packs.mjs",
     "dead-code": "fallow dead-code",
