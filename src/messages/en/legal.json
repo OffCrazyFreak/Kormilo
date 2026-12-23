@@ -47,6 +47,7 @@
 						"progress": "progress: answers, lessons, mock exams, flags, badges, study days, category, exam date, the office where you take the exam, whether you have a driving licence and the day the exam was marked as passed",
 						"tokens": "your Google account ID and the sign-in tokens Google issues (access, refresh and ID token)",
 						"session": "session data: the session cookie, the IP address and the type of browser you sign in from",
+						"syncUsage": "how much data your account synced today and how many answers it holds, so that nobody can overload the app (we delete it when you delete your account)",
 						"reminder": "if you turn on the daily reminder: the chosen time, timezone and language, plus the address and keys of your browser's push service, so we can send you the notification (we delete the addresses when you switch the reminder off or delete your account)"
 					},
 					"sync": "When you sign in, the progress already in your browser is moved to your account, and while you are signed in every change is also saved to the account a few seconds later. That way you see it on every device where you sign in.",

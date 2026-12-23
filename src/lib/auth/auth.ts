@@ -65,6 +65,10 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 			"/unlink-account",
 			"/list-accounts",
 			"/list-sessions",
+			// These hand out Google's tokens, which the app never uses; a stolen session could open a new one with them.
+			"/get-access-token",
+			"/refresh-token",
+			"/account-info",
 		],
 		// bearer lets the iPhone app send its session as a header, because its web view keeps no cookies for kormilo.eu; only the signed token it was given counts, never a raw database value. tanstackStartCookies MORA biti zadnji plugin.
 		plugins: [bearer({ requireSignature: true }), tanstackStartCookies()],

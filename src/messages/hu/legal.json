@@ -47,6 +47,7 @@
 						"progress": "a haladást: válaszok, leckék, próbavizsgák, megjelölések, jelvények, tanulónapok, kategória, vizsga időpontja, a hivatal, ahol vizsgázol, hogy van-e jogosítványod, és azt a napot, amikor a vizsgát letettnek jelölted",
 						"tokens": "a Google-fiókod azonosítóját és a Google által kiadott bejelentkezési tokeneket (hozzáférési, frissítési és azonosító token)",
 						"session": "munkamenet-adatok: a munkamenet-süti, az IP-cím és a böngésző típusa, amelyből bejelentkezel",
+						"syncUsage": "hogy a fiókod ma mennyi adatot szinkronizált és hány választ tárol, hogy senki ne terhelhesse túl az alkalmazást (a fiókod törlésekor ezt is töröljük)",
 						"reminder": "ha bekapcsolod a napi emlékeztetőt: a választott időpontot, időzónát és nyelvet, valamint a böngésződ push-szolgáltatásának címét és kulcsait, hogy elküldhessük az értesítést (a címeket töröljük, amikor kikapcsolod az emlékeztetőt, vagy törlöd a fiókodat)"
 					},
 					"sync": "Bejelentkezéskor a böngésződben már meglévő haladást átvisszük a fiókodba, és amíg be vagy jelentkezve, minden változás néhány másodperccel később a fiókba is mentődik. Így minden eszközön látod, ahol bejelentkezel.",

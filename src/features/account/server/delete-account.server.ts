@@ -21,8 +21,8 @@ function deletedEmailPlaceholder(): string {
 	return `obrisan-${randomId()}${DELETED_EMAIL_DOMAIN}`;
 }
 
-/** A sync let in just before the deletion can still write the profile after it; this runs after that write and removes it again. */
-export async function dropProfileIfDeleted(
+/** A sync let in just before the deletion can still write the profile and its counters after it; this runs after those writes and removes them again. */
+export async function dropSyncRowsIfDeleted(
 	db: AppDatabase,
 	userId: string,
 ): Promise<boolean> {
@@ -36,7 +36,10 @@ export async function dropProfileIfDeleted(
 		return false;
 	}
 
-	await db.delete(userProfile).where(eq(userProfile.userId, userId));
+	await db.batch([
+		db.delete(userProfile).where(eq(userProfile.userId, userId)),
+		db.delete(syncUsage).where(eq(syncUsage.userId, userId)),
+	]);
 
 	return true;
 }

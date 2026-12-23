@@ -47,6 +47,7 @@
 						"progress": "i progressi: risposte, lezioni, simulazioni d'esame, contrassegni, badge, giorni di studio, categoria, data dell'esame, l'ufficio in cui sostieni l'esame, se hai la patente di guida e il giorno in cui l'esame è stato segnato come superato",
 						"tokens": "l'ID del tuo account Google e i token di accesso che Google rilascia (access, refresh e ID token)",
 						"session": "i dati della sessione: il cookie di sessione, l'indirizzo IP e il tipo di browser da cui accedi",
+						"syncUsage": "quanti dati ha sincronizzato oggi il tuo account e quante risposte contiene, così nessuno può sovraccaricare l'app (li cancelliamo quando elimini l'account)",
 						"reminder": "se attivi il promemoria giornaliero: l'ora scelta, il fuso orario e la lingua, più l'indirizzo e le chiavi del servizio push del tuo browser, così possiamo mandarti la notifica (cancelliamo gli indirizzi quando disattivi il promemoria o elimini l'account)"
 					},
 					"sync": "Quando accedi, i progressi già presenti nel tuo browser passano al tuo account, e mentre l'accesso è attivo ogni modifica viene salvata anche nell'account qualche secondo dopo. Così li vedi su ogni dispositivo su cui accedi.",

@@ -47,6 +47,7 @@
 						"progress": "napredek: odgovore, lekcije, poskusne izpite, oznake, značke, dneve učenja, kategorijo, datum izpita, urad, kjer opravljaš izpit, ali imaš vozniško dovoljenje, in dan, ko je izpit označen kot opravljen",
 						"tokens": "Googlov ID tvojega računa in ključe za prijavo, ki jih izda Google (access, refresh in ID token)",
 						"session": "podatke o seji: piškotek seje, naslov IP in vrsto brskalnika, s katerega se prijavljaš",
+						"syncUsage": "koliko podatkov je tvoj račun danes sinhroniziral in koliko odgovorov ima, da nihče ne more preobremeniti aplikacije (izbrišemo jih, ko izbrišeš račun)",
 						"reminder": "če vklopiš dnevni opomnik: izbran čas, časovni pas in jezik ter naslov in ključe push storitve tvojega brskalnika, da ti lahko pošljemo obvestilo (naslove izbrišemo, ko opomnik izklopiš ali izbrišeš račun)"
 					},
 					"sync": "Ko se prijaviš, napredek, ki je že v brskalniku, prenesemo na račun, dokler pa si v računu, se vsaka sprememba nekaj sekund pozneje shrani tudi na račun. Tako ga vidiš na vsaki napravi, na kateri se prijaviš.",
