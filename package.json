@@ -18,6 +18,7 @@
     "lint": "biome lint",
     "check": "biome check . && tsc --noEmit && tsc --noEmit -p src/sw && pnpm check:architecture && node scripts/checks/check-spacing.mjs && node scripts/checks/check-nested-surfaces.mjs && node scripts/generate-messages-index.mjs --check && node scripts/checks/check-i18n.mjs && node scripts/checks/check-messages.mjs && pnpm check:course",
     "check:course": "node scripts/checks/check-course.mjs",
+    "answers:confirm": "node scripts/checks/course-answers.mjs",
     "check:architecture": "fallow architecture --boundaries --fail-on-issues",
     "check:spacing": "node scripts/checks/check-spacing.mjs",
     "check:surfaces": "node scripts/checks/check-nested-surfaces.mjs",
