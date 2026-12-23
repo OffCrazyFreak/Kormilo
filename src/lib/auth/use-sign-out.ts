@@ -33,6 +33,7 @@ import {
 	removeReminderQueries,
 } from "@/lib/query/clear-reminder-cache";
 import { REMINDER_SETTINGS_KEY } from "@/lib/query/reminder-query-keys";
+import { withTimeout } from "@/lib/with-timeout";
 
 // A request that hangs must not keep the learner on a signed-out screen for ever.
 const SIGN_OUT_TIMEOUT_MS = 10_000;
@@ -44,17 +45,10 @@ async function forgetAppPushAddresses(signal: AbortSignal): Promise<boolean> {
 	const endpoints = await storedNativeEndpoints();
 	signal.throwIfAborted();
 
-	let timer: ReturnType<typeof setTimeout> | undefined;
-	try {
-		return await Promise.race([
-			forgetPushAddress({ data: { endpoints }, signal }),
-			new Promise<false>((resolve) => {
-				timer = setTimeout(() => resolve(false), FORGET_TIMEOUT_MS);
-			}),
-		]);
-	} finally {
-		clearTimeout(timer);
-	}
+	return withTimeout(
+		forgetPushAddress({ data: { endpoints }, signal }),
+		FORGET_TIMEOUT_MS,
+	);
 }
 
 // The app revokes its bearer session with the push cleanup, then clears the local credentials.
