@@ -10,6 +10,7 @@ The `.mjs` scripts run in Node. The translation scripts also read TypeScript thr
 - `checks/check-iphone-sign-in.mjs` backs `pnpm check:iphone-sign-in`: signs in, reopens and signs out in the iPhone app's files, with `checks/iphone-bridge.mjs` standing in for the phone ([IOS.md](../docs/IOS.md#sign-in-check)).
 - `checks/check-messages.mjs` backs `pnpm check:messages`: every message is valid ICU and every language has the keys and placeholders of Croatian.
 - `pnpm check:course` runs `checks/check-course.mjs` and the `checks/course-*.mjs` helpers. See [course invariants](../docs/CONTENT.md#invariants) for the catalog, answer, sync and exam checks. This includes translation validation and runs once in `pnpm check`.
+- `checks/course-answers.mjs` backs `pnpm answers:confirm`: records the correct answers in the course's `answer-key.json`, which `check:course` compares with the questions.
 - `checks/check-content-i18n.mjs` compares raw translations and source hashes. Use `--report` for progress and [the translation workflow](../docs/I18N.md#course-content) for manual hash updates.
 - `generate-messages-index.mjs`: writes `src/messages/<locale>/index.ts`; run it after adding or removing a message file (`--check` runs in `pnpm check`).
 - `dump-translation-packs.mjs` backs `pnpm i18n:packs`: writes review packs of one language to a folder.
