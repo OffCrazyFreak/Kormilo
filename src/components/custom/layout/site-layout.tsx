@@ -43,7 +43,6 @@ export default function SiteLayout() {
 			<Footer />
 			<InstallBanner />
 			<AppUpdatePrompt />
-			{IS_IOS_APP && <IosOutdatedPrompt />}
 			{search.isOpen && (
 				<Suspense fallback={null}>
 					<SiteSearchHost
@@ -53,6 +52,7 @@ export default function SiteLayout() {
 				</Suspense>
 			)}
 			<Toaster position={search.isOpen ? "bottom-center" : "top-center"} />
+			{IS_IOS_APP && <IosOutdatedPrompt />}
 			<LanguageSuggestion />
 		</div>
 	);

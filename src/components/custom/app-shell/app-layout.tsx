@@ -89,7 +89,6 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 				{!immersive && <BottomNav />}
 				{!immersive && <InstallBanner aboveTabBar />}
 				<AppUpdatePrompt />
-				{IS_IOS_APP && <IosOutdatedPrompt />}
 
 				{search.isOpen && <SearchHost onOpenChange={search.setIsOpen} />}
 
@@ -100,6 +99,7 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 					offset={{ bottom: toastBottom(barHeight, 24) }}
 					mobileOffset={{ bottom: toastBottom(barHeight, 16) }}
 				/>
+				{IS_IOS_APP && <IosOutdatedPrompt />}
 				<LanguageSuggestion />
 			</SidebarProvider>
 
