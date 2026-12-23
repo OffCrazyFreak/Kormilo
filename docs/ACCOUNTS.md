@@ -38,6 +38,10 @@ The visual mode under Preparation uses the same segmented control as the theme. 
 
 `/preference` and `/postavke` are the settings pages for everyone; the viewer comes from the client session (`useAuthStatus`), not from a server guard, so no page looks up the session on the server during navigation and the page HTML never carries a name or e-mail. `/racun` redirects to `/postavke`, where the account deletion lives; sign-in and sign-out are in the account menu. Every account server function checks the session itself.
 
+## Request limit
+
+better-auth's own limiter guards `/api/auth/*` in production: 300 requests per path in 10 seconds from one address, and 30 for sign-in, so a classroom behind one address still gets in. It is switched on explicitly, because on the live site better-auth did not detect production by itself. The address comes from `x-nf-client-connection-ip`; a check on a Netlify draft deploy (2026-12-23) showed that Netlify overwrites a forged value, while `x-forwarded-for` arrives with two addresses, which better-auth refuses. The same address is now stored with each new session, as the privacy page says. The counts are kept in memory per server instance, so the limit is approximate.
+
 ## Deleting an account
 
 `deleteAccount` (`src/features/account/server/account.functions.ts`):
