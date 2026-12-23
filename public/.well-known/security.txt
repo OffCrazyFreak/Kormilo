@@ -1,0 +1,6 @@
+Contact: https://github.com/OffCrazyFreak/Kormilo/security/advisories/new
+Contact: mailto:contact@kormilo.eu
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: hr, en
+Canonical: https://kormilo.eu/.well-known/security.txt
+Policy: https://github.com/OffCrazyFreak/Kormilo/blob/main/SECURITY.md
