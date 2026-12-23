@@ -40,6 +40,10 @@
 		"message": "A new version of Kormilo is available.",
 		"action": "Refresh"
 	},
+	"iosOutdated": {
+		"message": "This version of the app is out of date. You can keep learning, but signing in and saving to your account may not work.",
+		"action": "Update"
+	},
 	"store": {
 		"pitch": "Get Kormilo as an app for your phone.",
 		"action": {

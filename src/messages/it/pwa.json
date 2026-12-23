@@ -40,6 +40,10 @@
 		"message": "È disponibile una nuova versione dell'app Kormilo.",
 		"action": "Aggiorna"
 	},
+	"iosOutdated": {
+		"message": "Questa versione dell'app non è aggiornata. Puoi continuare a studiare, ma l'accesso e il salvataggio nell'account potrebbero non funzionare.",
+		"action": "Aggiorna"
+	},
 	"store": {
 		"pitch": "Scarica Kormilo come app per il tuo telefono.",
 		"action": {

@@ -1,0 +1,27 @@
+name: Android app
+
+# Builds the Android app without signing it, because the website checks never open android/. Runs only when its files change.
+on:
+  pull_request:
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The runner image brings the Android SDK and JDK 17, the version docs/ANDROID.md builds with.
+      - name: Build the debug app and the Play bundle
+        working-directory: android
+        run: JAVA_HOME="$JAVA_HOME_17_X64" bash gradlew --no-daemon :app:assembleDebug :app:bundleRelease

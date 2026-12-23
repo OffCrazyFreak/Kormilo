@@ -40,6 +40,10 @@
 		"message": "Na voljo je nova različica aplikacije Kormilo.",
 		"action": "Osveži"
 	},
+	"iosOutdated": {
+		"message": "Ta različica aplikacije je zastarela. Učenje še vedno deluje, prijava in shranjevanje na račun pa morda ne.",
+		"action": "Posodobi"
+	},
 	"store": {
 		"pitch": "Prenesi Kormilo kot aplikacijo za svoj telefon.",
 		"action": {

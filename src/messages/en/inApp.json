@@ -1,0 +1,62 @@
+{
+	"account": {
+		"reminders": {
+			"denied": "Notifications for Kormilo are off. Turn them on in your phone settings and try again.",
+			"notHere": "The reminder is on for your account, but not in this app, so nothing arrives here."
+		},
+		"deleteDialog": {
+			"clearBrowser": "Also delete progress on this device"
+		},
+		"sync": {
+			"failingDescription": "It is kept on this device and we send it as soon as the connection works again."
+		}
+	},
+	"auth": {
+		"signInOff": "Sign-in is not switched on at the moment, so progress is saved only on this device."
+	},
+	"errors": {
+		"progressNotSaved": "Progress cannot be saved on this device"
+	},
+	"exam": {
+		"runner": {
+			"missing": {
+				"description": "An exam in progress is saved only on this device. It may have been started on another device or replaced by a new exam."
+			}
+		},
+		"result": {
+			"missing": {
+				"descriptionSignedOut": "Results are saved only on this device."
+			}
+		},
+		"history": {
+			"savedBrowser": "Saved only on this device."
+		}
+	},
+	"home": {
+		"firstVisit": {
+			"note": "No sign-up needed. Progress stays on this device."
+		}
+	},
+	"loginNudge": {
+		"localOnly": "Without signing in, your progress is only on this device and you can lose it if you remove the app."
+	},
+	"progress": {
+		"localOnly": {
+			"title": "Progress is only on this device",
+			"description": "If you remove the app or clear its data, you can lose it. Signing in saves it to your account and carries it to another device, and what you have already solved stays. It is free and stays free."
+		}
+	},
+	"settings": {
+		"preparation": {
+			"localHint": "Saved on this device"
+		},
+		"data": {
+			"clear": {
+				"description": "Deletes the progress saved on this device. Theme and language stay.",
+				"dialog": {
+					"description": "We delete every answer, lesson, mock exam, your category and your exam date saved on this device. This cannot be undone."
+				}
+			}
+		}
+	}
+}

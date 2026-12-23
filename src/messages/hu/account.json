@@ -9,7 +9,6 @@
 		"unsupported": "Ez a böngésző nem támogatja az értesítéseket.",
 		"needsInstall": "iPhone-on és iPaden az értesítések csak a kezdőképernyőre tett alkalmazásba érkeznek meg. <link>A Beállításokban megnézheted, hogyan.</link>",
 		"denied": "Az értesítések le vannak tiltva ennél az oldalnál. Kapcsold be őket a böngésző beállításaiban, majd próbáld újra.",
-		"deniedApp": "A Kormilo értesítései ki vannak kapcsolva. Kapcsold be őket az iPhone beállításaiban, majd próbáld újra.",
 		"unavailable": "Az emlékeztetők jelenleg nem érhetők el.",
 		"passed": "A vizsgát letettnek jelölted, ezért az emlékeztetők leálltak. Gratulálunk!",
 		"enabled": "Az emlékeztető be van kapcsolva.",
@@ -18,7 +17,6 @@
 		"failed": "A mentés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.",
 		"loadFailed": "Az emlékeztetőt nem sikerült betölteni. Ellenőrizd a kapcsolatot, és frissítsd az oldalt.",
 		"notHere": "Az emlékeztető be van kapcsolva a fiókodban, de ebben a böngészőben nem, ezért itt nem érkezik semmi.",
-		"notHereApp": "Az emlékeztető be van kapcsolva a fiókodban, de ebben az alkalmazásban nem, ezért itt nem érkezik semmi.",
 		"enableHere": "Itt is kapcsold be",
 		"push": {
 			"title": "Ideje tanulni",

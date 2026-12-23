@@ -8,8 +8,10 @@ import RouteProgress from "@/components/custom/layout/route-progress";
 import useIsLanding from "@/components/custom/layout/use-is-landing";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
+import IosOutdatedPrompt from "@/components/custom/pwa/ios-outdated-prompt";
 import SearchUnavailable from "@/components/custom/search/search-unavailable";
 import { Toaster } from "@/components/ui/sonner";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { cn } from "@/lib/utils";
 
 // Its own chunk, fetched when the search is first opened; when it cannot load (no signal, an old tab after a release) the toast replaces it instead of the error page.
@@ -50,6 +52,7 @@ export default function SiteLayout() {
 				</Suspense>
 			)}
 			<Toaster position={search.isOpen ? "bottom-center" : "top-center"} />
+			{IS_IOS_APP && <IosOutdatedPrompt />}
 			<LanguageSuggestion />
 		</div>
 	);

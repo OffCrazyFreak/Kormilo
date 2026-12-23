@@ -40,6 +40,10 @@
 		"message": "Elérhető a Kormilo új verziója.",
 		"action": "Frissítés"
 	},
+	"iosOutdated": {
+		"message": "Az alkalmazásnak ez a verziója elavult. Tanulni továbbra is tudsz, de a bejelentkezés és a fiókba mentés lehet, hogy nem működik.",
+		"action": "Frissítés"
+	},
 	"store": {
 		"pitch": "Töltsd le a Kormilót alkalmazásként a telefonodra.",
 		"action": {
