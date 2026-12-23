@@ -18,10 +18,12 @@
     "lint": "biome lint",
     "check": "biome check . && tsc --noEmit && tsc --noEmit -p src/sw && pnpm check:architecture && node scripts/checks/check-spacing.mjs && node scripts/checks/check-nested-surfaces.mjs && node scripts/generate-messages-index.mjs --check && node scripts/checks/check-i18n.mjs && node scripts/checks/check-messages.mjs && pnpm check:course",
     "check:course": "node scripts/checks/check-course.mjs",
+    "answers:confirm": "node scripts/checks/course-answers.mjs",
     "check:architecture": "fallow architecture --boundaries --fail-on-issues",
     "check:spacing": "node scripts/checks/check-spacing.mjs",
     "check:surfaces": "node scripts/checks/check-nested-surfaces.mjs",
     "check:i18n": "node scripts/checks/check-i18n.mjs",
+    "check:iphone-sign-in": "node scripts/checks/check-iphone-sign-in.mjs",
     "check:messages": "node scripts/checks/check-messages.mjs",
     "i18n:packs": "node scripts/dump-translation-packs.mjs",
     "dead-code": "fallow dead-code",
@@ -31,7 +33,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "node --env-file-if-exists=.env.local --import ./scripts/alias-loader.mjs scripts/seed.ts",
     "db:studio": "drizzle-kit studio",
-    "prepare": "git config core.hooksPath .githooks || true"
+    "prepare": "node scripts/install-git-hooks.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^9.2.0",
@@ -95,6 +97,7 @@
     "dotenv": "^18.0.10",
     "drizzle-kit": "^0.31.11",
     "fallow": "^3.58.0",
+    "playwright-core": "^1.66.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.4",
     "vite-plugin-pwa": "^2.0.0",

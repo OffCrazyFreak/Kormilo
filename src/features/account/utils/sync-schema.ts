@@ -17,7 +17,8 @@ export const SYNC_LIMITS = {
 // Far above the badges there are, so a newer app sending more never fails; it only bounds the work on a bad request.
 const MAX_SENT_BADGES = 200;
 
-const idSchema = z.string().min(1).max(120);
+// The app makes 36-character UUIDs, and the longest course id is 32.
+export const syncIdSchema = z.string().min(1).max(64);
 
 const timeSchema = z.number().int().nonnegative().max(8.64e15);
 
@@ -25,23 +26,33 @@ const daySchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 const levelSchema = z.enum(["A", "B"]);
 
-function limitedRecord<T extends z.ZodType>(value: T, max: number) {
+function limitedRecord<T>(value: z.ZodType<T, T>, max: number) {
+	// The size is checked before the entries: each bad entry adds an error, and enough of them fill the server's memory.
 	return z
-		.record(idSchema, value)
-		.refine((record) => Object.keys(record).length <= max, {
-			message: `At most ${max} entries`, // A validation message for developers. i18n-ignore
-		});
+		.custom<Record<string, T>>(
+			(record) =>
+				typeof record === "object" &&
+				record !== null &&
+				Object.keys(record).length <= max,
+			{ message: `At most ${max} entries` }, // A validation message for developers. i18n-ignore
+		)
+		.pipe(
+			z.record(syncIdSchema, value) as z.ZodType<
+				Record<string, T>,
+				Record<string, T>
+			>,
+		);
 }
 
-const selectedSchema = z.array(idSchema).max(SYNC_LIMITS.optionsPerAnswer);
+const selectedSchema = z.array(syncIdSchema).max(SYNC_LIMITS.optionsPerAnswer);
 
 export const syncAttemptSchema = z.object({
-	id: idSchema,
-	questionId: idSchema,
+	id: syncIdSchema,
+	questionId: syncIdSchema,
 	correct: z.boolean(),
 	selected: selectedSchema,
 	mode: z.enum(["practice", "exam", "check"]),
-	sessionId: idSchema,
+	sessionId: syncIdSchema,
 	answeredAt: timeSchema,
 });
 
@@ -53,10 +64,10 @@ const subjectResultSchema = z.object({
 
 /** Only finished exams sync; a running exam belongs to the device it runs on. */
 export const syncExamSessionSchema = z.object({
-	id: idSchema,
+	id: syncIdSchema,
 	level: levelSchema,
 	seed: z.number().int(),
-	questionIds: z.array(idSchema).max(SYNC_LIMITS.questionsPerExam),
+	questionIds: z.array(syncIdSchema).max(SYNC_LIMITS.questionsPerExam),
 	startedAt: timeSchema,
 	finishedAt: timeSchema,
 	endsAt: timeSchema.nullable(),
@@ -99,21 +110,14 @@ export const syncRequestSchema = z.object({
 	examSessions: z.array(syncExamSessionSchema).max(SYNC_LIMITS.examSessions),
 
 	lessonsAdded: limitedRecord(timeSchema, SYNC_LIMITS.lessons),
-	lessonsRemoved: z.array(idSchema).max(SYNC_LIMITS.lessons),
+	lessonsRemoved: z.array(syncIdSchema).max(SYNC_LIMITS.lessons),
 	flaggedAdded: limitedRecord(timeSchema, SYNC_LIMITS.flagged),
-	flaggedRemoved: z.array(idSchema).max(SYNC_LIMITS.flagged),
+	flaggedRemoved: z.array(syncIdSchema).max(SYNC_LIMITS.flagged),
 	studyDays: z.array(daySchema).max(SYNC_LIMITS.studyDays),
 	// A badge id this server does not know, from a newer app version, is dropped instead of failing the whole sync.
-	badges: z
-		.record(idSchema, timeSchema)
-		.refine((record) => Object.keys(record).length <= MAX_SENT_BADGES, {
-			message: `At most ${MAX_SENT_BADGES} entries`, // A validation message for developers. i18n-ignore
-		})
-		.transform((record) =>
-			Object.fromEntries(
-				Object.entries(record).filter(([id]) => isBadgeId(id)),
-			),
-		),
+	badges: limitedRecord(timeSchema, MAX_SENT_BADGES).transform((record) =>
+		Object.fromEntries(Object.entries(record).filter(([id]) => isBadgeId(id))),
+	),
 
 	/** "fill" on the first sync after sign-in (the account wins, local fills its blanks); "set" for later edits, with only the changed fields. */
 	profile: z.object({

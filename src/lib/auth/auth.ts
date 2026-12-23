@@ -9,6 +9,7 @@ import { trackServerEvent } from "@/lib/analytics/server-events.server";
 import appleClientSecret from "@/lib/auth/apple-client-secret.server";
 import { appleKeyOf } from "@/lib/auth/apple-key";
 import { getSignInSettings } from "@/lib/auth/sign-in-settings";
+import { isProductionRuntime } from "@/lib/is-production-runtime";
 import { IOS_APP_BUNDLE_ID, IOS_APP_ORIGIN } from "@/lib/native/ios-app";
 import type { ServerEnv } from "@/lib/server-env";
 
@@ -93,6 +94,17 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 		},
 		// A signed copy of the session in a cookie, so the page's "who is signed in" call skips the database; a session revoked elsewhere stays valid here for at most five minutes.
 		session: { cookieCache: { enabled: true, maxAge: 5 * 60 } },
+		// Netlify sets this header itself and overwrites a forged one; x-forwarded-for holds two addresses there, which better-auth refuses, and every visitor would then share one limit.
+		advanced: {
+			ipAddress: { ipAddressHeaders: ["x-nf-client-connection-ip"] },
+		},
+		// Set here because better-auth does not see NODE_ENV on Netlify and stays off. The counts live in each server instance, so this only slows a flood; the numbers leave room for a classroom behind one address.
+		rateLimit: {
+			enabled: isProductionRuntime(),
+			window: 10,
+			max: 300,
+			customRules: { "/sign-in/*": { window: 10, max: 30 } },
+		},
 		databaseHooks: {
 			user: {
 				create: { after: () => trackServerEvent("account_created", {}) },

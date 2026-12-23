@@ -5,6 +5,7 @@ import {
 	pushSubscription,
 	session,
 	studyReminder,
+	syncUsage,
 	user,
 	userProfile,
 	verification,
@@ -74,6 +75,7 @@ export async function deleteAccountData(
 				),
 			),
 		db.delete(userProfile).where(eq(userProfile.userId, userId)),
+		db.delete(syncUsage).where(eq(syncUsage.userId, userId)),
 		db.delete(studyReminder).where(eq(studyReminder.userId, userId)),
 		db.delete(pushSubscription).where(eq(pushSubscription.userId, userId)),
 		db

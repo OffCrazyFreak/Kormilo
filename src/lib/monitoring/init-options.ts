@@ -69,6 +69,8 @@ export function sharedInitOptions() {
 			// A visitor whose session ended is a normal case that the screen already handles. A server function error reaches the browser as a plain Error with only its message, so the name alone is not enough.
 			/^UnauthorizedError/,
 			/^(Error: )?Prijava je potrebna$/,
+			// One account past its daily sync limit; reporting each refusal would use up the error quota.
+			/^(\w*Error: )?Dnevni limit sinkronizacije$/,
 			// A tab opened before a deploy asks for code files that no longer exist (Chrome, Firefox, Safari wording); a plain "Failed to fetch" from our own API is not matched.
 			/Failed to fetch dynamically imported module/,
 			/error loading dynamically imported module/,

@@ -18,3 +18,7 @@ Learners reach us by e-mail. The address lives in one place, `CONTACT_EMAIL` in 
 ## Later
 
 A form inside the app, so a report needs no mail client, is the next step; nothing stores reports yet (#117, report form inside the app).
+
+## Security reports
+
+`SECURITY.md` tells people how to report a security problem privately, through GitHub or the contact address. `public/.well-known/security.txt` ([RFC 9116](https://www.rfc-editor.org/rfc/rfc9116.html)) gives the same contacts to anyone who looks on the site itself. The standard recommends an `Expires` date less than a year away, so move it forward before 2027-12-01; after that date readers should not rely on the file.

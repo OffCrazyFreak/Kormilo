@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getDb } from "@/db";
 import { lookupRequestSession } from "@/features/account/server/request-session.server";
 import { requireUser } from "@/features/account/server/require-user";
+import { SyncAllowanceError } from "@/features/account/server/sync-allowance.server";
 import { syncProgressForUser } from "@/features/account/server/sync-progress.server";
 import { syncRequestSchema } from "@/features/account/utils/sync-schema";
 import { trackServerEvent } from "@/lib/analytics/server-events.server";
@@ -14,6 +15,9 @@ export const syncProgress = createServerFn({ method: "POST" })
 		try {
 			return await syncProgressForUser(getDb(), user.id, data);
 		} catch (error) {
+			// Logging or counting a refusal would let the same loop fill the log and the event quota.
+			if (error instanceof SyncAllowanceError) throw error;
+
 			// A raw database error can carry the SQL and its values, so only the log keeps it.
 			console.error("syncProgress failed", error);
 			await trackServerEvent("progress_sync_failed", {
