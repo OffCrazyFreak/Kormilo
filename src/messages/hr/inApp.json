@@ -1,0 +1,62 @@
+{
+	"account": {
+		"reminders": {
+			"denied": "Obavijesti za Kormilo su isključene. Uključi ih u postavkama mobitela pa pokušaj ponovno.",
+			"notHere": "Podsjetnik je uključen na računu, ali ne i u ovoj aplikaciji, pa ovdje ništa ne stiže."
+		},
+		"deleteDialog": {
+			"clearBrowser": "Obriši i napredak na ovom uređaju"
+		},
+		"sync": {
+			"failingDescription": "Čuva se na ovom uređaju i šaljemo ga čim veza proradi."
+		}
+	},
+	"auth": {
+		"signInOff": "Prijava trenutačno nije uključena, pa se napredak sprema samo na ovom uređaju."
+	},
+	"errors": {
+		"progressNotSaved": "Napredak se ne može spremiti na ovom uređaju"
+	},
+	"exam": {
+		"runner": {
+			"missing": {
+				"description": "Ispit koji još traje sprema se samo na ovom uređaju. Možda je započet na drugom uređaju ili je zamijenjen novim ispitom."
+			}
+		},
+		"result": {
+			"missing": {
+				"descriptionSignedOut": "Rezultati se spremaju samo na ovom uređaju."
+			}
+		},
+		"history": {
+			"savedBrowser": "Spremljeno samo na ovom uređaju."
+		}
+	},
+	"home": {
+		"firstVisit": {
+			"note": "Bez registracije. Napredak ostaje na ovom uređaju."
+		}
+	},
+	"loginNudge": {
+		"localOnly": "Bez prijave napredak je samo na ovom uređaju i možeš ga izgubiti ako ukloniš aplikaciju."
+	},
+	"progress": {
+		"localOnly": {
+			"title": "Napredak je samo na ovom uređaju",
+			"description": "Ako ukloniš aplikaciju ili obrišeš njezine podatke, možeš ga izgubiti. Prijava ga sprema na račun i prenosi na drugi uređaj, a što je već riješeno, ostaje. Besplatno je i ostaje."
+		}
+	},
+	"settings": {
+		"preparation": {
+			"localHint": "Sprema se na ovom uređaju"
+		},
+		"data": {
+			"clear": {
+				"description": "Briše napredak spremljen na ovom uređaju. Tema i jezik ostaju.",
+				"dialog": {
+					"description": "Brišemo sve odgovore, lekcije, probne ispite, kategoriju i datum ispita spremljene na ovom uređaju. To se ne može poništiti."
+				}
+			}
+		}
+	}
+}

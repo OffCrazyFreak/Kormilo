@@ -11,6 +11,7 @@ const { parse, TYPE } = requireFromIntl("@formatjs/icu-messageformat-parser");
 
 const ROOT = "src/messages";
 const SOURCE = "hr";
+const IN_APP = "inApp.";
 
 function jsonFiles(dir) {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -78,6 +79,13 @@ for (const [key, text] of source) {
 		parsed.set(key, placeholders(parse(text)));
 	} catch (error) {
 		problems.push(`${SOURCE}: ${key} is not valid ICU: ${error.message}`);
+	}
+}
+
+// The store apps' own wording replaces the website's text under the same key, so a renamed key would silently bring the website's text back.
+for (const key of source.keys()) {
+	if (key.startsWith(IN_APP) && !source.has(key.slice(IN_APP.length))) {
+		problems.push(`${SOURCE}: ${key} replaces a text that does not exist`);
 	}
 }
 

@@ -1,7 +1,6 @@
 import { useTranslations } from "use-intl";
 import { Button } from "@/components/ui/button";
 import useSubscribedHere from "@/features/account/hooks/use-subscribed-here";
-import { IS_IOS_APP } from "@/lib/native/ios-app";
 
 interface IReminderHereNoticeProps {
 	registeredEndpoints: string[];
@@ -25,7 +24,7 @@ export default function ReminderHereNotice({
 	return (
 		<div className="py-3">
 			<p className="text-[0.95rem] leading-relaxed text-muted-foreground">
-				{t(IS_IOS_APP ? "notHereApp" : "notHere")}
+				{t("notHere")}
 			</p>
 			<Button
 				type="button"

@@ -1,0 +1,62 @@
+{
+	"account": {
+		"reminders": {
+			"denied": "A Kormilo értesítései ki vannak kapcsolva. Kapcsold be őket a telefon beállításaiban, majd próbáld újra.",
+			"notHere": "Az emlékeztető be van kapcsolva a fiókodban, de ebben az alkalmazásban nem, ezért itt nem érkezik semmi."
+		},
+		"deleteDialog": {
+			"clearBrowser": "Az ezen az eszközön mentett haladást is töröld"
+		},
+		"sync": {
+			"failingDescription": "Ezen az eszközön megmarad, és elküldjük, amint újra működik a kapcsolat."
+		}
+	},
+	"auth": {
+		"signInOff": "A bejelentkezés jelenleg nincs bekapcsolva, ezért a haladásod csak ezen az eszközön mentődik."
+	},
+	"errors": {
+		"progressNotSaved": "A haladás nem menthető ezen az eszközön"
+	},
+	"exam": {
+		"runner": {
+			"missing": {
+				"description": "A folyamatban lévő vizsga csak ezen az eszközön van elmentve. Lehet, hogy másik eszközön indítottad, vagy egy új vizsga felváltotta."
+			}
+		},
+		"result": {
+			"missing": {
+				"descriptionSignedOut": "Az eredmények csak ezen az eszközön vannak elmentve."
+			}
+		},
+		"history": {
+			"savedBrowser": "Csak ezen az eszközön van elmentve."
+		}
+	},
+	"home": {
+		"firstVisit": {
+			"note": "Nem kell regisztrálni. A haladás ezen az eszközön marad."
+		}
+	},
+	"loginNudge": {
+		"localOnly": "Bejelentkezés nélkül a haladásod csak ezen az eszközön van meg, és elveszhet, ha eltávolítod az alkalmazást."
+	},
+	"progress": {
+		"localOnly": {
+			"title": "A haladás csak ezen az eszközön van",
+			"description": "Ha eltávolítod az alkalmazást vagy törlöd az adatait, elveszhet. A bejelentkezés elmenti a fiókodba, és átviszi egy másik eszközre, és ami eddig megvan, megmarad. Ingyenes, és az is marad."
+		}
+	},
+	"settings": {
+		"preparation": {
+			"localHint": "Ezen az eszközön van mentve"
+		},
+		"data": {
+			"clear": {
+				"description": "Törli az ezen az eszközön mentett haladást. A téma és a nyelv megmarad.",
+				"dialog": {
+					"description": "Töröljük az ezen az eszközön mentett összes választ, leckét, próbavizsgát, a kategóriádat és a vizsga időpontját. Ez nem vonható vissza."
+				}
+			}
+		}
+	}
+}
