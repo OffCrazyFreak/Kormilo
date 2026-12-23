@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "883bed26-61a8-4c3c-8f01-990f9020e9d7",
+  "id": "9afbed8c-69e7-49ee-96a1-41010c55f845",
   "prevId": "497e6065-3590-4d75-8e04-b1d97758d5d2",
   "tables": {
     "exam_session": {
@@ -460,6 +460,13 @@
             "token"
           ],
           "isUnique": true
+        },
+        "session_user_idx": {
+          "name": "session_user_idx",
+          "columns": [
+            "user_id"
+          ],
+          "isUnique": false
         }
       },
       "foreignKeys": {
