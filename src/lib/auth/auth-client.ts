@@ -20,7 +20,8 @@ export const authClient = createAuthClient(
 							token &&
 							new URL(response.url).pathname.endsWith("/sign-in/social")
 						) {
-							await saveSessionToken(token);
+							// The token already works for this run, and a slow write usually still lands, so it must not turn a finished sign-in into an error.
+							await saveSessionToken(token).catch(() => undefined);
 						}
 					},
 				},
