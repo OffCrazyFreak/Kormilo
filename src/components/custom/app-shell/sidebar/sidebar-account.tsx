@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
-import { NO_CAPTURE_CLASS } from "@/lib/analytics/posthog-config";
+import { NO_CAPTURE_CLASS } from "@/lib/analytics/project-config";
 import useAuthStatus from "@/lib/auth/use-auth-status";
 
 const AVATAR =

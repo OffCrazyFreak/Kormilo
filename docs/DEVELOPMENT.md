@@ -39,6 +39,7 @@ A production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLI
 | --- | --- |
 | `pnpm dev` | Vite dev server on port 3000; it stops instead of moving to another port when 3000 is taken, because local sign-in expects that URL |
 | `pnpm check` | Biome, the type checks (app and service worker), `check:architecture`, the spacing check (`scripts/checks/check-spacing.mjs`, which fails on a `gap`, `gap-x`, `gap-y`, `space-y`, `mt` or `mb` class that is not on the five spacing steps, see Spacing below), the nested surface check (`scripts/checks/check-nested-surfaces.mjs`, warnings only, see Nested surface check below), the messages index check, `check:i18n`, `check:messages` and `check:course`. `pnpm check:spacing`, `pnpm check:surfaces`, `pnpm check:i18n` and `pnpm check:messages` run one each |
+| `pnpm answers:confirm` | Record the correct answers after a question is added, removed or its answer changed on purpose ([CONTENT.md](./CONTENT.md#invariants)); it prints each change |
 | `pnpm check:course` | Check the [course catalog](./CONTENT.md#invariants), exam draws and translations without starting the app or touching the database |
 | `pnpm check:architecture` | Fallow check for [feature import boundaries](#feature-import-boundaries). It reports the source file and line for each forbidden import |
 | `pnpm dead-code` / `pnpm code-audit` | Fallow: unused files, exports, types and dependencies, and an audit of what a change adds (complexity, duplication). CI runs `pnpm dead-code` after `pnpm check` and fails the PR on unused code; on a pull request it also runs `pnpm code-audit --base origin/<target branch>`, which judges only the files the PR changes (the checkout is a full clone so the base exists), and locally you pass the same `--base origin/dev` or the audit compares nothing. `.fallowrc.json` skips the shadcn `src/components/ui` folder, the visuals' `fromVisualProps` convention, and adds the manual PWA asset script as an entry point |
@@ -97,11 +98,11 @@ A legitimate finding goes into the `ALLOWED` list at the top of the script: one 
 
 ## Tests
 
-The owner removed the automatic test suite on 2026-12-07. The content checks in [CONTENT.md](./CONTENT.md#invariants) catch invalid course data. Run the app to verify learner interactions and review copy by hand.
+The owner removed the automatic test suite on 2026-12-07. The one exception is the iPhone app's [sign-in check](./IOS.md#sign-in-check). The content checks in [CONTENT.md](./CONTENT.md#invariants) catch invalid course data. Run the app to verify learner interactions and review copy by hand.
 
 ## Git hooks
 
-`pnpm install` runs the `prepare` script, which sets `core.hooksPath` to `.githooks/`. The `commit-msg` hook checks the commit subject (`type(scope): Summary`, at most 72 characters) and rejects long dashes. Never skip the hooks with `--no-verify`.
+`pnpm install` runs the `prepare` script, which copies `.githooks/` into `.git/kormilo-hooks/` and points `core.hooksPath` there (`scripts/install-git-hooks.mjs`). Git never runs hooks from the checkout itself, because checking out a stranger's branch would then run their version before anyone read it. A changed hook works after the next `pnpm install`. `pnpm install` on a stranger's branch still runs that branch's own scripts, so read the pull request first. All worktrees share one set of hooks, and the last install wins, so run `pnpm install` on `dev` after installing on any other branch that changes them, and after moving the repository folder. The `commit-msg` hook checks the commit subject (`type(scope): Summary`, at most 72 characters) and rejects long dashes. Never skip the hooks with `--no-verify`.
 
 ## Security headers
 

@@ -16,7 +16,7 @@ The work is tracked in issue #291. Everything waits for the Apple Developer acco
 | Languages | `CFBundleLocalizations` lists the six site languages |
 | Sign-in | Google's iOS SDK, session as a bearer token (see below) |
 | Native features | haptics, the share sheet (copying the link when it fails) and the status bar through `@capacitor/haptics`, `@capacitor/share` and `@capacitor/status-bar` |
-| CI | `.github/workflows/ios.yml` builds for the simulator (Vite `--mode simulator`, so its runs never reach the visit counts) and saves a screenshot of the first screen |
+| CI | `.github/workflows/ios.yml` builds for the simulator (Vite `--mode simulator`, so its runs never reach the visit counts) and saves a screenshot of the first screen; its second job runs the [sign-in check](#sign-in-check) |
 
 ## Why the screens ship inside the app
 
@@ -40,7 +40,7 @@ Google refuses its web sign-in inside an app's web view ([Google policy](https:/
 1. The root asks `getAuthConfig` without waiting for it, so the app starts offline too. The server returns the iPhone app's Google client IDs only when `GOOGLE_IOS_CLIENT_ID` is set; without them the app shows no Prijava.
 2. Prijava opens Google's own iOS sheet through `@capgo/capacitor-social-login` (`src/lib/native/native-google-sign-in.ts`) with a fresh nonce, so the sheet shows every time (no silent return of the last account after Odjava) and the token is bound to that sign-in. A closed sheet is no error.
 3. The ID token goes to better-auth's `signIn.social({ provider: "google", idToken })`. The Google provider accepts the web and the iOS client as audiences (`src/lib/auth/auth.ts`).
-4. better-auth's `bearer` plugin (with `requireSignature`, so only the signed token counts) answers with the session token in `set-auth-token`, which the server strips from every answer not meant for the app, so no script on the website can read it (inside the app, its own page code holds the token); the app keeps it with `@capacitor/preferences` (`src/lib/native/session-token.ts`) and sends `Authorization: Bearer` with every better-auth call (`authClient`) and server function call (`src/start.ts`). Then the app loads again, as the website does after Google's redirect.
+4. better-auth's `bearer` plugin (with `requireSignature`, so only the signed token counts) answers with the session token in `set-auth-token`, which the server strips from every answer not meant for the app, so no script on the website can read it (inside the app, its own page code holds the token); the app keeps it with `@capacitor/preferences` (`src/lib/native/session-token.ts` through `phone-storage.ts`) and sends `Authorization: Bearer` with every better-auth call (`authClient`) and server function call (`src/start.ts`). Then the app loads again, as the website does after Google's redirect, but only once the token is saved on the phone; until then the running app keeps it and asks for the session itself.
 5. Odjava ends that session with `authClient.signOut()` (with the same timeout and cancel as the website) and forgets the token unless a newer sign-in replaced it; account deletion forgets it too. The app's better-auth calls send no cookies (`credentials: "omit"`).
 
 The token sits in iOS UserDefaults as plain text, which device backups include, so a restored backup carries the session to the new phone. A Keychain item with a `ThisDeviceOnly` setting would stay on the phone; the default Keychain setting migrates through an encrypted backup too.
@@ -57,6 +57,18 @@ The iOS client (bundle ID `eu.kormilo.app`) was created on 2026-12-22 in the Goo
 ## What the server allows the app
 
 The app calls across origins, from `capacitor://localhost` to kormilo.eu. `src/lib/http/ios-app-cors.ts` answers its preflight and lets it read answers, only for `/_serverFn/` and `/api/`, and only for that exact Origin. The CSRF check in `src/start.ts` accepts the app's cross-site requests by the same Origin. No website can send `capacitor://localhost` as its Origin, and the app's web view has a cookie store of its own, so these requests never carry a learner's browser cookies. better-auth trusts the same Origin (`trustedOrigins`) and the CORS answer exposes `set-auth-token`. Every Capacitor app on a phone has this Origin, so it proves nothing about who calls: only the bearer token does.
+
+## Trap: never return a plugin from an async function
+
+A Capacitor plugin is a proxy that answers every property, `then` included. JavaScript takes a value with `then` for a promise, so `async () => (await import("@capacitor/preferences")).Preferences` never finishes on the phone, and nothing reports it except `"Preferences.then()" is not implemented`. Hand on the module and take the plugin out where it is used, as `phone-storage.ts` and `native-push.ts` do. The simulator run starts the app without a stored session, so it does not catch this; the [sign-in check](#sign-in-check) does.
+
+## Sign-in check
+
+`pnpm check:iphone-sign-in` (`scripts/checks/check-iphone-sign-in.mjs`) builds the app and the website, starts the website on port 3100 with the local database, and opens the app's files in a desktop Chromium. It signs in, opens the app again and signs out, and fails when the session is not saved on the phone, not sent to the server, or still on the phone or valid on the server after signing out. It needs the browser once: `pnpm exec playwright-core install --only-shell chromium`. It overwrites `dist` and adds a session for the demo learner to `local.db`.
+
+`scripts/checks/iphone-bridge.mjs` stands in for the phone: it answers the storage and Google plugins the way iOS does. The check passes the app's server calls to the local server with the app's Origin, and the server's own CORS answer must allow it. Google's sheet, the server's check of Google's token, WebKit and Apple push are made up or missing here, so a real iPhone still has to confirm sign-in.
+
+The owner removed automatic tests on 2026-12-07 and approved this one as an exception on 2026-12-23, because the app could never read its saved session and no check noticed.
 
 ## Building
 

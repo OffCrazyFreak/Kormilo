@@ -7,6 +7,7 @@ import * as schema from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import { trackServerEvent } from "@/lib/analytics/server-events.server";
 import { getSignInSettings } from "@/lib/auth/sign-in-settings";
+import { isProductionRuntime } from "@/lib/is-production-runtime";
 import { IOS_APP_ORIGIN } from "@/lib/native/ios-app";
 import type { ServerEnv } from "@/lib/server-env";
 
@@ -37,6 +38,17 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 		account: { storeStateStrategy: "cookie", updateAccountOnSignIn: false },
 		// A signed copy of the session in a cookie, so the page's "who is signed in" call skips the database; a session revoked elsewhere stays valid here for at most five minutes.
 		session: { cookieCache: { enabled: true, maxAge: 5 * 60 } },
+		// Netlify sets this header itself and overwrites a forged one; x-forwarded-for holds two addresses there, which better-auth refuses, and every visitor would then share one limit.
+		advanced: {
+			ipAddress: { ipAddressHeaders: ["x-nf-client-connection-ip"] },
+		},
+		// Set here because better-auth does not see NODE_ENV on Netlify and stays off. The counts live in each server instance, so this only slows a flood; the numbers leave room for a classroom behind one address.
+		rateLimit: {
+			enabled: isProductionRuntime(),
+			window: 10,
+			max: 300,
+			customRules: { "/sign-in/*": { window: 10, max: 30 } },
+		},
 		databaseHooks: {
 			user: {
 				create: { after: () => trackServerEvent("account_created", {}) },
@@ -53,6 +65,10 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 			"/unlink-account",
 			"/list-accounts",
 			"/list-sessions",
+			// These hand out Google's tokens, which the app never uses; a stolen session could open a new one with them.
+			"/get-access-token",
+			"/refresh-token",
+			"/account-info",
 		],
 		// bearer lets the iPhone app send its session as a header, because its web view keeps no cookies for kormilo.eu; only the signed token it was given counts, never a raw database value. tanstackStartCookies MORA biti zadnji plugin.
 		plugins: [bearer({ requireSignature: true }), tanstackStartCookies()],

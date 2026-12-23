@@ -1,7 +1,18 @@
 import { createHash } from "node:crypto";
-import { and, desc, eq, exists, gt, max, notInArray, sql } from "drizzle-orm";
+import {
+	and,
+	desc,
+	eq,
+	exists,
+	gt,
+	like,
+	max,
+	notInArray,
+	sql,
+} from "drizzle-orm";
 import { pushSubscription, session, studyReminder, user } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
+import { DELETED_EMAIL_DOMAIN } from "@/features/account/server/delete-account.server";
 import { dueReminder } from "@/features/account/server/reminders/due-reminders";
 import {
 	DEFAULT_REMINDER_TIME,
@@ -161,6 +172,27 @@ function subscriptionStatements(
 	];
 }
 
+// A save let in just before the account was deleted can still write after it; these run last in the same batch and take it back.
+function dropIfDeletedStatements(db: ReminderWriter, userId: string) {
+	const isDeleted = exists(
+		db
+			.select({ id: user.id })
+			.from(user)
+			.where(
+				and(eq(user.id, userId), like(user.email, `%${DELETED_EMAIL_DOMAIN}`)),
+			),
+	);
+
+	return [
+		db
+			.delete(pushSubscription)
+			.where(and(eq(pushSubscription.userId, userId), isDeleted)),
+		db
+			.delete(studyReminder)
+			.where(and(eq(studyReminder.userId, userId), isDeleted)),
+	];
+}
+
 /**
  * Saves the settings. Turning the reminder off removes every push address of the learner, so nothing keeps arriving
  * on a device they no longer see; turning it on adds the address of the browser they are using.
@@ -206,6 +238,7 @@ export async function saveReminder(
 		await db.batch([
 			reminder,
 			db.delete(pushSubscription).where(eq(pushSubscription.userId, userId)),
+			...dropIfDeletedStatements(db, userId),
 		]);
 
 		return;
@@ -216,6 +249,7 @@ export async function saveReminder(
 		...(input.subscription
 			? subscriptionStatements(db, userId, input.subscription)
 			: []),
+		...dropIfDeletedStatements(db, userId),
 	]);
 }
 

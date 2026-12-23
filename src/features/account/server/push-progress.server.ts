@@ -8,7 +8,8 @@ import {
 import type { AppDatabase } from "@/db/types";
 import {
 	KNOWN_LESSON_SLUGS,
-	KNOWN_QUESTION_IDS,
+	KNOWN_QUESTIONS,
+	knownOptions,
 } from "@/features/account/server/known-content.server";
 import {
 	inChunks,
@@ -19,6 +20,7 @@ import {
 	insertBadges,
 	insertStudyDays,
 } from "@/features/account/server/push-study-days.server";
+import { addAttemptRows } from "@/features/account/server/sync-allowance.server";
 import type {
 	ISyncAttempt,
 	ISyncExamSession,
@@ -28,6 +30,14 @@ import type {
 // A free account cannot grow without bound: past these counts new rows are ignored, far above anything a real learner produces.
 const MAX_ATTEMPT_ROWS_PER_USER = 20_000;
 const MAX_EXAM_ROWS_PER_USER = 500;
+
+function onlyKnownQuestions<T>(record: Record<string, T>): Record<string, T> {
+	return Object.fromEntries(
+		Object.entries(record).filter(([questionId]) =>
+			KNOWN_QUESTIONS.has(questionId),
+		),
+	);
+}
 
 async function insertExamSessions(
 	db: AppDatabase,
@@ -66,6 +76,15 @@ async function insertExamSessions(
 				chunk.map((session) => ({
 					...session,
 					userId,
+					answers: Object.fromEntries(
+						Object.entries(onlyKnownQuestions(session.answers)).map(
+							([questionId, selected]) => [
+								questionId,
+								knownOptions(questionId, selected),
+							],
+						),
+					),
+					graded: onlyKnownQuestions(session.graded),
 					startedAt: new Date(session.startedAt),
 					finishedAt: new Date(session.finishedAt),
 					endsAt: session.endsAt === null ? null : new Date(session.endsAt),
@@ -107,14 +126,24 @@ async function ownedExamIds(
 	return owned;
 }
 
+async function countAttempts(db: AppDatabase, userId: string) {
+	const [stored] = await db
+		.select({ total: count() })
+		.from(questionAttempt)
+		.where(eq(questionAttempt.userId, userId));
+
+	return stored?.total ?? 0;
+}
+
 async function insertAttempts(
 	db: AppDatabase,
 	userId: string,
 	sent: readonly ISyncAttempt[],
+	attemptRows: number | null,
 ): Promise<number> {
 	// Answers to questions that are not in the course carry nothing a learner could have produced.
 	const fresh = await withoutStored(
-		sent.filter((attempt) => KNOWN_QUESTION_IDS.has(attempt.questionId)),
+		sent.filter((attempt) => KNOWN_QUESTIONS.has(attempt.questionId)),
 		(attempt) => attempt.id,
 		async (ids) =>
 			(
@@ -130,15 +159,15 @@ async function insertAttempts(
 			).map((row) => row.id),
 	);
 
-	const [stored] =
-		fresh.length === 0
-			? []
-			: await db
-					.select({ total: count() })
-					.from(questionAttempt)
-					.where(eq(questionAttempt.userId, userId));
+	if (fresh.length === 0) {
+		return 0;
+	}
 
-	const attempts = fresh.slice(0, roomLeft(MAX_ATTEMPT_ROWS_PER_USER, stored));
+	const total = attemptRows ?? (await countAttempts(db, userId));
+	const attempts = fresh.slice(
+		0,
+		roomLeft(MAX_ATTEMPT_ROWS_PER_USER, { total }),
+	);
 
 	const examIds = await ownedExamIds(db, userId, attempts);
 	let inserted = 0;
@@ -156,7 +185,7 @@ async function insertAttempts(
 						? attempt.sessionId
 						: null,
 					correct: attempt.correct,
-					selectedOptionIds: attempt.selected,
+					selectedOptionIds: knownOptions(attempt.questionId, attempt.selected),
 					mode: attempt.mode,
 					answeredAt: new Date(attempt.answeredAt),
 				})),
@@ -165,6 +194,10 @@ async function insertAttempts(
 			.returning({ id: questionAttempt.id });
 
 		inserted += rows.length;
+	}
+
+	if (inserted > 0 || attemptRows === null) {
+		await addAttemptRows(db, userId, total, inserted);
 	}
 
 	return inserted;
@@ -220,7 +253,7 @@ async function applyFlags(
 	{ flaggedAdded, flaggedRemoved }: ISyncRequest,
 ) {
 	const knownFlags = Object.entries(flaggedAdded).filter(([questionId]) =>
-		KNOWN_QUESTION_IDS.has(questionId),
+		KNOWN_QUESTIONS.has(questionId),
 	);
 
 	for (const chunk of inChunks(knownFlags)) {
@@ -257,10 +290,16 @@ export async function pushProgress(
 	db: AppDatabase,
 	userId: string,
 	request: ISyncRequest,
+	attemptRows: number | null,
 ): Promise<number> {
 	await insertExamSessions(db, userId, request.examSessions);
 
-	const insertedAttempts = await insertAttempts(db, userId, request.attempts);
+	const insertedAttempts = await insertAttempts(
+		db,
+		userId,
+		request.attempts,
+		attemptRows,
+	);
 
 	await applyLessons(db, userId, request);
 	await applyFlags(db, userId, request);
