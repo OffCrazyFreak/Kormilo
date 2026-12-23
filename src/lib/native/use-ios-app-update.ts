@@ -17,7 +17,7 @@ async function readSupportedVersion() {
 	return answerSchema.parse(await response.json());
 }
 
-/** Whether the server has moved past this copy of the iPhone app, and where to update it. Offline, or without an answer, the app counts as current. */
+/** Whether the server has moved past this copy of the iPhone app, and where to update it. `outdated` is null until the server has answered, so offline nothing is claimed. */
 export default function useIosAppUpdate() {
 	const { data } = useQuery({
 		queryKey: ["ios-app-version"],
@@ -27,9 +27,9 @@ export default function useIosAppUpdate() {
 	});
 
 	return {
-		outdated:
-			data !== undefined &&
-			isOlderVersion(IOS_APP_VERSION, data.oldestSupported),
+		outdated: data
+			? isOlderVersion(IOS_APP_VERSION, data.oldestSupported)
+			: null,
 		storeUrl: data?.storeUrl ?? null,
 	};
 }

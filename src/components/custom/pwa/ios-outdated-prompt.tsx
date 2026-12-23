@@ -13,7 +13,12 @@ export default function IosOutdatedPrompt() {
 	const t = useTranslations("pwa.iosOutdated");
 
 	useEffect(() => {
+		// Clearing a toast right before showing it can swallow the new one, so nothing happens until there is an answer.
+		if (outdated === null) return;
+
 		if (!outdated) {
+			toast.dismiss(IOS_OUTDATED_TOAST_ID);
+
 			return;
 		}
 
