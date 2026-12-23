@@ -47,11 +47,12 @@ The token sits in iOS UserDefaults as plain text, which device backups include, 
 
 `capacitor.config.ts` turns off the plugin's Facebook and Twitter providers, so the Facebook SDK never ships (App Review flags it as tracking). Sign in with Apple joins once #276 is merged.
 
-### Owner steps for Google in the app
+### The app's Google client
 
-1. In the Google Cloud project of the website's client, create an OAuth client of type iOS with bundle ID `eu.kormilo.app` (free, needs no Apple account).
-2. Set its client ID as `GOOGLE_IOS_CLIENT_ID` in Netlify (production).
-3. Add the reversed client ID (`com.googleusercontent.apps.<number>-<id>`) as a URL scheme under `CFBundleURLTypes` in `ios/App/App/Info.plist`; Google's SDK needs it to return to the app. Client IDs are public, so this goes in the repo.
+The iOS client (bundle ID `eu.kormilo.app`) was created on 2026-12-22 in the Google Cloud project of the website's client. Its ID lives in two places that must name the same client:
+
+- `GOOGLE_IOS_CLIENT_ID` in Netlify (production), which the server hands to the app and accepts as a second audience. A changed value reaches the server with the next deploy.
+- The reversed ID as a URL scheme under `CFBundleURLTypes` in `ios/App/App/Info.plist`, which Google's SDK needs to return to the app. Client IDs are public, so this one is in the repo, and changing it needs a new App Store build.
 
 ## What the server allows the app
 
@@ -72,7 +73,13 @@ The icon (`AppIcon-512@2x.png`, 1024 pixels, opaque) and the launch image (`spla
 
 ## TestFlight and the App Store
 
-`.github/workflows/ios-release.yml` (started by hand, runs only after an owner approves the `app-store` GitHub environment) builds the app, archives it with automatic signing, sets the build number to the [run number and attempt](https://docs.github.com/en/actions/reference/workflows-and-actions/variables) separated by a period and uploads it to App Store Connect, where it appears in TestFlight. For example, the first two attempts of run 17 use `17.1` and `17.2`. After a newer run has uploaded, start a new dispatch instead of retrying an older run. It stops with a notice while `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` or `APPLE_TEAM_ID` is missing from that environment's secrets. `ios/App/ExportOptions.plist` holds the export settings; the team id is added at run time.
+`.github/workflows/ios-release.yml` (started by hand, runs only after an owner approves the `app-store` GitHub environment) builds the app, archives it with automatic signing, takes the version from `IOS_APP_VERSION` in `src/lib/native/ios-app-version.ts`, sets the build number to the [run number and attempt](https://docs.github.com/en/actions/reference/workflows-and-actions/variables) separated by a period and uploads it to App Store Connect, where it appears in TestFlight. For example, the first two attempts of run 17 use `17.1` and `17.2`. After a newer run has uploaded, start a new dispatch instead of retrying an older run. It stops with a notice while `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` or `APPLE_TEAM_ID` is missing from that environment's secrets. `ios/App/ExportOptions.plist` holds the export settings; the team id is added at run time.
+
+### Versions and older apps
+
+Raise `IOS_APP_VERSION` in the PR that prepares the next App Store release, because Apple takes no more builds for a version it has already released.
+
+An installed app keeps its own screens, so it can meet a newer server. On start, and again when the learner returns after an hour, it reads `GET /api/ios-app-version`. When its version is older than `OLDEST_SUPPORTED_IOS_APP_VERSION`, a notice that stays on screen until closed asks for an update. The answer also carries the App Store address from `src/lib/pwa/app-stores.ts`, because version 1.0 is built before its listing exists. Learning goes on, because the lessons are on the phone. Raise the oldest version only when a server change breaks older apps (a renamed server function file, a changed input) and the newer app is already in the App Store. Never change the address or the shape of that answer.
 
 `ios/App/App/PrivacyInfo.xcprivacy` is the app's privacy manifest: no tracking, the reason `CA92.1` for UserDefaults (`@capacitor/preferences` keeps the session token and the push address there; Capacitor declares its own), and the data the app collects, matching the Play Data safety answers. The App Store privacy labels in App Store Connect must say the same:
 

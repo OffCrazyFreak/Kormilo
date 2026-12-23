@@ -1,0 +1,62 @@
+{
+	"account": {
+		"reminders": {
+			"denied": "Le notifiche di Kormilo sono disattivate. Attivale nelle impostazioni del telefono e riprova.",
+			"notHere": "Il promemoria è attivo per il tuo account, ma non in questa app, quindi qui non arriva nulla."
+		},
+		"deleteDialog": {
+			"clearBrowser": "Elimina anche i progressi su questo dispositivo"
+		},
+		"sync": {
+			"failingDescription": "Restano salvati su questo dispositivo e li inviamo appena la connessione torna."
+		}
+	},
+	"auth": {
+		"signInOff": "L'accesso al momento non è attivo, quindi i progressi vengono salvati solo su questo dispositivo."
+	},
+	"errors": {
+		"progressNotSaved": "Non è possibile salvare i progressi su questo dispositivo"
+	},
+	"exam": {
+		"runner": {
+			"missing": {
+				"description": "Un esame ancora in corso è salvato solo su questo dispositivo. Forse è stato iniziato su un altro dispositivo o è stato sostituito da un nuovo esame."
+			}
+		},
+		"result": {
+			"missing": {
+				"descriptionSignedOut": "I risultati sono salvati solo su questo dispositivo."
+			}
+		},
+		"history": {
+			"savedBrowser": "Salvata solo su questo dispositivo."
+		}
+	},
+	"home": {
+		"firstVisit": {
+			"note": "Senza registrazione. I progressi restano su questo dispositivo."
+		}
+	},
+	"loginNudge": {
+		"localOnly": "Senza accesso i progressi sono solo su questo dispositivo e puoi perderli se rimuovi l'app."
+	},
+	"progress": {
+		"localOnly": {
+			"title": "I progressi sono solo su questo dispositivo",
+			"description": "Se rimuovi l'app o ne cancelli i dati, puoi perderli. Accedere li salva nel tuo account e li porta su un altro dispositivo, e quello che hai già risolto resta. È gratis e lo resta."
+		}
+	},
+	"settings": {
+		"preparation": {
+			"localHint": "Salvato su questo dispositivo"
+		},
+		"data": {
+			"clear": {
+				"description": "Elimina i progressi salvati su questo dispositivo. Tema e lingua restano.",
+				"dialog": {
+					"description": "Eliminiamo tutte le risposte, le lezioni, le simulazioni d'esame, la tua categoria e la data dell'esame salvate su questo dispositivo. Non si può annullare."
+				}
+			}
+		}
+	}
+}

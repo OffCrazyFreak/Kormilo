@@ -21,6 +21,7 @@ import AuthStatusProvider from "@/lib/auth/auth-status-provider";
 import { loadAreas } from "@/lib/content/load-course";
 import loadMessages from "@/lib/i18n/load-messages";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/locales";
+import useAppWording from "@/lib/i18n/use-app-wording";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
 import useAppShellLanguage from "@/lib/native/use-app-shell-language";
 import { APP_ICONS, SITE_NAME } from "@/lib/product/identity";
@@ -160,7 +161,7 @@ function RootDocument({ children }: IRootDocumentProps) {
 		| undefined;
 	const locale = loaderData?.locale ?? DEFAULT_LOCALE;
 	// A few Croatian texts are bundled for the error page that shows when the loader failed.
-	const messages = loaderData?.messages ?? fallbackMessages;
+	const messages = useAppWording(loaderData?.messages ?? fallbackMessages);
 	useAppShellLanguage(locale);
 
 	return (

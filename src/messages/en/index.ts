@@ -10,6 +10,7 @@ import exam from "./exam.json";
 import examSettings from "./examSettings.json";
 import glossary from "./glossary.json";
 import home from "./home.json";
+import inApp from "./inApp.json";
 import landing from "./landing.json";
 import languageSuggestion from "./languageSuggestion.json";
 import languageSwitch from "./languageSwitch.json";
@@ -88,6 +89,7 @@ export default {
 	"examSettings": examSettings,
 	"glossary": glossary,
 	"home": home,
+	"inApp": inApp,
 	"landing": landing,
 	"languageSuggestion": languageSuggestion,
 	"languageSwitch": languageSwitch,

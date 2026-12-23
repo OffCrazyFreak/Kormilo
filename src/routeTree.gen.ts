@@ -22,6 +22,7 @@ import { Route as SiteIndexRouteImport } from './routes/_site/index'
 import { Route as SitePravilaPrivatnostiRouteImport } from './routes/_site/pravila-privatnosti'
 import { Route as SiteUvjetiKoristenjaRouteImport } from './routes/_site/uvjeti-koristenja'
 import { Route as SiteVizualiRouteImport } from './routes/_site/vizuali'
+import { Route as ApiIosAppVersionRouteImport } from './routes/api/ios-app-version'
 import { Route as ApiSignOutRouteImport } from './routes/api/sign-out'
 import { Route as AppIspitIndexRouteImport } from './routes/_app/ispit/index'
 import { Route as AppIspitSessionIdRouteImport } from './routes/_app/ispit/$sessionId'
@@ -103,6 +104,11 @@ const SiteVizualiRoute = SiteVizualiRouteImport.update({
   id: '/vizuali',
   path: '/vizuali',
   getParentRoute: () => SiteRoute,
+} as any)
+const ApiIosAppVersionRoute = ApiIosAppVersionRouteImport.update({
+  id: '/api/ios-app-version',
+  path: '/api/ios-app-version',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ApiSignOutRoute = ApiSignOutRouteImport.update({
   id: '/api/sign-out',
@@ -209,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
   '/vizuali': typeof SiteVizualiRoute
+  '/api/ios-app-version': typeof ApiIosAppVersionRoute
   '/api/sign-out': typeof ApiSignOutRoute
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
@@ -240,6 +247,7 @@ export interface FileRoutesByTo {
   '/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
   '/vizuali': typeof SiteVizualiRoute
+  '/api/ios-app-version': typeof ApiIosAppVersionRoute
   '/api/sign-out': typeof ApiSignOutRoute
   '/ispit/$sessionId': typeof AppIspitSessionIdRoute
   '/ispit/povijest': typeof AppIspitPovijestRoute
@@ -273,6 +281,7 @@ export interface FileRoutesById {
   '/_site/pravila-privatnosti': typeof SitePravilaPrivatnostiRoute
   '/_site/uvjeti-koristenja': typeof SiteUvjetiKoristenjaRoute
   '/_site/vizuali': typeof SiteVizualiRoute
+  '/api/ios-app-version': typeof ApiIosAppVersionRoute
   '/api/sign-out': typeof ApiSignOutRoute
   '/_site/': typeof SiteIndexRoute
   '/_app/ispit/$sessionId': typeof AppIspitSessionIdRoute
@@ -307,6 +316,7 @@ export interface FileRouteTypes {
     | '/pravila-privatnosti'
     | '/uvjeti-koristenja'
     | '/vizuali'
+    | '/api/ios-app-version'
     | '/api/sign-out'
     | '/ispit/$sessionId'
     | '/ispit/povijest'
@@ -338,6 +348,7 @@ export interface FileRouteTypes {
     | '/pravila-privatnosti'
     | '/uvjeti-koristenja'
     | '/vizuali'
+    | '/api/ios-app-version'
     | '/api/sign-out'
     | '/ispit/$sessionId'
     | '/ispit/povijest'
@@ -370,6 +381,7 @@ export interface FileRouteTypes {
     | '/_site/pravila-privatnosti'
     | '/_site/uvjeti-koristenja'
     | '/_site/vizuali'
+    | '/api/ios-app-version'
     | '/api/sign-out'
     | '/_site/'
     | '/_app/ispit/$sessionId'
@@ -396,6 +408,7 @@ export interface RootRouteChildren {
   SiteRoute: typeof SiteRouteWithChildren
   OfflineRoute: typeof OfflineRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiIosAppVersionRoute: typeof ApiIosAppVersionRoute
   ApiSignOutRoute: typeof ApiSignOutRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiRemindersRunRoute: typeof ApiRemindersRunRoute
@@ -493,6 +506,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/vizuali'
       preLoaderRoute: typeof SiteVizualiRouteImport
       parentRoute: typeof SiteRoute
+    }
+    '/api/ios-app-version': {
+      id: '/api/ios-app-version'
+      path: '/api/ios-app-version'
+      fullPath: '/api/ios-app-version'
+      preLoaderRoute: typeof ApiIosAppVersionRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/sign-out': {
       id: '/api/sign-out'
@@ -692,6 +712,7 @@ const rootRouteChildren: RootRouteChildren = {
   SiteRoute: SiteRouteWithChildren,
   OfflineRoute: OfflineRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiIosAppVersionRoute: ApiIosAppVersionRoute,
   ApiSignOutRoute: ApiSignOutRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiRemindersRunRoute: ApiRemindersRunRoute,

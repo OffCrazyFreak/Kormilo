@@ -108,7 +108,7 @@ export default function useReminderSettings() {
 
 		if (result.status === "denied") {
 			// With the reminder already on there is no blocked notice, so the toast is the only answer to the tap.
-			toast.error(t(IS_IOS_APP ? "deniedApp" : "denied"));
+			toast.error(t("denied"));
 			await queryClient.invalidateQueries({ queryKey: SETTINGS_KEY });
 
 			return;

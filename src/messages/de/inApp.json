@@ -1,0 +1,62 @@
+{
+	"account": {
+		"reminders": {
+			"denied": "Benachrichtigungen für Kormilo sind ausgeschaltet. Schalte sie in den Handyeinstellungen ein und versuche es erneut.",
+			"notHere": "Die Erinnerung ist für dein Konto eingeschaltet, aber nicht in dieser App, deshalb kommt hier nichts an."
+		},
+		"deleteDialog": {
+			"clearBrowser": "Auch den Fortschritt auf diesem Gerät löschen"
+		},
+		"sync": {
+			"failingDescription": "Er wird auf diesem Gerät gespeichert, und wir senden ihn, sobald die Verbindung wieder funktioniert."
+		}
+	},
+	"auth": {
+		"signInOff": "Die Anmeldung ist gerade nicht eingeschaltet, deshalb wird dein Fortschritt nur auf diesem Gerät gespeichert."
+	},
+	"errors": {
+		"progressNotSaved": "Der Fortschritt kann auf diesem Gerät nicht gespeichert werden"
+	},
+	"exam": {
+		"runner": {
+			"missing": {
+				"description": "Eine laufende Prüfung wird nur auf diesem Gerät gespeichert. Vielleicht wurde sie auf einem anderen Gerät begonnen oder durch eine neue Prüfung ersetzt."
+			}
+		},
+		"result": {
+			"missing": {
+				"descriptionSignedOut": "Ergebnisse werden nur auf diesem Gerät gespeichert."
+			}
+		},
+		"history": {
+			"savedBrowser": "Nur auf diesem Gerät gespeichert."
+		}
+	},
+	"home": {
+		"firstVisit": {
+			"note": "Ohne Registrierung. Der Fortschritt bleibt auf diesem Gerät."
+		}
+	},
+	"loginNudge": {
+		"localOnly": "Ohne Anmeldung ist dein Fortschritt nur auf diesem Gerät und kann verloren gehen, wenn du die App entfernst."
+	},
+	"progress": {
+		"localOnly": {
+			"title": "Der Fortschritt ist nur auf diesem Gerät",
+			"description": "Wenn du die App entfernst oder ihre Daten löschst, kann er verloren gehen. Die Anmeldung speichert ihn in deinem Konto und überträgt ihn auf ein anderes Gerät, und was du schon gelöst hast, bleibt erhalten. Das ist kostenlos und bleibt es."
+		}
+	},
+	"settings": {
+		"preparation": {
+			"localHint": "Wird auf diesem Gerät gespeichert"
+		},
+		"data": {
+			"clear": {
+				"description": "Löscht den auf diesem Gerät gespeicherten Fortschritt. Design und Sprache bleiben.",
+				"dialog": {
+					"description": "Wir löschen alle Antworten, Lektionen, Probeprüfungen, deine Kategorie und dein Prüfungsdatum, die auf diesem Gerät gespeichert sind. Das lässt sich nicht rückgängig machen."
+				}
+			}
+		}
+	}
+}
