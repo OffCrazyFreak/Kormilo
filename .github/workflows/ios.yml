@@ -71,6 +71,7 @@ jobs:
       # `cap sync` just wrote the full list of plugins; one missing from the committed list would be missing on phones.
       - run: diff "$RUNNER_TEMP/Package.swift" ios/App/CapApp-SPM/Package.swift || { echo "Commit the ios/App/CapApp-SPM/Package.swift that pnpm build:ios writes"; exit 1; }
       - name: Build for the simulator
+        id: build
         shell: bash
         run: |
           set -o pipefail
@@ -80,7 +81,7 @@ jobs:
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -30
       # A plugin update can need newer Swift packages than the pinned ones; this puts a fresh list in the run's files to review and commit (docs/IOS.md).
       - name: Save a fresh list of Swift packages
-        if: failure()
+        if: failure() && steps.build.outcome == 'failure'
         run: |
           RESOLVED=ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
           rm -f "$RESOLVED"
