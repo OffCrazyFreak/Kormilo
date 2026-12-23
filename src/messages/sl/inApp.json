@@ -1,0 +1,61 @@
+{
+	"account": {
+		"reminders": {
+			"notHere": "Opomnik je vklopljen na računu, ne pa v tej napravi, zato tukaj nič ne prispe."
+		},
+		"deleteDialog": {
+			"clearBrowser": "Izbriši tudi napredek v tej napravi"
+		},
+		"sync": {
+			"failingDescription": "Shranjen je v tej napravi in ga pošljemo takoj, ko povezava spet deluje."
+		}
+	},
+	"auth": {
+		"signInOff": "Prijava trenutno ni vklopljena, zato se napredek shranjuje samo v tej napravi."
+	},
+	"errors": {
+		"progressNotSaved": "Napredka v tej napravi ni mogoče shraniti"
+	},
+	"exam": {
+		"runner": {
+			"missing": {
+				"description": "Izpit, ki še poteka, se shrani samo v tej napravi. Morda je bil začet na drugi napravi ali pa ga je nadomestil nov izpit."
+			}
+		},
+		"result": {
+			"missing": {
+				"descriptionSignedOut": "Rezultati se shranjujejo samo v tej napravi."
+			}
+		},
+		"history": {
+			"savedBrowser": "Shranjeno samo v tej napravi."
+		}
+	},
+	"home": {
+		"firstVisit": {
+			"note": "Brez registracije. Napredek ostane v tej napravi."
+		}
+	},
+	"loginNudge": {
+		"localOnly": "Brez prijave je napredek samo v tej napravi in ga lahko izgubiš, če odstraniš aplikacijo."
+	},
+	"progress": {
+		"localOnly": {
+			"title": "Napredek je samo v tej napravi",
+			"description": "Če odstraniš aplikacijo ali izbrišeš njene podatke, ga lahko izgubiš. Prijava ga shrani na račun in prenese na drugo napravo, kar je že rešeno, pa ostane. Brezplačno je in tako ostane."
+		}
+	},
+	"settings": {
+		"preparation": {
+			"localHint": "Shrani se v tej napravi"
+		},
+		"data": {
+			"clear": {
+				"description": "Izbriše napredek, shranjen v tej napravi. Tema in jezik ostaneta.",
+				"dialog": {
+					"description": "Izbrišemo vse odgovore, lekcije, poskusne izpite, kategorijo in datum izpita, shranjene v tej napravi. Tega ni mogoče razveljaviti."
+				}
+			}
+		}
+	}
+}
