@@ -26,16 +26,15 @@ jobs:
           node-version: 26
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:ios
-      - name: Pack the screens and the native plugins
-        shell: bash
-        run: |
-          grep -o 'node_modules/[^"]*' ios/App/CapApp-SPM/Package.swift > "$RUNNER_TEMP/plugins.txt"
-          tar --create --gzip --dereference --file "$RUNNER_TEMP/app.tgz" --files-from "$RUNNER_TEMP/plugins.txt" \
-            ios/App/CapApp-SPM/Package.swift node_modules/@capacitor/ios ios/App/App/public ios/App/App/capacitor.config.json ios/App/App/config.xml
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: app
-          path: ${{ runner.temp }}/app.tgz
+          name: screens
+          path: |
+            ios/App/App/public
+            ios/App/App/capacitor.config.json
+            ios/App/App/config.xml
+          include-hidden-files: true
+          if-no-files-found: error
           retention-days: 1
   testflight:
     needs: build
@@ -61,18 +60,31 @@ jobs:
       - if: steps.keys.outputs.ready == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - if: steps.keys.outputs.ready == 'true'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - if: steps.keys.outputs.ready == 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
+      # The native plugins come from the lockfile, never from the build job, whose dependencies could have changed them. No dependency may run its own code here, so nothing but pnpm runs.
+      - if: steps.keys.outputs.ready == 'true'
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Point the Xcode project at the plugins
+        if: steps.keys.outputs.ready == 'true'
+        # Does by hand what `cap sync` does in the build job: finds the installed versions and leaves out the Facebook SDK (capacitor.config.ts).
+        run: |
+          sed -i '' -E 's#node_modules/\.pnpm/[^"]*/node_modules/#node_modules/#' ios/App/CapApp-SPM/Package.swift
+          sed -i '' '/facebook-ios-sdk/d' node_modules/@capgo/capacitor-social-login/Package.swift
       - if: steps.keys.outputs.ready == 'true'
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: app
-          path: ${{ runner.temp }}
-      - name: Unpack the screens and the native plugins
+          name: screens
+          path: ${{ runner.temp }}/screens
+      - name: Take the screens from the build job
         if: steps.keys.outputs.ready == 'true'
-        # Only these paths, so the packed files can never replace the Xcode project, the scripts or the signing settings from the repository.
-        run: tar -xzf "$RUNNER_TEMP/app.tgz" node_modules ios/App/CapApp-SPM/Package.swift ios/App/App/public ios/App/App/capacitor.config.json ios/App/App/config.xml
+        # Only plain files, and only these three, so the build job can change what the app shows but not how it is built and signed.
+        run: |
+          if [ -n "$(find "$RUNNER_TEMP/screens" ! -type f ! -type d)" ]; then echo "The screens contain a link"; exit 1; fi
+          for NAME in public capacitor.config.json config.xml; do cp -R "$RUNNER_TEMP/screens/$NAME" ios/App/App/; done
       - name: Show the Xcode version
         if: steps.keys.outputs.ready == 'true'
         # App Store Connect refuses uploads built with an SDK older than its minimum; this shows which one the runner used.
