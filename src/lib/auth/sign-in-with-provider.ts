@@ -15,6 +15,7 @@ import { saveAppleAppToken } from "@/lib/native/apple-code.functions";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { nativeAppleIdToken } from "@/lib/native/native-apple-sign-in";
 import { nativeGoogleIdToken } from "@/lib/native/native-google-sign-in";
+import { isSessionTokenSaved } from "@/lib/native/session-token";
 import { SIGN_IN_LANGUAGE_SNAPSHOT_KEY } from "@/lib/product/storage";
 import { writeSnapshot } from "@/lib/session/session-snapshot";
 
@@ -67,6 +68,18 @@ function restoreOnReturnFromCache() {
 	window.addEventListener("pageshow", onPageShow);
 }
 
+// A fresh load reads the sign-in back from the phone. While it is not saved there, a load would lose it, so the running app only asks for its session.
+async function showSignedInApp() {
+	if (await isSessionTokenSaved()) {
+		window.location.reload();
+
+		return;
+	}
+
+	setSigningIn(false);
+	askSessionAgain();
+}
+
 export type SignInProvider = "google" | "apple";
 
 interface INativeSignIn {
@@ -116,7 +129,7 @@ async function signInInApp(provider: SignInProvider): Promise<boolean> {
 		);
 	}
 
-	window.location.reload();
+	await showSignedInApp();
 
 	return true;
 }
