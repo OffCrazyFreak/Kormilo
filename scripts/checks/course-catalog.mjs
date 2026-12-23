@@ -8,12 +8,12 @@ const {
 	EXAM_SUBJECT_IDS,
 	INTRO_LESSON,
 } = await import("@/content/active-course");
-const { KNOWN_LESSON_SLUGS, KNOWN_QUESTION_IDS } = await import(
+const { KNOWN_LESSON_SLUGS, KNOWN_QUESTIONS } = await import(
 	"@/features/account/server/known-content.server"
 );
 const { matchesLevel } = await import("@/lib/content/course-selectors");
 
-const { syncProfileSchema, syncRequestSchema } = await import(
+const { syncIdSchema, syncProfileSchema } = await import(
 	"@/features/account/utils/sync-schema"
 );
 
@@ -115,12 +115,8 @@ function checkSubjectLabels(labels, problems) {
 
 export function checkCatalog(course, lessons, questions, problems) {
 	checkBaseRegistration(course, problems);
-	checkSyncKeys(
-		lessons.keys(),
-		syncRequestSchema.shape.lessonsAdded.keyType,
-		"lessons",
-		problems,
-	);
+	checkSyncKeys(lessons.keys(), syncIdSchema, "lessons", problems);
+	checkSyncKeys(questions.keys(), syncIdSchema, "questions", problems);
 	checkSyncKeys(
 		course.examOffices.map((office) => office.id),
 		syncProfileSchema.shape.examOffice.unwrap(),
@@ -133,6 +129,11 @@ export function checkCatalog(course, lessons, questions, problems) {
 		checkAreaCoverage(course, area, problems);
 	}
 	checkIntro(course.introLessonSlug, lessons, problems);
-	checkKnownIds("questions", KNOWN_QUESTION_IDS, questions, problems);
+	checkKnownIds(
+		"questions",
+		new Set(KNOWN_QUESTIONS.keys()),
+		questions,
+		problems,
+	);
 	checkKnownIds("lessons", KNOWN_LESSON_SLUGS, lessons, problems);
 }

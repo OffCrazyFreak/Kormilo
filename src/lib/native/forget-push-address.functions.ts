@@ -8,10 +8,13 @@ import { getAuth } from "@/lib/auth/auth";
 
 const endpoint = z.string().max(2048);
 
+// The app keeps every address it ever saved until sign-out, so the limit stays far above a real phone; without one, a list of bad entries fills the server's memory before the session is checked.
+const MAX_ENDPOINTS = 100;
+
 // Installed copies still remove one address and sign out in a separate request.
 const input = z.union([
 	z.object({ endpoint }),
-	z.object({ endpoints: z.array(endpoint) }),
+	z.object({ endpoints: z.array(endpoint).max(MAX_ENDPOINTS) }),
 ]);
 
 /** Before signing out, remove this phone's push addresses for the current learner. */

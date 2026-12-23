@@ -7,6 +7,7 @@ import {
 	createMiddleware,
 	createStart,
 } from "@tanstack/react-start";
+import { isBodyTooLarge } from "@/lib/http/body-limit";
 import { canonicalSearchUrl } from "@/lib/http/canonical-search";
 import {
 	allowIosAppToRead,
@@ -96,6 +97,11 @@ const iosAppCorsMiddleware = createMiddleware().server(
 	},
 );
 
+const bodyLimitMiddleware = createMiddleware().server(
+	async ({ next, request }) =>
+		isBodyTooLarge(request) ? new Response(null, { status: 413 }) : next(),
+);
+
 // The app is the one cross-site caller allowed: no website can send its Origin, and the app's web view has a cookie store of its own, so its requests never carry a learner's browser cookies.
 function isIosAppRequest(request: Request): boolean {
 	return request.headers.get("Origin") === IOS_APP_ORIGIN;
@@ -127,6 +133,7 @@ export const startInstance = createStart(() => ({
 		securityHeadersMiddleware,
 		canonicalSearchMiddleware,
 		iosAppCorsMiddleware,
+		bodyLimitMiddleware,
 		csrfMiddleware,
 	],
 	functionMiddleware: [sentryGlobalFunctionMiddleware],
