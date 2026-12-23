@@ -9,12 +9,14 @@ import LanguageSuggestion from "@/components/custom/layout/language/language-sug
 import RouteProgress from "@/components/custom/layout/route-progress";
 import AppUpdatePrompt from "@/components/custom/pwa/app-update-prompt";
 import InstallBanner from "@/components/custom/pwa/install-banner";
+import IosOutdatedPrompt from "@/components/custom/pwa/ios-outdated-prompt";
 import WindowScrollFade from "@/components/custom/scroll-fade/window-scroll-fade";
 import SearchHost from "@/components/custom/search/search-host";
 import useWarmSearch from "@/components/custom/search/use-warm-search";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/sonner";
 import bottomBarHeight from "@/lib/bottom-bar-height";
+import { IS_IOS_APP } from "@/lib/native/ios-app";
 import ProgressProvider from "@/lib/progress/progress-provider";
 import { cn } from "@/lib/utils";
 
@@ -87,6 +89,7 @@ export default function AppLayout({ background }: IAppLayoutProps) {
 				{!immersive && <BottomNav />}
 				{!immersive && <InstallBanner aboveTabBar />}
 				<AppUpdatePrompt />
+				{IS_IOS_APP && <IosOutdatedPrompt />}
 
 				{search.isOpen && <SearchHost onOpenChange={search.setIsOpen} />}
 
