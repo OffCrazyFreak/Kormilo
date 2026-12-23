@@ -12,13 +12,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Dependencies run their own code here, so this job must never get a secret or the app-store environment.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      # The Capacitor command line needs at least Node 24; the website builds on the .nvmrc version.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:ios
+      - name: Pack the screens and the native plugins
+        shell: bash
+        run: |
+          grep -o 'node_modules/[^"]*' ios/App/CapApp-SPM/Package.swift > "$RUNNER_TEMP/plugins.txt"
+          tar --create --gzip --dereference --file "$RUNNER_TEMP/app.tgz" --files-from "$RUNNER_TEMP/plugins.txt" \
+            ios/App/CapApp-SPM/Package.swift node_modules/@capacitor/ios ios/App/App/public ios/App/App/capacitor.config.json ios/App/App/config.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app
+          path: ${{ runner.temp }}/app.tgz
+          retention-days: 1
   testflight:
+    needs: build
     runs-on: macos-latest
     timeout-minutes: 60
     environment: app-store
     if: github.ref == 'refs/heads/main'
     steps:
-      # The secrets reach only this step and the signing step, never the install scripts of dependencies.
       - name: Stop when the Apple keys are not set yet
         id: keys
         env:
@@ -36,16 +61,18 @@ jobs:
       - if: steps.keys.outputs.ready == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - if: steps.keys.outputs.ready == 'true'
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      # The Capacitor command line needs at least Node 24; the website builds on the .nvmrc version.
-      - if: steps.keys.outputs.ready == 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
       - if: steps.keys.outputs.ready == 'true'
-        run: pnpm install --frozen-lockfile
-      - if: steps.keys.outputs.ready == 'true'
-        run: pnpm build:ios
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: app
+          path: ${{ runner.temp }}
+      - name: Unpack the screens and the native plugins
+        if: steps.keys.outputs.ready == 'true'
+        # Only these paths, so the packed files can never replace the Xcode project, the scripts or the signing settings from the repository.
+        run: tar -xzf "$RUNNER_TEMP/app.tgz" node_modules ios/App/CapApp-SPM/Package.swift ios/App/App/public ios/App/App/capacitor.config.json ios/App/App/config.xml
       - name: Show the Xcode version
         if: steps.keys.outputs.ready == 'true'
         # App Store Connect refuses uploads built with an SDK older than its minimum; this shows which one the runner used.
@@ -69,6 +96,7 @@ jobs:
           # A retry keeps its run number even when Apple already accepted the first upload.
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -onlyUsePackageVersionsFromResolvedFile \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT" \
             "${AUTH[@]}" archive > "$RUNNER_TEMP/archive.log" 2>&1 || { tail -200 "$RUNNER_TEMP/archive.log"; rm -f "$KEY"; exit 1; }
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \

@@ -72,7 +72,16 @@ jobs:
           set -o pipefail
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -onlyUsePackageVersionsFromResolvedFile \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -30
+      # A plugin update can need newer Swift packages than the pinned ones; this puts a fresh list in the run's files to review and commit (docs/IOS.md).
+      - name: Save a fresh list of Swift packages
+        if: failure()
+        run: |
+          RESOLVED=ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+          rm -f "$RESOLVED"
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -resolvePackageDependencies | tail -30
+          mkdir -p shots && cp "$RESOLVED" shots/
       - name: Open the app in a simulator
         run: |
           DEVICE=$(xcrun simctl list devices available | grep -m1 -E 'iPhone 1[5-9]|iPhone 2' | sed -E 's/.*\(([0-9A-F-]{36})\).*/\1/')
