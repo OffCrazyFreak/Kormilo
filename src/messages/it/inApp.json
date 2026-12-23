@@ -1,7 +1,8 @@
 {
 	"account": {
 		"reminders": {
-			"notHere": "Il promemoria è attivo per il tuo account, ma non su questo dispositivo, quindi qui non arriva nulla."
+			"denied": "Le notifiche di Kormilo sono disattivate. Attivale nelle impostazioni del telefono e riprova.",
+			"notHere": "Il promemoria è attivo per il tuo account, ma non in questa app, quindi qui non arriva nulla."
 		},
 		"deleteDialog": {
 			"clearBrowser": "Elimina anche i progressi su questo dispositivo"

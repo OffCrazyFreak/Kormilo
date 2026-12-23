@@ -1,7 +1,8 @@
 {
 	"account": {
 		"reminders": {
-			"notHere": "Az emlékeztető be van kapcsolva a fiókodban, de ezen az eszközön nem, ezért itt nem érkezik semmi."
+			"denied": "A Kormilo értesítései ki vannak kapcsolva. Kapcsold be őket a telefon beállításaiban, majd próbáld újra.",
+			"notHere": "Az emlékeztető be van kapcsolva a fiókodban, de ebben az alkalmazásban nem, ezért itt nem érkezik semmi."
 		},
 		"deleteDialog": {
 			"clearBrowser": "Az ezen az eszközön mentett haladást is töröld"

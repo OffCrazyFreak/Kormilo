@@ -1,7 +1,8 @@
 {
 	"account": {
 		"reminders": {
-			"notHere": "Opomnik je vklopljen na računu, ne pa v tej napravi, zato tukaj nič ne prispe."
+			"denied": "Obvestila za Kormilo so izklopljena. Vklopi jih v nastavitvah telefona in poskusi znova.",
+			"notHere": "Opomnik je vklopljen na računu, ne pa v tej aplikaciji, zato tukaj nič ne prispe."
 		},
 		"deleteDialog": {
 			"clearBrowser": "Izbriši tudi napredek v tej napravi"

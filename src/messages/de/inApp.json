@@ -1,7 +1,8 @@
 {
 	"account": {
 		"reminders": {
-			"notHere": "Die Erinnerung ist für dein Konto eingeschaltet, aber nicht auf diesem Gerät, deshalb kommt hier nichts an."
+			"denied": "Benachrichtigungen für Kormilo sind ausgeschaltet. Schalte sie in den Handyeinstellungen ein und versuche es erneut.",
+			"notHere": "Die Erinnerung ist für dein Konto eingeschaltet, aber nicht in dieser App, deshalb kommt hier nichts an."
 		},
 		"deleteDialog": {
 			"clearBrowser": "Auch den Fortschritt auf diesem Gerät löschen"

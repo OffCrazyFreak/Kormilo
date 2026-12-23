@@ -1,7 +1,8 @@
 {
 	"account": {
 		"reminders": {
-			"notHere": "The reminder is on for your account, but not on this device, so nothing arrives here."
+			"denied": "Notifications for Kormilo are off. Turn them on in your phone settings and try again.",
+			"notHere": "The reminder is on for your account, but not in this app, so nothing arrives here."
 		},
 		"deleteDialog": {
 			"clearBrowser": "Also delete progress on this device"

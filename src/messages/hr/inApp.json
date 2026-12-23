@@ -1,7 +1,8 @@
 {
 	"account": {
 		"reminders": {
-			"notHere": "Podsjetnik je uključen na računu, ali ne i na ovom uređaju, pa ovdje ništa ne stiže."
+			"denied": "Obavijesti za Kormilo su isključene. Uključi ih u postavkama mobitela pa pokušaj ponovno.",
+			"notHere": "Podsjetnik je uključen na računu, ali ne i u ovoj aplikaciji, pa ovdje ništa ne stiže."
 		},
 		"deleteDialog": {
 			"clearBrowser": "Obriši i napredak na ovom uređaju"
