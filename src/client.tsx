@@ -14,7 +14,7 @@ const locale = LOCALES.find(
 	(candidate) => candidate === document.documentElement.lang,
 );
 
-const RELOAD_PAUSE_MS = 60_000;
+const RELOAD_PAUSE_MS = 10 * 60_000;
 
 /** A phone can reopen a saved page from before a release, which asks for files the site no longer has; only a fresh page knows the new ones. The time in the history entry stops a loop when that does not help. */
 function reloadOldPage(): boolean {
