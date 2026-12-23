@@ -1,5 +1,6 @@
 import { COURSE_SLUG, loadModules } from "../lib-load-content.mjs";
 import { checkContentTranslations } from "./check-content-i18n.mjs";
+import { answerProblems } from "./course-answers.mjs";
 import { identifierProblems } from "./course-identifiers.mjs";
 
 const modules = await loadModules();
@@ -20,6 +21,8 @@ if (problems.length === 0) {
 	const { examProblems } = await import("./course-exams.mjs");
 	problems.push(...examProblems(course));
 }
+
+problems.push(...answerProblems(course));
 
 if (!checkContentTranslations(modules)) {
 	process.exitCode = 1;

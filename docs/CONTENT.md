@@ -17,7 +17,7 @@ Use `defineCourse` to supply optional material. Missing study cards, recurring t
 1. Register the URL identifier once in `AREA_SLUGS` at the intended position. Its position determines the displayed order and the order in which questions enter the exam pool. Moving an existing entry can change a seeded draw.
 2. Supply the metadata in `areas/<slug>/area.ts` and bind it under that ID in `areas-index.ts`. Supply the lessons and questions in the same folder and bind both in `index.ts`. The base and translated lists derive each position from the same IDs. TypeScript checks that the two maps cover every ID and that the supplied data belongs to that area.
 3. Add the translated area to each language’s `areas.ts`, and include translated lessons and questions in the language’s `index.ts`. Follow [I18N.md](./I18N.md) for review and source hashes.
-4. Run `pnpm check`. Verify the sidebar link, a lesson title search, a practice link with the new area and the sitemap. None of these needs a new route for an existing lesson block type.
+4. Run `pnpm answers:confirm` once the new answers are checked, then `pnpm check`. Verify the sidebar link, a lesson title search, a practice link with the new area and the sitemap. None of these needs a new route for an existing lesson block type.
 
 ## Files
 
@@ -73,7 +73,10 @@ Run `pnpm check:course` before publishing. It loads the original and translation
 - Give each area practice questions for each level it teaches. A lesson check must link back to its lesson and be visible at the block's level. A common block needs a common question. Glossary entries can point across areas. Use registered visuals and the allowed source and level tags.
 - Single and true-false questions have exactly one correct answer. True-false options are `t` then `f`. Multi questions have at least two correct answers. Keep question and option IDs, selectable answers and exam totals within the account sync limits.
 - Give a recurring topic questions from one area. Its cards can come from several areas. No question or card may belong to two topics. Reserve fewer places than the draw size. A topic with no candidates for a category has no quota there. An exemption cannot reduce an applicable topic below its quota.
+- `voditelj-brodice/answer-key.json` lists the confirmed correct options of every question. A question whose correct options differ from the list, a new question and a removed one all fail the check, because a wrong answer marked as correct in every language is otherwise valid data. Check the answer against its official source, run `pnpm answers:confirm` and commit the changed list with the question, so the review shows each changed answer. The app never reads the list.
 - The checker uses the selected course rules to count distinct eligible questions for A, each B subject and B with the first aid exemption. It also draws each scenario twice with seeds 1, 2, 42 and 100 to compare order, membership, group sizes and quotas.
+
+The list holds option IDs, not texts. Swapping the texts of two options changes the right answer without changing the list; the translation check reports it as changed Croatian text.
 
 Review facts, answer meaning, sources, wording and translations by hand. Avoid long dashes in copy, including the minus sign and horizontal bar. A structural check cannot tell when a changed question under an existing ID would change a saved answer's meaning.
 
