@@ -37,6 +37,16 @@ export async function clearSessionToken(): Promise<void> {
 	await removeFromPhone(NATIVE_SESSION_TOKEN_KEY);
 }
 
+/** Whether the token in use would survive a fresh load of the app. */
+export async function isSessionTokenSaved(): Promise<boolean> {
+	const [inUse, saved] = await Promise.all([
+		readSessionToken(),
+		readFromPhone(NATIVE_SESSION_TOKEN_KEY).catch(() => null),
+	]);
+
+	return inUse !== undefined && inUse === saved;
+}
+
 /** The header the app adds to its server calls; none while signed out. */
 export async function sessionAuthHeader(): Promise<Record<string, string>> {
 	const token = await readSessionToken();

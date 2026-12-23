@@ -13,6 +13,7 @@ import toastError from "@/lib/errors/toast-error";
 import { localeOfPath } from "@/lib/i18n/locales";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
 import { nativeGoogleIdToken } from "@/lib/native/native-google-sign-in";
+import { isSessionTokenSaved } from "@/lib/native/session-token";
 import { SIGN_IN_LANGUAGE_SNAPSHOT_KEY } from "@/lib/product/storage";
 import { writeSnapshot } from "@/lib/session/session-snapshot";
 
@@ -65,6 +66,18 @@ function restoreOnReturnFromCache() {
 	window.addEventListener("pageshow", onPageShow);
 }
 
+// A fresh load reads the sign-in back from the phone. While it is not saved there, a load would lose it, so the running app only asks for its session.
+async function showSignedInApp() {
+	if (await isSessionTokenSaved()) {
+		window.location.reload();
+
+		return;
+	}
+
+	setSigningIn(false);
+	askSessionAgain();
+}
+
 /** The iPhone app signs in with Google's iOS SDK; a fresh load then shows the signed-in app, as the website's return from Google does. False when the learner closed Google's sheet. */
 async function signInInApp(): Promise<boolean> {
 	const { iosGoogle } = await getAppAuthConfig();
@@ -88,7 +101,7 @@ async function signInInApp(): Promise<boolean> {
 		throw new Error("The server refused the Google ID token");
 	}
 
-	window.location.reload();
+	await showSignedInApp();
 
 	return true;
 }
