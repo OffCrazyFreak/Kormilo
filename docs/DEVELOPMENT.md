@@ -101,7 +101,7 @@ The owner removed the automatic test suite on 2026-12-07. The content checks in 
 
 ## Git hooks
 
-`pnpm install` runs the `prepare` script, which sets `core.hooksPath` to `.githooks/`. The `commit-msg` hook checks the commit subject (`type(scope): Summary`, at most 72 characters) and rejects long dashes. Never skip the hooks with `--no-verify`.
+`pnpm install` runs the `prepare` script, which copies `.githooks/` into `.git/kormilo-hooks/` and points `core.hooksPath` there (`scripts/install-git-hooks.mjs`). Git never runs hooks from the checkout itself, because checking out a stranger's branch would then run their version before anyone read it. A changed hook works after the next `pnpm install`. `pnpm install` on a stranger's branch still runs that branch's own scripts, so read the pull request first. All worktrees share one set of hooks, and the last install wins, so run `pnpm install` on `dev` after installing on any other branch that changes them, and after moving the repository folder. The `commit-msg` hook checks the commit subject (`type(scope): Summary`, at most 72 characters) and rejects long dashes. Never skip the hooks with `--no-verify`.
 
 ## Security headers
 
