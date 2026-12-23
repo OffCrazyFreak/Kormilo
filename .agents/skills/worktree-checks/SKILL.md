@@ -17,7 +17,7 @@ pnpm install --frozen-lockfile
 
 Never link or symlink the main checkout's `node_modules` into a worktree. pnpm run there rewrites the shared links to point into the worktree, and the main checkout breaks once the worktree is deleted. In the main checkout every top-level link points into `.pnpm/`, so `find node_modules -maxdepth 1 -type l ! -lname '.pnpm/*'` prints nothing; any output means it needs `rm -rf node_modules && pnpm install --frozen-lockfile`.
 
-The install also sets `core.hooksPath` to `.githooks`, which holds the commit message check.
+The install also copies `.githooks` into `.git/kormilo-hooks` and points `core.hooksPath` there; it holds the commit message check.
 
 ## Checks
 
