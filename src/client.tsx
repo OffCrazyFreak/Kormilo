@@ -14,20 +14,43 @@ const locale = LOCALES.find(
 	(candidate) => candidate === document.documentElement.lang,
 );
 
-if (locale && needsCourse(window.location.pathname)) {
-	// One retry covers a dropped connection (seen in iPhone in-app browsers); a second failure must not stop the page from starting, and the app route then shows its error page with a retry.
-	await loadCourse(locale)
-		.catch(() => loadCourse(locale))
-		.catch(() => undefined);
+const RELOAD_PAUSE_MS = 60_000;
+
+/** A phone can reopen a saved page from before a release, which asks for files the site no longer has; only a fresh page knows the new ones. The time in the history entry stops a loop when that does not help. */
+function reloadOldPage(): boolean {
+	const lastReload = Number(window.history.state?.reloadedAt ?? 0);
+
+	if (!navigator.onLine || Date.now() - lastReload < RELOAD_PAUSE_MS) {
+		return false;
+	}
+
+	window.history.replaceState(
+		{ ...window.history.state, reloadedAt: Date.now() },
+		"",
+	);
+	window.location.reload();
+
+	return true;
 }
 
-greetConsole();
+function hydrate() {
+	greetConsole();
 
-startTransition(() => {
-	hydrateRoot(
-		document,
-		<StrictMode>
-			<StartClient />
-		</StrictMode>,
-	);
-});
+	startTransition(() => {
+		hydrateRoot(
+			document,
+			<StrictMode>
+				<StartClient />
+			</StrictMode>,
+		);
+	});
+}
+
+if (locale && needsCourse(window.location.pathname)) {
+	// One retry covers a dropped connection (seen in iPhone in-app browsers); a failure after the reload must not stop the page from starting, and the app route then shows its error page with a retry.
+	await loadCourse(locale)
+		.catch(() => loadCourse(locale))
+		.then(hydrate, () => reloadOldPage() || hydrate());
+} else {
+	hydrate();
+}
