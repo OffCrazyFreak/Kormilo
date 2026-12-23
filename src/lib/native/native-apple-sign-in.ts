@@ -1,4 +1,9 @@
+import { withTimeout } from "@/lib/with-timeout";
+
 // The iPhone app signs in with Apple's own sheet (App Review expects it over a web page) and hands the ID token to better-auth.
+
+// Sign-out and account deletion wait for the clean-up, so it must not hold them open.
+const FORGET_TIMEOUT_MS = 3000;
 
 interface IAppleIdToken {
 	token: string;
@@ -70,9 +75,13 @@ export async function forgetNativeAppleSignIn(): Promise<void> {
 	try {
 		const { SocialLogin } = await import("@capgo/capacitor-social-login");
 
-		await SocialLogin.initialize({ apple: { redirectUrl: "" } });
-		await SocialLogin.logout({ provider: "apple", clearCachedUserInfo: true });
+		await withTimeout(
+			SocialLogin.initialize({ apple: { redirectUrl: "" } }).then(() =>
+				SocialLogin.logout({ provider: "apple", clearCachedUserInfo: true }),
+			),
+			FORGET_TIMEOUT_MS,
+		);
 	} catch {
-		// Nobody signed in with Apple on this phone, so there is nothing to remove.
+		// Nobody signed in with Apple on this phone, or it did not answer in time; the server has already ended the session.
 	}
 }
