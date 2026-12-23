@@ -1,4 +1,9 @@
 import { APNS_ENDPOINT_PREFIX } from "@/lib/native/ios-app";
+import {
+	readFromPhone,
+	removeFromPhone,
+	saveOnPhone,
+} from "@/lib/native/phone-storage";
 import { NATIVE_PUSH_ENDPOINT_KEY } from "@/lib/product/storage";
 
 // The plugin loads only inside the iPhone app; the website never downloads it.
@@ -11,12 +16,9 @@ type NativePushResult =
 	| { status: "denied" }
 	| { status: "failed" };
 
-async function pushPlugin() {
-	return (await import("@capacitor/push-notifications")).PushNotifications;
-}
-
-async function preferences() {
-	return (await import("@capacitor/preferences")).Preferences;
+// Hands on the module, never the plugin; see phone-storage.ts for why.
+function pushModule() {
+	return import("@capacitor/push-notifications");
 }
 
 let pendingAddressChange = Promise.resolve();
@@ -32,9 +34,7 @@ export function withNativePushLock<T>(task: () => Promise<T>): Promise<T> {
 }
 
 export async function storedNativeEndpoints(): Promise<string[]> {
-	const { value } = await (await preferences()).get({
-		key: NATIVE_PUSH_ENDPOINT_KEY,
-	});
+	const value = await readFromPhone(NATIVE_PUSH_ENDPOINT_KEY);
 	if (!value) return [];
 	if (value.startsWith(APNS_ENDPOINT_PREFIX)) return [value];
 
@@ -60,26 +60,25 @@ export async function storedNativeEndpoint(): Promise<string | null> {
 // Keep every address a write might have saved even if the server reply is lost.
 export async function saveNativeEndpoint(endpoint: string): Promise<void> {
 	const previous = await storedNativeEndpoints();
-	await (await preferences()).set({
-		key: NATIVE_PUSH_ENDPOINT_KEY,
-		value: JSON.stringify([
-			endpoint,
-			...previous.filter((old) => old !== endpoint),
-		]),
-	});
+	await saveOnPhone(
+		NATIVE_PUSH_ENDPOINT_KEY,
+		JSON.stringify([endpoint, ...previous.filter((old) => old !== endpoint)]),
+	);
 }
 
 export async function forgetNativeEndpoint(): Promise<void> {
-	await (await preferences()).remove({ key: NATIVE_PUSH_ENDPOINT_KEY });
+	await removeFromPhone(NATIVE_PUSH_ENDPOINT_KEY);
 }
 
 /** Whether iOS already lets the app show notifications, without asking. */
 export async function nativePushGranted(): Promise<boolean> {
-	return (await (await pushPlugin()).checkPermissions()).receive === "granted";
+	const { PushNotifications } = await pushModule();
+
+	return (await PushNotifications.checkPermissions()).receive === "granted";
 }
 
 async function permissionGranted(): Promise<boolean> {
-	const push = await pushPlugin();
+	const { PushNotifications: push } = await pushModule();
 	const { receive } = await push.checkPermissions();
 
 	if (receive === "prompt" || receive === "prompt-with-rationale") {
@@ -91,7 +90,7 @@ async function permissionGranted(): Promise<boolean> {
 
 /** The phone's current address for Apple's push service, or null when iOS gave none in time. */
 export async function nativePushEndpoint(): Promise<string | null> {
-	const push = await pushPlugin();
+	const { PushNotifications: push } = await pushModule();
 
 	return new Promise((resolve) => {
 		const handles: Promise<{ remove: () => Promise<void> }>[] = [];
@@ -147,7 +146,8 @@ export async function subscribeNative(): Promise<NativePushResult> {
 export async function onNativePushTap(
 	open: (path: string) => void,
 ): Promise<() => void> {
-	const listener = await (await pushPlugin()).addListener(
+	const { PushNotifications } = await pushModule();
+	const listener = await PushNotifications.addListener(
 		"pushNotificationActionPerformed",
 		(action) => {
 			const url: unknown = action.notification.data?.url;
