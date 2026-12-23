@@ -10,7 +10,7 @@ import {
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
-import { NO_CAPTURE_CLASS } from "@/lib/analytics/posthog-config";
+import { NO_CAPTURE_CLASS } from "@/lib/analytics/project-config";
 import type { IViewer } from "@/lib/auth/auth-status-context";
 import useSignOut from "@/lib/auth/use-sign-out";
 import { cn } from "@/lib/utils";

@@ -1,4 +1,4 @@
-import { VISITOR_COUNTRY_URL } from "@/lib/analytics/posthog-config";
+import { VISITOR_COUNTRY_URL } from "@/lib/analytics/project-config";
 
 const LOOKUP_TIMEOUT_MS = 1000;
 
