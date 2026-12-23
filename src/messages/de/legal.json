@@ -150,7 +150,7 @@
 						"anonymises": "Es ersetzt Namen, E-Mail-Adresse und Bild durch anonyme Daten; aus einer Sicherung der Datenbank ließen sie sich höchstens noch einen Tag lang wiederherstellen, danach nie mehr"
 					},
 					"whatStays": "Antworten auf Fragen, Lektionen, Probeprüfungen, Markierungen, Abzeichen und Lerntage bleiben ohne Namen, E-Mail-Adresse und Verbindung zu einem Google-Konto in der Datenbank, als Statistik darüber, welche Fragen schwierig sind. Den Fortschritt in diesem Browser löschen wir nur, wenn du das im selben Schritt auswählst. Wenn du dich später erneut mit demselben Google-Konto anmeldest, erhältst du ein neues Konto ohne die alten Daten; Fortschritt, der noch in diesem Browser ist, wird dann dorthin übertragen.",
-					"noAccess": "Wenn du nicht in dein Konto kommst, bitte unter <contact>contact@kormilo.eu</contact> um die Löschung."
+					"noAccess": "Wenn du nicht in dein Konto kommst, bitte unter <contact>contact@kormilo.eu</contact> um die Löschung. Wenn deine E-Mail-Adresse inzwischen an eine andere Person vergeben wurde und diese sich damit angemeldet hat, ist sie in deinem Konto nicht mehr gespeichert; nenne uns dann den Namen im Konto."
 				}
 			},
 			"storage": {

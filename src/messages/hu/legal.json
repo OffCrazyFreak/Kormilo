@@ -150,7 +150,7 @@
 						"anonymises": "a nevet, az e-mail-címet és a képet anonim adatokra cseréli; egy adatbázis-mentés legfeljebb még egy napig visszahozhatja őket, utána soha"
 					},
 					"whatStays": "A kérdésekre adott válaszok, a leckék, a próbavizsgák, a megjelölések, a jelvények és a tanulónapok név, e-mail-cím és Google-fiókhoz kötés nélkül maradnak az adatbázisban, statisztikaként arról, mely kérdések nehezek. A haladást ebben a böngészőben csak akkor töröljük, ha ugyanabban a lépésben ezt választod. Ha később újra bejelentkezel ugyanazzal a Google-fiókkal, új fiókot kapsz a régi adatok nélkül; a böngészőben még meglévő haladás ilyenkor átkerül abba.",
-					"noAccess": "Ha nem tudsz belépni a fiókodba, a törlést a <contact>contact@kormilo.eu</contact> címen kérheted."
+					"noAccess": "Ha nem tudsz belépni a fiókodba, a törlést a <contact>contact@kormilo.eu</contact> címen kérheted. Ha az e-mail-címedet időközben másnak adták, és az illető bejelentkezett vele, a fiókod már nem tárolja ezt a címet, ezért írd meg nekünk a fiókban szereplő nevet."
 				}
 			},
 			"storage": {
