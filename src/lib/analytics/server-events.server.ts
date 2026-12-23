@@ -3,7 +3,7 @@ import { PostHog } from "posthog-node";
 import {
 	POSTHOG_INGEST_HOST,
 	POSTHOG_TOKEN,
-} from "@/lib/analytics/posthog-config";
+} from "@/lib/analytics/project-config";
 import { isProductionRuntime } from "@/lib/is-production-runtime";
 import { SITE_ORIGIN } from "@/lib/seo/site";
 

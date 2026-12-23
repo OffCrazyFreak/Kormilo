@@ -3,7 +3,7 @@ import {
 	POSTHOG_BROWSER_HOST,
 	POSTHOG_TOKEN,
 	POSTHOG_UI_HOST,
-} from "@/lib/analytics/posthog-config";
+} from "@/lib/analytics/project-config";
 import { scrubEvent } from "@/lib/analytics/scrub-event";
 import { registerSender } from "@/lib/analytics/track";
 import { lookUpVisitorCountry } from "@/lib/analytics/visitor-country";
