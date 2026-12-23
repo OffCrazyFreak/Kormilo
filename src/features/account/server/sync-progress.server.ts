@@ -6,6 +6,7 @@ import {
 	readExamSessions,
 	readProgressSets,
 } from "@/features/account/server/read-progress.server";
+import { takeSyncAllowance } from "@/features/account/server/sync-allowance.server";
 import type {
 	ISyncRequest,
 	ISyncResponse,
@@ -17,7 +18,8 @@ export async function syncProgressForUser(
 	userId: string,
 	request: ISyncRequest,
 ): Promise<ISyncResponse> {
-	const insertedAttempts = await pushProgress(db, userId, request);
+	const attemptRows = await takeSyncAllowance(db, userId, request);
+	const insertedAttempts = await pushProgress(db, userId, request, attemptRows);
 	const profile = await mergeProfile(db, userId, request.profile);
 	const sets = await readProgressSets(db, userId);
 
