@@ -37,6 +37,10 @@ const ENV = {
 	GOOGLE_CLIENT_ID: "made-up-web-client",
 	GOOGLE_CLIENT_SECRET: "made-up-secret",
 	GOOGLE_IOS_CLIENT_ID: "made-up-iphone-client",
+	// Keeps this run out of the live Sentry project, whatever the shell or .env.local holds.
+	SENTRY_AUTH_TOKEN: "",
+	SENTRY_DSN: "",
+	VITE_SENTRY_DSN: "",
 };
 
 async function run(args, env = {}) {
@@ -70,7 +74,19 @@ async function createDemoSession() {
 	return decodeURIComponent(token);
 }
 
+function isServerUp() {
+	return fetch(SERVER_ORIGIN).then(
+		() => true,
+		() => false,
+	);
+}
+
 async function startServer() {
+	assert.ok(
+		!(await isServerUp()),
+		`Port ${SERVER_PORT} is taken, stop what runs there first`,
+	);
+
 	const server = spawn(
 		process.execPath,
 		[
@@ -91,7 +107,7 @@ async function startServer() {
 	for (let attempt = 0; attempt < SERVER_START_TRIES; attempt++) {
 		assert.equal(server.exitCode, null, "The local server stopped");
 
-		if (await fetch(SERVER_ORIGIN).catch(() => null)) {
+		if (await isServerUp()) {
 			return;
 		}
 
@@ -161,15 +177,17 @@ async function openPhone(browser, sessionToken) {
 
 		await route.fulfill(answer);
 	});
-	await context.route(`${SITE_ORIGIN}/api/auth/sign-in/social`, (route) =>
-		route.fulfill({
-			headers: {
-				"access-control-allow-origin": APP_ORIGIN,
-				"access-control-expose-headers": "set-auth-token",
-				"set-auth-token": sessionToken,
-			},
-			json: { redirect: false, token: sessionToken, user: {} },
-		}),
+	await context.route(
+		`${SITE_ORIGIN}/api/auth/sign-in/social`,
+		async (route) => {
+			// The server refuses the made-up Google token, but its headers still decide whether the app may read the session.
+			const { headers } = await askLocalServer(route.request());
+
+			await route.fulfill({
+				headers: { ...headers, "set-auth-token": sessionToken },
+				json: { redirect: false, token: sessionToken, user: {} },
+			});
+		},
 	);
 
 	return {
@@ -197,10 +215,20 @@ async function waitUntil(isDone, problem) {
 	throw new Error(problem);
 }
 
+async function isSessionValid(sessionToken) {
+	const response = await fetch(`${SERVER_ORIGIN}/api/auth/get-session`, {
+		headers: { authorization: `Bearer ${sessionToken}` },
+	});
+
+	return Boolean((await response.json())?.user);
+}
+
 async function checkSignIn(phone, sessionToken) {
 	const signInButton = (page) =>
 		page.getByRole("button", { name: common.signIn }).first();
 	const isSignedIn = () => Boolean(phone.sessionAnswer()?.user);
+
+	assert.ok(await isSessionValid(sessionToken), "The test session is refused");
 
 	const firstOpen = await phone.open();
 	await signInButton(firstOpen).click();
@@ -221,9 +249,17 @@ async function checkSignIn(phone, sessionToken) {
 		() => !phone.savedToken(),
 		"Signing out left the session on the phone",
 	);
+	await waitUntil(
+		async () => !(await isSessionValid(sessionToken)),
+		"Signing out left the session valid on the server",
+	);
 	await secondOpen.close();
 
 	const thirdOpen = await phone.open();
+	await waitUntil(
+		() => phone.sessionAnswer() !== undefined,
+		"The reopened app never asked for its session",
+	);
 	await signInButton(thirdOpen).waitFor();
 	assert.ok(!isSignedIn(), "The app is signed in again after signing out");
 }

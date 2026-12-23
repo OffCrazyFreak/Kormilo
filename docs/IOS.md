@@ -64,7 +64,7 @@ A Capacitor plugin is a proxy that answers every property, `then` included. Java
 
 ## Sign-in check
 
-`pnpm check:iphone-sign-in` (`scripts/checks/check-iphone-sign-in.mjs`) builds the app and the website, starts the website on port 3100 with the local database, and opens the app's files in a desktop Chromium. It signs in, opens the app again and signs out, and fails when the session is not saved on the phone, not sent to the server or not removed. It needs the browser once: `pnpm exec playwright-core install --only-shell chromium`. It overwrites `dist` and adds a session for the demo learner to `local.db`.
+`pnpm check:iphone-sign-in` (`scripts/checks/check-iphone-sign-in.mjs`) builds the app and the website, starts the website on port 3100 with the local database, and opens the app's files in a desktop Chromium. It signs in, opens the app again and signs out, and fails when the session is not saved on the phone, not sent to the server, or still on the phone or valid on the server after signing out. It needs the browser once: `pnpm exec playwright-core install --only-shell chromium`. It overwrites `dist` and adds a session for the demo learner to `local.db`.
 
 `scripts/checks/iphone-bridge.mjs` stands in for the phone: it answers the storage and Google plugins the way iOS does. The check passes the app's server calls to the local server with the app's Origin, and the server's own CORS answer must allow it. Google's sheet, the server's check of Google's token, WebKit and Apple push are made up or missing here, so a real iPhone still has to confirm sign-in.
 
