@@ -112,6 +112,19 @@ Pages, server functions and `/api/auth/*` get their security headers from the mi
 
 The server runs as one Netlify function. The first request to a fresh function instance takes about 10 seconds (measured on 2026-12-13: five of 100 requests in an hour, each the first one after a release deploy, even a plain redirect), while the median is 0.5 s. The same server starts in 0.2 s on a laptop, so the time goes into the host starting the 9 MB bundle (a hypothesis; the bundle size on Netlify was not readable). After a deploy to production, request the home page once (`curl -s -o /dev/null https://kormilo.eu/`) so the first visitor does not wait. A function that has been idle for a while starts cold again, and nothing here prevents that.
 
+## Page cache on Netlify
+
+Every page the server builds and every server function costs one function call, and Netlify's free plan has 125,000 a month for the site. Netlify marked the site as over that limit on 2026-12-23. In one hour of 2026-12-24 there were 592 calls: 152 for the offline page, which each new service worker fetches in all six languages, 104 for the home page (58 of them from Sentry's uptime check) and 90 for the session check.
+
+`cachePage` in `src/lib/http/page-cache.ts`, called from `src/start.ts`, therefore marks every successful page with `Netlify-CDN-Cache-Control: public, durable, max-age=86400, stale-while-revalidate=86400`. Netlify then [answers from its cache](https://docs.netlify.com/build/caching/caching-overview/) without a call, and a new deploy empties that cache. The browser still gets `no-cache`. Redirects, errors, `/api/*`, server functions and responses that set a cookie are never kept.
+
+- A page must never read the session, a cookie or `Accept-Language` on the server, because the next visitor would get the same copy. The browser asks who is signed in after the page loads.
+- A changed Netlify variable needs a new deploy before the pages show it.
+- Pages carry Sentry's trace tags of whoever opened them first, so `src/instrument.client.ts` removes them before Sentry starts.
+- Sentry's uptime check runs every 10 minutes and opens `/api/ios-app-version`, which is never cached, because a cached home page would hide a server that is down.
+
+To check it, run `curl -s -o /dev/null -D - https://kormilo.eu/offline` twice: `cache-status` shows a `hit`. A `curl -I` asks with HEAD, which is not kept.
+
 ## Netlify head comment
 
 On the live site Netlify inserts an HTML comment and a line break at the start of `<head>`. The comment is not there locally or on deploy previews, so to test the cleanup script in `src/routes/__root.tsx` run `pnpm build`, `pnpm preview` and put a small proxy in front that adds the comment after `<meta charSet="utf-8"/>`; the browser console must stay free of `Minified React error #418`.

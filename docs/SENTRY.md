@@ -23,7 +23,7 @@ After changing the SDK or server build, package `.netlify/v1/functions/netlify-v
 
 | File | What it does |
 | --- | --- |
-| `src/instrument.client.ts` | Starts Sentry in the browser; imported first in `src/client.tsx` |
+| `src/instrument.client.ts` | Starts Sentry in the browser; imported first in `src/client.tsx`. It first removes the trace tags of a [cached page](./DEVELOPMENT.md#page-cache-on-netlify) |
 | `src/instrument.server.ts` | Starts Sentry on the server; imported first in `src/server.ts` (Netlify builds without Nitro, so Sentry's plugin does not load it) |
 | `src/server.ts` | Wraps the request handler so server errors and traces are captured |
 | `src/start.ts` | Sentry's request and server function middleware, first in the list |
