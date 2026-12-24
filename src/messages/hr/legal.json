@@ -154,7 +154,7 @@
 						"anonymises": "ime, e-mail i sliku zamjenjuje anonimnim podacima; iz sigurnosne kopije baze mogli bi se vratiti još najviše jedan dan, a nakon toga više nikako"
 					},
 					"whatStays": "Odgovori na pitanja, lekcije, probni ispiti, oznake, značke i dani učenja ostaju u bazi bez imena, e-maila i veze s Google ili Apple računom, kao statistika o tome koja su pitanja teška. Napredak u ovom pregledniku brišemo samo ako to odabereš u istom koraku. Ako se poslije opet prijaviš istim Google ili Apple računom, dobivaš novi račun bez starih podataka; napredak koji je ostao u ovom pregledniku tada se prenosi u njega.",
-					"noAccess": "Ako ne možeš ući u račun, brisanje zatraži na <contact>contact@kormilo.eu</contact>."
+					"noAccess": "Ako ne možeš ući u račun, brisanje zatraži na <contact>contact@kormilo.eu</contact>. Ako je tvoja e-mail adresa u međuvremenu dodijeljena drugoj osobi i ona se njome prijavila, uz tvoj račun te adrese više nema, pa nam napiši ime s računa."
 				}
 			},
 			"storage": {

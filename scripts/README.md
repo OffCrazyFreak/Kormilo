@@ -8,6 +8,7 @@ The `.mjs` scripts run in Node. The translation scripts also read TypeScript thr
 - `checks/check-nested-surfaces.mjs` backs `pnpm check:surfaces`: warns, never fails, about a bordered, ringed or shadowed surface inside another one.
 - `checks/check-i18n.mjs` backs `pnpm check:i18n`: fails on interface text written in code instead of `src/messages`.
 - `checks/check-iphone-sign-in.mjs` backs `pnpm check:iphone-sign-in`: signs in, reopens and signs out in the iPhone app's files, with `checks/iphone-bridge.mjs` standing in for the phone ([IOS.md](../docs/IOS.md#sign-in-check)).
+- `link-ios-plugins.mjs`: points the iPhone app's native plugins at the installed Capacitor, for the release and the simulator run ([IOS.md](../docs/IOS.md#testflight-and-the-app-store)); run it once after an install.
 - `checks/check-messages.mjs` backs `pnpm check:messages`: every message is valid ICU and every language has the keys and placeholders of Croatian.
 - `pnpm check:course` runs `checks/check-course.mjs` and the `checks/course-*.mjs` helpers. See [course invariants](../docs/CONTENT.md#invariants) for the catalog, answer, sync and exam checks. This includes translation validation and runs once in `pnpm check`.
 - `checks/course-answers.mjs` backs `pnpm answers:confirm`: records the correct answers in the course's `answer-key.json`, which `check:course` compares with the questions.

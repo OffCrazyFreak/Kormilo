@@ -8,6 +8,9 @@ import type { AppDatabase } from "@/db/types";
 import { trackServerEvent } from "@/lib/analytics/server-events.server";
 import appleClientSecret from "@/lib/auth/apple-client-secret.server";
 import { appleKeyOf } from "@/lib/auth/apple-key";
+import releaseReusedEmail, {
+	type IGoogleIdentity,
+} from "@/lib/auth/release-reused-email.server";
 import { getSignInSettings } from "@/lib/auth/sign-in-settings";
 import { isProductionRuntime } from "@/lib/is-production-runtime";
 import { IOS_APP_BUNDLE_ID, IOS_APP_ORIGIN } from "@/lib/native/ios-app";
@@ -15,7 +18,7 @@ import type { ServerEnv } from "@/lib/server-env";
 
 const APPLE_ORIGIN = "https://appleid.apple.com";
 
-function googleProvider(env: ServerEnv) {
+function googleProvider(env: ServerEnv, db: AppDatabase) {
 	return env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
 		? {
 				google: {
@@ -24,6 +27,12 @@ function googleProvider(env: ServerEnv) {
 						? [env.GOOGLE_CLIENT_ID, env.GOOGLE_IOS_CLIENT_ID]
 						: env.GOOGLE_CLIENT_ID,
 					clientSecret: env.GOOGLE_CLIENT_SECRET,
+					// Runs once Google's answer is verified and before better-auth looks for an account with the same email.
+					mapProfileToUser: async (profile: IGoogleIdentity) => {
+						await releaseReusedEmail(db, profile);
+
+						return {};
+					},
 				},
 			}
 		: {};
@@ -68,8 +77,8 @@ export function isAppleProviderReady(env: ServerEnv): boolean {
 	return appleReady.ready;
 }
 
-function socialProviders(env: ServerEnv) {
-	return { ...googleProvider(env), ...appleProvider(env) };
+function socialProviders(env: ServerEnv, db: AppDatabase) {
+	return { ...googleProvider(env, db), ...appleProvider(env) };
 }
 
 function createAuth(env: ServerEnv, db: AppDatabase) {
@@ -85,7 +94,7 @@ function createAuth(env: ServerEnv, db: AppDatabase) {
 			schema,
 		}),
 		// Google, and Apple once its settings exist (docs/ACCOUNTS.md); no email or password.
-		socialProviders: socialProviders(env),
+		socialProviders: socialProviders(env, db),
 		// The server sits far from the database, so each query costs a long round trip: the sign-in state rides in an encrypted cookie, and Google's tokens, which the app never uses, are not rewritten on every sign-in.
 		// With Apple on, each sign-in keeps the newest tokens, because account deletion must revoke the current Apple one.
 		account: {

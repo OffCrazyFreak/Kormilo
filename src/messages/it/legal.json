@@ -154,7 +154,7 @@
 						"anonymises": "sostituisce nome, e-mail e immagine con dati anonimi; un backup del database potrebbe recuperarli al massimo per un altro giorno, e poi mai più"
 					},
 					"whatStays": "Le risposte alle domande, le lezioni, le simulazioni d'esame, i contrassegni, i badge e i giorni di studio restano nel database senza nome, e-mail né collegamento a un account Google o Apple, come statistica su quali domande sono difficili. Eliminiamo i progressi in questo browser solo se lo scegli nello stesso passaggio. Se in seguito accedi di nuovo con lo stesso account Google o Apple, ottieni un account nuovo senza i vecchi dati; i progressi rimasti in questo browser vengono allora trasferiti lì.",
-					"noAccess": "Se non riesci a entrare nell'account, chiedi l'eliminazione a <contact>contact@kormilo.eu</contact>."
+					"noAccess": "Se non riesci a entrare nell'account, chiedi l'eliminazione a <contact>contact@kormilo.eu</contact>. Se nel frattempo il tuo indirizzo e-mail è stato assegnato a un'altra persona che lo ha usato per accedere, il tuo account non contiene più quell'indirizzo: scrivici il nome indicato nell'account."
 				}
 			},
 			"storage": {

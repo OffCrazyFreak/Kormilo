@@ -40,8 +40,15 @@
     {
       "idx": 5,
       "version": "6",
-      "when": 1798026769318,
-      "tag": "0005_apple-revocation",
+      "when": 1798066907136,
+      "tag": "0005_account-indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798074348678,
+      "tag": "0006_apple-revocation",
       "breakpoints": true
     }
   ]

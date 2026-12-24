@@ -154,7 +154,7 @@
 						"anonymises": "replaces the name, email and picture with anonymous data; a database backup could bring them back for at most one more day, and after that never"
 					},
 					"whatStays": "Answers to questions, lessons, mock exams, flags, badges and study days stay in the database without a name, email or link to a Google or Apple account, as statistics on which questions are hard. We delete the progress in this browser only if you choose that in the same step. If you later sign in again with the same Google or Apple account, you get a new account without the old data; any progress still in this browser is then moved into it.",
-					"noAccess": "If you cannot get into your account, ask for deletion at <contact>contact@kormilo.eu</contact>."
+					"noAccess": "If you cannot get into your account, ask for deletion at <contact>contact@kormilo.eu</contact>. If your email address has since been given to someone else and they signed in with it, your account no longer holds that address, so tell us the name on the account."
 				}
 			},
 			"storage": {
