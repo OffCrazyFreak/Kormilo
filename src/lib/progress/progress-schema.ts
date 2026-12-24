@@ -148,6 +148,7 @@ export function hasAnyProgress(progress: IProgressState): boolean {
 		progress.targetLevel !== null ||
 		progress.attempts.length > 0 ||
 		Object.keys(progress.lessonsDone).length > 0 ||
+		Object.keys(progress.cardBoxes).length > 0 ||
 		progress.lastLesson !== null
 	);
 }
