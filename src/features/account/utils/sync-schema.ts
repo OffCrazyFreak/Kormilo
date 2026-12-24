@@ -145,4 +145,6 @@ export interface ISyncResponse {
 	examSessions: ISyncExamSession[] | null;
 	/** How many attempts were new to the account, for the first "Prenijeli smo" toast. */
 	insertedAttempts: number;
+	/** Questions of the sent answers that this server does not know, so it stored none of them; a server from before this field leaves it out. */
+	unknownQuestionIds?: string[];
 }
