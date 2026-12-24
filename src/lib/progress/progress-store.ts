@@ -10,6 +10,7 @@ export type ProgressUpdate = (progress: IProgressState) => IProgressState;
 
 export interface IProgressStore {
 	getSnapshot: () => IProgressState;
+	readLatest: () => IProgressState;
 	subscribe: (onChange: () => void) => () => void;
 	update: (change: ProgressUpdate) => void;
 }
@@ -71,9 +72,7 @@ function createProgressStore(
 
 	function onStorage(event: StorageEvent) {
 		if (event.key === PROGRESS_STORAGE_KEY || event.key === null) {
-			lastRaw = event.newValue;
-			state = parseProgress(event.newValue);
-			notify();
+			if (refresh()) notify();
 		}
 	}
 
@@ -107,6 +106,11 @@ function createProgressStore(
 
 	return {
 		getSnapshot,
+
+		readLatest() {
+			if (refresh()) notify();
+			return getSnapshot();
+		},
 
 		subscribe(onChange) {
 			listeners.add(onChange);

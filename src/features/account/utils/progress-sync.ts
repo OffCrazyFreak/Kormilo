@@ -102,7 +102,7 @@ export function createProgressSync({
 
 	async function exchange() {
 		if (stopped) return;
-		const snapshot = store.getSnapshot();
+		const snapshot = store.readLatest();
 		const previous = baseline.read();
 		const known = previous?.userId === userId ? previous : null;
 		const changes = buildSyncRequest(
@@ -135,6 +135,7 @@ export function createProgressSync({
 			latest?.userId === userId ? latest : null,
 		);
 
+		const markReplyId = batch.stageReply?.(response);
 		let next = known;
 
 		store.update((now) => {
@@ -149,7 +150,9 @@ export function createProgressSync({
 
 			next = result.baseline;
 
-			return result.progress;
+			return markReplyId
+				? { ...result.progress, markReplyId }
+				: result.progress;
 		});
 
 		if (next) {

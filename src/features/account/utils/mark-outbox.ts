@@ -1,11 +1,17 @@
 import { z } from "zod";
 import {
 	type ISyncRequest,
+	type ISyncResponse,
 	markChangesSchema,
 } from "@/features/account/utils/sync-schema";
 import { MARK_SYNC_PREFIX } from "@/lib/product/storage";
 import type { IProgressState } from "@/lib/progress/progress-schema";
 import randomId from "@/lib/random-id";
+
+const snapshotSchema = z.object({
+	lessonsDone: markChangesSchema.shape.lessonsAdded,
+	flagged: markChangesSchema.shape.flaggedAdded,
+});
 
 const outboxSchema = z.object({
 	browserId: z.uuid(),
@@ -13,8 +19,8 @@ const outboxSchema = z.object({
 	pending: z
 		.object({
 			changes: markChangesSchema,
-			lessonsDone: markChangesSchema.shape.lessonsAdded,
-			flagged: markChangesSchema.shape.flaggedAdded,
+			sent: snapshotSchema,
+			reply: snapshotSchema.extend({ id: z.uuid() }).optional(),
 		})
 		.optional(),
 });
@@ -85,12 +91,16 @@ export function prepareMarkBatch(
 
 	const browserId = saved?.browserId ?? randomId();
 	const sequence = saved?.pending ? saved.sequence : (saved?.sequence ?? 0) + 1;
-	const pending = saved?.pending ?? {
+	const pending: NonNullable<Outbox["pending"]> = saved?.pending ?? {
 		changes: { lessonsAdded, lessonsRemoved, flaggedAdded, flaggedRemoved },
-		lessonsDone: progress.lessonsDone,
-		flagged: progress.flagged,
+		sent: { lessonsDone: progress.lessonsDone, flagged: progress.flagged },
 	};
 	if (!saved?.pending) write(key, { browserId, sequence, pending });
+	const applied =
+		pending.reply && progress.markReplyId === pending.reply.id
+			? pending.reply
+			: pending.sent;
+	const sent = { lessonsDone: applied.lessonsDone, flagged: applied.flagged };
 
 	return {
 		request: {
@@ -98,10 +108,20 @@ export function prepareMarkBatch(
 			...pending.changes,
 			markBatch: { userId, browserId, sequence },
 		},
-		sent: {
-			...progress,
-			lessonsDone: pending.lessonsDone,
-			flagged: pending.flagged,
+		sent: { ...progress, ...sent },
+		stageReply(response: ISyncResponse) {
+			const id = randomId();
+			const reply = {
+				id,
+				lessonsDone: response.lessonsDone,
+				flagged: response.flagged,
+			};
+			write(key, {
+				browserId,
+				sequence,
+				pending: { changes: pending.changes, sent, reply },
+			});
+			return id;
 		},
 		acknowledge() {
 			const current = read(key);
