@@ -1,3 +1,4 @@
+import type { ISyncBaseline } from "@/features/account/utils/sync-baseline";
 import type {
 	ISyncRequest,
 	ISyncResponse,
@@ -37,11 +38,24 @@ export function refusedAttemptIds(
 		.map((attempt) => attempt.id);
 }
 
-/** Adds what this exchange refused to what earlier ones did. */
+// Another tab can confirm a mark before this tab sees it on the account.
+function stillRefused(
+	earlier: ReadonlySet<string>,
+	confirmed: readonly string[] | undefined,
+	held: Record<string, number>,
+): string[] {
+	if (!earlier.size) return [];
+	const accepted = new Set(confirmed);
+	return Array.from(earlier).filter(
+		(key) => !accepted.has(key) && !Object.hasOwn(held, key),
+	);
+}
+
 export function withRefused(
 	earlier: IRefusedItems,
 	request: ISyncRequest,
 	response: ISyncResponse,
+	previous: ISyncBaseline | null,
 ): IRefusedItems {
 	return {
 		attemptIds: new Set([
@@ -49,16 +63,12 @@ export function withRefused(
 			...refusedAttemptIds(request, response),
 		]),
 		lessons: new Set([
-			...Array.from(earlier.lessons).filter(
-				(slug) => !Object.hasOwn(response.lessonsDone, slug),
-			),
+			...stillRefused(earlier.lessons, previous?.lessons, response.lessonsDone),
 			...(response.unknownLessonSlugs ??
 				missingKeys(request.lessonsAdded, response.lessonsDone)),
 		]),
 		flagged: new Set([
-			...Array.from(earlier.flagged).filter(
-				(id) => !Object.hasOwn(response.flagged, id),
-			),
+			...stillRefused(earlier.flagged, previous?.flagged, response.flagged),
 			...(response.unknownFlagIds ??
 				missingKeys(request.flaggedAdded, response.flagged)),
 		]),

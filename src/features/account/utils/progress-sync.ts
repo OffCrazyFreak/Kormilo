@@ -112,7 +112,7 @@ export function createProgressSync({
 			return;
 		}
 
-		refused = withRefused(refused, request, response);
+		refused = withRefused(refused, request, response, known);
 
 		let next = known;
 
