@@ -60,3 +60,13 @@ export const studyDay = sqliteTable(
 	},
 	(table) => [primaryKey({ columns: [table.userId, table.day] })],
 );
+
+export const markSyncCursor = sqliteTable(
+	"mark_sync_cursor",
+	{
+		userId: userIdColumn(),
+		browserId: text("browser_id").notNull(),
+		sequence: integer("sequence").notNull(),
+	},
+	(table) => [primaryKey({ columns: [table.userId, table.browserId] })],
+);

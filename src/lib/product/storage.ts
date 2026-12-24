@@ -29,3 +29,4 @@ export const NATIVE_PUSH_ENDPOINT_KEY = "kormilo.apns-endpoint";
 export const PAGES_CACHE = "pages";
 export const LANGUAGE_CHUNKS_CACHE = "language-chunks";
 export const STATIC_CACHE = "static";
+export const MARK_SYNC_PREFIX = "kormilo:mark-sync:v1:";

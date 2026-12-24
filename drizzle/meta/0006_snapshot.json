@@ -1,70 +1,9 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "ef5a5abf-f879-431b-b0d2-ae65a91bfb54",
+  "id": "b85ecd87-703b-44a9-8bc6-cde1b0b91a40",
   "prevId": "9afbed8c-69e7-49ee-96a1-41010c55f845",
   "tables": {
-    "apple_revocation": {
-      "name": "apple_revocation",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "token": {
-          "name": "token",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "token_type_hint": {
-          "name": "token_type_hint",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "attempts": {
-          "name": "attempts",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": 0
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "expires_at": {
-          "name": "expires_at",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        }
-      },
-      "indexes": {
-        "apple_revocation_expires_idx": {
-          "name": "apple_revocation_expires_idx",
-          "columns": [
-            "expires_at"
-          ],
-          "isUnique": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {}
-    },
     "exam_session": {
       "name": "exam_session",
       "columns": {
@@ -850,6 +789,59 @@
             "lesson_slug"
           ],
           "name": "lesson_progress_user_id_lesson_slug_pk"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "mark_sync_cursor": {
+      "name": "mark_sync_cursor",
+      "columns": {
+        "user_id": {
+          "name": "user_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "browser_id": {
+          "name": "browser_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "sequence": {
+          "name": "sequence",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "mark_sync_cursor_user_id_user_id_fk": {
+          "name": "mark_sync_cursor_user_id_user_id_fk",
+          "tableFrom": "mark_sync_cursor",
+          "tableTo": "user",
+          "columnsFrom": [
+            "user_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "mark_sync_cursor_user_id_browser_id_pk": {
+          "columns": [
+            "user_id",
+            "browser_id"
+          ],
+          "name": "mark_sync_cursor_user_id_browser_id_pk"
         }
       },
       "uniqueConstraints": {},
