@@ -12,7 +12,7 @@ export type DeckId = ExamSubjectId | typeof ALL_DECKS | typeof RECURRING_DECK;
 
 export interface IDeckStats {
 	total: number;
-	/** Cards last graded "Ne znam" (Leitner box 1). */
+	/** Cards in Leitner box 1: last graded "Ne znam", or missed earlier today and known since. */
 	unknown: number;
 	/** Cards in box 2 or 3 whose Leitner wait is over. */
 	due: number;
