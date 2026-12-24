@@ -1,5 +1,7 @@
 import { z } from "zod";
+
 import {
+	hasMarkChanges,
 	type ISyncRequest,
 	type ISyncResponse,
 	markChangesSchema,
@@ -85,19 +87,15 @@ export function prepareMarkBatch(
 		flaggedAdded,
 		flaggedRemoved,
 	};
-	const hasEdits =
-		Object.keys(changes.lessonsAdded).length > 0 ||
-		changes.lessonsRemoved.length > 0 ||
-		Object.keys(changes.flaggedAdded).length > 0 ||
-		changes.flaggedRemoved.length > 0;
+	const hasEdits = hasMarkChanges(changes);
+	const start = hasEdits && !saved?.pending;
 	const browserId = saved?.browserId ?? randomId();
-	const sequence =
-		(saved?.sequence ?? 0) + (hasEdits && !saved?.pending ? 1 : 0);
+	const sequence = (saved?.sequence ?? 0) + (start ? 1 : 0);
 	const pending: NonNullable<Outbox["pending"]> = saved?.pending ?? {
 		changes,
 		sent: { lessonsDone: progress.lessonsDone, flagged: progress.flagged },
 	};
-	if (hasEdits && !saved?.pending) write(key, { browserId, sequence, pending });
+	if (start) write(key, { browserId, sequence, pending });
 	const applied =
 		pending.reply && progress.markReplyId === pending.reply.id
 			? pending.reply

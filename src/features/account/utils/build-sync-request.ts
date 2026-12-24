@@ -7,6 +7,7 @@ import {
 	type ISyncBaseline,
 } from "@/features/account/utils/sync-baseline";
 import {
+	hasMarkChanges,
 	type ISyncExamSession,
 	type ISyncProfile,
 	type ISyncRequest,
@@ -145,10 +146,7 @@ export function hasLocalChanges(request: ISyncRequest): boolean {
 	return (
 		request.attempts.length > 0 ||
 		request.examSessions.length > 0 ||
-		Object.keys(request.lessonsAdded).length > 0 ||
-		request.lessonsRemoved.length > 0 ||
-		Object.keys(request.flaggedAdded).length > 0 ||
-		request.flaggedRemoved.length > 0 ||
+		hasMarkChanges(request) ||
 		request.studyDays.length > 0 ||
 		Object.keys(request.badges).length > 0 ||
 		Object.keys(request.profile.values).length > 0

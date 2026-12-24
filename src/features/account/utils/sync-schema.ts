@@ -109,6 +109,17 @@ export const markChangesSchema = z.object({
 	flaggedRemoved: z.array(syncIdSchema).max(SYNC_LIMITS.flagged),
 });
 
+export function hasMarkChanges(
+	request: z.infer<typeof markChangesSchema>,
+): boolean {
+	return (
+		Object.keys(request.lessonsAdded).length > 0 ||
+		request.lessonsRemoved.length > 0 ||
+		Object.keys(request.flaggedAdded).length > 0 ||
+		request.flaggedRemoved.length > 0
+	);
+}
+
 export const syncRequestSchema = z.object({
 	/** Also send back the account's attempts and exams; the first sync of a visit asks for them. */
 	full: z.boolean(),
