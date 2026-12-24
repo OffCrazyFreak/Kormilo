@@ -49,12 +49,18 @@ export function withRefused(
 			...refusedAttemptIds(request, response),
 		]),
 		lessons: new Set([
-			...earlier.lessons,
-			...missingKeys(request.lessonsAdded, response.lessonsDone),
+			...Array.from(earlier.lessons).filter(
+				(slug) => !Object.hasOwn(response.lessonsDone, slug),
+			),
+			...(response.unknownLessonSlugs ??
+				missingKeys(request.lessonsAdded, response.lessonsDone)),
 		]),
 		flagged: new Set([
-			...earlier.flagged,
-			...missingKeys(request.flaggedAdded, response.flagged),
+			...Array.from(earlier.flagged).filter(
+				(id) => !Object.hasOwn(response.flagged, id),
+			),
+			...(response.unknownFlagIds ??
+				missingKeys(request.flaggedAdded, response.flagged)),
 		]),
 		badges: new Set([
 			...earlier.badges,

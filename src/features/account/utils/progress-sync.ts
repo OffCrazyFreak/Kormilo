@@ -123,6 +123,7 @@ export function createProgressSync({
 				response,
 				userId,
 				previous: known,
+				refused,
 			});
 
 			next = result.baseline;

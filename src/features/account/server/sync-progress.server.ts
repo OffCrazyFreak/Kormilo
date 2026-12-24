@@ -1,5 +1,9 @@
 import type { AppDatabase } from "@/db/types";
-import { unknownQuestionIds } from "@/features/account/server/known-content.server";
+import {
+	KNOWN_LESSON_SLUGS,
+	KNOWN_QUESTIONS,
+	unknownQuestionIds,
+} from "@/features/account/server/known-content.server";
 import { mergeProfile } from "@/features/account/server/merge-profile.server";
 import { pushProgress } from "@/features/account/server/push-progress.server";
 import {
@@ -38,5 +42,11 @@ export async function syncProgressForUser(
 		examSessions,
 		insertedAttempts,
 		unknownQuestionIds: unknownQuestionIds(request.attempts),
+		unknownLessonSlugs: Object.keys(request.lessonsAdded).filter(
+			(slug) => !KNOWN_LESSON_SLUGS.has(slug),
+		),
+		unknownFlagIds: Object.keys(request.flaggedAdded).filter(
+			(id) => !KNOWN_QUESTIONS.has(id),
+		),
 	};
 }

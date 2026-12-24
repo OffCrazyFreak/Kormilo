@@ -147,4 +147,7 @@ export interface ISyncResponse {
 	insertedAttempts: number;
 	/** Questions of the sent answers that this server does not know, so it stored none of them; a server from before this field leaves it out. */
 	unknownQuestionIds?: string[];
+	/** Older servers omit these lists, so a missing mark can also mean unknown content. */
+	unknownLessonSlugs?: string[];
+	unknownFlagIds?: string[];
 }
