@@ -3,6 +3,10 @@ import {
 	buildSyncRequest,
 	hasLocalChanges,
 } from "@/features/account/utils/build-sync-request";
+import {
+	NOTHING_REFUSED,
+	withRefused,
+} from "@/features/account/utils/refused-items";
 import type { IBaselineStorage } from "@/features/account/utils/sync-baseline";
 import type {
 	ISyncRequest,
@@ -73,6 +77,8 @@ export function createProgressSync({
 	let fullPending = true;
 	let failures = 0;
 	let warned = false;
+	// Sent again only in the next run: adopting an answer changes the store, so resending in this one would never stop.
+	let refused = NOTHING_REFUSED;
 	const cleanups: (() => void)[] = [];
 
 	function schedule(delay: number) {
@@ -94,7 +100,7 @@ export function createProgressSync({
 		const sent = store.getSnapshot();
 		const previous = baseline.read();
 		const known = previous?.userId === userId ? previous : null;
-		const request = buildSyncRequest(sent, known, userId, fullPending);
+		const request = buildSyncRequest(sent, known, userId, fullPending, refused);
 
 		if (!request.full && !hasLocalChanges(request)) {
 			return;
@@ -105,6 +111,8 @@ export function createProgressSync({
 		if (stopped) {
 			return;
 		}
+
+		refused = withRefused(refused, request, response);
 
 		let next = known;
 

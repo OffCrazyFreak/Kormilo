@@ -1,3 +1,4 @@
+import { refusedAttemptIds } from "@/features/account/utils/refused-items";
 import type { ISyncBaseline } from "@/features/account/utils/sync-baseline";
 import type {
 	ISyncAttempt,
@@ -33,18 +34,23 @@ interface ISyncResult {
 
 const MAX_BASELINE_EXAM_IDS = MAX_STORED_EXAM_SESSIONS * 2;
 
-// The account is the truth, except for what this device changed while the request was on its way.
+// The account is the truth, except for what this device changed while the request was on its way and what the account never held.
 function mergeRecord(
 	server: Record<string, number>,
 	sent: Record<string, number>,
 	now: Record<string, number>,
+	confirmed: readonly string[],
 ): Record<string, number> {
 	const result = { ...server };
+	const heldBefore = new Set(confirmed);
 
 	// A key added, or removed and added again, while the request was out is a local change the account has not seen.
 	for (const [key, value] of Object.entries(now)) {
 		if (sent[key] !== value) {
 			result[key] = Math.min(result[key] ?? value, value);
+		} else if (result[key] === undefined && !heldBefore.has(key)) {
+			// The server does not know this lesson or question, which is no reason to take the mark from the learner.
+			result[key] = value;
 		}
 	}
 
@@ -120,13 +126,17 @@ function rebuildMissingBoxes(
 function syncedAttemptIds(
 	attempts: readonly IAttempt[],
 	previous: ISyncBaseline | null,
-	sent: IProgressState,
-	pulled: readonly ISyncAttempt[] | null,
+	request: ISyncRequest,
+	response: ISyncResponse,
 ): string[] {
+	const refused = new Set(refusedAttemptIds(request, response));
+
 	const synced = new Set([
 		...(previous?.attemptIds ?? []),
-		...sent.attempts.map((attempt) => attempt.id),
-		...(pulled ?? []).map((attempt) => attempt.id),
+		...request.attempts
+			.map((attempt) => attempt.id)
+			.filter((id) => !refused.has(id)),
+		...(response.attempts ?? []).map((attempt) => attempt.id),
 	]);
 
 	return attempts
@@ -163,8 +173,14 @@ export function applySyncResponse(
 			response.lessonsDone,
 			sent.lessonsDone,
 			now.lessonsDone,
+			previous?.lessons ?? [],
 		),
-		flagged: mergeRecord(response.flagged, sent.flagged, now.flagged),
+		flagged: mergeRecord(
+			response.flagged,
+			sent.flagged,
+			now.flagged,
+			previous?.flagged ?? [],
+		),
 		studyDays: [...new Set([...response.studyDays, ...now.studyDays])].sort(),
 		badges: unionRecord(response.badges, now.badges),
 		attempts,
@@ -179,7 +195,7 @@ export function applySyncResponse(
 	const baseline: ISyncBaseline = {
 		userId,
 		// Tracked by id: an answer given in the same millisecond as a sent one, or after one stamped by a fast clock, still goes up.
-		attemptIds: syncedAttemptIds(attempts, previous, sent, response.attempts),
+		attemptIds: syncedAttemptIds(attempts, previous, request, response),
 		examSessionIds: [
 			...new Set([
 				...(previous?.examSessionIds ?? []),

@@ -1,4 +1,8 @@
 import {
+	type IRefusedItems,
+	NOTHING_REFUSED,
+} from "@/features/account/utils/refused-items";
+import {
 	emptyBaseline,
 	type ISyncBaseline,
 } from "@/features/account/utils/sync-baseline";
@@ -88,19 +92,20 @@ function isSyncable<T>(
 	return schema.safeParse(item).success;
 }
 
-/** Everything this browser changed since the account last confirmed its state; a new account gets all of it. */
+/** Everything this browser changed since the account last confirmed its state; a new account gets all of it. `refused` is left out. */
 export function buildSyncRequest(
 	progress: IProgressState,
 	stored: ISyncBaseline | null,
 	userId: string,
 	full: boolean,
+	refused: IRefusedItems = NOTHING_REFUSED,
 ): ISyncRequest {
 	const known = stored?.userId === userId ? stored : null;
 	const base = known ?? emptyBaseline(userId);
-	const syncedAttempts = new Set(base.attemptIds);
+	const syncedAttempts = new Set([...base.attemptIds, ...refused.attemptIds]);
 	const syncedExams = new Set(base.examSessionIds);
 	const syncedDays = new Set(base.studyDays);
-	const syncedBadges = new Set(base.badges);
+	const syncedBadges = new Set([...base.badges, ...refused.badges]);
 
 	return {
 		full,
@@ -113,9 +118,15 @@ export function buildSyncRequest(
 			.filter((session) => !syncedExams.has(session.id))
 			.flatMap((session) => toSyncExamSession(session) ?? [])
 			.filter((session) => isSyncable(syncExamSessionSchema, session)),
-		lessonsAdded: addedEntries(progress.lessonsDone, new Set(base.lessons)),
+		lessonsAdded: addedEntries(
+			progress.lessonsDone,
+			new Set([...base.lessons, ...refused.lessons]),
+		),
 		lessonsRemoved: removedKeys(progress.lessonsDone, base.lessons),
-		flaggedAdded: addedEntries(progress.flagged, new Set(base.flagged)),
+		flaggedAdded: addedEntries(
+			progress.flagged,
+			new Set([...base.flagged, ...refused.flagged]),
+		),
 		flaggedRemoved: removedKeys(progress.flagged, base.flagged),
 		studyDays: newestStudyDays(
 			progress.studyDays.filter((day) => !syncedDays.has(day)),

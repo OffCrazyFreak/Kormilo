@@ -1,4 +1,5 @@
 import type { AppDatabase } from "@/db/types";
+import { unknownQuestionIds } from "@/features/account/server/known-content.server";
 import { mergeProfile } from "@/features/account/server/merge-profile.server";
 import { pushProgress } from "@/features/account/server/push-progress.server";
 import {
@@ -30,5 +31,12 @@ export async function syncProgressForUser(
 			])
 		: [null, null];
 
-	return { ...sets, profile, attempts, examSessions, insertedAttempts };
+	return {
+		...sets,
+		profile,
+		attempts,
+		examSessions,
+		insertedAttempts,
+		unknownQuestionIds: unknownQuestionIds(request.attempts),
+	};
 }
