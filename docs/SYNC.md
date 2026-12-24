@@ -14,6 +14,12 @@ An exam answer links to `exam_session_id` only when that exam belongs to the sam
 
 A sync admitted just before the account was deleted cannot bring the profile or the sync counters back: after writing the profile, `mergeProfile` removes both again when the user row is already anonymized.
 
+## Retrying lesson and flag edits
+
+The browser keeps one unconfirmed group of edits per account under `kormilo:mark-sync:v1:` in local storage. It saves the original marks and changes before sending. Later edits stay in the progress store and the next request compares them with the confirmed state. Tabs share a Web Lock during the exchange. If storage is blocked, the group lives only in memory. Clearing browser progress also clears the pending edits.
+
+The server stores the highest processed number per account and random browser ID in `mark_sync_cursor`. A transaction advances it and applies the marks together. A repeated or older number skips the writes and still returns the current account state. The number never expires. A deliberate new edit gets another number. This follows the [Replicache push protocol](https://doc.replicache.dev/reference/server-push). Older clients without a number retain the earlier behavior. Deploy migration 0006 before the updated server.
+
 ## What comes back
 
 When `applySyncResponse()` adopts the account's answer:

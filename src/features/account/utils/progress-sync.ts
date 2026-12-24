@@ -4,6 +4,10 @@ import {
 	hasLocalChanges,
 } from "@/features/account/utils/build-sync-request";
 import {
+	prepareMarkBatch,
+	serializeSync,
+} from "@/features/account/utils/mark-outbox";
+import {
 	NOTHING_REFUSED,
 	withRefused,
 } from "@/features/account/utils/refused-items";
@@ -97,10 +101,19 @@ export function createProgressSync({
 	}
 
 	async function exchange() {
-		const sent = store.getSnapshot();
+		if (stopped) return;
+		const snapshot = store.getSnapshot();
 		const previous = baseline.read();
 		const known = previous?.userId === userId ? previous : null;
-		const request = buildSyncRequest(sent, known, userId, fullPending, refused);
+		const changes = buildSyncRequest(
+			snapshot,
+			known,
+			userId,
+			fullPending,
+			refused,
+		);
+		const batch = prepareMarkBatch(userId, snapshot, changes);
+		const { request, sent } = batch;
 
 		if (!request.full && !hasLocalChanges(request)) {
 			return;
@@ -141,6 +154,7 @@ export function createProgressSync({
 
 		if (next) {
 			baseline.write(next);
+			batch.acknowledge?.();
 		}
 
 		fullPending = false;
@@ -156,7 +170,7 @@ export function createProgressSync({
 		}
 
 		try {
-			await exchange();
+			await serializeSync(userId, exchange);
 			failures = 0;
 		} catch {
 			failures++;
