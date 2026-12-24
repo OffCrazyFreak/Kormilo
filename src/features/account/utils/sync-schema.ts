@@ -102,6 +102,24 @@ export const EMPTY_SYNC_PROFILE: ISyncProfile = Object.freeze({
 	examOffice: null,
 });
 
+export const markChangesSchema = z.object({
+	lessonsAdded: limitedRecord(timeSchema, SYNC_LIMITS.lessons),
+	lessonsRemoved: z.array(syncIdSchema).max(SYNC_LIMITS.lessons),
+	flaggedAdded: limitedRecord(timeSchema, SYNC_LIMITS.flagged),
+	flaggedRemoved: z.array(syncIdSchema).max(SYNC_LIMITS.flagged),
+});
+
+export function hasMarkChanges(
+	request: z.infer<typeof markChangesSchema>,
+): boolean {
+	return (
+		Object.keys(request.lessonsAdded).length > 0 ||
+		request.lessonsRemoved.length > 0 ||
+		Object.keys(request.flaggedAdded).length > 0 ||
+		request.flaggedRemoved.length > 0
+	);
+}
+
 export const syncRequestSchema = z.object({
 	/** Also send back the account's attempts and exams; the first sync of a visit asks for them. */
 	full: z.boolean(),
@@ -109,10 +127,14 @@ export const syncRequestSchema = z.object({
 	attempts: z.array(syncAttemptSchema).max(SYNC_LIMITS.attempts),
 	examSessions: z.array(syncExamSessionSchema).max(SYNC_LIMITS.examSessions),
 
-	lessonsAdded: limitedRecord(timeSchema, SYNC_LIMITS.lessons),
-	lessonsRemoved: z.array(syncIdSchema).max(SYNC_LIMITS.lessons),
-	flaggedAdded: limitedRecord(timeSchema, SYNC_LIMITS.flagged),
-	flaggedRemoved: z.array(syncIdSchema).max(SYNC_LIMITS.flagged),
+	...markChangesSchema.shape,
+	markBatch: z
+		.object({
+			userId: z.string().min(1).max(256),
+			browserId: z.uuid(),
+			sequence: z.int().positive(),
+		})
+		.optional(),
 	studyDays: z.array(daySchema).max(SYNC_LIMITS.studyDays),
 	// A badge id this server does not know, from a newer app version, is dropped instead of failing the whole sync.
 	badges: limitedRecord(timeSchema, MAX_SENT_BADGES).transform((record) =>
@@ -145,4 +167,9 @@ export interface ISyncResponse {
 	examSessions: ISyncExamSession[] | null;
 	/** How many attempts were new to the account, for the first "Prenijeli smo" toast. */
 	insertedAttempts: number;
+	/** Questions of the sent answers that this server does not know, so it stored none of them; a server from before this field leaves it out. */
+	unknownQuestionIds?: string[];
+	/** Older servers omit these lists, so a missing mark can also mean unknown content. */
+	unknownLessonSlugs?: string[];
+	unknownFlagIds?: string[];
 }

@@ -4,6 +4,8 @@ Progress is stored in the browser under `PROGRESS_STORAGE_KEY` (`src/lib/product
 
 In `src/lib/progress/`, `exam/` holds mock exam session actions and selectors, `metrics/` holds accuracy, readiness, daily goals and streaks, and `practice/` holds practice actions and selectors. The store, schema and hooks are available directly in `src/lib/progress/`.
 
+When a tab gets its turn to sync, it reads the latest stored progress before comparing it with the account. Storage notifications can arrive after another tab has already saved a newer version. The optional `markReplyId` identifies the last applied mark reply for crash recovery (see [SYNC.md](./SYNC.md)).
+
 ## Shape
 
 A new field with its own fallback, like `badges` and `passedAt`, parses old saved state and needs no new storage key. Renaming or reshaping a field needs a new version suffix on the key and a migration.

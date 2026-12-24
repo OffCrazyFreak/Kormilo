@@ -21,6 +21,15 @@ export function knownOptions(
 	return [...new Set(selected)].filter((id) => options?.has(id));
 }
 
+/** The questions of these answers that are not in the course, each once. */
+export function unknownQuestionIds(
+	attempts: readonly { questionId: string }[],
+): string[] {
+	return [...new Set(attempts.map((attempt) => attempt.questionId))].filter(
+		(id) => !KNOWN_QUESTIONS.has(id),
+	);
+}
+
 export const KNOWN_LESSON_SLUGS: ReadonlySet<string> = new Set(
 	course.lessons.map((lesson) => lesson.slug),
 );

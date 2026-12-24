@@ -137,7 +137,7 @@
 		"laterRound": "FINE DEL {round}° GIRO",
 		"allKnown": "Per ora sai tutto",
 		"remaining": "Ancora {count, plural, one {{count} scheda} other {{count} schede}} da ripassare",
-		"allKnownNote": "Una scheda che sai torna dopo 2 giorni, e quando la sai di nuovo, dopo 6 giorni. Ripassare prima della scadenza non cambia l'intervallo.",
+		"allKnownNote": "Una scheda che sai torna dopo 2 giorni, e quando la sai di nuovo, dopo 6 giorni. Ripassare prima della scadenza non cambia l'intervallo. Una scheda che oggi non sapevi torna domani.",
 		"missedNote": "Ripassa subito le schede che non conosci, finché la risposta è fresca. Tornano ogni volta che apri le schede, finché non le sai.",
 		"repeat": "Ripeti {count, plural, one {{count} scheda} other {{count} schede}}",
 		"toQuestions": "Alle domande"

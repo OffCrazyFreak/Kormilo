@@ -137,7 +137,7 @@
 		"laterRound": "{round}. KÖR VÉGE",
 		"allKnown": "Egyelőre mindent tudsz",
 		"remaining": "{count, plural, one {{count} kártya} other {{count} kártya}} még átismétlendő",
-		"allKnownNote": "Az a kártya, amit tudsz, 2 nap múlva jön vissza, és ha újra tudod, 6 nap múlva. Ha addig ismétled, az nem változtat az időközön.",
+		"allKnownNote": "Az a kártya, amit tudsz, 2 nap múlva jön vissza, és ha újra tudod, 6 nap múlva. Ha addig ismétled, az nem változtat az időközön. Az a kártya, amit ma egyszer már nem tudtál, holnap jön vissza.",
 		"missedNote": "Az ismeretlen kártyákat ismételd át rögtön, amíg friss a válasz. Minden alkalommal visszajönnek, amikor megnyitod a kártyákat, amíg nem tudod őket.",
 		"repeat": "{count, plural, one {{count} kártya} other {{count} kártya}} ismétlése",
 		"toQuestions": "A kérdésgyakorláshoz"

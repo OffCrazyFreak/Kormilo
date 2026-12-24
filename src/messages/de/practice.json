@@ -137,7 +137,7 @@
 		"laterRound": "ENDE VON RUNDE {round}",
 		"allKnown": "Du kennst vorerst alles",
 		"remaining": "Noch {count, plural, one {{count} Karte} other {{count} Karten}} zu wiederholen",
-		"allKnownNote": "Eine Karte, die du kennst, kommt nach 2 Tagen wieder, und wenn du sie wieder kennst, nach 6 Tagen. Wiederholen vor der Frist ändert den Abstand nicht.",
+		"allKnownNote": "Eine Karte, die du kennst, kommt nach 2 Tagen wieder, und wenn du sie wieder kennst, nach 6 Tagen. Wiederholen vor der Frist ändert den Abstand nicht. Eine Karte, die du heute schon einmal nicht wusstest, kommt morgen wieder.",
 		"missedNote": "Wiederhole unbekannte Karten sofort, solange die Antwort frisch ist. Sie kommen jedes Mal zurück, wenn du die Karten öffnest, bis du sie kennst.",
 		"repeat": "{count, plural, one {{count} Karte} other {{count} Karten}} wiederholen",
 		"toQuestions": "Zur Fragenübung"
