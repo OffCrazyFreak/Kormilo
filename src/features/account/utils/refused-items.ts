@@ -42,10 +42,11 @@ export function refusedAttemptIds(
 function stillRefused(
 	earlier: ReadonlySet<string>,
 	confirmed: readonly string[] | undefined,
+	latest: readonly string[] | undefined,
 	held: Record<string, number>,
 ): string[] {
 	if (!earlier.size) return [];
-	const accepted = new Set(confirmed);
+	const accepted = new Set([...(confirmed ?? []), ...(latest ?? [])]);
 	return Array.from(earlier).filter(
 		(key) => !accepted.has(key) && !Object.hasOwn(held, key),
 	);
@@ -56,6 +57,7 @@ export function withRefused(
 	request: ISyncRequest,
 	response: ISyncResponse,
 	previous: ISyncBaseline | null,
+	latest: ISyncBaseline | null,
 ): IRefusedItems {
 	return {
 		attemptIds: new Set([
@@ -63,12 +65,22 @@ export function withRefused(
 			...refusedAttemptIds(request, response),
 		]),
 		lessons: new Set([
-			...stillRefused(earlier.lessons, previous?.lessons, response.lessonsDone),
+			...stillRefused(
+				earlier.lessons,
+				previous?.lessons,
+				latest?.lessons,
+				response.lessonsDone,
+			),
 			...(response.unknownLessonSlugs ??
 				missingKeys(request.lessonsAdded, response.lessonsDone)),
 		]),
 		flagged: new Set([
-			...stillRefused(earlier.flagged, previous?.flagged, response.flagged),
+			...stillRefused(
+				earlier.flagged,
+				previous?.flagged,
+				latest?.flagged,
+				response.flagged,
+			),
 			...(response.unknownFlagIds ??
 				missingKeys(request.flaggedAdded, response.flagged)),
 		]),

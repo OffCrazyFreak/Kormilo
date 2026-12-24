@@ -112,7 +112,15 @@ export function createProgressSync({
 			return;
 		}
 
-		refused = withRefused(refused, request, response, known);
+		const latest =
+			refused.lessons.size || refused.flagged.size ? baseline.read() : null;
+		refused = withRefused(
+			refused,
+			request,
+			response,
+			known,
+			latest?.userId === userId ? latest : null,
+		);
 
 		let next = known;
 
