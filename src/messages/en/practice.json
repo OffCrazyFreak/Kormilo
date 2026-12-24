@@ -137,7 +137,7 @@
 		"laterRound": "END OF ROUND {round}",
 		"allKnown": "You know everything for now",
 		"remaining": "{count, plural, one {{count} card} other {{count} cards}} still to review",
-		"allKnownNote": "A card you know comes back after 2 days, and when you know it again, after 6 days. Repeating it before then does not change the interval.",
+		"allKnownNote": "A card you know comes back after 2 days, and when you know it again, after 6 days. Repeating it before then does not change the interval. A card you missed earlier today comes back tomorrow.",
 		"missedNote": "Repeat the cards you do not know straight away, while the answer is fresh. They come back every time you open the cards, until you know them.",
 		"repeat": "Repeat {count, plural, one {{count} card} other {{count} cards}}",
 		"toQuestions": "To question practice"

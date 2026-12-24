@@ -137,7 +137,7 @@
 		"laterRound": "KONEC {round}. KROGA",
 		"allKnown": "Za zdaj vse znaš",
 		"remaining": "Še {count, plural, one {{count} kartica} two {{count} kartici} few {{count} kartice} other {{count} kartic}} za ponovitev",
-		"allKnownNote": "Kartica, ki jo znaš, se vrne čez 2 dni, ko jo znaš spet, pa čez 6 dni. Ponavljanje pred rokom razmaka ne spremeni.",
+		"allKnownNote": "Kartica, ki jo znaš, se vrne čez 2 dni, ko jo znaš spet, pa čez 6 dni. Ponavljanje pred rokom razmaka ne spremeni. Kartica, ki je danes že bila med neznanimi, se vrne jutri.",
 		"missedNote": "Neznane kartice ponovi takoj, dokler je odgovor svež. Vračajo se vsakič, ko odpreš kartice, dokler jih ne znaš.",
 		"repeat": "Ponovi {count, plural, one {{count} kartico} two {{count} kartici} few {{count} kartice} other {{count} kartic}}",
 		"toQuestions": "Na vadbo vprašanj"
