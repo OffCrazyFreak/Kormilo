@@ -289,8 +289,8 @@ importers:
         specifier: 1.467.2
         version: 1.467.2(@types/react@19.3.4)(react@19.3.1)
       posthog-node:
-        specifier: 6.13.1
-        version: 6.13.1(@opentelemetry/api@1.10.0)
+        specifier: 6.13.5
+        version: 6.13.5(@opentelemetry/api@1.10.0)
       radix-ui:
         specifier: ^1.8.4
         version: 1.9.1(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2618,6 +2618,9 @@ packages:
 
   '@posthog/core@1.74.1':
     resolution: {integrity: sha512-OTUJvP0UNvIKsrdlbKDswik6oH9AyyCKGbfekdvgqMrEcxrQ3NlAJopP2zyS6rfOLbE6ct8C4GNgRGVx1Dg2Fw==}
+
+  '@posthog/core@1.74.4':
+    resolution: {integrity: sha512-RNwXYXJgw1+64cVI6OHKQXiG1qNTaLVjLRn4/6Ip9lcWdbfcuAJ5xAqrIh6ldYyYBDWNQlecPM7NNHtEtoyCdQ==}
 
   '@posthog/types@1.430.2':
     resolution: {integrity: sha512-lArG9BNKELOS0nf2POs5muxeouUjc8ZkLx/Dy5dVk0dLoL5v8UygaySyGfMdTlw9GsbLRspNVw+0Ctz86rYwCA==}
@@ -6251,8 +6254,8 @@ packages:
       react:
         optional: true
 
-  posthog-node@6.13.1:
-    resolution: {integrity: sha512-8OhT2eJda54PXazcsz7OvZj53uCsbvjzWsT652kufP8RcpBuZi4SHjeIQVLzqu6RWwKaOCf2dDuNHc4f9J8egw==}
+  posthog-node@6.13.5:
+    resolution: {integrity: sha512-wb8SLgs8wsRqWTh54F8HSce87xPDq9yw89ieMsjR69gNW9ABE8TYbD8QKvO8poNNxWlQwFHK+sjElk6x9XpJNA==}
     engines: {node: '>=22.22.0'}
     peerDependencies:
       '@opentelemetry/api': ^1.2.0
@@ -9434,6 +9437,10 @@ snapshots:
       - preact-render-to-string
 
   '@posthog/core@1.74.1':
+    dependencies:
+      '@posthog/types': 1.430.2
+
+  '@posthog/core@1.74.4':
     dependencies:
       '@posthog/types': 1.430.2
 
@@ -13037,9 +13044,9 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  posthog-node@6.13.1(@opentelemetry/api@1.10.0):
+  posthog-node@6.13.5(@opentelemetry/api@1.10.0):
     dependencies:
-      '@posthog/core': 1.74.1
+      '@posthog/core': 1.74.4
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
 
