@@ -135,7 +135,7 @@ export function createProgressSync({
 			latest?.userId === userId ? latest : null,
 		);
 
-		const markReplyId = batch.stageReply?.(response);
+		const markReplyId = batch.stageReply(response);
 		let next = known;
 
 		store.update((now) => {
@@ -150,14 +150,12 @@ export function createProgressSync({
 
 			next = result.baseline;
 
-			return markReplyId
-				? { ...result.progress, markReplyId }
-				: result.progress;
+			return { ...result.progress, markReplyId };
 		});
 
 		if (next) {
 			baseline.write(next);
-			batch.acknowledge?.();
+			batch.acknowledge();
 		}
 
 		fullPending = false;

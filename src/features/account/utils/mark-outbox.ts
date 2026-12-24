@@ -79,23 +79,25 @@ export function prepareMarkBatch(
 	const saved = read(key);
 	const { lessonsAdded, lessonsRemoved, flaggedAdded, flaggedRemoved } =
 		request;
-	if (
-		!saved?.pending &&
-		!Object.keys(lessonsAdded).length &&
-		!lessonsRemoved.length &&
-		!Object.keys(flaggedAdded).length &&
-		!flaggedRemoved.length
-	) {
-		return { request, sent: progress };
-	}
-
+	const changes = saved?.pending?.changes ?? {
+		lessonsAdded,
+		lessonsRemoved,
+		flaggedAdded,
+		flaggedRemoved,
+	};
+	const hasEdits =
+		Object.keys(changes.lessonsAdded).length > 0 ||
+		changes.lessonsRemoved.length > 0 ||
+		Object.keys(changes.flaggedAdded).length > 0 ||
+		changes.flaggedRemoved.length > 0;
 	const browserId = saved?.browserId ?? randomId();
-	const sequence = saved?.pending ? saved.sequence : (saved?.sequence ?? 0) + 1;
+	const sequence =
+		(saved?.sequence ?? 0) + (hasEdits && !saved?.pending ? 1 : 0);
 	const pending: NonNullable<Outbox["pending"]> = saved?.pending ?? {
-		changes: { lessonsAdded, lessonsRemoved, flaggedAdded, flaggedRemoved },
+		changes,
 		sent: { lessonsDone: progress.lessonsDone, flagged: progress.flagged },
 	};
-	if (!saved?.pending) write(key, { browserId, sequence, pending });
+	if (hasEdits && !saved?.pending) write(key, { browserId, sequence, pending });
 	const applied =
 		pending.reply && progress.markReplyId === pending.reply.id
 			? pending.reply
@@ -106,7 +108,8 @@ export function prepareMarkBatch(
 		request: {
 			...request,
 			...pending.changes,
-			markBatch: { userId, browserId, sequence },
+			full: request.full || Boolean(saved?.pending && !hasEdits),
+			markBatch: hasEdits ? { userId, browserId, sequence } : undefined,
 		},
 		sent: { ...progress, ...sent },
 		stageReply(response: ISyncResponse) {
