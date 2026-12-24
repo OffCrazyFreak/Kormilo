@@ -8,6 +8,11 @@ export function isDue(entry: ILeitnerEntry, today: string): boolean {
 	return addDays(entry.reviewedOn, WAIT_DAYS[entry.box]) <= today;
 }
 
+// Right after a miss the answer is still fresh, so an item missed today cannot move up before tomorrow.
+function missedToday(entry: ILeitnerEntry, today: string): boolean {
+	return entry.box === 1 && entry.reviewedOn >= today;
+}
+
 // Answering an item again before it is due proves little, so only a due or new item moves up a box.
 export function nextLeitnerEntry(
 	current: ILeitnerEntry | undefined,
@@ -18,7 +23,7 @@ export function nextLeitnerEntry(
 		return { box: 1, reviewedOn: today };
 	}
 
-	if (current && !isDue(current, today)) {
+	if (current && (!isDue(current, today) || missedToday(current, today))) {
 		return current;
 	}
 
