@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { clearMarkOutboxes } from "@/features/account/utils/mark-outbox";
 import {
 	EMPTY_SYNC_PROFILE,
 	syncProfileSchema,
@@ -74,6 +75,7 @@ function baselineStorage(getStorage: () => Storage | null): IBaselineStorage {
 		},
 
 		clear() {
+			clearMarkOutboxes();
 			try {
 				storage()?.removeItem(SYNC_BASELINE_STORAGE_KEY);
 			} catch {

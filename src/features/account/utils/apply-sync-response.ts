@@ -1,4 +1,7 @@
-import { refusedAttemptIds } from "@/features/account/utils/refused-items";
+import {
+	type IRefusedItems,
+	refusedAttemptIds,
+} from "@/features/account/utils/refused-items";
 import type { ISyncBaseline } from "@/features/account/utils/sync-baseline";
 import type {
 	ISyncAttempt,
@@ -22,6 +25,7 @@ interface ISyncExchange {
 	sent: IProgressState;
 	request: ISyncRequest;
 	response: ISyncResponse;
+	refused: IRefusedItems;
 	userId: string;
 	/** The baseline before this sync, when it belongs to the same user. */
 	previous: ISyncBaseline | null;
@@ -34,21 +38,20 @@ interface ISyncResult {
 
 const MAX_BASELINE_EXAM_IDS = MAX_STORED_EXAM_SESSIONS * 2;
 
-// The account is the truth, except for what this device changed while the request was on its way and what the account never held.
+// The account is the truth, except for what this device changed while the request was on its way and marks the server refused.
 function mergeRecord(
 	server: Record<string, number>,
 	sent: Record<string, number>,
 	now: Record<string, number>,
-	confirmed: readonly string[],
+	refused: ReadonlySet<string>,
 ): Record<string, number> {
 	const result = { ...server };
-	const heldBefore = new Set(confirmed);
 
 	// A key added, or removed and added again, while the request was out is a local change the account has not seen.
 	for (const [key, value] of Object.entries(now)) {
 		if (sent[key] !== value) {
 			result[key] = Math.min(result[key] ?? value, value);
-		} else if (result[key] === undefined && !heldBefore.has(key)) {
+		} else if (result[key] === undefined && refused.has(key)) {
 			// The server does not know this lesson or question, which is no reason to take the mark from the learner.
 			result[key] = value;
 		}
@@ -147,7 +150,7 @@ function syncedAttemptIds(
 /** Adopts the account state into the current local state and records what the account now holds. */
 export function applySyncResponse(
 	now: IProgressState,
-	{ sent, request, response, userId, previous }: ISyncExchange,
+	{ sent, request, response, userId, previous, refused }: ISyncExchange,
 ): ISyncResult {
 	const profile = response.profile;
 
@@ -173,13 +176,13 @@ export function applySyncResponse(
 			response.lessonsDone,
 			sent.lessonsDone,
 			now.lessonsDone,
-			previous?.lessons ?? [],
+			refused.lessons,
 		),
 		flagged: mergeRecord(
 			response.flagged,
 			sent.flagged,
 			now.flagged,
-			previous?.flagged ?? [],
+			refused.flagged,
 		),
 		studyDays: [...new Set([...response.studyDays, ...now.studyDays])].sort(),
 		badges: unionRecord(response.badges, now.badges),

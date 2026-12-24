@@ -43,6 +43,13 @@
       "when": 1798066907136,
       "tag": "0005_account-indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798102921815,
+      "tag": "0006_mark-sync-cursor",
+      "breakpoints": true
     }
   ]
 }

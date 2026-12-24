@@ -1,6 +1,7 @@
 import { eq, inArray, or } from "drizzle-orm";
 import {
 	account,
+	markSyncCursor,
 	pushSubscription,
 	session,
 	studyReminder,
@@ -38,6 +39,7 @@ export async function dropSyncRowsIfDeleted(
 
 	await db.batch([
 		db.delete(userProfile).where(eq(userProfile.userId, userId)),
+		db.delete(markSyncCursor).where(eq(markSyncCursor.userId, userId)),
 		db.delete(syncUsage).where(eq(syncUsage.userId, userId)),
 	]);
 
@@ -75,6 +77,7 @@ export async function deleteAccountData(
 				),
 			),
 		db.delete(userProfile).where(eq(userProfile.userId, userId)),
+		db.delete(markSyncCursor).where(eq(markSyncCursor.userId, userId)),
 		db.delete(syncUsage).where(eq(syncUsage.userId, userId)),
 		db.delete(studyReminder).where(eq(studyReminder.userId, userId)),
 		db.delete(pushSubscription).where(eq(pushSubscription.userId, userId)),
