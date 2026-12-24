@@ -6,6 +6,13 @@ const dsn: string | undefined = import.meta.env.VITE_SENTRY_DSN;
 
 // Without a DSN (a fresh clone, a deploy preview) the SDK stays off and sends nothing.
 if (dsn) {
+	// Netlify keeps built pages, so these tags hold the trace of whoever opened the page first; read here, they would join every visitor into that one trace.
+	for (const tag of document.querySelectorAll(
+		'meta[name="sentry-trace"], meta[name="baggage"]',
+	)) {
+		tag.remove();
+	}
+
 	Sentry.init({
 		dsn,
 		...sharedInitOptions(),
