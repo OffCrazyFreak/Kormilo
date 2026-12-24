@@ -4,7 +4,7 @@ Početna (`/pocetna`) answers "what now?". The proof (every subject, exams, badg
 
 ## States
 
-`HomePage` shows the welcome (`FirstVisit`) until there is a first answer, a finished lesson, a running mock exam or a passed mark (`hasStarted`). Choosing a category or an exam date does not end it, because that left a new learner with empty gauges. After that it shows `HomeDashboard`.
+`HomePage` shows the welcome (`FirstVisit`) until there is a first answer, a graded oral card, a finished lesson, a running mock exam or a passed mark (`hasStarted`). Choosing a category or an exam date does not end it, because that left a new learner with empty gauges. After that it shows `HomeDashboard`.
 
 Without a chosen category the page is built for B (`useProgress` returns B). Every state names it: the band has "Kategorija B" with a "Promijeni" link to Preference.
 
