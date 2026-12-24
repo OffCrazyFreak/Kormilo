@@ -1,8 +1,9 @@
-import { and, count, eq, inArray, sql } from "drizzle-orm";
+import { and, count, eq, inArray, lt, sql } from "drizzle-orm";
 import {
 	examSession,
 	flaggedQuestion,
 	lessonProgress,
+	markSyncCursor,
 	questionAttempt,
 } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
@@ -204,7 +205,7 @@ async function insertAttempts(
 }
 
 async function applyLessons(
-	db: AppDatabase,
+	db: Pick<AppDatabase, "insert" | "delete">,
 	userId: string,
 	{ lessonsAdded, lessonsRemoved }: ISyncRequest,
 ) {
@@ -248,7 +249,7 @@ async function applyLessons(
 }
 
 async function applyFlags(
-	db: AppDatabase,
+	db: Pick<AppDatabase, "insert" | "delete">,
 	userId: string,
 	{ flaggedAdded, flaggedRemoved }: ISyncRequest,
 ) {
@@ -285,6 +286,36 @@ async function applyFlags(
 	}
 }
 
+async function applyMarks(
+	db: AppDatabase,
+	userId: string,
+	request: ISyncRequest,
+) {
+	const batch = request.markBatch;
+	if (!batch) {
+		await applyLessons(db, userId, request);
+		await applyFlags(db, userId, request);
+		return;
+	}
+
+	// A lost reply can arrive after a second device has undone these edits.
+	await db.transaction(async (tx) => {
+		const [claimed] = await tx
+			.insert(markSyncCursor)
+			.values({ userId, browserId: batch.browserId, sequence: batch.sequence })
+			.onConflictDoUpdate({
+				target: [markSyncCursor.userId, markSyncCursor.browserId],
+				set: { sequence: batch.sequence },
+				setWhere: lt(markSyncCursor.sequence, batch.sequence),
+			})
+			.returning({ sequence: markSyncCursor.sequence });
+		if (!claimed) return;
+
+		await applyLessons(tx, userId, request);
+		await applyFlags(tx, userId, request);
+	});
+}
+
 /** Writes the device's changes; every step is idempotent, so a retry or a second tab sending the same rows changes nothing. Returns the attempts that were new. */
 export async function pushProgress(
 	db: AppDatabase,
@@ -301,8 +332,7 @@ export async function pushProgress(
 		attemptRows,
 	);
 
-	await applyLessons(db, userId, request);
-	await applyFlags(db, userId, request);
+	await applyMarks(db, userId, request);
 	await insertStudyDays(db, userId, request.studyDays);
 	await insertBadges(db, userId, request.badges);
 

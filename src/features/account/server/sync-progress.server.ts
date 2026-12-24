@@ -23,6 +23,9 @@ export async function syncProgressForUser(
 	userId: string,
 	request: ISyncRequest,
 ): Promise<ISyncResponse> {
+	if (request.markBatch && request.markBatch.userId !== userId) {
+		throw new Error("Sync account changed");
+	}
 	const attemptRows = await takeSyncAllowance(db, userId, request);
 	const insertedAttempts = await pushProgress(db, userId, request, attemptRows);
 	const profile = await mergeProfile(db, userId, request.profile);
