@@ -15,6 +15,7 @@ import {
 	isIosAppApiRequest,
 	withoutSessionTokenHeader,
 } from "@/lib/http/ios-app-cors";
+import { cachePage } from "@/lib/http/page-cache";
 import { localeOfPath, stripLocale, withLocale } from "@/lib/i18n/locales";
 import { IOS_APP_ORIGIN, IS_IOS_APP, serverUrl } from "@/lib/native/ios-app";
 import { sessionAuthHeader } from "@/lib/native/session-token";
@@ -25,6 +26,14 @@ const securityHeadersMiddleware = createMiddleware().server(
 	async ({ next }) => {
 		const result = await next();
 		return { ...result, response: applySecurityHeaders(result.response) };
+	},
+);
+
+const pageCacheMiddleware = createMiddleware().server(
+	async ({ next, request }) => {
+		const result = await next();
+
+		return { ...result, response: cachePage(request, result.response) };
 	},
 );
 
@@ -131,6 +140,7 @@ export const startInstance = createStart(() => ({
 	requestMiddleware: [
 		sentryGlobalRequestMiddleware,
 		securityHeadersMiddleware,
+		pageCacheMiddleware,
 		canonicalSearchMiddleware,
 		iosAppCorsMiddleware,
 		bodyLimitMiddleware,
