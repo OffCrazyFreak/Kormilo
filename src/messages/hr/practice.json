@@ -137,7 +137,7 @@
 		"laterRound": "KRAJ {round}. KRUGA",
 		"allKnown": "Sve znaš za sada",
 		"remaining": "Još {count, plural, one {{count} kartica} few {{count} kartice} other {{count} kartica}} za ponoviti",
-		"allKnownNote": "Kartica koju znaš vraća se za 2 dana, a kad je opet znaš, za 6 dana. Ponavljanje prije roka ne mijenja razmak.",
+		"allKnownNote": "Kartica koju znaš vraća se za 2 dana, a kad je opet znaš, za 6 dana. Ponavljanje prije roka ne mijenja razmak. Ako je danas već bila među nepoznatima, čeka te opet sutra.",
 		"missedNote": "Nepoznate kartice ponovi odmah, dok je odgovor svjež. Vraćaju se svaki put kad otvoriš kartice, dok ih ne znaš.",
 		"repeat": "Ponovi {count, plural, one {{count} karticu} few {{count} kartice} other {{count} kartica}}",
 		"toQuestions": "Na vježbu pitanja"

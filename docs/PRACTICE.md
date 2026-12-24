@@ -32,9 +32,9 @@ A running practice set and an oral card session are saved in the tab's session s
 
 ## Oral cards
 
-The 116 study cards (41 from pages 1 to 5 of the owner's document and 75 from the lists on pages 6 to 8) are grouped by the exam subject of their area; an A learner sees only common and A cards. We wrote every model answer from our lessons and the rules in force; none is copied from the document. No card shows where it came from. "Znam" and "Ne znam" move a card between the three Leitner boxes. Card grades do not count towards the study day.
+The 116 study cards (41 from pages 1 to 5 of the owner's document and 75 from the lists on pages 6 to 8) are grouped by the exam subject of their area; an A learner sees only common and A cards. We wrote every model answer from our lessons and the rules in force; none is copied from the document. No card shows where it came from. "Znam" and "Ne znam" move a card between the three Leitner boxes. A card or question missed today stays in box 1 until tomorrow even when the next answer is right, because the answer was just shown, so it still counts as one to review today (`nextLeitnerEntry`). Owner's decision, 2026-12-24. Card grades do not count towards the study day.
 
-Every card is in exactly one part of the deck stats (`deckStats`): `unknown` (last graded "Ne znam", box 1), `due` (box 2 or 3 and the wait is over), `waiting` (box 2 or 3 inside the wait) or `fresh` (never graded), so the parts add up to the deck size. The sidebar badge, the hub and the home dashboard show `toReview`, the unknown and due cards together.
+Every card is in exactly one part of the deck stats (`deckStats`): `unknown` (box 1: last graded "Ne znam", or missed earlier today and known since), `due` (box 2 or 3 and the wait is over), `waiting` (box 2 or 3 inside the wait) or `fresh` (never graded), so the parts add up to the deck size. The sidebar badge, the hub and the home dashboard show `toReview`, the unknown and due cards together.
 
 The round summary ("Kraj kruga") is saved with the round, so a reload keeps it. Leaving the summary by any route, the close X or "Ponovi" ends the saved round (a cleanup that a reload does not run).
 
