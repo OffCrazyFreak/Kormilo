@@ -123,7 +123,7 @@ Every page the server builds and every server function costs one function call, 
 - Pages carry Sentry's trace tags of whoever opened them first, so `src/instrument.client.ts` removes them before Sentry starts.
 - Sentry's uptime check runs every 10 minutes and opens `/api/ios-app-version`, which is never cached, because a cached home page would hide a server that is down.
 
-To check it, run `curl -sI https://kormilo.eu/offline` twice: `cache-status` shows a `hit`.
+To check it, run `curl -s -o /dev/null -D - https://kormilo.eu/offline` twice: `cache-status` shows a `hit`. A `curl -I` asks with HEAD, which is not kept.
 
 ## Netlify head comment
 
