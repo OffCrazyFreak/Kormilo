@@ -50,7 +50,7 @@ function legacyLessonPath(path: string) {
 	return null;
 }
 
-// Pages are redirected to the query form the router writes itself; see canonical-search.ts for why.
+// Pages are redirected to the query form the router writes itself; see canonical-search.ts for why. Whatever the request accepts, because a page kept in the cache answers everyone.
 const canonicalSearchMiddleware = createMiddleware().server(
 	async ({ next, request }) => {
 		const url = new URL(request.url);
@@ -65,7 +65,6 @@ const canonicalSearchMiddleware = createMiddleware().server(
 
 		const isPage =
 			request.method === "GET" &&
-			request.headers.get("accept")?.includes("text/html") &&
 			!url.pathname.startsWith("/api/") &&
 			!url.pathname.startsWith("/_serverFn/");
 

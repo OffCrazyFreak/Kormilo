@@ -118,7 +118,7 @@ Every page the server builds and every server function costs one function call, 
 
 `cachePage` in `src/lib/http/page-cache.ts`, called from `src/start.ts`, therefore marks every successful page with `Netlify-CDN-Cache-Control: public, durable, max-age=86400, stale-while-revalidate=86400`. Netlify then [answers from its cache](https://docs.netlify.com/build/caching/caching-overview/) without a call, and a new deploy empties that cache. The browser still gets `no-cache`. Redirects, errors, `/api/*`, server functions and responses that set a cookie are never kept.
 
-- A page must never read the session, a cookie or `Accept-Language` on the server, because the next visitor would get the same copy. The browser asks who is signed in after the page loads.
+- A page must never read the session, a cookie or `Accept-Language` on the server, because the next visitor would get the same copy. The browser asks who is signed in after the page loads, which still costs a call when sign-in is on.
 - A changed Netlify variable needs a new deploy before the pages show it.
 - Pages carry Sentry's trace tags of whoever opened them first, so `src/instrument.client.ts` removes them before Sentry starts.
 - Sentry's uptime check runs every 10 minutes and opens `/api/ios-app-version`, which is never cached, because a cached home page would hide a server that is down.
