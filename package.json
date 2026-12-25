@@ -65,7 +65,7 @@
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.92.0",
     "motion": "^15.0.3",
-    "posthog-js": "1.467.2",
+    "posthog-js": "1.467.13",
     "posthog-node": "6.13.1",
     "radix-ui": "^1.8.4",
     "react": "^19.3.1",
