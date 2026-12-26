@@ -69,7 +69,7 @@ export default function QuestionView({
 			marker={question.type === "true-false" ? null : (MARKERS[index] ?? null)}
 			multiple={multiple}
 			checked={selected.includes(option.id)}
-			feedback={revealed ? optionFeedback(option, selected) : null}
+			feedback={revealed ? optionFeedback(option, selected, multiple) : null}
 			onToggle={handleToggle}
 			readOnly={readOnly}
 		/>

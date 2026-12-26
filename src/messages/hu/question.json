@@ -2,6 +2,7 @@
 	"note": {
 		"correctChosen": "A te válaszod, helyes",
 		"correctMissed": "Helyes válasz",
+		"correctSkipped": "Hiányzik a válaszodból",
 		"wrongChosen": "A te válaszod, helytelen"
 	},
 	"correct": "Helyes",

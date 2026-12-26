@@ -2,6 +2,7 @@
 	"note": {
 		"correctChosen": "Tvoj odgovor, točno",
 		"correctMissed": "Točan odgovor",
+		"correctSkipped": "Nedostaje u tvom odgovoru",
 		"wrongChosen": "Tvoj odgovor, netočno"
 	},
 	"correct": "Točno",
