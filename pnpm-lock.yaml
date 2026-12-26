@@ -188,7 +188,7 @@ overrides:
   '@netlify/zip-it-and-ship-it>minimatch': 11.0.19
   filelist>minimatch: 11.0.19
   readdir-glob>minimatch: 11.0.19
-  '@netlify/edge-bundler>tar': 8.1.10
+  '@netlify/edge-bundler>tar': 8.2.1
   '@mapbox/node-pre-gyp>tar': 8.1.10
 
 patchedDependencies:
