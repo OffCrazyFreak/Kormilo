@@ -186,7 +186,7 @@ overrides:
   workbox-build>glob: 15.0.9
   '@vercel/nft>glob': 15.0.9
   '@netlify/zip-it-and-ship-it>minimatch': 11.0.19
-  filelist>minimatch: 11.0.19
+  filelist>minimatch: 11.0.23
   readdir-glob>minimatch: 11.0.19
   '@netlify/edge-bundler>tar': 8.1.10
   '@mapbox/node-pre-gyp>tar': 8.1.10
@@ -1921,6 +1921,9 @@ packages:
   '@ionic/utils-terminal@2.3.5':
     resolution: {integrity: sha512-3cKScz9Jx2/Pr9ijj1OzGlBDfcmx7OMVBt4+P1uRR0SSW4cm1/y3Mo4OY3lfkuaYifMNBW8Wz6lQHbs1bihr7A==}
     engines: {node: '>=16.0.0'}
+
+  '@isaacs/nonrecursive-glob-match@1.1.11':
+    resolution: {integrity: sha512-sOusAQgGncjOTVw+B4F9fZOiyW4Azu+iMCg7zGOSCCUE6G3NgYL7FITkl2vb1sKbSTbZq+7vbd9OYqcGi4ls2g==}
 
   '@isaacs/nonrecursive-glob-match@1.1.9':
     resolution: {integrity: sha512-uXuV6TxU6czn7KUFnzIMwFCv4WJjOQWFViuBHIagewb5IVG4wvziEE6PIecZ68onEFrvfIRFoI1CqsQrKnC3tA==}
@@ -5976,6 +5979,10 @@ packages:
     resolution: {integrity: sha512-MhIDAXkYLC3dd86HJ0tXjjwa1f0KqNG9God8K4clEF1RoSPN2ewMH9qbglXX2r/ik/S1ihBgFUWYVre2jwTpVg==}
     engines: {node: 20 || >=22}
 
+  minimatch@11.0.23:
+    resolution: {integrity: sha512-WHiydKyU5ZyO/Oyu3Cvgzx/P6Gxh8B7Gef9f+AprkOKVyFkCFuxPxvf1zCG1RUiQ1XkKINqazRCtpQSWgAm4Hw==}
+    engines: {node: 20 || >=22}
+
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
 
@@ -8716,6 +8723,8 @@ snapshots:
       wrap-ansi: 7.0.0
     transitivePeerDependencies:
       - supports-color
+
+  '@isaacs/nonrecursive-glob-match@1.1.11': {}
 
   '@isaacs/nonrecursive-glob-match@1.1.9': {}
 
@@ -12128,7 +12137,7 @@ snapshots:
 
   filelist@1.0.6:
     dependencies:
-      minimatch: 11.0.19
+      minimatch: 11.0.23
 
   fill-range@7.1.1:
     dependencies:
@@ -12736,6 +12745,11 @@ snapshots:
   minimatch@11.0.21:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.9
+      brace-expansion: 5.1.6
+
+  minimatch@11.0.23:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.11
       brace-expansion: 5.1.6
 
   minimist@1.2.8: {}
