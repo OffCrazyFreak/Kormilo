@@ -18,12 +18,33 @@ interface IAnswerOptionProps {
 	readOnly?: boolean;
 }
 
-const FEEDBACK_NOTE_KEYS = {
-	"correct-chosen": "correctChosen",
-	"correct-missed": "correctMissed",
-	"wrong-chosen": "wrongChosen",
-	neutral: null,
-} as const satisfies Record<OptionFeedback, string | null>;
+const RIGHT_NOTE = "text-emerald-700 dark:text-emerald-400";
+
+const RIGHT_LOOK = {
+	root: "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40",
+	box: "border-emerald-600 bg-emerald-600 text-white dark:border-emerald-600 dark:text-white",
+	icon: <Check className="size-4" />,
+	noteTone: RIGHT_NOTE,
+};
+
+const FEEDBACK_LOOKS = {
+	"correct-chosen": { ...RIGHT_LOOK, noteKey: "correctChosen" },
+	"correct-missed": { ...RIGHT_LOOK, noteKey: "correctMissed" },
+	"wrong-chosen": {
+		root: "border-rose-600 bg-rose-50 dark:bg-rose-950/40",
+		box: "border-rose-600 bg-rose-600 text-white dark:border-rose-600 dark:text-white",
+		icon: <X className="size-4" />,
+		noteTone: "text-rose-700 dark:text-rose-400",
+		noteKey: "wrongChosen",
+	},
+	neutral: {
+		root: "border-border opacity-75",
+		box: null,
+		icon: undefined,
+		noteTone: null,
+		noteKey: null,
+	},
+} as const;
 
 export default function AnswerOption({
 	option,
@@ -36,12 +57,8 @@ export default function AnswerOption({
 	readOnly = false,
 }: IAnswerOptionProps) {
 	const Root = readOnly ? "li" : "label";
-	const isRight =
-		feedback === "correct-chosen" || feedback === "correct-missed";
-	const isWrong = feedback === "wrong-chosen";
 	const t = useTranslations("question.note");
-	const noteKey = feedback ? FEEDBACK_NOTE_KEYS[feedback] : null;
-	const note = noteKey ? t(noteKey) : null;
+	const look = feedback ? FEEDBACK_LOOKS[feedback] : null;
 
 	function handleChange(event: ChangeEvent<HTMLInputElement>) {
 		onToggle(option.id, event.target.checked);
@@ -58,10 +75,8 @@ export default function AnswerOption({
 				feedback === null &&
 					checked &&
 					"border-emphasis bg-tint dark:bg-accent",
-				feedback !== null && "cursor-default",
-				feedback === "neutral" && "border-border opacity-75",
-				isRight && "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40",
-				isWrong && "border-rose-600 bg-rose-50 dark:bg-rose-950/40",
+				look && "cursor-default",
+				look?.root,
 			)}
 		>
 			{!readOnly && (
@@ -84,34 +99,23 @@ export default function AnswerOption({
 					checked
 						? "border-mark-border bg-mark text-mark-foreground"
 						: "border-ink/25 text-ocean dark:text-[#4cc2ff] dark:border-white/20",
-					isRight &&
-						"border-emerald-600 bg-emerald-600 text-white dark:border-emerald-600 dark:text-white",
-					isWrong &&
-						"border-rose-600 bg-rose-600 text-white dark:border-rose-600 dark:text-white",
+					look?.box,
 				)}
 			>
-				{isRight ? (
-					<Check className="size-4" />
-				) : isWrong ? (
-					<X className="size-4" />
-				) : (
-					marker
-				)}
+				{look?.icon === undefined ? marker : look.icon}
 			</span>
 
 			<span className="min-w-0 flex-1">
 				<span className="block">{option.text}</span>
 
-				{note && (
+				{look?.noteKey && (
 					<span
 						className={cn(
 							"mt-1 block text-[0.8rem] font-semibold",
-							isRight
-								? "text-emerald-700 dark:text-emerald-400"
-								: "text-rose-700 dark:text-rose-400",
+							look.noteTone,
 						)}
 					>
-						{note}
+						{t(look.noteKey)}
 					</span>
 				)}
 			</span>
