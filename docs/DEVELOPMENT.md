@@ -141,7 +141,7 @@ The Netlify plugin's local edge function emulator starts Deno with `--allow-scri
 
 The setup works the same in Claude Code and Codex. `AGENTS.md` holds the rules, and `CLAUDE.md` only imports it.
 
-The optional global `frontend-design` skill guides new or redesigned screens. With or without it, follow the project’s UI components, design tokens and accessibility rules.
+A global skill is installed for your user account across projects. Look for `frontend-design` in your agent’s list of available skills before designing or redesigning a screen. With or without it, follow the project’s UI components, design tokens and accessibility rules.
 
 Project skills live once in `.agents/skills/<name>/`, where Codex finds them; `.claude/skills/<name>` is a symlink to the same folder for Claude Code. To add a skill, put its folder in `.agents/skills/` and run `ln -s ../../.agents/skills/<name> .claude/skills/<name>`. Biome skips `.agents`, because the vendored skills carry their own scripts.
 
