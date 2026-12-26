@@ -145,9 +145,6 @@ Skills live once in `.agents/skills/<name>/`, where Codex finds them; `.claude/s
 
 | Skill | What it is for |
 | --- | --- |
-| `catch-up` | Summarize decisions and remaining work without changing files |
-| `handoff` | Resume interrupted work from history and verify the current state |
-| `reflect` | Review repeated mistakes and suggest improvements |
 | `ui-handover` | Accessibility, browser check at 375 and 1440 wide and PR screenshots before a UI change is handed over |
 | `document-subsystem` | Writing or updating one `docs/<NAME>.md` |
 | `worktree-checks` | Install, checks, dev server and dependency changes inside a git worktree |
