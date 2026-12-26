@@ -1,3 +1,4 @@
+export * from "./apple-revocation";
 export * from "./attempts";
 export * from "./auth";
 export * from "./profile";

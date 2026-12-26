@@ -99,7 +99,7 @@
 	},
 	"pricing": {
 		"title": "Sve je besplatno.",
-		"description": "Cijela aplikacija radi bez registracije. Prijavom Googleom čuvaš napredak i slabe teme na svim uređajima, jednim klikom i bez lozinke.",
+		"description": "Cijela aplikacija radi bez registracije. Prijavom Googleom ili Appleom čuvaš napredak i slabe teme na svim uređajima, jednim klikom i bez lozinke.",
 		"noAds": "bez oglasa i bez plaćanja",
 		"footnote": "Iznos za ispit B je s obrasca Ministarstva; iznos za ispit A i cijena tečaja su sa stranica škola, pa ih potvrdi u lučkoj kapetaniji. Iznosi se mogu promijeniti, posebno kad stignu najavljena nova pravila. Zadnje provjereno {date}",
 		"exact": "{amount} EUR",

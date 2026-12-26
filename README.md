@@ -126,6 +126,7 @@ Env notes:
 - `BETTER_AUTH_URL`: keep `http://localhost:3000` for development; in production it is the site address, `https://kormilo.eu`
 - `BETTER_AUTH_SECRET`: `pnpm local:setup` generates it; by hand use `pnpm dlx @better-auth/cli secret`
 - `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: from the Google Cloud Console; authorized redirect URI `http://localhost:3000/api/auth/callback/google`
+- `APPLE_CLIENT_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`: optional, Sign in with Apple stays off without them and only works on kormilo.eu ([docs/ACCOUNTS.md](docs/ACCOUNTS.md))
 
 ### Local sign-in
 

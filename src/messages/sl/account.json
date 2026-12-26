@@ -25,12 +25,12 @@
 	},
 	"deletion": {
 		"title": "Brisanje računa",
-		"description": "Brisanje odstrani povezavo z Googlom in tvoje osebne podatke. Kaj točno izbrišemo, piše v <link>pravilniku o zasebnosti</link>."
+		"description": "Brisanje odstrani povezavo z Googlom ali Applom in tvoje osebne podatke. Kaj točno izbrišemo, piše v <link>pravilniku o zasebnosti</link>."
 	},
 	"deleteDialog": {
 		"trigger": "Izbriši",
 		"title": "Izbrisati račun?",
-		"whatGoes": "Izbrišemo povezavo z Googlom (ID računa in ključe za prijavo), vse tvoje prijave na drugih napravah, kategorijo in datum izpita. Ime, e-pošto in sliko zamenjamo z anonimnimi podatki. Tega ni mogoče razveljaviti.",
+		"whatGoes": "Izbrišemo povezavo z Googlom ali Applom (ID računa in ključe za prijavo), vse tvoje prijave na drugih napravah, kategorijo in datum izpita. Ime, e-pošto in sliko zamenjamo z anonimnimi podatki. Tega ni mogoče razveljaviti.",
 		"whatStays": "Odgovori, lekcije in izpiti ostanejo v bazi brez povezave s tabo, kot statistika o tem, katera vprašanja so težka.",
 		"clearBrowser": "Izbriši tudi napredek v tem brskalniku",
 		"failed": "Brisanje ni uspelo. Preveri povezavo in poskusi znova.",

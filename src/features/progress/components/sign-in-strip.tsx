@@ -8,7 +8,7 @@ import useAuthStatus from "@/lib/auth/use-auth-status";
 export default function SignInStrip() {
 	const t = useTranslations("progress.localOnly");
 	const tAuth = useTranslations("auth");
-	const { googleSignIn } = useAuthStatus();
+	const { signInAvailable } = useAuthStatus();
 
 	return (
 		<section
@@ -28,7 +28,7 @@ export default function SignInStrip() {
 			<p className="mt-2 max-w-prose text-[0.92rem] leading-relaxed text-muted-foreground">
 				{t("description")}
 			</p>
-			{googleSignIn ? (
+			{signInAvailable ? (
 				<SignInButton variant="row" className="mt-4 sm:w-auto" />
 			) : (
 				<p className="mt-4 text-[0.9rem] text-muted-foreground">

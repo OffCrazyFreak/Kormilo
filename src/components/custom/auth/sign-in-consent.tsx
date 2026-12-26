@@ -10,10 +10,10 @@ interface ISignInConsentProps {
 
 // Terms bind only a user who knew or should have known them, so the sign-in places name and link both pages.
 export default function SignInConsent({ className }: ISignInConsentProps) {
-	const { googleSignIn } = useAuthStatus();
+	const { signInAvailable } = useAuthStatus();
 	const t = useTranslations("auth");
 
-	if (!googleSignIn) {
+	if (!signInAvailable) {
 		return null;
 	}
 

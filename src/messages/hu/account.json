@@ -25,12 +25,12 @@
 	},
 	"deletion": {
 		"title": "Fiók törlése",
-		"description": "A törléssel megszűnik a Google-lal való kapcsolat, és törlődnek a személyes adataid. Azt, hogy pontosan mit törlünk, az <link>adatvédelmi tájékoztató</link> írja le."
+		"description": "A törléssel megszűnik a Google-lal vagy az Apple-lel való kapcsolat, és törlődnek a személyes adataid. Azt, hogy pontosan mit törlünk, az <link>adatvédelmi tájékoztató</link> írja le."
 	},
 	"deleteDialog": {
 		"trigger": "Törlés",
 		"title": "Törlöd a fiókot?",
-		"whatGoes": "Töröljük a Google-lal való kapcsolatot (a fiók azonosítóját és a bejelentkezési kulcsokat), az összes bejelentkezésedet más eszközökön, valamint a kategóriádat és a vizsga időpontját. A nevedet, az e-mail-címedet és a képedet anonim adatokra cseréljük. Ez nem vonható vissza.",
+		"whatGoes": "Töröljük a Google-lal vagy az Apple-lel való kapcsolatot (a fiók azonosítóját és a bejelentkezési kulcsokat), az összes bejelentkezésedet más eszközökön, valamint a kategóriádat és a vizsga időpontját. A nevedet, az e-mail-címedet és a képedet anonim adatokra cseréljük. Ez nem vonható vissza.",
 		"whatStays": "A válaszok, a leckék és a vizsgák az adatbázisban maradnak, hozzád kötés nélkül, statisztikaként arról, hogy mely kérdések nehezek.",
 		"clearBrowser": "Az ebben a böngészőben mentett haladást is töröld",
 		"failed": "A törlés nem sikerült. Ellenőrizd a kapcsolatot, és próbáld újra.",

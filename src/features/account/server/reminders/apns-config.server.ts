@@ -1,4 +1,4 @@
-import { APP_ID } from "@/lib/product/identity";
+import { IOS_APP_BUNDLE_ID } from "@/lib/native/ios-app";
 
 export interface IApnsConfig {
 	teamId: string;
@@ -24,6 +24,7 @@ export function getApnsConfig(
 		teamId,
 		keyId,
 		privateKey: privateKey.replaceAll("\\n", "\n"),
-		topic: APP_ID,
+		// APNs wants the app's bundle ID as the topic of every notification.
+		topic: IOS_APP_BUNDLE_ID,
 	};
 }

@@ -40,7 +40,7 @@
 	},
 	"localOnly": {
 		"title": "Der Fortschritt ist nur in diesem Browser",
-		"description": "Wenn du die Browserdaten löschst, ist er weg. Die Anmeldung mit Google speichert ihn in deinem Konto und überträgt ihn auf ein anderes Gerät, und was du schon gelöst hast, bleibt erhalten. Das ist kostenlos und bleibt es."
+		"description": "Wenn du die Browserdaten löschst, ist er weg. Die Anmeldung mit Google oder Apple speichert ihn in deinem Konto und überträgt ihn auf ein anderes Gerät, und was du schon gelöst hast, bleibt erhalten. Das ist kostenlos und bleibt es."
 	},
 	"badgeSection": {
 		"title": "Abzeichen",

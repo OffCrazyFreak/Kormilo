@@ -18,5 +18,5 @@ export function showsAccountMenu({ viewer }: IAuthStatus): boolean {
 
 // A loading session without a remembered viewer is most likely anonymous, so the button stays and the page does not jump.
 export function canOfferSignIn(status: IAuthStatus): boolean {
-	return status.googleSignIn && !showsAccountMenu(status);
+	return status.signInAvailable && !showsAccountMenu(status);
 }

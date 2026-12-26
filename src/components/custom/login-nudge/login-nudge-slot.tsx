@@ -31,14 +31,14 @@ const OPEN_DELAY_MS = 800;
 
 /** Offers sign-in after finished work as a dismissible sheet: anonymous only, Google configured, once per session. */
 export default function LoginNudgeSlot({ trigger }: ILoginNudgeSlotProps) {
-	const { googleSignIn, viewer } = useAuthStatus();
+	const { signInAvailable, viewer } = useAuthStatus();
 	const { progress, ready, update } = useProgress();
 	const [open, setOpen] = useState(false);
 	const t = useTranslations("loginNudge.title");
 
 	const eligible =
 		ready &&
-		googleSignIn &&
+		signInAvailable &&
 		viewer.status === "anonymous" &&
 		!wasShownThisSession() &&
 		shouldShowLoginNudge(progress.dismissedNudges, trigger, Date.now());

@@ -99,7 +99,7 @@
 	},
 	"pricing": {
 		"title": "Minden ingyenes.",
-		"description": "Az egész alkalmazás regisztráció nélkül működik. A Google-lal való bejelentkezés minden eszközödön megőrzi a haladásodat és a gyenge témáidat, egy kattintással és jelszó nélkül.",
+		"description": "Az egész alkalmazás regisztráció nélkül működik. A Google-lal vagy az Apple-lel való bejelentkezés minden eszközödön megőrzi a haladásodat és a gyenge témáidat, egy kattintással és jelszó nélkül.",
 		"noAds": "reklámok és fizetés nélkül",
 		"footnote": "A B vizsga díja a Minisztérium űrlapjáról való; az A vizsga díja és a tanfolyam ára iskolák weboldalairól, ezért erősítsd meg a kikötői kapitányságnál. Az összegek változhatnak, főleg ha megjönnek a bejelentett új szabályok. Utoljára ellenőrizve: {date}",
 		"exact": "{amount} EUR",

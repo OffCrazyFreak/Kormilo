@@ -31,7 +31,7 @@ The `www` host redirects to the apex address (Netlify). DNSSEC is on: Cloudflare
 
 Set `DB_MODE=turso` only in Netlify, or for a deliberate one-off command such as `DB_MODE=turso pnpm db:migrate`. A shell variable beats `.env.local`.
 
-A production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` or a complete database setting still serves every anonymous page with sign-in and sync off, and logs one line naming the missing variables (names only, never values), for example in the Netlify function log.
+A production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` or a complete database setting still serves every anonymous page with sign-in and sync off, and logs one line naming the missing variables (names only, never values), for example in the Netlify function log. The four `APPLE_*` variables are optional: without them, or with a key that cannot sign, only Sign in with Apple stays off ([ACCOUNTS.md](./ACCOUNTS.md)).
 
 ## Scripts
 

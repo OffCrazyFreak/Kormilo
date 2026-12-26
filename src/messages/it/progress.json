@@ -40,7 +40,7 @@
 	},
 	"localOnly": {
 		"title": "I progressi sono solo in questo browser",
-		"description": "Se cancelli i dati del browser, spariscono. Accedere con Google li salva nel tuo account e li porta su un altro dispositivo, e quello che hai già risolto resta. È gratis e lo resta."
+		"description": "Se cancelli i dati del browser, spariscono. Accedere con Google o Apple li salva nel tuo account e li porta su un altro dispositivo, e quello che hai già risolto resta. È gratis e lo resta."
 	},
 	"badgeSection": {
 		"title": "Badge",
