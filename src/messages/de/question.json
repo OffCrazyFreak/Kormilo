@@ -2,6 +2,7 @@
 	"note": {
 		"correctChosen": "Deine Antwort, richtig",
 		"correctMissed": "Richtige Antwort",
+		"correctSkipped": "Fehlt in deiner Antwort",
 		"wrongChosen": "Deine Antwort, falsch"
 	},
 	"correct": "Richtig",
