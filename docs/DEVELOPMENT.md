@@ -141,15 +141,14 @@ The Netlify plugin's local edge function emulator starts Deno with `--allow-scri
 
 The setup works the same in Claude Code and Codex. `AGENTS.md` holds the rules, and `CLAUDE.md` only imports it.
 
-A global skill is installed for your user account across projects. Look for `frontend-design` in your agent’s list of available skills before designing or redesigning a screen. With or without it, follow the project’s UI components, design tokens and accessibility rules.
-
-Project skills live once in `.agents/skills/<name>/`, where Codex finds them; `.claude/skills/<name>` is a symlink to the same folder for Claude Code. To add a skill, put its folder in `.agents/skills/` and run `ln -s ../../.agents/skills/<name> .claude/skills/<name>`. Biome skips `.agents`, because the vendored skills carry their own scripts.
+Skills live once in `.agents/skills/<name>/`, where Codex finds them; `.claude/skills/<name>` is a symlink to the same folder for Claude Code. To add a skill, put its folder in `.agents/skills/` and run `ln -s ../../.agents/skills/<name> .claude/skills/<name>`. Biome skips `.agents`, because the vendored skills carry their own scripts.
 
 | Skill | What it is for |
 | --- | --- |
 | `ui-handover` | Accessibility, browser check at 375 and 1440 wide and PR screenshots before a UI change is handed over |
 | `document-subsystem` | Writing or updating one `docs/<NAME>.md` |
 | `worktree-checks` | Install, checks, dev server and dependency changes inside a git worktree |
+| `frontend-design` | Visual direction for new or redesigned UI |
 | `shadcn` | Looking up shadcn/ui components; add them by hand as [UI components](#ui-components) says, never with `shadcn add`, which changes `package.json` |
 | `better-auth-best-practices` | Sign-in and session setup |
 | `zod` | Input validation in server functions |

@@ -84,7 +84,7 @@ Add a rule here only for a mistake agents repeat, cannot learn from the code, an
 
 ### React and TanStack Start
 
-- Before generating or redesigning UI, read the global `frontend-design` skill when available. Follow the project’s components, design tokens and accessibility rules in every case.
+- Before generating or redesigning UI, read the project’s [frontend-design skill](.agents/skills/frontend-design/SKILL.md). Follow the project’s components, design tokens and accessibility rules in every case.
 - Design mobile first: build and check at 375 wide before widening.
 - Write functions as `function name() {}`, arrows only for inline callbacks; outside `components/ui`, keep one component per kebab-case file, with a default export and its `I`-prefixed Props interface.
 - Import React names directly: `import { useState } from "react"`.
@@ -100,6 +100,7 @@ Add a rule here only for a mistake agents repeat, cannot learn from the code, an
 ## Docs
 
 - Always keep the docs updated (`docs/README.md` lists them) in the same PR, after every change.
+- Document a new big feature or reshaped subsystem with the `document-subsystem` skill.
 - Document each subsystem in `docs/<NAME>.md` and index it in `docs/README.md`.
 
 ## Worktrees and branches
