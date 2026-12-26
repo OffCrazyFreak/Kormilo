@@ -30,6 +30,8 @@ A running practice set and an oral card session are saved in the tab's session s
 
 `QuestionView` shows the options through `displayOptions()` (`src/lib/content/option-order.ts`): a fixed shuffle per question, seeded by the question id, so a question always looks the same in practice, the exam, the lesson check and the review. The content lists the right answer first in most single-choice questions so showing the options as written taught "pick the first one" and inflated accuracy and readiness. True/false questions skip the shuffle and keep "Točno" before "Netočno".
 
+After checking, a question with several right answers shows an unticked right one with a dashed outline, an empty box and "Nedostaje u tvom odgovoru", so it does not look ticked.
+
 ## Oral cards
 
 The 116 study cards (41 from pages 1 to 5 of the owner's document and 75 from the lists on pages 6 to 8) are grouped by the exam subject of their area; an A learner sees only common and A cards. We wrote every model answer from our lessons and the rules in force; none is copied from the document. No card shows where it came from. "Znam" and "Ne znam" move a card between the three Leitner boxes. A card or question missed today stays in box 1 until tomorrow even when the next answer is right, because the answer was just shown, so it still counts as one to review today (`nextLeitnerEntry`). Owner's decision, 2026-12-24. Card grades do not count towards the study day.

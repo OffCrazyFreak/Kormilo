@@ -30,6 +30,13 @@ const RIGHT_LOOK = {
 const FEEDBACK_LOOKS = {
 	"correct-chosen": { ...RIGHT_LOOK, noteKey: "correctChosen" },
 	"correct-missed": { ...RIGHT_LOOK, noteKey: "correctMissed" },
+	"correct-skipped": {
+		root: "border-dashed border-emerald-600",
+		box: "border-emerald-600 dark:border-emerald-600",
+		icon: null,
+		noteTone: RIGHT_NOTE,
+		noteKey: "correctSkipped",
+	},
 	"wrong-chosen": {
 		root: "border-rose-600 bg-rose-50 dark:bg-rose-950/40",
 		box: "border-rose-600 bg-rose-600 text-white dark:border-rose-600 dark:text-white",
