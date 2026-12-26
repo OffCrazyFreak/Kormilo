@@ -4,6 +4,7 @@ The `.mjs` scripts run in Node. The translation scripts also read TypeScript thr
 
 - `local-setup.mjs` backs `pnpm local:setup`: copies `.env.example` to `.env.local`, fills `BETTER_AUTH_SECRET` and runs `seed.ts` (migrations).
 - `preview.mjs` backs `pnpm preview`: the production build on port 3000 with the local database unless `DB_MODE` says otherwise.
+- `checks/check-release.mjs` backs `pnpm check:release`. See [production verification](../docs/DEVELOPMENT.md#verify-a-production-release) for the required access and command.
 - `checks/check-spacing.mjs` backs `pnpm check:spacing`: fails on a gap, stack or vertical margin off the five spacing steps.
 - `checks/check-nested-surfaces.mjs` backs `pnpm check:surfaces`: warns, never fails, about a bordered, ringed or shadowed surface inside another one.
 - `checks/check-i18n.mjs` backs `pnpm check:i18n`: fails on interface text written in code instead of `src/messages`.

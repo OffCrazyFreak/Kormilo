@@ -7,6 +7,7 @@
     { "file": "src/components/custom/visuals/**/*.tsx", "exports": ["fromVisualProps"] }
   ],
   "ignoreDependencies": ["@capacitor/ios"],
+  "ignoreBinaries": ["netlify"],
   "boundaries": {
     "zones": [
       { "name": "app", "patterns": ["src/routes/**", "src/*.ts", "src/*.tsx"] },
