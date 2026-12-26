@@ -61,7 +61,7 @@ Replace the placeholder with the 40-character commit ID. Use an authenticated Ne
 
 If the Netlify CLI is already in the npm cache but unavailable on PATH, run `DB_MODE=turso npm exec --offline --package=netlify-cli -- pnpm check:release FULL_RELEASE_COMMIT` instead.
 
-The command checks the published main deployment before and after reading Turso. It rejects a deployment switch even if the commit stays the same. It matches the local database address to the current production function settings and compares migration timestamps and SQL hashes with the Git revision, ignoring local edits. It reads only the migration ledger. It cannot detect manual schema edits or prove which settings a running deployment loaded before a configuration change.
+The command checks the published main deployment before and after reading Turso. It rejects a deployment switch even if the commit stays the same. For each function setting, it checks the site first and then the team if the site record has no applicable entry. Within each record, production takes precedence over all deploy contexts. A failed lookup stops verification. It matches the local database address to the current production function settings and compares migration timestamps and SQL hashes with the Git revision, ignoring local edits. It reads only the migration ledger. It cannot detect manual schema edits or prove which settings a running deployment loaded before a configuration change.
 
 A nonzero exit means the release is unverified. Check the deployment and access first. Investigate missing or changed migrations before taking action. Extra migrations can remain after a rollback. Review compatibility before proceeding. The check never applies or reverses migrations.
 

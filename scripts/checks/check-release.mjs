@@ -22,14 +22,20 @@ function netlify(operation, data) {
 	}
 }
 
-function productionValue(site, key) {
-	const variable = netlify("getEnvVar", {
-		account_id: site.account_id,
-		site_id: site.id,
-		key,
-	});
+function productionEntry(variable) {
 	if (!variable.scopes?.includes("functions")) return undefined;
-	return variable.values.find((entry) => entry.context === "production")?.value;
+	return (
+		variable.values.find((entry) => entry.context === "production") ??
+		variable.values.find((entry) => entry.context === "all")
+	);
+}
+
+function productionValue(site, key) {
+	const account = { account_id: site.account_id, key };
+	const variable = netlify("getEnvVar", { ...account, site_id: site.id });
+	const selected =
+		productionEntry(variable) ?? productionEntry(netlify("getEnvVar", account));
+	return selected?.value;
 }
 
 function checkDeploy(expected) {
