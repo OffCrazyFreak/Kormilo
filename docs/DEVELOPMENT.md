@@ -48,6 +48,23 @@ A production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLI
 
 TypeScript scripts in `scripts/` run with plain Node through `scripts/alias-loader.mjs`; see [scripts/README.md](../scripts/README.md).
 
+## Verify a production release
+
+After Netlify publishes a release or rollback, run this from a trusted checkout before marking the release verified. Take the full commit ID from the intended release on main. For a normal release, use the merge commit, not the tip of dev. Fetch it locally first.
+
+```sh
+git fetch origin main
+DB_MODE=turso pnpm check:release FULL_RELEASE_COMMIT
+```
+
+Replace the placeholder with the 40-character commit ID. Use an authenticated Netlify CLI on PATH with access to the site and production function settings. Supply the production Turso URL and token through the existing local configuration. Prefer a read-only token. Keep the command out of public checks and preview builds.
+
+If the Netlify CLI is already in the npm cache but unavailable on PATH, run `DB_MODE=turso npm exec --offline --package=netlify-cli -- pnpm check:release FULL_RELEASE_COMMIT` instead.
+
+The command checks the published main deployment before and after reading Turso. It rejects a deployment switch even if the commit stays the same. It matches the local database address to the current production function settings and compares migration timestamps and SQL hashes with the Git revision, ignoring local edits. It reads only the migration ledger. It cannot detect manual schema edits or prove which settings a running deployment loaded before a configuration change.
+
+A nonzero exit means the release is unverified. Check the deployment and access first. Investigate missing or changed migrations before taking action. Extra migrations can remain after a rollback. Review compatibility before proceeding. The check never applies or reverses migrations.
+
 ## Feature import boundaries
 
 Fallow reads the groups and allowed import directions from `.fallowrc.json`. Continuous integration runs the check through `pnpm check`. The same rules apply to static imports, type imports and lazy `import()` calls with a resolvable path.

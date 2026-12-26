@@ -17,6 +17,7 @@
     "format": "biome format --write",
     "lint": "biome lint",
     "check": "biome check . && tsc --noEmit && tsc --noEmit -p src/sw && pnpm check:architecture && node scripts/checks/check-spacing.mjs && node scripts/checks/check-nested-surfaces.mjs && node scripts/generate-messages-index.mjs --check && node scripts/checks/check-i18n.mjs && node scripts/checks/check-messages.mjs && pnpm check:course",
+    "check:release": "node --env-file-if-exists=.env.local --import ./scripts/alias-loader.mjs scripts/checks/check-release.mjs",
     "check:course": "node scripts/checks/check-course.mjs",
     "answers:confirm": "node scripts/checks/course-answers.mjs",
     "check:architecture": "fallow architecture --boundaries --fail-on-issues",
