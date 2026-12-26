@@ -59,7 +59,14 @@ DB_MODE=turso pnpm check:release FULL_RELEASE_COMMIT
 
 Replace the placeholder with the 40-character commit ID. Use an authenticated Netlify CLI on PATH with access to the site and production function settings. Supply the production Turso URL and token through the existing local configuration. Prefer a read-only token. Keep the command out of public checks and preview builds.
 
-If the Netlify CLI is already in the npm cache but unavailable on PATH, run `DB_MODE=turso npm exec --offline --package=netlify-cli -- pnpm check:release FULL_RELEASE_COMMIT` instead.
+Run `netlify --version` before the release check. If the shell cannot find Netlify, locate the `netlify` executable in an existing trusted installation. In Bash or Zsh, replace the example directory below with the directory containing that executable. The change lasts only for this shell and its child processes.
+
+```sh
+export PATH="/path/to/trusted/bin:$PATH"
+netlify --version
+```
+
+Once the version prints, run the release command above in the same shell. The check needs network access to Netlify and Turso.
 
 The command checks the published main deployment before and after reading Turso. It rejects a deployment switch even if the commit stays the same. For each function setting, it checks the site first and then the team if the site record has no applicable entry. Within each record, production takes precedence over all deploy contexts. A failed lookup stops verification. It matches the local database address to the current production function settings and compares migration timestamps and SQL hashes with the Git revision, ignoring local edits. It reads only the migration ledger. It cannot detect manual schema edits or prove which settings a running deployment loaded before a configuration change.
 
