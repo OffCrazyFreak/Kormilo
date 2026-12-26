@@ -189,7 +189,7 @@ overrides:
   filelist>minimatch: 11.0.19
   readdir-glob>minimatch: 11.0.19
   '@netlify/edge-bundler>tar': 8.1.10
-  '@mapbox/node-pre-gyp>tar': 8.1.10
+  '@mapbox/node-pre-gyp>tar': 8.2.1
 
 patchedDependencies:
   '@mapbox/node-pre-gyp@2.0.3': e9ce3eb0f4b2a8ac6462e46c2c655b0bede9905317e63ecfd4a4a2589ee30426
@@ -6824,12 +6824,12 @@ packages:
   tar-stream@3.3.0:
     resolution: {integrity: sha512-rQZZfW2Q4YDCFJyP8KFDG+gfMzcOHaMYq0gb9jzH2gsK0P5qXVpu+UoKE1qaZcs3/R6QVkJr2228nlZoM1V5PA==}
 
-  tar@8.1.10:
-    resolution: {integrity: sha512-2IlAw0dLp0+kNuJYBrd8mqvIWu7TBJUY3+C0iJW2FvjIKGlzxwVVGN37xrdjvMzCmwxBgDSSYUjJa5LvAvw5Cg==}
-    engines: {node: '>=22'}
-
   tar@8.1.12:
     resolution: {integrity: sha512-4XjYPYgLAbjmPxcXv/3CNUO3aNJ17yVhYGbGLlI7ZUnT9BU8Jy24Vs1+6IhLzx3DGPdTom1SNkuvvXblX4CH2w==}
+    engines: {node: '>=22'}
+
+  tar@8.2.1:
+    resolution: {integrity: sha512-UEFA/1FvBZJDftJjqng+aNGmjCOno9kKg2dpKeXDFwn08CwPCfkPOsVj1ChABiMDs/BMPvRMo11KAsKAxh+C5A==}
     engines: {node: '>=22'}
 
   teex@1.0.1:
@@ -8831,7 +8831,7 @@ snapshots:
       node-fetch: 2.7.0
       nopt: 8.1.0
       semver: 7.8.6
-      tar: 8.1.10
+      tar: 8.2.1
     transitivePeerDependencies:
       - encoding
       - supports-color
@@ -13751,9 +13751,9 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  tar@8.1.10: {}
-
   tar@8.1.12: {}
+
+  tar@8.2.1: {}
 
   teex@1.0.1:
     dependencies:
