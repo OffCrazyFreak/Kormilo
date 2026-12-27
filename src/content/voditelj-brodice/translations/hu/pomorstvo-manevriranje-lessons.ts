@@ -537,7 +537,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Mennyi láncot vagy kötelet engedj ki?** Szép időben a mélység **3-4-szeresének** megfelelő hosszt engedj ki. Ha fúj a szél, szél várható, vagy éjszakára maradsz, ennél többet engedj ki.\n\nPélda: 5 m mélységnél 15 és 20 m közötti lánchossz kell.\n\nGondolj a **lengőkörre** is. A csónak a horgony körül fordulhat, ebben a körben a sugár a horgonytól a tatig ér. A körön belül nem lehet másik hajó vagy sekély rész.",
+					"**Mennyi láncot vagy kötelet engedj ki?** Mérd meg a függőleges távolságot a fenéktől addig a pontig, ahol a lánc vagy a kötél kifut az orrnál. Ehhez add össze a vízmélységet és ennek a pontnak a víz feletti magasságát. Nyugodt körülmények között **ennek a távolságnak a 3-4-szerese** lehet a kiindulópont. A hosszt igazítsd a szélhez, a hullámzáshoz, az áramláshoz, a vízszint változásához, a mederfenékhez és a felszereléshez. Ha fúj a szél, szél várható, vagy éjszakára maradsz, hosszabb lánccal vagy kötéllel számolj.\n\nPélda: 5 m vízmélységnél és 1 m orrmagasságnál 6 m-rel számolj. Ennek a 3-4-szerese 18 és 24 m közötti lánchossz.\n\nGondolj a **lengőkörre** is. A csónak a horgony körül fordulhat, ebben a körben a sugár a horgonytól a tatig ér. A körön belül nem lehet másik hajó vagy sekély rész.",
 			},
 			{
 				type: "visual",
@@ -608,7 +608,7 @@ const translation: ILesson[] = [
 				title: "Jegyezd meg",
 				items: [
 					"A legjobb fenék iszapos vagy homokos, a legrosszabb köves.",
-					"Lánc: a mélység 3-4-szerese, szélben több.",
+					"Lánc: nyugodt körülmények között a vízmélység és a víz feletti orrmagasság összegének 3-4-szerese, szélben több.",
 					"Horgonytömeg a szabályzat szerint: 7 m hosszhoz a főhorgony 9 kg, a segédhorgony 4 kg.",
 					"Közelíts a széllel vagy az áramlással szemben, engedd le a horgonyt, majd menj hátra.",
 					"Kábelek és csővezetékek fölött soha ne horgonyozz.",
@@ -627,7 +627,7 @@ const translation: ILesson[] = [
 		],
 		cheatSheet: [
 			"Az iszapos és homokos fenék a legjobb, a köves a legrosszabb.",
-			"A lánc legyen a mélység 3-4-szerese, szeles időben több.",
+			"Lánc: nyugodt körülmények között a vízmélység és a víz feletti orrmagasság összegének 3-4-szerese, szélben több.",
 			"Horgonytömeg: a Pravilnik (NN 13/20) táblázata szerint (7 m: 9 kg), hagyományos horgonynál +25 %.",
 			"A lengőkör sugara a horgonytól a tatig ér.",
 			"Közelíts orral a szél vagy az áramlás felé, és engedd le a horgonyt.",

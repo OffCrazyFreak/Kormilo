@@ -180,20 +180,20 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Il VHF marittimo funziona nella banda **da 156 a 174 MHz**. I canali sono numerati **da 1 a 26** e **da 60 a 88** (i canali 27 e 28 sono stati eliminati nel 2019, più avanti i dettagli). Il canale **70** non è per la voce, serve per la chiamata digitale (DSC).\n\n**Il canale 16 (156,8 MHz)** è il canale internazionale per **soccorso, sicurezza e chiamata**. Le stazioni costiere (obalne postaje) lo ascoltano senza interruzione.",
+					"Il VHF marittimo funziona nella banda **da 156 a 174 MHz**. La barra mostra i canali **da 1 a 26** e **da 60 a 88**. Il canale **70** non è per la voce, serve per la chiamata digitale (DSC).\n\n**Il canale 16 (156,8 MHz)** è il canale internazionale per **soccorso, sicurezza e chiamata**. Le stazioni costiere (obalne postaje) lo ascoltano senza interruzione.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Simplex e duplex:**\n\n- **Simplex**: trasmissione e ricezione sulla stessa frequenza. Parla una parte, poi l'altra. Il collegamento nave-nave è sempre simplex.\n- **Duplex**: due frequenze, quindi parli come al telefono. Serve per il collegamento con una stazione costiera, per esempio il canale 23 Split radio (157,150 / 161,750 MHz).\n\nSecondo l'Appendice 18 ITU i canali duplex sono da 1 a 5, 7, da 18 a 26 (nel 2019 i canali 27 e 28 sono stati sostituiti dai canali simplex 1027 e 1028), da 60 a 66 e da 78 a 86; i canali 6, da 8 a 17, da 67 a 77, 87 e 88 sono simplex. Le stazioni costiere come Split Radio annunciano comunque ancora le trasmissioni sul canale 28 secondo l'elenco HHI Radioslužba za pomorce 2024.",
+					"**Simplex e duplex:**\n\n- **Simplex**: trasmissione e ricezione sulla stessa frequenza. Parla una parte, poi l'altra. Il collegamento nave-nave è sempre simplex.\n- **Duplex**: due frequenze, quindi parli come al telefono. Serve per il collegamento con una stazione costiera, per esempio il canale 23 Split radio (157,150 / 161,750 MHz).\n\nNella figura i canali da 1 a 5, il 7, quelli da 18 a 26, da 60 a 66 e da 78 a 86 sono indicati come duplex. Il 6, quelli da 8 a 17, da 67 a 69 e da 71 a 77, l'87 e l'88 sono indicati come simplex.\n\nL'ITU ha riassegnato le frequenze dei vecchi canali duplex 27 e 28. Le frequenze inferiori sono ora **1027 e 1028**, canali simplex per la voce analogica nelle operazioni portuali e nei movimenti delle navi. Quelle superiori sono **ASM 1 e ASM 2**, destinate ai messaggi digitali per applicazioni specifiche.",
 			},
 			{
 				type: "visual",
 				level: "B",
 				visual: "vhf-channels",
 				caption:
-					"Barra dei canali: la banda, il vuoto da 27 a 59, i canali 16 e 70, duplex e simplex.",
+					"Canali da 1 a 26 e da 60 a 88. Tocca un canale per vedere di che tipo è.",
 			},
 			{
 				type: "table",
@@ -262,7 +262,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"L'Appendice 18 ITU ha 55 numeri di canale (da 1 a 26 e da 60 a 88). Senza il canale 70 (solo DSC) i canali per la voce sono 54, senza i canali di guardia 75 e 76 sono 53, e senza tutti e tre sono 52. Per questo il numero totale dei canali si può contare come 55, 54, 53 o 52. I manuali e i materiali d'esame più vecchi riportano ancora da 1 a 28 (57, 56, 55 o 54 canali). Per l'esame è importante conoscere le fasce da 1 a 26 e da 60 a 88 e sapere che il canale 70 non è per la voce.",
+					"La barra mostra 55 numeri di canale. L'[Appendice 18 dell'ITU (attuazione CEPT)](https://docdb.cept.org/download/4518#page=8) include altre sigle, come 1027, 1028, ASM 1 e ASM 2. Il canale 70 è riservato al DSC e sui canali 75 e 76 valgono restrizioni per proteggere il canale 16. Nei manuali e nei materiali d'esame più vecchi puoi trovare la serie da 1 a 28.\n\nIl [programma di Plovput](https://www.plovput.hr/radijska-sluzba/emitiranje-msi-informacija) riporta ancora **Ch 28** per le informazioni di sicurezza marittima (MSI) di Split Radio e Dubrovnik Radio. Prima di partire, controlla il programma aggiornato per la tua zona.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-010" },
 			{ type: "check", level: "B", questionId: "vhf-radio-012" },

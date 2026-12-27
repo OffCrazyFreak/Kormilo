@@ -39,8 +39,8 @@
 	"depthSlider": "Globina morja",
 	"chainRange": "{min} do {max}",
 	"note": {
-		"calm": "Globina {depth}: daj <b>{range}</b> verige ali vrvi, 3- do 4-krat več od globine.",
-		"wind": "Ko piha, ko pričakuješ veter ali ostajaš čez noč, daj <b>še več</b> verige kot v lepem vremenu. V lepem vremenu je to {range}, za veter pa lekcija ne navaja števila.",
+		"calm": "Globina je {depth}, premec pa je {bow} nad vodo. V mirnih razmerah je izhodišče 3- do 4-kratnik te vsote, kar pomeni <b>{range}</b> verige ali vrvi.",
+		"wind": "Pri globini {depth} in višini premca {bow} je izhodišče v mirnih razmerah {range}. Če piha, pričakuješ veter ali ostaneš čez noč, računaj na <b>večjo dolžino</b>. Prilagodi jo razmeram in opremi.",
 		"scale": "Risba je okvirna, čoln ni v merilu."
 	},
 	"sideView": {
@@ -52,8 +52,8 @@
 		"astern": "vzvratno",
 		"chain": "veriga {range}",
 		"chainMore": "veriga: še več",
-		"ratio": "3 do 4 × globina",
-		"ratioMore": "kot 3 do 4 × globina"
+		"ratio": "3- do 4-kratnik: razdalja od dna do premca",
+		"ratioMore": "več kot 3- do 4-kratnik: razdalja od dna do premca"
 	},
 	"swingCircle": {
 		"label": "Zasidran čoln od zgoraj in krog, v katerem se vrti okoli sidra",

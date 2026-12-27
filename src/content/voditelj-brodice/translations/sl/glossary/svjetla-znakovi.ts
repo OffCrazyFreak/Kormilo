@@ -71,7 +71,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "sidrna luč",
 		definition:
-			"Bela okrogla luč plovila na sidru, spredaj. Od dolžine 50 m ima še eno belo zadaj, nižje. Nasedlo plovilo jo prižge skupaj z dvema rdečima lučema.",
+			"Bela okrogla luč plovila na sidru, spredaj. Od dolžine 50 m ima še eno belo zadaj, nižje. Nasedlo plovilo jo prižge skupaj z dvema rdečima lučema. Nasedlemu plovilu, krajšemu od 12 m, ni treba kazati dveh dodatnih rdečih luči in treh krogel.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -170,7 +170,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "nasedlo plovilo",
 		definition:
-			"Plovilo, ki je sedlo na dno. Ponoči ima sidrne luči in dve rdeči okrogli luči, podnevi tri krogle. V megli da tri udarce zvona, zvonjenje in spet tri udarce.",
+			"Plovilo, ki je sedlo na dno. Ponoči ima sidrne luči in dve rdeči okrogli luči, podnevi tri krogle. V megli da tri udarce zvona, zvonjenje in spet tri udarce. Nasedlemu plovilu, krajšemu od 12 m, ni treba kazati dveh dodatnih rdečih luči in treh krogel.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -212,7 +212,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "krogla",
 		definition:
-			"Črn okrogel dnevni znak. Ena krogla pomeni zasidrano, dve ne more manevrirati, tri nasedlo; tri krogle nosi tudi plovilo, ki čisti mine.",
+			"Črn okrogel dnevni znak. Ena krogla pomeni zasidrano, dve ne more manevrirati, tri nasedlo; tri krogle nosi tudi plovilo, ki čisti mine. Nasedlemu plovilu, krajšemu od 12 m, ni treba kazati dveh dodatnih rdečih luči in treh krogel.",
 		lesson: "dnevni-znakovi",
 	},
 	{

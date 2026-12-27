@@ -352,7 +352,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "weißer Sektor",
 		definition:
-			"Der Sektor, in dem das Licht weiß ist; meist zeigt er die sichere Ansteuerung. Wechselt das Licht die Farbe, verlässt du ihn: Prüf deine Position auf der Karte und fahr bei Bedarf zurück ins Weiße.",
+			"Ein weißer Sektor kennzeichnet oft die Zufahrt, garantiert aber keine sichere Durchfahrt auf der ganzen Strecke. Prüfe vor einer Kursänderung deine Position, die Sektorgrenzen und Gefahren auf der Seekarte.",
 		lesson: "karakteristike-svjetla",
 	},
 	{

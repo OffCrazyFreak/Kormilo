@@ -39,8 +39,8 @@
 	"depthSlider": "Wassertiefe",
 	"chainRange": "{min} bis {max}",
 	"note": {
-		"calm": "Tiefe {depth}: Gib <b>{range}</b> Kette oder Leine aus, das 3- bis 4-Fache der Tiefe.",
-		"wind": "Wenn es weht, du Wind erwartest oder über Nacht bleibst, gib <b>noch mehr</b> Kette aus als bei schönem Wetter. Bei schönem Wetter sind das {range}, für Wind nennt die Lektion keine Zahl.",
+		"calm": "Das Wasser ist {depth} tief und der Bug liegt {bow} über dem Wasser. Das 3- bis 4-Fache dieser Summe ergibt bei ruhigen Bedingungen <b>{range}</b> Kette oder Tau als Richtwert.",
+		"wind": "Bei {depth} Wassertiefe und {bow} Bughöhe ist {range} der Richtwert für ruhige Bedingungen. Plane bei Wind, erwartetem Wind oder über Nacht <b>mehr Länge</b> ein. Passe sie an die Bedingungen und deine Ausrüstung an.",
 		"scale": "Die Zeichnung ist ungefähr, das Boot ist nicht maßstabsgetreu."
 	},
 	"sideView": {
@@ -52,8 +52,8 @@
 		"astern": "zurück",
 		"chain": "Kette {range}",
 		"chainMore": "Kette: noch mehr",
-		"ratio": "3 bis 4 × Tiefe",
-		"ratioMore": "als 3 bis 4 × Tiefe"
+		"ratio": "3- bis 4-mal: Abstand vom Grund zum Bug",
+		"ratioMore": "mehr als 3- bis 4-mal: Abstand vom Grund zum Bug"
 	},
 	"swingCircle": {
 		"label": "Boot vor Anker von oben und der Kreis, in dem es sich um den Anker dreht",

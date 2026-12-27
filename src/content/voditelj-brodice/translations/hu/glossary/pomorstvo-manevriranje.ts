@@ -386,7 +386,7 @@ const translation: IGlossaryTerm[] = [
 		term: "horgonylánc",
 		aka: ["horgonyzólánc"],
 		definition:
-			"A horgonyt a csónakhoz kötő lánc. Szép időben a mélység 3-4-szeresének megfelelő láncot engedj ki, szeles időben még többet.",
+			"A horgonyt a csónakhoz kötő lánc. Szélcsendben kiindulásként a vízmélység és az orrgörgő víz feletti magasságának összegét szorozd meg hárommal vagy néggyel. Szélben több láncra van szükség.",
 		lesson: "sidrenje",
 	},
 	{

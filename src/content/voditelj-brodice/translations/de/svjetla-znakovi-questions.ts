@@ -199,7 +199,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Welche Lichter muss ein Motorboot unter 7 m haben, dessen Höchstgeschwindigkeit nicht über 7 kn liegt?",
+			"Welche vereinfachte Lichterführung darf ein Motorboot unter 7 m mit einer Höchstgeschwindigkeit von bis zu 7 kn verwenden?",
 		options: [
 			{
 				id: "a",
@@ -216,7 +216,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Ein Motorboot (brodica) unter 7 m mit einer Höchstgeschwindigkeit von höchstens 7 kn darf ein weißes Rundumlicht (kružno svjetlo) führen. Wenn möglich, muss es auch Seitenlichter (bočna svjetla) führen.",
-		ruleRef: "KVR (COLREG), Regel 23",
+		ruleRef: "NN 52/2025, Art. 26",
 		difficulty: 1,
 		source: "original",
 	},
@@ -248,7 +248,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Ein Maschinenfahrzeug unter 12 m darf Topplicht (jarbolno svjetlo) und Hecklicht (krmeno svjetlo) durch ein weißes Rundumlicht (kružno svjetlo) ersetzen. Die Seitenlichter (bočna svjetla) müssen weiter brennen.",
-		ruleRef: "KVR (COLREG), Regel 23",
+		ruleRef: "NN 52/2025, Art. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -259,7 +259,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Welche Lichter muss ein 30 m langes Motorschiff in Fahrt mindestens führen?",
+			"Welche Lichter muss ein 30 m langes Maschinenfahrzeug in Fahrt mindestens zeigen?",
 		options: [
 			{
 				id: "a",
@@ -279,8 +279,8 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Ein Motorschiff unter 50 m braucht ein Topplicht (jarbolno svjetlo), zwei Seitenlichter (bočna svjetla) und ein Hecklicht (krmeno svjetlo). Ein zweites Topplicht darf es führen, muss aber nicht.",
-		ruleRef: "KVR (COLREG), Regel 23",
+			"Ein 30 m langes Maschinenfahrzeug braucht ein Topplicht, beide Seitenlichter und ein Hecklicht. Ein zweites Topplicht ist zulässig.",
+		ruleRef: "NN 52/2025, Art. 26",
 		difficulty: 1,
 		source: "original",
 	},
@@ -316,7 +316,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Das hintere Topplicht (jarbolno svjetlo) ist höher als das vordere. Wenn die beiden Lichter genau übereinander stehen, kommt dir das Schiff direkt entgegen, und wenn sie auseinanderrücken, siehst du, auf welche Seite es abdreht.",
-		ruleRef: "KVR (COLREG), Regel 23",
+		ruleRef: "NN 52/2025, Art. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -359,7 +359,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Ein Motorboot (brodica) unter 7 m mit einer Höchstgeschwindigkeit von höchstens 7 kn darf ein weißes Rundumlicht (kružno svjetlo) führen. Wenn möglich, muss es auch Seitenlichter (bočna svjetla) führen. Ein Boot, das 20 kn erreichen kann, muss auch Seitenlichter führen.",
-		ruleRef: "KVR (COLREG), Regel 23",
+		ruleRef: "NN 52/2025, Art. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -768,8 +768,8 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Ein Schiff auf Grund (nasukano) fährt nicht und kann sich nicht wegbewegen. Deshalb zeigt es das Licht eines Schiffes vor Anker (usidreno) und dazu zwei rote Rundumlichter (kružna svjetla), wie ein manövrierunfähiges Fahrzeug (nesposobno za manevar).",
-		ruleRef: "KVR (COLREG), Regel 30",
+			"Ein Schiff auf Grund (nasukano) fährt nicht und kann sich nicht wegbewegen. Deshalb zeigt es das Licht eines Schiffes vor Anker (usidreno) und dazu zwei rote Rundumlichter (kružna svjetla), wie ein manövrierunfähiges Fahrzeug (nesposobno za manevar). Ein Fahrzeug auf Grund, das kürzer als 12 m ist, muss weder die beiden zusätzlichen roten Rundumlichter noch die drei Bälle zeigen.",
+		ruleRef: "NN 52/2025, Art. 33",
 		difficulty: 2,
 		source: "original",
 	},
@@ -833,8 +833,8 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Das Schiff ist manövrierunfähig", correct: false },
 		],
 		explanation:
-			"Ein Ball (kugla) steht für den Anker (sidro), zwei Bälle für Manövrierunfähigkeit und drei Bälle übereinander dafür, dass das Schiff auf Grund gelaufen ist (nasukanje).",
-		ruleRef: "KVR (COLREG), Regel 30",
+			"Ein Ball (kugla) steht für den Anker (sidro), zwei Bälle für Manövrierunfähigkeit und drei Bälle übereinander dafür, dass das Schiff auf Grund gelaufen ist (nasukanje). Ein Fahrzeug auf Grund, das kürzer als 12 m ist, muss weder die beiden zusätzlichen roten Rundumlichter noch die drei Bälle zeigen.",
+		ruleRef: "NN 52/2025, Art. 33",
 		difficulty: 1,
 		source: "original",
 	},

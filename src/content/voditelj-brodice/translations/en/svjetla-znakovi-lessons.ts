@@ -92,7 +92,7 @@ const lessons: ILesson[] = [
 				columns: ["Length of vessel", "Masthead", "Side", "Stern", "All-round"],
 				rows: [
 					["50 m and over", "6", "3", "3", "3"],
-					["12 to 50 m", "5 (3 if shorter than 20 m)", "2", "2", "2"],
+					["12 m to under 50 m", "5 (3 if shorter than 20 m)", "2", "2", "2"],
 					["shorter than 12 m", "2", "1", "2", "2"],
 				],
 			},
@@ -133,14 +133,14 @@ const lessons: ILesson[] = [
 				columns: ["Vessel", "Lights"],
 				rows: [
 					[
-						"Shorter than 7 m and not faster than 7 knots",
+						"Shorter than 7 m, maximum speed 7 knots or less",
 						"white all-round light (kružno svjetlo); sidelights (bočna svjetla) if possible",
 					],
 					[
 						"Shorter than 12 m",
 						"sidelights and a white all-round light, or masthead light (jarbolno svjetlo), sidelights and sternlight (krmeno svjetlo)",
 					],
-					["12 to 50 m", "masthead light, sidelights and sternlight"],
+					["12 m to under 50 m", "masthead light, sidelights and sternlight"],
 					[
 						"50 m and over",
 						"two masthead lights (the rear one higher), sidelights and sternlight",
@@ -166,15 +166,15 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "A",
 				markdown:
-					"With category A you operate a boat (brodica) up to 7 m and 15 kW. If your boat can go faster than 7 knots, and with such an engine it usually can, a white all-round light alone is not enough. You also need sidelights.",
+					"With category A you operate a boat (brodica) up to 7 m and 15 kW. If your motor boat is exactly 7 m long or its maximum speed exceeds 7 knots, you need sidelights as well as an all-round white light.",
 			},
 			{
 				type: "remember",
 				level: "common",
 				items: [
 					"A white masthead light means an engine.",
-					"Up to 12 m you may replace the masthead light and the sternlight with one white all-round light.",
-					"Over 50 m there are two masthead lights: when they are in the same vertical line, the ship is heading straight for you.",
+					"A power-driven vessel shorter than 12 m may show one white all-round light in place of its masthead light and sternlight, along with sidelights.",
+					"From 50 m there are two masthead lights: when they are in the same vertical line, the ship is heading straight for you.",
 				],
 			},
 			{
@@ -195,10 +195,10 @@ const lessons: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"Under 7 m and up to 7 kn: white all-round light and sidelights if practicable.",
-			"Under 12 m: sidelights and a white all-round light.",
-			"12 to 50 m: masthead light, sidelights, sternlight.",
-			"Over 50 m: two masthead lights, the rear one higher.",
+			"Under 7 m, maximum speed 7 kn or less: white all-round light and sidelights if practicable.",
+			"Under 12 m: sidelights and a white all-round light are an option.",
+			"12 m to under 50 m: masthead light, sidelights, sternlight. A second masthead light is optional.",
+			"From 50 m: two masthead lights, the rear one higher.",
 		],
 		source: "original",
 	},
@@ -292,7 +292,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Vessels that are working or in trouble show **all-round lights (kružna svjetla) one above the other**. You read them from top to bottom.\n\nIf such a vessel is moving through the water, it also shows the ordinary lights (sidelights and sternlight, and for some a masthead light).",
+					"Vessels that are working or in trouble show **all-round lights (kružna svjetla) one above the other**. You read them from top to bottom.\n\nIf such a vessel is moving through the water, it also shows the ordinary lights (sidelights and sternlight, and for some a masthead light).\n\nA vessel aground that is shorter than 12 m does not have to show the two additional red all-round lights or the three balls (NN 52/2025, Art. 33.).",
 			},
 			{
 				type: "table",
@@ -302,11 +302,11 @@ const lessons: ILesson[] = [
 				rows: [
 					[
 						"At anchor (usidreno)",
-						"white forward; from 50 m a second white aft, lower",
+						"one white all-round light where best seen; from 50 m two, the forward light higher",
 					],
 					["Not under command (nesposobno za manevar)", "red, red"],
 					[
-						"Aground (nasukano)",
+						"Aground, 12 m and longer",
 						"anchor lights (svjetla sidrenja) and red, red",
 					],
 					[
@@ -381,7 +381,7 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Anchor: one white all-round light, two from 50 m.",
-			"Two reds: not under command; with anchor lights: aground.",
+			"Two reds: not under command. On a vessel 12 m or longer, two red all-round lights in addition to the anchor lights indicate that it is aground.",
 			"Red, white, red: restricted in ability to manoeuvre. Three reds: constrained by draught.",
 			"Green-white trawler, red-white fishing vessel, white-red pilot.",
 			"Tug: two masthead lights (three over 200 m) and yellow above the sternlight.",
@@ -401,7 +401,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"By day lights are hard to see, so vessels display **black shapes**: a ball (kugla), a cone (stožac), a cylinder (valjak) and a diamond shape (dvostruki stožac). They are hung where they can be seen best, usually on the mast.\n\nMost shapes follow the lights used at night. Where a red light burns at night, a ball often hangs by day.",
+					"By day lights are hard to see, so vessels display **black shapes**: a ball (kugla), a cone (stožac), a cylinder (valjak) and a diamond shape (dvostruki stožac). They are hung where they can be seen best, usually on the mast.\n\nMost shapes follow the lights used at night. Where a red light burns at night, a ball often hangs by day.\n\nA vessel aground that is shorter than 12 m does not have to show the two additional red all-round lights or the three balls (NN 52/2025, Art. 33.).",
 			},
 			{
 				type: "visual",
@@ -419,7 +419,7 @@ const lessons: ILesson[] = [
 				rows: [
 					["At anchor", "one ball in the fore part of the vessel"],
 					["Not under command", "two balls in a vertical line"],
-					["Aground", "three balls in a vertical line"],
+					["Aground, 12 m and longer", "three balls in a vertical line"],
 					[
 						"Restricted in ability to manoeuvre",
 						"ball, diamond shape (two cones joined base to base), ball",

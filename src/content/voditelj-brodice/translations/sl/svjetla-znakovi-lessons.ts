@@ -75,7 +75,13 @@ const translation: ILesson[] = [
 				columns: ["Dolžina plovila", "Jamborna", "Bočni", "Krmna", "Krožne"],
 				rows: [
 					["50 m in več", "6", "3", "3", "3"],
-					["12 do 50 m", "5 (3, če je plovilo krajše od 20 m)", "2", "2", "2"],
+					[
+						"Od 12 m do manj kot 50 m",
+						"5 (3, če je plovilo krajše od 20 m)",
+						"2",
+						"2",
+						"2",
+					],
 					["krajše od 12 m", "2", "1", "2", "2"],
 				],
 			},
@@ -115,14 +121,14 @@ const translation: ILesson[] = [
 				columns: ["Plovilo", "Luči"],
 				rows: [
 					[
-						"Krajše od 7 m in največ 7 vozlov",
+						"Krajše od 7 m, z največjo hitrostjo do 7 vozlov",
 						"bela krožna, po možnosti tudi bočni",
 					],
 					[
 						"Krajše od 12 m",
 						"bočni in bela krožna (ali jamborna, bočni in krmna)",
 					],
-					["12 do 50 m", "jamborna, bočni in krmna"],
+					["Od 12 m do manj kot 50 m", "jamborna, bočni in krmna"],
 					["50 m in več", "dve jamborni (zadnja višje), bočni in krmna"],
 				],
 			},
@@ -148,15 +154,15 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "A",
 				markdown:
-					"S kategorijo A lahko upravljaš čoln do 7 m in 15 kW. Če tvoj čoln lahko pluje hitreje od 7 vozlov, kar je s takim motorjem običajno, poleg bele krožne luči potrebuješ tudi bočni.",
+					"S kategorijo A lahko upravljaš čoln do 7 m in 15 kW. Če je motorni čoln dolg natanko 7 m ali njegova največja hitrost presega 7 vozlov, poleg bele krožne luči potrebuješ tudi bočni luči.",
 			},
 			{
 				type: "remember",
 				level: "common",
 				items: [
 					"Bela jamborna luč označuje motorno plovilo.",
-					"Pod 12 m lahko jamborno in krmno luč nadomestiš z eno belo krožno lučjo.",
-					"Nad 50 m sta jamborni luči dve. Ko sta v isti navpičnici, ladja pluje naravnost proti tebi.",
+					"Motorno plovilo, krajše od 12 m, lahko ob bočnih lučeh namesto jamborne in krmne luči kaže eno belo krožno luč.",
+					"Od 50 m sta jamborni luči dve. Ko sta v isti navpičnici, ladja pluje naravnost proti tebi.",
 				],
 			},
 			{
@@ -177,10 +183,10 @@ const translation: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"Pod 7 m in do 7 vozlov: bela krožna luč. Če je mogoče, pokaži tudi bočni luči.",
-			"Pod 12 m: bočni in bela krožna.",
-			"12 do 50 m: jamborna, bočni, krmna.",
-			"Nad 50 m: dve jamborni, zadnja višje.",
+			"Pod 7 m, z največjo hitrostjo do 7 vozlov: bela krožna luč in bočni luči, če ju je mogoče pokazati.",
+			"Pod 12 m sta bočni luči in bela krožna luč dovoljena možnost.",
+			"Od 12 m do manj kot 50 m: jamborna, bočni, krmna. Dovoljena je še druga jamborna luč.",
+			"Od 50 m: dve jamborni, zadnja višje.",
 		],
 		source: "original",
 	},
@@ -275,7 +281,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Plovila, ki opravljajo delo ali so v težavah, imajo **krožne luči drugo nad drugo**. Bereš jih od zgoraj navzdol.\n\nČe se takšno plovilo premika skozi vodo, prižge tudi navadne luči (bočni in krmno, nekatera pa tudi jamborno).",
+					"Plovila, ki opravljajo delo ali so v težavah, imajo **krožne luči drugo nad drugo**. Bereš jih od zgoraj navzdol.\n\nČe se takšno plovilo premika skozi vodo, prižge tudi navadne luči (bočni in krmno, nekatera pa tudi jamborno).\n\nNasedlemu plovilu, krajšemu od 12 m, ni treba imeti dveh dodatnih rdečih krožnih luči ali treh krogel (NN 52/2025, čl. 33).",
 			},
 			{
 				type: "table",
@@ -285,10 +291,10 @@ const translation: ILesson[] = [
 				rows: [
 					[
 						"Zasidrano",
-						"bela spredaj, od 50 m naprej še ena bela zadaj, nižje",
+						"ena bela krožna luč, kjer je najbolje vidna; od 50 m dve, sprednja višje",
 					],
 					["Ne more manevrirati", "rdeča, rdeča"],
-					["Nasedlo", "sidrne luči ter rdeča, rdeča"],
+					["Nasedlo, od 12 m", "sidrne luči ter rdeča, rdeča"],
 					["Omejena sposobnost manevriranja", "rdeča, bela, rdeča"],
 					["Omejeno z ugrezom", "rdeča, rdeča, rdeča"],
 					["Plovilo z vlečno mrežo", "zelena, bela"],
@@ -365,7 +371,7 @@ const translation: ILesson[] = [
 		],
 		cheatSheet: [
 			"Sidro: bela krožna, od 50 m dve.",
-			"Dve rdeči: plovilo ne more manevrirati. Če ima tudi sidrne luči, je nasedlo.",
+			"Dve rdeči: plovilo ne more manevrirati. Pri plovilu, dolgem vsaj 12 m, dve rdeči krožni luči poleg sidrnih luči označujeta, da je nasedlo.",
 			"Rdeča, bela, rdeča: omejeno manevriranje. Tri rdeče: omejeno z ugrezom.",
 			"Zelena in bela: plovilo z vlečno mrežo. Rdeča in bela: ribiško plovilo. Bela in rdeča: pilotsko plovilo.",
 			"Vlačilec: dve jamborni (tri nad 200 m) in rumena nad krmno.",
@@ -385,7 +391,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Podnevi se luči slabo vidijo, zato plovila izobesijo **črne oblike**: kroglo, stožec, valj in dvojni stožec. Obesijo jih tja, kjer so najbolje vidne, navadno na jambor.\n\nVečina znakov ustreza nočnim lučem. Kjer ponoči gori rdeča luč, podnevi pogosto visi krogla.",
+					"Podnevi se luči slabo vidijo, zato plovila izobesijo **črne oblike**: kroglo, stožec, valj in dvojni stožec. Obesijo jih tja, kjer so najbolje vidne, navadno na jambor.\n\nVečina znakov ustreza nočnim lučem. Kjer ponoči gori rdeča luč, podnevi pogosto visi krogla.\n\nNasedlemu plovilu, krajšemu od 12 m, ni treba imeti dveh dodatnih rdečih krožnih luči ali treh krogel (NN 52/2025, čl. 33).",
 			},
 			{
 				type: "visual",
@@ -404,7 +410,7 @@ const translation: ILesson[] = [
 				rows: [
 					["Zasidrano", "ena krogla na premcu"],
 					["Ne more manevrirati", "dve krogli v navpičnici"],
-					["Nasedlo", "tri krogle v navpičnici"],
+					["Nasedlo, od 12 m", "tri krogle v navpičnici"],
 					[
 						"Omejena sposobnost manevriranja",
 						"krogla, dvojni stožec, staknjen z osnovama, krogla",

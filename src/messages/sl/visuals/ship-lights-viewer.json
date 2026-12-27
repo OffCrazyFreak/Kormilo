@@ -57,16 +57,16 @@
 	},
 	"vessels": {
 		"power-under-7m": {
-			"name": "Motorni čoln do 7 m, počasnejši od 7 kn",
-			"note": "Dovolj je ena bela luč, vidna z vseh strani; bočni, če je mogoče."
+			"name": "Motorni čoln pod 7 m, z največjo hitrostjo do 7 vozlov",
+			"note": "Dovolj je ena bela luč, vidna z vseh strani; bočni, če je mogoče. V tem primeru bočnih luči ni mogoče pokazati."
 		},
 		"power-under-12m": {
-			"name": "Motorno plovilo do 12 m",
-			"note": "Bočni luči (pogosto v eni svetilki na premcu) in bela okrogla luč."
+			"name": "Motorno plovilo pod 12 m",
+			"note": "Motorno plovilo, krajše od 12 m, lahko ob bočnih lučeh namesto jamborne in krmne luči kaže eno belo krožno luč. Bočni luči sta pogosto združeni v eni svetilki na premcu."
 		},
 		"power-12-50m": {
-			"name": "Motorno plovilo 12 do 50 m",
-			"note": "Jamborna luč, bočni luči in krmna luč."
+			"name": "Motorno plovilo od 12 m do manj kot 50 m",
+			"note": "Jamborna luč, bočni luči in krmna luč. Dovoljena je še druga jamborna luč."
 		},
 		"power-over-50m": {
 			"name": "Motorno plovilo 50 m in daljše",
@@ -109,12 +109,12 @@
 			"note": "Rdeča, bela, rdeča okrogla navpično. Na poti še jamborna, bočni in krmna."
 		},
 		"anchored": {
-			"name": "Zasidrano plovilo (do 50 m)",
-			"note": "Ena bela okrogla luč na premcu. Daljše od 50 m ima še eno nižjo na krmi."
+			"name": "Zasidrano plovilo pod 50 m",
+			"note": "Plovilo sme imeti eno belo krožno luč tam, kjer je najbolje vidna. Od 50 m ima dve, eno spredaj in drugo nižje zadaj."
 		},
 		"aground": {
-			"name": "Nasedlo plovilo",
-			"note": "Luči zasidranega plovila in dve rdeči okrogli luči navpično."
+			"name": "Nasedlo plovilo od 12 m do manj kot 50 m",
+			"note": "Luči zasidranega plovila in dve rdeči okrogli luči navpično. Nasedlemu plovilu, krajšemu od 12 m, ni treba imeti dveh dodatnih rdečih krožnih luči ali treh krogel."
 		}
 	},
 	"elevation": "Višina pogleda"

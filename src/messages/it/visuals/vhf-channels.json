@@ -14,8 +14,8 @@
 	},
 	"strip": {
 		"lower": "Canali da 1 a 26",
-		"gap": "Mancano i canali da 27 a 59",
+		"gap": "La barra salta i numeri da 27 a 59.",
 		"upper": "Canali da 60 a 88"
 	},
-	"footnote": "I canali 27 e 28 sono stati eliminati nel 2019. Al loro posto ci sono i canali simplex 1027 e 1028 per la voce."
+	"footnote": "I vecchi canali duplex 27 e 28 sono stati divisi in 1027 e 1028 per la voce in simplex e ASM 1 e ASM 2 per i messaggi digitali. Plovput indica ancora Ch 28 per le trasmissioni MSI di Split Radio e Dubrovnik Radio."
 }

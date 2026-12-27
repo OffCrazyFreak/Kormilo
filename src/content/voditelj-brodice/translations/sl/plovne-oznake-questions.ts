@@ -1377,7 +1377,7 @@ const translation: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "Spremeniš kurz in se vrneš v beli sektor, ker rdeči navadno pokriva nevarnost",
+				text: "Pred spremembo smeri na pomorski karti preveri svoj položaj, nevarnosti in meje sektorjev.",
 				correct: true,
 			},
 			{
@@ -1397,7 +1397,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Rdeči in drugi obarvani sektorji najpogosteje pokrivajo plitvine in čeri. Pluj v belem sektorju. Če vpluješ v drugega, spremeni kurz in izpluj iz njega.",
+			"Obarvani sektor lahko označuje nevarnost, beli pa lahko kaže plovno pot. Pred spremembo smeri na pomorski karti preveri svoj položaj, nevarnosti in meje sektorjev.",
 		difficulty: 2,
 		source: "original",
 	},

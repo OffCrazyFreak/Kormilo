@@ -351,7 +351,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "beli sektor",
 		definition:
-			"Sektor, v katerem je luč bela; najpogosteje kaže varen dostop. Če luč spremeni barvo, izstopaš iz njega: preveri položaj na karti in se po potrebi vrni v belo.",
+			"Beli sektor pogosto označuje varen dostop, vendar ne zagotavlja varne plovbe po vsej dolžini. Pred spremembo kurza na karti preveri svoj položaj, meje sektorjev in nevarnosti.",
 		lesson: "karakteristike-svjetla",
 	},
 	{

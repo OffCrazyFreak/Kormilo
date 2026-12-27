@@ -14,8 +14,8 @@
 	},
 	"strip": {
 		"lower": "1 és 26 közötti csatornák",
-		"gap": "Nincsenek csatornák 27 és 59 között",
+		"gap": "Az ábra átugorja a 27-től 59-ig terjedő számokat.",
 		"upper": "60 és 88 közötti csatornák"
 	},
-	"footnote": "A 27-es és a 28-as csatornát 2019-ben kivonták. Helyüket a beszédre szolgáló 1027-es és 1028-as szimplex csatornák vették át."
+	"footnote": "A korábbi 27-es és 28-as duplex csatornát az 1027-es és 1028-as szimplex beszédcsatornára, valamint az ASM 1 és ASM 2 digitális csatornára osztották. A Plovput továbbra is Ch 28 jelölést használ a Split Radio és a Dubrovnik Radio MSI-adásaihoz."
 }

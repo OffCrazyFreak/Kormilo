@@ -834,7 +834,7 @@ const questions: IQuestion<"plovne-oznake">[] = [
 		options: [
 			{
 				id: "a",
-				text: "Mijenjaš kurs da se vratiš u bijeli sektor, jer crveni obično pokriva opasnost",
+				text: "Provjeravaš svoju poziciju, opasnosti i granice sektora na pomorskoj karti prije promjene kursa.",
 				correct: true,
 			},
 			{
@@ -846,7 +846,7 @@ const questions: IQuestion<"plovne-oznake">[] = [
 			{ id: "d", text: "Ploviš ravno prema svjetioniku", correct: false },
 		],
 		explanation:
-			"Crveni i drugi obojeni sektori najčešće pokrivaju plićine i hridi. Plovi u bijelom sektoru, a kad uđeš u drugi, promijeni kurs i izađi iz njega.",
+			"Obojeni sektor može označavati opasnost, a bijeli može označavati plovni put. Provjeri svoju poziciju, opasnosti i granice sektora na pomorskoj karti prije promjene kursa.",
 		difficulty: 2,
 		source: "original",
 	},

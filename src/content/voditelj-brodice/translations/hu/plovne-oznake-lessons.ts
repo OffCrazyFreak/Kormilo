@@ -444,7 +444,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					'**Szektorok:** sok fény különböző irányokban különböző színű. A színes, általában piros szektorok a sekély vizet és a sziklákat fedik. A "Pot" a sötét szektort jelöli, ahonnan nem látható a fény.\n\nHaladj a **fehér szektorban**. Ha a fény színe megváltozik, válts útirányt, és térj vissza a fehér szektorba.',
+					'**Szektorok:** sok fény különböző irányokban különböző színű. A színes, általában piros szektorok a sekély vizet és a sziklákat fedik. A "Pot" a sötét szektort jelöli, ahonnan nem látható a fény.\n\nA színes szektor veszélyt jelezhet, a fehér pedig a hajóutat mutathatja. Irányváltás előtt ellenőrizd a tengeri térképen a helyzetedet, a veszélyeket és a szektorhatárokat.',
 			},
 			{
 				type: "remember",
@@ -453,7 +453,7 @@ const translation: ILesson[] = [
 					"A jelölés sorrendje: szín, ritmus, periódus, magasság, hatótávolság.",
 					"Iso: a fény és a sötét egyenlő ideig tart. Oc: a fény tovább tart. Fl: a sötét tart tovább.",
 					"Több hatótávolság esetén a számok a jelölés elején lévő színek sorrendjét követik.",
-					"Piros szektorból térj vissza a fehérbe.",
+					"Ha változik a szín, irányváltás előtt ellenőrizd a helyzetedet, a veszélyeket és a szektorhatárokat.",
 				],
 			},
 			{
@@ -471,7 +471,7 @@ const translation: ILesson[] = [
 			"B fehér, C piros, Z zöld, Ž sárga.",
 			"Fl/Bl villanás, Oc/Pk megszakított fény, Iso/Izo egyenlő ütem, LFl/DBl hosszú (legalább 2 s), Q/K gyors, VQ/VK igen gyors.",
 			"Jelölés: szín, ritmus, periódus (s), magasság (m), hatótávolság (M).",
-			'Haladj a fehér szektorban. A "Pot" a sötét szektort jelöli.',
+			"Ellenőrizd a szektorhatárokat a térképen. A „Pot” az eltakart szektort jelöli, ahonnan a fény nem látható.",
 		],
 		source: "original",
 	},

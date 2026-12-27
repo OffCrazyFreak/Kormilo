@@ -57,16 +57,16 @@
 	},
 	"vessels": {
 		"power-under-7m": {
-			"name": "Motorna brodica do 7 m, sporija od 7 čv",
-			"note": "Dovoljno je jedno bijelo svjetlo vidljivo sa svih strana; bočna ako je moguće."
+			"name": "Motorna brodica kraća od 7 m, najveća brzina do 7 čv",
+			"note": "Dovoljno je jedno bijelo svjetlo vidljivo sa svih strana; bočna ako je moguće. U ovom primjeru bočna svjetla nije moguće pokazati."
 		},
 		"power-under-12m": {
-			"name": "Motorno plovilo do 12 m",
-			"note": "Bočna svjetla (često u jednom fenjeru na pramcu) i bijelo kružno svjetlo."
+			"name": "Motorno plovilo kraće od 12 m",
+			"note": "Motorno plovilo kraće od 12 m smije uz bočna svjetla pokazivati jedno bijelo kružno umjesto jarbolnog i krmenog. Bočna svjetla često su spojena u jednoj svjetiljci na pramcu."
 		},
 		"power-12-50m": {
-			"name": "Motorno plovilo 12 do 50 m",
-			"note": "Jarbolno svjetlo, bočna svjetla i krmeno svjetlo."
+			"name": "Motorno plovilo od 12 do manje od 50 m",
+			"note": "Jarbolno svjetlo, bočna svjetla i krmeno svjetlo. Drugo jarbolno svjetlo dopušteno je, ali nije obvezno."
 		},
 		"power-over-50m": {
 			"name": "Motorno plovilo 50 m i dulje",
@@ -109,12 +109,12 @@
 			"note": "Crveno, bijelo, crveno kružno u okomici. U plovidbi još jarbolno, bočna i krmeno."
 		},
 		"anchored": {
-			"name": "Usidreno plovilo (do 50 m)",
-			"note": "Jedno bijelo kružno svjetlo na pramcu. Dulje od 50 m ima još jedno niže na krmi."
+			"name": "Usidreno plovilo kraće od 50 m",
+			"note": "Plovilo smije pokazivati jedno bijelo kružno svjetlo gdje se najbolje vidi. Od 50 m pokazuje dva, jedno naprijed i drugo niže straga."
 		},
 		"aground": {
-			"name": "Nasukano plovilo",
-			"note": "Svjetla usidrenog plovila i dva crvena kružna svjetla u okomici."
+			"name": "Nasukano plovilo od 12 do manje od 50 m",
+			"note": "Svjetla usidrenog plovila i dva crvena kružna svjetla u okomici. Nasukano plovilo kraće od 12 m ne mora pokazivati dva dodatna crvena kružna svjetla ni tri kugle."
 		}
 	},
 	"elevation": "Visina pogleda"

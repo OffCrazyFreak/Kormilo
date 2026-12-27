@@ -351,7 +351,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "bijeli sektor",
 		definition:
-			"Sektor u kojem je svjetlo bijelo; najčešće pokazuje siguran prilaz. Ako svjetlo promijeni boju, izlaziš iz njega: provjeri poziciju na karti i po potrebi se vrati u bijelo.",
+			"Bijeli sektor često označava siguran prilaz, ali ne jamči siguran prolaz cijelom duljinom. Prije promjene kursa na karti provjeri svoj položaj, granice sektora i opasnosti.",
 		lesson: "karakteristike-svjetla",
 	},
 	{

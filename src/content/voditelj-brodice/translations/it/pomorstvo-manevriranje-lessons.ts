@@ -491,7 +491,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Quanta catena o cima?** Con bel tempo dai **da 3 a 4 volte** la profondità. Quando soffia vento, quando te lo aspetti o se resti per la notte, dai ancora di più.\n\nEsempio: con 5 m di profondità sono da 15 a 20 m di catena.\n\nPensa anche al **cerchio di brandeggio (krug zaokreta)**: la barca ruota intorno all'ancora in un cerchio il cui raggio va dall'ancora alla poppa (krma). In quel cerchio non ci devono essere altre unità né bassi fondali.",
+					"**Quanta catena o cima?** Misura la distanza verticale dal fondale al punto a prua da cui esce la catena o la cima. Somma la profondità e l'altezza di quel punto sopra l'acqua. In condizioni calme puoi partire da **3 a 4 volte questa somma**. Adatta la lunghezza al vento, alle onde, alla corrente, alle variazioni del livello dell'acqua, al fondale e all'attrezzatura. Prevedi una lunghezza maggiore se c'è vento, se è previsto o se resti per la notte.\n\nEsempio: con 5 m di profondità e la prua a 1 m sopra il livello dell'acqua, moltiplica 6 m per un fattore da 3 a 4. Ottieni da 18 a 24 m di catena.\n\nPensa anche al **cerchio di brandeggio (krug zaokreta)**: la barca ruota intorno all'ancora in un cerchio il cui raggio va dall'ancora alla poppa (krma). In quel cerchio non ci devono essere altre unità né bassi fondali.",
 			},
 			{
 				type: "visual",
@@ -564,7 +564,7 @@ const lessons: ILesson[] = [
 				title: "Ricorda",
 				items: [
 					"Il fondo migliore: fango e sabbia. Il peggiore: pietre.",
-					"Catena: da 3 a 4 volte la profondità, di più con il vento.",
+					"Catena: in condizioni calme, da 3 a 4 volte la somma di profondità e altezza della prua sopra l'acqua. Con il vento ne serve di più.",
 					"Massa dell'ancora secondo il Pravilnik: per 7 m ancora principale 9 kg, ausiliaria 4 kg.",
 					"Avvicinamento contro vento o contro corrente, l'ancora si cala, poi retromarcia.",
 					"Mai sopra cavi e condotte.",
@@ -575,7 +575,7 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Fondo: fango e sabbia il migliore, pietre il peggiore.",
-			"Catena da 3 a 4 volte la profondità, di più con il vento.",
+			"Catena: in condizioni calme, da 3 a 4 volte la somma di profondità e altezza della prua sopra l'acqua. Con il vento ne serve di più.",
 			"Massa dell'ancora: tabella nel Pravilnik NN 13/20 (7 m: 9 kg), ancora tradizionale +25%.",
 			"Cerchio di brandeggio: raggio dall'ancora alla poppa.",
 			"Avvicinamento con la prua al vento o alla corrente, calare l'ancora.",

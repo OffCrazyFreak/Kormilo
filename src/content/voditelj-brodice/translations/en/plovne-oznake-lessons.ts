@@ -398,7 +398,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					'**Sectors:** many lights do not have the same colour in all directions. Coloured sectors, usually red, cover shoals and rocks. A sector in which the light cannot be seen is called an obscured sector (zatamnjenje) and is marked "Pot".\n\nSail in the **white sector**. If the light changes colour, change course and return to white.',
+					'**Sectors:** many lights do not have the same colour in all directions. Coloured sectors, usually red, cover shoals and rocks. A sector in which the light cannot be seen is called an obscured sector (zatamnjenje) and is marked "Pot".\n\nA coloured sector can mark a hazard, and a white sector can guide you along a channel. Check your position, hazards and sector limits on the nautical chart before changing course.',
 			},
 			{
 				type: "remember",
@@ -407,7 +407,7 @@ const lessons: ILesson[] = [
 					"Order of the entry: colour, rhythm, period, height, range.",
 					"Iso: light and dark equal. Oc: more light. Fl: more dark.",
 					"Several ranges follow the colours at the start of the entry in order.",
-					"Red sector: leave it and get into the white.",
+					"If the colour changes, check your position, hazards and sector limits before changing course.",
 				],
 			},
 			{ type: "check", level: "B", questionId: "plovne-oznake-035" },
@@ -417,7 +417,7 @@ const lessons: ILesson[] = [
 			"B white, C red, Z green, Ž yellow.",
 			"Fl/Bl flash, Oc/Pk occulting, Iso/Izo isophase, LFl/DBl long flash (2 s or more), Q/K quick, VQ/VK very quick.",
 			"Entry: colour, rhythm, period (s), height (m), range (M).",
-			'Sail in the white sector, "Pot" is a sector in which there is no light.',
+			"Check sector limits on the chart. “Pot” marks a sector where the light is obscured.",
 		],
 		source: "original",
 	},

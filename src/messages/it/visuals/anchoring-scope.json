@@ -39,8 +39,8 @@
 	"depthSlider": "Profondità",
 	"chainRange": "da {min} a {max}",
 	"note": {
-		"calm": "Profondità {depth}: fila <b>{range}</b> di catena o cima, da 3 a 4 volte la profondità.",
-		"wind": "Quando c'è vento, se lo aspetti o se resti per la notte, fila <b>ancora più</b> catena che con il bel tempo. Con il bel tempo sono {range}, per il vento la lezione non dà un numero.",
+		"calm": "La profondità è {depth} e la prua è {bow} sopra l'acqua. In condizioni calme, da 3 a 4 volte la somma dà <b>{range}</b> di catena o cima come punto di partenza.",
+		"wind": "Con {depth} di profondità e la prua a {bow} sopra l'acqua, il valore di partenza per condizioni calme è {range}. Prevedi <b>più lunghezza</b> se c'è vento, se è previsto o se resti per la notte. Adattala alle condizioni e all'attrezzatura.",
 		"scale": "Il disegno è indicativo, la barca non è in scala."
 	},
 	"sideView": {
@@ -52,8 +52,8 @@
 		"astern": "indietro",
 		"chain": "catena {range}",
 		"chainMore": "catena: più lunga",
-		"ratio": "da 3 a 4 × profondità",
-		"ratioMore": "di 3 o 4 × profondità"
+		"ratio": "da 3 a 4 × distanza dal fondale alla prua",
+		"ratioMore": "più di 3 o 4 × distanza dal fondale alla prua"
 	},
 	"swingCircle": {
 		"label": "Barca all'ancora vista dall'alto e il cerchio in cui ruota attorno all'ancora",

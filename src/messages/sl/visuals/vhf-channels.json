@@ -14,8 +14,8 @@
 	},
 	"strip": {
 		"lower": "Kanali 1 do 26",
-		"gap": "Kanalov 27 do 59 ni",
+		"gap": "Prikaz preskoči številke od 27 do 59.",
 		"upper": "Kanali 60 do 88"
 	},
-	"footnote": "Kanala 27 in 28 sta bila leta 2019 ukinjena. Namesto njiju sta za govor simpleks kanala 1027 in 1028."
+	"footnote": "Nekdanja dupleksna kanala 27 in 28 so razdelili na 1027 in 1028 za simpleksni govor ter ASM 1 in ASM 2 za digitalna sporočila. Plovput za oddaje MSI postaj Split Radio in Dubrovnik Radio še vedno navaja Ch 28."
 }

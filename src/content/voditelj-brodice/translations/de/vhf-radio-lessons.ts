@@ -180,20 +180,20 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Der UKW-Seefunk arbeitet im Bereich von **156 bis 174 MHz**. Die Kanäle sind mit **1 bis 26** und **60 bis 88** nummeriert (die Kanäle 27 und 28 wurden 2019 gestrichen, mehr dazu unten). Kanal **70** ist nicht für Sprechfunk, er dient dem Digitalen Selektivruf (DSC).\n\n**Kanal 16 (156,8 MHz)** ist der internationale Kanal für **Seenot, Sicherheit und Anruf**. Küstenfunkstellen (obalne postaje) hören ihn ununterbrochen ab.",
+					"Der UKW-Seefunk arbeitet im Bereich von **156 bis 174 MHz**. Die Kanalleiste zeigt **1 bis 26** und **60 bis 88**. Kanal **70** ist nicht für Sprechfunk, er dient dem Digitalen Selektivruf (DSC).\n\n**Kanal 16 (156,8 MHz)** ist der internationale Kanal für **Seenot, Sicherheit und Anruf**. Küstenfunkstellen (obalne postaje) hören ihn ununterbrochen ab.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Simplex und Duplex:**\n\n- **Simplex**: Senden und Empfangen auf derselben Frequenz. Erst spricht die eine Seite, dann die andere. Die Verbindung Schiff-Schiff ist immer Simplex.\n- **Duplex**: zwei Frequenzen, du sprichst also wie am Telefon. Das dient der Verbindung mit einer Küstenfunkstelle, z. B. Kanal 23 Split Radio (157,150 / 161,750 MHz).\n\nNach ITU-Anhang 18 sind die Duplex-Kanäle 1 bis 5, 7, 18 bis 26 (die Kanäle 27 und 28 wurden 2019 durch die Simplex-Kanäle 1027 und 1028 ersetzt), 60 bis 66 und 78 bis 86; die Kanäle 6, 8 bis 17, 67 bis 77, 87 und 88 sind Simplex. Küstenfunkstellen wie Split Radio melden laut der HHI-Liste Radioslužba za pomorce 2024 trotzdem weiter Sendungen auf Kanal 28 an.",
+					"**Simplex und Duplex:**\n\n- **Simplex**: Senden und Empfangen auf derselben Frequenz. Erst spricht die eine Seite, dann die andere. Die Verbindung Schiff-Schiff ist immer Simplex.\n- **Duplex**: zwei Frequenzen, du sprichst also wie am Telefon. Das dient der Verbindung mit einer Küstenfunkstelle, z. B. Kanal 23 Split Radio (157,150 / 161,750 MHz).\n\nIn der Grafik sind die Kanäle 1 bis 5, 7, 18 bis 26, 60 bis 66 und 78 bis 86 als Duplex markiert. Die Kanäle 6, 8 bis 17, 67 bis 69, 71 bis 77, 87 und 88 sind als Simplex markiert.\n\nDie ITU hat die Frequenzen der früheren Duplexkanäle 27 und 28 neu zugeteilt. Die unteren Frequenzen sind jetzt **1027 und 1028** für analogen Simplex-Sprechfunk im Hafenbetrieb und Schiffsverkehr. Die oberen Frequenzen sind **ASM 1 und ASM 2** für digitale anwendungsspezifische Nachrichten.",
 			},
 			{
 				type: "visual",
 				level: "B",
 				visual: "vhf-channels",
 				caption:
-					"Kanalleiste: der Bereich, die Lücke von 27 bis 59, die Kanäle 16 und 70, Duplex und Simplex.",
+					"Kanäle 1 bis 26 und 60 bis 88. Tippe auf einen Kanal, um seine Art zu sehen.",
 			},
 			{
 				type: "table",
@@ -250,7 +250,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"ITU-Anhang 18 hat 55 Kanalnummern (1 bis 26 und 60 bis 88). Ohne Kanal 70 (nur DSC) sind es 54 Sprechkanäle, ohne die Schutzkanäle 75 und 76 sind es 53, und ohne alle drei sind es 52. Darum kann die Gesamtzahl der Kanäle als 55, 54, 53 oder 52 gezählt werden. Ältere Handbücher und Prüfungsmaterial nennen noch 1 bis 28 (57, 56, 55 oder 54 Kanäle). Für die Prüfung ist wichtig, die Bereiche 1 bis 26 und 60 bis 88 zu kennen und zu wissen, dass Kanal 70 nicht für Sprechfunk ist.",
+					"Die Leiste zeigt 55 Kanalnummern. [ITU-Anhang 18 (Umsetzung durch die CEPT)](https://docdb.cept.org/download/4518#page=8) enthält weitere Bezeichnungen wie 1027, 1028, ASM 1 und ASM 2. Kanal 70 dient dem DSC, und für die Kanäle 75 und 76 gelten Einschränkungen zum Schutz von Kanal 16. In älteren Handbüchern und Prüfungsunterlagen kannst du auf den Bereich 1 bis 28 stoßen.\n\nIm [Sendeplan von Plovput](https://www.plovput.hr/radijska-sluzba/emitiranje-msi-informacija) steht weiterhin **Ch 28** für maritime Sicherheitsinformationen (MSI) von Split Radio und Dubrovnik Radio. Prüfe vor dem Ablegen den aktuellen Sendeplan für dein Gebiet.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-010" },
 			{ type: "check", level: "B", questionId: "vhf-radio-012" },

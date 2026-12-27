@@ -387,7 +387,7 @@ const terms: IGlossaryTerm[] = [
 		area: "pomorstvo-manevriranje",
 		term: "Ankerkette",
 		definition:
-			"Die Kette, die den Anker mit dem Boot verbindet. Bei schönem Wetter gibst du das 3- bis 4-Fache der Wassertiefe aus, bei Wind mehr.",
+			"Die Kette, die den Anker mit dem Boot verbindet. Bei ruhigem Wetter nimm als Richtwert das 3- bis 4-Fache der Summe aus Wassertiefe und Höhe der Bugrolle über dem Wasser. Bei Wind brauchst du mehr.",
 		lesson: "sidrenje",
 	},
 	{

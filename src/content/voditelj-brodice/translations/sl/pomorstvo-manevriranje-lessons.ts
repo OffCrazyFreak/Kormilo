@@ -538,7 +538,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Koliko verige ali vrvi?** V lepem vremenu spusti dolžino, ki znaša **3- do 4-kratnik globine**. Ko piha, pričakuješ veter ali ostaneš čez noč, spusti še več.\n\nPrimer: na globini 5 m spustiš od 15 do 20 m verige.\n\nUpoštevaj tudi **krog obračanja**: čoln se okoli sidra obrača v krogu s polmerom od sidra do krme. V krogu ne sme biti drugih plovil ali plitvin.",
+					"**Koliko verige ali vrvi?** Izmeri navpično razdaljo od dna do točke na premcu, s katere teče veriga ali vrv. Seštej globino morja in višino te točke nad vodo. V mirnih razmerah je izhodišče **3- do 4-kratnik te vsote**. Dolžino prilagodi vetru, valovom, toku, spremembam gladine, dnu in opremi. Če piha, pričakuješ veter ali ostaneš čez noč, računaj na večjo dolžino.\n\nPrimer: pri globini 5 m in višini premca 1 m vzemi 3- do 4-kratnik 6 m. To je od 18 do 24 m verige.\n\nUpoštevaj tudi **krog obračanja**: čoln se okoli sidra obrača v krogu s polmerom od sidra do krme. V krogu ne sme biti drugih plovil ali plitvin.",
 			},
 			{
 				type: "visual",
@@ -609,7 +609,7 @@ const translation: ILesson[] = [
 				title: "Zapomni si",
 				items: [
 					"Najboljše dno: mulj in pesek. Najslabše: kamenje.",
-					"Veriga: 3- do 4-kratnik globine, več v vetru.",
+					"Veriga: v mirnih razmerah 3- do 4-kratnik vsote globine in višine premca nad vodo, v vetru več.",
 					"Masa sidra po pravilniku: za 7 m ima glavno 9 kg, pomožno pa 4 kg.",
 					"Približaj se proti vetru ali toku, spusti sidro in zapluj vzvratno.",
 					"Nikoli ne sidraj nad kabli in cevovodi.",
@@ -628,7 +628,7 @@ const translation: ILesson[] = [
 		],
 		cheatSheet: [
 			"Dno: najboljša sta mulj in pesek, najslabše je kamenje.",
-			"Veriga: 3- do 4-kratnik globine, več, ko piha.",
+			"Veriga: v mirnih razmerah 3- do 4-kratnik vsote globine in višine premca nad vodo, v vetru več.",
 			"Masa sidra: preglednica v pravilniku NN 13/20 (7 m: 9 kg), tradicionalno sidro +25 %.",
 			"Krog obračanja: polmer je razdalja od sidra do krme.",
 			"Približaj se s premcem v veter ali proti toku in spusti sidro.",

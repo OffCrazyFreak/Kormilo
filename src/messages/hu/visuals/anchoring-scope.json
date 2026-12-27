@@ -39,8 +39,8 @@
 	"depthSlider": "A tenger mélysége",
 	"chainRange": "{min} és {max} között",
 	"note": {
-		"calm": "Mélység: {depth}. Engedj ki <b>{range}</b> láncot vagy kötelet, a mélység 3-4-szeresét.",
-		"wind": "Szeles időben, szelet várva vagy ha éjszakára maradsz, engedj ki <b>még több</b> láncot, mint jó időben. Jó időben ez {range}, és a lecke szélre nem ad számot.",
+		"calm": "A mélység {depth}, az orr pedig {bow} magasan van a víz felett. Nyugodt körülmények között az összeg 3-4-szerese, vagyis <b>{range}</b> lánc vagy kötél lehet a kiindulópont.",
+		"wind": "Ha a vízmélység {depth}, az orrmagasság pedig {bow}, nyugodt körülmények között a kiindulópont {range}. Ha fúj a szél, szél várható, vagy éjszakára maradsz, <b>nagyobb hosszal</b> számolj. Igazítsd a hosszt a körülményekhez és a felszereléshez.",
 		"scale": "A rajz sematikus; a hajó nincs méretarányosan ábrázolva."
 	},
 	"sideView": {
@@ -52,8 +52,8 @@
 		"astern": "hátra",
 		"chain": "lánc: {range}",
 		"chainMore": "lánc: még több",
-		"ratio": "3-4 × mélység",
-		"ratioMore": "több, mint 3-4 × mélység"
+		"ratio": "a következő érték 3-4-szerese: a fenék és az orr közötti távolság",
+		"ratioMore": "több mint a következő érték 3-4-szerese: a fenék és az orr közötti távolság"
 	},
 	"swingCircle": {
 		"label": "A horgonyzó hajó felülről, és a kör, amelyben a horgony körül leng",
