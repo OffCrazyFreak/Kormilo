@@ -32,7 +32,7 @@
 			"passA": "Superi l'esame con il {percent}% di risposte corrette, cioè {needed} su {total}.",
 			"questionsB": "{total, plural, one {# domanda} other {# domande}}, {perSubject} per ciascuna delle {subjects} materie, una materia alla volta.",
 			"passB": "Superi una materia con {needed} risposte corrette su {total}, e l'esame solo se superi tutte le materie.",
-			"firstAidExempt": "Hai la patente di guida, quindi il primo soccorso non te lo chiediamo, come all'esame vero.",
+			"firstAidExempt": "Le tue impostazioni escludono il primo soccorso dalla simulazione.",
 			"navigation": "Puoi tornare a qualsiasi domanda, segnarla per dopo e consegnare l'esame prima della fine.",
 			"simulationNote": "L'esame vero è orale, davanti a una commissione di tre membri, e ogni materia viene valutata a parte. Non esistono un elenco ufficiale né un numero ufficiale di domande, quindi questa è la nostra simulazione."
 		},

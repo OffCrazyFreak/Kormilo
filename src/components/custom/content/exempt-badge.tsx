@@ -7,7 +7,7 @@ interface IExemptBadgeProps {
 	size?: "small" | "normal";
 }
 
-/** "Uz vozačku se ne polaže": the first-aid parts a learner with a driving licence may skip. */
+/** First aid stays available when the learner skips it in mock exams. */
 export default function ExemptBadge({ size = "normal" }: IExemptBadgeProps) {
 	const t = useTranslations("content");
 

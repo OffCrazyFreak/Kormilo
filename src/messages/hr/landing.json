@@ -20,13 +20,13 @@
 		"minAge": "od {age, plural, one {# godine} few {# godine} other {# godina}}",
 		"a": {
 			"title": "Kategorija A",
-			"summary": "Osnovna, mala brodica uz obalu",
-			"detail": "Od 15 godina. Brodica za osobne potrebe do 7 m i do 15 kW, do 6 NM od obale."
+			"summary": "Brodica za osobne potrebe",
+			"detail": "Brodica do 7 m s motorom do 15 kW. Područja IIIa do IV, najviše 6 NM od najbliže obale kopna ili otoka."
 		},
 		"b": {
 			"title": "Kategorija B",
-			"summary": "Uobičajen izbor, pokriva A i daje puno više slobode",
-			"detail": "Od 16 godina. Brodice do 15 m i jahte do 18 m za osobne potrebe, do 12 NM od obale. Motor jači od 15 kW tek s 18 godina. Pokriva sve iz kategorije A i za većinu ljudi je pravi izbor."
+			"summary": "Za brodice i jahte",
+			"detail": "Brodice do 15 m i jahte do 18 m za osobne potrebe ili najam bez posade. Područja III do IV, najviše 12 NM od najbliže obale kopna ili otoka. Brodicom s motorom jačim od 15 kW smiješ upravljati od 18 godina. Za neke gospodarske namjene dovoljna je B, primjerice za prijevoz putnika u područjima IIIc i IV. Uvjeti ovise o namjeni, području plovidbe i posadi."
 		}
 	},
 	"procedure": {
@@ -51,11 +51,11 @@
 			},
 			"documents": {
 				"title": "Pripremi dokumente",
-				"detail": "Molba, preslika osobne, dvije fotografije 3 x 3,5 cm i preslika vozačke, ako je imaš."
+				"detail": "Molba, preslika osobne i dvije fotografije 3 x 3,5 cm. Ako želiš da ti priznaju već položen ispit iz prve pomoći, priloži pisani dokaz. Pitaj ured prihvaća li presliku vozačke dozvole."
 			},
 			"fee": {
-				"title": "Uplati naknadu",
-				"detail": "Podaci za uplatu ovise o uredu u kojem polažeš."
+				"title": "Plaćanje naknade",
+				"detail": "Uplati naknadu prema uputama ureda u kojem polažeš."
 			},
 			"exam": {
 				"title": "Izađi na ispit",
@@ -101,16 +101,17 @@
 		"title": "Sve je besplatno.",
 		"description": "Cijela aplikacija radi bez registracije. Prijavom Googleom čuvaš napredak i slabe teme na svim uređajima, jednim klikom i bez lozinke.",
 		"noAds": "bez oglasa i bez plaćanja",
-		"footnote": "Iznos za ispit B je s obrasca Ministarstva; iznos za ispit A i cijena tečaja su sa stranica škola, pa ih potvrdi u lučkoj kapetaniji. Iznosi se mogu promijeniti, posebno kad stignu najavljena nova pravila. Zadnje provjereno {date}",
 		"exact": "{amount} EUR",
-		"approximate": "cca {amount} EUR",
 		"approximateRange": "cca {from} do {to} EUR",
 		"costs": {
 			"examA": {
-				"label": "Ispit A"
+				"label": "Ispit A na hrvatskom"
 			},
 			"examB": {
-				"label": "Ispit B"
+				"label": "Ispit B na hrvatskom"
+			},
+			"examRtf": {
+				"label": "Dopunski RTF na hrvatskom"
 			},
 			"course": {
 				"label": "Tečaj (nije obavezan)"

@@ -1,7 +1,7 @@
 {
 	"drivingLicence": {
 		"title": "I have a driving licence",
-		"description": "In the B exam it exempts you from first aid, so we leave it out of mock exams and the readiness estimate."
+		"description": "Check whether the office accepts your driving licence as proof of passing first aid. Turning this on excludes first aid from mock exams and readiness estimates."
 	},
 	"office": {
 		"label": "Exam office",

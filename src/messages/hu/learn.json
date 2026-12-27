@@ -18,7 +18,7 @@
 		"title": "Gyors átismétlés",
 		"description": "Az egyes leckék legfontosabb pontjai, a vizsga előtti átnézéshez."
 	},
-	"exemptNote": "Van jogosítványod, ezért az elsősegély nem része a vizsgádnak. Ezt a leckét átugorhatod, és nyitva marad, ha el szeretnéd olvasni.",
+	"exemptNote": "A beállításaid szerint az elsősegély kimarad. A leckét ettől még elolvashatod.",
 	"recurring": {
 		"short": "Gyakran kérdezik",
 		"long": "A vizsgán gyakran előfordul",

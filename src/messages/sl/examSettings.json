@@ -1,7 +1,7 @@
 {
 	"drivingLicence": {
 		"title": "Imam vozniško dovoljenje",
-		"description": "Na izpitu B te oprosti prve pomoči, zato jo izpustimo iz poskusnih izpitov in ocene pripravljenosti."
+		"description": "Preveri, ali urad sprejme vozniško dovoljenje kot dokazilo o opravljenem izpitu iz prve pomoči. Če vklopiš to možnost, prvo pomoč izpustimo iz poskusnih izpitov in ocene pripravljenosti."
 	},
 	"office": {
 		"label": "Urad za opravljanje izpita",

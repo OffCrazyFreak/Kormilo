@@ -761,7 +761,7 @@ const questions: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "Ein Führerschein oder ein anderes Dokument über eine bestandene Erste-Hilfe-Prüfung",
+				text: "Schriftlicher Nachweis der bestandenen Erste-Hilfe-Prüfung",
 				correct: true,
 			},
 			{ id: "b", text: "Der Personalausweis", correct: false },
@@ -777,7 +777,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Wer bei einer anderen Stelle einen schriftlichen Nachweis über die bestandene Erste Hilfe hat, legt sie nicht noch einmal ab. In der Praxis legst du eine Kopie des Führerscheins bei.",
+			"Wenn du der Kommission schriftlich nachweist, dass du die Erste-Hilfe-Prüfung bei einer anderen Stelle bestanden hast, musst du sie nicht wiederholen. Frag beim Prüfungsamt nach, ob es eine Kopie deines Führerscheins akzeptiert.",
 		ruleRef:
 			"Verordnung über Boote und Yachten (Pravilnik o brodicama i jahtama, NN 27/05 und Änderungen), Art. 63",
 		difficulty: 1,

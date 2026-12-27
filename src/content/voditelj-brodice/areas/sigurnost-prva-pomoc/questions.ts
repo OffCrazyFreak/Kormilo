@@ -674,7 +674,7 @@ const questions: IQuestion<"sigurnost-prva-pomoc">[] = [
 		options: [
 			{
 				id: "a",
-				text: "Vozačka dozvola ili druga isprava o položenoj prvoj pomoći",
+				text: "Pisani dokaz o položenom ispitu iz prve pomoći",
 				correct: true,
 			},
 			{ id: "b", text: "Osobna iskaznica", correct: false },
@@ -682,7 +682,7 @@ const questions: IQuestion<"sigurnost-prva-pomoc">[] = [
 			{ id: "d", text: "Ništa, prvu pomoć polažu svi", correct: false },
 		],
 		explanation:
-			"Tko ima pisani dokaz o položenoj prvoj pomoći kod drugog tijela, ne polaže je ponovno. U praksi se prilaže preslika vozačke dozvole.",
+			"Ako povjerenstvu predočiš pisani dokaz da je ispit iz prve pomoći položen kod drugog tijela, ne polažeš ga ponovno. Provjeri s uredom prihvaća li presliku tvoje vozačke dozvole.",
 		ruleRef: "Pravilnik o brodicama i jahtama (NN 27/05 i izmjene), čl. 63",
 		difficulty: 1,
 		source: "original",

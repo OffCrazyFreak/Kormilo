@@ -20,13 +20,13 @@
 		"minAge": "{age, plural, one {# éves} other {# éves}} kortól",
 		"a": {
 			"title": "A kategória",
-			"summary": "Alap, kishajó a part közelében",
-			"detail": "15 éves kortól. Személyes használatú kishajó 7 m-ig és 15 kW-ig, a parttól legfeljebb 6 NM távolságig."
+			"summary": "Személyes használatú kishajóhoz",
+			"detail": "Legfeljebb 7 m hosszú, legfeljebb 15 kW-os motorral felszerelt kishajó. A IIIa és IV közötti hajózási körzetekben, a szárazföld vagy a szigetek legközelebbi partjától legfeljebb 6 NM-re."
 		},
 		"b": {
 			"title": "B kategória",
-			"summary": "A szokásos választás, magában foglalja az A-t, és sokkal nagyobb szabadságot ad",
-			"detail": "16 éves kortól. Személyes használatú kishajók 15 m-ig és jachtok 18 m-ig, a parttól legfeljebb 12 NM távolságig. 15 kW-nál erősebb motor csak 18 éves kortól. Az A kategória mindent magában foglal, és a legtöbb ember számára ez a jó választás."
+			"summary": "Kishajókhoz és jachtokhoz",
+			"detail": "Legfeljebb 15 m hosszú kishajók és 18 m hosszú jachtok személyes használatra vagy személyzet nélküli bérlésre. A III és IV közötti hajózási körzetekben, a szárazföld vagy a szigetek legközelebbi partjától legfeljebb 12 NM-re. 15 kW-nál erősebb motorral felszerelt kishajót 18 éves kortól vezethetsz. A B kategória egyes kereskedelmi tevékenységekre is elég, például a IIIc és IV körzetben végzett személyszállításhoz. A feltételek a tevékenységtől, a hajózási körzettől és a személyzettől függnek."
 		}
 	},
 	"procedure": {
@@ -51,11 +51,11 @@
 			},
 			"documents": {
 				"title": "Készítsd elő a papírokat",
-				"detail": "Jelentkezési lap, az igazolványod másolata, két fénykép 3 x 3,5 cm-es méretben, és a jogosítványod másolata, ha van."
+				"detail": "Jelentkezési lap, a személyi igazolványod másolata és két 3 x 3,5 cm-es fénykép. Ha egy korábban letett elsősegélyvizsgát szeretnél elfogadtatni, adj be írásos igazolást. Kérdezd meg az irodát, hogy elfogadja-e a vezetői engedélyed másolatát."
 			},
 			"fee": {
-				"title": "Fizesd be a díjat",
-				"detail": "A fizetési adatok attól a hivataltól függnek, ahol vizsgázol."
+				"title": "A díj befizetése",
+				"detail": "A díjat a vizsgát szervező iroda útmutatása szerint fizesd be."
 			},
 			"exam": {
 				"title": "Menj el a vizsgára",
@@ -101,16 +101,17 @@
 		"title": "Minden ingyenes.",
 		"description": "Az egész alkalmazás regisztráció nélkül működik. A Google-lal való bejelentkezés minden eszközödön megőrzi a haladásodat és a gyenge témáidat, egy kattintással és jelszó nélkül.",
 		"noAds": "reklámok és fizetés nélkül",
-		"footnote": "A B vizsga díja a Minisztérium űrlapjáról való; az A vizsga díja és a tanfolyam ára iskolák weboldalairól, ezért erősítsd meg a kikötői kapitányságnál. Az összegek változhatnak, főleg ha megjönnek a bejelentett új szabályok. Utoljára ellenőrizve: {date}",
 		"exact": "{amount} EUR",
-		"approximate": "kb. {amount} EUR",
 		"approximateRange": "kb. {from} és {to} EUR között",
 		"costs": {
 			"examA": {
-				"label": "A vizsga"
+				"label": "A vizsga horvátul"
 			},
 			"examB": {
-				"label": "B vizsga"
+				"label": "B vizsga horvátul"
+			},
+			"examRtf": {
+				"label": "Kiegészítő RTF-vizsga horvátul"
 			},
 			"course": {
 				"label": "Tanfolyam (nem kötelező)"

@@ -32,7 +32,7 @@
 			"passA": "{percent}% helyes válasszal teljesítesz, vagyis {total} kérdésből {needed} helyessel.",
 			"questionsB": "{total, plural, one {# kérdés} other {# kérdés}}: {subjects} tantárgy mindegyikéből {perSubject}, egyszerre egy tantárgy.",
 			"passB": "Egy tantárgyat akkor teljesítesz, ha {total} kérdésből {needed} helyes, a vizsgát pedig csak akkor, ha minden tantárgyat teljesítesz.",
-			"firstAidExempt": "Van jogosítványod, ezért nem kérdezünk elsősegélyből, ahogy a valódi vizsgán sem.",
+			"firstAidExempt": "A beállításaid alapján az elsősegély kimarad a próbavizsgából.",
 			"navigation": "Bármelyik kérdéshez visszamehetsz, megjelölheted későbbre, és a vizsgát a vége előtt is beadhatod.",
 			"simulationNote": "A valódi vizsga szóbeli, háromtagú vizsgabizottság előtt zajlik, és minden tantárgyat külön értékelnek. Nincs hivatalos kérdéslista vagy kérdésszám, ezért ez a mi szimulációnk."
 		},

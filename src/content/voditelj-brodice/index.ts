@@ -95,7 +95,7 @@ const course = defineCourse({
 	],
 	glossary,
 	recurringTopics,
-	// The harbour master's exam record cites Pravilnik o brodicama i jahtama (NN 27/2005), članak 63: a driving licence exempts item 8 (first aid) of subject IV.
+	// The harbour master's exam record cites Pravilnik o brodicama i jahtama (NN 27/2005), članak 63: written proof of a prior pass exempts item 8 (first aid) of subject IV.
 	firstAidLessonSlugs: ["prva-pomoc-osnove", "prva-pomoc-postupci"],
 	firstAidCardIds: ["qa-040"],
 	examOffices,

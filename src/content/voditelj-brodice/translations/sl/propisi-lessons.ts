@@ -240,7 +240,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"S **kategorijo B** (od dopolnjenih 16 let) smeš upravljati čoln za osebno uporabo v območjih **III in IV** (do 12 NM od obale) ter voditi **jahto do 18 m** za osebno uporabo ali najeto brez posadke. B vključuje vse, kar dovoljuje A.\n\nČoln z motorjem, močnejšim od **15 kW**, smeš upravljati šele, ko dopolniš **18 let**.\n\n**Vodni skuter** sme pluti samo v območju **IIIc**, in sicer v notranjih morskih vodah in teritorialnem morju Hrvaške.\n\n**Kategorija zasnove** plovila (A, B, C, D) je oznaka gradnje, ki se razlikuje od tvojega potrdila. Čoln kategorije zasnove D sme pluti samo v območju IV, kategorije C pa najdlje v območju III. Omejitve tvojega čolna so zapisane v vpisnem listu.",
+					"S **kategorijo B** (od dopolnjenih 16 let) smeš upravljati čoln za osebno uporabo ali čoln, najet brez posadke, v območjih **III in IV** (do 12 NM od obale) ter voditi **jahto do 18 m** za osebno uporabo ali najeto brez posadke. B vključuje vse, kar dovoljuje A.\n\nKategorija B zadostuje tudi za nekatere gospodarske dejavnosti, denimo za prevoz potnikov na območjih IIIc in IV. Pogoji so odvisni od dejavnosti, območja plovbe in posadke.\n\nČoln z motorjem, močnejšim od **15 kW**, smeš upravljati šele, ko dopolniš **18 let**.\n\n**Vodni skuter** sme pluti samo v območju **IIIc**, in sicer v notranjih morskih vodah in teritorialnem morju Hrvaške.\n\n**Kategorija zasnove** plovila (A, B, C, D) je oznaka gradnje, ki se razlikuje od tvojega potrdila. Čoln kategorije zasnove D sme pluti samo v območju IV, kategorije C pa najdlje v območju III. Omejitve tvojega čolna so zapisane v vpisnem listu.",
 			},
 			{
 				type: "text",
