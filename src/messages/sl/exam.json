@@ -32,7 +32,7 @@
 			"passA": "Opraviš z {percent} % pravilnih, to je {needed} od {total}.",
 			"questionsB": "{total, plural, one {# vprašanje} two {# vprašanji} few {# vprašanja} other {# vprašanj}}, {perSubject} iz vsakega od {subjects} predmetov, predmet za predmetom.",
 			"passB": "Predmet opraviš z {needed} od {total} pravilnih, izpit pa samo, če opraviš vse predmete.",
-			"firstAidExempt": "Imaš vozniško dovoljenje, zato prve pomoči ne sprašujemo, tako kot tudi ne na pravem izpitu.",
+			"firstAidExempt": "V nastavitvah je prva pomoč izključena iz poskusnega izpita.",
 			"navigation": "Vrneš se lahko k vsakemu vprašanju, ga označiš za pozneje in izpit oddaš pred koncem.",
 			"simulationNote": "Pravi izpit je ustni, pred tričlansko komisijo, vsak predmet pa se ocenjuje posebej. Uradnega seznama ali števila vprašanj ni, zato je to naša simulacija."
 		},

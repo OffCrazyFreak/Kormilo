@@ -1,7 +1,7 @@
 {
 	"drivingLicence": {
 		"title": "Imam vozačku dozvolu",
-		"description": "Na ispitu B te oslobađa prve pomoći, pa je izostavljamo iz probnih ispita i procjene spremnosti."
+		"description": "Provjeri prihvaća li ured tvoju vozačku kao dokaz o položenoj prvoj pomoći. Kad uključiš ovu opciju, prvu pomoć izostavljamo iz probnih ispita i procjene spremnosti."
 	},
 	"office": {
 		"label": "Ured za polaganje",

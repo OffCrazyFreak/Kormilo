@@ -17,8 +17,8 @@
 			"note": "Two balls in a vertical line, like two red lights at night."
 		},
 		"aground": {
-			"name": "Vessel aground",
-			"note": "Three balls in a vertical line."
+			"name": "Vessel aground, 12 m and longer",
+			"note": "Three balls in a vertical line. A vessel aground that is shorter than 12 m does not have to show the two additional red all-round lights or the three balls."
 		},
 		"restricted-manoeuvrability": {
 			"name": "Restricted in ability to manoeuvre",

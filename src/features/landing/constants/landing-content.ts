@@ -1,19 +1,16 @@
 /**
  * Single source of truth for the FACTS shown on the landing page; their wording is in src/messages/<locale>/landing.json.
- * Prices, procedure and rules change, so copy stays deliberately soft ("okvirno")
- * and points people to official sources.
  */
 
 type Category = {
 	code: "A" | "B";
 	messageKey: "a" | "b";
 	minAge: number;
-	recommended: boolean;
 };
 
 export const categories: Category[] = [
-	{ code: "A", messageKey: "a", minAge: 15, recommended: false },
-	{ code: "B", messageKey: "b", minAge: 16, recommended: true },
+	{ code: "A", messageKey: "a", minAge: 15 },
+	{ code: "B", messageKey: "b", minAge: 16 },
 ];
 
 type ProcedureStep = {
@@ -75,18 +72,16 @@ export const harbours: Harbour[] = [
 ];
 
 type CostItem =
-	| { id: "examA" | "examB"; amount: number; exact?: true }
+	| { id: "examA" | "examB" | "examRtf"; amount: number }
 	| { id: "course"; from: number; to: number };
 
-/** Changeable costs in EUR (the B fee is the Ministry's own figure, the rest approximate), matching the lesson "Kako do dozvole" (lecture-0.ts). */
+/** Changeable costs in EUR, matching the lesson "Kako do dozvole" (lecture-0.ts). */
 export const costs: CostItem[] = [
-	{ id: "examA", amount: 23 },
-	{ id: "examB", amount: 58.4, exact: true },
+	{ id: "examA", amount: 23.23 },
+	{ id: "examB", amount: 58.4 },
+	{ id: "examRtf", amount: 19.24 },
 	{ id: "course", from: 100, to: 350 },
 ];
-
-/** The day the fees and the course price were last checked (the A fee and the course price are school figures, not official ones). */
-export const feesCheckedOn = "2026-12-13";
 
 type Pillar = {
 	id: "ucenje" | "vjezbanje" | "ispit";

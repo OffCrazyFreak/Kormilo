@@ -988,7 +988,7 @@ const questions: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "You change course to get back into the white sector, because red usually covers a danger",
+				text: "Check your position, hazards and sector limits on the nautical chart before changing course.",
 				correct: true,
 			},
 			{
@@ -1008,7 +1008,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Red and other coloured sectors most often cover shoals and rocks. Sail in the white sector, and when you enter another one, change course and leave it.",
+			"A coloured sector can mark a hazard, and a white sector can guide you along a channel. Check your position, hazards and sector limits on the nautical chart before changing course.",
 		difficulty: 2,
 		source: "original",
 	},

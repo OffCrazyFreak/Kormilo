@@ -39,8 +39,8 @@
 	"depthSlider": "Dubina mora",
 	"chainRange": "{min} do {max}",
 	"note": {
-		"calm": "Dubina {depth}: daj <b>{range}</b> lanca ili konopa, 3 do 4 puta više od dubine.",
-		"wind": "Kad puše, kad očekuješ vjetar ili ostaješ preko noći, daj <b>još više</b> lanca nego po lijepom vremenu. Po lijepom vremenu to je {range}, a za vjetar lekcija ne daje broj.",
+		"calm": "Dubina je {depth}, a pramac je {bow} iznad vode. U mirnim uvjetima 3 do 4 puta njihov zbroj daje <b>{range}</b> lanca ili konopa kao polazište.",
+		"wind": "Pri dubini od {depth} i visini pramca od {bow} polazište za mirne uvjete je {range}. Kad puše, kad očekuješ vjetar ili ostaješ preko noći, računaj na <b>veću duljinu</b>. Prilagodi je uvjetima i opremi.",
 		"scale": "Crtež je okviran, brodica nije u mjerilu."
 	},
 	"sideView": {
@@ -52,8 +52,8 @@
 		"astern": "krmom",
 		"chain": "lanac {range}",
 		"chainMore": "lanac: još više",
-		"ratio": "3 do 4 × dubina",
-		"ratioMore": "nego 3 do 4 × dubina"
+		"ratio": "3 do 4 × udaljenost od dna do pramca",
+		"ratioMore": "više od 3 do 4 × udaljenost od dna do pramca"
 	},
 	"swingCircle": {
 		"label": "Usidrena brodica odozgo i krug u kojem se okreće oko sidra",

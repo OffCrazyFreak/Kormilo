@@ -14,7 +14,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"Da lahko na Hrvaškem upravljaš čoln (brodica), potrebuješ **potrdilo o usposobljenosti za voditelja čolna (uvjerenje o osposobljenosti za voditelja brodice)**. Večina ljudi opravlja kategorijo **A** ali **B**.\n\nA je osnovno dovoljenje za majhen čoln blizu obale. B je širše in za večino ljudi boljša izbira: pokriva vse, kar A, in še več. Kaj točno smeš (starost, dolžina, moč, razdalja od obale), spoznaš v lekciji Območja plovbe in pooblastila A, B in C. Snovi je več, vendar ob dobri pripravi ni dosti težje.",
+				"Da lahko na Hrvaškem upravljaš čoln (brodica), potrebuješ **potrdilo o usposobljenosti za voditelja čolna (uvjerenje o osposobljenosti za voditelja brodice)**. Večina ljudi opravlja kategorijo **A** ali **B**.\n\n**Kategorija A (od 15 let)**. Čoln za osebne potrebe do 7 m z motorjem do 15 kW. Območja plovbe od IIIa do IV, največ 6 NM od najbližje obale celine ali otoka.\n\n**Kategorija B (od 16 let)**. Čolni do 15 m in jahte do 18 m za osebne potrebe ali najem brez posadke. Območja plovbe od III do IV, največ 12 NM od najbližje obale celine ali otoka. Čoln z motorjem nad 15 kW smeš upravljati od 18. leta. Kategorija B zadostuje tudi za nekatere gospodarske dejavnosti, denimo za prevoz potnikov na območjih IIIc in IV. Pogoji so odvisni od dejavnosti, območja plovbe in posadke.\n\nVeč o pogojih plovbe preberi v lekciji **Območja plovbe in pooblastila A, B in C**.",
 		},
 		{
 			type: "table",
@@ -23,7 +23,7 @@ const lesson: ILesson = {
 			columns: ["", "Kategorija A", "Kategorija B"],
 			rows: [
 				["Izpit", "1 predmet: osnove plovbe", "5 predmetov"],
-				["Pristojbina za izpit", "približno 23 EUR", "58,40 EUR"],
+				["Izpit v hrvaščini", "23,23 EUR", "58,40 EUR"],
 				["Tečaj", "ni obvezen", "ni obvezen"],
 				["Veljavnost", "ni določena", "ni določena"],
 			],
@@ -35,16 +35,16 @@ const lesson: ILesson = {
 				"Kategorija C obstaja, vendar zahteva obvezno usposabljanje v pomorski šoli (več v lekciji Območja plovbe in pooblastila A, B in C), kategorija D za voditelja čolna ne obstaja, če pa si tukaj, verjetno ne potrebuješ nobene od obeh.\n\n**Ali potrebuješ tečaj?** Za A in B ne: pogoja sta samo starost in opravljen izpit. Učiš se lahko sam in se prijaviš neposredno na izpit.\n\nNapovedana je reforma (računalniški del izpita in obvezna praktična vadba za B, pričakovano 2027), vendar do sprejetja velja to, kar bereš tukaj.",
 		},
 		{
-			type: "warning",
+			type: "text",
 			level: "common",
 			markdown:
-				"**Preveri zneske:** pristojbina za izpit B je 58,40 EUR (znesek z obrazca ministrstva). Za izpit A navajamo približno 23 EUR, vendar ta znesek najdemo samo na straneh šol, zato ga potrdi na pristaniški kapitaniji (lučka kapetanija). Tečaj je zaseben in ni obvezen; šole ga zaračunavajo približno 100 do 350 EUR, odvisno od šole. Zneski se lahko spremenijo, zlasti ko pridejo napovedana nova pravila.\n\nNe plačuj na slepo: **sklic (poziv na broj) se razlikuje od urada do urada**, znesek in podatke za plačilo pa ti urad sporoči ob terminu.",
+				"Dopolnilni izpit iz radiotelefonije (RTF) je ločen izpit in stane 19,24 EUR. Radiotelefonija je že predmet izpita za B.\n\n*Pristojbine preverjene 27. 12. 2026.*\n\nZasebni tečaj ni obvezen. Šole zanj zaračunajo približno 100 do 350 EUR, odvisno od šole.",
 		},
 		{
 			type: "text",
 			level: "common",
 			markdown:
-				"**Postopek v 8 korakih**\n\n1. **Izberi kategorijo.** Če ti ni jasno, katero potrebuješ, vzemi B.\n2. **Izberi, kje opravljaš izpit:** Ministrstvo za morje, promet in infrastrukturo (Ministarstvo mora, prometa i infrastrukture) v Zagrebu (voditelj.brodice@pomorstvo.hr, tel. 01 6169 198 ali 01 6169 250) ali pristaniška kapitanija (lučka kapetanija) na obali: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče ali Dubrovnik.\n3. **Pošlji povpraševanje za termin** (predloga je spodaj). Termini niso enaki v vseh mestih.\n4. **Pripravi dokumente** (seznam je spodaj).\n5. **Plačaj pristojbino** šele, ko od urada prejmeš obrazec in podatke za plačilo.\n6. **Uči se gradivo:** preglej lekcije, vprašanja in poskusni izpit v aplikaciji.\n7. **Pridi na izpit** ob dogovorjenem času, z osebno izkaznico. Urad ti kraj in čas sporoči vnaprej.\n8. **Rezultat:** komisija ga sporoči takoj po izpitu, potrdilo (v hrvaščini in angleščini) pa prevzameš v uradu.",
+				"**Postopek v 8 korakih**\n\n1. **Izberi kategorijo.** Primerjaj zahtevano starost, plovilo in območje plovbe.\n2. **Izberi, kje opravljaš izpit:** Ministrstvo za morje, promet in infrastrukturo (Ministarstvo mora, prometa i infrastrukture) v Zagrebu (voditelj.brodice@pomorstvo.hr, tel. 01 6169 198 ali 01 6169 250) ali pristaniška kapitanija (lučka kapetanija) na obali: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče ali Dubrovnik.\n3. **Pošlji povpraševanje za termin** (predloga je spodaj). Termini niso enaki v vseh mestih.\n4. **Pripravi dokumente** (seznam je spodaj).\n5. **Pristojbino plačaj** po navodilih urada, pri katerem opravljaš izpit.\n6. **Uči se gradivo:** preglej lekcije, vprašanja in poskusni izpit v aplikaciji.\n7. **Pridi na izpit** ob dogovorjenem času, z osebno izkaznico. Urad ti kraj in čas sporoči vnaprej.\n8. **Rezultat:** komisija ga sporoči takoj po izpitu, potrdilo (v hrvaščini in angleščini) pa prevzameš v uradu.",
 		},
 		{
 			type: "example",
@@ -66,7 +66,7 @@ const lesson: ILesson = {
 			items: [
 				"Izpolnjena vloga za opravljanje izpita (obrazec ti pošlje urad)",
 				"Kopija osebne izkaznice",
-				"Kopija vozniškega dovoljenja, kot dokaz o opravljeni prvi pomoči (če ga nimaš, ti urad pove, kaj še sprejme)",
+				"Če želiš uveljavljati že opravljen izpit iz prve pomoči, predloži pisno dokazilo. Vprašaj urad, ali sprejme kopijo vozniškega dovoljenja.",
 				"Dve fotografiji 3 x 3,5 cm",
 				"Potrdilo o plačilu pristojbine",
 			],
@@ -75,17 +75,17 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"**Kako poteka izpit?** Izpit je **ustni**, pred **tričlansko komisijo**. Za A opravljaš en predmet (osnove plovbe), za B pet: pomorsko plovbo; motorje; pomorstvo, predpise in vreme; manevriranje, varnost in prvo pomoč; radiotelefonijo. Pogosto dobiš kratko nalogo na karti (kurz, razdalja, položaj) in zavežeš vozel. Vožnje s čolnom ni.\n\nZa vsak predmet dobiš oceno »izpolnjeno« ali »ni izpolnjeno«, izpit pa je opravljen samo, ko so izpolnjeni vsi predmeti. Uradnega seznama vprašanj ali predpisanega števila ni: kandidati opisujejo od šest ali sedem do okoli trideset vprašanj, izpit s čakanjem pa traja od petnajstih minut do ure. Izpraševalci cenijo, kadar situacijo razložiš s svojimi besedami. Če ne opraviš, se prijaviš na nov termin in praviloma znova plačaš pristojbino. Opravljanje v tujem jeziku je odvisno od urada in termina, zato se dogovori vnaprej.\n\n*Nazadnje preverjeno 23. 11. 2026. Pristojbine preverjene 13. 12. 2026. Pristojbina za B je z obrazca ministrstva; pristojbina za A in cena tečaja sta s strani šol in nista uradna podatka.*",
+				"**Kako poteka izpit?** Izpit je **ustni**, pred **tričlansko komisijo**. Za A opravljaš en predmet (osnove plovbe), za B pet: pomorsko plovbo; motorje; pomorstvo, predpise in vreme; manevriranje, varnost in prvo pomoč; radiotelefonijo. Pogosto dobiš kratko nalogo na karti (kurz, razdalja, položaj) in zavežeš vozel. Vožnje s čolnom ni.\n\nZa vsak predmet dobiš oceno »izpolnjeno« ali »ni izpolnjeno«, izpit pa je opravljen samo, ko so izpolnjeni vsi predmeti. Uradnega seznama vprašanj ali predpisanega števila ni: kandidati opisujejo od šest ali sedem do okoli trideset vprašanj, izpit s čakanjem pa traja od petnajstih minut do ure. Izpraševalci cenijo, kadar situacijo razložiš s svojimi besedami. Če ne opraviš, se prijaviš na nov termin in praviloma znova plačaš pristojbino. Opravljanje v tujem jeziku je odvisno od urada in termina, zato se dogovori vnaprej.\n\n*Nazadnje preverjeno 23. 11. 2026.*",
 		},
 		{ type: "check", level: "common", questionId: "propisi-038" },
 		{ type: "check", level: "common", questionId: "propisi-039" },
 	],
 	cheatSheet: [
-		"Za večino ljudi je najboljša izbira kategorija B; pooblastila A, B in C so v lekciji Območja plovbe in pooblastila.",
+		"Več o pogojih plovbe preberi v lekciji Območja plovbe in pooblastila A, B in C.",
 		"Tečaj za A in B ni obvezen.",
 		"Prijava: ministrstvo v Zagrebu ali pristaniška kapitanija.",
-		"Dokumenti: vloga, kopija osebne izkaznice, dve fotografiji, plačilo in kopija vozniškega dovoljenja, če ga imaš.",
-		"Pristojbina približno 23 EUR (A) in 58,40 EUR (B); sklic izhaja z obrazca urada.",
+		"Dokumenti: vloga, kopija osebne izkaznice, dve fotografiji in potrdilo o plačilu. Za priznanje opravljenega izpita iz prve pomoči predloži pisno dokazilo.",
+		"Pristojbine: A 23,23 EUR, B 58,40 EUR in ločen dopolnilni izpit iz radiotelefonije 19,24 EUR.",
 		"Izpit je ustni, pred tričlansko komisijo.",
 	],
 	source: "original",

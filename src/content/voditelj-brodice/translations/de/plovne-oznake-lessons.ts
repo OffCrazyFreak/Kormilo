@@ -400,7 +400,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Sektoren:** Viele Lichter haben nicht in allen Richtungen dieselbe Farbe. Farbige Sektoren, meist rote, decken Untiefen und Klippen ab. Ein Sektor, in dem das Licht nicht zu sehen ist, heißt verdeckter Sektor (zatamnjenje) und ist mit „Pot“ gekennzeichnet.\n\nFahre im **weißen Sektor**. Wenn das Licht die Farbe wechselt, ändere den Kurs und fahre zurück ins Weiße.",
+					"**Sektoren:** Viele Lichter haben nicht in allen Richtungen dieselbe Farbe. Farbige Sektoren, meist rote, decken Untiefen und Klippen ab. Ein Sektor, in dem das Licht nicht zu sehen ist, heißt verdeckter Sektor (zatamnjenje) und ist mit „Pot“ gekennzeichnet.\n\nEin farbiger Sektor kann eine Gefahrenstelle markieren, ein weißer kann durch ein Fahrwasser führen. Prüfe vor einer Kursänderung deine Position, die Gefahrenstellen und die Sektorgrenzen auf der Seekarte.",
 			},
 			{
 				type: "remember",
@@ -409,7 +409,7 @@ const lessons: ILesson[] = [
 					"Reihenfolge im Eintrag: Farbe, Kennung, Wiederkehr, Höhe, Tragweite.",
 					"Iso: Licht und Dunkelheit gleich. Oc: mehr Licht. Fl: mehr Dunkelheit.",
 					"Mehrere Tragweiten folgen der Reihe nach den Farben am Anfang des Eintrags.",
-					"Roter Sektor: Fahre aus ihm heraus in den weißen.",
+					"Wechselt die Farbe, prüfe vor einer Kursänderung Position, Gefahrenstellen und Sektorgrenzen.",
 				],
 			},
 			{ type: "check", level: "B", questionId: "plovne-oznake-035" },
@@ -419,7 +419,7 @@ const lessons: ILesson[] = [
 			"B weiß, C rot, Z grün, Ž gelb.",
 			"Fl/Bl Blitz, Oc/Pk unterbrochen, Iso/Izo Gleichtakt, LFl/DBl langer Blitz (2 s und mehr), Q/K schnell, VQ/VK sehr schnell.",
 			"Eintrag: Farbe, Kennung, Wiederkehr (s), Höhe (m), Tragweite (M).",
-			"Fahre im weißen Sektor, „Pot“ ist ein Sektor, in dem es kein Licht gibt.",
+			"Prüfe die Sektorgrenzen auf der Seekarte. „Pot“ kennzeichnet einen verdeckten Sektor.",
 		],
 		source: "original",
 	},

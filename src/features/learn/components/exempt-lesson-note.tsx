@@ -6,7 +6,7 @@ interface IExemptLessonNoteProps {
 	lessonSlug: string;
 }
 
-/** Tells a learner with a driving licence, at the top of a first-aid lesson, that the exam does not ask it. */
+/** Keep the lesson readable even when the learner excludes it from mock exams. */
 export default function ExemptLessonNote({
 	lessonSlug,
 }: IExemptLessonNoteProps) {

@@ -96,7 +96,7 @@ const progressSchema = z.object({
 	markReplyId: z.uuid().optional().catch(undefined),
 	targetLevel: examLevelSchema.nullable().catch(null),
 	examDate: studyDaySchema.nullable().catch(null),
-	/** Null until the learner answers; a driving licence exempts a B candidate from the first-aid part. */
+	/** Null until answered. This preference controls first aid in category B. */
 	hasDrivingLicence: z.boolean().nullable().catch(null),
 	/** Id of the course exam office the learner sits the exam at; null is "Ne znam još". */
 	examOffice: z.string().max(60).nullable().catch(null),

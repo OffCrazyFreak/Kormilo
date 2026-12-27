@@ -14,7 +14,7 @@ export const userProfile = sqliteTable("user_profile", {
 	// Set by "Položio sam"; the progress page then stops showing the streak.
 	passedAt: integer("passed_at", { mode: "timestamp_ms" }),
 
-	// Null until answered; a driving licence exempts a B candidate from the first-aid part of the exam.
+	// Null until answered. This preference controls first aid in category B.
 	hasDrivingLicence: integer("has_driving_licence", { mode: "boolean" }),
 
 	// A course exam office id; the app only shows candidate reports for it.

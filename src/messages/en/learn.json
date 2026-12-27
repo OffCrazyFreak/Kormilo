@@ -18,7 +18,7 @@
 		"title": "Quick review",
 		"description": "The most important points from each lesson, for revising before the exam."
 	},
-	"exemptNote": "You have a driving licence, so you do not take first aid in the exam. You can skip this lesson, and it stays open if you want to read it.",
+	"exemptNote": "Your settings exclude first aid. You can still read this lesson.",
 	"recurring": {
 		"short": "Often asked",
 		"long": "Often asked in the exam",

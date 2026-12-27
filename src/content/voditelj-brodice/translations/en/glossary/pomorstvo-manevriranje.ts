@@ -392,7 +392,7 @@ const terms: IGlossaryTerm[] = [
 		area: "pomorstvo-manevriranje",
 		term: "anchor chain",
 		definition:
-			"The chain that connects the anchor to the boat. In fair weather pay out 3 to 4 times the depth, and more when it blows.",
+			"The chain that connects the anchor to the boat. In calm weather start with 3 to 4 times the sum of water depth and bow roller height above the water. Allow more in wind.",
 		lesson: "sidrenje",
 	},
 	{

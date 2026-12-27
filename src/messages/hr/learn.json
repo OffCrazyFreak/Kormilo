@@ -18,7 +18,7 @@
 		"title": "Brzi pregled",
 		"description": "Najvažnije iz svake lekcije, za ponavljanje prije ispita."
 	},
-	"exemptNote": "Imaš vozačku dozvolu, pa prvu pomoć ne polažeš na ispitu. Ovu lekciju možeš preskočiti, a ostaje otvorena ako je želiš pročitati.",
+	"exemptNote": "Prva pomoć je isključena u postavkama. Lekciju i dalje možeš pročitati.",
 	"recurring": {
 		"short": "Redovito",
 		"long": "Redovito na ispitu",

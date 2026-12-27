@@ -727,7 +727,7 @@ const questions: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "A driving licence or another document showing passed first aid",
+				text: "Written proof of passing a first aid exam",
 				correct: true,
 			},
 			{ id: "b", text: "An identity card", correct: false },
@@ -743,7 +743,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Anyone who has written proof of passed first aid from another body does not take it again. In practice, a copy of the driving licence is attached.",
+			"If you show the board written proof that you passed a first aid exam with another authority, you do not have to take it again. Ask the office if it accepts a copy of your driving licence.",
 		ruleRef:
 			"Ordinance on Boats and Yachts (Pravilnik o brodicama i jahtama, NN 27/05 and amendments), Art. 63",
 		difficulty: 1,

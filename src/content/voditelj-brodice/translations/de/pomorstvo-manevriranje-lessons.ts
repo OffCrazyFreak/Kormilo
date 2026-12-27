@@ -497,7 +497,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Wie viel Kette oder Tau?** Bei schönem Wetter gib **3- bis 4-mal** so viel aus wie die Wassertiefe. Wenn es weht, wenn du Wind erwartest oder über Nacht bleibst, gib noch mehr aus.\n\nBeispiel: Bei 5 m Wassertiefe sind das 15 bis 20 m Kette.\n\nDenk auch an den **Schwojkreis**: Das Boot dreht sich um den Anker in einem Kreis, dessen Radius der Abstand vom Anker bis zum Heck (krma) ist. In diesem Kreis dürfen keine anderen Fahrzeuge und keine Untiefen liegen.",
+					"**Wie viel Kette oder Tau?** Miss senkrecht vom Grund bis zu der Stelle am Bug, an der die Kette oder das Tau austritt. Addiere dazu die Wassertiefe und die Höhe dieser Stelle über dem Wasser. Bei ruhigen Bedingungen kannst du mit dem **3- bis 4-Fachen dieser Summe** rechnen. Passe die Länge an Wind, Wellen, Strömung, Wasserstand, Grund und Ausrüstung an. Plane bei Wind, erwartetem Wind oder über Nacht mehr ein.\n\nBeispiel: Bei 5 m Wassertiefe und 1 m Bughöhe rechnest du mit dem 3- bis 4-Fachen von 6 m. Das ergibt 18 bis 24 m Kette.\n\nDenk auch an den **Schwojkreis**: Das Boot dreht sich um den Anker in einem Kreis, dessen Radius der Abstand vom Anker bis zum Heck (krma) ist. In diesem Kreis dürfen keine anderen Fahrzeuge und keine Untiefen liegen.",
 			},
 			{
 				type: "visual",
@@ -566,7 +566,7 @@ const lessons: ILesson[] = [
 				title: "Merke",
 				items: [
 					"Bester Grund: Schlick und Sand. Schlechtester: Stein.",
-					"Kette: 3- bis 4-mal die Tiefe, bei Wind mehr.",
+					"Kette: bei ruhigen Bedingungen das 3- bis 4-Fache der Summe aus Wassertiefe und Bughöhe über Wasser, bei Wind mehr.",
 					"Ankergewicht nach dem Pravilnik: bei 7 m Hauptanker 9 kg, Hilfsanker 4 kg.",
 					"Anfahrt gegen Wind oder Strömung, der Anker wird hinuntergelassen, danach rückwärts.",
 					"Nie über Kabeln und Rohrleitungen.",
@@ -577,7 +577,7 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Grund: Schlick und Sand am besten, Stein am schlechtesten.",
-			"Kette 3- bis 4-mal die Tiefe, mehr bei Wind.",
+			"Kette: bei ruhigen Bedingungen das 3- bis 4-Fache der Summe aus Wassertiefe und Bughöhe über Wasser, bei Wind mehr.",
 			"Ankergewicht: Tabelle im Pravilnik NN 13/20 (7 m: 9 kg), traditioneller Anker +25 %.",
 			"Schwojkreis: Radius vom Anker bis zum Heck.",
 			"Anfahrt mit dem Bug in den Wind oder die Strömung, Anker hinunterlassen.",

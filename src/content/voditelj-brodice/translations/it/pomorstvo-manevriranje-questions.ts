@@ -481,7 +481,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Ti ancori su 6 m di fondale con bel tempo. Quanta catena dai più o meno?",
+			"Ti ancori in condizioni calme con 5 m di profondità. La catena esce dalla prua 1 m sopra l'acqua. Quanta catena dai all'incirca?",
 		options: [
 			{ id: "a", text: "6 m", correct: false },
 			{ id: "b", text: "Da 18 a 24 m", correct: true },
@@ -489,7 +489,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Esattamente 10 m", correct: false },
 		],
 		explanation:
-			"Con bel tempo dai da 3 a 4 volte la profondità in catena, qui da 18 a 24 m. Quando soffia vento, ne dai ancora di più.",
+			"Somma 5 m di profondità e 1 m di altezza della prua. In condizioni calme, da 3 a 4 volte 6 m corrisponde a una lunghezza da 18 a 24 m. Con il vento prevedi una lunghezza maggiore.",
 		difficulty: 2,
 		source: "original",
 	},
@@ -573,7 +573,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "Falso", correct: false },
 		],
 		explanation:
-			"Una catena più lunga tira l'ancora in modo più orizzontale sul fondo, così tiene meglio. La regola da 3 a 4 volte la profondità vale per il bel tempo.",
+			"Una catena più lunga tira l'ancora in modo più orizzontale sul fondo, così tiene meglio. In condizioni calme puoi partire da 3 a 4 volte la distanza dal fondale alla prua.",
 		difficulty: 2,
 		source: "original",
 	},

@@ -14,8 +14,8 @@
 	},
 	"strip": {
 		"lower": "Channels 1 to 26",
-		"gap": "No channels 27 to 59",
+		"gap": "The strip skips numbers 27 to 59.",
 		"upper": "Channels 60 to 88"
 	},
-	"footnote": "Channels 27 and 28 were withdrawn in 2019. Simplex channels 1027 and 1028 for voice took their place."
+	"footnote": "Former duplex channels 27 and 28 were split into 1027 and 1028 for simplex voice and ASM 1 and ASM 2 for digital messages. Plovput still lists Ch 28 for MSI broadcasts from Split Radio and Dubrovnik Radio."
 }

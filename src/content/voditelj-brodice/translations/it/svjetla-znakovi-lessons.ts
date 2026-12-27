@@ -100,7 +100,13 @@ const lessons: ILesson[] = [
 				],
 				rows: [
 					["50 m e oltre", "6", "3", "3", "3"],
-					["da 12 a 50 m", "5 (3 se è più corta di 20 m)", "2", "2", "2"],
+					[
+						"da 12 m a meno di 50 m",
+						"5 (3 se è più corta di 20 m)",
+						"2",
+						"2",
+						"2",
+					],
 					["più corta di 12 m", "2", "1", "2", "2"],
 				],
 			},
@@ -140,7 +146,7 @@ const lessons: ILesson[] = [
 				columns: ["Unità", "Fanali"],
 				rows: [
 					[
-						"Più corta di 7 m e non più veloce di 7 kn",
+						"Più corta di 7 m, con velocità massima di 7 kn o meno",
 						"fanale bianco visibile per tutto l'orizzonte (kružno svjetlo); fanali laterali (bočna svjetla) se possibile",
 					],
 					[
@@ -148,7 +154,7 @@ const lessons: ILesson[] = [
 						"fanali laterali e fanale bianco visibile per tutto l'orizzonte (oppure fanale di testa d'albero (jarbolno svjetlo), fanali laterali e fanale di poppa (krmeno svjetlo))",
 					],
 					[
-						"Da 12 a 50 m",
+						"Da 12 m a meno di 50 m",
 						"fanale di testa d'albero, fanali laterali e fanale di poppa",
 					],
 					[
@@ -176,15 +182,15 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "A",
 				markdown:
-					"Con la categoria A guidi una barca (brodica) fino a 7 m e 15 kW. Se la tua barca può andare a più di 7 kn, e con un motore così di solito può, il solo fanale bianco visibile per tutto l'orizzonte non basta. Servono anche i fanali laterali.",
+					"Con la categoria A guidi una barca (brodica) fino a 7 m e 15 kW. Se la barca a motore è lunga esattamente 7 m o la sua velocità massima supera i 7 nodi, oltre al fanale bianco a 360° servono i fanali laterali.",
 			},
 			{
 				type: "remember",
 				level: "common",
 				items: [
 					"Un fanale bianco di testa d'albero significa motore.",
-					"Fino a 12 m puoi sostituire il fanale di testa d'albero e quello di poppa con un unico fanale bianco visibile per tutto l'orizzonte.",
-					"Oltre 50 m due fanali di testa d'albero: se sono sulla stessa verticale, la nave viene proprio verso di te.",
+					"Un’unità a motore più corta di 12 m può mostrare i fanali laterali e un fanale bianco a giro d’orizzonte al posto dei fanali di testa d’albero e di poppa.",
+					"Da 50 m due fanali di testa d'albero: se sono sulla stessa verticale, la nave viene proprio verso di te.",
 				],
 			},
 			{
@@ -205,10 +211,10 @@ const lessons: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"Sotto i 7 m e fino a 7 kn: fanale bianco visibile per tutto l'orizzonte e, se possibile, fanali laterali.",
-			"Sotto i 12 m: fanali laterali e fanale bianco visibile per tutto l'orizzonte.",
-			"Da 12 a 50 m: testa d'albero, laterali, poppa.",
-			"Oltre 50 m: due fanali di testa d'albero, quello di poppa più alto.",
+			"Sotto i 7 m, con velocità massima di 7 kn o meno: fanale bianco a giro d’orizzonte e, se possibile, fanali laterali.",
+			"Sotto i 12 m puoi usare i fanali laterali e un fanale bianco a giro d’orizzonte.",
+			"Da 12 m a meno di 50 m: testa d'albero, laterali, poppa. È ammesso un secondo fanale di testa d’albero.",
+			"Da 50 m: due fanali di testa d'albero, quello di poppa più alto.",
 		],
 		source: "original",
 	},
@@ -308,7 +314,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Le unità che stanno lavorando o sono in difficoltà portano **fanali visibili per tutto l'orizzonte (kružna svjetla), uno sopra l'altro**. Li leggi dall'alto verso il basso.\n\nSe un'unità del genere ha abbrivo (si muove nell'acqua), accende in più i fanali normali: fanali laterali (bočna svjetla) e fanale di poppa (krmeno svjetlo), alcune anche il fanale di testa d'albero (jarbolno svjetlo).",
+					"Le unità che stanno lavorando o sono in difficoltà portano **fanali visibili per tutto l'orizzonte (kružna svjetla), uno sopra l'altro**. Li leggi dall'alto verso il basso.\n\nSe un'unità del genere ha abbrivo (si muove nell'acqua), accende in più i fanali normali: fanali laterali (bočna svjetla) e fanale di poppa (krmeno svjetlo), alcune anche il fanale di testa d'albero (jarbolno svjetlo).\n\nUn’unità incagliata più corta di 12 m è esente dall’obbligo di mostrare i due fanali rossi aggiuntivi a giro d’orizzonte e i tre palloni (NN 52/2025, art. 33.).",
 			},
 			{
 				type: "table",
@@ -319,11 +325,11 @@ const lessons: ILesson[] = [
 				rows: [
 					[
 						"All'ancora (usidreno)",
-						"bianco a prua; da 50 m un altro bianco a poppa, più in basso",
+						"un fanale bianco a giro d’orizzonte dove è più visibile; da 50 m due, quello di prua più alto",
 					],
 					["Che non può governare (nesposobno za manevar)", "rosso, rosso"],
 					[
-						"Incagliata (nasukano)",
+						"Incagliata, da 12 m",
 						"fanali di ancoraggio (svjetla sidrenja) e rosso, rosso",
 					],
 					[
@@ -397,7 +403,7 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Ancora: bianco visibile per tutto l'orizzonte, da 50 m due.",
-			"Due rossi: unità che non può governare; con i fanali di ancoraggio: incagliata.",
+			"Due rossi: unità che non può governare. Su un’unità di almeno 12 m, due fanali rossi a giro d’orizzonte oltre ai fanali di ancoraggio indicano che è incagliata.",
 			"Rosso, bianco, rosso: manovrabilità limitata. Tre rossi: condizionata dalla sua immersione.",
 			"Verde-bianco peschereccio a strascico, rosso-bianco peschereccio, bianco-rosso unità pilota.",
 			"Rimorchiatore: due fanali di testa d'albero (tre oltre 200 m) e giallo sopra il fanale di poppa.",
@@ -417,7 +423,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Di giorno i fanali si vedono poco, perciò le unità espongono **forme nere**: pallone (kugla), cono (stožac), cilindro (valjak) e segnale biconico (dvostruki stožac). Si issano dove si vedono meglio, di solito sull'albero.\n\nLa maggior parte dei segnali segue i fanali notturni. Dove di notte c'è un fanale rosso, di giorno spesso c'è un pallone.",
+					"Di giorno i fanali si vedono poco, perciò le unità espongono **forme nere**: pallone (kugla), cono (stožac), cilindro (valjak) e segnale biconico (dvostruki stožac). Si issano dove si vedono meglio, di solito sull'albero.\n\nLa maggior parte dei segnali segue i fanali notturni. Dove di notte c'è un fanale rosso, di giorno spesso c'è un pallone.\n\nUn’unità incagliata più corta di 12 m è esente dall’obbligo di mostrare i due fanali rossi aggiuntivi a giro d’orizzonte e i tre palloni (NN 52/2025, art. 33.).",
 			},
 			{
 				type: "visual",
@@ -435,7 +441,7 @@ const lessons: ILesson[] = [
 				rows: [
 					["All'ancora (usidreno)", "un pallone nella parte di prua"],
 					["Che non può governare", "due palloni, uno sopra l'altro"],
-					["Incagliata (nasukano)", "tre palloni, uno sopra l'altro"],
+					["Incagliata, da 12 m", "tre palloni, uno sopra l'altro"],
 					[
 						"Con manovrabilità limitata",
 						"pallone, segnale biconico (due coni uniti per le basi), pallone",

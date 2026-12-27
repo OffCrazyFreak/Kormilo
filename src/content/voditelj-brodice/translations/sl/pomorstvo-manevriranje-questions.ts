@@ -723,7 +723,7 @@ const translation: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"V lepem vremenu sidraš na globini 6 m. Koliko verige približno spustiš?",
+			"Sidraš v mirnih razmerah na globini 5 m. Veriga teče s premca 1 m nad vodo. Koliko verige približno spustiš?",
 		options: [
 			{
 				id: "a",
@@ -747,7 +747,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"V lepem vremenu spustiš 3- do 4-krat toliko verige, kot znaša globina, v tem primeru od 18 do 24 m. Ko piha, spustiš še več verige.",
+			"Seštej 5 m globine in 1 m višine premca. V mirnih razmerah je 3- do 4-kratnik 6 m od 18 do 24 m. V vetru računaj na večjo dolžino.",
 		difficulty: 2,
 		source: "original",
 	},
@@ -858,7 +858,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Daljša veriga bolj vodoravno vleče sidro po dnu, zato sidro bolje drži. Pravilo 3- do 4-kratne globine velja za lepo vreme.",
+			"Daljša veriga bolj vodoravno vleče sidro po dnu, zato sidro bolje drži. V mirnih razmerah je izhodišče 3- do 4-kratnik razdalje od dna do premca.",
 		difficulty: 2,
 		source: "original",
 	},

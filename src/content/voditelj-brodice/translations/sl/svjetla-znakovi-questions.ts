@@ -295,7 +295,7 @@ const translation: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Katere luči mora imeti motorni čoln, krajši od 7 m, katerega največja hitrost je 7 vozlov ali manj?",
+			"Katero poenostavljeno kombinacijo luči sme imeti motorni čoln, krajši od 7 m, z največjo hitrostjo do 7 vozlov?",
 		options: [
 			{
 				id: "a",
@@ -320,7 +320,7 @@ const translation: IQuestion[] = [
 		],
 		explanation:
 			"Motorni čoln, krajši od 7 m, z največjo hitrostjo do 7 vozlov lahko kaže belo krožno luč. Če je mogoče, mora kazati tudi bočni luči.",
-		ruleRef: "COLREG, pravilo 23",
+		ruleRef: "NN 52/2025, čl. 26",
 		difficulty: 1,
 		source: "original",
 	},
@@ -356,7 +356,7 @@ const translation: IQuestion[] = [
 		],
 		explanation:
 			"Motorno plovilo, krajše od 12 m, lahko zamenja jamborno in krmno luč z eno belo krožno. Bočne luči morajo še vedno goreti.",
-		ruleRef: "COLREG, pravilo 23",
+		ruleRef: "NN 52/2025, čl. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -367,7 +367,7 @@ const translation: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Katere luči mora med plovbo obvezno kazati 30 m dolga motorna ladja?",
+			"Katere luči mora najmanj imeti 30 m dolgo motorno plovilo med plovbo?",
 		options: [
 			{
 				id: "a",
@@ -391,8 +391,8 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Motorna ladja, krajša od 50 m, potrebuje eno jamborno luč, dve bočni in krmno. Lahko ima tudi drugo jamborno luč, vendar ta ni obvezna.",
-		ruleRef: "COLREG, pravilo 23",
+			"30 m dolgo motorno plovilo mora imeti jamborno luč, obe bočni luči in krmno luč. Dovoljena je še druga jamborna luč.",
+		ruleRef: "NN 52/2025, čl. 26",
 		difficulty: 1,
 		source: "original",
 	},
@@ -428,7 +428,7 @@ const translation: IQuestion[] = [
 		],
 		explanation:
 			"Zadnja jamborna luč je višje od sprednje. Ko sta naravnost druga nad drugo, ti ladja pluje naravnost naproti. Ko se razmakneta, vidiš, v katero smer zavija.",
-		ruleRef: "COLREG, pravilo 23",
+		ruleRef: "NN 52/2025, čl. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -497,7 +497,7 @@ const translation: IQuestion[] = [
 		],
 		explanation:
 			"Motorni čoln, krajši od 7 m, z največjo hitrostjo do 7 vozlov lahko kaže belo krožno luč. Če je mogoče, mora kazati tudi bočni luči. Čoln, ki zmore 20 vozlov, mora kazati tudi bočni luči.",
-		ruleRef: "COLREG, pravilo 23",
+		ruleRef: "NN 52/2025, čl. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -1077,8 +1077,8 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Nasedla ladja ne pluje in se ne more umakniti. Zato kaže luč zasidrane ladje in dve rdeči krožni luči kot plovilo, ki ne more manevrirati.",
-		ruleRef: "COLREG, pravilo 30",
+			"Nasedla ladja ne pluje in se ne more umakniti. Zato kaže luč zasidrane ladje in dve rdeči krožni luči kot plovilo, ki ne more manevrirati. Nasedlemu plovilu, krajšemu od 12 m, ni treba imeti dveh dodatnih rdečih krožnih luči ali treh krogel.",
+		ruleRef: "NN 52/2025, čl. 33",
 		difficulty: 2,
 		source: "original",
 	},
@@ -1196,8 +1196,8 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Ena krogla pomeni sidro, dve krogli nesposobnost manevriranja, tri krogle v navpičnici pa nasedlo plovilo.",
-		ruleRef: "COLREG, pravilo 30",
+			"Ena krogla pomeni sidro, dve krogli nesposobnost manevriranja, tri krogle v navpičnici pa nasedlo plovilo. Nasedlemu plovilu, krajšemu od 12 m, ni treba imeti dveh dodatnih rdečih krožnih luči ali treh krogel.",
+		ruleRef: "NN 52/2025, čl. 33",
 		difficulty: 1,
 		source: "original",
 	},

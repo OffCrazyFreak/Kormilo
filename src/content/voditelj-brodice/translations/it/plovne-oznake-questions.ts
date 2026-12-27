@@ -919,7 +919,7 @@ const questions: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "Cambio rotta per tornare nel settore bianco, perché il rosso di solito copre un pericolo",
+				text: "Prima di cambiare rotta, controlla sulla carta nautica la tua posizione, i pericoli e i limiti dei settori.",
 				correct: true,
 			},
 			{
@@ -935,7 +935,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Navigo dritto verso il faro", correct: false },
 		],
 		explanation:
-			"Il rosso e gli altri settori colorati coprono di solito secche e scogli. Naviga nel settore bianco e, se entri in un altro, cambia rotta ed esci da lì.",
+			"Un settore colorato può indicare un pericolo, mentre uno bianco può guidarti lungo un canale. Prima di cambiare rotta, controlla sulla carta nautica la tua posizione, i pericoli e i limiti dei settori.",
 		difficulty: 2,
 		source: "original",
 	},

@@ -408,7 +408,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Settori:** molte luci non hanno lo stesso colore in tutte le direzioni. I settori colorati, di solito rossi, coprono secche e scogli. Un settore in cui la luce non si vede è detto settore oscurato (zatamnjenje) ed è indicato con «Pot».\n\nNaviga nel **settore bianco**. Se la luce cambia colore, cambia rotta e torna nel bianco.",
+					"**Settori:** molte luci non hanno lo stesso colore in tutte le direzioni. I settori colorati, di solito rossi, coprono secche e scogli. Un settore in cui la luce non si vede è detto settore oscurato (zatamnjenje) ed è indicato con «Pot».\n\nUn settore colorato può indicare un pericolo, mentre uno bianco può guidarti lungo un canale. Prima di cambiare rotta, controlla sulla carta nautica la tua posizione, i pericoli e i limiti dei settori.",
 			},
 			{
 				type: "remember",
@@ -417,7 +417,7 @@ const lessons: ILesson[] = [
 					"Ordine dell'indicazione: colore, caratteristica, periodo, altezza, portata.",
 					"Iso: luce e buio uguali. Oc: più luce. Fl: più buio.",
 					"Se ci sono più portate, seguono nell'ordine i colori all'inizio dell'indicazione.",
-					"Settore rosso: esci e rientra nel bianco.",
+					"Se cambia il colore, controlla la posizione, i pericoli e i limiti dei settori prima di cambiare rotta.",
 				],
 			},
 			{ type: "check", level: "B", questionId: "plovne-oznake-035" },
@@ -427,7 +427,7 @@ const lessons: ILesson[] = [
 			"B bianco, C rosso, Z verde, Ž giallo.",
 			"Fl/Bl lampo, Oc/Pk intermittente, Iso/Izo isofase, LFl/DBl lampo lungo (da 2 s in su), Q/K scintillante, VQ/VK scintillante rapida.",
 			"Indicazione: colore, caratteristica, periodo (s), altezza (m), portata (M).",
-			"Naviga nel settore bianco, «Pot» è un settore in cui non c'è luce.",
+			"Controlla sulla carta i limiti dei settori. «Pot» indica un settore in cui la luce è oscurata.",
 		],
 		source: "original",
 	},

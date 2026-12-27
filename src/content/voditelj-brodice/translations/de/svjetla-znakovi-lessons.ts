@@ -99,7 +99,7 @@ const lessons: ILesson[] = [
 				],
 				rows: [
 					["50 m und mehr", "6", "3", "3", "3"],
-					["12 bis 50 m", "5 (3, wenn kürzer als 20 m)", "2", "2", "2"],
+					["12 m bis unter 50 m", "5 (3, wenn kürzer als 20 m)", "2", "2", "2"],
 					["kürzer als 12 m", "2", "1", "2", "2"],
 				],
 			},
@@ -139,14 +139,14 @@ const lessons: ILesson[] = [
 				columns: ["Fahrzeug", "Lichter"],
 				rows: [
 					[
-						"Kürzer als 7 m und nicht schneller als 7 kn",
+						"Kürzer als 7 m, Höchstgeschwindigkeit bis 7 kn",
 						"weißes Rundumlicht (kružno svjetlo); Seitenlichter (bočna svjetla), wenn möglich",
 					],
 					[
 						"Kürzer als 12 m",
 						"Seitenlichter und weißes Rundumlicht (oder Topplicht (jarbolno svjetlo), Seitenlichter und Hecklicht (krmeno svjetlo))",
 					],
-					["12 bis 50 m", "Topplicht, Seitenlichter und Hecklicht"],
+					["12 m bis unter 50 m", "Topplicht, Seitenlichter und Hecklicht"],
 					[
 						"50 m und mehr",
 						"zwei Topplichter (das hintere höher), Seitenlichter und Hecklicht",
@@ -172,15 +172,15 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "A",
 				markdown:
-					"Mit der Kategorie A fährst du ein Boot (brodica) bis 7 m und 15 kW. Wenn dein Boot schneller als 7 kn fahren kann, und mit so einem Motor kann es das meistens, reicht ein weißes Rundumlicht allein nicht aus. Du brauchst auch die Seitenlichter.",
+					"Mit der Kategorie A fährst du ein Boot (brodica) bis 7 m und 15 kW. Ist dein Motorboot genau 7 m lang oder beträgt seine Höchstgeschwindigkeit mehr als 7 kn, brauchst du zusätzlich zum weißen Rundumlicht auch Seitenlichter.",
 			},
 			{
 				type: "remember",
 				level: "common",
 				items: [
 					"Ein weißes Topplicht bedeutet Maschine.",
-					"Bis 12 m darfst du Topplicht und Hecklicht durch ein einziges weißes Rundumlicht ersetzen.",
-					"Über 50 m zwei Topplichter: Stehen sie genau übereinander, fährt das Schiff direkt auf dich zu.",
+					"Ein Maschinenfahrzeug unter 12 m darf neben den Seitenlichtern statt Topplicht und Hecklicht ein weißes Rundumlicht führen.",
+					"Ab 50 m zwei Topplichter: Stehen sie genau übereinander, fährt das Schiff direkt auf dich zu.",
 				],
 			},
 			{
@@ -201,10 +201,10 @@ const lessons: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"Unter 7 m und bis 7 kn: weißes Rundumlicht und Seitenlichter, wenn möglich.",
-			"Unter 12 m: Seitenlichter und weißes Rundumlicht.",
-			"12 bis 50 m: Topplicht, Seitenlichter, Hecklicht.",
-			"Über 50 m: zwei Topplichter, das hintere höher.",
+			"Unter 7 m, Höchstgeschwindigkeit bis 7 kn: weißes Rundumlicht und Seitenlichter, wenn möglich.",
+			"Unter 12 m sind Seitenlichter und ein weißes Rundumlicht zulässig.",
+			"12 m bis unter 50 m: Topplicht, Seitenlichter, Hecklicht. Ein zweites Topplicht ist zulässig.",
+			"Ab 50 m: zwei Topplichter, das hintere höher.",
 		],
 		source: "original",
 	},
@@ -302,7 +302,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Fahrzeuge, die etwas arbeiten oder in Not sind, führen **Rundumlichter (kružna svjetla) übereinander**. Du liest sie von oben nach unten.\n\nWenn so ein Fahrzeug Fahrt durchs Wasser macht, zeigt es zusätzlich die normalen Lichter: Seitenlichter (bočna svjetla) und Hecklicht (krmeno svjetlo), manche auch das Topplicht (jarbolno svjetlo).",
+					"Fahrzeuge, die etwas arbeiten oder in Not sind, führen **Rundumlichter (kružna svjetla) übereinander**. Du liest sie von oben nach unten.\n\nWenn so ein Fahrzeug Fahrt durchs Wasser macht, zeigt es zusätzlich die normalen Lichter: Seitenlichter (bočna svjetla) und Hecklicht (krmeno svjetlo), manche auch das Topplicht (jarbolno svjetlo).\n\nEin Fahrzeug auf Grund, das kürzer als 12 m ist, muss weder die beiden zusätzlichen roten Rundumlichter noch die drei Bälle zeigen (NN 52/2025, Art. 33.).",
 			},
 			{
 				type: "table",
@@ -312,11 +312,11 @@ const lessons: ILesson[] = [
 				rows: [
 					[
 						"Vor Anker (usidreno)",
-						"weiß vorn; ab 50 m ein weiteres weißes achtern, tiefer",
+						"ein weißes Rundumlicht, wo es am besten zu sehen ist; ab 50 m zwei, das vordere höher",
 					],
 					["Manövrierunfähig (nesposobno za manevar)", "rot, rot"],
 					[
-						"Auf Grund (nasukano)",
+						"Auf Grund, ab 12 m",
 						"Ankerlichter (svjetla sidrenja) und rot, rot",
 					],
 					[
@@ -388,7 +388,7 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Anker: weißes Rundumlicht, ab 50 m zwei.",
-			"Zwei rote: manövrierunfähig; zusammen mit den Ankerlichtern: auf Grund.",
+			"Zwei rote: manövrierunfähig. Bei Fahrzeugen ab 12 m zeigen zwei rote Rundumlichter zusätzlich zu den Ankerlichtern an, dass das Fahrzeug auf Grund sitzt.",
 			"Rot, weiß, rot: manövrierbehindert. Drei rote: tiefgangbehindert.",
 			"Grün-weiß Trawler, rot-weiß fischendes Fahrzeug, weiß-rot Lotsenfahrzeug.",
 			"Schlepper: zwei Topplichter (drei über 200 m) und gelb über dem Hecklicht.",
@@ -408,7 +408,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Tagsüber sind Lichter schlecht zu sehen, darum zeigen Fahrzeuge **schwarze Körper**: Ball (kugla), Kegel (stožac), Zylinder (valjak) und Rhombus (dvostruki stožac). Sie werden dort gesetzt, wo man sie am besten sieht, meistens im Mast.\n\nDie meisten Signale folgen den Nachtlichtern. Wo nachts ein rotes Licht brennt, hängt tagsüber oft ein Ball.",
+					"Tagsüber sind Lichter schlecht zu sehen, darum zeigen Fahrzeuge **schwarze Körper**: Ball (kugla), Kegel (stožac), Zylinder (valjak) und Rhombus (dvostruki stožac). Sie werden dort gesetzt, wo man sie am besten sieht, meistens im Mast.\n\nDie meisten Signale folgen den Nachtlichtern. Wo nachts ein rotes Licht brennt, hängt tagsüber oft ein Ball.\n\nEin Fahrzeug auf Grund, das kürzer als 12 m ist, muss weder die beiden zusätzlichen roten Rundumlichter noch die drei Bälle zeigen (NN 52/2025, Art. 33.).",
 			},
 			{
 				type: "visual",
@@ -426,7 +426,7 @@ const lessons: ILesson[] = [
 				rows: [
 					["Vor Anker (usidreno)", "ein Ball im vorderen Teil des Fahrzeugs"],
 					["Manövrierunfähig", "zwei Bälle übereinander"],
-					["Auf Grund (nasukano)", "drei Bälle übereinander"],
+					["Auf Grund, ab 12 m", "drei Bälle übereinander"],
 					[
 						"Manövrierbehindert",
 						"Ball, Rhombus (zwei Kegel, Basis an Basis), Ball",

@@ -295,7 +295,7 @@ const translation: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Milyen fények kellenek egy 7 m-nél rövidebb, legfeljebb 7 csomós végsebességű motoros kishajóra?",
+			"Milyen egyszerűsített fényjelzést használhat egy 7 m-nél rövidebb, legfeljebb 7 csomós végsebességű motoros kishajó?",
 		options: [
 			{
 				id: "a",
@@ -320,7 +320,7 @@ const translation: IQuestion[] = [
 		],
 		explanation:
 			"A 7 m-nél rövidebb, legfeljebb 7 csomós végsebességű motoros kishajó mutathat körben látható fehér fényt. Ha lehetséges, oldalfényeket is kell mutatnia.",
-		ruleRef: "COLREG, 23. szabály",
+		ruleRef: "NN 52/2025, 26. cikk",
 		difficulty: 1,
 		source: "original",
 	},
@@ -356,7 +356,7 @@ const translation: IQuestion[] = [
 		],
 		explanation:
 			"A 12 m-nél rövidebb gépi meghajtású vízi jármű árbócfényét és farfényét egy körben látható fehér fény helyettesítheti. Az oldalfényeknek továbbra is világítaniuk kell.",
-		ruleRef: "COLREG, 23. szabály",
+		ruleRef: "NN 52/2025, 26. cikk",
 		difficulty: 2,
 		source: "original",
 	},
@@ -367,7 +367,7 @@ const translation: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Milyen fényeket kell legalább mutatnia menetben egy 30 m hosszú motoros hajónak?",
+			"Legalább milyen fényeket kell mutatnia egy 30 m hosszú géphajónak menetben?",
 		options: [
 			{
 				id: "a",
@@ -391,8 +391,8 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Az 50 m-nél rövidebb motoros hajón egy árbócfény, két oldalfény és egy farfény kell. Második árbócfénye is lehet.",
-		ruleRef: "COLREG, 23. szabály",
+			"Egy 30 m hosszú géphajónak egy árbócfényt, mindkét oldalfényt és egy farfényt kell mutatnia. Második árbócfény is használható.",
+		ruleRef: "NN 52/2025, 26. cikk",
 		difficulty: 1,
 		source: "original",
 	},
@@ -428,7 +428,7 @@ const translation: IQuestion[] = [
 		],
 		explanation:
 			"A hátsó árbócfény magasabban van az elsőnél. Ha a két fényt pontosan egymás fölött látod, a hajó egyenesen feléd tart. Ha szétválnak, látod, merre fordul.",
-		ruleRef: "COLREG, 23. szabály",
+		ruleRef: "NN 52/2025, 26. cikk",
 		difficulty: 2,
 		source: "original",
 	},
@@ -497,7 +497,7 @@ const translation: IQuestion[] = [
 		],
 		explanation:
 			"A 7 m-nél rövidebb, legfeljebb 7 csomós végsebességű motoros kishajó mutathat körben látható fehér fényt. Ha lehetséges, oldalfényeket is kell mutatnia. A 20 csomóra képes kishajónak oldalfényeket is kell mutatnia.",
-		ruleRef: "COLREG, 23. szabály",
+		ruleRef: "NN 52/2025, 26. cikk",
 		difficulty: 2,
 		source: "original",
 	},
@@ -1079,8 +1079,8 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"A zátonyra futott hajó nem halad és nem tud kitérni. Megmutatja a horgonyzó hajó fényét és mellette a két körben látható piros fényt, mint a manőverezésre képtelen jármű.",
-		ruleRef: "COLREG, 30. szabály",
+			"A zátonyra futott hajó nem halad és nem tud kitérni. Megmutatja a horgonyzó hajó fényét és mellette a két körben látható piros fényt, mint a manőverezésre képtelen jármű. A 12 m-nél rövidebb, zátonyra futott hajónak nem kell mutatnia a két kiegészítő piros körfényt vagy a három gömböt.",
+		ruleRef: "NN 52/2025, 33. cikk",
 		difficulty: 2,
 		source: "original",
 	},
@@ -1198,8 +1198,8 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Egy gömb horgonyzást, két gömb manőverezésre képtelen járművet, három egymás fölötti gömb zátonyra futást jelent.",
-		ruleRef: "COLREG, 30. szabály",
+			"Egy gömb horgonyzást, két gömb manőverezésre képtelen járművet, három egymás fölötti gömb zátonyra futást jelent. A 12 m-nél rövidebb, zátonyra futott hajónak nem kell mutatnia a két kiegészítő piros körfényt vagy a három gömböt.",
+		ruleRef: "NN 52/2025, 33. cikk",
 		difficulty: 1,
 		source: "original",
 	},

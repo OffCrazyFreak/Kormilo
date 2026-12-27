@@ -485,7 +485,7 @@ const lessons: ILesson<"pomorstvo-manevriranje">[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Koliko lanca ili konopa?** Po lijepom vremenu daj **3 do 4 puta** više od dubine. Kad puše, kad očekuješ vjetar ili ostaješ preko noći, daj još više.\n\nPrimjer: dubina 5 m znači 15 do 20 m lanca.\n\nMisli i na **krug zaokreta**: brodica se oko sidra okreće u krugu čiji je polumjer od sidra do krme. U tom krugu ne smije biti drugih plovila ni plićina.",
+					"**Koliko lanca ili konopa?** Izmjeri okomitu udaljenost od dna do mjesta na pramcu s kojeg izlazi lanac ili konop. Zbroji dubinu mora i visinu tog mjesta iznad vode. U mirnim uvjetima **3 do 4 puta taj zbroj** može biti polazište. Prilagodi duljinu vjetru, valovima, struji, promjeni razine mora, vrsti dna i opremi. Kad puše, kad očekuješ vjetar ili ostaješ preko noći, računaj na veću duljinu.\n\nPrimjer: pri dubini od 5 m i visini pramca od 1 m računaš 3 do 4 puta 6 m, što daje 18 do 24 m lanca.\n\nMisli i na **krug zaokreta**: brodica se oko sidra okreće u krugu čiji je polumjer od sidra do krme. U tom krugu ne smije biti drugih plovila ni plićina.",
 			},
 			{
 				type: "visual",
@@ -554,7 +554,7 @@ const lessons: ILesson<"pomorstvo-manevriranje">[] = [
 				title: "Zapamti",
 				items: [
 					"Najbolje dno: mulj i pijesak. Najgore: kamen.",
-					"Lanac: 3 do 4 puta dubina, više po vjetru.",
+					"Lanac: u mirnim uvjetima 3 do 4 puta zbroj dubine i visine pramca iznad vode, više po vjetru.",
 					"Masa sidra po Pravilniku: za 7 m glavno 9 kg, pomoćno 4 kg.",
 					"Prilaz uz vjetar ili struju, sidro se spušta, zatim krmom.",
 					"Nikad iznad kabela i cjevovoda.",
@@ -565,7 +565,7 @@ const lessons: ILesson<"pomorstvo-manevriranje">[] = [
 		],
 		cheatSheet: [
 			"Dno: mulj i pijesak najbolji, kamen najgori.",
-			"Lanac 3 do 4 puta dubina, više kad puše.",
+			"Lanac: u mirnim uvjetima 3 do 4 puta zbroj dubine i visine pramca iznad vode, više po vjetru.",
 			"Masa sidra: tablica u Pravilniku NN 13/20 (7 m: 9 kg), tradicionalno sidro +25%.",
 			"Krug zaokreta: polumjer od sidra do krme.",
 			"Prilaz pramcem u vjetar ili struju, sidro spustiti.",

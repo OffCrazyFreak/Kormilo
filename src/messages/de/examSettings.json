@@ -1,7 +1,7 @@
 {
 	"drivingLicence": {
 		"title": "Ich habe einen Führerschein",
-		"description": "Bei der Prüfung B befreit dich das von Erster Hilfe, deshalb lassen wir sie in den Probeprüfungen und in der Einschätzung der Prüfungsreife weg."
+		"description": "Frag nach, ob das Prüfungsamt deinen Führerschein als Nachweis der bestandenen Erste-Hilfe-Prüfung akzeptiert. Mit dieser Option entfällt Erste Hilfe bei Probeprüfungen und der Einschätzung deiner Prüfungsreife."
 	},
 	"office": {
 		"label": "Prüfungsamt",

@@ -6,6 +6,8 @@ import {
 	DEFAULT_DEPTH,
 	DEPTH_RANGE,
 	formatMetres,
+	MAX_SCOPE,
+	seabedToBow,
 	WEATHERS,
 	type Weather,
 } from "@/components/custom/visuals/anchoring-scope/scope";
@@ -62,10 +64,11 @@ export default function AnchoringScope({
 	const [wind, setWind] = useState(90);
 	const [top, setTop] = useState(false);
 	const format = useFormatter();
+	const distance = seabedToBow(depth);
 	const length =
 		scope === undefined
 			? chainLength(depth, weather)
-			: Math.round(scope * depth * 2) / 2;
+			: Math.round(scope * distance * 2) / 2;
 	const boatShare = boatShareOfRadius(depth, length);
 
 	if (hideAnswer) {
@@ -125,16 +128,16 @@ export default function AnchoringScope({
 				<LabelledSlider
 					label={t("chainSlider")}
 					value={length}
-					min={depth * 1.5}
-					max={depth * 6}
+					min={distance * 1.5}
+					max={distance * MAX_SCOPE}
 					step={0.5}
 					display={
 						format.number(length) +
 						" m · " +
-						format.number(length / depth, { maximumFractionDigits: 2 }) +
+						format.number(length / distance, { maximumFractionDigits: 2 }) +
 						"×"
 					}
-					onChange={(v) => setScope(v / depth)}
+					onChange={(v) => setScope(v / distance)}
 				/>
 			</div>
 			{top && (

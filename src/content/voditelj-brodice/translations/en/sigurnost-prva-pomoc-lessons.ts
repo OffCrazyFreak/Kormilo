@@ -500,7 +500,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Good news first: if you have a **driving licence** (or other proof of passed first aid), you **do not take** the first aid part of the exam for B (see the lesson How to get your licence).\n\nOn a boat you still need the knowledge, because help is far away.",
+					"If you show the board written proof that you passed a first aid exam with another authority, you do not have to take it again. Ask the office if it accepts a copy of your driving licence (see the lesson How to get your licence).\n\nOn a boat you still need the knowledge, because help is far away.",
 			},
 			{
 				type: "table",
@@ -527,7 +527,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Remember",
 				items: [
-					"A driving licence exempts you from the first aid exam.",
+					"You need written proof for the exemption.",
 					"Injuries: thermal, mechanical, chemical.",
 					"First-aid kit: dry, within reach, with valid expiry dates.",
 				],
@@ -536,7 +536,7 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "sigurnost-prva-pomoc-033" },
 		],
 		cheatSheet: [
-			"Driving licence = proof of first aid for the exam.",
+			"Ask the office if it accepts a copy of your driving licence.",
 			"Sources of injuries: thermal, mechanical, chemical.",
 			"First-aid kit from IIIc onwards.",
 			"In an emergency: 112, at sea 195 and VHF 16.",

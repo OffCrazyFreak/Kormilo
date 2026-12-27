@@ -189,7 +189,7 @@ const questions: IQuestion<"svjetla-znakovi">[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Koja svjetla mora imati motorna brodica kraća od 7 m čija najveća brzina nije veća od 7 čvorova?",
+			"Koju jednostavniju kombinaciju svjetala smije pokazivati motorna brodica kraća od 7 m čija najveća brzina ne prelazi 7 čvorova?",
 		options: [
 			{
 				id: "a",
@@ -202,7 +202,7 @@ const questions: IQuestion<"svjetla-znakovi">[] = [
 		],
 		explanation:
 			"Brodica kraća od 7 m čija najveća brzina nije veća od 7 čvorova može pokazivati bijelo kružno svjetlo. Ako je moguće, mora pokazivati i bočna svjetla.",
-		ruleRef: "COLREG, pravilo 23",
+		ruleRef: "NN 52/2025, čl. 26",
 		difficulty: 1,
 		source: "original",
 	},
@@ -226,7 +226,7 @@ const questions: IQuestion<"svjetla-znakovi">[] = [
 		],
 		explanation:
 			"Motorno plovilo kraće od 12 m smije jarbolno i krmeno svjetlo zamijeniti jednim bijelim kružnim. Bočna svjetla i dalje moraju gorjeti.",
-		ruleRef: "COLREG, pravilo 23",
+		ruleRef: "NN 52/2025, čl. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -236,7 +236,8 @@ const questions: IQuestion<"svjetla-znakovi">[] = [
 		lesson: "svjetla-motornih-plovila",
 		level: "common",
 		type: "single",
-		prompt: "Koja svjetla mora pokazivati motorni brod dug 30 m dok plovi?",
+		prompt:
+			"Koja je najmanja propisana kombinacija svjetala za motorni brod dug 30 m dok plovi?",
 		options: [
 			{ id: "a", text: "Jarbolno, bočna i krmeno svjetlo", correct: true },
 			{ id: "b", text: "Dva jarbolna, bočna i krmeno svjetlo", correct: false },
@@ -248,8 +249,8 @@ const questions: IQuestion<"svjetla-znakovi">[] = [
 			},
 		],
 		explanation:
-			"Motorni brod kraći od 50 m treba jedno jarbolno svjetlo, dva bočna i krmeno. Drugo jarbolno svjetlo smije imati, ali ne mora.",
-		ruleRef: "COLREG, pravilo 23",
+			"Brod dug 30 m mora pokazivati jarbolno svjetlo, oba bočna svjetla i krmeno svjetlo. Drugo jarbolno svjetlo dopušteno je, ali nije obvezno.",
+		ruleRef: "NN 52/2025, čl. 26",
 		difficulty: 1,
 		source: "original",
 	},
@@ -277,7 +278,7 @@ const questions: IQuestion<"svjetla-znakovi">[] = [
 		],
 		explanation:
 			"Stražnje jarbolno svjetlo je više od prednjeg. Kad su ta dva svjetla točno jedno iznad drugog, brod ti ide ravno u susret, a kad se razmaknu, vidiš na koju stranu skreće.",
-		ruleRef: "COLREG, pravilo 23",
+		ruleRef: "NN 52/2025, čl. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -319,7 +320,7 @@ const questions: IQuestion<"svjetla-znakovi">[] = [
 		],
 		explanation:
 			"Brodica kraća od 7 m čija najveća brzina nije veća od 7 čvorova može pokazivati bijelo kružno svjetlo. Ako je moguće, mora pokazivati i bočna svjetla. Brodica koja može ploviti 20 čvorova mora pokazivati i bočna svjetla.",
-		ruleRef: "COLREG, pravilo 23",
+		ruleRef: "NN 52/2025, čl. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -691,8 +692,8 @@ const questions: IQuestion<"svjetla-znakovi">[] = [
 			{ id: "d", text: "Bočna, krmeno i dva crvena kružna", correct: false },
 		],
 		explanation:
-			"Nasukani brod ne plovi i ne može se maknuti. Zato pokazuje svjetlo usidrenog broda i uz njega dva crvena kružna, kao plovilo nesposobno za manevar.",
-		ruleRef: "COLREG, pravilo 30",
+			"Nasukani brod ne plovi i ne može se maknuti. Zato pokazuje svjetlo usidrenog broda i uz njega dva crvena kružna, kao plovilo nesposobno za manevar. Nasukano plovilo kraće od 12 m ne mora pokazivati dva dodatna crvena kružna svjetla ni tri kugle.",
+		ruleRef: "NN 52/2025, čl. 33",
 		difficulty: 2,
 		source: "original",
 	},
@@ -756,8 +757,8 @@ const questions: IQuestion<"svjetla-znakovi">[] = [
 			{ id: "d", text: "Brod je nesposoban za manevar", correct: false },
 		],
 		explanation:
-			"Jedna kugla je sidro, dvije kugle nesposobnost za manevar, a tri kugle u okomici nasukanje.",
-		ruleRef: "COLREG, pravilo 30",
+			"Jedna kugla je sidro, dvije kugle nesposobnost za manevar, a tri kugle u okomici nasukanje. Nasukano plovilo kraće od 12 m ne mora pokazivati dva dodatna crvena kružna svjetla ni tri kugle.",
+		ruleRef: "NN 52/2025, čl. 33",
 		difficulty: 1,
 		source: "original",
 	},

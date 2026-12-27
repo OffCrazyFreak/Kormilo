@@ -97,7 +97,13 @@ const translation: ILesson[] = [
 				],
 				rows: [
 					["50 m és hosszabb", "6", "3", "3", "3"],
-					["12-50 m", "5 (3, ha 20 m-nél rövidebb)", "2", "2", "2"],
+					[
+						"Legalább 12 m, de 50 m-nél rövidebb",
+						"5 (3, ha 20 m-nél rövidebb)",
+						"2",
+						"2",
+						"2",
+					],
 					["12 m-nél rövidebb", "2", "1", "2", "2"],
 				],
 			},
@@ -138,14 +144,17 @@ const translation: ILesson[] = [
 				columns: ["Vízi jármű", "Fények"],
 				rows: [
 					[
-						"7 m-nél rövidebb és legfeljebb 7 csomós",
+						"7 m-nél rövidebb, legfeljebb 7 csomós végsebességgel",
 						"körben látható fehér fény, lehetőség szerint oldalfényekkel",
 					],
 					[
 						"12 m-nél rövidebb",
 						"oldalfények és körben látható fehér fény (vagy árbócfény, oldalfények és farfény)",
 					],
-					["12-50 m", "árbócfény, oldalfények és farfény"],
+					[
+						"Legalább 12 m, de 50 m-nél rövidebb",
+						"árbócfény, oldalfények és farfény",
+					],
 					[
 						"50 m és hosszabb",
 						"két árbócfény (a hátsó magasabban), oldalfények és farfény",
@@ -174,15 +183,15 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "A",
 				markdown:
-					"Az A kategóriával legfeljebb 7 m hosszú, legfeljebb 15 kW-os kishajót vezethetsz. Ha a kishajód 7 csomónál gyorsabban mehet (ilyen motorral általában tud), a körben látható fehér fényen felül oldalfényekre is szükséged van.",
+					"Az A kategóriával legfeljebb 7 m hosszú, legfeljebb 15 kW-os kishajót vezethetsz. Ha a motoros kishajó pontosan 7 m hosszú, vagy a legnagyobb sebessége meghaladja a 7 csomót, a fehér körfény mellett oldalfények is kellenek.",
 			},
 			{
 				type: "remember",
 				level: "common",
 				items: [
 					"A fehér árbócfény gépi meghajtást jelez.",
-					"12 m alatt az árbócfény és a farfény helyett egy körben látható fehér fényt használhatsz.",
-					"50 m fölött két árbócfény látszik. Ha pontosan egymás fölött látod őket, a hajó egyenesen feléd tart.",
+					"A 12 m-nél rövidebb géphajó az oldalfények mellett az árbócfény és a farfény helyett egy körben látható fehér fényt mutathat.",
+					"50 m-től két árbócfény látszik. Ha pontosan egymás fölött látod őket, a hajó egyenesen feléd tart.",
 				],
 			},
 			{
@@ -204,9 +213,9 @@ const translation: ILesson[] = [
 		],
 		cheatSheet: [
 			"7 m alatt, legfeljebb 7 csomós végsebességnél: körben látható fehér fény, és ha lehetséges, oldalfények.",
-			"12 m alatt: oldalfények és körben látható fehér fény.",
-			"12-50 m: árbócfény, oldalfények, farfény.",
-			"50 m fölött: két árbócfény, a hátsó magasabban.",
+			"12 m alatt: az oldalfények és a körben látható fehér fény választható megoldás.",
+			"Legalább 12 m, de 50 m-nél rövidebb: árbócfény, oldalfények, farfény. Második árbócfény is használható.",
+			"50 m-től: két árbócfény, a hátsó magasabban.",
 		],
 		source: "original",
 	},
@@ -306,7 +315,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"A munkát végző vagy bajba került járművek **egymás fölött elhelyezett körfényeket** mutatnak. Fentről lefelé olvasd őket.\n\nHa a jármű a vízhez képest halad, a szokásos fényeit is felkapcsolja (az oldalfényeket és farfényt, egyes járművek az árbócfényt is).",
+					"A munkát végző vagy bajba került járművek **egymás fölött elhelyezett körfényeket** mutatnak. Fentről lefelé olvasd őket.\n\nHa a jármű a vízhez képest halad, a szokásos fényeit is felkapcsolja (az oldalfényeket és farfényt, egyes járművek az árbócfényt is).\n\nA 12 m-nél rövidebb, zátonyra futott hajónak nem kell mutatnia a két kiegészítő piros körfényt vagy a három gömböt (NN 52/2025, 33. cikk).",
 			},
 			{
 				type: "table",
@@ -316,10 +325,10 @@ const translation: ILesson[] = [
 				rows: [
 					[
 						"Horgonyon áll",
-						"fehér elöl, 50 m-től még egy fehér hátul, lejjebb",
+						"egy fehér körfény a legjobban látható helyen; 50 m-től kettő, az elülső magasabban",
 					],
 					["Manőverezésre képtelen", "piros, piros"],
-					["Zátonyra futott", "horgonyfények és piros, piros"],
+					["Zátonyra futott, 12 m-től", "horgonyfények és piros, piros"],
 					["Manőverezésében korlátozott", "piros, fehér, piros"],
 					["Merülése miatt korlátozott", "piros, piros, piros"],
 					["Vonóhálós halászhajó", "zöld, fehér"],
@@ -396,7 +405,7 @@ const translation: ILesson[] = [
 		],
 		cheatSheet: [
 			"Horgonyzás: körben látható fehér fény, 50 m-től kettő.",
-			"Két piros: manőverezésre képtelen. Horgonyfényekkel együtt: zátonyra futott.",
+			"Két piros: manőverezésre képtelen. Legalább 12 m hosszú hajón a horgonyfények mellett két piros körfény jelzi, hogy zátonyra futott.",
 			"Piros, fehér, piros: manőverezésében korlátozott. Három piros: merülése miatt korlátozott.",
 			"Zöld-fehér: vonóhálós halászhajó. Piros-fehér: halászhajó. Fehér-piros: révkalauzhajó.",
 			"Vontató: két árbócfény (200 m fölött három) és sárga jelzőfény a farfény fölött.",
@@ -417,7 +426,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Nappal nehezen látszanak a fények, ezért a vízi járművek **fekete alakzatokat** mutatnak: gömböt, kúpot, hengert és kettős kúpot. A legjobban látható helyre függesztik fel, általában az árbócra.\n\nA legtöbb nappali jel megfelel egy éjszakai fénynek. A piros fény helyén nappal gyakran gömb lóg.",
+					"Nappal nehezen látszanak a fények, ezért a vízi járművek **fekete alakzatokat** mutatnak: gömböt, kúpot, hengert és kettős kúpot. A legjobban látható helyre függesztik fel, általában az árbócra.\n\nA legtöbb nappali jel megfelel egy éjszakai fénynek. A piros fény helyén nappal gyakran gömb lóg.\n\nA 12 m-nél rövidebb, zátonyra futott hajónak nem kell mutatnia a két kiegészítő piros körfényt vagy a három gömböt (NN 52/2025, 33. cikk).",
 			},
 			{
 				type: "visual",
@@ -437,7 +446,7 @@ const translation: ILesson[] = [
 				rows: [
 					["Horgonyon áll", "egy gömb az orr közelében"],
 					["Manőverezésre képtelen", "két gömb egymás fölött"],
-					["Zátonyra futott", "három gömb egymás fölött"],
+					["Zátonyra futott, 12 m-től", "három gömb egymás fölött"],
 					[
 						"Manőverezésében korlátozott",
 						"gömb, talpukkal összeillesztett kettős kúp, gömb",

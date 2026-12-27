@@ -176,20 +176,20 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Marine VHF works in the band from **156 to 174 MHz**. Channels are numbered **1 to 26** and **60 to 88** (channels 27 and 28 were withdrawn in 2019, more on that below). Channel **70** is not for speech, it is used for digital selective calling (DSC).\n\n**Channel 16 (156.8 MHz)** is the international channel for **distress, safety and calling**. Coast stations listen to it continuously.",
+					"Marine VHF works in the band from **156 to 174 MHz**. The strip shows channels **1 to 26** and **60 to 88**. Channel **70** is not for speech, it is used for digital selective calling (DSC).\n\n**Channel 16 (156.8 MHz)** is the international channel for **distress, safety and calling**. Coast stations listen to it continuously.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Simplex and duplex:**\n\n- **Simplex**: transmitting and receiving on the same frequency. One side speaks, then the other. Ship-to-ship is always simplex.\n- **Duplex**: two frequencies, so you talk as on a telephone. It is used for contact with a coast station, e.g. channel 23 Split Radio (157.150 / 161.750 MHz).\n\nAccording to ITU Appendix 18, the duplex channels are 1 to 5, 7, 18 to 26 (in 2019 channels 27 and 28 were replaced by the simplex channels 1027 and 1028), 60 to 66 and 78 to 86; channels 6, 8 to 17, 67 to 77, 87 and 88 are simplex. Coast stations such as Split Radio nevertheless still announce broadcasts on channel 28, according to the HHI list Radioslužba za pomorce 2024.",
+					"**Simplex and duplex:**\n\n- **Simplex**: transmitting and receiving on the same frequency. One side speaks, then the other. Ship-to-ship is always simplex.\n- **Duplex**: two frequencies, so you talk as on a telephone. It is used for contact with a coast station, e.g. channel 23 Split Radio (157.150 / 161.750 MHz).\n\nIn this diagram, channels 1 to 5, 7, 18 to 26, 60 to 66 and 78 to 86 are marked as duplex. Channels 6, 8 to 17, 67 to 69, 71 to 77, 87 and 88 are marked as simplex.\n\nThe ITU reassigned the frequencies of former duplex channels 27 and 28. The lower frequencies are now **1027 and 1028**, simplex channels for analogue voice in port operations and ship movement. The upper frequencies are **ASM 1 and ASM 2** for digital application-specific messages.",
 			},
 			{
 				type: "visual",
 				level: "B",
 				visual: "vhf-channels",
 				caption:
-					"Channel strip: the range, the gap from 27 to 59, channels 16 and 70, duplex and simplex.",
+					"Channels 1 to 26 and 60 to 88. Tap a channel to see its type.",
 			},
 			{
 				type: "table",
@@ -246,7 +246,7 @@ const lessons: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"ITU Appendix 18 has 55 channel numbers (1 to 26 and 60 to 88). Without channel 70 (DSC only) there are 54 speech channels, without the guard channels 75 and 76 there are 53, and without all three there are 52. So the total number of channels can be counted as 55, 54, 53 or 52. Older handbooks and exam material still say 1 to 28 (57, 56, 55 or 54 channels). For the exam, it is important to know the ranges 1 to 26 and 60 to 88 and that channel 70 is not for speech.",
+					"The strip shows 55 channel numbers. [ITU Appendix 18 (as implemented by CEPT)](https://docdb.cept.org/download/4518#page=8) includes other designations, such as 1027, 1028, ASM 1 and ASM 2. Channel 70 is for DSC, and channels 75 and 76 have restrictions to protect channel 16. Older handbooks and exam materials may list 1 to 28.\n\n[Plovput's schedule](https://www.plovput.hr/radijska-sluzba/emitiranje-msi-informacija) still lists **Ch 28** for Maritime Safety Information (MSI) broadcasts from Split Radio and Dubrovnik Radio. Check the current schedule for your area before setting out.",
 			},
 			{ type: "check", level: "B", questionId: "vhf-radio-010" },
 			{ type: "check", level: "B", questionId: "vhf-radio-012" },

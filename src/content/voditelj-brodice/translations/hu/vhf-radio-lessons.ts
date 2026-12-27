@@ -198,20 +198,20 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"A tengeri VHF a **156 és 174 MHz** közötti sávban működik. A csatornák száma **1-től 26-ig** és **60-tól 88-ig** terjed (a 27-es és 28-as csatornát 2019-ben megszüntették, a részleteket lent olvashatod). A **70-es** csatorna a digitális szelektív hívásra (DSC) van fenntartva, beszélni nem lehet rajta.\n\nA **16-os csatorna (156,8 MHz)** a **vészhelyzetek, a biztonsági közlemények és a hívások** nemzetközi csatornája. A parti állomások folyamatosan figyelik.",
+					"A tengeri VHF a **156 és 174 MHz** közötti sávban működik. Az ábrán az **1-től 26-ig** és a **60-tól 88-ig** terjedő csatornaszámokat láthatod. A **70-es** csatorna a digitális szelektív hívásra (DSC) van fenntartva, beszélni nem lehet rajta.\n\nA **16-os csatorna (156,8 MHz)** a **vészhelyzetek, a biztonsági közlemények és a hívások** nemzetközi csatornája. A parti állomások folyamatosan figyelik.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Szimplex és duplex:**\n\n- **Szimplex**: az adás és a vétel frekvenciája azonos. A két fél felváltva beszél. A hajók közötti rádiókapcsolat mindig szimplex.\n- **Duplex**: két frekvenciát használ, így úgy beszélgethetsz, mint telefonon. Parti állomással való kapcsolathoz használatos, például a Split radio 23-as csatornáján (157,150 / 161,750 MHz).\n\nAz ITU 18. melléklete szerint duplex az 1-től 5-ig terjedő csatornasor, a 7-es, a 18-tól 26-ig terjedő csatornasor (a 27-est és 28-ast 2019-ben az 1027-es és 1028-as szimplex csatorna váltotta fel), a 60-tól 66-ig és a 78-tól 86-ig terjedő csatornasor. A 6-os, a 8-tól 17-ig, valamint a 67-től 77-ig terjedő csatornasor, a 87-es és a 88-as szimplex. Egyes parti állomások, például a Split radio, a HHI Radioslužba za pomorce 2024 jegyzéke szerint továbbra is hirdetnek adást a 28-as csatornán.",
+					"**Szimplex és duplex:**\n\n- **Szimplex**: az adás és a vétel frekvenciája azonos. A két fél felváltva beszél. A hajók közötti rádiókapcsolat mindig szimplex.\n- **Duplex**: két frekvenciát használ, így úgy beszélgethetsz, mint telefonon. Parti állomással való kapcsolathoz használatos, például a Split radio 23-as csatornáján (157,150 / 161,750 MHz).\n\nAz ábrán az 1-5., 7., 18-26., 60-66. és 78-86. csatorna duplex jelölést kapott. A 6., 8-17., 67-69., 71-77., 87. és 88. csatornát szimplexként jelöli az ábra.\n\nAz ITU átcsoportosította a korábbi 27-es és 28-as duplex csatorna frekvenciáit. Az alsó frekvenciák az **1027-es és 1028-as** szimplex csatornák, amelyek a kikötői műveletekhez és a hajók mozgásához használt analóg beszédforgalmat szolgálják. A felső frekvenciák az **ASM 1 és ASM 2** csatornák az alkalmazásspecifikus digitális üzenetekhez.",
 			},
 			{
 				type: "visual",
 				level: "B",
 				visual: "vhf-channels",
 				caption:
-					"Csatornasáv: a tartomány, a 27-től 59-ig terjedő szünet, a 16-os és a 70-es csatorna, duplex és szimplex.",
+					"Az 1-26. és a 60-88. csatorna. Koppints egy csatornára, hogy lásd, milyen típusú.",
 			},
 			{
 				type: "table",
@@ -268,7 +268,7 @@ const translation: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Az ITU 18. mellékletében 55 csatornaszám szerepel (1-től 26-ig és 60-tól 88-ig). A 70-es csatorna (csak DSC) nélkül 54 beszédcsatorna marad. A 75-ös és 76-os védőcsatorna nélkül 53, mindhárom nélkül 52. Így a csatornák száma 55, 54, 53 vagy 52 lehet. A régebbi kézikönyvek és vizsgaanyagok még 1-től 28-ig számolnak (57, 56, 55 vagy 54 csatorna). A vizsgához az 1-től 26-ig és 60-tól 88-ig terjedő tartományt jegyezd meg, valamint azt, hogy a 70-es csatornán nincs beszédforgalom.",
+					"Az ábrán 55 csatornaszám szerepel. [Az ITU 18. melléklete (a CEPT szerinti alkalmazásban)](https://docdb.cept.org/download/4518#page=8) további jelöléseket is tartalmaz, például az 1027, 1028, ASM 1 és ASM 2 jelölést. A 70-es csatorna a DSC-é, a 75-ös és 76-os használatát pedig a 16-os csatorna védelmében korlátozzák. Régebbi kézikönyvekben és vizsgaanyagokban az 1-28. tartománnyal is találkozhatsz.\n\n[A Plovput adásrendje](https://www.plovput.hr/radijska-sluzba/emitiranje-msi-informacija) továbbra is **Ch 28** jelöléssel közli a Split Radio és a Dubrovnik Radio hajózási biztonsági tájékoztatóit (MSI). Indulás előtt ellenőrizd a körzeted aktuális adásrendjét.",
 			},
 			{
 				type: "check",

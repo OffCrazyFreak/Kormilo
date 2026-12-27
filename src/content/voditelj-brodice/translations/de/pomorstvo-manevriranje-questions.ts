@@ -473,7 +473,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Du ankerst bei 6 m Wassertiefe und schönem Wetter. Wie viel Kette gibst du ungefähr?",
+			"Du ankerst bei ruhigen Bedingungen in 5 m Wassertiefe. Die Kette läuft am Bug 1 m über dem Wasser aus. Wie viel Kette gibst du ungefähr?",
 		options: [
 			{ id: "a", text: "6 m", correct: false },
 			{ id: "b", text: "18 bis 24 m", correct: true },
@@ -481,7 +481,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Genau 10 m", correct: false },
 		],
 		explanation:
-			"Bei schönem Wetter gibst du das 3- bis 4-Fache der Wassertiefe an Kette, hier 18 bis 24 m. Bei Wind gibst du noch mehr.",
+			"Addiere 5 m Wassertiefe und 1 m Bughöhe. Bei ruhigen Bedingungen ergibt das 3- bis 4-Fache von 6 m eine Kettenlänge von 18 bis 24 m. Plane bei Wind mehr ein.",
 		difficulty: 2,
 		source: "original",
 	},
@@ -565,7 +565,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "Falsch", correct: false },
 		],
 		explanation:
-			"Eine längere Kette zieht den Anker flacher über den Grund, darum hält er besser. Die Regel vom 3- bis 4-Fachen der Wassertiefe gilt für schönes Wetter.",
+			"Eine längere Kette zieht den Anker flacher über den Grund, darum hält er besser. Bei ruhigen Bedingungen ist das 3- bis 4-Fache des Abstands vom Grund zum Bug ein Richtwert.",
 		difficulty: 2,
 		source: "original",
 	},

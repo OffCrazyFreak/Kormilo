@@ -20,13 +20,13 @@
 		"minAge": "da {age, plural, one {# anno} other {# anni}}",
 		"a": {
 			"title": "Categoria A",
-			"summary": "Livello base, barca piccola vicino alla costa",
-			"detail": "Da 15 anni. Barca (brodica) per uso personale fino a 7 m e fino a 15 kW, entro 6 NM dalla costa."
+			"summary": "Una barca a uso personale",
+			"detail": "Una barca (brodica) fino a 7 m con motore fino a 15 kW. Aree di navigazione da IIIa a IV, entro 6 NM dalla costa più vicina, della terraferma o di un'isola."
 		},
 		"b": {
 			"title": "Categoria B",
-			"summary": "La scelta più comune: comprende la A e dà molta più libertà",
-			"detail": "Da 16 anni. Barche (brodice) fino a 15 m e yacht (jahte) fino a 18 m per uso personale, entro 12 NM dalla costa. Un motore oltre i 15 kW solo dai 18 anni. Comprende tutto ciò che c'è nella categoria A e per la maggior parte delle persone è la scelta giusta."
+			"summary": "Per barche e yacht",
+			"detail": "Barche (brodice) fino a 15 m e yacht (jahte) fino a 18 m per uso personale o a noleggio senza equipaggio. Aree di navigazione da III a IV, entro 12 NM dalla costa più vicina, della terraferma o di un'isola. Puoi condurre una barca con motore oltre 15 kW dai 18 anni. Per alcune attività commerciali basta la B, per esempio per il trasporto di passeggeri nelle aree IIIc e IV. I requisiti dipendono dall'attività, dall'area di navigazione e dall'equipaggio."
 		}
 	},
 	"procedure": {
@@ -51,11 +51,11 @@
 			},
 			"documents": {
 				"title": "Prepara i documenti",
-				"detail": "Domanda, copia del documento d'identità, due fotografie 3 x 3,5 cm e copia della patente di guida, se ce l'hai."
+				"detail": "Domanda, copia del documento d'identità e due fotografie 3 x 3,5 cm. Se hai già superato un esame di primo soccorso e vuoi farlo riconoscere, presenta una prova scritta. Chiedi all'ufficio se accetta una copia della patente di guida."
 			},
 			"fee": {
-				"title": "Paga la tassa",
-				"detail": "I dati per il pagamento dipendono dall'ufficio in cui sostieni l'esame."
+				"title": "Pagamento della tassa",
+				"detail": "Paga la tassa seguendo le istruzioni dell'ufficio in cui sostieni l'esame."
 			},
 			"exam": {
 				"title": "Presentati all'esame",
@@ -101,16 +101,17 @@
 		"title": "Tutto è gratis.",
 		"description": "L'intera app funziona senza registrazione. Accedendo con Google conservi progressi e argomenti deboli su tutti i dispositivi, con un clic e senza password.",
 		"noAds": "senza pubblicità e senza pagamenti",
-		"footnote": "L'importo dell'esame B è quello del modulo del Ministero; l'importo dell'esame A e il prezzo del corso vengono dai siti delle scuole, quindi fattelo confermare dalla capitaneria di porto. Gli importi possono cambiare, soprattutto quando arriveranno le nuove regole annunciate. Ultima verifica: {date}",
 		"exact": "{amount} EUR",
-		"approximate": "circa {amount} EUR",
 		"approximateRange": "da circa {from} a {to} EUR",
 		"costs": {
 			"examA": {
-				"label": "Esame A"
+				"label": "Esame A in croato"
 			},
 			"examB": {
-				"label": "Esame B"
+				"label": "Esame B in croato"
+			},
+			"examRtf": {
+				"label": "Esame integrativo RTF in croato"
 			},
 			"course": {
 				"label": "Corso (facoltativo)"

@@ -508,7 +508,7 @@ const lessons: ILesson<"sigurnost-prva-pomoc">[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Dobra vijest prvo: ako imaš **vozačku dozvolu** (ili drugi dokaz o položenoj prvoj pomoći), prvu pomoć na ispitu za B **ne polažeš** (vidi lekciju Kako do dozvole).\n\nNa brodici ti znanje ipak treba, jer je pomoć daleko.",
+					"Ako povjerenstvu predočiš pisani dokaz da je ispit iz prve pomoći položen kod drugog tijela, ne polažeš ga ponovno. Provjeri s uredom prihvaća li presliku tvoje vozačke dozvole (vidi lekciju Kako do dozvole).\n\nNa brodici ti znanje ipak treba, jer je pomoć daleko.",
 			},
 			{
 				type: "table",
@@ -535,7 +535,7 @@ const lessons: ILesson<"sigurnost-prva-pomoc">[] = [
 				level: "B",
 				title: "Zapamti",
 				items: [
-					"Vozačka dozvola oslobađa te ispita iz prve pomoći.",
+					"Za oslobođenje trebaš pisani dokaz.",
 					"Ozljede: toplinske, mehaničke, kemijske.",
 					"Kutija prve pomoći: suha, dostupna, s valjanim rokovima.",
 				],
@@ -544,7 +544,7 @@ const lessons: ILesson<"sigurnost-prva-pomoc">[] = [
 			{ type: "check", level: "B", questionId: "sigurnost-prva-pomoc-033" },
 		],
 		cheatSheet: [
-			"Vozačka dozvola = dokaz o prvoj pomoći za ispit.",
+			"Provjeri s uredom prihvaća li presliku tvoje vozačke dozvole.",
 			"Izvori ozljeda: toplinski, mehanički, kemijski.",
 			"Kutija prve pomoći od IIIc dalje.",
 			"Hitno: 112, na moru 195 i VHF 16.",

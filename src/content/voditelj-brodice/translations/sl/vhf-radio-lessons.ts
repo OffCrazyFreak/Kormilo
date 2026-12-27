@@ -192,20 +192,20 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Pomorski VHF deluje v območju od **156 do 174 MHz**. Kanali so označeni s številkami od **1 do 26** in od **60 do 88** (kanala 27 in 28 so ukinili leta 2019, več o tem spodaj). Kanal **70** je namenjen digitalnemu selektivnemu klicanju (DSC) in ne govoru.\n\n**Kanal 16 (156,8 MHz)** je mednarodni kanal za **klice v sili, varnostna sporočila in klicanje**. Obalne postaje ga poslušajo neprekinjeno.",
+					"Pomorski VHF deluje v območju od **156 do 174 MHz**. Prikaz zajema kanale **od 1 do 26** in **od 60 do 88**. Kanal **70** je namenjen digitalnemu selektivnemu klicanju (DSC) in ne govoru.\n\n**Kanal 16 (156,8 MHz)** je mednarodni kanal za **klice v sili, varnostna sporočila in klicanje**. Obalne postaje ga poslušajo neprekinjeno.",
 			},
 			{
 				type: "text",
 				level: "B",
 				markdown:
-					"**Simpleks in dupleks:**\n\n- **Simpleks:** oddajanje in sprejemanje na isti frekvenci. Sogovornika govorita izmenično. Zveza med plovili je vedno simpleksna.\n- **Dupleks:** dve frekvenci, zato se lahko pogovarjaš kot po telefonu. Uporablja se za zvezo z obalno postajo, na primer s Split radio na kanalu 23 (157,150 / 161,750 MHz).\n\nPo dodatku 18 ITU so dupleksni kanali od 1 do 5, 7, od 18 do 26 (kanala 27 in 28 sta leta 2019 nadomestila simpleksna kanala 1027 in 1028), od 60 do 66 in od 78 do 86. Kanali 6, od 8 do 17, od 67 do 77, 87 in 88 so simpleksni. Obalne postaje, kot je Split radio, še vedno napovedujejo oddaje na kanalu 28, kot navaja seznam HHI Radioslužba za pomorce 2024.",
+					"**Simpleks in dupleks:**\n\n- **Simpleks:** oddajanje in sprejemanje na isti frekvenci. Sogovornika govorita izmenično. Zveza med plovili je vedno simpleksna.\n- **Dupleks:** dve frekvenci, zato se lahko pogovarjaš kot po telefonu. Uporablja se za zvezo z obalno postajo, na primer s Split radio na kanalu 23 (157,150 / 161,750 MHz).\n\nNa prikazu so kot dupleksni označeni kanali od 1 do 5, kanal 7 ter kanali od 18 do 26, od 60 do 66 in od 78 do 86. Kot simpleksni so označeni kanal 6, kanali od 8 do 17, od 67 do 69 in od 71 do 77 ter kanala 87 in 88.\n\nITU je frekvence nekdanjih dupleksnih kanalov 27 in 28 prerazporedila. Spodnji frekvenci sta zdaj **1027 in 1028**, simpleksna kanala za analogni govor pri pristaniških postopkih in premikih plovil. Zgornji frekvenci sta **ASM 1 in ASM 2** za namenska digitalna sporočila.",
 			},
 			{
 				type: "visual",
 				level: "B",
 				visual: "vhf-channels",
 				caption:
-					"Pregled kanalov: razpon, vrzel od 27 do 59, kanala 16 in 70, dupleks in simpleks.",
+					"Kanali od 1 do 26 in od 60 do 88. Dotakni se kanala, da vidiš njegovo vrsto.",
 			},
 			{
 				type: "table",
@@ -258,7 +258,7 @@ const translation: ILesson[] = [
 				type: "source-note",
 				level: "B",
 				markdown:
-					"Dodatek 18 ITU zajema 55 številk kanalov (od 1 do 26 in od 60 do 88). Brez kanala 70 (samo DSC) je 54 govornih kanalov, brez zaščitnih kanalov 75 in 76 jih je 53, brez vseh treh pa 52. Zato lahko kot skupno število navajajo 55, 54, 53 ali 52 kanalov. Starejši priročniki in izpitna gradiva še navajajo kanale od 1 do 28 (57, 56, 55 ali 54 kanalov). Za izpit si zapomni razpona od 1 do 26 in od 60 do 88 ter to, da kanal 70 ni namenjen govoru.",
+					"Na prikazu je 55 številk kanalov. [Dodatek 18 ITU (izvajanje po CEPT)](https://docdb.cept.org/download/4518#page=8) vključuje še druge oznake, kot so 1027, 1028, ASM 1 in ASM 2. Kanal 70 je namenjen DSC, za kanala 75 in 76 pa veljajo omejitve zaradi zaščite kanala 16. V starejših priročnikih in izpitnem gradivu lahko najdeš razpon od 1 do 28.\n\n[Plovputov urnik](https://www.plovput.hr/radijska-sluzba/emitiranje-msi-informacija) za pomorske varnostne informacije (MSI) postaj Split Radio in Dubrovnik Radio še vedno navaja **Ch 28**. Pred odhodom preveri veljavni urnik za svoje območje.",
 			},
 			{
 				type: "check",
