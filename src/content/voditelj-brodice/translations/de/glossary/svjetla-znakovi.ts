@@ -71,7 +71,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "Ankerlicht",
 		definition:
-			"Weißes Rundumlicht vorn bei einem Fahrzeug vor Anker. Ab 50 m kommt achtern ein zweites, tieferes weißes dazu. Ein Fahrzeug auf Grund führt es zusammen mit zwei roten Lichtern.",
+			"Weißes Rundumlicht vorn bei einem Fahrzeug vor Anker. Ab 50 m kommt achtern ein zweites, tieferes weißes dazu. Ein Fahrzeug auf Grund führt es zusammen mit zwei roten Lichtern. Auf Grund sitzende Fahrzeuge unter 12 m müssen die zwei zusätzlichen roten Lichter und die drei Bälle nicht zeigen.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -170,7 +170,7 @@ const terms: IGlossaryTerm[] = [
 		term: "Fahrzeug auf Grund",
 		aka: ["auf Grund"],
 		definition:
-			"Ein Fahrzeug, das auf dem Grund festsitzt. Nachts zeigt es Ankerlichter und zwei rote Rundumlichter, tagsüber drei Bälle. Bei Nebel gibt es drei Glockenschläge, Läuten, dann wieder drei.",
+			"Ein Fahrzeug, das auf dem Grund festsitzt. Nachts zeigt es Ankerlichter und zwei rote Rundumlichter, tagsüber drei Bälle. Bei Nebel gibt es drei Glockenschläge, Läuten, dann wieder drei. Auf Grund sitzende Fahrzeuge unter 12 m müssen die zwei zusätzlichen roten Lichter und die drei Bälle nicht zeigen.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -212,7 +212,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "Ball",
 		definition:
-			"Runder schwarzer Tagkörper. Ein Ball bedeutet vor Anker, zwei manövrierunfähig, drei auf Grund; drei Bälle zeigt auch ein Fahrzeug beim Minenräumen.",
+			"Runder schwarzer Tagkörper. Ein Ball bedeutet vor Anker, zwei manövrierunfähig, drei auf Grund; drei Bälle zeigt auch ein Fahrzeug beim Minenräumen. Auf Grund sitzende Fahrzeuge unter 12 m müssen die zwei zusätzlichen roten Lichter und die drei Bälle nicht zeigen.",
 		lesson: "dnevni-znakovi",
 	},
 	{

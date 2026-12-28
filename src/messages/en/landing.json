@@ -20,13 +20,13 @@
 		"minAge": "from {age, plural, one {# year} other {# years}} of age",
 		"a": {
 			"title": "Category A",
-			"summary": "Basic, a small boat close to the coast",
-			"detail": "From age 15. A boat for personal use up to 7 m and up to 15 kW, up to 6 NM from the coast."
+			"summary": "A boat for personal use",
+			"detail": "A boat up to 7 m with an engine up to 15 kW. Navigation areas IIIa to IV, up to 6 NM from the nearest mainland or island shore."
 		},
 		"b": {
 			"title": "Category B",
-			"summary": "The usual choice, covers A and gives much more freedom",
-			"detail": "From age 16. Boats up to 15 m and yachts up to 18 m for personal use, up to 12 NM from the coast. An engine more powerful than 15 kW only from age 18. Covers everything in category A and is the right choice for most people."
+			"summary": "For boats and yachts",
+			"detail": "Boats up to 15 m and yachts up to 18 m for personal use or bareboat hire. Navigation areas III to IV, up to 12 NM from the nearest mainland or island shore. You must be 18 to operate a boat with an engine over 15 kW. Category B also covers some commercial use, such as carrying passengers in areas IIIc and IV. Requirements depend on the activity, navigation area and crew."
 		}
 	},
 	"procedure": {
@@ -51,11 +51,11 @@
 			},
 			"documents": {
 				"title": "Prepare your documents",
-				"detail": "Application form, copy of your ID, two photos of 3 x 3.5 cm and a copy of your driving licence, if you have one."
+				"detail": "Bring your application form, a copy of your ID and two 3 x 3.5 cm photos. If you have already passed a first aid exam and want an exemption, provide written proof. Ask the office if it accepts a copy of your driving licence."
 			},
 			"fee": {
-				"title": "Pay the fee",
-				"detail": "Payment details depend on the office where you sit the exam."
+				"title": "Fee payment",
+				"detail": "Follow the instructions from the office where you sit the exam to pay the fee."
 			},
 			"exam": {
 				"title": "Go to the exam",
@@ -101,16 +101,17 @@
 		"title": "Everything is free.",
 		"description": "The whole app works without sign-up. Signing in with Google keeps your progress and weak topics on all your devices, with one click and no password.",
 		"noAds": "no ads and no payments",
-		"footnote": "The B exam amount is from the Ministry's form; the A exam amount and the course price are from school websites, so confirm them with the harbour master's office. Amounts may change, especially when the announced new rules arrive. Last checked {date}",
 		"exact": "{amount} EUR",
-		"approximate": "approx. {amount} EUR",
 		"approximateRange": "approx. {from} to {to} EUR",
 		"costs": {
 			"examA": {
-				"label": "Exam A"
+				"label": "Exam A in Croatian"
 			},
 			"examB": {
-				"label": "Exam B"
+				"label": "Exam B in Croatian"
+			},
+			"examRtf": {
+				"label": "Supplementary RTF exam in Croatian"
 			},
 			"course": {
 				"label": "Course (not compulsory)"

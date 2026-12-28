@@ -392,7 +392,7 @@ const terms: IGlossaryTerm[] = [
 		area: "pomorstvo-manevriranje",
 		term: "sidrna veriga",
 		definition:
-			"Veriga, s katero je sidro povezano s čolnom. V lepem vremenu daj 3- do 4-krat več verige od globine, ko piha, pa še več.",
+			"Veriga, s katero je sidro povezano s čolnom. V mirnem vremenu za izhodišče vzemi 3- do 4-kratnik vsote globine in višine premčnega valja nad vodo. Ob vetru potrebuješ več verige.",
 		lesson: "sidrenje",
 	},
 	{

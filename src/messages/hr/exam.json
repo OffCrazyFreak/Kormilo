@@ -32,7 +32,7 @@
 			"passA": "Prolaziš sa {percent} % točnih, to je {needed} od {total}.",
 			"questionsB": "{total, plural, one {# pitanje} few {# pitanja} other {# pitanja}}, {perSubject} iz svakog od {subjects} predmeta, predmet po predmet.",
 			"passB": "Predmet prolaziš sa {needed} od {total} točnih, a ispit samo ako prođeš sve predmete.",
-			"firstAidExempt": "Imaš vozačku dozvolu, pa prvu pomoć ne pitamo, kao ni na pravom ispitu.",
+			"firstAidExempt": "Prva pomoć je isključena u postavkama probnog ispita.",
 			"navigation": "Možeš se vraćati na bilo koje pitanje, označiti ga za kasnije i predati ispit prije kraja.",
 			"simulationNote": "Stvarni ispit je usmeni, pred tročlanim povjerenstvom, i svaki predmet se ocjenjuje posebno. Službenog popisa ni broja pitanja nema, pa je ovo naša simulacija."
 		},

@@ -398,7 +398,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Koja svjetla i dnevne znakove nose plovila?",
 		reworded: true,
 		answer:
-			"Svjetla gore od zalaska do izlaska sunca i u slaboj vidljivosti: jarbolno bijelo (225°), bočna (po 112,5°) zeleno desno i crveno lijevo, krmeno bijelo (135°).\nMotorno: bočna, krmeno i jarbolno, a od 50 m dva jarbolna. Ispod 12 m smije bočna i bijelo kružno.\nJedrilica: bočna i krmeno, bez jarbolnog.\nKružna svjetla i danju crni znakovi:\n1. usidreno: bijelo (od 50 m dva); kugla\n2. nesposobno: dva crvena; dvije kugle\n3. nasukano: sidrena i dva crvena; tri kugle\n4. ograničeno manevriranjem: crveno-bijelo-crveno; kugla, dvostruki stožac, kugla\n5. ograničeno gazom: tri crvena; valjak\n6. koćar zeleno-bijelo, drugi ribar crveno-bijelo; dva stošca vrhovima zajedno\n7. peljar: bijelo-crveno; zastava H\nTegljač ima dva jarbolna (tri za tegalj dulji od 200 m) i žuto iznad krmenog. Jedrilica na motor danju ističe stožac vrhom dolje.",
+			"Svjetla gore od zalaska do izlaska sunca i u slaboj vidljivosti: jarbolno bijelo (225°), bočna (po 112,5°) zeleno desno i crveno lijevo, krmeno bijelo (135°).\nMotorno: bočna, krmeno i jarbolno, a od 50 m dva jarbolna. Ispod 12 m smije bočna i bijelo kružno.\nJedrilica: bočna i krmeno, bez jarbolnog.\nKružna svjetla i danju crni znakovi:\n1. usidreno: bijelo (od 50 m dva); kugla\n2. nesposobno: dva crvena; dvije kugle\n3. nasukano: sidrena i dva crvena; tri kugle\n4. ograničeno manevriranjem: crveno-bijelo-crveno; kugla, dvostruki stožac, kugla\n5. ograničeno gazom: tri crvena; valjak\n6. koćar zeleno-bijelo, drugi ribar crveno-bijelo; dva stošca vrhovima zajedno\n7. peljar: bijelo-crveno; zastava H\nTegljač ima dva jarbolna (tri za tegalj dulji od 200 m) i žuto iznad krmenog. Jedrilica na motor danju ističe stožac vrhom dolje.\nNa nasukanom plovilu kraćem od 12 m dva dodatna crvena svjetla i tri kugle nisu obvezni.",
 		correction:
 			"Jedrenjak bilo koje duljine ima bočna i krmeno svjetlo (ispod 20 m smiju biti spojena u jedan fenjer na vrhu jarbola). Po želji smije na vrhu jarbola nositi dva kružna svjetla, gore crveno i dolje zeleno, ali ne uz spojeni fenjer (COLREG pravilo 25).",
 		ref: "IV.2",
@@ -412,9 +412,9 @@ const studyCards: IStudyCard[] = [
 			"Kako manevriraš brodicom pri plovidbi, pristajanju, sidrenju i vezivanju?",
 		reworded: true,
 		answer:
-			"Plovidba: pazim na vjetar, struju i valove. Pri vožnji krmom kormilo slabo djeluje, a desnokretni vijak zanosi krmu ulijevo. Val primam u pramac pod malim kutom.\nPristajanje: unaprijed objesim bokobrane i pripremim konope. Prilazim polako, po mogućnosti pramcem u vjetar ili struju.\nVezivanje: bokom s pramčanim, krmenim i špringom, ili u četverovez, krmom na obalu i pramcem na sidro ili mooring.\nSidrenje: provjerim dubinu, dno i zabrane, priđem uz vjetar, sidro spustim, popustim lanac i zavozim krmom da se ukopa. Po lijepom vremenu dajem 3 do 4 dubine, a kad puše, i više. Zatim po obali provjeravam drži li.",
+			"Plovidba: pazim na vjetar, struju i valove. Pri vožnji krmom kormilo slabo djeluje, a desnokretni vijak zanosi krmu ulijevo. Val primam u pramac pod malim kutom.\nPristajanje: unaprijed objesim bokobrane i pripremim konope. Prilazim polako, po mogućnosti pramcem u vjetar ili struju.\nVezivanje: bokom s pramčanim, krmenim i špringom, ili u četverovez, krmom na obalu i pramcem na sidro ili mooring.\nSidrenje: provjerim dubinu, dno i zabrane, priđem uz vjetar, sidro spustim, popustim lanac i zavozim krmom da se ukopa. Po lijepom vremenu dajem 3 do 4 puta okomitu udaljenost od dna do pramčanog valjka, a kad puše, i više. Zatim po obali provjeravam drži li.",
 		correction:
-			"Za sidrenje po lijepom vremenu uzmi 3 do 4 puta dubinu, a kad puše, daj i više.",
+			"Za sidrenje po lijepom vremenu uzmi 3 do 4 puta okomitu udaljenost od dna do pramčanog valjka, a kad puše, daj i više.",
 		ref: "IV.3",
 		source: "qa-doc-question",
 	},

@@ -74,7 +74,7 @@ const translation: IGlossaryTerm[] = [
 		term: "horgonyfény",
 		aka: ["horgonyzási fény"],
 		definition:
-			"A horgonyzó vízi jármű elöl elhelyezett, körben látható fehér fénye. 50 m-es hossztól hátul, lejjebb is kell egy fehér fény. A zátonyra futott jármű két piros fénnyel együtt használja.",
+			"A horgonyzó vízi jármű elöl elhelyezett, körben látható fehér fénye. 50 m-es hossztól hátul, lejjebb is kell egy fehér fény. A zátonyra futott jármű két piros fénnyel együtt használja. A 12 m-nél rövidebb, zátonyra futott hajón nem kötelező a két további vörös fény és a három gömb.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -177,7 +177,7 @@ const translation: IGlossaryTerm[] = [
 		term: "zátonyra futott vízi jármű",
 		aka: ["zátonyra futott"],
 		definition:
-			"A fenéken fennakadt vízi jármű. Éjjel a horgonyfényeket és két körben látható piros fényt mutat, nappal három gömböt. Ködben három harangütést ad, harangozik, majd újra hármat üt.",
+			"A fenéken fennakadt vízi jármű. Éjjel a horgonyfényeket és két körben látható piros fényt mutat, nappal három gömböt. Ködben három harangütést ad, harangozik, majd újra hármat üt. A 12 m-nél rövidebb, zátonyra futott hajón nem kötelező a két további vörös fény és a három gömb.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -219,7 +219,7 @@ const translation: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "gömb",
 		definition:
-			"Fekete, gömb alakú nappali jel. Egy gömb horgonyzást, kettő manőverezésre képtelen, három zátonyra futott vízi járművet jelez. Három gömböt az aknamentesítő jármű is mutat.",
+			"Fekete, gömb alakú nappali jel. Egy gömb horgonyzást, kettő manőverezésre képtelen, három zátonyra futott vízi járművet jelez. Három gömböt az aknamentesítő jármű is mutat. A 12 m-nél rövidebb, zátonyra futott hajón nem kötelező a két további vörös fény és a három gömb.",
 		lesson: "dnevni-znakovi",
 	},
 	{

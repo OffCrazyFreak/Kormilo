@@ -18,7 +18,7 @@
 		"title": "Schnellübersicht",
 		"description": "Das Wichtigste aus jeder Lektion, zum Wiederholen vor der Prüfung."
 	},
-	"exemptNote": "Du hast einen Führerschein, deshalb legst du die Erste Hilfe in der Prüfung nicht ab. Du kannst diese Lektion überspringen. Sie bleibt offen, falls du sie lesen möchtest.",
+	"exemptNote": "Du hast Erste Hilfe in den Einstellungen ausgeschlossen. Du kannst die Lektion trotzdem lesen.",
 	"recurring": {
 		"short": "Häufig",
 		"long": "Kommt oft in der Prüfung dran",

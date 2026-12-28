@@ -17,8 +17,8 @@
 			"note": "Két gömb függőleges vonalban, mint éjjel a két piros fény."
 		},
 		"aground": {
-			"name": "Zátonyra futott hajó",
-			"note": "Három gömb függőleges vonalban."
+			"name": "Zátonyra futott hajó, 12 m-től",
+			"note": "Három gömb függőleges vonalban. A 12 m-nél rövidebb, zátonyra futott hajónak nem kell mutatnia a két kiegészítő piros körfényt vagy a három gömböt."
 		},
 		"restricted-manoeuvrability": {
 			"name": "Korlátozottan manőverező",

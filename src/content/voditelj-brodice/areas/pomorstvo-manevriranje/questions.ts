@@ -435,7 +435,7 @@ const questions: IQuestion<"pomorstvo-manevriranje">[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Sidriš se na dubini od 6 m po lijepom vremenu. Koliko lanca otprilike daješ?",
+			"Sidriš se u mirnim uvjetima na dubini od 5 m, a lanac izlazi s pramca 1 m iznad vode. Koliko lanca otprilike daješ?",
 		options: [
 			{ id: "a", text: "6 m", correct: false },
 			{ id: "b", text: "Od 18 do 24 m", correct: true },
@@ -443,7 +443,7 @@ const questions: IQuestion<"pomorstvo-manevriranje">[] = [
 			{ id: "d", text: "Točno 10 m", correct: false },
 		],
 		explanation:
-			"Po lijepom vremenu daješ 3 do 4 puta više lanca od dubine, ovdje 18 do 24 m. Kad puše, daješ još više.",
+			"Zbroji 5 m dubine i 1 m visine pramca. U mirnim uvjetima 3 do 4 puta 6 m daje 18 do 24 m. Kad puše, računaj na veću duljinu.",
 		difficulty: 2,
 		source: "original",
 	},
@@ -522,7 +522,7 @@ const questions: IQuestion<"pomorstvo-manevriranje">[] = [
 			{ id: "f", text: "Netočno", correct: false },
 		],
 		explanation:
-			"Duži lanac vuče sidro vodoravnije po dnu, pa ono bolje drži. Pravilo 3 do 4 puta dubina vrijedi za lijepo vrijeme.",
+			"Duži lanac vuče sidro vodoravnije po dnu, pa ono bolje drži. Omjer 3 do 4 prema 1 polazište je za mirne uvjete i računa se od dna do pramca.",
 		difficulty: 2,
 		source: "original",
 	},

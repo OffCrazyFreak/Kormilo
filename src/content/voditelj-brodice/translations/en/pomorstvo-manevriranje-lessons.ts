@@ -496,7 +496,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**How much chain or rope?** In good weather let out **3 to 4 times** the depth. When it is blowing, when you expect wind or when you stay overnight, let out even more.\n\nExample: a depth of 5 m means 15 to 20 m of chain.\n\nThink also of the **swinging circle**: the boat swings round the anchor in a circle whose radius is the distance from the anchor to the stern. No other vessels or shallows may be inside that circle.",
+					"**How much chain or rope?** Measure the vertical distance from the seabed to where the chain or rope leaves the bow. Add the water depth and the height of that point above the water. In calm conditions, **3 to 4 times that distance** can be a starting point. Adjust for wind, waves, current, changes in water level, the seabed and your gear. Allow for more when it is windy, when you expect wind or when you stay overnight.\n\nFor example, with 5 m of water and the bow 1 m above it, multiply 6 m by 3 to 4 to get 18 to 24 m of chain.\n\nThink also of the **swinging circle**: the boat swings round the anchor in a circle whose radius is the distance from the anchor to the stern. No other vessels or shallows may be inside that circle.",
 			},
 			{
 				type: "visual",
@@ -565,7 +565,7 @@ const lessons: ILesson[] = [
 				title: "Remember",
 				items: [
 					"Best seabed: mud and sand. Worst: rock.",
-					"Chain: 3 to 4 times the depth, more in wind.",
+					"Chain: in calm conditions, 3 to 4 times the sum of water depth and bow height above water. Allow for more in wind.",
 					"Anchor mass by the Pravilnik: for 7 m, main 9 kg, auxiliary 4 kg.",
 					"Approach into the wind or current, lower the anchor, then go astern.",
 					"Never over cables and pipelines.",
@@ -576,7 +576,7 @@ const lessons: ILesson[] = [
 		],
 		cheatSheet: [
 			"Seabed: mud and sand best, rock worst.",
-			"Chain 3 to 4 times the depth, more when it blows.",
+			"Chain: in calm conditions, 3 to 4 times the sum of water depth and bow height above water. Allow for more in wind.",
 			"Anchor mass: table in the Pravilnik NN 13/20 (7 m: 9 kg), traditional anchor +25%.",
 			"Swinging circle: radius from the anchor to the stern.",
 			"Approach bow into the wind or current, lower the anchor.",

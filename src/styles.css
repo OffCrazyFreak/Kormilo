@@ -6,6 +6,10 @@
 
 @import 'tw-animate-css';
 
+/* The vendored Taste Skill scripts would otherwise add unused utilities. */
+@source not "../.agents/skills/design-taste-frontend";
+@source not "../.claude/skills/design-taste-frontend";
+
 @custom-variant dark (&:is(.dark *):not(.force-light *));
 
 :root,

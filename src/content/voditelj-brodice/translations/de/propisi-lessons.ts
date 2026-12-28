@@ -226,7 +226,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Kategorie B** (ab 16 Jahren) darf ein Boot für den persönlichen Gebrauch in den Gebieten **III und IV** (bis 12 NM von der Küste) führen und eine **Yacht bis 18 m** für den persönlichen Gebrauch oder ohne Besatzung vermietet befehligen. B umfasst alles, was A erlaubt.\n\nAchtung: Ein Boot mit einem Motor, der stärker ist als **15 kW**, darfst du erst führen, wenn du **18 Jahre** alt bist.\n\nEin **Wassermotorrad (skuter)** ist nur im Gebiet **IIIc** erlaubt, und zwar in den Binnengewässern und im Küstenmeer Kroatiens.\n\nDie **Konstruktionskategorie** eines Fahrzeugs (A, B, C, D) ist ein Baukennzeichen, nicht dein Bootsführerschein. Ein Boot der Konstruktionskategorie D darf nur ins Gebiet IV, Kategorie C höchstens bis III. Die Einschränkungen für dein Boot stehen in der Eintragungsbescheinigung (upisni list).",
+					"Mit **Kategorie B** (ab 16 Jahren) darfst du ein privat genutztes oder ohne Besatzung gemietetes Boot in den Gebieten **III und IV** (bis 12 NM von der Küste) führen und eine **Yacht bis 18 m** für den persönlichen Gebrauch oder eine ohne Besatzung gemietete Yacht dieser Größe führen. B umfasst alles, was A erlaubt.\n\nKategorie B reicht auch für bestimmte gewerbliche Tätigkeiten, etwa für die Personenbeförderung in den Gebieten IIIc und IV. Die Anforderungen hängen von der Tätigkeit, dem Fahrtgebiet und der Besatzung ab.\n\nAchtung: Ein Boot mit einem Motor, der stärker ist als **15 kW**, darfst du erst führen, wenn du **18 Jahre** alt bist.\n\nEin **Wassermotorrad (skuter)** ist nur im Gebiet **IIIc** erlaubt, und zwar in den inneren Meeresgewässern und im Küstenmeer Kroatiens.\n\nDie **Konstruktionskategorie** eines Fahrzeugs (A, B, C, D) ist ein Baukennzeichen, nicht dein Bootsführerschein. Ein Boot der Konstruktionskategorie D darf nur ins Gebiet IV, Kategorie C höchstens bis III. Die Einschränkungen für dein Boot stehen in der Eintragungsbescheinigung (upisni list).",
 			},
 			{
 				type: "text",
@@ -372,7 +372,7 @@ const lessons: ILesson[] = [
 					],
 					[
 						"Außerordentliche Prüfung (izvanredni pregled)",
-						"nach einem Unfall, einer größeren Reparatur oder Änderung, eines Wechsels von privater zu gewerblicher Nutzung oder einer Änderung des Fahrtgebiets, wenn eine regelmäßige Prüfung verschoben wurde oder Zweifel an der Sicherheit besteht",
+						"nach einem Unfall, einer größeren Reparatur oder Änderung, eines Wechsels von privater zu gewerblicher Nutzung oder einer Änderung des Fahrtgebiets, wenn eine regelmäßige Prüfung verschoben wurde oder Zweifel an der Sicherheit bestehen",
 					],
 				],
 			},

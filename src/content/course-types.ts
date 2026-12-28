@@ -72,7 +72,7 @@ export interface ICourse {
 	studyCards: IStudyCard[];
 	glossary: ICourseTerm[];
 	recurringTopics: IRecurringTopic[];
-	/** Lessons a learner with a driving licence is exempt from at the B exam, so mock exams and readiness leave their questions out. */
+	/** Lessons excluded from B mock exams and readiness when the licence setting is on. */
 	firstAidLessonSlugs: string[];
 	/** The oral cards on first aid, tagged the same way for a learner with a driving licence. */
 	firstAidCardIds: string[];

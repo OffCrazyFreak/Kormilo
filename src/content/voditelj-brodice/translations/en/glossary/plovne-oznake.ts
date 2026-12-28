@@ -352,7 +352,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "white sector",
 		definition:
-			"The sector in which the light is white; it usually shows the safe approach. If the light changes colour, you are leaving it: check your position on the chart and return to white if needed.",
+			"A white sector often marks an approach but does not guarantee safe passage along its entire length. Before changing course, check your position, sector limits and hazards on the chart.",
 		lesson: "karakteristike-svjetla",
 	},
 	{

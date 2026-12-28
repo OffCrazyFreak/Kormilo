@@ -104,7 +104,7 @@ const lessons: ILesson<"propisi">[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Pravila koja vrijede za tebe ovise o tome čime plovite. Zato prvo treba znati imena.\n\n**Brodica** je plovilo za more koje smije prevoziti najviše 12 putnika, a trup mu je dulji od 2,5 m i najviše 15 m. Brodica je i manje plovilo ako mu motori ukupno imaju više od 5 kW.",
+					"Pravila koja vrijede za tebe ovise o tome čime ploviš. Zato prvo treba znati imena.\n\n**Brodica** je plovilo za more koje smije prevoziti najviše 12 putnika, a trup mu je dulji od 2,5 m i najviše 15 m. Brodica je i manje plovilo ako mu motori ukupno imaju više od 5 kW.",
 			},
 			{
 				type: "table",
@@ -222,7 +222,7 @@ const lessons: ILesson<"propisi">[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"**Kategorija B** (od navršenih 16 godina) smije upravljati brodicom za osobne potrebe u području **III i IV** (do 12 NM od obale) i zapovijedati **jahtom do 18 m** za osobne potrebe ili iznajmljenom bez posade. B pokriva sve što smije A.\n\nPazi: brodicom s motorom jačim od **15 kW** smiješ upravljati tek kad navršiš **18 godina**.\n\n**Skuter** smije samo u području **IIIc**, i to u unutarnjim morskim vodama i teritorijalnom moru RH.\n\n**Projektna kategorija** plovila (A, B, C, D) je oznaka gradnje, ne tvoja dozvola. Brodica projektne kategorije D smije samo u područje IV, kategorije C najdalje u III. Ograničenja za tvoju brodicu pišu u upisnom listu.",
+					"S uvjerenjem **kategorije B** (od 16 godina) smiješ upravljati brodicom za osobne potrebe ili brodicom unajmljenom bez posade u područjima **III i IV** (do 12 NM od obale) i zapovijedati **jahtom do 18 m** za osobne potrebe ili iznajmljenom bez posade. B pokriva sve što smije A.\n\nZa neke gospodarske namjene dovoljna je B, primjerice za prijevoz putnika u područjima IIIc i IV. Uvjeti ovise o namjeni, području plovidbe i posadi.\n\nPazi: brodicom s motorom jačim od **15 kW** smiješ upravljati tek kad navršiš **18 godina**.\n\n**Skuter** smije samo u području **IIIc**, i to u unutarnjim morskim vodama i teritorijalnom moru RH.\n\n**Projektna kategorija** plovila (A, B, C, D) je oznaka gradnje, ne tvoja dozvola. Brodica projektne kategorije D smije samo u područje IV, kategorije C najdalje u III. Ograničenja za tvoju brodicu pišu u upisnom listu.",
 			},
 			{
 				type: "text",

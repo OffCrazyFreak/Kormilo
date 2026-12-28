@@ -48,6 +48,30 @@ A production server without `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`, `GOOGLE_CLI
 
 TypeScript scripts in `scripts/` run with plain Node through `scripts/alias-loader.mjs`; see [scripts/README.md](../scripts/README.md).
 
+## Verify a production release
+
+After Netlify publishes a release or rollback, run this from a trusted checkout before marking the release verified. Take the full commit ID from the intended release on main. For a normal release, use the merge commit, not the tip of dev. Fetch it locally first.
+
+```sh
+git fetch origin main
+DB_MODE=turso pnpm check:release FULL_RELEASE_COMMIT
+```
+
+Replace the placeholder with the 40-character commit ID. Use an authenticated Netlify CLI on PATH with access to the site and production function settings. Supply the production Turso URL and token through the existing local configuration. Prefer a read-only token. Keep the command out of public checks and preview builds.
+
+Run `netlify --version` before the release check. If the shell cannot find Netlify, locate the `netlify` executable in an existing trusted installation. In Bash or Zsh, replace the example directory below with the directory containing that executable. The change lasts only for this shell and its child processes.
+
+```sh
+export PATH="/path/to/trusted/bin:$PATH"
+netlify --version
+```
+
+Once the version prints, run the release command above in the same shell. The check needs network access to Netlify and Turso.
+
+The command checks the published main deployment before and after reading Turso. It rejects a deployment switch even if the commit stays the same. For each function setting, it checks the site first and then the team if the site record has no applicable entry. Within each record, production takes precedence over all deploy contexts. A failed lookup stops verification. It matches the local database address to the current production function settings and compares migration timestamps and SQL hashes with the Git revision, ignoring local edits. It reads only the migration ledger. It cannot detect manual schema edits or prove which settings a running deployment loaded before a configuration change.
+
+A nonzero exit means the release is unverified. Check the deployment and access first. Investigate missing or changed migrations before taking action. Extra migrations can remain after a rollback. Review compatibility before proceeding. The check never applies or reverses migrations.
+
 ## Feature import boundaries
 
 Fallow reads the groups and allowed import directions from `.fallowrc.json`. Continuous integration runs the check through `pnpm check`. The same rules apply to static imports, type imports and lazy `import()` calls with a resolvable path.
@@ -148,13 +172,10 @@ Skills live once in `.agents/skills/<name>/`, where Codex finds them; `.claude/s
 | `ui-handover` | Accessibility, browser check at 375 and 1440 wide and PR screenshots before a UI change is handed over |
 | `document-subsystem` | Writing or updating one `docs/<NAME>.md` |
 | `worktree-checks` | Install, checks, dev server and dependency changes inside a git worktree |
-| `frontend-design` | Visual direction for new or redesigned UI |
+| `design-taste-frontend` | Visual direction for new or redesigned UI |
 | `shadcn` | Looking up shadcn/ui components; add them by hand as [UI components](#ui-components) says, never with `shadcn add`, which changes `package.json` |
 | `better-auth-best-practices` | Sign-in and session setup |
-| `zod` | Input validation in server functions |
-| `posthog-instrumentation` | Analytics events, once #28 (Analytics) lands |
 | `sentry-debug-issue` | Finding and fixing an error reported in Sentry |
-| `seo-audit` | Checking search visibility |
 
 MCP servers (connections that let an agent read a service directly) are listed twice with the same entries: `.mcp.json` for Claude Code and `.codex/config.toml` for Codex. Keep both files in step. They hold no keys: Sentry, PostHog, Cloudflare and Netlify ask each person to sign in on first use (`/mcp` in Claude Code, `codex mcp login <name>` in Codex, and `npx netlify-cli login` for Netlify). Sentry is scoped to the `kormilo` project. Claude Code asks you to approve the project's servers on first use, and Codex loads `.codex/config.toml` only after you trust the project. Browser tools such as `chrome-devtools` stay in each person's own user config, because the browser path differs per machine.
 

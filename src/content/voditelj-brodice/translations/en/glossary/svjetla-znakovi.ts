@@ -71,7 +71,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "anchor light",
 		definition:
-			"White all-round light shown at the bow by a vessel at anchor. From 50 m a second, lower white one is shown at the stern. A vessel aground shows it together with two red lights.",
+			"White all-round light shown at the bow by a vessel at anchor. From 50 m a second, lower white one is shown at the stern. A vessel aground shows it together with two red lights. Aground vessels under 12 m need not show the two extra red lights or three balls.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -170,7 +170,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "vessel aground",
 		definition:
-			"A vessel that has run onto the bottom. At night it shows anchor lights and two red all-round lights, by day three balls. In fog it gives three strokes of the bell, ringing, then three strokes.",
+			"A vessel that has run onto the bottom. At night it shows anchor lights and two red all-round lights, by day three balls. In fog it gives three strokes of the bell, ringing, then three strokes. Aground vessels under 12 m need not show the two extra red lights or three balls.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -212,7 +212,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "ball",
 		definition:
-			"Round black day shape. One ball means at anchor, two not under command, three aground; a mine-clearing vessel also shows three.",
+			"Round black day shape. One ball means at anchor, two not under command, three aground; a mine-clearing vessel also shows three. Aground vessels under 12 m need not show the two extra red lights or three balls.",
 		lesson: "dnevni-znakovi",
 	},
 	{

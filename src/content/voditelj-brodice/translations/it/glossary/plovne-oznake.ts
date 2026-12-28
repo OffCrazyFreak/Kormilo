@@ -348,7 +348,7 @@ const terms: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "settore bianco",
 		definition:
-			"Il settore in cui la luce è bianca; di solito indica l'avvicinamento sicuro. Se la luce cambia colore, ne stai uscendo: controlla la posizione sulla carta e, se serve, torna nel bianco.",
+			"Il settore bianco indica spesso la via di accesso, ma non garantisce un passaggio sicuro per tutto il percorso. Prima di cambiare rotta, controlla sulla carta la tua posizione, i limiti dei settori e i pericoli.",
 		lesson: "karakteristike-svjetla",
 	},
 	{

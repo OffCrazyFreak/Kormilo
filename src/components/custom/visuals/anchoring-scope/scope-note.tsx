@@ -1,5 +1,7 @@
+import type { ReactNode } from "react";
 import { useTranslations } from "use-intl";
 import {
+	BOW_HEIGHT,
 	formatChainRange,
 	formatMetres,
 	type Weather,
@@ -14,26 +16,16 @@ interface IScopeNoteProps {
 /** The lesson's chain rule for the chosen depth; in wind it says "more" with no number, as the lesson does. */
 export default function ScopeNote({ depth, weather }: IScopeNoteProps) {
 	const t = useTranslations("visuals.anchoring-scope");
-	const calmText = t("chainRange", formatChainRange(depth));
+	const values = {
+		depth: formatMetres(depth),
+		bow: formatMetres(BOW_HEIGHT),
+		range: t("chainRange", formatChainRange(depth)),
+		b: (chunks: ReactNode) => <strong>{chunks}</strong>,
+	};
 
 	return (
 		<StatusBox className="text-[0.9rem] leading-relaxed" aria-live="polite">
-			{weather === "calm" ? (
-				<p>
-					{t.rich("note.calm", {
-						depth: formatMetres(depth),
-						range: calmText,
-						b: (chunks) => <strong>{chunks}</strong>,
-					})}
-				</p>
-			) : (
-				<p>
-					{t.rich("note.wind", {
-						range: calmText,
-						b: (chunks) => <strong>{chunks}</strong>,
-					})}
-				</p>
-			)}
+			<p>{t.rich(weather === "calm" ? "note.calm" : "note.wind", values)}</p>
 			<p className="mt-3 text-[0.8rem] text-ink/70">{t("note.scale")}</p>
 		</StatusBox>
 	);

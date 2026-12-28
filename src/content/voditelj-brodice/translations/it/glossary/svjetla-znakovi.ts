@@ -72,7 +72,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "fanale di ancoraggio",
 		definition:
-			"Fanale bianco visibile in ogni direzione, a prua, di un'unità all'ancora. Da 50 m ne serve un secondo a poppa, più basso. L'unità incagliata lo accende insieme a due fanali rossi.",
+			"Fanale bianco visibile in ogni direzione, a prua, di un'unità all'ancora. Da 50 m ne serve un secondo a poppa, più basso. L'unità incagliata lo accende insieme a due fanali rossi. Le unità incagliate sotto i 12 m non sono tenute a mostrare i due fanali rossi aggiuntivi o i tre palloni.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -172,7 +172,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "unità incagliata",
 		definition:
-			"Unità che si è arenata sul fondo. Di notte mostra i fanali di ancoraggio e due fanali rossi, di giorno tre palloni. Con la nebbia dà tre colpi di campana, il suono rapido e altri tre colpi.",
+			"Unità che si è arenata sul fondo. Di notte mostra i fanali di ancoraggio e due fanali rossi, di giorno tre palloni. Con la nebbia dà tre colpi di campana, il suono rapido e altri tre colpi. Le unità incagliate sotto i 12 m non sono tenute a mostrare i due fanali rossi aggiuntivi o i tre palloni.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -213,7 +213,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "pallone",
 		definition:
-			"Segnale diurno nero e rotondo. Uno indica all'ancora, due unità che non può governare, tre incagliata; anche l'unità impegnata nel dragaggio di mine ne mostra tre.",
+			"Segnale diurno nero e rotondo. Uno indica all'ancora, due unità che non può governare, tre incagliata; anche l'unità impegnata nel dragaggio di mine ne mostra tre. Le unità incagliate sotto i 12 m non sono tenute a mostrare i due fanali rossi aggiuntivi o i tre palloni.",
 		lesson: "dnevni-znakovi",
 	},
 	{

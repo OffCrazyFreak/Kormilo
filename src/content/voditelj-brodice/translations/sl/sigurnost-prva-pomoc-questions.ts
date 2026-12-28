@@ -1028,7 +1028,7 @@ const translation: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "Z vozniškim dovoljenjem ali drugo listino o opravljeni prvi pomoči",
+				text: "S pisnim dokazilom o opravljenem izpitu iz prve pomoči",
 				correct: true,
 			},
 			{
@@ -1048,7 +1048,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Če imaš pisno dokazilo o opravljeni prvi pomoči pri drugem organu, izpita ne opravljaš ponovno. V praksi priložiš kopijo vozniškega dovoljenja.",
+			"Če komisiji predložiš pisno dokazilo o opravljenem izpitu iz prve pomoči pri drugem organu, ti ga ni treba ponavljati. Pri uradu preveri, ali sprejme kopijo tvojega vozniškega dovoljenja.",
 		ruleRef:
 			"Pravilnik o brodicama i jahtama (NN 27/05 in spremembe), 63. člen",
 		difficulty: 1,

@@ -32,7 +32,7 @@
 			"passA": "You pass with {percent}% correct, that is {needed} of {total}.",
 			"questionsB": "{total, plural, one {# question} other {# questions}}, {perSubject} from each of the {subjects} subjects, one subject at a time.",
 			"passB": "You pass a subject with {needed} of {total} correct, and the exam only if you pass every subject.",
-			"firstAidExempt": "You hold a driving licence, so we do not ask about first aid, just like in the real exam.",
+			"firstAidExempt": "Your mock exam settings exclude first aid.",
 			"navigation": "You can go back to any question, flag it for later and submit the exam before the end.",
 			"simulationNote": "The real exam is oral, before a three-member examining board, and each subject is marked separately. There is no official list or number of questions, so this is our simulation."
 		},

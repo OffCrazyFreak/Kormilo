@@ -351,7 +351,7 @@ const translation: IGlossaryTerm[] = [
 		area: "plovne-oznake",
 		term: "fehér fényszektor",
 		definition:
-			"Az a szektor, amelyben a fény fehér. Leggyakrabban a biztonságos megközelítést mutatja. Ha a fény színe megváltozik, elhagyod a szektort. Ellenőrizd a helyzeted a térképen, és szükség esetén térj vissza a fehér szektorba.",
+			"A fehér szektor gyakran a bejáratot jelzi, de nem garantál biztonságos áthaladást a teljes szakaszon. Irányváltás előtt ellenőrizd a térképen a helyzetedet, a szektorhatárokat és a veszélyeket.",
 		lesson: "karakteristike-svjetla",
 	},
 	{

@@ -518,7 +518,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Prima la buona notizia: se hai la **patente di guida** (o un'altra prova di aver superato il primo soccorso), all'esame per la B **non sostieni** la prova di primo soccorso (vedi la lezione Come ottenere il certificato di competenza).\n\nSu una barca (brodica) però questa conoscenza ti serve comunque, perché i soccorsi sono lontani.",
+					"Se presenti alla commissione una prova scritta di aver superato l’esame di primo soccorso presso un altro ente, non devi ripeterlo. Chiedi all’ufficio se accetta una copia della tua patente di guida (vedi la lezione Come ottenere il certificato di competenza).\n\nSu una barca (brodica) però questa conoscenza ti serve comunque, perché i soccorsi sono lontani.",
 			},
 			{
 				type: "table",
@@ -545,7 +545,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Ricorda",
 				items: [
-					"La patente di guida ti esonera dalla prova di primo soccorso.",
+					"Per l’esonero serve una prova scritta.",
 					"Lesioni: termiche, meccaniche, chimiche.",
 					"Cassetta di pronto soccorso: all'asciutto, a portata di mano, con scadenze valide.",
 				],
@@ -554,7 +554,7 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "sigurnost-prva-pomoc-033" },
 		],
 		cheatSheet: [
-			"Patente di guida = prova di primo soccorso per l'esame.",
+			"Chiedi all’ufficio se accetta una copia della tua patente di guida.",
 			"Fonti di lesioni: termiche, meccaniche, chimiche.",
 			"Cassetta di pronto soccorso da IIIc in poi.",
 			"Emergenza: 112, in mare 195 e VHF 16.",

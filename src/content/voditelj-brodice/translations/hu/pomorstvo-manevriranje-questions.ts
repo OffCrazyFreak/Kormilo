@@ -723,7 +723,7 @@ const translation: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"Szép időben 6 m mély vízben horgonyzol. Körülbelül mennyi láncot engedsz ki?",
+			"Nyugodt körülmények között horgonyzol 5 m mély vízben. A lánc az orrnál 1 m-rel a vízszint felett fut ki. Körülbelül mennyi láncot engedsz ki?",
 		options: [
 			{
 				id: "a",
@@ -747,7 +747,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Szép időben a mélység 3-4-szeresének megfelelő lánc kell, tehát itt 18 és 24 m között. Szeles időben ennél többet engedj ki.",
+			"Add össze az 5 m vízmélységet és az 1 m orrmagasságot. Nyugodt körülmények között a 6 m 3-4-szerese 18 és 24 m közé esik. Szélben hosszabb lánccal számolj.",
 		difficulty: 2,
 		source: "original",
 	},
@@ -859,7 +859,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"A hosszabb lánc vízszintesebben húzza a horgonyt a fenéken, így az jobban tart. A mélység 3-4-szeresére vonatkozó szabály szép időre érvényes.",
+			"A hosszabb lánc vízszintesebben húzza a horgonyt a fenéken, így az jobban tart. Nyugodt körülmények között a fenék és az orr közötti függőleges távolság 3-4-szerese a kiindulópont.",
 		difficulty: 2,
 		source: "original",
 	},

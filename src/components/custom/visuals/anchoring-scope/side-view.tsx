@@ -3,7 +3,10 @@ import { useTranslations } from "use-intl";
 import AnchorMark from "@/components/custom/visuals/anchoring-scope/anchor-mark";
 import {
 	anchorDistance,
+	DEPTH_RANGE,
 	formatMetres,
+	MAX_SCOPE,
+	seabedToBow,
 	type Weather,
 } from "@/components/custom/visuals/anchoring-scope/scope";
 import StepArrow from "@/components/custom/visuals/anchoring-scope/step-arrow";
@@ -26,6 +29,7 @@ interface ISideViewProps {
 
 const WIDTH = 360;
 const WATER_Y = 84;
+const BOW_Y = WATER_Y - 10;
 const ANCHOR_X = 56;
 const BOAT_LENGTH = 68;
 const ROOM = WIDTH - ANCHOR_X - BOAT_LENGTH - 8;
@@ -40,14 +44,16 @@ export default function SideView({
 }: ISideViewProps) {
 	const t = useTranslations("visuals.anchoring-scope");
 	const arrowId = useId();
-	const scale = ROOM / (6 * Math.sqrt(depth * 12));
+	const scale =
+		ROOM /
+		(MAX_SCOPE * Math.sqrt(seabedToBow(depth) * seabedToBow(DEPTH_RANGE.max)));
 	const bedY = WATER_Y + 41 + depth * 3;
 	const height = bedY + 40;
 	const reach = anchorDistance(depth, length) * scale;
 	const bowX = Math.min(ANCHOR_X + reach * bowShare(step), ROOM + ANCHOR_X);
 	const down = anchorDown(step);
 	const dx = bowX - ANCHOR_X;
-	const chain = `M${bowX} ${WATER_Y + 3} Q${bowX - dx * 0.35} ${bedY} ${ANCHOR_X + dx * 0.3} ${bedY} L${ANCHOR_X} ${bedY}`;
+	const chain = `M${bowX} ${BOW_Y} Q${bowX - dx * 0.35} ${bedY} ${ANCHOR_X + dx * 0.3} ${bedY} L${ANCHOR_X} ${bedY}`;
 
 	return (
 		<Stage
@@ -148,7 +154,7 @@ export default function SideView({
 					<line
 						x1={ANCHOR_X}
 						x2={ANCHOR_X}
-						y1={WATER_Y}
+						y1={BOW_Y}
 						y2={bedY}
 						stroke={PALETTE.sun}
 						strokeWidth="2"

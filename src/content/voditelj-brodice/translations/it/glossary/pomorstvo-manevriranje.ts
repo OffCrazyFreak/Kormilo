@@ -388,7 +388,7 @@ const terms: IGlossaryTerm[] = [
 		area: "pomorstvo-manevriranje",
 		term: "catena dell'ancora",
 		definition:
-			"La catena che collega l'ancora alla barca. Con bel tempo cala da 3 a 4 volte la profondità, e di più quando soffia vento.",
+			"La catena che collega l'ancora alla barca. Con tempo calmo somma la profondità e l’altezza del musone di prua sull’acqua e usa da 3 a 4 volte il risultato come riferimento. Con vento serve più catena.",
 		lesson: "sidrenje",
 	},
 	{

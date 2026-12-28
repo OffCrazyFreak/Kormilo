@@ -1375,7 +1375,7 @@ const translation: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "Irányt váltasz, hogy visszatérj a fehér szektorba, mert a piros rendszerint veszélyt fed",
+				text: "Irányváltás előtt ellenőrizd a tengeri térképen a helyzetedet, a veszélyeket és a szektorhatárokat.",
 				correct: true,
 			},
 			{
@@ -1395,7 +1395,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"A piros és más színes szektorok többnyire sekély vizet és sziklákat fednek. Haladj a fehér szektorban. Ha másik szektorba kerülsz, változtass útirányt, és térj vissza.",
+			"A színes szektor veszélyt jelezhet, a fehér pedig a hajóutat mutathatja. Irányváltás előtt ellenőrizd a tengeri térképen a helyzetedet, a veszélyeket és a szektorhatárokat.",
 		difficulty: 2,
 		source: "original",
 	},

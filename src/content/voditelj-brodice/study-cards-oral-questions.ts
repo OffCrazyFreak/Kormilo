@@ -9,7 +9,7 @@ const studyCards: IStudyCard[] = [
 		prompt: "Koja svjetla brod nosi po noći?",
 		reworded: true,
 		answer:
-			"Jarbolno svjetlo je bijelo i svijetli 225°, krmeno je bijelo 135°, a bočna svijetle po 112,5°: desno zeleno, lijevo crveno.\nSprijeda vidiš jarbolno, crveno i zeleno. S desnog boka jarbolno i zeleno, s lijevog jarbolno i crveno, straga samo krmeno.\nVidiš oba bočna svjetla zajedno: plovilo ide ravno prema tebi. Vidiš samo bijelo krmeno: gledaš ga straga.\nMotorna brodica kraća od 7 m i ne brža od 7 čvorova smije nositi samo bijelo kružno (bočna ako može). Motorno plovilo kraće od 12 m nosi bočna i bijelo kružno, 12 do 50 m jarbolno, bočna i krmeno, a od 50 m i više dva jarbolna (stražnje više).\nJedrilica na jedra nosi bočna i krmeno, bez jarbolnog. Ispod 20 m smije trobojnu svjetiljku na vrhu jarbola.\nŽuto svjetlo iznad krmenog znači da plovilo nešto tegli.\nKružna svjetla jedno iznad drugog, odozgo prema dolje: dva crvena nesposoban za manevar, crveno-bijelo-crveno ograničen manevriranjem, tri crvena ograničen gazom, zeleno-bijelo koćar, crveno-bijelo ribar, bijelo-crveno peljar. Usidreno plovilo ima bijelo kružno svjetlo naprijed, a od 50 m još jedno straga, niže. Nasukano nosi svjetla sidrenja i dva crvena kružna u okomici.\nTegljač nosi dva jarbolna svjetla u okomici (tri ako je tegalj dulji od 200 m), bočna, krmeno i žuto svjetlo iznad krmenog.",
+			"Jarbolno svjetlo je bijelo i svijetli 225°, krmeno je bijelo 135°, a bočna svijetle po 112,5°: desno zeleno, lijevo crveno.\nSprijeda vidiš jarbolno, crveno i zeleno. S desnog boka jarbolno i zeleno, s lijevog jarbolno i crveno, straga samo krmeno.\nVidiš oba bočna svjetla zajedno: plovilo ide ravno prema tebi. Vidiš samo bijelo krmeno: gledaš ga straga.\nMotorna brodica kraća od 7 m čija je najveća brzina do 7 čvorova smije nositi samo bijelo kružno (bočna ako može). Motorno plovilo kraće od 12 m smije nositi bočna i bijelo kružno, od 12 do manje od 50 m jarbolno, bočna i krmeno, a od 50 m i više dva jarbolna (stražnje više).\nJedrilica na jedra nosi bočna i krmeno, bez jarbolnog. Ispod 20 m smije trobojnu svjetiljku na vrhu jarbola.\nŽuto svjetlo iznad krmenog znači da plovilo nešto tegli.\nKružna svjetla jedno iznad drugog, odozgo prema dolje: dva crvena nesposoban za manevar, crveno-bijelo-crveno ograničen manevriranjem, tri crvena ograničen gazom, zeleno-bijelo koćar, crveno-bijelo ribar, bijelo-crveno peljar. Usidreno plovilo ima bijelo kružno svjetlo naprijed, a od 50 m još jedno straga, niže. Nasukano nosi svjetla sidrenja i dva crvena kružna u okomici.\nTegljač nosi dva jarbolna svjetla u okomici (tri ako je tegalj dulji od 200 m), bočna, krmeno i žuto svjetlo iznad krmenog.\nNa nasukanom plovilu kraćem od 12 m dva dodatna crvena svjetla i tri kugle nisu obvezni.",
 		ref: "Usmeni 1",
 		source: "qa-doc-question",
 	},
@@ -64,7 +64,7 @@ const studyCards: IStudyCard[] = [
 		prompt:
 			"Kako čitaš oznaku svjetionika: boju svjetla, domet i visinu iznad mora?",
 		answer:
-			"Redoslijed zapisa je boja, ritam, period (s), visina (m) i domet (M). Boje: B bijelo, C crveno, Z zeleno, Ž žuto.\nRitmovi: F stalno, Fl (Bl) bljesak, Oc (Pk) prekidno, Iso (Izo) svjetlo i tama jednako, LFl (DBl) dugi bljesak od najmanje 2 s, Q (K) brzi i VQ (VK) vrlo brzi bljeskovi.\nPrimjer: B C Bl(4) 10s 21m 15-10M. Svjetlo je bijelo i crveno (u različitim sektorima), bljeska u grupama od četiri, grupa se ponavlja svakih 10 s, svjetlo je 21 m iznad mora, a bijelo se vidi 15 milja, crveno 10 milja.\nDrugi primjer: B Izo 4s 12m 6M je bijelo svjetlo, jednako svjetla i tame, period 4 s, 12 m iznad mora, domet 6 milja.\nPlovi u bijelom sektoru. Ako svjetlo promijeni boju, promijeni kurs i vrati se u bijelo. Pot je sektor zatamnjenja, u kojem se svjetlo ne vidi.",
+			"Redoslijed zapisa je boja, ritam, period (s), visina (m) i domet (M). Boje: B bijelo, C crveno, Z zeleno, Ž žuto.\nRitmovi: F stalno, Fl (Bl) bljesak, Oc (Pk) prekidno, Iso (Izo) svjetlo i tama jednako, LFl (DBl) dugi bljesak od najmanje 2 s, Q (K) brzi i VQ (VK) vrlo brzi bljeskovi.\nPrimjer: B C Bl(4) 10s 21m 15-10M. Svjetlo je bijelo i crveno (u različitim sektorima), bljeska u grupama od četiri, grupa se ponavlja svakih 10 s, svjetlo je 21 m iznad mora, a bijelo se vidi 15 milja, crveno 10 milja.\nDrugi primjer: B Izo 4s 12m 6M je bijelo svjetlo, jednako svjetla i tame, period 4 s, 12 m iznad mora, domet 6 milja.\nBijeli sektor često označava siguran prilaz, ali ne jamči siguran prolaz cijelom duljinom. Prije promjene kursa na karti provjeri svoj položaj, granice sektora i opasnosti. Pot je sektor zatamnjenja, u kojem se svjetlo ne vidi.",
 		ref: "Usmeni 6",
 		source: "qa-doc-question",
 	},
@@ -86,7 +86,7 @@ const studyCards: IStudyCard[] = [
 		prompt:
 			"Koja je vrsta morskog dna najpogodnija za sidrenje i koje sidro upotrijebiš?",
 		answer:
-			"Mulj i pijesak su najbolje dno, jer se sidro lijepo ukopa (pijesak dobro drži samo po mirnom vremenu). Šljunak drži slabije, dobro samo po mirnom vremenu. Kamen je najgore: sidro ne drži ili se zaglavi. Vrstu dna vidiš na karti po slovima M, P, Š, K.\nDanforth je plosnato sidro s dva široka kraka, dobro u pijesku i mulju. Hall ima pomične krake i ide na veće brodove. Mačak ima četiri kraka i ide na male brodice.\nLanca ili konopa daj 3 do 4 puta dubinu po lijepom vremenu, više kad puše.",
+			"Mulj i pijesak su najbolje dno, jer se sidro lijepo ukopa (pijesak dobro drži samo po mirnom vremenu). Šljunak drži slabije, dobro samo po mirnom vremenu. Kamen je najgore: sidro ne drži ili se zaglavi. Vrstu dna vidiš na karti po slovima M, P, Š, K.\nDanforth je plosnato sidro s dva široka kraka, dobro u pijesku i mulju. Hall ima pomične krake i ide na veće brodove. Mačak ima četiri kraka i ide na male brodice.\nLanca ili konopa daj 3 do 4 puta okomitu udaljenost od dna do pramčanog valjka po lijepom vremenu, više kad puše.",
 		ref: "Usmeni 8",
 		source: "qa-doc-question",
 	},
@@ -119,7 +119,7 @@ const studyCards: IStudyCard[] = [
 		level: "B",
 		prompt: "Koji su radni kanali za radio-telefoniju?",
 		answer:
-			"Kanali su 1 do 26 i 60 do 88, a kanal 70 je samo DSC.\nKanal 16 (156,8 MHz): pogibelj, sigurnost i pozivanje, obalne postaje ga slušaju neprekidno.\nLučka kapetanija 10, marine 17 (snaga do 1 W), lučke uprave 09, peljari 12.\nRadni kanal dogovoriš pozivom na 16, a poziv na 16 smije trajati najviše jednu minutu.",
+			"Kanali su 1 do 26 i 60 do 88 te, među ostalima, 1027 i 1028, a kanal 70 je samo DSC.\nKanal 16 (156,8 MHz): pogibelj, sigurnost i pozivanje, obalne postaje ga slušaju neprekidno.\nLučka kapetanija 10, marine 17 (snaga do 1 W), lučke uprave 09, peljari 12.\nRadni kanal dogovoriš pozivom na 16, a poziv na 16 smije trajati najviše jednu minutu.",
 		ref: "Usmeni 11",
 		source: "qa-doc-question",
 	},

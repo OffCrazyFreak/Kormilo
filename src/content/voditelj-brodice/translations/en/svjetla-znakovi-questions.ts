@@ -205,7 +205,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Which lights must a power-driven boat (brodica) shorter than 7 m, whose maximum speed is no more than 7 knots, show?",
+			"Which alternative lights may a power-driven boat (brodica) under 7 m show if its maximum speed is 7 knots or less?",
 		options: [
 			{
 				id: "a",
@@ -222,7 +222,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"A power-driven boat (brodica) under 7 m with a maximum speed of 7 knots or less may show a white all-round light (kružno svjetlo). It must also show sidelights if practicable.",
-		ruleRef: "COLREG, Rule 23",
+		ruleRef: "NN 52/2025, Art. 26",
 		difficulty: 1,
 		source: "original",
 	},
@@ -254,7 +254,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"A power-driven vessel shorter than 12 m may replace the masthead light and the sternlight with one white all-round light. The sidelights must still be lit.",
-		ruleRef: "COLREG, Rule 23",
+		ruleRef: "NN 52/2025, Art. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -265,7 +265,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"What is the minimum set of lights a 30 m power-driven ship must show while under way?",
+			"What is the minimum set of lights a 30 m power-driven vessel must show when underway?",
 		options: [
 			{
 				id: "a",
@@ -285,8 +285,8 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"A power-driven ship shorter than 50 m needs one masthead light, two sidelights and a sternlight. It may have a second masthead light, but does not have to.",
-		ruleRef: "COLREG, Rule 23",
+			"A 30 m vessel needs a masthead light, both sidelights and a sternlight. A second masthead light is optional.",
+		ruleRef: "NN 52/2025, Art. 26",
 		difficulty: 1,
 		source: "original",
 	},
@@ -322,7 +322,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"The after masthead light is higher than the forward one. When the two lights are exactly one above the other, the ship is coming straight at you, and when they move apart, you can see which way it is turning.",
-		ruleRef: "COLREG, Rule 23",
+		ruleRef: "NN 52/2025, Art. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -369,7 +369,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"A power-driven boat (brodica) under 7 m with a maximum speed of 7 knots or less may show a white all-round light (kružno svjetlo). It must also show sidelights if practicable. A boat capable of 20 knots must also show sidelights.",
-		ruleRef: "COLREG, Rule 23",
+		ruleRef: "NN 52/2025, Art. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -799,8 +799,8 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"A ship aground is not under way and cannot move away. So it shows the anchor light and, in addition, two red all-round lights, like a vessel not under command.",
-		ruleRef: "COLREG, Rule 30",
+			"A ship aground is not under way and cannot move away. So it shows the anchor light and, in addition, two red all-round lights, like a vessel not under command. A vessel aground that is shorter than 12 m does not have to show the two additional red all-round lights or the three balls.",
+		ruleRef: "NN 52/2025, Art. 33",
 		difficulty: 2,
 		source: "original",
 	},
@@ -868,8 +868,8 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "The ship is not under command", correct: false },
 		],
 		explanation:
-			"One ball means at anchor, two balls mean not under command, and three balls in a vertical line mean aground.",
-		ruleRef: "COLREG, Rule 30",
+			"One ball means at anchor, two balls mean not under command, and three balls in a vertical line mean aground. A vessel aground that is shorter than 12 m does not have to show the two additional red all-round lights or the three balls.",
+		ruleRef: "NN 52/2025, Art. 33",
 		difficulty: 1,
 		source: "original",
 	},

@@ -17,8 +17,8 @@
 			"note": "Dve krogli navpično, kot dve rdeči luči ponoči."
 		},
 		"aground": {
-			"name": "Nasedlo plovilo",
-			"note": "Tri krogle navpično."
+			"name": "Nasedlo plovilo od 12 m",
+			"note": "Tri krogle navpično. Nasedlemu plovilu, krajšemu od 12 m, ni treba imeti dveh dodatnih rdečih krožnih luči ali treh krogel."
 		},
 		"restricted-manoeuvrability": {
 			"name": "Plovilo z omejeno sposobnostjo manevriranja",

@@ -470,7 +470,7 @@ const questions: IQuestion[] = [
 		level: "B",
 		type: "single",
 		prompt:
-			"You are anchoring in 6 m of water in fine weather. About how much chain do you let out?",
+			"You are anchoring in calm conditions in 5 m of water. The chain leaves the bow 1 m above the water. About how much chain do you let out?",
 		options: [
 			{ id: "a", text: "6 m", correct: false },
 			{ id: "b", text: "18 to 24 m", correct: true },
@@ -478,7 +478,7 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "Exactly 10 m", correct: false },
 		],
 		explanation:
-			"In fine weather you let out 3 to 4 times the depth in chain, here 18 to 24 m. When it blows, you let out even more.",
+			"Add 5 m of water depth and 1 m of bow height. In calm conditions, 3 to 4 times 6 m gives 18 to 24 m. Allow for more in wind.",
 		difficulty: 2,
 		source: "original",
 	},
@@ -563,7 +563,7 @@ const questions: IQuestion[] = [
 			{ id: "f", text: "False", correct: false },
 		],
 		explanation:
-			"A longer chain pulls the anchor (sidro) more horizontally along the bottom, so it holds better. The rule of 3 to 4 times the depth applies to fine weather.",
+			"A longer chain pulls the anchor (sidro) more horizontally along the bottom, so it holds better. The 3:1 to 4:1 ratio is a starting point in calm conditions and uses the distance from the seabed to the bow.",
 		difficulty: 2,
 		source: "original",
 	},

@@ -553,7 +553,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Ha van **vezetői engedélyed**, vagy más irattal igazolod az elsősegélyvizsgát, a B kategóriás vizsgán **felmentést kapsz az elsősegély alól** (lásd a Hogyan szerezhetsz engedélyt? című leckét).\n\nA kishajón így is szükséged van erre a tudásra, mert a segítség messze van.",
+					"Ha írásban igazolod a bizottságnak, hogy más szervnél már sikeres elsősegélyvizsgát tettél, nem kell megismételned. Kérdezd meg a hivatalt, elfogadják-e a jogosítványod másolatát (lásd a Hogyan szerezhetsz engedélyt? című leckét).\n\nA kishajón így is szükséged van erre a tudásra, mert a segítség messze van.",
 			},
 			{
 				type: "table",
@@ -580,7 +580,7 @@ const translation: ILesson[] = [
 				level: "B",
 				title: "Jegyezd meg",
 				items: [
-					"A vezetői engedéllyel felmentést kapsz az elsősegélyvizsga alól.",
+					"A felmentéshez írásos igazolás kell.",
 					"Sérülést okozhat hőhatás, mechanikai hatás vagy vegyi anyag.",
 					"Az elsősegélydoboz legyen száraz és hozzáférhető. Ellenőrizd a készlet lejárati idejét.",
 				],
@@ -597,7 +597,7 @@ const translation: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"A vezetői engedéllyel igazolhatod az elsősegélyvizsgát.",
+			"Kérdezd meg a hivatalt, elfogadják-e a jogosítványod másolatát.",
 			"Sérülések forrásai: hőhatás, mechanikai hatás, vegyi anyagok.",
 			"A IIIc hajózási körzettől elsősegélydoboz kell.",
 			"Vészhelyzet: 112, a tengeren 195 és a 16-os VHF-csatorna.",

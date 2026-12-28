@@ -20,13 +20,13 @@
 		"minAge": "od {age, plural, one {# leta} two {# let} few {# let} other {# let}}",
 		"a": {
 			"title": "Kategorija A",
-			"summary": "Osnovna, majhen čoln ob obali",
-			"detail": "Od 15 let. Čoln za osebne potrebe do 7 m in do 15 kW, do 6 NM od obale."
+			"summary": "Čoln za osebne potrebe",
+			"detail": "Čoln do 7 m z motorjem do 15 kW. Območja plovbe od IIIa do IV, največ 6 NM od najbližje obale celine ali otoka."
 		},
 		"b": {
 			"title": "Kategorija B",
-			"summary": "Običajna izbira, pokriva A in daje veliko več svobode",
-			"detail": "Od 16 let. Čolni do 15 m in jahte do 18 m za osebne potrebe, do 12 NM od obale. Motor, močnejši od 15 kW, šele z 18 leti. Pokriva vse iz kategorije A in je za večino ljudi prava izbira."
+			"summary": "Za čolne in jahte",
+			"detail": "Čolni do 15 m in jahte do 18 m za osebne potrebe ali najem brez posadke. Območja plovbe od III do IV, največ 12 NM od najbližje obale celine ali otoka. Čoln z motorjem nad 15 kW smeš upravljati od 18. leta. Kategorija B zadostuje tudi za nekatere gospodarske dejavnosti, denimo za prevoz potnikov na območjih IIIc in IV. Pogoji so odvisni od dejavnosti, območja plovbe in posadke."
 		}
 	},
 	"procedure": {
@@ -51,11 +51,11 @@
 			},
 			"documents": {
 				"title": "Pripravi dokumente",
-				"detail": "Vloga, kopija osebne izkaznice, dve fotografiji 3 x 3,5 cm in kopija vozniškega dovoljenja, če ga imaš."
+				"detail": "Vloga, kopija osebne izkaznice in dve fotografiji 3 x 3,5 cm. Če želiš uveljavljati že opravljen izpit iz prve pomoči, predloži pisno dokazilo. Vprašaj urad, ali sprejme kopijo vozniškega dovoljenja."
 			},
 			"fee": {
-				"title": "Plačaj pristojbino",
-				"detail": "Podatki za plačilo so odvisni od urada, pri katerem opravljaš izpit."
+				"title": "Plačilo pristojbine",
+				"detail": "Pristojbino plačaj po navodilih urada, pri katerem opravljaš izpit."
 			},
 			"exam": {
 				"title": "Pridi na izpit",
@@ -101,16 +101,17 @@
 		"title": "Vse je brezplačno.",
 		"description": "Vsa aplikacija deluje brez registracije. S prijavo z Googlom ohraniš napredek in šibke teme na vseh napravah, z enim klikom in brez gesla.",
 		"noAds": "brez oglasov in brez plačevanja",
-		"footnote": "Znesek za izpit B je z obrazca ministrstva; znesek za izpit A in cena tečaja sta s spletnih strani šol, zato ju potrdi na pristaniški kapitaniji (lučka kapetanija). Zneski se lahko spremenijo, zlasti ko pridejo napovedana nova pravila. Nazadnje preverjeno {date}",
 		"exact": "{amount} EUR",
-		"approximate": "cca {amount} EUR",
 		"approximateRange": "cca {from} do {to} EUR",
 		"costs": {
 			"examA": {
-				"label": "Izpit A"
+				"label": "Izpit A v hrvaščini"
 			},
 			"examB": {
-				"label": "Izpit B"
+				"label": "Izpit B v hrvaščini"
+			},
+			"examRtf": {
+				"label": "Dopolnilni izpit RTF v hrvaščini"
 			},
 			"course": {
 				"label": "Tečaj (ni obvezen)"

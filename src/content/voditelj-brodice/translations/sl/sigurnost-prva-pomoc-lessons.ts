@@ -560,7 +560,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Če imaš **vozniško dovoljenje** ali drugo dokazilo o opravljeni prvi pomoči, ti pri izpitu za kategorijo B **ni treba opravljati prve pomoči** (glej lekcijo Kako do dovoljenja).\n\nZnanje na čolnu vseeno potrebuješ, saj je pomoč daleč.",
+					"Če komisiji predložiš pisno dokazilo o opravljenem izpitu iz prve pomoči pri drugem organu, ti ga ni treba ponavljati. Pri uradu preveri, ali sprejme kopijo tvojega vozniškega dovoljenja (glej lekcijo Kako do dovoljenja).\n\nZnanje na čolnu vseeno potrebuješ, saj je pomoč daleč.",
 			},
 			{
 				type: "table",
@@ -587,7 +587,7 @@ const translation: ILesson[] = [
 				level: "B",
 				title: "Zapomni si",
 				items: [
-					"Če imaš vozniško dovoljenje, ti izpita iz prve pomoči ni treba opravljati.",
+					"Za oprostitev potrebuješ pisno dokazilo.",
 					"Poškodbe: toplotne, mehanske, kemične.",
 					"Komplet prve pomoči naj bo suh in dostopen. Preveri roke uporabnosti.",
 				],
@@ -604,7 +604,7 @@ const translation: ILesson[] = [
 			},
 		],
 		cheatSheet: [
-			"Vozniško dovoljenje je dokazilo o opravljeni prvi pomoči za izpit.",
+			"Pri uradu preveri, ali sprejme kopijo tvojega vozniškega dovoljenja.",
 			"Viri poškodb: toplotni, mehanski, kemični.",
 			"Komplet prve pomoči od območja IIIc naprej.",
 			"Nujno: 112, na morju 195 in kanal VHF 16.",

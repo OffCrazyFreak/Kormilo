@@ -14,7 +14,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"Da bi u Hrvatskoj smio upravljati brodicom, trebaš **uvjerenje o osposobljenosti za voditelja brodice**. Većina ljudi polaže kategoriju **A** ili **B**.\n\nA je osnovna dozvola za malu brodicu blizu obale. B je šira i za većinu ljudi bolji izbor: pokriva sve što i A i više. Što točno smiješ (dob, duljina, snaga, udaljenost od obale) uči se u lekciji Područja plovidbe i ovlasti A, B i C. Gradiva ima više, ali uz dobru pripremu nije puno teže.",
+				"Da bi u Hrvatskoj smio upravljati brodicom, trebaš **uvjerenje o osposobljenosti za voditelja brodice**. Većina ljudi polaže kategoriju **A** ili **B**.\n\n**Kategorija A (od 15 godina)**. Brodica za osobne potrebe do 7 m s motorom do 15 kW. Područja IIIa do IV, najviše 6 NM od najbliže obale kopna ili otoka.\n\n**Kategorija B (od 16 godina)**. Brodice do 15 m i jahte do 18 m za osobne potrebe ili najam bez posade. Područja III do IV, najviše 12 NM od najbliže obale kopna ili otoka. Brodicom s motorom jačim od 15 kW smiješ upravljati od 18 godina. Za neke gospodarske namjene dovoljna je B, primjerice za prijevoz putnika u područjima IIIc i IV. Uvjeti ovise o namjeni, području plovidbe i posadi.\n\nViše o uvjetima plovidbe pročitaj u lekciji **Područja plovidbe i ovlasti A, B i C**.",
 		},
 		{
 			type: "table",
@@ -23,7 +23,8 @@ const lesson: ILesson = {
 			columns: ["", "Kategorija A", "Kategorija B"],
 			rows: [
 				["Ispit", "1 predmet: osnove plovidbe", "5 predmeta"],
-				["Naknada za ispit", "cca 23 EUR", "58,40 EUR"],
+				["Ispit na hrvatskom", "23,23 EUR", "58,40 EUR"],
+				["Ispit na stranom jeziku", "42,47 EUR", "108,83 EUR"],
 				["Tečaj", "nije obavezan", "nije obavezan"],
 				["Rok valjanosti", "nije propisan", "nije propisan"],
 			],
@@ -35,16 +36,16 @@ const lesson: ILesson = {
 				"Kategorija C postoji, ali traži obaveznu izobrazbu u pomorskom učilištu (više u lekciji Područja plovidbe i ovlasti A, B i C), kategorija D za voditelja brodice ne postoji, a ako si ovdje, vjerojatno ti ne treba ni jedna ni druga.\n\n**Treba li tečaj?** Za A i B ne treba: uvjet su samo dob i položen ispit. Možeš učiti sam i prijaviti se ravno na ispit.\n\nNajavljena je reforma (računalni dio ispita i obavezna praktična nastava za B, očekivano 2027.), ali dok se ne donese, vrijedi ovo što čitaš.",
 		},
 		{
-			type: "warning",
+			type: "text",
 			level: "common",
 			markdown:
-				"**Provjeri iznose:** naknada za ispit B je 58,40 EUR (iznos s obrasca Ministarstva). Za ispit A navodimo cca 23 EUR, ali taj iznos nalazimo samo na stranicama škola, pa ga potvrdi u lučkoj kapetaniji. Tečaj je privatan i nije obavezan; škole ga naplaćuju cca 100 do 350 EUR, ovisno o školi. Iznosi se mogu promijeniti, posebno kad stignu najavljena nova pravila.\n\nNe uplaćuj napamet: **poziv na broj razlikuje se od ureda do ureda**, a iznos i podatke za uplatu ti ured javi uz termin.",
+				"Dopunski ispit iz radiotelefonije (RTF) zaseban je ispit s naknadom od 19,24 EUR, a na stranom jeziku 34,51 EUR. Radiotelefonija je već predmet ispita za B.\n\n*Naknade provjerene 28.12.2026.*\n\nPrivatni tečaj nije obavezan. Škole ga naplaćuju oko 100 do 350 EUR, ovisno o školi.",
 		},
 		{
 			type: "text",
 			level: "common",
 			markdown:
-				"**Postupak u 8 koraka**\n\n1. **Odaberi kategoriju.** Ako ti nije jasno koju trebaš, uzmi B.\n2. **Odaberi gdje polažeš:** Ministarstvo mora, prometa i infrastrukture u Zagrebu (voditelj.brodice@pomorstvo.hr, tel. 01 6169 198 ili 01 6169 250) ili lučka kapetanija na obali: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče ili Dubrovnik.\n3. **Pošalji upit za termin** (predložak je ispod). Termini nisu isti u svim gradovima.\n4. **Pripremi dokumente** (popis ispod).\n5. **Uplati naknadu** tek kad od ureda dobiš obrazac i podatke za uplatu.\n6. **Uči gradivo:** prođi lekcije, pitanja i probni ispit u aplikaciji.\n7. **Dođi na ispit** u dogovoreno vrijeme, s osobnom iskaznicom. Ured ti javlja mjesto i vrijeme unaprijed.\n8. **Rezultat:** povjerenstvo ga kaže odmah nakon ispita, a uvjerenje (na hrvatskom i engleskom) preuzimaš u uredu.",
+				"**Postupak u 8 koraka**\n\n1. **Odaberi kategoriju.** Usporedi dob, plovilo i područje plovidbe.\n2. **Odaberi gdje polažeš:** Ministarstvo mora, prometa i infrastrukture u Zagrebu (voditelj.brodice@pomorstvo.hr, tel. 01 6169 198 ili 01 6169 250) ili lučka kapetanija na obali: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče ili Dubrovnik.\n3. **Pošalji upit za termin** (predložak je ispod). Termini nisu isti u svim gradovima.\n4. **Pripremi dokumente** (popis ispod).\n5. **Uplati naknadu** prema uputama ureda u kojem polažeš.\n6. **Uči gradivo:** prođi lekcije, pitanja i probni ispit u aplikaciji.\n7. **Dođi na ispit** u dogovoreno vrijeme, s osobnom iskaznicom. Ured ti javlja mjesto i vrijeme unaprijed.\n8. **Rezultat:** povjerenstvo ga kaže odmah nakon ispita, a uvjerenje (na hrvatskom i engleskom) preuzimaš u uredu.",
 		},
 		{
 			type: "example",
@@ -66,7 +67,7 @@ const lesson: ILesson = {
 			items: [
 				"Ispunjena molba za polaganje ispita (ured ti pošalje obrazac)",
 				"Preslika osobne iskaznice",
-				"Preslika vozačke dozvole, kao dokaz o položenoj prvoj pomoći (ako je nemaš, ured ti kaže što još prihvaća)",
+				"Ako želiš da ti priznaju već položen ispit iz prve pomoći, priloži pisani dokaz. Pitaj ured prihvaća li presliku vozačke dozvole.",
 				"Dvije fotografije 3 x 3,5 cm",
 				"Potvrda o uplati naknade",
 			],
@@ -75,17 +76,17 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				'**Kako izgleda ispit?** Ispit je **usmeni**, pred **tročlanim povjerenstvom**. Za A polažeš jedan predmet (osnove plovidbe), a za B pet: pomorsku plovidbu; motoristiku; pomorstvo, propise i meteorologiju; manevriranje, sigurnost i prvu pomoć; radiotelefoniju. Često dobiješ kratki zadatak na karti (kurs, udaljenost, pozicija) i zavežeš uzao. Vožnje brodicom nema.\n\nZa svaki predmet dobiješ ocjenu "zadovoljio" ili "nije zadovoljio", a ispit je položen samo kad su zadovoljeni svi predmeti. Službenog popisa pitanja ni propisanog broja nema: kandidati opisuju od šest-sedam do tridesetak pitanja, a ispit s čekanjem traje od petnaestak minuta do sat vremena. Ispitivači cijene kad situaciju objasniš svojim riječima. Ako ne položiš, prijavljuješ novi termin i u pravilu ponovno plaćaš naknadu. Polaganje na stranom jeziku ovisi o uredu i terminu, pa ga dogovori unaprijed.\n\n*Zadnje provjereno 23.11.2026. Naknade provjerene 13.12.2026. Naknada za B je s obrasca Ministarstva; naknada za A i cijena tečaja su sa stranica škola i nisu službeni podaci.*',
+				'**Kako izgleda ispit?** Ispit je **usmeni**, pred **tročlanim povjerenstvom**. Za A polažeš jedan predmet (osnove plovidbe), a za B pet: pomorsku plovidbu; motoristiku; pomorstvo, propise i meteorologiju; manevriranje, sigurnost i prvu pomoć; radiotelefoniju. Često dobiješ kratki zadatak na karti (kurs, udaljenost, pozicija) i zavežeš uzao. Vožnje brodicom nema.\n\nZa svaki predmet dobiješ ocjenu "zadovoljio" ili "nije zadovoljio", a ispit je položen samo kad su zadovoljeni svi predmeti. Službenog popisa pitanja ni propisanog broja nema: kandidati opisuju od šest-sedam do tridesetak pitanja, a ispit s čekanjem traje od petnaestak minuta do sat vremena. Ispitivači cijene kad situaciju objasniš svojim riječima. Ako ne položiš, prijavljuješ novi termin i u pravilu ponovno plaćaš naknadu. Polaganje na stranom jeziku ovisi o uredu i terminu, pa ga dogovori unaprijed.\n\n*Zadnje provjereno 23.11.2026.*',
 		},
 		{ type: "check", level: "common", questionId: "propisi-038" },
 		{ type: "check", level: "common", questionId: "propisi-039" },
 	],
 	cheatSheet: [
-		"Za većinu ljudi najbolji izbor je kategorija B; ovlasti A, B i C su u lekciji Područja plovidbe i ovlasti.",
+		"Više o uvjetima plovidbe pročitaj u lekciji Područja plovidbe i ovlasti A, B i C.",
 		"Tečaj za A i B nije obavezan.",
 		"Prijava: Ministarstvo u Zagrebu ili lučka kapetanija.",
-		"Dokumenti: molba, preslika osobne, dvije fotografije, uplata i preslika vozačke, ako je imaš.",
-		"Naknada cca 23 EUR (A) i 58,40 EUR (B); poziv na broj s obrasca ureda.",
+		"Dokumenti: molba, preslika osobne, dvije fotografije i potvrda o uplati. Za priznavanje položene prve pomoći priloži pisani dokaz.",
+		"Naknade: A 23,23 EUR, B 58,40 EUR i zaseban dopunski ispit iz radiotelefonije 19,24 EUR. Na stranom jeziku: 42,47, 108,83 i 34,51 EUR.",
 		"Ispit je usmeni, pred tročlanim povjerenstvom.",
 	],
 	source: "original",

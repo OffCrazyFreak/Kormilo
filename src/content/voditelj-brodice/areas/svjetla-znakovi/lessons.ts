@@ -87,7 +87,7 @@ const lessons: ILesson<"svjetla-znakovi">[] = [
 				columns: ["Duljina plovila", "Jarbolno", "Bočna", "Krmeno", "Kružna"],
 				rows: [
 					["50 m i više", "6", "3", "3", "3"],
-					["12 do 50 m", "5 (3 ako je kraće od 20 m)", "2", "2", "2"],
+					["12 do manje od 50 m", "5 (3 ako je kraće od 20 m)", "2", "2", "2"],
 					["kraće od 12 m", "2", "1", "2", "2"],
 				],
 			},
@@ -127,14 +127,14 @@ const lessons: ILesson<"svjetla-znakovi">[] = [
 				columns: ["Plovilo", "Svjetla"],
 				rows: [
 					[
-						"Kraće od 7 m i ne brže od 7 čvorova",
+						"Kraće od 7 m, najveća brzina do 7 čvorova",
 						"bijelo kružno; bočna ako je moguće",
 					],
 					[
 						"Kraće od 12 m",
 						"bočna i bijelo kružno (ili jarbolno, bočna i krmeno)",
 					],
-					["12 do 50 m", "jarbolno, bočna i krmeno"],
+					["12 do manje od 50 m", "jarbolno, bočna i krmeno"],
 					["50 m i više", "dva jarbolna (stražnje više), bočna i krmeno"],
 				],
 			},
@@ -157,15 +157,15 @@ const lessons: ILesson<"svjetla-znakovi">[] = [
 				type: "text",
 				level: "A",
 				markdown:
-					"S kategorijom A voziš brodicu do 7 m i 15 kW. Ako tvoja brodica može ići brže od 7 čvorova, a s takvim motorom obično može, samo bijelo kružno svjetlo nije dovoljno. Trebaju ti i bočna svjetla.",
+					"S kategorijom A voziš brodicu do 7 m i 15 kW. Ako je motorna brodica duga točno 7 m ili joj je najveća brzina veća od 7 čvorova, uz bijelo kružno svjetlo trebaju ti i bočna svjetla.",
 			},
 			{
 				type: "remember",
 				level: "common",
 				items: [
 					"Bijelo jarbolno svjetlo znači motor.",
-					"Do 12 m smiješ jarbolno i krmeno zamijeniti jednim bijelim kružnim.",
-					"Preko 50 m dva jarbolna: kad su u istoj okomici, brod ide ravno prema tebi.",
+					"Motorno plovilo kraće od 12 m smije uz bočna svjetla pokazivati jedno bijelo kružno umjesto jarbolnog i krmenog.",
+					"Od 50 m dva jarbolna: kad su u istoj okomici, brod ide ravno prema tebi.",
 				],
 			},
 			{
@@ -186,10 +186,10 @@ const lessons: ILesson<"svjetla-znakovi">[] = [
 			},
 		],
 		cheatSheet: [
-			"Ispod 7 m i do 7 čv: bijelo kružno i bočna ako je moguće.",
-			"Ispod 12 m: bočna i bijelo kružno.",
-			"12 do 50 m: jarbolno, bočna, krmeno.",
-			"Preko 50 m: dva jarbolna, stražnje više.",
+			"Ispod 7 m, najveća brzina do 7 čv: bijelo kružno i bočna ako je moguće.",
+			"Ispod 12 m: smiješ pokazivati bočna i bijelo kružno.",
+			"12 do manje od 50 m: jarbolno, bočna, krmeno. Drugo jarbolno svjetlo smiješ dodati.",
+			"Od 50 m: dva jarbolna, stražnje više.",
 		],
 		source: "original",
 	},
@@ -281,7 +281,7 @@ const lessons: ILesson<"svjetla-znakovi">[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Plovila koja nešto rade ili su u nevolji nose **kružna svjetla jedno iznad drugog**. Čitaš ih odozgo prema dolje.\n\nAko se takvo plovilo kreće kroz vodu, uz njih pali i obična svjetla (bočna i krmeno, a neka i jarbolno).",
+					"Plovila koja nešto rade ili su u nevolji nose **kružna svjetla jedno iznad drugog**. Čitaš ih odozgo prema dolje.\n\nAko se takvo plovilo kreće kroz vodu, uz njih pali i obična svjetla (bočna i krmeno, a neka i jarbolno).\n\nNasukano plovilo kraće od 12 m ne mora pokazivati dva dodatna crvena kružna svjetla ni tri kugle (NN 52/2025, čl. 33).",
 			},
 			{
 				type: "table",
@@ -291,10 +291,10 @@ const lessons: ILesson<"svjetla-znakovi">[] = [
 				rows: [
 					[
 						"Usidreno",
-						"bijelo naprijed; od 50 m još jedno bijelo straga, niže",
+						"bijelo kružno, gdje se najbolje vidi; od 50 m dva, prednje više od stražnjeg",
 					],
 					["Nesposobno za manevar", "crveno, crveno"],
-					["Nasukano", "svjetla sidrenja i crveno, crveno"],
+					["Nasukano, od 12 m", "svjetla sidrenja i crveno, crveno"],
 					["Ograničene sposobnosti manevriranja", "crveno, bijelo, crveno"],
 					["Ograničeno gazom", "crveno, crveno, crveno"],
 					["Koćar", "zeleno, bijelo"],
@@ -359,7 +359,7 @@ const lessons: ILesson<"svjetla-znakovi">[] = [
 		],
 		cheatSheet: [
 			"Sidro: bijelo kružno, od 50 m dva.",
-			"Dva crvena: nesposoban za manevar; uz svjetla sidrenja: nasukan.",
+			"Dva crvena: nesposoban za manevar. Na brodu od najmanje 12 m dva crvena kružna svjetla iznad svjetala sidrenja označavaju nasukanje.",
 			"Crveno, bijelo, crveno: ograničen manevriranjem. Tri crvena: ograničen gazom.",
 			"Zeleno-bijelo koćar, crveno-bijelo ribar, bijelo-crveno peljar.",
 			"Tegljač: dva jarbolna (tri preko 200 m) i žuto iznad krmenog.",
@@ -379,7 +379,7 @@ const lessons: ILesson<"svjetla-znakovi">[] = [
 				type: "text",
 				level: "common",
 				markdown:
-					"Danju se svjetla slabo vide, pa plovila ističu **crne oblike**: kuglu, stožac, valjak i dvostruki stožac. Vješaju se tamo gdje se najbolje vide, obično na jarbolu.\n\nVećina znakova prati noćna svjetla. Gdje noću gori crveno svjetlo, danju često visi kugla.",
+					"Danju se svjetla slabo vide, pa plovila ističu **crne oblike**: kuglu, stožac, valjak i dvostruki stožac. Vješaju se tamo gdje se najbolje vide, obično na jarbolu.\n\nVećina znakova prati noćna svjetla. Gdje noću gori crveno svjetlo, danju često visi kugla.\n\nNasukano plovilo kraće od 12 m ne mora pokazivati dva dodatna crvena kružna svjetla ni tri kugle (NN 52/2025, čl. 33).",
 			},
 			{
 				type: "visual",
@@ -396,7 +396,7 @@ const lessons: ILesson<"svjetla-znakovi">[] = [
 				rows: [
 					["Usidreno", "jedna kugla na pramčanom dijelu"],
 					["Nesposobno za manevar", "dvije kugle u okomici"],
-					["Nasukano", "tri kugle u okomici"],
+					["Nasukano, od 12 m", "tri kugle u okomici"],
 					[
 						"Ograničene sposobnosti manevriranja",
 						"kugla, dvostruki stožac spojen bazama, kugla",

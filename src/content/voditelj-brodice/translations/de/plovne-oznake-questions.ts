@@ -1025,7 +1025,7 @@ const questions: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "Du änderst den Kurs, um in den weißen Sektor zurückzukehren, denn der rote Sektor deckt meist eine Gefahr ab",
+				text: "Prüfe vor einer Kursänderung deine Position, die Gefahrenstellen und die Sektorgrenzen auf der Seekarte.",
 				correct: true,
 			},
 			{
@@ -1045,7 +1045,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Rote und andere farbige Sektoren decken meist Untiefen und Klippen ab. Fahre im weißen Sektor, und wenn du in einen anderen Sektor gerätst, ändere den Kurs und verlasse ihn.",
+			"Ein farbiger Sektor kann eine Gefahrenstelle markieren, ein weißer kann durch ein Fahrwasser führen. Prüfe vor einer Kursänderung deine Position, die Gefahrenstellen und die Sektorgrenzen auf der Seekarte.",
 		difficulty: 2,
 		source: "original",
 	},

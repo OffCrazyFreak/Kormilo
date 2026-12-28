@@ -1029,7 +1029,7 @@ const translation: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "Vezetői engedéllyel vagy más, sikeres elsősegélyvizsgát igazoló okmánnyal",
+				text: "A sikeres elsősegélyvizsgáról szóló írásos igazolással",
 				correct: true,
 			},
 			{
@@ -1049,7 +1049,7 @@ const translation: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Ha írásos igazolásod van egy másik szervnél letett elsősegélyvizsgáról, nem kell megismételned. A gyakorlatban a vezetői engedély másolatát szokták csatolni.",
+			"Ha írásban igazolod a bizottságnak, hogy más szervnél már sikeres elsősegélyvizsgát tettél, nem kell megismételned. Kérdezd meg a hivatalt, elfogadják-e a jogosítványod másolatát.",
 		ruleRef:
 			"Pravilnik o brodicama i jahtama (NN 27/05 és módosításai), 63. cikk",
 		difficulty: 1,

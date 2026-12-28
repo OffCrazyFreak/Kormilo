@@ -1,7 +1,7 @@
 {
 	"drivingLicence": {
 		"title": "Ho la patente di guida",
-		"description": "All'esame B la patente ti esonera dal primo soccorso, quindi lo escludiamo dalle simulazioni d'esame e dalla valutazione della preparazione."
+		"description": "Chiedi all’ufficio se accetta la patente come prova del superamento dell’esame di primo soccorso. Con questa opzione il primo soccorso è escluso dalle simulazioni e dalla stima della preparazione."
 	},
 	"office": {
 		"label": "Ufficio d'esame",

@@ -57,16 +57,16 @@
 	},
 	"vessels": {
 		"power-under-7m": {
-			"name": "Legfeljebb 7 m-es motoros hajó, 7 kn-nál kisebb sebességgel",
-			"note": "Elég egy minden oldalról látható fehér fény; ha lehet, oldalfények."
+			"name": "7 m-nél rövidebb géphajó, legfeljebb 7 csomós végsebességgel",
+			"note": "Elég egy minden oldalról látható fehér fény; ha lehet, oldalfények. Ebben a példában az oldalfények használata nem lehetséges."
 		},
 		"power-under-12m": {
-			"name": "Legfeljebb 12 m-es motoros hajó",
-			"note": "Oldalfények (gyakran egy lámpatestben az orrnál) és egy fehér körfény."
+			"name": "12 m-nél rövidebb géphajó",
+			"note": "A 12 m-nél rövidebb géphajó az oldalfények mellett az árbócfény és a farfény helyett egy körben látható fehér fényt mutathat. Az oldalfények gyakran egy lámpatestben vannak az orrnál."
 		},
 		"power-12-50m": {
-			"name": "12 és 50 m közötti motoros hajó",
-			"note": "Árbocfény, oldalfények és tatfény."
+			"name": "Legalább 12 m, de 50 m-nél rövidebb géphajó",
+			"note": "Árbocfény, oldalfények és tatfény. Második árbócfény is használható."
 		},
 		"power-over-50m": {
 			"name": "50 m-es és hosszabb motoros hajó",
@@ -109,12 +109,12 @@
 			"note": "Piros, fehér, piros körfény függőleges vonalban. Menetben árbocfény, oldalfények és tatfény is."
 		},
 		"anchored": {
-			"name": "Horgonyzó hajó (50 m-ig)",
-			"note": "Egy fehér körfény az orrnál. 50 m fölött egy másik, alacsonyabb is a tatnál."
+			"name": "50 m-nél rövidebb horgonyzó hajó",
+			"note": "A hajó egy fehér körfényt mutathat ott, ahol az a legjobban látszik. 50 m-től két fényt mutat, egyet elöl és egyet hátul, alacsonyabban."
 		},
 		"aground": {
-			"name": "Zátonyra futott hajó",
-			"note": "A horgonyzó hajó fényei és két piros körfény függőleges vonalban."
+			"name": "Zátonyra futott hajó, legalább 12 m, de 50 m-nél rövidebb",
+			"note": "A horgonyzó hajó fényei és két piros körfény függőleges vonalban. A 12 m-nél rövidebb, zátonyra futott hajónak nem kell mutatnia a két kiegészítő piros körfényt vagy a három gömböt."
 		}
 	},
 	"elevation": "Nézőpont magassága"

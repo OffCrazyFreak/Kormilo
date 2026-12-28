@@ -57,16 +57,16 @@
 	},
 	"vessels": {
 		"power-under-7m": {
-			"name": "Barca a motore fino a 7 m, sotto i 7 kn",
-			"note": "Basta un fanale bianco visibile da ogni lato; i fanali laterali, se possibile."
+			"name": "Barca a motore sotto i 7 m, con velocità massima di 7 kn o meno",
+			"note": "Basta un fanale bianco visibile da ogni lato; i fanali laterali, se possibile. In questo esempio l’unità non può mostrare i fanali laterali."
 		},
 		"power-under-12m": {
-			"name": "Unità a motore fino a 12 m",
-			"note": "Fanali laterali (spesso in un unico fanale a prua) e un fanale bianco visibile su tutto l'orizzonte."
+			"name": "Unità a motore sotto i 12 m",
+			"note": "Un’unità a motore più corta di 12 m può mostrare i fanali laterali e un fanale bianco a giro d’orizzonte al posto dei fanali di testa d’albero e di poppa. I fanali laterali sono spesso riuniti in un unico fanale a prua."
 		},
 		"power-12-50m": {
-			"name": "Unità a motore da 12 a 50 m",
-			"note": "Fanale di testa d'albero, fanali laterali e fanale di poppa."
+			"name": "Unità a motore da 12 m a meno di 50 m",
+			"note": "Fanale di testa d'albero, fanali laterali e fanale di poppa. È ammesso un secondo fanale di testa d’albero."
 		},
 		"power-over-50m": {
 			"name": "Unità a motore da 50 m in su",
@@ -109,12 +109,12 @@
 			"note": "Rosso, bianco, rosso a giro d'orizzonte in verticale. In navigazione anche fanale di testa d'albero, fanali laterali e fanale di poppa."
 		},
 		"anchored": {
-			"name": "Unità all'ancora (fino a 50 m)",
-			"note": "Un fanale bianco a giro d'orizzonte a prua. Oltre i 50 m ce n'è un altro più basso a poppa."
+			"name": "Unità all’ancora sotto i 50 m",
+			"note": "L’unità può mostrare un fanale bianco a giro d’orizzonte dove è più visibile. Da 50 m ne mostra due, uno a prua e uno più in basso a poppa."
 		},
 		"aground": {
-			"name": "Unità incagliata",
-			"note": "I fanali di un'unità all'ancora e due fanali rossi a giro d'orizzonte in verticale."
+			"name": "Unità incagliata da 12 m a meno di 50 m",
+			"note": "I fanali di un'unità all'ancora e due fanali rossi a giro d'orizzonte in verticale. Un’unità incagliata più corta di 12 m è esente dall’obbligo di mostrare i due fanali rossi aggiuntivi a giro d’orizzonte e i tre palloni."
 		}
 	},
 	"elevation": "Altezza dello sguardo"

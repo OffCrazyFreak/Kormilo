@@ -14,8 +14,8 @@
 	},
 	"strip": {
 		"lower": "Kanäle 1 bis 26",
-		"gap": "Kanäle 27 bis 59 fehlen",
+		"gap": "Die Leiste überspringt die Nummern 27 bis 59.",
 		"upper": "Kanäle 60 bis 88"
 	},
-	"footnote": "Die Kanäle 27 und 28 wurden 2019 gestrichen. An ihre Stelle traten die Simplex-Kanäle 1027 und 1028 für Sprache."
+	"footnote": "Die früheren Duplexkanäle 27 und 28 wurden in 1027 und 1028 für Simplex-Sprechfunk und ASM 1 und ASM 2 für digitale Nachrichten aufgeteilt. Plovput führt Ch 28 weiterhin für die MSI-Sendungen von Split Radio und Dubrovnik Radio auf."
 }

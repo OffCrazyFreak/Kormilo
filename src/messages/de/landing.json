@@ -20,13 +20,13 @@
 		"minAge": "ab {age, plural, one {# Jahr} other {# Jahren}}",
 		"a": {
 			"title": "Kategorie A",
-			"summary": "Grundstufe, kleines Boot nahe der Küste",
-			"detail": "Ab 15 Jahren. Boot (brodica) für den persönlichen Gebrauch bis 7 m und bis 15 kW, bis 6 NM von der Küste."
+			"summary": "Ein Boot zum persönlichen Gebrauch",
+			"detail": "Ein Boot (brodica) bis 7 m mit einem Motor bis 15 kW. Fahrtgebiete IIIa bis IV, höchstens 6 NM von der nächstgelegenen Festland- oder Inselküste."
 		},
 		"b": {
 			"title": "Kategorie B",
-			"summary": "Die übliche Wahl, deckt A ab und gibt viel mehr Freiheit",
-			"detail": "Ab 16 Jahren. Boote (brodice) bis 15 m und Yachten (jahte) bis 18 m für den persönlichen Gebrauch, bis 12 NM von der Küste. Einen Motor mit mehr als 15 kW erst ab 18 Jahren. Deckt alles aus Kategorie A ab und ist für die meisten Menschen die richtige Wahl."
+			"summary": "Für Boote und Yachten",
+			"detail": "Boote (brodice) bis 15 m und Yachten (jahte) bis 18 m zum persönlichen Gebrauch oder ohne Besatzung gechartert. Fahrtgebiete III bis IV, höchstens 12 NM von der nächstgelegenen Festland- oder Inselküste. Ein Boot mit einem Motor über 15 kW darfst du ab 18 Jahren führen. Kategorie B reicht auch für bestimmte gewerbliche Tätigkeiten, etwa für die Personenbeförderung in den Gebieten IIIc und IV. Die Anforderungen hängen von der Tätigkeit, dem Fahrtgebiet und der Besatzung ab."
 		}
 	},
 	"procedure": {
@@ -51,11 +51,11 @@
 			},
 			"documents": {
 				"title": "Unterlagen vorbereiten",
-				"detail": "Antrag, Kopie des Personalausweises, zwei Fotos 3 x 3,5 cm und eine Kopie des Führerscheins, falls du einen hast."
+				"detail": "Antrag, Kopie deines Personalausweises und zwei Fotos (3 x 3,5 cm). Wenn du schon eine Erste-Hilfe-Prüfung bestanden hast und sie anerkennen lassen möchtest, leg einen schriftlichen Nachweis vor. Frag das Amt, ob es eine Kopie deines Führerscheins akzeptiert."
 			},
 			"fee": {
-				"title": "Gebühr einzahlen",
-				"detail": "Die Zahlungsdaten hängen von dem Amt ab, bei dem du die Prüfung machst."
+				"title": "Zahlung der Gebühr",
+				"detail": "Zahl die Gebühr nach den Anweisungen des Amts, bei dem du die Prüfung ablegst."
 			},
 			"exam": {
 				"title": "Zur Prüfung gehen",
@@ -101,16 +101,17 @@
 		"title": "Alles ist kostenlos.",
 		"description": "Die ganze App funktioniert ohne Registrierung. Mit der Anmeldung über Google speicherst du Fortschritt und schwache Themen auf allen Geräten, mit einem Klick und ohne Passwort.",
 		"noAds": "keine Werbung und keine Zahlungen",
-		"footnote": "Der Betrag für die Prüfung B steht auf dem Formular des Ministeriums; der Betrag für die Prüfung A und der Kurspreis stammen von Webseiten von Schulen, lass sie dir also beim Hafenkapitanat bestätigen. Die Beträge können sich ändern, besonders wenn die angekündigten neuen Regeln kommen. Zuletzt geprüft: {date}",
 		"exact": "{amount} EUR",
-		"approximate": "ca. {amount} EUR",
 		"approximateRange": "ca. {from} bis {to} EUR",
 		"costs": {
 			"examA": {
-				"label": "Prüfung A"
+				"label": "Prüfung A auf Kroatisch"
 			},
 			"examB": {
-				"label": "Prüfung B"
+				"label": "Prüfung B auf Kroatisch"
+			},
+			"examRtf": {
+				"label": "RTF-Zusatzprüfung auf Kroatisch"
 			},
 			"course": {
 				"label": "Kurs (nicht verpflichtend)"

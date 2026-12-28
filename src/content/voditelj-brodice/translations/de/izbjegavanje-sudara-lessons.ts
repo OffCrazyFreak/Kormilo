@@ -27,7 +27,7 @@ const lessons: ILesson[] = [
 				level: "common",
 				visual: "collision-situations",
 				caption:
-					"Beobachte die Peilung zum anderen Fahrzeug: Ändert sie sich nicht, führen die Kurse zum selben Punkt.",
+					"Beobachte die Peilung zum anderen Fahrzeug: Bleibt sie gleich und kommt das Fahrzeug näher, besteht Kollisionsgefahr.",
 				props: { focus: "constant-bearing" },
 			},
 			{

@@ -17,8 +17,8 @@
 			"note": "Zwei Bälle senkrecht übereinander, wie die zwei roten Lichter bei Nacht."
 		},
 		"aground": {
-			"name": "Fahrzeug auf Grund",
-			"note": "Drei Bälle senkrecht übereinander."
+			"name": "Fahrzeug auf Grund, ab 12 m",
+			"note": "Drei Bälle senkrecht übereinander. Ein Fahrzeug auf Grund, das kürzer als 12 m ist, muss weder die beiden zusätzlichen roten Rundumlichter noch die drei Bälle zeigen."
 		},
 		"restricted-manoeuvrability": {
 			"name": "Manövrierbehindert",

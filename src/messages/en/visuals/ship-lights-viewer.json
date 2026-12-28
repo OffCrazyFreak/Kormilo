@@ -57,16 +57,16 @@
 	},
 	"vessels": {
 		"power-under-7m": {
-			"name": "Power-driven boat up to 7 m, slower than 7 kn",
-			"note": "One white light visible from all sides is enough; sidelights if possible."
+			"name": "Power-driven boat under 7 m, maximum speed 7 kn or less",
+			"note": "One white light visible from all sides is enough; sidelights if possible. In this example, it is impracticable to show sidelights."
 		},
 		"power-under-12m": {
-			"name": "Power-driven vessel up to 12 m",
-			"note": "Sidelights (often in one lantern at the bow) and a white all-round light."
+			"name": "Power-driven vessel under 12 m",
+			"note": "A power-driven vessel shorter than 12 m may show one white all-round light in place of its masthead light and sternlight, along with sidelights. The sidelights are often combined in one lantern at the bow."
 		},
 		"power-12-50m": {
-			"name": "Power-driven vessel 12 to 50 m",
-			"note": "Masthead light, sidelights and sternlight."
+			"name": "Power-driven vessel 12 m to under 50 m",
+			"note": "Masthead light, sidelights and sternlight. A second masthead light is optional."
 		},
 		"power-over-50m": {
 			"name": "Power-driven vessel 50 m and longer",
@@ -109,12 +109,12 @@
 			"note": "Red, white, red all-round in a vertical line. Underway, also masthead light, sidelights and sternlight."
 		},
 		"anchored": {
-			"name": "Vessel at anchor (up to 50 m)",
-			"note": "One white all-round light at the bow. Over 50 m, also another, lower one at the stern."
+			"name": "Vessel at anchor under 50 m",
+			"note": "The vessel may show one white all-round light where it can best be seen. From 50 m, it shows two, one forward and one lower aft."
 		},
 		"aground": {
-			"name": "Vessel aground",
-			"note": "The lights of a vessel at anchor and two red all-round lights in a vertical line."
+			"name": "Vessel aground, 12 m to under 50 m",
+			"note": "The lights of a vessel at anchor and two red all-round lights in a vertical line. A vessel aground that is shorter than 12 m does not have to show the two additional red all-round lights or the three balls."
 		}
 	},
 	"elevation": "Viewing elevation"

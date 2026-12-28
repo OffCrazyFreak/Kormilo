@@ -438,7 +438,7 @@ const translation: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					'**Sektorji:** mnoge luči nimajo enake barve v vseh smereh. Obarvani sektorji, najpogosteje rdeči, pokrivajo plitvine in čeri. Sektor, v katerem luči ne vidiš, je označen s "Pot" (zatemnitev).\n\nPluj v **belem sektorju**. Če se barva luči spremeni, spremeni kurz in se vrni v beli sektor.',
+					'**Sektorji:** mnoge luči nimajo enake barve v vseh smereh. Obarvani sektorji, najpogosteje rdeči, pokrivajo plitvine in čeri. Sektor, v katerem luči ne vidiš, je označen s "Pot" (zatemnitev).\n\nObarvani sektor lahko označuje nevarnost, beli pa lahko kaže plovno pot. Pred spremembo smeri na pomorski karti preveri svoj položaj, nevarnosti in meje sektorjev.',
 			},
 			{
 				type: "remember",
@@ -447,7 +447,7 @@ const translation: ILesson[] = [
 					"Vrstni red zapisa: barva, ritem, perioda, višina, domet.",
 					"Iso: svetloba in tema trajata enako dolgo. Oc: več svetlobe. Fl: več teme.",
 					"Več dometov sledi vrstnemu redu barv na začetku zapisa.",
-					"Če si v rdečem sektorju, se vrni v beli sektor.",
+					"Če se barva spremeni, pred spremembo smeri preveri položaj, nevarnosti in meje sektorjev.",
 				],
 			},
 			{
@@ -465,7 +465,7 @@ const translation: ILesson[] = [
 			"B bela, C rdeča, Z zelena, Ž rumena.",
 			"Fl/Bl blisk, Oc/Pk zatemnitvena luč, Iso/Izo izofazna, LFl/DBl dolg blisk (2 s in več), Q/K hitri, VQ/VK zelo hitri.",
 			"Zapis: barva, ritem, perioda (s), višina (m), domet (M).",
-			'Pluj v belem sektorju. "Pot" označuje sektor, v katerem ni luči.',
+			"Na karti preveri meje sektorjev. Oznaka »Pot« pomeni, da v tem sektorju luči ne vidiš.",
 		],
 		source: "original",
 	},

@@ -74,7 +74,7 @@ const terms: IGlossaryTerm[] = [
 		term: "svjetlo sidrenja",
 		aka: ["sidreno svjetlo"],
 		definition:
-			"Bijelo kružno svjetlo plovila na sidru, naprijed. Od 50 m dužine ima još jedno bijelo straga, niže. Nasukano plovilo ga pali uz dva crvena svjetla.",
+			"Bijelo kružno svjetlo plovila na sidru, naprijed. Od 50 m dužine ima još jedno bijelo straga, niže. Nasukano plovilo ga pali uz dva crvena svjetla. Na nasukanom plovilu kraćem od 12 m dva dodatna crvena svjetla i tri kugle nisu obvezni.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -177,7 +177,7 @@ const terms: IGlossaryTerm[] = [
 		term: "nasukano plovilo",
 		aka: ["nasukano"],
 		definition:
-			"Plovilo koje je sjelo na dno. Noću ima svjetla sidrenja i dva crvena kružna svjetla, danju tri kugle. U magli daje tri udarca zvona, zvonjavu i opet tri udarca.",
+			"Plovilo koje je sjelo na dno. Noću ima svjetla sidrenja i dva crvena kružna svjetla, danju tri kugle. U magli daje tri udarca zvona, zvonjavu i opet tri udarca. Na nasukanom plovilu kraćem od 12 m dva dodatna crvena svjetla i tri kugle nisu obvezni.",
 		lesson: "svjetla-posebnih-plovila",
 	},
 	{
@@ -219,7 +219,7 @@ const terms: IGlossaryTerm[] = [
 		area: "svjetla-znakovi",
 		term: "kugla",
 		definition:
-			"Crni okrugli dnevni znak. Jedna kugla znači usidreno, dvije nesposobno za manevar, tri nasukano; tri kugle nosi i plovilo koje čisti mine.",
+			"Crni okrugli dnevni znak. Jedna kugla znači usidreno, dvije nesposobno za manevar, tri nasukano; tri kugle nosi i plovilo koje čisti mine. Na nasukanom plovilu kraćem od 12 m dva dodatna crvena svjetla i tri kugle nisu obvezni.",
 		lesson: "dnevni-znakovi",
 	},
 	{

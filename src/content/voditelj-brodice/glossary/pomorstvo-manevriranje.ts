@@ -386,7 +386,7 @@ const terms: IGlossaryTerm[] = [
 		term: "sidreni lanac",
 		aka: ["sidrenjak"],
 		definition:
-			"Lanac kojim je sidro vezano za brodicu. Po lijepom vremenu daj 3 do 4 puta više lanca od dubine, a kad puše još više.",
+			"Lanac kojim je sidro vezano za brodicu. Po mirnom vremenu kao polazište uzmi 3 do 4 puta zbroj dubine i visine pramčanog valjka iznad vode. Kad puše, treba više.",
 		lesson: "sidrenje",
 	},
 	{

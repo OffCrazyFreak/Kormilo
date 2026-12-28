@@ -512,7 +512,7 @@ const lessons: ILesson[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					"Zuerst die gute Nachricht: Wenn du einen **Führerschein** hast (oder einen anderen Nachweis über abgelegte Erste Hilfe), musst du die Erste Hilfe in der Prüfung für B **nicht ablegen** (siehe die Lektion So kommst du zum Befähigungsnachweis).\n\nAn Bord eines Bootes (brodica) brauchst du das Wissen trotzdem, denn Hilfe ist weit weg.",
+					"Wenn du der Kommission schriftlich nachweist, dass du die Erste-Hilfe-Prüfung bei einer anderen Stelle bestanden hast, musst du sie nicht wiederholen. Frag beim Prüfungsamt nach, ob es eine Kopie deines Führerscheins akzeptiert (siehe die Lektion So kommst du zum Befähigungsnachweis).\n\nAn Bord eines Bootes (brodica) brauchst du das Wissen trotzdem, denn Hilfe ist weit weg.",
 			},
 			{
 				type: "table",
@@ -539,7 +539,7 @@ const lessons: ILesson[] = [
 				level: "B",
 				title: "Merke",
 				items: [
-					"Der Führerschein befreit dich von der Erste-Hilfe-Prüfung.",
+					"Für die Befreiung brauchst du einen schriftlichen Nachweis.",
 					"Verletzungen: thermisch, mechanisch, chemisch.",
 					"Erste-Hilfe-Kasten: trocken, griffbereit, mit gültigen Haltbarkeitsdaten.",
 				],
@@ -548,7 +548,7 @@ const lessons: ILesson[] = [
 			{ type: "check", level: "B", questionId: "sigurnost-prva-pomoc-033" },
 		],
 		cheatSheet: [
-			"Führerschein = Nachweis über Erste Hilfe für die Prüfung.",
+			"Frag beim Prüfungsamt nach, ob es eine Kopie deines Führerscheins akzeptiert.",
 			"Quellen von Verletzungen: thermisch, mechanisch, chemisch.",
 			"Erste-Hilfe-Kasten ab IIIc.",
 			"Im Notfall: 112, auf See 195 und UKW 16.",

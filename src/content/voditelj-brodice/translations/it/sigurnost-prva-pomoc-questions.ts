@@ -749,7 +749,7 @@ const questions: IQuestion[] = [
 		options: [
 			{
 				id: "a",
-				text: "La patente di guida o un altro documento che attesta il primo soccorso superato",
+				text: "Prova scritta del superamento dell’esame di primo soccorso",
 				correct: true,
 			},
 			{ id: "b", text: "La carta d'identità", correct: false },
@@ -765,7 +765,7 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Chi ha una prova scritta di aver superato il primo soccorso presso un altro ente non lo sostiene di nuovo. In pratica si allega la copia della patente di guida.",
+			"Se presenti alla commissione una prova scritta di aver superato l’esame di primo soccorso presso un altro ente, non devi ripeterlo. Chiedi all’ufficio se accetta una copia della tua patente di guida.",
 		ruleRef:
 			"Regolamento sulle imbarcazioni e sugli yacht (Pravilnik o brodicama i jahtama, NN 27/05 e successive modifiche), art. 63",
 		difficulty: 1,

@@ -32,7 +32,7 @@
 			"passA": "Du bestehst mit {percent} % richtigen Antworten, das sind {needed} von {total}.",
 			"questionsB": "{total, plural, one {# Frage} other {# Fragen}}, {perSubject} aus jedem der {subjects} Fächer, Fach für Fach.",
 			"passB": "Ein Fach bestehst du mit {needed} von {total} richtigen Antworten, die Prüfung nur, wenn du alle Fächer bestehst.",
-			"firstAidExempt": "Du hast einen Führerschein, deshalb fragen wir Erste Hilfe nicht ab, wie auch in der echten Prüfung.",
+			"firstAidExempt": "Deine Einstellungen schließen Erste Hilfe von der Probeprüfung aus.",
 			"navigation": "Du kannst zu jeder Frage zurückgehen, sie für später markieren und die Prüfung vor Ablauf der Zeit abgeben.",
 			"simulationNote": "Die echte Prüfung ist mündlich, vor einer dreiköpfigen Prüfungskommission, und jedes Fach wird einzeln bewertet. Eine offizielle Liste oder Fragenzahl gibt es nicht, deshalb ist das hier unsere Simulation."
 		},

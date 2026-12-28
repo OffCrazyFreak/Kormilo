@@ -48,7 +48,7 @@ export function setExamOffice(
 	return { ...progress, examOffice };
 }
 
-/** Only a B candidate is examined on first aid, and a driving licence exempts them from it. */
+/** The licence setting only affects category B. The exam office verifies written proof separately. */
 export function isFirstAidExempt(
 	progress: Pick<IProgressState, "hasDrivingLicence">,
 	level: ExamLevel,

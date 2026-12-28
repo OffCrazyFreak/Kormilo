@@ -34,3 +34,6 @@ local.db-*
 # logs
 *.log
 
+
+# Taste Skill screenshots and working files
+.taste-skill/

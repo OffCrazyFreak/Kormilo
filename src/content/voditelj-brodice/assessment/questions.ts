@@ -9,7 +9,7 @@ import { getQuestions, subjectOfArea } from "@/lib/content/course-selectors";
 import { seededShuffle } from "@/lib/content/seeded-shuffle";
 
 export interface IExamPoolOptions {
-	/** A B candidate with a driving licence is not examined on first aid. */
+	/** The licence setting excludes first aid from the B mock exam. */
 	firstAidExempt?: boolean;
 }
 

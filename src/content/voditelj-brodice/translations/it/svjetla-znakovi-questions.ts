@@ -203,7 +203,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Quali fanali deve avere una barca a motore (brodica) più corta di 7 m la cui velocità massima non supera i 7 kn?",
+			"Quale combinazione alternativa di fanali può mostrare una barca a motore (brodica) sotto i 7 m con una velocità massima di 7 kn o meno?",
 		options: [
 			{
 				id: "a",
@@ -220,7 +220,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Una barca a motore (brodica) più corta di 7 m, con velocità massima di 7 kn o meno, può mostrare un fanale bianco visibile per tutto l'orizzonte. Se possibile, deve mostrare anche i fanali laterali.",
-		ruleRef: "COLREG (RIPAM), regola 23",
+		ruleRef: "NN 52/2025, art. 26",
 		difficulty: 1,
 		source: "original",
 	},
@@ -256,7 +256,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Un'unità a motore più corta di 12 m può sostituire il fanale di testa d'albero e quello di poppa con un unico fanale bianco visibile per tutto l'orizzonte. I fanali laterali devono restare accesi.",
-		ruleRef: "COLREG (RIPAM), regola 23",
+		ruleRef: "NN 52/2025, art. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -267,7 +267,7 @@ const questions: IQuestion[] = [
 		level: "common",
 		type: "single",
 		prompt:
-			"Quali fanali deve mostrare come minimo una nave a motore lunga 30 m quando naviga?",
+			"Qual è il minimo di fanali che un’unità a motore lunga 30 m deve mostrare in navigazione?",
 		options: [
 			{
 				id: "a",
@@ -291,8 +291,8 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Una nave a motore più corta di 50 m ha bisogno di un fanale di testa d'albero, due fanali laterali e il fanale di poppa. Può avere anche un secondo fanale di testa d'albero, ma non è obbligatorio.",
-		ruleRef: "COLREG (RIPAM), regola 23",
+			"Un’unità a motore di 30 m deve mostrare un fanale di testa d’albero, entrambi i fanali laterali e un fanale di poppa. È ammesso un secondo fanale di testa d’albero.",
+		ruleRef: "NN 52/2025, art. 26",
 		difficulty: 1,
 		source: "original",
 	},
@@ -328,7 +328,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Il fanale di testa d'albero di poppa è più alto di quello di prua. Quando i due fanali sono esattamente uno sopra l'altro, la nave viene proprio verso di te; quando si distanziano, vedi da che parte accosta.",
-		ruleRef: "COLREG (RIPAM), regola 23",
+		ruleRef: "NN 52/2025, art. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -378,7 +378,7 @@ const questions: IQuestion[] = [
 		],
 		explanation:
 			"Una barca a motore (brodica) più corta di 7 m, con velocità massima di 7 kn o meno, può mostrare un fanale bianco visibile per tutto l'orizzonte. Se possibile, deve mostrare anche i fanali laterali. Una barca che può raggiungere i 20 kn deve mostrare anche i fanali laterali.",
-		ruleRef: "COLREG (RIPAM), regola 23",
+		ruleRef: "NN 52/2025, art. 26",
 		difficulty: 2,
 		source: "original",
 	},
@@ -857,8 +857,8 @@ const questions: IQuestion[] = [
 			},
 		],
 		explanation:
-			"Una nave incagliata non naviga e non può spostarsi. Per questo mostra il fanale di una nave all'ancora e, insieme, due fanali rossi visibili per tutto l'orizzonte, come un'unità che non può governare.",
-		ruleRef: "COLREG (RIPAM), regola 30",
+			"Una nave incagliata non naviga e non può spostarsi. Per questo mostra il fanale di una nave all'ancora e, insieme, due fanali rossi visibili per tutto l'orizzonte, come un'unità che non può governare. Un’unità incagliata più corta di 12 m è esente dall’obbligo di mostrare i due fanali rossi aggiuntivi a giro d’orizzonte e i tre palloni.",
+		ruleRef: "NN 52/2025, art. 33",
 		difficulty: 2,
 		source: "original",
 	},
@@ -926,8 +926,8 @@ const questions: IQuestion[] = [
 			{ id: "d", text: "La nave non può governare", correct: false },
 		],
 		explanation:
-			"Un pallone è l'ancora, due palloni indicano che l'unità non può governare, tre palloni sulla stessa verticale l'incaglio.",
-		ruleRef: "COLREG (RIPAM), regola 30",
+			"Un pallone è l'ancora, due palloni indicano che l'unità non può governare, tre palloni sulla stessa verticale l'incaglio. Un’unità incagliata più corta di 12 m è esente dall’obbligo di mostrare i due fanali rossi aggiuntivi a giro d’orizzonte e i tre palloni.",
+		ruleRef: "NN 52/2025, art. 33",
 		difficulty: 1,
 		source: "original",
 	},

@@ -57,16 +57,16 @@
 	},
 	"vessels": {
 		"power-under-7m": {
-			"name": "Motorboot bis 7 m, unter 7 kn",
-			"note": "Ein weißes Licht, das von allen Seiten sichtbar ist, genügt; Seitenlichter, wenn möglich."
+			"name": "Motorboot unter 7 m, Höchstgeschwindigkeit bis 7 kn",
+			"note": "Ein weißes Licht, das von allen Seiten sichtbar ist, genügt; Seitenlichter, wenn möglich. In diesem Beispiel können keine Seitenlichter gezeigt werden."
 		},
 		"power-under-12m": {
-			"name": "Maschinenfahrzeug bis 12 m",
-			"note": "Seitenlichter (oft in einer Laterne am Bug) und ein weißes Rundumlicht."
+			"name": "Maschinenfahrzeug unter 12 m",
+			"note": "Ein Maschinenfahrzeug unter 12 m darf neben den Seitenlichtern statt Topplicht und Hecklicht ein weißes Rundumlicht führen. Die Seitenlichter sind oft in einer Laterne am Bug zusammengefasst."
 		},
 		"power-12-50m": {
-			"name": "Maschinenfahrzeug 12 bis 50 m",
-			"note": "Topplicht, Seitenlichter und Hecklicht."
+			"name": "Maschinenfahrzeug von 12 m bis unter 50 m",
+			"note": "Topplicht, Seitenlichter und Hecklicht. Ein zweites Topplicht ist zulässig."
 		},
 		"power-over-50m": {
 			"name": "Maschinenfahrzeug ab 50 m",
@@ -109,12 +109,12 @@
 			"note": "Rot, Weiß, Rot als Rundumlichter übereinander. Auf Fahrt kommen noch Topplicht, Seitenlichter und Hecklicht dazu."
 		},
 		"anchored": {
-			"name": "Fahrzeug vor Anker (bis 50 m)",
-			"note": "Ein weißes Rundumlicht am Bug. Ab einer Länge von mehr als 50 m kommt noch ein niedrigeres am Heck dazu."
+			"name": "Fahrzeug vor Anker unter 50 m",
+			"note": "Das Fahrzeug darf ein weißes Rundumlicht dort zeigen, wo es am besten zu sehen ist. Ab 50 m führt es zwei, eines vorn und eines tiefer achtern."
 		},
 		"aground": {
-			"name": "Fahrzeug auf Grund",
-			"note": "Die Lichter eines Fahrzeugs vor Anker und zwei rote Rundumlichter übereinander."
+			"name": "Fahrzeug auf Grund, 12 m bis unter 50 m",
+			"note": "Die Lichter eines Fahrzeugs vor Anker und zwei rote Rundumlichter übereinander. Ein Fahrzeug auf Grund, das kürzer als 12 m ist, muss weder die beiden zusätzlichen roten Rundumlichter noch die drei Bälle zeigen."
 		}
 	},
 	"elevation": "Blickhöhe"

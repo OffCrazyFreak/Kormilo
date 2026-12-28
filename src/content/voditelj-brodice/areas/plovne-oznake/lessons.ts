@@ -396,7 +396,7 @@ const lessons: ILesson<"plovne-oznake">[] = [
 				type: "text",
 				level: "B",
 				markdown:
-					'**Sektori:** mnoga svjetla nemaju istu boju u svim smjerovima. Obojeni sektori, najčešće crveni, pokrivaju plićine i hridi. Sektor u kojem se svjetlo ne vidi označen je s "Pot" (zatamnjenje).\n\nPlovi u **bijelom sektoru**. Ako svjetlo promijeni boju, promijeni kurs i vrati se u bijelo.',
+					'**Sektori:** mnoga svjetla nemaju istu boju u svim smjerovima. Obojeni sektori, najčešće crveni, pokrivaju plićine i hridi. Sektor u kojem se svjetlo ne vidi označen je s "Pot" (zatamnjenje).\n\nObojeni sektor može označavati opasnost, a bijeli može označavati plovni put. Provjeri svoju poziciju, opasnosti i granice sektora na pomorskoj karti prije promjene kursa.',
 			},
 			{
 				type: "remember",
@@ -405,7 +405,7 @@ const lessons: ILesson<"plovne-oznake">[] = [
 					"Redoslijed zapisa: boja, ritam, period, visina, domet.",
 					"Iso: svjetlo i tama jednako. Oc: više svjetla. Fl: više tame.",
 					"Više dometa redom prate boje s početka zapisa.",
-					"Crveni sektor: izađi iz njega u bijeli.",
+					"Promjena boje: prije promjene kursa provjeri poziciju, opasnosti i granice sektora.",
 				],
 			},
 			{ type: "check", level: "B", questionId: "plovne-oznake-035" },
@@ -415,7 +415,7 @@ const lessons: ILesson<"plovne-oznake">[] = [
 			"B bijelo, C crveno, Z zeleno, Ž žuto.",
 			"Fl/Bl bljesak, Oc/Pk prekidno, Iso/Izo izofazno, LFl/DBl dugi (2 s i više), Q/K brzi, VQ/VK vrlo brzi.",
 			"Zapis: boja, ritam, period (s), visina (m), domet (M).",
-			'Plovi u bijelom sektoru, "Pot" je sektor u kojem svjetla nema.',
+			"Provjeri granice sektora na karti. „Pot” označava sektor u kojem se svjetlo ne vidi.",
 		],
 		source: "original",
 	},

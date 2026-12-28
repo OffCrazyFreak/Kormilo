@@ -14,7 +14,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"Um in Kroatien ein Boot (brodica) führen zu dürfen, brauchst du einen **Befähigungsnachweis für Bootsführung (uvjerenje o osposobljenosti za voditelja brodice)**. Die meisten Leute legen die Kategorie **A** oder **B** ab.\n\nA ist der Basisschein für ein kleines Boot nahe der Küste. B ist umfassender und für die meisten die bessere Wahl: Er deckt alles ab, was A abdeckt, und mehr. Was du genau darfst (Alter, Länge, Leistung, Abstand zur Küste), lernst du in der Lektion Fahrtgebiete und Befugnisse für A, B und C. Der Stoff ist umfangreicher, aber mit guter Vorbereitung nicht viel schwerer.",
+				"Um in Kroatien ein Boot (brodica) führen zu dürfen, brauchst du einen **Befähigungsnachweis für Bootsführung (uvjerenje o osposobljenosti za voditelja brodice)**. Die meisten Leute legen die Kategorie **A** oder **B** ab.\n\n**Kategorie A (ab 15 Jahren)**. Ein Boot (brodica) zum persönlichen Gebrauch bis 7 m mit einem Motor bis 15 kW. Fahrtgebiete IIIa bis IV, höchstens 6 NM von der nächstgelegenen Festland- oder Inselküste.\n\n**Kategorie B (ab 16 Jahren)**. Boote (brodice) bis 15 m und Yachten (jahte) bis 18 m zum persönlichen Gebrauch oder ohne Besatzung gechartert. Fahrtgebiete III bis IV, höchstens 12 NM von der nächstgelegenen Festland- oder Inselküste. Ein Boot mit einem Motor über 15 kW darfst du ab 18 Jahren führen. Kategorie B reicht auch für bestimmte gewerbliche Tätigkeiten, etwa für die Personenbeförderung in den Gebieten IIIc und IV. Die Anforderungen hängen von der Tätigkeit, dem Fahrtgebiet und der Besatzung ab.\n\nMehr zu den Regeln findest du in der Lektion **Fahrtgebiete und Befugnisse für A, B und C**.",
 		},
 		{
 			type: "table",
@@ -23,7 +23,8 @@ const lesson: ILesson = {
 			columns: ["", "Kategorie A", "Kategorie B"],
 			rows: [
 				["Prüfung", "1 Fach: Grundlagen der Navigation", "5 Fächer"],
-				["Prüfungsgebühr", "ca. 23 EUR", "58,40 EUR"],
+				["Prüfung auf Kroatisch", "23,23 EUR", "58,40 EUR"],
+				["Prüfung in einer Fremdsprache", "42,47 EUR", "108,83 EUR"],
 				["Kurs", "nicht verpflichtend", "nicht verpflichtend"],
 				["Gültigkeit", "nicht festgelegt", "nicht festgelegt"],
 			],
@@ -35,16 +36,16 @@ const lesson: ILesson = {
 				"Die Kategorie C gibt es, sie verlangt aber eine verpflichtende Ausbildung an einer Seefahrtschule (mehr in der Lektion Fahrtgebiete und Befugnisse für A, B und C). Eine Kategorie D gibt es für Skipper nicht, und wenn du hier bist, brauchst du wahrscheinlich keine der beiden.\n\n**Brauchst du einen Kurs?** Für A und B nicht: Voraussetzungen sind nur das Alter und eine bestandene Prüfung. Du kannst allein lernen und dich direkt zur Prüfung anmelden.\n\nEine Reform ist angekündigt (ein computergestützter Teil der Prüfung und eine verpflichtende praktische Ausbildung für B, voraussichtlich 2027), aber solange sie nicht beschlossen ist, gilt das, was du hier liest.",
 		},
 		{
-			type: "warning",
+			type: "text",
 			level: "common",
 			markdown:
-				"**Prüfe die Beträge:** Die Gebühr für die Prüfung B beträgt 58,40 EUR (der Betrag auf dem Formular des Ministeriums). Für die Prüfung A nennen wir ca. 23 EUR, diesen Betrag finden wir aber nur auf Webseiten von Schulen, also lass ihn dir beim Hafenkapitanat bestätigen. Ein Kurs ist privat und nicht verpflichtend; die Schulen verlangen ca. 100 bis 350 EUR, je nach Schule. Die Beträge können sich ändern, besonders wenn die angekündigten neuen Regeln kommen.\n\nZahle nicht auf gut Glück: **Die Zahlungsreferenz (poziv na broj) ist von Amt zu Amt verschieden**, und den Betrag und die Zahlungsdaten teilt dir das Amt mit dem Termin mit.",
+				"Die Zusatzprüfung im Seefunk (RTF) ist eine eigene Prüfung und kostet 19,24 EUR, in einer Fremdsprache 34,51 EUR. Seefunk ist bereits ein Fach der Prüfung B.\n\n*Gebühren geprüft am 28. Dezember 2026.*\n\nPrivate Kurse sind freiwillig. Je nach Schule kosten sie ungefähr 100 bis 350 EUR.",
 		},
 		{
 			type: "text",
 			level: "common",
 			markdown:
-				"**Der Ablauf in 8 Schritten**\n\n1. **Wähle eine Kategorie.** Wenn du nicht sicher bist, welche du brauchst, nimm B.\n2. **Wähle, wo du die Prüfung ablegst:** das Ministerium für Meer, Verkehr und Infrastruktur (Ministarstvo mora, prometa i infrastrukture) in Zagreb (voditelj.brodice@pomorstvo.hr, Tel. 01 6169 198 oder 01 6169 250) oder ein Hafenkapitanat (lučka kapetanija) an der Küste: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče oder Dubrovnik.\n3. **Schick eine Terminanfrage** (die Vorlage steht unten). Die Termine sind nicht in allen Städten gleich.\n4. **Stell die Unterlagen zusammen** (die Liste steht unten).\n5. **Zahl die Gebühr** erst, wenn du vom Amt das Formular und die Zahlungsdaten bekommen hast.\n6. **Lern den Stoff:** Geh die Lektionen, die Fragen und die Probeprüfung in der App durch.\n7. **Komm zur Prüfung** zum vereinbarten Zeitpunkt, mit deinem Personalausweis. Das Amt teilt dir Ort und Zeit vorher mit.\n8. **Ergebnis:** Die Prüfungskommission sagt es dir gleich nach der Prüfung, und den Befähigungsnachweis (auf Kroatisch und Englisch) holst du im Amt ab.",
+				"**Der Ablauf in 8 Schritten**\n\n1. **Wähle eine Kategorie.** Vergleiche das Mindestalter, das Boot und das Fahrtgebiet.\n2. **Wähle, wo du die Prüfung ablegst:** das Ministerium für Meer, Verkehr und Infrastruktur (Ministarstvo mora, prometa i infrastrukture) in Zagreb (voditelj.brodice@pomorstvo.hr, Tel. 01 6169 198 oder 01 6169 250) oder ein Hafenkapitanat (lučka kapetanija) an der Küste: Pula, Rijeka, Senj, Zadar, Šibenik, Split, Ploče oder Dubrovnik.\n3. **Schick eine Terminanfrage** (die Vorlage steht unten). Die Termine sind nicht in allen Städten gleich.\n4. **Stell die Unterlagen zusammen** (die Liste steht unten).\n5. **Zahl die Gebühr** nach den Anweisungen des Amts, bei dem du die Prüfung ablegst.\n6. **Lern den Stoff:** Geh die Lektionen, die Fragen und die Probeprüfung in der App durch.\n7. **Komm zur Prüfung** zum vereinbarten Zeitpunkt, mit deinem Personalausweis. Das Amt teilt dir Ort und Zeit vorher mit.\n8. **Ergebnis:** Die Prüfungskommission sagt es dir gleich nach der Prüfung, und den Befähigungsnachweis (auf Kroatisch und Englisch) holst du im Amt ab.",
 		},
 		{
 			type: "example",
@@ -66,7 +67,7 @@ const lesson: ILesson = {
 			items: [
 				"Ausgefüllter Antrag auf Zulassung zur Prüfung (das Amt schickt dir das Formular)",
 				"Kopie deines Personalausweises",
-				"Kopie deines Führerscheins, als Nachweis über die bestandene Erste Hilfe (wenn du keinen hast, sagt dir das Amt, was es sonst akzeptiert)",
+				"Wenn du schon eine Erste-Hilfe-Prüfung bestanden hast und sie anerkennen lassen möchtest, leg einen schriftlichen Nachweis vor. Frag das Amt, ob es eine Kopie deines Führerscheins akzeptiert.",
 				"Zwei Fotos, 3 x 3,5 cm",
 				"Zahlungsnachweis der Gebühr",
 			],
@@ -75,17 +76,17 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"**Wie läuft die Prüfung ab?** Die Prüfung ist **mündlich**, vor einer **dreiköpfigen Prüfungskommission**. Für A legst du ein Fach ab (Grundlagen der Navigation), für B fünf: Seeschifffahrt (Navigation); Motorkunde; Seemannschaft, Vorschriften und Wetterkunde; Manövrieren, Sicherheit und Erste Hilfe; Sprechfunk. Oft bekommst du eine kurze Aufgabe auf der Seekarte (Kurs, Entfernung, Position) und knüpfst einen Knoten. Mit dem Boot gefahren wird nicht.\n\nFür jedes Fach bekommst du die Bewertung „bestanden“ oder „nicht bestanden“, und die Prüfung ist nur bestanden, wenn alle Fächer bestanden sind. Eine offizielle Liste der Fragen und eine vorgeschriebene Anzahl gibt es nicht: Teilnehmende berichten von sechs oder sieben bis zu etwa dreißig Fragen, und die Prüfung dauert mit Warten von etwa fünfzehn Minuten bis zu einer Stunde. Prüfende schätzen es, wenn du eine Situation mit eigenen Worten erklärst. Wenn du nicht bestehst, meldest du dich für einen neuen Termin an und zahlst in der Regel die Gebühr erneut. Ob du die Prüfung in einer Fremdsprache ablegen kannst, hängt vom Amt und vom Termin ab, also vereinbare das im Voraus.\n\n*Zuletzt geprüft am 23. November 2026. Gebühren geprüft am 13. Dezember 2026. Die Gebühr für B steht auf dem Formular des Ministeriums; die Gebühr für A und der Kurspreis stammen von Webseiten von Schulen und sind keine amtlichen Angaben.*",
+				"**Wie läuft die Prüfung ab?** Die Prüfung ist **mündlich**, vor einer **dreiköpfigen Prüfungskommission**. Für A legst du ein Fach ab (Grundlagen der Navigation), für B fünf: Seeschifffahrt (Navigation); Motorkunde; Seemannschaft, Vorschriften und Wetterkunde; Manövrieren, Sicherheit und Erste Hilfe; Sprechfunk. Oft bekommst du eine kurze Aufgabe auf der Seekarte (Kurs, Entfernung, Position) und knüpfst einen Knoten. Mit dem Boot gefahren wird nicht.\n\nFür jedes Fach bekommst du die Bewertung „bestanden“ oder „nicht bestanden“, und die Prüfung ist nur bestanden, wenn alle Fächer bestanden sind. Eine offizielle Liste der Fragen und eine vorgeschriebene Anzahl gibt es nicht: Teilnehmende berichten von sechs oder sieben bis zu etwa dreißig Fragen, und die Prüfung dauert mit Warten von etwa fünfzehn Minuten bis zu einer Stunde. Prüfende schätzen es, wenn du eine Situation mit eigenen Worten erklärst. Wenn du nicht bestehst, meldest du dich für einen neuen Termin an und zahlst in der Regel die Gebühr erneut. Ob du die Prüfung in einer Fremdsprache ablegen kannst, hängt vom Amt und vom Termin ab, also vereinbare das im Voraus.\n\n*Zuletzt geprüft am 23. November 2026.*",
 		},
 		{ type: "check", level: "common", questionId: "propisi-038" },
 		{ type: "check", level: "common", questionId: "propisi-039" },
 	],
 	cheatSheet: [
-		"Für die meisten ist Kategorie B die beste Wahl; die Befugnisse A, B und C stehen in der Lektion Fahrtgebiete und Befugnisse für A, B und C.",
+		"Mehr zu den Regeln findest du in der Lektion Fahrtgebiete und Befugnisse für A, B und C.",
 		"Ein Kurs ist für A und B nicht verpflichtend.",
 		"Anmeldung: das Ministerium in Zagreb oder ein Hafenkapitanat.",
-		"Unterlagen: Antrag, Kopie des Personalausweises, zwei Fotos, Zahlungsnachweis und, falls du einen hast, eine Kopie des Führerscheins.",
-		"Gebühr ca. 23 EUR (A) und 58,40 EUR (B); die Zahlungsreferenz steht auf dem Formular des Amtes.",
+		"Unterlagen: Antrag, Ausweiskopie, zwei Fotos und Zahlungsnachweis. Zur Anerkennung einer bestandenen Erste-Hilfe-Prüfung brauchst du einen schriftlichen Nachweis.",
+		"Gebühren: A 23,23 EUR, B 58,40 EUR und die separate Zusatzprüfung im Seefunk 19,24 EUR. In einer Fremdsprache: 42,47, 108,83 und 34,51 EUR.",
 		"Die Prüfung ist mündlich, vor einer dreiköpfigen Kommission.",
 	],
 	source: "original",

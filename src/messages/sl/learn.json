@@ -18,7 +18,7 @@
 		"title": "Hiter pregled",
 		"description": "Najpomembnejše iz vsake lekcije, za ponavljanje pred izpitom."
 	},
-	"exemptNote": "Imaš vozniško dovoljenje, zato prve pomoči na izpitu ne opravljaš. To lekcijo lahko preskočiš, ostane pa odprta, če jo želiš prebrati.",
+	"exemptNote": "V nastavitvah je prva pomoč izključena. Lekcijo lahko vseeno prebereš.",
 	"recurring": {
 		"short": "Redno",
 		"long": "Redno na izpitu",
