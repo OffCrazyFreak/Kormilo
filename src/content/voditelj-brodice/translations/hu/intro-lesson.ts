@@ -24,6 +24,7 @@ const translation: ILesson = {
 			rows: [
 				["Vizsga", "1 tárgy: a hajózás alapjai", "5 tárgy"],
 				["Vizsga horvátul", "23,23 EUR", "58,40 EUR"],
+				["Vizsga idegen nyelven", "42,47 EUR", "108,83 EUR"],
 				["Tanfolyam", "nem kötelező", "nem kötelező"],
 				["Érvényességi idő", "nincs meghatározva", "nincs meghatározva"],
 			],
@@ -38,7 +39,7 @@ const translation: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"A kiegészítő rádiótelefon-vizsga (RTF) külön vizsga, díja 19,24 EUR. A rádiótelefonálás a B kategóriás vizsga egyik tárgya.\n\n*A díjak ellenőrzésének dátuma: 2026. 12. 27.*\n\nA magántanfolyam választható. Iskolától függően körülbelül 100 és 350 EUR közötti összegbe kerül.",
+				"A kiegészítő rádiótelefon-vizsga (RTF) külön vizsga, díja 19,24 EUR, idegen nyelven 34,51 EUR. A rádiótelefonálás a B kategóriás vizsga egyik tárgya.\n\n*A díjak ellenőrzésének dátuma: 2026. 12. 28.*\n\nA magántanfolyam választható. Iskolától függően körülbelül 100 és 350 EUR közötti összegbe kerül.",
 		},
 		{
 			type: "text",
@@ -93,7 +94,7 @@ const translation: ILesson = {
 		"Az A és a B kategóriához nem kell tanfolyamot végezned.",
 		"Jelentkezés: a zágrábi minisztériumban vagy egy kikötői kapitányságon.",
 		"Iratok: jelentkezési lap, a személyi igazolvány másolata, két fénykép és befizetési igazolás. A már letett elsősegélyvizsga elismeréséhez adj be írásos igazolást.",
-		"Vizsgadíjak: A 23,23 EUR, B 58,40 EUR, külön kiegészítő rádiótelefon-vizsga 19,24 EUR.",
+		"Vizsgadíjak: A 23,23 EUR, B 58,40 EUR, külön kiegészítő rádiótelefon-vizsga 19,24 EUR. Idegen nyelven: 42,47, 108,83 és 34,51 EUR.",
 		"A vizsga szóbeli, háromtagú bizottság előtt.",
 	],
 	source: "original",

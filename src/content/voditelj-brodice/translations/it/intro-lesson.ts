@@ -24,6 +24,7 @@ const lesson: ILesson = {
 			rows: [
 				["Esame", "1 materia: nozioni di base di navigazione", "5 materie"],
 				["Esame in croato", "23,23 EUR", "58,40 EUR"],
+				["Esame in lingua straniera", "42,47 EUR", "108,83 EUR"],
 				["Corso", "non obbligatorio", "non obbligatorio"],
 				["Validità", "non stabilita", "non stabilita"],
 			],
@@ -38,7 +39,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"L'esame integrativo di radiotelefonia (RTF) è un esame separato e costa 19,24 EUR. La radiotelefonia è già una materia dell'esame B.\n\n*Tasse verificate il 27/12/2026.*\n\nIl corso privato è facoltativo. A seconda della scuola costa da circa 100 a 350 EUR.",
+				"L'esame integrativo di radiotelefonia (RTF) è un esame separato e costa 19,24 EUR, in lingua straniera 34,51 EUR. La radiotelefonia è già una materia dell'esame B.\n\n*Tasse verificate il 28/12/2026.*\n\nIl corso privato è facoltativo. A seconda della scuola costa da circa 100 a 350 EUR.",
 		},
 		{
 			type: "text",
@@ -85,7 +86,7 @@ const lesson: ILesson = {
 		"Il corso non è obbligatorio per la A e la B.",
 		"Iscrizione: il Ministero a Zagreb o una capitaneria di porto.",
 		"Documenti: domanda, copia del documento d'identità, due fotografie e ricevuta di pagamento. Per far riconoscere un esame di primo soccorso già superato, presenta una prova scritta.",
-		"Tasse: A 23,23 EUR, B 58,40 EUR ed esame integrativo di radiotelefonia separato 19,24 EUR.",
+		"Tasse: A 23,23 EUR, B 58,40 EUR ed esame integrativo di radiotelefonia separato 19,24 EUR. In lingua straniera: 42,47, 108,83 e 34,51 EUR.",
 		"L'esame è orale, davanti a una commissione di tre persone.",
 	],
 	source: "original",

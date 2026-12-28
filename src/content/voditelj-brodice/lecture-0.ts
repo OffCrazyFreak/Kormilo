@@ -24,6 +24,7 @@ const lesson: ILesson = {
 			rows: [
 				["Ispit", "1 predmet: osnove plovidbe", "5 predmeta"],
 				["Ispit na hrvatskom", "23,23 EUR", "58,40 EUR"],
+				["Ispit na stranom jeziku", "42,47 EUR", "108,83 EUR"],
 				["Tečaj", "nije obavezan", "nije obavezan"],
 				["Rok valjanosti", "nije propisan", "nije propisan"],
 			],
@@ -38,7 +39,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"Dopunski ispit iz radiotelefonije (RTF) zaseban je ispit s naknadom od 19,24 EUR. Radiotelefonija je već predmet ispita za B.\n\n*Naknade provjerene 27.12.2026.*\n\nPrivatni tečaj nije obavezan. Škole ga naplaćuju oko 100 do 350 EUR, ovisno o školi.",
+				"Dopunski ispit iz radiotelefonije (RTF) zaseban je ispit s naknadom od 19,24 EUR, a na stranom jeziku 34,51 EUR. Radiotelefonija je već predmet ispita za B.\n\n*Naknade provjerene 28.12.2026.*\n\nPrivatni tečaj nije obavezan. Škole ga naplaćuju oko 100 do 350 EUR, ovisno o školi.",
 		},
 		{
 			type: "text",
@@ -85,7 +86,7 @@ const lesson: ILesson = {
 		"Tečaj za A i B nije obavezan.",
 		"Prijava: Ministarstvo u Zagrebu ili lučka kapetanija.",
 		"Dokumenti: molba, preslika osobne, dvije fotografije i potvrda o uplati. Za priznavanje položene prve pomoći priloži pisani dokaz.",
-		"Naknade: A 23,23 EUR, B 58,40 EUR i zaseban dopunski ispit iz radiotelefonije 19,24 EUR.",
+		"Naknade: A 23,23 EUR, B 58,40 EUR i zaseban dopunski ispit iz radiotelefonije 19,24 EUR. Na stranom jeziku: 42,47, 108,83 i 34,51 EUR.",
 		"Ispit je usmeni, pred tročlanim povjerenstvom.",
 	],
 	source: "original",

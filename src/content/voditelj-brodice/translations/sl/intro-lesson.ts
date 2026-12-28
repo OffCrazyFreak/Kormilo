@@ -24,6 +24,7 @@ const lesson: ILesson = {
 			rows: [
 				["Izpit", "1 predmet: osnove plovbe", "5 predmetov"],
 				["Izpit v hrvaščini", "23,23 EUR", "58,40 EUR"],
+				["Izpit v tujem jeziku", "42,47 EUR", "108,83 EUR"],
 				["Tečaj", "ni obvezen", "ni obvezen"],
 				["Veljavnost", "ni določena", "ni določena"],
 			],
@@ -38,7 +39,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"Dopolnilni izpit iz radiotelefonije (RTF) je ločen izpit in stane 19,24 EUR. Radiotelefonija je že predmet izpita za B.\n\n*Pristojbine preverjene 27. 12. 2026.*\n\nZasebni tečaj ni obvezen. Šole zanj zaračunajo približno 100 do 350 EUR, odvisno od šole.",
+				"Dopolnilni izpit iz radiotelefonije (RTF) je ločen izpit in stane 19,24 EUR, v tujem jeziku pa 34,51 EUR. Radiotelefonija je že predmet izpita za B.\n\n*Pristojbine preverjene 28. 12. 2026.*\n\nZasebni tečaj ni obvezen. Šole zanj zaračunajo približno 100 do 350 EUR, odvisno od šole.",
 		},
 		{
 			type: "text",
@@ -85,7 +86,7 @@ const lesson: ILesson = {
 		"Tečaj za A in B ni obvezen.",
 		"Prijava: ministrstvo v Zagrebu ali pristaniška kapitanija.",
 		"Dokumenti: vloga, kopija osebne izkaznice, dve fotografiji in potrdilo o plačilu. Za priznanje opravljenega izpita iz prve pomoči predloži pisno dokazilo.",
-		"Pristojbine: A 23,23 EUR, B 58,40 EUR in ločen dopolnilni izpit iz radiotelefonije 19,24 EUR.",
+		"Pristojbine: A 23,23 EUR, B 58,40 EUR in ločen dopolnilni izpit iz radiotelefonije 19,24 EUR. V tujem jeziku: 42,47, 108,83 in 34,51 EUR.",
 		"Izpit je ustni, pred tričlansko komisijo.",
 	],
 	source: "original",
