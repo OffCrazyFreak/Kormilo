@@ -99,7 +99,7 @@
 	},
 	"pricing": {
 		"title": "Alles ist kostenlos.",
-		"description": "Die ganze App funktioniert ohne Registrierung. Mit der Anmeldung über Google speicherst du Fortschritt und schwache Themen auf allen Geräten, mit einem Klick und ohne Passwort.",
+		"description": "Die ganze App funktioniert ohne Registrierung. Mit der Anmeldung über Google oder Apple speicherst du Fortschritt und schwache Themen auf allen Geräten, mit einem Klick und ohne Passwort.",
 		"noAds": "keine Werbung und keine Zahlungen",
 		"exact": "{amount} EUR",
 		"approximateRange": "ca. {from} bis {to} EUR",

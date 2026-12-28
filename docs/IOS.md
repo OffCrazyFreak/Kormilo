@@ -45,7 +45,7 @@ Google refuses its web sign-in inside an app's web view ([Google policy](https:/
 
 The token sits in iOS UserDefaults as plain text, which device backups include, so a restored backup carries the session to the new phone. A Keychain item with a `ThisDeviceOnly` setting would stay on the phone; the default Keychain setting migrates through an encrypted backup too.
 
-`capacitor.config.ts` turns off the plugin's Facebook and Twitter providers, so the Facebook SDK never ships (App Review flags it as tracking). Sign in with Apple joins once #276 is merged.
+`capacitor.config.ts` turns off the plugin's Facebook and Twitter providers, so the Facebook SDK never ships (App Review flags it as tracking). Sign in with Apple uses Apple's own sheet with the same server settings as the website ([ACCOUNTS.md](./ACCOUNTS.md#sign-in-with-apple)); the App ID needs the Sign in with Apple capability and the `com.apple.developer.applesignin` entitlement.
 
 ### The app's Google client
 
@@ -119,7 +119,3 @@ Nothing is used for tracking. The privacy page names the iPhone app in the signe
 5. Create a team App Store Connect API key with the Admin role, which can create the cloud-managed distribution certificate a fresh GitHub runner needs (App Manager keys are reported to fail there; unverified until the first run): https://appstoreconnect.apple.com/access/integrations/api
 6. In the repository's `app-store` environment (already created: you are its required reviewer and it runs only from `main`), add the secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (the key file's text) and `APPLE_TEAM_ID`: https://github.com/OffCrazyFreak/kormilo/settings/environments
 7. Run "iPhone app to TestFlight" from the Actions tab on `main` and approve it; the key check comes after the approval, so a run without the secrets ends with a notice. Then add testers in TestFlight. If the archive fails with "no devices" for the provisioning profile, register one iPhone in the developer account and run it again.
-
-## Still to come (issue #291)
-
-1. Sign in with Apple inside the app, after #276.

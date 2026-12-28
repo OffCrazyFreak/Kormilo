@@ -2,6 +2,7 @@ import { Cloud } from "lucide-react";
 import { useTranslations } from "use-intl";
 import SignInButton from "@/components/custom/auth/sign-in-button";
 import SignInConsent from "@/components/custom/auth/sign-in-consent";
+import SignInOptions from "@/components/custom/auth/sign-in-options";
 import SheetScrollBody from "@/components/custom/scroll-fade/sheet-scroll-body";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,6 +12,7 @@ import {
 	SheetDescription,
 	SheetTitle,
 } from "@/components/ui/sheet";
+import useAuthStatus from "@/lib/auth/use-auth-status";
 
 interface ILoginSheetProps {
 	open: boolean;
@@ -25,6 +27,7 @@ export default function LoginSheet({
 	title,
 }: ILoginSheetProps) {
 	const t = useTranslations("loginNudge");
+	const { appleSignIn } = useAuthStatus();
 
 	return (
 		<Sheet open={open} onOpenChange={onOpenChange}>
@@ -45,7 +48,12 @@ export default function LoginSheet({
 						</div>
 					</SheetDescription>
 
-					<SignInButton variant="row" className="mt-4" />
+					{/* This sheet already is the choice, so Google and Apple show here directly. */}
+					{appleSignIn ? (
+						<SignInOptions className="mt-4" />
+					) : (
+						<SignInButton variant="row" className="mt-4" />
+					)}
 					<SignInConsent className="mt-2 text-center" />
 
 					<SheetClose asChild>

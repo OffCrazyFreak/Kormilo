@@ -25,12 +25,12 @@
 	},
 	"deletion": {
 		"title": "Eliminazione dell'account",
-		"description": "L'eliminazione rimuove il collegamento con Google e i tuoi dati personali. Cosa cancelliamo esattamente è scritto nella <link>informativa sulla privacy</link>."
+		"description": "L'eliminazione rimuove il collegamento con Google o Apple e i tuoi dati personali. Cosa cancelliamo esattamente è scritto nella <link>informativa sulla privacy</link>."
 	},
 	"deleteDialog": {
 		"trigger": "Elimina",
 		"title": "Eliminare l'account?",
-		"whatGoes": "Eliminiamo il collegamento con Google (ID dell'account e chiavi di accesso), tutte le tue sessioni sugli altri dispositivi, la categoria e la data dell'esame. Nome, e-mail e immagine li sostituiamo con dati anonimi. Non si può annullare.",
+		"whatGoes": "Eliminiamo il collegamento con Google o Apple (ID dell'account e chiavi di accesso), tutte le tue sessioni sugli altri dispositivi, la categoria e la data dell'esame. Nome, e-mail e immagine li sostituiamo con dati anonimi. Non si può annullare.",
 		"whatStays": "Risposte, lezioni ed esami restano nel database senza alcun legame con te, come statistica su quali domande sono difficili.",
 		"clearBrowser": "Elimina anche i progressi in questo browser",
 		"failed": "Eliminazione non riuscita. Controlla la connessione e riprova.",

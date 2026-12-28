@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { createServerFn } from "@tanstack/react-start";
+import { isAppleProviderReady } from "@/lib/auth/auth";
 import {
 	getSignInSettings,
 	isGoogleSignInAvailable,
@@ -9,6 +10,8 @@ import { IS_IOS_APP } from "@/lib/native/ios-app";
 interface IAuthConfig {
 	/** False without Google credentials (local dev) or without the sign-in and database settings (any server); in the iPhone app also without its own Google client. */
 	googleSignIn: boolean;
+	/** True only once the Apple settings exist; then Prijava offers a choice. The iPhone app signs in with Apple natively against the same settings. */
+	appleSignIn: boolean;
 	/** The client IDs the iPhone app's native Google sign-in needs; client IDs are public, the secret never leaves the server. */
 	iosGoogle?: { iosClientId: string; webClientId: string };
 }
@@ -18,6 +21,8 @@ const getAuthConfig = createServerFn({ method: "GET" }).handler(
 	(): IAuthConfig => {
 		const settings = getSignInSettings();
 		const googleSignIn = isGoogleSignInAvailable(settings);
+		const appleSignIn =
+			settings.available && isAppleProviderReady(settings.env);
 		const iosClientId = settings.available
 			? settings.env.GOOGLE_IOS_CLIENT_ID
 			: undefined;
@@ -26,8 +31,8 @@ const getAuthConfig = createServerFn({ method: "GET" }).handler(
 			: undefined;
 
 		return googleSignIn && iosClientId && webClientId
-			? { googleSignIn, iosGoogle: { iosClientId, webClientId } }
-			: { googleSignIn };
+			? { googleSignIn, appleSignIn, iosGoogle: { iosClientId, webClientId } }
+			: { googleSignIn, appleSignIn };
 	},
 );
 

@@ -19,6 +19,7 @@ import {
 } from "@/lib/auth/viewer-hint";
 import { forgetPushAddress } from "@/lib/native/forget-push-address.functions";
 import { IS_IOS_APP } from "@/lib/native/ios-app";
+import { forgetNativeAppleSignIn } from "@/lib/native/native-apple-sign-in";
 import {
 	storedNativeEndpoints,
 	withNativePushLock,
@@ -67,6 +68,7 @@ async function endAppSession(signal: AbortSignal): Promise<boolean> {
 			.catch(() => undefined);
 		if ((await readSessionToken()) === token) {
 			await clearSessionToken().catch(() => undefined);
+			await forgetNativeAppleSignIn();
 			await unsubscribeFromPush().catch(() => undefined);
 		}
 

@@ -99,7 +99,7 @@
 	},
 	"pricing": {
 		"title": "Minden ingyenes.",
-		"description": "Az egész alkalmazás regisztráció nélkül működik. A Google-lal való bejelentkezés minden eszközödön megőrzi a haladásodat és a gyenge témáidat, egy kattintással és jelszó nélkül.",
+		"description": "Az egész alkalmazás regisztráció nélkül működik. A Google-lal vagy az Apple-lel való bejelentkezés minden eszközödön megőrzi a haladásodat és a gyenge témáidat, egy kattintással és jelszó nélkül.",
 		"noAds": "reklámok és fizetés nélkül",
 		"exact": "{amount} EUR",
 		"approximateRange": "kb. {from} és {to} EUR között",

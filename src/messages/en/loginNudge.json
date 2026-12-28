@@ -4,7 +4,7 @@
 		"lesson": "Save your progress",
 		"examResult": "Save your result and progress"
 	},
-	"free": "It is free and stays free. Signing in with Google saves your progress and carries it over to another device. What you have already done stays.",
+	"free": "It is free and stays free. Signing in saves your progress and carries it over to another device. What you have already done stays.",
 	"localOnly": "Without signing in, your progress is only in this browser and disappears if you clear its data.",
 	"notNow": "Not now"
 }

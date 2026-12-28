@@ -99,7 +99,7 @@
 	},
 	"pricing": {
 		"title": "Sve je besplatno.",
-		"description": "Cijela aplikacija radi bez registracije. Prijavom Googleom čuvaš napredak i slabe teme na svim uređajima, jednim klikom i bez lozinke.",
+		"description": "Cijela aplikacija radi bez registracije. Prijavom Googleom ili Appleom čuvaš napredak i slabe teme na svim uređajima, jednim klikom i bez lozinke.",
 		"noAds": "bez oglasa i bez plaćanja",
 		"exact": "{amount} EUR",
 		"approximateRange": "cca {from} do {to} EUR",

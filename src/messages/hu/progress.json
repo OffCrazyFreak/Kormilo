@@ -40,7 +40,7 @@
 	},
 	"localOnly": {
 		"title": "A haladás csak ebben a böngészőben van",
-		"description": "Ha törlöd a böngésző adatait, eltűnik. A Google-lal való bejelentkezés elmenti a fiókodba, és átviszi egy másik eszközre, és ami eddig megvan, megmarad. Ingyenes, és az is marad."
+		"description": "Ha törlöd a böngésző adatait, eltűnik. A Google-lal vagy az Apple-lel való bejelentkezés elmenti a fiókodba, és átviszi egy másik eszközre, és ami eddig megvan, megmarad. Ingyenes, és az is marad."
 	},
 	"badgeSection": {
 		"title": "Jelvények",

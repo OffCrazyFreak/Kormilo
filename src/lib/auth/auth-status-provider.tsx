@@ -20,8 +20,17 @@ export default function AuthStatusProvider({
 	const config = useQuery(authConfigQueryOptions());
 	const hint = useViewerHint();
 
-	if (config.data?.googleSignIn) {
-		return <SessionStatusProvider>{children}</SessionStatusProvider>;
+	const { googleSignIn = false, appleSignIn = false } = config.data ?? {};
+
+	if (googleSignIn || appleSignIn) {
+		return (
+			<SessionStatusProvider
+				googleSignIn={googleSignIn}
+				appleSignIn={appleSignIn}
+			>
+				{children}
+			</SessionStatusProvider>
+		);
 	}
 
 	// The iPhone app asks for the config on the phone, so until it answers the viewer is unknown, not anonymous: analytics then waits instead of counting a returning learner as signed out.
@@ -31,7 +40,14 @@ export default function AuthStatusProvider({
 			: { status: "anonymous" };
 
 	return (
-		<AuthStatusContext value={{ googleSignIn: false, viewer }}>
+		<AuthStatusContext
+			value={{
+				signInAvailable: false,
+				googleSignIn: false,
+				appleSignIn: false,
+				viewer,
+			}}
+		>
 			{children}
 		</AuthStatusContext>
 	);

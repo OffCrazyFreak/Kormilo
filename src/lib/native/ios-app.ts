@@ -1,3 +1,4 @@
+import { APP_ID } from "@/lib/product/identity";
 import { SITE_ORIGIN } from "@/lib/seo/site";
 
 /** The address the iPhone app runs at: Capacitor's own scheme, which only an app can send as an Origin, never a website. */
@@ -11,6 +12,9 @@ export const IS_IOS_APP =
 export function serverUrl(path: string): string {
 	return IS_IOS_APP ? new URL(path, SITE_ORIGIN).href : path;
 }
+
+/** The iPhone app's bundle ID: the audience of its Apple ID tokens and the client its Apple tokens belong to. */
+export const IOS_APP_BUNDLE_ID = APP_ID;
 
 /** Marks an iPhone app's Apple push token where the reminder tables keep web push addresses, so the two can never collide. */
 export const APNS_ENDPOINT_PREFIX = "apns:";

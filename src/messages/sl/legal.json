@@ -8,6 +8,7 @@
 		"summary": {
 			"local": "Brez računa napredek ostane v tvojem brskalniku in ga ne pošiljamo nikamor.",
 			"google": "Pri prijavi z Googlom shranjujemo tvoje ime, e-pošto, profilno sliko in napredek, da jih vidiš na vsaki napravi. Račun lahko izbrišeš, kadar koli želiš.",
+			"apple": "Pri prijavi z Applom shranjujemo tvoje ime, e-pošto ali Applov naslov za posredovanje in napredek. Profilne slike takrat ni.",
 			"analytics": "Obiske štejemo prek PostHoga, brez piškotkov in brez prepoznavanja, štetje pa lahko izklopiš.",
 			"errors": "Ko kaj odpove, Sentry prejme tehnični opis napake, brez tvojega imena, e-pošte in podatkov o računu, tvojega naslova IP pa ne shranjujemo.",
 			"noTracking": "Nimamo oglasov, ne prodajamo podatkov in nimamo piškotkov za sledenje."
@@ -39,7 +40,7 @@
 				}
 			},
 			"signedIn": {
-				"title": "S prijavo z Googlom",
+				"title": "S prijavo",
 				"blocks": {
 					"intro": "Prijava je prostovoljna in služi samo temu, da se tvoj napredek hrani in prenaša na druge naprave. Ko se prijaviš z Googlom, v našo zbirko podatkov shranimo:",
 					"list": {
@@ -50,8 +51,9 @@
 						"syncUsage": "koliko podatkov je tvoj račun danes sinhroniziral in koliko odgovorov ima, da nihče ne more preobremeniti aplikacije (izbrišemo jih, ko izbrišeš račun)",
 						"reminder": "če vklopiš dnevni opomnik: izbran čas, časovni pas in jezik ter naslov in ključe push storitve tvojega brskalnika, da ti lahko pošljemo obvestilo (naslove izbrišemo, ko opomnik izklopiš ali izbrišeš račun)"
 					},
+					"apple": "Če se prijaviš z Applom, shranimo ime (Apple ga pošlje samo ob prvi prijavi), naslov e-pošte ali Applov naslov za posredovanje, če izbereš Skrij moj e-poštni naslov, Applov ID tvojega računa in ključe za prijavo, ki jih izda Apple. Profilne slike takrat ni.",
 					"sync": "Ko se prijaviš, napredek, ki je že v brskalniku, prenesemo na račun, dokler pa si v računu, se vsaka sprememba nekaj sekund pozneje shrani tudi na račun. Tako ga vidiš na vsaki napravi, na kateri se prijaviš.",
-					"cookies": "Piškotek seje je nujen, da prijava deluje. Velja 7 dni in se podaljšuje, dokler aplikacijo uporabljaš. Ob njem je drugi piškotek s podpisano kopijo podatkov seje (ime, e-pošta, naslov slike, naslov IP, vrsta brskalnika in oznaka seje), ki velja največ 5 minut, da stran ne mora vsakič spraševati zbirke podatkov. Gesla ne shranjujemo, ker ga ni: prijava poteka samo prek Googla.",
+					"cookies": "Piškotek seje je nujen, da prijava deluje. Velja 7 dni in se podaljšuje, dokler aplikacijo uporabljaš. Ob njem je drugi piškotek s podpisano kopijo podatkov seje (ime, e-pošta, naslov slike, če ga Google pošlje, naslov IP, vrsta brskalnika in oznaka seje), ki velja največ 5 minut, da stran ne mora vsakič spraševati zbirke podatkov. Gesla ne shranjujemo, ker ga ni: prijava poteka samo prek Googla ali Appla.",
 					"iosApp": "V aplikaciji Kormilo za iPhone ni piškotka seje: aplikacija hrani žeton seje v svojem pomnilniku na telefonu, dokler se ne odjaviš. Če tam vklopiš opomnik, namesto naslova brskalnika hranimo Applov žeton za potisna obvestila tvojega iPhona, obvestilo pa posreduje Applova storitev za potisna obvestila (izbrišemo ga, ko se v aplikaciji odjaviš, izklopiš opomnik ali izbrišeš račun).",
 					"basis": "Pravna podlaga je storitev, ki jo zahtevaš, ko se prijaviš (člen 6. odstavek 1. točka (b) Splošne uredbe o varstvu podatkov, GDPR).",
 					"optional": "Prijava ni obvezna. Brez računa lahko uporabljaš vse lekcije, vadbo in poskusni izpit, samo brez shranjevanja na račun in prenosa na druge naprave."
@@ -112,6 +114,7 @@
 					"intro": "S temi ponudniki storitev sodelujemo, vsak samo za svoj namen:",
 					"list": {
 						"google": "Google (ZDA): prijava; pri prijavi je Google samostojen upravljavec, od njega pa prejmemo ime, e-pošto, sliko in ID računa",
+						"apple": "Apple (ZDA): prijava, samo če izbereš Apple; pri prijavi je Apple samostojen upravljavec, od njega pa prejmemo ime, e-pošto ali naslov za posredovanje in ID računa",
 						"netlify": "Netlify (ZDA): gostovanje aplikacije",
 						"turso": "Turso (ZDA): zbirka podatkov za račune in napredek, na strežniku na Irskem (EU)",
 						"sentry": "Sentry (ZDA): poročila o napakah, s podatki v Frankfurtu (EU)",
@@ -128,7 +131,7 @@
 				"blocks": {
 					"list": {
 						"browser": "podatki v brskalniku: dokler jih ne izbrišeš ali ne počistiš podatkov strani v brskalniku",
-						"account": "podatki računa: dokler imaš račun; po brisanju ostanejo samo podatki o učenju (odgovori, lekcije, poskusni izpiti, oznake, značke in dnevi učenja) brez imena, e-pošte in povezave z Googlovim računom. Varnostne kopije zbirke podatkov se hranijo do en dan.",
+						"account": "podatki računa: dokler imaš račun; po brisanju ostanejo samo podatki o učenju (odgovori, lekcije, poskusni izpiti, oznake, značke in dnevi učenja) brez imena, e-pošte in povezave z Googlovim ali Applovim računom. Če Appla ob brisanju računa ni bilo mogoče doseči, največ 7 dni ostane šifriran ključ brez imena in e-pošte, samo da se dokonča preklic. Varnostne kopije zbirke podatkov se hranijo do en dan.",
 						"session": "piškotek seje: 7 dni, podaljšuje se, dokler aplikacijo uporabljaš; podpisana kopija podatkov seje: 5 minut",
 						"reminder": "opomnik za učenje: dokler ne izbrišeš računa; naslovi za obvestila: dokler ne izklopiš opomnika ali ne izbrišeš računa",
 						"analytics": "podatki o obiskih: največ eno leto",
@@ -143,20 +146,21 @@
 				"blocks": {
 					"intro": "Ko se prijaviš, račun izbrišeš na strani <account>Nastavitve</account> z gumbom \"Izbriši račun\". Brisanje takoj:",
 					"list": {
-						"unlinksGoogle": "odstrani povezavo z Googlom: Googlov ID tvojega računa in ključe za prijavo (access, refresh in ID token)",
+						"unlinksGoogle": "odstrani povezavo z Googlom ali Applom: ID tvojega računa in ključe za prijavo (access, refresh in ID token)",
+						"revokesApple": "sporoči Applu, naj prekliče ključe za prijavo, če je bil račun odprt s prijavo z Applom; če Appla ne moremo doseči, največ 7 dni hranimo šifriran ključ brez imena in e-pošte, samo da dokončamo preklic",
 						"removesSessions": "izbriše vse seje, zato te odjavi na vseh napravah, in zahteve za potrditev, ki še čakajo",
 						"removesProfile": "izbriše kategorijo, datum izpita, urad, podatek o vozniškem dovoljenju in oznako, da je izpit opravljen",
 						"removesReminder": "izbriše opomnik za učenje in naslove za obvestila",
 						"anonymises": "ime, e-pošto in sliko zamenja z anonimnimi podatki; iz varnostne kopije zbirke podatkov bi se lahko vrnili še največ en dan, potem pa nikakor več"
 					},
-					"whatStays": "Odgovori na vprašanja, lekcije, poskusni izpiti, oznake, značke in dnevi učenja ostanejo v zbirki brez imena, e-pošte in povezave z Googlovim računom, kot statistika o tem, katera vprašanja so težka. Napredek v tem brskalniku izbrišemo samo, če to izbereš v istem koraku. Če se pozneje spet prijaviš z istim Googlovim računom, dobiš nov račun brez starih podatkov; napredek, ki je ostal v tem brskalniku, se tedaj prenese vanj.",
+					"whatStays": "Odgovori na vprašanja, lekcije, poskusni izpiti, oznake, značke in dnevi učenja ostanejo v zbirki brez imena, e-pošte in povezave z Googlovim ali Applovim računom, kot statistika o tem, katera vprašanja so težka. Napredek v tem brskalniku izbrišemo samo, če to izbereš v istem koraku. Če se pozneje spet prijaviš z istim Googlovim ali Applovim računom, dobiš nov račun brez starih podatkov; napredek, ki je ostal v tem brskalniku, se tedaj prenese vanj.",
 					"noAccess": "Če v račun ne moreš vstopiti, brisanje zahtevaj na <contact>contact@kormilo.eu</contact>. Če je bil tvoj naslov e-pošte medtem dodeljen drugi osebi in se je ta z njim prijavila, tvoj račun tega naslova nima več, zato nam napiši ime z računa."
 				}
 			},
 			"storage": {
 				"title": "Piškotki in shranjevanje v brskalniku",
 				"blocks": {
-					"body": "Uporabljamo samo piškotke, nujne za prijavo, opisane zgoraj, kratkotrajne piškotke (do 10 minut), dokler traja prijava prek Googla, in shranjevanje v brskalniku za tvoj napredek in nastavitve. Piškotkov za sledenje in oglase nimamo, PostHog in Sentry pa v tvoj brskalnik ne shranjujeta ničesar. Če štetje obiskov izklopiš, to izbiro pomnimo v brskalniku."
+					"body": "Uporabljamo samo piškotke, nujne za prijavo, opisane zgoraj, kratkotrajne piškotke (do 10 minut), dokler traja prijava prek Googla ali Appla, in shranjevanje v brskalniku za tvoj napredek in nastavitve. Piškotkov za sledenje in oglase nimamo, PostHog in Sentry pa v tvoj brskalnik ne shranjujeta ničesar. Če štetje obiskov izklopiš, to izbiro pomnimo v brskalniku."
 				}
 			},
 			"rights": {
@@ -255,7 +259,7 @@
 					"list": {
 						"decisions": "Odločitve, ki jih sprejmeš na podlagi vsebine aplikacije, na izpitu in na morju, so tvoja odgovornost.",
 						"check": "Pred izpitom preveri pravila, pristojbine in postopek pri pristaniški kapitaniji ali ministrstvu.",
-						"device": "Pazi na svojo napravo in Googlov račun: kdor ima dostop do njiju, ima dostop tudi do tvojega napredka v Kormilu.",
+						"device": "Pazi na svojo napravo in Googlov ali Applov račun: kdor ima dostop do njiju, ima dostop tudi do tvojega napredka v Kormilu.",
 						"browser": "Napredek brez računa obstaja samo v tvojem brskalniku. Če počistiš podatke brskalnika ali zamenjaš napravo, izgine."
 					}
 				}
@@ -264,7 +268,7 @@
 				"title": "Račun",
 				"blocks": {
 					"list": {
-						"optional": "Račun ni obvezen in ga odpreš s prijavo z Googlom.",
+						"optional": "Račun ni obvezen in ga odpreš s prijavo z Googlom ali Applom.",
 						"delete": "Račun lahko izbrišeš, kadar koli želiš, na strani <account>Nastavitve</account>.",
 						"suspend": "Račun lahko zaklenemo ali izbrišemo, če se uporablja za zlorabo ali napade na aplikacijo. Kadar je mogoče, ti pred tem pišemo na e-naslov računa."
 					}

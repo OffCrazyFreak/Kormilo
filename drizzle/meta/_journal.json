@@ -50,6 +50,13 @@
       "when": 1798102921815,
       "tag": "0006_mark-sync-cursor",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798103535183,
+      "tag": "0007_apple-revocation",
+      "breakpoints": true
     }
   ]
 }

@@ -8,6 +8,7 @@
 		"summary": {
 			"local": "Fiók nélkül a haladásod a böngésződben marad, és sehová nem küldjük el.",
 			"google": "A Google-lal való bejelentkezéskor elmentjük a neved, az e-mail-címed, a profilképed és a haladásod, hogy minden eszközön láthasd őket. A fiókodat bármikor törölheted.",
+			"apple": "Az Apple-lel való bejelentkezéskor elmentjük a neved, az e-mail-címed vagy az Apple továbbítási címét és a haladásod. Profilkép ilyenkor nincs.",
 			"analytics": "A látogatásokat a PostHoggal számoljuk, sütik nélkül és anélkül, hogy bárkit felismernénk, és a számlálást kikapcsolhatod.",
 			"errors": "Ha valami elromlik, a Sentry a hiba technikai leírását kapja meg, a neved, az e-mail-címed és a fiókadataid nélkül, és az IP-címedet nem tároljuk.",
 			"noTracking": "Nincsenek reklámaink, nem adunk el adatokat, és nincsenek követő sütijeink."
@@ -39,7 +40,7 @@
 				}
 			},
 			"signedIn": {
-				"title": "A Google-lal való bejelentkezéssel",
+				"title": "Bejelentkezéssel",
 				"blocks": {
 					"intro": "A bejelentkezés önkéntes, és csak arra szolgál, hogy megőrizze a haladásodat, és átvigye más eszközökre. Amikor a Google-lal jelentkezel be, az adatbázisunkban elmentjük:",
 					"list": {
@@ -50,8 +51,9 @@
 						"syncUsage": "hogy a fiókod ma mennyi adatot szinkronizált és hány választ tárol, hogy senki ne terhelhesse túl az alkalmazást (a fiókod törlésekor ezt is töröljük)",
 						"reminder": "ha bekapcsolod a napi emlékeztetőt: a választott időpontot, időzónát és nyelvet, valamint a böngésződ push-szolgáltatásának címét és kulcsait, hogy elküldhessük az értesítést (a címeket töröljük, amikor kikapcsolod az emlékeztetőt, vagy törlöd a fiókodat)"
 					},
+					"apple": "Ha az Apple-lel jelentkezel be, elmentjük a neved (az Apple csak az első bejelentkezéskor küldi el), az e-mail-címed, vagy az Apple továbbítási címét, ha az E-mail-cím elrejtése lehetőséget választod, az Apple-fiókod azonosítóját és az Apple által kiadott bejelentkezési tokeneket. Profilkép ilyenkor nincs.",
 					"sync": "Bejelentkezéskor a böngésződben már meglévő haladást átvisszük a fiókodba, és amíg be vagy jelentkezve, minden változás néhány másodperccel később a fiókba is mentődik. Így minden eszközön látod, ahol bejelentkezel.",
-					"cookies": "A munkamenet-süti a bejelentkezés működéséhez kell. 7 napig érvényes, és meghosszabbodik, amíg használod az alkalmazást. Mellette van egy második süti a munkamenet-adatok aláírt másolatával (név, e-mail-cím, a kép címe, IP-cím, böngészőtípus és munkamenet-azonosító), legfeljebb 5 percig érvényes, hogy az oldalnak ne kelljen minden alkalommal az adatbázist kérdeznie. Jelszót nem tárolunk, mert nincs: a bejelentkezés csak a Google-n keresztül működik.",
+					"cookies": "A munkamenet-süti a bejelentkezés működéséhez kell. 7 napig érvényes, és meghosszabbodik, amíg használod az alkalmazást. Mellette van egy második süti a munkamenet-adatok aláírt másolatával (név, e-mail-cím, a kép címe, ha a Google küld ilyet, IP-cím, böngészőtípus és munkamenet-azonosító), legfeljebb 5 percig érvényes, hogy az oldalnak ne kelljen minden alkalommal az adatbázist kérdeznie. Jelszót nem tárolunk, mert nincs: a bejelentkezés csak a Google-n vagy az Apple-en keresztül működik.",
 					"iosApp": "A Kormilo iPhone-alkalmazásban nincs munkamenet-süti: az alkalmazás a munkamenet tokenjét a saját tárhelyén tartja a telefonon, amíg ki nem jelentkezel. Ha ott bekapcsolod az emlékeztetőt, böngészőcím helyett az iPhone-od Apple push tokenjét tároljuk, az értesítést pedig az Apple push szolgáltatása továbbítja (töröljük, amikor kijelentkezel az alkalmazásban, kikapcsolod az emlékeztetőt vagy törlöd a fiókodat).",
 					"basis": "A jogalap a szolgáltatás, amelyet bejelentkezéskor kérsz (az általános adatvédelmi rendelet, a GDPR 6. cikk (1) bekezdés b) pontja).",
 					"optional": "A bejelentkezés nem kötelező. Fiók nélkül is használhatod az összes leckét, gyakorlókört és a próbavizsgát, csak a fiókba mentés és a haladás más eszközökre vitele nélkül."
@@ -112,6 +114,7 @@
 					"intro": "Az alábbi szolgáltatókkal dolgozunk, mindegyikkel csak a saját céljára:",
 					"list": {
 						"google": "Google (USA): bejelentkezés; a bejelentkezésnél a Google önálló adatkezelő, és tőle kapjuk a nevet, az e-mail-címet, a képet és a fiókazonosítót",
+						"apple": "Apple (USA): bejelentkezés, csak ha az Apple-t választod; a bejelentkezésnél az Apple önálló adatkezelő, és tőle kapjuk a nevet, az e-mail- vagy továbbítási címet és a fiókazonosítót",
 						"netlify": "Netlify (USA): az alkalmazás tárhelye",
 						"turso": "Turso (USA): a fiókok és a haladás adatbázisa, írországi (EU) szerveren",
 						"sentry": "Sentry (USA): hibajelentések, az adatok Frankfurtban (EU) vannak",
@@ -128,7 +131,7 @@
 				"blocks": {
 					"list": {
 						"browser": "a böngészőben lévő adatok: amíg nem törlöd őket, vagy amíg nem törlöd az oldal adatait a böngészőben",
-						"account": "fiókadatok: amíg megvan a fiókod; a törlés után csak a tanulási adatok (válaszok, leckék, próbavizsgák, megjelölések, jelvények és tanulónapok) maradnak meg, név, e-mail-cím és Google-fiókhoz kötés nélkül. Az adatbázis-mentéseket legfeljebb egy napig őrizzük.",
+						"account": "fiókadatok: amíg megvan a fiókod; a törlés után csak a tanulási adatok (válaszok, leckék, próbavizsgák, megjelölések, jelvények és tanulónapok) maradnak meg, név, e-mail-cím és Google- vagy Apple-fiókhoz kötés nélkül. Ha az Apple a fiók törlésekor nem volt elérhető, legfeljebb 7 napig megmarad egy titkosított token név és e-mail-cím nélkül, csak a visszavonás befejezéséhez. Az adatbázis-mentéseket legfeljebb egy napig őrizzük.",
 						"session": "munkamenet-süti: 7 nap, meghosszabbodik, amíg használod az alkalmazást; a munkamenet-adatok aláírt másolata: 5 perc",
 						"reminder": "a tanulási emlékeztető beállításai: amíg nem törlöd a fiókodat; az értesítési címek: amíg ki nem kapcsolod az emlékeztetőt, vagy nem törlöd a fiókodat",
 						"analytics": "látogatási adatok: legfeljebb egy év",
@@ -143,20 +146,21 @@
 				"blocks": {
 					"intro": "Miután bejelentkeztél, a fiókodat a <account>Beállítások</account> oldalon a „Fiók törlése” gombbal törölheted. A törlés azonnal:",
 					"list": {
-						"unlinksGoogle": "megszünteti a Google-lal való kapcsolatot: a Google-fiókod azonosítóját és a bejelentkezési tokeneket (hozzáférési, frissítési és azonosító token)",
+						"unlinksGoogle": "megszünteti a Google-lal vagy az Apple-lel való kapcsolatot: a fiókod azonosítóját és a bejelentkezési tokeneket (hozzáférési, frissítési és azonosító token)",
+						"revokesApple": "kéri az Apple-t, hogy vonja vissza a bejelentkezési tokeneket, ha a fiókot Apple-bejelentkezéssel nyitották; ha az Apple nem érhető el, legfeljebb 7 napig őrzünk egy titkosított tokent név és e-mail-cím nélkül, csak a visszavonás befejezéséhez",
 						"removesSessions": "törli az összes munkamenetet, így minden eszközön kijelentkeztet, és a függőben lévő ellenőrzési kéréseket",
 						"removesProfile": "törli a kategóriát, a vizsga időpontját, a hivatalt, a jogosítványra vonatkozó adatot és a vizsga letételének jelölését",
 						"removesReminder": "törli a tanulási emlékeztetőt és az értesítési címeket",
 						"anonymises": "a nevet, az e-mail-címet és a képet anonim adatokra cseréli; egy adatbázis-mentés legfeljebb még egy napig visszahozhatja őket, utána soha"
 					},
-					"whatStays": "A kérdésekre adott válaszok, a leckék, a próbavizsgák, a megjelölések, a jelvények és a tanulónapok név, e-mail-cím és Google-fiókhoz kötés nélkül maradnak az adatbázisban, statisztikaként arról, mely kérdések nehezek. A haladást ebben a böngészőben csak akkor töröljük, ha ugyanabban a lépésben ezt választod. Ha később újra bejelentkezel ugyanazzal a Google-fiókkal, új fiókot kapsz a régi adatok nélkül; a böngészőben még meglévő haladás ilyenkor átkerül abba.",
+					"whatStays": "A kérdésekre adott válaszok, a leckék, a próbavizsgák, a megjelölések, a jelvények és a tanulónapok név, e-mail-cím és Google- vagy Apple-fiókhoz kötés nélkül maradnak az adatbázisban, statisztikaként arról, mely kérdések nehezek. A haladást ebben a böngészőben csak akkor töröljük, ha ugyanabban a lépésben ezt választod. Ha később újra bejelentkezel ugyanazzal a Google- vagy Apple-fiókkal, új fiókot kapsz a régi adatok nélkül; a böngészőben még meglévő haladás ilyenkor átkerül abba.",
 					"noAccess": "Ha nem tudsz belépni a fiókodba, a törlést a <contact>contact@kormilo.eu</contact> címen kérheted. Ha az e-mail-címedet időközben másnak adták, és az illető bejelentkezett vele, a fiókod már nem tárolja ezt a címet, ezért írd meg nekünk a fiókban szereplő nevet."
 				}
 			},
 			"storage": {
 				"title": "Sütik és böngészőtár",
 				"blocks": {
-					"body": "Csak a bejelentkezéshez szükséges sütiket használjuk, amelyeket fent leírtunk, rövid élettartamú sütiket (legfeljebb 10 percig) a Google-lal való bejelentkezés folyamata alatt, és böngészőtárat a haladásodhoz és a beállításaidhoz. Nincsenek követő vagy hirdetési sütijeink, és a PostHog és a Sentry semmit sem tárol a böngésződben. Ha kikapcsolod a látogatásszámlálást, ezt a választást megjegyezzük a böngésződben."
+					"body": "Csak a bejelentkezéshez szükséges sütiket használjuk, amelyeket fent leírtunk, rövid élettartamú sütiket (legfeljebb 10 percig) a Google-lal vagy az Apple-lel való bejelentkezés folyamata alatt, és böngészőtárat a haladásodhoz és a beállításaidhoz. Nincsenek követő vagy hirdetési sütijeink, és a PostHog és a Sentry semmit sem tárol a böngésződben. Ha kikapcsolod a látogatásszámlálást, ezt a választást megjegyezzük a böngésződben."
 				}
 			},
 			"rights": {
@@ -255,7 +259,7 @@
 					"list": {
 						"decisions": "Az alkalmazás tartalma alapján hozott döntéseid, a vizsgán és a tengeren is, a te felelősséged.",
 						"check": "A vizsga előtt ellenőrizd a szabályokat, a díjakat és az eljárást a kikötői kapitányságnál vagy a Minisztériumnál.",
-						"device": "Vigyázz az eszközödre és a Google-fiókodra: aki hozzáfér, az a Kormilóban a haladásodhoz is hozzáfér.",
+						"device": "Vigyázz az eszközödre és a Google- vagy Apple-fiókodra: aki hozzáfér, az a Kormilóban a haladásodhoz is hozzáfér.",
 						"browser": "A fiók nélküli haladás csak a böngésződben van meg. Ha törlöd a böngésző adatait, vagy eszközt váltasz, elvész."
 					}
 				}
@@ -264,7 +268,7 @@
 				"title": "Fiók",
 				"blocks": {
 					"list": {
-						"optional": "A fiók nem kötelező, és Google-bejelentkezéssel nyitod.",
+						"optional": "A fiók nem kötelező, és Google- vagy Apple-bejelentkezéssel nyitod.",
 						"delete": "A fiókodat bármikor törölheted a <account>Beállítások</account> oldalon.",
 						"suspend": "Zárolhatjuk vagy törölhetjük azt a fiókot, amelyet visszaélésre vagy az alkalmazás elleni támadásra használnak. Ha lehet, előbb írunk a fiók e-mail-címére."
 					}

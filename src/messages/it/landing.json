@@ -99,7 +99,7 @@
 	},
 	"pricing": {
 		"title": "Tutto è gratis.",
-		"description": "L'intera app funziona senza registrazione. Accedendo con Google conservi progressi e argomenti deboli su tutti i dispositivi, con un clic e senza password.",
+		"description": "L'intera app funziona senza registrazione. Accedendo con Google o Apple conservi progressi e argomenti deboli su tutti i dispositivi, con un clic e senza password.",
 		"noAds": "senza pubblicità e senza pagamenti",
 		"exact": "{amount} EUR",
 		"approximateRange": "da circa {from} a {to} EUR",

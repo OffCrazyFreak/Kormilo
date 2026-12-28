@@ -99,7 +99,7 @@
 	},
 	"pricing": {
 		"title": "Vse je brezplačno.",
-		"description": "Vsa aplikacija deluje brez registracije. S prijavo z Googlom ohraniš napredek in šibke teme na vseh napravah, z enim klikom in brez gesla.",
+		"description": "Vsa aplikacija deluje brez registracije. S prijavo z Googlom ali Applom ohraniš napredek in šibke teme na vseh napravah, z enim klikom in brez gesla.",
 		"noAds": "brez oglasov in brez plačevanja",
 		"exact": "{amount} EUR",
 		"approximateRange": "cca {from} do {to} EUR",

@@ -114,7 +114,7 @@ setCatchHandler(async ({ request }) => {
 		const { origin, pathname } = new URL(request.url);
 		if (
 			origin === self.location.origin &&
-			pathname === "/api/auth/callback/google"
+			pathname.startsWith("/api/auth/callback/")
 		) {
 			// Never pass a one-time callback URL to the client router or replay it on reload.
 			return Response.redirect(

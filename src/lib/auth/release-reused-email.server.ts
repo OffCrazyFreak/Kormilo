@@ -3,7 +3,7 @@ import { account, user } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
 import { createReplacedEmail } from "@/lib/auth/replaced-email";
 
-interface IGoogleIdentity {
+export interface IGoogleIdentity {
 	sub: string;
 	email: string;
 	email_verified: boolean;

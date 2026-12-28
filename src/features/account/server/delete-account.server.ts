@@ -1,6 +1,7 @@
 import { eq, inArray, or } from "drizzle-orm";
 import {
 	account,
+	appleRevocation,
 	markSyncCursor,
 	pushSubscription,
 	session,
@@ -11,6 +12,7 @@ import {
 	verification,
 } from "@/db/schema";
 import type { AppDatabase } from "@/db/types";
+import type { RevocationRow } from "@/features/account/server/apple-revoke/pending-revocations.server";
 import randomId from "@/lib/random-id";
 
 const DELETED_USER_NAME = "Obrisani korisnik"; // A name written to the database for a deleted account, not shown in the interface. i18n-ignore
@@ -49,11 +51,12 @@ export async function dropSyncRowsIfDeleted(
 /**
  * Removes everything that names the learner: the Google link and tokens (account), every session, pending verification
  * values and the profile, the study reminder and its push subscriptions; the user row stays with its name, email and image replaced, so the anonymous answers keep a
- * valid owner. Runs as one batch, so a failure leaves nothing half deleted.
+ * valid owner. The Apple tokens still to revoke are stored in the same batch (encrypted, with no user id), so neither side can happen without the other. Runs as one batch, so a failure leaves nothing half deleted.
  */
 export async function deleteAccountData(
 	db: AppDatabase,
 	userId: string,
+	revocations: RevocationRow[] = [],
 ): Promise<void> {
 	const [row] = await db
 		.select({ email: user.email })
@@ -91,5 +94,8 @@ export async function deleteAccountData(
 				updatedAt: new Date(),
 			})
 			.where(eq(user.id, userId)),
+		...revocations.map((revocation) =>
+			db.insert(appleRevocation).values(revocation),
+		),
 	]);
 }
