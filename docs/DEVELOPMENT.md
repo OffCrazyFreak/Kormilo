@@ -172,7 +172,7 @@ Skills live once in `.agents/skills/<name>/`, where Codex finds them; `.claude/s
 | `ui-handover` | Accessibility, browser check at 375 and 1440 wide and PR screenshots before a UI change is handed over |
 | `document-subsystem` | Writing or updating one `docs/<NAME>.md` |
 | `worktree-checks` | Install, checks, dev server and dependency changes inside a git worktree |
-| `frontend-design` | Visual direction for new or redesigned UI |
+| `design-taste-frontend` | Visual direction for new or redesigned UI |
 | `shadcn` | Looking up shadcn/ui components; add them by hand as [UI components](#ui-components) says, never with `shadcn add`, which changes `package.json` |
 | `better-auth-best-practices` | Sign-in and session setup |
 | `sentry-debug-issue` | Finding and fixing an error reported in Sentry |
