@@ -24,6 +24,7 @@ const lesson: ILesson = {
 			rows: [
 				["Prüfung", "1 Fach: Grundlagen der Navigation", "5 Fächer"],
 				["Prüfung auf Kroatisch", "23,23 EUR", "58,40 EUR"],
+				["Prüfung in einer Fremdsprache", "42,47 EUR", "108,83 EUR"],
 				["Kurs", "nicht verpflichtend", "nicht verpflichtend"],
 				["Gültigkeit", "nicht festgelegt", "nicht festgelegt"],
 			],
@@ -38,7 +39,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"Die Zusatzprüfung im Seefunk (RTF) ist eine eigene Prüfung und kostet 19,24 EUR. Seefunk ist bereits ein Fach der Prüfung B.\n\n*Gebühren geprüft am 27. Dezember 2026.*\n\nPrivate Kurse sind freiwillig. Je nach Schule kosten sie ungefähr 100 bis 350 EUR.",
+				"Die Zusatzprüfung im Seefunk (RTF) ist eine eigene Prüfung und kostet 19,24 EUR, in einer Fremdsprache 34,51 EUR. Seefunk ist bereits ein Fach der Prüfung B.\n\n*Gebühren geprüft am 28. Dezember 2026.*\n\nPrivate Kurse sind freiwillig. Je nach Schule kosten sie ungefähr 100 bis 350 EUR.",
 		},
 		{
 			type: "text",
@@ -85,7 +86,7 @@ const lesson: ILesson = {
 		"Ein Kurs ist für A und B nicht verpflichtend.",
 		"Anmeldung: das Ministerium in Zagreb oder ein Hafenkapitanat.",
 		"Unterlagen: Antrag, Ausweiskopie, zwei Fotos und Zahlungsnachweis. Zur Anerkennung einer bestandenen Erste-Hilfe-Prüfung brauchst du einen schriftlichen Nachweis.",
-		"Gebühren: A 23,23 EUR, B 58,40 EUR und die separate Zusatzprüfung im Seefunk 19,24 EUR.",
+		"Gebühren: A 23,23 EUR, B 58,40 EUR und die separate Zusatzprüfung im Seefunk 19,24 EUR. In einer Fremdsprache: 42,47, 108,83 und 34,51 EUR.",
 		"Die Prüfung ist mündlich, vor einer dreiköpfigen Kommission.",
 	],
 	source: "original",

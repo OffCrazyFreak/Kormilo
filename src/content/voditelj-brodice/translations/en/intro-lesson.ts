@@ -24,6 +24,7 @@ const lesson: ILesson = {
 			rows: [
 				["Exam", "1 subject: basics of navigation", "5 subjects"],
 				["Exam in Croatian", "23.23 EUR", "58.40 EUR"],
+				["Exam in a foreign language", "42.47 EUR", "108.83 EUR"],
 				["Course", "not compulsory", "not compulsory"],
 				["Validity", "not specified", "not specified"],
 			],
@@ -38,7 +39,7 @@ const lesson: ILesson = {
 			type: "text",
 			level: "common",
 			markdown:
-				"The supplementary radiotelephony exam (RTF) is a separate exam with a fee of 19.24 EUR. Radiotelephony is already a subject in the B exam.\n\n*Fees checked 2026-12-27.*\n\nPrivate courses are optional. Schools charge roughly 100 to 350 EUR, depending on the school.",
+				"The supplementary radiotelephony exam (RTF) is a separate exam with a fee of 19.24 EUR, or 34.51 EUR in a foreign language. Radiotelephony is already a subject in the B exam.\n\n*Fees checked 2026-12-28.*\n\nPrivate courses are optional. Schools charge roughly 100 to 350 EUR, depending on the school.",
 		},
 		{
 			type: "text",
@@ -85,7 +86,7 @@ const lesson: ILesson = {
 		"A course is not compulsory for A and B.",
 		"Applying: the Ministry in Zagreb or a harbour master's office.",
 		"Documents: application form, ID copy, two photos and proof of payment. To get credit for a previous first aid exam, provide written proof.",
-		"Fees: A 23.23 EUR, B 58.40 EUR and the separate supplementary radiotelephony exam 19.24 EUR.",
+		"Fees: A 23.23 EUR, B 58.40 EUR and the separate supplementary radiotelephony exam 19.24 EUR. In a foreign language: 42.47, 108.83 and 34.51 EUR.",
 		"The exam is oral, in front of a three-member board.",
 	],
 	source: "original",
