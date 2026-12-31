@@ -82,7 +82,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@capacitor/cli": "^9.2.0",
     "@netlify/vite-plugin-tanstack-start": "^1.4.0",
     "@rolldown/plugin-babel": "^0.3.2",
