@@ -69,7 +69,7 @@
 						"speed": "milyen gyorsan töltődött be az oldal",
 						"country": "az országodat (két betű), amelyet a Cloudflare az IP-címedből állapít meg az oldal betöltésekor; az IP-címet nem tároljuk"
 					},
-					"server": "A szerver az új fiókokat, a bejelentkezéseket, a törölt fiókokat és a sikertelen haladásmentéseket is számolja, hozzád vagy a fiókodhoz kötés nélkül. Ez a számlálás nem követi az alábbi kapcsolót, mert a szerver nem látja a böngésződben elmentett választást.",
+					"server": "A szerver az új fiókokat, a bejelentkezéseket, a törölt fiókokat, a sikertelen haladásmentéseket és a sikertelen emlékeztetőket (csak egy hibakódot) is számolja, hozzád vagy a fiókodhoz kötés nélkül. Ez a számlálás nem követi az alábbi kapcsolót, mert a szerver nem látja a böngésződben elmentett választást.",
 					"hash": "A PostHog az IP-címből, a böngésző típusából és a napból egyirányú kivonatot számol, így az ugyanazon a napon történő látogatásokat egy látogatóként számolja, és az IP-címet nem tárolja. A kivonat naponta változik, ezért nem tud követni téged egyik napról a másikra.",
 					"where": "A PostHog a látogatási adatokat frankfurti (EU) szervereken tárolja legfeljebb egy évig.",
 					"basis": "A jogalap a jogos érdekünk, hogy lássuk, mi segít az alkalmazásban, és mi akad el, hogy tovább tudjuk fejleszteni (GDPR 6. cikk (1) bekezdés f) pontja).",

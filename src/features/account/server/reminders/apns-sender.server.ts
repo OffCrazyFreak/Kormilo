@@ -7,6 +7,7 @@ import type {
 	PushSender,
 } from "@/features/account/server/reminders/push-sender.server";
 import type { IReminderMessage } from "@/features/account/server/reminders/reminder-message";
+import { reportSendFailure } from "@/features/account/server/reminders/report-send-failure.server";
 import { APNS_ENDPOINT_PREFIX } from "@/lib/native/ios-app";
 
 // An Xcode run registers with the sandbox; TestFlight and the App Store with production. The token does not say which, so a token production calls bad gets one try in the sandbox.
@@ -78,7 +79,7 @@ function post(
 	});
 }
 
-function outcome(answer: IApnsAnswer): PushResult {
+async function outcome(answer: IApnsAnswer): Promise<PushResult> {
 	if (answer.status === 200) {
 		return "sent";
 	}
@@ -91,7 +92,7 @@ function outcome(answer: IApnsAnswer): PushResult {
 	}
 
 	// Never the device token: it addresses one learner's phone.
-	console.error("apns send failed", answer.status, answer.reason);
+	await reportSendFailure("apns", `${answer.status} ${answer.reason}`);
 
 	return "failed";
 }
@@ -173,12 +174,19 @@ export function createApnsSender(
 			const production = await sendTo("production", token, body, ttl, deadline);
 
 			if (production.status === 400 && production.reason === "BadDeviceToken") {
-				return outcome(await sendTo("sandbox", token, body, ttl, deadline));
+				return await outcome(
+					await sendTo("sandbox", token, body, ttl, deadline),
+				);
 			}
 
-			return outcome(production);
-		} catch {
-			console.error("apns send failed", "network or timeout");
+			return await outcome(production);
+		} catch (error) {
+			// Our own timeout and closed-stream errors carry no code, only a safe message.
+			const { code, message: text } = error as {
+				code?: string;
+				message: string;
+			};
+			await reportSendFailure("apns", code ?? text);
 
 			return "failed";
 		}

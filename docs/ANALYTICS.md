@@ -28,6 +28,7 @@ Kormilo counts visits and learning steps with PostHog (EU Cloud, project id 3952
 | `play_rating_opened` | the rating link to the Google Play listing, inside the Play app only | `from` (`settings` or `exam_result`) |
 | `account_created`, `signed_in`, `account_deleted` | better-auth database hooks, account deletion (server) | none |
 | `progress_sync_failed` | sync server function (server) | `error_name` |
+| `reminder_send_failed` | reminder run, once per failed send (server) | `channel` (`web`, `apns` or `run`), `reason` (a status or error code) |
 
 Adding an event: add it to `IAnalyticsEvents` (or `IServerEvents` in `server-events.server.ts`), call `track()` or `trackServerEvent()`, and add a line to the "Brojanje posjeta" section of the privacy page in every language when it sends a new kind of data.
 

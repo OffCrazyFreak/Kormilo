@@ -15,6 +15,7 @@ interface IServerEvents {
 	signed_in: Record<string, never>;
 	account_deleted: Record<string, never>;
 	progress_sync_failed: { error_name: string };
+	reminder_send_failed: { channel: "web" | "apns" | "run"; reason: string };
 }
 
 interface INetlifyContextStore {

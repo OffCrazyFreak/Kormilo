@@ -9,6 +9,7 @@ import {
 	type PushResult,
 } from "@/features/account/server/reminders/push-sender.server";
 import type { IReminderMessage } from "@/features/account/server/reminders/reminder-message";
+import { reportSendFailure } from "@/features/account/server/reminders/report-send-failure.server";
 import type { getVapidConfig } from "@/features/account/server/reminders/vapid.server";
 import { APNS_ENDPOINT_PREFIX } from "@/lib/native/ios-app";
 
@@ -29,12 +30,15 @@ export function createReminderSender(
 		message: IReminderMessage,
 		ttl: number,
 	): Promise<PushResult> {
-		const sender = subscription.endpoint.startsWith(APNS_ENDPOINT_PREFIX)
-			? apple?.send
-			: web;
+		const isApple = subscription.endpoint.startsWith(APNS_ENDPOINT_PREFIX);
+		const sender = isApple ? apple?.send : web;
 
 		// Without its keys a service cannot send now; the address stays for when they are back.
-		return sender ? sender(subscription, message, ttl) : "failed";
+		if (sender) return sender(subscription, message, ttl);
+
+		await reportSendFailure(isApple ? "apns" : "web", "no_keys");
+
+		return "failed";
 	}
 
 	return { send, close: () => apple?.close() };

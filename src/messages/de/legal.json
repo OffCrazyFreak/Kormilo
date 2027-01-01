@@ -69,7 +69,7 @@
 						"speed": "wie schnell die Seite geladen hat",
 						"country": "dein Land (zwei Buchstaben), das Cloudflare beim Laden der Seite aus deiner IP-Adresse bestimmt; die IP-Adresse speichern wir nicht"
 					},
-					"server": "Der Server zählt außerdem neue Konten, Anmeldungen, gelöschte Konten und fehlgeschlagene Speicherungen des Fortschritts, ohne Verbindung zu dir oder deinem Konto. Diese Zählung folgt nicht dem Schalter unten, weil der Server eine im Browser gespeicherte Wahl nicht sieht.",
+					"server": "Der Server zählt außerdem neue Konten, Anmeldungen, gelöschte Konten, fehlgeschlagene Speicherungen des Fortschritts und fehlgeschlagene Erinnerungen (nur ein Fehlercode), ohne Verbindung zu dir oder deinem Konto. Diese Zählung folgt nicht dem Schalter unten, weil der Server eine im Browser gespeicherte Wahl nicht sieht.",
 					"hash": "PostHog berechnet aus IP-Adresse, Browsertyp und Tag einen Einweg-Hash, damit Besuche am selben Tag als ein Besucher zählen, und speichert die IP-Adresse nicht. Der Hash ändert sich jeden Tag, sodass er dich nicht von Tag zu Tag verfolgen kann.",
 					"where": "PostHog speichert die Besuchsdaten auf Servern in Frankfurt (EU), höchstens ein Jahr lang.",
 					"basis": "Rechtsgrundlage ist unser berechtigtes Interesse, zu sehen, was in der App hilft und wo es hakt, damit wir sie verbessern können (Artikel 6 Absatz 1 Buchstabe f DSGVO).",

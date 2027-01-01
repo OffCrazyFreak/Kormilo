@@ -69,7 +69,7 @@
 						"speed": "quanto velocemente si è caricata la pagina",
 						"country": "il tuo paese (due lettere), che Cloudflare ricava dal tuo indirizzo IP quando la pagina si carica; l'indirizzo IP non lo salviamo"
 					},
-					"server": "Il server conta inoltre i nuovi account, gli accessi, gli account eliminati e i salvataggi dei progressi non riusciti, senza alcun collegamento con te o con il tuo account. Questo conteggio non segue l'interruttore qui sotto, perché il server non vede una scelta salvata nel tuo browser.",
+					"server": "Il server conta inoltre i nuovi account, gli accessi, gli account eliminati, i salvataggi dei progressi non riusciti e i promemoria non inviati (solo un codice di errore), senza alcun collegamento con te o con il tuo account. Questo conteggio non segue l'interruttore qui sotto, perché il server non vede una scelta salvata nel tuo browser.",
 					"hash": "PostHog calcola un riassunto a senso unico dall'indirizzo IP, dal tipo di browser e dal giorno, così conta le visite dello stesso giorno come un solo visitatore, e non salva l'indirizzo IP. Il riassunto cambia ogni giorno, quindi non può seguirti da un giorno all'altro.",
 					"where": "PostHog conserva i dati sulle visite su server a Francoforte (UE) per al massimo un anno.",
 					"basis": "La base giuridica è il nostro legittimo interesse a vedere cosa nell'app aiuta e cosa si blocca, per continuare a migliorarla (articolo 6, paragrafo 1, lettera f) del GDPR).",
