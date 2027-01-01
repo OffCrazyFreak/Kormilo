@@ -22,6 +22,7 @@ export const Route = createFileRoute("/api/reminders/run")({
 				const sender = createReminderSender(getVapidConfig(), getApnsConfig());
 
 				if (!sender) {
+					await reportSendFailure("run", "no_keys");
 					return new Response(null, { status: 503 });
 				}
 

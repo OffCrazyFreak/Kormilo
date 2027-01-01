@@ -69,7 +69,7 @@
 						"speed": "how fast the page loaded",
 						"country": "your country (two letters), which Cloudflare works out from your IP address when the page loads; we do not store the IP address"
 					},
-					"server": "The server also counts new accounts, sign-ins, deleted accounts, failed progress saves and failed reminders (only an error code), with no link to you or your account. This count does not follow the switch below, because the server cannot see a choice saved in your browser. A failed reminder is counted with Global Privacy Control too, because the server sends it on its own, without your browser.",
+					"server": "The server also counts new accounts, sign-ins, deleted accounts, failed progress saves and failed reminders (only the sending channel and an error code), with no link to you or your account. This count does not follow the switch below, because the server cannot see a choice saved in your browser. A failed reminder is counted with Global Privacy Control too, because the server sends it on its own, without your browser.",
 					"hash": "PostHog computes a one-way digest from the IP address, the browser type and the day, so it counts visits on the same day as one visitor, and it does not store the IP address. The digest changes every day, so it cannot follow you from one day to the next.",
 					"where": "PostHog keeps visit data on servers in Frankfurt (EU) for at most one year.",
 					"basis": "The legal basis is our legitimate interest in seeing what in the app helps and what gets stuck, so we can keep improving it (Article 6(1)(f) GDPR).",

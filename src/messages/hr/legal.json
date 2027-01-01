@@ -69,7 +69,7 @@
 						"speed": "koliko se brzo stranica učitala",
 						"country": "tvoja država (dva slova), koju Cloudflare određuje iz tvoje IP adrese kad se stranica učita; IP adresu ne spremamo"
 					},
-					"server": "Server uz to broji otvaranje računa, prijave, brisanje računa, neuspjelo spremanje napretka i neuspjelo slanje podsjetnika (samo kod greške), bez ikakve veze s tobom ili tvojim računom. Taj broj ne ovisi o prekidaču ispod, jer server ne vidi izbor spremljen u pregledniku. Neuspjeli podsjetnik brojimo i uz Global Privacy Control, jer ga server šalje sam, bez tvog preglednika.",
+					"server": "Server uz to broji otvaranje računa, prijave, brisanje računa, neuspjelo spremanje napretka i neuspjelo slanje podsjetnika (samo vrsta slanja i kod greške), bez ikakve veze s tobom ili tvojim računom. Taj broj ne ovisi o prekidaču ispod, jer server ne vidi izbor spremljen u pregledniku. Neuspjeli podsjetnik brojimo i uz Global Privacy Control, jer ga server šalje sam, bez tvog preglednika.",
 					"hash": "PostHog iz IP adrese, vrste preglednika i dana izračuna jednosmjerni sažetak, da posjete istog dana broji kao jednog posjetitelja, a IP adresu ne sprema. Sažetak se mijenja svaki dan, pa te ne može pratiti iz dana u dan.",
 					"where": "PostHog podatke o posjetima čuva na poslužiteljima u Frankfurtu (EU), najviše godinu dana.",
 					"basis": "Pravna osnova je naš legitimni interes da vidimo što u aplikaciji pomaže i što zapinje, kako bismo je popravljali (članak 6. stavak 1. točka (f) GDPR-a).",
