@@ -7,7 +7,10 @@ import type {
 	PushSender,
 } from "@/features/account/server/reminders/push-sender.server";
 import type { IReminderMessage } from "@/features/account/server/reminders/reminder-message";
-import { reportSendFailure } from "@/features/account/server/reminders/report-send-failure.server";
+import {
+	failureCode,
+	reportSendFailure,
+} from "@/features/account/server/reminders/report-send-failure.server";
 import { APNS_ENDPOINT_PREFIX } from "@/lib/native/ios-app";
 
 // An Xcode run registers with the sandbox; TestFlight and the App Store with production. The token does not say which, so a token production calls bad gets one try in the sandbox.
@@ -181,12 +184,7 @@ export function createApnsSender(
 
 			return await outcome(production);
 		} catch (error) {
-			// Our own timeout and closed-stream errors carry no code, only a safe message.
-			const { code, message: text } = error as {
-				code?: string;
-				message: string;
-			};
-			await reportSendFailure("apns", code ?? text);
+			await reportSendFailure("apns", failureCode(error));
 
 			return "failed";
 		}
