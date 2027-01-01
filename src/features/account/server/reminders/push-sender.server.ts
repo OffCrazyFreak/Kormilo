@@ -1,6 +1,10 @@
 import { ECDH } from "node:crypto";
 import { sendNotification } from "web-push";
 import type { IReminderMessage } from "@/features/account/server/reminders/reminder-message";
+import {
+	failureCode,
+	reportSendFailure,
+} from "@/features/account/server/reminders/report-send-failure.server";
 import type { getVapidConfig } from "@/features/account/server/reminders/vapid.server";
 
 export type PushResult = "sent" | "gone" | "failed";
@@ -82,7 +86,7 @@ export function createPushSender(
 			}
 
 			// Never the subscription: its address is a credential for that browser.
-			console.error("push send failed", status);
+			await reportSendFailure("web", failureCode(error));
 
 			return "failed";
 		}

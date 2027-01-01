@@ -30,6 +30,10 @@ import type {
 	PushSender,
 } from "@/features/account/server/reminders/push-sender.server";
 import { reminderMessage } from "@/features/account/server/reminders/reminder-message";
+import {
+	failureCode,
+	reportSendFailure,
+} from "@/features/account/server/reminders/report-send-failure.server";
 import { LOCALES, type Locale } from "@/lib/i18n/locales";
 
 const BATCH_SIZE = 25;
@@ -148,7 +152,11 @@ async function deliver(
 			previous: subscription.previous,
 			endpoint: subscription.endpoint,
 			result: await send(subscription, reminderMessage(locale), ttl).catch(
-				(): PushResult => "failed",
+				async (error): Promise<PushResult> => {
+					await reportSendFailure("run", failureCode(error));
+
+					return "failed";
+				},
 			),
 		})),
 	);
@@ -392,9 +400,9 @@ export async function sendDueReminders(
 		const outcomes = await Promise.all(
 			batch.map((reminder) =>
 				remindOne(db, send, reminder, now.getTime() - started).catch(
-					(): Outcome => {
+					async (error): Promise<Outcome> => {
 						// One learner's database error must not stop the others.
-						console.error("remindOne failed");
+						await reportSendFailure("run", failureCode(error));
 
 						return "failed";
 					},
