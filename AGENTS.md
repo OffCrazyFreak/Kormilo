@@ -182,7 +182,7 @@ Notes:
 ### Merging
 
 - Before any merge, settle every PR comment and `pulls/N/reviews` body, bots included, with the smallest fix for its cause and the same mistake elsewhere, or reply why not, then resolve it.
-- As the orchestrating session, merge once GitHub's CI is green and review is settled; a delegate reports its own passing checks instead of merging.
+- As the orchestrating session, merge once the whole task or thread is done, GitHub's CI is green and review is settled; until then, add later fixes for the area to its open PR instead of opening another; a delegate reports its own passing checks instead of merging.
 - The orchestrating session watches the CI run on `dev` after each merge and fixes a red run at once, in a new PR into `dev`.
 - When a PR turns up issues outside its task, keep it open and ask me in a card whether to fix them in it, open an issue, or leave them, before merging.
 
